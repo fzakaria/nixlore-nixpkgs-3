@@ -1,19 +1,19 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] traefik: 3.8.0 -> 3.8.3, add adamcstephens as maintainer
-Date: Mon, 14 Dec 2026 14:42:03 +0000
-Message-ID: <602346@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mautrix-bluesky: init at 25.10-unstable-2026-12-05
+Date: Wed, 16 Dec 2026 19:14:48 +0000
+Message-ID: <603356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602346
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603356
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214144203.XyK0R2jUU4Uxh6YtYcSHcjPJSvmy7uZeuMs37s5OFfg@z>
+Message-ID: <20261216191448.YgGcBpk3rB2ztkdttKgV73UNSI8aCFnsZgx1W0SC-S8@z>
 
-Diff: https://github.com/traefik/traefik/compare/v3.8.0...v3.8.3
+Adds a package for [mautrix-bluesky](https://github.com/mautrix/bluesky).
 
-Changelog: https://github.com/traefik/traefik/raw/v3.8.3/CHANGELOG.md
+Split out & simplified from https://github.com/NixOS/nixpkgs/pull/579016.
 
 ## Things done
 
@@ -21,12 +21,12 @@ Changelog: https://github.com/traefik/traefik/raw/v3.8.3/CHANGELOG.md
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -50,5 +50,5 @@ Changelog: https://github.com/traefik/traefik/raw/v3.8.3/CHANGELOG.md
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602346
-base-commit: 7c940bb893ef75e54001183e86dfcd9b5cb6770f
+GitHub: https://github.com/NixOS/nixpkgs/pull/603356
+base-commit: f7cabb3f7c41c9f0849793adfd2ccc9efabffed0
