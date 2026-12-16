@@ -1,26 +1,40 @@
-From: "mdesmedt" <mdesmedt@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_syncthingtray:_2.1.7_=E2=86=92_2.1.10?=
-Date: Wed, 16 Dec 2026 04:53:06 +0000
-Message-ID: <601889.c7759692980@nixpkgs.nixlore.dev>
-In-Reply-To: <601889@nixpkgs.nixlore.dev>
-References: <601889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] app-manager: init at 4.0.0-beta7
+Date: Wed, 16 Dec 2026 04:54:00 +0000
+Message-ID: <594228.c7759709406@nixpkgs.nixlore.dev>
+In-Reply-To: <594228@nixpkgs.nixlore.dev>
+References: <594228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601889#issuecomment-7759692980
-X-GitHub-Login: mdesmedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594228#issuecomment-7759709406
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran into a small issue with using this PR an an overlay. The patch `fix-quick-controls-style-module-name.patch` in https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/qtutilities/default.nix fails the hash check. I'm pointing it locally to `https://github.com/Martchus/qtutilities/commit/5984e874b45c26d24f801690227b78d9ff67bfea.diff` instead to match the hash `sha256-w4fD73eiDZMy2iZtDykAAdI0GT4/9PptCxbiQPX5ZP4=` though I'm not entirely sure whether the url or the hash should change.
+## :white_check_mark: `nixpkgs-review` result
 
-My local workaround:
-```
-patches = [
-  (prev.fetchpatch {
-    name = "fix-quick-controls-style-module-name.patch";
-    url = "https://github.com/Martchus/qtutilities/commit/5984e874b45c26d24f801690227b78d9ff67bfea.diff";
-    hash = "sha256-w4fD73eiDZMy2iZtDykAAdI0GT4/9PptCxbiQPX5ZP4=";
-  })
-];
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 594228 --tests`
+Commit: [`ef19bad2e230a9012bf7b3a3697af95718f4f810`](https://github.com/NixOS/nixpkgs/commit/ef19bad2e230a9012bf7b3a3697af95718f4f810) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ef19bad2e230a9012bf7b3a3697af95718f4f810..pull/594228/head))
+Merge: [`6e2c04d08433a0823cd065238d0696f884f5159b`](https://github.com/NixOS/nixpkgs/commit/6e2c04d08433a0823cd065238d0696f884f5159b)
+
+Triggered by @MuntasirSZN (161931072)
+Logs: https://github.com/MuntasirSZN/nixpkgs-review-gha/actions/runs/49720624563/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- appimage-thumbnailer
+- zsync-rs
+- app-manager
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- appimage-thumbnailer
+- zsync-rs
+- app-manager
