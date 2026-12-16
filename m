@@ -1,17 +1,17 @@
 From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mautrix-bluesky: init at 25.10-unstable-2026-12-05
-Date: Wed, 16 Dec 2026 19:14:48 +0000
-Message-ID: <603356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mautrix-gvoice: init at 26.12
+Date: Wed, 16 Dec 2026 19:14:53 +0000
+Message-ID: <603357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603357
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216191448.YgGcBpk3rB2ztkdttKgV73UNSI8aCFnsZgx1W0SC-S8@z>
+Message-ID: <20261216191453.vOzIr5KdTOuiOk0XsU95Fs-hq4yRrTdogWYFK1tIMcU@z>
 
-Adds a package for [mautrix-bluesky](https://github.com/mautrix/bluesky).
+Adds a package for [mautrix-gvoice](https://github.com/mautrix/gvoice).
 
 Split out & simplified from https://github.com/NixOS/nixpkgs/pull/579016.
 
@@ -26,7 +26,7 @@ Split out & simplified from https://github.com/NixOS/nixpkgs/pull/579016.
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -50,5 +50,5 @@ Split out & simplified from https://github.com/NixOS/nixpkgs/pull/579016.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603356
+GitHub: https://github.com/NixOS/nixpkgs/pull/603357
 base-commit: f7cabb3f7c41c9f0849793adfd2ccc9efabffed0
