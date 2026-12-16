@@ -1,66 +1,39 @@
-From: "Daaboulex" <Daaboulex@users.noreply.github.com>
+From: "Daaboulex" <39669593+Daaboulex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/ananicy: default to ananicy-cpp and ananicy-rules-cachyos
-Date: Wed, 16 Dec 2026 15:46:03 +0000
-Message-ID: <603242@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/ananicy: default to ananicy-cpp and ananicy-rules-cachyos
+Date: Wed, 16 Dec 2026 15:46:04 +0000
+Message-ID: <603242.patch.b56365c976a1@nixpkgs.nixlore.dev>
+In-Reply-To: <603242@nixpkgs.nixlore.dev>
+References: <603242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603242/commits/b56365c976a1337e4ef286e2f68e2c4a1226c2c0
 X-GitHub-Login: Daaboulex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216154603.ajPcQiblXCTwk1ty6uY83rjZmgt_XIoDGn66EtgsC3E@z>
+Message-ID: <20261216154604.-8lMvonY1q9LvmfC66c2blIbaBBr6bszdI2uYGdJsCg@z>
 
-## Summary
+I noticed that there are some failed references for `pkgs.ananicy` because it was removed.
+So enabling the module without setting them fails to evaluate.
 
-Both `services.ananicy.package` and `services.ananicy.rulesProvider` default to a non-existent package that was removed in #541881. Since then, enabling the module without setting both options fails to evaluate:
-```
-error: 'ananicy' has been removed due to being archived upstream. Use ananicy-cpp instead.
-```
-This changes the defaults to `ananicy-cpp`, the remaining implementation, and `ananicy-rules-cachyos`, the remaining rules package. The module itself notes that ananicy-cpp ships no rules of its own.
-
-Tested with a NixOS VM that only sets `services.ananicy.enable = true;`. Before the change, it fails to evaluate. After it, ananicy-cpp starts with the CachyOS rules loaded.
-
-I found this while testing for #603237. The same defaults are on release-26.11.
-
-AI disclosure: this change and its tests were prepared with Claude Code (Claude Opus 5.5), and I reviewed and tested them.
-
-cc @Artturin @JohnRTitor
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603242
-base-commit: 4fbc7574f8dff24f1c5ab4087b91369e2e1cfb57
+ nixos/modules/services/misc/ananicy.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/misc/ananicy.nix b/nixos/modules/services/misc/ananicy.nix
+index 0878fa2bfd41..0909f582d146 100644
+--- a/nixos/modules/services/misc/ananicy.nix
++++ b/nixos/modules/services/misc/ananicy.nix
+@@ -24,9 +24,9 @@ in
+   options.services.ananicy = {
+     enable = lib.mkEnableOption "Ananicy, an auto nice daemon";
+ 
+-    package = lib.mkPackageOption pkgs "ananicy" { example = "ananicy-cpp"; };
++    package = lib.mkPackageOption pkgs "ananicy-cpp" { };
+ 
+-    rulesProvider = lib.mkPackageOption pkgs "ananicy" { example = "ananicy-cpp"; } // {
++    rulesProvider = lib.mkPackageOption pkgs "ananicy-rules-cachyos" { } // {
+       description = ''
+         Which package to copy default rules,types,cgroups from.
+       '';
