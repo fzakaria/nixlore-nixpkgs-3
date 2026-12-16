@@ -1,36 +1,58 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.bermuda: init at 0.8.7
-Date: Tue, 22 Dec 2026 20:40:04 +0000
-Message-ID: <606120.c7966884847@nixpkgs.nixlore.dev>
-In-Reply-To: <606120@nixpkgs.nixlore.dev>
-References: <606120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mautrix-meta: 26.11 -> 26.12, use goolm by default
+Date: Wed, 16 Dec 2026 18:32:10 +0000
+Message-ID: <603332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606120#issuecomment-7966884847
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603332
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216183210.VipKIwdBs5vhAcm9fQEMMopcvENNcX_yqXJuc2h-DsI@z>
 
-## :white_check_mark: `nixpkgs-review` result
+[Release post](https://mau.fi/blog/2026-12-mautrix-release/)
+[Release notes](https://github.com/mautrix/meta/releases/tag/v0.2612.0)
+[Diff](https://github.com/mautrix/meta/compare/v0.2611.0...v0.2612.0)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+goolm is now the default for the mautrix ecosystem. I believe the best route is to enable it by default in nixos-unstable, and leave libolm as default for 26.11.
 
-Command: `nixpkgs-review pr 606120`
-Commit: [`22724e3a36fbb3f76b203397f1e2c73c56afe916`](https://github.com/NixOS/nixpkgs/commit/22724e3a36fbb3f76b203397f1e2c73c56afe916) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/22724e3a36fbb3f76b203397f1e2c73c56afe916..pull/606120/head))
-Merge: [`4828fdd1ec20aa998af33a23d7fca755a3464ab3`](https://github.com/NixOS/nixpkgs/commit/4828fdd1ec20aa998af33a23d7fca755a3464ab3)
+- 26.11: #603333
 
-Triggered by @JamieMagee (1358764)
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/51163037771/attempts/1
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- home-assistant-custom-components.bermuda
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- home-assistant-custom-components.bermuda
+GitHub: https://github.com/NixOS/nixpkgs/pull/603332
+base-commit: 773d41aa5515a7cdfe941fd7739c3f738f27cb3d
