@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/80] wxmaxima: 26.12.0 -> 26.12.1
-Date: Wed, 16 Dec 2026 21:30:19 +0000
-Message-ID: <603416.patch.bf09b5ed9892@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/80] libdeltachat: 2.70.0 -> 2.71.0
+Date: Wed, 16 Dec 2026 21:30:20 +0000
+Message-ID: <603416.patch.3109bea2c1e2@nixpkgs.nixlore.dev>
 In-Reply-To: <603416@nixpkgs.nixlore.dev>
 References: <603416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603416/commits/bf09b5ed9892a835e4e504d0145a0aa386c8ec91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603416/commits/3109bea2c1e27e8cd8231b74b733b0094d3729a6
 X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wx/wxmaxima/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/chatmail/core/compare/v2.70.0...v2.71.0
 
-diff --git a/pkgs/by-name/wx/wxmaxima/package.nix b/pkgs/by-name/wx/wxmaxima/package.nix
-index 78e95d6aabf8..d4f85c7911a2 100644
---- a/pkgs/by-name/wx/wxmaxima/package.nix
-+++ b/pkgs/by-name/wx/wxmaxima/package.nix
-@@ -14,13 +14,13 @@
+Changelog: https://github.com/chatmail/core/blob/v2.71.0/CHANGELOG.md
+---
+ pkgs/by-name/li/libdeltachat/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/li/libdeltachat/package.nix b/pkgs/by-name/li/libdeltachat/package.nix
+index 3b517bb06a2c..2d0c30e0955e 100644
+--- a/pkgs/by-name/li/libdeltachat/package.nix
++++ b/pkgs/by-name/li/libdeltachat/package.nix
+@@ -20,13 +20,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "wxmaxima";
--  version = "26.12.0";
-+  version = "26.12.1";
+   pname = "libdeltachat";
+-  version = "2.70.0";
++  version = "2.71.0";
  
    src = fetchFromGitHub {
-     owner = "wxMaxima-developers";
-     repo = "wxmaxima";
-     rev = "Version-${finalAttrs.version}";
--    hash = "sha256-jO4ibjcYOT4D1NigZ0PJiEpkxeevXUrczdo8vxT+Jl4=";
-+    hash = "sha256-0XHCUWehAOeh9GKGKJXTzBb2mmZQuJurZMtimsnRSG0=";
+     owner = "chatmail";
+     repo = "core";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ELtmq/i02DTt/0W3fE/nxUnKnjgwu6KLJWG9fFqKNk8=";
++    hash = "sha256-nlLRTj8kIvj9C6D6MYhdOOM3/J9OHLfk+ZaBUaj9YBQ=";
    };
  
-   buildInputs = [
+   patches = [
+@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     pname = "chatmail-core";
+     inherit (finalAttrs) version src;
+-    hash = "sha256-5ECm6y1wHNXaLiwUVoBqISbvNK6+rJ5duAp6aLDl8C4=";
++    hash = "sha256-L9QxUYsASz06hfhU0UxAuaLMl6+jPn59DXCf7iMktUA=";
+   };
+ 
+   nativeBuildInputs = [
