@@ -1,56 +1,29 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] immich: 3.4.2 -> 3.4.3
-Date: Wed, 16 Dec 2026 17:37:00 +0000
-Message-ID: <603295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xterm: set luit path
+Date: Wed, 16 Dec 2026 17:40:51 +0000
+Message-ID: <601138.rc4950424539@nixpkgs.nixlore.dev>
+In-Reply-To: <601138.patch.98c32dda54a1@nixpkgs.nixlore.dev>
+References: <601138@nixpkgs.nixlore.dev> <601138.patch.98c32dda54a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603295
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601138#discussion_r4950424539
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216173700.tsK_4WJn59LshmcFeiUyhIXJ4FFb7E3tzpyKEixy8bI@z>
 
-https://github.com/immich-app/immich/releases/tag/v3.4.3
+> diff --git a/nixos/tests/xterm.nix b/nixos/tests/xterm.nix
+> @@ -5,15 +5,31 @@
+> [...]
+> -    machine.screenshot("window")
+> +
+> +    with subtest("Paste UTF-8 text into an ISO-8859-5 application"):
+> +        machine.succeed(
+> +            "DISPLAY=:0 xterm -en ISO-8859-5 "
+> +            "-e sh -c 'head -n 1 > /tmp/paste' >&2 &"
+> +        )
+> +        machine.wait_for_file("/tmp/paste")
 
-Fixes RCE according to upstream's changelog.
+Not sure if that's enough. The file's existence means the shell inside the terminal is running, but does that also mean the window is shown and focused, so it receives Shift+Insert?
 
-~~Still building, but don't see why it would fail.~~ Built
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/603295
-base-commit: a263d0bc0d53e171ab48db6e0411c59436749888
+Suggestion: Start `xterm` with `-T sometitle` and then `.wait_for_window("sometitle")`, in addition to waiting for the file.  I haven't tested that suggestion, though.
