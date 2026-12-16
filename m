@@ -1,78 +1,54 @@
-From: "Logan Devine" <logan@zirco.dev>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mautrix-linkedin: init at 26.11
-Date: Wed, 16 Dec 2026 19:15:03 +0000
-Message-ID: <603359.patch.9be1d10e8093@nixpkgs.nixlore.dev>
-In-Reply-To: <603359@nixpkgs.nixlore.dev>
-References: <603359@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mautrix-twitter: init at 26.12
+Date: Wed, 16 Dec 2026 19:15:06 +0000
+Message-ID: <603360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603359/commits/9be1d10e80936ab79f69521c027af4c1eda67c0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603360
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216191506.QGVMPXKBOssrXwJgTGhBeFU5DU9KkC3kGgFHv7li9CE@z>
+
+Adds a package for [mautrix-twitter](https://github.com/mautrix/twitter).
+
+Split out & simplified from https://github.com/NixOS/nixpkgs/pull/579016.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/ma/mautrix-linkedin/package.nix | 53 ++++++++++++++++++++
- 1 file changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/ma/mautrix-linkedin/package.nix
-
-diff --git a/pkgs/by-name/ma/mautrix-linkedin/package.nix b/pkgs/by-name/ma/mautrix-linkedin/package.nix
-new file mode 100644
-index 000000000000..cf571ae7d3f0
---- /dev/null
-+++ b/pkgs/by-name/ma/mautrix-linkedin/package.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  mautrix-linkedin,
-+  testers,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "mautrix-linkedin";
-+  tag = "v0.2611.0";
-+  version = "26.11";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "mautrix";
-+    repo = "linkedin";
-+    tag = finalAttrs.tag;
-+    hash = "sha256-If4IipwjrFEfAy84Ea2QWnynlbAHalX2vf3CszQaPYg=";
-+  };
-+
-+  vendorHash = "sha256-mjL+Dyq/f1A1nShVXo0TH5VxuVFNvsG45OnUSfpW6O0=";
-+
-+  ldflags = [
-+    "-X"
-+    "main.Tag=${finalAttrs.tag}"
-+  ];
-+
-+  # will become the default at the next release, other bridges already use it
-+  tags = [ "goolm" ];
-+
-+  doCheck = true;
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests.version = testers.testVersion {
-+      package = mautrix-linkedin;
-+      version = "v${finalAttrs.version}";
-+    };
-+  };
-+
-+  meta = {
-+    homepage = "https://github.com/mautrix/linkedin";
-+    description = "Matrix-LinkedIn DM puppeting bridge";
-+    license = lib.licenses.agpl3Plus;
-+    maintainers = with lib.maintainers; [
-+      logn
-+    ];
-+    mainProgram = "mautrix-linkedin";
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/603360
+base-commit: 7915b642a53291e4ee34eb47b734038e33787bfb
