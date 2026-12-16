@@ -1,18 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 3.4.3 -> 4.0.0-rc.2
-Date: Wed, 16 Dec 2026 19:28:04 +0000
-Message-ID: <603364.c7783036614@nixpkgs.nixlore.dev>
-In-Reply-To: <603364@nixpkgs.nixlore.dev>
-References: <603364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireshark: make source hash reproducible
+Date: Wed, 16 Dec 2026 19:28:36 +0000
+Message-ID: <603264.r6378689290@nixpkgs.nixlore.dev>
+In-Reply-To: <603264@nixpkgs.nixlore.dev>
+References: <603264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603364#issuecomment-7783036614
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603264#pullrequestreview-6378689290
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Perhaps we can force certain options such as disabling the update checker even when no declarative configuration is given.
+Good idea!
 
-Let's do so. There should be no need to default `settings` to `null` any longer.
-Btw, do you know if there's a way not to take any settings from the DB?
+I didn't know about this sed expression style before, TIL!
+
+I made some nit comments.
+
+Doesn't this PR also need to update the source hash?
