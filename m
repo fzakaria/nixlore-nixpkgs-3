@@ -1,96 +1,58 @@
-From: "Logan Devine" <logan@zirco.dev>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mautrix-signal: use goolm, drop libolm support
-Date: Wed, 16 Dec 2026 18:14:05 +0000
-Message-ID: <603319.patch.3b14adb16cd2@nixpkgs.nixlore.dev>
-In-Reply-To: <603319@nixpkgs.nixlore.dev>
-References: <603319@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mautrix-slack: 26.11 -> 26.12, use goolm by default
+Date: Wed, 16 Dec 2026 18:23:35 +0000
+Message-ID: <603324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603319/commits/3b14adb16cd2e722f54bb5f4f798a08c463a2089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603324
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216182335.V3Gv4XlCFTW6vo6-mrUPF2TfObAphEi8w1B3ZYe9h4o@z>
+
+[Release post](https://mau.fi/blog/2026-12-mautrix-release/)
+[Release notes](https://github.com/mautrix/slack/releases/tag/v0.2612.0)
+[Diff](https://github.com/mautrix/slack/compare/v0.2611.0...v0.2612.0)
+
+goolm is now the default for the mautrix ecosystem. I believe the best route is to enable it by default in nixos-unstable, and leave libolm as default for 26.11.
+
+- 26.11: #603326
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- doc/release-notes/rl-2705.section.md       |  2 ++
- pkgs/by-name/ma/mautrix-signal/package.nix | 35 ++++++----------------
- 2 files changed, 11 insertions(+), 26 deletions(-)
-
-diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index 0325004f6add..c298b9a27c46 100644
---- a/doc/release-notes/rl-2705.section.md
-+++ b/doc/release-notes/rl-2705.section.md
-@@ -41,6 +41,8 @@
-   - On kernels before 6.3, `nitro-tpm-attest` also needs `/dev/tpm0`, and `TPM_DEVICE` now only sets the path of this device.
-   - `nitro-tpm-attest` now exits with 75 instead of 1 on temporary failures, such as too little NV memory.
- 
-+- `mautrix-signal` has been updated, which now builds with goolm by default, and the `withGoolm` argument was removed.
-+
-   See the [upstream changelog](https://github.com/aws/NitroTPM-Tools/blob/v2.0.0/CHANGELOG.md) for details.
- 
- - `vimPlugins.nvim-treesitter-legacy` has been dropped, as the rewrite (`vimPlugins.nvim-treesitter`) has replaced it.
-diff --git a/pkgs/by-name/ma/mautrix-signal/package.nix b/pkgs/by-name/ma/mautrix-signal/package.nix
-index 9bf8586aeb25..6d477e26dc1f 100644
---- a/pkgs/by-name/ma/mautrix-signal/package.nix
-+++ b/pkgs/by-name/ma/mautrix-signal/package.nix
-@@ -3,16 +3,9 @@
-   stdenv,
-   buildGoModule,
-   fetchFromGitHub,
--  olm,
-   libsignal-ffi,
-   zlib,
-   versionCheckHook,
--  # This option enables the use of an experimental pure-Go implementation of
--  # the Olm protocol instead of libolm for end-to-end encryption. Using goolm
--  # is not recommended by the mautrix developers, but they are interested in
--  # people trying it out in non-production-critical environments and reporting
--  # any issues they run into.
--  withGoolm ? false,
- }:
- 
- let
-@@ -30,21 +23,15 @@ buildGoModule (finalAttrs: {
-     hash = "sha256-aJYdf83/r3vX4Nmc5U6LfeZtggXzq0ohBhLOkQDTVnc=";
-   };
- 
--  buildInputs =
--    (lib.optional (!withGoolm) olm)
--    ++ (lib.optional withGoolm stdenv.cc.cc.lib)
--    ++ [
--      # must match the version used in https://github.com/mautrix/signal/tree/main/pkg/libsignalgo
--      # see https://github.com/mautrix/signal/issues/401
--      libsignal-ffi
--      zlib
--    ];
-+  buildInputs = [
-+    stdenv.cc.cc.lib
-+    # must match the version used in https://github.com/mautrix/signal/tree/main/pkg/libsignalgo
-+    # see https://github.com/mautrix/signal/issues/401
-+    libsignal-ffi
-+    zlib
-+  ];
- 
--  tags = lib.optional (!withGoolm) "libolm";
--
--  env = lib.optionalAttrs withGoolm {
--    CGO_LDFLAGS = toString [ cppStdLib ];
--  };
-+  env.CGO_LDFLAGS = toString [ cppStdLib ];
- 
-   vendorHash = "sha256-/mpB28RxsxtQqOB+5PlPV4/6QLLVdIGaTIows5RL2OM=";
- 
-@@ -57,11 +44,7 @@ buildGoModule (finalAttrs: {
-   preCheck = ''
-     # Needed by the tests to be able to find libstdc++
-     export LD_LIBRARY_PATH="${stdenv.cc.cc.lib}/lib:$LD_LIBRARY_PATH"
--  ''
--  + (lib.optionalString (!withGoolm) ''
--    # When using libolm, the tests need explicit linking to libstdc++
--    export CGO_LDFLAGS="${cppStdLib}"
--  '');
-+  '';
- 
-   postCheck = ''
-     unset LD_LIBRARY_PATH
+GitHub: https://github.com/NixOS/nixpkgs/pull/603324
+base-commit: 773d41aa5515a7cdfe941fd7739c3f738f27cb3d
