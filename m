@@ -1,28 +1,52 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Discord's move from Electron to Rust (Discord Phoenix)
-Date: Wed, 16 Dec 2026 18:58:54 +0000
-Message-ID: <583381.c7782214981@nixpkgs.nixlore.dev>
-In-Reply-To: <583381@nixpkgs.nixlore.dev>
-References: <583381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] daqp: 0.9.1 -> 0.12.1, python3Packages.daqp: 0.9.1 -> 0.12.1 - #603330
+Date: Wed, 16 Dec 2026 19:04:57 +0000
+Message-ID: <603349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583381#issuecomment-7782214981
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603349
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216185854.mGqXSQqRyMc_tgzMKFAHjt_3JSqch3NDXUZpt48VogE@z>
+Message-ID: <20261216190457.a1AFcFs0587hI7vYczJKBKEq3xIC2OJSXpQtxl7PD8Y@z>
 
-Moving the `pkgs.discord{,-ptb,-canary,-development}` transition discussion here to keep #600743 focused
+follows #603330
 
-Once #600743 is merged, I'm thinking of opening a follow up PR to move the Electron client to `discord-electron{,-ptb,-canary,-development}` and make `pkgs.discord{,-*}` aliases pointing to it, while leaving `discord-phoenix{,-*}` as is for now
+## Things done
 
-That way anyone who wants to stay on the Electron build (especially people using `withVencord`, `withEquicord`, `withMoonlight`, `withOpenASAR`, etc.) has an attribute they can switch to ahead of time
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Before switching `pkgs.discord{,-*}` to Phoenix, we'd add an eval warning pointing Electron users to `discord-electron`. Once Discord makes Phoenix the default download, we switch `pkgs.discord{,-*}` to Phoenix and keep `discord-electron` until upstream drops it
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-A few things I'd love input on:
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-- I'm leaning towards `discord-electron` over `discord-legacy` since it makes it clear which client it is regardless of how long upstream maintains it, though open to other names
-- Once Phoenix is the default, whether to move it to `pkgs/by-name/di/discord` (and alias `discord-phoenix` to it) or keep `discord-phoenix` and alias `pkgs.discord` to it
-- How to handle Electron only overrides (`withVencord`, `withOpenASAR`, `withTTS`, `enableAutoscroll`, etc.) when `pkgs.discord` switches over so existing configs fail with a clear message instead of a generic override error?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603349
+base-commit: dc2cf96c128bc42021b75bfa8b1c99537aa2970a
