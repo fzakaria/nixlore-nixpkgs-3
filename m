@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] phpExtensions.protobuf: 5.36.2 -> 5.37.0
-Date: Wed, 16 Dec 2026 10:51:00 +0000
-Message-ID: <603148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpExtensions.protobuf: 5.36.2 -> 5.37.0
+Date: Wed, 16 Dec 2026 10:51:01 +0000
+Message-ID: <603148.patch.6674c55a3341@nixpkgs.nixlore.dev>
+In-Reply-To: <603148@nixpkgs.nixlore.dev>
+References: <603148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603148/commits/6674c55a33417fd9640d47729639be2eef12a27f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #602108.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2e26469eb3d49f10daae5394a2aa06feeaacdf8b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603148
-base-commit: d283c830013c0eab40131a58161990c15a15fec1
+ pkgs/development/php-packages/protobuf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/php-packages/protobuf/default.nix b/pkgs/development/php-packages/protobuf/default.nix
+index 62126554dce0..6539a900838a 100644
+--- a/pkgs/development/php-packages/protobuf/default.nix
++++ b/pkgs/development/php-packages/protobuf/default.nix
+@@ -8,8 +8,8 @@
+ buildPecl {
+   pname = "protobuf";
+ 
+-  version = "5.36.2";
+-  sha256 = "sha256-8KF8Z94p3w+w5SFaOB35sVUSXhrOYlLdYXvxa0GU3Vs=";
++  version = "5.37.0";
++  sha256 = "sha256-4i8nEN1gu98Ag9Gc5+N34i7Qu29yCi9ojk6Uqyz+0DI=";
+ 
+   buildInputs = [ pcre2 ];
+ 
