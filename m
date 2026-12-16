@@ -1,71 +1,98 @@
 From: "Mistyttm" <contact@mistyttm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] wrapOBS: use makeBinaryWrapper, pname and version
-Date: Wed, 16 Dec 2026 06:31:37 +0000
-Message-ID: <603079.patch.5f336e0c6d24@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] obs-studio-plugins: test that OBS loads each plugin
+Date: Wed, 16 Dec 2026 06:31:38 +0000
+Message-ID: <603079.patch.272d1c2a76c2@nixpkgs.nixlore.dev>
 In-Reply-To: <603079@nixpkgs.nixlore.dev>
 References: <603079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603079/commits/5f336e0c6d24e2de1e90941b8a2fa93c2176812c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603079/commits/272d1c2a76c26cb7c0d32c3f9654e8ac963efc9a
 X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also describe both plugin layouts in the breadcrumb README.
+Every plugin gets passthru.tests.obs-studio, which starts OBS with it on
+Xvfb and Mesa's software renderer, and fails if a module fails to open
+or none of the plugin's modules is loaded.
 ---
- pkgs/by-name/ob/obs-studio/wrapper.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ .../ob/obs-studio-plugin-set/plugins.nix      | 25 +++++++++++----
+ .../ob/obs-studio-plugin-set/test-plugin.nix  | 32 +++++++++++++++++++
+ 2 files changed, 51 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/test-plugin.nix
 
-diff --git a/pkgs/by-name/ob/obs-studio/wrapper.nix b/pkgs/by-name/ob/obs-studio/wrapper.nix
-index 664e196aa14d..5f3a5fbf9859 100644
---- a/pkgs/by-name/ob/obs-studio/wrapper.nix
-+++ b/pkgs/by-name/ob/obs-studio/wrapper.nix
-@@ -4,7 +4,6 @@
-   stdenvNoCC,
-   obs-studio,
-   symlinkJoin,
--  makeWrapper,
-   makeBinaryWrapper,
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins.nix
+index 3bf134233034..6542b919f9d1 100644
+--- a/pkgs/by-name/ob/obs-studio-plugin-set/plugins.nix
++++ b/pkgs/by-name/ob/obs-studio-plugin-set/plugins.nix
+@@ -3,13 +3,26 @@
+   callPackage,
  }:
- 
-@@ -22,7 +21,8 @@ if stdenv.hostPlatform.isDarwin then
-   # from the bundle it runs from, which has copies of obs-studio's
-   # executables and links to the rest of its bundle.
-   stdenvNoCC.mkDerivation {
--    name = "wrapped-${obs-studio.name}";
-+    pname = "wrapped-${obs-studio.pname}";
-+    inherit (obs-studio) version;
- 
-     nativeBuildInputs = [ makeBinaryWrapper ];
- 
-@@ -67,9 +67,10 @@ if stdenv.hostPlatform.isDarwin then
-   }
- else
-   symlinkJoin {
--    name = "wrapped-${obs-studio.name}";
-+    pname = "wrapped-${obs-studio.pname}";
-+    inherit (obs-studio) version;
- 
--    nativeBuildInputs = [ makeWrapper ];
-+    nativeBuildInputs = [ makeBinaryWrapper ];
-     paths = [ obs-studio ] ++ plugins;
- 
-     postBuild =
-@@ -108,10 +109,13 @@ else
- 
-         ${lib.concatStringsSep " " wrapCommandLine}
- 
--        # Remove unused obs-plugins dir to not cause confusion
-+        # The plugins' data is found through the variables above, not here
-         rm -rf $out/share/obs/obs-plugins
--        # Leave some breadcrumbs
--        echo 'Plugins are at ${pluginsJoined}/share/obs/obs-plugins' > $out/share/obs/obs-plugins-README
-+        cat > $out/share/obs/obs-plugins-README <<EOF
-+        Plugins in the legacy layout are at ${pluginsJoined}/lib/obs-plugins,
-+        with their data at ${pluginsJoined}/share/obs/obs-plugins.
-+        Plugins in the new layout are at $out/lib/obs-studio-plugins.
-+        EOF
-       '';
- 
-     inherit (obs-studio) meta;
+ lib.packagesFromDirectoryRecursive {
+-  # Add the obs team to every plugin in the set
++  # Add the obs team to every plugin in the set, and a test that OBS loads it,
++  # with the OBS it is built for
+   callPackage =
+     path: args:
+-    (callPackage path args).overrideAttrs (prevAttrs: {
+-      meta = prevAttrs.meta // {
+-        teams = (prevAttrs.meta.teams or [ ]) ++ [ lib.teams.obs ];
+-      };
+-    });
++    let
++      testPlugin = callPackage ./test-plugin.nix (
++        lib.optionalAttrs (args ? obs-studio) { inherit (args) obs-studio; }
++      );
++    in
++    (callPackage path args).overrideAttrs (
++      finalAttrs: prevAttrs: {
++        meta = prevAttrs.meta // {
++          teams = (prevAttrs.meta.teams or [ ]) ++ [ lib.teams.obs ];
++        };
++        passthru = prevAttrs.passthru or { } // {
++          tests = prevAttrs.passthru.tests or { } // {
++            obs-studio = testPlugin finalAttrs.finalPackage;
++          };
++        };
++      }
++    );
+   directory = ./plugins;
+ }
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/test-plugin.nix b/pkgs/by-name/ob/obs-studio-plugin-set/test-plugin.nix
+new file mode 100644
+index 000000000000..b68ba9bdc879
+--- /dev/null
++++ b/pkgs/by-name/ob/obs-studio-plugin-set/test-plugin.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  runCommand,
++  xvfb-run,
++  mesa,
++  wrapOBS,
++  obs-studio,
++}:
++
++# Checks that OBS loads the plugin.
++plugin:
++
++let
++  obs = wrapOBS.override { inherit obs-studio; } { plugins = [ plugin ]; };
++in
++runCommand "${plugin.name}-obs-studio-test"
++  {
++    nativeBuildInputs = [ xvfb-run ];
++    meta.platforms = lib.platforms.linux;
++  }
++  ''
++    export HOME=$(mktemp -d) XDG_CONFIG_HOME=$(mktemp -d)
++    export __EGL_VENDOR_LIBRARY_FILENAMES=${mesa}/share/glvnd/egl_vendor.d/50_mesa.json
++
++    xvfb-run timeout -k 10 -s INT 20 ${lib.getExe obs} --verbose --minimize-to-tray >obs.log 2>&1 || true
++    cat obs.log
++
++    grep 'module failed to open' obs.log && exit 1
++    grep -E "Loading module: ($(cd ${plugin}/lib && ls obs-plugins/*.so obs-modules/plugins/*.so 2>/dev/null | xargs -n1 basename | paste -sd'|'))\$" obs.log
++
++    touch $out
++  ''
