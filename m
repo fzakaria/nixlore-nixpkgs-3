@@ -1,61 +1,66 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/80] mozillavpn: migrate to fetchGoModules
-Date: Wed, 16 Dec 2026 21:29:54 +0000
-Message-ID: <603416.patch.6158d3f70e07@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/80] vips: enable __structuredAttrs, migrate to versionCheckHook
+Date: Wed, 16 Dec 2026 21:29:55 +0000
+Message-ID: <603416.patch.f3a3b2f9742e@nixpkgs.nixlore.dev>
 In-Reply-To: <603416@nixpkgs.nixlore.dev>
 References: <603416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603416/commits/6158d3f70e072675228470f03a5c1d81404eb76d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603416/commits/f3a3b2f9742ef8e1c3d5f7f8c24eef5fcaf7107c
 X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
+Also don't build the examples.
 ---
- pkgs/by-name/mo/mozillavpn/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/vi/vips/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/mo/mozillavpn/package.nix b/pkgs/by-name/mo/mozillavpn/package.nix
-index 196e2c3556ce..ac047f437ae7 100644
---- a/pkgs/by-name/mo/mozillavpn/package.nix
-+++ b/pkgs/by-name/mo/mozillavpn/package.nix
-@@ -1,9 +1,9 @@
- {
-   _experimental-update-script-combinators,
--  buildGoModule,
-   cargo,
-   cmake,
-   fetchFromGitHub,
-+  fetchGoModules,
-   fetchpatch,
-   go,
-   lib,
-@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
-   patches = [
-   ];
+diff --git a/pkgs/by-name/vi/vips/package.nix b/pkgs/by-name/vi/vips/package.nix
+index 68d7d659b080..a13544de63d2 100644
+--- a/pkgs/by-name/vi/vips/package.nix
++++ b/pkgs/by-name/vi/vips/package.nix
+@@ -55,12 +55,15 @@
+   testers,
+   nix-update-script,
+   imaginary,
++  versionCheckHook,
+ }:
  
--  netfilter = buildGoModule {
-+  netfilter = fetchGoModules {
-     pname = "${finalAttrs.pname}-netfilter";
-     inherit (finalAttrs)
-       version
-@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
-       patches
-       ;
-     modRoot = "linux/netfilter";
--    vendorHash = "sha256-RDSZdmQ31RW4PjZsula9V/asT36GJRdxlAHV/wX2DS8=";
-+    hash = "sha256-RDSZdmQ31RW4PjZsula9V/asT36GJRdxlAHV/wX2DS8=";
-   };
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vips";
+   version = "8.19.0";
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-@@ -94,7 +94,7 @@ stdenv.mkDerivation (finalAttrs: {
-     substituteInPlace extension/socks5proxy/bin/CMakeLists.txt \
-       --replace-fail '${"$"}{SYSTEMD_UNIT_DIR}' '${"$"}{CMAKE_INSTALL_LIBDIR}/systemd/system'
- 
--    ln -s '${finalAttrs.netfilter.goModules}' linux/netfilter/vendor
-+    ln -s '${finalAttrs.netfilter}' linux/netfilter/vendor
- 
-     patchShebangs scripts/utils/xlifftool.py
++  __structuredAttrs = true;
++
+   outputs = [
+     "bin"
+     "out"
+@@ -142,6 +145,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.mesonEnable "pdfium" false)
+     (lib.mesonEnable "nifti" false)
+     (lib.mesonEnable "spng" false) # we want to use libpng
++    (lib.mesonBool "examples" false)
+     (lib.mesonEnable "introspection" withIntrospection)
+   ]
+   ++ lib.optional withDevDoc (lib.mesonBool "docs" true)
+@@ -151,15 +155,14 @@ stdenv.mkDerivation (finalAttrs: {
+     moveToOutput "share/doc" "$devdoc"
    '';
+ 
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
+   passthru = {
+     tests = {
+       pkg-config = testers.hasPkgConfigModules {
+         package = finalAttrs.finalPackage;
+       };
+-      version = testers.testVersion {
+-        package = finalAttrs.finalPackage;
+-        command = "vips --version";
+-      };
+       inherit imaginary;
+     };
+     updateScript = nix-update-script {
