@@ -1,54 +1,57 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] daqp: 0.9.1 -> 0.12.1, python3Packages.daqp: 0.9.1 -> 0.12.1 - #603330
-Date: Wed, 16 Dec 2026 19:04:57 +0000
-Message-ID: <603349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.icalendar-searcher: 1.3.0 -> 1.4.0
+Date: Wed, 16 Dec 2026 19:33:13 +0000
+Message-ID: <603286.c7783178859@nixpkgs.nixlore.dev>
+In-Reply-To: <603286@nixpkgs.nixlore.dev>
+References: <603286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603349
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603286#issuecomment-7783178859
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216190457.wlkPzD8R9STE97MpFcBac-_X2j8pZNwRUc_NumvPvzo@z>
 
-follows #603330
+## :white_check_mark: `nixpkgs-review` result
 
-while here, add `testers.hasCmakeConfigModules`
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f69e9dd`](https://github.com/Defelo/nixpkgs-review-gha/commit/f69e9dd3a835f490ecfe1c2a41b936d5c637113c))
 
-## Things done
+Command: `nixpkgs-review pr 603286`
+Commit: [`630d7853b0dde2270ff4f86c1ad0a31d47870754`](https://github.com/NixOS/nixpkgs/commit/630d7853b0dde2270ff4f86c1ad0a31d47870754) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/630d7853b0dde2270ff4f86c1ad0a31d47870754..pull/603286/head))
+Merge: [`380085b3368af9ac513a0be554aaa2a2f21673f9`](https://github.com/NixOS/nixpkgs/commit/380085b3368af9ac513a0be554aaa2a2f21673f9)
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/49883030766/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603349
-base-commit: dc2cf96c128bc42021b75bfa8b1c99537aa2970a
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- errands
+- gtg
+- clockenstein
+- calendar-cli
+- open-web-calendar
+- plann
+- python314Packages.caldav
+- python314Packages.icalendar-searcher
+- python313Packages.icalendar-searcher
+- python313Packages.caldav
+- tests.home-assistant-components.caldav
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- calendar-cli
+- gtg
+- open-web-calendar
+- plann
+- clockenstein
+- python313Packages.icalendar-searcher
+- python314Packages.caldav
+- python314Packages.icalendar-searcher
+- errands
+- python313Packages.caldav
+- tests.home-assistant-components.caldav
