@@ -1,71 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fail2ban-dashboard: init at 0.6.5, add service module
-Date: Tue, 08 Sep 2026 15:12:48 +0000
-Message-ID: <429780.rc3959400345@nixpkgs.nixlore.dev>
-In-Reply-To: <429780.patch.ac08bf1b181b@nixpkgs.nixlore.dev>
-References: <429780@nixpkgs.nixlore.dev> <429780.patch.ac08bf1b181b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove my PGP/GPG fingerprint
+Date: Wed, 16 Dec 2026 10:21:28 +0000
+Message-ID: <603094.c7767212975@nixpkgs.nixlore.dev>
+In-Reply-To: <603094@nixpkgs.nixlore.dev>
+References: <603094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780#discussion_r3959400345
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603094#issuecomment-7767212975
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260908151248.D2UJfPGweu76m738BusOgisuTkljQmL9MLoX8xfBi-Q@z>
 
-> diff --git a/nixos/tests/fail2ban-dashboard.nix b/nixos/tests/fail2ban-dashboard.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +    start_all()
-> +
-> +    machine.wait_for_unit("fail2ban.service")
-> +    machine.wait_for_unit("fail2ban-dashboard.service")
-> +
-> +    machine.succeed("curl --fail http://localhost:5123")
-> +  '';
-> +}
-
-```suggestion
-{ pkgs, ... }:
-{
-  name = "fail2ban-dashboard";
-
-  nodes.machine = _: {
-    services.fail2ban = {
-      enable = true;
-      bantime-increment.enable = true;
-    };
-
-    services.fail2ban-dashboard = {
-      enable = true;
-      authPasswordFile = pkgs.writeText "auth-password" "hunter2";
-      settings = {
-        address = "127.0.0.1:5123";
-        auth-user = "admin";
-        metrics = true;
-        metrics-address = "127.0.0.1:9101";
-      };
-    };
-
-    environment.systemPackages = [ pkgs.curl ];
-  };
-
-  testScript = ''
-    start_all()
-
-    machine.wait_for_unit("fail2ban.service")
-    machine.wait_for_unit("fail2ban-dashboard.service")
-
-    machine.wait_until_succeeds(
-        "journalctl -u fail2ban-dashboard --no-pager | grep -q 'fail2ban version found'"
-    )
-    machine.fail(
-        "journalctl -u fail2ban-dashboard --no-pager | grep -q 'Could not connect to fail2ban socket'"
-    )
-
-    machine.fail("curl --fail http://localhost:5123")
-    machine.succeed("curl --fail -u admin:hunter2 http://localhost:5123")
-    machine.succeed("curl --fail http://localhost:9101/metrics")
-  '';
-}
-```
+Thank you!
