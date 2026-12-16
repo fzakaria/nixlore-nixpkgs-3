@@ -1,53 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pyyaml: use finalAttrs
-Date: Wed, 16 Dec 2026 17:05:27 +0000
-Message-ID: <603277.patch.b0a05fd3591d@nixpkgs.nixlore.dev>
-In-Reply-To: <603277@nixpkgs.nixlore.dev>
-References: <603277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages_13_5: 13.5.0 -> 13.5.1; python3Packages.cuda-bindings: 13.5.0 -> 13.5.1
+Date: Wed, 16 Dec 2026 17:05:52 +0000
+Message-ID: <600253.r6376245270@nixpkgs.nixlore.dev>
+In-Reply-To: <600253@nixpkgs.nixlore.dev>
+References: <600253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603277/commits/b0a05fd3591d8677ff265259835dff6a4a3b3854
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600253#pullrequestreview-6376245270
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyyaml/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pyyaml/default.nix b/pkgs/development/python-modules/pyyaml/default.nix
-index a10d391de788..3334bc0db9a5 100644
---- a/pkgs/development/python-modules/pyyaml/default.nix
-+++ b/pkgs/development/python-modules/pyyaml/default.nix
-@@ -8,7 +8,7 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pyyaml";
-   version = "6.0.5";
-   pyproject = true;
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "yaml";
-     repo = "pyyaml";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-HOc6K4EXLW+v8pStka4y8s5XcLX1YdzRzgYbfg4Z92M=";
-   };
- 
-@@ -32,10 +32,10 @@ buildPythonPackage rec {
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   meta = {
--    changelog = "https://github.com/yaml/pyyaml/blob/${src.rev}/CHANGES";
-+    changelog = "https://github.com/yaml/pyyaml/blob/${finalAttrs.src.tag}/CHANGES";
-     description = "Next generation YAML parser and emitter for Python";
-     homepage = "https://github.com/yaml/pyyaml";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ dotlambda ];
-   };
--}
-+})
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
