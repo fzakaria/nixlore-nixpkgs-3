@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wxmaxima: 26.12.0 -> 26.12.1
-Date: Wed, 16 Dec 2026 16:58:00 +0000
-Message-ID: <603271.patch.bf09b5ed9892@nixpkgs.nixlore.dev>
-In-Reply-To: <603271@nixpkgs.nixlore.dev>
-References: <603271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] dyalog: update license url
+Date: Wed, 16 Dec 2026 16:58:10 +0000
+Message-ID: <603272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603271/commits/bf09b5ed9892a835e4e504d0145a0aa386c8ec91
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603272
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wx/wxmaxima/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #603254.
 
-diff --git a/pkgs/by-name/wx/wxmaxima/package.nix b/pkgs/by-name/wx/wxmaxima/package.nix
-index 78e95d6aabf8..d4f85c7911a2 100644
---- a/pkgs/by-name/wx/wxmaxima/package.nix
-+++ b/pkgs/by-name/wx/wxmaxima/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wxmaxima";
--  version = "26.12.0";
-+  version = "26.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "wxMaxima-developers";
-     repo = "wxmaxima";
-     rev = "Version-${finalAttrs.version}";
--    hash = "sha256-jO4ibjcYOT4D1NigZ0PJiEpkxeevXUrczdo8vxT+Jl4=";
-+    hash = "sha256-0XHCUWehAOeh9GKGKJXTzBb2mmZQuJurZMtimsnRSG0=";
-   };
- 
-   buildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603272
+base-commit: 0130e8c0a82f2ca1ef2135b9fbb1951747d7ecc4
