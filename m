@@ -1,37 +1,39 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "sochotnicky" <sochotnicky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] litestream: 0.5.19 -> 0.5.21
-Date: Mon, 14 Dec 2026 16:31:36 +0000
-Message-ID: <602383@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] intune-portal: add libfido2 to runtime library path
+Date: Wed, 16 Dec 2026 08:56:45 +0000
+Message-ID: <603111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602383
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603111
+X-GitHub-Login: sochotnicky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214163136.RBE-4a-2S6Wv_WYvfjK2DEKPaNd8sGA9w3omZLlgmtU@z>
-
-Fixed tests on darwin and excluded additional packages from build.
+Message-ID: <20261216085645.2qlI-kQQIHcMvTGcW5txE91ezR500HiC-5i0bS158wM@z>
 
 ## Things done
+
+Since 1.2610.8-resolute intune-portal links against libfido2.so.1, which was missing from the rpath and made it fail to start.
+
+Fixes #602363
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [-] aarch64-linux
+  - [-] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [-] [Package tests] at `passthru.tests`.
   - [x] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+  - [-] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
+  - [-] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+  - [-] Module addition: when adding a new NixOS module.
+  - [-] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
@@ -48,5 +50,5 @@ Fixed tests on darwin and excluded additional packages from build.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602383
+GitHub: https://github.com/NixOS/nixpkgs/pull/603111
 base-commit: 7c1b4fee2792a11cb6eef032c84fc7e96ff8410d
