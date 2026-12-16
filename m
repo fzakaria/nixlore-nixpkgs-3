@@ -1,29 +1,17 @@
-From: "JohannesKleine" <JohannesKleine@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edn-c: init at 1.12.0
-Date: Fri, 11 Dec 2026 09:45:02 +0000
-Message-ID: <597937.rc4885949814@nixpkgs.nixlore.dev>
-In-Reply-To: <597937.patch.e33555dd8c64@nixpkgs.nixlore.dev>
-References: <597937@nixpkgs.nixlore.dev> <597937.patch.e33555dd8c64@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cduce: init at 0.7.0-rc11
+Date: Wed, 16 Dec 2026 02:25:17 +0000
+Message-ID: <196049.c7756926252@nixpkgs.nixlore.dev>
+In-Reply-To: <196049@nixpkgs.nixlore.dev>
+References: <196049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597937#discussion_r4885949814
-X-GitHub-Login: JohannesKleine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196049#issuecomment-7756926252
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211094502.GQ6hooaYgnmsPE9zVILHrCD0E4EcgaRR5dlqz5OOBLc@z>
 
-> diff --git a/pkgs/by-name/ed/edn-c/package.nix b/pkgs/by-name/ed/edn-c/package.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +  '';
-> +
-> +  passthru.tests = {
-> +    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-> +  };
-> +
-> +  meta = {
-> +    description = "Fast, zero-copy EDN (Extensible Data Notation) reader and writer written in C11 with SIMD acceleration";
+The GitLab source now requires authentication and is not packageable as-is, likely all methods of compiling cduce (expect for the tarball which I'm not sure if it can even compile using our OCaml) doesn't work now.
 
-homepage = "https://github.com/DotFox/edn.c";
-changelog = "https://github.com/DotFox/edn.c/releases/tag/v${finalAttrs.version}"; #did not find a release, so for now the first line should be in there
+Closing.
