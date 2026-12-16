@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.charrua: 3.2.1 -> 3.3.0
-Date: Wed, 16 Dec 2026 15:42:04 +0000
-Message-ID: <603240.patch.6b258a89a923@nixpkgs.nixlore.dev>
-In-Reply-To: <603240@nixpkgs.nixlore.dev>
-References: <603240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] php86Extensions.{amqp,wikidiff2}: unmark broken
+Date: Wed, 16 Dec 2026 15:42:38 +0000
+Message-ID: <603241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603240/commits/6b258a89a92320a8c11989d11892ff9de8c56e85
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603241
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/charrua/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #603197.
 
-diff --git a/pkgs/development/ocaml-modules/charrua/default.nix b/pkgs/development/ocaml-modules/charrua/default.nix
-index 7ada84a15bba..14ba31438346 100644
---- a/pkgs/development/ocaml-modules/charrua/default.nix
-+++ b/pkgs/development/ocaml-modules/charrua/default.nix
-@@ -11,7 +11,7 @@
- 
- buildDunePackage (finalAttrs: {
-   pname = "charrua";
--  version = "3.2.1";
-+  version = "3.3.0";
- 
-   __structuredAttrs = true;
- 
-@@ -19,7 +19,7 @@ buildDunePackage (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/charrua/releases/download/v${finalAttrs.version}/charrua-${finalAttrs.version}.tbz";
--    hash = "sha256-I/66d92SSIPTNgWiS0Quvmzoc+ZzvGNMLHuLgoQ8PgU=";
-+    hash = "sha256-nslDlmaJL8TMn7Cycc2/YIamfVX9FgW6AQ4+Y5+B5oA=";
-   };
- 
-   propagatedBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603241
+base-commit: fdff9a65f153496e0908f37589141cbe82904ae0
