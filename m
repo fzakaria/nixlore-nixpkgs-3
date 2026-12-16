@@ -1,15 +1,28 @@
-From: "NotHr" <NotHr@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zasper: init at 2.3.1
-Date: Mon, 07 Dec 2026 09:45:30 +0000
-Message-ID: <598685.patch.029733490961@nixpkgs.nixlore.dev>
-In-Reply-To: <598685@nixpkgs.nixlore.dev>
-References: <598685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zasper: init at 2.3.1
+Date: Wed, 16 Dec 2026 15:01:32 +0000
+Message-ID: <598685.rc4947988661@nixpkgs.nixlore.dev>
+In-Reply-To: <598685.r6373847932@nixpkgs.nixlore.dev>
+References: <598685@nixpkgs.nixlore.dev> <598685.r6373847932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598685/commits/02973349096119cc4dcccfd3f888b119d1a321cf
-X-GitHub-Login: NotHr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598685#discussion_r4947988661
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216150132.BOXP5TJDkpDG4aFqfH89tRxvOWsJJfFKiWZMitteCAY@z>
 
-[nixlore: commit 02973349096119cc4dcccfd3f888b119d1a321cf is not available, so this message has no patch.]
+> diff --git a/pkgs/by-name/za/zasper/package.nix b/pkgs/by-name/za/zasper/package.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +  ];
+> +
+> +  doInstallCheck = true;
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  versionCheckProgramArg = "--version";
+> +
+> +  passthru = {
+> +    inherit (finalAttrs) ui;
+
+for what do you use the ui in this case?
