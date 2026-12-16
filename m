@@ -1,22 +1,30 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-phoenix{,-canary,-development,-ptb,-stable}: init
-Date: Wed, 16 Dec 2026 13:21:28 +0000
-Message-ID: <600743.c7772139022@nixpkgs.nixlore.dev>
-In-Reply-To: <600743@nixpkgs.nixlore.dev>
-References: <600743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libheif: enable strictDeps, enable structuredAttrs, modernize
+Date: Wed, 16 Dec 2026 13:23:53 +0000
+Message-ID: <603139.c7772204485@nixpkgs.nixlore.dev>
+In-Reply-To: <603139@nixpkgs.nixlore.dev>
+References: <603139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600743#issuecomment-7772139022
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603139#issuecomment-7772204485
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216132128.cy62GFupUwpdKqkLkedR3RQetSCIfBmxoc_dK2ANzdQ@z>
 
-@Artturin @Infinidoge @jopejoe1 @Scrumplex @sophiebsw
+@kuflierl wants to merge this PR.
 
-Sorry for tagging you all again (since I had to close the last PR), but would any of you be willing to maintain Discord Phoenix as well?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kuflierl is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: kuflierl is a maintainer of all touched packages on the staging branch.
 
-Also, do you have any ideas on what we should do with the main Discord package? I imagine it will stick around for a good while, but I think it's best to start planning ahead. Once Phoenix is officially out (as in stable and main offering by Discord), maybe we could merge it into `pkgs.discord{,-*}` and move the Electron version behind an alias, or handle it another way?
-
-While I'm at it, this seems like a good time to ask ahead of time: would any of you be interested in maintaining [Sunbird](https://github.com/sunbird-tools/sunbird) too (a client mod for Discord Phoenix, akin to Vencord/Equicord)? I plan on packaging it once this gets merged. Equicord is also working on [Equicord 2](https://github.com/Equicord/Equicord-2), which is Equicord for Discord Phoenix (same question, also planing on it)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging) for merge (#306934)
