@@ -1,36 +1,18 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-id: 2.19.3 -> 3.2.0
-Date: Wed, 16 Dec 2026 21:52:07 +0000
-Message-ID: <600960.r6381068652@nixpkgs.nixlore.dev>
-In-Reply-To: <600960@nixpkgs.nixlore.dev>
-References: <600960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cjson: fix CVE-2026-16554, CVE-2026-67215, CVE-2026-67216, CVE-2026-67217
+Date: Wed, 16 Dec 2026 21:35:44 +0000
+Message-ID: <603416.r6380842233@nixpkgs.nixlore.dev>
+In-Reply-To: <603416@nixpkgs.nixlore.dev>
+References: <603416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960#pullrequestreview-6381068652
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603416#pullrequestreview-6380842233
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216213544.vZLDaSq-2-dHsekWvdzJTbir8kn-S58OvOttYXmlVgU@z>
 
-I agree with @tioan's suggestion for the NixOS test.
-
-After reading https://pocket-id.org/docs/setup/upgrade-to-v3, I think only the environment variable changes may need extra changes in the module.
-There were some renamed variables:
-- `AUTO_CREATE_OIDC_CLIENT_SECRET` -> `AUTO_CREATE_CLIENT_SECRET`
-- `EMAIL_VERIFICATION_ENABLED` -> `EMAIL_VERIFICATION`
-- `EMAIL_ONE_TIME_ACCESS_AS_UNAUTHENTICATED_ENABLED` -> `EMAIL_LOGIN_CODES` and the value changed: `true` -> `enabled`
-
-And some were removed:
-- `ACCENT_COLOR`
-- `EMAIL_ONE_TIME_ACCESS_AS_ADMIN_ENABLED`
-
-These were also removed, but they are needed at the first start for the migration:
-- `EMAIL_LOGIN_NOTIFICATION_MODE`
-- `EMAIL_LOGIN_NOTIFICATION_ENABLED`
-- `EMAIL_API_KEY_EXPIRATION_ENABLED`
-
-The `DB_CONNECTION_STRING` semantic changed for SQLite: instead of setting it to a file path, only the directory path is needed. We could check this with `lib.hasSuffix ".db"` and add a warning.
-
-The above renames and removals could be added to `config.warnings`, while it doesn't cover everything it should notify most affected people of the major upgrade.
-
-I tested this PR with my instance, the migration was successful, basic functionality works. There's also a new cache directory next to data, which got created in `/var/lib/pocket-id/cache`, no changes needed for this in the module.
+The PR's base branch is set to `master`, but this PR causes 9651 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
