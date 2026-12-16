@@ -1,29 +1,47 @@
-From: "vipinus" <vipinus@users.noreply.github.com>
+From: "vipinus" <37501804+vipinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] omp: 19.6.1 -> 19.7.0
-Date: Wed, 16 Dec 2026 12:08:46 +0000
-Message-ID: <603172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] omp: 19.6.1 -> 19.7.0
+Date: Wed, 16 Dec 2026 12:08:47 +0000
+Message-ID: <603172.patch.45a91a5a7cef@nixpkgs.nixlore.dev>
+In-Reply-To: <603172@nixpkgs.nixlore.dev>
+References: <603172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603172/commits/45a91a5a7cef70a99adfeca56554f8794446023f
 X-GitHub-Login: vipinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216120846.ywXVQkJUvR237v77rx3fJGwhwRLB5NpRD9Ni-tm1nhk@z>
 
-Updates `omp` from 19.6.1 to 19.7.0.
-
-- `src` hash updated
-- `cargoDeps` hash updated
-- `node_modules` output hash unchanged (verified by rebuilding the fixed-output derivation)
-- existing `postPatch` contexts still match upstream 19.7.0
-
-### Testing
-
-- `nix-build -A omp` built the `src`, `cargoDeps` and `node_modules` fixed-output derivations successfully.
-
-Prepared with AI assistance (DeepSeek agent) at the request of @vipinus.
-
+Assisted-by: DeepSeek Harness (deepseek-v4.1-flash)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603172
-base-commit: 4050be55ab9c4cecbdb2cfa7c216a963e252056b
+ pkgs/by-name/om/omp/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/om/omp/package.nix b/pkgs/by-name/om/omp/package.nix
+index 5a3e77ff8f22..0f9197dd418d 100644
+--- a/pkgs/by-name/om/omp/package.nix
++++ b/pkgs/by-name/om/omp/package.nix
+@@ -31,7 +31,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "omp";
+-  version = "19.6.1";
++  version = "19.7.0";
+ 
+   strictDeps = true;
+   __structuredAttrs = true;
+@@ -40,12 +40,12 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "can1357";
+     repo = "oh-my-pi";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-3WdVUYFe8QqFrCyjb9dN/yGjFq0yy/g2bV/VapfSib0=";
++    hash = "sha256-boTTS6Y9ZhNMQYoZVz8BOzJHTlGIkPQz2SFevGBkRFg=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) src;
+-    hash = "sha256-evErL6Wt9dUruRStKxqUq6WfMKpyvzRXwZtNw7SaEEk=";
++    hash = "sha256-cskKX4hpunw/BJNL3FsUGfKTRclMhqW+CLPzy3/tUVQ=";
+   };
+ 
+   postPatch = ''
