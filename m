@@ -1,17 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] peertube: 8.3.2 -> 9.0.0
-Date: Wed, 16 Dec 2026 19:56:14 +0000
-Message-ID: <603375.r6379181486@nixpkgs.nixlore.dev>
-In-Reply-To: <603375@nixpkgs.nixlore.dev>
-References: <603375@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: keras
+Date: Wed, 16 Dec 2026 19:56:46 +0000
+Message-ID: <602552.c7783823606@nixpkgs.nixlore.dev>
+In-Reply-To: <602552@nixpkgs.nixlore.dev>
+References: <602552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603375#pullrequestreview-6379181486
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/602552#issuecomment-7783823606
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+https://gist.github.com/Scrumplex/c5ba26439ca0a25e02c9e06729c38e66 Also fails to build on my 12th Gen Intel.
