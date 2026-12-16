@@ -1,31 +1,15 @@
-From: "rntpts" <git@rntpts.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-crx3: enable structuredAttrs
-Date: Wed, 16 Dec 2026 19:20:09 +0000
-Message-ID: <603367.patch.10b785b2c584@nixpkgs.nixlore.dev>
-In-Reply-To: <603367@nixpkgs.nixlore.dev>
-References: <603367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vips: modernize
+Date: Wed, 16 Dec 2026 19:20:17 +0000
+Message-ID: <595108.merged.1797448817@nixpkgs.nixlore.dev>
+In-Reply-To: <595108@nixpkgs.nixlore.dev>
+References: <595108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603367/commits/10b785b2c58418cfbd95eb1a9b66ee240b5aa5a3
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595108
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-crx3/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/go/go-crx3/package.nix b/pkgs/by-name/go/go-crx3/package.nix
-index 0a950696f73f..74d0ac7f7667 100644
---- a/pkgs/by-name/go/go-crx3/package.nix
-+++ b/pkgs/by-name/go/go-crx3/package.nix
-@@ -47,6 +47,8 @@ buildGoModule (finalAttrs: {
- 
-   passthru.updateScript = nix-update-script { };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Chrome browser extension tools";
-     homepage = "https://github.com/mmadfox/go-crx3";
+Merged into master as dafb2ff365111f424bbf705d087cad2583fa4d2d.
