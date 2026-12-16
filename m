@@ -1,53 +1,40 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zls_0_17: 0.17.0 -> 0.17.1
-Date: Wed, 16 Dec 2026 14:16:25 +0000
-Message-ID: <603211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.luasandbox: 4.1.4 -> 4.2.1
+Date: Wed, 16 Dec 2026 16:01:17 +0000
+Message-ID: <598366.c7777138826@nixpkgs.nixlore.dev>
+In-Reply-To: <598366@nixpkgs.nixlore.dev>
+References: <598366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603211
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598366#issuecomment-7777138826
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216141625.w2_rSEpVMSZ4QueFt8T_ivnTzYgC28bnpqvwtIGEqtI@z>
 
-Changelog: https://github.com/zigtools/zls/releases/tag/0.17.1
-Diff: https://github.com/zigtools/zls/compare/0.17.0...0.17.1
+## :white_check_mark: `nixpkgs-review` result
 
-## Things done
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+Command: `nixpkgs-review pr 598366`
+Commit: [`3d1ab7424c0492c5a439e5aa0942330f68c97bf3`](https://github.com/NixOS/nixpkgs/commit/3d1ab7424c0492c5a439e5aa0942330f68c97bf3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3d1ab7424c0492c5a439e5aa0942330f68c97bf3..pull/598366/head))
+Merge: [`2b976c5306e38613d31ecb326d55d8b8f93a19f9`](https://github.com/NixOS/nixpkgs/commit/2b976c5306e38613d31ecb326d55d8b8f93a19f9)
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Triggered by @piotrkwiecinski (2151333)
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/49839749199/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603211
-base-commit: ca5c22f8f9da83a7e1f6693e440ae05590823220
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- phpExtensions.luasandbox (php85Extensions.luasandbox)
+- php84Extensions.luasandbox
+- php83Extensions.luasandbox
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- php83Extensions.luasandbox
+- php84Extensions.luasandbox
+- phpExtensions.luasandbox (php85Extensions.luasandbox)
