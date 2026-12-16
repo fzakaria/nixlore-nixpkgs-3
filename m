@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] rocqPackages.stdlib: master depends on micromega-plugin
-Date: Wed, 16 Dec 2026 14:42:36 +0000
-Message-ID: <603224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rocqPackages.micromega-plugin: moved from rocq-community to rocq-prover
+Date: Wed, 16 Dec 2026 14:42:37 +0000
+Message-ID: <603224.patch.7f8e2439b5d8@nixpkgs.nixlore.dev>
+In-Reply-To: <603224@nixpkgs.nixlore.dev>
+References: <603224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603224/commits/7f8e2439b5d80343ca6cbc6ff1d28b9a1c076460
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #603131.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 368359147140d2e3d94e870745249809975b905b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603224
-base-commit: fee201f90a341e957a57cc1de5ed275aa2daf314
+ pkgs/development/rocq-modules/micromega-plugin/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/rocq-modules/micromega-plugin/default.nix b/pkgs/development/rocq-modules/micromega-plugin/default.nix
+index 4e16cfa29310..94079f3b1c03 100644
+--- a/pkgs/development/rocq-modules/micromega-plugin/default.nix
++++ b/pkgs/development/rocq-modules/micromega-plugin/default.nix
+@@ -7,7 +7,7 @@
+ 
+ mkRocqDerivation {
+   pname = "micromega-plugin";
+-  owner = "rocq-community";
++  owner = "rocq-prover";
+   inherit version;
+   defaultVersion =
+     let
