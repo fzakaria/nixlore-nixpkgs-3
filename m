@@ -1,40 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] setxkbmap: 1.3.4 -> 1.3.5
-Date: Wed, 16 Dec 2026 18:58:22 +0000
-Message-ID: <603345.patch.09c9e13174ba@nixpkgs.nixlore.dev>
-In-Reply-To: <603345@nixpkgs.nixlore.dev>
-References: <603345@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Discord's move from Electron to Rust (Discord Phoenix)
+Date: Wed, 16 Dec 2026 18:58:54 +0000
+Message-ID: <583381.c7782214981@nixpkgs.nixlore.dev>
+In-Reply-To: <583381@nixpkgs.nixlore.dev>
+References: <583381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603345/commits/09c9e13174ba9abeea720959c767c63cd10e6c0c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583381#issuecomment-7782214981
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/setxkbmap/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Putting my thoughts on the `pkgs.discord{,-ptb,-canary,-development}` transition here so we can keep #600743 focused
 
-diff --git a/pkgs/by-name/se/setxkbmap/package.nix b/pkgs/by-name/se/setxkbmap/package.nix
-index eaff32110fd3..4bb7f9c02a4a 100644
---- a/pkgs/by-name/se/setxkbmap/package.nix
-+++ b/pkgs/by-name/se/setxkbmap/package.nix
-@@ -14,7 +14,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "setxkbmap";
--  version = "1.3.4";
-+  version = "1.3.5";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "app";
-     repo = "setxkbmap";
-     tag = "setxkbmap-${finalAttrs.version}";
--    hash = "sha256-eEh1rifV+XY5RuKbA3Rgn9vmQPnyWvSae/m5lZA3FGE=";
-+    hash = "sha256-KH9AHiPL6OqsYjRUga8pkzKee/sG3dwNF3e8VXMx6Es=";
-   };
- 
-   strictDeps = true;
+Once #600743 is merged, I'm thinking of opening a follow up PR to move the Electron client to `discord-electron{,-ptb,-canary,-development}` and make `pkgs.discord{,-*}` aliases pointing to it, while leaving `discord-phoenix{,-*}` as is for now. That way anyone who wants to stay on the Electron build (especially people using `withVencord`, `withEquicord`, `withMoonlight`, `withOpenASAR`, etc.) has an attribute they can switch to ahead of time
+
+Before we actually switch `pkgs.discord{,-*}` over to Phoenix, we'd add an eval warning letting people know about the upcoming change and pointing them to `discord-electron` if they want to stay on Electron. Then, once Discord officially makes Phoenix the main download for everyone, we switch `pkgs.discord{,-*}` to Phoenix and keep `discord-electron` around until upstream drops it (likely sometime in 2027)
+
+A few things I'm still unsure about and would love some input on:
+
+- I'm leaning towards `discord electron` over `discord-legacy` since it makes it clear which client it is regardless of how long upstream maintains it, though open to other names
+- Once Phoenix becomes the default, whether to move it into `pkgs/by-name/di/discord` (and alias `discord-phoenix` to `discord`) or keep it at `discord-phoenix` and just point the `pkgs.discord` alias at it
+- How best to handle Electron only overrides (`withVencord`, `withOpenASAR`, `withTTS`, `enableAutoscroll`, etc.) when `pkgs.discord` switches over so existing configs fail with a clear message instead of a generic override error
