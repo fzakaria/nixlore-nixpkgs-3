@@ -1,41 +1,203 @@
-From: "K900" <me@0upti.me>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] glslang: 16.6.0 -> 16.7.0
+Subject: [PATCH 1/1] immich: 3.4.3 -> 4.0.0-rc.2
 Date: Wed, 16 Dec 2026 19:15:23 +0000
-Message-ID: <603363.patch.280cc5e30fec@nixpkgs.nixlore.dev>
-In-Reply-To: <603363@nixpkgs.nixlore.dev>
-References: <603363@nixpkgs.nixlore.dev>
+Message-ID: <603364.patch.6319fb91fad6@nixpkgs.nixlore.dev>
+In-Reply-To: <603364@nixpkgs.nixlore.dev>
+References: <603364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603363/commits/280cc5e30fecf0d662f890fafebb37b0778db558
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603364/commits/6319fb91fad623b2cd1273a03b2fc2f477e5b239
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/KhronosGroup/glslang/compare/16.6.0...16.7.0
-
-Changelog: https://github.com/KhronosGroup/glslang/blob/16.7.0/CHANGES.md
 ---
- pkgs/by-name/gl/glslang/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/web-apps/immich.nix    |  4 +-
+ .../web-apps/immich-vectorchord-reindex.nix   |  2 +-
+ nixos/tests/web-apps/immich.nix               |  2 +-
+ pkgs/by-name/im/immich-ml/immich-model.nix    |  6 +--
+ pkgs/by-name/im/immich/package.nix            | 38 +++++++++++--------
+ 5 files changed, 29 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/by-name/gl/glslang/package.nix b/pkgs/by-name/gl/glslang/package.nix
-index 0e01d755adaf..33bd74d79d67 100644
---- a/pkgs/by-name/gl/glslang/package.nix
-+++ b/pkgs/by-name/gl/glslang/package.nix
-@@ -13,13 +13,13 @@
+diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
+index 67d0be54b965..3fa9305c1ac4 100644
+--- a/nixos/modules/services/web-apps/immich.nix
++++ b/nixos/modules/services/web-apps/immich.nix
+@@ -136,7 +136,7 @@ in
+       type = types.submodule { freeformType = types.attrsOf types.str; };
+       default = { };
+       example = {
+-        IMMICH_LOG_LEVEL = "verbose";
++        IMMICH_CONFIG_LOGGING_LEVEL = "verbose";
+       };
+       description = ''
+         Extra configuration environment variables. Refer to the [documentation](https://immich.app/docs/install/environment-variables) for options tagged with 'server', 'api' or 'microservices'.
+@@ -429,7 +429,7 @@ in
+         IMMICH_HOST = cfg.host;
+         IMMICH_PORT = toString cfg.port;
+         IMMICH_MEDIA_LOCATION = cfg.mediaLocation;
+-        IMMICH_MACHINE_LEARNING_URL = "http://${
++        IMMICH_CONFIG_MACHINE_LEARNING_URLS = "http://${
+           # The host may be "" (representing all interfaces), in which case we
+           # should replace it with localhost to form a valid URL
+           if cfg.machine-learning.host == "" then "localhost" else cfg.machine-learning.host
+diff --git a/nixos/tests/web-apps/immich-vectorchord-reindex.nix b/nixos/tests/web-apps/immich-vectorchord-reindex.nix
+index c709b873fbcb..5946307c22a1 100644
+--- a/nixos/tests/web-apps/immich-vectorchord-reindex.nix
++++ b/nixos/tests/web-apps/immich-vectorchord-reindex.nix
+@@ -14,7 +14,7 @@
+ 
+       services.immich = {
+         enable = true;
+-        environment.IMMICH_LOG_LEVEL = "verbose";
++        environment.IMMICH_CONFIG_LOGGING_LEVEL = "verbose";
+       };
+ 
+       services.postgresql.extensions = lib.mkForce (
+diff --git a/nixos/tests/web-apps/immich.nix b/nixos/tests/web-apps/immich.nix
+index ed45621924da..4e697251e812 100644
+--- a/nixos/tests/web-apps/immich.nix
++++ b/nixos/tests/web-apps/immich.nix
+@@ -16,7 +16,7 @@
+ 
+       services.immich = {
+         enable = true;
+-        environment.IMMICH_LOG_LEVEL = "verbose";
++        environment.IMMICH_CONFIG_LOGGING_LEVEL = "verbose";
+         host = ""; # all interfaces (example from module option)
+         settings = {
+           backup.database = {
+diff --git a/pkgs/by-name/im/immich-ml/immich-model.nix b/pkgs/by-name/im/immich-ml/immich-model.nix
+index 9cd2e6f0a14f..005be7df2bc8 100644
+--- a/pkgs/by-name/im/immich-ml/immich-model.nix
++++ b/pkgs/by-name/im/immich-ml/immich-model.nix
+@@ -14,14 +14,14 @@
  }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "glslang";
--  version = "16.6.0";
-+  version = "16.7.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "immich-model";
+-  version = "0-unstable-2026-10-20";
++  version = "0-unstable-2026-11-10";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "glslang";
-     tag = finalAttrs.version;
--    hash = "sha256-Dg51nelPWj19Ug1Eo2NFerDoSxEB0mo8VWsRWkNgcn8=";
-+    hash = "sha256-GT5ZT2KynPbJq+GWaPyD1bcpZuKhyVDd/JpDYNYOyls=";
+     owner = "immich-app";
+     repo = "ml-models";
+-    rev = "a1eeff2c2118d76067efecf4cc4630998eac519a";
+-    hash = "sha256-q6J+QxyqQACkjoqEQk4YoKR0eP8vSzkihu5R+5oTXE0=";
++    rev = "0de5234e6cc35ebc24edf6251e151df784559cb9";
++    hash = "sha256-uTMvd6ST0pC2IRWGv/GB/c6bYlklrCEIGLyRcc4aR60=";
    };
  
-   outputs = [
+   pythonRelaxDeps = [
+diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
+index ea63e9393add..f8fa001ce038 100644
+--- a/pkgs/by-name/im/immich/package.nix
++++ b/pkgs/by-name/im/immich/package.nix
+@@ -4,11 +4,11 @@
+   fetchFromGitHub,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+-  pnpm_11,
++  pnpm_12,
+   python3,
+   nodejs,
+-  node-gyp,
+   runCommand,
++  rustPlatform,
+   nix-update-script,
+   nixosTests,
+   immich-ml,
+@@ -39,7 +39,7 @@
+   buildPackages,
+ }:
+ let
+-  pnpm = pnpm_11;
++  pnpm = pnpm_12;
+ 
+   esbuild' = buildPackages.esbuild.override {
+     buildGoModule =
+@@ -112,7 +112,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "immich";
+-  version = "3.4.3";
++  version = "4.0.0-rc.2";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -121,19 +121,30 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "immich-app";
+     repo = "immich";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-VRvivPBG5gx8EoJo5wVnWssHW7NoGYAgotaezHrGM5k=";
++    hash = "sha256-VNDRUlELqJ5ZruBElMJuu0eT9KJtw0kPpC9MfBYvI6s=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     inherit pnpm;
+     fetcherVersion = 4;
+-    hash = "sha256-dDGolfTZ8sa/MXsjcVEYxaBV5DRAdmMukAMDw9qvEj4=";
++    hash = "sha256-djthZTMD5D01V/vkjUHJRdt2wYcHIZlh0wyq77Wvmzc=";
++  };
++
++  cargoRoot = "native";
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit (finalAttrs) src cargoRoot;
++    hash = "sha256-AgCk9zjWUhJfFvw5TWCcPWQlW6/LdRJbLNWKEvYTqTg=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace server/src/services/database-backup.service.ts \
+       --replace-fail '`/usr/lib/postgresql/''${databaseMajorVersion}/bin/''${bin}`' '`''${bin}`'
++    # Disable builds for better-sqlite3.
++    # Only needed by @futo-org/backups-orchestrator-api for migrations from old versions
++    # that immich never used.
++    substituteInPlace pnpm-workspace.yaml \
++      --replace-fail 'better-sqlite3: true' 'better-sqlite3: false'
+   '';
+ 
+   nativeBuildInputs = [
+@@ -145,7 +156,10 @@ stdenv.mkDerivation (finalAttrs: {
+     pnpm
+     python3
+     makeWrapper
+-    node-gyp # for building node_modules/sharp from source
++    # rust needed for building `native`
++    rustPlatform.rust.cargo
++    rustPlatform.rust.rustc
++    rustPlatform.cargoSetupHook
+   ];
+ 
+   buildInputs = [
+@@ -161,18 +175,13 @@ stdenv.mkDerivation (finalAttrs: {
+     librsvg
+     pango
+     pixman
+-    # Required for sharp
++    # Required for native module
+     vips
+     # Required for some packages in node_modules
+     runtimeShellPackage
+   ];
+ 
+-  env.SHARP_FORCE_GLOBAL_LIBVIPS = 1;
+   env.ESBUILD_BINARY_PATH = lib.getExe esbuild';
+-  # fix for node-gyp, see https://github.com/nodejs/node-gyp/issues/1191#issuecomment-301243919
+-  env.npm_config_nodedir = nodejs;
+-  # Prevent Python (via node-gyp) from writing bytecode to ensure build determinism
+-  env.PYTHONDONTWRITEBYTECODE = "1";
+ 
+   buildPhase = ''
+     runHook preBuild
+@@ -191,9 +200,6 @@ stdenv.mkDerivation (finalAttrs: {
+     # upstream uses pnpm deploy to build their docker images
+     pnpm --filter immich deploy --prod --no-optional "$packageOut"
+ 
+-    # build sharp from source
+-    pnpm --dir "$packageOut/node_modules/sharp" exec npm run build
+-
+     # remove build artifacts that bloat the closure
+     find "$packageOut/node_modules" \( \
+       -name config.gypi \
