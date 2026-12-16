@@ -1,27 +1,15 @@
 From: "NotHr" <NotHr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zasper: init at 2.3.1
-Date: Wed, 16 Dec 2026 17:11:29 +0000
-Message-ID: <598685.rc4950001095@nixpkgs.nixlore.dev>
-In-Reply-To: <598685.rc4949420288@nixpkgs.nixlore.dev>
-References: <598685@nixpkgs.nixlore.dev> <598685.rc4949420288@nixpkgs.nixlore.dev>
+Date: Wed, 16 Dec 2026 17:12:43 +0000
+Message-ID: <598685.c7779246903@nixpkgs.nixlore.dev>
+In-Reply-To: <598685@nixpkgs.nixlore.dev>
+References: <598685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598685#discussion_r4950001095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598685#issuecomment-7779246903
 X-GitHub-Login: NotHr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/za/zasper/package.nix b/pkgs/by-name/za/zasper/package.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-X main.version=${finalAttrs.version}"
-> +    "-X main.installMethod=nix"
-> +  ];
-> +
-> +  doInstallCheck = true;
-
-its already default in buildGoModule (doCheck = args.doCheck or (!buildTestBinaries)), and tests run now since subPackages is removed
+for subPackages tried removing it, build failed in tests because agents tests need git and launcher test needs ps. it also installed the fakeagent test helper. so removed subPackages, added git + procps to nativeCheckInputs and excluded fakeagent with excludedPackages. now all tests run, earlier only root pkg tests were running. thanks for pointing it out
