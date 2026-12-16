@@ -1,21 +1,37 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.clr-loader: fix build
-Date: Wed, 16 Dec 2026 15:41:21 +0000
-Message-ID: <603034.c7776524429@nixpkgs.nixlore.dev>
-In-Reply-To: <603034@nixpkgs.nixlore.dev>
-References: <603034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdeltachat: 2.70.0 -> 2.71.0
+Date: Wed, 16 Dec 2026 18:02:17 +0000
+Message-ID: <603285.c7780649705@nixpkgs.nixlore.dev>
+In-Reply-To: <603285@nixpkgs.nixlore.dev>
+References: <603285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603034#issuecomment-7776524429
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603285#issuecomment-7780649705
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216154121.zTjtZLYUlWVsMPSwv5UqH7lt8HWCkKQ3MhzBCEsofx0@z>
 
-pythonnet is failing with:
-```
-Checking runtime dependencies for pythonnet-3.0.5-py3-none-any.whl
-  - clr-loader<0.3.0,>=0.2.7 not satisfied by version 0.3.1
-```
-I'll take a look, but it's not a regression with this PR.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603285`
+Commit: `3109bea2c1e27e8cd8231b74b733b0094d3729a6`
+
+---
+### `x86_64-linux`
+
+  ✅ 11 packages built:
+
+- deltachat-repl
+- deltachat-rpc-server
+- libdeltachat
+- arcanechat-tui
+- python313Packages.deltachat
+- python313Packages.deltachat-rpc-client
+- python313Packages.deltachat2
+- python314Packages.deltachat
+- python314Packages.deltachat-rpc-client
+- python314Packages.deltachat2
+- parla
