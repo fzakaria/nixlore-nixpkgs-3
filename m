@@ -1,16 +1,59 @@
 From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] substitute: enable strictDeps, structuredAttrs, clean up
-Date: Thu, 03 Dec 2026 15:47:27 +0000
-Message-ID: <593818.c7383737351@nixpkgs.nixlore.dev>
+Date: Wed, 16 Dec 2026 15:48:11 +0000
+Message-ID: <593818.c7776738970@nixpkgs.nixlore.dev>
 In-Reply-To: <593818@nixpkgs.nixlore.dev>
 References: <593818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593818#issuecomment-7383737351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593818#issuecomment-7776738970
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261203154727.nLl194RTB4Gl_5DU_DVopFqiJWgsvvIpwAdEQrcwGf0@z>
+Message-ID: <20261216154811.Jj99emixiL04kfRS7JGG0XHDlZQSuOz4OU4hF1Ujq-s@z>
 
-Only two call sites remain in nixpkgs: `binutils-unwrapped_2_38` (~which hopefully [can be removed soon altogether](https://github.com/NixOS/nixpkgs/pull/576066#issuecomment-7309324852)~ https://github.com/NixOS/nixpkgs/pull/598638), and `nixos/modules/system/boot/systemd/coredump.nix`, which does not allow for the form `@...@` in its current state.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 593818`
+Commit: `7269cf718dc81f93f70c2aeb8816a8457393edb7`
+
+---
+### `x86_64-linux`
+
+  ⏩ 4 packages present in ofBorg's evaluation, but not found in the checkout:
+
+- tests.substitute.legacyString
+- tests.substitute.legacyVar
+- tests.substitute.legacySingleReplace
+- tests.substitute.legacySingleArg
+
+  ⏩ 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  ❌ 1 package failed to build:
+
+- nixosTests.simple-container
+
+  ✅ 1 test built:
+
+- nixosTests.simple-vm
+
+  ✅ 8 packages built:
+
+- tests.substitute.multipleReplace
+- tests.substitute.singleReplace
+- tests.substitute.substitutions
+- nixpkgs-manual
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.trivial-builders.references
+- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
+```
+error: Cannot build '/nix/store/zy5b2v4hykywx2l0pir364rdf9c5alqj-container-test-run-simple-container.drv'.
+       Reason: missing system features
+       Required features: {nixos-test, uid-range}
+```
