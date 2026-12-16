@@ -1,37 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.biopython: 1.88 -> 1.89
-Date: Thu, 24 Dec 2026 02:07:54 +0000
-Message-ID: <606745.patch.ec9cf41c40d1@nixpkgs.nixlore.dev>
-In-Reply-To: <606745@nixpkgs.nixlore.dev>
-References: <606745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [release-26.11] mautrix-whatsapp: 26.11 -> 26.12
+Date: Wed, 16 Dec 2026 17:57:32 +0000
+Message-ID: <603308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606745/commits/ec9cf41c40d11a26b6a892b3463d0f3bf54ebfa8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603308
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216175732.0kSxA_Wd_1fP82TOwq3vbbjk0uYdoRjicNps-Cb-Ezw@z>
+
+Partial backport of #603306 to leave goolm disabled in stable.
+
+[Release post](https://mau.fi/blog/2026-12-mautrix-release/)
+[Release notes](https://github.com/mautrix/whatsapp/releases/tag/v0.2612.0)
+[Diff](https://github.com/mautrix/whatsapp/compare/v0.2611.0...v0.2612.0)
+
+goolm is now the default for the mautrix ecosystem. I believe the best route is to enable it by default in nixos-unstable, and leave libolm as default for 26.11.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/development/python-modules/biopython/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/biopython/default.nix b/pkgs/development/python-modules/biopython/default.nix
-index 2a6fe9ddcaae..a37c23aca52b 100644
---- a/pkgs/development/python-modules/biopython/default.nix
-+++ b/pkgs/development/python-modules/biopython/default.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage rec {
-   pname = "biopython";
--  version = "1.88";
-+  version = "1.89";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-mqoxwL2k0Fn3su4Av9tcu3Ot4wV6pLc3p8wBhwkdBxo=";
-+    hash = "sha256-0cviE24UyrZ4ronUdliT3RVaAlDcO7C0LdpaMhQYKCA=";
-   };
- 
-   build-system = [ setuptools ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/603308
+base-commit: e6ac26253dbf2258fafd7d2c0e551bca25d3588d
