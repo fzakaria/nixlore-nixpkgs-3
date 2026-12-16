@@ -1,36 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencode-browse: init at 0.4.0
-Date: Wed, 16 Dec 2026 23:43:45 +0000
-Message-ID: <585097.c7789528086@nixpkgs.nixlore.dev>
-In-Reply-To: <585097@nixpkgs.nixlore.dev>
-References: <585097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] nixos/frigate: fix nginx upstream references
+Date: Wed, 16 Dec 2026 23:44:00 +0000
+Message-ID: <603453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585097#issuecomment-7789528086
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603453
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #603446.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 585097`
-Commit: [`b13ec708ef762e2efc72162c83ab4d469c6debd9`](https://github.com/NixOS/nixpkgs/commit/b13ec708ef762e2efc72162c83ab4d469c6debd9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b13ec708ef762e2efc72162c83ab4d469c6debd9..pull/585097/head))
-Merge: [`9c2191d0a0d528908378ff19d9043014928d1336`](https://github.com/NixOS/nixpkgs/commit/9c2191d0a0d528908378ff19d9043014928d1336)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Triggered by @daniel-fahey (7294692)
-Logs: https://github.com/daniel-fahey/nixpkgs-review-gha/actions/runs/49932850189/attempts/1
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- opencode-browse
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- opencode-browse
+GitHub: https://github.com/NixOS/nixpkgs/pull/603453
+base-commit: 7d4a90b52197e46d12fefcd2a8bdc293f9ebcac8
