@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "DominicMaas" <DominicMaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsodium: 1.0.22-unstable-2026-11-07 -> 1.0.22-unstable-2026-12-12
-Date: Wed, 16 Dec 2026 02:13:01 +0000
-Message-ID: <601953.merged.1797387181@nixpkgs.nixlore.dev>
-In-Reply-To: <601953@nixpkgs.nixlore.dev>
-References: <601953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] muse-sounds-manager: 2.2.1.953 -> 2.3.0.984
+Date: Wed, 16 Dec 2026 02:18:49 +0000
+Message-ID: <600442.c7756799413@nixpkgs.nixlore.dev>
+In-Reply-To: <600442@nixpkgs.nixlore.dev>
+References: <600442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601953
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600442#issuecomment-7756799413
+X-GitHub-Login: DominicMaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e9eafc3efbb193bfddbb2719aa17b65e2b1b0d21.
+2.3.1 / 2.3.2 have now been released which promotes this version out of beta. Also contains optional signing of packages.
