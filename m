@@ -1,27 +1,20 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zasper: init at 2.3.1
-Date: Wed, 16 Dec 2026 17:33:24 +0000
-Message-ID: <598685.rc4950320262@nixpkgs.nixlore.dev>
-In-Reply-To: <598685.rc4949420288@nixpkgs.nixlore.dev>
-References: <598685@nixpkgs.nixlore.dev> <598685.rc4949420288@nixpkgs.nixlore.dev>
+Subject: Re: discord: fails to launch (javascript error)
+Date: Wed, 16 Dec 2026 17:33:33 +0000
+Message-ID: <603287.c7779846609@nixpkgs.nixlore.dev>
+In-Reply-To: <603287@nixpkgs.nixlore.dev>
+References: <603287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598685#discussion_r4950320262
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603287#issuecomment-7779846609
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/za/zasper/package.nix b/pkgs/by-name/za/zasper/package.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-X main.version=${finalAttrs.version}"
-> +    "-X main.installMethod=nix"
-> +  ];
-> +
-> +  doInstallCheck = true;
+Fixed in: https://github.com/NixOS/nixpkgs/pull/596428 and backported in https://github.com/NixOS/nixpkgs/pull/602224
 
-You could call this resolved.
+You can follow progress here:
+
+https://nixpk.gs/pr-tracker.html?pr=596428
+https://nixpk.gs/pr-tracker.html?pr=602224
