@@ -1,30 +1,41 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-scene-as-transition: use `LINUX_PORTABLE` flag
-Date: Wed, 16 Dec 2026 09:14:17 +0000
-Message-ID: <603087.rc4943306715@nixpkgs.nixlore.dev>
-In-Reply-To: <603087.rc4943175431@nixpkgs.nixlore.dev>
-References: <603087@nixpkgs.nixlore.dev> <603087.rc4943175431@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-update: 22.1.6 -> 22.1.7
+Date: Wed, 16 Dec 2026 09:08:37 +0000
+Message-ID: <603116.patch.698629137315@nixpkgs.nixlore.dev>
+In-Reply-To: <603116@nixpkgs.nixlore.dev>
+References: <603116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603087#discussion_r4943306715
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603116/commits/6986291373152c9efd90f727ed992290398986e4
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216090837.SBCBapJbE6cB5iM2QJkYR3ys8JcNuEZUqDhOl46em28@z>
 
-> diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-scene-as-transition/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-scene-as-transition/package.nix
-> @@ -24,9 +24,9 @@ stdenv.mkDerivation (finalAttrs: {
->    nativeBuildInputs = [ cmake ];
->    buildInputs = [ obs-studio ];
->  
-> -  postInstall = ''
-> -    rm -rf $out/obs-plugins $out/data
-> -  '';
-> +  cmakeFlags = [
-> +    (lib.cmakeBool "LINUX_PORTABLE" false)
+---
+ pkgs/by-name/ca/cargo-update/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-I did a quick look into the other plugins: `obs-vertical-canvas`, `obs-transition-table`, `obs-media-controls`, `obs-move-transition`, `obs-source-clone` and `obs-aitum-stream-suite` also use the new template, so `LINUX_PORTABLE` is unused there too and can be cleaned up.
-
-`obs-plugin-countdown` doesn't have the flag, but its postInstall also does nothing now.
-
-`obs-freeze-filter` is the opposite case: it's still on the old template, so its postInstall could be replaced with the flag. The others look fine, but it's worth checking on updates whether the flag becomes unused.
+diff --git a/pkgs/by-name/ca/cargo-update/package.nix b/pkgs/by-name/ca/cargo-update/package.nix
+index 5639d7749ac6..3683b7e3110c 100644
+--- a/pkgs/by-name/ca/cargo-update/package.nix
++++ b/pkgs/by-name/ca/cargo-update/package.nix
+@@ -16,14 +16,14 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cargo-update";
+-  version = "22.1.6";
++  version = "22.1.7";
+ 
+   src = fetchCrate {
+     inherit (finalAttrs) pname version;
+-    hash = "sha256-lLjCWMSB3snlQ3YZuNiJkpbXEyP8tdF/J5B7/dljRr4=";
++    hash = "sha256-lrdVdNo8rvQuVc4TN0UWi3ViZSO0V9Za0dC0vdZmxHY=";
+   };
+ 
+-  cargoHash = "sha256-+f6k1I2rlE6mfIEislvEkWNrJp8KDHlXxTbT1ri39S0=";
++  cargoHash = "sha256-PDNIWLc2c6tdlKYIcqEalIxIq14DkMJ8iw9rt38LBvU=";
+ 
+   nativeBuildInputs = [
+     cmake
