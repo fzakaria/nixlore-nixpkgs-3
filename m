@@ -1,18 +1,15 @@
-From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
+From: "pmdlang" <pmdlang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] purple-ssh: init at 3.35.0
-Date: Mon, 07 Dec 2026 19:16:16 +0000
-Message-ID: <587566.r6228010867@nixpkgs.nixlore.dev>
-In-Reply-To: <587566@nixpkgs.nixlore.dev>
-References: <587566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pmd-lang: init at 1.0.28
+Date: Wed, 16 Dec 2026 10:08:05 +0000
+Message-ID: <603133.c7766848381@nixpkgs.nixlore.dev>
+In-Reply-To: <603133@nixpkgs.nixlore.dev>
+References: <603133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587566#pullrequestreview-6228010867
-X-GitHub-Login: randomizedcoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603133#issuecomment-7766848381
+X-GitHub-Login: pmdlang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207191616.OSK-XIdOiPwNGgvosvS_-uVts2c2rRIpPaA_VeS8EtY@z>
 
-Approved.
-
-Reviewed-by: randomizedcoder <randomizedcoder@users.noreply.github.com>
+@ofborg build pmd-lang
