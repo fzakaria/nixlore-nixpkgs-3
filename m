@@ -1,15 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libheif: enable strictDeps, enable structuredAttrs, modernize
-Date: Wed, 16 Dec 2026 13:31:28 +0000
-Message-ID: <603139.merged.1797427888@nixpkgs.nixlore.dev>
-In-Reply-To: <603139@nixpkgs.nixlore.dev>
-References: <603139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mpd-discord-rpc: 1.11.0 -> 1.12.0
+Date: Wed, 16 Dec 2026 13:31:37 +0000
+Message-ID: <599421.r6372182615@nixpkgs.nixlore.dev>
+In-Reply-To: <599421@nixpkgs.nixlore.dev>
+References: <599421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603139
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599421#pullrequestreview-6372182615
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ec2592131e0c3c8307536722db37a2df8682e2b1.
+Approved.
+
+- Diff LGTM
+- Verified that the package builds on `x86_64-linux`
+- Verified basic functionality of the application on `x86_64-linux`
+- Verified that the update script correctly updates from 1.11.0 to 1.12.0
+
+Thanks for stepping up!
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
