@@ -1,46 +1,22 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] various: use fetchFromCodeberg
-Date: Wed, 16 Dec 2026 13:22:35 +0000
-Message-ID: <603169.c7772169239@nixpkgs.nixlore.dev>
-In-Reply-To: <603169@nixpkgs.nixlore.dev>
-References: <603169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-phoenix{,-canary,-development,-ptb,-stable}: init
+Date: Wed, 16 Dec 2026 13:21:28 +0000
+Message-ID: <600743.c7772139022@nixpkgs.nixlore.dev>
+In-Reply-To: <600743@nixpkgs.nixlore.dev>
+References: <600743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603169#issuecomment-7772169239
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600743#issuecomment-7772139022
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216132128.cy62GFupUwpdKqkLkedR3RQetSCIfBmxoc_dK2ANzdQ@z>
 
-## :white_check_mark: `nixpkgs-review` result
+@Artturin @Infinidoge @jopejoe1 @Scrumplex @sophiebsw
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f69e9dd`](https://github.com/Defelo/nixpkgs-review-gha/commit/f69e9dd3a835f490ecfe1c2a41b936d5c637113c))
+Sorry for tagging you all again (since I had to close the last PR), but would any of you be willing to maintain Discord Phoenix as well?
 
-Command: `nixpkgs-review pr 603169`
-Commit: [`b7967ee7ceb9e22f992b5bbdd769903f19ea16d5`](https://github.com/NixOS/nixpkgs/commit/b7967ee7ceb9e22f992b5bbdd769903f19ea16d5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b7967ee7ceb9e22f992b5bbdd769903f19ea16d5..pull/603169/head))
-Merge: [`a75cbb31bfeeca304a0640d2fe0bf4f3124b7da4`](https://github.com/NixOS/nixpkgs/commit/a75cbb31bfeeca304a0640d2fe0bf4f3124b7da4)
+Also, do you have any ideas on what we should do with the main Discord package? I imagine it will stick around for a good while, but I think it's best to start planning ahead. Once Phoenix is officially out (as in stable and main offering by Discord), maybe we could merge it into `pkgs.discord{,-*}` and move the Electron version behind an alias, or handle it another way?
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/49800886588/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- git-pages
-- ramfetch
-- guix
-- guile-hall
-- vacask
-- treedome
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- git-pages
-- ramfetch
-- guix
-- guile-hall
-- vacask
+While I'm at it, this seems like a good time to ask ahead of time: would any of you be interested in maintaining [Sunbird](https://github.com/sunbird-tools/sunbird) too (a client mod for Discord Phoenix, akin to Vencord/Equicord)? I plan on packaging it once this gets merged. Equicord is also working on [Equicord 2](https://github.com/Equicord/Equicord-2), which is Equicord for Discord Phoenix (same question, also planing on it)
