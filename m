@@ -1,15 +1,15 @@
-From: "lukasgierth" <lukasgierth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] purple-ssh: init at 3.35.0
-Date: Wed, 16 Dec 2026 10:49:38 +0000
-Message-ID: <587566.c7767992346@nixpkgs.nixlore.dev>
-In-Reply-To: <587566@nixpkgs.nixlore.dev>
-References: <587566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xiphos: 4.5.0 -> 4.5.1
+Date: Wed, 16 Dec 2026 10:49:44 +0000
+Message-ID: <603016.merged.1797418184@nixpkgs.nixlore.dev>
+In-Reply-To: <603016@nixpkgs.nixlore.dev>
+References: <603016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587566#issuecomment-7767992346
-X-GitHub-Login: lukasgierth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603016
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@randomizedcoder @SuperSandro2000 I updated to the latest upstream version, please check again. Also, i dont quite grasp what is finally needed to get this merged now.
+Merged into master as b471db299d5cbf6cce54d8e075c64a088579be72.
