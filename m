@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostscript: 10.08.0 -> 10.08.1
-Date: Wed, 16 Dec 2026 09:39:01 +0000
-Message-ID: <600250.merged.1797413941@nixpkgs.nixlore.dev>
-In-Reply-To: <600250@nixpkgs.nixlore.dev>
-References: <600250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nvidia-ml-py: 13.615.71 -> 13.620.70
+Date: Wed, 16 Dec 2026 09:39:02 +0000
+Message-ID: <603005.r6368358594@nixpkgs.nixlore.dev>
+In-Reply-To: <603005@nixpkgs.nixlore.dev>
+References: <603005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600250
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603005#pullrequestreview-6368358594
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as f877c599bdf7c7e7e18efcbf0828d15c2c71ef2f.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
