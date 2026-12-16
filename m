@@ -1,10 +1,12 @@
-From: "v3rm1n0" <v3rm1n0@users.noreply.github.com>
+From: "V3RM1N" <mail@v3rm1n.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stoat-desktop: 1.6.0 -> 1.7.0
-Date: Wed, 16 Dec 2026 09:27:49 +0000
-Message-ID: <603122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stoat-desktop: 1.6.0 -> 1.7.0
+Date: Wed, 16 Dec 2026 09:27:50 +0000
+Message-ID: <603122.patch.aa1f9c37c2cc@nixpkgs.nixlore.dev>
+In-Reply-To: <603122@nixpkgs.nixlore.dev>
+References: <603122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603122/commits/aa1f9c37c2cc528c6d6751f386ddb66f84c7159c
 X-GitHub-Login: v3rm1n0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,37 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/stoatchat/for-desktop/compare/v1.6.0...v1.7.0
 
 Changelog: https://github.com/stoatchat/for-desktop/releases/tag/v1.7.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603122
-base-commit: 9758c2fa64e23d21947b316945730c55fad0de2f
+ pkgs/by-name/st/stoat-desktop/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/st/stoat-desktop/package.nix b/pkgs/by-name/st/stoat-desktop/package.nix
+index ebde3949979f..d34c2f3231e1 100644
+--- a/pkgs/by-name/st/stoat-desktop/package.nix
++++ b/pkgs/by-name/st/stoat-desktop/package.nix
+@@ -23,14 +23,14 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "stoat-desktop";
+-  version = "1.6.0";
++  version = "1.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "stoatchat";
+     repo = "for-desktop";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-WqoEk/tLoxWU2ofyJ3o14XY2lqdBZpHPMKfZ9AI5dEE=";
++    hash = "sha256-/eFVTvAvU0cfaTUgbPTQFCCD6dXZoauHf66n45OTweU=";
+   };
+ 
+   postPatch = ''
+@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ;
+     fetcherVersion = 4;
+     pnpm = pnpm_11;
+-    hash = "sha256-DvSlM26E2Bbv7cwchxeh3QbAaSx2D+8V0hAh7Eb2/Aw=";
++    hash = "sha256-JbPPQ6flo6v3HNuSwB13OsHhyv8XNTt+kOVec90xjzE=";
+   };
+ 
+   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
