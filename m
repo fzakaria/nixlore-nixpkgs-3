@@ -1,50 +1,25 @@
-From: "TerryGarcia" <TerryGarcia@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] simplex-chat-desktop: 7.1.5 -> 7.1.7
-Date: Wed, 16 Dec 2026 12:08:14 +0000
-Message-ID: <603170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: follow some GitHub redirects for fetchFromGitHub
+Date: Wed, 16 Dec 2026 12:27:06 +0000
+Message-ID: <602710.c7770612345@nixpkgs.nixlore.dev>
+In-Reply-To: <602710@nixpkgs.nixlore.dev>
+References: <602710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603170
-X-GitHub-Login: TerryGarcia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602710#issuecomment-7770612345
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216120814.6Cul-DNdNtU-3saWtYOIM8tlaMWuWwn0glcyDpVPt-o@z>
 
-## Things done
+> ```
+> == quiver-launcher-unwrapped ==
+> this derivation will be built:
+>   /nix/store/6vwnicp3sdl4pqr6ingq3kvjjm0splv4-source.drv
+> error: some outputs of '/nix/store/6vwnicp3sdl4pqr6ingq3kvjjm0splv4-source.drv' are not valid, so checking is not possible
+>        Hint: --rebuild and --check error if the derivation was not previously built and cannot be substituted.
+>              Remove it to perform a fresh build, or use --repair to rewrite missing or corrupted builds in the store.
+> STATUS: failed (exit 1)
+> ```
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/603170
-base-commit: fda8e415709baba6e38eb74fe7cca1f47f36ff4a
+I explained this package failure in the description. It is marked as unfree which means it isn't built by hidra and not in the cache. it was before which might be confusing but the hydra page shows a banner indicating that it isn't build anymore due too an eval error (which is caused by being unfree)
