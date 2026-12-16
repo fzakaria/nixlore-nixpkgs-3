@@ -1,51 +1,42 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gemini-cli: unpin nodejs version
-Date: Wed, 16 Dec 2026 16:50:09 +0000
-Message-ID: <603266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gemini-cli: unpin nodejs version
+Date: Wed, 16 Dec 2026 16:50:10 +0000
+Message-ID: <603266.patch.3289ea774742@nixpkgs.nixlore.dev>
+In-Reply-To: <603266@nixpkgs.nixlore.dev>
+References: <603266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603266/commits/3289ea7747428b1c9f67d8a3636454d0801b9931
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking: #581880
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603266
-base-commit: 8533d8e258535f1e9f9c7acacba250ecd46dc179
+ pkgs/by-name/ge/gemini-cli/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
+index 094e621edf8e..53ceaaf6a0fd 100644
+--- a/pkgs/by-name/ge/gemini-cli/package.nix
++++ b/pkgs/by-name/ge/gemini-cli/package.nix
+@@ -9,7 +9,6 @@
+   clang_20,
+   libsecret,
+   ripgrep,
+-  nodejs_22,
+   nix-update-script,
+ }:
+ 
+@@ -24,9 +23,8 @@ buildNpmPackage (finalAttrs: {
+     hash = "sha256-pabav4ehssc3oQFuF4MgnSG7Ql1r5Y6n+ZzYbgh5tz8=";
+   };
+ 
+-  nodejs = nodejs_22;
+-
+-  npmDepsHash = "sha256-Df1EVzKYWo5o2cvP3kFGcNKEuDu3fZno4OTKBe37IK8=";
++  npmDepsHash = "sha256-laBG+2KBrBa6FKtPze+lJHg/6t8FWNVr8rTmr27HdKM=";
++  npmDepsFetcherVersion = 2;
+ 
+   nativeBuildInputs = [
+     jq
