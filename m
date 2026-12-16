@@ -1,54 +1,61 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mautrix-irc: init at 0-unstable-2026-12-16
-Date: Wed, 16 Dec 2026 19:14:58 +0000
-Message-ID: <603358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mautrix-irc: init at 0-unstable-2026-12-16
+Date: Wed, 16 Dec 2026 19:14:59 +0000
+Message-ID: <603358.patch.214fdc1d8bff@nixpkgs.nixlore.dev>
+In-Reply-To: <603358@nixpkgs.nixlore.dev>
+References: <603358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603358/commits/214fdc1d8bffa3c7e237f2332b21042c89aa91b8
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216191458.qlemp65qh06jCSnM52MBMxZIruAlLxUk9yS-gkYwPic@z>
-
-Adds a package for [mautrix-irc](https://github.com/mautrix/irc).
-
-Split out & simplified from https://github.com/NixOS/nixpkgs/pull/579016.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603358
-base-commit: 7915b642a53291e4ee34eb47b734038e33787bfb
+ pkgs/by-name/ma/mautrix-irc/package.nix | 36 +++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/ma/mautrix-irc/package.nix
+
+diff --git a/pkgs/by-name/ma/mautrix-irc/package.nix b/pkgs/by-name/ma/mautrix-irc/package.nix
+new file mode 100644
+index 000000000000..bdd4262631d1
+--- /dev/null
++++ b/pkgs/by-name/ma/mautrix-irc/package.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "mautrix-irc";
++  version = "0-unstable-2026-12-16";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "mautrix";
++    repo = "irc";
++    rev = "f125731c89a3090268c7f4b14709843bfac75d12";
++    hash = "sha256-O//5Txw9fxJSMFAneqcCsdGNltpx6crqc/aG7n+ncF0=";
++  };
++
++  vendorHash = "sha256-hzemx6QXGKEUANonWMrUxK8IyZmAFXQDnEFwhN6XLj8=";
++
++  doCheck = true;
++
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
++
++  meta = {
++    homepage = "https://github.com/mautrix/irc";
++    description = "Matrix-IRC DM puppeting bridge";
++    license = lib.licenses.agpl3Plus;
++    maintainers = with lib.maintainers; [
++      logn
++    ];
++    mainProgram = "mautrix-irc";
++  };
++})
