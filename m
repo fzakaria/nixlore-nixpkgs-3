@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aggregateModules: include certificates for modules overriding in-tree drivers
-Date: Wed, 16 Dec 2026 15:58:11 +0000
-Message-ID: <602787.closed.1797436691@nixpkgs.nixlore.dev>
+Date: Wed, 16 Dec 2026 15:58:12 +0000
+Message-ID: <602787.reopened.1797436692@nixpkgs.nixlore.dev>
 In-Reply-To: <602787@nixpkgs.nixlore.dev>
 References: <602787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
