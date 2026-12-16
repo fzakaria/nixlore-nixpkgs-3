@@ -1,39 +1,107 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbox: 4.7.6 -> 4.7.8
-Date: Fri, 11 Dec 2026 23:37:32 +0000
-Message-ID: <601087.patch.d67ce1720a86@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbox: 4.7.6 -> 4.7.8
+Date: Wed, 16 Dec 2026 20:20:17 +0000
+Message-ID: <601087.c7784492670@nixpkgs.nixlore.dev>
 In-Reply-To: <601087@nixpkgs.nixlore.dev>
 References: <601087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601087/commits/d67ce1720a866a039b93850bda687e20c94a6f03
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601087#issuecomment-7784492670
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216202017.W4VYo9zfNvy1_dSaQAh1TBdlN5fmeM70iLNjIds0OoI@z>
+
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f69e9dd`](https://github.com/Defelo/nixpkgs-review-gha/commit/f69e9dd3a835f490ecfe1c2a41b936d5c637113c))
+
+Command: `nixpkgs-review pr 601087 --tests`
+Commit: [`e6a1283f0770636c0f89f9a35cfd5e2e8c8a0fd2`](https://github.com/NixOS/nixpkgs/commit/e6a1283f0770636c0f89f9a35cfd5e2e8c8a0fd2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e6a1283f0770636c0f89f9a35cfd5e2e8c8a0fd2..pull/601087/head))
+Merge: [`746a9149594bd1b1782f2cf53c6134c2161f7230`](https://github.com/NixOS/nixpkgs/commit/746a9149594bd1b1782f2cf53c6134c2161f7230)
+
+Triggered by @phanirithvij (29627898)
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/49893378102/attempts/1
 
 ---
- pkgs/by-name/ne/netbox/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:x: 1 package failed to build:
 
-diff --git a/pkgs/by-name/ne/netbox/package.nix b/pkgs/by-name/ne/netbox/package.nix
-index 45b0a7015128..a7f9de8e00cd 100644
---- a/pkgs/by-name/ne/netbox/package.nix
-+++ b/pkgs/by-name/ne/netbox/package.nix
-@@ -19,14 +19,14 @@ let
- in
- py.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "netbox";
--  version = "4.7.6";
-+  version = "4.7.8";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "netbox-community";
-     repo = "netbox";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xF+msh9hiHNw0wgWd523nJrUbUZSdfn/4HfJFhpwe+M=";
-+    hash = "sha256-+gdER1AckGTMEdZApONy/gZI7g2YvnxU/6nMVMETmWQ=";
-   };
- 
-   patches = [
+- netbox.tests.satisfiesBaseRequirements (netbox_4_7.tests.satisfiesBaseRequirements)
+:white_check_mark: 1 test built:
+
+- netbox.tests.netbox (netbox_4_7.tests.netbox)
+:white_check_mark: 30 packages built:
+
+- netbox (netbox_4_7)
+- netboxPlugins.netbox-attachments
+- netboxPlugins.netbox-cable-labels
+- netboxPlugins.netbox-bgp
+- netboxPlugins.netbox-contract
+- netboxPlugins.netbox-custom-objects
+- netboxPlugins.netbox-data-flows
+- netboxPlugins.netbox-diode
+- netboxPlugins.netbox-config-backup
+- netboxPlugins.netbox-facts
+- netboxPlugins.netbox-floorplan-plugin
+- netboxPlugins.netbox-fms
+- netboxPlugins.netbox-interface-synchronization
+- netboxPlugins.netbox-inventory
+- netboxPlugins.netbox-lifecycle
+- netboxPlugins.netbox-lists
+- netboxPlugins.netbox-napalm-plugin
+- netboxPlugins.netbox-notices
+- netboxPlugins.netbox-peering-manager
+- netboxPlugins.netbox-plugin-prometheus-sd
+- netboxPlugins.netbox-qrcode
+- netboxPlugins.netbox-reorder-rack
+- netboxPlugins.netbox-rir-manager
+- netboxPlugins.netbox-routing
+- netboxPlugins.netbox-secrets
+- netboxPlugins.netbox-security
+- netboxPlugins.netbox-sqids
+- netboxPlugins.netbox-topology-views
+- netboxPlugins.netbox-wdm
+- netboxPlugins.netbox-documents
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- netbox.tests.satisfiesBaseRequirements (netbox_4_7.tests.satisfiesBaseRequirements)
+:white_check_mark: 1 test built:
+
+- netbox.tests.netbox (netbox_4_7.tests.netbox)
+:white_check_mark: 30 packages built:
+
+- netbox (netbox_4_7)
+- netboxPlugins.netbox-attachments
+- netboxPlugins.netbox-bgp
+- netboxPlugins.netbox-cable-labels
+- netboxPlugins.netbox-contract
+- netboxPlugins.netbox-custom-objects
+- netboxPlugins.netbox-data-flows
+- netboxPlugins.netbox-diode
+- netboxPlugins.netbox-config-backup
+- netboxPlugins.netbox-facts
+- netboxPlugins.netbox-floorplan-plugin
+- netboxPlugins.netbox-fms
+- netboxPlugins.netbox-interface-synchronization
+- netboxPlugins.netbox-inventory
+- netboxPlugins.netbox-lifecycle
+- netboxPlugins.netbox-lists
+- netboxPlugins.netbox-napalm-plugin
+- netboxPlugins.netbox-notices
+- netboxPlugins.netbox-peering-manager
+- netboxPlugins.netbox-plugin-prometheus-sd
+- netboxPlugins.netbox-qrcode
+- netboxPlugins.netbox-reorder-rack
+- netboxPlugins.netbox-documents
+- netboxPlugins.netbox-routing
+- netboxPlugins.netbox-secrets
+- netboxPlugins.netbox-security
+- netboxPlugins.netbox-sqids
+- netboxPlugins.netbox-topology-views
+- netboxPlugins.netbox-wdm
+- netboxPlugins.netbox-rir-manager
