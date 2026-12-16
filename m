@@ -1,154 +1,66 @@
-From: "Fiona Behrens" <me@kloenk.dev>
+From: "dishu305" <dishu305@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextpnr-openxc7: init at 1.0.0
-Date: Mon, 14 Dec 2026 19:32:17 +0000
-Message-ID: <602435.patch.244c0f5f6a72@nixpkgs.nixlore.dev>
-In-Reply-To: <602435@nixpkgs.nixlore.dev>
-References: <602435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freedv: wrap binary to include numpy in PYTHONPATH
+Date: Wed, 16 Dec 2026 08:44:14 +0000
+Message-ID: <603107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602435/commits/244c0f5f6a72730e2416de3f87264abd18611e06
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603107
+X-GitHub-Login: dishu305
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nextpnr-openxc7/package.nix | 129 ++++++++++++++++++++
- 1 file changed, 129 insertions(+)
- create mode 100644 pkgs/by-name/ne/nextpnr-openxc7/package.nix
+## Description
 
-diff --git a/pkgs/by-name/ne/nextpnr-openxc7/package.nix b/pkgs/by-name/ne/nextpnr-openxc7/package.nix
-new file mode 100644
-index 000000000000..a6be2150d65b
---- /dev/null
-+++ b/pkgs/by-name/ne/nextpnr-openxc7/package.nix
-@@ -0,0 +1,129 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  nextpnr,
-+
-+  enableGui ? false,
-+
-+  architectures ? [
-+    "ice40"
-+    "ecp5"
-+    "nexus"
-+    "generic"
-+
-+    # The following uarchitectures are under the himbaechel architecture
-+    "gowin"
-+    "ng-ultra"
-+    "gatemate"
-+    "example"
-+    "xilinx"
-+  ],
-+
-+  # Which xilinx devices to build for, null to build all.
-+  xilinx-devices ? null,
-+}:
-+let
-+  prjxray-db = fetchFromGitHub {
-+    owner = "openxc7";
-+    repo = "prjxray-db";
-+    rev = "8a0a5e656e49d292fd845bceab11401158aa2559";
-+    hash = "sha256-cqWi34lE5z0hfEib9YrQg8bTgupli43Su80Pkh56s4g=";
-+  };
-+
-+  uArches = [
-+    "gowin"
-+    "ng-ultra"
-+    "gatemate"
-+    "example"
-+    "xilinx"
-+  ];
-+  selectedUArches = lib.intersectLists uArches architectures;
-+
-+  majorArches = [
-+    "ice40"
-+    "ecp5"
-+    "nexus"
-+    "generic"
-+    "himbaechel"
-+  ];
-+  selectedArches = lib.intersectLists majorArches (
-+    architectures ++ lib.optional (selectedUArches != [ ]) "himbaechel"
-+  );
-+
-+  selectedXilinxDevices =
-+    if (lib.elem "xilinx" selectedUArches) then
-+      if xilinx-devices != null then
-+        # This devices are required for tests, so just build them always
-+        xilinx-devices
-+        ++ [
-+          "xc7a50t"
-+          "xc7k325t"
-+        ]
-+      else
-+        xilinx-devices
-+    else
-+      null;
-+
-+  hasArch = arch: output: lib.optionals (lib.elem arch selectedArches) output;
-+  hasUArch = arch: output: lib.optionals (lib.elem arch selectedUArches) output;
-+in
-+(nextpnr.override {
-+  inherit enableGui;
-+  architectures = selectedArches ++ (lib.lists.remove "xilinx" selectedUArches);
-+}).overrideAttrs
-+  (
-+    finalAttrs: oldAttrs: {
-+      pname = "nextpnr-openxc7";
-+      version = "1.0.0";
-+
-+      src = fetchFromGitHub {
-+        owner = "openxc7";
-+        repo = "nextpnr";
-+        tag = finalAttrs.version;
-+        hash = "sha256-jcxkUkJ7jer7ydXZaqllvkcihqPvaJNXf1pPhChfs0g=";
-+        fetchSubmodules = true;
-+        leaveDotGit = true;
-+        postFetch = "rm -rf $out/.git";
-+      };
-+
-+      checkValidArch =
-+        if selectedArches == [ ] then
-+          lib.throw ''
-+            No valid architecture selected! Please enable at least one of the following
-+              [ ice40 ecp5 nexus generic gowin ng-ultra gatemate example xilinx ]
-+          ''
-+        else
-+          "";
-+
-+      cmakeFlags =
-+        oldAttrs.cmakeFlags
-+        ++ [
-+          (lib.cmakeFeature "ARCH" (lib.strings.concatStringsSep ";" selectedArches))
-+        ]
-+        ++ hasArch "himbaechel" [
-+          (lib.cmakeFeature "HIMBAECHEL_UARCH" (lib.strings.concatStringsSep ";" selectedUArches))
-+        ]
-+        ++ hasUArch "xilinx" [
-+          (lib.cmakeFeature "HIMBAECHEL_PRJXRAY_DB" prjxray-db.outPath)
-+        ]
-+        ++ (lib.optional (selectedXilinxDevices != null) (
-+          lib.cmakeFeature "HIMBAECHEL_XILINX_DEVICES" (
-+            lib.strings.concatStringsSep ";" selectedXilinxDevices
-+          )
-+        ));
-+
-+      passthru = {
-+        inherit prjxray-db;
-+      };
-+
-+      meta = nextpnr.meta // {
-+        description = "openXC7 fork of nextpnr";
-+        homepage = "https://github.com/openXC7/nextpnr";
-+        required-features = [ "big-parallel" ];
-+        maintainers = with lib.maintainers; [
-+          kloenk
-+          rcoeurjoly
-+        ];
-+      };
-+    }
-+  )
+This PR resolves a runtime crash in `freedv` (RADEV1 mode) caused by a missing `numpy` Python dependency. In Nix's pure environment, the `freedv` binary cannot implicitly locate `numpy` at runtime, so it must be explicitly wrapped with the correct `PYTHONPATH`.
+
+This change:
+- Adds `python3` and `python3Packages.numpy` to `buildInputs`
+- Moves `makeWrapper` from the Darwin-only `nativeBuildInputs` block to the shared `nativeBuildInputs` list
+- Adds a `wrapProgram` call in the Linux `postInstall` block to inject `numpy`'s store path into `PYTHONPATH` (mirroring the existing Darwin wrapper logic)
+
+Fixes #503972
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+## Notes
+
+This is a Draft PR. I am sharing my approach early to ensure it aligns with Nixpkgs packaging conventions before finalizing. Feedback from maintainers is highly welcome!
+
+---
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603107
+base-commit: 7c1b4fee2792a11cb6eef032c84fc7e96ff8410d
