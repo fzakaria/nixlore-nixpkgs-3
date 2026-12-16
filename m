@@ -1,27 +1,27 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/etc-overlay: implement the (re)mount logic in rust in nixos-init and improve mutable state behaviour
-Date: Wed, 16 Dec 2026 11:19:54 +0000
-Message-ID: <533343.rc4944965542@nixpkgs.nixlore.dev>
-In-Reply-To: <533343.patch.d044c4931387@nixpkgs.nixlore.dev>
-References: <533343@nixpkgs.nixlore.dev> <533343.patch.d044c4931387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] librewolf-unwrapped: 162.0-1 -> 162.0.1-1
+Date: Wed, 16 Dec 2026 11:20:05 +0000
+Message-ID: <603071.c7768816866@nixpkgs.nixlore.dev>
+In-Reply-To: <603071@nixpkgs.nixlore.dev>
+References: <603071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533343#discussion_r4944965542
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603071#issuecomment-7768816866
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-init/src/etc_overlay.rs b/pkgs/by-name/ni/nixos-init/src/etc_overlay.rs
-> @@ -1,126 +1,583 @@
-> [...]
-> +///
-> +/// Overlayfs assumes the lowerdir never changes for a given upperdir, but
-> +/// we swap it on every switch. See <https://github.com/NixOS/nixpkgs/issues/505475>.
-> +fn reconcile_upperdir(metadata_root: &Path, upperdir: &Path) -> Result<()> {
-> +    reconcile_dir(metadata_root, upperdir)
-> +}
-> +
-> +fn reconcile_dir(metadata_dir: &Path, upper_dir: &Path) -> Result<()> {
+## `nixpkgs-review` result
 
-I think this is a new behavior that contradict the manual, e.g. "files that have been modified will NOT be overwritten".
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603071`
+Commit: `00f1215ef9a6e20f33960db3956d6adbf90dede4`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- librewolf-unwrapped
