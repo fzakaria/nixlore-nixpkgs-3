@@ -1,113 +1,63 @@
-From: "Sergei Volkov" <taranarmo@gmail.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lfortran: 0.69.0 -> 0.71.0
-Date: Sun, 13 Dec 2026 15:19:16 +0000
-Message-ID: <601893.patch.13b35ee3f6cf@nixpkgs.nixlore.dev>
-In-Reply-To: <601893@nixpkgs.nixlore.dev>
-References: <601893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] buildFHSEnv: add the gcc installation of gcc wrappers
+Date: Wed, 16 Dec 2026 17:08:45 +0000
+Message-ID: <603278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601893/commits/13b35ee3f6cfa8803263a6e0ce662465a9d52ca1
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603278
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216170845.vx74n13ADmJgpEWa-Awe90zSE8RWPtEw4zOfusTJPjU@z>
 
-upstream update required manual intervention, namely:
+Fixes #365267
 
-- add lld, which the driver now links statically on Linux.
-- link the Polly static archives with the other LLVM archives;
-  libLLVMLTO.a references getPollyPluginInfo() in nixpkgs' Polly-enabled
-  lLVM.
-- disable test_lld_toolchain_discovery: the built-in LLD expects GCC and
-  glibc in one FHS/Conda-style prefix, not in separate store paths.
-- default LFORTRAN_LINKER to clang, since the built-in LLD cannot discover
-  a Nix toolchain.
+Error before the change (clang-native from OE-core, `libcxx-native` `do_configure`):
+```
+ld.bfd: cannot find crtbeginS.o: No such file or directory
+ld.bfd: cannot find -lgcc: No such file or directory
+```
+Downstream workaround: OSSystems/yocto-env.nix#37
 
-Assisted-by: OpenCode (DeepSeek V4.1 Flash)
+Test: `nix-build -A tests.buildFHSEnv.clang-gcc-installation`
+
+This change was prepared with AI assistance (Claude Code) and reviewed by me. Tested on x86_64-linux only.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/lf/lfortran/package.nix | 42 +++++++++++++++++++++-------
- 1 file changed, 32 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/by-name/lf/lfortran/package.nix b/pkgs/by-name/lf/lfortran/package.nix
-index 123b3f6a0ed5..33616a4153a8 100644
---- a/pkgs/by-name/lf/lfortran/package.nix
-+++ b/pkgs/by-name/lf/lfortran/package.nix
-@@ -22,13 +22,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lfortran";
--  version = "0.69.0";
-+  version = "0.71.0";
- 
-   src = fetchFromGitHub {
-     owner = "lfortran";
-     repo = "lfortran";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Wx/8u8kKQkXgR29wXTS6xtOR+w7c30ELrqGysx6koOc=";
-+    hash = "sha256-/2PN9P7AEzJa9Wn3FbswXwirFX5cTKF7jO6ufOZgeqI=";
-   };
- 
-   strictDeps = true;
-@@ -53,16 +53,25 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   dontUseNinjaCheck = true;
- 
--  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
--    # Sandboxed builds lack access to Metal GPU devices
--    "test_gpu_launch_geometry_metal"
--    "test_gpu_metal_runtime"
--    "test_gpu_metal_memory"
--    # Sandboxed builds lack pseudo-terminal (PTY) access
--    "test_repl"
--  ];
-+  disabledTests =
-+    lib.optionals stdenv.hostPlatform.isDarwin [
-+      # Sandboxed builds lack access to Metal GPU devices
-+      "test_gpu_launch_geometry_metal"
-+      "test_gpu_metal_runtime"
-+      "test_gpu_metal_memory"
-+      # Sandboxed builds lack pseudo-terminal (PTY) access
-+      "test_repl"
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [
-+      # The built-in LLD looks for GCC's startup objects in a single
-+      # Conda/FHS-style prefix. Nix splits GCC, glibc and their crt*.o files
-+      # across separate store paths, so the built-in linker cannot discover a
-+      # toolchain here. The binary defaults to the external clang driver.
-+      "test_lld_toolchain_discovery"
-+    ];
- 
-   buildInputs = [
-+    llvmPackages.lld
-     llvmPackages.llvm
-     zstd
-     zlib
-@@ -96,6 +105,15 @@ stdenv.mkDerivation (finalAttrs: {
-     patchShebangs build0.sh
-     substituteInPlace build0.sh \
-       --replace-fail "source ci/version.sh" "echo \"${finalAttrs.version}\" > version"
-+
-+    # LFortran links LLD and LLVM statically, globbing libLLVM*.a. Our LLVM is
-+    # built with Polly, so libLLVMLTO.a references getPollyPluginInfo(), which
-+    # only libPolly.a provides (llvm-config --link-static --libs lto lists
-+    # -lPolly -lPollyISL). Include the Polly archives in that glob.
-+    substituteInPlace src/bin/CMakeLists.txt \
-+      --replace-fail \
-+        'file(GLOB _llvm_static_libs "''${LLVM_LIBRARY_DIR}/libLLVM*.a")' \
-+        'file(GLOB _llvm_static_libs "''${LLVM_LIBRARY_DIR}/libLLVM*.a" "''${LLVM_LIBRARY_DIR}/libPolly*.a")'
-   '';
- 
-   preCheck = ''
-@@ -105,8 +123,12 @@ stdenv.mkDerivation (finalAttrs: {
-   doCheck = true;
- 
-   # clang links executables; `-g` runs llvm-dwarfdump (and dsymutil on Darwin).
-+  # Default to the external driver: LFortran's built-in LLD cannot discover a
-+  # Nix toolchain (see disabledTests above). Users can still pass
-+  # `--linker=lld` explicitly.
-   postInstall = ''
-     wrapProgram $out/bin/lfortran \
-+      --set-default LFORTRAN_LINKER clang \
-       --prefix PATH : ${
-         lib.makeBinPath [
-           llvmPackages.clang
+GitHub: https://github.com/NixOS/nixpkgs/pull/603278
+base-commit: a263d0bc0d53e171ab48db6e0411c59436749888
