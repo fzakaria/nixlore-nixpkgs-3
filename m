@@ -1,45 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rudenkornk" <rudenkornk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] viu: 1.6.1 -> 1.7.0
-Date: Wed, 16 Dec 2026 12:53:12 +0000
-Message-ID: <603190.patch.95dfa87684b2@nixpkgs.nixlore.dev>
-In-Reply-To: <603190@nixpkgs.nixlore.dev>
-References: <603190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] register custom XKB layouts with IBus
+Date: Wed, 16 Dec 2026 12:53:20 +0000
+Message-ID: <600069.c7771296428@nixpkgs.nixlore.dev>
+In-Reply-To: <600069@nixpkgs.nixlore.dev>
+References: <600069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603190/commits/95dfa87684b2afc780920c24101194a287a91e16
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600069#issuecomment-7771296428
+X-GitHub-Login: rudenkornk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/viu/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/vi/viu/package.nix b/pkgs/by-name/vi/viu/package.nix
-index c3431d4d2296..ae4bcbdeeda1 100644
---- a/pkgs/by-name/vi/viu/package.nix
-+++ b/pkgs/by-name/vi/viu/package.nix
-@@ -8,19 +8,19 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "viu";
--  version = "1.6.1";
-+  version = "1.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "atanunq";
-     repo = "viu";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+6oo6cJ0L3XuMWZL/8DEKMk6PI7D5IcfoemqIQiOJto=";
-+    hash = "sha256-kHSDLCfkkp9qCTNdWbT33tlnQgyEb57ZRZcWCdYPq7c=";
-   };
- 
-   # tests need an interactive terminal
-   doCheck = false;
- 
--  cargoHash = "sha256-gqMG3ATyGTx54Q43Hquc8A/H8fhdgVP1JLh5FGtWTTU=";
-+  cargoHash = "sha256-AzvvTGJPVXcietfnnqVwblXfTO+8jDdiFPQs5cTITU4=";
- 
-   buildFeatures = lib.optional withSixel "sixel";
-   buildInputs = lib.optional withSixel libsixel;
+@jtojnar may I ask you to take a look?
