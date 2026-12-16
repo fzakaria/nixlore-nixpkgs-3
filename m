@@ -1,29 +1,24 @@
 From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nori, nori-cli: init at 1.3.5
-Date: Tue, 15 Dec 2026 21:30:00 +0000
-Message-ID: <585652.rc4937101487@nixpkgs.nixlore.dev>
+Date: Wed, 16 Dec 2026 17:14:39 +0000
+Message-ID: <585652.rc4950046947@nixpkgs.nixlore.dev>
 In-Reply-To: <585652.patch.9c81d9c99929@nixpkgs.nixlore.dev>
 References: <585652@nixpkgs.nixlore.dev> <585652.patch.9c81d9c99929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585652#discussion_r4937101487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585652#discussion_r4950046947
 X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215213000.Nmx6XKmzEJXnGHaY3EI5xMT4jxgf8QbcZMJYStB5F9E@z>
+Message-ID: <20261216171439.3-rHBGuUvsHkT7AjfhQotzvLXNaV5givRN3j0I8Iwas@z>
 
-> diff --git a/pkgs/by-name/no/nori/package.nix b/pkgs/by-name/no/nori/package.nix
-> @@ -0,0 +1,157 @@
-> [...]
-> +    description = "Desktop music player for Navidrome, Subsonic, YouTube Music, SoundCloud and local files";
-> +    homepage = "https://norifm.com";
-> +    changelog = "https://github.com/norifm/nori/blob/v${common.version}/CHANGELOG.md";
-> +    license = lib.licenses.agpl3Plus;
-> +    maintainers = with lib.maintainers; [ juanqp07 ];
-> +    mainProgram = "nori";
-> +    platforms = [ "x86_64-linux" ];
-> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+> diff --git a/pkgs/by-name/no/nori-cli/package.nix b/pkgs/by-name/no/nori-cli/package.nix
 
-I assume this was added for the Skia part that gets pulled in, if thats the case thats fine, but it also need the from source equivalent since the program itself is compiled by the package.
-Making a little comment behind each of these for what they apply to is good practice
+If this is truely just a copy of the upstream file, its better to use cargoHash instead of a cargoLock file.
+
+I mentioned this in my last review, but you didnt answer to that, probably missed it.
+
+Same goes for the other package of course.
+
+So is there a reason this needs to be a cargo.lock file?
