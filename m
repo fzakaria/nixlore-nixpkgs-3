@@ -1,34 +1,24 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildMozillaMach: only use full LTO on x86_64-linux
-Date: Wed, 16 Dec 2026 14:23:48 +0000
-Message-ID: <603216.patch.6125e1866431@nixpkgs.nixlore.dev>
-In-Reply-To: <603216@nixpkgs.nixlore.dev>
-References: <603216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.11] libsoup_3: 3.8.1 -> 3.8.2
+Date: Wed, 16 Dec 2026 14:23:51 +0000
+Message-ID: <603217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603216/commits/6125e18664317705eee79ba1aa8e9dd4e1ff9a61
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603217
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This follows upstream defaults and could reduce the bottlenecks we see on
-aarch64-linux infrastructure.
----
- pkgs/build-support/build-mozilla-mach/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Bot-based backport to `staging-26.11`, triggered by a label in #603040.
 
-diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
-index 4a65592a600c..33ee9c638487 100644
---- a/pkgs/build-support/build-mozilla-mach/default.nix
-+++ b/pkgs/build-support/build-mozilla-mach/default.nix
-@@ -488,7 +488,8 @@ buildStdenv.mkDerivation {
-   ]
-   # LTO is done using clang and lld.
-   ++ lib.optionals enableLTO [
--    "--enable-lto=cross,full" # Cross-Language LTO
-+    # compare lto() in build/moz.configure/lto-pgo.configure
-+    "--enable-lto=cross,${if stdenv.hostPlatform.isx86_64 then "full" else "thin"}" # Cross-Language LTO
-     "--enable-linker=lld"
-   ]
-   ++ lib.optional (isElfhackPlatform stdenv) (enableFeature enableElfhack "elf-hack")
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603217
+base-commit: d57083eab0a87fc935264d367f47e34998fe9d1d
