@@ -1,42 +1,27 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.eliot: 1.19.0 -> 1.19.1
-Date: Wed, 16 Dec 2026 10:15:58 +0000
-Message-ID: <603135.patch.7c394bd911c9@nixpkgs.nixlore.dev>
-In-Reply-To: <603135@nixpkgs.nixlore.dev>
-References: <603135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xiphos: 4.5.0 -> 4.5.1
+Date: Wed, 16 Dec 2026 10:16:15 +0000
+Message-ID: <603016.c7767070005@nixpkgs.nixlore.dev>
+In-Reply-To: <603016@nixpkgs.nixlore.dev>
+References: <603016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603135/commits/7c394bd911c9d71c25a7215f8d50e3d1cde218c6
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603016#issuecomment-7767070005
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/itamarst/eliot/compare/1.19.0...1.19.1
+## `nixpkgs-review` result
 
-Changelog: https://github.com/itamarst/eliot/blob/refs/tags/1.19.1/docs/source/news.rst
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603016`
+Commit: `23d3b79f1c4d43a8b5b9e74eefa6c38f85939397`
+
 ---
- pkgs/development/python-modules/eliot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/eliot/default.nix b/pkgs/development/python-modules/eliot/default.nix
-index 7bf9dbffeae4..e1adaa4b7d21 100644
---- a/pkgs/development/python-modules/eliot/default.nix
-+++ b/pkgs/development/python-modules/eliot/default.nix
-@@ -28,14 +28,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "eliot";
--  version = "1.19.0";
-+  version = "1.19.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "itamarst";
-     repo = "eliot";
-     tag = finalAttrs.version;
--    hash = "sha256-S7yjfyBE9eRmUT410PYSfKlrJtCaaFpOX+PPp1JjtyU=";
-+    hash = "sha256-VIewls3Fb9goLD5u1erKmuFVE8FfeI2U9QNwi8jT3oc=";
-   };
- 
-   build-system = [
+  ✅ 1 package built:
+
+- xiphos
