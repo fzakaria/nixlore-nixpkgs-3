@@ -1,24 +1,15 @@
-From: "repparw" <repparw@users.noreply.github.com>
+From: "seberm" <seberm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Numba: no cuda support detected?
-Date: Wed, 16 Dec 2026 17:50:28 +0000
-Message-ID: <365262.c7780326452@nixpkgs.nixlore.dev>
-In-Reply-To: <365262@nixpkgs.nixlore.dev>
-References: <365262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.11] clightning: 26.06.10 -> 26.06.11
+Date: Wed, 16 Dec 2026 17:51:00 +0000
+Message-ID: <602841.c7780340759@nixpkgs.nixlore.dev>
+In-Reply-To: <602841@nixpkgs.nixlore.dev>
+References: <602841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365262#issuecomment-7780326452
-X-GitHub-Login: repparw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602841#issuecomment-7780340759
+X-GitHub-Login: seberm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think [this commit](https://github.com/NixOS/nixpkgs/commit/ae55d117806227628a8dedcccebd113d83fff6f4) fixed this and didn't tag it?
-
-#603304 · `python3Packages.numbaWithCuda` · Numba 0.67.0 · Colab Tesla T4 · driver 580.82.07 · `LD_LIBRARY_PATH` · CUDA 13.5
-
-```text
-cuda.is_available(): True
-libs.test(): True
-```
-
-Assisted-by: OpenAI Codex (GPT-6.3-astra) · Nix · Python · Google Colab CLI
+There is a new hotfix clightning release (https://github.com/ElementsProject/lightning/releases/tag/v26.06.12) , let's continue in https://github.com/NixOS/nixpkgs/pull/603301
