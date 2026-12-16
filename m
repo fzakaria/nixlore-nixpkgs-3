@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttop: 1.6.2 -> 1.8.1
-Date: Wed, 16 Dec 2026 05:53:32 +0000
-Message-ID: <603015.merged.1797400412@nixpkgs.nixlore.dev>
-In-Reply-To: <603015@nixpkgs.nixlore.dev>
-References: <603015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging-next] libvpx: avoid spaces in configureFlags for darwin/cygwin
+Date: Wed, 16 Dec 2026 05:53:55 +0000
+Message-ID: <602731.merged.1797400435@nixpkgs.nixlore.dev>
+In-Reply-To: <602731@nixpkgs.nixlore.dev>
+References: <602731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603015
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602731
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aef55dedcd32e64f1d8fb738d9858db75b00c2b4.
+Merged into staging-next as 7eff192ba81ad0f8eec8650ea7285f46d49068b9.
