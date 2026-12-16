@@ -1,15 +1,15 @@
-From: "dishu305" <dishu305@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freedv: wrap binary to include numpy in PYTHONPATH
-Date: Wed, 16 Dec 2026 08:44:15 +0000
-Message-ID: <603107.patch.71bddf530b04@nixpkgs.nixlore.dev>
-In-Reply-To: <603107@nixpkgs.nixlore.dev>
-References: <603107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.11] repath-studio: 0.4.29 -> 0.4.31
+Date: Wed, 16 Dec 2026 09:11:53 +0000
+Message-ID: <602965.merged.1797412313@nixpkgs.nixlore.dev>
+In-Reply-To: <602965@nixpkgs.nixlore.dev>
+References: <602965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603107/commits/71bddf530b043cee676028635dc941f1446918c3
-X-GitHub-Login: dishu305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602965
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 71bddf530b043cee676028635dc941f1446918c3 is not available, so this message has no patch.]
+Merged into release-26.11 as c5164f2bf34410a5498925b95263b4b93f34d17c.
