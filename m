@@ -1,10 +1,12 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [26.05] epiphany: fix several CVEs
-Date: Wed, 16 Dec 2026 20:46:48 +0000
-Message-ID: <603403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] epiphany: fix several CVEs
+Date: Wed, 16 Dec 2026 20:46:49 +0000
+Message-ID: <603403.patch.09aa4d1b5fd1@nixpkgs.nixlore.dev>
+In-Reply-To: <603403@nixpkgs.nixlore.dev>
+References: <603403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603403/commits/09aa4d1b5fd1b3ed6409b7f5b7fb3a31da03ac9a
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,54 +15,60 @@ Content-Transfer-Encoding: 8bit
 This fixes the following security issues:
 
 CVE-2026-115683
-Closes https://github.com/NixOS/nixpkgs/issues/581364
+https://github.com/NixOS/nixpkgs/issues/581364
 https://gitlab.gnome.org/GNOME/epiphany/-/work_items/2978
 
 CVE-2026-118598
-Closes https://github.com/NixOS/nixpkgs/issues/581716
+https://github.com/NixOS/nixpkgs/issues/581716
 https://gitlab.gnome.org/GNOME/epiphany/-/work_items/2976
 
 CVE-2026-118599
-Closes https://github.com/NixOS/nixpkgs/issues/581717
+https://github.com/NixOS/nixpkgs/issues/581717
 https://gitlab.gnome.org/GNOME/epiphany/-/work_items/2988
 
 CVE-2026-94291
 https://gitlab.gnome.org/GNOME/epiphany/-/work_items/2952
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603403
-base-commit: b421c5b912f3d907d3f701e4f4d67470e0964771
+ pkgs/by-name/ep/epiphany/package.nix | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+
+diff --git a/pkgs/by-name/ep/epiphany/package.nix b/pkgs/by-name/ep/epiphany/package.nix
+index 53fa22c276ac..becf5f274e5f 100644
+--- a/pkgs/by-name/ep/epiphany/package.nix
++++ b/pkgs/by-name/ep/epiphany/package.nix
+@@ -5,6 +5,7 @@
+   meson,
+   ninja,
+   gettext,
++  fetchpatch,
+   fetchurl,
+   pkg-config,
+   gtk4,
+@@ -50,6 +51,27 @@ stdenv.mkDerivation (finalAttrs: {
+     # Upstream issue: https://gitlab.gnome.org/GNOME/epiphany/-/work_items/2897
+     # Upstream PR: https://gitlab.gnome.org/GNOME/epiphany/-/merge_requests/2123
+     ./CVE-2026-18487.patch
++
++    (fetchpatch {
++      name = "CVE-2026-115683.patch";
++      url = "https://gitlab.gnome.org/GNOME/epiphany/-/commit/6007c3981e3217b86d4e1936d813e5c17f0a0f3d.patch";
++      hash = "sha256-RX4EaBBKc1I9K2NqCQm+oiamyUcohd7lI5IrsJ/H/u4=";
++    })
++    (fetchpatch {
++      name = "CVE-2026-118598.patch";
++      url = "https://gitlab.gnome.org/GNOME/epiphany/-/commit/d2dc4a73a3725589daaebde238474f1b476a8306.patch";
++      hash = "sha256-kT9dZUM7FDgXsJF0Wz1pAiIDzrCUMHQHntFAYoeRLMg=";
++    })
++    (fetchpatch {
++      name = "CVE-2026-118599.patch";
++      url = "https://gitlab.gnome.org/GNOME/epiphany/-/commit/22433332f7e4a5e085d506f472705493b76750ce.patch";
++      hash = "sha256-pz/mAzLNEaz2J8EeAPb62m2oirJ742DbzbglwK6aSCY=";
++    })
++    (fetchpatch {
++      name = "CVE-2026-94291.patch";
++      url = "https://gitlab.gnome.org/GNOME/epiphany/-/commit/2b577758dad60fce3c1d2680405fc9343d0463ca.patch";
++      hash = "sha256-/y+uqCylBgBFLzvE5rk4r1Jc0MIUVJ+jynxGvH9i/sM=";
++    })
+   ];
+ 
+   nativeBuildInputs = [
