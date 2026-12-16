@@ -1,15 +1,24 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nam-shub-of-enki: 0-unstable-2026-11-13 -> 0-unstable-2026-12-14
-Date: Wed, 16 Dec 2026 12:18:11 +0000
-Message-ID: <603037.merged.1797423491@nixpkgs.nixlore.dev>
-In-Reply-To: <603037@nixpkgs.nixlore.dev>
-References: <603037@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] nam-shub-of-enki: 0-unstable-2026-11-13 -> 0-unstable-2026-12-14
+Date: Wed, 16 Dec 2026 12:18:36 +0000
+Message-ID: <603175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603037
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603175
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 768c2a66f0d8cdd4cef66495f9ec2779579bfe45.
+Bot-based backport to `release-26.11`, triggered by a label in #603037.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603175
+base-commit: ecd10aad2fb794107114e059f55ecffd7a481275
