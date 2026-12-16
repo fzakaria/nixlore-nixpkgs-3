@@ -1,43 +1,23 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Sander-Mirck" <Sander-Mirck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ocrmypdf: 17.14.2 -> 17.15.1
-Date: Tue, 15 Dec 2026 00:08:50 +0000
-Message-ID: <602577.patch.ff47a1a81e9d@nixpkgs.nixlore.dev>
-In-Reply-To: <602577@nixpkgs.nixlore.dev>
-References: <602577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apery: fix build by using material evaluator
+Date: Wed, 16 Dec 2026 19:36:30 +0000
+Message-ID: <603340.rc4952009804@nixpkgs.nixlore.dev>
+In-Reply-To: <603340.rc4951959220@nixpkgs.nixlore.dev>
+References: <603340@nixpkgs.nixlore.dev> <603340.rc4951959220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602577/commits/ff47a1a81e9d142f7bb52add22e139966f7b26d5
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603340#discussion_r4952009804
+X-GitHub-Login: Sander-Mirck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ocrmypdf/OCRmyPDF/compare/v17.14.2...v17.15.1
+> diff --git a/pkgs/by-name/ap/apery/package.nix b/pkgs/by-name/ap/apery/package.nix
+> @@ -16,10 +16,18 @@ rustPlatform.buildRustPackage {
+>      repo = "apery_rust";
+>      rev = "8e64bc427bff033a38f1b60b9013ad2d62f88db7";
+>      hash = "sha256-Y8IBZISutXNgbuc7/qhNoiwYDCP6M9ukhu48t3oZM18=";
+> -    # The submodule includes evaluation files for the installCheckPhase
+> -    fetchSubmodules = true;
 
-Changelog: https://github.com/ocrmypdf/OCRmyPDF/blob/v17.15.1/docs/releasenotes/version17.md
----
- pkgs/development/python-modules/ocrmypdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/ocrmypdf/default.nix b/pkgs/development/python-modules/ocrmypdf/default.nix
-index 13667c627803..bef18ca228d1 100644
---- a/pkgs/development/python-modules/ocrmypdf/default.nix
-+++ b/pkgs/development/python-modules/ocrmypdf/default.nix
-@@ -39,7 +39,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "ocrmypdf";
--  version = "17.14.2";
-+  version = "17.15.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -52,7 +52,7 @@ buildPythonPackage (finalAttrs: {
-     postFetch = ''
-       rm "$out/.git_archival.txt"
-     '';
--    hash = "sha256-5HGkwF98L7TnFP2WjJfowD4BCttMnBhCEjXWInbQwjU=";
-+    hash = "sha256-B2S8ZhECLowjdvXo+a/9buuc2kS5Hu1pJi9IWEE+NG4=";
-   };
- 
-   patches = [
+Thanks, #603374 looks like the better fix, since it keeps kppt working. I'll close this one.
