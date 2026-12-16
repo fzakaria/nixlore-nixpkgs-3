@@ -1,15 +1,17 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad-testing-small: 10.0-2026-11-20 -> 10.0-2026-12-15
-Date: Wed, 16 Dec 2026 00:22:11 +0000
-Message-ID: <592833.c7754455772@nixpkgs.nixlore.dev>
-In-Reply-To: <592833@nixpkgs.nixlore.dev>
-References: <592833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arcanist: patch php and sh shebangs
+Date: Wed, 16 Dec 2026 00:22:15 +0000
+Message-ID: <601317.c7754457095@nixpkgs.nixlore.dev>
+In-Reply-To: <601317@nixpkgs.nixlore.dev>
+References: <601317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592833#issuecomment-7754455772
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601317#issuecomment-7754457095
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> Diffoscope shows new shebangs and store paths changes. Also rg for shebangs, all the ones that are left are in a **test** directory, so seems fine to leave them.
+
+They are also not marked as executable, which was part of my `find` / `grep` strategy.
