@@ -1,151 +1,57 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-music-kontrollers.synthpod: unstable-2021-10-22 -> 0.1.6715
-Date: Wed, 16 Dec 2026 09:57:00 +0000
-Message-ID: <603127.patch.1eedbf255a7f@nixpkgs.nixlore.dev>
-In-Reply-To: <603127@nixpkgs.nixlore.dev>
-References: <603127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] novalist: only add ROCm libraries to the backend FHS env with rocmSupport
+Date: Wed, 16 Dec 2026 09:59:03 +0000
+Message-ID: <603128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603127/commits/1eedbf255a7f1189a44a25dc55979e67f2216c15
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603128
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- .../audio/open-music-kontrollers/synthpod.nix | 121 ++++++++++++------
- 1 file changed, 82 insertions(+), 39 deletions(-)
+`novalist`'s backend FHS environment always pulled in the ROCm runtime libraries (`clr`, `rccl`, `miopen`, `rocblas`, ...), so every `novalist` closure contained the ROCm stack and every ROCm change rebuilt it (spotted by @anund in #600067). They are now only added with `config.rocmSupport`. Built with `rocmSupport = true`, the derivation is unchanged.
 
-diff --git a/pkgs/applications/audio/open-music-kontrollers/synthpod.nix b/pkgs/applications/audio/open-music-kontrollers/synthpod.nix
-index ed3c03f7de44..56c212e59906 100644
---- a/pkgs/applications/audio/open-music-kontrollers/synthpod.nix
-+++ b/pkgs/applications/audio/open-music-kontrollers/synthpod.nix
-@@ -1,45 +1,88 @@
- {
--  callPackage,
--  lilv,
-+  lib,
-+  stdenv,
-+  fetchgit,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  cairo,
-+  fontconfig,
-+  glew,
-+  libGL,
-+  libGLU,
-   libjack2,
--  alsa-lib,
--  zita-alsa-pcmi,
-+  libvterm-neovim,
-+  libx11,
-   libxcb,
--  xcbutilxrm,
-+  libxcb-wm,
-+  libxext,
-+  lilv,
-+  lv2,
-+  makeFontsConf,
-+  serd,
-+  sord,
-   sratom,
--  gtk2,
--  qt5,
--  libvterm-neovim,
--  robodoc,
--  cmake,
--  ...
--}@args:
--
--callPackage ./generic.nix (
--  args
--  // {
--    pname = "synthpod";
--    version = "unstable-2021-10-22";
--
--    url = "https://git.open-music-kontrollers.ch/lv2/synthpod/snapshot/synthpod-6f284bdad882037a522c120af92b96d8abf2de60.tar.xz";
--    sha256 = "sha256-59WBlOKum5Pcmq2CfFfRHCNEa8uPCoBk0kSjFlIcypw=";
--
--    additionalBuildInputs = [
--      lilv
--      libjack2
--      alsa-lib
--      zita-alsa-pcmi
--      libxcb
--      xcbutilxrm
--      sratom
--      gtk2
--      qt5.qtbase
--      qt5.wrapQtAppsHook
--      libvterm-neovim
--      robodoc
--      cmake
--    ];
-+  xcbutilxrm,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "synthpod";
-+  version = "0.1.6715";
-+
-+  src = fetchgit {
-+    url = "https://git.ventosus.ch/synthpod";
-+    rev = "54c285cfe0fbd80dc574101a8a2952cf3374fc38";
-+    hash = "sha256-DDx/OGjX+xO6H0L+wSrlFEi8f0kozQ9Jm6mLlo07q6s=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    fontconfig
-+    meson
-+    ninja
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    cairo
-+    fontconfig
-+    glew
-+    libGL
-+    libGLU
-+    libjack2
-+    libvterm-neovim
-+    libx11
-+    libxcb
-+    libxcb-wm
-+    libxext
-+    lilv
-+    lv2
-+    serd
-+    sord
-+    sratom
-+    xcbutilxrm
-+  ];
-+
-+  nativeCheckInputs = [
-+    lv2
-+    sord
-+  ];
-+
-+  doCheck = true;
-+
-+  # d2tk's tests check with fc-list that its fonts are installed; they are
-+  # bundled in the source
-+  env.FONTCONFIG_FILE = makeFontsConf {
-+    fontDirectories = [ "${finalAttrs.src}/subprojects/d2tk/ttf" ];
-+  };
- 
-+  meta = {
-     description = "Lightweight Nonlinear LV2 Plugin Container";
--  }
--)
-+    homepage = "https://www.ventosus.ch/synthpod/";
-+    license = lib.licenses.artistic2;
-+    maintainers = [ lib.maintainers.magnetophon ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
+cc @qf0xb: AMD users who rely on the ROCm torch wheels in the AI/Speech extensions now need `rocmSupport = true`. Let me know if you'd prefer a package argument instead.
+
+This change was written with AI assistance (Claude Code). I reviewed it.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603128
+base-commit: 9164c30eb3ec7a24b0c70117f68fd8dc077ab07f
