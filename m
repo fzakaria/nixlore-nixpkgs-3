@@ -1,21 +1,16 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support/dotnet: get rid of all uses of `rec`
-Date: Wed, 16 Dec 2026 02:44:24 +0000
-Message-ID: <602808.c7757295836@nixpkgs.nixlore.dev>
-In-Reply-To: <602808@nixpkgs.nixlore.dev>
-References: <602808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/installer/cd-dvd/iso-image: Move config out of bash code
+Date: Wed, 16 Dec 2026 19:10:41 +0000
+Message-ID: <567389.c7782531958@nixpkgs.nixlore.dev>
+In-Reply-To: <567389@nixpkgs.nixlore.dev>
+References: <567389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602808#issuecomment-7757295836
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567389#issuecomment-7782531958
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216191041.BY6nWCL1xoh9yUkHit3KarSlTqflKAfX_15u7lQoT2Q@z>
 
-> tested by building ilspycmd and rhythia, in both cases nothing but that drv rebuilt, so this causes no changes in the outputs
-
-> only tested on aarch64-linux, I'm hoping that it's the same on x86_64-linux, though please test as well before merging
-
-This doesn't change any packages on either platform, so I think we're okay there.
-
-Is this part of some global effort to phase out `rec`?  I see some recent examples of removing `rec`, but none that resort to using `lib.fix`.
+A test for… what? A test for things actually getting moved is nonsense… That the installer continues to work? See all the VM tests under `nixosTests.installer` (which I have run, see the OP). An example of the generated configs before & after, and a diff between them, was provided here: https://github.com/NixOS/nixpkgs/pull/567389#issuecomment-5940628727
