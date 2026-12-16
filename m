@@ -1,50 +1,53 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "corngood-bot" <corngood-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pythonnet: fix build
-Date: Wed, 16 Dec 2026 02:34:59 +0000
-Message-ID: <603034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pythonnet: fix build
+Date: Wed, 16 Dec 2026 02:48:50 +0000
+Message-ID: <603034.c7757378477@nixpkgs.nixlore.dev>
+In-Reply-To: <603034@nixpkgs.nixlore.dev>
+References: <603034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603034
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603034#issuecomment-7757378477
+X-GitHub-Login: corngood-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216023459.jGVZvyYlK51yWvv4AiykCMKxVP0vpGzQNemLM7-3Vig@z>
+Message-ID: <20261216024850.ayV6M7mzj7LyT9sZzLGkjjxbdD6bhxq1FLhvdqI5Mng@z>
 
-## Things done
+## :x: `nixpkgs-review` result
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+Command: `nixpkgs-review pr 603034 --tests`
+Commit: [`a4be7775c79540749ef8e57afeec88484451b73c`](https://github.com/NixOS/nixpkgs/commit/a4be7775c79540749ef8e57afeec88484451b73c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a4be7775c79540749ef8e57afeec88484451b73c..pull/603034/head))
+Merge: [`9a26eef30c720948bb361e8a405dbb1ff53813c3`](https://github.com/NixOS/nixpkgs/commit/9a26eef30c720948bb361e8a405dbb1ff53813c3)
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Logs: https://github.com/corngood/nixpkgs-review-gha/actions/runs/49702838905/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603034
-base-commit: b0095011e97684a67090bce8fe6212e34b483493
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- python313Packages.pythonnet
+
+  :white_check_mark: 1 package built:
+
+- python313Packages.clr-loader
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- python313Packages.clr-loader
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- python313Packages.pythonnet
+
+  :white_check_mark: 1 package built:
+
+- python313Packages.clr-loader
