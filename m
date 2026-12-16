@@ -1,27 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] exiftool: 13.60 -> 13.68
-Date: Wed, 16 Dec 2026 17:40:50 +0000
-Message-ID: <602959.c7780053763@nixpkgs.nixlore.dev>
-In-Reply-To: <602959@nixpkgs.nixlore.dev>
-References: <602959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ntfy-sh: restart on failure, bind capability only when needed
+Date: Wed, 16 Dec 2026 17:40:52 +0000
+Message-ID: <579553.r6376842867@nixpkgs.nixlore.dev>
+In-Reply-To: <579553@nixpkgs.nixlore.dev>
+References: <579553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602959#issuecomment-7780053763
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579553#pullrequestreview-6376842867
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Deployed on my system, seams to do what it says it does.
 
-Command: `nixpkgs-review pr 602959 --package exiftool`
-Commit: `d9dd234372092318dc836e2d71b5aceb60459511`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- exiftool
+Reviewed-by: mBornand <mBornand@users.noreply.github.com>
