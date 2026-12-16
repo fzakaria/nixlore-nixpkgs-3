@@ -1,49 +1,36 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_jasmin-compiler:_2026.09.0_=E2=86=92_2026.09.1?=
-Date: Wed, 16 Dec 2026 05:45:57 +0000
-Message-ID: <603065@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_jasmin-compiler:_2026.09.0_=E2=86=92_2026.09.1?=
+Date: Wed, 16 Dec 2026 05:45:58 +0000
+Message-ID: <603065.patch.392a9e5e52b0@nixpkgs.nixlore.dev>
+In-Reply-To: <603065@nixpkgs.nixlore.dev>
+References: <603065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603065/commits/392a9e5e52b0d3b8b5d65a16e2600e1fc252dbca
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603065
-base-commit: bb463d6c503ec012d5804824fc99ab260a733d58
+ pkgs/by-name/ja/jasmin-compiler/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ja/jasmin-compiler/package.nix b/pkgs/by-name/ja/jasmin-compiler/package.nix
+index 5a1c116b1a97..983d8e134b38 100644
+--- a/pkgs/by-name/ja/jasmin-compiler/package.nix
++++ b/pkgs/by-name/ja/jasmin-compiler/package.nix
+@@ -10,11 +10,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "jasmin-compiler";
+-  version = "2026.09.0";
++  version = "2026.09.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/jasmin-lang/jasmin/releases/download/v${finalAttrs.version}/jasmin-compiler-v${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-Ef7Fce+597Okf+oyS04qaCieC3OyJI0jfszxObUhgZA=";
++    hash = "sha256-XYdXZ7wZoLfJlvQYZEn8dxjI5GiEUe4ijnWChxYpkjM=";
+   };
+ 
+   nativeBuildInputs = with ocamlPackages; [
