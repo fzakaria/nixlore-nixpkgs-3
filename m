@@ -1,15 +1,17 @@
-From: "justDeeevin" <justDeeevin@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grimoire-deadlock: 1.35.1 -> 1.36.0
-Date: Wed, 16 Dec 2026 23:25:44 +0000
-Message-ID: <602324.c7789142453@nixpkgs.nixlore.dev>
-In-Reply-To: <602324@nixpkgs.nixlore.dev>
-References: <602324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {make-tarball.nix,nixos/channel}: group similar files in the tarballs
+Date: Wed, 16 Dec 2026 23:27:12 +0000
+Message-ID: <599530.c7789174127@nixpkgs.nixlore.dev>
+In-Reply-To: <599530@nixpkgs.nixlore.dev>
+References: <599530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602324#issuecomment-7789142453
-X-GitHub-Login: justDeeevin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599530#issuecomment-7789174127
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I could have sworn I got a successful build... Oh well. Thanks for catching the problem. I'll make those other two fixes as well.
+> Yeah, deduplicating the four places (nixos, nixpkgs, pkgs-lib, infra) would be for the best.
+
+I think we can just change those other places to not unpack + repack the tarball into a directory tree, but instead just decompress into a .tar and append the new file(s).
