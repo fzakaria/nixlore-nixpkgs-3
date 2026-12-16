@@ -1,52 +1,41 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] daqp: 0.9.1 -> 0.12.1, python3Packages.daqp: 0.9.1 -> 0.12.1 - #603330
-Date: Wed, 16 Dec 2026 19:04:57 +0000
-Message-ID: <603349@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.daqp: 0.9.1 -> 0.12.1
+Date: Wed, 16 Dec 2026 19:04:59 +0000
+Message-ID: <603349.patch.d050c46fd3b2@nixpkgs.nixlore.dev>
+In-Reply-To: <603349@nixpkgs.nixlore.dev>
+References: <603349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603349/commits/d050c46fd3b2383b4ec558e33d12773d8db9a347
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216190457.a1AFcFs0587hI7vYczJKBKEq3xIC2OJSXpQtxl7PD8Y@z>
+Message-ID: <20261216190459.r0vlvEgCCWgsBn3KCyg4Z6_w7rKyYIC9oNOANbxEf0U@z>
 
-follows #603330
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Diff: https://github.com/darnstrom/daqp/compare/v0.9.1...v0.12.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603349
-base-commit: dc2cf96c128bc42021b75bfa8b1c99537aa2970a
+ pkgs/development/python-modules/daqp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/daqp/default.nix b/pkgs/development/python-modules/daqp/default.nix
+index 64400265384f..c7c80e479f84 100644
+--- a/pkgs/development/python-modules/daqp/default.nix
++++ b/pkgs/development/python-modules/daqp/default.nix
+@@ -9,14 +9,14 @@
+ }:
+ buildPythonPackage (finalAttrs: {
+   pname = "daqp";
+-  version = "0.9.1";
++  version = "0.12.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "darnstrom";
+     repo = "daqp";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ms+N/m33zqO0qgtQykOI++eCkDPf50qf8lbi+tO5ae0=";
++    hash = "sha256-a76FkkHW9XpVjRBmHVGiuVRRUUUCoXl3e29dScAR+7I=";
+   };
+ 
+   # Don't try to `rmtree` to "Cleanup C-source"
