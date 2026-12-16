@@ -1,52 +1,24 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-check: disable test
-Date: Wed, 16 Dec 2026 20:23:20 +0000
-Message-ID: <603382.c7784582982@nixpkgs.nixlore.dev>
-In-Reply-To: <603382@nixpkgs.nixlore.dev>
-References: <603382@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] edhm-ui: 3.0.75 -> 3.0.76
+Date: Wed, 16 Dec 2026 20:23:25 +0000
+Message-ID: <603395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603382#issuecomment-7784582982
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603395
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #603023.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 603382 --checkout commit`
-Commit: `22b513095fce97226679a59a1bc919d77d90462d`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-darwin`
-
-  ⏩ 1 package marked as broken and skipped:
-
-- calibre-web
-
-  ⏩ 3 packages present in ofBorg's evaluation, but not found in the checkout:
-
-- keeper-commander
-- python313Packages.gcovr
-- python314Packages.gcovr
-
-  ✅ 16 packages built:
-
-- gcovr
-- netgen (python314Packages.netgen-mesher)
-- octoprint
-- python313Packages.flask-limiter
-- python313Packages.netgen-mesher
-- python313Packages.pytest-check
-- python313Packages.staticjinja
-- python314Packages.flask-limiter
-- python314Packages.hebg
-- python313Packages.hebg
-- python314Packages.pytest-check
-- python314Packages.staticjinja
-- staticjinja
-- python313Packages.libretranslate
-- python314Packages.libretranslate
-- libretranslate
+GitHub: https://github.com/NixOS/nixpkgs/pull/603395
+base-commit: 5d38a5e3aedf0568074e4d78ffa8a63b54c7c7bb
