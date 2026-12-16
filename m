@@ -1,51 +1,40 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atheme: 7.2.12-unstable-2026-08-18 -> 7.2.12-unstable-2026-11-10
-Date: Wed, 16 Dec 2026 23:57:59 +0000
-Message-ID: <603456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atheme: 7.2.12-unstable-2026-08-18 -> 7.2.12-unstable-2026-11-10
+Date: Wed, 16 Dec 2026 23:58:00 +0000
+Message-ID: <603456.patch.4c89d1defd11@nixpkgs.nixlore.dev>
+In-Reply-To: <603456@nixpkgs.nixlore.dev>
+References: <603456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603456/commits/4c89d1defd114ed07da7f65daf1f2d53b0ecfce7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/atheme/atheme/compare/88de242f4755394746444c7bd28da15127d976d2...bf55352ddf7ecdacc9c3f7058c5ba05f28887676
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603456
-base-commit: ad0dbcd5901b0be3e730e4507721aef010908859
+ pkgs/by-name/at/atheme/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/at/atheme/package.nix b/pkgs/by-name/at/atheme/package.nix
+index 3dfa23fe249b..d8c0a7a11507 100644
+--- a/pkgs/by-name/at/atheme/package.nix
++++ b/pkgs/by-name/at/atheme/package.nix
+@@ -16,13 +16,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "atheme";
+-  version = "7.2.12-unstable-2026-08-18";
++  version = "7.2.12-unstable-2026-11-10";
+ 
+   src = fetchFromGitHub {
+     owner = "atheme";
+     repo = "atheme";
+-    rev = "88de242f4755394746444c7bd28da15127d976d2";
+-    hash = "sha256-fX86+8I96FiysiCNJNCFK682GM0T5UJHpA7FjqKNbnE=";
++    rev = "bf55352ddf7ecdacc9c3f7058c5ba05f28887676";
++    hash = "sha256-bGEtRkTJb9umb2yPr/8I3CwsOCKlvJD+PTJ/zoTETOo=";
+     # for modules and pinned libmowgli
+     fetchSubmodules = true;
+     # configure checks for git tree
