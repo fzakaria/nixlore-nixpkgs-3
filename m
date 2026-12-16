@@ -1,15 +1,15 @@
-From: "pmdlang" <pmdlang@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pmd-lang: init at 1.0.28
-Date: Wed, 16 Dec 2026 11:48:41 +0000
-Message-ID: <603133.c7769600726@nixpkgs.nixlore.dev>
-In-Reply-To: <603133@nixpkgs.nixlore.dev>
-References: <603133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] obs-studio-plugins: update 6 plugins to latest
+Date: Wed, 16 Dec 2026 11:49:26 +0000
+Message-ID: <503182.c7769619398@nixpkgs.nixlore.dev>
+In-Reply-To: <503182@nixpkgs.nixlore.dev>
+References: <503182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603133#issuecomment-7769600726
-X-GitHub-Login: pmdlang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503182#issuecomment-7769619398
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pmd-lang
+This PR has been superseded :)
