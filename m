@@ -11,5 +11,6 @@ X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216230511.hqOpQuMIXiUrg9ByWJysxml1BQc94tMU4hnVJxw6R4U@z>
 
-I will look at this on the weekend, thanks for the rapport!
+I will look at this on the weekend, thanks for the rapport! Also, please disclose your LLM usage.
