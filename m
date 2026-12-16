@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.custom_icons: 1.0.2 -> 1.1.1
-Date: Wed, 16 Dec 2026 06:32:01 +0000
-Message-ID: <603080.patch.d021004bdb80@nixpkgs.nixlore.dev>
-In-Reply-To: <603080@nixpkgs.nixlore.dev>
-References: <603080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luarocks-packages-updater: format output with the checkout's treefmt
+Date: Wed, 16 Dec 2026 06:33:33 +0000
+Message-ID: <601907.c7761624181@nixpkgs.nixlore.dev>
+In-Reply-To: <601907@nixpkgs.nixlore.dev>
+References: <601907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603080/commits/d021004bdb806470f49839a49b2115456b605b3a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601907#issuecomment-7761624181
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../home-assistant/custom-components/custom_icons/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> luarocks-packages-updater formatted generated-packages.nix with whichever nixfmt it was built with,for example the channel's in nix-shell -p luarocks-packages-updater
 
-diff --git a/pkgs/servers/home-assistant/custom-components/custom_icons/package.nix b/pkgs/servers/home-assistant/custom-components/custom_icons/package.nix
-index 9b4bef2b9c63..d819ff0477c6 100644
---- a/pkgs/servers/home-assistant/custom-components/custom_icons/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/custom_icons/package.nix
-@@ -7,13 +7,13 @@
- buildHomeAssistantComponent (finalAttrs: {
-   owner = "thomasloven";
-   domain = "custom_icons";
--  version = "1.0.2";
-+  version = "1.1.1";
- 
-   src = fetchFromGitHub {
-     inherit (finalAttrs) owner;
-     repo = "hass-custom_icons";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RJ9lfEFzKIFacOkOBlpS+7YJjHFxxRNmOQtIxt0Z8ks=";
-+    hash = "sha256-xmpdwsSZO/3hFyQxZyE/JMWOZLkc+Ojs0NJ05HEWVBI=";
-   };
- 
-   meta = {
+so basically if you use an outdated luarocks-packages-updater, you get outdated formatting ? ci/treefmt.nix refers to nixpkgs' treefmt, it's not overriden so tying our implementation to ci/default.nix in python code changes a build time decision into a runtime one. At least the former triggers an error before use.
+
+So maybe it's best we replace nixfmt in pkgs/by-name/lu/luarocks-packages-updater/package.nix with the treefmt from ci/default.nix ? and we run treefmt instead of nixfmt so we get nixf-diagnose as well ?
+
+>  Package sets kept outside Nixpkgs still use nixfmt.
+
+That's nice since it's a usage I would like to keep (and use from times to times). I would check before merging though.
