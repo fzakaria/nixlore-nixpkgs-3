@@ -1,15 +1,17 @@
-From: "NotHr" <NotHr@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zasper: init at 2.3.1
-Date: Wed, 16 Dec 2026 16:01:30 +0000
-Message-ID: <598685.c7777145657@nixpkgs.nixlore.dev>
-In-Reply-To: <598685@nixpkgs.nixlore.dev>
-References: <598685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.luasandbox: 4.1.4 -> 4.2.1
+Date: Wed, 16 Dec 2026 16:03:10 +0000
+Message-ID: <598366.r6375093270@nixpkgs.nixlore.dev>
+In-Reply-To: <598366@nixpkgs.nixlore.dev>
+References: <598366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598685#issuecomment-7777145657
-X-GitHub-Login: NotHr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598366#pullrequestreview-6375093270
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for the review, fixed and squashed. pls check again when free
+Approved.
+
+Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
