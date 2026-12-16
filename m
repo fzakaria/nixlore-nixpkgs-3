@@ -1,32 +1,33 @@
 From: "pmdlang" <thuong@pmdlang.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] pmd-lang: init at 1.0.28
-Date: Wed, 16 Dec 2026 10:08:01 +0000
-Message-ID: <603133.patch.87f9a3bac148@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] pmd-lang: init at 1.0.28
+Date: Wed, 16 Dec 2026 10:08:02 +0000
+Message-ID: <603133.patch.ae187fbb6893@nixpkgs.nixlore.dev>
 In-Reply-To: <603133@nixpkgs.nixlore.dev>
 References: <603133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603133/commits/87f9a3bac148f5a0fc50252c60e98776192214a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603133/commits/ae187fbb68931789cfea2798e527b5c8bf04e688
 X-GitHub-Login: pmdlang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216100801.4gcnnx_bhin3uCQFoyQ0crewHEHLp1C4MP5-CLYwUEE@z>
+Message-ID: <20261216100802.JhUvKOIzRgI0AvrGeHROPkdbF0vk-MWlVgkc9DVy_tQ@z>
 
+Add structured attributes to pmd-lang package.
 ---
- pkgs/by-name/pm/pmd-lang/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/pm/pmd-lang/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/pm/pmd-lang/package.nix b/pkgs/by-name/pm/pmd-lang/package.nix
-index 11a91e266b2c..f3541a0569cb 100644
+index f3541a0569cb..91f62de0a26d 100644
 --- a/pkgs/by-name/pm/pmd-lang/package.nix
 +++ b/pkgs/by-name/pm/pmd-lang/package.nix
-@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
-     hash = "sha256-FueOd9mdG408b+l5P2Tu87qvTPXt8UOWxSuKuskSxWQ=";
-   };
+@@ -9,6 +9,8 @@ rustPlatform.buildRustPackage rec {
+   pname = "pmd-lang";
+   version = "1.0.28";
  
--  cargoHash = lib.fakeHash;
-+  cargoHash = "sha256-nelFm+AauEQROPQjifdMMd87xQ8qXnDkqXR3e+/De0Y=";
- 
-   # Statically linked SQLite amalgamation (see build.rs).
-   PMD_STATIC_SQLITE = "1";
++  __structuredAttrs = true;
++
+   src = fetchFromGitHub {
+     owner = "PMD-Lang";
+     repo = "pmd";
