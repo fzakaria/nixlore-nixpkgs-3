@@ -1,16 +1,18 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] voicedeck: init at 0.2.7
-Date: Wed, 16 Dec 2026 07:36:05 +0000
-Message-ID: <602780.c7762938679@nixpkgs.nixlore.dev>
-In-Reply-To: <602780@nixpkgs.nixlore.dev>
-References: <602780@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild-ng: --specialisation fails when used with --target-host and --build-host
+Date: Wed, 16 Dec 2026 13:03:17 +0000
+Message-ID: <603183.c7771562281@nixpkgs.nixlore.dev>
+In-Reply-To: <603183@nixpkgs.nixlore.dev>
+References: <603183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602780#issuecomment-7762938679
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603183#issuecomment-7771562281
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216073605.LE7IRVEWmT5FejB_2zNGZNtncBkxTFT_ItZBUcE1XCw@z>
+Message-ID: <20261216130317.ybOgO4EVennSr7YugkHKGEbuAf_0Oe1F3tKmIN5NXw0@z>
 
-We have other packages built from source that use Tauri. That would be preferred.
+Can you open a PR? I think that we can probably remove that check, it is kinda redundant.
+
+Edit: actually I think we need to keep that check for rollbacks.
