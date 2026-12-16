@@ -1,23 +1,23 @@
 From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mautrix-slack: 26.11 -> 26.12, use goolm by default
-Date: Wed, 16 Dec 2026 18:23:35 +0000
-Message-ID: <603324@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mautrix-meta: 26.11 -> 26.12, use goolm by default
+Date: Wed, 16 Dec 2026 18:32:10 +0000
+Message-ID: <603332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603332
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216182335.0-muBSLEIOIljkTyVN19vnBJ_g74YprJPOMnxN2tjbo@z>
+Message-ID: <20261216183210.cs6SBMoF8PaYJ02NZmGXr5Oj2YDs7jbDJZ-yd2fknWw@z>
 
 [Release post](https://mau.fi/blog/2026-12-mautrix-release/)
-[Release notes](https://github.com/mautrix/slack/releases/tag/v0.2612.0)
-[Diff](https://github.com/mautrix/slack/compare/v0.2611.0...v0.2612.0)
+[Release notes](https://github.com/mautrix/meta/releases/tag/v0.2612.0)
+[Diff](https://github.com/mautrix/meta/compare/v0.2611.0...v0.2612.0)
 
 goolm is now the default for the mautrix ecosystem. I believe the best route is to enable it by default in nixos-unstable, and leave libolm as default for 26.11.
 
-- 26.11: #603326
+- 26.11: #603333
 
 ## Things done
 
@@ -31,7 +31,7 @@ goolm is now the default for the mautrix ecosystem. I believe the best route is 
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [x] Package update: when the change is major or breaking.
@@ -54,5 +54,5 @@ goolm is now the default for the mautrix ecosystem. I believe the best route is 
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603324
+GitHub: https://github.com/NixOS/nixpkgs/pull/603332
 base-commit: aba83e0fd8321f856c4f4a80a171b61fc5173774
