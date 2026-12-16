@@ -1,23 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.11] json-glib: fix CVE-2026-120194
-Date: Wed, 16 Dec 2026 16:15:50 +0000
-Message-ID: <601360.r6375329123@nixpkgs.nixlore.dev>
-In-Reply-To: <601360@nixpkgs.nixlore.dev>
-References: <601360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildMozillaMach: only use full LTO on x86_64-linux
+Date: Wed, 16 Dec 2026 16:15:55 +0000
+Message-ID: <603216.c7777584075@nixpkgs.nixlore.dev>
+In-Reply-To: <603216@nixpkgs.nixlore.dev>
+References: <603216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601360#pullrequestreview-6375329123
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603216#issuecomment-7777584075
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- Change should be acceptable for the release
-- After rebasing on the merge base between `release-26.11` and `staging-26.11` (58783916956033374705897fdee2b5c3d3a6cb02 at the time of writing), built on platform:
-  - `x86_64-linux` — `json-glib`, `json-glib.tests`, `ibus`
-  - `aarch64-linux` — `json-glib`, `json-glib.tests`, `ibus`
-  - `aarch64-darwin` — `json-glib`
-
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+Perhaps we should target `staging-next` to avoid adding relatively lots of aarch64-linux work?
