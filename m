@@ -1,50 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-python.python: 2026.10.0 -> 2026.14.0
-Date: Wed, 16 Dec 2026 17:14:53 +0000
-Message-ID: <603283.patch.fd180a788895@nixpkgs.nixlore.dev>
-In-Reply-To: <603283@nixpkgs.nixlore.dev>
-References: <603283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.svg2tikz: 3.3.6 -> 3.4.0
+Date: Wed, 16 Dec 2026 17:14:21 +0000
+Message-ID: <603282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603283/commits/fd180a788895da8a69621602beaf62078b537a67
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603282
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216171421.dor8wvdxHV_TSl9WNnbTQdsTrhmK-XkLSZt_2UEOOGs@z>
+
+Diff: https://github.com/xyz2tex/svg2tikz/compare/v3.3.6...v3.4.0
+
+Changelog: https://github.com/xyz2tex/svg2tikz/blob/v3.4.0/CHANGELOG.md
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../vscode/extensions/ms-python.python/default.nix        | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix b/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix
-index d88989b0b40d..a903d22a747d 100644
---- a/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix
-@@ -15,15 +15,15 @@
- let
-   supported = {
-     x86_64-linux = {
--      hash = "sha256-moTecxtiLuRA4L2XmWX2p1d6+ki+psPUJX2IZe/HR4A=";
-+      hash = "sha256-PFmvXxQUN5MCpYRDb+I8FzXOKGn+7wY1Bdhb+WnARAo=";
-       arch = "linux-x64";
-     };
-     aarch64-linux = {
--      hash = "sha256-IYRyvDR4HCCcK1TpUNPZ7GjHelefPBi0xPHJlG14uDg=";
-+      hash = "sha256-6FOBwgYnGXIWbDaN92/AuS8K9h93KnrZ8QrOXS4nyEA=";
-       arch = "linux-arm64";
-     };
-     aarch64-darwin = {
--      hash = "sha256-HA3Fo+p4Y9y2ZzMY2OL1d/G8yDmRRm+hizKGI+V2qC8=";
-+      hash = "sha256-GM5cBeyGjwexlZZg/qWaXX3Nt0LsmyMVnpwtQTaqJmk=";
-       arch = "darwin-arm64";
-     };
-   };
-@@ -37,7 +37,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = base // {
-     name = "python";
-     publisher = "ms-python";
--    version = "2026.10.0";
-+    version = "2026.14.0";
-   };
- 
-   buildInputs = [ icu ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/603282
+base-commit: b3cf001ec0e05b094a97056cc97d3c659a9a77a5
