@@ -1,15 +1,15 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust-analyzer-unwrapped: 2026-12-07 -> 2026-12-14
-Date: Wed, 16 Dec 2026 19:01:32 +0000
-Message-ID: <603226.merged.1797447692@nixpkgs.nixlore.dev>
-In-Reply-To: <603226@nixpkgs.nixlore.dev>
-References: <603226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] claws-mail: 4.4.0 -> 4.4.1
+Date: Wed, 16 Dec 2026 19:01:46 +0000
+Message-ID: <601840.merged.1797447706@nixpkgs.nixlore.dev>
+In-Reply-To: <601840@nixpkgs.nixlore.dev>
+References: <601840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603226
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601840
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc2cf96c128bc42021b75bfa8b1c99537aa2970a.
+Merged into release-26.11 as 79c5e52286d08ade057f7fdda84ab0ee3c41a3f3.
