@@ -1,33 +1,44 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] androidndkPkgs: fix compilation with NDK r30
-Date: Wed, 16 Dec 2026 14:00:57 +0000
-Message-ID: <603199.c7773234409@nixpkgs.nixlore.dev>
-In-Reply-To: <603199@nixpkgs.nixlore.dev>
-References: <603199@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: git.tests with `withBreakingChanges = true` and incoming default hash change
+Date: Wed, 16 Dec 2026 14:02:44 +0000
+Message-ID: <589545.c7773283967@nixpkgs.nixlore.dev>
+In-Reply-To: <589545@nixpkgs.nixlore.dev>
+References: <589545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603199#issuecomment-7773234409
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/589545#issuecomment-7773283967
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216140057.QTzmG-ZryQOCJW726WPBzh3FoqbSml3tzoYiZNOfP2E@z>
 
-## `nixpkgs-review` result
+Repro on 5845f98838c9 (current nixpkgs-unstable):
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```bash
+nix-build \
+    --arg overlays '[ (final: prev: {
+        git = (
+          prev.git.overrideAttrs { 
+            version = "2.98.0-rc2";
+            src = final.fetchurl {
+              url = "https://www.kernel.org/pub/software/scm/git/testing/git-2.98.0.rc2.tar.xz";
+              hash = "sha256-3Tpmztkh2h7kqglxTv3RR0nyci28iCtzJ/GFws9aM2A=";
+            };
+          }).override {
+            doInstallCheck = false;
+            withBreakingChanges = true;
+          };
+      }) ]' \
+    -A gitMinimal.tests.collect-rev
+```
 
-Command: `nixpkgs-review pr 603199 --additional-package pkgsCross.aarch64-android-prebuilt.hello --additional-package pkgsCross.armv7a-android-prebuilt.hello`
-Commit: `c91d8c244c8e73bc57cce2cf4d1f2959042a37cf`
+Output:
 
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- pkgsCross.aarch64-android-prebuilt.hello
-- pkgsCross.armv7a-android-prebuilt.hello
-
----
-
-`hello` also builds with androidNdkVersion = "29" and androidSdkVersion = "35".
+```
+Initialized empty Git repository in /nix/store/j1bdj51wj4llm4651rx3crnbhk0607qa-collect-rev-nix-source-salted-c304ynbyirjv/.git/
+fatal: invalid refspec '+refs/tags/2.3.15^{}:refs/tags/2.3.15^{}'
+fatal: couldn't find remote ref 9d9dbe6ed05854e03811c361a3380e09183f4f4a
+ERROR: `git fetch' failed.
+This might be due to the dumb transfer protocol not supporting shallow fetch or no-tag cloning. Trying with `--tags' and without `--depth=1'...
+fatal: mismatched algorithms: client sha256; server sha1
+```
