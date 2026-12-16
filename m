@@ -1,16 +1,16 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] bulwark: 1.14.2 -> 1.25.1, nixos/bulwark: update & improve module, add themes support, bulwark-plugins: add missing plugins from extension store, update
-Date: Mon, 14 Dec 2026 10:49:13 +0000
-Message-ID: <574920.c7696057751@nixpkgs.nixlore.dev>
+Date: Wed, 16 Dec 2026 08:14:53 +0000
+Message-ID: <574920.c7763794085@nixpkgs.nixlore.dev>
 In-Reply-To: <574920@nixpkgs.nixlore.dev>
 References: <574920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#issuecomment-7696057751
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#issuecomment-7763794085
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214104913.7Xy9O1i5cq9ulJ3ShQlTbC5_rzK_BFJVFkoc7BM-sPY@z>
+Message-ID: <20261216081453.I7MOioJU67EdW3LoopOuOCqgjIfs5AYK4AcumLIQNwo@z>
 
-Deployed this pr on my server. Works great.
+There is v1.23.0 already https://github.com/bulwarkmail/webmail/releases/tag/1.23.0 which includes a few security fixes.
