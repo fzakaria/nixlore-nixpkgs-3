@@ -1,39 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-debug-toolbar: 8.0.0 -> 9.0.0
-Date: Wed, 16 Dec 2026 06:20:03 +0000
-Message-ID: <603076.patch.e642bdf19518@nixpkgs.nixlore.dev>
-In-Reply-To: <603076@nixpkgs.nixlore.dev>
-References: <603076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cartes: init at 3-unstable-2026-12-15
+Date: Wed, 16 Dec 2026 06:21:05 +0000
+Message-ID: <602816.rc4941641645@nixpkgs.nixlore.dev>
+In-Reply-To: <602816.rc4935813151@nixpkgs.nixlore.dev>
+References: <602816@nixpkgs.nixlore.dev> <602816.rc4935813151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603076/commits/e642bdf195180ef4db99cfb8ebc5690fedc56a40
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602816#discussion_r4941641645
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-debug-toolbar/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ca/cartes/osmand-icons/default.nix b/pkgs/by-name/ca/cartes/osmand-icons/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +in
+> +
+> +stdenvNoCC.mkDerivation {
+> +  name = "cartes-osmand-icons";
+> +  __structuredAttrs = true;
+> +  strictDeps = true;
+> +
+> +  src = fetchFromGitea {
 
-diff --git a/pkgs/development/python-modules/django-debug-toolbar/default.nix b/pkgs/development/python-modules/django-debug-toolbar/default.nix
-index 8f8bb77efe9b..9d4395933f80 100644
---- a/pkgs/development/python-modules/django-debug-toolbar/default.nix
-+++ b/pkgs/development/python-modules/django-debug-toolbar/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-debug-toolbar";
--  version = "8.0.0";
-+  version = "9.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "django-commons";
-     repo = "django-debug-toolbar";
-     tag = version;
--    hash = "sha256-OwMul+wGKLU9LwybsCtqV51lp/CQvexP0TWJSg8E3iQ=";
-+    hash = "sha256-aw0fXXPDIL1a4UAG1mtAqCmn3WZoQAKIzv1DYkmEWfw=";
-   };
- 
-   postPatch = ''
+I think you missed this instance in pkgs/by-name/ca/cartes/osmand-icons/default.nix
+
+Also please resolve this comment once you push it.
+
+To further support why using fetchFromCodeberg is better see https://github.com/NixOS/nixpkgs/pull/483216#pullrequestreview-3731219159
+
+And no it is not extreme, codeberg is not using Gitea, it is a hard fork Forgejo. Gitea and Forgejo both diverge from each other already, requiring special conditional handling in their nixos modules. It's not unreasonable for the fetchers to diverge, see for eg. https://github.com/NixOS/nixpkgs/pull/513072
