@@ -1,26 +1,17 @@
 From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] obs-studio{,-plugins}: move to by-name
-Date: Wed, 16 Dec 2026 03:07:42 +0000
-Message-ID: <601677.rc4940218531@nixpkgs.nixlore.dev>
-In-Reply-To: <601677.patch.a4d00baf3a39@nixpkgs.nixlore.dev>
-References: <601677@nixpkgs.nixlore.dev> <601677.patch.a4d00baf3a39@nixpkgs.nixlore.dev>
+Date: Wed, 16 Dec 2026 03:08:24 +0000
+Message-ID: <601677.r6364188956@nixpkgs.nixlore.dev>
+In-Reply-To: <601677@nixpkgs.nixlore.dev>
+References: <601677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601677#discussion_r4940218531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601677#pullrequestreview-6364188956
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins.nix
-> @@ -0,0 +1,15 @@
-> +{
-> +  lib,
-> +  callPackage,
-> +}:
-> +lib.packagesFromDirectoryRecursive {
-> +  # Add the gaming team to every plugin in the set
+Changes requested.
 
-```suggestion
-  # Add the obs team to every plugin in the set
-```
+Please rebase
