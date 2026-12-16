@@ -1,45 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jerryx0709" <Jerryx0709@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyfaup-rs: 0.4.33 -> 0.4.35
-Date: Wed, 16 Dec 2026 17:10:22 +0000
-Message-ID: <603280.patch.d350955f3c2a@nixpkgs.nixlore.dev>
-In-Reply-To: <603280@nixpkgs.nixlore.dev>
-References: <603280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luau: enable tests, modernize
+Date: Wed, 16 Dec 2026 17:10:42 +0000
+Message-ID: <603281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603280/commits/d350955f3c2ae24cf59d7a2d272a4233e947deaf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603281
+X-GitHub-Login: Jerryx0709
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyfaup-rs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/pyfaup-rs/default.nix b/pkgs/development/python-modules/pyfaup-rs/default.nix
-index c5648ba6a37f..b7498175673c 100644
---- a/pkgs/development/python-modules/pyfaup-rs/default.nix
-+++ b/pkgs/development/python-modules/pyfaup-rs/default.nix
-@@ -8,19 +8,19 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyfaup-rs";
--  version = "0.4.33";
-+  version = "0.4.35";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ail-project";
-     repo = "faup-rs";
-     tag = "pyfaup-rs-v${finalAttrs.version}";
--    hash = "sha256-w/HDAtWhjDadr4SUIizkLy2TG8kxvEnAxVEjYTZ5wRk=";
-+    hash = "sha256-wBtxvy2EwTbYo86jM2enFXmOUcx8f0BQ5v5VT29PMvE=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-fKYFvsHSLcfHi54pjtTjd0Tybq9iXrzJkczIRW2vCt4=";
-+    hash = "sha256-fEw6qeUb4i3v/KgjTdsicxGZrJF/57NmhXa06ayNKr4=";
-   };
- 
-   buildAndTestSubdir = "python";
+Runs the new tests from luau upstream, enables `__structuredAttrs` and `strictDeps` as well as various changes and optimizations.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603281
+base-commit: 3f0d541b716a0468a46d8088e925a47d995e040e
