@@ -1,15 +1,15 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spork: init at 1.3.0
-Date: Thu, 17 Dec 2026 04:53:13 +0000
-Message-ID: <600433.merged.1797483193@nixpkgs.nixlore.dev>
-In-Reply-To: <600433@nixpkgs.nixlore.dev>
-References: <600433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sable-next-unwrapped, sable-next: init at 26.12.2
+Date: Wed, 16 Dec 2026 05:40:36 +0000
+Message-ID: <577286.c7760588561@nixpkgs.nixlore.dev>
+In-Reply-To: <577286@nixpkgs.nixlore.dev>
+References: <577286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600433
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577286#issuecomment-7760588561
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as daf575d562cc7f716fdac9fba2842b433529ec24.
+26.12.3 came out last week.
