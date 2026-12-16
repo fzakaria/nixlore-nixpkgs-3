@@ -1,53 +1,51 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildRustCrate: fix rustc and cargo override optimization
-Date: Wed, 16 Dec 2026 19:46:11 +0000
-Message-ID: <603381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildRustCrate: fix rustc and cargo override optimization
+Date: Wed, 16 Dec 2026 19:46:12 +0000
+Message-ID: <603381.patch.f63977387190@nixpkgs.nixlore.dev>
+In-Reply-To: <603381@nixpkgs.nixlore.dev>
+References: <603381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603381/commits/f639773871907aff1b5e545cc5eab0046cfd03c7
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even if both rustc and cargo are overridden, the previous code would still evaluate pkgsBuildBuild.rustc. Make the nix code even lazier, to avoid evaluating pkgsBuildBuild/pkgsBuildHost if both rustc and cargo are provided.
+Even if both rustc and cargo are overridden, the previous code would
+still evaluate pkgsBuildBuild.rustc. Make the nix code even lazier, to
+avoid evaluating pkgsBuildBuild/pkgsBuildHost if both rustc and cargo
+are provided.
 
-This isn't really a problem today (at least within nixpkgs), but this change unlocks the possibility of `pkgs.rustc` depending on a derivation built using `buildRustCrate`. See #578400 for more discussion on why this will be needed for upki + openssl integration.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603381
-base-commit: ec49845aaf0c090d3bf3462bb5dacb0ea10cd202
+ pkgs/top-level/all-packages.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0faf80b2f067..16bb9aa74e3b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3673,15 +3673,14 @@ with pkgs;
+         stdenv = stdenvNoCC; # Some build targets without libc will fail to evaluate with a normal stdenv.
+       }
+       // (
+-        if targetAlreadyIncluded then
++        let
+           # Optimization
+-          {
+-            inherit (pkgsBuildBuild) rustc cargo;
+-          }
+-        else
+-          {
+-            inherit (pkgsBuildHost) rustc cargo;
+-          }
++          pkgsRust = if targetAlreadyIncluded then pkgsBuildBuild else pkgsBuildHost;
++        in
++        {
++          rustc = pkgsRust.rustc;
++          cargo = pkgsRust.cargo;
++        }
+       )
+     );
+   buildRustCrateHelpers = callPackage ../build-support/rust/build-rust-crate/helpers.nix { };
