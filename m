@@ -1,58 +1,63 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mautrix-gmessages: 26.11 -> 26.12, use goolm by default
-Date: Wed, 16 Dec 2026 17:42:09 +0000
-Message-ID: <603297@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mautrix-gmessages: use goolm, drop libolm support
+Date: Wed, 16 Dec 2026 17:42:11 +0000
+Message-ID: <603297.patch.a375f1e2d2fe@nixpkgs.nixlore.dev>
+In-Reply-To: <603297@nixpkgs.nixlore.dev>
+References: <603297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603297/commits/a375f1e2d2fec33a9cd110cb43246d1e700db682
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216174209.qfTT8o1wu0sEjkDNpHDpk7sFQv7e-84pu-DcaHiCYr4@z>
-
-[Release post](https://mau.fi/blog/2026-12-mautrix-release/)
-[Release notes](https://github.com/mautrix/gmessages/releases/tag/v0.2612.0)
-[Diff](https://github.com/mautrix/gmessages/compare/v0.2611.0...v0.2612.0)
-
-goolm is now the default for the mautrix ecosystem. I believe the best route is to enable it by default in nixos-unstable, and leave libolm as default for 26.11. 
-
-- 26.11: https://github.com/NixOS/nixpkgs/pull/603303
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603297
-base-commit: a21c478708dcc4b1b178e37f838a86866e6d970b
+ doc/release-notes/rl-2705.section.md          |  2 ++
+ pkgs/by-name/ma/mautrix-gmessages/package.nix | 10 ----------
+ 2 files changed, 2 insertions(+), 10 deletions(-)
+
+diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+index 0325004f6add..f15fe0add983 100644
+--- a/doc/release-notes/rl-2705.section.md
++++ b/doc/release-notes/rl-2705.section.md
+@@ -52,6 +52,8 @@
+ 
+ - `egglog` has been updated from 0.4.0 to 3.0.0, with breaking language changes. See the [upstream changelog](https://github.com/egraphs-good/egglog/blob/v3.0.0/CHANGELOG.md).
+ 
++- `mautrix-gmessages` has been updated to 26.12, which now builds with goolm by default, and the `withGoolm` argument was removed.
++
+ - `suitesparse` no longer builds GraphBLAS, LAGraph and Mongoose. Use `suitesparse-graphblas`, `suitesparse-lagraph` and `mongoose` instead.
+ 
+ - `sherpa-onnx` has been updated to 2.0, which no longer embeds espeak-ng and piper-phonemize. Text-to-speech callers that relied on piper models have to phonemize outside the library and pass `phoneme_codepoints` or `tokens` instead of `text`.
+diff --git a/pkgs/by-name/ma/mautrix-gmessages/package.nix b/pkgs/by-name/ma/mautrix-gmessages/package.nix
+index af903b2d0412..3ba6f8296b5c 100644
+--- a/pkgs/by-name/ma/mautrix-gmessages/package.nix
++++ b/pkgs/by-name/ma/mautrix-gmessages/package.nix
+@@ -2,16 +2,9 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
+-  olm,
+   nix-update-script,
+   testers,
+   mautrix-gmessages,
+-  # This option enables the use of an experimental pure-Go implementation of the
+-  # Olm protocol instead of libolm for end-to-end encryption. Using goolm is not
+-  # recommended by the mautrix developers, but they are interested in people
+-  # trying it out in non-production-critical environments and reporting any
+-  # issues they run into.
+-  withGoolm ? false,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+@@ -35,9 +28,6 @@ buildGoModule (finalAttrs: {
+     "main.Tag=${finalAttrs.tag}"
+   ];
+ 
+-  buildInputs = lib.optional (!withGoolm) olm;
+-  tags = lib.optional (!withGoolm) "libolm";
+-
+   doCheck = true;
+ 
+   passthru = {
