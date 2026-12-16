@@ -1,29 +1,25 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "samooyo" <samooyo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] tangled-knot, tangled-bobbin, tangled-spindle: init at 1.20.2
-Date: Wed, 23 Dec 2026 21:00:27 +0000
-Message-ID: <605737.rc5038553718@nixpkgs.nixlore.dev>
-In-Reply-To: <605737.patch.727aa556d46a@nixpkgs.nixlore.dev>
-References: <605737@nixpkgs.nixlore.dev> <605737.patch.727aa556d46a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] foundry: 1.8.6 -> 1.10.0
+Date: Wed, 16 Dec 2026 17:08:16 +0000
+Message-ID: <590855.r6376286758@nixpkgs.nixlore.dev>
+In-Reply-To: <590855@nixpkgs.nixlore.dev>
+References: <590855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#discussion_r5038553718
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590855#pullrequestreview-6376286758
+X-GitHub-Login: samooyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216170816.Ed0K6oFtOYSLH5zbHmKNYWSzI-yoX_YCri2Ms0CH4B8@z>
 
-> diff --git a/pkgs/by-name/ta/tangled-knot/package.nix b/pkgs/by-name/ta/tangled-knot/package.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +  __darwinAllowLocalNetworking = true;
-> +
-> +  passthru = {
-> +    tests.nixos = nixosTests.tangled-knot;
-> +    updateScript = nix-update-script {
-> +      extraArgs = [
-> +        "--version-regex"
-> +        "v(\\d+\\.\\d+\\.\\d+)$"
+Approved.
 
-```suggestion
-        "^knot-v(\\d+\\.\\d+\\.\\d+)$"
-```
+Thanks! 
+
+I downloaded both `*-network-identity.json` files at that rev and confirmed their hashes match. `tempo-chainspec` searches the crate directory and every folder above it for these files, so copying them into the vendored crate is enough IMO
+
+nit: `nix-update` won't touch the tempo rev or these two hashes. On a future bump that changes the tempo rev in `Cargo.lock`, the build would still succeed but quietly use the old files.
+Maybe add a comment to say the URL rev must match the `tempo-chainspec` entry in `Cargo.lock`?
+
+Reviewed-by: samooyo <samooyo@users.noreply.github.com>
