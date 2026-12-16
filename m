@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxer-canary-bin: 2026.1205.230414 -> 2026.1213.22758
-Date: Wed, 16 Dec 2026 20:07:39 +0000
-Message-ID: <603328.r6379377742@nixpkgs.nixlore.dev>
-In-Reply-To: <603328@nixpkgs.nixlore.dev>
-References: <603328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wifi-qr: fix hash after upstream re-tagged v0.5
+Date: Wed, 16 Dec 2026 20:07:57 +0000
+Message-ID: <603196.r6379381977@nixpkgs.nixlore.dev>
+In-Reply-To: <603196@nixpkgs.nixlore.dev>
+References: <603196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603328#pullrequestreview-6379377742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603196#pullrequestreview-6379381977
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
