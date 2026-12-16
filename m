@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] trompeloeil: 49 -> 50
-Date: Wed, 16 Dec 2026 12:56:51 +0000
-Message-ID: <603192.patch.fc981b6ed411@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] influxdb-cxx: fix build with trompeloeil 50
+Date: Wed, 16 Dec 2026 12:56:52 +0000
+Message-ID: <603192.patch.a5215a890fb4@nixpkgs.nixlore.dev>
 In-Reply-To: <603192@nixpkgs.nixlore.dev>
 References: <603192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603192/commits/fc981b6ed411a69ea42e45835eb9d2f286ca6379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603192/commits/a5215a890fb49140278117fc4768ebc6ac6fb6a7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216125651.aWU74MLDaB1ZwI5owHF8yd44muZ_GsS3J0uWB47ESPs@z>
 
 ---
- pkgs/by-name/tr/trompeloeil/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/in/influxdb-cxx/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/tr/trompeloeil/package.nix b/pkgs/by-name/tr/trompeloeil/package.nix
-index 78381dc212c7..6908bf2c1ddd 100644
---- a/pkgs/by-name/tr/trompeloeil/package.nix
-+++ b/pkgs/by-name/tr/trompeloeil/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/by-name/in/influxdb-cxx/package.nix b/pkgs/by-name/in/influxdb-cxx/package.nix
+index 74c994a9ca75..6bdad67ea5a9 100644
+--- a/pkgs/by-name/in/influxdb-cxx/package.nix
++++ b/pkgs/by-name/in/influxdb-cxx/package.nix
+@@ -33,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "trompeloeil";
--  version = "49";
-+  version = "50";
+   cmakeFlags = [
+     (lib.cmakeBool "INFLUXCXX_TESTING" finalAttrs.finalPackage.doCheck)
++    (lib.cmakeBool "INFLUXCXX_WERROR" false)
+     (lib.cmakeFeature "CMAKE_CTEST_ARGUMENTS" "-E;BoostSupportTest") # requires network access
+   ];
  
-   src = fetchFromGitHub {
-     owner = "rollbear";
-     repo = "trompeloeil";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-AyTBHsPYaruq0jadifVqOs80YZ5xwajHdHgMINl3i1Q=";
-+    sha256 = "sha256-Dsx62vzt87pB3AfGiNC1X55wcyo9ruajRaA2J25P4Qs=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
