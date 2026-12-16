@@ -1,19 +1,21 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux/common-config: allow drm_log
-Date: Wed, 16 Dec 2026 13:20:08 +0000
-Message-ID: <603195.r6371996478@nixpkgs.nixlore.dev>
-In-Reply-To: <603195@nixpkgs.nixlore.dev>
-References: <603195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srware-iron: init at 159.0.8350-0
+Date: Wed, 16 Dec 2026 13:20:55 +0000
+Message-ID: <603177.c7772124445@nixpkgs.nixlore.dev>
+In-Reply-To: <603177@nixpkgs.nixlore.dev>
+References: <603177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603195#pullrequestreview-6371996478
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603177#issuecomment-7772124445
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Please read the [Automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy)
 
-The PR's base branch is set to `master`, but this PR causes 1420 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Also:
+
+As per [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md)
+
+> Any security-critical fast-moving package such as Chrome or Firefox (or their forks) must have at least one committer among the maintainers, who actively reviews, merges and backports updates.
