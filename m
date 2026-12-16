@@ -1,60 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "TheRobot2105" <TheRobot2105@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] various: use fetchFromCodeberg
-Date: Wed, 16 Dec 2026 12:03:06 +0000
-Message-ID: <603169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.pkief.material-icon-theme: 5.40.0 -> 5.41.0
+Date: Wed, 16 Dec 2026 13:13:25 +0000
+Message-ID: <602226.r6371886412@nixpkgs.nixlore.dev>
+In-Reply-To: <602226@nixpkgs.nixlore.dev>
+References: <602226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603169
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602226#pullrequestreview-6371886412
+X-GitHub-Login: TheRobot2105
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216120306.QKncGnY8msTRVTUItoysZPuP6iJxUB3IdpHKq8tZKKk@z>
 
-- **various: fetchgit with url codeberg.org\* -> fetchFromCodeberg**
-- **various: fetchFromGitea with domain=codeberg.org -> fetchFromCodeberg**
+Approved.
 
-No autorenaming or llm used.
-```console
-$ rg fetchgit (rg codeberg.org --files-with-matches) -C4 -tnix
-$ rg fetchFromGitea -C4 | rg codeberg
-```
-~~Should be ideally 0 rebuilds~~ Nope because `.src` drv changes for `fetchgit -> fetchFromGithub` these are not ca derivations.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/603169
-base-commit: fda8e415709baba6e38eb74fe7cca1f47f36ff4a
+Reviewed-by: TheRobot2105 <TheRobot2105@users.noreply.github.com>
