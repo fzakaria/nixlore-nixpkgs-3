@@ -1,25 +1,18 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] fetchPnpmCache: init
-Date: Tue, 16 Jun 2026 17:59:10 +0000
-Message-ID: <531657.rc3422917259@nixpkgs.nixlore.dev>
+Date: Wed, 16 Dec 2026 21:02:40 +0000
+Message-ID: <531657.rc4953195127@nixpkgs.nixlore.dev>
 In-Reply-To: <531657.patch.f4f5b4e5d41c@nixpkgs.nixlore.dev>
 References: <531657@nixpkgs.nixlore.dev> <531657.patch.f4f5b4e5d41c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657#discussion_r3422917259
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657#discussion_r4953195127
+X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260616175910.SzBYC2j5DMk5Ta1h5fGl9DBTCNzzmbhtLCq1-p4p2qU@z>
+Message-ID: <20261216210240.En4J9d63aKw-ZrR5QxwsmEYqzYbEtT2dte6AHmY6Bcs@z>
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2911,6 +2911,11 @@ with pkgs;
->      pnpmConfigHook
->      ;
->  
-> +  inherit (callPackages ../build-support/node/fetch-pnpm-cache { })
-> +    fetchPnpmCache
-> +    pnpmCacheConfigHook
+> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
 
-I think this should probably go in `by-name`
+Please use one sentence per line.
