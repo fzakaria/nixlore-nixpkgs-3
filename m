@@ -1,15 +1,15 @@
 From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mautrix-twitter: init at 26.12
-Date: Wed, 16 Dec 2026 19:15:06 +0000
-Message-ID: <603360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mautrix-zulip: init at 25.11-unstable-2026-11-25
+Date: Wed, 16 Dec 2026 19:15:10 +0000
+Message-ID: <603361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603361
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216191506.qhnWFm1bkRy_scNj0wC0GIaiZHBeNPusz4A_NoIkSNs@z>
+Message-ID: <20261216191510.9kE3hnendWZE_yT6lKJOityM_O2Yxvp2iNpH_NWmhPo@z>
 
 Adds a package for [mautrix-twitter](https://github.com/mautrix/twitter).
 
@@ -26,7 +26,7 @@ Split out & simplified from https://github.com/NixOS/nixpkgs/pull/579016.
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -50,5 +50,5 @@ Split out & simplified from https://github.com/NixOS/nixpkgs/pull/579016.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603360
+GitHub: https://github.com/NixOS/nixpkgs/pull/603361
 base-commit: 4ed1442bad4c02ecda785e84b8e3f1055bba8f96
