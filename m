@@ -1,34 +1,26 @@
-From: "Katja Ramona Sophie Kwast (zaphyra)" <git@zaphyra.eu>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gomuks-web: 26.11.1 -> 26.12
-Date: Wed, 16 Dec 2026 16:49:00 +0000
-Message-ID: <603265.patch.bfb62664477a@nixpkgs.nixlore.dev>
-In-Reply-To: <603265@nixpkgs.nixlore.dev>
-References: <603265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux-voice-assistant: init at 2.2.1, python3Packages.pymicro-wakeword: init at 2.5.0, python3Packages.pymicro-features: init at 2.0.2
+Date: Wed, 16 Dec 2026 16:49:05 +0000
+Message-ID: <602655.r6375952902@nixpkgs.nixlore.dev>
+In-Reply-To: <602655@nixpkgs.nixlore.dev>
+References: <602655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603265/commits/bfb62664477a23dfc0d6a6e87425c7dc7fd788d9
-X-GitHub-Login: katjakwast
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602655#pullrequestreview-6375952902
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/gomuks/gomuks/releases/tag/v0.2612.0
----
- pkgs/by-name/go/gomuks-web/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/go/gomuks-web/package.nix b/pkgs/by-name/go/gomuks-web/package.nix
-index 0532ca06f9fa..b9c0405ec416 100644
---- a/pkgs/by-name/go/gomuks-web/package.nix
-+++ b/pkgs/by-name/go/gomuks-web/package.nix
-@@ -11,8 +11,8 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gomuks-web";
--  version = "26.11.1";
--  tag = "v0.2611.1";
-+  version = "26.12";
-+  tag = "v0.2612.0";
- 
-   src = fetchFromGitHub {
-     owner = "gomuks";
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
