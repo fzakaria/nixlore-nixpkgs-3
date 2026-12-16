@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildMozillaMach: only use full LTO on x86_64-linux
-Date: Wed, 16 Dec 2026 16:15:55 +0000
-Message-ID: <603216.c7777584075@nixpkgs.nixlore.dev>
-In-Reply-To: <603216@nixpkgs.nixlore.dev>
-References: <603216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 3.6.4 -> 3.6.6
+Date: Wed, 16 Dec 2026 16:16:35 +0000
+Message-ID: <600688.merged.1797437795@nixpkgs.nixlore.dev>
+In-Reply-To: <600688@nixpkgs.nixlore.dev>
+References: <600688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603216#issuecomment-7777584075
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600688
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps we should target `staging-next` to avoid adding relatively lots of aarch64-linux work?
+Merged into master as f216dd40f8626e4f4b0b84ac22a556cb5c95e3ae.
