@@ -1,15 +1,63 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "charludo" <charludo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libinput: 1.32.0 -> 1.33.0
-Date: Wed, 16 Dec 2026 14:18:07 +0000
-Message-ID: <602730.merged.1797430687@nixpkgs.nixlore.dev>
-In-Reply-To: <602730@nixpkgs.nixlore.dev>
-References: <602730@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyopen-wakeword: unbreak on aarch64-linux
+Date: Wed, 16 Dec 2026 14:18:35 +0000
+Message-ID: <603213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602730
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603213
+X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36b7c5475881a3daa817b3fad5eb7d9c84094354.
+`pyopen-wakeword` was marked broken on aarch64-linux because its tests segfault inside the vendored `libtensorflowlite_c`. The library itself is fine and the crash only happens in the Nix build sandbox, because it has no `/sys/devices/system/cpu`, causing XNNPACK to crash.
+
+Evidence for this on aarch64 via qemu-user/binfmt:
+- inside the sandbox, `test_process_streaming` segfaults as before
+- the same environment outside the sandbox runs the tests fine
+- hiding `/sys` with `bwrap --tmpfs /sys` reproduces the cpuinfo error and the segfault exactly.
+- "It works on my ~~machine~~ Pi" 😄
+
+`pymicro-wakeword` vendors a byte-identical `libtensorflowlite_c` and is not marked broken.
+
+This PR therefore unbreaks the package on aarch64-linux, but skips the tests there.
+
+This makes `wyoming-openwakeword` (and the [upcoming](https://github.com/NixOS/nixpkgs/pull/602655) `linux-voice-assistant`) available on aarch64-linux, e.g. for Raspberry Pi voice satellites.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603213
+base-commit: 49e307ef0493ba027bf74c154b84fbb6d287eb69
