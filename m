@@ -1,15 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asak: 0.4.0 -> 0.5.1
-Date: Wed, 16 Dec 2026 16:16:35 +0000
-Message-ID: <600692.merged.1797437795@nixpkgs.nixlore.dev>
-In-Reply-To: <600692@nixpkgs.nixlore.dev>
-References: <600692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: extend compile flag "--enable-lto=cross" with parameter "full"
+Date: Wed, 16 Dec 2026 16:16:50 +0000
+Message-ID: <366901.c7777611538@nixpkgs.nixlore.dev>
+In-Reply-To: <366901@nixpkgs.nixlore.dev>
+References: <366901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600692
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366901#issuecomment-7777611538
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8baf4d654f53ccd3ffbbcf557f21c6e67556b01.
+https://github.com/NixOS/nixpkgs/pull/603216
