@@ -1,57 +1,35 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] betterleaks: 1.10.1 -> 2.0.2
-Date: Wed, 16 Dec 2026 09:12:28 +0000
-Message-ID: <603118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] betterleaks: skip pre-release versions in updateScript
+Date: Wed, 16 Dec 2026 09:12:29 +0000
+Message-ID: <603118.patch.90d189deaee5@nixpkgs.nixlore.dev>
+In-Reply-To: <603118@nixpkgs.nixlore.dev>
+References: <603118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603118/commits/90d189deaee544e17f47a97c8248ab88af0bdea6
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-* Refined `upsteScript` to avoid nix-update errors with RC tags. I found this in https://nixpkgs-update-logs.nixos.org/betterleaks/2026-12-15.log
-```
-nix_update.errors.VersionError: Found an unstable version v2.0.0-rc.22, which is being ignored. To update to unstable version, please use '--version=unstable'
-```
-* Dropped shell completions for now. https://github.com/betterleaks/betterleaks/issues/677 is the upstream issue
-
-cc: @fabaff, @sshine https://github.com/NixOS/nixpkgs/pull/547899#issuecomment-5944553279
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Just before v2, there were many RC tags such as v2.0.0-rc.23.
+nix-update treats them as errors.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603118
-base-commit: 9758c2fa64e23d21947b316945730c55fad0de2f
+ pkgs/by-name/be/betterleaks/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/be/betterleaks/package.nix b/pkgs/by-name/be/betterleaks/package.nix
+index a4fba39c077c..186ff26179bf 100644
+--- a/pkgs/by-name/be/betterleaks/package.nix
++++ b/pkgs/by-name/be/betterleaks/package.nix
+@@ -50,7 +50,9 @@ buildGoModule (finalAttrs: {
+   versionCheckProgram = "${placeholder "out"}/bin/betterleaks";
+   versionCheckProgramArg = "version";
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--use-github-releases" ];
++  };
+ 
+   meta = {
+     description = "Scan code for secrets";
