@@ -1,18 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "b12f" <b12f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild-ng: --specialisation fails when used with --target-host and --build-host
-Date: Wed, 16 Dec 2026 13:03:17 +0000
-Message-ID: <603183.c7771562281@nixpkgs.nixlore.dev>
-In-Reply-To: <603183@nixpkgs.nixlore.dev>
-References: <603183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-runner: allow uuid to be null
+Date: Wed, 16 Dec 2026 13:04:48 +0000
+Message-ID: <602985.c7771607769@nixpkgs.nixlore.dev>
+In-Reply-To: <602985@nixpkgs.nixlore.dev>
+References: <602985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603183#issuecomment-7771562281
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602985#issuecomment-7771607769
+X-GitHub-Login: b12f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216130317.ybOgO4EVennSr7YugkHKGEbuAf_0Oe1F3tKmIN5NXw0@z>
 
-Can you open a PR? I think that we can probably remove that check, it is kinda redundant.
-
-Edit: actually I think we need to keep that check for rollbacks.
+A damn I guess I'll have to wait for the forgejo-runner PR
