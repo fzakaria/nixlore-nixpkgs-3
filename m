@@ -1,71 +1,48 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] libxc: upgrade default version 6 -> 7
-Date: Wed, 16 Dec 2026 19:43:55 +0000
-Message-ID: <603378.patch.7cebf77907e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] cp2k: use default libxc
+Date: Wed, 16 Dec 2026 19:43:56 +0000
+Message-ID: <603378.patch.f0bd484c3af5@nixpkgs.nixlore.dev>
 In-Reply-To: <603378@nixpkgs.nixlore.dev>
 References: <603378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603378/commits/7cebf77907e61adb3c6dc6c7e6ed9162934efd83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603378/commits/f0bd484c3af517f294c0684d8e77e9dd326c71f4
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libxc/package.nix   | 2 +-
- pkgs/by-name/li/libxc_6/package.nix | 5 +++++
- pkgs/by-name/li/libxc_7/package.nix | 5 -----
- pkgs/top-level/python-packages.nix  | 2 +-
- 4 files changed, 7 insertions(+), 7 deletions(-)
- create mode 100644 pkgs/by-name/li/libxc_6/package.nix
- delete mode 100644 pkgs/by-name/li/libxc_7/package.nix
+ pkgs/by-name/cp/cp2k/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/li/libxc/package.nix b/pkgs/by-name/li/libxc/package.nix
-index 4e7a7b4992fe..b5cbb85b5e21 100644
---- a/pkgs/by-name/li/libxc/package.nix
-+++ b/pkgs/by-name/li/libxc/package.nix
-@@ -7,7 +7,7 @@
-   gfortran,
-   perl,
-   python3,
--  version ? "6.2.2",
-+  version ? "7.2.1",
- }:
- 
- let
-diff --git a/pkgs/by-name/li/libxc_6/package.nix b/pkgs/by-name/li/libxc_6/package.nix
-new file mode 100644
-index 000000000000..470fa401c505
---- /dev/null
-+++ b/pkgs/by-name/li/libxc_6/package.nix
-@@ -0,0 +1,5 @@
-+{
+diff --git a/pkgs/by-name/cp/cp2k/package.nix b/pkgs/by-name/cp/cp2k/package.nix
+index ed43acdc0193..f9182c0db7e7 100644
+--- a/pkgs/by-name/cp/cp2k/package.nix
++++ b/pkgs/by-name/cp/cp2k/package.nix
+@@ -13,7 +13,7 @@
+   fftw,
+   libint,
+   libvori,
+-  libxc_7,
 +  libxc,
-+}:
-+
-+libxc.override { version = "6.2.2"; }
-diff --git a/pkgs/by-name/li/libxc_7/package.nix b/pkgs/by-name/li/libxc_7/package.nix
-deleted file mode 100644
-index 68e14f1118ef..000000000000
---- a/pkgs/by-name/li/libxc_7/package.nix
-+++ /dev/null
-@@ -1,5 +0,0 @@
--{
--  libxc,
--}:
--
--libxc.override { version = "7.2.1"; }
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f4aac9b95c65..0fcfa0011049 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10078,7 +10078,7 @@ self: super: with self; {
-   };
+   dftd4,
+   simple-dftd3,
+   tblite,
+@@ -134,7 +134,6 @@ let
+         });
  
-   libxc = callPackage ../by-name/li/libxc/python.nix {
--    libxc = pkgs.libxc_7;
-+    libxc = pkgs.libxc;
-   };
- 
-   libxml2 =
+     sirius = sirius.override {
+-      libxc = libxc_7;
+       inherit (self)
+         mctc-lib
+         toml-f
+@@ -199,7 +198,7 @@ stdenv.mkDerivation (finalAttrs: {
+     gsl
+     libint
+     libvori
+-    libxc_7
++    libxc
+     libxsmm
+     mpi
+     spglib
