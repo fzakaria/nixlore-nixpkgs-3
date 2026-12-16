@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rocmPackages.rccl: build with MSCCL++
-Date: Wed, 16 Dec 2026 09:29:16 +0000
-Message-ID: <600067.merged.1797413356@nixpkgs.nixlore.dev>
-In-Reply-To: <600067@nixpkgs.nixlore.dev>
-References: <600067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slurm: 26-11-0-1 -> 26-11-1-1
+Date: Wed, 16 Dec 2026 09:30:03 +0000
+Message-ID: <603073.c7765772376@nixpkgs.nixlore.dev>
+In-Reply-To: <603073@nixpkgs.nixlore.dev>
+References: <603073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600067
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603073#issuecomment-7765772376
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ec0a2562f15ee3235dd177ca5d69eae5622f862.
+@ofborg test slurm
