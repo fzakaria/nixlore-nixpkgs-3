@@ -1,51 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "kiriwalawren" <kiriwalawren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.quart-trio: use finalAttrs
-Date: Wed, 16 Dec 2026 18:49:37 +0000
-Message-ID: <603343.patch.4b50d2e66ea0@nixpkgs.nixlore.dev>
-In-Reply-To: <603343@nixpkgs.nixlore.dev>
-References: <603343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainerr: 3.33.0 -> 3.34.0
+Date: Wed, 16 Dec 2026 18:50:59 +0000
+Message-ID: <603337.r6378026901@nixpkgs.nixlore.dev>
+In-Reply-To: <603337@nixpkgs.nixlore.dev>
+References: <603337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603343/commits/4b50d2e66ea0b835d2243c394e160d3c24370c41
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603337#pullrequestreview-6378026901
+X-GitHub-Login: kiriwalawren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/quart-trio/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/quart-trio/default.nix b/pkgs/development/python-modules/quart-trio/default.nix
-index 332f7a5572b9..d1f8ed4de351 100644
---- a/pkgs/development/python-modules/quart-trio/default.nix
-+++ b/pkgs/development/python-modules/quart-trio/default.nix
-@@ -19,7 +19,7 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "quart-trio";
-   version = "0.13.0";
-   pyproject = true;
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "pgjones";
-     repo = "quart-trio";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-+nK1Ba+aRMlFsniMu0ZaR4pFD6DquMNEAWpXsV/etAY=";
-   };
- 
-@@ -55,8 +55,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Quart-Trio is an extension for Quart to support the Trio event loop";
-     homepage = "https://github.com/pgjones/quart-trio";
--    changelog = "https://github.com/pgjones/quart-trio/blob/${src.tag}/CHANGELOG.rst";
-+    changelog = "https://github.com/pgjones/quart-trio/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ hexa ];
-   };
--}
-+})
+Reviewed-by: kiriwalawren <kiriwalawren@users.noreply.github.com>
