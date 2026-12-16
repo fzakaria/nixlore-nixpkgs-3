@@ -1,4 +1,4 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
 Subject: [PATCH 1/1] pgbouncer: 1.26.1 -> 1.26.2
 Date: Wed, 16 Dec 2026 01:14:05 +0000
@@ -11,5 +11,27 @@ X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216011405.tkkPQiJie7q8NseqoPB-rHhX6UhYtqT3t-pUZzyMRUo@z>
 
-[nixlore: commit 1151349f1995c95180a83fb297cef14b758473f6 is not available, so this message has no patch.]
+---
+ pkgs/by-name/pg/pgbouncer/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pg/pgbouncer/package.nix b/pkgs/by-name/pg/pgbouncer/package.nix
+index 0fc2f4ebefa1..0963c94b8312 100644
+--- a/pkgs/by-name/pg/pgbouncer/package.nix
++++ b/pkgs/by-name/pg/pgbouncer/package.nix
+@@ -15,11 +15,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pgbouncer";
+-  version = "1.26.1";
++  version = "1.26.2";
+ 
+   src = fetchurl {
+     url = "https://www.pgbouncer.org/downloads/files/${finalAttrs.version}/pgbouncer-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-AIhqKZS0hEzTcRCXDfd3dyz8QqdMQAUiyC+6UJo/Qtk=";
++    hash = "sha256-vDxyQRYM2hZI00qJvqMXsqC+XbCidrQjK0qIDWA5Vtc=";
+   };
+ 
+   nativeBuildInputs = [
