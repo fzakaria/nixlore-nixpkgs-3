@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-typify: 0.10.2 -> 0.11.0
-Date: Wed, 16 Dec 2026 18:08:38 +0000
-Message-ID: <603315.patch.2e179edf9754@nixpkgs.nixlore.dev>
-In-Reply-To: <603315@nixpkgs.nixlore.dev>
-References: <603315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdeltachat: 2.70.0 -> 2.71.0
+Date: Wed, 16 Dec 2026 18:09:16 +0000
+Message-ID: <603285.merged.1797444556@nixpkgs.nixlore.dev>
+In-Reply-To: <603285@nixpkgs.nixlore.dev>
+References: <603285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603315/commits/2e179edf97542feb45a3bfba60d9fbc6d64ed1bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603285
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-typify/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ca/cargo-typify/package.nix b/pkgs/by-name/ca/cargo-typify/package.nix
-index e46ddfabd2c7..628bbfe7a2a9 100644
---- a/pkgs/by-name/ca/cargo-typify/package.nix
-+++ b/pkgs/by-name/ca/cargo-typify/package.nix
-@@ -11,16 +11,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   __structuredAttrs = true;
- 
-   pname = "cargo-typify";
--  version = "0.10.2";
-+  version = "0.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "oxidecomputer";
-     repo = "typify";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9acXyFXlTktL1BfrpqKvtw3DbwFjCh62HdniWff+ssU=";
-+    hash = "sha256-ABdxRXJ5y3LMIS8cBn1vmVBLF0apR2y029fqp6C5+aI=";
-   };
- 
--  cargoHash = "sha256-fIF3bbw7TOUAroTzhA/3qH4hfgiiPdW9Mk1Bucm/M3o=";
-+  cargoHash = "sha256-HORZQ8ye/Svd1tduBYm/xTBC6Jtf1vMetFEv4rU1lwM=";
- 
-   nativeBuildInputs = [
-     rustfmt
+Merged into master as de3058461516330e4e7248302be8f354dfcce4e3.
