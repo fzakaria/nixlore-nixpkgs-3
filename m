@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlcipher: 4.21.0 -> 4.22.0
-Date: Wed, 16 Dec 2026 02:59:42 +0000
-Message-ID: <603039.patch.2576a1882bff@nixpkgs.nixlore.dev>
-In-Reply-To: <603039@nixpkgs.nixlore.dev>
-References: <603039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] nextcloud-spreed-signaling: 2.1.1 -> 2.2.0
+Date: Wed, 16 Dec 2026 03:00:05 +0000
+Message-ID: <602653.c7757586518@nixpkgs.nixlore.dev>
+In-Reply-To: <602653@nixpkgs.nixlore.dev>
+References: <602653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603039/commits/2576a1882bffbb20fadf37a7167a9674969546de
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602653#issuecomment-7757586518
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/sqlcipher/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@hensoko wants to merge this PR.
 
-diff --git a/pkgs/by-name/sq/sqlcipher/package.nix b/pkgs/by-name/sq/sqlcipher/package.nix
-index 0e668cdf1bf6..cf287ec9ce39 100644
---- a/pkgs/by-name/sq/sqlcipher/package.nix
-+++ b/pkgs/by-name/sq/sqlcipher/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sqlcipher";
--  version = "4.21.0";
-+  version = "4.22.0";
- 
-   src = fetchFromGitHub {
-     owner = "sqlcipher";
-     repo = "sqlcipher";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5UPj4v3xNFapi2GI1GQCFNEBAtGY3h+lbEySum0RH7E=";
-+    hash = "sha256-R1Rl5XnCpxSD1uS1NrqFp6VMaOAGZrokMLR5QbrZlqU=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: hensoko is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: hensoko is a maintainer of all touched packages on the release-26.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
