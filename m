@@ -1,23 +1,22 @@
 From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mautrix-signal: 26.11 -> 26.12, use goolm by default; libsignal-ffi: 0.106.1 -> 0.109.3
-Date: Wed, 16 Dec 2026 18:14:02 +0000
-Message-ID: <603319@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [release-26.11] mautrix-signal: 26.11 -> 26.12, libsignal-ffi: 0.106.1 -> 0.109.3
+Date: Wed, 16 Dec 2026 18:16:59 +0000
+Message-ID: <603320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603320
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216181402.kyXhzT4IqJtWyQZZ58EUgxItkEKkzRkjAAJPOhFSwGQ@z>
+
+Partial backport of #603319 to leave goolm disabled in stable.
 
 [Release post](https://mau.fi/blog/2026-12-mautrix-release/)
 [Release notes](https://github.com/mautrix/signal/releases/tag/v0.2612.0)
 [Diff](https://github.com/mautrix/signal/compare/v0.2611.0...v0.2612.0)
 
 goolm is now the default for the mautrix ecosystem. I believe the best route is to enable it by default in nixos-unstable, and leave libolm as default for 26.11.
-
-- 26.11: #603320
 
 ## Things done
 
@@ -54,5 +53,5 @@ goolm is now the default for the mautrix ecosystem. I believe the best route is 
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603319
-base-commit: a884916f6c7248e1baad82d37996de6372b9cd04
+GitHub: https://github.com/NixOS/nixpkgs/pull/603320
+base-commit: a3c888ade84fab62fb087a9fb94f12e2b78c726a
