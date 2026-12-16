@@ -1,21 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinchflat-ngx: 2026.11.2 -> 2026.12.0
-Date: Wed, 16 Dec 2026 02:28:34 +0000
-Message-ID: <603031.r6363848606@nixpkgs.nixlore.dev>
-In-Reply-To: <603031@nixpkgs.nixlore.dev>
-References: <603031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-bin-unwrapped: 161.0.1-1 -> 162.0-1
+Date: Wed, 16 Dec 2026 02:30:35 +0000
+Message-ID: <601983.r6363871806@nixpkgs.nixlore.dev>
+In-Reply-To: <601983@nixpkgs.nixlore.dev>
+References: <601983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603031#pullrequestreview-6363848606
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601983#pullrequestreview-6363871806
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Hi, thanks for the contribution. 
-
-Please do not delete our PR template, it's expected that it is filled out.
-
-You may wish to review the full https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md guide.
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
