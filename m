@@ -1,10 +1,12 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "Jeremy Fleischman" <me@jfly.fyi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/netboot: fix build
-Date: Wed, 16 Dec 2026 10:23:16 +0000
-Message-ID: <603137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/netboot: fix build
+Date: Wed, 16 Dec 2026 10:23:17 +0000
+Message-ID: <603137.patch.e47e30230afb@nixpkgs.nixlore.dev>
+In-Reply-To: <603137@nixpkgs.nixlore.dev>
+References: <603137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603137/commits/e47e30230afb579dc041d4a852c97ce295f8fdcd
 X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,6 +15,7 @@ Content-Transfer-Encoding: 8bit
 `makeInitrdNG` tries to [default this symlinks argument to `{}`](https://github.com/NixOS/nixpkgs/blob/d1500c6f1c515db171197cc41d204d4b8a957cc1/pkgs/build-support/kernel/make-initrd-ng.nix#L56).
 
 However, `callPackage` instead injects the `symlinks` *package* (`pkgs/by-name/sy/symlinks/package.nix`), which gives this funky error (note symlinks-1.4.3 in the output):
+
 ```console
 $ nix-build ./nixos/release.nix -A netboot.x86_64-linux
 these 2 derivations will be built:
@@ -29,44 +32,40 @@ Location:
     src/main.rs:326:60
 error: Cannot build '/nix/store/s30f3nyvnk1qvyilmrprlqk4iy2137wy-initrd.drv'.
 ```
+
 This was broken in https://github.com/nixos/nixpkgs/commit/3f1259cfc05f3c961aea27bc3bc79345aad69647 when `pkgs/build-support/kernel/make-initrd-ng.nix` gained this `symlinks` argument.
 
-I've audited nixpkgs and there's only one other place where we call `makeInitrdNG`, and it already passes the `symlinks` argument: <https://github.com/NixOS/nixpkgs/blob/d1500c6f1c515db171197cc41d204d4b8a957cc1/nixos/modules/system/boot/systemd/initrd.nix#L175>
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+I've audited nixpkgs and there's only one other place where we call
+`makeInitrdNG`, and it already passes the `symlinks` argument:
+<https://github.com/NixOS/nixpkgs/blob/d1500c6f1c515db171197cc41d204d4b8a957cc1/nixos/modules/system/boot/systemd/initrd.nix#L175>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603137
-base-commit: d1500c6f1c515db171197cc41d204d4b8a957cc1
+ nixos/modules/installer/netboot/netboot.nix  | 2 ++
+ pkgs/build-support/kernel/make-initrd-ng.nix | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/installer/netboot/netboot.nix b/nixos/modules/installer/netboot/netboot.nix
+index 6e589f6cde3d..e2e0fd78d177 100644
+--- a/nixos/modules/installer/netboot/netboot.nix
++++ b/nixos/modules/installer/netboot/netboot.nix
+@@ -105,6 +105,8 @@ with lib;
+           target = "/nix-store.squashfs";
+         }
+       ];
++
++      symlinks = { };
+     };
+ 
+     system.build.netbootIpxeScript = pkgs.writeTextDir "netboot.ipxe" ''
+diff --git a/pkgs/build-support/kernel/make-initrd-ng.nix b/pkgs/build-support/kernel/make-initrd-ng.nix
+index 9c749d9b08a5..50cdad38f4a5 100644
+--- a/pkgs/build-support/kernel/make-initrd-ng.nix
++++ b/pkgs/build-support/kernel/make-initrd-ng.nix
+@@ -53,7 +53,7 @@ in
+ 
+   # Attribute set of { "/path" = "target"; } symlinks to create as is,
+   # e.g. relative symlinks that do not point into the nix store.
+-  symlinks ? { },
++  symlinks,
+ 
+   # List of uncompressed cpio files to prepend to the initramfs. This
+   # can be used to add files in specified paths without them becoming
