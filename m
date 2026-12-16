@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libdeltachat: 2.69.0 -> 2.70.0
-Date: Wed, 16 Dec 2026 00:24:04 +0000
-Message-ID: <603010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libdeltachat: 2.69.0 -> 2.70.0
+Date: Wed, 16 Dec 2026 00:24:05 +0000
+Message-ID: <603010.patch.912ae843536b@nixpkgs.nixlore.dev>
+In-Reply-To: <603010@nixpkgs.nixlore.dev>
+References: <603010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603010/commits/912ae843536b356e82b8454cb419b25a1c972118
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,36 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/chatmail/core/compare/v2.69.0...v2.70.0
 
 Changelog: https://github.com/chatmail/core/blob/v2.70.0/CHANGELOG.md
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603010
-base-commit: 40d7f60c8a6c20e0096f81f44b6940563a53ed70
+ pkgs/by-name/li/libdeltachat/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/li/libdeltachat/package.nix b/pkgs/by-name/li/libdeltachat/package.nix
+index a1ecbb00cb9e..3b517bb06a2c 100644
+--- a/pkgs/by-name/li/libdeltachat/package.nix
++++ b/pkgs/by-name/li/libdeltachat/package.nix
+@@ -20,13 +20,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libdeltachat";
+-  version = "2.69.0";
++  version = "2.70.0";
+ 
+   src = fetchFromGitHub {
+     owner = "chatmail";
+     repo = "core";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-clMsgJ0Qq4SI3hXwbl0mHMd7+lir9n624DR/ThteC9A=";
++    hash = "sha256-ELtmq/i02DTt/0W3fE/nxUnKnjgwu6KLJWG9fFqKNk8=";
+   };
+ 
+   patches = [
+@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     pname = "chatmail-core";
+     inherit (finalAttrs) version src;
+-    hash = "sha256-g0V81l7FQFyQloHJ3hQAp3p+2QPjbIa/zBJEarrPU4g=";
++    hash = "sha256-5ECm6y1wHNXaLiwUVoBqISbvNK6+rJ5duAp6aLDl8C4=";
+   };
+ 
+   nativeBuildInputs = [
