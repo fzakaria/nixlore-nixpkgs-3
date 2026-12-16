@@ -1,48 +1,81 @@
 From: "Ivan Tverdokhleb" <mbkchelofficialdev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add amnez3a and mbkchel
-Date: Wed, 16 Dec 2026 16:23:19 +0000
-Message-ID: <603256.patch.a1bf50a7436e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sysprint: init at 4.8.5
+Date: Wed, 16 Dec 2026 16:23:20 +0000
+Message-ID: <603256.patch.6486a213919c@nixpkgs.nixlore.dev>
 In-Reply-To: <603256@nixpkgs.nixlore.dev>
 References: <603256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603256/commits/a1bf50a7436ece7e83ec9bb14c4bbcda51168c2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603256/commits/6486a213919cc26287783474099f66ccb2094dbe
 X-GitHub-Login: MBKCHEL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/by-name/sy/sysprint/package.nix | 56 ++++++++++++++++++++++++++++
+ 1 file changed, 56 insertions(+)
+ create mode 100644 pkgs/by-name/sy/sysprint/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ca93bd7ae298..4630218f8c84 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1866,6 +1866,12 @@
-     githubId = 18249234;
-     name = "Christopher Crouse";
-   };
-+  amnez3a = {
-+    email = "amnez0a@tutamail.com";
-+    github = "Amnez3a";
-+    githubId = 233802445;
-+    name = "Amnesia";
+diff --git a/pkgs/by-name/sy/sysprint/package.nix b/pkgs/by-name/sy/sysprint/package.nix
+new file mode 100644
+index 000000000000..2cea2c016457
+--- /dev/null
++++ b/pkgs/by-name/sy/sysprint/package.nix
+@@ -0,0 +1,56 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  makeWrapper,
++  installShellFiles,
++  hwdata,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "sysprint";
++  version = "4.8.5";
++
++  src = fetchFromGitHub {
++    owner = "MBKCHEL";
++    repo = "SysPrint";
++    tag = version;
++    hash = "sha256-gq4O2f/biTASrfL7lyHOIeMWtYjL4jfgQe8S9tKfAaQ=";
 +  };
-   an-empty-string = {
-     name = "Tris Emmy Wilson";
-     email = "tris@tris.fyi";
-@@ -19151,6 +19157,12 @@
-     githubId = 2971615;
-     name = "Marius Bergmann";
-   };
-+  mbkchel = {
-+    email = "mbkchelofficialdev@gmail.com";
-+    github = "MBKCHEL";
-+    githubId = 133325441;
-+    name = "Ivan Tverdokhleb";
++
++  cargoLock = {
++    lockFile = "${src}/Cargo.lock";
 +  };
-   mccartykim = {
-     email = "mccartykim@zoho.com";
-     github = "mccartykim";
++
++  nativeBuildInputs = [
++    installShellFiles
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [ makeWrapper ];
++
++  postInstall = ''
++    installShellCompletion \
++      --bash --name sysprint completions/sysprint.bash \
++      --zsh  --name _sysprint completions/_sysprint \
++      --fish --name sysprint.fish completions/sysprint.fish
++  ''
++  + lib.optionalString stdenv.hostPlatform.isLinux ''
++    wrapProgram $out/bin/sysprint \
++      --prefix XDG_DATA_DIRS : ${hwdata}/share
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Fast and lightweight ASCII system information fetch tool";
++    homepage = "https://github.com/MBKCHEL/SysPrint";
++    license = lib.licenses.gpl3Only;
++    mainProgram = "sysprint";
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    maintainers = with lib.maintainers; [
++      amnez3a
++      mbkchel
++    ];
++  };
++}
