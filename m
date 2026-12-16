@@ -1,17 +1,16 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "justjakka" <justjakka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-phoenix{,-canary,-development,-ptb,-stable}: init
-Date: Wed, 16 Dec 2026 14:06:40 +0000
-Message-ID: <600743.rc4947134817@nixpkgs.nixlore.dev>
-In-Reply-To: <600743.patch.48984520cc0d@nixpkgs.nixlore.dev>
-References: <600743@nixpkgs.nixlore.dev> <600743.patch.48984520cc0d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidromePlugins.listenbrainz-sync: init at 1.0.1
+Date: Wed, 16 Dec 2026 14:07:27 +0000
+Message-ID: <603119.c7773422929@nixpkgs.nixlore.dev>
+In-Reply-To: <603119@nixpkgs.nixlore.dev>
+References: <603119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600743#discussion_r4947134817
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603119#issuecomment-7773422929
+X-GitHub-Login: justjakka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/discord-phoenix/package.nix b/pkgs/by-name/di/discord-phoenix/package.nix
-
-Are you planning to merge this before or after the official release?
+yeah, i was worried about that too.
+but ive tested it on my instance and it works, so...
