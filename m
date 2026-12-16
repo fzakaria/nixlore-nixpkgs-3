@@ -1,51 +1,54 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.litex, python3Packages.litedram: init at 2026.08
-Date: Fri, 01 Jan 2027 13:08:28 +0000
-Message-ID: <590718.c8281688148@nixpkgs.nixlore.dev>
-In-Reply-To: <590718@nixpkgs.nixlore.dev>
-References: <590718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] depthcharge-tools: change source to upstream, update to 0.8.0
+Date: Wed, 16 Dec 2026 16:50:21 +0000
+Message-ID: <603267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590718#issuecomment-8281688148
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603267
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216165021.hGTU0-hZJdJvCdvomBuQoKyF_wdgwoFOj6TAf2dSCvo@z>
 
-## :white_check_mark: `nixpkgs-review` result
+I originally packaged a fork because upstream development had ceased a while ago, however upstream returned and tagged a new version after coordination with the fork.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+The return to/of upstream also fixes PyPI metadata build failure.
 
-Command: `nixpkgs-review pr 590718`
-Commit: [`e027150bc61c5aeb6a3ea4c2be1651a8e8792471`](https://github.com/NixOS/nixpkgs/commit/e027150bc61c5aeb6a3ea4c2be1651a8e8792471) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e027150bc61c5aeb6a3ea4c2be1651a8e8792471..pull/590718/head))
-Merge: [`00c0cff1e8dd11731c369d55f172e2999fa19d9a`](https://github.com/NixOS/nixpkgs/commit/00c0cff1e8dd11731c369d55f172e2999fa19d9a)
+## Things done
 
-Triggered by @gonsolo (2041764)
-Logs: https://github.com/gonsolo/nixpkgs-review-gha/actions/runs/53130494757/attempts/5
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 4 packages built:
-
-- python314Packages.litex
-- python314Packages.litedram
-- python315Packages.litedram
-- python315Packages.litex
-
----
-### `aarch64-linux`
-:white_check_mark: 4 packages built:
-
-- python314Packages.litex
-- python314Packages.litedram
-- python315Packages.litex
-- python315Packages.litedram
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 4 packages built:
-
-- python314Packages.litedram
-- python314Packages.litex
-- python315Packages.litedram
-- python315Packages.litex
+GitHub: https://github.com/NixOS/nixpkgs/pull/603267
+base-commit: 2ae5b5bf31930a07af2f154a4c9e784c5ecc5029
