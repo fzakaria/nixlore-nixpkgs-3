@@ -1,28 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/etc-overlay: implement the (re)mount logic in rust in nixos-init and improve mutable state behaviour
-Date: Wed, 16 Dec 2026 11:28:40 +0000
-Message-ID: <533343.rc4945074494@nixpkgs.nixlore.dev>
-In-Reply-To: <533343.patch.d044c4931387@nixpkgs.nixlore.dev>
-References: <533343@nixpkgs.nixlore.dev> <533343.patch.d044c4931387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] discord: Fix updater patch to align with the new updater
+Date: Wed, 16 Dec 2026 11:29:13 +0000
+Message-ID: <602224.merged.1797420553@nixpkgs.nixlore.dev>
+In-Reply-To: <602224@nixpkgs.nixlore.dev>
+References: <602224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533343#discussion_r4945074494
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602224
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-init/src/etc_overlay.rs b/pkgs/by-name/ni/nixos-init/src/etc_overlay.rs
-> @@ -1,126 +1,583 @@
-> [...]
-> +    chown(dst, Some(meta.uid()), Some(meta.gid()))?;
-> +    for name in xattr::list(src)? {
-> +        if let Some(val) = xattr::get(src, &name)? {
-> +            xattr::set(dst, &name, &val)?;
-> +        }
-> +    }
-> +
-> +    for entry in fs::read_dir(src)? {
-
-This walk happen without any locking of the tree, any concurrent modification (passwd/editor/etc.) will cause weird issues.
-Perhaps, retry transient ENOENTs or report them?
+Merged into release-26.11 as 65bb0cd7a70e9edaf34522adc36e9ac936ac2f92.
