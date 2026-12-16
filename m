@@ -1,50 +1,61 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "David McFarland" <corngood@corngood.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python313Packages.clr-loader: fix build
-Date: Wed, 16 Dec 2026 02:34:59 +0000
-Message-ID: <603034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.clr-loader: fix build
+Date: Wed, 16 Dec 2026 02:35:00 +0000
+Message-ID: <603034.patch.3531c4d622dc@nixpkgs.nixlore.dev>
+In-Reply-To: <603034@nixpkgs.nixlore.dev>
+References: <603034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603034/commits/3531c4d622dcc9588901d0009f308325f4c6db4b
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216023459.U3swI3E1O0__u_nyVlanqdXn-FUb_VCkzSci7LMH26U@z>
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603034
-base-commit: b0095011e97684a67090bce8fe6212e34b483493
+ pkgs/development/python-modules/clr-loader/default.nix | 7 -------
+ pkgs/development/python-modules/clr-loader/deps.json   | 4 ++--
+ 2 files changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/clr-loader/default.nix b/pkgs/development/python-modules/clr-loader/default.nix
+index 309daba94c0a..de1fbb485184 100644
+--- a/pkgs/development/python-modules/clr-loader/default.nix
++++ b/pkgs/development/python-modules/clr-loader/default.nix
+@@ -25,12 +25,7 @@ let
+     echo '<Project><PropertyGroup><Version/></PropertyGroup></Project>' > \
+       Directory.Build.props
+ 
+-    substituteInPlace example/example.csproj \
+-      --replace-fail 'net8.0;netstandard2.0' 'net10.0;netstandard2.0'
+-
+     substituteInPlace tests/test_common.py \
+-      --replace-fail 'return build_example(tmp_path_factory, "net8.0")' \
+-        'return build_example(tmp_path_factory, "net10.0")' \
+       --replace-fail 'def test_coreclr_properties(example_netcore: Path):' \
+         'def test_coreclr_properties(example_netcore: Path, example_netstandard: Path):'
+   '';
+@@ -60,8 +55,6 @@ buildPythonPackage {
+     postPatch
+     ;
+ 
+-  disabled = pythonAtLeast "3.14";
+-
+   pyproject = true;
+ 
+   buildInputs = dotnetCorePackages.sdk_10_0.packages ++ dotnet-build.nugetDeps;
+diff --git a/pkgs/development/python-modules/clr-loader/deps.json b/pkgs/development/python-modules/clr-loader/deps.json
+index 1372ef815df3..e3090bdc44e9 100644
+--- a/pkgs/development/python-modules/clr-loader/deps.json
++++ b/pkgs/development/python-modules/clr-loader/deps.json
+@@ -20,9 +20,9 @@
+     "hash": "sha256-oS7sUMzKBkLmhggqbI6eBqb1OPAipH0TDTaDaBixcwM="
+   },
+   {
+-    "pname": "Microsoft.NETFramework.ReferenceAssemblies.net472",
++    "pname": "Microsoft.NETFramework.ReferenceAssemblies.net461",
+     "version": "1.0.3",
+-    "hash": "sha256-/6ClVwo5+RE5kWTQWB/93vmbXj37ql8iDlziKWm89Xw="
++    "hash": "sha256-vVIonl+4dlCQuxibOZoGR3o1DAhjAYpFW15dnkUpjMk="
+   },
+   {
+     "pname": "NETStandard.Library",
