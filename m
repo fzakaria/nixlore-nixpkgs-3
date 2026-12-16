@@ -1,15 +1,23 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "vipinus" <vipinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libinput: 1.32.0 -> 1.33.0
-Date: Wed, 16 Dec 2026 11:47:19 +0000
-Message-ID: <602730.c7769549866@nixpkgs.nixlore.dev>
-In-Reply-To: <602730@nixpkgs.nixlore.dev>
-References: <602730@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discord: 1.0.173 -> 1.0.174
+Date: Wed, 16 Dec 2026 11:47:41 +0000
+Message-ID: <603160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602730#issuecomment-7769549866
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603160
+X-GitHub-Login: vipinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` does not want to post a comment, but I ran it on x86_64-linux and the only failures are some hypr* nonsense that breaks for entirely unrelated reasons.
+Updates the Discord stable Linux build from 1.0.173 to 1.0.174.
+
+Source entries were taken from Discord's distributions API (the same data `pkgs/by-name/di/discord/update.py` generates).
+
+### Testing
+
+- `NIXPKGS_ALLOW_UNFREE=1 nix-build -A discord --impure` succeeds on `x86_64-linux` (built `/nix/store/2z9ndp9cixgnrzlxp6pr9x6fka4611cb-discord-1.0.174`).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603160
+base-commit: fda8e415709baba6e38eb74fe7cca1f47f36ff4a
