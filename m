@@ -1,15 +1,24 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mir: 2.31.0 -> 2.32.0
-Date: Wed, 16 Dec 2026 21:07:28 +0000
-Message-ID: <601059.merged.1797455248@nixpkgs.nixlore.dev>
-In-Reply-To: <601059@nixpkgs.nixlore.dev>
-References: <601059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] nix-index-unwrapped: 0.1.11 -> 0.1.12
+Date: Wed, 16 Dec 2026 21:09:52 +0000
+Message-ID: <603408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601059
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603408
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f254e91f6d52de4c2de629e0f5d672ea0ceffbe8.
+Bot-based backport to `release-26.11`, triggered by a label in #596853.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603408
+base-commit: 5d38a5e3aedf0568074e4d78ffa8a63b54c7c7bb
