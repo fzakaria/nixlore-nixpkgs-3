@@ -1,31 +1,28 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "naderhaj" <naderhaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geogebra: 5-0-785-0 -> 5-4-938-0
-Date: Wed, 16 Dec 2026 14:58:30 +0000
-Message-ID: <599002.r6373778097@nixpkgs.nixlore.dev>
-In-Reply-To: <599002@nixpkgs.nixlore.dev>
-References: <599002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omniwm: 0.9.0 -> 0.9.5
+Date: Wed, 16 Dec 2026 15:00:44 +0000
+Message-ID: <602525.r6373830948@nixpkgs.nixlore.dev>
+In-Reply-To: <602525@nixpkgs.nixlore.dev>
+References: <602525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599002#pullrequestreview-6373778097
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602525#pullrequestreview-6373830948
+X-GitHub-Login: naderhaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-## `nixpkgs-review` result
+I built on `aarch64-darwin`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I ran:
+```
+❯ APP=results/omniwm-aarch64-darwin/Applications/OmniWM.app
 
-Command: `nixpkgs-review pr 599002`
-Commit: `2eb951560e30e6928d66ec04d42b8e2c04be76a3`
+❯ defaults read "$PWD/$APP/Contents/Info.plist" CFBundleShortVersionString
+0.9.5
+```
+I ran the app and it tiles correctly.
 
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- geogebra
-
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Reviewed-by: naderhaj <naderhaj@users.noreply.github.com>
