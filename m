@@ -1,15 +1,17 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "M0NsTeRRR" <M0NsTeRRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.octopus_energy: 19.3.0 -> 19.4.0
-Date: Wed, 16 Dec 2026 13:48:41 +0000
-Message-ID: <603155.merged.1797428921@nixpkgs.nixlore.dev>
-In-Reply-To: <603155@nixpkgs.nixlore.dev>
-References: <603155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.tombi-toml.tombi: 1.11.4 -> 1.12.0
+Date: Wed, 16 Dec 2026 13:48:50 +0000
+Message-ID: <603154.r6372463406@nixpkgs.nixlore.dev>
+In-Reply-To: <603154@nixpkgs.nixlore.dev>
+References: <603154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603155
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603154#pullrequestreview-6372463406
+X-GitHub-Login: M0NsTeRRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1bcd64d182548dec52583d6cd89410667f49519.
+Approved.
+
+Reviewed-by: M0NsTeRRR <M0NsTeRRR@users.noreply.github.com>
