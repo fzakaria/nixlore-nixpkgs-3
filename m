@@ -1,28 +1,27 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules/installer/cd-dvd/iso-image: Move config out of bash code
-Date: Wed, 16 Dec 2026 19:36:50 +0000
-Message-ID: <567389.rc4952014285@nixpkgs.nixlore.dev>
-In-Reply-To: <567389.patch.a0afab7a12cc@nixpkgs.nixlore.dev>
-References: <567389@nixpkgs.nixlore.dev> <567389.patch.a0afab7a12cc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edhm-ui: 3.0.75 -> 3.0.76
+Date: Wed, 16 Dec 2026 20:10:02 +0000
+Message-ID: <603023.c7784192416@nixpkgs.nixlore.dev>
+In-Reply-To: <603023@nixpkgs.nixlore.dev>
+References: <603023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567389#discussion_r4952014285
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603023#issuecomment-7784192416
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216193650.-ouKUZ2-fVhGiAfx71WWElxLZfZ0OU2LC20HIGbxL_M@z>
 
-> diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-> @@ -262,110 +265,200 @@ let
-> [...]
-> +  + (
-> +    if config.isoImage.grubTheme != null then
-> +      ''
-> +        # Sets theme.
-> +        set theme=($root)/EFI/BOOT/grub-theme/theme.txt
-> +        # Load theme fonts
-> +        ''${loadFontsCalls}
-> +      ''
+## `nixpkgs-review` result
 
-Have you considered using the `boot.loader.grub.theme` for setting the theme?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603023`
+Commit: `064f3098ef8c68263630a0e8aa9c3e613f7e0ab9`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- edhm-ui
