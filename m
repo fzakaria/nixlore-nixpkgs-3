@@ -1,37 +1,37 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysdig: build driver with kernelModuleMakeFlags
-Date: Wed, 16 Dec 2026 19:51:31 +0000
-Message-ID: <580470.c7783681938@nixpkgs.nixlore.dev>
-In-Reply-To: <580470@nixpkgs.nixlore.dev>
-References: <580470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wifi-qr: fix hash after upstream re-tagged v0.5
+Date: Wed, 16 Dec 2026 19:51:39 +0000
+Message-ID: <603196.c7783685705@nixpkgs.nixlore.dev>
+In-Reply-To: <603196@nixpkgs.nixlore.dev>
+References: <603196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580470#issuecomment-7783681938
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603196#issuecomment-7783685705
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f69e9dd`](https://github.com/Defelo/nixpkgs-review-gha/commit/f69e9dd3a835f490ecfe1c2a41b936d5c637113c))
 
-Command: `nixpkgs-review pr 580470`
-Commit: `012db4a587ff39cec7750f72678b7978798ca36f`
+Command: `nixpkgs-review pr 603196 --tests`
+Commit: [`26b6cdd3a6abfdddd99f9b74217ead690f8ce1dd`](https://github.com/NixOS/nixpkgs/commit/26b6cdd3a6abfdddd99f9b74217ead690f8ce1dd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/26b6cdd3a6abfdddd99f9b74217ead690f8ce1dd..pull/603196/head))
+Merge: [`5f93c250a25ef596b95ba52ecd1e3d3f4707d687`](https://github.com/NixOS/nixpkgs/commit/5f93c250a25ef596b95ba52ecd1e3d3f4707d687)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/49889150540/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 1 package marked as broken and skipped:
+  :white_check_mark: 1 package built:
 
-- linuxKernel.packages.linux_zen.sysdig
+- wifi-qr
 
-  :white_check_mark: 7 packages built:
+---
+### `aarch64-linux`
 
-- linuxKernel.packages.linux_6_1.sysdig
-- linuxKernel.packages.linux_6_12.sysdig
-- linuxKernel.packages.linux_6_18.sysdig
-- linuxKernel.packages.linux_6_6.sysdig
-- linuxKernel.packages.linux_7_3.sysdig
-- linuxKernel.packages.linux_xanmod.sysdig
-- linuxKernel.packages.linux_xanmod_latest.sysdig (linuxKernel.packages.linux_xanmod_stable.sysdig)
+  :white_check_mark: 1 package built:
+
+- wifi-qr
