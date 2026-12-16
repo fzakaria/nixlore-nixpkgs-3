@@ -1,24 +1,31 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "vipinus" <vipinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] various: use fetchFromCodeberg
-Date: Wed, 16 Dec 2026 12:21:06 +0000
-Message-ID: <603169.rc4945711628@nixpkgs.nixlore.dev>
-In-Reply-To: <603169.patch.2fea97a8893f@nixpkgs.nixlore.dev>
-References: <603169@nixpkgs.nixlore.dev> <603169.patch.2fea97a8893f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hiddify-app: init at 5.9.15
+Date: Wed, 16 Dec 2026 12:22:42 +0000
+Message-ID: <603179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603169#discussion_r4945711628
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603179
+X-GitHub-Login: vipinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/git-pages/package.nix b/pkgs/by-name/gi/git-pages/package.nix
-> @@ -15,9 +15,9 @@ buildGoModule (finalAttrs: {
->    version = "0.10.2";
->    __structuredAttrs = true;
->  
-> -  # fetchFromCodeberg tries to download tar.gz from codeberg and times out frequently
+Re-adds `hiddify-app`, which was removed in #435187 (2025-08) as unmaintained and with a problematic license.
 
-Are we sure this won't cause problems? They might have had a good reason to not use the archive.
+- Package: `hiddify-app`
+- Version: 5.9.15
+- Upstream has active releases again (5.9.15, November 2026).
+- License: unfree (GPL-3.0 with additional restrictions)
+- Packages the official Linux x64 AppImage with `appimageTools.wrapType2`.
+- Removes the `hiddify-app` removed-package alias from `pkgs/top-level/aliases.nix`.
 
-Same for the fetchgit ones. Are we sure we don't need anything from the git archive?
+### Testing
+
+- `NIXPKGS_ALLOW_UNFREE=1 nix-build -A hiddify-app --impure` succeeds on `x86_64-linux`.
+- The built `hiddify-app` launches and starts its core.
+
+Prepared with AI assistance (DeepSeek agent) at the request of @vipinus.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603179
+base-commit: a50f2b43c991a2de3cb71cd9ec11ca38fe79e036
