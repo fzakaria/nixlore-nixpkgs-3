@@ -1,37 +1,29 @@
-From: "TheBadFella" <TheBadFella@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pinchflat-ngx: 2026.11.2 -> 2026.12.0
-Date: Wed, 16 Dec 2026 02:06:52 +0000
-Message-ID: <603031@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [release-26.05] cloud-hypervisor: add knownVulnerabilities
+Date: Wed, 16 Dec 2026 02:41:19 +0000
+Message-ID: <603035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603031
-X-GitHub-Login: TheBadFella
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603035
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216020652.kSPQKUTE1hvSMlIMJQH09yTR9Q-_mT_prpIG3GXXh8Q@z>
 
-Submitting an update.
+Users should upgrade to 26.11 anyway, so I marked as vulnerable rather than forcing them to 54.2.
 
-[Pinchflat-ngx 2026.12.0](https://github.com/TheBadFella/Pinchflat-NGX/releases/tag/2026.12.0)
-
-Automation disclosure
-
-- Package changes and validation assistance: OpenAI Codex (GPT-6.2-Sol)
-- Dependency hash update: `nix-update`
-- Human review: @TheBadFella
+https://github.com/cloud-hypervisor/cloud-hypervisor/security/advisories/GHSA-v7p5-939x-236r
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Offline executable check: codec plugin path, QuickJS-NG, FFmpeg, yt-dlp
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -57,5 +49,5 @@ Automation disclosure
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603031
-base-commit: ae05e32e1d068ec76a68381240fce79149b96556
+GitHub: https://github.com/NixOS/nixpkgs/pull/603035
+base-commit: 1051872b4cda28b0bc81284b1811076b37ef45e0
