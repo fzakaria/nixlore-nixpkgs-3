@@ -1,50 +1,39 @@
 From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mautrix-meta: 26.11 -> 26.12
-Date: Wed, 16 Dec 2026 18:32:11 +0000
-Message-ID: <603332.patch.925a3e788f83@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mautrix-meta: use goolm by default
+Date: Wed, 16 Dec 2026 18:32:12 +0000
+Message-ID: <603332.patch.c7d84fb167d6@nixpkgs.nixlore.dev>
 In-Reply-To: <603332@nixpkgs.nixlore.dev>
 References: <603332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603332/commits/925a3e788f83f80ed54964061ff0fef728a5455b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603332/commits/c7d84fb167d64cdfda7df0af1c4ace96784124b6
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mautrix-meta/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/ma/mautrix-meta/package.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/ma/mautrix-meta/package.nix b/pkgs/by-name/ma/mautrix-meta/package.nix
-index 024836a15010..76e90d42fe5d 100644
+index 76e90d42fe5d..75d88371cd9e 100644
 --- a/pkgs/by-name/ma/mautrix-meta/package.nix
 +++ b/pkgs/by-name/ma/mautrix-meta/package.nix
-@@ -17,8 +17,8 @@
+@@ -7,12 +7,10 @@
+   olm,
+   testers,
+   mautrix-meta,
+-  # This option enables the use of an experimental pure-Go implementation of the
+-  # Olm protocol instead of libolm for end-to-end encryption. Using goolm is not
+-  # recommended by the mautrix developers, but they are interested in people
+-  # trying it out in non-production-critical environments and reporting any
+-  # issues they run into.
+-  withGoolm ? false,
++  # Setting this option to false will disable the use of goolm and force the use
++  # of libolm for end-to-end encryption. goolm has become the default upstream
++  # since December 2026.
++  withGoolm ? true,
+ }:
  
  buildGoModule (finalAttrs: {
-   pname = "mautrix-meta";
--  version = "26.11";
--  tag = "v0.2611.0";
-+  version = "26.12";
-+  tag = "v0.2612.0";
- 
-   subPackages = [
-     "cmd/mautrix-meta"
-@@ -29,13 +29,13 @@ buildGoModule (finalAttrs: {
-     owner = "mautrix";
-     repo = "meta";
-     inherit (finalAttrs) tag;
--    hash = "sha256-cyA8zi+jrOC6SCRXSb2RNmqpZkpVzXShrHnCCoxPwJs=";
-+    hash = "sha256-r3kwDCEwifBGK6xSdthK3o7eTMS5OLgBqGpFvkCYWDQ=";
-   };
- 
-   buildInputs = lib.optional (!withGoolm) olm;
--  tags = lib.optional withGoolm "goolm";
-+  tags = lib.optional (!withGoolm) "libolm";
- 
--  vendorHash = "sha256-sootqoQ0F6TjYnWYbXws2Nu6puCTA31oEtBN8F7lkQ8=";
-+  vendorHash = "sha256-4pUN3cR837PAkehP1OKivibrnfGaD3q/MG9KGgM/mPU=";
- 
-   ldflags = [
-     "-s"
