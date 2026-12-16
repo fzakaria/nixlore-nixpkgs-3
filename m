@@ -1,32 +1,28 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] skeditor: 2.9.3 -> 3.0.1
-Date: Wed, 16 Dec 2026 23:18:04 +0000
-Message-ID: <603448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] silverbullet: 2.12.1 -> 3.0.1
+Date: Wed, 16 Dec 2026 23:52:56 +0000
+Message-ID: <603455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603448
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603455
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216231804.5e6oMeUHacrvvsJTq7vErr37XoiLklbfiLUwmHZyy2E@z>
+Message-ID: <20261216235256.KFvrkFnCPXFPh4c9eI2cext6uZi38LNmko9r-ep_Jdc@z>
 
-Updates skeditor to 3.0.1.
-
-Changelog: https://github.com/SkEditorTeam/SkEditor/compare/v2.9.3...v3.0.1
-
-Closes: https://github.com/NixOS/nixpkgs/pull/532385
+Had to disable some tests along the way. Also not sure if the module is still functional because there's no NixOS test right now...
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -52,5 +48,5 @@ Closes: https://github.com/NixOS/nixpkgs/pull/532385
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603448
-base-commit: 1ddeed4d4c67e7f211d0beafee0a6b86a5a61e9c
+GitHub: https://github.com/NixOS/nixpkgs/pull/603455
+base-commit: ad0dbcd5901b0be3e730e4507721aef010908859
