@@ -1,15 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildMozillaMach: only use full LTO on x86_64-linux
-Date: Wed, 16 Dec 2026 16:54:06 +0000
-Message-ID: <603216.reopened.1797440046@nixpkgs.nixlore.dev>
-In-Reply-To: <603216@nixpkgs.nixlore.dev>
-References: <603216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.solixble: init at 3.9.0
+Date: Wed, 16 Dec 2026 16:54:26 +0000
+Message-ID: <602938.rc4949759773@nixpkgs.nixlore.dev>
+In-Reply-To: <602938.patch.87b8e34dcbd9@nixpkgs.nixlore.dev>
+References: <602938@nixpkgs.nixlore.dev> <602938.patch.87b8e34dcbd9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603216
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602938#discussion_r4949759773
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/development/python-modules/solixble/default.nix b/pkgs/development/python-modules/solixble/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-7tgQHYagJi3ECiW/gQzx+ptx7KHdWyHSXOfk5cnaGOs=";
+> +  };
+> +
+> +  pyproject = true;
+> +  build-system = [ setuptools ];
+> +
+> +  propagatedBuildInputs = [
+
+```suggestion
+  dependencies = [
+```
+instead
