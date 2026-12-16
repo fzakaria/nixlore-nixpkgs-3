@@ -1,16 +1,21 @@
-From: "dishu305" <dishu305@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: freedv: RADEV1 mode fails to find numpy and closes
-Date: Wed, 16 Dec 2026 09:20:20 +0000
-Message-ID: <503972.c7765472653@nixpkgs.nixlore.dev>
-In-Reply-To: <503972@nixpkgs.nixlore.dev>
-References: <503972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rocmPackages.rccl: build with MSCCL++
+Date: Wed, 16 Dec 2026 09:21:50 +0000
+Message-ID: <600067.c7765518254@nixpkgs.nixlore.dev>
+In-Reply-To: <600067@nixpkgs.nixlore.dev>
+References: <600067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503972#issuecomment-7765472653
-X-GitHub-Login: dishu305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600067#issuecomment-7765518254
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi maintainers! I've opened a Draft PR (#603107) to resolve this issue. My approach was to add python3Packages.numpy to buildInputs and use makeWrapper in the Linux postInstall block to inject the PYTHONPATH, mirroring the existing Darwin wrapper logic.
-The package builds successfully locally and passes the treefmt lint. I'd love to hear your feedback on the approach before I mark the PR as ready for review. Thank you!
+Thanks for the review @anund!!!
+
+
+
+> `novalist` appears to be missing a `config.rocmSupport` check 🤷
+
+I'll open a follow-up!
