@@ -1,51 +1,49 @@
-From: "ninelore" <ninelore@users.noreply.github.com>
+From: "Ingo Reitz" <9l@9lo.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] depthcharge-tools: change source to upstream, update to 0.8.0
-Date: Wed, 16 Dec 2026 16:50:21 +0000
-Message-ID: <603267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] depthcharge-tools: change source to upstream, update to 0.8.0
+Date: Wed, 16 Dec 2026 16:50:22 +0000
+Message-ID: <603267.patch.fafc8331eeca@nixpkgs.nixlore.dev>
+In-Reply-To: <603267@nixpkgs.nixlore.dev>
+References: <603267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603267/commits/fafc8331eecaeeefb61a109a36b1be1b5f3cac8c
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I originally packaged a fork because upstream development had ceased a while ago, however upstream returned and tagged a new version after coordination with the fork
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603267
-base-commit: 8533d8e258535f1e9f9c7acacba250ecd46dc179
+ pkgs/by-name/de/depthcharge-tools/package.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/de/depthcharge-tools/package.nix b/pkgs/by-name/de/depthcharge-tools/package.nix
+index fce03b00a3db..d46740fb9865 100644
+--- a/pkgs/by-name/de/depthcharge-tools/package.nix
++++ b/pkgs/by-name/de/depthcharge-tools/package.nix
+@@ -1,7 +1,7 @@
+ {
+   bzip2,
+   dtc,
+-  fetchFromGitLab,
++  fetchFromGitHub,
+   gzip,
+   lib,
+   lz4,
+@@ -15,13 +15,12 @@
+ }:
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "depthcharge-tools";
+-  version = "0.7.1";
+-  src = fetchFromGitLab {
+-    domain = "gitlab.nura.eco";
+-    owner = "nura";
++  version = "0.8.0";
++  src = fetchFromGitHub {
++    owner = "alpernebbi";
+     repo = "depthcharge-tools";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-kwtl/hUZ57quVQRSHLWHCzSuUmhH/uOfoGkcvqvF8rQ=";
++    hash = "sha256-EvcXcB+/3iP6CkL/3X+dNQKos9sGpAT1r6N41infOTc=";
+   };
+ 
+   pyproject = true;
