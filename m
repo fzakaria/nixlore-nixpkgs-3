@@ -1,62 +1,67 @@
-From: "juanibiapina" <juanibiapina@users.noreply.github.com>
+From: "Juan Ibiapina" <juanibiapina@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] but: 0.22.3 -> 0.23.7
-Date: Wed, 16 Dec 2026 17:01:52 +0000
-Message-ID: <603275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] but: fix build with system libs
+Date: Wed, 16 Dec 2026 17:01:53 +0000
+Message-ID: <603275.patch.d2caccd7b7fc@nixpkgs.nixlore.dev>
+In-Reply-To: <603275@nixpkgs.nixlore.dev>
+References: <603275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603275/commits/d2caccd7b7fc978175cdac0bf0828e804f285ff7
 X-GitHub-Login: juanibiapina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216170152.KCyFu3D_AG7jvwArM53SBxQAwHMu9PXvd_lnRLmArec@z>
 
-Since #537108, cargoSetupHook forces system libraries for -sys crates, and
-`but` no longer builds: aws-lc-sys, libgit2-sys, onig_sys, libsqlite3-sys
-and libz-sys can't find them. The first commit adds the missing inputs; the
-second updates to 0.23.5.
+Since #537108, rustPlatform.cargoSetupHook makes -sys crates link against
+system libraries instead of their vendored copies. but depends on
+aws-lc-sys, libgit2-sys, onig_sys, libsqlite3-sys and libz-sys, so the
+build fails in their build scripts, starting with:
 
-Diff: https://github.com/gitbutlerapp/gitbutler/compare/release/0.22.3...release/0.23.5
-Changelog: https://github.com/gitbutlerapp/gitbutler/releases/tag/release/0.23.5
+> AWS_LC_SYS_USE_SYSTEM=1 requires a system-installed AWS-LC, but none was found.
 
-I used pi with Opus 5.5 to make the changes. It's like a took a photo instead of painting it, I hope it's ok.
+The hook also sets OPENSSL_NO_VENDOR, so the package no longer sets it.
 
-cc @Parry-97
+https://github.com/NixOS/nixpkgs/pull/537108
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: pi (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603275
-base-commit: d89c8ad4a3291cbc78190f1e9e25e9bfc3309b16
+ pkgs/by-name/bu/but/package.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/bu/but/package.nix b/pkgs/by-name/bu/but/package.nix
+index 860f6639c1ea..f0d8a32e0d87 100644
+--- a/pkgs/by-name/bu/but/package.nix
++++ b/pkgs/by-name/bu/but/package.nix
+@@ -1,5 +1,10 @@
+ {
+   lib,
++  aws-lc,
++  libgit2,
++  oniguruma,
++  sqlite,
++  zlib,
+   nix-update-script,
+   openssl,
+   makeWrapper,
+@@ -27,8 +32,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     makeWrapper
+   ];
+   buildInputs = [
++    aws-lc
++    (libgit2.override { withExperimentalSha256 = true; })
+     openssl
+     dbus
++    oniguruma
++    sqlite
++    zlib
+   ];
+ 
+   nativeCheckInputs = [ git ];
+@@ -39,7 +49,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   '';
+ 
+   env = {
+-    OPENSSL_NO_VENDOR = true; # tell openssl-sys: use system OpenSSL, never vendor
+     VERSION = finalAttrs.version;
+   };
+ 
