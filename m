@@ -1,31 +1,44 @@
-From: "Jonas de Faria Alves" <jonasfa@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] android-cli: improve passthru.updateScript
-Date: Wed, 16 Dec 2026 12:01:40 +0000
-Message-ID: <603168.patch.a73821b1a9ec@nixpkgs.nixlore.dev>
-In-Reply-To: <603168@nixpkgs.nixlore.dev>
-References: <603168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] verifast: 25.08 -> 26.10, drop gtk2, modernize
+Date: Wed, 16 Dec 2026 12:02:55 +0000
+Message-ID: <603162.c7769958144@nixpkgs.nixlore.dev>
+In-Reply-To: <603162@nixpkgs.nixlore.dev>
+References: <603162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603168/commits/a73821b1a9ecf910f8d04ad178f7d4fca173f75d
-X-GitHub-Login: jonasfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603162#issuecomment-7769958144
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/android-cli/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/an/android-cli/package.nix b/pkgs/by-name/an/android-cli/package.nix
-index c69c9b8e5618..a398a8af4d21 100644
---- a/pkgs/by-name/an/android-cli/package.nix
-+++ b/pkgs/by-name/an/android-cli/package.nix
-@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
-       #!/usr/bin/env nix-shell
-       #!nix-shell -i bash -p curl gnugrep coreutils common-updater-scripts
-       set -eu -o pipefail
--      latestVersion="$(curl -sS https://developer.android.com/tools/agents/android-cli/release-notes.md.txt | grep -E "^## Version" | head -n1 | cut -d' ' -f3 | cut -d- -f3-)"
-+      latestVersion="$(curl -sS https://dl.google.com/android/cli/latest/linux_x86_64/METADATA | grep "^version=" | cut -d'=' -f2)"
-       for platform in ${toString finalAttrs.meta.platforms}; do
-         update-source-version android-cli "$latestVersion" --ignore-same-version --source-key=passthru.platformData.$platform
-       done
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 603162`
+Commit: [`3fd1c6308dfc69e7a832f54e6d9b12004f9cf5e6`](https://github.com/NixOS/nixpkgs/commit/3fd1c6308dfc69e7a832f54e6d9b12004f9cf5e6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3fd1c6308dfc69e7a832f54e6d9b12004f9cf5e6..pull/603162/head))
+Merge: [`9989008f6e46ec21f39b4b0cf8cd137572affb9a`](https://github.com/NixOS/nixpkgs/commit/9989008f6e46ec21f39b4b0cf8cd137572affb9a)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/49790764020/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- verifast
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- verifast
