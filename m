@@ -1,29 +1,45 @@
-From: "osnyx" <osnyx@users.noreply.github.com>
+From: "Daaboulex" <Daaboulex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] github-runner: 2.338.0 -> 2.339.1
-Date: Thu, 17 Dec 2026 10:57:45 +0000
-Message-ID: <603636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/ananicy: default to ananicy-cpp and ananicy-rules-cachyos
+Date: Wed, 16 Dec 2026 15:46:03 +0000
+Message-ID: <603242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603636
-X-GitHub-Login: osnyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603242
+X-GitHub-Login: Daaboulex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217105745.yFx-mmRKEaCsK6Puu1u938WjRM1uo7qItnfHeKq4Jh0@z>
+Message-ID: <20261216154603.ajPcQiblXCTwk1ty6uY83rjZmgt_XIoDGn66EtgsC3E@z>
+
+## Summary
+
+Both `services.ananicy.package` and `services.ananicy.rulesProvider` default to a non-existent package that was removed in #541881. Since then, enabling the module without setting both options fails to evaluate:
+```
+error: 'ananicy' has been removed due to being archived upstream. Use ananicy-cpp instead.
+```
+This changes the defaults to `ananicy-cpp`, the remaining implementation, and `ananicy-rules-cachyos`, the remaining rules package. The module itself notes that ananicy-cpp ships no rules of its own.
+
+Tested with a NixOS VM that only sets `services.ananicy.enable = true;`. Before the change, it fails to evaluate. After it, ananicy-cpp starts with the CachyOS rules loaded.
+
+I found this while testing for #603237. The same defaults are on release-26.11.
+
+AI disclosure: this change and its tests were prepared with Claude Code (Claude Opus 5.5), and I reviewed and tested them.
+
+cc @Artturin @JohnRTitor
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -46,5 +62,5 @@ Message-ID: <20261217105745.yFx-mmRKEaCsK6Puu1u938WjRM1uo7qItnfHeKq4Jh0@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603636
-base-commit: 664b0762fd167d01ed95083ae2aa5037a768d746
+GitHub: https://github.com/NixOS/nixpkgs/pull/603242
+base-commit: 4fbc7574f8dff24f1c5ab4087b91369e2e1cfb57
