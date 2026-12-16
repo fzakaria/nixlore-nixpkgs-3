@@ -1,17 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flashinfer-jit-cache: modernize provider
-Date: Wed, 16 Dec 2026 10:47:38 +0000
-Message-ID: <594906.r6369568412@nixpkgs.nixlore.dev>
-In-Reply-To: <594906@nixpkgs.nixlore.dev>
-References: <594906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beadwork: fix tests on aarch64-linux
+Date: Wed, 16 Dec 2026 10:31:13 +0000
+Message-ID: <602925.rc4944350892@nixpkgs.nixlore.dev>
+In-Reply-To: <602925.patch.34cef75100e5@nixpkgs.nixlore.dev>
+References: <602925@nixpkgs.nixlore.dev> <602925.patch.34cef75100e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594906#pullrequestreview-6369568412
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602925#discussion_r4944350892
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/be/beadwork/package.nix b/pkgs/by-name/be/beadwork/package.nix
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
