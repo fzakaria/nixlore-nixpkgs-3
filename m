@@ -1,63 +1,47 @@
-From: "charludo" <charludo@users.noreply.github.com>
+From: "Charlotte Hartmann Paludo" <git@charlotteharludo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyopen-wakeword: unbreak on aarch64-linux
-Date: Wed, 16 Dec 2026 14:18:35 +0000
-Message-ID: <603213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyopen-wakeword: unbreak on aarch64-linux
+Date: Wed, 16 Dec 2026 14:18:36 +0000
+Message-ID: <603213.patch.d48b48ace297@nixpkgs.nixlore.dev>
+In-Reply-To: <603213@nixpkgs.nixlore.dev>
+References: <603213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603213/commits/d48b48ace2977a74bffa26f57dac25c1c767a7fd
 X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pyopen-wakeword` was marked broken on aarch64-linux because its tests segfault inside the vendored `libtensorflowlite_c`. The library itself is fine and the crash only happens in the Nix build sandbox, because it has no `/sys/devices/system/cpu`, causing XNNPACK to crash.
-
-Evidence for this on aarch64 via qemu-user/binfmt:
-- inside the sandbox, `test_process_streaming` segfaults as before
-- the same environment outside the sandbox runs the tests fine
-- hiding `/sys` with `bwrap --tmpfs /sys` reproduces the cpuinfo error and the segfault exactly.
-- "It works on my ~~machine~~ Pi" 😄
-
-`pymicro-wakeword` vendors a byte-identical `libtensorflowlite_c` and is not marked broken.
-
-This PR therefore unbreaks the package on aarch64-linux, but skips the tests there.
-
-This makes `wyoming-openwakeword` (and the [upcoming](https://github.com/NixOS/nixpkgs/pull/602655) `linux-voice-assistant`) available on aarch64-linux, e.g. for Raspberry Pi voice satellites.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603213
-base-commit: 49e307ef0493ba027bf74c154b84fbb6d287eb69
+ .../python-modules/pyopen-wakeword/default.nix        | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyopen-wakeword/default.nix b/pkgs/development/python-modules/pyopen-wakeword/default.nix
+index 9c005c2640bd..138dddcbecdc 100644
+--- a/pkgs/development/python-modules/pyopen-wakeword/default.nix
++++ b/pkgs/development/python-modules/pyopen-wakeword/default.nix
+@@ -38,6 +38,9 @@ buildPythonPackage rec {
+     numpy
+   ];
+ 
++  # XNNPACK segfaults in the build sandbox on aarch64-linux, because it lacks /sys/devices/system/cpu for cpuinfo.
++  doCheck = !(stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64);
++
+   nativeCheckInputs = [
+     pytestCheckHook
+   ];
+@@ -47,12 +50,8 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = {
+-    broken =
+-      # elftools.common.exceptions.ELFError: Magic number does not match
+-      stdenv.hostPlatform.isDarwin
+-      ||
+-        # segfaults when calling into libtensorflowlite
+-        stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64;
++    # elftools.common.exceptions.ELFError: Magic number does not match
++    broken = stdenv.hostPlatform.isDarwin;
+     description = "Alternative Python library for openWakeWord";
+     homepage = "https://github.com/rhasspy/pyopen-wakeword";
+     changelog = "https://github.com/rhasspy/pyopen-wakeword/blob/${src.tag}/CHANGELOG.md";
