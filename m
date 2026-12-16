@@ -1,26 +1,30 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "Mistyttm" <contact@mistyttm.dev>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.11] repath-studio: 0.4.29 -> 0.4.31
+Subject: [PATCH 2/4] obs-studio: add mistyttm to maintainers
 Date: Wed, 16 Dec 2026 06:31:36 +0000
-Message-ID: <602965.rc4941724495@nixpkgs.nixlore.dev>
-In-Reply-To: <602965.rc4941571127@nixpkgs.nixlore.dev>
-References: <602965@nixpkgs.nixlore.dev> <602965.rc4941571127@nixpkgs.nixlore.dev>
+Message-ID: <603079.patch.1fce2da74d44@nixpkgs.nixlore.dev>
+In-Reply-To: <603079@nixpkgs.nixlore.dev>
+References: <603079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602965#discussion_r4941724495
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603079/commits/1fce2da74d4484b0bd484670d0232ba6dee485df
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/repath-studio/package.nix b/pkgs/by-name/re/repath-studio/package.nix
-> @@ -272,7 +258,44 @@ buildNpmPackage (finalAttrs: {
->  
->      updateScript = ./update.sh;
->      inherit jediSrc parsoSrc;
-> -    tests = { inherit (nixosTests) repath-studio; };
-> +    # chromium is unavailable on Darwin, and firefox/electron cannot run in the macOS nix sandbox
-> +    ${if stdenv.hostPlatform.isLinux then "tests" else null} = {
+---
+ pkgs/by-name/ob/obs-studio/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-> This said, if we want to make the condition more robust, we can use: `lib.meta.availableOn stdenv.hostPlatform chromium`.
-
-Thanks I forget such a thing existed. I'll use it next time I need to make some change to repath studio or feel free to open a pr now.
+diff --git a/pkgs/by-name/ob/obs-studio/package.nix b/pkgs/by-name/ob/obs-studio/package.nix
+index e48c72396122..3483369152c7 100644
+--- a/pkgs/by-name/ob/obs-studio/package.nix
++++ b/pkgs/by-name/ob/obs-studio/package.nix
+@@ -373,6 +373,7 @@ stdenv.mkDerivation (finalAttrs: {
+       materus
+       fpletz
+       moeleak
++      mistyttm
+     ];
+     teams = with lib.teams; [ obs ];
+     license = with lib.licenses; [ gpl2Plus ] ++ optional withFdk fraunhofer-fdk;
