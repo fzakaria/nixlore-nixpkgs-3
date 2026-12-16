@@ -1,39 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mcnesium" <mcnesium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ga4gh: 2.3.3 -> 2.4.0-a6
-Date: Wed, 16 Dec 2026 22:42:24 +0000
-Message-ID: <603437.patch.325b8439c68f@nixpkgs.nixlore.dev>
-In-Reply-To: <603437@nixpkgs.nixlore.dev>
-References: <603437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/pangolin: run gerbil wg0 fix as root, drop traefik upholds
+Date: Wed, 16 Dec 2026 22:48:49 +0000
+Message-ID: <603439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603437/commits/325b8439c68f78e1612f7c9a653fa454f24b78a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603439
+X-GitHub-Login: mcnesium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216224224.1rFNnLXvCR03xCr42FuIVzVdlglP6_5wpfmwRGA26Bs@z>
+
+gerbil sets `Upholds=traefik.service`, which restarts traefik whenever it stops. During a `switch-to-configuration` that changes `traefik.service`, upholds restarts traefik from the still-loaded old unit between the stop and the daemon-reload, so the newly deployed unit never starts and traefik keeps running one generation behind until restarted manually.
+
+The upholds was load-bearing only for first boot: gerbil’s wg0-fix `ExecStartPost` calls `systemctl restart gerbil` as the `gerbil` user, which polkit denies:
+
+    systemctl[973]: Failed to restart gerbil.service: Access denied
+    gerbil.service: Control process exited, code=exited, status=4/NOPERMISSION
+
+The failing `ExecStartPost` fails gerbil and the pending traefik start job with it because of `result='dependency'` and the upholds-triggered restart then rescued it. Prefixing the command with + runs it with full privileges (systemd.service(5)), so the intended self-restart works and first boot comes up cleanly. With the root cause fixed, the upholds is no longer needed. traefik keeps `Restart=on-failure` and `partOf=gerbil`.
+
+Tested with `nixosTests.pangolin` on x86_64-linux.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+@ofborg test pangolin
+
+Fixes: #603354
 
 ---
- pkgs/development/python-modules/ga4gh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/ga4gh/default.nix b/pkgs/development/python-modules/ga4gh/default.nix
-index 5e7eaba69130..59ff2a42c08b 100644
---- a/pkgs/development/python-modules/ga4gh/default.nix
-+++ b/pkgs/development/python-modules/ga4gh/default.nix
-@@ -20,13 +20,13 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "ga4gh.vrs";
--  version = "2.3.3";
-+  version = "2.4.0-a6";
- 
-   src = fetchFromGitHub {
-     owner = "ga4gh";
-     repo = "vrs-python";
-     tag = finalAttrs.version;
--    hash = "sha256-6ULUSnrJmIo6ne4cCNAgZDKcGSsffUhKXZ0/5RjbSAA=";
-+    hash = "sha256-SIbbPWEgQGHMydoTAi04wsrBe59SjG/3kF75KE04nsw=";
-   };
- 
-   pyproject = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/603439
+base-commit: 5d1d7df84374e2ae84532c294096aefe2f967254
