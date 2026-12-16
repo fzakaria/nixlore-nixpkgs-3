@@ -1,48 +1,39 @@
 From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mautrix-slack: 26.11 -> 26.12
-Date: Wed, 16 Dec 2026 18:23:36 +0000
-Message-ID: <603324.patch.82e23226741a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mautrix-slack: use goolm by default
+Date: Wed, 16 Dec 2026 18:23:37 +0000
+Message-ID: <603324.patch.9636ed4dfcd8@nixpkgs.nixlore.dev>
 In-Reply-To: <603324@nixpkgs.nixlore.dev>
 References: <603324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603324/commits/82e23226741a3a011e7b0309bb26aaadd0a46692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603324/commits/9636ed4dfcd85c3408082095485dd6643e81060e
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mautrix-slack/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/ma/mautrix-slack/package.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/ma/mautrix-slack/package.nix b/pkgs/by-name/ma/mautrix-slack/package.nix
-index 05655aed0ecc..588309f54178 100644
+index 588309f54178..04aa03330029 100644
 --- a/pkgs/by-name/ma/mautrix-slack/package.nix
 +++ b/pkgs/by-name/ma/mautrix-slack/package.nix
-@@ -16,20 +16,20 @@
+@@ -7,12 +7,10 @@
+   versionCheckHook,
+   testers,
+   mautrix-slack,
+-  # This option enables the use of an experimental pure-Go implementation of
+-  # the Olm protocol instead of libolm for end-to-end encryption. Using goolm
+-  # is not recommended by the mautrix developers, but they are interested in
+-  # people trying it out in non-production-critical environments and reporting
+-  # any issues they run into.
+-  withGoolm ? false,
++  # Setting this option to false will disable the use of goolm and force the use
++  # of libolm for end-to-end encryption. goolm has become the default upstream
++  # since December 2026.
++  withGoolm ? true,
  }:
  buildGoModule (finalAttrs: {
    pname = "mautrix-slack";
--  version = "26.11";
--  tag = "v0.2611.0";
-+  version = "26.12";
-+  tag = "v0.2612.0";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "slack";
-     inherit (finalAttrs) tag;
--    hash = "sha256-g8Tx+dkK+OWqchw1laJC8lInhOQk0d17dr4hwZIAqVQ";
-+    hash = "sha256-NCec07xOLcm8CP2N8lHDhskdFWO0hYVrUY+csRZ+uMc=";
-   };
- 
--  vendorHash = "sha256-1B4e4Ka+IYO1/d0GpGhR85hth3tnPCN7LVuWzyk/x9s=";
-+  vendorHash = "sha256-0zCakzqQUvgGI4WjEz3PcgTJlhbSiQZC/+j3liwRa+s=";
- 
-   buildInputs = lib.optional (!withGoolm) olm;
--  tags = lib.optional withGoolm "goolm";
-+  tags = lib.optional (!withGoolm) "libolm";
- 
-   # These tests call slackBlocksToMatrix with a context that has no user login,
-   # but GetMentionedMessageURL unconditionally type-asserts it from the context.
