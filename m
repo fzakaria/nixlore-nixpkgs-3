@@ -1,46 +1,74 @@
-From: "Casper Van Gheluwe" <casper.vangheluwe@imec.be>
+From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apm-cli: 0.38.0 -> 1.0.0
-Date: Wed, 23 Dec 2026 12:51:39 +0000
-Message-ID: <606399.patch.939bf8c1325e@nixpkgs.nixlore.dev>
-In-Reply-To: <606399@nixpkgs.nixlore.dev>
-References: <606399@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_doc:_normalise_formatting_=E2=80=94_one_sentence_pe?= =?utf-8?q?r_line?=
+Date: Wed, 16 Dec 2026 21:41:18 +0000
+Message-ID: <603420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606399/commits/939bf8c1325eda01aa6e347706f544865bd51ca9
-X-GitHub-Login: vghelu49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603420
+X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216214118.DqxLHhEQTPcJGm0lhmrCNtLoglW_YbgOsdR4BL7lFnY@z>
 
-https://github.com/microsoft/apm/blob/v1.0.0/CHANGELOG.md
+## Things done
+
+- use one sentence per line max
+- separate lists with blank lines
+- use hyphens for unordered lists
+- remove extra blank lines
+- use ASCII quotes
+- use asterisks for emphasis
+- separate code blocks by blank lines
+- fix blank lines after headings
+- remove punctuation after headings
+- add missing code block languages (and correct nix code formatting)
+- don't use `shellsession` language where superfluous
+- fix spaces after list markers
+- use fenced code blocks
+- fix multiple spaces after `#` in heading
+- use `**` for strong emphasis
+- fix skipped numbers in numbered lists
+- fix heading hierarchies
+- fix multiple consecutive spaces
+- fix bare URLs
+
+Please let me know if and how I should squash or split into different PRs.
+
 ---
- pkgs/by-name/ap/apm-cli/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ap/apm-cli/package.nix b/pkgs/by-name/ap/apm-cli/package.nix
-index dc905d30a1af..f7254f4b9660 100644
---- a/pkgs/by-name/ap/apm-cli/package.nix
-+++ b/pkgs/by-name/ap/apm-cli/package.nix
-@@ -7,17 +7,20 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "apm-cli";
--  version = "0.38.0";
-+  version = "1.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "apm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3rMTcqLq/mjOaXUS4/9LRI1vvoi3ad8gIMyCZmGOCPg=";
-+    hash = "sha256-C0sIaykBkCGq0vOxrLmvyXYQr+WkWbUtSxzlqji5rAU=";
-   };
- 
-   pythonRelaxDeps = [
-+    "filelock"
-+    "tomlkit"
-+    "truststore"
-     "websockets"
-   ];
- 
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603420
+base-commit: 8c8f075fd98f1176ed692b7d60eefc9e3b7af5d2
