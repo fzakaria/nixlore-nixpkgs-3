@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vulkan-volk: 1.4.363.0 -> 1.4.370.0
-Date: Wed, 16 Dec 2026 14:41:08 +0000
-Message-ID: <603223.patch.5abe32bf79b9@nixpkgs.nixlore.dev>
-In-Reply-To: <603223@nixpkgs.nixlore.dev>
-References: <603223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] camera-streamer: fix libcamera-related build failure
+Date: Wed, 16 Dec 2026 14:46:10 +0000
+Message-ID: <602939.c7774688859@nixpkgs.nixlore.dev>
+In-Reply-To: <602939@nixpkgs.nixlore.dev>
+References: <602939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603223/commits/5abe32bf79b993d453e673425b0b783555efb4e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602939#issuecomment-7774688859
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216144108.k9J8X5NHexE5q6S__jUqreYS_MgfE0jfJCUrF4X3hXA@z>
 
----
- pkgs/by-name/vu/vulkan-volk/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@30350n wants to merge this PR.
 
-diff --git a/pkgs/by-name/vu/vulkan-volk/package.nix b/pkgs/by-name/vu/vulkan-volk/package.nix
-index d86ddc3f2a95..a243883d03f8 100644
---- a/pkgs/by-name/vu/vulkan-volk/package.nix
-+++ b/pkgs/by-name/vu/vulkan-volk/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "volk";
--  version = "1.4.363.0";
-+  version = "1.4.370.0";
- 
-   src = fetchFromGitHub {
-     owner = "zeux";
-     repo = "volk";
-     rev = "vulkan-sdk-${finalAttrs.version}";
--    hash = "sha256-bewo8ZLkNrM9ja5QdXzfdcPaakKtDH0uV8TtGSTv/Q8=";
-+    hash = "sha256-oZob3EsWOBfYx7HpBt4JAqqFRUGrgloCGzPzvtatygE=";
-   };
- 
-   patches = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: 30350n is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: 30350n is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
