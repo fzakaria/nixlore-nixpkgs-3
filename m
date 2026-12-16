@@ -1,15 +1,24 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aws-lc: 5.16.0 -> 5.18.0
-Date: Wed, 16 Dec 2026 09:05:53 +0000
-Message-ID: <601628.merged.1797411953@nixpkgs.nixlore.dev>
-In-Reply-To: <601628@nixpkgs.nixlore.dev>
-References: <601628@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-26.11] aws-lc: 5.16.0 -> 5.18.0
+Date: Wed, 16 Dec 2026 09:06:16 +0000
+Message-ID: <603115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601628
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603115
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8433a1d779e61882a85185eeab6d8605c6cab56e.
+Bot-based backport to `staging-26.11`, triggered by a label in #601628.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603115
+base-commit: d57083eab0a87fc935264d367f47e34998fe9d1d
