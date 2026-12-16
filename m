@@ -1,77 +1,52 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-cloudwatch-agent: 1.300074.1 -> 1.300076.0
-Date: Sun, 15 Nov 2026 00:25:26 +0000
-Message-ID: <588029.c6886556746@nixpkgs.nixlore.dev>
-In-Reply-To: <588029@nixpkgs.nixlore.dev>
-References: <588029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fastly: enable structuredAttrs
+Date: Wed, 16 Dec 2026 19:19:10 +0000
+Message-ID: <603366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588029#issuecomment-6886556746
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603366
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261115002526.oEAnJ4OpjaTDuCzLw2jBapgug2IJkur5s0mXw8BD0xE@z>
+Message-ID: <20261216191910.JWYb4FgSzGYqgdYCH7YekBoZb-9r-xT3IzH5qU38TMY@z>
 
-## :white_check_mark: `nixpkgs-review` result
+reorders embedded git commit (in `preBuild`) before version and environment
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
+## Things done
 
-Command: `nixpkgs-review pr 588029`
-Commit: [`43a021efc1bbc1428164bee369b0f9deed20ff87`](https://github.com/NixOS/nixpkgs/commit/43a021efc1bbc1428164bee369b0f9deed20ff87) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/43a021efc1bbc1428164bee369b0f9deed20ff87..pull/588029/head))
-Merge: [`deb6014f0dc68debe2a83f785ef64fb473d7a1a5`](https://github.com/NixOS/nixpkgs/commit/deb6014f0dc68debe2a83f785ef64fb473d7a1a5)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43655946624/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/z5wqkcwcgpjp5zhqy9ga54lysk9c8w01-amazon-cloudwatch-agent-1.300075.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/4p4zfnj2wz6jxvyvdni65awk8yzzdixk-amazon-cloudwatch-agent-1.300075.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/wzd8hpd1vd5rnx6na4sgyfgh0j2gam95-amazon-cloudwatch-agent-1.300075.0
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- amazon-cloudwatch-agent
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- amazon-cloudwatch-agent
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- amazon-cloudwatch-agent
+GitHub: https://github.com/NixOS/nixpkgs/pull/603366
+base-commit: 659b04a55295c45847fd112668bd64126991faa8
