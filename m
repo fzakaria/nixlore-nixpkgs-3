@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vipinus" <vipinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] limine: 12.11.3 -> 12.12.0
-Date: Wed, 16 Dec 2026 13:26:35 +0000
-Message-ID: <603200.patch.0a9d6232d1af@nixpkgs.nixlore.dev>
-In-Reply-To: <603200@nixpkgs.nixlore.dev>
-References: <603200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discord: 1.0.173 -> 1.0.174
+Date: Wed, 16 Dec 2026 11:47:41 +0000
+Message-ID: <603160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603200/commits/0a9d6232d1af0763622bc9a7bbf286fb5345b74f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603160
+X-GitHub-Login: vipinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216114741.0L-eV8FpVII5KhLycSqz33syAdESNdgM2jOTgX5Ndz8@z>
+
+Updates the Discord stable Linux build from 1.0.173 to 1.0.174.
+
+Source entries were taken from Discord's distributions API (the same data `pkgs/by-name/di/discord/update.py` generates).
+
+### Testing
+
+- `NIXPKGS_ALLOW_UNFREE=1 nix-build -A discord --impure` succeeds on `x86_64-linux` (built `/nix/store/2z9ndp9cixgnrzlxp6pr9x6fka4611cb-discord-1.0.174`).
+
+
+Prepared with AI assistance (DeepSeek agent) at the request of @vipinus.
 
 ---
- pkgs/by-name/li/limine/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
-index 6e1b9bb9c472..96a76fe6e137 100644
---- a/pkgs/by-name/li/limine/package.nix
-+++ b/pkgs/by-name/li/limine/package.nix
-@@ -47,14 +47,14 @@ in
- # as bootloader for various platforms and corresponding binary and helper files.
- stdenv.mkDerivation (finalAttrs: {
-   pname = "limine";
--  version = "12.11.3";
-+  version = "12.12.0";
- 
-   # We don't use the Git source but the release tarball, as the source has a
-   # `./bootstrap` script performing network access to download resources.
-   # Packaging that in Nix is very cumbersome.
-   src = fetchurl {
-     url = "https://github.com/Limine-Bootloader/Limine/releases/download/v${finalAttrs.version}/limine-${finalAttrs.version}.tar.gz";
--    hash = "sha256-zWSgmHy27pGp9mvA0+vSB9COU+XPHGv55yvPuwAzq5c=";
-+    hash = "sha256-jCMfyN6bfon86boLmHavDQAAuCtBg2YmduTGGJ6mqiM=";
-   };
- 
-   enableParallelBuilding = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/603160
+base-commit: 4050be55ab9c4cecbdb2cfa7c216a963e252056b
