@@ -1,15 +1,24 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rocq-core: 9.3.0 -> 9.3.1
-Date: Wed, 16 Dec 2026 08:10:54 +0000
-Message-ID: <602717.merged.1797408654@nixpkgs.nixlore.dev>
-In-Reply-To: <602717@nixpkgs.nixlore.dev>
-References: <602717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.11] rocq-core: 9.3.0 -> 9.3.1
+Date: Wed, 16 Dec 2026 08:11:21 +0000
+Message-ID: <603099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602717
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603099
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0df55943214461da2f625deef47871c488578d7.
+Bot-based backport to `release-26.11`, triggered by a label in #602717.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603099
+base-commit: a21be766d36795a8532b7db250c5aa3dae07c2ca
