@@ -1,32 +1,40 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/34] python3Packages.bandcamp-async-api: update license
-Date: Wed, 16 Dec 2026 19:03:27 +0000
-Message-ID: <603347.patch.acfd163fb83d@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/34] python3Packages.bandcamp-async-api: 0.3.0 -> 0.4.0
+Date: Wed, 16 Dec 2026 19:03:28 +0000
+Message-ID: <603347.patch.c1e8c8601b1c@nixpkgs.nixlore.dev>
 In-Reply-To: <603347@nixpkgs.nixlore.dev>
 References: <603347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603347/commits/acfd163fb83daa7d022eeb163ee255c59dc0ce01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603347/commits/c1e8c8601b1c0996372052cd27731e500997e87e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/ALERTua/bandcamp_async_api/compare/0.3.0...0.4.0
 ---
- pkgs/development/python-modules/bandcamp-async-api/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ .../development/python-modules/bandcamp-async-api/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/bandcamp-async-api/default.nix b/pkgs/development/python-modules/bandcamp-async-api/default.nix
-index f0e9dfd6f047..9ec9569231fd 100644
+index 9ec9569231fd..60f9afb56804 100644
 --- a/pkgs/development/python-modules/bandcamp-async-api/default.nix
 +++ b/pkgs/development/python-modules/bandcamp-async-api/default.nix
-@@ -40,8 +40,7 @@ buildPythonPackage (finalAttrs: {
-   meta = {
-     description = "Modern, asynchronous Python client for the Bandcamp API";
-     homepage = "https://github.com/ALERTua/bandcamp_async_api";
--    # https://github.com/ALERTua/bandcamp_async_api/issues/34
--    license = lib.licenses.unfree;
-+    license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [ SuperSandro2000 ];
+@@ -11,14 +11,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "bandcamp-async-api";
+-  version = "0.3.0";
++  version = "0.4.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "ALERTua";
+     repo = "bandcamp_async_api";
+     tag = finalAttrs.version;
+-    hash = "sha256-MEMJcHR5/2RvkAIBjBuePOQ5vEu7hs+vTi8DO5nRY4o=";
++    hash = "sha256-kh8txPn6sunfwJpYfxkYyxAjxt+fPyjIzMbVROpUdr0=";
    };
- })
+ 
+   build-system = [
