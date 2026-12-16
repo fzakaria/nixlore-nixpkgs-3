@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 74/80] python3Packages.pyjvcprojector: 2.1.2 -> 2.2.1
-Date: Wed, 16 Dec 2026 21:30:54 +0000
-Message-ID: <603416.patch.cb1103dbd8c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 75/80] nix-index-unwrapped: 0.1.11 -> 0.1.12 (#596853)
+Date: Wed, 16 Dec 2026 21:30:55 +0000
+Message-ID: <603416.patch.8a23272aff6a@nixpkgs.nixlore.dev>
 In-Reply-To: <603416@nixpkgs.nixlore.dev>
 References: <603416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603416/commits/cb1103dbd8c3c955c5aebbf5e13e459e6d25aa8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603416/commits/8a23272aff6ad338b3c1160d5bc191a6093d7190
 X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyjvcprojector/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyjvcprojector/default.nix b/pkgs/development/python-modules/pyjvcprojector/default.nix
-index 4f80a97a6e36..fe841b71c2cc 100644
---- a/pkgs/development/python-modules/pyjvcprojector/default.nix
-+++ b/pkgs/development/python-modules/pyjvcprojector/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyjvcprojector";
--  version = "2.1.2";
-+  version = "2.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "SteveEasley";
-     repo = "pyjvcprojector";
-     tag = "v${version}";
--    hash = "sha256-fCQtfGRgEpvUvx+NcqvwpgMdwKIfS7GKSJvlEwjCgmk=";
-+    hash = "sha256-FPxuavpw/Lvss1hlWFIlmguOpWQYohLT6pt1IJcXag0=";
-   };
- 
-   postPatch = ''
+[nixlore: commit 8a23272aff6ad338b3c1160d5bc191a6093d7190 is a merge and has no patch of its own.]
