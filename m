@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: extend compile flag "--enable-lto=cross" with parameter "full"
-Date: Wed, 16 Dec 2026 09:34:11 +0000
-Message-ID: <366901.c7765899783@nixpkgs.nixlore.dev>
-In-Reply-To: <366901@nixpkgs.nixlore.dev>
-References: <366901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xremap: 0.15.20 -> 0.15.21
+Date: Wed, 16 Dec 2026 09:35:23 +0000
+Message-ID: <603093.r6368298401@nixpkgs.nixlore.dev>
+In-Reply-To: <603093@nixpkgs.nixlore.dev>
+References: <603093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366901#issuecomment-7765899783
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603093#pullrequestreview-6368298401
+X-GitHub-Login: hakan-demirli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With my nixos.org infra hat on, I'd really love to have cheaper buildMozillaMach on aarch64-linux (we build many variants on every nixpkgs branch).  I suspect it would have a visible impact on delivery of our channels.
+Approved.
+
+LGTM
+
+Reviewed-by: hakan-demirli <hakan-demirli@users.noreply.github.com>
