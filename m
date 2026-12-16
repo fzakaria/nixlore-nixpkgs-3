@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] syncthing-discovery: 2.1.7 -> 2.2.0
-Date: Wed, 16 Dec 2026 20:42:10 +0000
-Message-ID: <603402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koboredux-free: migrate wrapper to by-name to clean up all-packages.nix
+Date: Wed, 16 Dec 2026 20:42:11 +0000
+Message-ID: <602003.c7785145540@nixpkgs.nixlore.dev>
+In-Reply-To: <602003@nixpkgs.nixlore.dev>
+References: <602003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603402
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602003#issuecomment-7785145540
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #599197.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/603402
-base-commit: 5d38a5e3aedf0568074e4d78ffa8a63b54c7c7bb
+@fgaz I did this one by hand following the pattern of other rigid overrides already in by-name.
