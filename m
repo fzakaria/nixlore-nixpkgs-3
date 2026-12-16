@@ -1,41 +1,52 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-lumo-code: init at 0.6.4
-Date: Wed, 16 Dec 2026 15:16:11 +0000
-Message-ID: <600453.rc4948222745@nixpkgs.nixlore.dev>
-In-Reply-To: <600453.rc4882635506@nixpkgs.nixlore.dev>
-References: <600453@nixpkgs.nixlore.dev> <600453.rc4882635506@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcli: 2.14.0 -> 2.14.1
+Date: Wed, 16 Dec 2026 15:22:09 +0000
+Message-ID: <603235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600453#discussion_r4948222745
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603235
+X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/proton-lumo-code/package.nix b/pkgs/by-name/pr/proton-lumo-code/package.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +        };
-> +    updateScript = ./update.sh;
-> +  };
-> +
-> +  meta = {
-> +    description = "Terminal coding agent built on Lumo, Proton's AI assistant";
-> +    homepage = "https://proton.me/lumo/code";
-> +    license = lib.licenses.gpl3Plus;
+Changelog: https://lists.sr.ht/~herrhotzenplotz/gcli-announce/%3CayKnvzKvVOYcMPDB@triton.lab.herrhotzenplotz.de%3E
 
-I've [just asked in Matrix](https://matrix.to/#/!6oudZq5zJjAyrxL2uY:0upti.me/$qZIFQVdhB1dOGSHD-RSrQ5b87-Jse4S3fvVRsB4F2Tg?via=laas.fr&via=matrix.org&via=node.marinchik.ink), and `@K900` mentioned this:
 
-> The “Corresponding Source” for a work in object code form means all the source code needed to generate, install, and (for an executable work) run the object code and to modify the work, including scripts to control those activities.
-> https://github.com/ProtonLumo/lumo-code/blob/ad85b8c867f985b957845558e43a86e49087967b/LICENSE#L134
+## Things done
 
-(Or at least this is my interpretation of his irony)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-So it looks like they violate their own license...
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-I did not receive a straight answer to my question, so let's play it safe and set it to `unfree`:
-```suggestion
-    # some of the dependencies are unfree, so that means we install unfree code on the user's system?
-    # https://github.com/ProtonLumo/lumo-code/blob/ad85b8c867f985b957845558e43a86e49087967b/README.md#building-from-source
-    license = lib.licenses.unfree;
-```
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603235
+base-commit: c6621ffc6dafac02714d3c52d43830d97dc61dfe
