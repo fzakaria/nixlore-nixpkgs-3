@@ -1,24 +1,21 @@
-From: "charludo" <charludo@users.noreply.github.com>
+From: "katjakwast" <katjakwast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] linux-voice-assistant: init at 2.2.1, python3Packages.pymicro-wakeword: init at 2.5.0, python3Packages.pymicro-features: init at 2.0.2
-Date: Tue, 15 Dec 2026 06:58:04 +0000
-Message-ID: <602655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gomuks-web: 26.11.1 -> 26.12
+Date: Wed, 16 Dec 2026 16:48:59 +0000
+Message-ID: <603265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602655
-X-GitHub-Login: charludo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603265
+X-GitHub-Login: katjakwast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215065804._-XY1cQOLlcrTWiyquN3Fv1UZ7uqolOJOkMocYm5aQ0@z>
 
-This adds packages for [Linux Voice Assistant](https://github.com/OHF-Voice/linux-voice-assistant/), as well as its two missing dependencies [pymicro-features](https://github.com/rhasspy/pymicro-features/) and [pymicro-wakeword](https://github.com/OHF-Voice/pymicro-wakeword/).
-
-Among other things, packaging LVA allows creating and deploying nix-defined voice satellites for Home Assistant.
+Changelog: https://github.com/gomuks/gomuks/releases/tag/v0.2612.0
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
@@ -26,13 +23,13 @@ Among other things, packaging LVA allows creating and deploying nix-defined voic
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
-  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
@@ -50,5 +47,5 @@ Among other things, packaging LVA allows creating and deploying nix-defined voic
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602655
-base-commit: 73c1996d386b609dc6feb85f27ab86e3518a3406
+GitHub: https://github.com/NixOS/nixpkgs/pull/603265
+base-commit: 8533d8e258535f1e9f9c7acacba250ecd46dc179
