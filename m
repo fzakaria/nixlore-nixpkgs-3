@@ -1,44 +1,39 @@
-From: "mcnesium" <git@mcnesium.com>
+From: "gegnep" <gegnep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/pangolin: drop gerbil upholding traefik
-Date: Wed, 16 Dec 2026 22:48:51 +0000
-Message-ID: <603439.patch.a495804b0e87@nixpkgs.nixlore.dev>
-In-Reply-To: <603439@nixpkgs.nixlore.dev>
-References: <603439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grimoire-deadlock: 1.35.1 -> 1.36.0
+Date: Wed, 16 Dec 2026 22:49:20 +0000
+Message-ID: <602324.r6381821629@nixpkgs.nixlore.dev>
+In-Reply-To: <602324@nixpkgs.nixlore.dev>
+References: <602324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603439/commits/a495804b0e874a92ac247a67f68f70ccd1472410
-X-GitHub-Login: mcnesium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602324#pullrequestreview-6381821629
+X-GitHub-Login: gegnep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upholds restarts traefik when it stops. During a switch-to-configuration that changes traefik.service (e.g.
-when updating traefik), the unit is stopped, then the new configuration is activated, then daemon-reload, then
-the new unit is started. Upholds restarts traefik from the still-loaded old unit between the stop and the
-daemon-reload, so the newly deployed unit never starts and traefik keeps running one generation behind until
-it is restarted manually.
+Changes requested.
 
-Upholds was load-bearing only because gerbil's first-boot self-restart was polkit-denied and failed the whole
-dependency chain. With that fixed, nothing needs it: traefik has Restart=on-failure for crash recovery and
-partOf=gerbil for restart propagation.
+I approved this too early, sorry! `version` is still `1.35.1`, so `src` fetches the v1.35.1 tag and fails against the new hash:
 
-Fixes: #603354
+```
+error: hash mismatch in fixed-output derivation '/nix/store/5hh0a0a7adl9rna8zyp9l9s92wv0p50a-source.drv':
+    specified: sha256-IjZhX7L8A/c8DXUV6/hkMyKzDI+c3yQkORwDY+JI7lA=
+          got: sha256-C3BFeU7UsQYsj+LYg+crzvyoQs7X1VR2ETcjy+e7/A0=
+```
 
-Assisted-by: Zed AI agent (model zai-org/GLM-5.3)
----
- nixos/modules/services/networking/pangolin.nix | 2 --
- 1 file changed, 2 deletions(-)
+It just needs:
 
-diff --git a/nixos/modules/services/networking/pangolin.nix b/nixos/modules/services/networking/pangolin.nix
-index bf80c9872fbe..2c1933ed2b1d 100644
---- a/nixos/modules/services/networking/pangolin.nix
-+++ b/nixos/modules/services/networking/pangolin.nix
-@@ -354,8 +354,6 @@ in
-           requires = [ "pangolin.service" ];
-           before = [ "traefik.service" ];
-           requiredBy = [ "traefik.service" ];
--          # restarting gerbil restarts traefik
--          upholds = [ "traefik.service" ];
- 
-           # provide default to use correct port without envfile
-           environment = {
+```nix
+version = "1.36.0";
+```
+
+with only that changed it builds and launches on `x86_64-linux` and both new hashes are correct.
+
+Two small nits i noticed as well since I finally had the time ;)
+
+- Upstream removed `CHANGELOG.md` in 1.36.0, so `meta.changelog` will 404. The release page works:
+  ```nix
+  changelog = "https://github.com/Slush97/grimoire/releases/tag/${finalAttrs.src.tag}";
+  ```
+- `jq` can be dropped from the function arguments and `nativeBuildInputs`, since the `postPatch` check was the only thing using it.
