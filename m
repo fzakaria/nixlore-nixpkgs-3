@@ -1,52 +1,21 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "sotormd" <sotormd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.11] shadow: 4.20.4 -> 4.20.5
-Date: Wed, 16 Dec 2026 13:58:26 +0000
-Message-ID: <603030.c7773164717@nixpkgs.nixlore.dev>
-In-Reply-To: <603030@nixpkgs.nixlore.dev>
-References: <603030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libinput: 1.32.0 -> 1.33.0
+Date: Wed, 16 Dec 2026 13:58:54 +0000
+Message-ID: <602730.c7773178271@nixpkgs.nixlore.dev>
+In-Reply-To: <602730@nixpkgs.nixlore.dev>
+References: <602730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603030#issuecomment-7773164717
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602730#issuecomment-7773178271
+X-GitHub-Login: sotormd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> That does add actual support for the feature, not just ignore the change, so I think it might be worth keeping?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+That's true, but the patch is just an upstream sway commit that isn't part of a release yet. The current sway release predates this libinput change, so I think it's reasonable to drop the patch for now since the build will no longer fail. The next sway release will include the required code for handling the new enum value anyways, so we will support the feature when sway supports it.
 
-Command: `nixpkgs-review pr 603030 --checkout commit --tests --package shadow`
-Commit: `201489db8bab126105b3a144f1b864fba4672952`
+This is also what [Fedora](https://src.fedoraproject.org/rpms/sway/blob/rawhide/f/sway.spec#_138) currently does with sway 1.12 and libinput 1.32.
 
----
-### `x86_64-linux`
-
-  ❌ 2 packages failed to build:
-
-- shadow.tests.shadow.login
-- shadow.tests.shadow.system
-
-  ✅ 1 package built:
-
-- shadow
-
----
-### `aarch64-linux`
-
-  ❌ 2 packages failed to build:
-
-- shadow.tests.shadow.login
-- shadow.tests.shadow.system
-
-  ✅ 1 package built:
-
-- shadow
-
----
-### `aarch64-darwin`
-
-  ❌ 2 packages failed to build:
-
-- shadow.tests.shadow.login
-- shadow.tests.shadow.system
+Apart from that, the changes lgtm.
