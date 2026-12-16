@@ -1,22 +1,27 @@
-From: "smissingham" <smissingham@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] filen-desktop: 3.0.53 -> 3.0.55, fix runtime issues
-Date: Wed, 16 Dec 2026 23:03:14 +0000
-Message-ID: <599058.r6381982564@nixpkgs.nixlore.dev>
-In-Reply-To: <599058@nixpkgs.nixlore.dev>
-References: <599058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidromePlugins.listenbrainz-sync: init at 1.0.1
+Date: Wed, 16 Dec 2026 23:03:23 +0000
+Message-ID: <603119.c7788646178@nixpkgs.nixlore.dev>
+In-Reply-To: <603119@nixpkgs.nixlore.dev>
+References: <603119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599058#pullrequestreview-6381982564
-X-GitHub-Login: smissingham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603119#issuecomment-7788646178
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manually tested on darwin, works for my sync use case.
+## `nixpkgs-review` result
 
-Haven't personally tested the rclone/drive-stream use cases myself yet.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Noting that v43 Electron is EOL in ~15 days. 
-IMO, this PR's approach to pin this package to what upstream uses seems best, rather than trying to patch/hack compatibility for new Electron version before upstream gets there.
+Command: `nixpkgs-review pr 603119 --additional-package pkgsCross.wasi32.navidromePlugins.listenbrainz-sync`
+Commit: `757cd8c7e80c4badc3ded881822348a0b63d6f62`
 
-LGTM.
+---
+### `x86_64-linux`
+
+  ❌ 1 package failed to build:
+
+- pkgsCross.wasi32.navidromePlugins.listenbrainz-sync
