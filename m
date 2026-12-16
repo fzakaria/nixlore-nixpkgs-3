@@ -1,15 +1,23 @@
-From: "RCoeurjoly" <RCoeurjoly@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] torch-mlir: init at unstable-2026-02-12
-Date: Wed, 16 Dec 2026 14:25:03 +0000
-Message-ID: <490242.closed.1797431103@nixpkgs.nixlore.dev>
-In-Reply-To: <490242@nixpkgs.nixlore.dev>
-References: <490242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cowsql: 1.15.9 -> 1.15.10
+Date: Wed, 16 Dec 2026 14:25:19 +0000
+Message-ID: <602903.r6373114150@nixpkgs.nixlore.dev>
+In-Reply-To: <602903@nixpkgs.nixlore.dev>
+References: <602903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490242
-X-GitHub-Login: RCoeurjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602903#pullrequestreview-6373114150
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Confirmed it builds and tests are running.
+
+sqlite bump is happening in #603045
+
+Thanks :)
+
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
