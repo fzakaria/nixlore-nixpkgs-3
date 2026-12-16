@@ -1,17 +1,33 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Paul Joubert" <paul@trespaul.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbacktrace: enable strictDeps, enable structuredAttrs
-Date: Wed, 16 Dec 2026 22:45:35 +0000
-Message-ID: <603322.r6381775284@nixpkgs.nixlore.dev>
-In-Reply-To: <603322@nixpkgs.nixlore.dev>
-References: <603322@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/20] doc: use double asterisk for strong emphasis
+Date: Wed, 16 Dec 2026 21:41:33 +0000
+Message-ID: <603420.patch.ba64bd97226c@nixpkgs.nixlore.dev>
+In-Reply-To: <603420@nixpkgs.nixlore.dev>
+References: <603420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603322#pullrequestreview-6381775284
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603420/commits/ba64bd97226c2ba14096804a989ca4114aab5f9d
+X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+---
+ nixos/modules/services/databases/postgresql.md | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+diff --git a/nixos/modules/services/databases/postgresql.md b/nixos/modules/services/databases/postgresql.md
+index d988347b2590..66ab33b8adac 100644
+--- a/nixos/modules/services/databases/postgresql.md
++++ b/nixos/modules/services/databases/postgresql.md
+@@ -516,8 +516,8 @@ See also {manpage}`systemd.unit(5)`.
+ 
+ It's also possible to wait for `postgresql.service` instead, however that has a slightly different meaning:
+ 
+-- `postgresql.service` is `active` if the database is __at least__ in read-only mode.
+-- `postgresql.target` is `active` if the database is either in __read-write__ mode or a standby server.
++- `postgresql.service` is `active` if the database is **at least** in read-only mode.
++- `postgresql.target` is `active` if the database is either in **read-write** mode or a standby server.
+ 
+ This is implemented by making `postgresql.target` wait for `postgresql-setup.service` which waits for the database to be fully up and applies the changes necessary for `ensureUsers`.
+ 
