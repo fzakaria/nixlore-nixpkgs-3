@@ -1,127 +1,190 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.crewai-{core,cli}: 1.15.45 -> 1.15.52
-Date: Mon, 14 Dec 2026 13:51:24 +0000
-Message-ID: <602330.patch.756d9000cd26@nixpkgs.nixlore.dev>
-In-Reply-To: <602330@nixpkgs.nixlore.dev>
-References: <602330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] obs-studio: clean up and modernise
+Date: Wed, 16 Dec 2026 07:22:39 +0000
+Message-ID: <603079.c7762650661@nixpkgs.nixlore.dev>
+In-Reply-To: <603079@nixpkgs.nixlore.dev>
+References: <603079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602330/commits/756d9000cd26fa7d6488e981ce37a304dd2537a2
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603079#issuecomment-7762650661
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/crewai-cli/default.nix        |  2 +-
- .../python-modules/crewai-core/default.nix       |  4 ++--
- .../python-modules/crewai/default.nix            | 16 +++++++++++++++-
- 3 files changed, 18 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/crewai-cli/default.nix b/pkgs/development/python-modules/crewai-cli/default.nix
-index 4105ea90d3f1..07f01d25adf4 100644
---- a/pkgs/development/python-modules/crewai-cli/default.nix
-+++ b/pkgs/development/python-modules/crewai-cli/default.nix
-@@ -41,7 +41,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "crewai-cli";
--  version = "1.15.45";
-+  version = "1.15.52";
-   pyproject = true;
- 
-   inherit (crewai-core) src;
-diff --git a/pkgs/development/python-modules/crewai-core/default.nix b/pkgs/development/python-modules/crewai-core/default.nix
-index 714b7579bd1e..a720ea79d41e 100644
---- a/pkgs/development/python-modules/crewai-core/default.nix
-+++ b/pkgs/development/python-modules/crewai-core/default.nix
-@@ -27,14 +27,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "crewai-core";
--  version = "1.15.45";
-+  version = "1.15.52";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "crewAIInc";
-     repo = "crewAI";
-     tag = finalAttrs.version;
--    hash = "sha256-zrZLtQr/qV79tdx0evGUxmSaGa983xc+62zCk4XjmyI=";
-+    hash = "sha256-lyG3w2nvFkMFccnKIC+hprQ3gcxDcNxhE3nbd3HFgDk=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/lib/crewai-core";
-diff --git a/pkgs/development/python-modules/crewai/default.nix b/pkgs/development/python-modules/crewai/default.nix
-index 8d1f9a7a2b7e..30ae8790fef3 100644
---- a/pkgs/development/python-modules/crewai/default.nix
-+++ b/pkgs/development/python-modules/crewai/default.nix
-@@ -59,7 +59,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "crewai";
--  version = "1.15.45";
-+  version = "1.15.52";
-   pyproject = true;
- 
-   inherit (crewai-core) src;
-@@ -155,6 +155,9 @@ buildPythonPackage (finalAttrs: {
-     # Spawns `python -I`, which ignores PYTHONPATH
-     "tests/rag/config/test_chromadb_optional.py"
- 
-+    # Incompatible with mcp 2.x
-+    "tests/mcp/test_mcp_auth.py"
-+
-     # Incompatible with a2a-sdk 1.x
-     "tests/a2a"
-     "tests/agents/test_a2a_trust_completion_status.py"
-@@ -487,12 +490,16 @@ buildPythonPackage (finalAttrs: {
-     "test_adelete_collection"
- 
-     # Tests requiring crewai-tools
-+    "test_a_failed_connection_names_only_its_own_ref"
-     "test_a_platform_ref_amp_cannot_resolve_names_the_app"
-     "test_agent_kickoff_async_stops_on_apps_amp_cannot_resolve"
-     "test_agent_kickoff_stops_on_apps_amp_cannot_resolve"
-+    "test_all_platform_tool_refs_resolve_in_one_call_where_the_first_was"
-+    "test_an_error_without_selectors_names_every_platform_ref"
-     "test_crew_kickoff_async_stops_on_apps_amp_cannot_resolve"
-     "test_crew_kickoff_stops_on_apps_amp_cannot_resolve"
-     "test_crew_prepare_tools_warns_on_empty_apps"
-+    "test_empty_platform_ref_fails_before_any_platform_call"
-     "test_get_platform_tools_names_no_app_for_another_failure"
-     "test_get_platform_tools_quiet_when_tools_resolve"
-     "test_get_platform_tools_raises_for_the_apps_amp_cannot_resolve"
-@@ -504,9 +511,11 @@ buildPythonPackage (finalAttrs: {
-     "test_get_platform_tools_warns_when_token_is_missing"
-     "test_non_ok_response_becomes_a_tool_failure"
-     "test_ok_response_still_returns_json"
-+    "test_other_platform_errors_name_every_platform_ref"
-     "test_platform_tool_discovery_errors_are_json_project_errors"
-     "test_platform_tool_refs_materialize_multiple_application_tools"
-     "test_the_unresolved_apps_warning_names_a_yaml_folded_role_without_the_newline"
-+    "test_unresolvable_apps_name_only_their_platform_refs"
-     "test_unresolved_apps_still_raise_where_user_warnings_are_errors"
- 
-     # Tests requiring crewai-files
-@@ -526,8 +535,10 @@ buildPythonPackage (finalAttrs: {
-     "test_http_transport_connect_raises_authentication_error_for_403"
-     "test_http_transport_connect_raises_http_error_for_non_auth_status"
-     "test_http_transport_connect_timeout_recovers_auth_on_exit"
-+    "test_http_transport_opens_the_sdk_context_in_the_calling_task"
-     "test_non_text_blocks_become_placeholders"
-     "test_remaining_block_types"
-+    "test_url_path_keeps_other_tools_and_warns"
- 
-     # uv fails in the sandbox
-     "test_json_runner_imports_with_older_project_env_crewai_core"
-@@ -590,6 +601,9 @@ buildPythonPackage (finalAttrs: {
-     # Tests time dependent
-     "test_older_than"
- 
-+    # Fails on Python 3.14
-+    "test_a_path_too_long_for_the_filesystem_is_refused_without_leaking_the_host_path"
-+
-     # Flaky (event order)
-     "test_conversational_turn_emits_message_and_route_events"
-     "test_same_identifier_creates_new_versions_and_emits_events"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 603079`
+Commit: [`272d1c2a76c26cb7c0d32c3f9654e8ac963efc9a`](https://github.com/NixOS/nixpkgs/commit/272d1c2a76c26cb7c0d32c3f9654e8ac963efc9a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/272d1c2a76c26cb7c0d32c3f9654e8ac963efc9a..pull/603079/head))
+Merge: [`0c1c07508871ecf12452ddd4188da8a2f4514d15`](https://github.com/NixOS/nixpkgs/commit/0c1c07508871ecf12452ddd4188da8a2f4514d15)
+
+Logs: https://github.com/Mistyttm/nixpkgs-review-gha/actions/runs/49736796151/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 56 packages built:
+
+- obs-studio
+- obs-studio-plugins.advanced-scene-switcher
+- obs-studio-plugins.input-overlay
+- obs-studio-plugins.looking-glass-obs
+- obs-studio-plugins.obs-3d-effect
+- obs-studio-plugins.obs-advanced-masks
+- obs-studio-plugins.obs-aitum-multistream
+- obs-studio-plugins.obs-aitum-stream-suite
+- obs-studio-plugins.droidcam-obs
+- obs-studio-plugins.obs-bilibili-stream
+- obs-studio-plugins.distroav
+- obs-studio-plugins.obs-color-monitor
+- obs-studio-plugins.obs-command-source
+- obs-studio-plugins.obs-composite-blur
+- obs-studio-plugins.obs-dir-watch-media
+- obs-studio-plugins.obs-dvd-screensaver
+- obs-studio-plugins.obs-freeze-filter
+- obs-studio-plugins.obs-gradient-source
+- obs-studio-plugins.obs-gstreamer
+- obs-studio-plugins.obs-hyperion
+- obs-studio-plugins.obs-livesplit-one
+- obs-studio-plugins.obs-markdown
+- obs-studio-plugins.obs-media-controls
+- obs-studio-plugins.obs-move-transition
+- obs-studio-plugins.obs-multi-rtmp
+- obs-studio-plugins.obs-mute-filter
+- obs-studio-plugins.obs-noise
+- obs-studio-plugins.obs-pipewire-audio-capture
+- obs-studio-plugins.obs-plugin-countdown
+- obs-studio-plugins.obs-recursion-effect
+- obs-studio-plugins.obs-replay-source
+- obs-studio-plugins.obs-retro-effects
+- obs-studio-plugins.obs-rgb-levels
+- obs-studio-plugins.obs-scale-to-sound
+- obs-studio-plugins.obs-scene-as-transition
+- obs-studio-plugins.obs-shaderfilter
+- obs-studio-plugins.obs-source-clone
+- obs-studio-plugins.obs-browser-transition
+- obs-studio-plugins.obs-source-switcher
+- obs-studio-plugins.obs-stroke-glow-shadow
+- obs-studio-plugins.obs-source-record
+- obs-studio-plugins.obs-text-pthread
+- obs-studio-plugins.obs-transition-table
+- obs-studio-plugins.obs-tuna
+- obs-studio-plugins.obs-vaapi
+- obs-studio-plugins.obs-vertical-canvas
+- obs-studio-plugins.obs-vintage-filter
+- obs-studio-plugins.obs-teleport
+- obs-studio-plugins.obs-backgroundremoval
+- obs-studio-plugins.obs-wayland-hotkeys
+- obs-studio-plugins.obs-websocket
+- obs-studio-plugins.pixel-art
+- obs-studio-plugins.waveform
+- obs-studio-plugins.wlrobs
+- obs-studio-plugins.obs-vnc
+- obs-studio-plugins.obs-vkcapture
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 55 packages built:
+
+- obs-studio
+- obs-studio-plugins.advanced-scene-switcher
+- obs-studio-plugins.input-overlay
+- obs-studio-plugins.obs-3d-effect
+- obs-studio-plugins.obs-advanced-masks
+- obs-studio-plugins.obs-aitum-multistream
+- obs-studio-plugins.obs-aitum-stream-suite
+- obs-studio-plugins.obs-backgroundremoval
+- obs-studio-plugins.obs-bilibili-stream
+- obs-studio-plugins.obs-browser-transition
+- obs-studio-plugins.obs-color-monitor
+- obs-studio-plugins.obs-command-source
+- obs-studio-plugins.obs-composite-blur
+- obs-studio-plugins.obs-dir-watch-media
+- obs-studio-plugins.obs-dvd-screensaver
+- obs-studio-plugins.obs-freeze-filter
+- obs-studio-plugins.obs-gradient-source
+- obs-studio-plugins.obs-gstreamer
+- obs-studio-plugins.obs-hyperion
+- obs-studio-plugins.obs-livesplit-one
+- obs-studio-plugins.obs-markdown
+- obs-studio-plugins.obs-media-controls
+- obs-studio-plugins.obs-move-transition
+- obs-studio-plugins.obs-multi-rtmp
+- obs-studio-plugins.obs-mute-filter
+- obs-studio-plugins.obs-noise
+- obs-studio-plugins.obs-pipewire-audio-capture
+- obs-studio-plugins.obs-plugin-countdown
+- obs-studio-plugins.obs-recursion-effect
+- obs-studio-plugins.obs-replay-source
+- obs-studio-plugins.obs-retro-effects
+- obs-studio-plugins.obs-rgb-levels
+- obs-studio-plugins.obs-scale-to-sound
+- obs-studio-plugins.obs-scene-as-transition
+- obs-studio-plugins.obs-shaderfilter
+- obs-studio-plugins.obs-source-clone
+- obs-studio-plugins.obs-source-record
+- obs-studio-plugins.obs-source-switcher
+- obs-studio-plugins.obs-stroke-glow-shadow
+- obs-studio-plugins.obs-teleport
+- obs-studio-plugins.obs-text-pthread
+- obs-studio-plugins.obs-transition-table
+- obs-studio-plugins.obs-tuna
+- obs-studio-plugins.obs-vaapi
+- obs-studio-plugins.obs-vertical-canvas
+- obs-studio-plugins.obs-vintage-filter
+- obs-studio-plugins.obs-vkcapture
+- obs-studio-plugins.droidcam-obs
+- obs-studio-plugins.obs-wayland-hotkeys
+- obs-studio-plugins.obs-websocket
+- obs-studio-plugins.pixel-art
+- obs-studio-plugins.waveform
+- obs-studio-plugins.wlrobs
+- obs-studio-plugins.obs-vnc
+- obs-studio-plugins.distroav
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 38 packages built:
+
+- obs-studio
+- obs-studio-plugins.obs-3d-effect
+- obs-studio-plugins.obs-advanced-masks
+- obs-studio-plugins.obs-aitum-multistream
+- obs-studio-plugins.obs-aitum-stream-suite
+- obs-studio-plugins.obs-backgroundremoval
+- obs-studio-plugins.obs-bilibili-stream
+- obs-studio-plugins.obs-browser-transition
+- obs-studio-plugins.obs-color-monitor
+- obs-studio-plugins.obs-composite-blur
+- obs-studio-plugins.obs-dir-watch-media
+- obs-studio-plugins.obs-dvd-screensaver
+- obs-studio-plugins.obs-freeze-filter
+- obs-studio-plugins.obs-gradient-source
+- obs-studio-plugins.obs-hyperion
+- obs-studio-plugins.obs-markdown
+- obs-studio-plugins.obs-media-controls
+- obs-studio-plugins.obs-move-transition
+- obs-studio-plugins.obs-multi-rtmp
+- obs-studio-plugins.obs-mute-filter
+- obs-studio-plugins.obs-noise
+- obs-studio-plugins.obs-plugin-countdown
+- obs-studio-plugins.obs-recursion-effect
+- obs-studio-plugins.obs-replay-source
+- obs-studio-plugins.obs-retro-effects
+- obs-studio-plugins.obs-rgb-levels
+- obs-studio-plugins.obs-scale-to-sound
+- obs-studio-plugins.obs-scene-as-transition
+- obs-studio-plugins.obs-shaderfilter
+- obs-studio-plugins.obs-source-clone
+- obs-studio-plugins.obs-source-record
+- obs-studio-plugins.obs-source-switcher
+- obs-studio-plugins.obs-stroke-glow-shadow
+- obs-studio-plugins.obs-text-pthread
+- obs-studio-plugins.obs-transition-table
+- obs-studio-plugins.obs-vertical-canvas
+- obs-studio-plugins.obs-vintage-filter
+- obs-studio-plugins.pixel-art
