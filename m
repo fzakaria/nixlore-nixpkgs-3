@@ -1,19 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-26.11] python3Packages.certbot: 5.10.0 -> 5.12.0
+Subject: Re: [PATCH 0/1] buildMozillaMach: only use full LTO on x86_64-linux
 Date: Wed, 16 Dec 2026 16:54:04 +0000
-Message-ID: <602993.r6376044869@nixpkgs.nixlore.dev>
-In-Reply-To: <602993@nixpkgs.nixlore.dev>
-References: <602993@nixpkgs.nixlore.dev>
+Message-ID: <603216.closed.1797440044@nixpkgs.nixlore.dev>
+In-Reply-To: <603216@nixpkgs.nixlore.dev>
+References: <603216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602993#pullrequestreview-6376044869
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603216
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+Closed without merging.
