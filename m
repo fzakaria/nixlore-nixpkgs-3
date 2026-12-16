@@ -1,17 +1,17 @@
 From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mautrix-irc: init at 0-unstable-2026-12-16
-Date: Wed, 16 Dec 2026 19:14:58 +0000
-Message-ID: <603358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mautrix-linkedin: init at 26.11
+Date: Wed, 16 Dec 2026 19:15:02 +0000
+Message-ID: <603359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603359
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216191458.W3kgvIkbIBaTXERKbKwMMTROZTTc6UP_zVGN9TPku78@z>
+Message-ID: <20261216191502.uWvbRJ5LMShajRee-tQTO1J1WEcSpgByWz_JfT3iUF0@z>
 
-Adds a package for [mautrix-irc](https://github.com/mautrix/irc).
+Adds a package for [mautrix-linkedin](https://github.com/mautrix/linkedin).
 
 Split out & simplified from https://github.com/NixOS/nixpkgs/pull/579016.
 
@@ -26,7 +26,7 @@ Split out & simplified from https://github.com/NixOS/nixpkgs/pull/579016.
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -50,5 +50,5 @@ Split out & simplified from https://github.com/NixOS/nixpkgs/pull/579016.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603358
+GitHub: https://github.com/NixOS/nixpkgs/pull/603359
 base-commit: f7cabb3f7c41c9f0849793adfd2ccc9efabffed0
