@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.11] libsoup_3: 3.8.1 -> 3.8.2
-Date: Wed, 16 Dec 2026 14:23:51 +0000
-Message-ID: <603217@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsoup_3: 3.8.1 -> 3.8.2
+Date: Wed, 16 Dec 2026 14:23:52 +0000
+Message-ID: <603217.patch.0c914e532c85@nixpkgs.nixlore.dev>
+In-Reply-To: <603217@nixpkgs.nixlore.dev>
+References: <603217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603217/commits/0c914e532c854760f183f9ebf638832ea0a93e32
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #603040.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8b2555fb02a1f4520221b3f9bc1e0943e0e6fcb5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603217
-base-commit: d57083eab0a87fc935264d367f47e34998fe9d1d
+ pkgs/by-name/li/libsoup_3/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libsoup_3/package.nix b/pkgs/by-name/li/libsoup_3/package.nix
+index b1b357dc7f9b..ae08a9925459 100644
+--- a/pkgs/by-name/li/libsoup_3/package.nix
++++ b/pkgs/by-name/li/libsoup_3/package.nix
+@@ -25,7 +25,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libsoup";
+-  version = "3.8.1";
++  version = "3.8.2";
+ 
+   outputs = [
+     "out"
+@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/libsoup/${lib.versions.majorMinor finalAttrs.version}/libsoup-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-UBPc75E29vhh5lKfyleK9QwfUqOSGQJ/ta/2UtE3GgQ=";
++    hash = "sha256-nhVjNWa/Ji8FKnzVuHNTjfg0d7lmrFx8qXBbLQutlXA=";
+   };
+ 
+   depsBuildBuild = [
