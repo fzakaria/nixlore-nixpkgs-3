@@ -1,45 +1,42 @@
-From: "Sam Estep" <sam@samestep.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/80] nix-index-unwrapped: 0.1.11 -> 0.1.12
-Date: Wed, 16 Dec 2026 21:29:42 +0000
-Message-ID: <603416.patch.41dbf2c22160@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/80] gat: 0.31.0 -> 0.32.0
+Date: Wed, 16 Dec 2026 21:29:43 +0000
+Message-ID: <603416.patch.6acda0e30f79@nixpkgs.nixlore.dev>
 In-Reply-To: <603416@nixpkgs.nixlore.dev>
 References: <603416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603416/commits/41dbf2c22160f29097fcd172a172e37590d15c09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603416/commits/6acda0e30f7915476bc64b9a01687f019255c3a2
 X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex:gpt-6.2-sol
 ---
- pkgs/by-name/ni/nix-index-unwrapped/package.nix | 6 +++---
+ pkgs/by-name/ga/gat/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nix-index-unwrapped/package.nix b/pkgs/by-name/ni/nix-index-unwrapped/package.nix
-index d17784ddf517..fcd4ee532de7 100644
---- a/pkgs/by-name/ni/nix-index-unwrapped/package.nix
-+++ b/pkgs/by-name/ni/nix-index-unwrapped/package.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/by-name/ga/gat/package.nix b/pkgs/by-name/ga/gat/package.nix
+index f364d1b96be9..0050852664ff 100644
+--- a/pkgs/by-name/ga/gat/package.nix
++++ b/pkgs/by-name/ga/gat/package.nix
+@@ -6,16 +6,16 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nix-index";
--  version = "0.1.11";
-+  version = "0.1.12";
+ buildGoModule (finalAttrs: {
+   pname = "gat";
+-  version = "0.31.0";
++  version = "0.32.0";
  
-   __structuredAttrs = true;
- 
-@@ -19,10 +19,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "NixOS";
-     repo = "nix-index";
+   src = fetchFromGitHub {
+     owner = "koki-develop";
+     repo = "gat";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-yl/acohrgP0C5w4eozNcWcpCGhmMMjFbzgHsKwXKw00=";
-+    hash = "sha256-PlKiItMXd3vvJ+cJ++qkv1x+/NLnJOfL8I6TiVue0eM=";
+-    hash = "sha256-EiBaoa4qQeqaFVpRg2kvshQqKoIXjm+4NQlsBqgtAuM=";
++    hash = "sha256-yxvM1mIIWKxvvgcB/9fsh03E1aos9hLCBdwrG/6p+6Q=";
    };
  
--  cargoHash = "sha256-EJbNptLskphe+xfI8oQ0DVUx6y4dO52eeuPiG6FSQbI=";
-+  cargoHash = "sha256-5dc7AazqAnI0wwLTUS5slAP45cwJQMSVRYg6SBlnOao=";
+-  vendorHash = "sha256-DCG2QWuqt5VJjr2aaqZBSKqD2w6+PWB1JagKPls0OZo=";
++  vendorHash = "sha256-8OyG6uP8DC13sdKy3MxozBoW1oH+ol9It1d8iyQHHkY=";
  
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
+   env.CGO_ENABLED = 0;
+ 
