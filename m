@@ -9,6 +9,7 @@ X-GitHub-Login: ChucklesTheBeard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216055736.8x0s_NbAJwNKh5F99YDNid3Ae58ovGT9JM_4cAMAxAA@z>
 
 ### Describe the problem
 
@@ -17,7 +18,7 @@ On https://nixos.org/manual/nixos/stable/ the "Nixpkgs" link at the top of the p
 ### Proposed solution
 
 ```markdown
-
+Link to https://nixos.org/manual/nixpkgs/stable/ instead.
 ```
 
 ### Notify maintainers
