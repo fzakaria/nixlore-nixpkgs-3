@@ -1,31 +1,29 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.eliot: 1.19.0 -> 1.19.1
-Date: Wed, 16 Dec 2026 10:15:57 +0000
-Message-ID: <603135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apptainer: 1.6.0 -> 1.6.1
+Date: Wed, 16 Dec 2026 10:31:36 +0000
+Message-ID: <603140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603140
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216101557.N4NqfxMM8BXfEzDVSVZTEfAiBEctrFHOx5sni2lZJG8@z>
 
-
-Diff: https://github.com/itamarst/eliot/compare/1.19.0...1.19.1
-Changelog: https://github.com/itamarst/eliot/blob/refs/tags/1.19.1/docs/source/news.rst
+Diff: https://github.com/apptainer/apptainer/compare/v1.6.0...v1.6.1
+Changelog: https://github.com/apptainer/apptainer/releases/tag/v1.6.1
 
 ## Things done
 
 - [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -50,5 +48,5 @@ Changelog: https://github.com/itamarst/eliot/blob/refs/tags/1.19.1/docs/source/n
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603135
+GitHub: https://github.com/NixOS/nixpkgs/pull/603140
 base-commit: d1500c6f1c515db171197cc41d204d4b8a957cc1
