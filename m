@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] libwacom: 2.20.0 -> 2.20.1
-Date: Wed, 16 Dec 2026 16:57:14 +0000
-Message-ID: <603231.merged.1797440234@nixpkgs.nixlore.dev>
-In-Reply-To: <603231@nixpkgs.nixlore.dev>
-References: <603231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dyalog: update license url
+Date: Wed, 16 Dec 2026 16:57:40 +0000
+Message-ID: <603254.merged.1797440260@nixpkgs.nixlore.dev>
+In-Reply-To: <603254@nixpkgs.nixlore.dev>
+References: <603254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603231
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603254
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 0130e8c0a82f2ca1ef2135b9fbb1951747d7ecc4.
+Merged into master as 9d5325a9e137ccc90cba01313b13a69d2f153acf.
