@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.node-semver: 0.9.1 -> 0.9.2
-Date: Wed, 16 Dec 2026 08:41:17 +0000
-Message-ID: <603106.patch.c9a915c63d16@nixpkgs.nixlore.dev>
-In-Reply-To: <603106@nixpkgs.nixlore.dev>
-References: <603106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.11] repath-studio: 0.4.29 -> 0.4.31
+Date: Wed, 16 Dec 2026 08:43:10 +0000
+Message-ID: <602965.c7764453905@nixpkgs.nixlore.dev>
+In-Reply-To: <602965@nixpkgs.nixlore.dev>
+References: <602965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603106/commits/c9a915c63d16925fa16c623f7a398f9a345991e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602965#issuecomment-7764453905
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/node-semver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@phanirithvij wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/node-semver/default.nix b/pkgs/development/python-modules/node-semver/default.nix
-index a802c02e0ee9..2434801baa30 100644
---- a/pkgs/development/python-modules/node-semver/default.nix
-+++ b/pkgs/development/python-modules/node-semver/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "node-semver";
--  version = "0.9.1";
-+  version = "0.9.2";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "podhmo";
-     repo = "python-node-semver";
-     tag = version;
--    hash = "sha256-akeFBF0za4DjcYfR4/M06D5M19o+4xqfyuG74FPSDBU=";
-+    hash = "sha256-Z7UU3UgoO1I7CWrbE9xfkOktYE2urDUmsInBz6cVyLk=";
-   };
- 
-   nativeCheckInputs = [ pytestCheckHook ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+
+:x: Pull Request could not be merged (#305350)
