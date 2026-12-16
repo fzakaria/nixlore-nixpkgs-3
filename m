@@ -1,52 +1,30 @@
-From: "tioan" <tioan@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-id: 2.19.3 -> 3.2.0
-Date: Mon, 14 Dec 2026 21:57:29 +0000
-Message-ID: <600960.c7715237135@nixpkgs.nixlore.dev>
-In-Reply-To: <600960@nixpkgs.nixlore.dev>
-References: <600960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] lemmy-ui: 0.19.21 -> 0.19.22
+Date: Wed, 16 Dec 2026 19:42:22 +0000
+Message-ID: <602175.c7783426364@nixpkgs.nixlore.dev>
+In-Reply-To: <602175@nixpkgs.nixlore.dev>
+References: <602175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960#issuecomment-7715237135
-X-GitHub-Login: tioan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602175#issuecomment-7783426364
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214215729.4Y63ykJtX_66wCJMyy5o3pwpUdneO0ZR5z6wHCE-s8I@z>
 
-I can reproduce the failure. Without a fix the test failed twice for me on x86_64-linux, on the current head `b3892cb9`, with the same error as for debtquity on `ac72fc0e`. The test file is unchanged on master (`d8d9f0825e5e`). So the problem comes from the bump and not from the test itself.
+@phanirithvij wants to merge this PR.
 
-**What happens**
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages on the release-26.05 branch.
 
-The assertion in line 5 of the test script fails (`assert backend_status == "401"` on `machineSqlite`). Pocket ID still answers there with:
-
-```
-HTTP/1.1 503 Service Unavailable
-Retry-After: 5
-
-Pocket ID is starting
-```
-
-In the journal everything is within the same second (21:45:48): first `Pocket ID is starting version=3.1.0`, then `Server listening addr=0.0.0.0:10001` and after that `Connected to database provider=sqlite`. So the server is already listening before the database is ready.
-
-**Cause upstream (v3.1.0)**
-
-- `backend/internal/bootstrap/bootstrap.go`: According to the comment before `startServer`, HTTP requests are deliberately answered right away, so that a liveness probe already passes during the DB migration.
-- `backend/internal/bootstrap/router_bootstrap.go`: Until the startup is finished, `startingHandler` returns a 503 for everything except `/livez`.
-- `/healthz` is only active after startup and then returns 204.
-
-Under 2.19.x the port was only open once the backend was ready as well. Now it is no longer enough to wait for the port.
-
-**Fix**
-
-Wait for `/healthz` before the assertions. With that the test passed twice, once normally and once with `--rebuild`. On sqlite `/healthz` took 1.72 s, on postgres under 0.2 s.
-
-```diff
-       machineSqlite.wait_for_open_port(${toString settingsSqlite.PORT})
-+      machineSqlite.wait_until_succeeds("curl -sf http://localhost:${toString settingsSqlite.PORT}/healthz")
-...
-       machinePostgres.wait_for_open_port(${toString settingsPostgres.PORT})
-+      machinePostgres.wait_until_succeeds("curl -sf http://localhost:${toString settingsPostgres.PORT}/healthz")
-```
-
-Translated from German.
-Assisted-by: Claude Code (Claude Opus 5.5)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
