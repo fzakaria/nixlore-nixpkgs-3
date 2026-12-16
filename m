@@ -1,58 +1,49 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [release-26.11] mautrix-slack: 26.11 -> 26.12
-Date: Wed, 16 Dec 2026 18:25:41 +0000
-Message-ID: <603326@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mautrix-slack: 26.11 -> 26.12
+Date: Wed, 16 Dec 2026 18:25:42 +0000
+Message-ID: <603326.patch.3b6ff5aaf360@nixpkgs.nixlore.dev>
+In-Reply-To: <603326@nixpkgs.nixlore.dev>
+References: <603326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603326/commits/3b6ff5aaf36078e44cc4989e635f69b82ae192d6
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216182541._NCR5Z2V4Gg2CAnRs_kf6j58Kuh8hE3pxqsu2csChwo@z>
 
-Partial backport of https://github.com/NixOS/nixpkgs/pull/603324 to leave goolm disabled in stable.
-
-[Release post](https://mau.fi/blog/2026-12-mautrix-release/)
-[Release notes](https://github.com/mautrix/slack/releases/tag/v0.2612.0)
-[Diff](https://github.com/mautrix/slack/compare/v0.2611.0...v0.2612.0)
-
-goolm is now the default for the mautrix ecosystem. I believe the best route is to enable it by default in nixos-unstable, and leave libolm as default for 26.11.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+(cherry picked from commit 0255287668f0ef1f3c09481bfc6559471ee11423)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603326
-base-commit: f7caf859004d392f1448b7e6dbd3ef435fc1cc61
+ pkgs/by-name/ma/mautrix-slack/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ma/mautrix-slack/package.nix b/pkgs/by-name/ma/mautrix-slack/package.nix
+index 05655aed0ecc..588309f54178 100644
+--- a/pkgs/by-name/ma/mautrix-slack/package.nix
++++ b/pkgs/by-name/ma/mautrix-slack/package.nix
+@@ -16,20 +16,20 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "mautrix-slack";
+-  version = "26.11";
+-  tag = "v0.2611.0";
++  version = "26.12";
++  tag = "v0.2612.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mautrix";
+     repo = "slack";
+     inherit (finalAttrs) tag;
+-    hash = "sha256-g8Tx+dkK+OWqchw1laJC8lInhOQk0d17dr4hwZIAqVQ";
++    hash = "sha256-NCec07xOLcm8CP2N8lHDhskdFWO0hYVrUY+csRZ+uMc=";
+   };
+ 
+-  vendorHash = "sha256-1B4e4Ka+IYO1/d0GpGhR85hth3tnPCN7LVuWzyk/x9s=";
++  vendorHash = "sha256-0zCakzqQUvgGI4WjEz3PcgTJlhbSiQZC/+j3liwRa+s=";
+ 
+   buildInputs = lib.optional (!withGoolm) olm;
+-  tags = lib.optional withGoolm "goolm";
++  tags = lib.optional (!withGoolm) "libolm";
+ 
+   # These tests call slackBlocksToMatrix with a context that has no user login,
+   # but GetMentionedMessageURL unconditionally type-asserts it from the context.
