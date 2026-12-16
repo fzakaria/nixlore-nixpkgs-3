@@ -1,60 +1,47 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/80] cjson: fix CVE-2026-16554, CVE-2026-67215, CVE-2026-67216, CVE-2026-67217
-Date: Wed, 16 Dec 2026 21:29:40 +0000
-Message-ID: <603416@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/80] thin-provisioning-tools: 1.3.2 -> 1.3.4
+Date: Wed, 16 Dec 2026 21:29:41 +0000
+Message-ID: <603416.patch.c093a589e164@nixpkgs.nixlore.dev>
+In-Reply-To: <603416@nixpkgs.nixlore.dev>
+References: <603416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603416/commits/c093a589e16444b2e255ecec2a35c525a9b6ac53
 X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216212940.lB-UWMJ3v_c8_w39aTMn_WHO-ivVGYfFVdvnG2TnrMg@z>
-
-Backport the fixes Debian carries in cjson 1.7.19-3:
-1. CVE-2026-16554 guards the print_string_ptr counters against overflow on 32-bit platforms
-2. CVE-2026-67215 caps JSON Patch graft depth at the parser nesting limit
-3. CVE-2026-67216 avoids the exponential recursive comparison in cJSON_Compare
-4. CVE-2026-67217 applies JSON Patch arrays atomically
-
-The upstream fixes are still open pull requests, so these local patches keep the package at the current release while including the fixes.
-
-Assisted-by: DeepSeek Harness (DeepSeek-V4.1-Flash)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603416
-base-commit: 2b82c1b41412fe25ba4fa6dd906fc0b85f6e985e
+ pkgs/by-name/th/thin-provisioning-tools/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/th/thin-provisioning-tools/package.nix b/pkgs/by-name/th/thin-provisioning-tools/package.nix
+index 101d7bbb6b86..428e77501ce9 100644
+--- a/pkgs/by-name/th/thin-provisioning-tools/package.nix
++++ b/pkgs/by-name/th/thin-provisioning-tools/package.nix
+@@ -9,13 +9,13 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "thin-provisioning-tools";
+-  version = "1.3.2";
++  version = "1.3.4";
+ 
+   src = fetchFromGitHub {
+     owner = "jthornber";
+     repo = "thin-provisioning-tools";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-hRGelBHFbyWHwV3fRecGXIEhoDzVQ+Rdj/VHGxcDH1k=";
++    hash = "sha256-eSiPm444SnV4gGRmB084RYettGw4meKRElebMuE+IFo=";
+   };
+ 
+   strictDeps = true;
+@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     udev
+   ];
+ 
+-  cargoHash = "sha256-y3uvPwLps8edzO9GtJ1CpB55kieclk06PjOYsYs64go=";
++  cargoHash = "sha256-2Nv9CxtXbG4QoxXgdKmPTFz0H+5kkWhYFw6+yr8RMLY=";
+ 
+   passthru.tests = {
+     inherit (nixosTests.lvm2) lvm-thinpool-linux-latest;
