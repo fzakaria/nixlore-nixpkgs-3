@@ -1,56 +1,58 @@
-From: "highghlow" <highghlow@proton.me>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] busybox: fix build on e2k
-Date: Sat, 05 Dec 2026 09:45:03 +0000
-Message-ID: <597868.patch.ca0f06b25307@nixpkgs.nixlore.dev>
-In-Reply-To: <597868@nixpkgs.nixlore.dev>
-References: <597868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] betterleaks: 1.10.1 -> 2.0.2
+Date: Wed, 16 Dec 2026 09:12:28 +0000
+Message-ID: <603118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597868/commits/ca0f06b25307b12f22023bdc213e14aaaebaf24c
-X-GitHub-Login: highghlow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603118
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216091228.6xAUZ0AWwHMjiNEvVW7wGToQtI_h39f4fAPaXPZHn5c@z>
+
+## Things done
+
+* Refined `upsteScript` to avoid nix-update errors with RC tags. I found this in https://nixpkgs-update-logs.nixos.org/betterleaks/2026-12-15.log
+```
+nix_update.errors.VersionError: Found an unstable version v2.0.0-rc.22, which is being ignored. To update to unstable version, please use '--version=unstable'
+```
+* Dropped shell completions for now. https://github.com/betterleaks/betterleaks/issues/677 is the upstream issue
+
+cc: @fabaff, @sshine https://github.com/NixOS/nixpkgs/pull/547899#issuecomment-5944553279
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/bu/busybox/package.nix              |  3 ++-
- pkgs/by-name/bu/busybox/remove-x86-hwaccel.patch | 16 ++++++++++++++++
- 2 files changed, 18 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/bu/busybox/remove-x86-hwaccel.patch
-
-diff --git a/pkgs/by-name/bu/busybox/package.nix b/pkgs/by-name/bu/busybox/package.nix
-index a5afbcb92b2c..4f1fa6403325 100644
---- a/pkgs/by-name/bu/busybox/package.nix
-+++ b/pkgs/by-name/bu/busybox/package.nix
-@@ -133,7 +133,8 @@ stdenv'.mkDerivation (finalAttrs: {
-       hash = "sha256-BNAF25DpkxjJpu2nA0chOwPuadPzVUcaoAJMLRQCUik=";
-     })
-   ]
--  ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) ./clang-cross.patch;
-+  ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) ./clang-cross.patch
-+  ++ lib.optional stdenv.hostPlatform.isElbrus ./remove-x86-hwaccel.patch;
- 
-   separateDebugInfo = true;
- 
-diff --git a/pkgs/by-name/bu/busybox/remove-x86-hwaccel.patch b/pkgs/by-name/bu/busybox/remove-x86-hwaccel.patch
-new file mode 100644
-index 000000000000..87ba21199c33
---- /dev/null
-+++ b/pkgs/by-name/bu/busybox/remove-x86-hwaccel.patch
-@@ -0,0 +1,16 @@
-+diff --git a/libbb/Kbuild.src b/libbb/Kbuild.src
-+index cb8d2c2..26a05bb 100644
-+--- a/libbb/Kbuild.src
-++++ b/libbb/Kbuild.src
-+@@ -57,11 +57,6 @@ lib-y += login.o
-+ lib-y += make_directory.o
-+ lib-y += makedev.o
-+ lib-y += hash_md5_sha.o
-+-lib-y += hash_sha1_x86-64.o
-+-lib-y += hash_sha1_hwaccel_x86-64.o
-+-lib-y += hash_sha1_hwaccel_x86-32.o
-+-lib-y += hash_sha256_hwaccel_x86-64.o
-+-lib-y += hash_sha256_hwaccel_x86-32.o
-+ # Alternative (disabled) MD5 implementation
-+ #lib-y += hash_md5prime.o
-+ lib-y += messages.o
+GitHub: https://github.com/NixOS/nixpkgs/pull/603118
+base-commit: 9758c2fa64e23d21947b316945730c55fad0de2f
