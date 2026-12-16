@@ -1,28 +1,15 @@
-From: "IanHollow" <IanHollow@users.noreply.github.com>
+From: "m0nhawk" <m0nhawk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rea: 7.1.0 -> 7.2.0
-Date: Sat, 12 Dec 2026 20:05:19 +0000
-Message-ID: <601512@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] codex: 0.177.4 -> 0.179.0
+Date: Wed, 16 Dec 2026 17:38:46 +0000
+Message-ID: <603296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601512
-X-GitHub-Login: IanHollow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603296
+X-GitHub-Login: m0nhawk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212200519.YPj6zaiQMtyNWYmMmRzLljGpzUnGlG9bQU6971HS4ac@z>
-
-## Summary
-
-- Update REA to 7.2.0 and use its upstream support for prebuilt macOS helpers. Build the PTY addon and Swift helpers in Nix so REA can ship the native binaries and run on macOS without a Swift compiler.
-- Add a separate `rea.skills` output so users can install the agent skills independently. [REA 7.2.0 changelog](https://github.com/morluto/rea/releases/tag/rea-agents-7.2.0)
-
-## Verification
-
-- x86_64 Linux build and smoke test passed.
-- The aarch64 Linux cross-build fixture ran under QEMU and passed PTY capture and XZ checks.
-- Apple Silicon evaluation passed. A native build and smoke test are still pending.
-
-**Assisted-by** · Codex (`gpt-6.2-sol`) · code, tests, draft preparation
+Message-ID: <20261216173846.QCPUyk7GPHvrOcSED9cgambN3tmmbHkNzMm5VUJz39g@z>
 
 ## Things done
 
@@ -35,7 +22,7 @@ Message-ID: <20261212200519.YPj6zaiQMtyNWYmMmRzLljGpzUnGlG9bQU6971HS4ac@z>
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -59,5 +46,5 @@ Message-ID: <20261212200519.YPj6zaiQMtyNWYmMmRzLljGpzUnGlG9bQU6971HS4ac@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601512
-base-commit: 2aba0900fca9fc9945e1326c1547be52fbb93410
+GitHub: https://github.com/NixOS/nixpkgs/pull/603296
+base-commit: 385f68d493e6ca312bf2085081de517c5c795d38
