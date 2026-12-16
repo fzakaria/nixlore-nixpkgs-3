@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing-discovery: 2.1.7 -> 2.2.0
-Date: Wed, 16 Dec 2026 20:42:12 +0000
-Message-ID: <599197.c7785145899@nixpkgs.nixlore.dev>
-In-Reply-To: <599197@nixpkgs.nixlore.dev>
-References: <599197@nixpkgs.nixlore.dev>
+Subject: Re: Json-glib: json-glib: infinite loop in json_path_query() with negative jsonpath slice step
+Date: Wed, 16 Dec 2026 20:42:39 +0000
+Message-ID: <581718.closed.1797453759@nixpkgs.nixlore.dev>
+In-Reply-To: <581718@nixpkgs.nixlore.dev>
+References: <581718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599197#issuecomment-7785145899
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581718
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #603402
+Closed.
