@@ -1,38 +1,67 @@
-From: "Julian Dannenberg" <julian@juhefa.de>
+From: "dishu305" <dishu305@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] peergos: 1.45.0 -> 1.46.0
-Date: Wed, 16 Dec 2026 09:10:43 +0000
-Message-ID: <603117.patch.0a4dd3436425@nixpkgs.nixlore.dev>
-In-Reply-To: <603117@nixpkgs.nixlore.dev>
-References: <603117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freedv: wrap binary to include numpy in PYTHONPATH
+Date: Wed, 16 Dec 2026 08:44:14 +0000
+Message-ID: <603107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603117/commits/0a4dd343642541e9cd2e5d1046c6210ba6bb6ba8
-X-GitHub-Login: jdannenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603107
+X-GitHub-Login: dishu305
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216084414.OjKj676MVHmH_L4ofJ6AmOEjy1jh-nLgdnOOGh5s0wQ@z>
+
+## Description
+
+This PR resolves a runtime crash in `freedv` (RADEV1 mode) caused by a missing `numpy` Python dependency. In Nix's pure environment, the `freedv` binary cannot implicitly locate `numpy` at runtime, so it must be explicitly wrapped with the correct `PYTHONPATH`.
+
+This change:
+- Adds `python3` and `python3Packages.numpy` to `buildInputs`
+- Moves `makeWrapper` from the Darwin-only `nativeBuildInputs` block to the shared `nativeBuildInputs` list
+- Adds a `wrapProgram` call in the Linux `postInstall` block to inject `numpy`'s store path into `PYTHONPATH` (mirroring the existing Darwin wrapper logic)
+
+Fixes #503972
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+## Notes
+
+This is a Draft PR. I am sharing my approach early to ensure it aligns with Nixpkgs packaging conventions before finalizing. Feedback from maintainers is highly welcome!
 
 ---
- pkgs/by-name/pe/peergos/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pe/peergos/package.nix b/pkgs/by-name/pe/peergos/package.nix
-index 473d488451c1..f6be0b7e1cc4 100644
---- a/pkgs/by-name/pe/peergos/package.nix
-+++ b/pkgs/by-name/pe/peergos/package.nix
-@@ -41,13 +41,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "peergos";
--  version = "1.45.0";
-+  version = "1.46.0";
- 
-   src = fetchFromGitHub {
-     owner = "Peergos";
-     repo = "web-ui";
-     rev = "v${version}";
--    hash = "sha256-0rQa3nlQYYlxOB9uv135Mj9KEJhMHFLTUYNHP/zd7So=";
-+    hash = "sha256-47Op9hpmekoCkGz+9Nx9XuNS1uJZq7VT3fF/reYummk=";
-     fetchSubmodules = true;
-   };
- 
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603107
+base-commit: 9758c2fa64e23d21947b316945730c55fad0de2f
