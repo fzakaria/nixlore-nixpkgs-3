@@ -1,55 +1,41 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] immich: 3.4.2 -> 3.4.3
-Date: Wed, 16 Dec 2026 17:37:00 +0000
-Message-ID: <603295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] immich: 3.4.2 -> 3.4.3
+Date: Wed, 16 Dec 2026 17:37:01 +0000
+Message-ID: <603295.patch.c1b14c706a57@nixpkgs.nixlore.dev>
+In-Reply-To: <603295@nixpkgs.nixlore.dev>
+References: <603295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603295/commits/c1b14c706a572a8dc1d970d29e8e920cd2933f61
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/immich-app/immich/releases/tag/v3.4.3
-
-Fixes RCE according to upstream's changelog.
-
-Still building, but don't see why it would fail.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603295
-base-commit: a263d0bc0d53e171ab48db6e0411c59436749888
+ pkgs/by-name/im/immich/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
+index 4ec1ae5beac3..ea63e9393add 100644
+--- a/pkgs/by-name/im/immich/package.nix
++++ b/pkgs/by-name/im/immich/package.nix
+@@ -112,7 +112,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "immich";
+-  version = "3.4.2";
++  version = "3.4.3";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -121,7 +121,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "immich-app";
+     repo = "immich";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-7/deC9JvYx9ZrILeVhUCwkyxpNhyhxvIWTGxV/2YW1c=";
++    hash = "sha256-VRvivPBG5gx8EoJo5wVnWssHW7NoGYAgotaezHrGM5k=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
