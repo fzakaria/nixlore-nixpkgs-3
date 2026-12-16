@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trompeloeil: 49 -> 50
-Date: Wed, 16 Dec 2026 12:56:51 +0000
-Message-ID: <603192.patch.fc981b6ed411@nixpkgs.nixlore.dev>
-In-Reply-To: <603192@nixpkgs.nixlore.dev>
-References: <603192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libtmux: disable tests failing on darwin
+Date: Wed, 16 Dec 2026 12:57:00 +0000
+Message-ID: <603184.r6371594725@nixpkgs.nixlore.dev>
+In-Reply-To: <603184@nixpkgs.nixlore.dev>
+References: <603184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603192/commits/fc981b6ed411a69ea42e45835eb9d2f286ca6379
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603184#pullrequestreview-6371594725
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/trompeloeil/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/tr/trompeloeil/package.nix b/pkgs/by-name/tr/trompeloeil/package.nix
-index 78381dc212c7..6908bf2c1ddd 100644
---- a/pkgs/by-name/tr/trompeloeil/package.nix
-+++ b/pkgs/by-name/tr/trompeloeil/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "trompeloeil";
--  version = "49";
-+  version = "50";
- 
-   src = fetchFromGitHub {
-     owner = "rollbear";
-     repo = "trompeloeil";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-AyTBHsPYaruq0jadifVqOs80YZ5xwajHdHgMINl3i1Q=";
-+    sha256 = "sha256-Dsx62vzt87pB3AfGiNC1X55wcyo9ruajRaA2J25P4Qs=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Reviewed-by: otavio <otavio@users.noreply.github.com>
