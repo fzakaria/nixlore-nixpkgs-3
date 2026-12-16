@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "knightfemale" <knightfemale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] chromium,chromedriver: 159.0.8154.58 -> 159.0.8154.107
-Date: Wed, 16 Dec 2026 12:44:11 +0000
-Message-ID: <603021.merged.1797425051@nixpkgs.nixlore.dev>
-In-Reply-To: <603021@nixpkgs.nixlore.dev>
-References: <603021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk-flutter: 1.5.4 -> 1.5.5
+Date: Wed, 16 Dec 2026 12:44:29 +0000
+Message-ID: <603121.c7771069100@nixpkgs.nixlore.dev>
+In-Reply-To: <603121@nixpkgs.nixlore.dev>
+References: <603121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603021
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603121#issuecomment-7771069100
+X-GitHub-Login: knightfemale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 4334837cdcf7bf6bdab63c5adac34efd18fc316a.
+@NixOS/nixpkgs-merge-bot merge
