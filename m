@@ -1,51 +1,62 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] apery: unbreak src, correct updateScript to bump cargoHash
-Date: Wed, 16 Dec 2026 19:27:19 +0000
-Message-ID: <603374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] apery: unbreak src
+Date: Wed, 16 Dec 2026 19:27:20 +0000
+Message-ID: <603374.patch.554a213248a5@nixpkgs.nixlore.dev>
+In-Reply-To: <603374@nixpkgs.nixlore.dev>
+References: <603374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603374/commits/554a213248a5f5abe85d00be7150e16a3e6a3a56
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #603268
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603374
-base-commit: 3c73fea564e59247b46bab7e4b8630c5c5e0f74e
+ pkgs/by-name/ap/apery/package.nix | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ap/apery/package.nix b/pkgs/by-name/ap/apery/package.nix
+index 0a6ea700290e..5b0d8be1011b 100644
+--- a/pkgs/by-name/ap/apery/package.nix
++++ b/pkgs/by-name/ap/apery/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  fetchzip,
+   unstableGitUpdater,
+ }:
+ 
+@@ -15,9 +16,9 @@ rustPlatform.buildRustPackage {
+     # https://github.com/HiraokaTakuya/apery/blob/d14471fc879062bfabbd181eaa91e90c7cc28a71/Readme.txt#L3-L4
+     repo = "apery_rust";
+     rev = "8e64bc427bff033a38f1b60b9013ad2d62f88db7";
+-    hash = "sha256-Y8IBZISutXNgbuc7/qhNoiwYDCP6M9ukhu48t3oZM18=";
+-    # The submodule includes evaluation files for the installCheckPhase
+-    fetchSubmodules = true;
++    hash = "sha256-r1+Pjy0RtmdO6SV0gJAMCZF3tN4I9mRcgHfWyN0KWgk=";
++    # The bitbucket.org submodule returns HTTP 410 and is only used for installCheckPhase
++    fetchSubmodules = false;
+   };
+ 
+   cargoHash = "sha256-xaQ83WKXKSAFRSKzaTFnM2lklGLCJG+i7wa8a+KNR/I=";
+@@ -27,6 +28,18 @@ rustPlatform.buildRustPackage {
+   ];
+ 
+   doInstallCheck = true;
++  preInstallCheck =
++    let
++      # This release bundles eval file version 20190617, the same one used in development version
++      lastRelease = fetchzip {
++        url = "https://github.com/HiraokaTakuya/apery_rust/releases/download/v2.0.0/apery_2.0.0.zip";
++        hash = "sha256-qqlKnQYE5c1LIQE6AP1ONSUjWbPzbAQFpmAscPyo6FE=";
++      };
++    in
++    ''
++      rm -rf ./eval
++      ln -s "${lastRelease}/eval" ./
++    '';
+   installCheckPhase = ''
+     runHook preInstallCheck
+ 
