@@ -1,15 +1,18 @@
-From: "Lillecarl" <Lillecarl@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.libtmux: disable racy timeout tests on darwin
-Date: Wed, 16 Dec 2026 12:39:56 +0000
-Message-ID: <603184.patch.b27397955c67@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.libtmux: disable tests failing on darwin
+Date: Wed, 16 Dec 2026 12:57:00 +0000
+Message-ID: <603184.r6371594725@nixpkgs.nixlore.dev>
 In-Reply-To: <603184@nixpkgs.nixlore.dev>
 References: <603184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603184/commits/b27397955c67751bb175584440a5146a765ca8f9
-X-GitHub-Login: Lillecarl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603184#pullrequestreview-6371594725
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216125700.22mztlTT3G_cPQE-S3KbBYOJCZhR2dbUo5UybZfeuvk@z>
 
-[nixlore: commit b27397955c67751bb175584440a5146a765ca8f9 is not available, so this message has no patch.]
+Approved.
+
+Reviewed-by: otavio <otavio@users.noreply.github.com>
