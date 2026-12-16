@@ -1,8 +1,8 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] slint-tr-extractor: 1.19.0 -> 1.19.1
-Date: Wed, 16 Dec 2026 07:36:58 +0000
-Message-ID: <596720.closed.1797406618@nixpkgs.nixlore.dev>
+Date: Wed, 16 Dec 2026 07:37:01 +0000
+Message-ID: <596720.reopened.1797406621@nixpkgs.nixlore.dev>
 In-Reply-To: <596720@nixpkgs.nixlore.dev>
 References: <596720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
