@@ -1,48 +1,49 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Inventory of Crypto libraries
-Date: Wed, 16 Dec 2026 10:01:15 +0000
-Message-ID: <598096.c7766661782@nixpkgs.nixlore.dev>
-In-Reply-To: <598096@nixpkgs.nixlore.dev>
-References: <598096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rocqPackages.stdlib: master depends on micromega-plugin
+Date: Wed, 16 Dec 2026 10:07:11 +0000
+Message-ID: <603131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598096#issuecomment-7766661782
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603131
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216100115.O4dciXMXDbCN_0mkgUSWAP4CkU37WpBGvVVHjwVqQHA@z>
 
-Okay, looking at this again, i have a couple notes and further plans.
+## Things done
 
-## Order of preference for crypto libraries
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-1. openssl
-2. PQ-capable openssl forks (libressl, boringssl, aws-lc)
-3. PQ-capable libraries we can maintain in nixpkgs (age, rage, botan3, lean crypto)
-4. non-PQ-capable libraries (mbedtls)
-5. gnu stuff (gcrypt, nettle, gpg, gnutls)
-6. vendored stuff (ring, rustls; can't maintain in nixpkgs)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Reason for this order is maintainability, including how capable we are pushing updates in nixpkgs. `openssl` is generally the best maintained with the widest adoption. Vendored stuff is painful to update, though if it uses external crypto backends (like rustls using aws-lc) it becomes slightly less problematic. Gnu stuff is generally slow to update upstream and the gpg ecosystem is riddled with footguns, and PQ support is spotty at best. Having one library to maintain (`openssl`) is ultimately easier than having thirty. This does however not mean we need to immediately rip out all the other crypto libraries that are in use in our tree. I see this more as a preference to use when upstreams expose multiple crypto backends of which we need to chose one.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-## Migrating consumers of crypto libraries to PQC
-
-This one is ultimately the harder part, and a lot needs to happen.
-
-- We need to [remove all vendored CA certificates](https://github.com/NixOS/nixpkgs/issues/576475) so that we can switch to MTCs globally once they become available
-- We need to bump all rust software that has `ring` or `rustls` to a sufficiently new version to support PQC
-- We need to check all consumers of crypto libraries
-  1. build reverse closure and find consumers (e.g. using [nix-drv-index](https://github.com/NixOS/nixpkgs/issues/576475)
-  2. load consumers into a local nix store
-  3. `ldd` all binaries to see if they link the crypto library
-  4. check ELF symbol/relocation table to find which functions are used
-  5. tag functions exposed by the crypto library as PQ/non-PQ/irrelevant
-  6. make sure every binary that uses non-PQ functions also has an equivalent PQ code path
-- We need to switch infra over to PQC (gradually, after we have the support in packages)
-  - For lix there is https://gerrit.lix.systems/c/lix/+/6967 which we need before https://cache.nixos.org does PQ
-  - For github ssh, see https://github.com/orgs/community/discussions/214623#discussioncomment-20144230
-  - For github TLS, see https://github.com/orgs/community/discussions/214833
-  - The [community builders](https://github.com/nix-community/infra/tree/master/modules/nixos/community-builder) need to get PQ ssh support
-  - many MANY more things, this'll take a while
-- We need to deprecate non-PQ eventually. One idea is `meta.problems` for this.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603131
+base-commit: d1500c6f1c515db171197cc41d204d4b8a957cc1
