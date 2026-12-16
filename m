@@ -1,27 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tomhesse" <tomhesse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] musivault: init at 1.16.2; nixos/musivault: init module
-Date: Wed, 16 Dec 2026 19:52:33 +0000
-Message-ID: <523085.r6379120972@nixpkgs.nixlore.dev>
+Date: Wed, 16 Dec 2026 20:05:11 +0000
+Message-ID: <523085.c7784062216@nixpkgs.nixlore.dev>
 In-Reply-To: <523085@nixpkgs.nixlore.dev>
 References: <523085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523085#pullrequestreview-6379120972
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523085#issuecomment-7784062216
+X-GitHub-Login: tomhesse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216195233.eJsmNsIYEDXvb3Skdt8dXoZLFNWuaaL7xHzYCHlrhKs@z>
+Message-ID: <20261216200511.kR3ry5sMyOaFSyR-uNCGBcrguNAMo9k_8NJO8A02T0o@z>
 
-Thanks for contributing to the documentation.
+## `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 523085 --extra-nixpkgs-config '{ allowUnfree = true; }' --additional-package nixosTests.musivault`
+Commit: `000d66be0948b74b28397cc7a94a242862e2770c`
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+---
+### `x86_64-linux`
+
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  ✅ 1 test built:
+
+- nixosTests.musivault
+
+  ✅ 1 package built:
+
+- musivault
