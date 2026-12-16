@@ -1,12 +1,12 @@
 From: "rachalaraj" <rachalaraj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitpulsar: 1.4.0 -> 1.5.0
-Date: Wed, 16 Dec 2026 08:54:40 +0000
-Message-ID: <602984.c7764728950@nixpkgs.nixlore.dev>
-In-Reply-To: <602984@nixpkgs.nixlore.dev>
-References: <602984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpak: 2.14.20 -> 2.14.22
+Date: Wed, 16 Dec 2026 08:55:14 +0000
+Message-ID: <603090.c7764742424@nixpkgs.nixlore.dev>
+In-Reply-To: <603090@nixpkgs.nixlore.dev>
+References: <603090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602984#issuecomment-7764728950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603090#issuecomment-7764742424
 X-GitHub-Login: rachalaraj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
