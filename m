@@ -1,59 +1,52 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] novywave: init at 0.2.1
-Date: Thu, 17 Dec 2026 11:58:59 +0000
-Message-ID: <603536.c7805194697@nixpkgs.nixlore.dev>
-In-Reply-To: <603536@nixpkgs.nixlore.dev>
-References: <603536@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] apery: unbreak src, correct updateScript to bump cargoHash
+Date: Wed, 16 Dec 2026 19:27:19 +0000
+Message-ID: <603374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603536#issuecomment-7805194697
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603374
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216192719.UBwJAtg5RFy42zmLZ-nGr8_kKGBnuQy-EmtJJ08DdnA@z>
 
-## :white_check_mark: `npb` result for [#603536](https://github.com/NixOS/nixpkgs/pull/603536)
+Fixes #603268
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/50042442947/attempts/2
+## Things done
 
-#### [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 1464fbff0fcc7378e593acd5a1866e1f287c1a6c → 8d24a2b65bf29770a055ce4d0e054efeac996c71
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Expand this for more info
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-To reproduce this, run:
-```sh
-npb -s aarch64-linux --base 1464fbff0fcc7378e593acd5a1866e1f287c1a6c --head cea07cc2c7665a7f9c4445005a2cda249fb9c131 --patch cea07cc2c7665a7f9c4445005a2cda249fb9c131...8d24a2b65bf29770a055ce4d0e054efeac996c71
-```
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
-
-### `aarch64-linux`
-
-➖ → ✅ · 1 package
-- `novywave`
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-
-#### [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 1464fbff0fcc7378e593acd5a1866e1f287c1a6c → 8d24a2b65bf29770a055ce4d0e054efeac996c71
-
-Expand this for more info
-
-To reproduce this, run:
-```sh
-npb -s x86_64-linux --base 1464fbff0fcc7378e593acd5a1866e1f287c1a6c --head cea07cc2c7665a7f9c4445005a2cda249fb9c131 --patch cea07cc2c7665a7f9c4445005a2cda249fb9c131...8d24a2b65bf29770a055ce4d0e054efeac996c71
-```
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
-
-### `x86_64-linux`
-
-➖ → ✅ · 1 package
-- `novywave`
+GitHub: https://github.com/NixOS/nixpkgs/pull/603374
+base-commit: a4e1af0d315d0e696f8841db840f588fe12c32b2
