@@ -1,83 +1,53 @@
-From: "Johannes Arnold" <jarnold@b1-systems.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-tuwunel: 2.1.0 -> 2.1.1
-Date: Wed, 16 Dec 2026 17:05:05 +0000
-Message-ID: <603276.patch.5abda07b0b0a@nixpkgs.nixlore.dev>
-In-Reply-To: <603276@nixpkgs.nixlore.dev>
-References: <603276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pyyaml: 6.0.4 -> 6.0.5
+Date: Wed, 16 Dec 2026 17:05:25 +0000
+Message-ID: <603277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603276/commits/5abda07b0b0ab602fc3786cad8324c2e506e9f5c
-X-GitHub-Login: j0hax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603277
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/matrix-tuwunel/package.nix           | 12 +++++-------
- pkgs/by-name/ma/matrix-tuwunel/recursion-limit.patch |  8 --------
- 2 files changed, 5 insertions(+), 15 deletions(-)
- delete mode 100644 pkgs/by-name/ma/matrix-tuwunel/recursion-limit.patch
+Diff: https://github.com/yaml/pyyaml/compare/6.0.4...6.0.5
 
-diff --git a/pkgs/by-name/ma/matrix-tuwunel/package.nix b/pkgs/by-name/ma/matrix-tuwunel/package.nix
-index 48324a9347ce..092c3f41c5c6 100644
---- a/pkgs/by-name/ma/matrix-tuwunel/package.nix
-+++ b/pkgs/by-name/ma/matrix-tuwunel/package.nix
-@@ -46,8 +46,8 @@ let
-             # The commit on the rocksdb fork, tuwunel-changes branch referenced by the upstream
-             # tuwunel flake.lock:
-             # https://github.com/matrix-construct/tuwunel/blob/main/flake.lock#L557C17-L557C57
--            rev = "d8a89161c6a53e79d61694289d2b78be36e6ca12";
--            hash = "sha256-rNSA2RalASKbbXNQi86eEmIUC8W5YELKUOy0vhEn6Rc=";
-+            rev = "f7f884feff406a7258f061a65572153bcdb8b76d";
-+            hash = "sha256-Dvla5QdmGdt0GoBrd8GpquH+qANjrNPZAd7ouSQT71k=";
-           };
-           version = "tuwunel-changes";
-           patches = [ ];
-@@ -91,13 +91,13 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "matrix-tuwunel";
--  version = "2.1.0";
-+  version = "2.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "matrix-construct";
-     repo = "tuwunel";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2qhzCXy6b6vc4Tz9GFszX1rxObZ3j7KsSKjY1TNLOvU=";
-+    hash = "sha256-Vfb5lGp+AHYOnHyZHemxAmAM8oY0Qv3WkWcZ+uNRlKg=";
-   };
- 
-   # Integration tests require networking. Only run the unit tests.
-@@ -106,7 +106,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--bins"
-   ];
- 
--  cargoHash = "sha256-IaODAYhUSXbp6zMxc2oDtCXvkF6t4Uo20DR/kFuHjQM=";
-+  cargoHash = "sha256-7/T2D6PCXLXT38n1gdfGa8RCoq4s6qy4fYuo4XwRh1c=";
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -117,8 +117,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     # reduce closure size by not storing a reference to rustc-unwrapped
-     # alternative to https://github.com/NixOS/nixpkgs/pull/462394
-     ./dont-record-compilation-flags.patch
--    # currently required for compilation with the NixOS rust toolchain
--    ./recursion-limit.patch
-   ];
- 
-   buildInputs = [
-diff --git a/pkgs/by-name/ma/matrix-tuwunel/recursion-limit.patch b/pkgs/by-name/ma/matrix-tuwunel/recursion-limit.patch
-deleted file mode 100644
-index 71378c7e7161..000000000000
---- a/pkgs/by-name/ma/matrix-tuwunel/recursion-limit.patch
-+++ /dev/null
-@@ -1,8 +0,0 @@
--diff --git a/src/service/mod.rs b/src/service/mod.rs
----- a/src/service/mod.rs
--+++ b/src/service/mod.rs
--@@ -1,3 +1,4 @@
--+#![recursion_limit = "256"]
-- #![expect(refining_impl_trait)]
-- 
-- mod manager;
+Changelog: https://github.com/yaml/pyyaml/blob/refs/tags/6.0.5/CHANGES
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603277
+base-commit: 210f83586dac5185320b7bfbe4a21e72d382df52
