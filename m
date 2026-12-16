@@ -1,51 +1,40 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] repath-studio: passthru.tests handle on all chromium platforms
-Date: Wed, 16 Dec 2026 10:04:48 +0000
-Message-ID: <603130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] repath-studio: passthru.tests handle on all chromium platforms
+Date: Wed, 16 Dec 2026 10:04:49 +0000
+Message-ID: <603130.patch.e8c88294078c@nixpkgs.nixlore.dev>
+In-Reply-To: <603130@nixpkgs.nixlore.dev>
+References: <603130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603130/commits/e8c88294078ceb1e96b59f83a07af1be277d595a
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per discussion in https://github.com/NixOS/nixpkgs/pull/602965#discussion_r4941571127
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603130
-base-commit: d1500c6f1c515db171197cc41d204d4b8a957cc1
+ pkgs/by-name/re/repath-studio/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/re/repath-studio/package.nix b/pkgs/by-name/re/repath-studio/package.nix
+index 4336d61d4dfd..dc156d308836 100644
+--- a/pkgs/by-name/re/repath-studio/package.nix
++++ b/pkgs/by-name/re/repath-studio/package.nix
+@@ -258,11 +258,13 @@ buildNpmPackage (finalAttrs: {
+ 
+     updateScript = ./update.sh;
+     inherit jediSrc parsoSrc;
+-    # chromium is unavailable on Darwin, and firefox/electron cannot run in the macOS nix sandbox
+-    ${if stdenv.hostPlatform.isLinux then "tests" else null} = {
++  }
++  # chromium is unavailable on Darwin, and firefox/electron cannot run in the macOS nix sandbox
++  // lib.optionalAttrs (lib.meta.availableOn stdenv.hostPlatform chromium) {
++    tests = {
+       inherit (nixosTests) repath-studio;
+       unit = finalAttrs.finalPackage.overrideAttrs (prev: {
+-        pname = "${prev.pname}-karma-tests";
++        pname = "repath-studio-tests";
+ 
+         nativeCheckInputs = [
+           writableTmpDirAsHomeHook
