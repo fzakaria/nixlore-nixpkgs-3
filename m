@@ -1,32 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Xitonight" <Xitonight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmuxPlugins.yank: 2.3.0-unstable-2023-07-19 -> 2.3.0
-Date: Wed, 16 Dec 2026 06:54:16 +0000
-Message-ID: <603086.patch.6503de84f261@nixpkgs.nixlore.dev>
-In-Reply-To: <603086@nixpkgs.nixlore.dev>
-References: <603086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sesh: 2.34.0 -> 2.37.0
+Date: Wed, 16 Dec 2026 07:01:21 +0000
+Message-ID: <600090.c7762191522@nixpkgs.nixlore.dev>
+In-Reply-To: <600090@nixpkgs.nixlore.dev>
+References: <600090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603086/commits/6503de84f2616ec7164e5d4bc489743c28c690f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600090#issuecomment-7762191522
+X-GitHub-Login: Xitonight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216065416.qM6RErKzh0vuN8UXA1s9V1K32gO0TQi1DI237Nv41BM@z>
 
----
- pkgs/misc/tmux-plugins/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Build is failing on macOS in a sandbox due to the `github.com/joshmedeski/sesh/v2/links.TestMarkdown` test requiring network access (loopback at [::1] and 127.0.0.1)
+> 
+> Build is failing outside the sandbox due to the mocks for rex detecting my locally installed rex and failing the assertion that `rex` is arg 0, where instead tests on my machine have `/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex` as arg 0 instead
+> 
+> Looks like this is best resolved as an upstream fix for the rex tests, as well as potentially allowing network access in the build for the loopback addresses
 
-diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-index fd3dd8ad4357..1016ff9c2b81 100644
---- a/pkgs/misc/tmux-plugins/default.nix
-+++ b/pkgs/misc/tmux-plugins/default.nix
-@@ -1316,7 +1316,7 @@ in
- 
-   yank = mkTmuxPlugin {
-     pluginName = "yank";
--    version = "2.3.0-unstable-2023-07-19";
-+    version = "2.3.0";
-     src = fetchFromGitHub {
-       owner = "tmux-plugins";
-       repo = "tmux-yank";
+@t-monaghan i am unable to work on a fix for MacOS, would you please open a PR on sesh's gh yourself?
