@@ -1,25 +1,23 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fetchPnpmCache: init
-Date: Tue, 16 Jun 2026 17:59:10 +0000
-Message-ID: <531657.rc3422917259@nixpkgs.nixlore.dev>
-In-Reply-To: <531657.patch.ee2dc5f741e9@nixpkgs.nixlore.dev>
-References: <531657@nixpkgs.nixlore.dev> <531657.patch.ee2dc5f741e9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireshark: make source hash reproducible
+Date: Wed, 16 Dec 2026 19:16:17 +0000
+Message-ID: <603264.rc4951728520@nixpkgs.nixlore.dev>
+In-Reply-To: <603264.patch.1b1bf5679dce@nixpkgs.nixlore.dev>
+References: <603264@nixpkgs.nixlore.dev> <603264.patch.1b1bf5679dce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657#discussion_r3422917259
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603264#discussion_r4951728520
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260616175910.yPxtaKNpTPJ235Uoor6BePrjGA7Ad3d9f4umtdcvN34@z>
+Message-ID: <20261216191617.XWKa2lLR--c_4g-ZZLIZXjs75uveZA2tmh4XGZxTZWQ@z>
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2911,6 +2911,11 @@ with pkgs;
->      pnpmConfigHook
->      ;
->  
-> +  inherit (callPackages ../build-support/node/fetch-pnpm-cache { })
-> +    fetchPnpmCache
-> +    pnpmCacheConfigHook
+> diff --git a/pkgs/by-name/wi/wireshark/package.nix b/pkgs/by-name/wi/wireshark/package.nix
+> @@ -57,7 +57,6 @@
+>  let
+>    isAppBundle = withQt && stdenv.hostPlatform.isDarwin;
+>  in
+> -
 
-I think this should probably go in `by-name`
+This is unrelated noise, please remove.
