@@ -1,79 +1,52 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: apery.src
-Date: Wed, 16 Dec 2026 16:53:27 +0000
-Message-ID: <603268@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildMozillaMach: only use full LTO on x86_64-linux
+Date: Wed, 16 Dec 2026 14:23:47 +0000
+Message-ID: <603216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603268
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603216
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216142347.ZKPweqnqH2S1TBMTMQVxF_-ZoycObW6vTcL2Wet05oo@z>
 
-### Nixpkgs version
+This follows upstream defaults and could reduce the bottlenecks we see on aarch64-linux infrastructure.
 
-- Unstable (27.05)
+## Things done
 
-### Steps to reproduce
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-```bash
-nix build github:NixOS/nixpkgs#apery.src
-nix build github:NixOS/nixpkgs#apery.src --check
-```
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Can Hydra reproduce this build failure?
-
-Hydra doesn’t try to build the package.
-
-### Link to Hydra build job
-
-_No response_
-
-### Relevant log output
-
-```console
-apery> Submodule 'eval/20190617' (https://bitbucket.org/hiraoka64/apery-evaluation-binaries-2019-06-17.git) registered for path 'eval/20190617'
-apery> Cloning into '/nix/store/b98crdk5l73mmaqdgi4i7w5lb1hmvdp1-base-source/eval/20190617'...
-apery> fatal: could not read Username for 'https://bitbucket.org': No such device or address
-apery> fatal: clone of 'https://bitbucket.org/hiraoka64/apery-evaluation-binaries-2019-06-17.git' into submodule path '/nix/store/b98crdk5l73mmaqdgi4i7w5lb1hmvdp1-base-source/eval/20190617' failed
-apery> Failed to clone 'eval/20190617'. Retry scheduled
-```
-
-### Additional context
-
-It looks like the submodule the source references no longer exists on BitBucket.
-
-### System metadata
-
- - system: `"aarch64-linux"`
- - host os: `Linux 6.18.65, NixOS, 27.05 (Axolotl), 27.05.20261209.a349d4b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.35.6`
- - nixpkgs: `/nix/store/zrrajm037rvzwb40ng2dkaiwpz58z4sx-source`
-
-### Notify maintainers
-
-@kachick
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/603268
+GitHub: https://github.com/NixOS/nixpkgs/pull/603216
+base-commit: c745f1000a01ab2d210dfd40cabcb0e801fa9ee6
