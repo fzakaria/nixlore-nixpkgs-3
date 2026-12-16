@@ -1,26 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thaw: 2.1.0 -> 3.0.1, thaw_2: retain for macOS 26
-Date: Wed, 16 Dec 2026 14:48:57 +0000
-Message-ID: <603225.r6373562502@nixpkgs.nixlore.dev>
-In-Reply-To: <603225@nixpkgs.nixlore.dev>
-References: <603225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] various: use fetchFromCodeberg
+Date: Wed, 16 Dec 2026 14:49:04 +0000
+Message-ID: <603208.c7774774826@nixpkgs.nixlore.dev>
+In-Reply-To: <603208@nixpkgs.nixlore.dev>
+References: <603208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603225#pullrequestreview-6373562502
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603208#issuecomment-7774774826
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+## :white_check_mark: `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f69e9dd`](https://github.com/Defelo/nixpkgs-review-gha/commit/f69e9dd3a835f490ecfe1c2a41b936d5c637113c))
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 603208`
+Commit: [`982aa09d37806b2a67e3f99492dbb1e172759114`](https://github.com/NixOS/nixpkgs/commit/982aa09d37806b2a67e3f99492dbb1e172759114) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/982aa09d37806b2a67e3f99492dbb1e172759114..pull/603208/head))
+Merge: [`03a4327ea6c5458a066ccb8ee9397555ef6f3abc`](https://github.com/NixOS/nixpkgs/commit/03a4327ea6c5458a066ccb8ee9397555ef6f3abc)
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/49816636234/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- git-pages
+- ramfetch
+- guix
+- guile-hall
+- vacask
+- treedome
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- git-pages
+- ramfetch
+- guix
+- guile-hall
+- vacask
