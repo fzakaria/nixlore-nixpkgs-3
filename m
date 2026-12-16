@@ -1,66 +1,81 @@
-From: "dishu305" <dishu305@users.noreply.github.com>
+From: "dishu305" <dishusangwan04@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freedv: wrap binary to include numpy in PYTHONPATH
-Date: Wed, 16 Dec 2026 08:44:14 +0000
-Message-ID: <603107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freedv: wrap binary to include numpy in PYTHONPATH
+Date: Wed, 16 Dec 2026 08:44:15 +0000
+Message-ID: <603107.patch.5b50130d9dac@nixpkgs.nixlore.dev>
+In-Reply-To: <603107@nixpkgs.nixlore.dev>
+References: <603107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603107/commits/5b50130d9dace41f9d72c0f19b912b67b7ae3d87
 X-GitHub-Login: dishu305
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
-
-This PR resolves a runtime crash in `freedv` (RADEV1 mode) caused by a missing `numpy` Python dependency. In Nix's pure environment, the `freedv` binary cannot implicitly locate `numpy` at runtime, so it must be explicitly wrapped with the correct `PYTHONPATH`.
-
-This change:
-- Adds `python3` and `python3Packages.numpy` to `buildInputs`
-- Moves `makeWrapper` from the Darwin-only `nativeBuildInputs` block to the shared `nativeBuildInputs` list
-- Adds a `wrapProgram` call in the Linux `postInstall` block to inject `numpy`'s store path into `PYTHONPATH` (mirroring the existing Darwin wrapper logic)
-
-Fixes #503972
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-## Notes
-
-This is a Draft PR. I am sharing my approach early to ensure it aligns with Nixpkgs packaging conventions before finalizing. Feedback from maintainers is highly welcome!
-
 ---
+ pkgs/by-name/fr/freedv/package.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/603107
-base-commit: 7c1b4fee2792a11cb6eef032c84fc7e96ff8410d
+diff --git a/pkgs/by-name/fr/freedv/package.nix b/pkgs/by-name/fr/freedv/package.nix
+index c45ae8ece971..7442ef9362f3 100644
+--- a/pkgs/by-name/fr/freedv/package.nix
++++ b/pkgs/by-name/fr/freedv/package.nix
+@@ -25,6 +25,8 @@
+   apple-sdk_15,
+   nix-update-script,
+   wget,
++  python3,
++  python3Packages,
+ }:
+ 
+ let
+@@ -124,12 +126,13 @@ stdenv.mkDerivation (finalAttrs: {
+   strictDeps = true;
+   __structuredAttrs = true;
+ 
+-  nativeBuildInputs = [
++    nativeBuildInputs = [
+     autoconf
+     automake
+     libtool
+     cmake
+     pkg-config
++    makeWrapper
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     (macdylibbundler.overrideAttrs {
+@@ -139,7 +142,6 @@ stdenv.mkDerivation (finalAttrs: {
+           --replace-fail "--deep --preserve-metadata=entitlements,requirements,flags,runtime" ""
+       '';
+     })
+-    makeWrapper
+     darwin.autoSignDarwinBinariesHook
+     darwin.sigtool
+   ];
+@@ -153,6 +155,8 @@ stdenv.mkDerivation (finalAttrs: {
+     hamlib_4
+     wxwidgets_3_2
+     openssl
++    python3
++    python3Packages.numpy
+   ]
+   ++ (
+     if stdenv.hostPlatform.isLinux then
+@@ -189,14 +193,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   doCheck = false;
+ 
+-  postInstall =
++    postInstall =
+     lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+       install -Dm755 _deps/freedv_backend-build/rade_build/src/librade.* -t $out/lib
+-    ''
+-    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      mkdir -p $out/Applications
+-      mv $out/bin/FreeDV.app $out/Applications
+-      makeWrapper $out/Applications/FreeDV.app/Contents/MacOS/FreeDV $out/bin/freedv
++      wrapProgram $out/bin/freedv \
++        --prefix PYTHONPATH : "${python3Packages.numpy}/${python3.sitePackages}"
+     '';
+ 
+   passthru.updateScript = nix-update-script {
