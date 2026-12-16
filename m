@@ -1,27 +1,15 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zasper: init at 2.3.1
-Date: Wed, 16 Dec 2026 16:32:14 +0000
-Message-ID: <598685.rc4949420288@nixpkgs.nixlore.dev>
-In-Reply-To: <598685.patch.a646215f87b1@nixpkgs.nixlore.dev>
-References: <598685@nixpkgs.nixlore.dev> <598685.patch.a646215f87b1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maven: 3.10.2 -> 3.10.3
+Date: Wed, 16 Dec 2026 16:32:35 +0000
+Message-ID: <600379.c7778078153@nixpkgs.nixlore.dev>
+In-Reply-To: <600379@nixpkgs.nixlore.dev>
+References: <600379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598685#discussion_r4949420288
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600379#issuecomment-7778078153
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/za/zasper/package.nix b/pkgs/by-name/za/zasper/package.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-X main.version=${finalAttrs.version}"
-> +    "-X main.installMethod=nix"
-> +  ];
-> +
-> +  doInstallCheck = true;
-
-please add `doCheck = true` too. I've overseen it the last time. Or ist the framework default? I don't know in this case.
+It looks like this needs more work. Moving back to draft.
