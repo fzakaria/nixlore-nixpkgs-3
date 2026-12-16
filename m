@@ -1,36 +1,31 @@
 From: "pmdlang" <thuong@pmdlang.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] maintainers: add pmdlang
-Date: Wed, 16 Dec 2026 10:07:58 +0000
-Message-ID: <603133.patch.b69f59dfe12c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] pmd-lang: init at 1.0.28
+Date: Wed, 16 Dec 2026 10:07:59 +0000
+Message-ID: <603133.patch.b109869423a2@nixpkgs.nixlore.dev>
 In-Reply-To: <603133@nixpkgs.nixlore.dev>
 References: <603133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603133/commits/b69f59dfe12c64cedbd98013ecdc9b5b13d466ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603133/commits/b109869423a24aaadc984cd696a8b697a216f6f7
 X-GitHub-Login: pmdlang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216100758.5PiTK5I-wIFjMDXSSyRVijWNnCjv9D97sioh2QUTNsk@z>
+Message-ID: <20261216100759.pSHEzqxKLxY6mMwITQgtHuLoOLgmqKcVtIxnKzNTjFE@z>
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/pm/pmd-lang/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e12c0eea6b3c..425c58576215 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -24062,6 +24062,12 @@
-     githubId = 103822;
-     name = "Patrick Mahoney";
+diff --git a/pkgs/by-name/pm/pmd-lang/package.nix b/pkgs/by-name/pm/pmd-lang/package.nix
+index 2cc835620234..d596365ba99a 100644
+--- a/pkgs/by-name/pm/pmd-lang/package.nix
++++ b/pkgs/by-name/pm/pmd-lang/package.nix
+@@ -30,6 +30,7 @@ rustPlatform.buildRustPackage rec {
+       asl20
+     ];
+     mainProgram = "pmd";
++    maintainers = with lib.maintainers; [ pmdlang ];
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
    };
-+  pmdlang = {
-+    name = "Pham Van Thuong";
-+    email = "thuong@pmdlang.com";
-+    github = "pmdlang";
-+    githubId = 368101181;
-+  };
-   pmeinhold = {
-     email = "paulmatti@protonmail.com";
-     github = "pmeinhold";
+ }
