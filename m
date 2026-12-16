@@ -1,47 +1,31 @@
-From: "jspiers" <jspiers@users.noreply.github.com>
+From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oci-cli: add missing urllib3 dependency
-Date: Wed, 16 Dec 2026 21:54:35 +0000
-Message-ID: <603423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oci-cli: add missing dependency
+Date: Wed, 16 Dec 2026 21:54:36 +0000
+Message-ID: <603423.patch.4f13f03fca41@nixpkgs.nixlore.dev>
+In-Reply-To: <603423@nixpkgs.nixlore.dev>
+References: <603423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603423/commits/4f13f03fca41f659acd1238b89b0a19f746783cf
 X-GitHub-Login: jspiers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `oci` tool from `oci-cli` package was failing with missing Python library `urllib3`. Not for all invocations of `oci`, but at least for `oci os --help`.
-
-I noticed this was already fixed on the unstable branch as part of a PR which also included a version bump of the tool from 3.82.0 => 3.84.0, but it turns out the `urllib3` library is also needed in 3.82.0 (the version of `oci-cli` in nixpkgs 26.05).
-
-## Things done
-
-Cherry-picked the commit 29f96edb0572c1f90f7124c11b039282ced09120 that fixed this issue in `unstable` branch into the `release-26.05` branch. One line change.
-
-
-## Checklist
-
-- [ x ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ x ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-darwin
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] [Package tests] at `passthru.tests`. (there weren't any)
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+(cherry picked from commit 29f96edb0572c1f90f7124c11b039282ced09120)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603423
-base-commit: 5d67bbb77f884d1241d78cc7037efa20762c5294
+ pkgs/by-name/oc/oci-cli/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/oc/oci-cli/package.nix b/pkgs/by-name/oc/oci-cli/package.nix
+index e82b08a14dac..e0203d2097f3 100644
+--- a/pkgs/by-name/oc/oci-cli/package.nix
++++ b/pkgs/by-name/oc/oci-cli/package.nix
+@@ -62,6 +62,7 @@ py.pkgs.buildPythonApplication (finalAttrs: {
+     retrying
+     six
+     terminaltables
++    urllib3
+   ];
+ 
+   pythonRelaxDeps = [
