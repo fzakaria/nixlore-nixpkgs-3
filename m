@@ -1,15 +1,19 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "QF0xB" <QF0xB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextpnr-openxc7: init at 1.0.0
-Date: Wed, 16 Dec 2026 10:59:18 +0000
-Message-ID: <602435.c7768266660@nixpkgs.nixlore.dev>
-In-Reply-To: <602435@nixpkgs.nixlore.dev>
-References: <602435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] novalist: only add ROCm libraries to the backend FHS env with rocmSupport
+Date: Wed, 16 Dec 2026 10:59:57 +0000
+Message-ID: <603128.c7768283862@nixpkgs.nixlore.dev>
+In-Reply-To: <603128@nixpkgs.nixlore.dev>
+References: <603128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602435#issuecomment-7768266660
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603128#issuecomment-7768283862
+X-GitHub-Login: QF0xB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, my bad, mixed up how to specify big-parallel
+Hi! Please do not remove the AI assisted information from the description. 
+
+Additionally I would prefer a package option instead of a config option, please do that change.
+
+Except that: Good find, thank you. Must have missed that part.
