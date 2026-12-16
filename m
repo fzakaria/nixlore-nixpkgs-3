@@ -1,29 +1,32 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] modular-services: add user creation/spec support
-Date: Mon, 07 Dec 2026 12:14:03 +0000
-Message-ID: <579760.rc4825131941@nixpkgs.nixlore.dev>
+Date: Wed, 16 Dec 2026 20:56:54 +0000
+Message-ID: <579760.rc4953122619@nixpkgs.nixlore.dev>
 In-Reply-To: <579760.patch.b893283acb0e@nixpkgs.nixlore.dev>
 References: <579760@nixpkgs.nixlore.dev> <579760.patch.b893283acb0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579760#discussion_r4825131941
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579760#discussion_r4953122619
+X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207121403.Im_ZDGqfFHRFNAxUz1S4jkyDw_L5Nr8-zH1uX5ryY2s@z>
+Message-ID: <20261216205654.GpAea0zOVZyFmLciyeEVvhgQaG5QyiT-RW3LLza6MTg@z>
 
-> diff --git a/pkgs/build-support/testers/modular-service-compliance.nix b/pkgs/build-support/testers/modular-service-compliance.nix
-> @@ -52,9 +94,153 @@ let
-> [...]
-> +    Whether the integration supports user accounts, probed by reading the
-> +    resolved identity of a service that makes no requests: the portable
-> +    contract gives a user name derived from the attribute path on
-> +    user-supporting platforms, and `null` on platforms without user support.
-> +    An integration that does not resolve identities at all also probes as
-> +    unsupported here, and is caught by testIdentityUnsupportedNull.
-> +  */
-> +  userSupport =
+> diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
+> @@ -758,7 +758,9 @@ Notable attributes:
+>  
+>  Compliance suite for [modular service](https://nixos.org/manual/nixos/unstable/#modular-services) integrations.
+>  
+> -Tests that a service manager integration correctly handles the portable modular services contract: `process.argv`, sub-services, assertions, and warnings.
+> +Tests that a service manager integration correctly handles the portable modular services contract: `process.argv`, sub-services, assertions, warnings, and identity (user/group requests).
+> +
+> +The identity coverage is probed: services that make no identity requests must resolve to a user name derived from the service's attribute path on platforms that support users, and to `null` everywhere on platforms without user support. When user support is present, the suite checks the default resolution, the pass-through of requests, `identity.sameUser` references and the precedence of requests set on the referencing service, and it runs a service that records the user and group it actually runs as.
 
-Cool that we can infer this, but I'd prefer a new parameter on the compliance suite `testers` function to make the intent explicit.
-That way we can't have a situation where for whatever reason `system.services` stops supporting identity in a way that isn't caught. Unlikely, and probably caught elsewhere, but I think it's the right pattern in general.
+Please use one sentence per line.
+
+*username
+
+What is "the pass-through of requests"? Maybe missing a noun? Or is "the pass-through" clear as a noun by itself?
+
+*references, and — consistent Oxford comma
