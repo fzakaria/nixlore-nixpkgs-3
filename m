@@ -1,26 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] musivault: init at 1.16.2 with NixOS module
+Subject: Re: [PATCH 0/1] nixos/modules/installer/cd-dvd/iso-image: Move config out of bash code
 Date: Wed, 16 Dec 2026 19:52:33 +0000
-Message-ID: <523085.r6379120972@nixpkgs.nixlore.dev>
-In-Reply-To: <523085@nixpkgs.nixlore.dev>
-References: <523085@nixpkgs.nixlore.dev>
+Message-ID: <567389.c7783710781@nixpkgs.nixlore.dev>
+In-Reply-To: <567389@nixpkgs.nixlore.dev>
+References: <567389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523085#pullrequestreview-6379120972
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567389#issuecomment-7783710781
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+> A test for… what? A test for things actually getting moved is nonsense… That the installer continues to work? See all the VM tests under `nixosTests.installer` (which I have run, see the OP) - and me asking the owner of this code about any tests I may've missed. An example of the generated configs before & after, and a diff between them, was also provided here: [#567389 (comment)](https://github.com/NixOS/nixpkgs/pull/567389#issuecomment-5940628727)
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Ok, fair enough. I'm just trying to understand your code. That's all
