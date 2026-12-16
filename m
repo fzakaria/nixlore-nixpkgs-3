@@ -1,48 +1,46 @@
-From: "Sander-Mirck" <Sander-Mirck@users.noreply.github.com>
+From: "Sander Mirck" <sandermirck@tutamail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apery: fix build by using material evaluator
-Date: Wed, 16 Dec 2026 18:46:34 +0000
-Message-ID: <603340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apery: fix build by using material evaluator
+Date: Wed, 16 Dec 2026 18:46:35 +0000
+Message-ID: <603340.patch.a9f1effb7f80@nixpkgs.nixlore.dev>
+In-Reply-To: <603340@nixpkgs.nixlore.dev>
+References: <603340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603340/commits/a9f1effb7f8072e944c640f4fd90ae6699aaad1b
 X-GitHub-Login: Sander-Mirck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The default `kppt` evaluator in apery requires the evaluation binaries (`KPP.bin`/`KKP.bin`) from the `eval/20190617` git submodule, which was hosted on Bitbucket at `hiraoka64/apery-evaluation-binaries-2019-06-17`. That repository no longer exists (HTTP 410), so `apery.src` fails to build with `fatal: could not read Username for 'https://bitbucket.org'`, and the engine cannot be built or run at all.
-
-This changes the package to build with the upstream-supported `material` evaluator instead (`--no-default-features --features=material`, as documented in the upstream README: "If you do not use the evaluation file, build with material feature"). The material evaluator needs no external evaluation files (it is just `pos.material()`), so the Bitbucket submodule is no longer fetched (`fetchSubmodules` removed). The engine remains functional — it plays weaker than with kppt weights, but it builds and runs, whereas the current package does not build at all.
-
-Verified locally:
-- `nix build .#apery` succeeds, including the upstream test suite (78 passed) and the existing `installCheckPhase`
-- `nix build .#apery.src` succeeds (this was failing before, see #603268)
-- Manual USI smoke test: `isready` → `readyok`, then `go byoyomi 1000` → `bestmove ...`
-
-Tagging maintainer @kachick. Alternative considered: drop the package entirely since upstream has been inactive since 2024-06-23 — but the fix above is minimal, keeps the package available, and can be reverted to kppt execution if the evaluation files reappear upstream.
+The default kppt evaluator requires evaluation binaries from the Bitbucket submodule eval/20190617, which no longer exists (HTTP 410). Build with the upstream-supported material evaluator instead, which needs no external evaluation files.
 
 Resolves #603268
-
-## Things done
-
-- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
-- [x] Follows the automation/AI policy.
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See nixpkgs-review usage.
-  - [ ] Package tests at `passthru.tests`.
-  - [ ] NixOS tests in `nixos/tests`.
-  - [ ] Tests in `lib/tests` or `pkgs/test` for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603340
-base-commit: aea103d09123d6cf09d3d2ed012f8198e95a04ff
+ pkgs/by-name/ap/apery/package.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ap/apery/package.nix b/pkgs/by-name/ap/apery/package.nix
+index 0a6ea700290e..048d3a6d8ccf 100644
+--- a/pkgs/by-name/ap/apery/package.nix
++++ b/pkgs/by-name/ap/apery/package.nix
+@@ -16,10 +16,18 @@ rustPlatform.buildRustPackage {
+     repo = "apery_rust";
+     rev = "8e64bc427bff033a38f1b60b9013ad2d62f88db7";
+     hash = "sha256-Y8IBZISutXNgbuc7/qhNoiwYDCP6M9ukhu48t3oZM18=";
+-    # The submodule includes evaluation files for the installCheckPhase
+-    fetchSubmodules = true;
+   };
+ 
++  # The default "kppt" feature requires the evaluation binaries from the
++  # "eval/20190617" submodule, which was hosted on Bitbucket and is no longer
++  # available (HTTP 410). Build with the upstream-supported "material"
++  # evaluator instead, which needs no external evaluation files.
++  # See https://github.com/NixOS/nixpkgs/issues/603268
++  cargoBuildFlags = [
++    "--no-default-features"
++    "--features=material"
++  ];
++
+   cargoHash = "sha256-xaQ83WKXKSAFRSKzaTFnM2lklGLCJG+i7wa8a+KNR/I=";
+ 
+   checkFlags = [
