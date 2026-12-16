@@ -1,17 +1,26 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {make-tarball.nix,nixos/channel}: group similar files in the tarballs
-Date: Wed, 16 Dec 2026 23:27:12 +0000
-Message-ID: <599530.c7789174127@nixpkgs.nixlore.dev>
-In-Reply-To: <599530@nixpkgs.nixlore.dev>
-References: <599530@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: glibc.passthru.tests.withCheck on {aarch64,powerpc64}-linux
+Date: Wed, 16 Dec 2026 23:27:52 +0000
+Message-ID: <601978.c7789188102@nixpkgs.nixlore.dev>
+In-Reply-To: <601978@nixpkgs.nixlore.dev>
+References: <601978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599530#issuecomment-7789174127
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/601978#issuecomment-7789188102
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yeah, deduplicating the four places (nixos, nixpkgs, pkgs-lib, infra) would be for the best.
+```
+FAIL: malloc/tst-malloc-too-large-threaded-main
+FAIL: nss/tst-nss-files-hosts-getent
+```
 
-I think we can just change those other places to not unpack + repack the tarball into a directory tree, but instead just decompress into a .tar and append the new file(s).
+It's hitting this line:
+https://sourceware.org/git/?p=glibc.git;a=blob;f=support/support_test_main.c;h=19fe119de77607a8ee01c66d0ebe092fb118b41a;hb=HEAD#l162
+
+Seems to `SIGKILL` child processes (sometimes a group of them), and expects them to have finished halting within \~ 0.5 seconds (checking every 0.1 second)?
+https://sourceware.org/git/?p=glibc.git;a=blob;f=support/support_test_main.c;h=19fe119de77607a8ee01c66d0ebe092fb118b41a;hb=HEAD#l129
+
+So issues with system load, yay… Should be no harm in checking for longer ig, will try that abunch and see if that gets rid of it…
