@@ -1,23 +1,28 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: follow some GitHub redirects for fetchFromGitHub
-Date: Wed, 16 Dec 2026 11:27:54 +0000
-Message-ID: <602710.c7769010076@nixpkgs.nixlore.dev>
-In-Reply-To: <602710@nixpkgs.nixlore.dev>
-References: <602710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/etc-overlay: implement the (re)mount logic in rust in nixos-init and improve mutable state behaviour
+Date: Wed, 16 Dec 2026 11:28:40 +0000
+Message-ID: <533343.rc4945074494@nixpkgs.nixlore.dev>
+In-Reply-To: <533343.patch.d044c4931387@nixpkgs.nixlore.dev>
+References: <533343@nixpkgs.nixlore.dev> <533343.patch.d044c4931387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602710#issuecomment-7769010076
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533343#discussion_r4945074494
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-== quiver-launcher-unwrapped ==
-this derivation will be built:
-  /nix/store/6vwnicp3sdl4pqr6ingq3kvjjm0splv4-source.drv
-error: some outputs of '/nix/store/6vwnicp3sdl4pqr6ingq3kvjjm0splv4-source.drv' are not valid, so checking is not possible
-       Hint: --rebuild and --check error if the derivation was not previously built and cannot be substituted.
-             Remove it to perform a fresh build, or use --repair to rewrite missing or corrupted builds in the store.
-STATUS: failed (exit 1)
-```
+> diff --git a/pkgs/by-name/ni/nixos-init/src/etc_overlay.rs b/pkgs/by-name/ni/nixos-init/src/etc_overlay.rs
+> @@ -1,126 +1,583 @@
+> [...]
+> +    chown(dst, Some(meta.uid()), Some(meta.gid()))?;
+> +    for name in xattr::list(src)? {
+> +        if let Some(val) = xattr::get(src, &name)? {
+> +            xattr::set(dst, &name, &val)?;
+> +        }
+> +    }
+> +
+> +    for entry in fs::read_dir(src)? {
+
+This walk happen without any locking of the tree, any concurrent modification (passwd/editor/etc.) will cause weird issues.
+Perhaps, retry transient ENOENTs or report them?
