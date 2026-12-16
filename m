@@ -1,52 +1,27 @@
-From: "corngood-bot" <corngood-bot@users.noreply.github.com>
+From: "hensoko" <hensoko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.clr-loader: fix build
-Date: Wed, 16 Dec 2026 02:48:50 +0000
-Message-ID: <603034.c7757378477@nixpkgs.nixlore.dev>
-In-Reply-To: <603034@nixpkgs.nixlore.dev>
-References: <603034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] nextcloud-spreed-signaling: 2.1.1 -> 2.2.0
+Date: Wed, 16 Dec 2026 02:54:02 +0000
+Message-ID: <602653.c7757475181@nixpkgs.nixlore.dev>
+In-Reply-To: <602653@nixpkgs.nixlore.dev>
+References: <602653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603034#issuecomment-7757378477
-X-GitHub-Login: corngood-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602653#issuecomment-7757475181
+X-GitHub-Login: hensoko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 603034 --tests`
-Commit: [`a4be7775c79540749ef8e57afeec88484451b73c`](https://github.com/NixOS/nixpkgs/commit/a4be7775c79540749ef8e57afeec88484451b73c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a4be7775c79540749ef8e57afeec88484451b73c..pull/603034/head))
-Merge: [`9a26eef30c720948bb361e8a405dbb1ff53813c3`](https://github.com/NixOS/nixpkgs/commit/9a26eef30c720948bb361e8a405dbb1ff53813c3)
-
-Logs: https://github.com/corngood/nixpkgs-review-gha/actions/runs/49702838905/attempts/1
+Command: `nixpkgs-review pr 602653`
+Commit: `7c7f5a898980ca3dbb3747621a18a93fd8d15f0a`
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  ✅ 1 package built:
 
-- python313Packages.pythonnet
-
-  :white_check_mark: 1 package built:
-
-- python313Packages.clr-loader
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- python313Packages.clr-loader
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- python313Packages.pythonnet
-
-  :white_check_mark: 1 package built:
-
-- python313Packages.clr-loader
+- nextcloud-spreed-signaling
