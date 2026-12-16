@@ -1,63 +1,59 @@
-From: "sergioia-dev" <sergioia-dev@users.noreply.github.com>
+From: "Sergio Idarraga Aguirre" <sergioidarraga2110@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.nix-nvim: init at 0-unstable-2026-12-15
-Date: Wed, 16 Dec 2026 14:18:47 +0000
-Message-ID: <603214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.nix-nvim: init at 0-unstable-2026-12-15
+Date: Wed, 16 Dec 2026 14:18:48 +0000
+Message-ID: <603214.patch.4480241e63fe@nixpkgs.nixlore.dev>
+In-Reply-To: <603214@nixpkgs.nixlore.dev>
+References: <603214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603214/commits/4480241e63fe7ef23dc6a5a9ca874a86e61e3144
 X-GitHub-Login: sergioia-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds [nix.nvim](https://github.com/sergioia-dev/nix.nvim), a Neovim plugin that integrates `nix develop`, `nix shell`, and `nix build` through a single `:Nix` command and refreshes environment variables and LSP clients afterwards.
+https://github.com/sergioia-dev/nix.nvim
 
-The plugin is pure Lua, has no build inputs beyond `nix` on `PATH` at runtime, and is not published to luarocks, so it is added to `vimPlugins` through the generated `vim-plugin-names` list (`vim-plugins-updater add "sergioia-dev/nix.nvim"`); no override is needed. Upstream has no release tags, so the version is `0-unstable-2026-12-15` pinned to the current commit.
-
-Smoke test:
-
-```
-nix build .#vimPlugins.nix-nvim
-nvim --headless -u NONE --cmd "set rtp+=$PWD/result" -c "runtime plugin/nix-develop.lua" -c "lua print(vim.fn.exists(':Nix'))" -c "qa!"   # 2
-```
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: pi (deepseek-flash)
 ---
-Assisted-by: pi (deepseek-flash) — the plugin entry and this description were drafted with an LLM based on my own upstream repository (`sergioia-dev/nix.nvim`) and reviewed by me; the build and the Neovim smoke test above were run locally.
+ .../applications/editors/vim/plugins/generated.nix | 14 ++++++++++++++
+ .../editors/vim/plugins/vim-plugin-names           |  1 +
+ 2 files changed, 15 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/603214
-base-commit: 49e307ef0493ba027bf74c154b84fbb6d287eb69
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index f08971b4bfee..daed5941b3f3 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -12339,6 +12339,20 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  nix-nvim = buildVimPlugin {
++    pname = "nix.nvim";
++    version = "0-unstable-2026-12-15";
++    src = fetchFromGitHub {
++      owner = "sergioia-dev";
++      repo = "nix.nvim";
++      rev = "6a1ebe8577025b2b39f3b2b4689762e2f8989614";
++      hash = "sha256-369ot1QNUMRxr7jYKXTKqmshTnADCZzMQpioX0dj8Qk=";
++    };
++    meta.homepage = "https://github.com/sergioia-dev/nix.nvim/";
++    meta.license = getLicenseFromSpdxId "MPL-2.0";
++    meta.hydraPlatforms = [ ];
++  };
++
+   nlsp-settings-nvim = buildVimPlugin {
+     pname = "nlsp-settings.nvim";
+     version = "0-unstable-2026-11-02";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index def5d8e6517c..de4592ef4ed0 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -879,6 +879,7 @@ https://github.com/EdenEast/nightfox.nvim/,,
+ https://github.com/Alexis12119/nightly.nvim/,,
+ https://github.com/zah/nim.vim/,,
+ https://github.com/figsoda/nix-develop.nvim/,,
++https://github.com/sergioia-dev/nix.nvim/,,
+ https://github.com/tamago324/nlsp-settings.nvim/,,
+ https://github.com/mcchrish/nnn.vim/,,
+ https://github.com/aktersnurra/no-clown-fiesta.nvim/,,
