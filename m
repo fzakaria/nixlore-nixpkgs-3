@@ -1,27 +1,15 @@
-From: "lukasgierth" <lukasgierth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] purple-ssh: init at 3.35.0
-Date: Wed, 16 Dec 2026 10:42:14 +0000
-Message-ID: <587566.c7767775075@nixpkgs.nixlore.dev>
-In-Reply-To: <587566@nixpkgs.nixlore.dev>
-References: <587566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-rss-feed-full: 3.0.0 -> 3.0.1
+Date: Wed, 16 Dec 2026 10:42:31 +0000
+Message-ID: <602855.merged.1797417751@nixpkgs.nixlore.dev>
+In-Reply-To: <602855@nixpkgs.nixlore.dev>
+References: <602855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587566#issuecomment-7767775075
-X-GitHub-Login: lukasgierth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602855
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 587566`
-Commit: `da45f17092113f3ab04589320f7af490a949a786`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- purple-ssh
+Merged into master as 4fb6e23bb3c2ea94cbcd1eb49251440e4dfb84fc.
