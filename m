@@ -1,44 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] truehdd: 0.7.1 -> 0.8.0
-Date: Wed, 16 Dec 2026 11:06:04 +0000
-Message-ID: <603152.patch.3f138306aaeb@nixpkgs.nixlore.dev>
-In-Reply-To: <603152@nixpkgs.nixlore.dev>
-References: <603152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.wikidiff2: 1.14.2 -> 1.14.3
+Date: Wed, 16 Dec 2026 11:06:08 +0000
+Message-ID: <600357.merged.1797419168@nixpkgs.nixlore.dev>
+In-Reply-To: <600357@nixpkgs.nixlore.dev>
+References: <600357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603152/commits/3f138306aaebc73e38107712add71c07e2f5efc5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600357
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/truehdd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/tr/truehdd/package.nix b/pkgs/by-name/tr/truehdd/package.nix
-index e186a61a5605..d208997fe6e0 100644
---- a/pkgs/by-name/tr/truehdd/package.nix
-+++ b/pkgs/by-name/tr/truehdd/package.nix
-@@ -6,7 +6,7 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "truehdd";
--  version = "0.7.1";
-+  version = "0.8.0";
- 
-   __structuredAttrs = true;
- 
-@@ -14,10 +14,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "truehdd";
-     repo = "truehdd";
-     tag = finalAttrs.version;
--    hash = "sha256-FTWZ2o6Cl1TPwh3t+c1r/pT/NGmMDRI3nS2DOWyIxfg=";
-+    hash = "sha256-sfl4yN6xhWeU+x7DgpZbFjO0QtaRoYLFKJf98Ccxo+U=";
-   };
- 
--  cargoHash = "sha256-8DRzRwswv+U2VoPPd6nlCwAHZTh+gipi8hMFHAxSr4A=";
-+  cargoHash = "sha256-exAG74h37JazIEwTzKrmhc/UhviWCQ7GYfOu4HL3on8=";
- 
-   env.VERGEN_GIT_DESCRIBE = finalAttrs.version;
- 
+Merged into master as b03ce9b765d1207c14732d9e9792420f16768fa8.
