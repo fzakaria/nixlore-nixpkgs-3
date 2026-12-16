@@ -1,8 +1,8 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opa-envoy-plugin: 1.22.4-envoy -> 1.23.0-envoy-1
-Date: Wed, 16 Dec 2026 07:37:20 +0000
-Message-ID: <596710.closed.1797406640@nixpkgs.nixlore.dev>
+Date: Wed, 16 Dec 2026 07:37:23 +0000
+Message-ID: <596710.reopened.1797406643@nixpkgs.nixlore.dev>
 In-Reply-To: <596710@nixpkgs.nixlore.dev>
 References: <596710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
