@@ -1,83 +1,52 @@
-From: "Ryan Lue" <hello@ryanlue.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frigate: listen on the configured internal port
-Date: Wed, 16 Dec 2026 18:48:59 +0000
-Message-ID: <603341.patch.d795acfff33f@nixpkgs.nixlore.dev>
-In-Reply-To: <603341@nixpkgs.nixlore.dev>
-References: <603341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] komikku: 51.6.0 -> 51.7.0
+Date: Wed, 16 Dec 2026 18:49:08 +0000
+Message-ID: <603342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603341/commits/d795acfff33fc3254a6cd99d3298907551a749a8
-X-GitHub-Login: rlue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603342
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- nixos/modules/services/video/frigate.nix | 14 ++++++++++++--
- nixos/tests/frigate.nix                  |  4 +++-
- 2 files changed, 15 insertions(+), 3 deletions(-)
+Diff: https://codeberg.org/valos/Komikku/compare/v51.6.0...v51.7.0
+Changelog: https://codeberg.org/valos/Komikku/releases/tag/v51.7.0
 
-diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
-index d96424ed280f..83eda6b53f32 100644
---- a/nixos/modules/services/video/frigate.nix
-+++ b/nixos/modules/services/video/frigate.nix
-@@ -12,7 +12,9 @@ let
-     converge
-     elem
-     filterAttrsRecursive
-+    hasInfix
-     hasPrefix
-+    isString
-     literalExpression
-     makeLibraryPath
-     mkDefault
-@@ -29,6 +31,14 @@ let
- 
-   format = pkgs.formats.yaml { };
- 
-+  # Frigate calls itself on this port and trusts requests arriving on it as admin.
-+  # A bare port binds to loopback only; an "address:port" value is used as-is.
-+  internalListen =
-+    let
-+      listen = cfg.settings.networking.listen.internal or 5000;
-+    in
-+    if isString listen && hasInfix ":" listen then listen else "127.0.0.1:${toString listen}";
-+
-   filteredConfig = converge (filterAttrsRecursive (_: v: !elem v [ null ])) cfg.settings;
- 
-   configFileUnchecked = format.generate "frigate.yaml" filteredConfig;
-@@ -674,9 +684,9 @@ in
-           };
-         };
-         extraConfig = ''
--          # Frigate wants to connect on 127.0.0.1:5000 for unauthenticated requests
-+          # Frigate connects to its internal port for unauthenticated requests
-           # https://github.com/NixOS/nixpkgs/issues/370349
--          listen 127.0.0.1:5000;
-+          listen ${internalListen};
- 
-           # vod settings
-           vod_base_url "";
-diff --git a/nixos/tests/frigate.nix b/nixos/tests/frigate.nix
-index ca6fc5a5c621..5619d72a13c9 100644
---- a/nixos/tests/frigate.nix
-+++ b/nixos/tests/frigate.nix
-@@ -18,6 +18,8 @@
-         settings = {
-           mqtt.enabled = false;
- 
-+          networking.listen.internal = 5010;
-+
-           cameras.test = {
-             ffmpeg = {
-               input_args = "-fflags nobuffer -strict experimental -fflags +genpts+discardcorrupt -r 10 -use_wallclock_as_timestamps 1";
-@@ -73,7 +75,7 @@
-     machine.log(machine.succeed("http --ignore-stdin --check-status --session=frigate get http://localhost/api/version"))
- 
-     # make unauthenticated api request
--    machine.log(machine.succeed("http --ignore-stdin --check-status get http://localhost:5000/api/version"))
-+    machine.log(machine.succeed("http --ignore-stdin --check-status get http://localhost:5010/api/version"))
- 
-     # wait for a recording to appear
-     machine.wait_for_file("/var/cache/frigate/test@*.mp4")
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603342
+base-commit: aea103d09123d6cf09d3d2ed012f8198e95a04ff
