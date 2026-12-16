@@ -1,36 +1,24 @@
-From: "DuskyElf" <DuskyElf@users.noreply.github.com>
+From: "tioan" <tioan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/wezterm: init
-Date: Tue, 15 Dec 2026 15:59:19 +0000
-Message-ID: <599780.rc4932427360@nixpkgs.nixlore.dev>
-In-Reply-To: <599780.patch.4aecd8b46fdb@nixpkgs.nixlore.dev>
-References: <599780@nixpkgs.nixlore.dev> <599780.patch.4aecd8b46fdb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/netbird: fix automated login and config.d changes on switch
+Date: Wed, 16 Dec 2026 23:02:12 +0000
+Message-ID: <591723.c7788619251@nixpkgs.nixlore.dev>
+In-Reply-To: <591723@nixpkgs.nixlore.dev>
+References: <591723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#discussion_r4932427360
-X-GitHub-Login: DuskyElf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591723#issuecomment-7788619251
+X-GitHub-Login: tioan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215155919.sklvEpRIwFAIeAUT_REK6LVulvum-8fVNyxnyPhB160@z>
 
-> diff --git a/nixos/modules/programs/wezterm.nix b/nixos/modules/programs/wezterm.nix
-> @@ -0,0 +1,110 @@
-> [...]
-> +      description = description;
-> +      type = lib.types.str;
-> +    };
-> +
-> +  settings = cfg.settings // {
-> +    enable_scroll_bar = cfg.scrollBar.enable;
-> +    min_scroll_bar_height = cfg.scrollBar.minHeight;
-> +    color_scheme = cfg.colorSchme;
+Thanks for the pointer, I adopted your suggestion with `unitConfig.ConditionPathExists` and worked it into commit 2. Commit 4 contains two new subtests for it: without the key the login is skipped, and with the key it starts on the next switch.
+Two things change in behaviour as a result:
 
-nitpick(non-blocking): this always overrides settings.color_scheme, settings.enable_scroll_bar and settings.min_scroll_bar_height, even when the dedicated options are not set. Let settings win.
+* If the key is missing or the path is wrong, the unit is now silently skipped at boot as well. On `master` it fails visibly at that point. So a typo in the path is noticed less quickly than before.
+* If the key only appears later, the login does not start by itself, but only on the next switch, on a restart of the client or after a reboot.
 
-```suggestion
-  settings = {
-    enable_scroll_bar = cfg.scrollBar.enable;
-    min_scroll_bar_height = cfg.scrollBar.minHeight;
-    color_scheme = cfg.colorSchme;
-  } // cfg.settings;
-```
+I deliberately did not add a `.path` unit here, which would cover the second point. You wrote that this can be a follow-up PR, and that is how I would do it too.
+All subtests pass, `nixfmt` is clean, and the branch can be merged without conflicts. The two changed commits additionally carry an `Assisted-by` trailer.
+
+*Translated from German with Claude Code.*
