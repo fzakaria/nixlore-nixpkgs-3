@@ -1,16 +1,32 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] Vulkan SDK 1.4.370
+Subject: [PATCH 0/1] immich: 3.4.3 -> 4.0.0-rc.2
 Date: Wed, 16 Dec 2026 19:15:22 +0000
-Message-ID: <603363@nixpkgs.nixlore.dev>
+Message-ID: <603364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603363
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603364
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.lunarg.com/lunarg-releases-vulkan-sdk-1-4-370-0/
+Tentative release notes and migration guide:
+https://pr-1048.dev.immich.app/blog/v4.0.0-release
+https://pr-1048.dev.immich.app/blog/v4-migration
+
+Relevant changes:
+- There is a new rust module in the `native` directory that is shared between the server and mobile app
+- `sharp` is no longer used, and instead the rust module uses vips directly
+- I didn't make any changes (yet?) to how we handle the config now that layered configuration exists. Perhaps we can force certain options such as disabling the update checker even when no declarative configuration is given.
+- The FUTO backups sdk depends on `better-sqlite3`, but only to migrate state from previous versions. The version in immich uses pglite instead. I disabled `better-sqlite3`'s build script since it was failing and sqlite will never be needed at runtime.
+- Upstream has also migrated to the https://github.com/pgsty/vchord fork. We don't have to migrate yet, but I'll be doing that in a separate PR too. Previous discussion: https://github.com/NixOS/nixpkgs/pull/591118#issuecomment-7086361318
+
+Builds and tests pass, but I will do some manual testing before the final release too. I'm seeing some 404s on the tests that I'm not sure are normal, but I might be misremembering.
+
+Pinging immich maintainers since this is still a draft (waiting for final release), as to avoid duplicate work:
+@dotlambda @jvanbruegge @Scrumplex @titaniumtown
+
+Like with Immich 3, I don't think this should be backported, but we will see if the v4 mobile app will break with the v3 server.
 
 ## Things done
 
@@ -21,10 +37,10 @@ https://www.lunarg.com/lunarg-releases-vulkan-sdk-1-4-370-0/
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -47,5 +63,5 @@ https://www.lunarg.com/lunarg-releases-vulkan-sdk-1-4-370-0/
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603363
-base-commit: 9a15690ee013d076db1504980b9adaedb4c4fac9
+GitHub: https://github.com/NixOS/nixpkgs/pull/603364
+base-commit: f7cabb3f7c41c9f0849793adfd2ccc9efabffed0
