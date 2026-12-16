@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pvetui: 1.4.5 -> 1.4.6
-Date: Wed, 16 Dec 2026 14:46:13 +0000
-Message-ID: <602879.c7774690514@nixpkgs.nixlore.dev>
-In-Reply-To: <602879@nixpkgs.nixlore.dev>
-References: <602879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.170.1 -> 0.172.3
+Date: Wed, 16 Dec 2026 14:46:14 +0000
+Message-ID: <603042.c7774691024@nixpkgs.nixlore.dev>
+In-Reply-To: <603042@nixpkgs.nixlore.dev>
+References: <603042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602879#issuecomment-7774690514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603042#issuecomment-7774691024
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
