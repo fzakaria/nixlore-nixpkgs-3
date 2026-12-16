@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fermyon-spin: 4.3.0 -> 4.3.1
-Date: Wed, 16 Dec 2026 22:57:44 +0000
-Message-ID: <603244.merged.1797461864@nixpkgs.nixlore.dev>
-In-Reply-To: <603244@nixpkgs.nixlore.dev>
-References: <603244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cjson: fix CVE-2026-16554, CVE-2026-67215, CVE-2026-67216, CVE-2026-67217
+Date: Wed, 16 Dec 2026 22:57:55 +0000
+Message-ID: <603416.c7788523553@nixpkgs.nixlore.dev>
+In-Reply-To: <603416@nixpkgs.nixlore.dev>
+References: <603416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603244
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603416#issuecomment-7788523553
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64ce2723f107a6c0230075129191d73e9c8e6399.
+I don't think i am in the position to judge the overall PR, but i would say fetching from debian is fine (instead of vendoring).
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#fetching-patches
