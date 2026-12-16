@@ -1,54 +1,41 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Lillecarl" <Lillecarl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fdupes: set MANPATH for "help" command
-Date: Tue, 22 Dec 2026 22:40:54 +0000
-Message-ID: <606182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.libtmux: disable tests failing on darwin
+Date: Wed, 16 Dec 2026 12:39:54 +0000
+Message-ID: <603184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606182
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603184
+X-GitHub-Login: Lillecarl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222224054.DDS6zXA3qjHoakZ8oLTGPhyhXIWlwaQ4iHkpR-vxHIs@z>
+Message-ID: <20261216123954.84P-EAPMQ8U3AvgIBgAMg35499YyQYhCXTYsJVTZYkI@z>
 
-Running the "help" command in fdupes runs a `man` command under the covers.  That only works if it can find the manual page, which requires either fdupes to be on PATH (so the manpath(5) path searching can find the manuals) or MANPATH to be set to an appropriate directory.
+`python3Packages.libtmux` 0.70.0 fails four tests on `aarch64-darwin`, so the package and its dependent `tmuxp` do not build there, and cache.nixos.org has no darwin substitute for either.
 
-Add a wrapper around fdupes that sets the MANPATH environment variable such that the "help" command works even if fdupes is being run by specifying the full /nix/store/.../bin/fdupes path or by using a command like `nix run nixpkgs#fdupes`.
+- `test_long_symlinked_tmpdir_is_measured_after_resolving`, `test_server_context_manager_spares_the_default_socket` and `test_server_sessions_missing_socket_returns_empty` create unix sockets under the build directory (`/nix/var/nix/builds/nix-<id>/pytest-of-<user>/...`); on darwin those paths measure 125–128 bytes and exceed the 103-byte kernel limit for unix socket paths, raising `libtmux.exc.SocketPathTooLong`.
+- `test_unusable_tmux_tmpdir_falls_back_to_tmp` expects `/tmp/tmux-<uid>/dev`, but darwin resolves `/tmp` to `/private/tmp`.
+
+The PR skips the four tests on darwin only.
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran ~`nixpkgs-review`~ [`npb`](https://github.com/samestep/npb) on this PR.
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+  - [x] [Package tests] at `passthru.tests`: full suite passes except the four listed above.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
 [CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
 [automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
 [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 [Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606182
-base-commit: 9e7914cc24e124093fb57c2de11c62fd91c47ce2
+GitHub: https://github.com/NixOS/nixpkgs/pull/603184
+base-commit: 7fd7a0cce80298cc4499caa744093f94ccd30bee
