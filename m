@@ -1,28 +1,28 @@
 From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/67] `rocmPackages_10`: package set init for 10.0
-Date: Wed, 16 Dec 2026 10:03:09 +0000
-Message-ID: <598757.rc4943968683@nixpkgs.nixlore.dev>
-In-Reply-To: <598757.patch.7f0ca228b018@nixpkgs.nixlore.dev>
-References: <598757@nixpkgs.nixlore.dev> <598757.patch.7f0ca228b018@nixpkgs.nixlore.dev>
+Date: Wed, 16 Dec 2026 10:03:59 +0000
+Message-ID: <598757.rc4943980135@nixpkgs.nixlore.dev>
+In-Reply-To: <598757.patch.c0c917467a5f@nixpkgs.nixlore.dev>
+References: <598757@nixpkgs.nixlore.dev> <598757.patch.c0c917467a5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757#discussion_r4943968683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757#discussion_r4943980135
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216100309.S12x9r23TR13c71R5-GYY4JjxUa1n4u20y4Xi9BPJcE@z>
+Message-ID: <20261216100359.sxce0EO8hOtfe4w5i6nAtTtzMhyoYKbTXKJeP2vmWpQ@z>
 
-> diff --git a/pkgs/development/rocm-modules/10/rocprim/default.nix b/pkgs/development/rocm-modules/10/rocprim/default.nix
-> @@ -48,9 +53,26 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/development/rocm-modules/10/rocprof-compute-viewer/default.nix b/pkgs/development/rocm-modules/10/rocprof-compute-viewer/default.nix
+> @@ -30,18 +31,27 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +    ];
-> +
-> +  patches =
-> +    lib.optionals buildTests [
-> +      # should be removalable during 10.3
-> +      (fetchpatch2 {
-> +        name = "rocm-libraries pr 14753 - guard int128 for gcc 16";
-> +        url = "https://github.com/ROCm/rocm-libraries/commit/2474983bf1b3b928c362b795306896c5354ca443.patch?full_index=1";
+> +        'target_link_libraries(''${PROJECT_NAME} PRIVATE rocprof-trace-decoder::rocprof-trace-decoder)'
+>    '';
+>  
+>    cmakeFlags = [
+>      (lib.cmakeFeature "QT_VERSION_MAJOR" "6")
+>      (lib.cmakeBool "RCV_DISABLE_OPENGL" true)
+> +    (lib.cmakeFeature "ROCM_PATH" "${rocprof-trace-decoder}")
+> +    (lib.cmakeFeature "TRACE_DECODER_ROOT" "${rocprof-trace-decoder}")
 
-Is the full_index=1 here intentional?
+For consistency, we should use `.outPath` here
