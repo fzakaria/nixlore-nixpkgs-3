@@ -1,42 +1,54 @@
-From: "en" <54501296+2hexed@users.noreply.github.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pkgs/orca-ide: meta updates
-Date: Sat, 21 Nov 2026 20:05:07 +0000
-Message-ID: <591444.patch.980be693ee78@nixpkgs.nixlore.dev>
-In-Reply-To: <591444@nixpkgs.nixlore.dev>
-References: <591444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mautrix-twitter: init at 26.12
+Date: Wed, 16 Dec 2026 19:15:06 +0000
+Message-ID: <603360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591444/commits/980be693ee784e2727bb847819972e716fc4cd28
-X-GitHub-Login: 2hexed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603360
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216191506.7P98FqQdvtNLqkyJGSt64R8d-aLeRxSwmkX0bzHCve8@z>
+
+Adds a package for [mautrix-twitter](https://github.com/mautrix/twitter).
+
+Split out & simplified from https://github.com/NixOS/nixpkgs/pull/579016.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/or/orca-ide/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/or/orca-ide/package.nix b/pkgs/by-name/or/orca-ide/package.nix
-index 6b0f36287a5e..95eb86765fc5 100644
---- a/pkgs/by-name/or/orca-ide/package.nix
-+++ b/pkgs/by-name/or/orca-ide/package.nix
-@@ -37,8 +37,10 @@ appimageTools.wrapType2 {
-   '';
- 
-   meta = {
--    description = "Next-gen IDE for working with a fleet of parallel coding agents";
--    homepage = "https://github.com/stablyai/orca";
-+    description = "Desktop IDE for running parallel AI coding agents across git worktrees";
-+    homepage = "https://orca.dev";
-+    downloadPage = "https://orca.dev/download";
-+    changelog = "https://github.com/stablyai/orca/releases";
-     license = lib.licenses.mit;
-     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-     maintainers = with lib.maintainers; [
-@@ -50,4 +52,4 @@ appimageTools.wrapType2 {
-     ];
-     mainProgram = pname;
-   };
--}
-\ No newline at end of file
-+}
+GitHub: https://github.com/NixOS/nixpkgs/pull/603360
+base-commit: 77c76ab307206deaf7475fed0881dc181717107c
