@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] etcd_3_5: 3.5.36 -> 3.5.37
-Date: Wed, 16 Dec 2026 15:20:07 +0000
-Message-ID: <603234.patch.fe32573e96ba@nixpkgs.nixlore.dev>
-In-Reply-To: <603234@nixpkgs.nixlore.dev>
-References: <603234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-lumo-code: init at 0.6.4
+Date: Wed, 16 Dec 2026 14:53:11 +0000
+Message-ID: <600453.rc4947843116@nixpkgs.nixlore.dev>
+In-Reply-To: <600453.patch.0094ca88e27e@nixpkgs.nixlore.dev>
+References: <600453@nixpkgs.nixlore.dev> <600453.patch.0094ca88e27e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603234/commits/fe32573e96ba8a46338c660660b5411c324a2e54
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600453#discussion_r4947843116
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/et/etcd_3_5/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/by-name/pr/proton-lumo-code/package.nix b/pkgs/by-name/pr/proton-lumo-code/package.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +    updateScript = ./update.sh;
+> +  };
+> +
+> +  meta = {
+> +    description = "Terminal coding agent built on Lumo, Proton's AI assistant";
+> +    homepage = "https://proton.me/lumo/code";
+> +    license = lib.licenses.gpl3Plus;
+> +    maintainers = with lib.maintainers; [ WitteShadovv ];
 
-diff --git a/pkgs/by-name/et/etcd_3_5/package.nix b/pkgs/by-name/et/etcd_3_5/package.nix
-index c48ca69bb47b..290e5304312a 100644
---- a/pkgs/by-name/et/etcd_3_5/package.nix
-+++ b/pkgs/by-name/et/etcd_3_5/package.nix
-@@ -8,11 +8,11 @@
- }:
- 
- let
--  version = "3.5.36";
--  etcdSrcHash = "sha256-N23S8s5q01UqbljYHotooEUyh/U15coB6cdl7fX+PHA=";
--  etcdServerVendorHash = "sha256-2ldY7t0mtaabGBThJTpm7kaOlLKyZEhpqgEMEbOm2jA=";
--  etcdUtlVendorHash = "sha256-UHTzwQfql9AEj24X1EuwFN6srH8wZxF5sXrFev6Y1VE=";
--  etcdCtlVendorHash = "sha256-eGvoL124b8827S8lSfwWBqDoHp7FdI8zNoGDaWOK2Es=";
-+  version = "3.5.37";
-+  etcdSrcHash = "sha256-/ArxcCRhnGwsA+S60vvjt1B5+Iv+schnD2BjCzzPf2I=";
-+  etcdServerVendorHash = "sha256-Pzdvj6fAG+A3l1YBBMFhCD+Gw2nYAc+CR6UMCCLzjTw=";
-+  etcdUtlVendorHash = "sha256-YAj4KedzBkWKTiRIib5WuYxGF3jDkOg02Izp4/xZJbA=";
-+  etcdCtlVendorHash = "sha256-p4hhjldHv2GW8al7fEZzjCy9ql7e6LfM3gbK/Kk0HI8=";
- 
-   src = fetchFromGitHub {
-     owner = "etcd-io";
+Please add me too
+
+```suggestion
+    maintainers = with lib.maintainers; [
+      PerchunPak
+      WitteShadovv
+     ];
+```
