@@ -1,47 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sam Estep" <sam@samestep.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/80] thin-provisioning-tools: 1.3.2 -> 1.3.4
-Date: Wed, 16 Dec 2026 21:29:41 +0000
-Message-ID: <603416.patch.c093a589e164@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/80] nix-index-unwrapped: 0.1.11 -> 0.1.12
+Date: Wed, 16 Dec 2026 21:29:42 +0000
+Message-ID: <603416.patch.41dbf2c22160@nixpkgs.nixlore.dev>
 In-Reply-To: <603416@nixpkgs.nixlore.dev>
 References: <603416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603416/commits/c093a589e16444b2e255ecec2a35c525a9b6ac53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603416/commits/41dbf2c22160f29097fcd172a172e37590d15c09
 X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Codex:gpt-6.2-sol
 ---
- pkgs/by-name/th/thin-provisioning-tools/package.nix | 6 +++---
+ pkgs/by-name/ni/nix-index-unwrapped/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/th/thin-provisioning-tools/package.nix b/pkgs/by-name/th/thin-provisioning-tools/package.nix
-index 101d7bbb6b86..428e77501ce9 100644
---- a/pkgs/by-name/th/thin-provisioning-tools/package.nix
-+++ b/pkgs/by-name/th/thin-provisioning-tools/package.nix
-@@ -9,13 +9,13 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "thin-provisioning-tools";
--  version = "1.3.2";
-+  version = "1.3.4";
+diff --git a/pkgs/by-name/ni/nix-index-unwrapped/package.nix b/pkgs/by-name/ni/nix-index-unwrapped/package.nix
+index d17784ddf517..fcd4ee532de7 100644
+--- a/pkgs/by-name/ni/nix-index-unwrapped/package.nix
++++ b/pkgs/by-name/ni/nix-index-unwrapped/package.nix
+@@ -11,7 +11,7 @@
  
-   src = fetchFromGitHub {
-     owner = "jthornber";
-     repo = "thin-provisioning-tools";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-hRGelBHFbyWHwV3fRecGXIEhoDzVQ+Rdj/VHGxcDH1k=";
-+    hash = "sha256-eSiPm444SnV4gGRmB084RYettGw4meKRElebMuE+IFo=";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "nix-index";
+-  version = "0.1.11";
++  version = "0.1.12";
+ 
+   __structuredAttrs = true;
+ 
+@@ -19,10 +19,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "NixOS";
+     repo = "nix-index";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-yl/acohrgP0C5w4eozNcWcpCGhmMMjFbzgHsKwXKw00=";
++    hash = "sha256-PlKiItMXd3vvJ+cJ++qkv1x+/NLnJOfL8I6TiVue0eM=";
    };
  
-   strictDeps = true;
-@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     udev
-   ];
+-  cargoHash = "sha256-EJbNptLskphe+xfI8oQ0DVUx6y4dO52eeuPiG6FSQbI=";
++  cargoHash = "sha256-5dc7AazqAnI0wwLTUS5slAP45cwJQMSVRYg6SBlnOao=";
  
--  cargoHash = "sha256-y3uvPwLps8edzO9GtJ1CpB55kieclk06PjOYsYs64go=";
-+  cargoHash = "sha256-2Nv9CxtXbG4QoxXgdKmPTFz0H+5kkWhYFw6+yr8RMLY=";
- 
-   passthru.tests = {
-     inherit (nixosTests.lvm2) lvm-thinpool-linux-latest;
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [
