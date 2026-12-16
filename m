@@ -1,53 +1,42 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zx: unpin nodejs version
-Date: Wed, 16 Dec 2026 16:25:39 +0000
-Message-ID: <603258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zx: unpin nodejs version
+Date: Wed, 16 Dec 2026 16:25:40 +0000
+Message-ID: <603258.patch.df5b8d4af3f7@nixpkgs.nixlore.dev>
+In-Reply-To: <603258@nixpkgs.nixlore.dev>
+References: <603258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603258/commits/df5b8d4af3f71bc5cb62939b2bb0071c4770dcc6
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upstream lists their node version as any greater than 12, so unpinning should be fine
-
-Tracking: #581880
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+upstream lists their node version as any greater than 12, so unpinning
+should be fine
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603258
-base-commit: e28a9a2df4b769549d71c52d0b867e8a81e3b754
+ pkgs/by-name/zx/zx/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/zx/zx/package.nix b/pkgs/by-name/zx/zx/package.nix
+index 32a8094310d6..03c289bd5fa4 100644
+--- a/pkgs/by-name/zx/zx/package.nix
++++ b/pkgs/by-name/zx/zx/package.nix
+@@ -4,7 +4,7 @@
+   buildGoModule,
+   fetchFromGitHub,
+   esbuild,
+-  nodejs_22,
++  nodejs,
+   versionCheckHook,
+   nix-update-script,
+ }:
+@@ -46,7 +46,7 @@ buildNpmPackage (finalAttrs: {
+ 
+   npmDepsHash = "sha256-yr4oPr4tTFfl+uUc2RJnVkmzSVHrw2adzWuZ+R2bQaU=";
+ 
+-  nodejs = nodejs_22;
++  nodejs = nodejs;
+ 
+   makeCacheWritable = true;
+ 
