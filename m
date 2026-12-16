@@ -1,30 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headsetcontrol: 4.3.0 -> 4.4.0
-Date: Wed, 16 Dec 2026 15:33:55 +0000
-Message-ID: <602103.c7776296401@nixpkgs.nixlore.dev>
-In-Reply-To: <602103@nixpkgs.nixlore.dev>
-References: <602103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.11] libsoup_3: 3.8.1 -> 3.8.2
+Date: Wed, 16 Dec 2026 14:45:41 +0000
+Message-ID: <603217.r6373500112@nixpkgs.nixlore.dev>
+In-Reply-To: <603217@nixpkgs.nixlore.dev>
+References: <603217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602103#issuecomment-7776296401
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603217#pullrequestreview-6373500112
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216144541.kYODODhsz6LkkeXFC_ZjK6TEmTBqXbC1jgDVMn0IBt8@z>
 
-@Leixb wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Leixb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: Leixb is a maintainer of all touched packages on the master branch.
+- Change should be acceptable for the release
+- After rebasing on the merge base between `release-26.11` and `staging-26.11` (58783916956033374705897fdee2b5c3d3a6cb02 at the time of writing):
+  - Built on platform:
+    - `x86_64-linux` — `libsoup_3`, `gvfs`, `libshumate`, `gnome-maps`
+    - `aarch64-linux` — `libsoup_3`, `gvfs`, `libshumate`, `gnome-maps`
+    - `aarch64-darwin` — `libsoup_3`, `libshumate`
+  - Tested basic functionality of `gnome-maps` on `x86_64-linux`: parts that use libsoup
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: thunze <thunze@users.noreply.github.com>
