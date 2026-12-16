@@ -1,33 +1,17 @@
-From: "Alexander Bantyev" <balsoft@balsoft.eu>
+From: "ramdoys" <ramdoys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intel-oneapi-toolkit: fix hardcoded nix dir
-Date: Wed, 16 Dec 2026 16:13:46 +0000
-Message-ID: <603252.patch.bc4ebc6dbbf1@nixpkgs.nixlore.dev>
-In-Reply-To: <603252@nixpkgs.nixlore.dev>
-References: <603252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-phoenix{,-canary,-development,-ptb,-stable}: init
+Date: Wed, 16 Dec 2026 16:20:22 +0000
+Message-ID: <600743.c7777716383@nixpkgs.nixlore.dev>
+In-Reply-To: <600743@nixpkgs.nixlore.dev>
+References: <600743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603252/commits/bc4ebc6dbbf1b559584b2c50d7a05fe2ada28f3e
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600743#issuecomment-7777716383
+X-GitHub-Login: ramdoys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use $NIX_STORE instead of hardcoding /nix. Note that we don't actually
-need anything in /nix apart from the store dir itself.
----
- pkgs/by-name/in/intel-oneapi-toolkit/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@4evy 
 
-diff --git a/pkgs/by-name/in/intel-oneapi-toolkit/package.nix b/pkgs/by-name/in/intel-oneapi-toolkit/package.nix
-index 5eb03d4b1621..7ef83c290ef2 100644
---- a/pkgs/by-name/in/intel-oneapi-toolkit/package.nix
-+++ b/pkgs/by-name/in/intel-oneapi-toolkit/package.nix
-@@ -271,7 +271,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ln -s "${glibc}/lib/"* fhs-root/lib64/
-     bwrap \
-       --bind fhs-root / \
--      --bind /nix /nix \
-+      --bind "$NIX_STORE" "$NIX_STORE" \
-       --ro-bind /bin /bin \
-       --dev /dev \
-       --proc /proc \
+I'd also be willing to maintain. Username is `ramdoys`
