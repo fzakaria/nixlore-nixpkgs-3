@@ -1,27 +1,19 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "AcidDemon" <AcidDemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules/installer/cd-dvd/iso-image: Move config out of bash code
-Date: Wed, 16 Dec 2026 19:57:01 +0000
-Message-ID: <567389.rc4952295704@nixpkgs.nixlore.dev>
-In-Reply-To: <567389.rc4951701714@nixpkgs.nixlore.dev>
-References: <567389@nixpkgs.nixlore.dev> <567389.rc4951701714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireshark: make source hash reproducible
+Date: Wed, 16 Dec 2026 19:57:02 +0000
+Message-ID: <603264.c7783830684@nixpkgs.nixlore.dev>
+In-Reply-To: <603264@nixpkgs.nixlore.dev>
+References: <603264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567389#discussion_r4952295704
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603264#issuecomment-7783830684
+X-GitHub-Login: AcidDemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-> @@ -262,110 +265,200 @@ let
-> [...]
-> +      # line. We need this to allow the nixos iso to be booted from grub directly.
-> +      if [ ''${iso_path} ] ; then
-> +        set isoboot="findiso=''${iso_path}"
-> +      fi
-> +
-> +      #
-> +      # Menu entries
-> +      #
+> Doesn't this PR also need to update the source hash?
 
-Allright. Clear.
+Yes, you are right. My first test passed only because Nix used the cached source. I updated the hash and tested with: 
+
+`nix-build -A wireshark.src --check`
