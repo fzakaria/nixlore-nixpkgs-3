@@ -1,59 +1,148 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] various: use fetchFromCodeberg
-Date: Wed, 16 Dec 2026 12:03:06 +0000
-Message-ID: <603169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] various: fetchgit with url codeberg.org* -> fetchFromCodeberg
+Date: Wed, 16 Dec 2026 12:03:07 +0000
+Message-ID: <603169.patch.2fea97a8893f@nixpkgs.nixlore.dev>
+In-Reply-To: <603169@nixpkgs.nixlore.dev>
+References: <603169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603169/commits/2fea97a8893f82eefc6af92a13e628c40df0bd72
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **various: fetchgit with url codeberg.org\* -> fetchFromCodeberg**
-- **various: fetchFromGitea with domain=codeberg.org -> fetchFromCodeberg**
-
-No autorenaming or llm used.
-```console
-$ rg fetchgit (rg codeberg.org --files-with-matches) -C4 -tnix
-$ rg fetchFromGitea -C4 | rg codeberg
-```
-Should be ideally 0 rebuilds
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603169
-base-commit: fda8e415709baba6e38eb74fe7cca1f47f36ff4a
+ pkgs/by-name/gi/git-pages/package.nix | 8 ++++----
+ pkgs/by-name/gu/guix/package.nix      | 7 ++++---
+ pkgs/by-name/ra/ramfetch/package.nix  | 7 ++++---
+ pkgs/by-name/tr/treedome/package.nix  | 7 ++++---
+ pkgs/by-name/va/vacask/package.nix    | 7 ++++---
+ 5 files changed, 20 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/by-name/gi/git-pages/package.nix b/pkgs/by-name/gi/git-pages/package.nix
+index f22bd79a58b4..e0726899e7ec 100644
+--- a/pkgs/by-name/gi/git-pages/package.nix
++++ b/pkgs/by-name/gi/git-pages/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   buildGoModule,
+-  fetchgit,
++  fetchFromCodeberg,
+   nix-update-script,
+   versionCheckHook,
+   formats,
+@@ -15,9 +15,9 @@ buildGoModule (finalAttrs: {
+   version = "0.10.2";
+   __structuredAttrs = true;
+ 
+-  # fetchFromCodeberg tries to download tar.gz from codeberg and times out frequently
+-  src = fetchgit {
+-    url = "https://codeberg.org/git-pages/git-pages.git";
++  src = fetchFromCodeberg {
++    owner = "git-pages";
++    repo = "git-pages";
+     tag = "v${finalAttrs.version}";
+     hash = "sha256-01X3Dc77Ge5njLIn8l24mq6MW3vp0P8SMo17R1P1g2E=";
+   };
+diff --git a/pkgs/by-name/gu/guix/package.nix b/pkgs/by-name/gu/guix/package.nix
+index fe9d042f5a46..6d8c85efdd84 100644
+--- a/pkgs/by-name/gu/guix/package.nix
++++ b/pkgs/by-name/gu/guix/package.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   stdenv,
+-  fetchgit,
++  fetchFromCodeberg,
+   graphviz,
+   gettext,
+   autoreconfHook,
+@@ -42,8 +42,9 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "guix";
+   version = "1.5.0-unstable-2026-08-23";
+ 
+-  src = fetchgit {
+-    url = "https://codeberg.org/guix/guix.git";
++  src = fetchFromCodeberg {
++    owner = "guix";
++    repo = "guix";
+     rev = "bf8a5bce1bdbddc2a0097e153ef06210d637e398";
+     hash = "sha256-Emd26l9buF1P7Dj14ulT6W6lrNC3PSTY4steU1I7T84=";
+   };
+diff --git a/pkgs/by-name/ra/ramfetch/package.nix b/pkgs/by-name/ra/ramfetch/package.nix
+index eda0928b261d..2f90c3c9a380 100644
+--- a/pkgs/by-name/ra/ramfetch/package.nix
++++ b/pkgs/by-name/ra/ramfetch/package.nix
+@@ -1,15 +1,16 @@
+ {
+   lib,
+   stdenv,
+-  fetchgit,
++  fetchFromCodeberg,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ramfetch";
+   version = "1.1.0a";
+ 
+-  src = fetchgit {
+-    url = "https://codeberg.org/jahway603/ramfetch.git";
++  src = fetchFromCodeberg {
++    owner = "jahway603";
++    repo = "ramfetch";
+     rev = finalAttrs.version;
+     hash = "sha256-sUreZ6zm+a1N77OZszjnpS4mmo5wL1dhNGVldJCGoag=";
+   };
+diff --git a/pkgs/by-name/tr/treedome/package.nix b/pkgs/by-name/tr/treedome/package.nix
+index ea12fcd96d43..9fd4b986f777 100644
+--- a/pkgs/by-name/tr/treedome/package.nix
++++ b/pkgs/by-name/tr/treedome/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   cargo-tauri,
+   dbus,
+-  fetchgit,
++  fetchFromCodeberg,
+   fetchYarnDeps,
+   freetype,
+   gsettings-desktop-schemas,
+@@ -21,8 +21,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "treedome";
+   version = "0.6.1";
+ 
+-  src = fetchgit {
+-    url = "https://codeberg.org/solver-orgz/treedome";
++  src = fetchFromCodeberg {
++    owner = "solver-orgz";
++    repo = "treedome";
+     rev = finalAttrs.version;
+     hash = "sha256-qa87pgNHGRhP1G4TEFHYrkiJ9AHWG7PUdgxEF4X9EM8=";
+     fetchLFS = true;
+diff --git a/pkgs/by-name/va/vacask/package.nix b/pkgs/by-name/va/vacask/package.nix
+index 28eacbb5f028..90052de2b282 100644
+--- a/pkgs/by-name/va/vacask/package.nix
++++ b/pkgs/by-name/va/vacask/package.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   stdenv,
+-  fetchgit,
++  fetchFromCodeberg,
+   nix-update-script,
+ 
+   # build-time
+@@ -64,8 +64,9 @@ stdenv.mkDerivation (finalAttrs: {
+   __structuredAttrs = true;
+   strictDeps = true;
+ 
+-  src = fetchgit {
+-    url = "https://codeberg.org/arpadbuermen/VACASK.git";
++  src = fetchFromCodeberg {
++    owner = "arpadbuermen";
++    repo = "VACASK";
+     tag = "_${finalAttrs.version}";
+     hash = "sha256-lJLJr6nk3po2T7zzrFmTI+9iEjSYpSSS8haVO+3QDGE=";
+   };
