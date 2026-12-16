@@ -1,23 +1,23 @@
 From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [release-26.11] mautrix-gmessages: 26.11 -> 26.12
-Date: Wed, 16 Dec 2026 17:45:56 +0000
-Message-ID: <603303@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mautrix-whatsapp: 26.11 -> 26.12, use goolm by default
+Date: Wed, 16 Dec 2026 17:55:24 +0000
+Message-ID: <603306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603306
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216174556.53-Slyzt0b_k2Wwzxj8np4zWRpHGRQDFXGyPCpoaphM@z>
-
-Partial backport of #603297 to leave goolm disabled in stable.
+Message-ID: <20261216175524.1TiNgGm4gYd25U5WR7L5U2ZhlG63VpZei7OeZ3p224Q@z>
 
 [Release post](https://mau.fi/blog/2026-12-mautrix-release/)
-[Release notes](https://github.com/mautrix/gmessages/releases/tag/v0.2612.0)
-[Diff](https://github.com/mautrix/gmessages/compare/v0.2611.0...v0.2612.0)
+[Release notes](https://github.com/mautrix/whatsapp/releases/tag/v0.2612.0)
+[Diff](https://github.com/mautrix/whatsapp/compare/v0.2611.0...v0.2612.0)
 
 goolm is now the default for the mautrix ecosystem. I believe the best route is to enable it by default in nixos-unstable, and leave libolm as default for 26.11.
+
+- 26.11: #603308
 
 ## Things done
 
@@ -54,5 +54,5 @@ goolm is now the default for the mautrix ecosystem. I believe the best route is 
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603303
-base-commit: 47e3f0d9aafe32bfee0da74b5492bf0740bc31b2
+GitHub: https://github.com/NixOS/nixpkgs/pull/603306
+base-commit: a263d0bc0d53e171ab48db6e0411c59436749888
