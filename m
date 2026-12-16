@@ -1,40 +1,37 @@
 From: "mcnesium" <git@mcnesium.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] The wg0-fix ExecStartPost asks systemd to restart gerbil after deleting the WireGuard interface, so gerbil recreates wg0 with the correct configuration. The command runs as the gerbil user, so polkit denies it on every fresh install:
-Date: Wed, 16 Dec 2026 21:29:10 +0000
-Message-ID: <603415.patch.4634777b2d1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Upholds restarts traefik when it stops. During a switch-to-configuration that changes traefik.service (e.g. when updating traefik), the unit is stopped, then the new configuration is activated, then daemon-reload, then the new unit is started. Upholds restarts traefik from the still-loaded old unit between the stop and the daemon-reload, so the newly deployed unit never starts and traefik keeps running one generation behind until it is restarted manually.
+Date: Wed, 16 Dec 2026 21:29:11 +0000
+Message-ID: <603415.patch.c00b8fa59e24@nixpkgs.nixlore.dev>
 In-Reply-To: <603415@nixpkgs.nixlore.dev>
 References: <603415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603415/commits/4634777b2d1ad8810286f564918787add84b7968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603415/commits/c00b8fa59e24854b78453757dbeac3b1b7703f2c
 X-GitHub-Login: mcnesium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216212910.ViU7JLHH-Qj5mppxa_ETcvKBEl6BAXOsQhbQSYUU0lE@z>
+Message-ID: <20261216212911.eMq5L5kz-CoFWSkIL-lKTj_QiM_rfdSgicSLd8c7VMs@z>
 
-> systemctl[973]: Failed to restart gerbil.service: Access denied
-> gerbil.service: Control process exited, code=exited, status=4/NOPERMISSION
+Upholds was load-bearing only because gerbil's first-boot self-restart was polkit-denied and failed the whole dependency chain. With that fixed, nothing needs it: traefik has Restart=on-failure for crash recovery and partOf=gerbil for restart propagation.
 
-The failing ExecStartPost fails gerbil, which in turn fails traefik's pending start job with result 'dependency'.
-
-Running the script with the '+' prefix executes it with full privileges, so the intended self-restart works: gerbil restarts once, cleanly, and traefik starts normally.
+Fixes: #603354
 
 Assisted-by: Zed AI agent (model zai-org/GLM-5.3)
 ---
- nixos/modules/services/networking/pangolin.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/networking/pangolin.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/nixos/modules/services/networking/pangolin.nix b/nixos/modules/services/networking/pangolin.nix
-index c0f905c19342..bf80c9872fbe 100644
+index bf80c9872fbe..2c1933ed2b1d 100644
 --- a/nixos/modules/services/networking/pangolin.nix
 +++ b/nixos/modules/services/networking/pangolin.nix
-@@ -444,7 +444,7 @@ in
-             ];
-             # will not work if the interface is renamed
-             # https://github.com/fosrl/newt/issues/37#issuecomment-3193385911
--            ExecStartPost = lib.getExe gerbil-wg0-fix-script;
-+            ExecStartPost = "+${lib.getExe gerbil-wg0-fix-script}";
-           };
-         };
-         traefik = {
+@@ -354,8 +354,6 @@ in
+           requires = [ "pangolin.service" ];
+           before = [ "traefik.service" ];
+           requiredBy = [ "traefik.service" ];
+-          # restarting gerbil restarts traefik
+-          upholds = [ "traefik.service" ];
+ 
+           # provide default to use correct port without envfile
+           environment = {
