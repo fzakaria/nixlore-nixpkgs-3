@@ -1,36 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] daqp: 0.9.1 -> 0.12.1
-Date: Wed, 16 Dec 2026 19:04:58 +0000
-Message-ID: <603349.patch.23598f91b611@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.daqp: 0.9.1 -> 0.12.1
+Date: Wed, 16 Dec 2026 19:04:59 +0000
+Message-ID: <603349.patch.d050c46fd3b2@nixpkgs.nixlore.dev>
 In-Reply-To: <603349@nixpkgs.nixlore.dev>
 References: <603349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603349/commits/23598f91b611a0037a7973ed47f1f9d823a53dbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603349/commits/d050c46fd3b2383b4ec558e33d12773d8db9a347
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216190458.18jmzF1fKsZ_LilvbZddU6quyFxNL67UhpGxn4PFcLk@z>
+Message-ID: <20261216190459.Wv2jUU6hiyM6NKoHYc1kbMkdmGNlld3qxm87Mesahjw@z>
 
+Diff: https://github.com/darnstrom/daqp/compare/v0.9.1...v0.12.1
 ---
- pkgs/by-name/da/daqp/package.nix | 4 ++--
+ pkgs/development/python-modules/daqp/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/da/daqp/package.nix b/pkgs/by-name/da/daqp/package.nix
-index 607d0ff217ea..f18725b4dcef 100644
---- a/pkgs/by-name/da/daqp/package.nix
-+++ b/pkgs/by-name/da/daqp/package.nix
-@@ -9,7 +9,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/python-modules/daqp/default.nix b/pkgs/development/python-modules/daqp/default.nix
+index 64400265384f..c7c80e479f84 100644
+--- a/pkgs/development/python-modules/daqp/default.nix
++++ b/pkgs/development/python-modules/daqp/default.nix
+@@ -9,14 +9,14 @@
+ }:
+ buildPythonPackage (finalAttrs: {
    pname = "daqp";
 -  version = "0.9.1";
 +  version = "0.12.1";
-   __structuredAttrs = true;
-   strictDeps = true;
+   pyproject = true;
  
-@@ -17,7 +17,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
      owner = "darnstrom";
      repo = "daqp";
      tag = "v${finalAttrs.version}";
@@ -38,4 +38,4 @@ index 607d0ff217ea..f18725b4dcef 100644
 +    hash = "sha256-a76FkkHW9XpVjRBmHVGiuVRRUUUCoXl3e29dScAR+7I=";
    };
  
-   nativeBuildInputs = [
+   # Don't try to `rmtree` to "Cleanup C-source"
