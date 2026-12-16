@@ -1,15 +1,28 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pgvector: 0.8.7 -> 1.0.0
-Date: Wed, 16 Dec 2026 19:44:46 +0000
-Message-ID: <603188.c7783492159@nixpkgs.nixlore.dev>
-In-Reply-To: <603188@nixpkgs.nixlore.dev>
-References: <603188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinchflat-ngx: 2026.11.2 -> 2026.12.0
+Date: Wed, 16 Dec 2026 19:49:51 +0000
+Message-ID: <603031.rc4952196723@nixpkgs.nixlore.dev>
+In-Reply-To: <603031.patch.0a8e03d23c1f@nixpkgs.nixlore.dev>
+References: <603031@nixpkgs.nixlore.dev> <603031.patch.0a8e03d23c1f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603188#issuecomment-7783492159
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603031#discussion_r4952196723
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feel free to create a PR for a passthru test. Please be advised that using LLM output in comments, PR descriptions and commit messages (other than the subject line) is not allowed per Nixpkgs' AI policy. Your comment reads a bit LLM-ish.
+> diff --git a/pkgs/by-name/pi/pinchflat-ngx/package.nix b/pkgs/by-name/pi/pinchflat-ngx/package.nix
+> @@ -1,27 +1,32 @@
+>  {
+>    apprise,
+> -  beamPackages,
+> +  beam29Packages,
+>    esbuild,
+>    fetchFromGitHub,
+>    fetchYarnDeps,
+> +  ffmpeg,
+
+```suggestion
+  ffmpeg-headless,
+```
