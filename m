@@ -1,20 +1,17 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/72] R,rPackages: R 4.6.1 -> 4.6.2 and bump CRAN/BioC
-Date: Thu, 10 Dec 2026 09:46:38 +0000
-Message-ID: <598093.r6277356934@nixpkgs.nixlore.dev>
-In-Reply-To: <598093@nixpkgs.nixlore.dev>
-References: <598093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fetchPnpmCache: init
+Date: Wed, 16 Dec 2026 21:02:40 +0000
+Message-ID: <531657.rc4953195127@nixpkgs.nixlore.dev>
+In-Reply-To: <531657.patch.ee2dc5f741e9@nixpkgs.nixlore.dev>
+References: <531657@nixpkgs.nixlore.dev> <531657.patch.ee2dc5f741e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093#pullrequestreview-6277356934
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657#discussion_r4953195127
+X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210094638.6vlCtPLols6rbK4k9jxt5sR3SEP5yxEzocplFSlZdFg@z>
 
-Approved.
+> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
 
-It looks all rosy to me. ({gdscloud} fix merge pending)
-
-Reviewed-by: Kupac <Kupac@users.noreply.github.com>
+Please use one sentence per line.
