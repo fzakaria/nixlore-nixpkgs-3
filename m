@@ -1,17 +1,27 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "smissingham" <smissingham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speex: fix CVE-2026-116741
-Date: Wed, 16 Dec 2026 22:52:41 +0000
-Message-ID: <603434.c7788407322@nixpkgs.nixlore.dev>
-In-Reply-To: <603434@nixpkgs.nixlore.dev>
-References: <603434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] filen-desktop: 3.0.53 -> 3.0.55, fix runtime issues
+Date: Wed, 16 Dec 2026 22:53:08 +0000
+Message-ID: <599058.c7788417543@nixpkgs.nixlore.dev>
+In-Reply-To: <599058@nixpkgs.nixlore.dev>
+References: <599058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603434#issuecomment-7788407322
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599058#issuecomment-7788417543
+X-GitHub-Login: smissingham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think i am in the position to judge the overall PR, but is there a reason to vendor the patch and not fetch it (from a quick glance it looks merged upstream)?
+## `nixpkgs-review` result
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#fetching-patches
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 599058`
+Commit: `b5f07139603d0582dde5fa62c02e315ae89e3f56`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- filen-desktop
