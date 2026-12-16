@@ -1,41 +1,24 @@
-From: "Defelo" <mail@defelo.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zls_0_17: 0.17.0 -> 0.17.1
-Date: Wed, 16 Dec 2026 14:16:26 +0000
-Message-ID: <603211.patch.33a79d9bf48c@nixpkgs.nixlore.dev>
-In-Reply-To: <603211@nixpkgs.nixlore.dev>
-References: <603211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] pixelfed: fix CVE-2026-144668
+Date: Wed, 16 Dec 2026 14:16:32 +0000
+Message-ID: <603212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603211/commits/33a79d9bf48ccc82040deeb621f9cd81657db8ca
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603212
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/zigtools/zls/releases/tag/0.17.1
-Diff: https://github.com/zigtools/zls/compare/0.17.0...0.17.1
----
- pkgs/development/tools/zls/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #602236.
 
-diff --git a/pkgs/development/tools/zls/default.nix b/pkgs/development/tools/zls/default.nix
-index 80030f552b32..fcfbaee6b6d1 100644
---- a/pkgs/development/tools/zls/default.nix
-+++ b/pkgs/development/tools/zls/default.nix
-@@ -96,14 +96,14 @@ lib.mapAttrs (_: extension: stdenv.mkDerivation (lib.extends common extension))
-   };
- 
-   zls_0_17 = finalAttrs: {
--    version = "0.17.0";
-+    version = "0.17.1";
- 
-     src = fetchFromGitHub {
-       owner = "zigtools";
-       repo = "zls";
-       tag = finalAttrs.version;
-       fetchSubmodules = true;
--      hash = "sha256-T9M+HveJagHY6EMvwpwlF9TrxmliefkuZ0NZ5Z1Ar90=";
-+      hash = "sha256-Uumcr1z2C6Z+NJUAuVzZscqvLetJSffNiHIvJnoHUK0=";
-     };
- 
-     zigDeps = zig_0_17.fetchDeps {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603212
+base-commit: 2adb81919d37ad85a6aba563b8c5aa8c772a40a3
