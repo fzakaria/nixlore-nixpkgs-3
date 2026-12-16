@@ -1,21 +1,51 @@
-From: "sophiebsw" <sophiebsw@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] discord-phoenix{,-canary,-development,-ptb,-stable}: init
-Date: Wed, 16 Dec 2026 18:21:17 +0000
-Message-ID: <600743.c7781183857@nixpkgs.nixlore.dev>
-In-Reply-To: <600743@nixpkgs.nixlore.dev>
-References: <600743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libbacktrace: enable strictDeps, enable structuredAttrs
+Date: Wed, 16 Dec 2026 18:21:45 +0000
+Message-ID: <603322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600743#issuecomment-7781183857
-X-GitHub-Login: sophiebsw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603322
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@4evy
+No change in CA hash of the output (when cherry-picked onto master).
 
-I am willing to help maintain it, though I've been busy at the moment so I don't know if I could make meaningful contributions at present. But I would be interested in helping resolve issues in the future assuming I do have time.
+## Things done
 
-I support your plan to make it the main `discord` package and move the electron app to an alternate name (would you include an evaluation warning of the change in advance? I'm not super familiar with this). Would you introduce the `discord-electron` (or whatever you decide on) alias in advance and eventually just change the main discord package to be an alias of `discord-phoenix`?
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Also, thank you for your work packaging this!
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603322
+base-commit: 9a15690ee013d076db1504980b9adaedb4c4fac9
