@@ -1,51 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sideband: use default python3
-Date: Wed, 16 Dec 2026 15:28:32 +0000
-Message-ID: <603236.patch.4691469992c7@nixpkgs.nixlore.dev>
-In-Reply-To: <603236@nixpkgs.nixlore.dev>
-References: <603236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xsdata: 26.11.1 -> 26.12
+Date: Wed, 16 Dec 2026 15:29:31 +0000
+Message-ID: <603232.merged.1797434971@nixpkgs.nixlore.dev>
+In-Reply-To: <603232@nixpkgs.nixlore.dev>
+References: <603232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603236/commits/4691469992c77ea06b6aaccad2567426bf0fad2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603232
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sideband/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/si/sideband/package.nix b/pkgs/by-name/si/sideband/package.nix
-index 0022730677d5..a6641a08e2e7 100644
---- a/pkgs/by-name/si/sideband/package.nix
-+++ b/pkgs/by-name/si/sideband/package.nix
-@@ -1,11 +1,11 @@
- {
-   lib,
--  python313Packages, # Require a working version of Kivy, which is not yet working with Python 3.14
-+  python3Packages,
-   fetchFromGitHub,
-   versionCheckHook,
- }:
- 
--python313Packages.buildPythonApplication (finalAttrs: {
-+python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "sideband";
-   version = "2.3.2";
-   pyproject = true;
-@@ -31,12 +31,12 @@ python313Packages.buildPythonApplication (finalAttrs: {
-         ${finalAttrs.version}
-   '';
- 
--  build-system = with python313Packages; [
-+  build-system = with python3Packages; [
-     setuptools
-   ];
- 
-   dependencies =
--    with python313Packages;
-+    with python3Packages;
-     [
-       audioop-lts
-       beautifulsoup4
+Merged into master as 94c7c28ffbd403db7bdc9dd7b4062ab5c60cc849.
