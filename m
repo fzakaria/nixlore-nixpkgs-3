@@ -1,33 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] roundcubePlugins.carddav: 5.1.3 -> 5.1.5
-Date: Wed, 16 Dec 2026 18:55:00 +0000
-Message-ID: <602660.r6378090034@nixpkgs.nixlore.dev>
-In-Reply-To: <602660@nixpkgs.nixlore.dev>
-References: <602660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-compass: 1.53.4 -> 1.54.0
+Date: Wed, 16 Dec 2026 18:55:13 +0000
+Message-ID: <603138.merged.1797447313@nixpkgs.nixlore.dev>
+In-Reply-To: <603138@nixpkgs.nixlore.dev>
+References: <603138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602660#pullrequestreview-6378090034
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603138
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks fine.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 602660`
-Commit: `cdb58de6142ab7c6632ff91a78741ebd91c5f836`
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- roundcubePlugins.carddav
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+Merged into master as a332ffe89e20ca8ea4c315c68a15ffcd53be4cb9.
