@@ -1,25 +1,58 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: follow some GitHub redirects for fetchFromGitHub
-Date: Wed, 16 Dec 2026 12:27:06 +0000
-Message-ID: <602710.c7770612345@nixpkgs.nixlore.dev>
-In-Reply-To: <602710@nixpkgs.nixlore.dev>
-References: <602710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] chromium,chromedriver: 159.0.8154.58 -> 159.0.8154.107
+Date: Wed, 16 Dec 2026 12:27:32 +0000
+Message-ID: <603022.r6371104447@nixpkgs.nixlore.dev>
+In-Reply-To: <603022@nixpkgs.nixlore.dev>
+References: <603022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602710#issuecomment-7770612345
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603022#pullrequestreview-6371104447
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> == quiver-launcher-unwrapped ==
-> this derivation will be built:
->   /nix/store/6vwnicp3sdl4pqr6ingq3kvjjm0splv4-source.drv
-> error: some outputs of '/nix/store/6vwnicp3sdl4pqr6ingq3kvjjm0splv4-source.drv' are not valid, so checking is not possible
->        Hint: --rebuild and --check error if the derivation was not previously built and cannot be substituted.
->              Remove it to perform a fresh build, or use --repair to rewrite missing or corrupted builds in the store.
-> STATUS: failed (exit 1)
-> ```
+Approved.
 
-I explained this package failure in the description. It is marked as unfree which means it isn't built by hidra and not in the cache. it was before which might be confusing but the hydra page shows a banner indicating that it isn't build anymore due too an eval error (which is caused by being unfree)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603022 --additional-package chromium.tests`
+Commit: `6b0009baebc7bd5b7346228a1b351015bb1377b3`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- chromium.tests.nixos
+
+  ✅ 24 packages built:
+
+- chromedriver
+- percollate
+- grafana-kiosk
+- selendroid
+- vivliostyle
+- undetected-chromedriver
+- wayback
+- vhs
+- single-file-cli
+- google-lighthouse
+- html2pdf
+- chromium
+- selenium-server-standalone
+- decktape
+- mermaid-filter
+- mermaid-cli
+- puppeteer-cli
+- repath-studio
+- flaresolverr
+- gotenberg
+- sitespeed-io
+- tinymediamanager
+- sharedown
+- authentik
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
