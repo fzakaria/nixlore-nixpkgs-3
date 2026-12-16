@@ -1,40 +1,48 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.protobuf: 5.36.2 -> 5.37.0
-Date: Wed, 16 Dec 2026 10:06:45 +0000
-Message-ID: <602108.c7766812216@nixpkgs.nixlore.dev>
-In-Reply-To: <602108@nixpkgs.nixlore.dev>
-References: <602108@nixpkgs.nixlore.dev>
+Subject: Re: Inventory of Crypto libraries
+Date: Wed, 16 Dec 2026 10:01:15 +0000
+Message-ID: <598096.c7766661782@nixpkgs.nixlore.dev>
+In-Reply-To: <598096@nixpkgs.nixlore.dev>
+References: <598096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602108#issuecomment-7766812216
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598096#issuecomment-7766661782
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216100115.O4dciXMXDbCN_0mkgUSWAP4CkU37WpBGvVVHjwVqQHA@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Okay, looking at this again, i have a couple notes and further plans.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+## Order of preference for crypto libraries
 
-Command: `nixpkgs-review pr 602108`
-Commit: [`2e26469eb3d49f10daae5394a2aa06feeaacdf8b`](https://github.com/NixOS/nixpkgs/commit/2e26469eb3d49f10daae5394a2aa06feeaacdf8b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2e26469eb3d49f10daae5394a2aa06feeaacdf8b..pull/602108/head))
-Merge: [`d140104a592c2a6e4ac19fa2eb5bea61905b1732`](https://github.com/NixOS/nixpkgs/commit/d140104a592c2a6e4ac19fa2eb5bea61905b1732)
+1. openssl
+2. PQ-capable openssl forks (libressl, boringssl, aws-lc)
+3. PQ-capable libraries we can maintain in nixpkgs (age, rage, botan3, lean crypto)
+4. non-PQ-capable libraries (mbedtls)
+5. gnu stuff (gcrypt, nettle, gpg, gnutls)
+6. vendored stuff (ring, rustls; can't maintain in nixpkgs)
 
-Triggered by @piotrkwiecinski (2151333)
-Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/49770622506/attempts/1
+Reason for this order is maintainability, including how capable we are pushing updates in nixpkgs. `openssl` is generally the best maintained with the widest adoption. Vendored stuff is painful to update, though if it uses external crypto backends (like rustls using aws-lc) it becomes slightly less problematic. Gnu stuff is generally slow to update upstream and the gpg ecosystem is riddled with footguns, and PQ support is spotty at best. Having one library to maintain (`openssl`) is ultimately easier than having thirty. This does however not mean we need to immediately rip out all the other crypto libraries that are in use in our tree. I see this more as a preference to use when upstreams expose multiple crypto backends of which we need to chose one.
 
----
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
+## Migrating consumers of crypto libraries to PQC
 
-- phpExtensions.protobuf (php85Extensions.protobuf)
-- php83Extensions.protobuf
-- php84Extensions.protobuf
+This one is ultimately the harder part, and a lot needs to happen.
 
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- php84Extensions.protobuf
-- phpExtensions.protobuf (php85Extensions.protobuf)
-- php83Extensions.protobuf
+- We need to [remove all vendored CA certificates](https://github.com/NixOS/nixpkgs/issues/576475) so that we can switch to MTCs globally once they become available
+- We need to bump all rust software that has `ring` or `rustls` to a sufficiently new version to support PQC
+- We need to check all consumers of crypto libraries
+  1. build reverse closure and find consumers (e.g. using [nix-drv-index](https://github.com/NixOS/nixpkgs/issues/576475)
+  2. load consumers into a local nix store
+  3. `ldd` all binaries to see if they link the crypto library
+  4. check ELF symbol/relocation table to find which functions are used
+  5. tag functions exposed by the crypto library as PQ/non-PQ/irrelevant
+  6. make sure every binary that uses non-PQ functions also has an equivalent PQ code path
+- We need to switch infra over to PQC (gradually, after we have the support in packages)
+  - For lix there is https://gerrit.lix.systems/c/lix/+/6967 which we need before https://cache.nixos.org does PQ
+  - For github ssh, see https://github.com/orgs/community/discussions/214623#discussioncomment-20144230
+  - For github TLS, see https://github.com/orgs/community/discussions/214833
+  - The [community builders](https://github.com/nix-community/infra/tree/master/modules/nixos/community-builder) need to get PQ ssh support
+  - many MANY more things, this'll take a while
+- We need to deprecate non-PQ eventually. One idea is `meta.problems` for this.
