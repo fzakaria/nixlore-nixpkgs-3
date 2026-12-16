@@ -1,19 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] immich: 3.4.2 -> 3.4.3
-Date: Wed, 16 Dec 2026 18:41:10 +0000
-Message-ID: <603312.r6377853842@nixpkgs.nixlore.dev>
-In-Reply-To: <603312@nixpkgs.nixlore.dev>
-References: <603312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thin-provisioning-tools: 1.3.2 -> 1.3.4
+Date: Wed, 16 Dec 2026 18:41:28 +0000
+Message-ID: <534442.merged.1797446488@nixpkgs.nixlore.dev>
+In-Reply-To: <534442@nixpkgs.nixlore.dev>
+References: <534442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603312#pullrequestreview-6377853842
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534442
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+Merged into master as aea103d09123d6cf09d3d2ed012f8198e95a04ff.
