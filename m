@@ -1,41 +1,17 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "amaanq" <amaanq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-lumo-code: init at 0.6.4
-Date: Wed, 16 Dec 2026 15:22:35 +0000
-Message-ID: <600453.r6373650055@nixpkgs.nixlore.dev>
-In-Reply-To: <600453@nixpkgs.nixlore.dev>
-References: <600453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: don't install test suite artifacts
+Date: Wed, 16 Dec 2026 15:23:51 +0000
+Message-ID: <603233.r6374299790@nixpkgs.nixlore.dev>
+In-Reply-To: <603233@nixpkgs.nixlore.dev>
+References: <603233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600453#pullrequestreview-6373650055
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603233#pullrequestreview-6374299790
+X-GitHub-Login: amaanq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 600453`
-Commit: `0094ca88e27e054ada12e00eb603d6d4e5f515ae`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- proton-lumo-code
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- proton-lumo-code
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- proton-lumo-code
+Reviewed-by: amaanq <amaanq@users.noreply.github.com>
