@@ -1,17 +1,15 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "hensoko" <hensoko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] apery: unbreak src, correct updateScript to bump cargoHash
-Date: Wed, 16 Dec 2026 21:22:29 +0000
-Message-ID: <603374.r6379950513@nixpkgs.nixlore.dev>
-In-Reply-To: <603374@nixpkgs.nixlore.dev>
-References: <603374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.solixble: init at 3.9.0
+Date: Wed, 16 Dec 2026 21:23:10 +0000
+Message-ID: <602938.closed.1797456190@nixpkgs.nixlore.dev>
+In-Reply-To: <602938@nixpkgs.nixlore.dev>
+References: <602938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603374#pullrequestreview-6379950513
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602938
+X-GitHub-Login: hensoko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thank you for jumping on this so quickly! A few suggestions before I'd be comfortable merging this.
+Closed without merging.
