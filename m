@@ -1,27 +1,58 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules/installer/cd-dvd/iso-image: Move config out of bash code
-Date: Wed, 16 Dec 2026 18:31:42 +0000
-Message-ID: <567389.c7781466530@nixpkgs.nixlore.dev>
-In-Reply-To: <567389@nixpkgs.nixlore.dev>
-References: <567389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mautrix-meta: 26.11 -> 26.12, use goolm by default
+Date: Wed, 16 Dec 2026 18:32:10 +0000
+Message-ID: <603332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567389#issuecomment-7781466530
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603332
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216183142.9O5zU0eOy9TB0mR1dTD_XdVPGUT1l5SUZn6DiRQB6T0@z>
+Message-ID: <20261216183210.VHOj6UxaHrowUIwrxnPRSOOnzq3HfAWEkfsM9hDlVsc@z>
 
-(this is not a package, it's a nixos module for generating the installer ISOs)
+[Release post](https://mau.fi/blog/2026-12-mautrix-release/)
+[Release notes](https://github.com/mautrix/meta/releases/tag/v0.2612.0)
+[Diff](https://github.com/mautrix/meta/compare/v0.2611.0...v0.2612.0)
+
+goolm is now the default for the mautrix ecosystem. I believe the best route is to enable it by default in nixos-unstable, and leave libolm as default for 26.11.
+
+- 26.11: #603333
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-
-The last one you linked is the big one that I've deployed on a real system, with all the changes needed to make this work. But to make the individual changes from it easier to digest, OK, and merge, I am making individual PRs for them. This is the first one, some initial cleanup of the module (as mention in the big PR):
-
-> - Would like to rip some changes that cause rebuilds on other ISO targets out into an initial PR, then adjust this one so it's 0 rebuilds for all our existing installers.
->   - A first cleanup of some stuff: #567389
-
-There should be no reason to consider the other PRs right now. They're messy and need more thinking & testing from my side - hence their draft statuses, and no maintainer pings or attempts to get them reviewed/merged.
-
-But to answer your last question, if you *really* want to track them: No, those are all so far.
+GitHub: https://github.com/NixOS/nixpkgs/pull/603332
+base-commit: 0eaefd06b1b3411033e58547c5b82f078c37547f
