@@ -1,10 +1,12 @@
-From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
+From: "jon" <jon.garmilla.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llmfit: 1.1.24 -> 1.1.26
-Date: Wed, 16 Dec 2026 08:53:18 +0000
-Message-ID: <603110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llmfit: 1.1.24 -> 1.1.26
+Date: Wed, 16 Dec 2026 08:53:19 +0000
+Message-ID: <603110.patch.feb5526471ae@nixpkgs.nixlore.dev>
+In-Reply-To: <603110@nixpkgs.nixlore.dev>
+References: <603110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603110/commits/feb5526471ae13f5aac2da1c36ba22975d70f2b7
 X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,33 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/AlexsJones/llmfit/compare/v1.1.24...v1.1.26
 
 Changelog: https://github.com/AlexsJones/llmfit/blob/v1.1.26/CHANGELOG.md
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603110
-base-commit: 7c1b4fee2792a11cb6eef032c84fc7e96ff8410d
+ pkgs/by-name/ll/llmfit/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ll/llmfit/package.nix b/pkgs/by-name/ll/llmfit/package.nix
+index 686df0ee9a94..09f16225ee9f 100644
+--- a/pkgs/by-name/ll/llmfit/package.nix
++++ b/pkgs/by-name/ll/llmfit/package.nix
+@@ -8,7 +8,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "llmfit";
+-  version = "1.1.24";
++  version = "1.1.26";
+ 
+   __structuredAttrs = true;
+ 
+@@ -16,10 +16,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "AlexsJones";
+     repo = "llmfit";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-EPubx7hTL5rHTWyE5irzDB/pm0s3Hq761vKzB+3c748=";
++    hash = "sha256-KCoqr3N912EFLCQ5b4U79M30Qx1InW3cdG4u2cXBmT4=";
+   };
+ 
+-  cargoHash = "sha256-FKgYkwr+bbhNKXTDCWE4tebnmZOj6QnUvNW4CC7bLiE=";
++  cargoHash = "sha256-a3K78oCiPApVwLpybqN9nq5s2o7ywMAGWP6XtGChk5M=";
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
