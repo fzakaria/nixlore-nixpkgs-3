@@ -1,31 +1,23 @@
-From: "Martin Joerg" <martin.joerg@gmail.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oci-cli: add missing dependency
-Date: Wed, 16 Dec 2026 21:54:36 +0000
-Message-ID: <603423.patch.4f13f03fca41@nixpkgs.nixlore.dev>
-In-Reply-To: <603423@nixpkgs.nixlore.dev>
-References: <603423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lidarr: 3.1.6.5079 -> 4.0.0.5292
+Date: Wed, 16 Dec 2026 21:55:35 +0000
+Message-ID: <603185.rc4953831392@nixpkgs.nixlore.dev>
+In-Reply-To: <603185.rc4950527351@nixpkgs.nixlore.dev>
+References: <603185@nixpkgs.nixlore.dev> <603185.rc4950527351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603423/commits/4f13f03fca41f659acd1238b89b0a19f746783cf
-X-GitHub-Login: jspiers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603185#discussion_r4953831392
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 29f96edb0572c1f90f7124c11b039282ced09120)
----
- pkgs/by-name/oc/oci-cli/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/li/lidarr/package.nix b/pkgs/by-name/li/lidarr/package.nix
+> @@ -9,7 +9,7 @@
+>    fetchYarnDeps,
+>    yarnConfigHook,
+>    yarnBuildHook,
+> -  nodejs-slim_24,
+> +  nodejs-slim,
 
-diff --git a/pkgs/by-name/oc/oci-cli/package.nix b/pkgs/by-name/oc/oci-cli/package.nix
-index e82b08a14dac..e0203d2097f3 100644
---- a/pkgs/by-name/oc/oci-cli/package.nix
-+++ b/pkgs/by-name/oc/oci-cli/package.nix
-@@ -62,6 +62,7 @@ py.pkgs.buildPythonApplication (finalAttrs: {
-     retrying
-     six
-     terminaltables
-+    urllib3
-   ];
- 
-   pythonRelaxDeps = [
+Yes, currently, but they are different long term. And it's not really related to the rest of the update commit.
