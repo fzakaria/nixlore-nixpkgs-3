@@ -1,40 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mypyllant: 0.9.19 -> 0.9.23b3
-Date: Wed, 16 Dec 2026 20:53:59 +0000
-Message-ID: <603405.patch.f5771d2c6d38@nixpkgs.nixlore.dev>
-In-Reply-To: <603405@nixpkgs.nixlore.dev>
-References: <603405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mir: 2.31.0 -> 2.32.0
+Date: Wed, 16 Dec 2026 20:59:46 +0000
+Message-ID: <601059.c7785611843@nixpkgs.nixlore.dev>
+In-Reply-To: <601059@nixpkgs.nixlore.dev>
+References: <601059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603405/commits/f5771d2c6d38bb9b7ae30218186e190fde8bbc12
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601059#issuecomment-7785611843
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216205359.SGwL8M88A9AccfrahBc5cutn8owveRN84SnJuKP_QA0@z>
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601059`
+Commit: `9dc79491456aa75d62765937a033af0e5f79cd7c`
 
 ---
- pkgs/development/python-modules/mypyllant/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/mypyllant/default.nix b/pkgs/development/python-modules/mypyllant/default.nix
-index 42a450dfcfc0..e70959250abd 100644
---- a/pkgs/development/python-modules/mypyllant/default.nix
-+++ b/pkgs/development/python-modules/mypyllant/default.nix
-@@ -26,14 +26,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "mypyllant";
--  version = "0.9.19";
-+  version = "0.9.23b3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "signalkraft";
-     repo = "myPyllant";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-keY3pnfWB6e+cCSGeX0BS6lvYYEA5e7hdhlZM3rPCkI=";
-+    hash = "sha256-nL7UfkA77QJ7W9T04wCqg5dx2FtNzyfyRAAV7YqWB4s=";
-   };
- 
-   build-system = [
+  ✅ 3 packages built:
+
+- mir
+- miriway
+- miracle-wm
+
+(results from custom passthru.tests runner below)
+
+  5 passthru.tests entries checked (3 unique):
+
+- mir.passthru.tests
+
+- miracle-wm (vm-test-run-miracle-wm)
+- miriway (vm-test-run-miriway)
+- pkg-config (check-meta-pkg-config-modules-for-mir-2.32.0)
+
+- miriway.passthru.tests.miriway (vm-test-run-miriway)
+- miracle-wm.passthru.tests.vm (vm-test-run-miracle-wm)
