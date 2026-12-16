@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-terminal: 0.19.1 -> 0.19.3
-Date: Wed, 16 Dec 2026 08:49:45 +0000
-Message-ID: <603109.patch.673f0673d0d4@nixpkgs.nixlore.dev>
-In-Reply-To: <603109@nixpkgs.nixlore.dev>
-References: <603109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argo-rollouts: 1.10.2 -> 1.11.0
+Date: Wed, 16 Dec 2026 08:51:27 +0000
+Message-ID: <599799.c7764651494@nixpkgs.nixlore.dev>
+In-Reply-To: <599799@nixpkgs.nixlore.dev>
+References: <599799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603109/commits/673f0673d0d4f11a7b5d79259381f79219de15e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599799#issuecomment-7764651494
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/open-terminal/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@psibi wants to merge this PR.
 
-diff --git a/pkgs/by-name/op/open-terminal/package.nix b/pkgs/by-name/op/open-terminal/package.nix
-index d1ec3c3cea2e..cd59e8dfd072 100644
---- a/pkgs/by-name/op/open-terminal/package.nix
-+++ b/pkgs/by-name/op/open-terminal/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "open-terminal";
--  version = "0.19.1";
-+  version = "0.19.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "open-webui";
-     repo = "open-terminal";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QL9dK6ArTfYBVbS66FfrHtyCeaNqFQoHw23fbG4RA/g=";
-+    hash = "sha256-15ppcNV1dYCd0jBcA8ZvLIPqHeGQgMC3NTTRNhwjXBE=";
-   };
- 
-   build-system = with python3Packages; [ hatchling ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: psibi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: psibi is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
