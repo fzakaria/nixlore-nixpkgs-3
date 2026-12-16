@@ -1,16 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped: 162.0-1 -> 162.0.1-1
-Date: Wed, 16 Dec 2026 06:00:43 +0000
-Message-ID: <602933.c7760964285@nixpkgs.nixlore.dev>
-In-Reply-To: <602933@nixpkgs.nixlore.dev>
-References: <602933@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] librewolf-unwrapped: 162.0-1 -> 162.0.1-1
+Date: Wed, 16 Dec 2026 06:00:49 +0000
+Message-ID: <603071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602933#issuecomment-7760964285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603071
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #603070
+Bot-based backport to `release-26.11`, triggered by a label in #602933.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603071
+base-commit: 25bbbdd79c2b985a8a8ae35b038b22408b2eea94
