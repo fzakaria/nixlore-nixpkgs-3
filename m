@@ -1,44 +1,34 @@
 From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] immich: 3.4.2 -> 3.4.3
-Date: Wed, 16 Dec 2026 18:02:21 +0000
-Message-ID: <603312.patch.656b7bb58c12@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/immich: update vectorchord's cargo-pgrx override
+Date: Wed, 16 Dec 2026 18:02:22 +0000
+Message-ID: <603312.patch.bd8a21dc411f@nixpkgs.nixlore.dev>
 In-Reply-To: <603312@nixpkgs.nixlore.dev>
 References: <603312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603312/commits/656b7bb58c12a3d6370ebcf70389da487f0db4f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603312/commits/bd8a21dc411f6470537678b16af91a9838fc9fab
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216180221.eq4mzI0-URo-8R0xVnVg7mRLfl1GBNsgNTaekeKnn5I@z>
 
-https://github.com/immich-app/immich/releases/tag/v3.4.3
+Caused by https://github.com/NixOS/nixpkgs/pull/591118
 
-(cherry picked from commit c1b14c706a572a8dc1d970d29e8e920cd2933f61)
+(cherry picked from commit 8c76968671874daec1f277ca8a52b0f6ac0a9be7)
 ---
- pkgs/by-name/im/immich/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/web-apps/immich-vectorchord-reindex.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
-index 4ec1ae5beac3..ea63e9393add 100644
---- a/pkgs/by-name/im/immich/package.nix
-+++ b/pkgs/by-name/im/immich/package.nix
-@@ -112,7 +112,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "immich";
--  version = "3.4.2";
-+  version = "3.4.3";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -121,7 +121,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "immich-app";
-     repo = "immich";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7/deC9JvYx9ZrILeVhUCwkyxpNhyhxvIWTGxV/2YW1c=";
-+    hash = "sha256-VRvivPBG5gx8EoJo5wVnWssHW7NoGYAgotaezHrGM5k=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
+diff --git a/nixos/tests/web-apps/immich-vectorchord-reindex.nix b/nixos/tests/web-apps/immich-vectorchord-reindex.nix
+index da808cf64a8e..c709b873fbcb 100644
+--- a/nixos/tests/web-apps/immich-vectorchord-reindex.nix
++++ b/nixos/tests/web-apps/immich-vectorchord-reindex.nix
+@@ -25,7 +25,7 @@
+           # See version number at https://github.com/tensorchord/VectorChord/blob/1.1.0/crates/vchordrq/src/tuples.rs#L23
+           vectorchord =
+             (ps.vectorchord.override {
+-              cargo-pgrx_0_17_0 = pkgs.cargo-pgrx_0_16_0;
++              cargo-pgrx_0_19_4 = pkgs.cargo-pgrx_0_16_0;
+             }).overrideAttrs
+               (
+                 finalAttrs: _: {
