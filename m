@@ -1,15 +1,19 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "justjakka" <justjakka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghostscript: 10.08.0 -> 10.08.1
-Date: Thu, 10 Dec 2026 09:19:54 +0000
-Message-ID: <600250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] navidromePlugins.listenbrainz-sync: init at 1.0.1
+Date: Wed, 16 Dec 2026 09:20:15 +0000
+Message-ID: <603119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600250
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603119
+X-GitHub-Login: justjakka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210091954.zfTN9hzC4yXCD6U6jQdwMy1dfqOoTMJ1mqLDY8BI-pU@z>
+Message-ID: <20261216092015.sLtGbeZ6UnLtg2DLWBov0abJDuYfsSRxMfCp_Ky0eHA@z>
+
+navidromePlugins.listenbrainz-sync: init at 1.0.1
+
+built and tested functionality on x86_64-linux
 
 ## Things done
 
@@ -21,7 +25,7 @@ Message-ID: <20261210091954.zfTN9hzC4yXCD6U6jQdwMy1dfqOoTMJ1mqLDY8BI-pU@z>
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -46,5 +50,5 @@ Message-ID: <20261210091954.zfTN9hzC4yXCD6U6jQdwMy1dfqOoTMJ1mqLDY8BI-pU@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600250
-base-commit: 743a4e8e98a7a712d63aba16af646fd8579cb999
+GitHub: https://github.com/NixOS/nixpkgs/pull/603119
+base-commit: 9758c2fa64e23d21947b316945730c55fad0de2f
