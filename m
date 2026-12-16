@@ -1,39 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RSKA3" <RSKA3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.pcsx2: 0-unstable-2026-12-05 -> 0-unstable-2026-12-15
-Date: Wed, 16 Dec 2026 00:45:20 +0000
-Message-ID: <603013.patch.aaef7d464d06@nixpkgs.nixlore.dev>
-In-Reply-To: <603013@nixpkgs.nixlore.dev>
-References: <603013@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] speedcrunch: 0.12-unstable-2024-12-02 -> 1.2.0
+Date: Wed, 16 Dec 2026 00:46:30 +0000
+Message-ID: <603014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603013/commits/aaef7d464d068f721afa8dcbc97f2315b91eb461
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603014
+X-GitHub-Login: RSKA3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/pcsx2.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The official repository of SpeedCrunch has moved from BitBucket to GitHub and can now be found at https://github.com/heldercorreia/speedcrunch.
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/pcsx2.nix b/pkgs/by-name/li/libretroPackages/cores/pcsx2.nix
-index 25e54fe979c8..bb75267fe085 100644
---- a/pkgs/by-name/li/libretroPackages/cores/pcsx2.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/pcsx2.nix
-@@ -11,13 +11,13 @@
- }:
- mkLibretroCore {
-   core = "pcsx2";
--  version = "0-unstable-2026-12-05";
-+  version = "0-unstable-2026-12-15";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "ps2";
--    rev = "7c3551653b8907622fee090a87e3d29c3e8642dc";
--    hash = "sha256-lV0PuMzrgaAC/91hXix7uCa+ccb0o2DyQ8C/hLsRo5A=";
-+    rev = "f30deb2592dddd46f71347bc3d25f9545d591189";
-+    hash = "sha256-2Qb1yyegins5FEPGihMeLmvrh+dD5cZ4n0KRgAjeduU=";
-     fetchSubmodules = true;
-   };
- 
+I've dropped the Qt 6 patch, as upstream now includes the fixes.
+
+Assisted-by Claude Sonnet 5.5.
+
+Changelog: https://github.com/heldercorreia/speedcrunch/blob/v1.2.0/CHANGELOG.md
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603014
+base-commit: 39b5f66b5e5b20ccd09f8bb68dfb44126068fe94
