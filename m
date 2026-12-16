@@ -1,24 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.11] repath-studio: 0.4.29 -> 0.4.31
-Date: Wed, 16 Dec 2026 06:14:35 +0000
-Message-ID: <602965.rc4941592139@nixpkgs.nixlore.dev>
-In-Reply-To: <602965.rc4941571127@nixpkgs.nixlore.dev>
-References: <602965@nixpkgs.nixlore.dev> <602965.rc4941571127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ly: 1.5.0 -> 1.5.1
+Date: Wed, 16 Dec 2026 06:16:24 +0000
+Message-ID: <602794.c7761280005@nixpkgs.nixlore.dev>
+In-Reply-To: <602794@nixpkgs.nixlore.dev>
+References: <602794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602965#discussion_r4941592139
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602794#issuecomment-7761280005
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/repath-studio/package.nix b/pkgs/by-name/re/repath-studio/package.nix
-> @@ -272,7 +258,44 @@ buildNpmPackage (finalAttrs: {
->  
->      updateScript = ./update.sh;
->      inherit jediSrc parsoSrc;
-> -    tests = { inherit (nixosTests) repath-studio; };
-> +    # chromium is unavailable on Darwin, and firefox/electron cannot run in the macOS nix sandbox
-> +    ${if stdenv.hostPlatform.isLinux then "tests" else null} = {
+> Also thanks for adding yourself to the maintainers!
 
-This said, if we want to make the condition more robust, we can use: `lib.meta.availableOn stdenv.hostPlatform chromium`.
+Haha thanks for being so welcoming. I daily drive ly, so I’m excited to be a co maintainer with you
