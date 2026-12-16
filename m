@@ -1,71 +1,19 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fail2ban-dashboard: init at 0.6.5, add service module
-Date: Tue, 08 Sep 2026 15:12:48 +0000
-Message-ID: <429780.rc3959400345@nixpkgs.nixlore.dev>
-In-Reply-To: <429780.patch.07c67dd6b729@nixpkgs.nixlore.dev>
-References: <429780@nixpkgs.nixlore.dev> <429780.patch.07c67dd6b729@nixpkgs.nixlore.dev>
+Subject: Re: linuxPackages_xanmod_latest.kernel: `mtime` is not preserved so `KBUILD_BUILD_TIMESTAMP` gets a default value of Jan 1, 1980
+Date: Wed, 16 Dec 2026 10:13:19 +0000
+Message-ID: <599982.c7766989647@nixpkgs.nixlore.dev>
+In-Reply-To: <599982@nixpkgs.nixlore.dev>
+References: <599982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780#discussion_r3959400345
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599982#issuecomment-7766989647
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260908151248.-uSXHeY8Ucx1q0FBwqHwCmNkEwPg8ef_C9EHJZKfOFc@z>
 
-> diff --git a/nixos/tests/fail2ban-dashboard.nix b/nixos/tests/fail2ban-dashboard.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +    start_all()
-> +
-> +    machine.wait_for_unit("fail2ban.service")
-> +    machine.wait_for_unit("fail2ban-dashboard.service")
-> +
-> +    machine.succeed("curl --fail http://localhost:5123")
-> +  '';
-> +}
+Release tarballs are generally problematic (see the XZ incident) and most git forges' tarballs are not guaranteed to retain their hash; if the forge changes their tar or compressor implementation, it'll return a different hash.
 
-```suggestion
-{ pkgs, ... }:
-{
-  name = "fail2ban-dashboard";
+***
 
-  nodes.machine = _: {
-    services.fail2ban = {
-      enable = true;
-      bantime-increment.enable = true;
-    };
-
-    services.fail2ban-dashboard = {
-      enable = true;
-      authPasswordFile = pkgs.writeText "auth-password" "hunter2";
-      settings = {
-        address = "127.0.0.1:5123";
-        auth-user = "admin";
-        metrics = true;
-        metrics-address = "127.0.0.1:9101";
-      };
-    };
-
-    environment.systemPackages = [ pkgs.curl ];
-  };
-
-  testScript = ''
-    start_all()
-
-    machine.wait_for_unit("fail2ban.service")
-    machine.wait_for_unit("fail2ban-dashboard.service")
-
-    machine.wait_until_succeeds(
-        "journalctl -u fail2ban-dashboard --no-pager | grep -q 'fail2ban version found'"
-    )
-    machine.fail(
-        "journalctl -u fail2ban-dashboard --no-pager | grep -q 'Could not connect to fail2ban socket'"
-    )
-
-    machine.fail("curl --fail http://localhost:5123")
-    machine.succeed("curl --fail -u admin:hunter2 http://localhost:5123")
-    machine.succeed("curl --fail http://localhost:9101/metrics")
-  '';
-}
-```
+I'd like to have SOURCE_DATE_EPOCH be part of a source's "version" that gets updated on bumps but to realistically gain adoption, that'd require a sort of standard on how to declare it and generic support in the automatic updaters.
