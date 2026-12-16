@@ -1,203 +1,41 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] immich: 3.4.3 -> 4.0.0-rc.2
-Date: Wed, 16 Dec 2026 19:15:23 +0000
-Message-ID: <603364.patch.6319fb91fad6@nixpkgs.nixlore.dev>
-In-Reply-To: <603364@nixpkgs.nixlore.dev>
-References: <603364@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] vulkan-headers: 1.4.363.0 -> 1.4.370.0
+Date: Wed, 16 Dec 2026 19:15:24 +0000
+Message-ID: <603363.patch.846714e34a3a@nixpkgs.nixlore.dev>
+In-Reply-To: <603363@nixpkgs.nixlore.dev>
+References: <603363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603364/commits/6319fb91fad623b2cd1273a03b2fc2f477e5b239
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603363/commits/846714e34a3aae8e204f5b1daa673de3851fcf3a
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/KhronosGroup/Vulkan-Headers/compare/vulkan-sdk-1.4.363.0...vulkan-sdk-1.4.370.0
 ---
- nixos/modules/services/web-apps/immich.nix    |  4 +-
- .../web-apps/immich-vectorchord-reindex.nix   |  2 +-
- nixos/tests/web-apps/immich.nix               |  2 +-
- pkgs/by-name/im/immich-ml/immich-model.nix    |  6 +--
- pkgs/by-name/im/immich/package.nix            | 38 +++++++++++--------
- 5 files changed, 29 insertions(+), 23 deletions(-)
+ pkgs/by-name/vu/vulkan-headers/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
-index 67d0be54b965..3fa9305c1ac4 100644
---- a/nixos/modules/services/web-apps/immich.nix
-+++ b/nixos/modules/services/web-apps/immich.nix
-@@ -136,7 +136,7 @@ in
-       type = types.submodule { freeformType = types.attrsOf types.str; };
-       default = { };
-       example = {
--        IMMICH_LOG_LEVEL = "verbose";
-+        IMMICH_CONFIG_LOGGING_LEVEL = "verbose";
-       };
-       description = ''
-         Extra configuration environment variables. Refer to the [documentation](https://immich.app/docs/install/environment-variables) for options tagged with 'server', 'api' or 'microservices'.
-@@ -429,7 +429,7 @@ in
-         IMMICH_HOST = cfg.host;
-         IMMICH_PORT = toString cfg.port;
-         IMMICH_MEDIA_LOCATION = cfg.mediaLocation;
--        IMMICH_MACHINE_LEARNING_URL = "http://${
-+        IMMICH_CONFIG_MACHINE_LEARNING_URLS = "http://${
-           # The host may be "" (representing all interfaces), in which case we
-           # should replace it with localhost to form a valid URL
-           if cfg.machine-learning.host == "" then "localhost" else cfg.machine-learning.host
-diff --git a/nixos/tests/web-apps/immich-vectorchord-reindex.nix b/nixos/tests/web-apps/immich-vectorchord-reindex.nix
-index c709b873fbcb..5946307c22a1 100644
---- a/nixos/tests/web-apps/immich-vectorchord-reindex.nix
-+++ b/nixos/tests/web-apps/immich-vectorchord-reindex.nix
-@@ -14,7 +14,7 @@
- 
-       services.immich = {
-         enable = true;
--        environment.IMMICH_LOG_LEVEL = "verbose";
-+        environment.IMMICH_CONFIG_LOGGING_LEVEL = "verbose";
-       };
- 
-       services.postgresql.extensions = lib.mkForce (
-diff --git a/nixos/tests/web-apps/immich.nix b/nixos/tests/web-apps/immich.nix
-index ed45621924da..4e697251e812 100644
---- a/nixos/tests/web-apps/immich.nix
-+++ b/nixos/tests/web-apps/immich.nix
-@@ -16,7 +16,7 @@
- 
-       services.immich = {
-         enable = true;
--        environment.IMMICH_LOG_LEVEL = "verbose";
-+        environment.IMMICH_CONFIG_LOGGING_LEVEL = "verbose";
-         host = ""; # all interfaces (example from module option)
-         settings = {
-           backup.database = {
-diff --git a/pkgs/by-name/im/immich-ml/immich-model.nix b/pkgs/by-name/im/immich-ml/immich-model.nix
-index 9cd2e6f0a14f..005be7df2bc8 100644
---- a/pkgs/by-name/im/immich-ml/immich-model.nix
-+++ b/pkgs/by-name/im/immich-ml/immich-model.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/by-name/vu/vulkan-headers/package.nix b/pkgs/by-name/vu/vulkan-headers/package.nix
+index cb8de7a74689..8af2b461f136 100644
+--- a/pkgs/by-name/vu/vulkan-headers/package.nix
++++ b/pkgs/by-name/vu/vulkan-headers/package.nix
+@@ -7,7 +7,7 @@
  }:
- buildPythonPackage (finalAttrs: {
-   pname = "immich-model";
--  version = "0-unstable-2026-10-20";
-+  version = "0-unstable-2026-11-10";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "immich-app";
-     repo = "ml-models";
--    rev = "a1eeff2c2118d76067efecf4cc4630998eac519a";
--    hash = "sha256-q6J+QxyqQACkjoqEQk4YoKR0eP8vSzkihu5R+5oTXE0=";
-+    rev = "0de5234e6cc35ebc24edf6251e151df784559cb9";
-+    hash = "sha256-uTMvd6ST0pC2IRWGv/GB/c6bYlklrCEIGLyRcc4aR60=";
-   };
- 
-   pythonRelaxDeps = [
-diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
-index ea63e9393add..f8fa001ce038 100644
---- a/pkgs/by-name/im/immich/package.nix
-+++ b/pkgs/by-name/im/immich/package.nix
-@@ -4,11 +4,11 @@
-   fetchFromGitHub,
-   fetchPnpmDeps,
-   pnpmConfigHook,
--  pnpm_11,
-+  pnpm_12,
-   python3,
-   nodejs,
--  node-gyp,
-   runCommand,
-+  rustPlatform,
-   nix-update-script,
-   nixosTests,
-   immich-ml,
-@@ -39,7 +39,7 @@
-   buildPackages,
- }:
- let
--  pnpm = pnpm_11;
-+  pnpm = pnpm_12;
- 
-   esbuild' = buildPackages.esbuild.override {
-     buildGoModule =
-@@ -112,7 +112,7 @@ let
- in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "immich";
--  version = "3.4.3";
-+  version = "4.0.0-rc.2";
+   pname = "vulkan-headers";
+-  version = "1.4.363.0";
++  version = "1.4.370.0";
  
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -121,19 +121,30 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "immich-app";
-     repo = "immich";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VRvivPBG5gx8EoJo5wVnWssHW7NoGYAgotaezHrGM5k=";
-+    hash = "sha256-VNDRUlELqJ5ZruBElMJuu0eT9KJtw0kPpC9MfBYvI6s=";
+   # Adding `ninja` here to enable Ninja backend. Otherwise on gcc-14 or
+   # later the build fails as:
+@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "KhronosGroup";
+     repo = "Vulkan-Headers";
+     tag = "vulkan-sdk-${finalAttrs.version}";
+-    hash = "sha256-E/SBlMW1oUeUT0MtWzQp0k+OSZLc9ho7g+1oTd7z7+Y=";
++    hash = "sha256-TSuaPO0mOFKH3CsXvLXvQLEL9bK8yF5yy3RRyqdnS6E=";
    };
  
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 4;
--    hash = "sha256-dDGolfTZ8sa/MXsjcVEYxaBV5DRAdmMukAMDw9qvEj4=";
-+    hash = "sha256-djthZTMD5D01V/vkjUHJRdt2wYcHIZlh0wyq77Wvmzc=";
-+  };
-+
-+  cargoRoot = "native";
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) src cargoRoot;
-+    hash = "sha256-AgCk9zjWUhJfFvw5TWCcPWQlW6/LdRJbLNWKEvYTqTg=";
-   };
- 
-   postPatch = ''
-     substituteInPlace server/src/services/database-backup.service.ts \
-       --replace-fail '`/usr/lib/postgresql/''${databaseMajorVersion}/bin/''${bin}`' '`''${bin}`'
-+    # Disable builds for better-sqlite3.
-+    # Only needed by @futo-org/backups-orchestrator-api for migrations from old versions
-+    # that immich never used.
-+    substituteInPlace pnpm-workspace.yaml \
-+      --replace-fail 'better-sqlite3: true' 'better-sqlite3: false'
-   '';
- 
-   nativeBuildInputs = [
-@@ -145,7 +156,10 @@ stdenv.mkDerivation (finalAttrs: {
-     pnpm
-     python3
-     makeWrapper
--    node-gyp # for building node_modules/sharp from source
-+    # rust needed for building `native`
-+    rustPlatform.rust.cargo
-+    rustPlatform.rust.rustc
-+    rustPlatform.cargoSetupHook
-   ];
- 
-   buildInputs = [
-@@ -161,18 +175,13 @@ stdenv.mkDerivation (finalAttrs: {
-     librsvg
-     pango
-     pixman
--    # Required for sharp
-+    # Required for native module
-     vips
-     # Required for some packages in node_modules
-     runtimeShellPackage
-   ];
- 
--  env.SHARP_FORCE_GLOBAL_LIBVIPS = 1;
-   env.ESBUILD_BINARY_PATH = lib.getExe esbuild';
--  # fix for node-gyp, see https://github.com/nodejs/node-gyp/issues/1191#issuecomment-301243919
--  env.npm_config_nodedir = nodejs;
--  # Prevent Python (via node-gyp) from writing bytecode to ensure build determinism
--  env.PYTHONDONTWRITEBYTECODE = "1";
- 
-   buildPhase = ''
-     runHook preBuild
-@@ -191,9 +200,6 @@ stdenv.mkDerivation (finalAttrs: {
-     # upstream uses pnpm deploy to build their docker images
-     pnpm --filter immich deploy --prod --no-optional "$packageOut"
- 
--    # build sharp from source
--    pnpm --dir "$packageOut/node_modules/sharp" exec npm run build
--
-     # remove build artifacts that bloat the closure
-     find "$packageOut/node_modules" \( \
-       -name config.gypi \
+   passthru.updateScript = ./update.sh;
