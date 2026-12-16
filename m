@@ -1,15 +1,36 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "tomhesse" <tomhesse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustCrate: fix rustc and cargo override optimization
-Date: Wed, 16 Dec 2026 22:39:12 +0000
-Message-ID: <603381.merged.1797460752@nixpkgs.nixlore.dev>
-In-Reply-To: <603381@nixpkgs.nixlore.dev>
-References: <603381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] musivault: init at 1.16.2 with NixOS module
+Date: Wed, 16 Dec 2026 20:05:11 +0000
+Message-ID: <523085.c7784062216@nixpkgs.nixlore.dev>
+In-Reply-To: <523085@nixpkgs.nixlore.dev>
+References: <523085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603381
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523085#issuecomment-7784062216
+X-GitHub-Login: tomhesse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23bf3288d87fd6d46b0f2ef6e7050b770839f5d6.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 523085 --extra-nixpkgs-config '{ allowUnfree = true; }' --additional-package nixosTests.musivault`
+Commit: `000d66be0948b74b28397cc7a94a242862e2770c`
+
+---
+### `x86_64-linux`
+
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  ✅ 1 test built:
+
+- nixosTests.musivault
+
+  ✅ 1 package built:
+
+- musivault
