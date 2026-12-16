@@ -1,15 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.philips-sonicare-ble: 0.38.1 -> 0.38.2
-Date: Wed, 16 Dec 2026 18:06:17 +0000
-Message-ID: <602857.merged.1797444377@nixpkgs.nixlore.dev>
-In-Reply-To: <602857@nixpkgs.nixlore.dev>
-References: <602857@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] immich: 3.4.2 -> 3.4.3
+Date: Wed, 16 Dec 2026 18:02:20 +0000
+Message-ID: <603312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602857
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603312
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216180220.CqvFRUloDX1CMQNeNYuPw7ghUnrBMyBLjytrut672EE@z>
 
-Merged into master as 1880f3cdae30e7917dc1c1358470125111b7214b.
+Bot-based backport to `release-26.11`, triggered by a label in #603295.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603312
+base-commit: a3c888ade84fab62fb087a9fb94f12e2b78c726a
