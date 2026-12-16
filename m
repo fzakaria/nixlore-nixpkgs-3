@@ -1,15 +1,15 @@
-From: "b12f" <b12f@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo-runner: allow uuid to be null
-Date: Wed, 16 Dec 2026 13:04:48 +0000
-Message-ID: <602985.closed.1797426288@nixpkgs.nixlore.dev>
-In-Reply-To: <602985@nixpkgs.nixlore.dev>
-References: <602985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.odp-dpdk: 1.51.0.0_DPDK_24.11 -> 1.52.0.0_DPDK_24.11
+Date: Wed, 16 Dec 2026 13:04:57 +0000
+Message-ID: <603165.merged.1797426297@nixpkgs.nixlore.dev>
+In-Reply-To: <603165@nixpkgs.nixlore.dev>
+References: <603165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602985
-X-GitHub-Login: b12f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603165
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 9f06ff8d05725246350844d665db90ac60d01f62.
