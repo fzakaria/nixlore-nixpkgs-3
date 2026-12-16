@@ -1,15 +1,24 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "samooyo" <samooyo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] pixelfed: fix CVE-2026-144668
-Date: Wed, 16 Dec 2026 17:06:17 +0000
-Message-ID: <603212.merged.1797440777@nixpkgs.nixlore.dev>
-In-Reply-To: <603212@nixpkgs.nixlore.dev>
-References: <603212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foundry: 1.8.6 -> 1.10.0
+Date: Wed, 16 Dec 2026 17:08:16 +0000
+Message-ID: <590855.r6376286758@nixpkgs.nixlore.dev>
+In-Reply-To: <590855@nixpkgs.nixlore.dev>
+References: <590855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603212
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590855#pullrequestreview-6376286758
+X-GitHub-Login: samooyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as b33d286120ebb41dc162a27993f7db6b0c476001.
+Approved.
+
+Thanks! 
+
+I downloaded both `*-network-identity.json` files at that rev and confirmed their hashes match. `tempo-chainspec` searches the crate directory and every folder above it for these files, so copying them into the vendored crate is enough IMO
+
+nit: `nix-update` won't touch the tempo rev or these two hashes. On a future bump that changes the tempo rev in `Cargo.lock`, the build would still succeed but quietly use the old identity files.
+Maybe add a comment to say the URL rev must match the `tempo-chainspec` entry in `Cargo.lock`?
+
+Reviewed-by: samooyo <samooyo@users.noreply.github.com>
