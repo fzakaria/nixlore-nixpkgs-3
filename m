@@ -1,52 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] shadow: 4.20.4 -> 4.20.5
-Date: Wed, 16 Dec 2026 13:29:10 +0000
-Message-ID: <603029.c7772348777@nixpkgs.nixlore.dev>
-In-Reply-To: <603029@nixpkgs.nixlore.dev>
-References: <603029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] various: use fetchFromCodeberg
+Date: Wed, 16 Dec 2026 13:29:19 +0000
+Message-ID: <603169.merged.1797427759@nixpkgs.nixlore.dev>
+In-Reply-To: <603169@nixpkgs.nixlore.dev>
+References: <603169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603029#issuecomment-7772348777
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603169
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 603029 --checkout commit --tests --package shadow`
-Commit: `460b58503c021b10ac2fa3d6965d60ba94f4b609`
-
----
-### `x86_64-linux`
-
-  ❌ 2 packages failed to build:
-
-- shadow.tests.shadow.login
-- shadow.tests.shadow.system
-
-  ✅ 1 package built:
-
-- shadow
-
----
-### `aarch64-linux`
-
-  ✅ 2 tests built:
-
-- shadow.tests.shadow.login
-- shadow.tests.shadow.system
-
-  ✅ 1 package built:
-
-- shadow
-
----
-### `aarch64-darwin`
-
-  ❌ 2 packages failed to build:
-
-- shadow.tests.shadow.login
-- shadow.tests.shadow.system
+Merged into master as e3ecce77d1722941d7cffd97b5e1cb8516fb3ab7.
