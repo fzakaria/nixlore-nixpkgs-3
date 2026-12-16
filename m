@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux/common-config: allow drm_log
-Date: Wed, 16 Dec 2026 13:52:56 +0000
-Message-ID: <603195.merged.1797429176@nixpkgs.nixlore.dev>
-In-Reply-To: <603195@nixpkgs.nixlore.dev>
-References: <603195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpxsee: 16.20 -> 16.21
+Date: Wed, 16 Dec 2026 13:53:29 +0000
+Message-ID: <603145.c7773027001@nixpkgs.nixlore.dev>
+In-Reply-To: <603145@nixpkgs.nixlore.dev>
+References: <603145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603195
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603145#issuecomment-7773027001
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 04e06ae30576baf82f51e6410f4420c7602bb3b9.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603145`
+Commit: `c03357426188983706201e22f9374dc3540158ba`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- gpxsee
