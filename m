@@ -1,41 +1,89 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] litestream: 0.5.19 -> 0.5.21
-Date: Wed, 16 Dec 2026 08:51:44 +0000
-Message-ID: <602383.c7764658206@nixpkgs.nixlore.dev>
-In-Reply-To: <602383@nixpkgs.nixlore.dev>
-References: <602383@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: keras
+Date: Wed, 16 Dec 2026 08:53:18 +0000
+Message-ID: <602552.c7764695744@nixpkgs.nixlore.dev>
+In-Reply-To: <602552@nixpkgs.nixlore.dev>
+References: <602552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602383#issuecomment-7764658206
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/602552#issuecomment-7764695744
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@jys1670, are you sure this builds for you on master? It's failing for me on `master` on 7c1b4fee2792a11cb6eef032c84fc7e96ff8410d. Note that I have to use `--check`, otherwise I substitute it from cache.nixos.org, so I guess hydra is successfully building this. Perhaps there's something interesting going on with different x86 instruction set features?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+$ nix-build -A python314.pkgs.keras --check
+```console
+...
+keras/src/backend/common/remat_test.py::RematTest::test_remat_basic_call Fatal Python error: Floating-point exception
 
-Command: `nixpkgs-review pr 602383`
-Commit: `43355db28c057a4d32fa32e0248b0335b7a97285`
+Thread 0x00007ffff7f7e780 [python3.14] (most recent call first):
+  File "/nix/store/ny9r0y3k0q226sdkl6jawl8hgv1vxv5m-python3.14-tensorflow-2.22.0/lib/python3.14/site-packages/tensorflow/python/eager/execute.py", line 53 in quick_execute
+  File "/nix/store/ny9r0y3k0q226sdkl6jawl8hgv1vxv5m-python3.14-tensorflow-2.22.0/lib/python3.14/site-packages/tensorflow/python/eager/context.py", line 1688 in call_function
+  File "/nix/store/ny9r0y3k0q226sdkl6jawl8hgv1vxv5m-python3.14-tensorflow-2.22.0/lib/python3.14/site-packages/tensorflow/python/eager/polymorphic_function/atomic_function.py", line 251 in call_flat
+  File "/nix/store/ny9r0y3k0q226sdkl6jawl8hgv1vxv5m-python3.14-tensorflow-2.22.0/lib/python3.14/site-packages/tensorflow/python/eager/polymorphic_function/atomic_function.py", line 216 in call_preflattened
+  File "/nix/store/ny9r0y3k0q226sdkl6jawl8hgv1vxv5m-python3.14-tensorflow-2.22.0/lib/python3.14/site-packages/tensorflow/python/eager/polymorphic_function/concrete_function.py", line 1322 in _call_flat
+  File "/nix/store/ny9r0y3k0q226sdkl6jawl8hgv1vxv5m-python3.14-tensorflow-2.22.0/lib/python3.14/site-packages/tensorflow/python/eager/polymorphic_function/polymorphic_function.py", line 922 in _call
+  File "/nix/store/ny9r0y3k0q226sdkl6jawl8hgv1vxv5m-python3.14-tensorflow-2.22.0/lib/python3.14/site-packages/tensorflow/python/eager/polymorphic_function/polymorphic_function.py", line 836 in __call__
+  File "/nix/store/ny9r0y3k0q226sdkl6jawl8hgv1vxv5m-python3.14-tensorflow-2.22.0/lib/python3.14/site-packages/tensorflow/python/util/traceback_utils.py", line 164 in error_handler
+  File "/build/source/keras/src/backend/tensorflow/trainer.py", line 125 in wrapper
+  File "/build/source/keras/src/backend/tensorflow/trainer.py", line 240 in function
+  File "/build/source/keras/src/backend/tensorflow/trainer.py", line 400 in fit
+  File "/build/source/keras/src/utils/traceback_utils.py", line 115 in error_handler
+  File "/build/source/keras/src/backend/common/remat_test.py", line 114 in test_remat_basic_call
+  File "/nix/store/phzh0ymkfypfmmcgcdmj6rhd73iypiax-python3-3.14.10/lib/python3.14/unittest/case.py", line 615 in _callTestMethod
+  File "/nix/store/phzh0ymkfypfmmcgcdmj6rhd73iypiax-python3-3.14.10/lib/python3.14/unittest/case.py", line 669 in run
+  File "/nix/store/phzh0ymkfypfmmcgcdmj6rhd73iypiax-python3-3.14.10/lib/python3.14/unittest/case.py", line 725 in __call__
+  File "/nix/store/cm4248xb5la4y4vmz5bb808g3plgnjdv-python3.14-pytest-9.1.1/lib/python3.14/site-packages/_pytest/unittest.py", line 410 in runtest
+  File "/nix/store/cm4248xb5la4y4vmz5bb808g3plgnjdv-python3.14-pytest-9.1.1/lib/python3.14/site-packages/_pytest/runner.py", line 184 in pytest_runtest_call
+  File "/nix/store/rajvrvl0mchn6p00yh8c1ira1ps8xqyz-python3.14-pluggy-1.7.0/lib/python3.14/site-packages/pluggy/_execution.py", line 147 in _multicall
+  File "/nix/store/rajvrvl0mchn6p00yh8c1ira1ps8xqyz-python3.14-pluggy-1.7.0/lib/python3.14/site-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "/nix/store/rajvrvl0mchn6p00yh8c1ira1ps8xqyz-python3.14-pluggy-1.7.0/lib/python3.14/site-packages/pluggy/_caller.py", line 197 in __call__
+  File "/nix/store/cm4248xb5la4y4vmz5bb808g3plgnjdv-python3.14-pytest-9.1.1/lib/python3.14/site-packages/_pytest/runner.py", line 250 in <lambda>
+  File "/nix/store/cm4248xb5la4y4vmz5bb808g3plgnjdv-python3.14-pytest-9.1.1/lib/python3.14/site-packages/_pytest/runner.py", line 361 in from_call
+  File "/nix/store/cm4248xb5la4y4vmz5bb808g3plgnjdv-python3.14-pytest-9.1.1/lib/python3.14/site-packages/_pytest/runner.py", line 249 in call_and_report
+  File "/nix/store/cm4248xb5la4y4vmz5bb808g3plgnjdv-python3.14-pytest-9.1.1/lib/python3.14/site-packages/_pytest/runner.py", line 139 in runtestprotocol
+  File "/nix/store/cm4248xb5la4y4vmz5bb808g3plgnjdv-python3.14-pytest-9.1.1/lib/python3.14/site-packages/_pytest/runner.py", line 118 in pytest_runtest_protocol
+  File "/nix/store/rajvrvl0mchn6p00yh8c1ira1ps8xqyz-python3.14-pluggy-1.7.0/lib/python3.14/site-packages/pluggy/_execution.py", line 147 in _multicall
+  File "/nix/store/rajvrvl0mchn6p00yh8c1ira1ps8xqyz-python3.14-pluggy-1.7.0/lib/python3.14/site-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "/nix/store/rajvrvl0mchn6p00yh8c1ira1ps8xqyz-python3.14-pluggy-1.7.0/lib/python3.14/site-packages/pluggy/_caller.py", line 197 in __call__
+  File "/nix/store/cm4248xb5la4y4vmz5bb808g3plgnjdv-python3.14-pytest-9.1.1/lib/python3.14/site-packages/_pytest/main.py", line 408 in pytest_runtestloop
+  File "/nix/store/rajvrvl0mchn6p00yh8c1ira1ps8xqyz-python3.14-pluggy-1.7.0/lib/python3.14/site-packages/pluggy/_execution.py", line 147 in _multicall
+  File "/nix/store/rajvrvl0mchn6p00yh8c1ira1ps8xqyz-python3.14-pluggy-1.7.0/lib/python3.14/site-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "/nix/store/rajvrvl0mchn6p00yh8c1ira1ps8xqyz-python3.14-pluggy-1.7.0/lib/python3.14/site-packages/pluggy/_caller.py", line 197 in __call__
+  File "/nix/store/cm4248xb5la4y4vmz5bb808g3plgnjdv-python3.14-pytest-9.1.1/lib/python3.14/site-packages/_pytest/main.py", line 384 in _main
+  File "/nix/store/cm4248xb5la4y4vmz5bb808g3plgnjdv-python3.14-pytest-9.1.1/lib/python3.14/site-packages/_pytest/main.py", line 330 in wrap_session
+  File "/nix/store/cm4248xb5la4y4vmz5bb808g3plgnjdv-python3.14-pytest-9.1.1/lib/python3.14/site-packages/_pytest/main.py", line 377 in pytest_cmdline_main
+  File "/nix/store/rajvrvl0mchn6p00yh8c1ira1ps8xqyz-python3.14-pluggy-1.7.0/lib/python3.14/site-packages/pluggy/_execution.py", line 147 in _multicall
+  File "/nix/store/rajvrvl0mchn6p00yh8c1ira1ps8xqyz-python3.14-pluggy-1.7.0/lib/python3.14/site-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "/nix/store/rajvrvl0mchn6p00yh8c1ira1ps8xqyz-python3.14-pluggy-1.7.0/lib/python3.14/site-packages/pluggy/_caller.py", line 197 in __call__
+  File "/nix/store/cm4248xb5la4y4vmz5bb808g3plgnjdv-python3.14-pytest-9.1.1/lib/python3.14/site-packages/_pytest/config/__init__.py", line 229 in _main
+  File "/nix/store/cm4248xb5la4y4vmz5bb808g3plgnjdv-python3.14-pytest-9.1.1/lib/python3.14/site-packages/_pytest/config/__init__.py", line 253 in _console_main
+  File "/nix/store/cm4248xb5la4y4vmz5bb808g3plgnjdv-python3.14-pytest-9.1.1/lib/python3.14/site-packages/pytest/__main__.py", line 9 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 203 in _run_module_as_main
 
----
-### `x86_64-linux`
+Current thread's C stack trace (most recent call first):
+  Binary file "/nix/store/phzh0ymkfypfmmcgcdmj6rhd73iypiax-python3-3.14.10/lib/libpython3.14.so.1.0", at _Py_DumpStack+0x49 [0x7ffff7ba3359]
+  Binary file "/nix/store/phzh0ymkfypfmmcgcdmj6rhd73iypiax-python3-3.14.10/lib/libpython3.14.so.1.0", at +0x3c569c [0x7ffff7bc569c]
+  Binary file "/nix/store/fnbham638axrrfpkmkhrmkhs50d76cyh-glibc-2.44-79/lib/libc.so.6", at +0x429f0 [0x7ffff74429f0]
+  Binary file "/nix/store/ny9r0y3k0q226sdkl6jawl8hgv1vxv5m-python3.14-tensorflow-2.22.0/lib/python3.14/site-packages/tensorflow/libtensorflow_cc.so.2", at +0x164353c0 [0x7fffa47b53c0]
+  Binary file "/nix/store/ny9r0y3k0q226sdkl6jawl8hgv1vxv5m-python3.14-tensorflow-2.22.0/lib/python3.14/site-packages/tensorflow/libtensorflow_cc.so.2", at +0x16433fbc [0x7fffa47b3fbc]
+  Binary file "/nix/store/ny9r0y3k0q226sdkl6jawl8hgv1vxv5m-python3.14-tensorflow-2.22.0/lib/python3.14/site-packages/tensorflow/libtensorflow_cc.so.2", at +0x15af4d6e [0x7fffa3e74d6e]
+  Binary file "/nix/store/ny9r0y3k0q226sdkl6jawl8hgv1vxv5m-python3.14-tensorflow-2.22.0/lib/python3.14/site-packages/tensorflow/libtensorflow_cc.so.2", at +0x1570f2b0 [0x7fffa3a8f2b0]
+  Binary file "/nix/store/ny9r0y3k0q226sdkl6jawl8hgv1vxv5m-python3.14-tensorflow-2.22.0/lib/python3.14/site-packages/tensorflow/libtensorflow_cc.so.2", at _ZN10tensorflow11MklMatMulOpIN5Eigen16ThreadPoolDeviceEfLb0EE11MklBlasGemmEPNS_15OpKernelContextEbblllPKflS7_lPfl+0x125 [0x7fffa30add25]
+  Binary file "/nix/store/ny9r0y3k0q226sdkl6jawl8hgv1vxv5m-python3.14-tensorflow-2.22.0/lib/python3.14/site-packages/tensorflow/libtensorflow_cc.so.2", at _ZN10tensorflow11MklMatMulOpIN5Eigen16ThreadPoolDeviceEfLb0EE7ComputeEPNS_15OpKernelContextE+0x2bb [0x7fffa30ad85b]
+  Binary file "/nix/store/ny9r0y3k0q226sdkl6jawl8hgv1vxv5m-python3.14-tensorflow-2.22.0/lib/python3.14/site-packages/tensorflow/libtensorflow_framework.so.2", at _ZN10tensorflow16ThreadPoolDevice7ComputeEPNS_8OpKernelEPNS_15OpKernelContextE+0x40 [0x7fffba3b57c0]
+  Binary file "/nix/store/ny9r0y3k0q226sdkl6jawl8hgv1vxv5m-python3.14-tensorflow-2.22.0/lib/python3.14/site-packages/tensorflow/libtensorflow_framework.so.2", at +0x1f85891 [0x7fffba585891]
+  Binary file "/nix/store/ny9r0y3k0q226sdkl6jawl8hgv1vxv5m-python3.14-tensorflow-2.22.0/lib/python3.14/site-packages/tensorflow/libtensorflow_framework.so.2", at _ZN5Eigen15ThreadPoolTemplIN3tsl6thread16EigenEnvironmentEE10WorkerLoopEi+0xf4 [0x7fffbb2efe34]
+  Binary file "/nix/store/ny9r0y3k0q226sdkl6jawl8hgv1vxv5m-python3.14-tensorflow-2.22.0/lib/python3.14/site-packages/tensorflow/libtensorflow_framework.so.2", at _ZSt13__invoke_implIvRZN3tsl6thread16EigenEnvironment12CreateThreadESt8functionIFvvEEEUlvE_JEET_St14__invoke_otherOT0_DpOT1_+0x41 [0x7fffbb2efcb1]
+  Binary file "/nix/store/ny9r0y3k0q226sdkl6jawl8hgv1vxv5m-python3.14-tensorflow-2.22.0/lib/python3.14/site-packages/tensorflow/libtensorflow_framework.so.2", at +0x2cdbd5f [0x7fffbb2dbd5f]
+  Binary file "/nix/store/fnbham638axrrfpkmkhrmkhs50d76cyh-glibc-2.44-79/lib/libc.so.6", at +0x9f711 [0x7ffff749f711]
+  Binary file "/nix/store/fnbham638axrrfpkmkhrmkhs50d76cyh-glibc-2.44-79/lib/libc.so.6", at +0x12bc8c [0x7ffff752bc8c]
 
-  ✅ 1 package built:
-
-- litestream
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- litestream
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- litestream
+Extension modules: numpy._core._multiarray_umath, numpy.linalg._umath_linalg, torch._C, torch._C._dynamo.autograd_compiler, torch._C._dynamo.eval_frame, torch._C._dynamo.guards, torch._C._dynamo.utils, torch._C._fft, torch._C._linalg, torch._C._nested, torch._C._nn, torch._C._sparse, torch._C._special, _cyutility, scipy._cyutility, scipy._lib._ccallback_c, numpy.random._common, numpy.random.bit_generator, numpy.random._bounded_integers, numpy.random._pcg64, numpy.random._generator, numpy.random._mt19937, numpy.random._philox, numpy.random._sfc64, numpy.random.mtrand, scipy.signal._sigtools, scipy.linalg._fblas, scipy.linalg._flapack, scipy.linalg._batched_linalg, scipy.linalg._cythonized_array_utils, scipy.linalg._solve_toeplitz, scipy.linalg._internal_matfuncs, scipy.linalg._linalg_pythran, scipy.linalg.cython_blas, scipy.linalg.cython_lapack, scipy.linalg._decomp_update, scipy.special._ufuncs_cxx, scipy.special._ellip_harm_2, scipy.special._special_ufuncs, scipy.special._gufuncs, scipy.special._ufuncs, scipy.special._specfun, scipy.special._comb, scipy._lib._uarray._uarray, scipy.signal._max_len_seq_inner, scipy.signal._upfirdn_apply, scipy.signal._spline, scipy.sparse._sparsetools, _csparsetools, scipy.sparse._csparsetools, scipy.spatial._ckdtree, scipy.spatial._hausdorff, scipy.spatial._distance_wrap, scipy._lib.messagestream, scipy.spatial._qhull, scipy.spatial._voronoi, scipy.spatial.transform._rotation_cy, scipy.spatial.transform._rigid_transform_cy, scipy.interpolate._fitpack, scipy.sparse.linalg._dsolve._superlu, scipy.sparse.linalg._eigen.arpack._arpacklib, scipy.sparse.linalg._propack, scipy.optimize._group_columns, scipy.optimize._trlib._trlib, scipy.optimize._lbfgsb, _moduleTNC, scipy.optimize._moduleTNC, scipy.optimize._slsqplib, scipy.optimize._minpack, scipy.optimize._lsq.givens_elimination, scipy.optimize._zeros, scipy.linalg._decomp_interpolative, scipy.optimize._bglu_dense, scipy.optimize._lsap, scipy.optimize._direct, scipy.interpolate._dierckx, scipy.interpolate._ppoly, scipy.interpolate._interpnd, scipy.interpolate._rbfinterp_pythran, scipy.interpolate._rgi_cython, scipy.ndimage._nd_image, scipy.ndimage._rank_filter_1d, _ni_label, scipy.ndimage._ni_label, scipy.signal._sosfilt, scipy.integrate._odepack, scipy.integrate._quadpack, scipy.integrate._vode, scipy.integrate._dop, scipy.special.cython_special, scipy.stats._stats, scipy.stats._biasedurn, scipy.stats._levy_stable.levyst, scipy.stats._stats_pythran, scipy.stats._ansari_swilk_statistics, scipy.sparse.csgraph._tools, scipy.sparse.csgraph._shortest_path, scipy.sparse.csgraph._traversal, scipy.sparse.csgraph._min_spanning_tree, scipy.sparse.csgraph._flow, scipy.sparse.csgraph._matching, scipy.sparse.csgraph._reordering, scipy.stats._sobol, scipy.stats._qmc_cy, scipy.stats._rcont.rcont, scipy.stats._qmvnt_cy, scipy.signal._peak_finding_utils, scipy.io.matlab._mio_utils, scipy.io.matlab._streams, scipy.io.matlab._mio5_utils, PIL._imaging, google._upb._message, lz4._version, lz4.frame._frame, _brotli, simplejson._speedups, h5py._errors, h5py.defs, h5py._objects, h5py.h5, h5py.utils, h5py.h5t, h5py.h5s, h5py.h5ac, h5py.h5p, h5py.h5r, h5py._npystrings, h5py._proxy, h5py._conv, h5py.h5z, h5py.h5a, h5py.h5d, h5py.h5ds, h5py.h5g, h5py.h5i, h5py.h5o, h5py.h5f, h5py.h5fd, h5py.h5pl, h5py.h5l, h5py._selector, jaxlib.cpu_feature_guard, psutil._psutil_linux, sklearn._cyutility, sklearn.__check_build._check_build, pandas._libs._cyutility, pandas._libs.tslibs.ccalendar, pandas._libs.tslibs.np_datetime, pandas._libs.tslibs.dtypes, pandas._libs.tslibs.base, pandas._libs.tslibs.nattype, pandas._libs.tslibs.timezones, pandas._libs.properties, pandas._libs.tslibs.fields, pandas._libs.tslibs.timedeltas, pandas._libs.tslibs.tzconversion, pandas._libs.tslibs.timestamps, pandas._libs.tslibs.offsets, pandas._libs.tslibs.strptime, pandas._libs.tslibs.parsing, pandas._libs.tslibs.conversion, pandas._libs.tslibs.period, pandas._libs.tslibs.vectorized, pandas._libs.ops_dispatch, pandas._libs.missing, pandas._libs.hashtable, pandas._libs.algos, pandas._libs.interval, pandas._libs.lib, pandas._libs.ops, pandas._libs.hashing, pandas._libs.arrays, pandas._libs.tslib, pandas._libs.sparse, pandas._libs.internals, pandas._libs.indexing, pandas._libs.index, pandas._libs.writers, pandas._libs.join, pandas._libs.window.aggregations, pandas._libs.window.indexers, pandas._libs.reshape, pandas._libs.groupby, pandas._libs.json, pandas._libs.parsers, pandas._libs.testing, sklearn.utils._isfinite, sklearn.utils.sparsefuncs_fast, sklearn.utils.murmurhash, sklearn.utils._openmp_helpers, uvloop.loop, msgpack._cmsgpack, sklearn.preprocessing._csr_polynomial_expansion, sklearn.preprocessing._target_encoder_fast, sklearn.datasets._svmlight_format_fast, sklearn.utils._random, sklearn.utils._vector_sentinel, sklearn.feature_extraction._hashing_fast, sklearn.utils._seq_dataset, sklearn.utils._cython_blas, sklearn.linear_model._cd_fast, sklearn.metrics.cluster._expected_mutual_info_fast, sklearn.metrics._dist_metrics, sklearn.metrics._pairwise_distances_reduction._datasets_pair, sklearn.metrics._pairwise_distances_reduction._base, sklearn.metrics._pairwise_distances_reduction._middle_term_computer, sklearn.utils._heap, sklearn.utils._sorting, sklearn.metrics._pairwise_distances_reduction._argkmin, sklearn.metrics._pairwise_distances_reduction._argkmin_classmode, sklearn.metrics._pairwise_distances_reduction._radius_neighbors, sklearn.metrics._pairwise_distances_reduction._radius_neighbors_classmode, sklearn.metrics._pairwise_fast, sklearn._loss._loss, sklearn.utils.arrayfuncs, sklearn.linear_model._sag_fast, sklearn.svm._liblinear, sklearn.svm._libsvm, sklearn.svm._libsvm_sparse, sklearn.utils._weight_vector, sklearn.linear_model._sgd_fast, sklearn._isotonic, sklearn.utils._fast_dict, sklearn.cluster._hierarchical_fast, sklearn.cluster._k_means_common, sklearn.cluster._k_means_elkan, sklearn.cluster._k_means_lloyd, sklearn.cluster._k_means_minibatch, sklearn.cluster._dbscan_inner, sklearn.neighbors._partition_nodes, sklearn.neighbors._ball_tree, sklearn.neighbors._kd_tree, sklearn.decomposition._online_lda_fast, sklearn.decomposition._cdnmf_fast, sklearn.cluster._hdbscan._tree, sklearn.cluster._hdbscan._linkage, sklearn.cluster._hdbscan._reachability, sklearn.tree._utils, sklearn.tree._tree, sklearn.tree._partitioner, sklearn.tree._splitter, sklearn.tree._criterion, sklearn.neighbors._quad_tree, sklearn.manifold._barnes_hut_tsne, sklearn.manifold._utils, sklearn.ensemble._gradient_boosting, sklearn.ensemble._hist_gradient_boosting.common, sklearn.ensemble._hist_gradient_boosting._gradient_boosting, sklearn.ensemble._hist_gradient_boosting._binning, sklearn.utils._bitset, sklearn.ensemble._hist_gradient_boosting.histogram, sklearn.ensemble._hist_gradient_boosting._predictor, sklearn.ensemble._hist_gradient_boosting.splitting (total: 253)
+/nix/store/yqzgpm7m905smasl7zr8pa0ywxiqv8hy-pytest-check-hook/nix-support/setup-hook: line 23:  3174 Floating point exception   (core dumped) /nix/store/phzh0ymkfypfmmcgcdmj6rhd73iypiax-python3-3.14.10/bin/python3.14 "${flagsArray[@]}"
+```
+I was able to build `python313.pkgs.keras` at 4b90baa8bf1758640cc08889723cbb8ae7f08e77 as @jadewilk described.
