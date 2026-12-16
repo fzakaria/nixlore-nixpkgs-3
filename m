@@ -1,88 +1,73 @@
-From: "rtk" <r@faretek.dev>
+From: "faretek1" <faretek1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kde-thumbnailer-apk: init at 2.0
-Date: Wed, 16 Dec 2026 21:24:22 +0000
-Message-ID: <603413.patch.d271e6a149c7@nixpkgs.nixlore.dev>
-In-Reply-To: <603413@nixpkgs.nixlore.dev>
-References: <603413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kde-thumbnailer-apk: init at 2.0
+Date: Wed, 16 Dec 2026 21:24:21 +0000
+Message-ID: <603413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603413/commits/d271e6a149c7dc87e7442f42eb2d3206c49ff215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603413
 X-GitHub-Login: faretek1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216212421.SU88qlWMu5eND2gBb2IIiYLmU9WMZ_54KF8YaDVnj3I@z>
+
+> Continuation of #597654
+
+I have created a derivation for the `kde-thumbnailer-apk` package which currently exists in the archlinux AUR but not yet in nixpkgs. I have never contributed to nixpkgs before, <s>and I am not sure if this package actually works yet (all I know is that it compiles) - i will verify this _later_</s>. The package works as far as I can tell with my dolphin installation (can render `.apk` thumbnails by adding to `environment.systemPackages`, similar to other thumbnailing tools. So sorry if this is low-quality, but at least it was written by hand.
+
+It is based on [this AUR pkgbuild](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=kde-thumbnailer-apk)
+
+Some things I am not sure about:
+
+- [ ] `meta.license`: In the AUR, it is licensed as gpl2-only, gpl3-only, or LicenseRef-KDE-Accepted-GPL. I am not 100% sure about how this is meant to be translated to nix
+ - [there is a license comment here so maybe I can just refer to that instead. is that valid? gpl2+?](https://github.com/z3ntu/kde-thumbnailer-apk/blob/main/apkcreator.cpp)
+
+TODO:
+
+- [ ] Ensure the cmake flags are actually correct and reflect what the PKGBUILD does
+- [x] actually use the `.so` file in dolphin to check if it works
+
+## Things done
+
+It appears that I will need to come back and complete some of these still:
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+     - The program itself is a `.so` file. I have preliminarily confirmed that it results in correct apk previews in dolphin. As for some of the outputs, I am not sure what they actually do, but the code works.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+## it works:
+
+https://github.com/user-attachments/assets/acb2776b-d781-47f4-b454-5321b15e51ec
 
 ---
- maintainers/maintainer-list.nix               |  6 +++
- .../kd/kde-thumbnailer-apk/package.nix        | 45 +++++++++++++++++++
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/by-name/kd/kde-thumbnailer-apk/package.nix
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b8b8b358532f..c0636d3cc10c 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9449,6 +9449,12 @@
-     githubId = 8073;
-     name = "Francois-Rene Rideau";
-   };
-+  faretek = {
-+    email = "r@faretek.dev";
-+    github = "faretek1";
-+    githubId = 107722825;
-+    name = "faretek";
-+  };
-   farnoy = {
-     email = "jakub@okonski.org";
-     github = "farnoy";
-diff --git a/pkgs/by-name/kd/kde-thumbnailer-apk/package.nix b/pkgs/by-name/kd/kde-thumbnailer-apk/package.nix
-new file mode 100644
-index 000000000000..33f26d2b2877
---- /dev/null
-+++ b/pkgs/by-name/kd/kde-thumbnailer-apk/package.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  kdePackages,
-+  libzip,
-+  shared-mime-info,
-+  cmake,
-+}:
-+stdenv.mkDerivation rec {
-+  name = "kde-thumbnailer-apk";
-+  version = "2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "z3ntu";
-+    repo = "kde-thumbnailer-apk";
-+    rev = "v${version}";
-+    hash = "sha256-ANh9K6NLN261ByAays4Oh2CC7vnf/qLoLf9VlEENLv4=";
-+  };
-+
-+  dontWrapQtApps = true;
-+
-+  nativeBuildInputs = [
-+    cmake
-+  ];
-+
-+  buildInputs = [
-+    kdePackages.kio
-+    libzip
-+    shared-mime-info
-+  ];
-+
-+  meta = {
-+    description = "Preview image generator plugin for Android Application Package files";
-+    homepage = "https://github.com/z3ntu/kde-thumbnailer-apk";
-+    license =
-+      with lib.licenses;
-+      OR [
-+        gpl2Only
-+        gpl3Only
-+        gpl3Plus
-+      ]; # LicenseRef-KDE-Accepted-GPL
-+    maintainers = with lib.maintainers; [ faretek ];
-+  };
-+}
+GitHub: https://github.com/NixOS/nixpkgs/pull/603413
+base-commit: a4100826dd2f4ebc2653ffd64ef9522d915305a8
