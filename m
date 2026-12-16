@@ -1,97 +1,30 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] apacheHttpd: 2.4.71 -> 2.4.72
-Date: Wed, 16 Dec 2026 19:01:56 +0000
-Message-ID: <600337.r6378200876@nixpkgs.nixlore.dev>
-In-Reply-To: <600337@nixpkgs.nixlore.dev>
-References: <600337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotosocial: 0.22.3 -> 0.22.6
+Date: Wed, 16 Dec 2026 19:02:56 +0000
+Message-ID: <603060.c7782323303@nixpkgs.nixlore.dev>
+In-Reply-To: <603060@nixpkgs.nixlore.dev>
+References: <603060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600337#pullrequestreview-6378200876
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603060#issuecomment-7782323303
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@phanirithvij wants to merge this PR.
 
-Looks good, the test failures are caused by my environment.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages on the master branch.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 600337 --additional-package apacheHttpd.tests.proxy --additional-package apacheHttpd.tests.acme-integration --additional-package apacheHttpd.tests.php`
-Commit: `686482aa5128908843d2212397f09b39dc970e30`
-
----
-### `aarch64-linux`
-
-  ❌ 3 packages failed to build:
-
-- apacheHttpd.tests.php
-- apacheHttpd.tests.proxy
-- phrog
-
-  ✅ 59 packages built:
-
-- apacheHttpd (apacheHttpdPackages.apacheHttpd, apacheHttpdPackages_2_4.apacheHttpd, apacheHttpd_2_4)
-- apacheHttpdPackages.mod_auth_mellon (apacheHttpdPackages_2_4.mod_auth_mellon)
-- apacheHttpdPackages.mod_ca (apacheHttpdPackages_2_4.mod_ca)
-- apacheHttpdPackages.mod_crl (apacheHttpdPackages_2_4.mod_crl)
-- apacheHttpdPackages.mod_cspnonce (apacheHttpdPackages_2_4.mod_cspnonce)
-- apacheHttpdPackages.mod_csr (apacheHttpdPackages_2_4.mod_csr)
-- apacheHttpdPackages.mod_dnssd (apacheHttpdPackages_2_4.mod_dnssd)
-- apacheHttpdPackages.mod_fastcgi (apacheHttpdPackages_2_4.mod_fastcgi)
-- apacheHttpdPackages.mod_itk (apacheHttpdPackages_2_4.mod_itk)
-- apacheHttpdPackages.mod_jk (apacheHttpdPackages_2_4.mod_jk)
-- apacheHttpdPackages.mod_mbtiles (apacheHttpdPackages_2_4.mod_mbtiles)
-- apacheHttpdPackages.mod_ocsp (apacheHttpdPackages_2_4.mod_ocsp)
-- apacheHttpdPackages.mod_perl (apacheHttpdPackages_2_4.mod_perl)
-- apacheHttpdPackages.mod_pkcs12 (apacheHttpdPackages_2_4.mod_pkcs12)
-- apacheHttpdPackages.mod_python (apacheHttpdPackages_2_4.mod_python)
-- apacheHttpdPackages.mod_scep (apacheHttpdPackages_2_4.mod_scep)
-- apacheHttpdPackages.mod_spkac (apacheHttpdPackages_2_4.mod_spkac)
-- apacheHttpdPackages.mod_tile (apacheHttpdPackages_2_4.mod_tile)
-- apacheHttpdPackages.mod_timestamp (apacheHttpdPackages_2_4.mod_timestamp)
-- apacheHttpdPackages.mod_wsgi3 (apacheHttpdPackages_2_4.mod_wsgi3)
-- apacheHttpdPackages.subversion (apacheHttpdPackages_2_4.subversion)
-- cinnamon-gsettings-overrides
-- code-nautilus
-- collision
-- eiciel
-- file-roller
-- gnome-control-center
-- gnome-terminal
-- gnome-user-share
-- gnomeExtensions.desktop-icons-ng-ding
-- gnomeExtensions.gtk4-desktop-icons-ng-ding
-- haxe (haxe_4_3)
-- haxePackages.format
-- haxePackages.heaps
-- haxePackages.hlopenal
-- haxePackages.hlsdl
-- hxcpp (haxePackages.hxcpp)
-- haxePackages.hxcs
-- haxePackages.hxjava
-- haxePackages.hxnodejs_4
-- mapcache
-- mate-user-share
-- modsecurity_standalone
-- nautilus
-- nautilus-open-any-terminal
-- nautilus-open-in-blackbox
-- nautilus-python
-- neko
-- nemo-fileroller
-- nemo-with-extensions
-- pantheon.file-roller-contract
-- papers
-- perlPackages.GoferTransporthttp (perl5Packages.GoferTransporthttp)
-- perlPackages.libapreq2 (perl5Packages.libapreq2)
-- perlPackages.mod_perl2 (perl5Packages.mod_perl2)
-- phosh
-- phosh-mobile-settings
-- sushi
-- themechanger
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
