@@ -1,27 +1,27 @@
-From: "j0hax" <j0hax@users.noreply.github.com>
+From: "NotHr" <NotHr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-tuwunel: 2.1.0 -> 2.1.1
-Date: Wed, 16 Dec 2026 17:11:25 +0000
-Message-ID: <603276.c7779209069@nixpkgs.nixlore.dev>
-In-Reply-To: <603276@nixpkgs.nixlore.dev>
-References: <603276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zasper: init at 2.3.1
+Date: Wed, 16 Dec 2026 17:11:29 +0000
+Message-ID: <598685.rc4950001095@nixpkgs.nixlore.dev>
+In-Reply-To: <598685.rc4949420288@nixpkgs.nixlore.dev>
+References: <598685@nixpkgs.nixlore.dev> <598685.rc4949420288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603276#issuecomment-7779209069
-X-GitHub-Login: j0hax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598685#discussion_r4950001095
+X-GitHub-Login: NotHr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/za/zasper/package.nix b/pkgs/by-name/za/zasper/package.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-X main.version=${finalAttrs.version}"
+> +    "-X main.installMethod=nix"
+> +  ];
+> +
+> +  doInstallCheck = true;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 603276`
-Commit: `5abda07b0b0ab602fc3786cad8324c2e506e9f5c`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- matrix-tuwunel
+its already default in buildGoModule (doCheck = args.doCheck or (!buildTestBinaries)), and tests run now since subPackages is removed
