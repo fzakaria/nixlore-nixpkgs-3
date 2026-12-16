@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] various: use fetchFromCodeberg
-Date: Wed, 16 Dec 2026 14:11:11 +0000
-Message-ID: <603208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] minion: fix JavaFX NoClassDefFoundError on launch
+Date: Wed, 16 Dec 2026 14:11:12 +0000
+Message-ID: <539572.c7773554856@nixpkgs.nixlore.dev>
+In-Reply-To: <539572@nixpkgs.nixlore.dev>
+References: <539572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603208
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539572#issuecomment-7773554856
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #603169.
+## :white_check_mark: `nixpkgs-review` result
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+Command: `nixpkgs-review pr 539572`
+Commit: [`2a6c58c554cf3667acf38476177a59c4800baf2f`](https://github.com/NixOS/nixpkgs/commit/2a6c58c554cf3667acf38476177a59c4800baf2f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2a6c58c554cf3667acf38476177a59c4800baf2f..pull/539572/head))
+Merge: [`f141bb5902d87b4de589d5d5ea39e2ab344a4e45`](https://github.com/NixOS/nixpkgs/commit/f141bb5902d87b4de589d5d5ea39e2ab344a4e45)
 
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/49815588403/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603208
-base-commit: 2adb81919d37ad85a6aba563b8c5aa8c772a40a3
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- minion
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- minion
