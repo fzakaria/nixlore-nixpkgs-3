@@ -1,17 +1,17 @@
 From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mautrix-linkedin: init at 26.11
-Date: Wed, 16 Dec 2026 19:15:02 +0000
-Message-ID: <603359@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mautrix-twitter: init at 26.12
+Date: Wed, 16 Dec 2026 19:15:06 +0000
+Message-ID: <603360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603360
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216191502.QSef17-pvIswpU-YoNXbFLoQtgumOizVGouWwlqi_js@z>
+Message-ID: <20261216191506.qhnWFm1bkRy_scNj0wC0GIaiZHBeNPusz4A_NoIkSNs@z>
 
-Adds a package for [mautrix-linkedin](https://github.com/mautrix/linkedin).
+Adds a package for [mautrix-twitter](https://github.com/mautrix/twitter).
 
 Split out & simplified from https://github.com/NixOS/nixpkgs/pull/579016.
 
@@ -50,5 +50,5 @@ Split out & simplified from https://github.com/NixOS/nixpkgs/pull/579016.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603359
-base-commit: 37263c378cb7914a9176fc48ca621c60f53b2ffc
+GitHub: https://github.com/NixOS/nixpkgs/pull/603360
+base-commit: 4ed1442bad4c02ecda785e84b8e3f1055bba8f96
