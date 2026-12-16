@@ -1,73 +1,42 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/34] python3Packages.usearch: 2.26.0 -> 2.26.6
-Date: Wed, 16 Dec 2026 19:03:34 +0000
-Message-ID: <603347.patch.570ab3483dc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/34] python3Packages.yoto-api: 4.6.0 -> 4.6.1
+Date: Wed, 16 Dec 2026 19:03:35 +0000
+Message-ID: <603347.patch.9b8b120b7052@nixpkgs.nixlore.dev>
 In-Reply-To: <603347@nixpkgs.nixlore.dev>
 References: <603347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603347/commits/570ab3483dc4202e7f69a981e86613bc51746af4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603347/commits/9b8b120b7052011cd05a8c2254ec36ca5fafd166
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/unum-cloud/USearch/compare/v2.26.0...v2.26.6
+Diff: https://github.com/cdnninja/yoto_api/compare/v4.6.0...v4.6.1
 
-Changelog: https://github.com/unum-cloud/USearch/releases/tag/v2.26.6
+Changelog: https://github.com/cdnninja/yoto_api/releases/tag/v4.6.1
 ---
- pkgs/by-name/us/usearch/package.nix                 | 4 ++--
- pkgs/development/python-modules/usearch/default.nix | 4 ----
- 2 files changed, 2 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/yoto-api/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/us/usearch/package.nix b/pkgs/by-name/us/usearch/package.nix
-index 6f90298d84a7..e7e5e5c2c47d 100644
---- a/pkgs/by-name/us/usearch/package.nix
-+++ b/pkgs/by-name/us/usearch/package.nix
-@@ -16,7 +16,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "usearch";
--  version = "2.26.0";
-+  version = "2.26.6";
+diff --git a/pkgs/development/python-modules/yoto-api/default.nix b/pkgs/development/python-modules/yoto-api/default.nix
+index 7c77e8b137f3..17de7c75c554 100644
+--- a/pkgs/development/python-modules/yoto-api/default.nix
++++ b/pkgs/development/python-modules/yoto-api/default.nix
+@@ -9,14 +9,14 @@
  
-   outputs = [
-     "out"
-@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+ buildPythonPackage (finalAttrs: {
+   pname = "yoto-api";
+-  version = "4.6.0";
++  version = "4.6.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "cdnninja";
+     repo = "yoto_api";
      tag = "v${finalAttrs.version}";
-     # we need to use the pinned stringzilla because the now removed (or partially by levenshtein replaced) hamming_distance is being used.
-     fetchSubmodules = true;
--    hash = "sha256-FsU/e8Aq+ARWV94c8MNJPL/edkde1Lj0cA3dOVrrm/0=";
-+    hash = "sha256-NRYMJF8iexxAKDfcDgbDOF3G8dOMvedp4C8HydbYJRE=";
+-    hash = "sha256-cOMGr8+2tM8aiiP9peOhJphpJAR9NOfcC0+sTlAXzmM=";
++    hash = "sha256-i7ooY1pCVxsI9Yi3b1Pirjxr6Su1Wb8Oecxl3EM2/DQ=";
    };
  
-   postPatch = ''
-diff --git a/pkgs/development/python-modules/usearch/default.nix b/pkgs/development/python-modules/usearch/default.nix
-index 46691817f450..efca2d35e8f1 100644
---- a/pkgs/development/python-modules/usearch/default.nix
-+++ b/pkgs/development/python-modules/usearch/default.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   buildPythonPackage,
--  cmake,
-   numba,
-   numpy,
-   numkong,
-@@ -37,7 +36,6 @@ buildPythonPackage {
-   ];
- 
-   build-system = [
--    cmake
-     pybind11
-     setuptools
-   ];
-@@ -48,8 +46,6 @@ buildPythonPackage {
-     tqdm
-   ];
- 
--  dontUseCmakeConfigure = true;
--
-   pythonImportsCheck = [ "usearch" ];
- 
-   nativeCheckInputs = [
+   build-system = [ setuptools ];
