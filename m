@@ -1,53 +1,36 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/oxidized: delay restarts triggered due to the restart policy
-Date: Wed, 16 Dec 2026 12:31:55 +0000
-Message-ID: <603182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/oxidized: delay restarts triggered due to the restart policy
+Date: Wed, 16 Dec 2026 12:31:56 +0000
+Message-ID: <603182.patch.0bf9fda360db@nixpkgs.nixlore.dev>
+In-Reply-To: <603182@nixpkgs.nixlore.dev>
+References: <603182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603182/commits/0bf9fda360dbee6d85e5ac97a93d519c11e4968a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By default when Oxidized fails to start it attempts another restart after just 100ms and exhausts its start-limit after just five attempts.
+By default when Oxidized fails to start it attempts another restart after
+just 100ms and exhausts its start-limit after just five attempts.
 
-In our case sometimes luck has it that the NetBox API we rely on is still stuck in migrations and Oxidized chokes on the HTML error page of the reverse proxy.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+In our case sometimes luck has it that the NetBox API we rely on is still
+stuck in migrations and Oxidized chokes on the HTML error page of the
+reverse proxy.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603182
-base-commit: 7fd7a0cce80298cc4499caa744093f94ccd30bee
+ nixos/modules/services/admin/oxidized.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/admin/oxidized.nix b/nixos/modules/services/admin/oxidized.nix
+index d6c9496b48c5..34627bf73ff5 100644
+--- a/nixos/modules/services/admin/oxidized.nix
++++ b/nixos/modules/services/admin/oxidized.nix
+@@ -245,6 +245,7 @@ in
+         WorkingDirectory = cfg.dataDir;
+         KillSignal = "SIGKILL";
+         PIDFile = "${cfg.dataDir}/.config/oxidized/pid";
++        RestartSec = "15s";
+       };
+     };
+   };
