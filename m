@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] nixos/oxidized: delay restarts triggered due to the restart policy
-Date: Wed, 16 Dec 2026 12:53:02 +0000
-Message-ID: <603189@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/oxidized: delay restarts triggered due to the restart policy
+Date: Wed, 16 Dec 2026 12:53:03 +0000
+Message-ID: <603189.patch.f4d050115efa@nixpkgs.nixlore.dev>
+In-Reply-To: <603189@nixpkgs.nixlore.dev>
+References: <603189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603189/commits/f4d050115efa0d2100b1dd52c61644ca1ad7da49
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #603182.
+By default when Oxidized fails to start it attempts another restart after
+just 100ms and exhausts its start-limit after just five attempts.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+In our case sometimes luck has it that the NetBox API we rely on is still
+stuck in migrations and Oxidized chokes on the HTML error page of the
+reverse proxy.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 0bf9fda360dbee6d85e5ac97a93d519c11e4968a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603189
-base-commit: c11a2397baf84ceae79f44c86f57452c4320fde8
+ nixos/modules/services/admin/oxidized.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/admin/oxidized.nix b/nixos/modules/services/admin/oxidized.nix
+index d6c9496b48c5..34627bf73ff5 100644
+--- a/nixos/modules/services/admin/oxidized.nix
++++ b/nixos/modules/services/admin/oxidized.nix
+@@ -245,6 +245,7 @@ in
+         WorkingDirectory = cfg.dataDir;
+         KillSignal = "SIGKILL";
+         PIDFile = "${cfg.dataDir}/.config/oxidized/pid";
++        RestartSec = "15s";
+       };
+     };
+   };
