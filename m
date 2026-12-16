@@ -1,42 +1,58 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-26.05] node-red: 4.1.18 -> 4.1.19
-Date: Thu, 17 Dec 2026 21:17:31 +0000
-Message-ID: <603915.c7821254644@nixpkgs.nixlore.dev>
-In-Reply-To: <603915@nixpkgs.nixlore.dev>
-References: <603915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [release-26.11] mautrix-gmessages: 26.11 -> 26.12
+Date: Wed, 16 Dec 2026 17:45:56 +0000
+Message-ID: <603303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603915#issuecomment-7821254644
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603303
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216174556.53-Slyzt0b_k2Wwzxj8np4zWRpHGRQDFXGyPCpoaphM@z>
 
-## `nixpkgs-review` result
+Partial backport of #603297 to leave goolm disabled in stable.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+[Release post](https://mau.fi/blog/2026-12-mautrix-release/)
+[Release notes](https://github.com/mautrix/gmessages/releases/tag/v0.2612.0)
+[Diff](https://github.com/mautrix/gmessages/compare/v0.2611.0...v0.2612.0)
 
-Command: `nixpkgs-review pr 603915 --additional-package node-red.tests`
-Commit: `97335c54e280d4bd5bb933881e077a9a90b68231`
+goolm is now the default for the mautrix ecosystem. I believe the best route is to enable it by default in nixos-unstable, and leave libolm as default for 26.11.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- node-red.tests.node-red
-
-  ✅ 1 package built:
-
-- node-red
-
----
-### `aarch64-linux`
-
-  ✅ 1 test built:
-
-- node-red.tests.node-red
-
-  ✅ 1 package built:
-
-- node-red
+GitHub: https://github.com/NixOS/nixpkgs/pull/603303
+base-commit: 47e3f0d9aafe32bfee0da74b5492bf0740bc31b2
