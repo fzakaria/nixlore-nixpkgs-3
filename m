@@ -1,15 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-compass: 1.53.4 -> 1.54.0
-Date: Wed, 16 Dec 2026 18:55:13 +0000
-Message-ID: <603138.merged.1797447313@nixpkgs.nixlore.dev>
-In-Reply-To: <603138@nixpkgs.nixlore.dev>
-References: <603138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] claws-mail: 4.4.0 -> 4.4.1
+Date: Wed, 16 Dec 2026 18:55:58 +0000
+Message-ID: <601840.r6378105723@nixpkgs.nixlore.dev>
+In-Reply-To: <601840@nixpkgs.nixlore.dev>
+References: <601840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603138
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601840#pullrequestreview-6378105723
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a332ffe89e20ca8ea4c315c68a15ffcd53be4cb9.
+Approved.
+
+Looks good.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601840`
+Commit: `9fa2e7f13bd6a1bfca3aa85d737c784750959b14`
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- claws-mail
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
