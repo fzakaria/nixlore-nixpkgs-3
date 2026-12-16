@@ -1,30 +1,26 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rust-analyzer: disable auto update on wrapped package
-Date: Wed, 16 Dec 2026 14:49:22 +0000
-Message-ID: <603226.patch.822caf4da173@nixpkgs.nixlore.dev>
-In-Reply-To: <603226@nixpkgs.nixlore.dev>
-References: <603226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.11] libsoup_3: 3.8.1 -> 3.8.2
+Date: Wed, 16 Dec 2026 14:45:41 +0000
+Message-ID: <603217.r6373500112@nixpkgs.nixlore.dev>
+In-Reply-To: <603217@nixpkgs.nixlore.dev>
+References: <603217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603226/commits/822caf4da17319740c87a159f3f4e85a6c155d31
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603217#pullrequestreview-6373500112
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216144541.uZ1HB4BkxA_u9XDv2M-XQy_wy4-Nch1pp9roubkmIo0@z>
 
----
- pkgs/by-name/ru/rust-analyzer/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/by-name/ru/rust-analyzer/package.nix b/pkgs/by-name/ru/rust-analyzer/package.nix
-index cfd03a62a601..8077efd6c8b9 100644
---- a/pkgs/by-name/ru/rust-analyzer/package.nix
-+++ b/pkgs/by-name/ru/rust-analyzer/package.nix
-@@ -11,6 +11,7 @@
- runCommand "${pname}-${version}"
-   {
-     inherit pname version;
-+    # nixpkgs-update: no auto update
-     inherit (rust-analyzer-unwrapped) src meta;
-     nativeBuildInputs = [ makeWrapper ];
-   }
+- Diff LGTM
+- After rebasing on the merge base between `release-26.11` and `staging-26.11` (58783916956033374705897fdee2b5c3d3a6cb02 at the time of writing):
+  - Built on platform:
+    - `x86_64-linux` — `libsoup_3`, `gvfs`, `libshumate`, `gnome-maps`
+    - `aarch64-linux` — `libsoup_3`, `gvfs`, `libshumate`, `gnome-maps`
+    - `aarch64-darwin` — `libsoup_3`, `libshumate`
+  - Tested basic functionality of `gnome-maps` on `x86_64-linux`: parts that use libsoup
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
