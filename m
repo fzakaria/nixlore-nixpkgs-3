@@ -1,17 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.libtmux: disable tests failing on darwin
-Date: Wed, 16 Dec 2026 12:57:00 +0000
-Message-ID: <603184.r6371594725@nixpkgs.nixlore.dev>
-In-Reply-To: <603184@nixpkgs.nixlore.dev>
-References: <603184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk-flutter: 1.5.4 -> 1.5.5
+Date: Wed, 16 Dec 2026 12:58:35 +0000
+Message-ID: <603121.merged.1797425915@nixpkgs.nixlore.dev>
+In-Reply-To: <603121@nixpkgs.nixlore.dev>
+References: <603121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603184#pullrequestreview-6371594725
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603121
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+Merged into master as c25e7452276f8751982e49775b68160ca12d2f7e.
