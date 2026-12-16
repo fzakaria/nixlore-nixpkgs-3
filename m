@@ -1,15 +1,27 @@
-From: "mBornand" <mBornand@users.noreply.github.com>
+From: "lukasgierth" <lukasgierth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xiphos: 4.5.0 -> 4.5.1
-Date: Wed, 16 Dec 2026 10:42:04 +0000
-Message-ID: <603049.closed.1797417724@nixpkgs.nixlore.dev>
-In-Reply-To: <603049@nixpkgs.nixlore.dev>
-References: <603049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] purple-ssh: init at 3.35.0
+Date: Wed, 16 Dec 2026 10:42:14 +0000
+Message-ID: <587566.c7767775075@nixpkgs.nixlore.dev>
+In-Reply-To: <587566@nixpkgs.nixlore.dev>
+References: <587566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603049
-X-GitHub-Login: mBornand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587566#issuecomment-7767775075
+X-GitHub-Login: lukasgierth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 587566`
+Commit: `da45f17092113f3ab04589320f7af490a949a786`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- purple-ssh
