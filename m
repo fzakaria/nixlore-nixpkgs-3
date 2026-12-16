@@ -1,53 +1,33 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "Alexander Bantyev" <balsoft@balsoft.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] intel-oneapi-toolkit: fix hardcoded nix dir
-Date: Wed, 16 Dec 2026 16:13:45 +0000
-Message-ID: <603252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] intel-oneapi-toolkit: fix hardcoded nix dir
+Date: Wed, 16 Dec 2026 16:13:46 +0000
+Message-ID: <603252.patch.bc4ebc6dbbf1@nixpkgs.nixlore.dev>
+In-Reply-To: <603252@nixpkgs.nixlore.dev>
+References: <603252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603252/commits/bc4ebc6dbbf1b559584b2c50d7a05fe2ada28f3e
 X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216161345.fmnN5RsTzD0disRh2ZaTQQIEywhl31FqrVt9pUtvYe0@z>
 
-Use $NIX_STORE_DIR instead of hardcoding /nix. Note that we don't
-actually need anything in /nix apart from the store dir itself.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Use $NIX_STORE instead of hardcoding /nix. Note that we don't actually
+need anything in /nix apart from the store dir itself.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603252
-base-commit: e6d7b569a8dedc61e74ccc84062d75e832931358
+ pkgs/by-name/in/intel-oneapi-toolkit/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/in/intel-oneapi-toolkit/package.nix b/pkgs/by-name/in/intel-oneapi-toolkit/package.nix
+index 5eb03d4b1621..7ef83c290ef2 100644
+--- a/pkgs/by-name/in/intel-oneapi-toolkit/package.nix
++++ b/pkgs/by-name/in/intel-oneapi-toolkit/package.nix
+@@ -271,7 +271,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ln -s "${glibc}/lib/"* fhs-root/lib64/
+     bwrap \
+       --bind fhs-root / \
+-      --bind /nix /nix \
++      --bind "$NIX_STORE" "$NIX_STORE" \
+       --ro-bind /bin /bin \
+       --dev /dev \
+       --proc /proc \
