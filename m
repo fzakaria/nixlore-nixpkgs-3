@@ -1,38 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpd-notification: 0.9.4 -> ffmpeg-7
-Date: Fri, 18 Dec 2026 21:13:11 +0000
-Message-ID: <604409.patch.8dde85b60afa@nixpkgs.nixlore.dev>
-In-Reply-To: <604409@nixpkgs.nixlore.dev>
-References: <604409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mautrix-zulip: init at 25.11-unstable-2026-11-25
+Date: Wed, 16 Dec 2026 19:15:11 +0000
+Message-ID: <603361.patch.4acdea7efccf@nixpkgs.nixlore.dev>
+In-Reply-To: <603361@nixpkgs.nixlore.dev>
+References: <603361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604409/commits/8dde85b60afa37d89ef6f2174d7765f128443cde
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603361/commits/4acdea7efccf710567abfc0b02e8c725c4d07cce
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mp/mpd-notification/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ma/mautrix-zulip/package.nix | 46 +++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/ma/mautrix-zulip/package.nix
 
-diff --git a/pkgs/by-name/mp/mpd-notification/package.nix b/pkgs/by-name/mp/mpd-notification/package.nix
-index 8f172398b6fc..6b146863fecf 100644
---- a/pkgs/by-name/mp/mpd-notification/package.nix
-+++ b/pkgs/by-name/mp/mpd-notification/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mpd-notification";
--  version = "0.9.4";
-+  version = "ffmpeg-7";
- 
-   src = fetchFromGitHub {
-     owner = "eworm-de";
-     repo = "mpd-notification";
-     rev = finalAttrs.version;
--    hash = "sha256-MzQX4rR+aGUNkKCGE+NuFTOM1TnPvT1dgYqSXZOD+GA=";
-+    hash = "sha256-i0671GeWj3P9c+A1NjbUqbCBbWsQUbLRVokjivjc2P0=";
-   };
- 
-   nativeBuildInputs = [
+diff --git a/pkgs/by-name/ma/mautrix-zulip/package.nix b/pkgs/by-name/ma/mautrix-zulip/package.nix
+new file mode 100644
+index 000000000000..390d9a34fda5
+--- /dev/null
++++ b/pkgs/by-name/ma/mautrix-zulip/package.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "mautrix-zulip";
++  # mautrix-zulip hasn't seen releases since 2025, but there are important changes like
++  # bumps to mautrix-go
++  version = "25.11-unstable-2026-11-25";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "mautrix";
++    repo = "zulip";
++    rev = "6ead0e6332e7734b9343f3fa493a2f3151916bb4";
++    hash = "sha256-pgm+TPUvJFV4kSAXzWb3stTyw0hwrzhJNbyvKJ0bVUk=";
++  };
++
++  vendorHash = "sha256-EFKKYdw6lz1wl1mzkYhCzIssN6gZZeErjSxIb2LArFU=";
++
++  ldflags = [
++    "-X"
++    "main.Tag=v0.2511.0"
++  ];
++
++  # will become the default at the next release, other bridges already use it
++  tags = [ "goolm" ];
++
++  doCheck = true;
++
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
++
++  meta = {
++    homepage = "https://github.com/mautrix/zulip";
++    description = "Matrix-Zulip DM puppeting bridge";
++    license = lib.licenses.agpl3Plus;
++    maintainers = with lib.maintainers; [
++      logn
++    ];
++    mainProgram = "mautrix-zulip";
++  };
++})
