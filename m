@@ -1,19 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fail2ban-dashboard: init at 0.6.5, add service module
-Date: Wed, 16 Dec 2026 10:23:49 +0000
-Message-ID: <429780.c7767273959@nixpkgs.nixlore.dev>
-In-Reply-To: <429780@nixpkgs.nixlore.dev>
-References: <429780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.05] teamviewer: fix teamviewerd startup
+Date: Wed, 16 Dec 2026 10:38:17 +0000
+Message-ID: <603136.r6369420806@nixpkgs.nixlore.dev>
+In-Reply-To: <603136@nixpkgs.nixlore.dev>
+References: <603136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780#issuecomment-7767273959
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603136#pullrequestreview-6369420806
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216102349.hwEXpMopnkikwH-Z5Wo0H1fnMgZWF84vM_inINnMUq0@z>
 
-Thanks to the shitty github UI I missed two suggestions. :angry: 
-I already rebased and pushed, feel free to re-review. 
+Approved.
 
-Its about time we land this I think :laughing:
+LGTM, thanks mate!
+
+Reviewed-by: schembriaiden <schembriaiden@users.noreply.github.com>
