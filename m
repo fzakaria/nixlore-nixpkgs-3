@@ -1,34 +1,20 @@
-From: "Letgamer" <alexstephan005@protonmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] linux/common-config: allow drm_log
-Date: Wed, 16 Dec 2026 13:14:12 +0000
-Message-ID: <603195.patch.850897c8877a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] linux/common-config: allow drm_log
+Date: Wed, 16 Dec 2026 13:20:08 +0000
+Message-ID: <603195.r6371996478@nixpkgs.nixlore.dev>
 In-Reply-To: <603195@nixpkgs.nixlore.dev>
 References: <603195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603195/commits/850897c8877aaf9fc880243f0d5aacf307cd9a18
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603195#pullrequestreview-6371996478
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216131412.30GPRxNRiW9P58HTllUo7EQQ67WODxZvqkbvnE1Mp4Q@z>
+Message-ID: <20261216132008.IwOVLDdxBSlKOfI2MGX60tB-TX3FyvmwnDJgw_btTNo@z>
 
-added in 6.14 https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?id=f7b42442c4ac142ab5e261858cec48eb6c9c1567
----
- pkgs/os-specific/linux/kernel/common-config.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Changes requested.
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 133d4a7c4b50..810e5e1c96f5 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -507,6 +507,9 @@ let
-         AGP = lib.mkIf (with stdenv.hostPlatform; isPower || isx86) yes;
-         DRM = yes;
- 
-+        # Allow usage of DRM_Log
-+        DRM_CLIENT_LOG = whenAtLeast "6.14" yes;
-+
-         DRM_LEGACY = whenOlder "6.8" no;
- 
-         # Must be the same as CONFIG_DRM
+The PR's base branch is set to `master`, but this PR causes 1420 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
