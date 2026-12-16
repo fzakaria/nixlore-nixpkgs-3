@@ -1,56 +1,39 @@
-From: "mcnesium" <mcnesium@users.noreply.github.com>
+From: "mcnesium" <git@mcnesium.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/fosrl-pangolin: drop gerbil upholds
-Date: Wed, 16 Dec 2026 21:29:09 +0000
-Message-ID: <603415@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] The wg0-fix ExecStartPost asks systemd to restart gerbil after deleting the WireGuard interface, so gerbil recreates wg0 with the correct configuration. The command runs as the gerbil user, so polkit denies it on every fresh install:
+Date: Wed, 16 Dec 2026 21:29:10 +0000
+Message-ID: <603415.patch.4634777b2d1a@nixpkgs.nixlore.dev>
+In-Reply-To: <603415@nixpkgs.nixlore.dev>
+References: <603415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603415/commits/4634777b2d1ad8810286f564918787add84b7968
 X-GitHub-Login: mcnesium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR stops gerbil from restarting traefik in the middle of a switch, which mad traefik then run with the old configuration.
-It also fixes the failing ExecStartPost of gerbil by prefixing the executable path with "+" which executes the process with full privileges as per [the docs](https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html)
+> systemctl[973]: Failed to restart gerbil.service: Access denied
+> gerbil.service: Control process exited, code=exited, status=4/NOPERMISSION
 
-## Things done
+The failing ExecStartPost fails gerbil, which in turn fails traefik's pending start job with result 'dependency'.
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+Running the script with the '+' prefix executes it with full privileges, so the intended self-restart works: gerbil restarts once, cleanly, and traefik starts normally.
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
-@ofborg test pangolin
-
-Fixes: #603354
-
+Assisted-by: Zed AI agent (model zai-org/GLM-5.3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603415
-base-commit: ef105f20e93209e0be96ee7c531036a4769a0299
+ nixos/modules/services/networking/pangolin.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/pangolin.nix b/nixos/modules/services/networking/pangolin.nix
+index c0f905c19342..bf80c9872fbe 100644
+--- a/nixos/modules/services/networking/pangolin.nix
++++ b/nixos/modules/services/networking/pangolin.nix
+@@ -444,7 +444,7 @@ in
+             ];
+             # will not work if the interface is renamed
+             # https://github.com/fosrl/newt/issues/37#issuecomment-3193385911
+-            ExecStartPost = lib.getExe gerbil-wg0-fix-script;
++            ExecStartPost = "+${lib.getExe gerbil-wg0-fix-script}";
+           };
+         };
+         traefik = {
