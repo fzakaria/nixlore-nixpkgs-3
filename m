@@ -1,42 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Lillecarl" <Lillecarl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-ipmi-exporter: 1.10.1 -> 1.11.1
-Date: Wed, 16 Dec 2026 13:40:23 +0000
-Message-ID: <603205.patch.3643a4ab236f@nixpkgs.nixlore.dev>
-In-Reply-To: <603205@nixpkgs.nixlore.dev>
-References: <603205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.libtmux: disable tests failing on darwin
+Date: Wed, 16 Dec 2026 12:39:54 +0000
+Message-ID: <603184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603205/commits/3643a4ab236f1b2d7c4e4008abada94d19c77543
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603184
+X-GitHub-Login: Lillecarl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216123954.LyMZUI9FAYzIWixyRnXJxJKrHcKl-GwLwzX60wOAiIM@z>
+
+`python3Packages.libtmux` 0.70.0 fails four tests on `aarch64-darwin`, so the package and its dependent `tmuxp` do not build there, and cache.nixos.org has no darwin substitute for either.
+
+- `test_long_symlinked_tmpdir_is_measured_after_resolving`, `test_server_context_manager_spares_the_default_socket` and `test_server_sessions_missing_socket_returns_empty` create unix sockets under the build directory (`/nix/var/nix/builds/nix-<id>/pytest-of-<user>/...`); on darwin those paths measure 125–128 bytes and exceed the 103-byte kernel limit for unix socket paths, raising `libtmux.exc.SocketPathTooLong`.
+- `test_unusable_tmux_tmpdir_falls_back_to_tmp` expects `/tmp/tmux-<uid>/dev`, but darwin resolves `/tmp` to `/private/tmp`.
+
+The PR skips the four tests on darwin only.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] [Package tests] at `passthru.tests`: full suite passes except the four listed above.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
 
 ---
- pkgs/by-name/pr/prometheus-ipmi-exporter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/pr/prometheus-ipmi-exporter/package.nix b/pkgs/by-name/pr/prometheus-ipmi-exporter/package.nix
-index eeb8a2448e55..abffdd880dbc 100644
---- a/pkgs/by-name/pr/prometheus-ipmi-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-ipmi-exporter/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "ipmi_exporter";
--  version = "1.10.1";
-+  version = "1.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "prometheus-community";
-     repo = "ipmi_exporter";
-     rev = "v${version}";
--    hash = "sha256-U4vkOKxHKJyfsngn2JqZncq71BohBnGM7Z1hA79YhKA=";
-+    hash = "sha256-FgPXUUh92oT2UAE3XaQSvo76AptjzPgZsBcazhJ1hJE=";
-   };
- 
--  vendorHash = "sha256-8ebarbsaHiufPEghgOlaRMouGdI1c1Yo8pjqG2bPdK8=";
-+  vendorHash = "sha256-ymKXIgY9eyuT4sh88C7ItOg9x0LBQ3/soYsuux6kSPU=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/603184
+base-commit: 7fd7a0cce80298cc4499caa744093f94ccd30bee
