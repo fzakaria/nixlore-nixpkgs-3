@@ -1,81 +1,15 @@
-From: "Ivan Tverdokhleb" <mbkchelofficialdev@gmail.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sysprint: init at 4.8.5
-Date: Wed, 16 Dec 2026 16:23:20 +0000
-Message-ID: <603256.patch.6486a213919c@nixpkgs.nixlore.dev>
-In-Reply-To: <603256@nixpkgs.nixlore.dev>
-References: <603256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.11] json-glib: fix CVE-2026-120194
+Date: Wed, 16 Dec 2026 16:23:31 +0000
+Message-ID: <601360.merged.1797438211@nixpkgs.nixlore.dev>
+In-Reply-To: <601360@nixpkgs.nixlore.dev>
+References: <601360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603256/commits/6486a213919cc26287783474099f66ccb2094dbe
-X-GitHub-Login: MBKCHEL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601360
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/sysprint/package.nix | 56 ++++++++++++++++++++++++++++
- 1 file changed, 56 insertions(+)
- create mode 100644 pkgs/by-name/sy/sysprint/package.nix
-
-diff --git a/pkgs/by-name/sy/sysprint/package.nix b/pkgs/by-name/sy/sysprint/package.nix
-new file mode 100644
-index 000000000000..2cea2c016457
---- /dev/null
-+++ b/pkgs/by-name/sy/sysprint/package.nix
-@@ -0,0 +1,56 @@
-+{
-+  lib,
-+  stdenv,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  installShellFiles,
-+  hwdata,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "sysprint";
-+  version = "4.8.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "MBKCHEL";
-+    repo = "SysPrint";
-+    tag = version;
-+    hash = "sha256-gq4O2f/biTASrfL7lyHOIeMWtYjL4jfgQe8S9tKfAaQ=";
-+  };
-+
-+  cargoLock = {
-+    lockFile = "${src}/Cargo.lock";
-+  };
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [ makeWrapper ];
-+
-+  postInstall = ''
-+    installShellCompletion \
-+      --bash --name sysprint completions/sysprint.bash \
-+      --zsh  --name _sysprint completions/_sysprint \
-+      --fish --name sysprint.fish completions/sysprint.fish
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isLinux ''
-+    wrapProgram $out/bin/sysprint \
-+      --prefix XDG_DATA_DIRS : ${hwdata}/share
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Fast and lightweight ASCII system information fetch tool";
-+    homepage = "https://github.com/MBKCHEL/SysPrint";
-+    license = lib.licenses.gpl3Only;
-+    mainProgram = "sysprint";
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    maintainers = with lib.maintainers; [
-+      amnez3a
-+      mbkchel
-+    ];
-+  };
-+}
+Merged into staging-26.11 as d3d099a6efcd839e912434df96771f2f580db50e.
