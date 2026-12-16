@@ -1,52 +1,31 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "kafu-densha" <kafu-densha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] yanone-kaffeesatz: use installFonts
-Date: Wed, 16 Dec 2026 23:04:38 +0000
-Message-ID: <603444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/printing-firefox-remote: init
+Date: Wed, 16 Dec 2026 23:14:09 +0000
+Message-ID: <600500.rc4954681153@nixpkgs.nixlore.dev>
+In-Reply-To: <600500.rc4954406690@nixpkgs.nixlore.dev>
+References: <600500@nixpkgs.nixlore.dev> <600500.rc4954406690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603444
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600500#discussion_r4954681153
+X-GitHub-Login: kafu-densha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216230438.Vxj6Ss-nnvNmHprUfJ4fLeNnOJDxIHdpd2ohGHE1Lfg@z>
 
-## Things done
+> diff --git a/nixos/tests/printing-firefox-remote.nix b/nixos/tests/printing-firefox-remote.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +    client = { ... }: {
+> +      imports = [
+> +        ./common/x11.nix
+> +      ];
+> +
+> +      environment.etc = {
+> +        "cups/lpoptions".text = "Default test-printer";
+> +        "cups/client.conf".text = ''
 
-- https://github.com/NixOS/nixpkgs/issues/495640
+Yeah command line tools work, but that wasn't the point of this test. Printing with firefox specifically worked when cups was built with gnutls and not with openssl. And I think this is something we should monitor in case this happens after a cups update as well, as it breaks intended functionality.
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+If you can't print via a browser then that's pretty important to consider before merging something into nixos-stable especially.
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/603444
-base-commit: 64ce2723f107a6c0230075129191d73e9c8e6399
+I understand that this setup is relatively uncommon but I'm sure there are certainly other people relying on printing via a remote cups server working (via firefox and not just lp).
