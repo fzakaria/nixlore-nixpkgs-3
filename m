@@ -1,49 +1,17 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] libsecret: add pkgConfigModules/testMetaPkgConfig
-Date: Wed, 16 Dec 2026 19:59:35 +0000
-Message-ID: <603385.patch.39f249e6005b@nixpkgs.nixlore.dev>
-In-Reply-To: <603385@nixpkgs.nixlore.dev>
-References: <603385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastly: enable structuredAttrs
+Date: Wed, 16 Dec 2026 19:55:26 +0000
+Message-ID: <603366.c7783788148@nixpkgs.nixlore.dev>
+In-Reply-To: <603366@nixpkgs.nixlore.dev>
+References: <603366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603385/commits/39f249e6005b25cedab5bc630e89e569a0c33f45
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603366#issuecomment-7783788148
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216195526.ZK5fGu3CwoZLzh58NeOW-7m-oyx605Srk0U7AxkFXRo@z>
 
----
- pkgs/by-name/li/libsecret/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/by-name/li/libsecret/package.nix b/pkgs/by-name/li/libsecret/package.nix
-index 1d97a2280b22..7674f28d8090 100644
---- a/pkgs/by-name/li/libsecret/package.nix
-+++ b/pkgs/by-name/li/libsecret/package.nix
-@@ -30,6 +30,7 @@
-   tpm2-tss,
-   tpm2-abrmd,
-   libsecret,
-+  testers,
- }:
- 
- assert abrmdSupport -> withTpm2Tss;
-@@ -210,6 +211,8 @@ stdenv.mkDerivation (finalAttrs: {
-         withTpm2Tss = true;
-         abrmdSupport = true;
-       };
-+
-+      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-     };
-   };
- 
-@@ -226,5 +229,9 @@ stdenv.mkDerivation (finalAttrs: {
-       else
-         glib.meta.platforms;
-     inherit (glib.meta) maintainers teams;
-+    pkgConfigModules = [
-+      "libsecret-1"
-+      "libsecret-unstable"
-+    ];
-   };
- })
+That used to be my position of choice until another committer asked me to move it away from there, but I guess you can't make everyone happy. Anyway, I pushed a new version.
+Note that they are going away for go packages anyway after https://github.com/NixOS/nixpkgs/pull/580477 lands (in a followup PR).
