@@ -1,63 +1,60 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] bulwark: 1.14.2 -> 1.22.1, nixos/bulwark: remove default policies and refer to upstream; update upstream config references, bulwark-plugins: add missing plugins from extension store, bulwark-plugins: update
-Date: Fri, 27 Nov 2026 17:03:01 +0000
-Message-ID: <574920.rc4721977738@nixpkgs.nixlore.dev>
-In-Reply-To: <574920.patch.77b863a17eb4@nixpkgs.nixlore.dev>
-References: <574920@nixpkgs.nixlore.dev> <574920.patch.77b863a17eb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/80] cjson: fix CVE-2026-16554, CVE-2026-67215, CVE-2026-67216, CVE-2026-67217
+Date: Wed, 16 Dec 2026 21:29:40 +0000
+Message-ID: <603416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#discussion_r4721977738
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603416
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127170301.qxTo20I7jh_0mPmaGi3qBwzRPA6Dy6rorysJ_shJXlA@z>
+Message-ID: <20261216212940.lB-UWMJ3v_c8_w39aTMn_WHO-ivVGYfFVdvnG2TnrMg@z>
 
-> diff --git a/nixos/modules/services/web-apps/bulwark.nix b/nixos/modules/services/web-apps/bulwark.nix
-> @@ -28,23 +39,54 @@ let
-> [...]
-> +
-> +  merge_level =
-> +    parent_name: v:
-> +    mapAttrs' (child_name: child_value: nameValuePair "${parent_name}_${child_name}" child_value) v;
-> +  flatten =
-> +    attrs: concatMapAttrs (n: v: if isAttrs v then flatten (merge_level n v) else { ${n} = v; }) attrs;
-> +
-> +  credentials = filterAttrsRecursive (n: v: isAttrs v || (hasSuffix "File" n && v != null)) {
+Backport the fixes Debian carries in cjson 1.7.19-3:
+1. CVE-2026-16554 guards the print_string_ptr counters against overflow on 32-bit platforms
+2. CVE-2026-67215 caps JSON Patch graft depth at the parser nesting limit
+3. CVE-2026-67216 avoids the exponential recursive comparison in cJSON_Compare
+4. CVE-2026-67217 applies JSON Patch arrays atomically
 
-This filter here is causing your inifinite recursion issue with the `signingKeyFile`. 
+The upstream fixes are still open pull requests, so these local patches keep the package at the current release while including the fixes.
 
-If you filter out derivations it doesn't recurse anymore:
+Assisted-by: DeepSeek Harness (DeepSeek-V4.1-Flash)
 
-```shell
-nix-repl> :p lib.filterAttrsRecursive (n: v: (lib.isAttrs v && !lib.isDerivation v)  || (lib.hasSuffix "File" n && v != null)) { settings = systemEval.config.services.bulwark.settings; } 
-{
-  settings = {
-    branding = { };
-    domainBranding = «repeated»;
-    jmapServers = «repeated»;
-    oauth = «error: The option `services.bulwark.settings.oauth.clientId' was accessed but has no value defined. Try setting the option.»;
-    pluginSigningKeyFile = {
-      drvAttrs = {
-        passAsFile = [ "buildCommand" ];
-      };
-      meta = {
-        identifiers = {
-          cpeParts = «repeated»;
-          purlParts = «repeated»;
-          v1 = {
-            cpeParts = «repeated»;
-          };
-        };
-        problems = «repeated»;
-      };
-      passAsFile = [ "buildCommand" ];
-      passthru = «repeated»;
-    };
-  };
-}
-```
+## Things done
 
-But as you can see it doesn't do what is expected. It spits out the attributes attached to the derivation instead.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Perhaps that option shouldn't be in `settings`. As far as I understand that keyfile doesn't have to be exposed to the application?
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603416
+base-commit: 2b82c1b41412fe25ba4fa6dd906fc0b85f6e985e
