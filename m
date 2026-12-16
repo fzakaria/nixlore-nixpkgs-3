@@ -2,14 +2,14 @@ From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] obs-studio-plugins: update 6 plugins to latest
 Date: Wed, 16 Dec 2026 11:49:26 +0000
-Message-ID: <503182.c7769619398@nixpkgs.nixlore.dev>
+Message-ID: <503182.closed.1797421766@nixpkgs.nixlore.dev>
 In-Reply-To: <503182@nixpkgs.nixlore.dev>
 References: <503182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503182#issuecomment-7769619398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503182
 X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR has been superseded :)
+Closed without merging.
