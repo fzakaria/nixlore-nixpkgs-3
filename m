@@ -1,15 +1,26 @@
-From: "flaviut" <flaviut@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] apache-orc: enable strictDeps, structuredAttrs, clean up, add cmakeConfigModules
-Date: Wed, 16 Dec 2026 20:40:43 +0000
-Message-ID: <603380.r6379983592@nixpkgs.nixlore.dev>
-In-Reply-To: <603380@nixpkgs.nixlore.dev>
-References: <603380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.11] json-glib: fix CVE-2026-120194
+Date: Wed, 16 Dec 2026 16:15:50 +0000
+Message-ID: <601360.r6375329123@nixpkgs.nixlore.dev>
+In-Reply-To: <601360@nixpkgs.nixlore.dev>
+References: <601360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603380#pullrequestreview-6379983592
-X-GitHub-Login: flaviut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601360#pullrequestreview-6375329123
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216161550._QuNq2dPifguBQ9j_Hte62wVOsT4apegi8y9zIEA2Uo@z>
 
-Have you considered instead patching .cmake files in this package to remove `NO_DEFAULT_PATH` from `find_path(` so that these can be set up the conventional way instead of being force-overridden?
+Approved.
+
+- Change should be acceptable for the release
+- After rebasing on the merge base between `release-26.11` and `staging-26.11` (58783916956033374705897fdee2b5c3d3a6cb02 at the time of writing), built on platform:
+  - `x86_64-linux` — `json-glib`, `json-glib.tests`, `ibus`
+  - `aarch64-linux` — `json-glib`, `json-glib.tests`, `ibus`
+  - `aarch64-darwin` — `json-glib`
+
+Security tracker issue: https://github.com/NixOS/nixpkgs/issues/581718
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
