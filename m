@@ -1,58 +1,36 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] chromium,chromedriver: 159.0.8154.58 -> 159.0.8154.107
-Date: Wed, 16 Dec 2026 12:27:32 +0000
-Message-ID: <603022.r6371104447@nixpkgs.nixlore.dev>
-In-Reply-To: <603022@nixpkgs.nixlore.dev>
-References: <603022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simplex-chat-desktop: 7.1.5 -> 7.1.7
+Date: Wed, 16 Dec 2026 12:28:17 +0000
+Message-ID: <603170.c7770646123@nixpkgs.nixlore.dev>
+In-Reply-To: <603170@nixpkgs.nixlore.dev>
+References: <603170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603022#pullrequestreview-6371104447
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603170#issuecomment-7770646123
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-## `nixpkgs-review` result
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Command: `nixpkgs-review pr 603170 --tests`
+Commit: [`a9e720dc17b3da4249647edfaa7d5e38e21613e3`](https://github.com/NixOS/nixpkgs/commit/a9e720dc17b3da4249647edfaa7d5e38e21613e3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a9e720dc17b3da4249647edfaa7d5e38e21613e3..pull/603170/head))
+Merge: [`3827cc117f3253d917a47c986feb8de895683ae4`](https://github.com/NixOS/nixpkgs/commit/3827cc117f3253d917a47c986feb8de895683ae4)
 
-Command: `nixpkgs-review pr 603022 --additional-package chromium.tests`
-Commit: `6b0009baebc7bd5b7346228a1b351015bb1377b3`
+Triggered by @TerryGarcia (159372832)
+Logs: https://github.com/TerryGarcia/nixpkgs-review-gha/actions/runs/49796137439/attempts/1
 
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  ✅ 1 test built:
+- simplex-chat-desktop
 
-- chromium.tests.nixos
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-  ✅ 24 packages built:
-
-- chromedriver
-- percollate
-- grafana-kiosk
-- selendroid
-- vivliostyle
-- undetected-chromedriver
-- wayback
-- vhs
-- single-file-cli
-- google-lighthouse
-- html2pdf
-- chromium
-- selenium-server-standalone
-- decktape
-- mermaid-filter
-- mermaid-cli
-- puppeteer-cli
-- repath-studio
-- flaresolverr
-- gotenberg
-- sitespeed-io
-- tinymediamanager
-- sharedown
-- authentik
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+- simplex-chat-desktop
