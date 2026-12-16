@@ -1,41 +1,18 @@
-From: "Malte Voos" <git@mal.tc>
+From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] guestfs-tools: add qemu to PATH of virt-builder and virt-sparsify
-Date: Wed, 16 Dec 2026 13:35:40 +0000
-Message-ID: <603203.patch.20375bedda9e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libguestfs: 1.56.2 -> 1.60.1, libguestfs-appliance: 1.56.0 -> 1.61.7, guestfs-tools: 1.52.3 -> 1.56.1
+Date: Wed, 16 Dec 2026 17:52:15 +0000
+Message-ID: <603203.r6377035199@nixpkgs.nixlore.dev>
 In-Reply-To: <603203@nixpkgs.nixlore.dev>
 References: <603203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603203/commits/20375bedda9e8bcb29256d6c3bf88b114b8a01dc
-X-GitHub-Login: malte-v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603203#pullrequestreview-6377035199
+X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216175215.LtkGHzuhhDDzcgQTebyz8a3XihGjPRALpsYHeWBZacs@z>
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/gu/guestfs-tools/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/gu/guestfs-tools/package.nix b/pkgs/by-name/gu/guestfs-tools/package.nix
-index da9bd3f516a8..6f4ffd401b7a 100644
---- a/pkgs/by-name/gu/guestfs-tools/package.nix
-+++ b/pkgs/by-name/gu/guestfs-tools/package.nix
-@@ -105,6 +105,7 @@ stdenv.mkDerivation (finalAttrs: {
-         lib.makeBinPath [
-           curl
-           gnupg
-+          qemu
-         ]
-       }:$out/bin \
-       --suffix VIRT_BUILDER_DIRS : /etc:$out/etc
-@@ -117,6 +118,9 @@ stdenv.mkDerivation (finalAttrs: {
-           libguestfs-with-appliance
-         ]
-       }
-+
-+    wrapProgram $out/bin/virt-sparsify \
-+      --prefix PATH : ${lib.makeBinPath [ qemu ]}
-   '';
- 
-   passthru.updateScript = gitUpdater {
+Reviewed-by: randomizedcoder <randomizedcoder@users.noreply.github.com>
