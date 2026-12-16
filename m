@@ -1,13 +1,13 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "faretek1" <faretek1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rhash: 1.4.6 -> 1.4.7
-Date: Wed, 16 Dec 2026 20:24:47 +0000
-Message-ID: <602530.c7784625567@nixpkgs.nixlore.dev>
-In-Reply-To: <602530@nixpkgs.nixlore.dev>
-References: <602530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: kde-thumbnailer-apk: init at 2.0
+Date: Wed, 16 Dec 2026 20:25:07 +0000
+Message-ID: <597654.c7784635689@nixpkgs.nixlore.dev>
+In-Reply-To: <597654@nixpkgs.nixlore.dev>
+References: <597654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602530#issuecomment-7784625567
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597654#issuecomment-7784635689
+X-GitHub-Login: faretek1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 602530 --package rhash`
-Commit: `847ad949f16002f9ba021b7fde3aeaf92f882010`
+Command: `nixpkgs-review pr 597654`
+Commit: `c967b8b7fd90f2e658e1b11cf2d45f04f582f9af`
 
 ---
 ### `x86_64-linux`
 
   ✅ 1 package built:
 
-- rhash
+- kdePackages.kde-thumbnailer-apk
