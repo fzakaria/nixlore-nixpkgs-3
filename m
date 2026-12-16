@@ -1,33 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pmdlang" <pmdlang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.coffea: 2026.11.0 -> 2026.12.0
-Date: Wed, 16 Dec 2026 10:07:33 +0000
-Message-ID: <603132@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] pmd-lang: init at 1.0.28
+Date: Wed, 16 Dec 2026 10:07:56 +0000
+Message-ID: <603133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603132
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603133
+X-GitHub-Login: pmdlang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216100733.AZo24m9Sol89NiSU_2B-zG47aIPRGGxx4dXDHeNQ3Cc@z>
+Message-ID: <20261216100756.dpquPCFwJxJCv-1ePVqniGHQaJHVgj7faXEBB2ZbK7c@z>
 
-
-Diff: https://github.com/scikit-hep/coffea/compare/v2026.11.0...v2026.12.0
-Changelog: https://github.com/scikit-hep/coffea/releases/tag/v2026.12.0
-
-cc @veprbl
+Add pmd-lang 1.0.28, the Pmd programming language toolchain (https://pmdlang.com, https://github.com/PMD-Lang/pmd).
 
 ## Things done
 
 - [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -40,7 +36,6 @@ cc @veprbl
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
 [nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
 [CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
 [automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
 [lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
@@ -52,5 +47,5 @@ cc @veprbl
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603132
+GitHub: https://github.com/NixOS/nixpkgs/pull/603133
 base-commit: d1500c6f1c515db171197cc41d204d4b8a957cc1
