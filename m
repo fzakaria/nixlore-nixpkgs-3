@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Inventory of Crypto libraries
-Date: Wed, 16 Dec 2026 13:35:51 +0000
-Message-ID: <598096.c7772530924@nixpkgs.nixlore.dev>
-In-Reply-To: <598096@nixpkgs.nixlore.dev>
-References: <598096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monocle: 1.6.2 -> 1.6.3
+Date: Wed, 16 Dec 2026 13:36:19 +0000
+Message-ID: <602953.c7772546134@nixpkgs.nixlore.dev>
+In-Reply-To: <602953@nixpkgs.nixlore.dev>
+References: <602953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598096#issuecomment-7772530924
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602953#issuecomment-7772546134
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We still want 0.23.48 so that rustls *defaults* to PQC algorithms on TLS 1.3. Iirc older versions don't yet do that even when built against aws-lc. When it uses aws-lc from nixpkgs, the attack surface against rustls itself shrinks, but that doesn't yet make it entirely unproblematic. Of course it is much less of a problem than ring, for which we don't have *any* meaningful way to update the package or its algorithm implementation in nixpkgs.
+darwin builder is acting funny but linux builds passes just fine https://github.com/stepbrobd/nixpkgs-review-gha/actions/runs/49804085991
