@@ -1,33 +1,54 @@
-From: "Letgamer" <alexstephan005@protonmail.com>
+From: "jonasfa" <jonasfa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux/common-config: allow drm_log
-Date: Wed, 16 Dec 2026 13:14:03 +0000
-Message-ID: <603195.patch.850897c8877a@nixpkgs.nixlore.dev>
-In-Reply-To: <603195@nixpkgs.nixlore.dev>
-References: <603195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] android-cli: improve passthru.updateScript
+Date: Wed, 16 Dec 2026 12:01:39 +0000
+Message-ID: <603168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603195/commits/850897c8877aaf9fc880243f0d5aacf307cd9a18
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603168
+X-GitHub-Login: jonasfa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216120139.e-ZJ-YNXnQXtvfDXsP-OCHGlgVNpCHXAcdkm-WDWyo0@z>
 
-added in 6.14 https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?id=f7b42442c4ac142ab5e261858cec48eb6c9c1567
+Improve `android-cli`'s passthru.updateScript: replace parsing the release notes markdown with a properties file, which should be more trustworthy.
+
+Tested locally with `$ nix-update android-cli --use-update-script`
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 133d4a7c4b50..810e5e1c96f5 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -507,6 +507,9 @@ let
-         AGP = lib.mkIf (with stdenv.hostPlatform; isPower || isx86) yes;
-         DRM = yes;
- 
-+        # Allow usage of DRM_Log
-+        DRM_CLIENT_LOG = whenAtLeast "6.14" yes;
-+
-         DRM_LEGACY = whenOlder "6.8" no;
- 
-         # Must be the same as CONFIG_DRM
+GitHub: https://github.com/NixOS/nixpkgs/pull/603168
+base-commit: fda8e415709baba6e38eb74fe7cca1f47f36ff4a
