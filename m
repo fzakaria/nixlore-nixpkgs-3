@@ -1,88 +1,58 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "Sander-Mirck" <Sander-Mirck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cartero: request body text fields are broken
-Date: Mon, 09 Nov 2026 21:56:00 +0000
-Message-ID: <585720@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apery: fix build by using material evaluator
+Date: Wed, 16 Dec 2026 18:46:34 +0000
+Message-ID: <603340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/585720
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603340
+X-GitHub-Login: Sander-Mirck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261109215600.wgzcL30-n6NOakodXS-jMzwMerVMRGqYbMzy9SHNo8g@z>
+Message-ID: <20261216184634.DaQaRJa56rI2ZqTYhAVOgSbQE1PR7oZ2Sgx2t6AmmbQ@z>
 
-### Nixpkgs version
+## Summary
 
-- Stable (26.11)
+`apery` does not build at all right now: `nix build .#apery.src` fails while fetching the `eval/20190617` submodule from Bitbucket (`fatal: could not read Username for 'https://bitbucket.org'`). That repository returns HTTP 410 — it is gone, and I could not find a mirror of it.
 
-### Describe the bug
+The default `kppt` evaluator in apery loads `KPP.bin`/`KKP.bin` from that submodule. Upstream also ships a `material` evaluator that needs no external files, and its README documents building with it when you do not have the evaluation file. This PR switches the package to that configuration (`--no-default-features --features=material`) and drops `fetchSubmodules`.
 
-There is no cursor and I cannot enter anything into the text fields for JSON, XML and raw request bodies.
-I am running the latest version of cartero (26.0)
+Trade-off, stated plainly: the engine plays weaker with `material` than with the `kppt` weights. But weaker-and-building beats not-building. A release-note entry under *Backward Incompatibilities* in `rl-2705.section.md` flags the change. If the evaluation binaries ever reappear upstream, `kppt` can be restored easily; if you'd rather drop the package than ship a weaker engine, that's fine with me too — it's your call as maintainer, [@kachick](https://github.com/kachick).
 
-### Steps to reproduce
+How I verified (x86_64-linux, sandbox on):
 
-1. Open cartero
-2. Switch to the body tab
-3. Select JSON, XML or raw
-4. Try to enter something
+- `nix build .#apery` — passes, including the 78 upstream tests and the existing `installCheckPhase`
+- `nix build .#apery.src` — passes (this is what was broken)
+- `./result/bin/apery` with `isready` / `go byoyomi 1000` — replies `readyok` and a `bestmove`
 
-### Minimal reproducer
+Applies cleanly on top of current `master`.
 
-```nix
+## Things done
 
-```
+- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
+- [x] Follows the automation/AI policy.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See nixpkgs-review usage.
+  - [ ] Package tests at `passthru.tests`.
+  - [ ] NixOS tests in `nixos/tests`.
+  - [ ] Tests in `lib/tests` or `pkgs/test` for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-### Expected behaviour
+## Disclosure (automation/AI policy)
 
-It should work.
+This PR was prepared with LLM assistance: OpenCode (Muse Ember 1.1). I reviewed the diff, ran the builds and tests cited above myself, and I'm responsible for answering review questions about it. The commit carries the corresponding `Assisted-by:` trailer; this note is the separate disclosure for the PR description (§Transparency).
 
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.2.10, NixOS, 26.05 (Yarara), 26.05.20261015.26f4107`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.9`
- - channels(root): `""`
- - nixpkgs: `/nix/store/z7wljwvrnj7dxl6srjdg6zw4hdzlgqjz-source`
-
-### Notify maintainers
-
-@Aleksanaa @amerinor01 @0xErwin1 
+Resolves #603268
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/585720
+GitHub: https://github.com/NixOS/nixpkgs/pull/603340
+base-commit: aea103d09123d6cf09d3d2ed012f8198e95a04ff
