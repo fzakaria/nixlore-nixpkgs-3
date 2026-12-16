@@ -1,17 +1,17 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] music-assistant: 2.10.15 -> 2.10.16
-Date: Wed, 16 Dec 2026 13:00:11 +0000
-Message-ID: <601418.c7771475159@nixpkgs.nixlore.dev>
-In-Reply-To: <601418@nixpkgs.nixlore.dev>
-References: <601418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL2: 2.32.74 -> 2.32.76
+Date: Wed, 16 Dec 2026 13:00:18 +0000
+Message-ID: <603002.r6371659569@nixpkgs.nixlore.dev>
+In-Reply-To: <603002@nixpkgs.nixlore.dev>
+References: <603002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601418#issuecomment-7771475159
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603002#pullrequestreview-6371659569
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the providers.nix file needed an update
+Approved.
 
-I haven't looked into how feasible it is, but it would be nice to have the build or a test fail if the version does not match and/or the file needs an update.
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
