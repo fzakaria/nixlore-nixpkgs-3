@@ -1,46 +1,51 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] various: use fetchFromCodeberg
-Date: Wed, 16 Dec 2026 14:49:04 +0000
-Message-ID: <603208.c7774774826@nixpkgs.nixlore.dev>
-In-Reply-To: <603208@nixpkgs.nixlore.dev>
-References: <603208@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rust-analyzer-unwrapped: 2026-12-07 -> 2026-12-14
+Date: Wed, 16 Dec 2026 14:49:20 +0000
+Message-ID: <603226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603208#issuecomment-7774774826
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603226
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+https://github.com/rust-lang/rust-analyzer/releases/tag/2026-12-14
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f69e9dd`](https://github.com/Defelo/nixpkgs-review-gha/commit/f69e9dd3a835f490ecfe1c2a41b936d5c637113c))
+## Things done
 
-Command: `nixpkgs-review pr 603208`
-Commit: [`982aa09d37806b2a67e3f99492dbb1e172759114`](https://github.com/NixOS/nixpkgs/commit/982aa09d37806b2a67e3f99492dbb1e172759114) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/982aa09d37806b2a67e3f99492dbb1e172759114..pull/603208/head))
-Merge: [`03a4327ea6c5458a066ccb8ee9397555ef6f3abc`](https://github.com/NixOS/nixpkgs/commit/03a4327ea6c5458a066ccb8ee9397555ef6f3abc)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/49816636234/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- git-pages
-- ramfetch
-- guix
-- guile-hall
-- vacask
-- treedome
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- git-pages
-- ramfetch
-- guix
-- guile-hall
-- vacask
+GitHub: https://github.com/NixOS/nixpkgs/pull/603226
+base-commit: c4253936540490c7b628285993d590d892bafc1c
