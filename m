@@ -1,66 +1,19 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sphinxcontrib-mscgen: 0.6 -> 0.6-unstable-2025-03-08
-Date: Mon, 14 Dec 2026 19:46:20 +0000
-Message-ID: <602447.patch.bac03353b536@nixpkgs.nixlore.dev>
-In-Reply-To: <602447@nixpkgs.nixlore.dev>
-References: <602447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fail2ban-dashboard: init at 0.6.5, add service module
+Date: Wed, 16 Dec 2026 10:23:49 +0000
+Message-ID: <429780.c7767273959@nixpkgs.nixlore.dev>
+In-Reply-To: <429780@nixpkgs.nixlore.dev>
+References: <429780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602447/commits/bac03353b536a9d051c3640cf01c9be6226eb651
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780#issuecomment-7767273959
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216102349.hwEXpMopnkikwH-Z5Wo0H1fnMgZWF84vM_inINnMUq0@z>
 
----
- .../sphinxcontrib-mscgen/default.nix          | 25 ++++++++++++++++---
- 1 file changed, 22 insertions(+), 3 deletions(-)
+Thanks to the shitty github UI I missed two suggestions. :angry: 
+I already rebased and pushed, feel free to re-review. 
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-mscgen/default.nix b/pkgs/development/python-modules/sphinxcontrib-mscgen/default.nix
-index edb844721225..83dd0703e6e1 100644
---- a/pkgs/development/python-modules/sphinxcontrib-mscgen/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-mscgen/default.nix
-@@ -2,21 +2,40 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  fetchpatch,
-+
-+  # Build System
-   setuptools,
-+
-+  # Dependencies
-   sphinx,
-   mscgen,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "sphinxcontrib-mscgen";
--  version = "0.6";
-+  version = "0.6-unstable-2025-03-08";
-   pyproject = true;
- 
-   src = fetchPypi {
--    inherit (finalAttrs) pname version;
-+    inherit (finalAttrs) pname;
-+    version = "0.6";
-     hash = "sha256-AXfSWRq3CepT/jNOgHxiYT7vkdKZejPu/LeUqxZ8T5A=";
-   };
--
-+  patches = [
-+    # Since 2014 all builders have had the `imgpath` property, resulting in
-+    # the `if hasattr(self.builder, 'imgpath'):` check being invalid.
-+    # https://github.com/sphinx-doc/sphinx/commit/1e63f34d2eb553262ba068e1a21a29f022a7b9e4
-+    # Place outputs in the same location regardless of the output format, and
-+    # use the `format` variable directly when determing whether we need to go
-+    # through the intermediate `.eps` file format.
-+    #
-+    # TODO: Remove this patch at the next point release
-+    (fetchpatch {
-+      url = "https://github.com/sphinx-contrib/mscgen/commit/4dfa974b8b89155649c3e737e753195ae46a8645.patch";
-+      hash = "sha256-rFePFrzO5jN9akBGmgeY1TvIX7nhdMiFXEz9gr1f/PQ=";
-+    })
-+  ];
-   build-system = [ setuptools ];
- 
-   dependencies = [
+Its about time we land this I think :laughing:
