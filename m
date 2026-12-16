@@ -1,42 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go2tv: 2.9.0 -> 2.10.1
-Date: Mon, 07 Dec 2026 01:55:16 +0000
-Message-ID: <598550.patch.ea97ba9cab41@nixpkgs.nixlore.dev>
-In-Reply-To: <598550@nixpkgs.nixlore.dev>
-References: <598550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] apery: unbreak src, correct updateScript to bump cargoHash
+Date: Wed, 16 Dec 2026 19:27:19 +0000
+Message-ID: <603374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598550/commits/ea97ba9cab415670c6948153c76d50f9979e8527
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603374
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216192719.NF75i0VUheRYZjd9UMAf0uc5m_ngwGGzLGpIezJmloQ@z>
+
+Fixes #603268
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/go/go2tv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/go/go2tv/package.nix b/pkgs/by-name/go/go2tv/package.nix
-index ed7023aef8bd..17927657983b 100644
---- a/pkgs/by-name/go/go2tv/package.nix
-+++ b/pkgs/by-name/go/go2tv/package.nix
-@@ -19,16 +19,16 @@
- 
- buildGoModule rec {
-   pname = "go2tv" + lib.optionalString (!withGui) "-lite";
--  version = "2.9.0";
-+  version = "2.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "alexballas";
-     repo = "go2tv";
-     tag = "v${version}";
--    hash = "sha256-m/nBcD6zT32/FTmHeeV6POx0iU6+3oPVZOiyVwDgyHs=";
-+    hash = "sha256-7E8KY6NK7F4bgNDL7vWk7OyoZw5OF3dsuq+iBAMSY5E=";
-   };
- 
--  vendorHash = "sha256-Mm2RmqeGofF+bNZ6K3BmCOU3AG2tB4Qo5y5PQh2VloU=";
-+  vendorHash = "sha256-tsvzmzh/owZUqTWRWJrymYmNYpAM0RfFC/mB7zMw4OE=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/603374
+base-commit: cb0e684fd93ff3b0d9289da03d5d0d6257f1fe28
