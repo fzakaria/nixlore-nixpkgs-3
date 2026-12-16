@@ -1,37 +1,26 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-scene-as-transition: use `LINUX_PORTABLE` flag
-Date: Wed, 16 Dec 2026 09:03:54 +0000
-Message-ID: <603087.rc4943175431@nixpkgs.nixlore.dev>
-In-Reply-To: <603087.patch.9d506ba348ca@nixpkgs.nixlore.dev>
-References: <603087@nixpkgs.nixlore.dev> <603087.patch.9d506ba348ca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] betterleaks: 1.10.1 -> 2.0.2
+Date: Wed, 16 Dec 2026 09:13:23 +0000
+Message-ID: <603118.r6367923393@nixpkgs.nixlore.dev>
+In-Reply-To: <603118@nixpkgs.nixlore.dev>
+References: <603118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603087#discussion_r4943175431
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603118#pullrequestreview-6367923393
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216090354.P56QRiYTgHZi-LlEu86FeX4NcbwihAHN-tkF0TwFmXo@z>
 
-> diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-scene-as-transition/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-scene-as-transition/package.nix
-> @@ -24,9 +24,9 @@ stdenv.mkDerivation (finalAttrs: {
->    nativeBuildInputs = [ cmake ];
->    buildInputs = [ obs-studio ];
->  
-> -  postInstall = ''
-> -    rm -rf $out/obs-plugins $out/data
-> -  '';
-> +  cmakeFlags = [
-> +    (lib.cmakeBool "LINUX_PORTABLE" false)
+Thanks for contributing to the documentation.
 
-Dropping the `postInstall` is enough and we don't actually need this flag, it is currently unused by the new template.
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-You can confirm by looking at the logs:
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
-> 2026-12-16T08:59:29.3788468Z obs-scene-as-transition>   Manually-specified variables were not used by the project:
-> 2026-12-16T08:59:29.3788912Z obs-scene-as-transition> 
-> 2026-12-16T08:59:29.3789177Z obs-scene-as-transition>     BUILD_TESTING
-> 2026-12-16T08:59:29.3789536Z obs-scene-as-transition>     CMAKE_EXPORT_NO_PACKAGE_REGISTRY
-> 2026-12-16T08:59:29.3789895Z obs-scene-as-transition>     LINUX_PORTABLE
-> 2026-12-16T08:59:29.3790306Z obs-scene-as-transition> 
-> 2026-12-16T08:59:29.3790653Z obs-scene-as-transition>
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
