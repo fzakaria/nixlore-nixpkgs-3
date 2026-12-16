@@ -1,18 +1,67 @@
-From: "faretek1" <faretek1@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde-thumbnailer-apk: init at 2.0
-Date: Wed, 16 Dec 2026 20:14:31 +0000
-Message-ID: <597654.c7784316206@nixpkgs.nixlore.dev>
-In-Reply-To: <597654@nixpkgs.nixlore.dev>
-References: <597654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [26.05] epiphany: fix several CVEs
+Date: Wed, 16 Dec 2026 20:46:48 +0000
+Message-ID: <603403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597654#issuecomment-7784316206
-X-GitHub-Login: faretek1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603403
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216201431.BdlN7qAKwj1ME-XcIGlS1q0VR6A3ziFZEciQLBb_yqY@z>
+Message-ID: <20261216204648.NS3hOWW-DIZVynAeX82CR6PXrAKHRSRsAht_gVKQH9c@z>
 
-I can confirm that it works. I just add it to `environment.systemPackages` similarly to e.g. `kdePackages.ffmpegthumbnailer` and it works (see the fdroid and nix-on-droid apk files):
+This fixes the following security issues:
 
-https://github.com/user-attachments/assets/a55cdaed-865a-41e5-8f7d-0eb622bc371e
+CVE-2026-115683
+Closes https://github.com/NixOS/nixpkgs/issues/581364
+https://gitlab.gnome.org/GNOME/epiphany/-/work_items/2978
+
+CVE-2026-118598
+Closes https://github.com/NixOS/nixpkgs/issues/581716
+https://gitlab.gnome.org/GNOME/epiphany/-/work_items/2976
+
+CVE-2026-118599
+Closes https://github.com/NixOS/nixpkgs/issues/581717
+https://gitlab.gnome.org/GNOME/epiphany/-/work_items/2988
+
+CVE-2026-94291
+https://gitlab.gnome.org/GNOME/epiphany/-/work_items/2952
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603403
+base-commit: 5d67bbb77f884d1241d78cc7037efa20762c5294
