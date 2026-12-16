@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-rss-feed-full: 3.0.0 -> 3.0.1
-Date: Wed, 16 Dec 2026 10:35:51 +0000
-Message-ID: <602855.c7767598752@nixpkgs.nixlore.dev>
-In-Reply-To: <602855@nixpkgs.nixlore.dev>
-References: <602855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llmfit: 1.1.24 -> 1.1.26
+Date: Wed, 16 Dec 2026 10:35:52 +0000
+Message-ID: <603110.c7767599199@nixpkgs.nixlore.dev>
+In-Reply-To: <603110@nixpkgs.nixlore.dev>
+References: <603110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602855#issuecomment-7767598752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603110#issuecomment-7767599199
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +21,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
 - :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
