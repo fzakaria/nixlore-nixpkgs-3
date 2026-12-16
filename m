@@ -1,23 +1,19 @@
 From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mautrix-meta: 26.11 -> 26.12, use goolm by default
-Date: Wed, 16 Dec 2026 18:32:10 +0000
-Message-ID: <603332@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mautrix-zulip: init at 25.11-unstable-2026-11-25
+Date: Wed, 16 Dec 2026 19:15:10 +0000
+Message-ID: <603361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603361
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216183210.dHRwYE6LadthjDUESLcjDvVXLnl11VCFTKG9_751hNk@z>
+Message-ID: <20261216191510.CYfvZL70T5pdau1GNZUktw_dZbXlaRXU2FeWC-5vE5A@z>
 
-[Release post](https://mau.fi/blog/2026-12-mautrix-release/)
-[Release notes](https://github.com/mautrix/meta/releases/tag/v0.2612.0)
-[Diff](https://github.com/mautrix/meta/compare/v0.2611.0...v0.2612.0)
+Adds a package for [mautrix-twitter](https://github.com/mautrix/twitter).
 
-goolm is now the default for the mautrix ecosystem. I believe the best route is to enable it by default in nixos-unstable, and leave libolm as default for 26.11.
-
-- 26.11: #603333
+Split out & simplified from https://github.com/NixOS/nixpkgs/pull/579016.
 
 ## Things done
 
@@ -30,11 +26,11 @@ goolm is now the default for the mautrix ecosystem. I believe the best route is 
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
+  - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
@@ -54,5 +50,5 @@ goolm is now the default for the mautrix ecosystem. I believe the best route is 
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603332
+GitHub: https://github.com/NixOS/nixpkgs/pull/603361
 base-commit: 7915b642a53291e4ee34eb47b734038e33787bfb
