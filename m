@@ -1,31 +1,25 @@
-From: "thesn10" <38666407+thesn10@users.noreply.github.com>
+From: "samooyo" <samooyo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] foundry: add thesn to maintainers
-Date: Fri, 20 Nov 2026 13:16:45 +0000
-Message-ID: <590855.patch.e15e865820e9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] foundry: 1.8.6 -> 1.10.0
+Date: Wed, 16 Dec 2026 17:08:16 +0000
+Message-ID: <590855.r6376286758@nixpkgs.nixlore.dev>
 In-Reply-To: <590855@nixpkgs.nixlore.dev>
 References: <590855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590855/commits/e15e865820e9c435a33517a80acb39cd7b19d40f
-X-GitHub-Login: thesn10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590855#pullrequestreview-6376286758
+X-GitHub-Login: samooyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216170816.Tfulf14ewYNWaRN48NKW84wUCSoODVWwreYh5HK65vM@z>
 
-Assisted-by: Claude Code (claude-sonnet-5-5)
----
- pkgs/by-name/fo/foundry/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/by-name/fo/foundry/package.nix b/pkgs/by-name/fo/foundry/package.nix
-index 6f355bd4f155..cc476763fc60 100644
---- a/pkgs/by-name/fo/foundry/package.nix
-+++ b/pkgs/by-name/fo/foundry/package.nix
-@@ -114,6 +114,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       mitchmindtree
-       msanft
-       samooyo
-+      thesn
-     ];
-     platforms = lib.platforms.unix;
-   };
+Thanks! 
+
+I downloaded both `*-network-identity.json` files at that rev and confirmed their hashes match. `tempo-chainspec` searches the crate directory and every folder above it for these files, so copying them into the vendored crate is enough IMO
+
+nit: `nix-update` won't touch the tempo rev or these two hashes. On a future bump that changes the tempo rev in `Cargo.lock`, the build would still succeed but quietly use the old identity files.
+Maybe add a comment to say the URL rev must match the `tempo-chainspec` entry in `Cargo.lock`?
+
+Reviewed-by: samooyo <samooyo@users.noreply.github.com>
