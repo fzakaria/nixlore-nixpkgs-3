@@ -1,15 +1,17 @@
-From: "TheMaxMur" <TheMaxMur@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gat: 0.31.0 -> 0.32.0
-Date: Wed, 16 Dec 2026 19:03:34 +0000
-Message-ID: <594304.c7782341113@nixpkgs.nixlore.dev>
-In-Reply-To: <594304@nixpkgs.nixlore.dev>
-References: <594304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] camera-streamer: fix libcamera-related build failure
+Date: Wed, 16 Dec 2026 19:04:30 +0000
+Message-ID: <602939.c7782365733@nixpkgs.nixlore.dev>
+In-Reply-To: <602939@nixpkgs.nixlore.dev>
+References: <602939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594304#issuecomment-7782341113
-X-GitHub-Login: TheMaxMur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602939#issuecomment-7782365733
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> Patch looks good to me, the `finalAttrs` stuff improves quality of life when overriding I'm guessing?
+
+gets rid of any scoping issues that `rec` has
