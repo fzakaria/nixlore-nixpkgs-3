@@ -1,20 +1,60 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "Irgendeinwer" <Irgendeinwer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/68] R,rPackages: R 4.6.1 -> 4.6.2 and bump CRAN/BioC
-Date: Thu, 10 Dec 2026 09:46:38 +0000
-Message-ID: <598093.r6277356934@nixpkgs.nixlore.dev>
-In-Reply-To: <598093@nixpkgs.nixlore.dev>
-References: <598093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdf4qt: 1.5.2.0 -> 1.7.2.0
+Date: Wed, 16 Dec 2026 17:36:18 +0000
+Message-ID: <603294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093#pullrequestreview-6277356934
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603294
+X-GitHub-Login: Irgendeinwer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210094638.AJrXPMNyIqB3qM_F2_B9pZQKqtANoRTKdcAIweaPIHA@z>
+Message-ID: <20261216173618.ws9tqx5ipQ0vwRSxdsEXZ69jZAVc2-KO6LpHv37TOJc@z>
 
-Approved.
+Bumps PDF4QT to version 1.7.2.0. Other changes:
 
-It looks all rosy to me. ({gdscloud} fix merge pending)
+- Drop upstreamed Blend2D 0.21.x migration patch and `NIX_CFLAGS_COMPILE` workaround
+- Add clipper2 dependency
+- Patch missing QFileInfo include for Qt >= 6.12
+- Disable optional Tesseract OCR explicitly (`PDF4QT_ENABLE_OCR=false`)
+- Add `irgendeinwer` to `meta.maintainers`
 
-Reviewed-by: Kupac <Kupac@users.noreply.github.com>
+Release notes: https://github.com/JakubMelka/PDF4QT/releases/tag/v1.7.2.0
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603294
+base-commit: a263d0bc0d53e171ab48db6e0411c59436749888
