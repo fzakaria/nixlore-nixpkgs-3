@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cqlsh-rs: 0.5.18 -> 0.5.20
-Date: Wed, 16 Dec 2026 21:23:36 +0000
-Message-ID: <603412.patch.a741956cbf0a@nixpkgs.nixlore.dev>
-In-Reply-To: <603412@nixpkgs.nixlore.dev>
-References: <603412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/77] Nixos/system: make tmpfiles generation backend switchable; Nixos/system: added tmpfiles generator seedfiles; nixos/tests: tmpfiles switchable behaviour test; seedfiles: added passthru tests to verify tmpfiles generation behaviour
+Date: Wed, 16 Dec 2026 21:23:47 +0000
+Message-ID: <598753.r6380670359@nixpkgs.nixlore.dev>
+In-Reply-To: <598753@nixpkgs.nixlore.dev>
+References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603412/commits/a741956cbf0aca43bf137dd5a6dff0915204a7a2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753#pullrequestreview-6380670359
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cq/cqlsh-rs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/cq/cqlsh-rs/package.nix b/pkgs/by-name/cq/cqlsh-rs/package.nix
-index 51e710e1b853..ef0a9ee91dd6 100644
---- a/pkgs/by-name/cq/cqlsh-rs/package.nix
-+++ b/pkgs/by-name/cq/cqlsh-rs/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cqlsh-rs";
--  version = "0.5.18";
-+  version = "0.5.20";
- 
-   src = fetchFromGitHub {
-     owner = "scylladb";
-     repo = "cqlsh-rs";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ZLBMXFpjg+9PYnSKXoXmGEmKt3I23NdBddkGP7qZTOE=";
-+    hash = "sha256-/Gx41FWpshB2DVq4nzW8Hx2nEaACQyClJLfr2FQAF+A=";
-   };
- 
--  cargoHash = "sha256-A53V1jUpdhvX/+O9u1tseq3EnldClXLmScGuGgA+wK0=";
-+  cargoHash = "sha256-aWmhf4HXZwyGi5yL70XJmU1i6KSfRfWO3AVS0V++ZdM=";
- 
-   __structuredAttrs = true;
- 
+The PR's base branch is set to `staging-nixos`, but 69 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging-nixos` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging-nixos HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto 1880f3cdae30e7917dc1c1358470125111b7214b bbdc3f0704df23ff7e523a4bbb1ae7dbc204d8af
+  git push --force-with-lease
+  ```
