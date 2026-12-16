@@ -1,30 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vipinus" <vipinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysdig-cli-scanner: 1.33.0 -> 1.34.0
-Date: Wed, 16 Dec 2026 12:19:10 +0000
-Message-ID: <601221.c7770381631@nixpkgs.nixlore.dev>
-In-Reply-To: <601221@nixpkgs.nixlore.dev>
-References: <601221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] srware-iron: init at 159.0.8350-0
+Date: Wed, 16 Dec 2026 12:19:19 +0000
+Message-ID: <603177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601221#issuecomment-7770381631
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603177
+X-GitHub-Login: vipinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tembleking wants to merge this PR.
+Adds the SRWare Iron web browser from the vendor's official Debian package.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: tembleking is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: tembleking is a maintainer of all touched packages on the master branch.
+- Package: `srware-iron`
+- Version: 159.0.8350-0
+- License: unfree (binary redistribution)
+- Runs the vendor binary in `buildFHSEnv`, with its own profile directory, desktop entry and icon.
+- Does not use the vendor launcher, which writes a `chromium-devel.desktop` into the home directory.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+### Testing
+
+- `NIXPKGS_ALLOW_UNFREE=1 nix-build -A srware-iron --impure` succeeds on `x86_64-linux`.
+- `srware-iron --version` reports `Chromium 159.0.8350.0`.
+
+Prepared with AI assistance (DeepSeek agent) at the request of @vipinus.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603177
+base-commit: 768c2a66f0d8cdd4cef66495f9ec2779579bfe45
