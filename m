@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/80] ktailctl: migrate to fetchGoModules
-Date: Wed, 16 Dec 2026 21:29:46 +0000
-Message-ID: <603416.patch.c9422a0c9c4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/80] aws-lc: migrate to fetchGoModules
+Date: Wed, 16 Dec 2026 21:29:47 +0000
+Message-ID: <603416.patch.4b13ca76a4a5@nixpkgs.nixlore.dev>
 In-Reply-To: <603416@nixpkgs.nixlore.dev>
 References: <603416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603416/commits/c9422a0c9c4d1a6143e59126a7e00a5200a97826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603416/commits/4b13ca76a4a520c528513824333f963337d04493
 X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,39 +14,35 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/kt/ktailctl/package.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ pkgs/by-name/aw/aws-lc/package.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/kt/ktailctl/package.nix b/pkgs/by-name/kt/ktailctl/package.nix
-index aa88c8d1218b..3d4ad6a99135 100644
---- a/pkgs/by-name/kt/ktailctl/package.nix
-+++ b/pkgs/by-name/kt/ktailctl/package.nix
-@@ -1,7 +1,7 @@
- {
--  buildGo127Module,
-   cmake,
-   fetchFromGitHub,
-+  fetchGoModules,
-   git,
-   go_1_27,
+diff --git a/pkgs/by-name/aw/aws-lc/package.nix b/pkgs/by-name/aw/aws-lc/package.nix
+index 68308ab2af9b..009fa155896a 100644
+--- a/pkgs/by-name/aw/aws-lc/package.nix
++++ b/pkgs/by-name/aw/aws-lc/package.nix
+@@ -2,7 +2,7 @@
    lib,
-@@ -22,13 +22,12 @@ let
-     hash = "sha256-MZlzzMy1unm3xWtkJhMBy3rE7g1dAUEBPk4CA/VpchM=";
-   };
+   stdenv,
+   fetchFromGitHub,
+-  buildGoModule,
++  fetchGoModules,
+   cmake,
+   ninja,
+   go,
+@@ -85,11 +85,10 @@ stdenv.mkDerivation (finalAttrs: {
+     rust-bindgen
+   ];
  
--  goModules =
--    (buildGo127Module {
--      pname = "ktailctl-go-wrapper";
--      inherit src version;
--      modRoot = "src/tailscale/wrapper";
--      vendorHash = "sha256-MnaVaQ2rJDH2EwiuAJms+KdMde4T/js2Q8ktvDNYExg=";
+-  goDeps =
+-    (buildGoModule {
+-      inherit (finalAttrs) pname version src;
+-      vendorHash = "sha256-495bUr3Cuo7kuhuNLMVhrVg9NXTAXyFmnXRmBrCHovA=";
 -    }).goModules;
-+  goModules = fetchGoModules {
-+    pname = "ktailctl-go-wrapper";
-+    inherit src version;
-+    modRoot = "src/tailscale/wrapper";
-+    hash = "sha256-MnaVaQ2rJDH2EwiuAJms+KdMde4T/js2Q8ktvDNYExg=";
++  goDeps = fetchGoModules {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-495bUr3Cuo7kuhuNLMVhrVg9NXTAXyFmnXRmBrCHovA=";
 +  };
- in
- stdenv.mkDerivation {
-   pname = "ktailctl";
+ 
+   # it seems that ENABLE_DIST_PKG rejects apple because of symbol versioning,
+   # but we disable symbol versioning ourselves.
