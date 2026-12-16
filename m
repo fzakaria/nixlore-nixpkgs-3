@@ -1,41 +1,17 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rust-analyzer-unwrapped: 2026-12-07 -> 2026-12-14
-Date: Wed, 16 Dec 2026 14:49:21 +0000
-Message-ID: <603226.patch.41a24903a6ad@nixpkgs.nixlore.dev>
-In-Reply-To: <603226@nixpkgs.nixlore.dev>
-References: <603226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sqlite: 3.54.1 -> 3.55.0, improve version handling
+Date: Wed, 16 Dec 2026 14:49:22 +0000
+Message-ID: <603045.c7774783505@nixpkgs.nixlore.dev>
+In-Reply-To: <603045@nixpkgs.nixlore.dev>
+References: <603045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603226/commits/41a24903a6add05e73847f41c410a9573c939f77
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603045#issuecomment-7774783505
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> What's the expectation on backporting this? Trying to determine if #602903 will need to be backported.
 
-diff --git a/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix b/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
-index 66e4f33c4b65..dcc0d37af583 100644
---- a/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
-+++ b/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
-@@ -15,15 +15,15 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rust-analyzer-unwrapped";
--  version = "2026-12-07";
-+  version = "2026-12-14";
- 
--  cargoHash = "sha256-fNsGx1llOkvN7ojjNwoCSpCTDGt0zr3JGYUZEETQrZk=";
-+  cargoHash = "sha256-dlKrCvX0BVwY0LonYoKQVJf7p0BCHLdQdOsmIpdeahU=";
- 
-   src = fetchFromGitHub {
-     owner = "rust-lang";
-     repo = "rust-analyzer";
-     rev = finalAttrs.version;
--    hash = "sha256-fNGYi66o5X8i9zzaIiTPjlUW5mekpgVaQsP/JjhEMxU=";
-+    hash = "sha256-qQ9AgsSQTbAjZoMswLVI6NJkX8BhGL7+cxvUCBKeKvg=";
-   };
- 
-   cargoBuildFlags = [
+unsure. supposedly CVE-2026-119586 is fixed by this release, but we had already backported patches for that. happy to hear other thoughts; no strong opinions in any direction from our side. we have backported non-patch sqlite updates before for security fixes.
