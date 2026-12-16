@@ -1,16 +1,15 @@
-From: "pmdlang" <pmdlang@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pmd-lang: init at 1.0.28
-Date: Wed, 16 Dec 2026 10:08:05 +0000
-Message-ID: <603133.c7766848381@nixpkgs.nixlore.dev>
-In-Reply-To: <603133@nixpkgs.nixlore.dev>
-References: <603133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llmfit: 1.1.24 -> 1.1.26
+Date: Wed, 16 Dec 2026 10:43:22 +0000
+Message-ID: <603110.merged.1797417802@nixpkgs.nixlore.dev>
+In-Reply-To: <603110@nixpkgs.nixlore.dev>
+References: <603110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603133#issuecomment-7766848381
-X-GitHub-Login: pmdlang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603110
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216100805.fIUY1VWGN_3-3rz8KHP7DMO-VZ71DTahuwteDFNQP-c@z>
 
-@ofborg build pmd-lang
+Merged into master as e686cfa835eff86f741063b05d5ce869f4c1eb9f.
