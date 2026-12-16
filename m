@@ -1,43 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.certbot: 5.10.0 -> 5.12.0
-Date: Tue, 15 Dec 2026 23:22:47 +0000
-Message-ID: <602993.patch.345b30f93f59@nixpkgs.nixlore.dev>
-In-Reply-To: <602993@nixpkgs.nixlore.dev>
-References: <602993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moletun: init at 2.3.1
+Date: Wed, 16 Dec 2026 15:37:29 +0000
+Message-ID: <603180.rc4948576965@nixpkgs.nixlore.dev>
+In-Reply-To: <603180.patch.e73a5c38592f@nixpkgs.nixlore.dev>
+References: <603180@nixpkgs.nixlore.dev> <603180.patch.e73a5c38592f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602993/commits/345b30f93f5920885cdc895e54b79e1a342009b2
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603180#discussion_r4948576965
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/certbot/certbot/compare/v5.10.0...v5.12.0
+> diff --git a/pkgs/by-name/mo/moletun/package.nix b/pkgs/by-name/mo/moletun/package.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +    Comment=Play LAN games with friends over the internet
+> +    Exec=$out/bin/moletun %u
+> +    Icon=mole
+> +    Terminal=false
+> +    Type=Application
+> +    Categories=Game;Network;
+> +    MimeType=x-scheme-handler/mole;
+> +    EOF
 
-Changelog: https://github.com/certbot/certbot/blob/v5.12.0/certbot/CHANGELOG.md
-(cherry picked from commit 2faf1a9dd83921475372407ed0a04ec9df4d32ff)
----
- pkgs/development/python-modules/certbot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/certbot/default.nix b/pkgs/development/python-modules/certbot/default.nix
-index ab0e48974883..2bfc922735a4 100644
---- a/pkgs/development/python-modules/certbot/default.nix
-+++ b/pkgs/development/python-modules/certbot/default.nix
-@@ -24,14 +24,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "certbot";
--  version = "5.10.0";
-+  version = "5.12.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "certbot";
-     repo = "certbot";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+XPoVRF/1RgeETGHNIzgrojMAl2JWrJQ4B+EZn3u/40=";
-+    hash = "sha256-x0DesrYsTuyGl5AwYdXUFndF1hmCx7pGfkY6DdPYut4=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/certbot";
+Please use `makeDesktopItem` and `copyDesktopItems` instead
