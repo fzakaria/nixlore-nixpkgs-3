@@ -1,42 +1,52 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.comet-ml: 3.59.0 -> 3.59.1
-Date: Sat, 19 Dec 2026 15:16:42 +0000
-Message-ID: <604162.c7869497901@nixpkgs.nixlore.dev>
-In-Reply-To: <604162@nixpkgs.nixlore.dev>
-References: <604162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.bgutil-ytdlp-pot-provider: adopt, add deno support
+Date: Wed, 16 Dec 2026 22:09:30 +0000
+Message-ID: <603427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604162#issuecomment-7869497901
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603427
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216220930.U671TSwp_BeYi8UYmATPhyenJ5w_jqhTBv0_aAm1rZY@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Adds support for running with deno instead of nodejs (see commit message), and as it's maintainerless, I want to adopt it.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+## Things done
 
-Command: `nixpkgs-review pr 604162`
-Commit: [`202241729baf5df7d9eb04f6bf665cc1dc4e3ef6`](https://github.com/NixOS/nixpkgs/commit/202241729baf5df7d9eb04f6bf665cc1dc4e3ef6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/202241729baf5df7d9eb04f6bf665cc1dc4e3ef6..pull/604162/head))
-Merge: [`d711135c0328caafc4439f8cc4a73684db8c659a`](https://github.com/NixOS/nixpkgs/commit/d711135c0328caafc4439f8cc4a73684db8c659a)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @sikmir (688044)
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/50503148292/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-:white_check_mark: 4 packages built:
-
-- python313Packages.comet-ml
-- python314Packages.comet-ml
-- python313Packages.cometx
-- python314Packages.cometx
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 4 packages built:
-
-- python313Packages.comet-ml
-- python313Packages.cometx
-- python314Packages.comet-ml
-- python314Packages.cometx
+GitHub: https://github.com/NixOS/nixpkgs/pull/603427
+base-commit: 02d6891dacf9b68b56617aa24201c5be53d5b394
