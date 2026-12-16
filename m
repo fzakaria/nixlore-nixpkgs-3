@@ -1,36 +1,50 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "TerryGarcia" <TerryGarcia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simplex-chat-desktop: 7.1.5 -> 7.1.7
-Date: Wed, 16 Dec 2026 12:28:17 +0000
-Message-ID: <603170.c7770646123@nixpkgs.nixlore.dev>
-In-Reply-To: <603170@nixpkgs.nixlore.dev>
-References: <603170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] simplex-chat-desktop: 7.1.5 -> 7.1.7
+Date: Wed, 16 Dec 2026 12:08:14 +0000
+Message-ID: <603170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603170#issuecomment-7770646123
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603170
+X-GitHub-Login: TerryGarcia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216120814.RuHXZ-lnyRFp80FdegszwhFcf79WZf3cCGX1S2yc-Mc@z>
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 603170 --tests`
-Commit: [`a9e720dc17b3da4249647edfaa7d5e38e21613e3`](https://github.com/NixOS/nixpkgs/commit/a9e720dc17b3da4249647edfaa7d5e38e21613e3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a9e720dc17b3da4249647edfaa7d5e38e21613e3..pull/603170/head))
-Merge: [`3827cc117f3253d917a47c986feb8de895683ae4`](https://github.com/NixOS/nixpkgs/commit/3827cc117f3253d917a47c986feb8de895683ae4)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Triggered by @TerryGarcia (159372832)
-Logs: https://github.com/TerryGarcia/nixpkgs-review-gha/actions/runs/49796137439/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- simplex-chat-desktop
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- simplex-chat-desktop
+GitHub: https://github.com/NixOS/nixpkgs/pull/603170
+base-commit: fda8e415709baba6e38eb74fe7cca1f47f36ff4a
