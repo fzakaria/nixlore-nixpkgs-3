@@ -1,45 +1,44 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] vdrsymbols: use installFonts
-Date: Wed, 16 Dec 2026 23:16:10 +0000
-Message-ID: <603447.patch.8c9e4362787b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] vdrsymbols: use finalAttrs
+Date: Wed, 16 Dec 2026 23:16:11 +0000
+Message-ID: <603447.patch.2092b0cb3fd1@nixpkgs.nixlore.dev>
 In-Reply-To: <603447@nixpkgs.nixlore.dev>
 References: <603447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603447/commits/8c9e4362787bdd837a27d55ad926ec2bb7dbfec8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603447/commits/2092b0cb3fd15fa17d13d6940ecbb78501183b7a
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+a
 ---
- pkgs/by-name/vd/vdrsymbols/package.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ pkgs/by-name/vd/vdrsymbols/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/vd/vdrsymbols/package.nix b/pkgs/by-name/vd/vdrsymbols/package.nix
-index 6bfbc1f51f5a..cdbb61d7e37d 100644
+index cdbb61d7e37d..fea9e9980ccf 100644
 --- a/pkgs/by-name/vd/vdrsymbols/package.nix
 +++ b/pkgs/by-name/vd/vdrsymbols/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenvNoCC,
-   fetchurl,
-+  installFonts,
+@@ -5,12 +5,12 @@
+   installFonts,
  }:
  
- stdenvNoCC.mkDerivation rec {
-@@ -13,13 +14,7 @@ stdenvNoCC.mkDerivation rec {
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "vdrsymbols";
+   version = "20100612";
+ 
+   src = fetchurl {
+-    url = "http://andreas.vdr-developer.org/fonts/download/vdrsymbols-ttf-${version}.tgz";
++    url = "http://andreas.vdr-developer.org/fonts/download/vdrsymbols-ttf-${finalAttrs.version}.tgz";
      hash = "sha256-YxB+JcDkta5are+OQyP/WKDL0vllgn0m26bU9mQ3C/Q=";
    };
  
--  installPhase = ''
--    runHook preInstall
--
--    install -Dm444 -t "$out/share/fonts/truetype" *.ttf
--
--    runHook postInstall
--  '';
-+  nativeBuildInputs = [ installFonts ];
- 
-   meta = {
-     description = "DejaVu fonts with additional symbols used by VDR";
+@@ -31,4 +31,4 @@ stdenvNoCC.mkDerivation rec {
+       publicDomain
+     ];
+   };
+-}
++})
