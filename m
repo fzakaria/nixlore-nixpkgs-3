@@ -1,50 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Jerryx0709" <Jerryx0709@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdeltachat: 2.70.0 -> 2.71.0
-Date: Wed, 16 Dec 2026 17:15:48 +0000
-Message-ID: <603285.patch.3109bea2c1e2@nixpkgs.nixlore.dev>
-In-Reply-To: <603285@nixpkgs.nixlore.dev>
-References: <603285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luau: enable tests, modernize
+Date: Wed, 16 Dec 2026 17:16:58 +0000
+Message-ID: <603281.c7779369308@nixpkgs.nixlore.dev>
+In-Reply-To: <603281@nixpkgs.nixlore.dev>
+References: <603281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603285/commits/3109bea2c1e27e8cd8231b74b733b0094d3729a6
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603281#issuecomment-7779369308
+X-GitHub-Login: Jerryx0709
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/chatmail/core/compare/v2.70.0...v2.71.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/chatmail/core/blob/v2.71.0/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603281`
+Commit: `93d06c680b4580876c1b7b80dfe08fd8c5555705`
+
 ---
- pkgs/by-name/li/libdeltachat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/li/libdeltachat/package.nix b/pkgs/by-name/li/libdeltachat/package.nix
-index 3b517bb06a2c..2d0c30e0955e 100644
---- a/pkgs/by-name/li/libdeltachat/package.nix
-+++ b/pkgs/by-name/li/libdeltachat/package.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libdeltachat";
--  version = "2.70.0";
-+  version = "2.71.0";
- 
-   src = fetchFromGitHub {
-     owner = "chatmail";
-     repo = "core";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ELtmq/i02DTt/0W3fE/nxUnKnjgwu6KLJWG9fFqKNk8=";
-+    hash = "sha256-nlLRTj8kIvj9C6D6MYhdOOM3/J9OHLfk+ZaBUaj9YBQ=";
-   };
- 
-   patches = [
-@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     pname = "chatmail-core";
-     inherit (finalAttrs) version src;
--    hash = "sha256-5ECm6y1wHNXaLiwUVoBqISbvNK6+rJ5duAp6aLDl8C4=";
-+    hash = "sha256-L9QxUYsASz06hfhU0UxAuaLMl6+jPn59DXCf7iMktUA=";
-   };
- 
-   nativeBuildInputs = [
+  ✅ 1 package built:
+
+- luau
