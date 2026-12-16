@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacsPackages.ghostel: 0.68.0 -> 0.69.0
-Date: Wed, 16 Dec 2026 21:19:42 +0000
-Message-ID: <603410.patch.a355ef435f03@nixpkgs.nixlore.dev>
-In-Reply-To: <603410@nixpkgs.nixlore.dev>
-References: <603410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/geoclue2: RFC 42 compliance
+Date: Wed, 16 Dec 2026 15:34:38 +0000
+Message-ID: <548689.rc4948533638@nixpkgs.nixlore.dev>
+In-Reply-To: <548689.patch.5d430012ea91@nixpkgs.nixlore.dev>
+References: <548689@nixpkgs.nixlore.dev> <548689.patch.5d430012ea91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603410/commits/a355ef435f03ded8f3e2dcb8965d47ebb7c088af
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548689#discussion_r4948533638
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../emacs/elisp-packages/manual-packages/ghostel/package.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/desktops/geoclue2.nix b/nixos/modules/services/desktops/geoclue2.nix
+> @@ -251,6 +350,54 @@ in
+> [...]
+> +      }
+> +      {
+> +        cond = lib.any (x: x ? isSystem) (lib.attrValues cfg.appConfig);
+> +        msg = "Obsolete option `services.geoclue2.appConfig.<name>.isSystem' is used. It was renamed to `services.geoclue2.appConfig.<name>.system'.";
+> +      }
+> +    ];
+> +
+> +    services.geoclue2.appConfig = lib.mkDefault {
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix
-index bb2b5625933e..a768a9e4bfab 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix
-@@ -58,13 +58,13 @@ in
- melpaBuild (finalAttrs: {
-   pname = "ghostel";
- 
--  version = "0.68.0";
-+  version = "0.69.0";
- 
-   src = fetchFromGitHub {
-     owner = "dakra";
-     repo = "ghostel";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HkvBuLGQIayE97UHECIAlcyXiCeR46DegN45wsnWieo=";
-+    hash = "sha256-Oy90tuKq/fXk5trOPtlAjbTuSxftKiNlgGam4f3zvAY=";
-   };
- 
-   # these can be put into mkModule, but we put them here to ease user overrideAttrs
+`mkDefault` currently applies to the whole attr set, so this doesn't merge as expected when `appConfig` is redefined with a different priority.
+
+E.g. with something like `appConfig.foo = lib.mkDefault { allowed = true; }`, all these defaults are dropped.
