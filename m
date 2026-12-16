@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongosh: 2.14.3 -> 2.14.4
-Date: Wed, 16 Dec 2026 02:04:38 +0000
-Message-ID: <602912.c7756521010@nixpkgs.nixlore.dev>
-In-Reply-To: <602912@nixpkgs.nixlore.dev>
-References: <602912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graff: 0.302.74.92 -> 0.302.74.109
+Date: Wed, 16 Dec 2026 02:04:39 +0000
+Message-ID: <602913.c7756521313@nixpkgs.nixlore.dev>
+In-Reply-To: <602913@nixpkgs.nixlore.dev>
+References: <602913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602912#issuecomment-7756521010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602913#issuecomment-7756521313
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
