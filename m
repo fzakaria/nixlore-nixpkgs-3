@@ -1,21 +1,34 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simplex-chat-desktop: 7.1.5 -> 7.1.7
+Subject: Re: [PATCH 0/1] immich: 3.4.2 -> 3.4.3
 Date: Wed, 16 Dec 2026 17:55:40 +0000
-Message-ID: <603170.r6377096362@nixpkgs.nixlore.dev>
-In-Reply-To: <603170@nixpkgs.nixlore.dev>
-References: <603170@nixpkgs.nixlore.dev>
+Message-ID: <603295.c7780468194@nixpkgs.nixlore.dev>
+In-Reply-To: <603295@nixpkgs.nixlore.dev>
+References: <603295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603170#pullrequestreview-6377096362
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603295#issuecomment-7780468194
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Simple version update, authored by the maintainer, apparently builds. Seems okay.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-It would be kinda nice from a reviewer perspective to link releases notes
+Command: `nixpkgs-review pr 603295 --additional-package immich.tests`
+Commit: `c1b14c706a572a8dc1d970d29e8e920cd2933f61`
 
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  ✅ 2 tests built:
+
+- immich.tests.immich
+- immich.tests.immich-vectorchord-reindex
+
+  ✅ 3 packages built:
+
+- immich-cli
+- immich-ml
+- immich
