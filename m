@@ -1,15 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headsetcontrol: 4.3.0 -> 4.4.0
-Date: Wed, 16 Dec 2026 15:41:06 +0000
-Message-ID: <602103.merged.1797435666@nixpkgs.nixlore.dev>
-In-Reply-To: <602103@nixpkgs.nixlore.dev>
-References: <602103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.clr-loader: fix build
+Date: Wed, 16 Dec 2026 15:41:21 +0000
+Message-ID: <603034.c7776524429@nixpkgs.nixlore.dev>
+In-Reply-To: <603034@nixpkgs.nixlore.dev>
+References: <603034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602103
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603034#issuecomment-7776524429
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7395de8c5ac1f8c6d905290887942e4ecb029012.
+pythonnet is failing with:
+```
+Checking runtime dependencies for pythonnet-3.0.5-py3-none-any.whl
+  - clr-loader<0.3.0,>=0.2.7 not satisfied by version 0.3.1
+```
+I'll take a look, but it's not a regression with this PR.
