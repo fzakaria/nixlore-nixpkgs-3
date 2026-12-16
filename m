@@ -1,31 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "squat" <squat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-repo: 2.68.1 -> 2.75
-Date: Sat, 12 Dec 2026 09:03:43 +0000
-Message-ID: <596177.c7648820334@nixpkgs.nixlore.dev>
-In-Reply-To: <596177@nixpkgs.nixlore.dev>
-References: <596177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mcp-proxy: 0.13.0 -> 0.13.3
+Date: Wed, 16 Dec 2026 09:03:24 +0000
+Message-ID: <599374.c7764938624@nixpkgs.nixlore.dev>
+In-Reply-To: <599374@nixpkgs.nixlore.dev>
+References: <599374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596177#issuecomment-7648820334
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599374#issuecomment-7764938624
+X-GitHub-Login: squat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212090343.14vpKgsHak3_MrMEwXHX4sAPdOvWuJanTSUXJv11TN0@z>
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 596177`
-Commit: `82fcf81244e4af160f04800e586e7167eccf1986`
-
----
-### `x86_64-linux`
-
-  ✅ 4 packages built:
-
-- gitRepo (git-repo)
-- tests.fetchRepoProject.manifest-demo-by-rev
-- tests.fetchRepoProject.sel4test-by-tag
-- tests.fetchRepoProject.sel4test-manifestName
+mcp-proxy upstream is already on v0.15.2. I wonder if we could update this PR to match, since v0.15.0 brought a big improvement in the form of bearer token auth for inbound HTTP connections.
