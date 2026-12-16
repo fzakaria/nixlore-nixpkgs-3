@@ -1,26 +1,25 @@
-From: "mcnesium" <mcnesium@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/pangolin: run gerbil wg0 fix as root, drop traefik upholds
-Date: Wed, 16 Dec 2026 21:29:09 +0000
-Message-ID: <603415@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cjson: fix CVE-2026-16554, CVE-2026-67215, CVE-2026-67216, CVE-2026-67217
+Date: Wed, 16 Dec 2026 21:29:40 +0000
+Message-ID: <603416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603415
-X-GitHub-Login: mcnesium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603416
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216212909.K7IqYNTNjPcZZuH28REmw9GnHe62OTzditULVdG5kyM@z>
+Message-ID: <20261216212940.t9k6lwiN8EXkB7W4ysAIz7ES_bTi0gLmzLiTwGWF-O4@z>
 
-gerbil sets `Upholds=traefik.service`, which restarts traefik whenever it stops. During a `switch-to-configuration` that changes `traefik.service`, upholds restarts traefik from the still-loaded old unit between the stop and the daemon-reload, so the newly deployed unit never starts and traefik keeps running one generation behind until restarted manually.
+Backport the fixes Debian carries in cjson 1.7.19-3:
+1. CVE-2026-16554 guards the print_string_ptr counters against overflow on 32-bit platforms
+2. CVE-2026-67215 caps JSON Patch graft depth at the parser nesting limit
+3. CVE-2026-67216 avoids the exponential recursive comparison in cJSON_Compare
+4. CVE-2026-67217 applies JSON Patch arrays atomically
 
-The upholds was load-bearing only for first boot: gerbil’s wg0-fix `ExecStartPost` calls `systemctl restart gerbil` as the `gerbil` user, which polkit denies:
+The upstream fixes are still open pull requests, so these local patches keep the package at the current release while including the fixes.
 
-    systemctl[973]: Failed to restart gerbil.service: Access denied
-    gerbil.service: Control process exited, code=exited, status=4/NOPERMISSION
-
-The failing `ExecStartPost` fails gerbil and the pending traefik start job with it because of `result='dependency'` and the upholds-triggered restart then rescued it. Prefixing the command with + runs it with full privileges (systemd.service(5)), so the intended self-restart works and first boot comes up cleanly. With the root cause fixed, the upholds is no longer needed. traefik keeps `Restart=on-failure` and `partOf=gerbil`.
-
-Tested with `nixosTests.pangolin` on x86_64-linux.
+Assisted-by: DeepSeek Harness (DeepSeek-V4.1-Flash)
 
 ## Things done
 
@@ -31,10 +30,10 @@ Tested with `nixosTests.pangolin` on x86_64-linux.
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -56,10 +55,6 @@ Tested with `nixosTests.pangolin` on x86_64-linux.
 [Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-@ofborg test pangolin
-
-Fixes: #603354
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603415
-base-commit: ef105f20e93209e0be96ee7c531036a4769a0299
+GitHub: https://github.com/NixOS/nixpkgs/pull/603416
+base-commit: 2b82c1b41412fe25ba4fa6dd906fc0b85f6e985e
