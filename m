@@ -1,49 +1,42 @@
-From: "TerryGarcia" <TerryGarcia@users.noreply.github.com>
+From: "Terry Garcia" <terry@terryg.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] simplex-chat-desktop: 7.1.5 -> 7.1.7
-Date: Wed, 16 Dec 2026 12:08:14 +0000
-Message-ID: <603170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] simplex-chat-desktop: 7.1.5 -> 7.1.7
+Date: Wed, 16 Dec 2026 12:08:15 +0000
+Message-ID: <603170.patch.a9e720dc17b3@nixpkgs.nixlore.dev>
+In-Reply-To: <603170@nixpkgs.nixlore.dev>
+References: <603170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603170/commits/a9e720dc17b3da4249647edfaa7d5e38e21613e3
 X-GitHub-Login: TerryGarcia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603170
-base-commit: fda8e415709baba6e38eb74fe7cca1f47f36ff4a
+ pkgs/by-name/si/simplex-chat-desktop/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/si/simplex-chat-desktop/package.nix b/pkgs/by-name/si/simplex-chat-desktop/package.nix
+index 23128e42da5a..3fb303c03a1e 100644
+--- a/pkgs/by-name/si/simplex-chat-desktop/package.nix
++++ b/pkgs/by-name/si/simplex-chat-desktop/package.nix
+@@ -7,16 +7,16 @@
+ 
+ let
+   pname = "simplex-chat-desktop";
+-  version = "7.1.5";
++  version = "7.1.7";
+ 
+   sources = {
+     "aarch64-linux" = fetchurl {
+       url = "https://github.com/simplex-chat/simplex-chat/releases/download/v${version}/simplex-desktop-aarch64.AppImage";
+-      hash = "sha256-jv/XxZLvfwB2n0K8pCDktptQWjDM9yAFJ42WqIGG/Hw=";
++      hash = "sha256-trS6cESQa3V0ITOxv8hJhbJSgBeu2CP3ZbPhf3+9obc=";
+     };
+     "x86_64-linux" = fetchurl {
+       url = "https://github.com/simplex-chat/simplex-chat/releases/download/v${version}/simplex-desktop-x86_64.AppImage";
+-      hash = "sha256-vDIWd1ghsNL4tNAqBESHQ8ZHerWkWByuY+H2/HpO7m0=";
++      hash = "sha256-4MPV+3wh9RldDnrsIPjCHVhvwxKY1nTYJioZK96LlMc=";
+     };
+   };
+ 
