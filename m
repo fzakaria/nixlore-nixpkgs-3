@@ -1,22 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "aliheidary1381" <aliheidary1381@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multipath-tools: enable structuredAttrs, add pkgConfigModules/testMetaPkgConfig
-Date: Wed, 16 Dec 2026 22:50:59 +0000
-Message-ID: <602783.rc4954448541@nixpkgs.nixlore.dev>
-In-Reply-To: <602783.patch.5a30196fd31b@nixpkgs.nixlore.dev>
-References: <602783@nixpkgs.nixlore.dev> <602783.patch.5a30196fd31b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fermyon-spin: 4.3.0 -> 4.3.1
+Date: Wed, 16 Dec 2026 16:26:48 +0000
+Message-ID: <603244.c7777906159@nixpkgs.nixlore.dev>
+In-Reply-To: <603244@nixpkgs.nixlore.dev>
+References: <603244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602783#discussion_r4954448541
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603244#issuecomment-7777906159
+X-GitHub-Login: aliheidary1381
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/multipath-tools/package.nix b/pkgs/by-name/mu/multipath-tools/package.nix
-> @@ -71,10 +72,15 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    doInstallCheck = true;
->  
-> +  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-
-ℹ️ pkg-config module libdmmp exists at version 0.2.0 != 0.14.3 (drv version)
+@NixOS/nixpkgs-merge-bot merge
