@@ -1,31 +1,37 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] monocle: 1.6.2 -> 1.6.3
-Date: Tue, 15 Dec 2026 21:00:54 +0000
-Message-ID: <602953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] various: use fetchFromCodeberg
+Date: Wed, 16 Dec 2026 12:03:06 +0000
+Message-ID: <603169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602953
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603169
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215210054.6qKoSV7Fi3PPSsTQkZ_gvlDG7atnOduvJyha6mhsPOA@z>
+Message-ID: <20261216120306.hvTu5f77Rx4Aafhcd8GfdcR63fq2M4luEwkBWRdOyR8@z>
 
-Diff: https://github.com/bgpkit/monocle/compare/v1.6.2...v1.6.3
+- **various: fetchgit with url codeberg.org\* -> fetchFromCodeberg**
+- **various: fetchFromGitea with domain=codeberg.org -> fetchFromCodeberg**
 
-Changelog: https://github.com/bgpkit/monocle/releases/tag/v1.6.3
+No autorenaming or llm used.
+```console
+$ rg fetchgit (rg codeberg.org --files-with-matches) -C4 -tnix
+$ rg fetchFromGitea -C4 | rg codeberg
+```
+~~Should be ideally 0 rebuilds~~ Nope because `.src` drv changes for `fetchgit -> fetchFromGithub` these are not ca derivations.
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -50,5 +56,5 @@ Changelog: https://github.com/bgpkit/monocle/releases/tag/v1.6.3
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602953
-base-commit: 6bcd4299e6118692ef95ef34896c0fbbde47520c
+GitHub: https://github.com/NixOS/nixpkgs/pull/603169
+base-commit: fda8e415709baba6e38eb74fe7cca1f47f36ff4a
