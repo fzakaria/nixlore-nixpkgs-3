@@ -1,15 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] godot_4_8: init at 4.8-stable
+Subject: Re: Build failure: apery.src
 Date: Wed, 16 Dec 2026 19:57:48 +0000
-Message-ID: <601314.merged.1797451068@nixpkgs.nixlore.dev>
-In-Reply-To: <601314@nixpkgs.nixlore.dev>
-References: <601314@nixpkgs.nixlore.dev>
+Message-ID: <603268.c7783851389@nixpkgs.nixlore.dev>
+In-Reply-To: <603268@nixpkgs.nixlore.dev>
+References: <603268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601314
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603268#issuecomment-7783851389
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 912590dfa4bbdac9931a1fb497d96d27ec215d7d.
+Thank you for letting me know! I opened a [PR](https://github.com/NixOS/nixpkgs/pull/603374) and an [upstream issue](https://github.com/HiraokaTakuya/apery_rust/issues/16).
