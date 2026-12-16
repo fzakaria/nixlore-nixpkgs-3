@@ -1,15 +1,17 @@
-From: "DeeKahy" <DeeKahy@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxer-canary-bin: 2026.1205.230414 -> 2026.1213.22758
-Date: Wed, 16 Dec 2026 22:22:42 +0000
-Message-ID: <603328.c7787709506@nixpkgs.nixlore.dev>
-In-Reply-To: <603328@nixpkgs.nixlore.dev>
-References: <603328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] neverball: update to 1.7.0-alpha.3 and add Darwin support
+Date: Wed, 16 Dec 2026 22:23:04 +0000
+Message-ID: <521749.r6381491779@nixpkgs.nixlore.dev>
+In-Reply-To: <521749@nixpkgs.nixlore.dev>
+References: <521749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603328#issuecomment-7787709506
-X-GitHub-Login: DeeKahy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521749#pullrequestreview-6381491779
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Changes requested.
+
+Please squash the update commits
