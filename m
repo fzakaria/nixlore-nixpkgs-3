@@ -1,15 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules/installer/cd-dvd/iso-image: Move config out of bash code
-Date: Wed, 16 Dec 2026 19:10:41 +0000
-Message-ID: <567389.c7782531958@nixpkgs.nixlore.dev>
-In-Reply-To: <567389@nixpkgs.nixlore.dev>
-References: <567389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-cli: improve passthru.updateScript
+Date: Wed, 16 Dec 2026 19:10:43 +0000
+Message-ID: <603168.r6378348407@nixpkgs.nixlore.dev>
+In-Reply-To: <603168@nixpkgs.nixlore.dev>
+References: <603168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567389#issuecomment-7782531958
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603168#pullrequestreview-6378348407
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A test for… what? That the installer continues to work? See all the VM tests under `nixosTests.installer` (which I have run, see the OP).
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
