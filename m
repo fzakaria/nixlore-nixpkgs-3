@@ -1,38 +1,31 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teams/ngi: drop prince213
-Date: Wed, 16 Dec 2026 09:48:14 +0000
-Message-ID: <603126@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teams/ngi: drop prince213
+Date: Wed, 16 Dec 2026 09:48:15 +0000
+Message-ID: <603126.patch.74fd24092d31@nixpkgs.nixlore.dev>
+In-Reply-To: <603126@nixpkgs.nixlore.dev>
+References: <603126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603126/commits/74fd24092d31b59246d7bf13b653fe24f5fd0731
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @prince213 for the great work you did for packaging NGI projects.
-
-I am cleaning this up so you will not be pinged for every issue and pr ngi team are involved in.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603126
-base-commit: 2c7ceda94441fda8c3c264751aac600d84ebb999
+ maintainers/team-list.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index fa3cd5c0a980..83c01d2fef1b 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -563,7 +563,6 @@ with lib.maintainers;
+       eljamm
+       ethancedwards8
+       phanirithvij
+-      prince213
+     ];
+     scope = "Maintain NGI-supported software.";
+     shortName = "NGI";
