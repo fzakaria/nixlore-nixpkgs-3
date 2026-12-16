@@ -1,39 +1,29 @@
-From: "Carl" <github@lillecarl.com>
+From: "vipinus" <vipinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.libtmux: disable tests failing on darwin
-Date: Wed, 16 Dec 2026 12:39:55 +0000
-Message-ID: <603184.patch.a41648f9c0e9@nixpkgs.nixlore.dev>
-In-Reply-To: <603184@nixpkgs.nixlore.dev>
-References: <603184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] omp: 19.6.1 -> 19.7.0
+Date: Wed, 16 Dec 2026 12:08:46 +0000
+Message-ID: <603172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603184/commits/a41648f9c0e9be27556c1f64d2ba8d4b9396dde3
-X-GitHub-Login: Lillecarl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603172
+X-GitHub-Login: vipinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216120846.c41-lSj2UkGSLXb7V5NpjAVK0_wUjLpvQZDe_n6vaZk@z>
 
-Three tests create sockets under the build directory, and the path
-exceeds the 103-byte limit for unix sockets on Darwin. One expects
-/tmp and gets /private/tmp.
+Updates `omp` from 19.6.1 to 19.7.0.
+
+- `src` hash updated
+- `cargoDeps` hash updated
+- `node_modules` output hash unchanged (verified by rebuilding the fixed-output derivation)
+- existing `postPatch` contexts still match upstream 19.7.0
+
+### Testing
+
+- `nix-build -A omp` built the `src`, `cargoDeps` and `node_modules` fixed-output derivations successfully.
+
+Prepared with AI assistance (DeepSeek agent) at the request of @vipinus.
+
 ---
- pkgs/development/python-modules/libtmux/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/development/python-modules/libtmux/default.nix b/pkgs/development/python-modules/libtmux/default.nix
-index c25eeb670aef..a54a3cbff3ea 100644
---- a/pkgs/development/python-modules/libtmux/default.nix
-+++ b/pkgs/development/python-modules/libtmux/default.nix
-@@ -61,6 +61,13 @@ buildPythonPackage (finalAttrs: {
-     "test_capture_pane_end"
-     # IndexError: list index out of range
-     "test_new_window_with_environment"
-+    # libtmux.exc.SocketPathTooLong: the socket under the build directory
-+    # exceeds the 103-byte limit for unix socket paths on Darwin
-+    "test_long_symlinked_tmpdir_is_measured_after_resolving"
-+    "test_server_context_manager_spares_the_default_socket"
-+    "test_server_sessions_missing_socket_returns_empty"
-+    # /tmp resolves to /private/tmp
-+    "test_unusable_tmux_tmpdir_falls_back_to_tmp"
-   ];
- 
-   pythonImportsCheck = [ "libtmux" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/603172
+base-commit: fda8e415709baba6e38eb74fe7cca1f47f36ff4a
