@@ -1,39 +1,21 @@
-From: "Logan Devine" <logan@zirco.dev>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mautrix-whatsapp: use goolm by default
-Date: Wed, 16 Dec 2026 17:55:26 +0000
-Message-ID: <603306.patch.3347cfbcdb36@nixpkgs.nixlore.dev>
-In-Reply-To: <603306@nixpkgs.nixlore.dev>
-References: <603306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simplex-chat-desktop: 7.1.5 -> 7.1.7
+Date: Wed, 16 Dec 2026 17:55:40 +0000
+Message-ID: <603170.r6377096362@nixpkgs.nixlore.dev>
+In-Reply-To: <603170@nixpkgs.nixlore.dev>
+References: <603170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603306/commits/3347cfbcdb36990a429e8a3489c01d72b0e63d14
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603170#pullrequestreview-6377096362
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mautrix-whatsapp/package.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ma/mautrix-whatsapp/package.nix b/pkgs/by-name/ma/mautrix-whatsapp/package.nix
-index 6ae92a9bcf5f..7e401ebe258e 100644
---- a/pkgs/by-name/ma/mautrix-whatsapp/package.nix
-+++ b/pkgs/by-name/ma/mautrix-whatsapp/package.nix
-@@ -6,12 +6,10 @@
-   testers,
-   mautrix-whatsapp,
-   olm,
--  # This option enables the use of an experimental pure-Go implementation of
--  # the Olm protocol instead of libolm for end-to-end encryption. Using goolm
--  # is not recommended by the mautrix developers, but they are interested in
--  # people trying it out in non-production-critical environments and reporting
--  # any issues they run into.
--  withGoolm ? false,
-+  # Setting this option to false will disable the use of goolm and force the use
-+  # of libolm for end-to-end encryption. goolm has become the default upstream
-+  # since December 2026.
-+  withGoolm ? true,
- }:
- 
- buildGoModule (finalAttrs: {
+Simple version update, authored by the maintainer, apparently builds. Seems okay.
+
+It would be kinda nice from a reviewer perspective to link releases notes
+
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
