@@ -1,30 +1,33 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zed-editor: 1.32.0 -> 1.33.0
-Date: Wed, 16 Dec 2026 18:22:16 +0000
-Message-ID: <603323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mautrix-slack: 26.11 -> 26.12, use goolm by default
+Date: Wed, 16 Dec 2026 18:23:35 +0000
+Message-ID: <603324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603323
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603324
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216182216.d7kP0g1hwWips_CrXk54OxCw24srDu3CciEv45_IdJ8@z>
 
-Changelog: https://github.com/zed-industries/zed/releases/tag/v1.33.0
+[Release post](https://mau.fi/blog/2026-12-mautrix-release/)
+[Release notes](https://github.com/mautrix/slack/releases/tag/v0.2612.0)
+[Diff](https://github.com/mautrix/slack/compare/v0.2611.0...v0.2612.0)
+
+goolm is now the default for the mautrix ecosystem. I believe the best route is to enable it by default in nixos-unstable, and leave libolm as default for 26.11.
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage]. (Currently running: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/49870995872)
-  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -48,5 +51,5 @@ Changelog: https://github.com/zed-industries/zed/releases/tag/v1.33.0
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603323
+GitHub: https://github.com/NixOS/nixpkgs/pull/603324
 base-commit: 7cf2ae90400cfc5aaaabf3a17620ca7cceb096bf
