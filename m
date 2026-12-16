@@ -1,28 +1,15 @@
-From: "paepckehh" <paepckehh@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fido2-manage: 0-unstable-2025-06-06 -> 0.2.3
-Date: Wed, 16 Dec 2026 14:32:09 +0000
-Message-ID: <598263.rc4947517919@nixpkgs.nixlore.dev>
-In-Reply-To: <598263.rc4932873262@nixpkgs.nixlore.dev>
-References: <598263@nixpkgs.nixlore.dev> <598263.rc4932873262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cowsql: 1.15.9 -> 1.15.10
+Date: Wed, 16 Dec 2026 14:32:26 +0000
+Message-ID: <602903.merged.1797431546@nixpkgs.nixlore.dev>
+In-Reply-To: <602903@nixpkgs.nixlore.dev>
+References: <602903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598263#discussion_r4947517919
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602903
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/fido2-manage/package.nix b/pkgs/by-name/fi/fido2-manage/package.nix
-> @@ -2,137 +2,278 @@
-> [...]
-> +      license = lib.licenses.bsd2;
-> +      platforms = lib.platforms.linux;
-> +    };
-> +  });
-> +in
-> +rustPlatform.buildRustPackage (finalAttrs: {
-> +  pname = "fido2-manage";
-> +  version = "0.2.3";
-
-good point, could produce a mess during the next (auto) update, thx!
-while at it: done some compact for the comment/style
+Merged into master as 51be0f4db51ae86795b57e379c082fc976bf2dc9.
