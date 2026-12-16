@@ -1,77 +1,56 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-polaris: 10.2.6 -> 10.2.8
-Date: Fri, 27 Nov 2026 05:57:33 +0000
-Message-ID: <593392.c7211091961@nixpkgs.nixlore.dev>
-In-Reply-To: <593392@nixpkgs.nixlore.dev>
-References: <593392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] immich: 3.4.2 -> 3.4.3
+Date: Wed, 16 Dec 2026 17:37:00 +0000
+Message-ID: <603295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593392#issuecomment-7211091961
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603295
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127055733.vYQlHKyZgf5UJz9wDzgYuKlKxNSbCfM7RZr7-Eeb4DA@z>
+Message-ID: <20261216173700.tsK_4WJn59LshmcFeiUyhIXJ4FFb7E3tzpyKEixy8bI@z>
 
-## :white_check_mark: `nixpkgs-review` result
+https://github.com/immich-app/immich/releases/tag/v3.4.3
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+Fixes RCE according to upstream's changelog.
 
-Command: `nixpkgs-review pr 593392`
-Commit: [`e42f1fb7dafb51c2744e71e35cf1bb7e3de407df`](https://github.com/NixOS/nixpkgs/commit/e42f1fb7dafb51c2744e71e35cf1bb7e3de407df) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e42f1fb7dafb51c2744e71e35cf1bb7e3de407df..pull/593392/head))
-Merge: [`05bb39aa30201c1613c21cccafe56ccbc33f6deb`](https://github.com/NixOS/nixpkgs/commit/05bb39aa30201c1613c21cccafe56ccbc33f6deb)
+~~Still building, but don't see why it would fail.~~ Built
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45947934370/attempts/1
+## Things done
 
-Download packages from cache:
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/z8swjcy24gz5yjaffnw2bzlplyjn5jxg-kubernetes-polaris-10.2.7
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/px340nhvrgn0p0d7dab8335w2hlxazf7-kubernetes-polaris-10.2.7
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/q4v962s7vkkalssf8nv2l3bzb68lcs38-kubernetes-polaris-10.2.7
-```
----
-### `x86_64-linux`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 1 package built:
-
-- kubernetes-polaris
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kubernetes-polaris
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- kubernetes-polaris
+GitHub: https://github.com/NixOS/nixpkgs/pull/603295
+base-commit: a263d0bc0d53e171ab48db6e0411c59436749888
