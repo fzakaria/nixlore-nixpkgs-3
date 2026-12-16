@@ -1,28 +1,28 @@
 From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] zasper: init at 2.3.1
-Date: Wed, 16 Dec 2026 16:28:43 +0000
-Message-ID: <598685.rc4949366344@nixpkgs.nixlore.dev>
-In-Reply-To: <598685.rc4948115637@nixpkgs.nixlore.dev>
-References: <598685@nixpkgs.nixlore.dev> <598685.rc4948115637@nixpkgs.nixlore.dev>
+Date: Wed, 16 Dec 2026 16:32:14 +0000
+Message-ID: <598685.rc4949420288@nixpkgs.nixlore.dev>
+In-Reply-To: <598685.patch.06770bac7084@nixpkgs.nixlore.dev>
+References: <598685@nixpkgs.nixlore.dev> <598685.patch.06770bac7084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598685#discussion_r4949366344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598685#discussion_r4949420288
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216162843.KBW4ffzIvDMeGcwT3vd7dGl1BNEtJnSPvdcetluNi50@z>
+Message-ID: <20261216163214.lENzQn3xt0we8I7PzgTNdMqhNcC1XBl7uRe-FnF54Kk@z>
 
 > diff --git a/pkgs/by-name/za/zasper/package.nix b/pkgs/by-name/za/zasper/package.nix
-> @@ -0,0 +1,75 @@
+> @@ -0,0 +1,77 @@
 > [...]
 > +
-> +  preBuild = ''
-> +    cp -r ${finalAttrs.ui} ui/build
-> +    chmod -R u+w ui/build
-> +  '';
+> +  ldflags = [
+> +    "-s"
+> +    "-X main.version=${finalAttrs.version}"
+> +    "-X main.installMethod=nix"
+> +  ];
 > +
-> +  # The desktop (Wails) build is macOS-only; the default build is the web app.
-> +  subPackages = [ "." ];
+> +  doInstallCheck = true;
 
-please remove `subPackages = ["."];` and try to build it again. If it doesn't work, my bad
+please add `doCheck = true` too. I've overseen it the last time. Or ist the framework default? I don't know in this case.
