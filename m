@@ -1,159 +1,30 @@
-From: "vipinus" <37501804+vipinus@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slimjet: init at 52.0.1.0
-Date: Wed, 16 Dec 2026 12:18:42 +0000
-Message-ID: <603176.patch.508e7778b53b@nixpkgs.nixlore.dev>
-In-Reply-To: <603176@nixpkgs.nixlore.dev>
-References: <603176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysdig-cli-scanner: 1.33.0 -> 1.34.0
+Date: Wed, 16 Dec 2026 12:19:10 +0000
+Message-ID: <601221.c7770381631@nixpkgs.nixlore.dev>
+In-Reply-To: <601221@nixpkgs.nixlore.dev>
+References: <601221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603176/commits/508e7778b53b5435ceba1754c88f3b4d26a846c7
-X-GitHub-Login: vipinus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601221#issuecomment-7770381631
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sl/slimjet/package.nix | 134 ++++++++++++++++++++++++++++
- 1 file changed, 134 insertions(+)
- create mode 100644 pkgs/by-name/sl/slimjet/package.nix
+@tembleking wants to merge this PR.
 
-diff --git a/pkgs/by-name/sl/slimjet/package.nix b/pkgs/by-name/sl/slimjet/package.nix
-new file mode 100644
-index 000000000000..cac717b41d79
---- /dev/null
-+++ b/pkgs/by-name/sl/slimjet/package.nix
-@@ -0,0 +1,134 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  dpkg,
-+  unzip,
-+  buildFHSEnv,
-+  writeShellScript,
-+}:
-+let
-+  version = "52.0.1.0";
-+
-+  ffmpeg = fetchurl {
-+    url = "https://github.com/nwjs-ffmpeg-prebuilt/nwjs-ffmpeg-prebuilt/releases/download/0.121.0/0.121.0-linux-x64.zip";
-+    hash = "sha256-OPycQvUo2kjOwrINxz/BCaAJXq0V4j1irUfiD3WtCrY=";
-+  };
-+
-+  unwrapped = stdenvNoCC.mkDerivation {
-+    pname = "slimjet-unwrapped";
-+    inherit version;
-+
-+    src = fetchurl {
-+      url = "https://www.slimjetbrowser.com/release/slimjet_amd64.deb";
-+      hash = "sha256-vtHHVTiQ0gfS9YUyprR9s3heWtShbJb7JTLBMi+x5fM=";
-+    };
-+
-+    nativeBuildInputs = [
-+      dpkg
-+      unzip
-+    ];
-+
-+    dontConfigure = true;
-+    dontBuild = true;
-+    dontFixup = true;
-+
-+    unpackPhase = "dpkg-deb --fsys-tarfile $src | tar -x --no-same-owner --no-same-permissions";
-+
-+    installPhase = ''
-+      mkdir -p $out
-+      cp -r opt $out/opt
-+      # The Linux build ships without H.264/AAC/MP3 decoders. Replace libffmpeg.so with the
-+      # nwjs-ffmpeg-prebuilt build matching Slimjet's Chromium major (52.0.x = Chromium 158).
-+      chmod u+w $out/opt/slimjet
-+      unzip -o -q ${ffmpeg} libffmpeg.so -d $out/opt/slimjet
-+      [ -d usr/share ] && cp -r usr/share $out/share || mkdir -p $out/share
-+    '';
-+  };
-+in
-+buildFHSEnv {
-+  name = "slimjet";
-+
-+  # Not the vendor launcher (flashpeak-slimjet): it insists slimjet-sandbox be setuid root and otherwise asks for sudo/su.
-+  # Run the browser binary directly with the launcher's library path; Chromium then uses its user-namespace sandbox.
-+  runScript = writeShellScript "slimjet-run" ''
-+    export LD_LIBRARY_PATH="/opt/slimjet:/opt/slimjet/lib''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-+    export SLIMJET_WRAPPER=/opt/slimjet/flashpeak-slimjet
-+    export SLIMJET_DESKTOP=slimjet.desktop
-+    export SLIMJET_VERSION_EXTRA=stable
-+    export GNOME_DISABLE_CRASH_DIALOG=SET_BY_FLASHPEAK_SLIMJET
-+    exec -a /opt/slimjet/flashpeak-slimjet /opt/slimjet/slimjet "$@"
-+  '';
-+
-+  targetPkgs =
-+    p: with p; [
-+      glib
-+      gtk3
-+      gtk4
-+      pango
-+      cairo
-+      gdk-pixbuf
-+      atk
-+      at-spi2-atk
-+      at-spi2-core
-+      harfbuzz
-+      nss
-+      nspr
-+      expat
-+      dbus
-+      cups
-+      alsa-lib
-+      libpulseaudio
-+      systemdLibs
-+      libdrm
-+      mesa
-+      libgbm
-+      libGL
-+      vulkan-loader
-+      libva
-+      libxkbcommon
-+      fontconfig
-+      freetype
-+      zlib
-+      stdenv.cc.cc.lib
-+      util-linux
-+      libxshmfence
-+      libx11
-+      libxcomposite
-+      libxdamage
-+      libxext
-+      libxfixes
-+      libxrandr
-+      libxcb
-+      libxcursor
-+      libxi
-+      libxrender
-+      libxtst
-+      xdg-utils
-+      coreutils
-+      bash
-+    ];
-+
-+  extraBuildCommands = ''
-+    mkdir -p $out/opt
-+    ln -s ${unwrapped}/opt/slimjet $out/opt/slimjet
-+  '';
-+
-+  extraInstallCommands = ''
-+    mkdir -p $out/share/applications
-+    for f in ${unwrapped}/share/applications/*.desktop; do
-+      install -Dm444 "$f" $out/share/applications/$(basename "$f")
-+      sed -i -E -e 's|^Exec=[^ ]+|Exec=slimjet|' -e 's|^Icon=.*|Icon=slimjet|' $out/share/applications/$(basename "$f")
-+    done
-+    install -Dm444 ${unwrapped}/opt/slimjet/product_logo_256.png $out/share/icons/hicolor/256x256/apps/slimjet.png
-+  '';
-+
-+  meta = {
-+    description = "Slimjet web browser";
-+    homepage = "https://www.slimjet.com/";
-+    license = lib.licenses.unfree;
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+    platforms = [ "x86_64-linux" ];
-+    mainProgram = "slimjet";
-+  };
-+}
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: tembleking is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: tembleking is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
