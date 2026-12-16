@@ -1,60 +1,41 @@
-From: "whispers" <vcs@whispers.systems>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/34] python3Packages.pipdeptree: unpin rustPackages_1_100
-Date: Wed, 16 Dec 2026 19:03:19 +0000
-Message-ID: <603347.patch.f18436883a98@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/34] airplay-cli: 0.5.19 -> 0.5.29
+Date: Wed, 16 Dec 2026 19:03:20 +0000
+Message-ID: <603347.patch.93ce8e772714@nixpkgs.nixlore.dev>
 In-Reply-To: <603347@nixpkgs.nixlore.dev>
 References: <603347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603347/commits/f18436883a983d74517780ac45977128b7cca8c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603347/commits/93ce8e7727144d50bd83b6b20f25f3e25f7ccfbe
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/music-assistant/airplay-cli/compare/v0.5.19...v0.5.29
 ---
- .../python-modules/pipdeptree/default.nix            | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ pkgs/by-name/ai/airplay-cli/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pipdeptree/default.nix b/pkgs/development/python-modules/pipdeptree/default.nix
-index 66da2a9e57ee..fdee89539ea7 100644
---- a/pkgs/development/python-modules/pipdeptree/default.nix
-+++ b/pkgs/development/python-modules/pipdeptree/default.nix
-@@ -15,15 +15,13 @@
-   pytest-mock,
-   pytestCheckHook,
-   python-sbom,
--  rustPackages_1_100,
-+  rustc,
-+  rustPlatform,
-   scikit-build-core,
-   setuptools-scm,
-   versionCheckHook,
- }:
+diff --git a/pkgs/by-name/ai/airplay-cli/package.nix b/pkgs/by-name/ai/airplay-cli/package.nix
+index 00f24f578e26..42e5f0b265af 100644
+--- a/pkgs/by-name/ai/airplay-cli/package.nix
++++ b/pkgs/by-name/ai/airplay-cli/package.nix
+@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "airplay-cli";
+   # nixpkgs-update: no auto update
+   # updated together with music-assistant
+-  version = "0.5.19";
++  version = "0.5.29";
  
--let
--  rustPackages = rustPackages_1_100;
--in
- buildPythonPackage (finalAttrs: {
-   pname = "pipdeptree";
-   version = "4.2.20";
-@@ -36,7 +34,7 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-5mdOv+0Q7mWG2vEDRbvASEisFJludgtff9goUjOleS0=";
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # https://github.com/music-assistant/server/blob/stable/Dockerfile#L7
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-hksEH/VRHNColJYqpXHZ3BVHSGUU8fsYtM3zVQAi7PY=";
++    hash = "sha256-wbJordW5xkJK7LiBDTuYM/AmL+0+VISJuAlJEa+sRDw=";
    };
  
--  cargoDeps = rustPackages.rustPlatform.fetchCargoVendor {
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
-     hash = "sha256-IRVGJY61HXQDrnMOb9YBzUSnUuoBUyrWXScSAzpgKxk=";
-   };
-@@ -50,8 +48,8 @@ buildPythonPackage (finalAttrs: {
- 
-   nativeBuildInputs = [
-     cargo
--    rustPackages.rustc
--    rustPackages.rustPlatform.cargoSetupHook
-+    rustc
-+    rustPlatform.cargoSetupHook
-   ];
- 
-   build-system = [
+   postPatch = ''
