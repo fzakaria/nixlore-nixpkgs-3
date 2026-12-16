@@ -1,19 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "ZainKergaye" <ZainKergaye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysdig: build driver with kernelModuleMakeFlags
-Date: Wed, 16 Dec 2026 21:04:34 +0000
-Message-ID: <580470.r6380386394@nixpkgs.nixlore.dev>
-In-Reply-To: <580470@nixpkgs.nixlore.dev>
-References: <580470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] syncthing-discovery: 2.1.7 -> 2.2.0
+Date: Wed, 16 Dec 2026 21:04:50 +0000
+Message-ID: <603402.r6380390597@nixpkgs.nixlore.dev>
+In-Reply-To: <603402@nixpkgs.nixlore.dev>
+References: <603402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580470#pullrequestreview-6380386394
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603402#pullrequestreview-6380390597
+X-GitHub-Login: ZainKergaye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I've tested it (build + run).
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Reviewed-by: ZainKergaye <ZainKergaye@users.noreply.github.com>
