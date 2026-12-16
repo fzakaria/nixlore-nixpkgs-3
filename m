@@ -1,17 +1,15 @@
-From: "hadilq" <hadilq@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-cli: improve passthru.updateScript
-Date: Wed, 16 Dec 2026 13:01:30 +0000
-Message-ID: <603168.r6371681190@nixpkgs.nixlore.dev>
-In-Reply-To: <603168@nixpkgs.nixlore.dev>
-References: <603168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: 4.3.352 -> 4.3.418
+Date: Wed, 16 Dec 2026 13:01:33 +0000
+Message-ID: <603019.merged.1797426093@nixpkgs.nixlore.dev>
+In-Reply-To: <603019@nixpkgs.nixlore.dev>
+References: <603019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603168#pullrequestreview-6371681190
-X-GitHub-Login: hadilq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603019
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: hadilq <hadilq@users.noreply.github.com>
+Merged into master as 1fc1a970569e325b42ccab6861636d0facbfbb4e.
