@@ -1,27 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] fetchPnpmCache: init
-Date: Fri, 23 Oct 2026 21:43:53 +0000
-Message-ID: <531657.r5634775249@nixpkgs.nixlore.dev>
-In-Reply-To: <531657@nixpkgs.nixlore.dev>
-References: <531657@nixpkgs.nixlore.dev>
+Date: Wed, 16 Dec 2026 21:02:40 +0000
+Message-ID: <531657.rc4953195127@nixpkgs.nixlore.dev>
+In-Reply-To: <531657.patch.a1fad2e001f2@nixpkgs.nixlore.dev>
+References: <531657@nixpkgs.nixlore.dev> <531657.patch.a1fad2e001f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657#pullrequestreview-5634775249
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657#discussion_r4953195127
+X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261023214353.sBvlilFgq2STVBa2eT-_EH7jYfjwXuaEzqpkIgY0Auw@z>
+Message-ID: <20261216210240.iA7qS2GhhDAuXwcOGMHw8tkrdDGu9AFuXwyd28Q4p_c@z>
 
-Thanks for contributing to the documentation.
+> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Please use one sentence per line.
