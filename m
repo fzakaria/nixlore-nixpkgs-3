@@ -1,17 +1,22 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shopware-cli: 0.19.5 -> 0.23.0
-Date: Wed, 16 Dec 2026 22:50:30 +0000
-Message-ID: <597917.r6381835201@nixpkgs.nixlore.dev>
-In-Reply-To: <597917@nixpkgs.nixlore.dev>
-References: <597917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multipath-tools: enable structuredAttrs, add pkgConfigModules/testMetaPkgConfig
+Date: Wed, 16 Dec 2026 22:50:59 +0000
+Message-ID: <602783.rc4954448541@nixpkgs.nixlore.dev>
+In-Reply-To: <602783.patch.5a30196fd31b@nixpkgs.nixlore.dev>
+References: <602783@nixpkgs.nixlore.dev> <602783.patch.5a30196fd31b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597917#pullrequestreview-6381835201
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602783#discussion_r4954448541
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/mu/multipath-tools/package.nix b/pkgs/by-name/mu/multipath-tools/package.nix
+> @@ -71,10 +72,15 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    doInstallCheck = true;
+>  
+> +  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 
-Reviewed-by: shyim <shyim@users.noreply.github.com>
+ℹ️ pkg-config module libdmmp exists at version 0.2.0 != 0.14.3 (drv version)
