@@ -1,51 +1,57 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rapidjson: enable structuredAttrs, modernize
-Date: Wed, 16 Dec 2026 18:27:04 +0000
-Message-ID: <603327@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rapidjson: enable structuredAttrs, modernize
+Date: Wed, 16 Dec 2026 18:27:05 +0000
+Message-ID: <603327.patch.070c1af8bee2@nixpkgs.nixlore.dev>
+In-Reply-To: <603327@nixpkgs.nixlore.dev>
+References: <603327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603327/commits/070c1af8bee2a91cfa17ebd321307528061b7939
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No change in CA hashes of the outputs (when cherry-picked onto master).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603327
-base-commit: 9a15690ee013d076db1504980b9adaedb4c4fac9
+ pkgs/by-name/ra/rapidjson/package.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/pkgs/by-name/ra/rapidjson/package.nix b/pkgs/by-name/ra/rapidjson/package.nix
+index e39ef0c225af..0d433be6cbcc 100644
+--- a/pkgs/by-name/ra/rapidjson/package.nix
++++ b/pkgs/by-name/ra/rapidjson/package.nix
+@@ -8,6 +8,7 @@
+   gtest,
+   unstableGitUpdater,
+   valgrind,
++  testers,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -86,8 +87,18 @@ stdenv.mkDerivation (finalAttrs: {
+     updateScript = unstableGitUpdater {
+       tagPrefix = "v";
+     };
++    tests = {
++      pkg-config = testers.hasPkgConfigModules {
++        package = finalAttrs.finalPackage;
++      };
++      cmake-config = testers.hasCmakeConfigModules {
++        package = finalAttrs.finalPackage;
++      };
++    };
+   };
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     description = "Fast JSON parser/generator for C++ with both SAX/DOM style API";
+     homepage = "http://rapidjson.org/";
+@@ -97,5 +108,7 @@ stdenv.mkDerivation (finalAttrs: {
+       lib.maintainers.dotlambda
+       lib.maintainers.tobim
+     ];
++    pkgConfigModules = [ "RapidJSON" ];
++    cmakeConfigModules = [ "RapidJSON" ];
+   };
+ })
