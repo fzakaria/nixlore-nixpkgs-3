@@ -1,78 +1,30 @@
 From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] apery: unbreak src
-Date: Wed, 16 Dec 2026 19:27:20 +0000
-Message-ID: <603374.patch.634008b0bcb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] apery: enable __structuredAttrs
+Date: Wed, 16 Dec 2026 19:27:21 +0000
+Message-ID: <603374.patch.1847d9e2ee44@nixpkgs.nixlore.dev>
 In-Reply-To: <603374@nixpkgs.nixlore.dev>
 References: <603374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603374/commits/634008b0bcb9a37ac34d41354459defb2483cd1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603374/commits/1847d9e2ee4411780ff31acb28ec9ae4be437561
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ap/apery/package.nix | 31 ++++++++++++++++++++++++++-----
- 1 file changed, 26 insertions(+), 5 deletions(-)
+ pkgs/by-name/ap/apery/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/ap/apery/package.nix b/pkgs/by-name/ap/apery/package.nix
-index 0a6ea700290e..a301ee1f014f 100644
+index a301ee1f014f..50df1030fa71 100644
 --- a/pkgs/by-name/ap/apery/package.nix
 +++ b/pkgs/by-name/ap/apery/package.nix
-@@ -2,24 +2,45 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
-+  fetchzip,
-   unstableGitUpdater,
- }:
- 
--rustPlatform.buildRustPackage {
-+rustPlatform.buildRustPackage (finalAttrs: {
+@@ -9,6 +9,7 @@
+ rustPlatform.buildRustPackage (finalAttrs: {
    pname = "apery";
    version = "2.1.0-unstable-2024-06-23";
++  __structuredAttrs = true;
  
    src = fetchFromGitHub {
-+    name = "source";
-     owner = "HiraokaTakuya";
-     # Successor of C++ implementation
-     # https://github.com/HiraokaTakuya/apery/blob/d14471fc879062bfabbd181eaa91e90c7cc28a71/Readme.txt#L3-L4
-     repo = "apery_rust";
-     rev = "8e64bc427bff033a38f1b60b9013ad2d62f88db7";
--    hash = "sha256-Y8IBZISutXNgbuc7/qhNoiwYDCP6M9ukhu48t3oZM18=";
--    # The submodule includes evaluation files for the installCheckPhase
--    fetchSubmodules = true;
-+    hash = "sha256-r1+Pjy0RtmdO6SV0gJAMCZF3tN4I9mRcgHfWyN0KWgk=";
-   };
- 
-+  srcs = [
-+    finalAttrs.src
-+
-+    # Update this once upstream uses another data source for the development version.
-+    # ref: https://github.com/HiraokaTakuya/apery_rust/issues/16
-+    (fetchzip {
-+      name = "last-release";
-+      url = "https://github.com/HiraokaTakuya/apery_rust/releases/download/v2.0.0/apery_2.0.0.zip";
-+      hash = "sha256-qqlKnQYE5c1LIQE6AP1ONSUjWbPzbAQFpmAscPyo6FE=";
-+    })
-+  ];
-+
-+  sourceRoot = "source";
-+
-+  # The bitbucket.org submodule returns HTTP 410 and is only used for installCheckPhase.
-+  # Replace it with the same eval file bundled in the older release.
-+  postUnpack = ''
-+    rm -rf "$sourceRoot/eval"
-+    ln -sr last-release/eval "$sourceRoot/"
-+  '';
-+
-   cargoHash = "sha256-xaQ83WKXKSAFRSKzaTFnM2lklGLCJG+i7wa8a+KNR/I=";
- 
-   checkFlags = [
-@@ -53,4 +74,4 @@ rustPlatform.buildRustPackage {
-     ];
-     mainProgram = "apery";
-   };
--}
-+})
+     name = "source";
