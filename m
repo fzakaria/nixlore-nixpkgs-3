@@ -1,23 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] bcachefs-tools: 1.39.7 -> 1.40.2
-Date: Tue, 15 Dec 2026 21:30:18 +0000
-Message-ID: <601905.rc4937105096@nixpkgs.nixlore.dev>
-In-Reply-To: <601905.patch.e2e1f25d9e1c@nixpkgs.nixlore.dev>
-References: <601905@nixpkgs.nixlore.dev> <601905.patch.e2e1f25d9e1c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad-testing-small: 10.0-2026-11-20 -> 10.0-2026-12-15
+Date: Wed, 16 Dec 2026 00:40:17 +0000
+Message-ID: <592833.merged.1797381617@nixpkgs.nixlore.dev>
+In-Reply-To: <592833@nixpkgs.nixlore.dev>
+References: <592833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601905#discussion_r4937105096
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592833
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215213018.27qNsnZpJBSn87D-Tgg_8jU-fX7DVQtdAZnT_UmYgLY@z>
 
-> diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-> @@ -87,7 +87,6 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    env = {
->      CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTargetSpec;
-> -    "CARGO_TARGET_${stdenv.hostPlatform.rust.cargoEnvVarTarget}_LINKER" = "${stdenv.cc.targetPrefix}cc";
-
-I remember this fixed cross compilation for aarch64-linux. https://github.com/NixOS/nixpkgs/pull/322483
+Merged into master as 085d98c6c179ce36baf685ad4baca969c3e1eb87.
