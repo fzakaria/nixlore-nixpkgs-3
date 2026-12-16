@@ -1,17 +1,17 @@
 From: "vipinus" <vipinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hiddify-app: init at 5.9.15
-Date: Wed, 16 Dec 2026 12:22:42 +0000
-Message-ID: <603179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] moletun: init at 2.3.1
+Date: Wed, 16 Dec 2026 12:24:34 +0000
+Message-ID: <603180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603180
 X-GitHub-Login: vipinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216122242._NUTX-VpVZSIK3iqrSmunuxkErsPdw2PTFqUvCESp-M@z>
+Message-ID: <20261216122434.Sm0ei2Gi8SxVUZ8NaPcSrBPVdJoLFm7eaUU9h0GuEtw@z>
 
-Re-adds `hiddify-app` from the official Linux x64 AppImage. The package was removed in #435187; upstream has active releases again. The removed-package alias in `pkgs/top-level/aliases.nix` is removed. The license is marked unfree because of the additional restrictions.
+Adds MoleTun from the official Debian package. The `moletun` wrapper uses `/run/wrappers/bin/moletun-core` when present; NixOS users can configure it with `security.wrappers.moletun-core`.
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
@@ -21,7 +21,7 @@ Re-adds `hiddify-app` from the official Linux x64 AppImage. The package was remo
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -49,5 +49,5 @@ Re-adds `hiddify-app` from the official Linux x64 AppImage. The package was remo
 AI assistance: DeepSeek Harness (deepseek-v4.1-flash).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603179
+GitHub: https://github.com/NixOS/nixpkgs/pull/603180
 base-commit: 4050be55ab9c4cecbdb2cfa7c216a963e252056b
