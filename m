@@ -1,17 +1,17 @@
 From: "hensoko" <hensoko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.glocaltokens: 0.7.3 -> 2.0.0
-Date: Sun, 29 Nov 2026 07:37:36 +0000
-Message-ID: <594930@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.solixble: init at 3.9.0
+Date: Wed, 16 Dec 2026 21:43:08 +0000
+Message-ID: <603422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603422
 X-GitHub-Login: hensoko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261129073736.1VD1Bqlst_9mibf8Az33H9ziwQFCyGn1x6z0d8gx1lA@z>
+Message-ID: <20261216214308.3zBS5FHJHZpX15Rlse7vJDBoPg_2xjyZu09hyHgcw6U@z>
 
-python3Packages.glocaltokens: 0.7.3 -> 2.0.0
+python3Packages.solixble: init at 3.9.0
 
 ## Things done
 
@@ -48,5 +48,5 @@ python3Packages.glocaltokens: 0.7.3 -> 2.0.0
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594930
-base-commit: 8f65e8d896d5765690e0ff0787d25d9ec328c2ac
+GitHub: https://github.com/NixOS/nixpkgs/pull/603422
+base-commit: 8380553ddd15a81a4122d0b2cf61700441499f70
