@@ -1,15 +1,22 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "beviu" <beviu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_substitute:_enable_strictDeps,_structuredAttrs,_rem?= =?utf-8?q?ove_deprecated_'re=E2=80=A6?=
-Date: Thu, 26 Nov 2026 20:21:32 +0000
-Message-ID: <593818.patch.7269cf718dc8@nixpkgs.nixlore.dev>
-In-Reply-To: <593818@nixpkgs.nixlore.dev>
-References: <593818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] bcachefs-tools: 1.39.7 -> 1.40.2
+Date: Wed, 16 Dec 2026 00:27:56 +0000
+Message-ID: <601905.rc4938987470@nixpkgs.nixlore.dev>
+In-Reply-To: <601905.rc4937105096@nixpkgs.nixlore.dev>
+References: <601905@nixpkgs.nixlore.dev> <601905.rc4937105096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593818/commits/7269cf718dc81f93f70c2aeb8816a8457393edb7
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601905#discussion_r4938987470
+X-GitHub-Login: beviu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7269cf718dc81f93f70c2aeb8816a8457393edb7 is not available, so this message has no patch.]
+> diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
+> @@ -87,7 +87,6 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    env = {
+>      CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTargetSpec;
+> -    "CARGO_TARGET_${stdenv.hostPlatform.rust.cargoEnvVarTarget}_LINKER" = "${stdenv.cc.targetPrefix}cc";
+
+I confirm `pkgsCross.aarch64-multiplatform.bcachefs-tools` builds.
