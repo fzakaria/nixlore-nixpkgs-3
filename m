@@ -1,54 +1,46 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: =?utf-8?q?Viorel-C=C4=83t=C4=83lin_R=C4=83pi=C8=9Beanu?= <rapiteanu.catalin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] speex: fix CVE-2026-116741
-Date: Wed, 16 Dec 2026 22:31:38 +0000
-Message-ID: <603434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] speex: fix CVE-2026-116741
+Date: Wed, 16 Dec 2026 22:31:39 +0000
+Message-ID: <603434.patch.92324f87e65f@nixpkgs.nixlore.dev>
+In-Reply-To: <603434@nixpkgs.nixlore.dev>
+References: <603434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603434/commits/92324f87e65f690358e8f01b174211609478550b
 X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216223138.OE2TfFAdxiAOTthn-0rzyU2wAcK1KJxvyVbeLwQPFfc@z>
-
-Backport the fix for CVE-2026-116741 from Debian's speex 1.2.1-4 package: https://salsa.debian.org/debian/speex/-/tree/master/debian/patches
 
 Assisted-by: DeepSeek Harness (DeepSeek-V4.1-Flash)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603434
-base-commit: 768bef2afa41c2d45084e29394fbc5b88566c65e
+ pkgs/development/libraries/speex/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/libraries/speex/default.nix b/pkgs/development/libraries/speex/default.nix
+index 91ba065e6d7a..3ec2ff596a56 100644
+--- a/pkgs/development/libraries/speex/default.nix
++++ b/pkgs/development/libraries/speex/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchpatch2,
+   autoreconfHook,
+   pkg-config,
+   fftw,
+@@ -19,6 +20,14 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-S0TU8rOKNwotmKeDKf78VqDPk9HBvnACkhe6rmYo/uo=";
+   };
+ 
++  patches = [
++    (fetchpatch2 {
++      name = "CVE-2026-116741.patch";
++      url = "https://github.com/xiph/speex/commit/09b569d1b437e5edccf3406a38714ad795e46d38.patch?full_index=1";
++      hash = "sha256-BKFAZ67cW5WiNeV13+xG4s9FCxSm/OxGYaonz0djC8s=";
++    })
++  ];
++
+   postPatch = ''
+     sed -i '/AC_CONFIG_MACRO_DIR/i PKG_PROG_PKG_CONFIG' configure.ac
+   '';
