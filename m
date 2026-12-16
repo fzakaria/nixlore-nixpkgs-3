@@ -1,55 +1,31 @@
 From: "Katja Ramona Sophie Kwast (zaphyra)" <git@zaphyra.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gomuks-web: 26.11.1 -> 26.12
-Date: Wed, 16 Dec 2026 16:49:00 +0000
-Message-ID: <603265.patch.273883d647d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gomuks-desktop: fix build for gomuks 26.12
+Date: Wed, 16 Dec 2026 16:49:01 +0000
+Message-ID: <603265.patch.0331c97a8306@nixpkgs.nixlore.dev>
 In-Reply-To: <603265@nixpkgs.nixlore.dev>
 References: <603265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603265/commits/273883d647d8cb7ea4033de1843c767cfc606bde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603265/commits/0331c97a83062846d2a56d2eadee437f3a3f53f1
 X-GitHub-Login: katjakwast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/gomuks/gomuks/releases/tag/v0.2612.0
 ---
- pkgs/by-name/go/gomuks-web/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/go/gomuks-desktop/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/go/gomuks-web/package.nix b/pkgs/by-name/go/gomuks-web/package.nix
-index 0532ca06f9fa..b10972f69919 100644
---- a/pkgs/by-name/go/gomuks-web/package.nix
-+++ b/pkgs/by-name/go/gomuks-web/package.nix
-@@ -11,18 +11,18 @@
+diff --git a/pkgs/by-name/go/gomuks-desktop/package.nix b/pkgs/by-name/go/gomuks-desktop/package.nix
+index 7b8ea3832020..2942eb3ff067 100644
+--- a/pkgs/by-name/go/gomuks-desktop/package.nix
++++ b/pkgs/by-name/go/gomuks-desktop/package.nix
+@@ -26,7 +26,7 @@ buildNpmPackage (finalAttrs: {
+   npmBuildScript = "package";
  
- buildGoModule (finalAttrs: {
-   pname = "gomuks-web";
--  version = "26.11.1";
--  tag = "v0.2611.1";
-+  version = "26.12";
-+  tag = "v0.2612.0";
+   npmDepsFetcherVersion = 2;
+-  npmDepsHash = "sha256-3y8DJhEvqrOepCPvHJ7f7+hL0+Qxt45Xb7iCKUnoVqk=";
++  npmDepsHash = "sha256-mHqP2nJOWkN2kkSyKxcS/b/EJQR0F3Gv/qfky3vuWMM=";
  
-   src = fetchFromGitHub {
-     owner = "gomuks";
-     repo = "gomuks";
-     inherit (finalAttrs) tag;
--    hash = "sha256-ZW8syNxvEx02ytoWJWVu4jfLzGjUaUE98CKW40+EvUc=";
-+    hash = "sha256-c9Dq7+tGvsf5Fg23YpB0OS1GllclfsOmKF1ccvW1fFc=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-ymC5YmC8eNlorZ1AWfduMG/gcU21KiesNP0JNEKtAbA=";
-+  vendorHash = "sha256-838ZwBCkSG5h/oN/2FQ0zc7tAhkaufjkvVAZoIBeZNQ=";
- 
-   nativeBuildInputs = [
-     nodejs
-@@ -38,7 +38,7 @@ buildGoModule (finalAttrs: {
-     npmRoot = "web";
-     npmDeps = fetchNpmDeps {
-       src = "${finalAttrs.src}/web";
--      hash = "sha256-gwkb3tGhmcbfclJMIO8rTOexzFfUFOmYE93vdgwUK/Y=";
-+      hash = "sha256-5Es2Eq0xfzoB9RzGqn3xdlX2xeo+OjpGl3wDeXqrBlc=";
-     };
-   };
- 
+   patches = [
+     # allow specifying location of icons and gomuks-web binary at runtime
