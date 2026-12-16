@@ -1,36 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libastyle: 3.6.29 -> 3.6.30
-Date: Wed, 16 Dec 2026 01:49:19 +0000
-Message-ID: <603025.patch.3fd713d8b3b6@nixpkgs.nixlore.dev>
-In-Reply-To: <603025@nixpkgs.nixlore.dev>
-References: <603025@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/forgejo: add dump.extraArgs
+Date: Wed, 16 Dec 2026 01:49:44 +0000
+Message-ID: <603026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603025/commits/3fd713d8b3b6102b86ece7386399d95423396691
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603026
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/astyle/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Adds `services.forgejo.dump.extraArgs` for passing extra flags to `forgejo dump`, like `--skip-lfs-data`
 
-diff --git a/pkgs/by-name/as/astyle/package.nix b/pkgs/by-name/as/astyle/package.nix
-index 2b67ddc95370..1904c35c9ab3 100644
---- a/pkgs/by-name/as/astyle/package.nix
-+++ b/pkgs/by-name/as/astyle/package.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "astyle";
--  version = "3.6.29";
-+  version = "3.6.30";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/astyle/astyle-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-czCxJ3qvRsr+DffTvwbCpak63K6dtNw/l8nAyXUZMK4=";
-+    hash = "sha256-ADbHm57BJ8JlCkRdZ+NI6zfk4swpofDarG7Cy3sdx5M=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603026
+base-commit: 6ca3e53ddf2deee6c8d8b2b1bf03b7b16b184245
