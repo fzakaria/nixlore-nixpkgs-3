@@ -1,103 +1,30 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb_1011: 10.11.19 -> 10.11.20, mariadb_114: 11.4.13 -> 11.4.14, mariadb_118: 11.8.9 -> 11.8.10
-Date: Wed, 16 Dec 2026 16:25:10 +0000
-Message-ID: <598367.r6375499119@nixpkgs.nixlore.dev>
-In-Reply-To: <598367@nixpkgs.nixlore.dev>
-References: <598367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshamble: 0.5.1 -> 0.5.2
+Date: Wed, 16 Dec 2026 16:25:18 +0000
+Message-ID: <603215.c7777861464@nixpkgs.nixlore.dev>
+In-Reply-To: <603215@nixpkgs.nixlore.dev>
+References: <603215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598367#pullrequestreview-6375499119
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603215#issuecomment-7777861464
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@YoshiRulz wants to merge this PR.
 
-Looks good.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: YoshiRulz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: YoshiRulz is a maintainer of all touched packages on the master branch.
 
-### `aarch64-linux`
-
-  ⏩ 1 package marked as broken and skipped:
-
-- nanomq
-
-  ❌ 6 packages failed to build:
-
-- ecapture
-- linuxKernel.packages.linux_6_1.ecapture
-- linuxKernel.packages.linux_6_12.ecapture
-- linuxPackages.ecapture (linuxKernel.packages.linux_6_18.ecapture)
-- linuxKernel.packages.linux_6_6.ecapture
-- linuxPackages_latest.ecapture (linuxKernel.packages.linux_7_3.ecapture)
-
-  ✅ 3 tests built:
-
-- nixosTests.mysql.mariadb_1011
-- nixosTests.mysql.mariadb_114
-- nixosTests.mysql.mariadb_118
-
-  ✅ 60 packages built:
-
-- amarok
-- automysqlbackup
-- kdePackages.akonadi
-- kdePackages.akonadi-calendar
-- kdePackages.akonadi-calendar-tools
-- kdePackages.akonadi-contacts
-- kdePackages.akonadi-import-wizard
-- kdePackages.akonadi-mime
-- kdePackages.akonadi-search
-- kdePackages.akonadiconsole
-- kdePackages.akregator
-- kdePackages.calendarsupport
-- kdePackages.eventviews
-- kdePackages.grantlee-editor
-- kdePackages.incidenceeditor
-- kdePackages.kaddressbook
-- kdePackages.kalarm
-- kdePackages.kdepim-addons
-- kdePackages.kdepim-runtime
-- kdePackages.kgpg
-- kdePackages.kleopatra
-- kdePackages.kmail
-- kdePackages.kmail-account-wizard
-- kdePackages.kontact
-- kdePackages.korganizer
-- kdePackages.libgravatar
-- kdePackages.libksieve
-- kdePackages.mailcommon
-- kdePackages.mailimporter
-- kdePackages.mbox-importer
-- kdePackages.merkuro
-- kdePackages.messagelib
-- kdePackages.pim-data-exporter
-- kdePackages.pim-sieve-editor
-- kdePackages.pimcommon
-- kdePackages.zanshin
-- kmymoney
-- lua51Packages.luadbi-mysql
-- lua52Packages.luadbi-mysql
-- lua53Packages.luadbi-mysql
-- lua54Packages.luadbi-mysql
-- lua55Packages.luadbi-mysql
-- luajitPackages.luadbi-mysql
-- mariadb (mariadb_114)
-- mariadb-embedded
-- mariadb_1011
-- mariadb_118
-- ocamlPackages.caqti-driver-mariadb (ocamlPackages_latest.caqti-driver-mariadb)
-- ocamlPackages.mariadb (ocamlPackages_latest.mariadb)
-- ocsp-server
-- pam_mysql
-- perlPackages.MySQLDiff (perl5Packages.MySQLDiff)
-- sbclPackages.cl-mysql
-- sbclPackages.dbd-mysql
-- shmig
-- snipe-it
-- sogo
-- sope
-- tango-database
-- zoneminder
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
