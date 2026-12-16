@@ -1,28 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinchflat-ngx: 2026.11.2 -> 2026.12.0
-Date: Wed, 16 Dec 2026 19:49:51 +0000
-Message-ID: <603031.rc4952196723@nixpkgs.nixlore.dev>
-In-Reply-To: <603031.patch.0a8e03d23c1f@nixpkgs.nixlore.dev>
-References: <603031@nixpkgs.nixlore.dev> <603031.patch.0a8e03d23c1f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pgvector: 0.8.7 -> 1.0.0
+Date: Wed, 16 Dec 2026 19:50:01 +0000
+Message-ID: <603188.merged.1797450601@nixpkgs.nixlore.dev>
+In-Reply-To: <603188@nixpkgs.nixlore.dev>
+References: <603188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603031#discussion_r4952196723
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603188
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pinchflat-ngx/package.nix b/pkgs/by-name/pi/pinchflat-ngx/package.nix
-> @@ -1,27 +1,32 @@
->  {
->    apprise,
-> -  beamPackages,
-> +  beam29Packages,
->    esbuild,
->    fetchFromGitHub,
->    fetchYarnDeps,
-> +  ffmpeg,
-
-```suggestion
-  ffmpeg-headless,
-```
+Merged into master as 3706277c20965cad50e315a7c419d42ffa34a589.
