@@ -1,36 +1,32 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "vipinus" <vipinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustdesk-flutter: 1.5.4 -> 1.5.5
-Date: Wed, 16 Dec 2026 12:37:25 +0000
-Message-ID: <603121.c7770881252@nixpkgs.nixlore.dev>
-In-Reply-To: <603121@nixpkgs.nixlore.dev>
-References: <603121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] hiddify-app: init at 5.9.15
+Date: Wed, 16 Dec 2026 12:22:42 +0000
+Message-ID: <603179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603121#issuecomment-7770881252
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603179
+X-GitHub-Login: vipinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216122242.CsxAHgJMw9Mk8pZgu4Tq2ztd2nqEZev3u-n4BveHPAM@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Re-adds `hiddify-app`, which was removed in #435187 (2025-08) as unmaintained and with a problematic license.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+- Package: `hiddify-app`
+- Version: 5.9.15
+- Upstream has active releases again (5.9.15, November 2026).
+- License: unfree (GPL-3.0 with additional restrictions)
+- Packages the official Linux x64 AppImage with `appimageTools.wrapType2`.
+- Removes the `hiddify-app` removed-package alias from `pkgs/top-level/aliases.nix`.
 
-Command: `nixpkgs-review pr 603121`
-Commit: [`e01de7c8d2c962bf40efdc969d9abab276197461`](https://github.com/NixOS/nixpkgs/commit/e01de7c8d2c962bf40efdc969d9abab276197461) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e01de7c8d2c962bf40efdc969d9abab276197461..pull/603121/head))
-Merge: [`9e2fdf35f0ba8c7fd1e5684826761df2d523310d`](https://github.com/NixOS/nixpkgs/commit/9e2fdf35f0ba8c7fd1e5684826761df2d523310d)
+### Testing
 
-Triggered by @knightfemale (124773040)
-Logs: https://github.com/knightfemale/nixpkgs-review-gha/actions/runs/49795392627/attempts/1
+- `NIXPKGS_ALLOW_UNFREE=1 nix-build -A hiddify-app --impure` succeeds on `x86_64-linux`.
+- The built `hiddify-app` launches and starts its core.
+
+Prepared with AI assistance (DeepSeek agent) at the request of @vipinus.
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- rustdesk-flutter
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- rustdesk-flutter
+GitHub: https://github.com/NixOS/nixpkgs/pull/603179
+base-commit: a50f2b43c991a2de3cb71cd9ec11ca38fe79e036
