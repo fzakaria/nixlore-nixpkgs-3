@@ -1,23 +1,24 @@
-From: "sophiebsw" <sophiebsw@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] discord-phoenix{,-canary,-development,-ptb,-stable}: init
-Date: Wed, 16 Dec 2026 18:52:27 +0000
-Message-ID: <600743.c7782041807@nixpkgs.nixlore.dev>
-In-Reply-To: <600743@nixpkgs.nixlore.dev>
-References: <600743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] signal-cli: 0.14.10 -> 0.14.11
+Date: Wed, 16 Dec 2026 18:52:30 +0000
+Message-ID: <603344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600743#issuecomment-7782041807
-X-GitHub-Login: sophiebsw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603344
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@4evy
+Bot-based backport to `release-26.11`, triggered by a label in #602835.
 
-> I've been thinking between `discord-electron` and `discord-legacy`, and I'm _leaning_ towards `discord-electron` since it makes it clear which client it is and we don't really know ***for sure*** what will happen to the Electron version yet (most likely it'll get deprecated later in 2027)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-I also prefer `discord-electron` personally for being more descriptive.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-> After this PR gets merged, I'm thinking of opening a follow up PR to introduce `discord-electron` and make `pkgs.discord` an alias to it, while leaving `discord-phoenix` as is for now. Then, once Discord officially makes Phoenix the main download, I'll open a PR to switch `pkgs.discord` over to Phoenix, and yeah, I'll definitely include an eval warning for the change
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
-That sounds perfect.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603344
+base-commit: 3b50b90ed8559a0deaa8b966422d5ac9fb5d235c
