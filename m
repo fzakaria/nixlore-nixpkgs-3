@@ -1,81 +1,25 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] subversion: enable structuredAttrs, modernize
-Date: Tue, 15 Dec 2026 23:53:47 +0000
-Message-ID: <603001.patch.6baaeb8804fe@nixpkgs.nixlore.dev>
-In-Reply-To: <603001@nixpkgs.nixlore.dev>
-References: <603001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] godot_4_8: init at 4.8-stable
+Date: Wed, 16 Dec 2026 00:02:19 +0000
+Message-ID: <601314.rc4938765159@nixpkgs.nixlore.dev>
+In-Reply-To: <601314.patch.463eb030b067@nixpkgs.nixlore.dev>
+References: <601314@nixpkgs.nixlore.dev> <601314.patch.463eb030b067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603001/commits/6baaeb8804fe27b11c88384f73a9acb17621afc4
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601314#discussion_r4938765159
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/subversion/default.nix | 31 ++++++++++++++++---
- 1 file changed, 27 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/tools/godot/default.nix b/pkgs/development/tools/godot/default.nix
+> @@ -80,6 +81,9 @@ rec {
+>    godot_4_7 = godotPackages_4_7.godot;
+>    godot_4_7-mono = godotPackages_4_7.godot-mono;
+>    godot_4_7-export-templates-bin = godotPackages_4_7.export-templates-bin;
+> +  godot_4_8 = godotPackages_4_8.godot;
+> +  godot_4_8-mono = godotPackages_4_8.godot-mono;
+> +  godot_4_8-export-templates-bin = godotPackages_4_8.export-templates-bin;
+>    godot_4 = godotPackages_4.godot;
 
-diff --git a/pkgs/applications/version-management/subversion/default.nix b/pkgs/applications/version-management/subversion/default.nix
-index 79c096c0944a..88475643756e 100644
---- a/pkgs/applications/version-management/subversion/default.nix
-+++ b/pkgs/applications/version-management/subversion/default.nix
-@@ -29,6 +29,7 @@
-   sasl ? null,
-   serf ? null,
-   nixosTests,
-+  testers,
- }:
- 
- assert bdbSupport -> aprutil.bdbSupport;
-@@ -142,9 +143,9 @@ let
-         "--with-jdk=${jdk}"
-       ];
- 
--      preBuild = ''
--        makeFlagsArray=(APACHE_LIBEXECDIR=$out/modules)
--      '';
-+      makeFlags = [
-+        "APACHE_LIBEXECDIR=${placeholder "out"}/modules"
-+      ];
- 
-       postInstall =
-         lib.optionalString pythonBindings ''
-@@ -178,7 +179,12 @@ let
-       nativeCheckInputs = [ python3 ];
-       doCheck = false; # fails 10 out of ~2300 tests
- 
--      passthru.tests = { inherit (nixosTests) svnserve; };
-+      passthru.tests = {
-+        inherit (nixosTests) svnserve;
-+        pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+      };
-+
-+      __structuredAttrs = true;
- 
-       meta = {
-         description = "Version control system intended to be a compelling replacement for CVS in the open source community";
-@@ -187,6 +193,23 @@ let
-         mainProgram = "svn";
-         maintainers = [ ];
-         platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+        pkgConfigModules = [
-+          "libsvn_delta"
-+          "libsvn_ra_serf"
-+          "libsvn_fs_fs"
-+          "libsvn_ra"
-+          "libsvn_fs_util"
-+          "libsvn_fs"
-+          "libsvn_subr"
-+          "libsvn_fs_base"
-+          "libsvn_diff"
-+          "libsvn_client"
-+          "libsvn_ra_svn"
-+          "libsvn_fs_x"
-+          "libsvn_wc"
-+          "libsvn_repos"
-+          "libsvn_ra_local"
-+        ];
-       };
-     });
- 
+just a note: we'll want to open a second PR to point _4 -> _4_8.  that PR won't be backported, but this one may be.
