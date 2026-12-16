@@ -1,16 +1,15 @@
-From: "vojczejk" <vojczejk@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.libagent: 0.16.1 -> 0.16.2, python3Packages.trezor-agent: modernize
-Date: Tue, 15 Sep 2026 14:19:52 +0000
-Message-ID: <538899.c5681805274@nixpkgs.nixlore.dev>
-In-Reply-To: <538899@nixpkgs.nixlore.dev>
-References: <538899@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_app2unit_1.4.4_=E2=86=92_v1.5.3?=
+Date: Wed, 16 Dec 2026 22:32:41 +0000
+Message-ID: <603432.c7787946441@nixpkgs.nixlore.dev>
+In-Reply-To: <603432@nixpkgs.nixlore.dev>
+References: <603432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538899#issuecomment-5681805274
-X-GitHub-Login: vojczejk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603432#issuecomment-7787946441
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260915141952.7rx8gHalVpLfNtVAyxo2gCV0JXlI4kumGVBqiMu-zYY@z>
 
-Hi, is there any progress on this? Happy to support maintaining the pkg if needed.
+https://github.com/NixOS/nixpkgs/pull/603012
