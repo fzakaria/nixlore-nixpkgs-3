@@ -1,152 +1,56 @@
-From: "Andrew Field" <27866671+andrew-field@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libodb: init at 2.5
-Date: Tue, 15 Dec 2026 17:21:10 +0000
-Message-ID: <602865.patch.8bbd5fc33d2d@nixpkgs.nixlore.dev>
-In-Reply-To: <602865@nixpkgs.nixlore.dev>
-References: <602865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.coffea: 2026.11.0 -> 2026.12.0
+Date: Wed, 16 Dec 2026 10:07:33 +0000
+Message-ID: <603132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602865/commits/8bbd5fc33d2d83ac0bf3faaa03fd5ac2e82fcfc1
-X-GitHub-Login: andrew-field
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603132
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216100733.AZo24m9Sol89NiSU_2B-zG47aIPRGGxx4dXDHeNQ3Cc@z>
+
+
+Diff: https://github.com/scikit-hep/coffea/compare/v2026.11.0...v2026.12.0
+Changelog: https://github.com/scikit-hep/coffea/releases/tag/v2026.12.0
+
+cc @veprbl
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/bd/bdep/package.nix          |  4 +-
- pkgs/by-name/bp/bpkg/package.nix          |  4 +-
- pkgs/by-name/li/libodb-sqlite/package.nix |  4 +-
- pkgs/by-name/li/libodb_2_5/package.nix    | 58 +++++++++++++++++++++++
- 4 files changed, 64 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/by-name/li/libodb_2_5/package.nix
-
-diff --git a/pkgs/by-name/bd/bdep/package.nix b/pkgs/by-name/bd/bdep/package.nix
-index 3c5509f76b7f..d87bec903427 100644
---- a/pkgs/by-name/bd/bdep/package.nix
-+++ b/pkgs/by-name/bd/bdep/package.nix
-@@ -5,7 +5,7 @@
-   fetchurl,
-   libbpkg,
-   libbutl,
--  libodb,
-+  libodb_2_5,
-   libodb-sqlite,
-   enableShared ? !stdenv.hostPlatform.isStatic,
-   enableStatic ? !enableShared,
-@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     libbpkg
-     libbutl
--    libodb
-+    libodb_2_5
-     libodb-sqlite
-   ];
- 
-diff --git a/pkgs/by-name/bp/bpkg/package.nix b/pkgs/by-name/bp/bpkg/package.nix
-index cf4f45450711..4d9a7cf9878a 100644
---- a/pkgs/by-name/bp/bpkg/package.nix
-+++ b/pkgs/by-name/bp/bpkg/package.nix
-@@ -6,7 +6,7 @@
-   git,
-   libbpkg,
-   libbutl,
--  libodb,
-+  libodb_2_5,
-   libodb-sqlite,
-   openssl,
-   enableShared ? !stdenv.hostPlatform.isStatic,
-@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
-     build2
-     libbpkg
-     libbutl
--    libodb
-+    libodb_2_5
-     libodb-sqlite
-   ];
-   nativeCheckInputs = [
-diff --git a/pkgs/by-name/li/libodb-sqlite/package.nix b/pkgs/by-name/li/libodb-sqlite/package.nix
-index 4b9bfd1b7d48..7747367785d1 100644
---- a/pkgs/by-name/li/libodb-sqlite/package.nix
-+++ b/pkgs/by-name/li/libodb-sqlite/package.nix
-@@ -3,7 +3,7 @@
-   stdenv,
-   build2,
-   fetchurl,
--  libodb,
-+  libodb_2_5,
-   sqlite,
-   enableShared ? !stdenv.hostPlatform.isStatic,
-   enableStatic ? !enableShared,
-@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
-     build2
-   ];
-   buildInputs = [
--    libodb
-+    libodb_2_5
-   ];
-   propagatedBuildInputs = [
-     sqlite
-diff --git a/pkgs/by-name/li/libodb_2_5/package.nix b/pkgs/by-name/li/libodb_2_5/package.nix
-new file mode 100644
-index 000000000000..7da462ac9b24
---- /dev/null
-+++ b/pkgs/by-name/li/libodb_2_5/package.nix
-@@ -0,0 +1,58 @@
-+{
-+  lib,
-+  stdenv,
-+  build2,
-+  fetchurl,
-+  enableShared ? !stdenv.hostPlatform.isStatic,
-+  enableStatic ? !enableShared,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "libodb_2_5";
-+  version = "2.5.0";
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+    "doc"
-+  ];
-+
-+  src = fetchurl {
-+    url = "https://pkg.cppget.org/1/stable/odb/libodb-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-cAA4pzxsvq0BESmxUDC3zdP3NRC2h/LEUEgI30IwRBs=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [ build2 ];
-+  build2ConfigureFlags = [
-+    "config.bin.lib=${build2.configSharedStatic enableShared enableStatic}"
-+  ];
-+
-+  doCheck = true;
-+
-+  meta = {
-+    description = "Common ODB runtime library";
-+    longDescription = ''
-+      ODB is an object-relational mapping (ORM) system for C++. It provides
-+      tools, APIs, and library support that allow you to persist C++ objects
-+      to a relational database (RDBMS) without having to deal with tables,
-+      columns, or SQL and without manually writing any of the mapping code.
-+      For more information see:
-+
-+      http://www.codesynthesis.com/products/odb/
-+
-+      This package contains the common ODB runtime library. Every application
-+      that includes code generated by the ODB compiler will need to link to
-+      this library.
-+    '';
-+    homepage = "https://www.codesynthesis.com/products/odb/";
-+    changelog = "https://git.codesynthesis.com/cgit/odb/libodb/tree/NEWS";
-+    license = lib.licenses.gpl2Only;
-+    maintainers = with lib.maintainers; [
-+      r-burns
-+      andrewfield
-+    ];
-+    platforms = lib.platforms.all;
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/603132
+base-commit: d1500c6f1c515db171197cc41d204d4b8a957cc1
