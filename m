@@ -1,25 +1,32 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fetchPnpmCache: init
-Date: Tue, 16 Jun 2026 17:59:10 +0000
-Message-ID: <531657.rc3422917259@nixpkgs.nixlore.dev>
-In-Reply-To: <531657.patch.1c635af07f36@nixpkgs.nixlore.dev>
-References: <531657@nixpkgs.nixlore.dev> <531657.patch.1c635af07f36@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] tesseract5: 5.5.4 -> 5.5.5
+Date: Wed, 16 Dec 2026 18:58:07 +0000
+Message-ID: <602579.r6378139593@nixpkgs.nixlore.dev>
+In-Reply-To: <602579@nixpkgs.nixlore.dev>
+References: <602579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657#discussion_r3422917259
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602579#pullrequestreview-6378139593
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260616175910.ouzGwAUL-Igh55IacbWDUnid2ot-q8L9BUhsTcwG43g@z>
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2911,6 +2911,11 @@ with pkgs;
->      pnpmConfigHook
->      ;
->  
-> +  inherit (callPackages ../build-support/node/fetch-pnpm-cache { })
-> +    fetchPnpmCache
-> +    pnpmCacheConfigHook
+Approved.
 
-I think this should probably go in `by-name`
+Rebuilt a few key dependencies, looks fine.
+
+### `aarch64-linux`
+
+  ✅ 1 test built:
+
+- tesseract5.tests.default
+
+  ✅ 4 packages built:
+
+- gimagereader
+- python3Packages.ocrmypdf
+- python3Packages.pytesseract
+- tesseract5
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
