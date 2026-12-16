@@ -1,38 +1,35 @@
-From: "Friedrich Altheide" <friedrich.altheide@secunet.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] virtualbox: Fix update script paths
-Date: Wed, 16 Dec 2026 12:00:33 +0000
-Message-ID: <603167.patch.9739ae0761ed@nixpkgs.nixlore.dev>
-In-Reply-To: <603167@nixpkgs.nixlore.dev>
-References: <603167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] github-copilot-cli: fix SSL cert problems
+Date: Wed, 16 Dec 2026 12:00:35 +0000
+Message-ID: <603166.c7769897007@nixpkgs.nixlore.dev>
+In-Reply-To: <603166@nixpkgs.nixlore.dev>
+References: <603166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603167/commits/9739ae0761edeb38d0088a9f0ce331e28a6cfa2b
-X-GitHub-Login: FriedrichAltheide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603166#issuecomment-7769897007
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Contributed by: secunet Security Networks AG
-On-behalf-of: @secunet-ag <https://github.com/secunet-ag>
+## [`npb`](https://github.com/samestep/npb/tree/v1.3.0) · a349d4b3ce421fa2a68b233bf13609665ebf0884 → c8be8f259635b51e4cc8f224d06117bc1f3b248f
+```sh
+npb -s aarch64-linux -s x86_64-linux --base a349d4b3ce421fa2a68b233bf13609665ebf0884 --head c8be8f259635b51e4cc8f224d06117bc1f3b248f
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-Note: The “Co-authored by” information listed below is provided solely for the purpose of identifying the co-authors and has no bearing on copyright or intellectual property rights.
-Co-authored-by: Friedrich Altheide <friedrich.altheide@w34you.de>
----
- pkgs/by-name/vi/virtualbox/update.sh | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/by-name/vi/virtualbox/update.sh b/pkgs/by-name/vi/virtualbox/update.sh
-index 34d70069c68b..880ab68c7caf 100755
---- a/pkgs/by-name/vi/virtualbox/update.sh
-+++ b/pkgs/by-name/vi/virtualbox/update.sh
-@@ -28,8 +28,8 @@ if [ ! "$oldVersion" = "$latestVersion" ]; then
- 
-   virtualboxNixFile=$(nixFile ${attr})
-   extpackNixFile=$(nixFile ${attr}Extpack)
--  guestAdditionsIsoNixFile="pkgs/applications/virtualization/virtualbox/guest-additions-iso/default.nix"
--  virtualboxGuestAdditionsNixFile="pkgs/applications/virtualization/virtualbox/guest-additions/default.nix"
-+  guestAdditionsIsoNixFile="pkgs/by-name/vi/virtualbox/guest-additions-iso/default.nix"
-+  virtualboxGuestAdditionsNixFile="pkgs/by-name/vi/virtualbox/guest-additions/default.nix"
- 
-   virtualBoxOldShaSum=$(oldHash ${attr}Extpack)
-   extpackOldShaSum=$(oldHash ${attr}Extpack)
+✅ → ✅ · 1 package
+- `github-copilot-cli`
+
+### `x86_64-linux`
+
+✅ → ✅ · 1 package
+- `github-copilot-cli`
