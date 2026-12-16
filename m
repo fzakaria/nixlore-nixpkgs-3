@@ -1,17 +1,19 @@
-From: "noornee" <noornee@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aerospace: 0.21.3-Beta -> 0.22.2-Beta
-Date: Wed, 16 Dec 2026 10:33:20 +0000
-Message-ID: <601806.r6369331629@nixpkgs.nixlore.dev>
-In-Reply-To: <601806@nixpkgs.nixlore.dev>
-References: <601806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rh: init at 0.2.1
+Date: Wed, 16 Dec 2026 10:35:22 +0000
+Message-ID: <532525.c7767585067@nixpkgs.nixlore.dev>
+In-Reply-To: <532525@nixpkgs.nixlore.dev>
+References: <532525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601806#pullrequestreview-6369331629
-X-GitHub-Login: noornee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532525#issuecomment-7767585067
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I'm not sure that this package currently meets the requirements for inclusion outlined in [pkgs/README.md](https://github.com/NixOS/Nixpkgs/tree/master/pkgs/README.md) --- specifically, it says that the project should be mature, likely to be long-lasting, and have a realistic chance at being used by other people. Do you think that this could be better suited for the [Nix User Repository](https://github.com/nix-community/NUR), at least until it grows some more?
 
-Reviewed-by: noornee <noornee@users.noreply.github.com>
+Agree and since it's stale since then, I suggest we close it.
+
+Feel free to open a new pr once the package meets the requirements.
