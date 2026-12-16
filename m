@@ -1,53 +1,39 @@
 From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mautrix-gmessages: 26.11 -> 26.12
-Date: Wed, 16 Dec 2026 17:42:10 +0000
-Message-ID: <603297.patch.bcda18a5fe3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mautrix-gmessages: use goolm by default
+Date: Wed, 16 Dec 2026 17:42:11 +0000
+Message-ID: <603297.patch.1c29938ff66e@nixpkgs.nixlore.dev>
 In-Reply-To: <603297@nixpkgs.nixlore.dev>
 References: <603297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603297/commits/bcda18a5fe3ed9f5157a17713d69558da37e3a61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603297/commits/1c29938ff66e53a1f5c1c2420b7db4a4c61c2a96
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mautrix-gmessages/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/ma/mautrix-gmessages/package.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/ma/mautrix-gmessages/package.nix b/pkgs/by-name/ma/mautrix-gmessages/package.nix
-index 3f71dc0886a3..af903b2d0412 100644
+index af903b2d0412..48df10c7ec08 100644
 --- a/pkgs/by-name/ma/mautrix-gmessages/package.nix
 +++ b/pkgs/by-name/ma/mautrix-gmessages/package.nix
-@@ -16,17 +16,17 @@
+@@ -6,12 +6,10 @@
+   nix-update-script,
+   testers,
+   mautrix-gmessages,
+-  # This option enables the use of an experimental pure-Go implementation of the
+-  # Olm protocol instead of libolm for end-to-end encryption. Using goolm is not
+-  # recommended by the mautrix developers, but they are interested in people
+-  # trying it out in non-production-critical environments and reporting any
+-  # issues they run into.
+-  withGoolm ? false,
++  # Setting this option to false will disable the use of goolm and force the use
++  # of libolm for end-to-end encryption. goolm has become the default upstream
++  # since December 2026.
++  withGoolm ? true,
+ }:
  
  buildGoModule (finalAttrs: {
-   pname = "mautrix-gmessages";
--  version = "26.11";
--  tag = "v0.2611.0";
-+  version = "26.12";
-+  tag = "v0.2612.0";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "gmessages";
-     inherit (finalAttrs) tag;
--    hash = "sha256-Z7Hv8OkQ1qbOLvQ11Vp9ssDXMT/V9Gva+S4eoDh7NgE=";
-+    hash = "sha256-MZkPllaHRn/mg7jhYAYAOs450SyzVA8ZtGGTAZCZhm8=";
-   };
- 
--  vendorHash = "sha256-y2RHc948wDe+LTi8J+Nc7v43kIWsMO9mFVkDSOFKImU=";
-+  vendorHash = "sha256-AhaFI0sYuShUsZx+PhDiemUiAo1ZCexZMABUiA9Kuk0=";
- 
-   ldflags = [
-     "-s"
-@@ -36,7 +36,7 @@ buildGoModule (finalAttrs: {
-   ];
- 
-   buildInputs = lib.optional (!withGoolm) olm;
--  tags = lib.optional withGoolm "goolm";
-+  tags = lib.optional (!withGoolm) "libolm";
- 
-   doCheck = true;
- 
