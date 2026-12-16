@@ -1,12 +1,12 @@
 From: "Felix Stupp" <felix.stupp@banananet.work>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] doc/release-notes: nix-serve deprecated & broken with Nix>= 2.35
-Date: Wed, 16 Dec 2026 08:25:04 +0000
-Message-ID: <603101.patch.3e081464ab7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/doc: services.nix-serve broken with nix-serve
+Date: Wed, 16 Dec 2026 08:25:05 +0000
+Message-ID: <603101.patch.24c3b264e7e5@nixpkgs.nixlore.dev>
 In-Reply-To: <603101@nixpkgs.nixlore.dev>
 References: <603101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603101/commits/3e081464ab7f8e745937a4ff4cabac189d8fc861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603101/commits/24c3b264e7e566ffe09a31e6ae406b217a2d9ee8
 X-GitHub-Login: Zocker1999NET
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ more context:
 - https://github.com/NixOS/hydra/pull/1694#issuecomment-4364317384
 - https://github.com/NixOS/nix/pull/15783
 ---
- doc/release-notes/rl-2611.section.md | 2 ++
+ nixos/doc/manual/release-notes/rl-2611.section.md | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-index 6e96ac1d0c23..4334ca1b6c6d 100644
---- a/doc/release-notes/rl-2611.section.md
-+++ b/doc/release-notes/rl-2611.section.md
-@@ -193,6 +193,8 @@
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index d85eb4a4746a..2e1088733f95 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -520,6 +520,8 @@
  
- - `keychain` has been updated to 3.x.x, which is a major and breaking rewrite of the program, including its CLI arguments. See [v3](https://github.com/danielrobbins/keychain/releases/tag/3.0.0) release notes for details and migration.
+ - When Avahi's mDNS resolver is enabled (`services.avahi.nssmdns4` or `services.avahi.nssmdns6`), only the minimal mDNS resolver is enabled by default to avoid adding a 5 second delay to every failed reverse hostname lookup (e.g., delaying ping by 5 seconds). The "full" mDNS resolver now remains disabled unless `services.avahi.nssmdnsFull` is also enabled. Users who have customized [`/etc/mdns.allow`](https://github.com/avahi/nss-mdns/tree/master#etcmdnsallow) to allow mDNS domains not ending `.local` must enable `services.avahi.nssmdnsFull` to continue to resolve such domains.
  
-+- `nix-serve` is being [deprecated](https://github.com/edolstra/nix-serve/pull/72#issuecomment-4364158372) and is [broken](https://github.com/NixOS/nixpkgs/issues/596437) with nix >= 2.35.0.
++- `services.nix-serve` stops working with `services.nix-serve.package` set to `pkgs.nix-serve` as that is [broken](https://github.com/NixOS/nixpkgs/issues/596437) with Nix >= 2.35.0.
 +
- - `minio-client` is no longer maintained and scheduled for removal in 27.05.
+ - String values passed to `services.phpfpm.settings`, `services.phpfpm.pools.<name>.phpEnv`, and `services.phpfpm.pools.<name>.settings` are now properly quoted and escaped, except for the `${}` syntax that is left as-is. If you are manually escaping these values, please adjust accordingly.
  
- - `forgejo` has been updated to major version 17, which includes breaking changes. See the [upstream release notes](https://forgejo.org/2026-10-release-v17-0/#breaking-changes) for more details.
+ - GitLab has been updated from 18.x to 19.x and requires PostgreSQL >= 17, as stated in the [documentation](https://docs.gitlab.com/19.1/install/requirements/#postgresql). Check the [upgrade guide](#module-services-postgres-upgrading) in the NixOS manual on how to upgrade your PostgreSQL installation.
