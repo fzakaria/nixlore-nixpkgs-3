@@ -1,23 +1,15 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luarocks-packages-updater: format output with the checkout's treefmt
-Date: Wed, 16 Dec 2026 06:33:33 +0000
-Message-ID: <601907.c7761624181@nixpkgs.nixlore.dev>
-In-Reply-To: <601907@nixpkgs.nixlore.dev>
-References: <601907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua-resty-hmac-ffi: init at 0.06-1
+Date: Wed, 16 Dec 2026 06:35:11 +0000
+Message-ID: <484635.c7761658437@nixpkgs.nixlore.dev>
+In-Reply-To: <484635@nixpkgs.nixlore.dev>
+References: <484635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601907#issuecomment-7761624181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484635#issuecomment-7761658437
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> luarocks-packages-updater formatted generated-packages.nix with whichever nixfmt it was built with,for example the channel's in nix-shell -p luarocks-packages-updater
-
-so basically if you use an outdated luarocks-packages-updater, you get outdated formatting ? ci/treefmt.nix refers to nixpkgs' treefmt, it's not overriden so tying our implementation to ci/default.nix in python code changes a build time decision into a runtime one. At least the former triggers an error before use.
-
-So maybe it's best we replace nixfmt in pkgs/by-name/lu/luarocks-packages-updater/package.nix with the treefmt from ci/default.nix ? and we run treefmt instead of nixfmt so we get nixf-diagnose as well ?
-
->  Package sets kept outside Nixpkgs still use nixfmt.
-
-That's nice since it's a usage I would like to keep (and use from times to times). I would check before merging though.
+contributor doesnt follow recommandations
