@@ -1,27 +1,58 @@
-From: "nolith" <nolith@users.noreply.github.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ds4: init at 0-unstable-2026-09-16
-Date: Tue, 22 Dec 2026 20:37:37 +0000
-Message-ID: <565378.c7966811193@nixpkgs.nixlore.dev>
-In-Reply-To: <565378@nixpkgs.nixlore.dev>
-References: <565378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mautrix-whatsapp: 26.11 -> 26.12, use goolm by default
+Date: Wed, 16 Dec 2026 17:55:24 +0000
+Message-ID: <603306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565378#issuecomment-7966811193
-X-GitHub-Login: nolith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603306
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216175524.EoznRg91MdnjluYySth2aUaRHZWghz6g4C7ItKz0R3U@z>
 
-## `nixpkgs-review` result
+[Release post](https://mau.fi/blog/2026-12-mautrix-release/)
+[Release notes](https://github.com/mautrix/whatsapp/releases/tag/v0.2612.0)
+[Diff](https://github.com/mautrix/whatsapp/compare/v0.2611.0...v0.2612.0)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+goolm is now the default for the mautrix ecosystem. I believe the best route is to enable it by default in nixos-unstable, and leave libolm as default for 26.11.
 
-Command: `nixpkgs-review pr 565378`
-Commit: `331bc513b24e7481e761ce287d9e77aaf3b20068`
+- 26.11: #603308
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- ds4
+GitHub: https://github.com/NixOS/nixpkgs/pull/603306
+base-commit: fb042514643cda644b4ba903bd10d4d38bface00
