@@ -1,41 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemctl-tui: 0.8.0 -> 0.9.2
-Date: Wed, 16 Dec 2026 10:17:31 +0000
-Message-ID: <603134.c7767105936@nixpkgs.nixlore.dev>
-In-Reply-To: <603134@nixpkgs.nixlore.dev>
-References: <603134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/66] `rocmPackages_10`: package set init for 10.0
+Date: Wed, 16 Dec 2026 09:39:22 +0000
+Message-ID: <598757.rc4943636527@nixpkgs.nixlore.dev>
+In-Reply-To: <598757.rc4826048998@nixpkgs.nixlore.dev>
+References: <598757@nixpkgs.nixlore.dev> <598757.rc4826048998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603134#issuecomment-7767105936
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757#discussion_r4943636527
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/rocm-modules/10/clr/default.nix b/pkgs/development/rocm-modules/10/clr/default.nix
+> @@ -212,6 +212,11 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    # Upstream installs opencl in /etc to support their CI, remove it from $out
+> +    # https://github.com/ROCm/rocm-systems/blob/therock-10.1/projects/clr/opencl/CMakeLists.txt#L124-L143
+> +    rm -r $out/etc/OpenCL  $out/etc/ld.so.conf.d
+> +    rmdir $out/etc
+> +
+>      # Replace rocm-opencl-icd functionality
+>      mkdir -p $icd/etc/OpenCL/vendors
+>      echo "$out/lib/libamdocl64.so" > $icd/etc/OpenCL/vendors/amdocl64.icd
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 603134`
-Commit: `3f098f51581aaf6002f8fd72d3b7e73ae9de4460`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- systemctl-tui
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- systemctl-tui
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- systemctl-tui
+Aah, I didn’t see the out vs icd path. Thanks for checking!
