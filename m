@@ -1,12 +1,12 @@
 From: "Otavio Salvador" <otavio@ossystems.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] buildFHSEnv: keep gcc installation directories in one libdir
-Date: Wed, 16 Dec 2026 17:08:46 +0000
-Message-ID: <603278.patch.4f80a9cf1d3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] buildFHSEnv: add the gcc installation of gcc wrappers
+Date: Wed, 16 Dec 2026 17:08:47 +0000
+Message-ID: <603278.patch.3c18dce70a3c@nixpkgs.nixlore.dev>
 In-Reply-To: <603278@nixpkgs.nixlore.dev>
 References: <603278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603278/commits/4f80a9cf1d3ac0fe06193fcdb0260fdba0efb8e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603278/commits/3c18dce70a3c4cca3f95e9ec087ad692c221bc0d
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,87 +14,133 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- .../build-fhsenv-bubblewrap/buildFHSEnv.nix   |  1 +
- .../rootfs-builder/src/main.rs                | 28 ++++++++++++++++---
- 2 files changed, 25 insertions(+), 4 deletions(-)
+ .../special/fhs-environments.section.md       |  4 ++
+ .../build-fhsenv-bubblewrap/buildFHSEnv.nix   | 21 +++++++-
+ pkgs/test/buildFHSEnv/default.nix             | 48 +++++++++++++++++++
+ 3 files changed, 71 insertions(+), 2 deletions(-)
 
+diff --git a/doc/build-helpers/special/fhs-environments.section.md b/doc/build-helpers/special/fhs-environments.section.md
+index cb767458e6ba..b6235386c447 100644
+--- a/doc/build-helpers/special/fhs-environments.section.md
++++ b/doc/build-helpers/special/fhs-environments.section.md
+@@ -33,6 +33,10 @@ Accepted arguments are:
+ - `profile`
+         Optional script for `/etc/profile` within the sandbox.
+ 
++If `targetPkgs` or `multiPkgs` contains a GCC wrapper, for example `gcc`, the environment also contains the GCC installation directory and the libstdc++ headers of that GCC.
++They are at `/usr/lib/gcc/<triple>/<version>` and `/usr/include/c++/<version>`, and for 32-bit `multiPkgs` at `/usr/lib32/gcc/<triple>/<version>`.
++Compilers that find the host GCC as on other Linux distributions, for example Clang, use these files.
++
+ You can create a simple environment using a `shell.nix` like this:
+ 
+ ```nix
 diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix b/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix
-index 21316d47d5d2..3210f3581fa1 100644
+index 3210f3581fa1..e55e62f1937f 100644
 --- a/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix
 +++ b/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix
-@@ -226,6 +226,7 @@ let
-           paths32
-           isMultiBuild
-           includeClosures
-+          defaultLib
-           ;
-         nativeBuildInputs = [ pkgs.jq ];
-       }
-diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/rootfs-builder/src/main.rs b/pkgs/build-support/build-fhsenv-bubblewrap/rootfs-builder/src/main.rs
-index ab11ba807350..f7c9d7afc0b0 100644
---- a/pkgs/build-support/build-fhsenv-bubblewrap/rootfs-builder/src/main.rs
-+++ b/pkgs/build-support/build-fhsenv-bubblewrap/rootfs-builder/src/main.rs
-@@ -33,6 +33,7 @@ struct StructuredAttrsRoot {
-     paths: Vec<InputDrv>,
-     paths32: Vec<InputDrv>,
-     include_closures: bool,
-+    default_lib: String,
+@@ -89,6 +89,22 @@ let
+     gcc.cc.lib
+   ];
+ 
++  isGccWrapper = p: lib.isDerivation p && p.isGNU or false && lib.isDerivation (p.cc or null);
++
++  mkGccInstallation =
++    wrapper:
++    runCommandLocal "${wrapper.cc.name}-fhsenv-gcc-installation" { } ''
++      mkdir -p $out/lib $out/include
++      if [ -d ${wrapper.cc}/lib/gcc ]; then
++        ln -s ${wrapper.cc}/lib/gcc $out/lib/gcc
++      fi
++      if [ -d ${wrapper.cc}/include/c++ ]; then
++        ln -s ${wrapper.cc}/include/c++ $out/include/c++
++      fi
++    '';
++
++  gccInstallations = paths: map mkGccInstallation (lib.filter isGccWrapper paths);
++
+   ldconfig = writeShellScriptBin "ldconfig" ''
+     # due to a glibc bug, 64-bit ldconfig complains about patchelf'd 32-bit libraries, so we use 32-bit ldconfig when we have them
+     exec ${
+@@ -189,7 +205,8 @@ let
+         ensureGsettingsSchemasIsDirectory
+       ]
+       ++ baseTargetPaths
+-      ++ targetPaths;
++      ++ targetPaths
++      ++ gccInstallations targetPaths;
+     in
+     pickOutputs basePaths [
+       "out"
+@@ -199,7 +216,7 @@ let
+ 
+   paths32 = lib.optionals isMultiBuild (
+     let
+-      basePaths = baseMultiPaths ++ multiPaths;
++      basePaths = baseMultiPaths ++ multiPaths ++ gccInstallations multiPaths;
+     in
+     pickOutputs basePaths [
+       "out"
+diff --git a/pkgs/test/buildFHSEnv/default.nix b/pkgs/test/buildFHSEnv/default.nix
+index 4637b8ea2a22..a34768dacd68 100644
+--- a/pkgs/test/buildFHSEnv/default.nix
++++ b/pkgs/test/buildFHSEnv/default.nix
+@@ -7,6 +7,7 @@
+   dpkg,
+   glibc,
+   callPackage,
++  writeShellScript,
+ }:
+ 
+ let
+@@ -96,4 +97,51 @@ in
+         p.zlib
+         p.icu72
+       ]);
++
++  clang-gcc-installation =
++    let
++      checkMulti = stdenv.hostPlatform.system == "x86_64-linux";
++      gccVersion = stdenv.cc.cc.version;
++      dynamicLinker = "/lib/${baseNameOf stdenv.cc.bintools.dynamicLinker}";
++      fhsEnv = buildFHSEnv {
++        name = "clang-gcc-installation-FHS-env";
++        targetPkgs = p: [
++          p.llvmPackages.clang-unwrapped
++          p.binutils-unwrapped
++          p.glibc.dev
++        ];
++        multiPkgs = p: [ p.gcc ];
++        multiArch = checkMulti;
++        runScript = writeShellScript "check-clang-gcc-installation" ''
++          set -euo pipefail
++          cd "$(mktemp -d)"
++
++          clang -v 2>&1 | tee clang-v.log
++          grep -E "^Selected GCC installation: /usr/lib(64)?/gcc/${stdenv.hostPlatform.config}/${gccVersion}$" clang-v.log
++
++          printf 'int main(void) { return 0; }\n' > main.c
++          clang --rtlib=libgcc main.c -o main-c
++          ${dynamicLinker} ./main-c
++
++          printf '#include <string>\n#include <vector>\nint main() { std::vector<std::string> v{"a"}; return v.size() - 1; }\n' > main.cc
++          clang++ --rtlib=libgcc main.cc -o main-cc
++          ${dynamicLinker} ./main-cc
++
++          ${lib.optionalString checkMulti ''
++            clang --target=i686-unknown-linux-gnu -v 2>&1 | tee clang-v-32.log
++            grep -E "^Selected GCC installation: /usr/lib32/gcc/i686-unknown-linux-gnu/${gccVersion}$" clang-v-32.log
++            clang --target=i686-unknown-linux-gnu --rtlib=libgcc main.c -o main-c-32
++            /lib/ld-linux.so.2 ./main-c-32
++          ''}
++        '';
++      };
++    in
++    runCommand "FHS-clang-gcc-installation-test"
++      {
++        meta.platforms = lib.platforms.linux;
++      }
++      ''
++        ${fhsEnv}/bin/${fhsEnv.name}
++        touch $out
++      '';
  }
- 
- #[derive(Copy, Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
-@@ -165,11 +166,24 @@ fn collect_candidate_paths(
-     Ok(candidates)
- }
- 
--fn remap_native_path(root: &Path, p: &Path) -> Option<PathBuf> {
-+fn remap_gcc_path(p: &Path, libdir: &str) -> Option<PathBuf> {
-+    let no_lib = p.strip_prefix("lib/").ok()?;
-+    if !no_lib.starts_with("gcc/") {
-+        return None;
-+    }
-+
-+    Some(PathBuf::from("usr/").join(libdir).join(no_lib))
-+}
-+
-+fn remap_native_path(root: &Path, p: &Path, default_lib: &str) -> Option<PathBuf> {
-     if p.starts_with("bin/") || p.starts_with("sbin/") || p.starts_with("libexec/") {
-         return Some(PathBuf::from("usr/").join(p));
-     }
- 
-+    if let Some(mapped) = remap_gcc_path(p, default_lib) {
-+        return Some(mapped);
-+    }
-+
-     // glibc-multilib special case
-     if let Ok(no_lib32) = p.strip_prefix("lib/32/") {
-         return Some(PathBuf::from("usr/lib32/").join(no_lib32));
-@@ -224,12 +238,18 @@ fn remap_multilib_path(root: &Path, p: &Path) -> Option<PathBuf> {
-     None
- }
- 
-+fn remap_32_path(root: &Path, p: &Path) -> Option<PathBuf> {
-+    remap_gcc_path(p, "lib32").or_else(|| remap_multilib_path(root, p))
-+}
-+
- fn build_plan(
-     paths: HashMap<PathBuf, PriorityKey>,
-     paths32: HashMap<PathBuf, PriorityKey>,
-+    default_lib: &str,
- ) -> anyhow::Result<HashMap<PathBuf, PathBuf>> {
--    let candidates_native = collect_candidate_paths(paths, remap_native_path)?;
--    let candidates_32 = collect_candidate_paths(paths32, remap_multilib_path)?;
-+    let candidates_native =
-+        collect_candidate_paths(paths, |root, p| remap_native_path(root, p, default_lib))?;
-+    let candidates_32 = collect_candidate_paths(paths32, remap_32_path)?;
- 
-     let mut all_candidates: HashMap<_, Vec<_>> = HashMap::new();
- 
-@@ -308,7 +328,7 @@ fn main() -> anyhow::Result<()> {
-         paths32 = extend_to_closure(paths32, &refs)?;
-     }
- 
--    let plan = build_plan(paths, paths32)?;
-+    let plan = build_plan(paths, paths32, &attrs.default_lib)?;
- 
-     let out_dir = env::var("out")?;
- 
