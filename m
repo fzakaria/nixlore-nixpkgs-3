@@ -1,17 +1,17 @@
 From: "vipinus" <vipinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slimjet: init at 52.0.1.0
-Date: Wed, 16 Dec 2026 12:18:41 +0000
-Message-ID: <603176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hiddify-app: init at 5.9.15
+Date: Wed, 16 Dec 2026 12:22:42 +0000
+Message-ID: <603179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603179
 X-GitHub-Login: vipinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216121841.1oTqaz-IRRmq-M-A-B5ANlKxRmLZxIsmor2aO1XgJ84@z>
+Message-ID: <20261216122242._NUTX-VpVZSIK3iqrSmunuxkErsPdw2PTFqUvCESp-M@z>
 
-Adds the Slimjet web browser from the vendor's official Debian package. The bundled `libffmpeg.so` is replaced with `nwjs-ffmpeg-prebuilt` 0.121.0 (Chromium 158) for H.264/AAC/MP3 playback.
+Re-adds `hiddify-app` from the official Linux x64 AppImage. The package was removed in #435187; upstream has active releases again. The removed-package alias in `pkgs/top-level/aliases.nix` is removed. The license is marked unfree because of the additional restrictions.
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
@@ -49,5 +49,5 @@ Adds the Slimjet web browser from the vendor's official Debian package. The bund
 AI assistance: DeepSeek Harness (deepseek-v4.1-flash).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603176
-base-commit: 768c2a66f0d8cdd4cef66495f9ec2779579bfe45
+GitHub: https://github.com/NixOS/nixpkgs/pull/603179
+base-commit: 4050be55ab9c4cecbdb2cfa7c216a963e252056b
