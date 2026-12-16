@@ -1,32 +1,56 @@
-From: "vipinus" <37501804+vipinus@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] moletun: enable strictDeps and structuredAttrs
-Date: Wed, 16 Dec 2026 12:24:36 +0000
-Message-ID: <603180.patch.67982b58b41a@nixpkgs.nixlore.dev>
-In-Reply-To: <603180@nixpkgs.nixlore.dev>
-References: <603180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] chromium,chromedriver: 159.0.8154.58 -> 159.0.8154.107
+Date: Wed, 16 Dec 2026 12:37:44 +0000
+Message-ID: <603021.r6371266087@nixpkgs.nixlore.dev>
+In-Reply-To: <603021@nixpkgs.nixlore.dev>
+References: <603021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603180/commits/67982b58b41ad997ca1a17df1e7f417fe1270c25
-X-GitHub-Login: vipinus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603021#pullrequestreview-6371266087
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/moletun/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/mo/moletun/package.nix b/pkgs/by-name/mo/moletun/package.nix
-index 64cdaaa48609..9f44ff48bf94 100644
---- a/pkgs/by-name/mo/moletun/package.nix
-+++ b/pkgs/by-name/mo/moletun/package.nix
-@@ -21,6 +21,9 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "moletun";
-   version = "2.3.1";
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   src = fetchurl {
-     url = "https://dl.anyfq.com/mole/releases/v${finalAttrs.version}/MoleTun_${finalAttrs.version}_amd64.deb";
-     hash = "sha256-fs59IdgwsQC73C45wkvxmnD9UHBVB5Z4MFD1NvSL5Kc=";
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603021 --additional-package nixosTests.chromium --skip-package sitespeed-io`
+Commit: `4fdb7bced7a04a9f2e46f515a0a43162d4c61523`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- nixosTests.chromium
+
+  ✅ 22 packages built:
+
+- selendroid
+- chromium
+- chromedriver
+- aws-azure-login
+- single-file-cli
+- mermaid-cli
+- decktape
+- mermaid-filter
+- vhs
+- grafana-kiosk
+- wayback
+- percollate
+- selenium-server-standalone
+- google-lighthouse
+- html2pdf
+- undetected-chromedriver
+- puppeteer-cli
+- repath-studio
+- gotenberg
+- flaresolverr
+- authentik
+- sharedown
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
