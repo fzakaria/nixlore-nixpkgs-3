@@ -1,54 +1,43 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] libxc: 7.1.2 -> 7.2.1
-Date: Wed, 16 Dec 2026 19:43:52 +0000
-Message-ID: <603378@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] libxc: 7.1.2 -> 7.2.1
+Date: Wed, 16 Dec 2026 19:43:53 +0000
+Message-ID: <603378.patch.8d2e6834ad8a@nixpkgs.nixlore.dev>
+In-Reply-To: <603378@nixpkgs.nixlore.dev>
+References: <603378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603378/commits/8d2e6834ad8ae7524d2e57a1a9e530086cae5ca5
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216194352.XKKkSEiiiQeKfrPojTk5mNj6MTnhFNyLvuk0Y8mTIS4@z>
-
-https://libxc.gitlab.io/changes/
-
-Update default version libxc-7. Keep libxc_6 for out of tree legacy packages.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261216194353.t2nMesmXkvuRe2m6-kw3p90iT2BuEszqfUWt62lSFms@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603378
-base-commit: ec49845aaf0c090d3bf3462bb5dacb0ea10cd202
+ pkgs/by-name/li/libxc/package.nix   | 2 +-
+ pkgs/by-name/li/libxc_7/package.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libxc/package.nix b/pkgs/by-name/li/libxc/package.nix
+index 7aacb7af06be..4e7a7b4992fe 100644
+--- a/pkgs/by-name/li/libxc/package.nix
++++ b/pkgs/by-name/li/libxc/package.nix
+@@ -13,7 +13,7 @@
+ let
+   versionHashes = {
+     "6.2.2" = "sha256-JYhuyW95I7Q0edLIe7H//+ej5vh6MdAGxXjmNxDMuhQ=";
+-    "7.1.2" = "sha256-aziifUOOrL8lkHiZQ8pb3RaKXvXs0mm4qB5gXHlkmZo=";
++    "7.2.1" = "sha256-c15GGKKMUwaE3qGCjusu5TiddKW8PgCb0rwmQcmClyM=";
+   };
+ 
+ in
+diff --git a/pkgs/by-name/li/libxc_7/package.nix b/pkgs/by-name/li/libxc_7/package.nix
+index 07f695208852..68e14f1118ef 100644
+--- a/pkgs/by-name/li/libxc_7/package.nix
++++ b/pkgs/by-name/li/libxc_7/package.nix
+@@ -2,4 +2,4 @@
+   libxc,
+ }:
+ 
+-libxc.override { version = "7.1.2"; }
++libxc.override { version = "7.2.1"; }
