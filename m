@@ -1,32 +1,17 @@
-From: "Polyfloyd" <floyd@polyfloyd.nl>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wifi-qr: fix hash after upstream re-tagged v0.5
-Date: Wed, 16 Dec 2026 13:17:21 +0000
-Message-ID: <603196.patch.26b6cdd3a6ab@nixpkgs.nixlore.dev>
-In-Reply-To: <603196@nixpkgs.nixlore.dev>
-References: <603196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flake-checker: 0.2.15 -> 0.2.16
+Date: Wed, 16 Dec 2026 13:18:00 +0000
+Message-ID: <600530.c7772043493@nixpkgs.nixlore.dev>
+In-Reply-To: <600530@nixpkgs.nixlore.dev>
+References: <600530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603196/commits/26b6cdd3a6abfdddd99f9b74217ead690f8ce1dd
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600530#issuecomment-7772043493
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/by-name/wi/wifi-qr/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I’m adding the “backport release-26.05” label back to this pull request. Normally, I would have given @Stunkymonkey more time to respond, but [we only have until 2026-12-31 to backport pull requests to NixOS 26.05](https://nixos.org/blog/announcements/2026/nixos-2611), and this needs to be backported to NixOS 26.05, or else NixOS 26.05’s `flake-checker` package will never tell users that the 26.05 branches have been deprecated.
 
-diff --git a/pkgs/by-name/wi/wifi-qr/package.nix b/pkgs/by-name/wi/wifi-qr/package.nix
-index 2af7bd04693c..ee5f474463bf 100644
---- a/pkgs/by-name/wi/wifi-qr/package.nix
-+++ b/pkgs/by-name/wi/wifi-qr/package.nix
-@@ -30,7 +30,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     owner = "kokoye2007";
-     repo = "wifi-qr";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-lwQWAPoS+NWCXrG40yjNsp90TiGFp9fJiszV2iaykRQ=";
-+    hash = "sha256-CdWTcijTJ8J/mnbExx2+YZFAeqfefiIpavYsNQRUUFQ=";
-   };
- 
-   buildInputs = [
+@Stunkymonkey, I’m still want to learn why you removed the “backport release-26.05” label from this pull request. If there’s a reason why this pull request shouldn’t be backported to NixOS 26.05, then I would like to hear it.
