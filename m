@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.roman: 5.2 -> 5.3.post0
-Date: Thu, 17 Dec 2026 21:32:53 +0000
-Message-ID: <603944.patch.559515662ac6@nixpkgs.nixlore.dev>
-In-Reply-To: <603944@nixpkgs.nixlore.dev>
-References: <603944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] traefik: 3.8.0 -> 3.8.3, add adamcstephens as maintainer
+Date: Thu, 17 Dec 2026 21:33:04 +0000
+Message-ID: <602346.c7821700488@nixpkgs.nixlore.dev>
+In-Reply-To: <602346@nixpkgs.nixlore.dev>
+References: <602346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603944/commits/559515662ac69f786cedf638f9eef487c40905ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602346#issuecomment-7821700488
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/roman/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/roman/default.nix b/pkgs/development/python-modules/roman/default.nix
-index fbf8712820e5..13b0baba26ae 100644
---- a/pkgs/development/python-modules/roman/default.nix
-+++ b/pkgs/development/python-modules/roman/default.nix
-@@ -7,7 +7,7 @@
- }:
- 
- buildPythonPackage (finalAttrs: {
--  version = "5.2";
-+  version = "5.3.post0";
-   pname = "roman";
-   pyproject = true;
- 
-@@ -15,7 +15,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "zopefoundation";
-     repo = "roman";
-     tag = finalAttrs.version;
--    hash = "sha256-ZtwHlS3V18EqDXJxTTwfUdtOvyQg9GbSArV7sOs1b38=";
-+    hash = "sha256-WAT0TLCP0RzBAk5eQq8GwpoGFTyJMMjjwWvUDTVNecM=";
-   };
- 
-   build-system = [ setuptools_80 ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 602346 --tests`
+Commit: `d5e3cddb1c7996c622c2b9c9c035c828b2148288`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- traefik.tests.traefik
+
+  ✅ 1 package built:
+
+- traefik
