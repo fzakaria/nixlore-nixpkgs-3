@@ -1,56 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.bring-api: 1.1.2 -> 1.2.0
-Date: Thu, 17 Dec 2026 08:34:39 +0000
-Message-ID: <603578.patch.f66d10f591bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.caido-schema-proxy: 0.60.0 -> 0.60.1
+Date: Thu, 17 Dec 2026 08:34:40 +0000
+Message-ID: <603578.patch.4fc751614af7@nixpkgs.nixlore.dev>
 In-Reply-To: <603578@nixpkgs.nixlore.dev>
 References: <603578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603578/commits/f66d10f591bc5b5ebed19f486d3a767689397ee4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603578/commits/4fc751614af7a1363b1505115ad302f0d250bc47
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/miaucl/bring-api/releases/tag/1.2.0
 ---
- pkgs/development/python-modules/bring-api/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../development/python-modules/caido-schema-proxy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bring-api/default.nix b/pkgs/development/python-modules/bring-api/default.nix
-index 45199e954cef..db7e4cd88a9e 100644
---- a/pkgs/development/python-modules/bring-api/default.nix
-+++ b/pkgs/development/python-modules/bring-api/default.nix
-@@ -6,6 +6,7 @@
-   fetchFromGitHub,
-   mashumaro,
-   orjson,
-+  paho-mqtt,
-   pytest-asyncio,
-   pytestCheckHook,
-   python-dotenv,
-@@ -15,14 +16,14 @@
+diff --git a/pkgs/development/python-modules/caido-schema-proxy/default.nix b/pkgs/development/python-modules/caido-schema-proxy/default.nix
+index 8926c032df5c..e6e9732aab21 100644
+--- a/pkgs/development/python-modules/caido-schema-proxy/default.nix
++++ b/pkgs/development/python-modules/caido-schema-proxy/default.nix
+@@ -8,13 +8,13 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "bring-api";
--  version = "1.1.2";
-+  version = "1.2.0";
+   pname = "caido-schema-proxy";
+-  version = "0.60.0";
++  version = "0.60.1";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "miaucl";
-     repo = "bring-api";
-     tag = finalAttrs.version;
--    hash = "sha256-EwOb+AkjpJSpINFmfWNDqRPF7MDpwDa0LK3LFj7U/sY=";
-+    hash = "sha256-TJXnJkJNSIYSqw2tcmbS4J6OgACuiyn9b7tO8AJYYAk=";
+   src = fetchPypi {
+     pname = "caido_schema_proxy";
+     inherit (finalAttrs) version;
+-    hash = "sha256-6XURx47NKB8EB6ThqYy+UttG/40PkITg1lc7/+2qBk8=";
++    hash = "sha256-OMdSNIUO89bRSeAODb9vM3Pogri+DcyWIGJ9/iu78Ys=";
    };
  
-   build-system = [ setuptools ];
-@@ -30,6 +31,7 @@ buildPythonPackage (finalAttrs: {
-   dependencies = [
-     aiohttp
-     mashumaro
-+    paho-mqtt
-     orjson
-   ];
- 
+   build-system = [ hatchling ];
