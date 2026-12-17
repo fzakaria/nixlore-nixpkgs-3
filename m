@@ -1,21 +1,17 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustup: 1.29.3 -> 1.29.4
-Date: Sat, 12 Dec 2026 19:03:01 +0000
-Message-ID: <601479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dcm2bids: init at 3.3.1
+Date: Thu, 17 Dec 2026 19:53:56 +0000
+Message-ID: <603903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601479
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603903
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212190301.WRicA1tsrA8rU0-4fjWjjTyjQ-bI_SS60HFIj7bTLCM@z>
+Message-ID: <20261217195356.ml968BraYGe9WSfeDLh7A8NoJOoUXg967C8oQbtSwGA@z>
 
-blog: https://blog.rust-lang.org/2026/12/17/Rustup-1.29.4/
-changelog: https://github.com/rust-lang/rustup/blob/1.29.4/CHANGELOG.md
-diff: https://github.com/rust-lang/rustup/compare/1.29.3...1.29.4
-
-also fixes build on staging-next since tests there currently fail with cargo 1.100's build dir layout v2
+Init [dcm2bids](https://unfmontreal.github.io/Dcm2Bids/latest/), a configurable high-level DICOM-to-BIDS converter built on `dcm2niix`.
 
 ## Things done
 
@@ -23,10 +19,10 @@ also fixes build on staging-next since tests there currently fail with cargo 1.1
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`. (x86_64-linux)
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -52,5 +48,5 @@ also fixes build on staging-next since tests there currently fail with cargo 1.1
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601479
-base-commit: b110632d8bb77c51adb0b78d317ce5c23e9a991a
+GitHub: https://github.com/NixOS/nixpkgs/pull/603903
+base-commit: 207d2413a6ee50ae9bba59bdc207e794926a0261
