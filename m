@@ -1,56 +1,17 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-authentication-service: 1.31.0 -> 1.31.1
-Date: Thu, 17 Dec 2026 19:37:05 +0000
-Message-ID: <603898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cssmodules-language-server: init at 1.5.2
+Date: Thu, 17 Dec 2026 20:29:43 +0000
+Message-ID: <464012.r6399631206@nixpkgs.nixlore.dev>
+In-Reply-To: <464012@nixpkgs.nixlore.dev>
+References: <464012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603898
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464012#pullrequestreview-6399631206
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217193705.ssrxoadkTKgPnCEnqyVI8zZz6cXPYZoBzRakhOb434Y@z>
 
-Diff: https://github.com/element-hq/matrix-authentication-service/compare/v1.31.0...v1.31.1
+Approved.
 
-Changelog: https://github.com/element-hq/matrix-authentication-service/releases/tag/v1.31.1
-
-Fixes [GHSA-8ww5-r5jp-fv6r](https://github.com/element-hq/matrix-authentication-service/security/advisories/GHSA-8ww5-r5jp-fv6r) [GHSA-fvp4-5fmc-7qx7](https://github.com/element-hq/matrix-authentication-service/security/advisories/GHSA-fvp4-5fmc-7qx7)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/603898
-base-commit: b110632d8bb77c51adb0b78d317ce5c23e9a991a
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
