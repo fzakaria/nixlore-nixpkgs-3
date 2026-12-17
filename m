@@ -1,27 +1,24 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythia: fix the run path its plugins are found on
-Date: Thu, 17 Dec 2026 17:46:25 +0000
-Message-ID: <603815.rc4966540354@nixpkgs.nixlore.dev>
-In-Reply-To: <603815.patch.09b0ffab2bfa@nixpkgs.nixlore.dev>
-References: <603815@nixpkgs.nixlore.dev> <603815.patch.09b0ffab2bfa@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] dropbear: 2026.93 -> 2026.94
+Date: Thu, 17 Dec 2026 17:48:01 +0000
+Message-ID: <603861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603815#discussion_r4966540354
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603861
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/py/pythia/package.nix b/pkgs/by-name/py/pythia/package.nix
-> @@ -57,6 +58,23 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->  
-> +  # Pythia opens its plugins by file name alone, e.g. libpythia8lhapdf6.so
-> +  # for the PDF sets of LHAPDF, so they are looked up on the run path of
-> +  # libpythia8. The Makefile makes that "../lib:$(PREFIX_LIB)", which Mach-O
-> +  # reads as one directory, and one that does not exist.
-> +  postPatch = ''
-> +    substituteInPlace Makefile \
-> +      --replace-fail '-Wl,-rpath,../lib:$(PREFIX_LIB)' '-Wl,-rpath,$(PREFIX_LIB)'
+Bot-based backport to `release-26.05`, triggered by a label in #547485.
 
-Would be nice to report this upstream.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603861
+base-commit: 14452a351b1da5c871f5d99193065aa0820ef9a4
