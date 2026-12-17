@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] dropbear: 2026.93 -> 2026.94
-Date: Thu, 17 Dec 2026 18:06:47 +0000
-Message-ID: <603861.merged.1797530807@nixpkgs.nixlore.dev>
-In-Reply-To: <603861@nixpkgs.nixlore.dev>
-References: <603861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go_1_28: init at 1.28rc1
+Date: Thu, 17 Dec 2026 18:07:01 +0000
+Message-ID: <603867.rc4966825070@nixpkgs.nixlore.dev>
+In-Reply-To: <603867.patch.6f574fd73ce5@nixpkgs.nixlore.dev>
+References: <603867@nixpkgs.nixlore.dev> <603867.patch.6f574fd73ce5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603861
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603867#discussion_r4966825070
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 6da05495707adf741bcf5235c14b5411fa16c204.
+> diff --git a/pkgs/development/compilers/go/1.28.nix b/pkgs/development/compilers/go/1.28.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  buildGoModule = buildGo128Module;
+> +  internalPIESupport = {
+> +    android = [ "arm64" ];
+> +    darwin = [
+> +      "amd64"
+> +      "arm64"
+> +    ];
+> +    linux = [
+
+FreeBSD support got reverted, I'm afraid
