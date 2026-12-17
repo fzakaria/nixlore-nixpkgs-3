@@ -1,86 +1,52 @@
-From: "Grayson Tinker" <graysontinker@gmail.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] go_1_28: init at 1.28rc1
-Date: Thu, 17 Dec 2026 17:57:05 +0000
-Message-ID: <603867.patch.03c3de096e77@nixpkgs.nixlore.dev>
-In-Reply-To: <603867@nixpkgs.nixlore.dev>
-References: <603867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] go_1_28: init at 1.28rc1
+Date: Thu, 17 Dec 2026 17:57:03 +0000
+Message-ID: <603867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603867/commits/03c3de096e773a728928c294ce65c2927fbcbad9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603867
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217175703.q8lmSCjrHBR9-xXnTrS4PmAz8MvS4dLAe-9v_OrsvwQ@z>
+
+The first commit is designed to make bootstrapping from source easier, without shifting anything over yet. It also allows each Go toolchain to independently select the bootstrap toolchain it will be used with. The second commit then uses this to add Go 1.28 without updating the binary bootstrap, instead, it depends on the 1.26 toolchain we already have.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/development/compilers/go/1.28.nix | 44 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  5 +++
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/compilers/go/1.28.nix
-
-diff --git a/pkgs/development/compilers/go/1.28.nix b/pkgs/development/compilers/go/1.28.nix
-new file mode 100644
-index 000000000000..68dc1a8fd02c
---- /dev/null
-+++ b/pkgs/development/compilers/go/1.28.nix
-@@ -0,0 +1,44 @@
-+{
-+  buildGo128Module,
-+  callPackage,
-+  fetchurl,
-+  buildPackages,
-+}:
-+
-+let
-+  mkGoDerivation = callPackage ./generic.nix { };
-+in
-+mkGoDerivation (finalAttrs: {
-+  version = "1.28rc1";
-+  src = fetchurl {
-+    url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
-+    hash = "sha256-WjA0uqkrYviRZcYglKNGNDQ4v1fraTjvYHZ4Ndot3cI=";
-+  };
-+  patches = [
-+    # This patch is never used in tree, and very rarely out-of-tree. The one exception is in
-+    # gomod2nix. ref. https://github.com/NixOS/nixpkgs/pull/109127 (patchfile in PR has more context)
-+    ./go_no_vendor_checks-1.27.patch
-+  ];
-+  buildGoModule = buildGo128Module;
-+  internalPIESupport = {
-+    android = [ "arm64" ];
-+    darwin = [
-+      "amd64"
-+      "arm64"
-+    ];
-+    linux = [
-+      "amd64"
-+      "arm64"
-+      "loong64"
-+      "ppc64"
-+      "ppc64le"
-+      "s390x"
-+    ];
-+    windows = [
-+      "386"
-+      "amd64"
-+      "arm64"
-+    ];
-+  };
-+  bootstrap = buildPackages.callPackage ./1.26.nix { };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a1794d8a4803..733817877d1f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6223,6 +6223,11 @@ with pkgs;
-     go = buildPackages.go_1_27;
-   };
- 
-+  go_1_28 = callPackage ../development/compilers/go/1.28.nix { };
-+  buildGo128Module = callPackage ../build-support/go/module.nix {
-+    go = buildPackages.go_1_28;
-+  };
-+
-   ### DEVELOPMENT / HARE
- 
-   hareHook = callPackage ../by-name/ha/hare/hook.nix { };
+GitHub: https://github.com/NixOS/nixpkgs/pull/603867
+base-commit: 1bd05a13046e7b6a70433b97234ab61b7066b152
