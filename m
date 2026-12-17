@@ -1,18 +1,31 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] makeScriptWriter: use structuredAttrs instead of passAsFile, enable strictDeps
-Date: Thu, 17 Dec 2026 19:05:00 +0000
-Message-ID: <498938.c7817435487@nixpkgs.nixlore.dev>
-In-Reply-To: <498938@nixpkgs.nixlore.dev>
-References: <498938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.adext: 0.4.8 -> 0.4.9, python3Packages.alarmdecoder: 1.13.14 -> 1.14.0
+Date: Thu, 17 Dec 2026 19:06:56 +0000
+Message-ID: <603571.c7817486587@nixpkgs.nixlore.dev>
+In-Reply-To: <603571@nixpkgs.nixlore.dev>
+References: <603571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498938#issuecomment-7817435487
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603571#issuecomment-7817486587
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is mostly blocking structuredAttrs/strictDeps propagation via Rust's `fetch-cargo-vendor-util`, `pythoncheck.sh`, and `replace-workspace-values`. I wonder if it's worth it to somehow focus on those so we can get more stuff cached on Hydra (although I think that would need too much plumbing to be able to selectively switch on SA/SD) .
-It's also an irritant for new packages that rely on it though.
+## `nixpkgs-review` result
 
-@rntpts Is your testing setup perhaps able to look for problems with this PR?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603571`
+Commit: `87f1a4d3686b340c54dd8f177a88d08063b71b94`
+
+---
+### `x86_64-linux`
+
+  ✅ 5 packages built:
+
+- python313Packages.alarmdecoder
+- python313Packages.adext
+- python314Packages.alarmdecoder
+- python314Packages.adext
+- tests.home-assistant-components.alarmdecoder
