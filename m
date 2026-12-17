@@ -1,27 +1,27 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/66] `rocmPackages_10`: package set init for 10.0
-Date: Thu, 17 Dec 2026 09:25:15 +0000
-Message-ID: <598757.rc4959906041@nixpkgs.nixlore.dev>
-In-Reply-To: <598757.rc4943968683@nixpkgs.nixlore.dev>
-References: <598757@nixpkgs.nixlore.dev> <598757.rc4943968683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pycharm: 2026.3.0.2 -> 2026.3.1
+Date: Thu, 17 Dec 2026 09:26:32 +0000
+Message-ID: <601657.c7801404234@nixpkgs.nixlore.dev>
+In-Reply-To: <601657@nixpkgs.nixlore.dev>
+References: <601657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757#discussion_r4959906041
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601657#issuecomment-7801404234
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/10/rocprim/default.nix b/pkgs/development/rocm-modules/10/rocprim/default.nix
-> @@ -48,9 +53,26 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    ];
-> +
-> +  patches =
-> +    lib.optionals buildTests [
-> +      # should be removalable during 10.3
-> +      (fetchpatch2 {
-> +        name = "rocm-libraries pr 14753 - guard int128 for gcc 16";
-> +        url = "https://github.com/ROCm/rocm-libraries/commit/2474983bf1b3b928c362b795306896c5354ca443.patch?full_index=1";
+## `nixpkgs-review` result
 
-Ah, I didn’t know. I see a lot of other patches in nixpkgs having the full_index=1, so sounds good to me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601657`
+Commit: `0c937b727de0189bc891f4088b935aafbb66640c`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- pycharm
