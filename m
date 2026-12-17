@@ -1,56 +1,49 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "technics3" <technics3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-roborock: 7.26.1 -> 7.41.0
-Date: Thu, 17 Dec 2026 08:16:31 +0000
-Message-ID: <603555.c7799732272@nixpkgs.nixlore.dev>
-In-Reply-To: <603555@nixpkgs.nixlore.dev>
-References: <603555@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] raw2ometiff: 0.10.1
+Date: Thu, 17 Dec 2026 08:16:42 +0000
+Message-ID: <603569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603555#issuecomment-7799732272
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603569
+X-GitHub-Login: technics3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Add raw2ometiff 0.10.1 package
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 603555`
-Commit: `fd9ce1289551b896ea2e657b01234fc73208cf16`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ❌ 1 package failed to build:
-
-- tests.home-assistant-components.roborock
-
-  ✅ 2 packages built:
-
-- python314Packages.python-roborock
-- python313Packages.python-roborock
-
----
-
-tests.home-assistant-components.roborock
-<pre>tests/components/roborock/test_diagnostics.py: 4 warnings
-tests/components/roborock/test_image.py: 58 warnings
-tests/components/roborock/test_init.py: 101 warnings
-tests/components/roborock/test_number.py: 24 warnings
-tests/components/roborock/test_select.py: 137 warnings
-tests/components/roborock/test_sensor.py: 60 warnings
-tests/components/roborock/test_switch.py: 168 warnings
-tests/components/roborock/test_time.py: 36 warnings
-tests/components/roborock/test_vacuum.py: 434 warnings
-  /nix/store/7sf32wwbwrkiaavk3b71d6xylaksdcjw-python3.14-python-roborock-7.41.0/lib/python3.14/site-packages/roborock/data/v1/v1_containers.py:276: DeprecationWarning: StatusV2.dock_state is deprecated and will be removed in a future release. Use StatusTrait.dock_state or get_dock_state instead.
-    return self.dock_state == RoborockDockState.charging
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
---------------------------- snapshot report summary ----------------------------
-1 snapshot failed. 140 snapshots passed. 121 snapshots unused.
-
-Re-run pytest with --snapshot-update to delete unused snapshots.
-=========================== short test summary info ============================
-FAILED tests/components/roborock/test_sensor.py::test_sensors - AssertionError: assert [+ received] == [- snapshot]
-================ 1 failed, 310 passed, 2424 warnings in 19.24s =================</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/603569
+base-commit: b9dd39d76f0a58ba23e9f8a954c600dc6a9dc792
