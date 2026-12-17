@@ -1,34 +1,45 @@
-From: "vpayno" <vpayno@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.vendor-reset: install module through modules_install
-Date: Thu, 17 Dec 2026 17:48:35 +0000
-Message-ID: <603830.c7815189276@nixpkgs.nixlore.dev>
-In-Reply-To: <603830@nixpkgs.nixlore.dev>
-References: <603830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 2.5.1 -> 2.6.1
+Date: Thu, 17 Dec 2026 17:49:20 +0000
+Message-ID: <603606.c7815209238@nixpkgs.nixlore.dev>
+In-Reply-To: <603606@nixpkgs.nixlore.dev>
+References: <603606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603830#issuecomment-7815189276
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603606#issuecomment-7815209238
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-Command: `nixpkgs-review pr 603830`
-Commit: `1cb1ff38bd80d8b8764b3267399934d647d1025a`
+Command: `nixpkgs-review pr 603606`
+Commit: [`486c325e1d1dbaa25460e5f7e9d7c367ac52da80`](https://github.com/NixOS/nixpkgs/commit/486c325e1d1dbaa25460e5f7e9d7c367ac52da80) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/486c325e1d1dbaa25460e5f7e9d7c367ac52da80..pull/603606/head))
+Merge: [`358aba0714bacbb979910ab3752289dcd85dab60`](https://github.com/NixOS/nixpkgs/commit/358aba0714bacbb979910ab3752289dcd85dab60)
+
+Triggered by @MishowHD (84620724)
+Logs: https://github.com/MishowHD/nixpkgs-review-gha/actions/runs/50022573147/attempts/11
 
 ---
 ### `x86_64-linux`
+:white_check_mark: 2 packages built:
 
-  ✅ 8 packages built:
+- opencode
+- opencode-desktop
 
-- linuxKernel.packages.linux_6_1.vendor-reset
-- linuxKernel.packages.linux_6_12.vendor-reset
-- linuxPackages.vendor-reset (linuxKernel.packages.linux_6_18.vendor-reset)
-- linuxKernel.packages.linux_6_6.vendor-reset
-- linuxPackages_latest.vendor-reset (linuxKernel.packages.linux_7_3.vendor-reset)
-- linuxPackages_xanmod.vendor-reset (linuxKernel.packages.linux_xanmod.vendor-reset)
-- linuxPackages_xanmod_latest.vendor-reset (linuxKernel.packages.linux_xanmod_latest.vendor-reset, linuxPackages_xanmod_stable.vendor-reset)
-- linuxPackages_zen.vendor-reset (linuxKernel.packages.linux_zen.vendor-reset)
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
