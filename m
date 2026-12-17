@@ -1,15 +1,16 @@
 From: "yarrick" <yarrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] iodine: add comment to patch
-Date: Mon, 07 Dec 2026 12:42:27 +0000
-Message-ID: <598749.patch.3bedb2cc785b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iodine: 0.8.0 -> 0.9.1
+Date: Thu, 17 Dec 2026 09:34:17 +0000
+Message-ID: <598749.c7801596238@nixpkgs.nixlore.dev>
 In-Reply-To: <598749@nixpkgs.nixlore.dev>
 References: <598749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598749/commits/3bedb2cc785b483dea4c517b7210f2e9e1a6dad9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598749#issuecomment-7801596238
 X-GitHub-Login: yarrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217093417.aOWs-VCKiyZ6wLXPwPdQiz1B8wH_GGulVH31_7P6eFE@z>
 
-[nixlore: commit 3bedb2cc785b483dea4c517b7210f2e9e1a6dad9 is not available, so this message has no patch.]
+Ping @SuperSandro2000 who updated this file earlier
