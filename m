@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] versionCheckHook: keep every element of versionCheckKeepEnvironment
-Date: Thu, 17 Dec 2026 13:13:13 +0000
-Message-ID: <602087.c7807074322@nixpkgs.nixlore.dev>
-In-Reply-To: <602087@nixpkgs.nixlore.dev>
-References: <602087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefly-iii-data-importer: 2.3.10 -> 2.3.12
+Date: Thu, 17 Dec 2026 13:14:14 +0000
+Message-ID: <603513.c7807101242@nixpkgs.nixlore.dev>
+In-Reply-To: <603513@nixpkgs.nixlore.dev>
+References: <603513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602087#issuecomment-7807074322
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603513#issuecomment-7807101242
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good. Maybe could you add `versionCheckHook` to a package that has `__structuredAttrs` enabled and that needs this change?
+@NixOS/nixpkgs-merge-bot merge
