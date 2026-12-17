@@ -1,15 +1,28 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-26.05] node-red: 4.1.18 -> 4.1.19
-Date: Thu, 17 Dec 2026 21:23:45 +0000
-Message-ID: <603915.merged.1797542625@nixpkgs.nixlore.dev>
-In-Reply-To: <603915@nixpkgs.nixlore.dev>
-References: <603915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mautrix-signal: 26.11 -> 26.12, use goolm by default; libsignal-ffi: 0.106.1 -> 0.109.3
+Date: Thu, 17 Dec 2026 21:24:54 +0000
+Message-ID: <603319.c7821448043@nixpkgs.nixlore.dev>
+In-Reply-To: <603319@nixpkgs.nixlore.dev>
+References: <603319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603915
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603319#issuecomment-7821448043
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as cf32ab7415611bd9689d3c2ff7fc15b3d1138de8.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603319`
+Commit: `39da6c8dae8d9ff6c9c8ba467c601928fb330ac3`
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- libsignal-ffi
+- mautrix-signal
