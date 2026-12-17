@@ -1,27 +1,20 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] verus: init at 0.2026.12.06.d8ac11a
-Date: Thu, 17 Dec 2026 22:37:02 +0000
-Message-ID: <595697.rc4970211425@nixpkgs.nixlore.dev>
-In-Reply-To: <595697.rc4966510396@nixpkgs.nixlore.dev>
-References: <595697@nixpkgs.nixlore.dev> <595697.rc4966510396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] traefik: 3.8.0 -> 3.8.3, add adamcstephens as maintainer
+Date: Thu, 17 Dec 2026 22:37:09 +0000
+Message-ID: <602346.c7823401278@nixpkgs.nixlore.dev>
+In-Reply-To: <602346@nixpkgs.nixlore.dev>
+References: <602346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#discussion_r4970211425
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602346#issuecomment-7823401278
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ve/verus/package.nix b/pkgs/by-name/ve/verus/package.nix
-> @@ -0,0 +1,140 @@
-> [...]
-> +  ''
-> +  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-> +    install_name_tool -add_rpath "${rustc.unwrapped}/lib" target-verus/release/rust_verify
-> +  ''
-> +  + ''
-> +    ln -s ${lib.getExe z3'} z3
-> +    CARGO=${lib.getExe cargo} target-verus/release/cargo-verus build --release --offline \
-> +      --manifest-path vstd/Cargo.toml
+I misremembered a bit (sorry for that), there are some traefik reviews from @djds and @vdemeester in the not too distant past: 
 
-The vstd build is a separate `cargo-verus` call in `postBuild`, `cargoBuildFlags` and the release default don't apply to it.
+- #576021
+- #594534
+
+Still, additional maintainer capacity seems quite needed to ensure quick updates and in particulary backports since those seem seem to be quite committer and user driven.
