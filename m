@@ -1,28 +1,17 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go_1_28: init at 1.28rc1
-Date: Thu, 17 Dec 2026 18:07:01 +0000
-Message-ID: <603867.rc4966825070@nixpkgs.nixlore.dev>
-In-Reply-To: <603867.patch.e92995b4a345@nixpkgs.nixlore.dev>
-References: <603867@nixpkgs.nixlore.dev> <603867.patch.e92995b4a345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sslh: 2.3.1 -> 2.3.2
+Date: Thu, 17 Dec 2026 18:09:31 +0000
+Message-ID: <603469.r6397297956@nixpkgs.nixlore.dev>
+In-Reply-To: <603469@nixpkgs.nixlore.dev>
+References: <603469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603867#discussion_r4966825070
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603469#pullrequestreview-6397297956
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217180701.EHPc7MB8QduAwwyKcmXfe_n9cCBbAlZrdLv2y9ITdBM@z>
 
-> diff --git a/pkgs/development/compilers/go/1.28.nix b/pkgs/development/compilers/go/1.28.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  buildGoModule = buildGo128Module;
-> +  internalPIESupport = {
-> +    android = [ "arm64" ];
-> +    darwin = [
-> +      "amd64"
-> +      "arm64"
-> +    ];
-> +    linux = [
+Approved.
 
-FreeBSD support got reverted, I'm afraid
+Reviewed-by: k0ral <k0ral@users.noreply.github.com>
