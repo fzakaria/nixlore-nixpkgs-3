@@ -1,51 +1,42 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hath-rust: 1.19.0 -> 1.19.1
-Date: Thu, 17 Dec 2026 17:41:36 +0000
-Message-ID: <603860@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hath-rust: 1.19.0 -> 1.19.1
+Date: Thu, 17 Dec 2026 17:41:37 +0000
+Message-ID: <603860.patch.519d6bf856c0@nixpkgs.nixlore.dev>
+In-Reply-To: <603860@nixpkgs.nixlore.dev>
+References: <603860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603860/commits/519d6bf856c03f858600d60318c74d6a16f1835e
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Everyone should update as soon as possible, otherwise the certificate update will fail.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603860
-base-commit: da641c0fc938a630e2b8d8ff34a4e3e4a1837b2b
+ pkgs/by-name/ha/hath-rust/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ha/hath-rust/package.nix b/pkgs/by-name/ha/hath-rust/package.nix
+index 6f5f2d3a33f2..d6f395f7a1fd 100644
+--- a/pkgs/by-name/ha/hath-rust/package.nix
++++ b/pkgs/by-name/ha/hath-rust/package.nix
+@@ -11,16 +11,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "hath-rust";
+-  version = "1.19.0";
++  version = "1.19.1";
+ 
+   src = fetchFromGitHub {
+     owner = "james58899";
+     repo = "hath-rust";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-WPGQOLSRDVQHnhEHaiVJLEtZVhckHDldIJKCTpy0LQY=";
++    hash = "sha256-cofQLTv1r6yLKZuAbb3iOU8P+0FRG4ITSseWSqpRkY8=";
+   };
+ 
+-  cargoHash = "sha256-gC3Ca0Db/zZtMJO08VuRLMm4EGNcs6HF++b5tlaON2g=";
++  cargoHash = "sha256-CNebGPgXgg1DmxUHFddpdhPctITb2fCWiHS9/NJTOyM=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
