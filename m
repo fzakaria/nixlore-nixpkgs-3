@@ -1,43 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] temporal-ui-server: 2.58.1 -> 2.60.1
-Date: Sat, 12 Dec 2026 20:51:51 +0000
-Message-ID: <601535.patch.7b7c0ab9160d@nixpkgs.nixlore.dev>
-In-Reply-To: <601535@nixpkgs.nixlore.dev>
-References: <601535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydanfossair: 1.0.0 -> 1.1.0
+Date: Thu, 17 Dec 2026 08:41:28 +0000
+Message-ID: <603566.c7800306364@nixpkgs.nixlore.dev>
+In-Reply-To: <603566@nixpkgs.nixlore.dev>
+References: <603566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601535/commits/7b7c0ab9160d6ff4e0d2f1d8f2d8ed7f5cbf53e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603566#issuecomment-7800306364
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212205151.NX1k_w91qZPgm8zUu9b1XVlWfGRLspJmPccWG7STjdk@z>
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603566`
+Commit: `e14b9deae1fd4e37db02351b135a6a958a4c5060`
 
 ---
- pkgs/by-name/te/temporal-ui-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/te/temporal-ui-server/package.nix b/pkgs/by-name/te/temporal-ui-server/package.nix
-index 14a4bb9d4e22..e87d73360935 100644
---- a/pkgs/by-name/te/temporal-ui-server/package.nix
-+++ b/pkgs/by-name/te/temporal-ui-server/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "temporal-ui-server";
--  version = "2.58.1";
-+  version = "2.60.1";
- 
-   src = fetchFromGitHub {
-     owner = "temporalio";
-     repo = "ui-server";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yK81GQA5ay6FKtMTmKxksEvF6y0Hpe8xzW+Cura1hlI=";
-+    hash = "sha256-yRDjNrem1TlJ+/A4HJXLQMU2jUal+czVoK9zGp/7jhA=";
-   };
- 
--  vendorHash = "sha256-h9hxEaINz5sEVpdYEKpTrgOfPFn+h87FpvBh76Y8R+I=";
-+  vendorHash = "sha256-hyhJCWyy9bUBGnyFR3cnxTkgtNSNn+Gde9S+ckmyvSk=";
- 
-   postInstall = ''
-     mv $out/bin/server $out/bin/temporal-ui-server
+  ✅ 3 packages built:
+
+- python313Packages.pydanfossair
+- python314Packages.pydanfossair
+- tests.home-assistant-components.danfoss_air
