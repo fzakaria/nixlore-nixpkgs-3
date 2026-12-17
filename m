@@ -1,15 +1,15 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cinny-desktop: 5.0.2 -> 5.0.3
-Date: Thu, 17 Dec 2026 15:05:06 +0000
-Message-ID: <603808.patch.1676778d4ce2@nixpkgs.nixlore.dev>
-In-Reply-To: <603808@nixpkgs.nixlore.dev>
-References: <603808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [backport 26.05] nodejs_26: 26.15.0 -> 26.15.1
+Date: Thu, 17 Dec 2026 15:05:24 +0000
+Message-ID: <603785.merged.1797519924@nixpkgs.nixlore.dev>
+In-Reply-To: <603785@nixpkgs.nixlore.dev>
+References: <603785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603808/commits/1676778d4ce28886f39f90944cfd5d938f2c3a04
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603785
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1676778d4ce28886f39f90944cfd5d938f2c3a04 is not available, so this message has no patch.]
+Merged into release-26.05 as 68996031d353aaee50461483009b84a664884622.
