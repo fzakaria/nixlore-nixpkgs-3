@@ -1,45 +1,49 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zxing-cpp: add gst-plugins-bad and prison to passthru.tests
-Date: Thu, 17 Dec 2026 19:38:25 +0000
-Message-ID: <603900@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zxing-cpp: add gst-plugins-bad and prison to passthru.tests
+Date: Thu, 17 Dec 2026 19:38:26 +0000
+Message-ID: <603900.patch.e7fb1d8cb6f6@nixpkgs.nixlore.dev>
+In-Reply-To: <603900@nixpkgs.nixlore.dev>
+References: <603900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603900/commits/e7fb1d8cb6f607c27d1e616d119c543e031f7461
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Tested, as applicable:
-  - [x] [Package tests] at `passthru.tests`.
-
-x86_64-linux
-~~~console
-$ nix-build -A zxing-cpp.tests --keep-going --no-out-link
-/nix/store/9i7820qla6j0xg2gr6j5lcaa1c4sbwhi-gst-plugins-bad-1.28.9
-/nix/store/a6f62kmw3y3ic6v807263144v6ja3mdn-prison-6.33.0
-/nix/store/6832syaksikwrpz5s8vlygvqj79pmgs0-python3.14-zxing-cpp-3.1.1
-~~~
-
-aarch64-darwin
-~~~console
-$ nix-instantiate -A zxing-cpp.tests --argstr system aarch64-darwin
-error: Refusing to evaluate package 'prison-6.33.0' in pkgs/kde/frameworks/prison/default.nix:9 because it is not available on the requested hostPlatform:
-hostPlatform.system = "aarch64-darwin"
-~~~
-
 Assisted-by: OpenAI Codex (GPT-6.3-Astra)
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603900
-base-commit: b110632d8bb77c51adb0b78d317ce5c23e9a991a
+ pkgs/by-name/zx/zxing-cpp/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/zx/zxing-cpp/package.nix b/pkgs/by-name/zx/zxing-cpp/package.nix
+index 8a6b3e6b0a3e..a0b79c9c8056 100644
+--- a/pkgs/by-name/zx/zxing-cpp/package.nix
++++ b/pkgs/by-name/zx/zxing-cpp/package.nix
+@@ -3,11 +3,15 @@
+   cmake,
+   fetchFromGitHub,
+   gitUpdater,
+-  python3,
+   stdenv,
+   libzint,
+   pkg-config,
+   stb,
++
++  # for passthru.tests
++  gst_all_1,
++  kdePackages,
++  python3,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -43,6 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   passthru = {
+     tests = {
++      inherit (gst_all_1) gst-plugins-bad;
++      inherit (kdePackages) prison;
+       inherit (python3.pkgs) zxing-cpp;
+     };
+     updateScript = gitUpdater {
