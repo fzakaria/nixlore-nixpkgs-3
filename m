@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Shrub24" <Shrub24@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libinput: 1.32.0 -> 1.33.0
-Date: Thu, 17 Dec 2026 13:45:10 +0000
-Message-ID: <602730.c7807925795@nixpkgs.nixlore.dev>
-In-Reply-To: <602730@nixpkgs.nixlore.dev>
-References: <602730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] codexbar: add Linux support, 0.76.0 -> 0.87.0
+Date: Thu, 17 Dec 2026 13:45:37 +0000
+Message-ID: <581605.c7807937367@nixpkgs.nixlore.dev>
+In-Reply-To: <581605@nixpkgs.nixlore.dev>
+References: <581605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602730#issuecomment-7807925795
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581605#issuecomment-7807937367
+X-GitHub-Login: Shrub24
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/603775
+@Br1ght0ne @kinnrai requesting feedback, I've been running this for a while and would love to get it merged in
