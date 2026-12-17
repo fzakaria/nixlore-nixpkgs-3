@@ -1,50 +1,48 @@
 From: "shimun" <shimun@shimun.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] etebase: update to 0.32.0
-Date: Thu, 17 Dec 2026 18:29:53 +0000
-Message-ID: <603878.patch.ee7653888fc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] etesync-dav: update to 0.37.0
+Date: Thu, 17 Dec 2026 18:29:54 +0000
+Message-ID: <603878.patch.d18f108f4722@nixpkgs.nixlore.dev>
 In-Reply-To: <603878@nixpkgs.nixlore.dev>
 References: <603878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603878/commits/ee7653888fc2beee501a31afa9c4ab4c0d71b2c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603878/commits/d18f108f47223572185a5fb7cb2cacd492ef56d3
 X-GitHub-Login: shimunn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/etebase/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/by-name/et/etesync-dav/package.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/etebase/default.nix b/pkgs/development/python-modules/etebase/default.nix
-index 6eb1c584e54f..e9fb3774f3c1 100644
---- a/pkgs/development/python-modules/etebase/default.nix
-+++ b/pkgs/development/python-modules/etebase/default.nix
-@@ -16,22 +16,24 @@
- 
- buildPythonPackage rec {
-   pname = "etebase";
--  version = "0.31.8";
-+  version = "0.32.0";
+diff --git a/pkgs/by-name/et/etesync-dav/package.nix b/pkgs/by-name/et/etesync-dav/package.nix
+index 980b8fa8cb2f..1e1082e894b8 100644
+--- a/pkgs/by-name/et/etesync-dav/package.nix
++++ b/pkgs/by-name/et/etesync-dav/package.nix
+@@ -16,22 +16,17 @@ let
+ in
+ pythonPackages.buildPythonApplication (finalAttrs: {
+   pname = "etesync-dav";
+-  version = "0.35.1";
++  version = "0.37.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
      owner = "etesync";
-     repo = "etebase-py";
-     rev = "v${version}";
--    hash = "sha256-V2mQAYIPyDRQMfT0af2mpKfWXAtnJpRmY5qG1hj2dF4=";
-+    hash = "sha256-fC/9SFWTtKz9ZxCIPNchriPGyTzTT+iyMPYQ2fmWsjk=";
+     repo = "etesync-dav";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-y4BhU2kSn+RWqc5+pJQFhbwfat9cMWD0ED0EXJp25cY=";
++    hash = "sha256-6QH0ps/lQ25V5Z2QSg3onYtd7mQnDHVz+oEss6b8wzg=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-e7KNysHeZvHLttHKvG//uP5ebIsUiW0uwXsASVpWh58=";
-+    hash = "sha256-zlfhTrAt3hZ5S3SJRZD1BgFAUDk0iXMLak78VPSoQks=";
-   };
+-  patches = [
+-    # https://github.com/etesync/etesync-dav/pull/365
+-    ./radicale-3-6-compat.patch
+-  ];
+-
+-  build-system = with pythonPackages; [ setuptools ];
++  build-system = with pythonPackages; [ setuptools hatchling ];
  
-   pyproject = true;
+   pythonRelaxDeps = [ "radicale" ];
  
-+  build-system = [ rustPlatform.maturinBuildHook ];
-+
-   nativeBuildInputs = [
-     pkg-config
-     rustfmt
