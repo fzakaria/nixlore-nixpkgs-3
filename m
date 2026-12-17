@@ -1,15 +1,27 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-id: 2.19.3 -> 3.2.0
-Date: Thu, 17 Dec 2026 17:38:36 +0000
-Message-ID: <600960.c7814922759@nixpkgs.nixlore.dev>
-In-Reply-To: <600960@nixpkgs.nixlore.dev>
-References: <600960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] musivault: init at 1.16.2; nixos/musivault: init module
+Date: Thu, 17 Dec 2026 17:38:52 +0000
+Message-ID: <523085.rc4966439019@nixpkgs.nixlore.dev>
+In-Reply-To: <523085.rc4954301749@nixpkgs.nixlore.dev>
+References: <523085@nixpkgs.nixlore.dev> <523085.rc4954301749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960#issuecomment-7814922759
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523085#discussion_r4966439019
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR because it's related to the v2 -> v3 update.
+> diff --git a/pkgs/by-name/mu/musivault/package.nix b/pkgs/by-name/mu/musivault/package.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +    makeWrapper ${nodejs_24}/bin/node $out/bin/musivault \
+> +      --add-flags "$out/opt/dist/server.js" \
+> +      --set NODE_ENV production
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  passthru = {
+
+Thanks for the effort here. Can you try testing with `passthru.updateScript = nix-update-script { };` to see if that works on its own? Ideally we don't have a vendored update script.
