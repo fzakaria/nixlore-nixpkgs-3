@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.powerfox: 3.0.0 -> 3.0.0
-Date: Thu, 17 Dec 2026 18:39:24 +0000
-Message-ID: <603564.merged.1797532764@nixpkgs.nixlore.dev>
-In-Reply-To: <603564@nixpkgs.nixlore.dev>
-References: <603564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] serf: enable strictDeps, enable structuredAttrs, modernize
+Date: Thu, 17 Dec 2026 18:39:35 +0000
+Message-ID: <603879.closed.1797532775@nixpkgs.nixlore.dev>
+In-Reply-To: <603879@nixpkgs.nixlore.dev>
+References: <603879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603564
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603879
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 944f095c67114d17fd22848d88a1aaea2d150c47.
+Closed without merging.
