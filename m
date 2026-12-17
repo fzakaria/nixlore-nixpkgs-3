@@ -1,54 +1,56 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "MBanucu" <MBanucu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mautrix-linkedin: init at 26.11
-Date: Wed, 16 Dec 2026 19:15:02 +0000
-Message-ID: <603359@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freebuff: init at 0.2.39
+Date: Thu, 17 Dec 2026 21:21:48 +0000
+Message-ID: <603936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603359
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603936
+X-GitHub-Login: MBanucu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216191502.uWvbRJ5LMShajRee-tQTO1J1WEcSpgByWz_JfT3iUF0@z>
+Message-ID: <20261217212148.E9HbMxJflCgJJPQD8FM9bwG7u6YwXD5WnlEHBhYtJno@z>
 
-Adds a package for [mautrix-linkedin](https://github.com/mautrix/linkedin).
+## Description of changes
 
-Split out & simplified from https://github.com/NixOS/nixpkgs/pull/579016.
+Disclosure per the Automation/AI policy: this contribution was prepared with LLM assistance (Muse, Muse Spark 1.3; see Assisted-by trailer), reviewed and tested by me on my NixOS machine.
 
-## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
+Add `freebuff`, the AI coding agent CLI by Codebuff (Apache-2.0), as a binary package of the upstream release tarball (0.2.39), for x86_64/aarch64 Linux and Darwin.
+
+Notes for reviewers:
+- The binary is a Bun standalone executable; patchelf corrupts its appended payload (the binary degrades to plain `bun`, `--version` prints the Bun version), so on Linux the wrapper invokes the nixpkgs glibc loader explicitly instead of using autoPatchelfHook. Verified on NixOS.
+- The store is read-only, so the embedded ripgrep cannot self-extract next to the binary; the wrapper sets `CODEBUFF_RG_PATH` to nixpkgs ripgrep.
+- Hashes are the upstream-published `binaryChecksums` from the npm `freebuff@0.2.39` package.
+- Building from source is currently impractical: the public snapshot of the monorepo is missing private workspace packages and the build needs baked-in `NEXT_PUBLIC_*` values. Happy to revisit if upstream publishes a buildable release.
+- Known upstream cosmetic bug: `--version` can leave an OSC 11 reply (`11;rgb:...`) on the shell prompt; fix proposed upstream in CodebuffAI/freebuff#1907.
+- Adds myself (mbanucu) as maintainer.
+
+#### Things done
+
+- Built on platform(s)
   - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file#conf-sandbox))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+  - [NixOS tests](https://nixos.org/manual/nixpkgs/stable/#sec-nixos-tests) (in `./nixos/tests`)
+    - [ ] n/a
+  - [Package tests](https://nixos.org/manual/nixpkgs/stable/#chap-package-tests) (in `./pkgs/by-name/*/tests` or as `passthru.tests`)
+    - [x] versionCheckHook passthru
+- Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`.
+  - [ ] n/a (new package, no dependents)
+- Tested execution of all binary files (usually in `./result/bin/`)
+  - [x] `freebuff --version` prints `0.2.39` on NixOS x86_64-linux
+- Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+#### Notify maintainers
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+cc @MBanucu
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603359
-base-commit: f7cabb3f7c41c9f0849793adfd2ccc9efabffed0
+GitHub: https://github.com/NixOS/nixpkgs/pull/603936
+base-commit: 05229f1cc4625380254f2eb83c4cc47919f17125
