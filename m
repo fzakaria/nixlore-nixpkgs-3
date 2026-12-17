@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.x-wr-timezone: 2.0.1 -> 3.0.0
-Date: Thu, 17 Dec 2026 06:09:03 +0000
-Message-ID: <603520.patch.df26ba20005a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.ics-query: relax x-wr-timezone dep
+Date: Thu, 17 Dec 2026 06:09:04 +0000
+Message-ID: <603520.patch.140ceca15b65@nixpkgs.nixlore.dev>
 In-Reply-To: <603520@nixpkgs.nixlore.dev>
 References: <603520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603520/commits/df26ba20005abaef2ce34bf3013947eb3cf39327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603520/commits/140ceca15b658bac79da278f0c8253561a203a2d
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/x-wr-timezone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ic/ics-query/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/x-wr-timezone/default.nix b/pkgs/development/python-modules/x-wr-timezone/default.nix
-index a29bf1559d4f..e644ecdfd7c3 100644
---- a/pkgs/development/python-modules/x-wr-timezone/default.nix
-+++ b/pkgs/development/python-modules/x-wr-timezone/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/by-name/ic/ics-query/package.nix b/pkgs/by-name/ic/ics-query/package.nix
+index b22bc87238cc..d47acdc631df 100644
+--- a/pkgs/by-name/ic/ics-query/package.nix
++++ b/pkgs/by-name/ic/ics-query/package.nix
+@@ -47,6 +47,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     "recurring-ical-events"
+     "tzdata"
+     "tzlocal"
++    "x-wr-timezone"
+   ];
  
- buildPythonPackage (finalAttrs: {
-   pname = "x-wr-timezone";
--  version = "2.0.1";
-+  version = "3.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "PyCalendar";
-     repo = "x-wr-timezone";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Llpe3Z0Yfd0vRgx95D4YVrnNJk0g/VqPuNvtUrUpFk0=";
-+    hash = "sha256-Pm3ePp0H1i+SqqwP/tPneMIrqEM9Ef9pyYI12ho7En8=";
-   };
- 
-   build-system = [ setuptools ];
+   pythonImportsCheck = [
