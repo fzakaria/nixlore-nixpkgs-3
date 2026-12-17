@@ -1,39 +1,42 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xterm: set luit path
-Date: Thu, 17 Dec 2026 00:30:25 +0000
-Message-ID: <601138.rc4955367201@nixpkgs.nixlore.dev>
-In-Reply-To: <601138.rc4950424539@nixpkgs.nixlore.dev>
-References: <601138@nixpkgs.nixlore.dev> <601138.rc4950424539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-typify: 0.10.2 -> 0.11.0
+Date: Thu, 17 Dec 2026 00:31:50 +0000
+Message-ID: <603315.c7790549984@nixpkgs.nixlore.dev>
+In-Reply-To: <603315@nixpkgs.nixlore.dev>
+References: <603315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601138#discussion_r4955367201
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603315#issuecomment-7790549984
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/xterm.nix b/nixos/tests/xterm.nix
-> @@ -5,15 +5,31 @@
-> [...]
-> -    machine.screenshot("window")
-> +
-> +    with subtest("Paste UTF-8 text into an ISO-8859-5 application"):
-> +        machine.succeed(
-> +            "DISPLAY=:0 xterm -en ISO-8859-5 "
-> +            "-e sh -c 'head -n 1 > /tmp/paste' >&2 &"
-> +        )
-> +        machine.wait_for_file("/tmp/paste")
+## :white_check_mark: `nixpkgs-review` result
 
-Good point, I can add wait_for_window() here.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 603315`
+Commit: [`2e179edf97542feb45a3bfba60d9fbc6d64ed1bb`](https://github.com/NixOS/nixpkgs/commit/2e179edf97542feb45a3bfba60d9fbc6d64ed1bb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2e179edf97542feb45a3bfba60d9fbc6d64ed1bb..pull/603315/head))
+Merge: [`d04e4802bf506a2810fa57b48e7f478789701433`](https://github.com/NixOS/nixpkgs/commit/d04e4802bf506a2810fa57b48e7f478789701433)
+
+Triggered by @iamanaws (78835633)
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/49874131461/attempts/8
 
 ---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-...Your comment made me wonder!
+- cargo-typify
 
-I took a closer look and there's a bit more to it. wait_for_window() currently just checks window titles in `xwininfo -root -tree`, so it can return before the window is even mapped, let alone focused.
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-I managed to reproduce this pretty reliably under CPU load with IceWM. Open a second xterm, wait_for_window(), send Enter, and the first xterm receives it. I wonder if [1335393938c8](https://github.com/NixOS/nixpkgs/commit/1335393938c8662a91de50cd6526a2196a608732) made this easier to hit.
+- cargo-typify
 
-I tried making wait_for_window() check for IsViewable Xprop too, which _seems_ to help. But this still doesn't guarantee focus. Plus there are some legit test scenarios where unmapped windows are actually expected.
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
 
-Not sure how to proceed here. Maybe an opt-in argument to wait_for_window()? Or a separate helper for "waiting for window focus"? @NixOS/test-driver @KiaraGrouwstra thoughts?
+- cargo-typify
