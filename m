@@ -1,6 +1,6 @@
 From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: docker: building man pages happens with the cross compiler instead of the host compiler
+Subject: docker: building man page generator happens with the cross compiler instead of the host compiler
 Date: Thu, 17 Dec 2026 11:12:11 +0000
 Message-ID: <603640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -9,6 +9,7 @@ X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217111211.l-vmbMJinE0y9fgA6awO3LAwFnEeGgQE0EaOlqaqc44@z>
 
 ### Nixpkgs version
 
