@@ -1,33 +1,32 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] models-dev: sdk-v0.0.5-unstable-2026-11-29 -> sdk-v0.0.5-unstable-2026-12-09
-Date: Thu, 17 Dec 2026 20:19:25 +0000
-Message-ID: <599746.c7819600514@nixpkgs.nixlore.dev>
-In-Reply-To: <599746@nixpkgs.nixlore.dev>
-References: <599746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.11] aurral: fix date-dependent tests
+Date: Thu, 17 Dec 2026 20:19:27 +0000
+Message-ID: <603899.rc4968549263@nixpkgs.nixlore.dev>
+In-Reply-To: <603899.patch.43d1e35079d8@nixpkgs.nixlore.dev>
+References: <603899@nixpkgs.nixlore.dev> <603899.patch.43d1e35079d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599746#issuecomment-7819600514
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603899#discussion_r4968549263
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/au/aurral/package.nix b/pkgs/by-name/au/aurral/package.nix
+> @@ -45,6 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-F8Ua3NhkTB/4wkDq56R9nvGYRG4nKlldDfor9Gxf43w=";
+>    };
+>  
+> +  patches = [ ./fix-listening-mixes-test.patch ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```nix
+patches = [
+  (fetchpatch {
+    url = "https://github.com/lklynet/aurral/commit/37b359b228daa762494390907ce25a25ad35cbd7.patch";
+    includes = [ ".tests/discovery/mixes.test.ts" ];
+    hash = "sha256-Oewo4H8wOBL4WSxWXxD+9tlKd+1nle68S4JbIOC70V0=";
+  })
+];
+```
 
-Command: `nixpkgs-review pr 599746`
-Commit: `c0374b7563cbb899297205487d834df704d5ce33`
-
----
-### `aarch64-darwin`
-
-  ❌ 1 package failed to build:
-
-- kilo
-
-  ✅ 3 packages built:
-
-- models-dev
-- opencode
-- opencode-desktop
+works
