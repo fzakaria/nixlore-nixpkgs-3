@@ -1,47 +1,30 @@
-From: "Henri Menke" <henri@henrimenke.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sccache: fix static build
-Date: Thu, 17 Dec 2026 11:48:46 +0000
-Message-ID: <603649.patch.850838c379c2@nixpkgs.nixlore.dev>
-In-Reply-To: <603649@nixpkgs.nixlore.dev>
-References: <603649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mago: 1.66.2 -> 1.66.3
+Date: Thu, 17 Dec 2026 11:49:48 +0000
+Message-ID: <603574.c7804971787@nixpkgs.nixlore.dev>
+In-Reply-To: <603574@nixpkgs.nixlore.dev>
+References: <603574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603649/commits/850838c379c2a0b53310ff7588aa644499e1dc8d
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603574#issuecomment-7804971787
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/sccache/package.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+@patka-123 wants to merge this PR.
 
-diff --git a/pkgs/by-name/sc/sccache/package.nix b/pkgs/by-name/sc/sccache/package.nix
-index 58dd38cb9150..3bc527f94dae 100644
---- a/pkgs/by-name/sc/sccache/package.nix
-+++ b/pkgs/by-name/sc/sccache/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   fetchFromGitHub,
-   fetchpatch,
-   rustPlatform,
-@@ -71,6 +72,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     cacert
-   ];
- 
-+  checkFlags = [
-+    "--exact"
-+  ] ++ lib.optionals stdenv.hostPlatform.isStatic [
-+    # ldd failed on a non-ET_EXEC elf
-+    "--skip=compiler::rust::test_toolchain_package_through_symlinked_libdir"
-+  ];
-+
-+  cargoTestFlags = [
-+    "--no-fail-fast"
-+  ];
-+
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: patka-123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: patka-123 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
