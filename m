@@ -1,46 +1,15 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] serf: add pkgConfigModules/testMetaPkgConfig
-Date: Thu, 17 Dec 2026 18:30:26 +0000
-Message-ID: <603879.patch.1f8f368d31e4@nixpkgs.nixlore.dev>
-In-Reply-To: <603879@nixpkgs.nixlore.dev>
-References: <603879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.powerfox: 3.0.0 -> 3.0.0
+Date: Thu, 17 Dec 2026 18:39:24 +0000
+Message-ID: <603564.merged.1797532764@nixpkgs.nixlore.dev>
+In-Reply-To: <603564@nixpkgs.nixlore.dev>
+References: <603564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603879/commits/1f8f368d31e4a4901cfbb1883c5ee6972290b537
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603564
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/serf/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/by-name/se/serf/package.nix b/pkgs/by-name/se/serf/package.nix
-index 1cc5192ae3b5..b5acf5b9e034 100644
---- a/pkgs/by-name/se/serf/package.nix
-+++ b/pkgs/by-name/se/serf/package.nix
-@@ -11,6 +11,7 @@
-   pkg-config,
-   libiconv,
-   fetchpatch,
-+  testers,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -61,6 +62,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   enableParallelBuilding = true;
- 
-+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+
-   __structuredAttrs = true;
- 
-   meta = {
-@@ -71,5 +74,6 @@ stdenv.mkDerivation (finalAttrs: {
-       raskin
-     ];
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    pkgConfigModules = [ "serf-1" ];
-   };
- })
+Merged into master as 944f095c67114d17fd22848d88a1aaea2d150c47.
