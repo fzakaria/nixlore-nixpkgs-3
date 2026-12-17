@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-26.11] qpdf: 12.4.2 -> 12.4.3
-Date: Thu, 17 Dec 2026 23:24:23 +0000
-Message-ID: <603992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qpdf: 12.4.2 -> 12.4.3
+Date: Thu, 17 Dec 2026 23:24:24 +0000
+Message-ID: <603992.patch.ca1b10706358@nixpkgs.nixlore.dev>
+In-Reply-To: <603992@nixpkgs.nixlore.dev>
+References: <603992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603992/commits/ca1b10706358239872e4df1a0d79bdb21c26d849
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #598094.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d3d6978ee32d26c65fb157b3f14f89d7f421c5d3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603992
-base-commit: 274f4b5ccd9a646af302e8de2df37d2e495874ae
+ pkgs/by-name/qp/qpdf/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/qp/qpdf/package.nix b/pkgs/by-name/qp/qpdf/package.nix
+index b3877e9943c3..456dd7f076f7 100644
+--- a/pkgs/by-name/qp/qpdf/package.nix
++++ b/pkgs/by-name/qp/qpdf/package.nix
+@@ -19,13 +19,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "qpdf";
+-  version = "12.4.2";
++  version = "12.4.3";
+ 
+   src = fetchFromGitHub {
+     owner = "qpdf";
+     repo = "qpdf";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-57zplmLTWz+SRgIrE/rowQF+QppPyCYRTvLsXimpdWc=";
++    hash = "sha256-tbuJFs6vcWAK7bT4j0t5jlPf/sylWgC/WLRJHaIpKjs=";
+   };
+ 
+   outputs = [
