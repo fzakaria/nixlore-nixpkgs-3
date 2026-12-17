@@ -1,28 +1,20 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "KristijanZic" <KristijanZic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rift-wm: 0.8.5 -> 0.9.2
-Date: Thu, 17 Dec 2026 00:30:00 +0000
-Message-ID: <595960.c7790510168@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 12:17:12 +0000
+Message-ID: <595960.r6391050078@nixpkgs.nixlore.dev>
 In-Reply-To: <595960@nixpkgs.nixlore.dev>
 References: <595960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595960#issuecomment-7790510168
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595960#pullrequestreview-6391050078
+X-GitHub-Login: KristijanZic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217003000.JPqLaByvMRpNwhQuPv6OoQgeccsgq4arBlH10p4yvHY@z>
+Message-ID: <20261217121712.52YaceKGA_uPhSxJopsU3Ss5AxfdIXU2D4v2rToXr7E@z>
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+lgtm! 🚀
 
-Command: `nixpkgs-review pr 595960`
-Commit: `6bab5a5c793a221246ba35e7a328df78a7e5d207`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- rift-wm
+Reviewed-by: KristijanZic <KristijanZic@users.noreply.github.com>
