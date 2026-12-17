@@ -1,17 +1,17 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "twstagg" <twstagg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xterm: wrap UTF and KOI8R scripts properly
-Date: Thu, 17 Dec 2026 00:36:09 +0000
-Message-ID: <485982.r6382969001@nixpkgs.nixlore.dev>
-In-Reply-To: <485982@nixpkgs.nixlore.dev>
-References: <485982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bindery: init at 1.56.0
+Date: Thu, 17 Dec 2026 00:37:04 +0000
+Message-ID: <581268.c7790661380@nixpkgs.nixlore.dev>
+In-Reply-To: <581268@nixpkgs.nixlore.dev>
+References: <581268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485982#pullrequestreview-6382969001
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581268#issuecomment-7790661380
+X-GitHub-Login: twstagg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Updated to 1.56.0 on this branch. The Go module set and the web dependencies both moved between 1.54.1 and 1.56.0, so the vendor hash and the npm deps hash are refreshed alongside the source hash rather than the version string alone.
 
-Reviewed-by: booxter <booxter@users.noreply.github.com>
+`nixpkgs-review` on this head: 1 package built, x86_64-linux. The check phase runs 85 packages, with `tests/canary` and `tests/upgrade` skipped as setup failures because they are build-tag gated.
