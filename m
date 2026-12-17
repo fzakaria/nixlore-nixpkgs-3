@@ -1,19 +1,43 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trompeloeil: 49 -> 50
-Date: Wed, 16 Dec 2026 21:03:57 +0000
-Message-ID: <603192.c7785721196@nixpkgs.nixlore.dev>
-In-Reply-To: <603192@nixpkgs.nixlore.dev>
-References: <603192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.yte: 1.9.4 -> 1.9.5
+Date: Thu, 17 Dec 2026 07:45:01 +0000
+Message-ID: <603545.c7799009847@nixpkgs.nixlore.dev>
+In-Reply-To: <603545@nixpkgs.nixlore.dev>
+References: <603545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603192#issuecomment-7785721196
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603545#issuecomment-7799009847
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216210357.KBi5rMWiazfYgycn-xEELhKhzf4TPYXMB3QwSxRbNEA@z>
 
-> ❌ 1 package failed to build:
-> * influxdb-cxx
+## `nixpkgs-review` result
 
-Ping @sikmir. Your package is not compatible with the updated trompeloeil.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603545`
+Commit: `9e10b954501ea4b1ae516ef5f4c737360d6894c9`
+
+---
+### `x86_64-linux`
+
+  ✅ 17 packages built:
+
+- python313Packages.yte
+- python314Packages.yte
+- python314Packages.snakemake
+- python314Packages.snakemake-logger-plugin-rich
+- python314Packages.snakemake-executor-plugin-cluster-generic
+- python314Packages.snakemake-storage-plugin-s3
+- snakemake
+- python314Packages.snakemake-storage-plugin-fs
+- python313Packages.snakemake
+- python313Packages.snakemake-executor-plugin-cluster-generic
+- python314Packages.snakemake-storage-plugin-http
+- python313Packages.snakemake-storage-plugin-s3
+- python314Packages.snakemake-storage-plugin-xrootd
+- python313Packages.snakemake-storage-plugin-http
+- python313Packages.snakemake-logger-plugin-rich
+- python313Packages.snakemake-storage-plugin-fs
+- python313Packages.snakemake-storage-plugin-xrootd
