@@ -1,46 +1,78 @@
-From: "Thierry Delafontaine" <delafthi@pm.me>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proton-pass-cli: 2.8.1 -> 2.8.2
-Date: Thu, 17 Dec 2026 12:35:55 +0000
-Message-ID: <603706.patch.cbb2c64b47e6@nixpkgs.nixlore.dev>
-In-Reply-To: <603706@nixpkgs.nixlore.dev>
-References: <603706@nixpkgs.nixlore.dev>
+Subject: FreeSWITCH through 1.11.5 XML Injection in mod_sofia Presence NOTIFY via SIP PUBLISH
+Date: Thu, 17 Dec 2026 12:35:56 +0000
+Message-ID: <603707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603706/commits/cbb2c64b47e6ffdc6778af04866efd08b2cc92de
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603707
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/protonpass/pass-cli/blob/main/CHANGELOG.md#282-2026-12-17
-Diff: https://github.com/protonpass/pass-cli/compare/2.8.1...2.8.2
----
- pkgs/by-name/pr/proton-pass-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4032)
 
-diff --git a/pkgs/by-name/pr/proton-pass-cli/package.nix b/pkgs/by-name/pr/proton-pass-cli/package.nix
-index 7fd27087fed2..bb2a8020714b 100644
---- a/pkgs/by-name/pr/proton-pass-cli/package.nix
-+++ b/pkgs/by-name/pr/proton-pass-cli/package.nix
-@@ -15,7 +15,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "proton-pass-cli";
--  version = "2.8.1";
-+  version = "2.8.2";
- 
-   __structuredAttrs = true;
- 
-@@ -23,10 +23,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "protonpass";
-     repo = "pass-cli";
-     tag = finalAttrs.version;
--    hash = "sha256-YlBTTRkeJOr6NcL5A7KaXQddSjzfsSQCtsgZEk004Zo=";
-+    hash = "sha256-tbn4Fd8ID2lDSxB14n3p9c4L6fQGJUs6CdbfeXRmB9k=";
-   };
- 
--  cargoHash = "sha256-ojEu303Fw6Kp3LfL6eGBVsK1HHJpKUCWf8Kw/WTQzDA=";
-+  cargoHash = "sha256-LeBZUf8RSiBDL5HuTqT3S2zKHgq4yiOcFTlXp8ggsfc=";
- 
-   # pass-uniffi-bindgen generates the Python bindings via maturin; its source
-   # directory is not published in the GitHub repo, so it can't be a member
+## [CVE-2026-152876](https://tracker.security.nixos.org/suggestions/by-id/93952) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-152876))
+
+**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**FreeSWITCH through 1.11.5 XML Injection in mod_sofia Presence NOTIFY via SIP PUBLISH**
+FreeSWITCH through 1.11.5 contains an XML injection vulnerability in mod_sofia that allows registered SIP users to inject markup into presence NOTIFY bodies via SIP PUBLISH. Attackers can publish a PIDF note with entity-encoded markup that gen_pidf() emits unescaped, adding forged tuples, contact URIs and status elements delivered to every watcher.
+
+### References
+
+- https://github.com/signalwire/freeswitch/blob/v1.11.5/src/mod/endpoints/mod_sofia/sofia_presence.c#L2580-L2594 (`technical-description`)
+- https://github.com/signalwire/freeswitch/blob/v1.11.5/src/mod/endpoints/mod_sofia/sofia_presence.c#L4617-L4708 (`technical-description`)
+- [VulnCheck Advisory: FreeSWITCH through 1.11.5 XML Injection in mod_sofia Presence NOTIFY via SIP PUBLISH](https://www.vulncheck.com/advisories/freeswitch-through-1.11.5-xml-injection-in-mod-sofia-presence-notify-via-sip-publish) (`third-party-advisory`)
+
+## Affected packages
+
+- `freeswitch` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+freeswitch+in%3Atitle))
+  - 1.11.1@master
+  - 1.11.1@release-26.05
+  - 1.11.1@release-26.11
+
+## Affected package maintainers
+
+@MikaelFangel
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/603707
