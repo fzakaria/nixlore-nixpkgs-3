@@ -1,15 +1,17 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "galderz" <galderz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 2.5.1 -> 2.6.0
-Date: Thu, 17 Dec 2026 13:07:01 +0000
-Message-ID: <603606.c7806910140@nixpkgs.nixlore.dev>
-In-Reply-To: <603606@nixpkgs.nixlore.dev>
-References: <603606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] incus-spawn: 0.3.12 -> 0.6.3
+Date: Thu, 17 Dec 2026 13:07:15 +0000
+Message-ID: <590472.r6391802153@nixpkgs.nixlore.dev>
+In-Reply-To: <590472@nixpkgs.nixlore.dev>
+References: <590472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603606#issuecomment-7806910140
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590472#pullrequestreview-6391802153
+X-GitHub-Login: galderz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/anomalyco/opencode/releases/tag/v2.6.1 just dropped
+Changes requested.
+
+Is the patchelf workaround not needed any more? also, isx-proxy binary needs adding
