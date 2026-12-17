@@ -1,54 +1,57 @@
-From: "alfarel" <alfarelcynthesis@proton.me>
+From: "Shrub24" <Shrub24@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tauon: 14.0.0 -> 15.2.0
-Date: Thu, 10 Dec 2026 17:48:13 +0000
-Message-ID: <600440.patch.76f1691abb84@nixpkgs.nixlore.dev>
-In-Reply-To: <600440@nixpkgs.nixlore.dev>
-References: <600440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] opentodo: init at 1.25.1
+Date: Thu, 17 Dec 2026 00:44:30 +0000
+Message-ID: <603465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600440/commits/76f1691abb84fdc973618af6bc1656cbc99041d4
-X-GitHub-Login: alfarelcynthesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603465
+X-GitHub-Login: Shrub24
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210174813.SLTQfWgqtrKq7oc188xSUypZp1UaDKbArGGYf4VpE9Y@z>
+Message-ID: <20261217004430.UT6mt2OAzQIReslAEUOlOpyE6h-G4iUuTjFiSyVI7X0@z>
+
+[OpenTodo](https://github.com/OpenTodoApp/OpenTodo) is a self-hosted, offline-first task manager under AGPL-3.0, a single Go server with an embedded web app. Users install the web app on their phones, and the server also offers CalDAV and MCP, and also ships ot, a command-line client. I've asked the upstream maintainer for their input and permission in https://github.com/OpenTodoApp/OpenTodo/issues/3136
+
+The PR adds:
+- opentodo: the server (cmd/opentodo), with the web app built from source and embedded.
+- opentodo-cli: the ot client (cmd/ot). It takes its version, source and vendorHash from opentodo
+- services.opentodo: a NixOS module with a VM test.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/ta/tauon/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ta/tauon/package.nix b/pkgs/by-name/ta/tauon/package.nix
-index c21f238c3416..bb1cb4b8dd25 100644
---- a/pkgs/by-name/ta/tauon/package.nix
-+++ b/pkgs/by-name/ta/tauon/package.nix
-@@ -31,14 +31,15 @@
-   pulseaudio,
-   rustPlatform,
-   withDiscordRPC ? true,
-+  withTransliteration ? true,
- }:
- let
--  version = "14.0.0";
-+  version = "15.2.0";
-   src = fetchFromGitHub {
-     owner = "Taiko2k";
-     repo = "Tauon";
-     tag = "v${version}";
--    hash = "sha256-IKPNXKVI1hDrl3uJEBqYu2HU4YewaP1L0tJ6bup3YG8=";
-+    hash = "sha256-MVOjSNZqs4anroGaeeUMRuzeHU2GVwYSiJtQtGxr5gM=";
-   };
- 
-   lrclib-solver = rustPlatform.buildRustPackage {
-@@ -135,9 +136,12 @@ python3Packages.buildPythonApplication {
-       setproctitle
-       tidalapi
-       unidecode
-+      watchdog
-       zeroconf
-     ]
-     ++ lib.optional withDiscordRPC pypresence
-+    # ~400MB with DB
-+    ++ lib.optional withTransliteration janome
-     ++ lib.optional stdenv.hostPlatform.isLinux dbus-python;
- 
-   makeWrapperArgs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/603465
+base-commit: fe26bfef8c0855b6797f103d4354c25645fef303
