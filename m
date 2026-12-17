@@ -1,223 +1,33 @@
-From: "nolight132" <contact@nolight.dev>
+From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sonora: init at 0.54.0
-Date: Thu, 17 Dec 2026 00:16:19 +0000
-Message-ID: <603458.patch.9a7d3cfaed5e@nixpkgs.nixlore.dev>
-In-Reply-To: <603458@nixpkgs.nixlore.dev>
-References: <603458@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargoSetupHook: bridge PKG_CONFIG*_FOR_BUILD to HOST_PKG_CONFIG*
+Date: Thu, 17 Dec 2026 00:18:32 +0000
+Message-ID: <603459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603458/commits/9a7d3cfaed5e0f30001c67e6cef280e91d30b2e6
-X-GitHub-Login: nolight132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603459
+X-GitHub-Login: johnrichardrinehart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/sonora/package.nix | 198 +++++++++++++++++++++++++++++
- 1 file changed, 198 insertions(+)
- create mode 100644 pkgs/by-name/so/sonora/package.nix
+## Description
 
-diff --git a/pkgs/by-name/so/sonora/package.nix b/pkgs/by-name/so/sonora/package.nix
-new file mode 100644
-index 000000000000..2d4a85a46732
---- /dev/null
-+++ b/pkgs/by-name/so/sonora/package.nix
-@@ -0,0 +1,198 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  pkg-config,
-+  cmake,
-+  wrapGAppsHook3,
-+  autoPatchelfHook,
-+  installShellFiles,
-+  versionCheckHook,
-+  alsa-lib,
-+  pipewire,
-+  libpulseaudio,
-+  alsa-plugins,
-+  dbus,
-+  fontconfig,
-+  freetype,
-+  vulkan-loader,
-+  wayland,
-+  sqlite,
-+  libxkbcommon,
-+  libxcb,
-+  libx11,
-+  libxcursor,
-+  libxi,
-+  webkitgtk_4_1,
-+  glib-networking,
-+  gsettings-desktop-schemas,
-+  gst_all_1,
-+  symlinkJoin,
-+  writeShellScript,
-+  nix-update-script,
-+  writableTmpDirAsHomeHook,
-+  apple-sdk_15,
-+  rustPackages_1_100,
-+}:
-+
-+let
-+  # ALSA loads plugins from a single directory, so PipeWire's and alsa-plugins' are merged into one.
-+  alsaPluginDir = symlinkJoin {
-+    name = "sonora-alsa-plugins";
-+    paths = [
-+      "${pipewire}/lib/alsa-lib"
-+      "${alsa-plugins}/lib/alsa-lib"
-+    ];
-+  };
-+
-+  # Soloist is an optional unfree binary that Sonora downloads at runtime, so it is started through the Nix
-+  # loader with the libraries it expects.
-+  soloistLauncher = writeShellScript "sonora-soloist" ''
-+    # Supply client.conf for Soloist's preflight when there are no host overrides.
-+    if [[ $HOME && ! -v PIPEWIRE_CONFIG_DIR && ! -v PIPEWIRE_CONFIG_PREFIX && ! -v PIPEWIRE_CONFIG_NAME ]]; then
-+      for config in "''${XDG_CONFIG_HOME:-$HOME/.config}"/pipewire/{client.conf,client.conf.d/*.conf} \
-+        "$HOME"/.config/pipewire/{client.conf,client.conf.d/*.conf} \
-+        /{etc,usr/share}/pipewire/{client.conf,client.conf.d/*.conf}; do
-+        [[ -r $config ]] && break
-+      done
-+      [[ -r $config ]] || export PIPEWIRE_CONFIG_DIR=${pipewire}/share/pipewire
-+    fi
-+    exec ${stdenv.cc.bintools.dynamicLinker} \
-+      --library-path ${
-+        lib.makeLibraryPath [
-+          stdenv.cc.cc.lib
-+          pipewire
-+          libpulseaudio
-+        ]
-+      } "$@"
-+  '';
-+in
-+# Sonora uses std::mem::DropGuard, stabilized in Rust 1.100
-+rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
-+  __structuredAttrs = true;
-+
-+  pname = "sonora";
-+  version = "0.54.0";
-+  src = fetchFromGitHub {
-+    owner = "sonorahq";
-+    repo = "sonora";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-6/zLWkUb8BxeLqnXo9X8IK67yKnXBFnDLkqSlmPGLY8=";
-+  };
-+
-+  cargoHash = "sha256-X+a327rA8DEGr2aH6w2VbXixKCfmALe8DPy+yTvYalw=";
-+
-+  env = lib.optionalAttrs stdenv.hostPlatform.isLinux {
-+    SONORA_SOLOIST_LAUNCHER = soloistLauncher;
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    installShellFiles
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    autoPatchelfHook
-+    wrapGAppsHook3
-+  ];
-+
-+  buildInputs = [
-+    sqlite
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    alsa-lib
-+    dbus
-+    fontconfig
-+    freetype
-+    libxkbcommon
-+    libxcb
-+    libx11
-+    libxcursor
-+    libxi
-+    stdenv.cc.cc.lib
-+    # TLS for WebKit
-+    glib-networking
-+    gsettings-desktop-schemas
-+    # WebKit needs gstreamer and its plugins in order to display pages with media
-+    gst_all_1.gstreamer
-+    gst_all_1.gst-plugins-base
-+    gst_all_1.gst-plugins-good
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    apple-sdk_15
-+  ];
-+
-+  runtimeDependencies = lib.optionals stdenv.hostPlatform.isLinux [
-+    vulkan-loader
-+    wayland
-+    webkitgtk_4_1
-+  ];
-+
-+  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
-+
-+  cargoBuildFlags = [ "--package=sonora" ];
-+
-+  # Required on darwin because we don't have access to the proprietary Metal shader compiler.
-+  buildFeatures = lib.optionals stdenv.hostPlatform.isDarwin [ "runtime-shaders" ];
-+
-+  postPatch =
-+    # gpui_platform_apple's build script looks for gpui at ../gpui, but the vendored directory has the version in its name.
-+    lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      substituteInPlace $cargoDepsCopy/*/gpui_platform_apple-*/build.rs \
-+        --replace-fail '"../gpui"' 'concat!("../gpui-", env!("CARGO_PKG_VERSION"))'
-+    '';
-+
-+  postInstall =
-+    lib.optionalString stdenv.hostPlatform.isLinux ''
-+      install -Dm644 assets/linux/sonora.desktop $out/share/applications/sonora.desktop
-+      install -Dm644 assets/linux/sonora.svg $out/share/icons/hicolor/scalable/apps/sonora.svg
-+      for icon in assets/linux/icons/hicolor/*/apps/sonora.png; do
-+        size="$(basename "$(dirname "$(dirname "$icon")")")"
-+        install -Dm644 "$icon" "$out/share/icons/hicolor/$size/apps/sonora.png"
-+      done
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      app="$out/Applications/Sonora.app/Contents"
-+      mkdir -p "$app/MacOS"
-+      mv "$out/bin/sonora" "$app/MacOS/sonora"
-+      ln -s "$app/MacOS/sonora" "$out/bin/sonora"
-+      substitute assets/macos/Info.plist "$app/Info.plist" \
-+        --replace-fail @VERSION@ ${finalAttrs.version}
-+      install -Dm644 -t "$app/Resources" assets/macos/sonora.icns assets/macos/Assets.car
-+    ''
-+    + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+      installShellCompletion --cmd sonora \
-+        --bash <("$out/bin/sonora" completions bash) \
-+        --zsh <("$out/bin/sonora" completions zsh) \
-+        --fish <("$out/bin/sonora" completions fish)
-+    '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  preFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
-+    gappsWrapperArgs+=(--set ALSA_PLUGIN_DIR ${alsaPluginDir})
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Native, familiar music streaming client";
-+    homepage = "https://sonorahq.org";
-+    changelog = "https://github.com/sonorahq/sonora/releases/tag/v${finalAttrs.version}";
-+    license = with lib.licenses; [
-+      gpl3Plus
-+      ofl
-+      isc
-+      mit
-+      asl20
-+      cc-by-40
-+      cc0
-+    ];
-+    maintainers = with lib.maintainers; [
-+      nolight132
-+    ];
-+    mainProgram = "sonora";
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+  };
-+})
+When cross-compiling Rust crates whose `[build-dependencies]` or proc-macros link system C libraries through the `pkg-config` crate (for example `onig_sys` via `syntect`), `pkg-config-wrapper` exports `PKG_CONFIG_FOR_BUILD` and `PKG_CONFIG_PATH_FOR_BUILD` for build-platform dependencies declared in `depsBuildBuild`.
+
+The Rust `pkg-config` crate does not read `PKG_CONFIG*_FOR_BUILD`; it reads `HOST_PKG_CONFIG` and `HOST_PKG_CONFIG_PATH` instead. Without those variables bridged, build scripts either fail to locate build-platform `.pc` files or resolve host-platform libraries from `PKG_CONFIG_PATH` and fail at link time.
+
+This change adds `cargoSetupPkgConfig` to `cargoSetupHook`:
+- Exports `HOST_PKG_CONFIG="$PKG_CONFIG_FOR_BUILD"` when `PKG_CONFIG_FOR_BUILD` is set and `HOST_PKG_CONFIG` is unset.
+- Exports `HOST_PKG_CONFIG_PATH="$PKG_CONFIG_PATH_FOR_BUILD"` when `PKG_CONFIG_PATH_FOR_BUILD` is set and `HOST_PKG_CONFIG_PATH` is unset.
+- Defaults `PKG_CONFIG_ALLOW_CROSS=1` when cross-compiling (`stdenv.hostPlatform.config != stdenv.targetPlatform.config`).
+
+Because `cargoSetupHook` is used by both `buildRustPackage` and custom Cargo-invoking derivations (such as N-API / Bun / Meson builds), bridging in `cargoSetupHook` fixes cross-compilation without altering `pkg-config-wrapper` or triggering a mass rebuild.
+
+## Verification
+
+- Built `rustPlatform.cargoSetupHook` and `pkgsCross.aarch64-multiplatform.buildPackages.rustPlatform.cargoSetupHook` locally and verified the generated `nix-support/setup-hook`.
+- Confirmed `PKG_CONFIG_ALLOW_CROSS` is only emitted in cross hooks and `HOST_PKG_CONFIG*` bridging preserves any explicit user overrides.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603459
+base-commit: c422587e9b95d871ab9f8cbf1909d704b945f0e4
