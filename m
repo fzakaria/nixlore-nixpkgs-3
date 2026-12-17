@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ADubhlaoich" <ADubhlaoich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.validate-pyproject-schema-store?= =?utf-8?q?:_2026.12.13_->_2026.1=E2=80=A6?=
-Date: Thu, 17 Dec 2026 18:47:44 +0000
-Message-ID: <603541.merged.1797533264@nixpkgs.nixlore.dev>
-In-Reply-To: <603541@nixpkgs.nixlore.dev>
-References: <603541@nixpkgs.nixlore.dev>
+Subject: Re: standardnotes 3.181.23 is just a blank window with almost all of the UI missing
+Date: Thu, 17 Dec 2026 18:49:51 +0000
+Message-ID: <278191.c7817045065@nixpkgs.nixlore.dev>
+In-Reply-To: <278191@nixpkgs.nixlore.dev>
+References: <278191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603541
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278191#issuecomment-7817045065
+X-GitHub-Login: ADubhlaoich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68477467e74ecc6bb7ef064a6f828c97c25e5707.
+Experiencing this issue with the latest version of the package: on the unstable channel. 
+
+I think it could be related to pinned Electron versions.
