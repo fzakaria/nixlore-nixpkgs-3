@@ -1,15 +1,17 @@
-From: "MangoIV" <MangoIV@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: build manpage in man output
-Date: Thu, 17 Dec 2026 10:11:49 +0000
-Message-ID: <589959.c7802544725@nixpkgs.nixlore.dev>
-In-Reply-To: <589959@nixpkgs.nixlore.dev>
-References: <589959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xemu: 0.8.140 -> 0.8.141
+Date: Thu, 17 Dec 2026 10:12:29 +0000
+Message-ID: <603263.r6389132505@nixpkgs.nixlore.dev>
+In-Reply-To: <603263@nixpkgs.nixlore.dev>
+References: <603263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589959#issuecomment-7802544725
-X-GitHub-Login: MangoIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603263#pullrequestreview-6389132505
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto this seems to have broken cross compilation.
+Approved.
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
