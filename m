@@ -1,228 +1,48 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "pirate" <pirate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: krb5: security issues < 1.22.4
-Date: Thu, 17 Dec 2026 11:38:25 +0000
-Message-ID: <603646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] archivebox: init module and package (re-init?)
+Date: Thu, 17 Dec 2026 08:15:44 +0000
+Message-ID: <523852.c7799714150@nixpkgs.nixlore.dev>
+In-Reply-To: <523852@nixpkgs.nixlore.dev>
+References: <523852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603646
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523852#issuecomment-7799714150
+X-GitHub-Login: pirate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217081544.Bj07tDTNPQ30sih8ry24E8koxlIaGbrSr1dra_z5dos@z>
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3987)
+I pushed some [upstream changes](https://github.com/ArchiveBox/ArchiveBox/compare/36f2712ac70bb5e05c43f3af4214f7b866e8375c...4662d79025e6de272f87dc2b0021cddebbc0fe7e) to ArchiveBox:dev to make packaging it with Nix easier.
 
-## [CVE-2026-131918](https://tracker.security.nixos.org/suggestions/by-id/94872) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-131918))
+**Proposed final diff for #523852**
 
-**5.3 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): Low (L)
-- Availability (A): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): Low (L)
-- Modified Availability (MA): None (N)
+- `archivebox` 0.9.73 → [`0.9.80rc225` @ `4662d790`](https://github.com/ArchiveBox/ArchiveBox/commit/4662d79025e6de272f87dc2b0021cddebbc0fe7e) · updated `abx-dl`, `abx-plugins`, `abxpkg`, `abxbus`
+- `archivebox`, `abx-dl`, `abx-plugins` → unpatched upstream sources
+- Nix `*_BINARY` overrides + `postlight-parser` wrapper → normal dependency discovery via `PATH`
+- `services.archivebox.settings` → ArchiveBox defaults (Sonic), no forced `ripgrep`
+- [#603641](https://github.com/NixOS/nixpkgs/pull/603641) → `abxbus-js`, `mercury-parser`, `papers-dl`, `podcast-archiver`, `sharepoint-to-text`
 
-**In MIT krb5 (aka Kerberos 5) before 1.22.4, the KDC …**
-In MIT krb5 (aka Kerberos 5) before 1.22.4, the KDC skips the TGS authenticator checksum validation if the request cannot be decoded by the KDC's simple ASN.1 DER decoder. Using this flaw, an attacker who records a TGS request can cause the KDC to issue tickets with parameters of the attacker's choosing for the next few minutes. The attacker will not obtain the issued tickets' session keys, and thus cannot authenticate to application servers using them. An attacker could use this vulnerability to falsify messages in the KDC log. An attacker with privileges under the traditional S4U2Proxy authorization model, but not the ok-to-auth-as-delegate privilege, could use this attack to create false evidence tickets.
+**Upstream changes**
 
-### References
+- [`uv_build>=0.11.11,<0.12.0` → `uv_build>=0.11.11,<0.14.0`](https://github.com/ArchiveBox/abxbus/commit/aa25cb26b53dc3929f36b802f7b7cbe1ff54d15e)
+- [`npm` / `package.json#bin` / `/nix/store`](https://github.com/ArchiveBox/abxpkg/commit/9daba4bc386db578696773a671590ed3bf9eadb8)
+- [`*_BINARY` > `PATH`](https://github.com/ArchiveBox/abxpkg/commit/4b44c9e8c713f418cce55a63cb5c946beb0ef9d0) · [`load_required_binary_from_config`](https://github.com/ArchiveBox/abx-plugins/commit/9b58e9f536fc3ea6e3cef9cfb9def797912ea50a) · [`NODE_BINARY` / `PATH=""`](https://github.com/ArchiveBox/abx-plugins/commit/533f3c79de7254fc02175bd73109ae613edac43a)
+- [`archivebox version --binaries=GIT_BINARY`](https://github.com/ArchiveBox/ArchiveBox/commit/c38aef4aef5c79a81e689d09de92c2e34c7f5bcd)
+- [`abx-dl` 1.14.30 · Python hooks](https://github.com/ArchiveBox/abx-dl/commit/e1602f98fac61a7bde575b27731feafbac4682d4) · [HTTP + watchdog workers](https://github.com/ArchiveBox/ArchiveBox/commit/52b7f7c69c786b5f5afaac8f562c9ab5e460475d)
+- [`abx-plugins` @ `9757d4c` · `CHROME_BINARY` → `env,puppeteer`](https://github.com/ArchiveBox/abx-plugins/commit/9757d4c14c187e421afdc9ba15beba76116850eb)
+- [`abxpkg` · `PATH` → `lib/node_modules`](https://github.com/ArchiveBox/abxpkg/commit/d26e05f70218b2df962813f9308b7ef449675371) · [`mercury-parser` · `package.json`](https://github.com/ArchiveBox/abx-plugins/commit/9b316cbdee0b0fc7ea666f75bf7b5bea6fc1a258)
 
-- https://web.mit.edu/kerberos/krb5-1.22/ (`release-notes`)
+**I also tested it e2e on arm64 darwin and amd64 linux**
 
-## [CVE-2026-138338](https://tracker.security.nixos.org/suggestions/by-id/94094) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-138338))
+[`archivebox 0.9.80rc225 @ 4662d7902`](https://github.com/ArchiveBox/ArchiveBox/commit/4662d79025e6de272f87dc2b0021cddebbc0fe7e) · `sonic-server` · `liteparse` · `opencode`
+`nixpkgs-unstable@898d20eb` + #523852 (`e8b5d73f`) + [combined diff tested with rc225 (`5c747726`)](https://github.com/pirate/nixpkgs/compare/e8b5d73f0cb6719a63158ca28f103d47dc7b7767...5c7477267f9b879274b5d1e5ba98b18e326195e5) · [`archivebox-test @ 7505e1a3`](https://github.com/pirate/nixpkgs/tree/7505e1a3cd48928f783a233917e8082cf86dc2f0)
+`aarch64-darwin` · `x86_64-linux` (OrbStack, emulated)
 
-**5.3 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): Low (L)
-- Availability (A): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): Low (L)
-- Modified Availability (MA): None (N)
+![version](https://raw.githubusercontent.com/pirate/nixpkgs/28c845095061b095e3c77b62c263af4f6116da20/version.png)
 
-**CISA ADP Vulnrichment**
-In MIT krb5 (aka Kerberos 5) 1.8 through 1.22.x before 1.22.4, an attacker can circumvent the account lockout system by sending multiple pa-data elements in an AS-REQ.
+![capture](https://raw.githubusercontent.com/pirate/nixpkgs/28c845095061b095e3c77b62c263af4f6116da20/capture.png)
 
-### References
+![sonic](https://raw.githubusercontent.com/pirate/nixpkgs/28c845095061b095e3c77b62c263af4f6116da20/sonic.png)
 
-- https://web.mit.edu/kerberos/krb5-1.22/ (`release-notes`)
-
-## [CVE-2026-131917](https://tracker.security.nixos.org/suggestions/by-id/94401) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-131917))
-
-**5.3 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): Low (L)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): Low (L)
-
-**CISA ADP Vulnrichment**
-MIT krb5 (aka Kerberos 5) before 1.22.4 is vulnerable to a ping-pong denial of service attack against kadmind via the password-change service.
-
-### References
-
-- https://web.mit.edu/kerberos/krb5-1.22/ (`release-notes`)
-
-## [CVE-2026-144716](https://tracker.security.nixos.org/suggestions/by-id/93974) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-144716))
-
-**6.3 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:N/A:N
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Scope (S): Changed (C)
-- Confidentiality (C): High (H)
-- Integrity (I): None (N)
-- Availability (A): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): High (H)
-- Modified Scope (MS): Changed (C)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): None (N)
-
-**In MIT krb5 (aka Kerberos 5) 1.7 through 1.22.x before …**
-In MIT krb5 (aka Kerberos 5) 1.7 through 1.22.x before 1.22.4, an attacker in possession of a two-component principal whose first component is a left substring of "kiprop" can authenticate to kadmind's iprop service as any client principal and obtain access to Kerberos database contents, including key data encrypted in the database master key.
-
-### References
-
-- https://web.mit.edu/kerberos/krb5-1.22/ (`release-notes`)
-
-## [CVE-2026-137717](https://tracker.security.nixos.org/suggestions/by-id/94259) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-137717))
-
-**8.6 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:N/I:N/A:H
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Changed (C)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Changed (C)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): High (H)
-
-**CISA ADP Vulnrichment**
-In MIT krb5 (aka Kerberos 5) 1.10 through 1.22.x before 1.22.4, an unauthenticated attacker can crash the KDC by exhausting its stack, by using many padata elements in an AS-REQ.
-
-### References
-
-- https://web.mit.edu/kerberos/krb5-1.22/ (`release-notes`)
-
-## [CVE-2026-144713](https://tracker.security.nixos.org/suggestions/by-id/94362) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-144713))
-
-**8.2 HIGH** | CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:N
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Scope (S): Changed (C)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): High (H)
-- Modified Scope (MS): Changed (C)
-- Modified Integrity (MI): High (H)
-- Modified Availability (MA): None (N)
-
-**In MIT krb5 (aka Kerberos 5) 1.8 through 1.22.x before …**
-In MIT krb5 (aka Kerberos 5) 1.8 through 1.22.x before 1.22.4, an attacker with control of a Kerberos realm connected to the local realm can issue tickets whose clients improperly match rule-based auth_to_local configuration directives intended to match principals in other realms.
-
-### References
-
-- https://web.mit.edu/kerberos/krb5-1.22/ (`release-notes`)
-
-## [CVE-2026-144714](https://tracker.security.nixos.org/suggestions/by-id/94818) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-144714))
-
-**8.6 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:N/I:N/A:H
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Changed (C)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Changed (C)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): High (H)
-
-**In MIT krb5 (aka Kerberos 5) before 1.22.4, an authenticated …**
-In MIT krb5 (aka Kerberos 5) before 1.22.4, an authenticated attacker can exhaust the memory resources of a KDC via a single request, due to quadratic memory consumption in the process of looking for an alternate cross-realm TGS principal.
-
-### References
-
-- https://web.mit.edu/kerberos/krb5-1.22/ (`release-notes`)
-
-## Affected packages
-
-- `krb5` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+krb5+in%3Atitle))
-  - 1.22.3@master
-  - 1.22.2@release-26.05
-  - 1.22.3@release-26.11
-- `libkrb5` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libkrb5+in%3Atitle))
-  - 1.22.3@master
-  - 1.22.2@release-26.05
-  - 1.22.3@release-26.11
-
-# Next steps
-
-- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
-- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/603646
+Assisted-by: OpenAI Codex (GPT-6)
