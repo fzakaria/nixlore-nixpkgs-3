@@ -1,43 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nmouha" <nmouha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] par-lang: 0-unstable-2026-12-08 -> 0-unstable-2026-12-19
-Date: Sat, 19 Dec 2026 20:16:20 +0000
-Message-ID: <604787.patch.196d48c76ce5@nixpkgs.nixlore.dev>
-In-Reply-To: <604787@nixpkgs.nixlore.dev>
-References: <604787@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.mat2: fix broken build
+Date: Thu, 17 Dec 2026 17:29:14 +0000
+Message-ID: <603855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604787/commits/196d48c76ce5f47ec86d8733493eb2fa2e9de87c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603855
+X-GitHub-Login: nmouha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217172914.Z2KF8wMx0UujxUsdNPnWFcNk_AQsllGzOEc2IION_7s@z>
+
+To fix the broken mat2 package, use this upstream patch: https://github.com/jvoisin/mat2/pull/73
+Hydra failure: https://hydra.nixos.org/build/357673276
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/pa/par-lang/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/pa/par-lang/package.nix b/pkgs/by-name/pa/par-lang/package.nix
-index 0aaf811d9a4a..b265da840c3e 100644
---- a/pkgs/by-name/pa/par-lang/package.nix
-+++ b/pkgs/by-name/pa/par-lang/package.nix
-@@ -21,16 +21,16 @@
- 
- rustPlatform.buildRustPackage {
-   pname = "par-lang";
--  version = "0-unstable-2026-12-08";
-+  version = "0-unstable-2026-12-19";
- 
-   src = fetchFromGitHub {
-     owner = "par-team";
-     repo = "par-lang";
--    rev = "78f58f8627b3f390e1250759d1bfc1fc52a5acea";
--    hash = "sha256-EyYTqvLL/uJ+CfvBTAqfl6KpBqbtvOXru8/6oboqark=";
-+    rev = "2dc1c6231aa67c3ec4137664f5858dd2b18db5c4";
-+    hash = "sha256-Y7qgKIZB7ZqSF5uqONQch8RU6wgPXTS9m2TLHRWsypM=";
-   };
- 
--  cargoHash = "sha256-9+iNzC+1n3UT5NBo8ZuutAr0Z7iQPqIKgLD2FWwC10g=";
-+  cargoHash = "sha256-28C4NRrmRob/OAc5/1kNf0FpegC22i7PVgw+rH22bCI=";
- 
-   nativeBuildInputs = [
-     pkg-config
+GitHub: https://github.com/NixOS/nixpkgs/pull/603855
+base-commit: 61d547ad99e62230192f93955a51c8449110b713
