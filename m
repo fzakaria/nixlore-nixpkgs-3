@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-network-connectivity: 2.19.0 -> 2.20.0
-Date: Thu, 17 Dec 2026 08:43:00 +0000
-Message-ID: <603587.patch.f826f0b84876@nixpkgs.nixlore.dev>
-In-Reply-To: <603587@nixpkgs.nixlore.dev>
-References: <603587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.caido-schema-proxy: 0.60.0 -> 0.60.1
+Date: Thu, 17 Dec 2026 08:43:18 +0000
+Message-ID: <603578.c7800349038@nixpkgs.nixlore.dev>
+In-Reply-To: <603578@nixpkgs.nixlore.dev>
+References: <603578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603587/commits/f826f0b848764e5362cd5501d4a52446ff6e500e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603578#issuecomment-7800349038
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../google-cloud-network-connectivity/default.nix             | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/google-cloud-network-connectivity/default.nix b/pkgs/development/python-modules/google-cloud-network-connectivity/default.nix
-index aab5db5efb61..9cae5b00f452 100644
---- a/pkgs/development/python-modules/google-cloud-network-connectivity/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-network-connectivity/default.nix
-@@ -14,13 +14,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "google-cloud-network-connectivity";
--  version = "2.19.0";
-+  version = "2.20.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) version;
-     pname = "google_cloud_network_connectivity";
--    hash = "sha256-p8qrx637mwfHTrw3jR9JvdqIiIDZwDl+RV/X7r9SMKM=";
-+    hash = "sha256-A1BoD6aKQ+4GQuqzMMmfgLcz+kXbm/Ftqt8/hiv0/dA=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603578`
+Commit: `4fc751614af7a1363b1505115ad302f0d250bc47`
+
+---
+### `x86_64-linux`
+
+  ✅ 5 packages built:
+
+- python313Packages.caido-schema-proxy
+- python314Packages.caido-schema-proxy
+- python313Packages.bring-api
+- python314Packages.bring-api
+- tests.home-assistant-components.bring
