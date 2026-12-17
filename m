@@ -1,13 +1,13 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidromePlugins.listenbrainz-sync: init at 1.0.1
-Date: Thu, 17 Dec 2026 14:06:49 +0000
-Message-ID: <603119.c7808530146@nixpkgs.nixlore.dev>
-In-Reply-To: <603119@nixpkgs.nixlore.dev>
-References: <603119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] models-dev: sdk-v0.0.5-unstable-2026-11-29 -> sdk-v0.0.5-unstable-2026-12-09
+Date: Thu, 17 Dec 2026 14:08:51 +0000
+Message-ID: <599746.c7808588404@nixpkgs.nixlore.dev>
+In-Reply-To: <599746@nixpkgs.nixlore.dev>
+References: <599746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603119#issuecomment-7808530146
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599746#issuecomment-7808588404
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 603119 --additional-package pkgsCross.wasi32.navidromePlugins.listenbrainz-sync`
-Commit: `cee6afa1f2a72e151d3bcf40c4cfe71669479c22`
+Command: `nixpkgs-review pr 599746`
+Commit: `c0374b7563cbb899297205487d834df704d5ce33`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
+
+  ❌ 3 packages failed to build:
+
+- kilo
+- opencode
+- opencode-desktop
 
   ✅ 1 package built:
 
-- pkgsCross.wasi32.navidromePlugins.listenbrainz-sync
+- models-dev
