@@ -1,98 +1,54 @@
-From: "Mistyttm" <contact@mistyttm.dev>
+From: "MishowHD" <MishowHD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] obs-studio-plugins: test that OBS loads each plugin
-Date: Wed, 16 Dec 2026 06:31:38 +0000
-Message-ID: <603079.patch.f1c6d085d55d@nixpkgs.nixlore.dev>
-In-Reply-To: <603079@nixpkgs.nixlore.dev>
-References: <603079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencode: 2.5.1 -> 2.6.3
+Date: Thu, 17 Dec 2026 09:36:28 +0000
+Message-ID: <603606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603079/commits/f1c6d085d55d594b5c6c9050a0385b4180dabfa1
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603606
+X-GitHub-Login: MishowHD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217093628.SMGH8wOFNOF_NhdSGNBvd9Cdixgp4rElqlxNBnCO4mA@z>
 
-Every plugin gets passthru.tests.obs-studio, which starts OBS with it on
-Xvfb and Mesa's software renderer, and fails if a module fails to open
-or none of the plugin's modules is loaded.
+Diff: https://github.com/anomalyco/opencode/compare/v2.5.1...v2.6.3
+
+Changelog: https://github.com/anomalyco/opencode/releases/tag/v2.6.3
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../ob/obs-studio-plugin-set/plugins.nix      | 25 +++++++++++----
- .../ob/obs-studio-plugin-set/test-plugin.nix  | 32 +++++++++++++++++++
- 2 files changed, 51 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/test-plugin.nix
-
-diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins.nix
-index 3bf134233034..6542b919f9d1 100644
---- a/pkgs/by-name/ob/obs-studio-plugin-set/plugins.nix
-+++ b/pkgs/by-name/ob/obs-studio-plugin-set/plugins.nix
-@@ -3,13 +3,26 @@
-   callPackage,
- }:
- lib.packagesFromDirectoryRecursive {
--  # Add the obs team to every plugin in the set
-+  # Add the obs team to every plugin in the set, and a test that OBS loads it,
-+  # with the OBS it is built for
-   callPackage =
-     path: args:
--    (callPackage path args).overrideAttrs (prevAttrs: {
--      meta = prevAttrs.meta // {
--        teams = (prevAttrs.meta.teams or [ ]) ++ [ lib.teams.obs ];
--      };
--    });
-+    let
-+      testPlugin = callPackage ./test-plugin.nix (
-+        lib.optionalAttrs (args ? obs-studio) { inherit (args) obs-studio; }
-+      );
-+    in
-+    (callPackage path args).overrideAttrs (
-+      finalAttrs: prevAttrs: {
-+        meta = prevAttrs.meta // {
-+          teams = (prevAttrs.meta.teams or [ ]) ++ [ lib.teams.obs ];
-+        };
-+        passthru = prevAttrs.passthru or { } // {
-+          tests = prevAttrs.passthru.tests or { } // {
-+            obs-studio = testPlugin finalAttrs.finalPackage;
-+          };
-+        };
-+      }
-+    );
-   directory = ./plugins;
- }
-diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/test-plugin.nix b/pkgs/by-name/ob/obs-studio-plugin-set/test-plugin.nix
-new file mode 100644
-index 000000000000..b68ba9bdc879
---- /dev/null
-+++ b/pkgs/by-name/ob/obs-studio-plugin-set/test-plugin.nix
-@@ -0,0 +1,32 @@
-+{
-+  lib,
-+  runCommand,
-+  xvfb-run,
-+  mesa,
-+  wrapOBS,
-+  obs-studio,
-+}:
-+
-+# Checks that OBS loads the plugin.
-+plugin:
-+
-+let
-+  obs = wrapOBS.override { inherit obs-studio; } { plugins = [ plugin ]; };
-+in
-+runCommand "${plugin.name}-obs-studio-test"
-+  {
-+    nativeBuildInputs = [ xvfb-run ];
-+    meta.platforms = lib.platforms.linux;
-+  }
-+  ''
-+    export HOME=$(mktemp -d) XDG_CONFIG_HOME=$(mktemp -d)
-+    export __EGL_VENDOR_LIBRARY_FILENAMES=${mesa}/share/glvnd/egl_vendor.d/50_mesa.json
-+
-+    xvfb-run timeout -k 10 -s INT 20 ${lib.getExe obs} --verbose --minimize-to-tray >obs.log 2>&1 || true
-+    cat obs.log
-+
-+    grep 'module failed to open' obs.log && exit 1
-+    grep -E "Loading module: ($(cd ${plugin}/lib && ls obs-plugins/*.so obs-modules/plugins/*.so 2>/dev/null | xargs -n1 basename | paste -sd'|'))\$" obs.log
-+
-+    touch $out
-+  ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/603606
+base-commit: ec9b303de775f9fca3e480b9c19b7d23c4fb370c
