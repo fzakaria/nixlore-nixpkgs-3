@@ -1,39 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gftools: 0.10.9 -> 0.10.10
-Date: Thu, 17 Dec 2026 08:22:45 +0000
-Message-ID: <603570.patch.2b9a1f026b5e@nixpkgs.nixlore.dev>
-In-Reply-To: <603570@nixpkgs.nixlore.dev>
-References: <603570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.slack-sdk: 3.49.0 -> 3.52.0
+Date: Thu, 17 Dec 2026 08:24:17 +0000
+Message-ID: <603556.c7799910102@nixpkgs.nixlore.dev>
+In-Reply-To: <603556@nixpkgs.nixlore.dev>
+References: <603556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603570/commits/2b9a1f026b5e136f818ff5dde8c71b0a0f7a3fca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603556#issuecomment-7799910102
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gftools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/gftools/default.nix b/pkgs/development/python-modules/gftools/default.nix
-index bf2f44a93caf..0df093648f7a 100644
---- a/pkgs/development/python-modules/gftools/default.nix
-+++ b/pkgs/development/python-modules/gftools/default.nix
-@@ -60,14 +60,14 @@ let
- in
- buildPythonPackage rec {
-   pname = "gftools";
--  version = "0.10.9";
-+  version = "0.10.10";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "googlefonts";
-     repo = "gftools";
-     tag = "v${version}";
--    hash = "sha256-nttALMl5WbWdsmFbsLAKWkSWgpbEPQTNABV1v3navtY=";
-+    hash = "sha256-7hNjer0bfc/g1AI052EWpM73XwT4cP9TrYa+rcU8Q6M=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603556`
+Commit: `4236811ba9508fac7915b08ccb2a05c9b6e550c6`
+
+---
+### `x86_64-linux`
+
+  ✅ 10 packages built:
+
+- python314Packages.slack-sdk
+- ntfy
+- python313Packages.slack-sdk
+- tests.home-assistant-components.slack
+- prowler
+- krr
+- python314Packages.slack-bolt
+- python313Packages.slack-bolt
+- cartography
+- kirocrew
