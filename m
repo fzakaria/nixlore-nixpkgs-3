@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tidalapi: 0.8.11 -> 0.9.0
-Date: Thu, 17 Dec 2026 04:50:43 +0000
-Message-ID: <603509.patch.aa0f26cbcd22@nixpkgs.nixlore.dev>
-In-Reply-To: <603509@nixpkgs.nixlore.dev>
-References: <603509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spork: init at 1.3.0
+Date: Thu, 17 Dec 2026 04:53:13 +0000
+Message-ID: <600433.merged.1797483193@nixpkgs.nixlore.dev>
+In-Reply-To: <600433@nixpkgs.nixlore.dev>
+References: <600433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603509/commits/aa0f26cbcd22158b3853ffc17ceb34ed4741ef23
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600433
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tidalapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/tidalapi/default.nix b/pkgs/development/python-modules/tidalapi/default.nix
-index 16f5e06b7c0f..469f3f78c4d2 100644
---- a/pkgs/development/python-modules/tidalapi/default.nix
-+++ b/pkgs/development/python-modules/tidalapi/default.nix
-@@ -13,14 +13,14 @@
- }:
- buildPythonPackage rec {
-   pname = "tidalapi";
--  version = "0.8.11";
-+  version = "0.9.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "EbbLabs";
-     repo = "python-tidal";
-     tag = "v${version}";
--    hash = "sha256-5IGMSiDwEGCnMtTARmx8Z9nfc3BaCe6z32m5j2FFBAI=";
-+    hash = "sha256-2QGpl56Ll0MAbpSNhT/eHNgAbjIG/b4bm29qEDN5fPw=";
-   };
- 
-   build-system = [
+Merged into master as daf575d562cc7f716fdac9fba2842b433529ec24.
