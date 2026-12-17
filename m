@@ -1,28 +1,15 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] verus: init at 0.2026.12.06.d8ac11a
-Date: Thu, 17 Dec 2026 23:36:01 +0000
-Message-ID: <595697.rc4970771795@nixpkgs.nixlore.dev>
-In-Reply-To: <595697.rc4970227496@nixpkgs.nixlore.dev>
-References: <595697@nixpkgs.nixlore.dev> <595697.rc4970227496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfium: 8110 -> 8218
+Date: Thu, 17 Dec 2026 23:45:22 +0000
+Message-ID: <602631.merged.1797551122@nixpkgs.nixlore.dev>
+In-Reply-To: <602631@nixpkgs.nixlore.dev>
+References: <602631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#discussion_r4970771795
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602631
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217233601.0psQW2iL1V88gOeZO7FCUMBxeSfbbWIDZ1aD97QMxmc@z>
 
-> diff --git a/pkgs/by-name/cv/cvc5/package.nix b/pkgs/by-name/cv/cvc5/package.nix
-> @@ -48,7 +49,14 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    # Bug fixes from the cvc5 source tree
-> +    (symfpu.overrideAttrs {
-> +      postPatch = ''
-> +        for p in ${finalAttrs.src}/cmake/deps-utils/symfpu-*.patch; do
-> +          patch -p1 < "$p"
-> +        done
-> +      '';
-> +    })
-
-We can but it's going to break packages that override `symfpu` themselves, because the patches won't apply there. Let me look into those further
+Merged into master as 1c8bd1d9e52c50927aa5ece2e0cbdc606066d2f0.
