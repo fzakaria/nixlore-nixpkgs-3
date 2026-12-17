@@ -11,5 +11,8 @@ X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217002717.ZyDXOsKY7Y6sfsiioZl3nZVyAzP0o2Xjr2KBfOnczXw@z>
 
-seems similar to #592304
+seems similar to #592304. do you agree?
+
+also, if you're using LLMs at all, please review our ai/automation policy (as the pr template would've pointed out, had you not deleted it)
