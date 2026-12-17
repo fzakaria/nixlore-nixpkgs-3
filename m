@@ -1,18 +1,18 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] php84: 8.4.28 -> 8.4.29
-Date: Thu, 17 Dec 2026 14:31:05 +0000
-Message-ID: <603790.patch.437058a7e4d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] php85: 8.5.13 -> 8.5.14
+Date: Thu, 17 Dec 2026 14:31:06 +0000
+Message-ID: <603790.patch.cf109a23bd94@nixpkgs.nixlore.dev>
 In-Reply-To: <603790@nixpkgs.nixlore.dev>
 References: <603790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603790/commits/437058a7e4d6b232283cfcb3c38f81b7b1f94691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603790/commits/cf109a23bd94101403518064dbdd5ad8b6e54086
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://www.php.net/ChangeLog-8.php#8.4.29
+ChangeLog: https://www.php.net/ChangeLog-8.php#8.5.14
 Fixes the following vulns:
 * GHSA-6mvj-rw88-vq2q
 * GHSA-q3c8-9r63-7m6r
@@ -34,17 +34,17 @@ Fixes the following vulns:
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index a78226d3a4be..b59dc8b6c247 100644
+index b59dc8b6c247..98581652d04a 100644
 --- a/pkgs/development/interpreters/php/default.nix
 +++ b/pkgs/development/interpreters/php/default.nix
-@@ -82,8 +82,8 @@ in
-     hash = "sha256-wIU8RNzY6SrEfLqQg72FQ97nVyVtNf/ZB4HwC/QoNcc=";
-   };
-   php84 = mkPhp {
--    version = "8.4.28";
--    hash = "sha256-sjqhvlt0YprWJP0BNlwOTfbYh4RzmD8zc0lDPvNJwfc=";
-+    version = "8.4.29";
-+    hash = "sha256-eJUQUG+RV7Z8hIyfFnTXL8/LNK7egOGGYNM2aeTa+fc=";
+@@ -86,8 +86,8 @@ in
+     hash = "sha256-eJUQUG+RV7Z8hIyfFnTXL8/LNK7egOGGYNM2aeTa+fc=";
    };
    php85 = mkPhp {
-     version = "8.5.13";
+-    version = "8.5.13";
+-    hash = "sha256-R9UMNgFnhKSnHwGc17+inDHkvg3iLT+gYJWygKYpni8=";
++    version = "8.5.14";
++    hash = "sha256-WUYwOQMRtaVBTBCXYpDBx8zInf1lJ+qMqSh7ZkMJPFU=";
+   };
+   php86 = mkPhp {
+     version = "8.6.0";
