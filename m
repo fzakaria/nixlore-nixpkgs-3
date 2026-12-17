@@ -1,15 +1,15 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: BookStack before 26.12.1 Incorrect Authorization via Shelf Copy-Permissions Action
-Date: Thu, 17 Dec 2026 13:29:15 +0000
-Message-ID: <603734.c7807499078@nixpkgs.nixlore.dev>
-In-Reply-To: <603734@nixpkgs.nixlore.dev>
-References: <603734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.frida-python: 17.26.2 -> 17.27.5
+Date: Thu, 17 Dec 2026 13:29:31 +0000
+Message-ID: <592425.c7807506180@nixpkgs.nixlore.dev>
+In-Reply-To: <592425@nixpkgs.nixlore.dev>
+References: <592425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603734#issuecomment-7807499078
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592425#issuecomment-7807506180
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed by https://github.com/NixOS/nixpkgs/pull/603770
+@NixOS/nixpkgs-merge-bot merge
