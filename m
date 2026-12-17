@@ -1,50 +1,32 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "David McFarland" <corngood@corngood.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] dotnetCorePackages.dotnet_{10..11}.vmr: use system libraries
-Date: Thu, 17 Dec 2026 19:59:14 +0000
-Message-ID: <603906@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] dotnetCorePackages.dotnet_{8..11}.vmr.stage0.vmr: patch nupkgs before ilc
+Date: Thu, 17 Dec 2026 19:59:17 +0000
+Message-ID: <603906.patch.762b427d824b@nixpkgs.nixlore.dev>
+In-Reply-To: <603906@nixpkgs.nixlore.dev>
+References: <603906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603906/commits/762b427d824bd10cdef7cf73cc140412311b976b
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217195914.PHRWAIRu2VpEFhqA4ToaQ-qmwZAA_nt91hD73yhBhsg@z>
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+This fixes ilc errors in aspnetcore.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603906
-base-commit: bb77baec5863b2153a503ffa4255f451190e9e5a
+ .../compilers/dotnet/source/patch-restored-packages.proj        | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/dotnet/source/patch-restored-packages.proj b/pkgs/development/compilers/dotnet/source/patch-restored-packages.proj
+index 17afb946565f..287272e3eb31 100644
+--- a/pkgs/development/compilers/dotnet/source/patch-restored-packages.proj
++++ b/pkgs/development/compilers/dotnet/source/patch-restored-packages.proj
+@@ -2,7 +2,7 @@
+   <Target Name="PatchIlasm" AfterTargets="ResolveIlToolPaths">
+     <Exec Command="patch-nupkgs '$(NUGET_PACKAGES)' 2>&amp;1"/>
+   </Target>
+-  <Target Name="PatchCrossgen" AfterTargets="Restore;_PrepareForReadyToRunCompilation;PrepareForCrossGen">
++  <Target Name="PatchCrossgen" AfterTargets="Restore;_PrepareForReadyToRunCompilation;PrepareForCrossGen;PrepareForILLink">
+     <Exec Command="patch-nupkgs '$(NUGET_PACKAGES)' 2>&amp;1"/>
+   </Target>
+ </Project>
