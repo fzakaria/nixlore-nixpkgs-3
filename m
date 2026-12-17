@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.cap32: 0-unstable-2026-10-30 -> 0-unstable-2026-12-09
-Date: Thu, 17 Dec 2026 10:02:11 +0000
-Message-ID: <603474.c7802300474@nixpkgs.nixlore.dev>
-In-Reply-To: <603474@nixpkgs.nixlore.dev>
-References: <603474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.citra: 0-unstable-2026-09-20 -> 0-unstable-2026-12-14
+Date: Thu, 17 Dec 2026 10:02:12 +0000
+Message-ID: <603477.c7802300949@nixpkgs.nixlore.dev>
+In-Reply-To: <603477@nixpkgs.nixlore.dev>
+References: <603477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603474#issuecomment-7802300474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603477#issuecomment-7802300949
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
