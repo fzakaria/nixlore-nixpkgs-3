@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openbao: 2.7.3 -> 2.7.4
-Date: Thu, 17 Dec 2026 23:37:57 +0000
-Message-ID: <603958.merged.1797550677@nixpkgs.nixlore.dev>
-In-Reply-To: <603958@nixpkgs.nixlore.dev>
-References: <603958@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] openbao: 2.7.3 -> 2.7.4
+Date: Thu, 17 Dec 2026 23:38:21 +0000
+Message-ID: <603999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603999
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 681b8bfcc8764b6372aaf142585e182556a9ac76.
+Bot-based backport to `release-26.11`, triggered by a label in #603958.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603999
+base-commit: ee2c5a3c52f570b50c84197702ada718e6706435
