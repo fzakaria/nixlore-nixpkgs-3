@@ -1,60 +1,16 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "PapayaJackal" <PapayaJackal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cinny{,-desktop}: 5.0.2 -> 5.0.3
-Date: Thu, 17 Dec 2026 15:05:04 +0000
-Message-ID: <603808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.cgi: 4.59 -> 5.02
+Date: Thu, 17 Dec 2026 15:18:58 +0000
+Message-ID: <588958.c7810671037@nixpkgs.nixlore.dev>
+In-Reply-To: <588958@nixpkgs.nixlore.dev>
+References: <588958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603808
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588958#issuecomment-7810671037
+X-GitHub-Login: PapayaJackal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217150504.FNCl92tQvBVJG6Mtgsmsr1HQ9A6pXVLW38t7RPkyCzM@z>
+Message-ID: <20261217151858.-j0JOIpPXUN09oXGTANZiCQ_79XnAPRnuZ_VY2_WrDE@z>
 
-Changelogs:
-
-- https://github.com/cinnyapp/cinny/releases/tag/v5.0.3
-- https://github.com/cinnyapp/cinny-desktop/releases/tag/v5.0.3
-
-Diff:
-
-- https://github.com/cinnyapp/cinny/compare/v5.0.2...v5.0.3
-- https://github.com/cinnyapp/cinny-desktop/compare/v5.0.2...v5.0.3
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/603808
-base-commit: cedfe51f8955fc67efb9626810b7e0f79a49ad1b
+FYI the taint flag bypass bug (CVE-2026-120642) that this fixes is absolutely horrendous and way easier to exploit than any of the PHP memory safety bugs that people freaked out about. @LeSuisse
