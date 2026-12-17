@@ -1,56 +1,50 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "technics3" <technics3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyvicare: 2.67.0 -> 2.69.0
-Date: Thu, 17 Dec 2026 08:17:35 +0000
-Message-ID: <603551.c7799756856@nixpkgs.nixlore.dev>
-In-Reply-To: <603551@nixpkgs.nixlore.dev>
-References: <603551@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] raw2ometiff: 0.10.1
+Date: Thu, 17 Dec 2026 08:16:42 +0000
+Message-ID: <603569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603551#issuecomment-7799756856
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603569
+X-GitHub-Login: technics3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217081642.jdjNzU0GQ3uRU__2y8x4r6YtLTDftVpF0h996y2I4-k@z>
 
-## `nixpkgs-review` result
+## Add raw2ometiff 0.10.1 package
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 603551`
-Commit: `8575987722c7d3610f322a4d732c8a87774fba11`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ❌ 1 package failed to build:
-
-- tests.home-assistant-components.vicare
-
-  ✅ 2 packages built:
-
-- python314Packages.pyvicare
-- python313Packages.pyvicare
-
----
-
-tests.home-assistant-components.vicare
-<pre>tests/components/vicare/test_init.py::test_setup_entry_rate_limited
-tests/components/vicare/test_select.py::test_api_error_logged_on_the_edge
-tests/components/vicare/test_utils.py::test_retry_after_from[2026-09-08 20:00:04+00:00-floor0-14400.144]
-tests/components/vicare/test_utils.py::test_retry_after_from[2026-09-09 01:00:04+00:00-floor1-60]
-tests/components/vicare/test_utils.py::test_retry_after_from[2026-09-09 01:00:04+00:00-floor2-180]
-tests/components/vicare/test_utils.py::test_retry_after_from[2026-09-06 00:00:04+00:00-floor3-86400]
-  /nix/store/gqyskkm48y5dlmxpwzx8497wxvag8l1h-python3.14-pyvicare-2.69.0/lib/python3.14/site-packages/PyViCare/PyViCareUtils.py:160: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
-    limitResetDate = datetime.utcfromtimestamp(limitReset / 1000)
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
---------------------------- snapshot report summary ----------------------------
-2 snapshots failed. 363 snapshots passed. 62 snapshots unused.
-
-Re-run pytest with --snapshot-update to delete unused snapshots.
-=========================== short test summary info ============================
-FAILED tests/components/vicare/test_binary_sensor.py::test_all_entities - AssertionError: assert [+ received] == [- snapshot]
-FAILED tests/components/vicare/test_init.py::test_device_via_device_links - assert None is not None
-FAILED tests/components/vicare/test_init.py::test_device_via_device_missing_gateway - assert None is not None
-FAILED tests/components/vicare/test_sensor.py::test_all_entities - AssertionError: assert [+ received] == [- snapshot]
-================== 4 failed, 124 passed, 9 warnings in 5.31s ===================</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/603569
+base-commit: b9dd39d76f0a58ba23e9f8a954c600dc6a9dc792
