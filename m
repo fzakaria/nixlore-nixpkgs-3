@@ -1,26 +1,26 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Neovim 0.10.0 before 0.13.0 Stack-based Buffer Overflow via grid_line Cell in TUI
-Date: Thu, 17 Dec 2026 12:36:34 +0000
-Message-ID: <603716@nixpkgs.nixlore.dev>
+Subject: aioquic before 1.8.0 Memory Exhaustion via HTTP/3 QPACK Field Section Decoding
+Date: Thu, 17 Dec 2026 12:36:38 +0000
+Message-ID: <603717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603717
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4041)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4042)
 
-## [CVE-2026-152809](https://tracker.security.nixos.org/suggestions/by-id/94209) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-152809))
+## [CVE-2026-152633](https://tracker.security.nixos.org/suggestions/by-id/94257) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-152633))
 
-**7.1 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
+- User Interaction (UI): None (N)
 - Vulnerable System Impact Confidentiality (VC): None (N)
 - Vulnerable System Impact Integrity (VI): None (N)
 - Vulnerable System Impact Availability (VA): High (H)
@@ -31,7 +31,7 @@ Content-Transfer-Encoding: 8bit
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
+- Modified User Interaction (MUI): None (N)
 - Modified Vulnerable System Impact Confidentiality (MVC): None (N)
 - Modified Vulnerable System Impact Integrity (MVI): None (N)
 - Modified Vulnerable System Impact Availability (MVA): High (H)
@@ -49,29 +49,39 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**Neovim 0.10.0 before 0.13.0 Stack-based Buffer Overflow via grid_line Cell in TUI**
-Neovim 0.10.0 before 0.13.0 contains a stack-based buffer overflow in the TUI client that allows a malicious server to overwrite the client stack by sending oversized grid_line cell text. Attackers controlling a server attached via --remote-ui, :connect or remote ssh can send one redraw notification so print_cell_at_pos() overflows a 32-byte buffer, overwriting the saved return address and crashing the client.
+**aioquic before 1.8.0 Memory Exhaustion via HTTP/3 QPACK Field Section Decoding**
+aioquic before 1.8.0 contains an uncontrolled resource allocation vulnerability in H3Connection._decode_headers() that allows unauthenticated remote peers to exhaust process memory by sending amplified QPACK field sections. Attackers can insert one large dynamic table entry and reference it thousands of times in HEADERS or PUSH_PROMISE frames to exhaust server or client memory.
 
 ### References
 
-- [Nvim v0.13.0 Release Notes](https://github.com/neovim/neovim/releases/tag/v0.13.0) (`release-notes`)
-- https://github.com/neovim/neovim/blob/v0.12.7/src/nvim/grid.c#L83-L86 (`technical-description`)
-- [GitHub Security Advisory (GHSA-gx93-x2vq-27vj)](https://github.com/neovim/neovim/security/advisories/GHSA-gx93-x2vq-27vj) (`vendor-advisory`)
-- https://github.com/neovim/neovim/blob/v0.12.7/src/nvim/tui/tui.c#L1127-L1139 (`technical-description`)
-- https://github.com/neovim/neovim/commit/b7fc402744dbd72caac42a146fad15a9367b6ab5 (`patch`)
-- https://github.com/neovim/neovim/blob/v0.12.7/src/nvim/msgpack_rpc/unpacker.c#L472-L496 (`technical-description`)
-- [VulnCheck Advisory: Neovim 0.10.0 before 0.13.0 Stack-based Buffer Overflow via grid_line Cell in TUI](https://www.vulncheck.com/advisories/neovim-0.10.0-before-0.13.0-stack-based-buffer-overflow-via-grid-line-cell-in-tui) (`third-party-advisory`)
+- https://github.com/aiortc/aioquic/pull/809 (`patch`, `issue-tracking`)
+- https://github.com/aiortc/aioquic/blob/1.8.0/docs/changelog.rst (`release-notes`)
+- https://github.com/aiortc/aioquic/commit/960074cf4d80414db1392c4c654d304ee6676408 (`patch`)
+- https://github.com/aiortc/aioquic/blob/1.7.0/src/aioquic/h3/connection.py#L720-L736 (`technical-description`)
+- [VulnCheck Advisory: aioquic before 1.8.0 Memory Exhaustion via HTTP/3 QPACK Field Section Decoding](https://www.vulncheck.com/advisories/aioquic-before-1.8.0-memory-exhaustion-via-http-3-qpack-field-section-decoding) (`third-party-advisory`)
 
 ## Affected packages
 
-- `neovim-unwrapped` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+neovim-unwrapped+in%3Atitle))
-  - 0.13.0@master
-  - 0.12.4@release-26.05
-  - 0.12.7@release-26.11
+- `python313Packages.aioquic` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.aioquic+in%3Atitle))
+  - 1.3.0@master
+  - 1.3.0@release-26.05
+  - 1.3.0@release-26.11
+- `python314Packages.aioquic` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.aioquic+in%3Atitle))
+  - 1.3.0@master
+  - 1.3.0@release-26.05
+  - 1.3.0@release-26.11
+- `python313Packages.aioquic_1_2` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.aioquic_1_2+in%3Atitle))
+  - 1.2.0@master
+  - 1.2.0@release-26.05
+  - 1.2.0@release-26.11
+- `python314Packages.aioquic_1_2` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.aioquic_1_2+in%3Atitle))
+  - 1.2.0@master
+  - 1.2.0@release-26.05
+  - 1.2.0@release-26.11
 
 ## Affected package maintainers
 
-@PerchunPak, @khaneliman, @mrcjkb, @GaetanLepage
+@Misaka13514, @SuperSandro2000, @onny
 
 # Next steps
 
@@ -79,4 +89,4 @@ Neovim 0.10.0 before 0.13.0 contains a stack-based buffer overflow in the TUI cl
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/603716
+GitHub: https://github.com/NixOS/nixpkgs/issues/603717
