@@ -1,18 +1,16 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] music-assistant: 2.10.16 -> 2.11.0
-Date: Wed, 30 Sep 2026 16:42:39 +0000
-Message-ID: <568727.r5369241638@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 23:43:14 +0000
+Message-ID: <568727.closed.1797550994@nixpkgs.nixlore.dev>
 In-Reply-To: <568727@nixpkgs.nixlore.dev>
 References: <568727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727#pullrequestreview-5369241638
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260930164239.U3sO76ukqC2aYast_76qPe-Ds6V1Gv3EoQMHxZxo5aM@z>
+Message-ID: <20261217234314.rIFQkTkcur6BKStdl8fn6xENUvVybW8qfRz_DF1QpVs@z>
 
-The PR's base branch is set to `master`, but this PR causes 4820 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Closed without merging.
