@@ -1,15 +1,57 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] node-red: 5.0.10 -> 5.0.11
+Subject: [PATCH 1/1] python3Packages.python-multipart: 0.0.34 -> 0.0.36
 Date: Thu, 17 Dec 2026 22:17:48 +0000
-Message-ID: <603916.merged.1797545868@nixpkgs.nixlore.dev>
-In-Reply-To: <603916@nixpkgs.nixlore.dev>
-References: <603916@nixpkgs.nixlore.dev>
+Message-ID: <603968.patch.da01028c6844@nixpkgs.nixlore.dev>
+In-Reply-To: <603968@nixpkgs.nixlore.dev>
+References: <603968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603916
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603968/commits/da01028c68440fa4c2b4f182fc5ac64528a5fe04
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 7c262b40a47597ac9a5a561f3271839166736db6.
+Diff: https://github.com/Kludex/python-multipart/compare/0.0.34...0.0.36
+
+Changelog: https://github.com/Kludex/python-multipart/blob/0.0.36/CHANGELOG.md
+---
+ .../python-modules/python-multipart/default.nix        | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-multipart/default.nix b/pkgs/development/python-modules/python-multipart/default.nix
+index b8a5f5ce422e..b3658291ba78 100644
+--- a/pkgs/development/python-modules/python-multipart/default.nix
++++ b/pkgs/development/python-modules/python-multipart/default.nix
+@@ -5,6 +5,7 @@
+   hatchling,
+   pytestCheckHook,
+   pyyaml,
++  uv-dynamic-versioning,
+ 
+   # for passthru.tests
+   asgi-csrf,
+@@ -16,17 +17,20 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "python-multipart";
+-  version = "0.0.34";
++  version = "0.0.36";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Kludex";
+     repo = "python-multipart";
+     tag = finalAttrs.version;
+-    hash = "sha256-yZgoUykuPrqEqjnbzbLBoIxk1DXVsK3osyEjnvIoato=";
++    hash = "sha256-lMaecjnvVHa4fNgaHfAxHvisKIrxr6tvCJfS7QYq6sg=";
+   };
+ 
+-  build-system = [ hatchling ];
++  build-system = [
++    hatchling
++    uv-dynamic-versioning
++  ];
+ 
+   pythonImportsCheck = [ "python_multipart" ];
+ 
