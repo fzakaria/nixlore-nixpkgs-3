@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libinput: 1.33.0 -> 1.33.1
-Date: Thu, 17 Dec 2026 13:48:07 +0000
-Message-ID: <603775.r6392535752@nixpkgs.nixlore.dev>
-In-Reply-To: <603775@nixpkgs.nixlore.dev>
-References: <603775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] plus42: 1.5.4 -> 1.5.5
+Date: Thu, 17 Dec 2026 13:48:14 +0000
+Message-ID: <603756.c7808009231@nixpkgs.nixlore.dev>
+In-Reply-To: <603756@nixpkgs.nixlore.dev>
+References: <603756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603775#pullrequestreview-6392535752
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603756#issuecomment-7808009231
+X-GitHub-Login: elfenermarcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
