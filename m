@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiolifx-effects: 0.3.2 -> 0.4.0
-Date: Thu, 17 Dec 2026 20:03:29 +0000
-Message-ID: <603907.patch.ec40a2e0287e@nixpkgs.nixlore.dev>
-In-Reply-To: <603907@nixpkgs.nixlore.dev>
-References: <603907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.{mcap,mcap-protobuf-support}: init
+Date: Thu, 17 Dec 2026 20:03:56 +0000
+Message-ID: <560364.c7819142001@nixpkgs.nixlore.dev>
+In-Reply-To: <560364@nixpkgs.nixlore.dev>
+References: <560364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603907/commits/ec40a2e0287ef4a57cfb9b8ad550907cd9c19313
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560364#issuecomment-7819142001
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiolifx-effects/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Guelakais, please try to find a bit more kindness for your fellow contributor. It's a pity they didn't find your prior work first, but now that the two of you are talking, it seems like this PR has converged on a package implementation for mcap that shares the strengths of both of your approaches. That's a good thing!
 
-diff --git a/pkgs/development/python-modules/aiolifx-effects/default.nix b/pkgs/development/python-modules/aiolifx-effects/default.nix
-index ad3960957ae4..805b17fe2115 100644
---- a/pkgs/development/python-modules/aiolifx-effects/default.nix
-+++ b/pkgs/development/python-modules/aiolifx-effects/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage rec {
-   pname = "aiolifx-effects";
--  version = "0.3.2";
-+  version = "0.4.0";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "aiolifx_effects";
--    hash = "sha256-Mhxs5PNr2W9ych56WYUZTEGck4HVTQfkil3S3zHv6Qc=";
-+    hash = "sha256-BVAy5knNcWWnTdQTCPBMn59rP5U6or1mrMj3uzvIRGI=";
-   };
- 
-   propagatedBuildInputs = [ aiolifx ];
+@joe-saronic, perhaps you could extend @Guelakais a Co-authored-by: credit on the one commit in this PR where you substantially borrowed from their earlier PR? Then I can approve and merge this.
+
+(@Guelakais, I assume that since both times @joe-saronic offered to add you to the maintainers attribute you didn't respond, that's not something you think should block us; but if that's wrong, speak up.)
