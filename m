@@ -1,123 +1,53 @@
-From: "Petr Hodina" <petr.hodina@protonmail.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] usb-signaller: init at 0.4.3
-Date: Thu, 17 Dec 2026 15:44:35 +0000
-Message-ID: <603820.patch.d476e6f6090d@nixpkgs.nixlore.dev>
-In-Reply-To: <603820@nixpkgs.nixlore.dev>
-References: <603820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] irori-unwrapped: 1.6.5 -> 1.6.7
+Date: Thu, 17 Dec 2026 15:12:29 +0000
+Message-ID: <603810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603820/commits/d476e6f6090dffb1967c0fe24d6c6cfa40920e3a
-X-GitHub-Login: phodina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603810
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217151229.LcTQzW_nLFTtR2Z1aU37lARpJTyXkX8erduGjgcDz9A@z>
 
-Signed-off-by: Petr Hodina <petr.hodina@protonmail.com>
+- Bump to latest
+- Reduce test skips, use Nextest
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/us/usb-signaller/package.nix | 97 +++++++++++++++++++++++
- 1 file changed, 97 insertions(+)
- create mode 100644 pkgs/by-name/us/usb-signaller/package.nix
-
-diff --git a/pkgs/by-name/us/usb-signaller/package.nix b/pkgs/by-name/us/usb-signaller/package.nix
-new file mode 100644
-index 000000000000..7226ed462a10
---- /dev/null
-+++ b/pkgs/by-name/us/usb-signaller/package.nix
-@@ -0,0 +1,97 @@
-+{
-+  lib,
-+  fetchFromGitea,
-+  rustPlatform,
-+  pkg-config,
-+  makeWrapper,
-+  udev,
-+  systemd,
-+  bash,
-+  coreutils,
-+  networkmanager,
-+  net-tools,
-+  umtp-responder,
-+  unudhcpd,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "usb-signaller";
-+  version = "0.4.3";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitea {
-+    domain = "codeberg.org";
-+    owner = "DylanVanAssche";
-+    repo = "usb-signaller";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-GwKLv6O8xnhyvPBk8p4mxDnok15qTZFHqbq2XXWztcc=";
-+  };
-+
-+  cargoHash = "sha256-9ix9I5iLD0f+V144vZAtGhCdWg/FPQXjTixYxWY9Rv8=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    makeWrapper
-+  ];
-+
-+  buildInputs = [
-+    udev
-+    umtp-responder
-+    unudhcpd
-+  ];
-+
-+  # These tests assume a writable non-sandboxed sysfs-like path
-+  checkFlags = [
-+    "--skip=sysfs::tests::mkdir_path_already_exists"
-+    "--skip=sysfs::tests::symlink_destination_path_already_exists"
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace src/service.rs \
-+      --replace-fail /usr/bin/systemctl ${systemd}/bin/systemctl
-+    substituteInPlace distro/scripts/*.sh \
-+      --replace-quiet /usr/bin/systemctl ${systemd}/bin/systemctl
-+  '';
-+
-+  postInstall = ''
-+    install -Dm644 com.meego.usb_moded.conf \
-+      $out/share/dbus-1/system.d/com.meego.usb_moded.conf
-+
-+    install -Dm644 usb-signaller.service \
-+      $out/lib/systemd/system/usb-signaller.service
-+    substituteInPlace $out/lib/systemd/system/usb-signaller.service \
-+      --replace-fail /usr/bin/usb-signaller $out/bin/usb-signaller
-+
-+    for mode in mtp tethering developer; do
-+      install -Dm755 distro/scripts/usb-signaller-$mode-mode.sh \
-+        $out/bin/usb-signaller-$mode-mode
-+      wrapProgram $out/bin/usb-signaller-$mode-mode \
-+        --prefix PATH : ${
-+          lib.makeBinPath [
-+            bash
-+            coreutils
-+            systemd
-+            networkmanager
-+            net-tools
-+          ]
-+        }
-+      install -Dm644 distro/systemd/usb-signaller-$mode-mode.service \
-+        $out/lib/systemd/system/usb-signaller-$mode-mode.service
-+      substituteInPlace $out/lib/systemd/system/usb-signaller-$mode-mode.service \
-+        --replace-fail "=usb-signaller-$mode-mode" "=$out/bin/usb-signaller-$mode-mode"
-+    done
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Replacement for usb-moded on mainline Linux mobile devices";
-+    homepage = "https://codeberg.org/DylanVanAssche/usb-signaller";
-+    license = lib.licenses.gpl3Plus;
-+    mainProgram = "usb-signaller";
-+    maintainers = with lib.maintainers; [ phodina ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/603810
+base-commit: a88b3eb04d408e74a6475c451704dcf841a3470d
