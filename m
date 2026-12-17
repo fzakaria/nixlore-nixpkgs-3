@@ -1,19 +1,19 @@
-From: "DuskyElf" <DuskyElf@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rockstarlang: 2.0.31 -> 2.0.52
-Date: Thu, 17 Dec 2026 19:03:00 +0000
-Message-ID: <602535.r6398187586@nixpkgs.nixlore.dev>
-In-Reply-To: <602535@nixpkgs.nixlore.dev>
-References: <602535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.solax_modbus: 2026.11.04 -> 2026.12.01
+Date: Thu, 17 Dec 2026 19:03:02 +0000
+Message-ID: <602772.r6398187981@nixpkgs.nixlore.dev>
+In-Reply-To: <602772@nixpkgs.nixlore.dev>
+References: <602772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602535#pullrequestreview-6398187586
-X-GitHub-Login: DuskyElf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602772#pullrequestreview-6398187981
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-praise: LGTM
+LGTM.
 
-Reviewed-by: DuskyElf <DuskyElf@users.noreply.github.com>
+Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>
