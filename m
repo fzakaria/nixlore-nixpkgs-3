@@ -1,91 +1,28 @@
-From: "Cong Wang" <cwang@multikernel.io>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sandlock: init at 0.9.3
-Date: Wed, 16 Dec 2026 22:55:26 +0000
-Message-ID: <603441.patch.e1f9c0af5b39@nixpkgs.nixlore.dev>
-In-Reply-To: <603441@nixpkgs.nixlore.dev>
-References: <603441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sandlock: init at 0.9.3
+Date: Thu, 17 Dec 2026 17:07:23 +0000
+Message-ID: <603441.rc4965996138@nixpkgs.nixlore.dev>
+In-Reply-To: <603441.patch.e1f9c0af5b39@nixpkgs.nixlore.dev>
+References: <603441@nixpkgs.nixlore.dev> <603441.patch.e1f9c0af5b39@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603441/commits/e1f9c0af5b39dffdf396f219076fd8a6cad8c8a6
-X-GitHub-Login: congwang-mk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603441#discussion_r4965996138
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217170723.RuQh1M4GLBAyIf6L3jHEEEDZx8xzs0hxOrqprtRGK94@z>
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/sa/sandlock/package.nix | 65 ++++++++++++++++++++++++++++
- 1 file changed, 65 insertions(+)
- create mode 100644 pkgs/by-name/sa/sandlock/package.nix
+> diff --git a/pkgs/by-name/sa/sandlock/package.nix b/pkgs/by-name/sa/sandlock/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +    "--skip=procfs::sock_diag::tests::kernel_dumps_match_descriptor_cookies_for_all_tables"
+> +    "--skip=procfs::sock_diag::tests::kernel_dump_retains_owned_sockets_across_multiple_datagrams"
+> +    # Claims 40000 names, past the build sandbox resource limits
+> +    "--skip=control::ownership::tests::catalog_grows_past_31000_and_reuses_indexed_reservations"
+> +  ];
+> +
+> +  postInstall = ''
+> +    rm -f $out/lib/*.a
 
-diff --git a/pkgs/by-name/sa/sandlock/package.nix b/pkgs/by-name/sa/sandlock/package.nix
-new file mode 100644
-index 000000000000..18ca6ff4d5ab
---- /dev/null
-+++ b/pkgs/by-name/sa/sandlock/package.nix
-@@ -0,0 +1,65 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  cacert,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "sandlock";
-+  version = "0.9.3";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "multikernel";
-+    repo = "sandlock";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-il0oFTItN0kg2jEXmtPJtejwWfoBMX6o2xXmXCljgEI=";
-+  };
-+
-+  cargoHash = "sha256-ghHVqLeqROKe6WQCdXa875gpS9U5aKogdq8PD9GZA5U=";
-+
-+  # Integration tests launch real sandboxes, which need Landlock and seccomp
-+  # user notification that the build sandbox does not provide.
-+  cargoTestFlags = [ "--lib" ];
-+
-+  nativeCheckInputs = [ cacert ];
-+
-+  checkFlags = [
-+    # Spawn /bin/sleep, which the build sandbox lacks
-+    "--skip=freeze::tests::freeze_sandbox_includes_peer_process"
-+    "--skip=freeze::tests::freeze_sandbox_tolerates_thread_tids_in_index"
-+    # Query sock_diag, which the build sandbox does not answer
-+    "--skip=procfs::sock_diag::tests::kernel_dumps_match_descriptor_cookies_for_all_tables"
-+    "--skip=procfs::sock_diag::tests::kernel_dump_retains_owned_sockets_across_multiple_datagrams"
-+    # Claims 40000 names, past the build sandbox resource limits
-+    "--skip=control::ownership::tests::catalog_grows_past_31000_and_reuses_indexed_reservations"
-+  ];
-+
-+  postInstall = ''
-+    rm -f $out/lib/*.a
-+    install -Dm644 crates/sandlock-ffi/include/sandlock.h -t $out/include
-+    mkdir -p $out/lib/pkgconfig
-+    substitute go/sandlock.pc.in $out/lib/pkgconfig/sandlock.pc \
-+      --replace-fail @PREFIX@ $out \
-+      --replace-fail @LIBDIR@ $out/lib \
-+      --replace-fail @VERSION@ ${finalAttrs.version}
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Unprivileged lightweight process sandbox using Landlock and seccomp";
-+    homepage = "https://github.com/multikernel/sandlock";
-+    changelog = "https://github.com/multikernel/sandlock/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ congwang-mk ];
-+    mainProgram = "sandlock";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+(non blocking) Is cargo adding static libraries to the out dir
