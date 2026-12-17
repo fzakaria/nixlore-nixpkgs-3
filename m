@@ -1,15 +1,28 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] patchelf: 0.15.2 -> 0.19.3 (#582116)
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.34a330d911c8@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] verus: init at 0.2026.12.06.d8ac11a
+Date: Thu, 17 Dec 2026 17:44:07 +0000
+Message-ID: <595697.rc4966510396@nixpkgs.nixlore.dev>
+In-Reply-To: <595697.patch.3e09031ceec2@nixpkgs.nixlore.dev>
+References: <595697@nixpkgs.nixlore.dev> <595697.patch.3e09031ceec2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/34a330d911c886a9dc03e604025079859aedcf8c
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#discussion_r4966510396
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217174407.reiTPO3gySvGx85GKPv4-bf6iH_4yqXQZJDjBHPCfPY@z>
 
-[nixlore: commit 34a330d911c886a9dc03e604025079859aedcf8c is a merge and has no patch of its own.]
+> diff --git a/pkgs/by-name/ve/verus/package.nix b/pkgs/by-name/ve/verus/package.nix
+> @@ -0,0 +1,140 @@
+> [...]
+> +  ''
+> +  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+> +    install_name_tool -add_rpath "${rustc.unwrapped}/lib" target-verus/release/rust_verify
+> +  ''
+> +  + ''
+> +    ln -s ${lib.getExe z3'} z3
+> +    CARGO=${lib.getExe cargo} target-verus/release/cargo-verus build --release --offline \
+> +      --manifest-path vstd/Cargo.toml
+
+These are cargo build flags and you're already using the `cargoBuildFlags` attribute. Why these build flags aren't included in there? despite that, according to the [docs](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/rust.section.md#running-package-tests-running-package-tests), that's already the default.
