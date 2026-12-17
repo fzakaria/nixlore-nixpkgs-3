@@ -1,37 +1,35 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] python3Packages.jarowinkler: unpin rapidfuzz
-Date: Thu, 17 Dec 2026 22:36:33 +0000
-Message-ID: <603980.patch.c90364b321b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] python3Packages.unstructured: unpin rapidfuzz
+Date: Thu, 17 Dec 2026 22:36:34 +0000
+Message-ID: <603980.patch.9214fb65ec3e@nixpkgs.nixlore.dev>
 In-Reply-To: <603980@nixpkgs.nixlore.dev>
 References: <603980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603980/commits/c90364b321b259920340c86ee28f52dce6e88768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603980/commits/9214fb65ec3e41144849a920b86b18cec77497d7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217223633.rlPP96e00Q9DfQfQ8aBZCBfcWPWgw-nOPzlQer8I7t4@z>
+Message-ID: <20261217223634.PQJUTS6vrCE4fjHnora6DzcEViELCu07zpd56aRoVsA@z>
 
 ---
- pkgs/development/python-modules/jarowinkler/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/unstructured/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/jarowinkler/default.nix b/pkgs/development/python-modules/jarowinkler/default.nix
-index 2736b69736b8..f5a2f2898251 100644
---- a/pkgs/development/python-modules/jarowinkler/default.nix
-+++ b/pkgs/development/python-modules/jarowinkler/default.nix
-@@ -21,9 +21,11 @@ buildPythonPackage rec {
-     hash = "sha256-B3upTBNqMyi+CH7Zx04wceEXjGJnr6S3BIl87AQkfbo=";
-   };
+diff --git a/pkgs/development/python-modules/unstructured/default.nix b/pkgs/development/python-modules/unstructured/default.nix
+index fa80795669b2..1464e897e1fa 100644
+--- a/pkgs/development/python-modules/unstructured/default.nix
++++ b/pkgs/development/python-modules/unstructured/default.nix
+@@ -92,7 +92,10 @@ buildPythonPackage (finalAttrs: {
  
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
+   build-system = [ hatchling ];
  
--  propagatedBuildInputs = [ rapidfuzz ];
-+  pythonRelaxDeps = [ "rapidfuzz" ];
-+
-+  dependencies = [ rapidfuzz ];
+-  pythonRelaxDeps = [ "installer" ];
++  pythonRelaxDeps = [
++    "installer"
++    "rapidfuzz"
++  ];
  
-   nativeCheckInputs = [
-     hypothesis
+   dependencies = [
+     beautifulsoup4
