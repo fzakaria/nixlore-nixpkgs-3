@@ -1,39 +1,39 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] vimPlugins.vim-lsp-settings: 0.0.1-unstable-2026-12-11 -> 0.0.2
-Date: Thu, 17 Dec 2026 10:39:43 +0000
-Message-ID: <603633.patch.553c8c5b63e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] vimPlugins.vim-test: 3.9.0 -> 3.10.0
+Date: Thu, 17 Dec 2026 10:39:44 +0000
+Message-ID: <603633.patch.fb8f0d4c99af@nixpkgs.nixlore.dev>
 In-Reply-To: <603633@nixpkgs.nixlore.dev>
 References: <603633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603633/commits/553c8c5b63e81b5121063a19a8833d68dcbc19e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603633/commits/fb8f0d4c99af869cfa1a4ba7dbac722db7afceb3
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mattn/vim-lsp-settings/releases/tag/v0.0.2
+https://github.com/vim-test/vim-test/tree/v3.10.0
 ---
  pkgs/applications/editors/vim/plugins/generated.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 47cd15f56e41..4dc4680f3f8f 100644
+index 4dc4680f3f8f..7b57aae0c0b7 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -22596,12 +22596,12 @@ final: prev: {
+@@ -24722,12 +24722,12 @@ final: prev: {
  
-   vim-lsp-settings = buildVimPlugin {
-     pname = "vim-lsp-settings";
--    version = "0.0.1-unstable-2026-12-11";
-+    version = "0.0.2";
+   vim-test = buildVimPlugin {
+     pname = "vim-test";
+-    version = "3.9.0";
++    version = "3.10.0";
      src = fetchFromGitHub {
-       owner = "mattn";
-       repo = "vim-lsp-settings";
--      rev = "ed332e0fcf5ccd4bc19cae133bc268cbe4125b73";
--      hash = "sha256-gPBredHQ2AEXOji/oJevefc1ncCXoE0gm1FT3LTvn+M=";
-+      tag = "v0.0.2";
-+      hash = "sha256-u1BgpcF4jSA0lFUaSSf01MQj9b5VUQdej39OmTLRno0=";
+       owner = "vim-test";
+       repo = "vim-test";
+-      tag = "v3.9.0";
+-      hash = "sha256-yFlEt58iQbi6Q+qCJC8VeSHJdbizkTxM1XcQdizQX3Q=";
++      tag = "v3.10.0";
++      hash = "sha256-5fJijNzzrPgWfwBSKOdc3TG9s4Y76W/twMb0gaT1Azs=";
      };
-     meta.homepage = "https://github.com/mattn/vim-lsp-settings/";
+     meta.homepage = "https://github.com/vim-test/vim-test/";
      meta.license = getLicenseFromSpdxId "MIT";
