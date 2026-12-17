@@ -1,42 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.faraday-plugins: 1.32.0 -> 1.32.1
-Date: Thu, 17 Dec 2026 08:38:37 +0000
-Message-ID: <603585.patch.922b91a63f8c@nixpkgs.nixlore.dev>
-In-Reply-To: <603585@nixpkgs.nixlore.dev>
-References: <603585@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_rocqPackages.ITree:_5.5.1_=E2=86=92_5.5.2?=
+Date: Thu, 17 Dec 2026 08:38:41 +0000
+Message-ID: <603524.rc4959388465@nixpkgs.nixlore.dev>
+In-Reply-To: <603524.rc4958403958@nixpkgs.nixlore.dev>
+References: <603524@nixpkgs.nixlore.dev> <603524.rc4958403958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603585/commits/922b91a63f8c8ff41557126a96bd215311852309
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603524#discussion_r4959388465
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/infobyte/faraday_plugins/compare/1.32.0...1.32.1
+> diff --git a/pkgs/development/rocq-modules/jasmin/default.nix b/pkgs/development/rocq-modules/jasmin/default.nix
+> @@ -20,13 +20,15 @@
+>      in
+>      with lib.versions;
+>      lib.switch coq.coq-version [
+> -      (case (range "9.0" "9.1") "2026.09.0")
+> +      (case (isEq "9.3") "2026.09.1")
+> +      (case (range "9.0" "9.1") "2026.09.1")
 
-Changelog: https://github.com/infobyte/faraday_plugins/releases/tag/1.32.1
----
- pkgs/development/python-modules/faraday-plugins/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/faraday-plugins/default.nix b/pkgs/development/python-modules/faraday-plugins/default.nix
-index 13fe9f171e1e..4911d0c19550 100644
---- a/pkgs/development/python-modules/faraday-plugins/default.nix
-+++ b/pkgs/development/python-modules/faraday-plugins/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "faraday-plugins";
--  version = "1.32.0";
-+  version = "1.32.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "infobyte";
-     repo = "faraday_plugins";
-     tag = finalAttrs.version;
--    hash = "sha256-UsAhIQA6ZQE7MW4vAOOkankOs7cFNzYvKjc+a9Dq1PA=";
-+    hash = "sha256-LT3N1TWyhOG5LnmY2dYF4eNoMPKKJlpF7f6TdnxNvWg=";
-   };
- 
-   postPatch = ''
+No. There is a bug in 9.2.0, fixed in 9.3.0 (still there in 9.2.1).
