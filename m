@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.icalendar: 7.3.2 -> 7.3.3
-Date: Thu, 17 Dec 2026 08:48:41 +0000
-Message-ID: <603590.patch.6792dc36a887@nixpkgs.nixlore.dev>
-In-Reply-To: <603590@nixpkgs.nixlore.dev>
-References: <603590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioapcaccess: 1.0.0 -> 1.1.1
+Date: Thu, 17 Dec 2026 08:49:51 +0000
+Message-ID: <603572.c7800500969@nixpkgs.nixlore.dev>
+In-Reply-To: <603572@nixpkgs.nixlore.dev>
+References: <603572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603590/commits/6792dc36a88792e54b8c4138e8329879416499c8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603572#issuecomment-7800500969
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/icalendar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/icalendar/default.nix b/pkgs/development/python-modules/icalendar/default.nix
-index 8de894795688..1c4fee78e295 100644
---- a/pkgs/development/python-modules/icalendar/default.nix
-+++ b/pkgs/development/python-modules/icalendar/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "icalendar";
--  version = "7.3.2";
-+  version = "7.3.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "PyCalendar";
-     repo = "icalendar";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6fvSrE1P4wMT8eJH5I7rcE3P7tGlBVNHaYwfvCPEJ6c=";
-+    hash = "sha256-c0dpWdeJoCYSVeQZEnZEFuAC/nAWTY3b3b0zkopSi/U=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603572`
+Commit: `b02fe7574fa85c033d64d85fdbfb16c43c16bdf4`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python313Packages.aioapcaccess
+- python314Packages.aioapcaccess
+- tests.home-assistant-components.apcupsd
