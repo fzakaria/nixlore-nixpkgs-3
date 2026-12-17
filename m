@@ -1,15 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] buildEnv: enable strictDeps
-Date: Thu, 17 Dec 2026 13:46:22 +0000
-Message-ID: <555734.merged.1797515182@nixpkgs.nixlore.dev>
-In-Reply-To: <555734@nixpkgs.nixlore.dev>
-References: <555734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] codexbar: add Linux support, 0.76.0 -> 0.87.0
+Date: Thu, 17 Dec 2026 13:47:34 +0000
+Message-ID: <581605.c7807990585@nixpkgs.nixlore.dev>
+In-Reply-To: <581605@nixpkgs.nixlore.dev>
+References: <581605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555734
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581605#issuecomment-7807990585
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as eca4bf8b3f4bd57e733d870b5d134b53cc6790d8.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8204
