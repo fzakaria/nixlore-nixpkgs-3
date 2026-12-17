@@ -1,36 +1,40 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Marie Ramlow" <marie@marie.cologne>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopass-hibp: 1.17.6 -> 1.17.8
+Subject: [PATCH 2/2] fritz-exporter: use versionCheckHook
 Date: Thu, 17 Dec 2026 14:48:28 +0000
-Message-ID: <603788.c7809737451@nixpkgs.nixlore.dev>
-In-Reply-To: <603788@nixpkgs.nixlore.dev>
-References: <603788@nixpkgs.nixlore.dev>
+Message-ID: <603802.patch.c4891e32a03c@nixpkgs.nixlore.dev>
+In-Reply-To: <603802@nixpkgs.nixlore.dev>
+References: <603802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603788#issuecomment-7809737451
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603802/commits/c4891e32a03c26fbabab6ba301a31c6686ef1ca0
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
-
-Command: `nixpkgs-review pr 603788`
-Commit: [`d577dab423f9cb7e0c942410fe90fc9a7cb3e234`](https://github.com/NixOS/nixpkgs/commit/d577dab423f9cb7e0c942410fe90fc9a7cb3e234) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d577dab423f9cb7e0c942410fe90fc9a7cb3e234..pull/603788/head))
-Merge: [`e07d5aa2bccd7231a3499c632eeb6e2f7b7e7067`](https://github.com/NixOS/nixpkgs/commit/e07d5aa2bccd7231a3499c632eeb6e2f7b7e7067)
-
-Triggered by @sikmir (688044)
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/50079508607/attempts/1
-
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
+ pkgs/by-name/fr/fritz-exporter/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-- gopass-hibp
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- gopass-hibp
+diff --git a/pkgs/by-name/fr/fritz-exporter/package.nix b/pkgs/by-name/fr/fritz-exporter/package.nix
+index 67e5a921eb76..1d7bf89630ff 100644
+--- a/pkgs/by-name/fr/fritz-exporter/package.nix
++++ b/pkgs/by-name/fr/fritz-exporter/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   python3Packages,
+   fetchFromGitHub,
++  versionCheckHook,
+ }:
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+@@ -36,6 +37,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
+ 
+   nativeCheckInputs = with python3Packages; [ pytestCheckHook ];
+ 
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
+   # Required for tests
+   __darwinAllowLocalNetworking = true;
+ 
