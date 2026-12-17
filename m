@@ -1,15 +1,16 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] bulwark: 1.14.2 -> 1.23.0, nixos/bulwark: remove default policies and refer to upstream; update upstream config references, bulwark-plugins: add missing plugins from extension store, bulwark-plugins: update
-Date: Thu, 17 Dec 2026 21:43:36 +0000
-Message-ID: <574920.c7822010119@nixpkgs.nixlore.dev>
-In-Reply-To: <574920@nixpkgs.nixlore.dev>
-References: <574920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ungoogled-chromium: 159.0.8154.58-1 -> 159.0.8154.107-1
+Date: Thu, 17 Dec 2026 21:43:37 +0000
+Message-ID: <603928.c7822010730@nixpkgs.nixlore.dev>
+In-Reply-To: <603928@nixpkgs.nixlore.dev>
+References: <603928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#issuecomment-7822010119
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603928#issuecomment-7822010730
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is this ready? there seems to be a WIP commit? maybe a less verbose commit history would be good as well? :)
+Successfully created backport PR for `release-26.05`:
+- #603951
