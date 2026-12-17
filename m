@@ -1,19 +1,29 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/shells-environment: fix binsh activation leaving stale /.bin.tmp directory
-Date: Thu, 17 Dec 2026 22:04:25 +0000
-Message-ID: <603960.r6401121201@nixpkgs.nixlore.dev>
-In-Reply-To: <603960@nixpkgs.nixlore.dev>
-References: <603960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.svg2tikz: 3.3.6 -> 3.4.0
+Date: Thu, 17 Dec 2026 22:04:32 +0000
+Message-ID: <603282.c7822628915@nixpkgs.nixlore.dev>
+In-Reply-To: <603282@nixpkgs.nixlore.dev>
+References: <603282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603960#pullrequestreview-6401121201
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603282#issuecomment-7822628915
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+Command: `nixpkgs-review pr 603282`
+Commit: `d721fb124f043da3bc7fb4e9fc5ed4b6021e8358`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- svg2tikz
+- python314Packages.svg2tikz
+- python313Packages.svg2tikz
