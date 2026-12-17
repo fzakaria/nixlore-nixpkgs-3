@@ -1,32 +1,82 @@
 From: "SHADOW-x78" <107577376+shadow-x78@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] orbiscreen: enable __structuredAttrs
-Date: Thu, 17 Dec 2026 20:43:18 +0000
-Message-ID: <603919.patch.67f0c0825d4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] orbiscreen: format with nixfmt
+Date: Thu, 17 Dec 2026 20:43:19 +0000
+Message-ID: <603919.patch.08460c1cdc31@nixpkgs.nixlore.dev>
 In-Reply-To: <603919@nixpkgs.nixlore.dev>
 References: <603919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603919/commits/67f0c0825d4a353a26aa7ba2f255501c440d6f7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603919/commits/08460c1cdc31cb6aa85d3d12a2879a59a1cc9fbe
 X-GitHub-Login: shadow-x78
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217204318.uHD5m5JcD42fJTnOo1ktZT8YZnn0TxB-BlYdjkwwUFk@z>
 
 ---
- pkgs/by-name/or/orbiscreen/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/or/orbiscreen/package.nix | 46 ++++++++++++++++----------
+ 1 file changed, 29 insertions(+), 17 deletions(-)
 
 diff --git a/pkgs/by-name/or/orbiscreen/package.nix b/pkgs/by-name/or/orbiscreen/package.nix
-index de1a6a8be1b1..c15b4997fb3e 100644
+index c15b4997fb3e..da9e143ad5db 100644
 --- a/pkgs/by-name/or/orbiscreen/package.nix
 +++ b/pkgs/by-name/or/orbiscreen/package.nix
-@@ -26,6 +26,8 @@ rustPlatform.buildRustPackage rec {
-     hash = "sha256-MUUo0nGY8S8BWRXH/i43g5pnWzivaFcpYfemCZRoJQM=";
-   };
+@@ -1,18 +1,19 @@
+-{ lib
+-, rustPlatform
+-, fetchFromGitHub
+-, pkg-config
+-, cmake
+-, qt6
+-, gst_all_1
+-, libxkbcommon
+-, wayland
+-, wayland-protocols
+-, libGL
+-, libdrm
+-, pipewire
+-, pulseaudio
+-, makeWrapper
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  cmake,
++  qt6,
++  gst_all_1,
++  libxkbcommon,
++  wayland,
++  wayland-protocols,
++  libGL,
++  libdrm,
++  pipewire,
++  pulseaudio,
++  makeWrapper,
+ }:
  
-+  __structuredAttrs = true;
-+
-   cargoLock.lockFile = ./Cargo.lock;
+ rustPlatform.buildRustPackage rec {
+@@ -87,11 +88,22 @@ rustPlatform.buildRustPackage rec {
+   postFixup = ''
+     wrapProgram "$out/bin/orbiscreen" \
+       --set ORBISCREEN_CLIENT_DIR "$out/share/orbiscreen/client" \
+-      --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "${lib.makeSearchPath "lib/gstreamer-1.0" [ gst_all_1.gstreamer gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good gst_all_1.gst-plugins-bad gst_all_1.gst-plugins-ugly gst_all_1.gst-libav ]}"
++      --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "${
++        lib.makeSearchPath "lib/gstreamer-1.0" [
++          gst_all_1.gstreamer
++          gst_all_1.gst-plugins-base
++          gst_all_1.gst-plugins-good
++          gst_all_1.gst-plugins-bad
++          gst_all_1.gst-plugins-ugly
++          gst_all_1.gst-libav
++        ]
++      }"
+   '';
  
-   nativeBuildInputs = [
+   qtWrapperArgs = [
+-    "--set" "ORBISCREEN_CLIENT_DIR" "$out/share/orbiscreen/client"
++    "--set"
++    "ORBISCREEN_CLIENT_DIR"
++    "$out/share/orbiscreen/client"
+   ];
+ 
+   doCheck = false;
