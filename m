@@ -1,28 +1,31 @@
 From: "paumr" <paumr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Update hans to version 2.0.0 and harden the module
-Date: Thu, 17 Dec 2026 16:33:04 +0000
-Message-ID: <602901.rc4965459450@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 16:38:12 +0000
+Message-ID: <602901.rc4965534432@nixpkgs.nixlore.dev>
 In-Reply-To: <602901.patch.d1ae6de0887d@nixpkgs.nixlore.dev>
 References: <602901@nixpkgs.nixlore.dev> <602901.patch.d1ae6de0887d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602901#discussion_r4965459450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602901#discussion_r4965534432
 X-GitHub-Login: paumr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217163304.hLWGdGvOMdwIjfilFZCJVbTCKtbMBMryzZEUynTSq3I@z>
+Message-ID: <20261217163812.QGkoKejETiVv3s6rE5U_YgdbByFHj1RC_1socSkb554@z>
 
-> diff --git a/nixos/tests/hans.nix b/nixos/tests/hans.nix
-> @@ -0,0 +1,45 @@
+> diff --git a/pkgs/by-name/ha/hans/package.nix b/pkgs/by-name/ha/hans/package.nix
+> @@ -1,44 +1,48 @@
 > [...]
-> +
-> +    with subtest("the kernel's echo replies are off only while the server runs"):
-> +        server.succeed("test $(sysctl -n net.ipv4.icmp_echo_ignore_all) = 1")
-> +        # Hans answers the ping in place of the kernel.
-> +        client.succeed("ping -c 3 -W 2 server")
-> +        server.systemctl("stop hans")
-> +        server.succeed("test $(sysctl -n net.ipv4.icmp_echo_ignore_all) = 0")
-> +  '';
+>      '';
+>      homepage = "https://code.gerade.org/hans/";
+> -    license = lib.licenses.gpl3Plus;
+> -    platforms = lib.platforms.linux;
+> +    changelog = "https://github.com/friedrich/hans/blob/v${finalAttrs.version}/CHANGES";
+> +    license = lib.licenses.mit;
+> +    platforms =
+> +      lib.platforms.linux ++ lib.platforms.darwin ++ lib.platforms.freebsd ++ lib.platforms.openbsd;
 
-a practical example with e.g. `curl` would be nice.
+is there a platform you are not supporting? if not, you can use:
+``` nix
+platforms = lib.platforms.all;
+```
