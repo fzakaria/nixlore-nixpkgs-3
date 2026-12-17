@@ -1,53 +1,36 @@
-From: "KGB33" <KGB33@users.noreply.github.com>
+From: "Kelton Bassingthwaite" <keltonbassingthwaite@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luaPackages.fennel: set meta.mainProgram
-Date: Thu, 17 Dec 2026 21:17:41 +0000
-Message-ID: <603934@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luaPackages.fennel: set meta.mainProgram
+Date: Thu, 17 Dec 2026 21:17:42 +0000
+Message-ID: <603934.patch.208cb3aecc6f@nixpkgs.nixlore.dev>
+In-Reply-To: <603934@nixpkgs.nixlore.dev>
+References: <603934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603934/commits/208cb3aecc6f71d642049a337bd629411af6c4a2
 X-GitHub-Login: KGB33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Set `meta.mainProgram` to enable use with `lib.getExe`.
-
-See also: https://github.com/nix-community/home-manager/pull/10311 (closed)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603934
-base-commit: be93190a5f4372395419fd1be231c1471650a5c4
+ pkgs/development/lua-modules/overrides.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+index f4b07b833b95..7b1b74de6a69 100644
+--- a/pkgs/development/lua-modules/overrides.nix
++++ b/pkgs/development/lua-modules/overrides.nix
+@@ -203,6 +203,12 @@ in
+     ];
+   };
+ 
++  fennel = prev.fennel.overrideAttrs (old: {
++    meta = (old.meta or { }) // {
++      mainProgram = "fennel";
++    };
++  });
++
+   fzf-lua = prev.fzf-lua.overrideAttrs {
+     # FIXME: https://github.com/NixOS/nixpkgs/issues/431458
+     # fzf-lua throws `address already in use` on darwin
