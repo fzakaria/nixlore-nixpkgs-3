@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] meilisearch: 1.59.0 -> 1.60.1
-Date: Thu, 17 Dec 2026 20:00:53 +0000
-Message-ID: <602099.c7819062743@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 20:01:34 +0000
+Message-ID: <602099.c7819081080@nixpkgs.nixlore.dev>
 In-Reply-To: <602099@nixpkgs.nixlore.dev>
 References: <602099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602099#issuecomment-7819062743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602099#issuecomment-7819081080
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
