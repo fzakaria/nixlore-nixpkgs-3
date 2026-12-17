@@ -1,35 +1,15 @@
-From: "DuskyElf" <DuskyElf@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/wezterm: init
-Date: Thu, 17 Dec 2026 19:46:42 +0000
-Message-ID: <599780.rc4968123690@nixpkgs.nixlore.dev>
-In-Reply-To: <599780.patch.0688e82a97b5@nixpkgs.nixlore.dev>
-References: <599780@nixpkgs.nixlore.dev> <599780.patch.0688e82a97b5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] bcachefs-tools: 1.39.7 -> 1.40.2
+Date: Thu, 17 Dec 2026 19:47:15 +0000
+Message-ID: <601905.c7818637009@nixpkgs.nixlore.dev>
+In-Reply-To: <601905@nixpkgs.nixlore.dev>
+References: <601905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#discussion_r4968123690
-X-GitHub-Login: DuskyElf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601905#issuecomment-7818637009
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/wezterm.nix b/nixos/modules/programs/wezterm.nix
-> @@ -0,0 +1,132 @@
-> [...]
-> +
-> +        colorScheme = mkStringOption "the used color_scheme" "FunForrest";
-> +
-> +        enable = lib.mkEnableOption "wezterm, a GPU-accelerated cross-platform terminal emulator";
-> +
-> +        package = lib.mkPackageOption pkgs "wezterm" { };
-> +
-> +        fontSize = mkIntOption "wezterms font_size" 10;
-
-wezterm supports floating point `fontSize`
-
-```suggestion
-        fontSize = lib.mkOption {
-          type = lib.types.number;
-          default = 10;
-          description = "wezterm font_size";
-        };
-```
+Yes sorry for the noise. I wanted to run it on somewhat powerful machine but I ran it on github actions runner and forgot to cancel.
