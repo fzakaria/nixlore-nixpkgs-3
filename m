@@ -1,28 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/wezterm: init
-Date: Thu, 17 Dec 2026 22:32:10 +0000
-Message-ID: <599780.rc4970160207@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 22:34:48 +0000
+Message-ID: <599780.rc4970188365@nixpkgs.nixlore.dev>
 In-Reply-To: <599780.patch.6cb19429c420@nixpkgs.nixlore.dev>
 References: <599780@nixpkgs.nixlore.dev> <599780.patch.6cb19429c420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#discussion_r4970160207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#discussion_r4970188365
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217223210.ddB8g-dk5Z7nF2GpwDhn4nWvjwz8mriqUtVwTGQHs6o@z>
+Message-ID: <20261217223448.y1XU1UliuQXH6-_9-3dBbHSW2DxBfRqMcdwpboDZXGY@z>
 
 > diff --git a/nixos/modules/programs/wezterm.nix b/nixos/modules/programs/wezterm.nix
 > @@ -0,0 +1,135 @@
 > [...]
-> +                  type = lib.types.str;
-> +                in
-> +                lib.mkOption {
-> +                  inherit description default example;
-> +                };
-> +            };
-> +          };
-> +        };
+> +
+> +  mkFullScreen = ''
+> +    wezterm.on("gui-startup", function(cmd)
+> +      -- Spawn the initial window/tab/pane
+> +      local tab, pane, window = wezterm.mux.spawn_window(cmd or {})
+> +      window:gui_window():perform_action(wezterm.action.ToggleFullScreen, pane)
+> +    end)
+> +  '';
 
-Why are there explicit setting for those?
+```suggestion
+```
+I am not interested in maintaining such opinionated code snippets.
