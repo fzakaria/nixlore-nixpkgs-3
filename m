@@ -1,28 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-desktop: init at 19.9903.1
-Date: Tue, 01 Dec 2026 23:08:39 +0000
-Message-ID: <587988.rc4762330571@nixpkgs.nixlore.dev>
-In-Reply-To: <587988.patch.3581ece9acf7@nixpkgs.nixlore.dev>
-References: <587988@nixpkgs.nixlore.dev> <587988.patch.3581ece9acf7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] epiphany: fix several CVEs
+Date: Thu, 17 Dec 2026 06:39:22 +0000
+Message-ID: <603403.r6386320209@nixpkgs.nixlore.dev>
+In-Reply-To: <603403@nixpkgs.nixlore.dev>
+References: <603403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988#discussion_r4762330571
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603403#pullrequestreview-6386320209
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261201230839.fPvtnYLoj6LavqlABLTBsYChagZ_Rml6tCP6u_-eawY@z>
 
-> diff --git a/pkgs/by-name/cl/claude-desktop/package.nix b/pkgs/by-name/cl/claude-desktop/package.nix
-> @@ -0,0 +1,281 @@
-> [...]
-> +
-> +  strictDeps = true;
-> +  __structuredAttrs = true;
-> +
-> +  dontConfigure = true;
-> +  dontBuild = true;
-> +  # The upstream binaries are already stripped
-> +  dontStrip = true;
+Approved.
 
-Does any of these 3 options break something? if not, please keep them on
+Built and confirmed basic functionality.
+
+Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
