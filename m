@@ -2,14 +2,14 @@ From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] perlPackages.ImageExifTool: 13.60 -> 13.68
 Date: Thu, 17 Dec 2026 18:08:55 +0000
-Message-ID: <603824.c7815855515@nixpkgs.nixlore.dev>
+Message-ID: <603824.closed.1797530935@nixpkgs.nixlore.dev>
 In-Reply-To: <603824@nixpkgs.nixlore.dev>
 References: <603824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603824#issuecomment-7815855515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603824
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-duplicate
+Closed without merging.
