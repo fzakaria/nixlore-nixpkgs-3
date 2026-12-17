@@ -1,54 +1,42 @@
 From: "Saurabh" <jhanjeesaurabh@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] opentodo: init at 1.22.2
-Date: Thu, 17 Dec 2026 00:44:32 +0000
-Message-ID: <603465.patch.a3274010520f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] opentodo-cli: init at 1.22.2
+Date: Thu, 17 Dec 2026 00:44:33 +0000
+Message-ID: <603465.patch.d214ae5d1383@nixpkgs.nixlore.dev>
 In-Reply-To: <603465@nixpkgs.nixlore.dev>
 References: <603465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603465/commits/a3274010520fb6f1392d5ed2098850e5701bcd96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603465/commits/d214ae5d1383c0c854da8141f0b176ec5fe83a4f
 X-GitHub-Login: Shrub24
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/opentodo/package.nix | 123 +++++++++++++++++++++++++++
- 1 file changed, 123 insertions(+)
- create mode 100644 pkgs/by-name/op/opentodo/package.nix
+ pkgs/by-name/op/opentodo-cli/package.nix | 44 ++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/op/opentodo-cli/package.nix
 
-diff --git a/pkgs/by-name/op/opentodo/package.nix b/pkgs/by-name/op/opentodo/package.nix
+diff --git a/pkgs/by-name/op/opentodo-cli/package.nix b/pkgs/by-name/op/opentodo-cli/package.nix
 new file mode 100644
-index 000000000000..9a39df3fa586
+index 000000000000..078c2233d8cd
 --- /dev/null
-+++ b/pkgs/by-name/op/opentodo/package.nix
-@@ -0,0 +1,123 @@
++++ b/pkgs/by-name/op/opentodo-cli/package.nix
+@@ -0,0 +1,44 @@
 +{
 +  lib,
++  stdenv,
 +  buildGoModule,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  fetchurl,
-+  jq,
-+  nix-update-script,
-+  nixosTests,
++  installShellFiles,
++  opentodo,
 +  versionCheckHook,
 +}:
 +
 +buildGoModule (finalAttrs: {
-+  pname = "opentodo";
-+  version = "1.22.2";
++  pname = "opentodo-cli";
++  inherit (opentodo) version src vendorHash;
 +
-+  src = fetchFromGitHub {
-+    owner = "OpenTodoApp";
-+    repo = "OpenTodo";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-TvrehRNJNvxFuttUrJNGTzlPkS67G7cbEcSa27vXK04=";
-+  };
-+
-+  vendorHash = "sha256-8ncERvllkrc4jWaT5mmXUkhlbf/pla/JDsyn4uwaSDo=";
-+
-+  subPackages = [ "cmd/opentodo" ];
++  subPackages = [ "cmd/ot" ];
 +
 +  env.CGO_ENABLED = 0;
 +
@@ -58,91 +46,24 @@ index 000000000000..9a39df3fa586
 +    "-X main.version=v${finalAttrs.version}"
 +  ];
 +
-+  preBuild = ''
-+    rm -rf internal/web/dist
-+    cp -r --no-preserve=mode ${finalAttrs.passthru.web} internal/web/dist
-+  '';
++  nativeBuildInputs = [ installShellFiles ];
 +
-+  overrideModAttrs = _: { preBuild = ""; };
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd ot \
++      --bash <($out/bin/ot completion bash) \
++      --fish <($out/bin/ot completion fish) \
++      --zsh <($out/bin/ot completion zsh)
++  '';
 +
 +  nativeInstallCheckInputs = [ versionCheckHook ];
 +  doInstallCheck = true;
 +
-+  passthru = {
-+    # The release signs the web app's file list, and installed apps that trusted
-+    # that signature refuse an unsigned one. The signature stays valid only
-+    # while the files it lists are byte for byte the release's.
-+    webManifest = fetchurl {
-+      url = "https://github.com/OpenTodoApp/OpenTodo/releases/download/v${finalAttrs.version}/opentodo-web-manifest-v${finalAttrs.version}.json";
-+      hash = "sha256-9P5GWolwvw1hyKWkzfntPN0VxpbFl3grGZpAhXI8M4E=";
-+    };
-+
-+    web = buildNpmPackage {
-+      pname = "opentodo-web";
-+      inherit (finalAttrs) version src;
-+
-+      sourceRoot = "${finalAttrs.src.name}/web";
-+      # The build reads docs and fixtures from the whole tree and writes to
-+      # ../internal/web/dist, outside the npm root.
-+      postUnpack = ''
-+        chmod -R u+w "$sourceRoot/.."
-+      '';
-+
-+      npmDepsHash = "sha256-JZnghVJzt6HPrJVTWjVQxgEo1yI4TdGH6e8b4D4DP7A=";
-+
-+      env.OPENTODO_VERSION = "v${finalAttrs.version}";
-+
-+      nativeBuildInputs = [ jq ];
-+
-+      installPhase = ''
-+        runHook preInstall
-+
-+        dist=../internal/web/dist
-+        if ! jq -e --slurpfile release ${finalAttrs.passthru.webManifest} \
-+          '.format == $release[0].format and .payload == $release[0].payload' \
-+          "$dist/app-manifest.json" >/dev/null; then
-+          echo "opentodo-web: the built app differs from the files the v${finalAttrs.version} release signs" >&2
-+          exit 1
-+        fi
-+        cp ${finalAttrs.passthru.webManifest} "$dist/app-manifest.json"
-+        cp -r "$dist" "$out"
-+
-+        runHook postInstall
-+      '';
-+    };
-+
-+    websign = buildGoModule {
-+      pname = "opentodo-websign";
-+      inherit (finalAttrs)
-+        version
-+        src
-+        vendorHash
-+        env
-+        ;
-+      subPackages = [ "cmd/websign" ];
-+      meta.mainProgram = "websign";
-+    };
-+
-+    # Lets nix-update find the web app's npmDepsHash.
-+    inherit (finalAttrs.passthru.web) npmDeps;
-+
-+    tests.nixos = nixosTests.opentodo;
-+
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--custom-dep"
-+        "webManifest"
-+      ];
-+    };
-+  };
-+
 +  meta = {
-+    description = "Self-hosted, offline-first task manager with a web app, CalDAV and MCP";
++    description = "Command-line client for OpenTodo";
 +    homepage = "https://open-todo.app";
 +    changelog = "https://github.com/OpenTodoApp/OpenTodo/releases/tag/v${finalAttrs.version}";
 +    license = lib.licenses.agpl3Only;
 +    maintainers = with lib.maintainers; [ shrub24 ];
-+    platforms = lib.platforms.unix;
-+    mainProgram = "opentodo";
++    mainProgram = "ot";
 +  };
 +})
