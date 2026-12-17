@@ -1,59 +1,57 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.rapidfuzz: 3.14.7 -> 4.0.0
-Date: Thu, 17 Dec 2026 22:36:31 +0000
-Message-ID: <603980.patch.1623294536da@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.levenshtein: 0.27.6 -> 0.28.0
+Date: Thu, 17 Dec 2026 22:36:32 +0000
+Message-ID: <603980.patch.fdcede572459@nixpkgs.nixlore.dev>
 In-Reply-To: <603980@nixpkgs.nixlore.dev>
 References: <603980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603980/commits/1623294536daab475f76977b18c12906442a29dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603980/commits/fdcede57245990b4e2fe87db671a00592f179780
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rapidfuzz/RapidFuzz/compare/v3.14.7-1...v4.0.0
+Diff: https://github.com/rapidfuzz/Levenshtein/compare/v0.27.6...v0.28.0
 
-Changelog: https://github.com/rapidfuzz/RapidFuzz/blob/v4.0.0/CHANGELOG.rst
+Changelog: https://github.com/rapidfuzz/Levenshtein/blob/v0.28.0/HISTORY.md
 ---
- pkgs/development/python-modules/rapidfuzz/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/levenshtein/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rapidfuzz/default.nix b/pkgs/development/python-modules/rapidfuzz/default.nix
-index ad3f84b4e2fc..bd67a9279cf8 100644
---- a/pkgs/development/python-modules/rapidfuzz/default.nix
-+++ b/pkgs/development/python-modules/rapidfuzz/default.nix
-@@ -6,6 +6,7 @@
-   clang-tools,
+diff --git a/pkgs/development/python-modules/levenshtein/default.nix b/pkgs/development/python-modules/levenshtein/default.nix
+index c4cab75ef64c..a31956c89e13 100644
+--- a/pkgs/development/python-modules/levenshtein/default.nix
++++ b/pkgs/development/python-modules/levenshtein/default.nix
+@@ -3,7 +3,7 @@
+   buildPythonPackage,
+   fetchFromGitHub,
    cmake,
-   cython,
-+  hatch-fancy-pypi-readme,
+-  cython_3_2,
++  cython,
    ninja,
    scikit-build-core,
-   numpy,
-@@ -18,14 +19,14 @@
+   rapidfuzz-cpp,
+@@ -13,19 +13,19 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "rapidfuzz";
--  version = "3.14.7";
-+  version = "4.0.0";
+ buildPythonPackage (finalAtts: {
+   pname = "levenshtein";
+-  version = "0.27.6";
++  version = "0.28.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "rapidfuzz";
-     repo = "RapidFuzz";
--    tag = "v${finalAttrs.version}-1";
--    hash = "sha256-QBfYHGuWdLisG7tvE/c1Fo+Cz7C+EjfQ2uZTXURtomc=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-yJPfLS/BlPPEkG1bPLLaInMFd5m4Wc0YuicO4KeV/TM=";
+     repo = "Levenshtein";
+     tag = "v${finalAtts.version}";
+-    hash = "sha256-2bfoIs0ar3yzZ+m6uSRq0jg4VsOd+hxXuRARNO2/jTg=";
++    hash = "sha256-/L5jWrP77AwsuzdVBZIIebqTZt1VPkvUrMmQrDe8ZYU=";
    };
  
-   postPatch = ''
-@@ -36,6 +37,7 @@ buildPythonPackage (finalAttrs: {
    build-system = [
      cmake
-     cython
-+    hatch-fancy-pypi-readme
+-    cython_3_2
++    cython
      ninja
      scikit-build-core
-   ]
+   ];
