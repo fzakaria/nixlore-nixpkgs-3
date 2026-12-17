@@ -1,54 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefly-iii-data-importer: 2.3.10 -> 2.3.12
-Date: Thu, 17 Dec 2026 05:21:21 +0000
-Message-ID: <603513.patch.303debe75334@nixpkgs.nixlore.dev>
-In-Reply-To: <603513@nixpkgs.nixlore.dev>
-References: <603513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest-check: disable test
+Date: Thu, 17 Dec 2026 05:25:14 +0000
+Message-ID: <603382.merged.1797485114@nixpkgs.nixlore.dev>
+In-Reply-To: <603382@nixpkgs.nixlore.dev>
+References: <603382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603513/commits/303debe753340473e48bc75f951eb44eed0a8db3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603382
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/firefly-iii-data-importer/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/fi/firefly-iii-data-importer/package.nix b/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
-index 0e755dee41d9..757d9ccfac1a 100644
---- a/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
-+++ b/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
-@@ -16,14 +16,14 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "firefly-iii-data-importer";
--  version = "2.3.10";
-+  version = "2.3.12";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "firefly-iii";
-     repo = "data-importer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bmg7ZAKMfngkFn781H8a6eXLG1fk3838vroL+EtxkV0=";
-+    hash = "sha256-VGF925HTGfwqmENTd0XOV1yOj95AggLr+yLpfxndRrM=";
-   };
- 
-   buildInputs = [ php ];
-@@ -43,12 +43,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   composerStrictValidation = true;
-   strictDeps = true;
- 
--  vendorHash = "sha256-QEel5tn3PNi5BObFT+gN+eAg+7jIY7RKY763H2lDdOs=";
-+  vendorHash = "sha256-kBRH1Wlyz0z04iuDD59hnDI4leBtbWBvL0HSFNDllgo=";
- 
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
-     name = "${finalAttrs.pname}-npm-deps";
--    hash = "sha256-zG9j+oI6AhyN1kJEmpm05qI0wua09pcSO6W9L4HrVjw=";
-+    hash = "sha256-ry6o5IEUZqx7FTwUSRYX50vmHjy4NJvjYGp+pCCmssY=";
-   };
- 
-   composerRepository = php.mkComposerRepository {
+Merged into master as 0098018506905fbc53b003e43c5e90624ccff5bc.
