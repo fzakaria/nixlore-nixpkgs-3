@@ -1,15 +1,21 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "ImSapphire" <ImSapphire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chawan: 0.4.4 -> 0.5.4
-Date: Thu, 17 Dec 2026 13:46:10 +0000
-Message-ID: <576330.closed.1797515170@nixpkgs.nixlore.dev>
-In-Reply-To: <576330@nixpkgs.nixlore.dev>
-References: <576330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchurl: Add resumable flag
+Date: Thu, 17 Dec 2026 13:46:16 +0000
+Message-ID: <589505.r6392500765@nixpkgs.nixlore.dev>
+In-Reply-To: <589505@nixpkgs.nixlore.dev>
+References: <589505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576330
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589505#pullrequestreview-6392500765
+X-GitHub-Login: ImSapphire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+nit: typo in the segger-jlink commit message (resumble -> resumable)
+
+thank you for doing this, it has been bugging me!
+
+Reviewed-by: ImSapphire <ImSapphire@users.noreply.github.com>
