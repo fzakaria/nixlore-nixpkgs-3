@@ -1,63 +1,94 @@
 From: "Lucas Ransan" <lucas@ransan.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] frama-c-l{annotate,uncov}: 0.2.6 -> 0.2.7-beta
-Date: Thu, 17 Dec 2026 16:44:52 +0000
-Message-ID: <603834.patch.05b8ad6875a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] ocamlPackages.frama-c-metacsl: init at 0.12-beta
+Date: Thu, 17 Dec 2026 16:44:53 +0000
+Message-ID: <603834.patch.c5f3c46db2f6@nixpkgs.nixlore.dev>
 In-Reply-To: <603834@nixpkgs.nixlore.dev>
 References: <603834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603834/commits/05b8ad6875a2d1ac91b32b42a24eb33a686c4609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603834/commits/c5f3c46db2f6203f34f9b947ab44efbb349dc7d1
 X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/frama-c-lannotate/default.nix | 4 ++--
- pkgs/development/ocaml-modules/frama-c-luncov/default.nix    | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ .../ocaml-modules/frama-c-metacsl/default.nix | 55 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/frama-c-metacsl/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/frama-c-lannotate/default.nix b/pkgs/development/ocaml-modules/frama-c-lannotate/default.nix
-index 9bad21fd2118..bb9278688464 100644
---- a/pkgs/development/ocaml-modules/frama-c-lannotate/default.nix
-+++ b/pkgs/development/ocaml-modules/frama-c-lannotate/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/ocaml-modules/frama-c-metacsl/default.nix b/pkgs/development/ocaml-modules/frama-c-metacsl/default.nix
+new file mode 100644
+index 000000000000..f05ce2a52d15
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/frama-c-metacsl/default.nix
+@@ -0,0 +1,55 @@
++{
++  lib,
++  buildDunePackage,
++  dune-site,
++  fetchFromGitLab,
++  frama-c,
++  withDeduce ? true,
++  swi-prolog,
++}:
++
++buildDunePackage (finalAttrs: {
++  pname = "frama-c-metacsl";
++  version = "0.12-beta";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitLab {
++    domain = "git.frama-c.com";
++    owner = "pub";
++    repo = "meta";
++    rev = finalAttrs.version;
++    hash = "sha256-vS7oqlp58jx8Vo3jgCyG0PkqyWtZm6VbQwqGldKhlUc=";
++  };
++
++  propagatedBuildInputs = [
++    dune-site
++    frama-c
++  ]
++  ++ lib.optional withDeduce swi-prolog;
++
++  postPatch =
++    if withDeduce then
++      ''
++        patchShebangs --host deduce/run.pl
++      ''
++    else
++      ''
++        sed -i 's/(deduce[^)]*)//' dune
++      '';
++
++  meta = {
++    description = "Frama-C plugin for verification of high-level ACSL requirements";
++    homepage = "https://frama-c.com/fc-plugins/metacsl.html";
++    license =
++      with lib.licenses;
++      if withDeduce then
++        AND [
++          lgpl21Only
++          gpl3Only
++        ]
++      else
++        lgpl21Only;
++    maintainers = with lib.maintainers; [ luc65r ];
++  };
++})
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 3e58b02dcdf9..0e035f952b78 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -729,6 +729,8 @@ let
+           why3 = pkgs.why3.override { ocamlPackages = self; };
+         };
  
- buildDunePackage (finalAttrs: {
-   pname = "frama-c-lannotate";
--  version = "0.2.6";
-+  version = "0.2.7-beta";
- 
-   src = fetchFromGitLab {
-     domain = "git.frama-c.com";
-@@ -16,7 +16,7 @@ buildDunePackage (finalAttrs: {
-     owner = "ltest";
-     repo = "lannotate";
-     rev = finalAttrs.version;
--    hash = "sha256-F08YrRtRdRZXNfGqdIc0ATOfWN8Kw0RXYY579da9Xuw=";
-+    hash = "sha256-3DmFIgAH9uVJAZZeOm/SQH67CNtdpomXNWoEb6r05zg=";
-   };
- 
-   propagatedBuildInputs = [
-diff --git a/pkgs/development/ocaml-modules/frama-c-luncov/default.nix b/pkgs/development/ocaml-modules/frama-c-luncov/default.nix
-index 32a4f0c7cf74..465869e91ad8 100644
---- a/pkgs/development/ocaml-modules/frama-c-luncov/default.nix
-+++ b/pkgs/development/ocaml-modules/frama-c-luncov/default.nix
-@@ -11,7 +11,7 @@
- 
- buildDunePackage (finalAttrs: {
-   pname = "frama-c-luncov";
--  version = "0.2.6";
-+  version = "0.2.7-beta";
- 
-   src = fetchFromGitLab {
-     domain = "git.frama-c.com";
-@@ -19,7 +19,7 @@ buildDunePackage (finalAttrs: {
-     owner = "ltest";
-     repo = "luncov";
-     rev = finalAttrs.version;
--    hash = "sha256-rj/JGGr368UlEdtb1yXn9PpkU6fQCdxB8wQ2gIlYmrY=";
-+    hash = "sha256-ouAqwGclEzWXB1Em2hwCCHX7b7RZp43wADEOoN7J8oM=";
-   };
- 
-   nativeBuildInputs = [
++        frama-c-metacsl = callPackage ../development/ocaml-modules/frama-c-metacsl { };
++
+         frei0r = callPackage ../development/ocaml-modules/frei0r {
+           inherit (pkgs) frei0r;
+         };
