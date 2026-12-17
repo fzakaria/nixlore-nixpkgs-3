@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] wireshark: make source hash reproducible
-Date: Thu, 17 Dec 2026 16:27:22 +0000
-Message-ID: <603829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireshark: make source hash reproducible
+Date: Thu, 17 Dec 2026 16:27:23 +0000
+Message-ID: <603264.c7812736534@nixpkgs.nixlore.dev>
+In-Reply-To: <603264@nixpkgs.nixlore.dev>
+References: <603264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603264#issuecomment-7812736534
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #603264.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/603829
-base-commit: fe72c3da047a91629145c9123def8f1f275584de
+Successfully created backport PR for `release-26.11`:
+- #603829
