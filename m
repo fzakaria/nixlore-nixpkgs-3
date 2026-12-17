@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dropbear: 2026.93 -> 2026.94
-Date: Thu, 17 Dec 2026 17:48:03 +0000
-Message-ID: <547485.c7815174932@nixpkgs.nixlore.dev>
-In-Reply-To: <547485@nixpkgs.nixlore.dev>
-References: <547485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythia: fix the run path its plugins are found on
+Date: Thu, 17 Dec 2026 17:46:02 +0000
+Message-ID: <603815.rc4966535487@nixpkgs.nixlore.dev>
+In-Reply-To: <603815.patch.09b0ffab2bfa@nixpkgs.nixlore.dev>
+References: <603815@nixpkgs.nixlore.dev> <603815.patch.09b0ffab2bfa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547485#issuecomment-7815174932
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603815#discussion_r4966535487
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #603861
+> diff --git a/pkgs/by-name/py/pythia/test-lhapdf-plugin.cc b/pkgs/by-name/py/pythia/test-lhapdf-plugin.cc
+
+Can it fish out an example from the pythia tarball instead? Or it must be minimal?
