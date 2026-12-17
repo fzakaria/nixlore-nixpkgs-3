@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.05] forgejo: 17.0.3 -> 17.0.4, forgejo-lts: 15.0.13 -> 15.0.14
-Date: Thu, 17 Dec 2026 22:04:43 +0000
-Message-ID: <603932.merged.1797545083@nixpkgs.nixlore.dev>
-In-Reply-To: <603932@nixpkgs.nixlore.dev>
-References: <603932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_26: 26.15.0 -> 26.15.1
+Date: Thu, 17 Dec 2026 22:05:11 +0000
+Message-ID: <603772.c7822644741@nixpkgs.nixlore.dev>
+In-Reply-To: <603772@nixpkgs.nixlore.dev>
+References: <603772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603932
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603772#issuecomment-7822644741
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as aae670832d9c8e771d390b9f3fa6edd16921bee0.
+I wonder if the same failures appear on the Hydra-built binary. Could you try reverting locally and running `nix-shell -p gnutar python3 nodejs-slim --run 'tar -xJf "$(nix-build --no-out-link -A nodejs-slim_26.src)" --wildcards "*/test" "*/tools" && cd node-v26.* && tools/test.py --repeat 99 --shell "$(command -v node)" parallel/test-inspector-ip-detection parallel/test-dgram-udp6-link-local-address'; rm -r node-v26.*` and report? We might want take this to a separate issue if we want to keep investigating that
