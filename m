@@ -1,53 +1,80 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] irori-unwrapped: 1.6.5 -> 1.6.7
-Date: Thu, 17 Dec 2026 15:12:29 +0000
-Message-ID: <603810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] irori-unwrapped: 1.6.5 -> 1.6.7
+Date: Thu, 17 Dec 2026 15:12:30 +0000
+Message-ID: <603810.patch.67f1e0f548d4@nixpkgs.nixlore.dev>
+In-Reply-To: <603810@nixpkgs.nixlore.dev>
+References: <603810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603810/commits/67f1e0f548d4475b115cc2d866abd367fea26df2
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217151229.LcTQzW_nLFTtR2Z1aU37lARpJTyXkX8erduGjgcDz9A@z>
+Message-ID: <20261217151230.Nf2YmYnmvag6PK4F1lvDtOMhe7nSH5jx3PvbsrYwSq4@z>
 
-- Bump to latest
-- Reduce test skips, use Nextest
+Diff: https://github.com/irori-app/irori/compare/v1.6.5...v1.6.7
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://github.com/irori-app/irori/releases/tag/v1.6.7
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603810
-base-commit: a88b3eb04d408e74a6475c451704dcf841a3470d
+ pkgs/by-name/ir/irori-unwrapped/package.nix | 19 ++++++++-----------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/ir/irori-unwrapped/package.nix b/pkgs/by-name/ir/irori-unwrapped/package.nix
+index d721d5b493f2..e2aa350db0d1 100644
+--- a/pkgs/by-name/ir/irori-unwrapped/package.nix
++++ b/pkgs/by-name/ir/irori-unwrapped/package.nix
+@@ -53,7 +53,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "irori-unwrapped";
+-  version = "1.6.5";
++  version = "1.6.7";
+ 
+   __structuredAttrs = true;
+ 
+@@ -61,7 +61,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "irori-app";
+     repo = "irori";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-W/l3E7ccP+wu7z8Dqo29ZOBHJNAhmR02gImLrLWc6tw=";
++    hash = "sha256-Wf17gerGLBAiXCqMEz9ZpIsNdi3n5X6EP69ShlPfov4=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -89,7 +89,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     webkitgtk_4_1
+   ];
+ 
+-  cargoHash = "sha256-TWZwo3cxGHxm1/Fo0/UYWV8VJ6w9UDmqllElyVtcKWo=";
++  cargoHash = "sha256-wTXEgLhdlmVbdCPmBqc38wS0r0Bj10AqBkBOIyPx24M=";
+ 
+   env = {
+     CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "16";
+@@ -110,13 +110,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   doCheck = !stdenv.hostPlatform.isDarwin;
+ 
+   checkFlags = [
+-    "--skip=allocator::tests::linux_mimalloc_disables_thp_without_prctl_thp_disable"
+-    "--skip=sync::tests::syncs_with_another_device_through_a_folder"
+-    "--skip=aurelia::tests::cli_wrapper_parses_all_json_commands_and_streams_progress"
+-    "--skip=aurelia::tests::steam_store_ops_and_automatic_vac_fallback_end_to_end"
+-    "--skip=workshop::tests::workshop_adapter_roundtrips_browse_status_subscribe_and_unsubscribe"
+-    "--skip=install::update::tests::streaming_update_space_uses_largest_staged_file_not_sum_of_replacements"
+-    "--skip=palette::tests::ui::finds_games_by_search_and_follows_the_running_ones"
++    "--skip"
++    "allocator::tests::linux_mimalloc_disables_thp_without_prctl_thp_disable"
++    "--skip"
++    "install::update::tests::streaming_update_space_uses_largest_staged_file_not_sum_of_replacements"
+   ];
+ 
+   postInstall =
+@@ -209,7 +206,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   cargoTestFlags = [ "--workspace" ] ++ lib.optionals (!withWebLogin) [ "--exclude=irori-sign-in" ];
+ 
+   checkType = "ci";
+-  dontUseCargoParallelTests = true;
++  useNextest = true;
+   dontWrapGApps = true;
+ 
+   passthru = {
