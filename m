@@ -1,18 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picplanner: init at 0.5.4
-Date: Sun, 08 Feb 2026 00:58:26 +0000
-Message-ID: <488058.rc2778313638@nixpkgs.nixlore.dev>
-In-Reply-To: <488058.patch.5521abebfa50@nixpkgs.nixlore.dev>
-References: <488058@nixpkgs.nixlore.dev> <488058.patch.5521abebfa50@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feyngame: simplify src fetching with postCheckout
+Date: Thu, 17 Dec 2026 11:26:09 +0000
+Message-ID: <603631.c7804400910@nixpkgs.nixlore.dev>
+In-Reply-To: <603631@nixpkgs.nixlore.dev>
+References: <603631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488058#discussion_r2778313638
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603631#issuecomment-7804400910
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260208005826.xOBirUM67eJeU1Bi4Fpc1FhxXv9h8YvqVUVgRdZd21A@z>
 
-> diff --git a/pkgs/by-name/pi/picplanner/package.nix b/pkgs/by-name/pi/picplanner/package.nix
-
-add yourself as a maintainer or find a willing adopter
+@NixOS/nixpkgs-merge-bot merge
