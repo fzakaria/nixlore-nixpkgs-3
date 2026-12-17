@@ -1,53 +1,41 @@
-From: "nmouha" <nmouha@users.noreply.github.com>
+From: "ETCaton" <ETCaton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mat2: fix broken build
-Date: Thu, 17 Dec 2026 17:29:14 +0000
-Message-ID: <603855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mat2: fix broken build
+Date: Thu, 17 Dec 2026 22:35:50 +0000
+Message-ID: <603855.c7823367797@nixpkgs.nixlore.dev>
+In-Reply-To: <603855@nixpkgs.nixlore.dev>
+References: <603855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603855
-X-GitHub-Login: nmouha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603855#issuecomment-7823367797
+X-GitHub-Login: ETCaton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217172914.fFGDNEVmg1jsz9lgtQVmBRpuBCCm7D66Hm93Dn0SX6s@z>
+Message-ID: <20261217223550.IqzW0u5eSTkLbXYcvqVpCu3xWbugYpy1ma9PVomG3Ss@z>
 
-To fix the broken mat2 package, use this upstream patch: https://github.com/jvoisin/mat2/pull/73
-Hydra failure: https://hydra.nixos.org/build/357673276
+## `nixpkgs-review` result
 
-## Things done
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Command: `nixpkgs-review pr 603855`
+Commit: `e9ac6098c232c9c6e6398181a5d0021d77a2143f`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603855
-base-commit: 1c8bd1d9e52c50927aa5ece2e0cbdc606066d2f0
+### `aarch64-linux`
+
+  ✅ 4 packages built:
+
+- mat2
+- python313Packages.mat2
+- python314Packages.mat2
+- metadata-cleaner
+
+---
+### `aarch64-darwin`
+
+  ✅ 4 packages built:
+
+- mat2
+- metadata-cleaner
+- python314Packages.mat2
+- python313Packages.mat2
