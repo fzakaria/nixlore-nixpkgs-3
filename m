@@ -1,67 +1,54 @@
-From: "GueLaKais" <koroyeldiores@gmail.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nixos/tests: added fcron modularServices tes
-Date: Sun, 13 Dec 2026 11:35:15 +0000
-Message-ID: <601807.patch.657e0304a9f7@nixpkgs.nixlore.dev>
-In-Reply-To: <601807@nixpkgs.nixlore.dev>
-References: <601807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] go_1_28: init at 1.28rc1
+Date: Thu, 17 Dec 2026 17:57:03 +0000
+Message-ID: <603867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601807/commits/657e0304a9f72b7603709b9e916a630d7309c2bc
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603867
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217175703.tkq_9omuq6_L0279vyqTGEVS2o6ICvMhgMlDbul5dmE@z>
+
+The first commit allows each Go toolchain to independently select the bootstrap toolchain it will be used with. (It originally had other changes, too, but it turns out those need a bit more time in the oven.) The second commit then uses this to add Go 1.28 without updating the binary bootstrap, instead, it depends on the 1.26 toolchain we already have.
+
+I don't think there's anything to be done about the nixpkgs-vet failure.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- nixos/tests/all-tests.nix     |  1 +
- nixos/tests/fcron-modular.nix | 29 +++++++++++++++++++++++++++++
- 2 files changed, 30 insertions(+)
- create mode 100644 nixos/tests/fcron-modular.nix
-
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 9e98eafb580d..f5b773181c6b 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -647,6 +647,7 @@ in
-   fastnetmon-advanced = runTest ./fastnetmon-advanced.nix;
-   fcitx5 = runTest ./fcitx5;
-   fcron = runTest ./fcron.nix;
-+  fcron-modular = runTest ./fcron-modular.nix;
-   fedimintd = runTest ./fedimintd.nix;
-   feishin = handleTest ./feishin { };
-   ferm = runTest ./ferm.nix;
-diff --git a/nixos/tests/fcron-modular.nix b/nixos/tests/fcron-modular.nix
-new file mode 100644
-index 000000000000..8709ba3742c7
---- /dev/null
-+++ b/nixos/tests/fcron-modular.nix
-@@ -0,0 +1,29 @@
-+{ lib, ... }:
-+{
-+  _class = "nixosTest";
-+  name = "fcron-modular";
-+  meta.maintainers = [ lib.maintainers.guelakais ];
-+
-+  nodes.machine =
-+    { pkgs, ... }:
-+    {
-+      users.users.fcron = {
-+        isSystemUser = true;
-+        group = "fcron";
-+        home = "/var/spool/fcron";
-+      };
-+      users.groups.fcron = { };
-+
-+      system.services.fcron = {
-+        imports = [ pkgs.fcron.services.default ];
-+        fcron.systab = ''
-+          @ 5s touch /tmp/fcron-executed
-+        '';
-+      };
-+    };
-+
-+  testScript = ''
-+    machine.wait_for_unit("fcron.service")
-+    machine.wait_until_succeeds("test -e /tmp/fcron-executed")
-+  '';
-+}
+GitHub: https://github.com/NixOS/nixpkgs/pull/603867
+base-commit: 1a41b4e81bb87db1fcc55fa0ba8c532de7c03612
