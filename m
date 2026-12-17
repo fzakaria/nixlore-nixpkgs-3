@@ -2,11 +2,11 @@ From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
 Subject: [PATCH 1/1] openvswitch: add upstream kernel system test suite
 Date: Thu, 17 Dec 2026 02:14:30 +0000
-Message-ID: <603483.patch.cf3591f4ccdc@nixpkgs.nixlore.dev>
+Message-ID: <603483.patch.ca4025fdaca4@nixpkgs.nixlore.dev>
 In-Reply-To: <603483@nixpkgs.nixlore.dev>
 References: <603483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603483/commits/cf3591f4ccdc91a2d723ff7969633ea05eea4e76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603483/commits/ca4025fdaca4eb21935139f87b4796b62843a18b
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,21 +22,21 @@ Assisted-by:Codex, GPT-6.1-Sol high
  create mode 100644 pkgs/by-name/op/openvswitch/tests.nix
 
 diff --git a/pkgs/by-name/op/openvswitch/package.nix b/pkgs/by-name/op/openvswitch/package.nix
-index 85541ae0868f..115721bf28bc 100644
+index ede7b243e21e..f2c2f1d39dfd 100644
 --- a/pkgs/by-name/op/openvswitch/package.nix
 +++ b/pkgs/by-name/op/openvswitch/package.nix
-@@ -6,6 +6,7 @@
- 
+@@ -7,6 +7,7 @@
    autoconf,
    automake,
+   bashInteractive,
 +  callPackage,
    dpdk,
    fetchFromGitHub,
    installShellFiles,
-@@ -160,6 +161,9 @@ stdenv.mkDerivation (finalAttrs: {
-     tests = {
+@@ -164,6 +165,9 @@ stdenv.mkDerivation (finalAttrs: {
        default = nixosTests.openvswitch;
        incus = nixosTests.incus-lts.openvswitch;
+       pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 +    }
 +    // lib.optionalAttrs (!withDPDK) {
 +      system-kernel = callPackage ./tests.nix { openvswitch = finalAttrs.finalPackage; };
