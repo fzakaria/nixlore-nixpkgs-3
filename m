@@ -1,17 +1,27 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/sshd: add ecdsa-sha2-nistp384 host key
-Date: Fri, 18 Dec 2026 09:52:33 +0000
-Message-ID: <598101.c7836821393@nixpkgs.nixlore.dev>
-In-Reply-To: <598101@nixpkgs.nixlore.dev>
-References: <598101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sccache: fix static build
+Date: Thu, 17 Dec 2026 13:50:10 +0000
+Message-ID: <603649.rc4963159576@nixpkgs.nixlore.dev>
+In-Reply-To: <603649.patch.b2052fed5ba2@nixpkgs.nixlore.dev>
+References: <603649@nixpkgs.nixlore.dev> <603649.patch.b2052fed5ba2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598101#issuecomment-7836821393
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603649#discussion_r4963159576
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> NIST P-384 does not meet the SafeCurves requirements: https://safecurves.cr.yp.to/. That's the curve this PR tries to add, right? If this is the case, do we really want continue with this change?
+> diff --git a/pkgs/by-name/sc/sccache/package.nix b/pkgs/by-name/sc/sccache/package.nix
+> @@ -71,6 +72,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +  ]
+> +  ++ lib.optionals stdenv.hostPlatform.isStatic [
+> +    # ldd failed on a non-ET_EXEC elf
+> +    "--skip=compiler::rust::test_toolchain_package_through_symlinked_libdir"
+> +  ];
+> +
+> +  cargoTestFlags = [
+> +    "--no-fail-fast"
 
-Yes, it's NIST P-384. While it doesn't meet SafeCurves' criteria, P-384 is widely regarded as sound in practice, and OpenSSH upstream has switched its default generated key to it (with modern clients still preferring `ssh-mldsa44-ed25519` first). With the broader context in the PR description, it makes sense to include it in NixOS's default host keys.
+Explain this please in a Nix comment.
