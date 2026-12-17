@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nightconcept" <nightconcept@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grok-build: 1.0.104 -> 1.0.112
-Date: Thu, 17 Dec 2026 06:28:21 +0000
-Message-ID: <603222.merged.1797488901@nixpkgs.nixlore.dev>
-In-Reply-To: <603222@nixpkgs.nixlore.dev>
-References: <603222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lefthook: only build the main package
+Date: Thu, 17 Dec 2026 06:28:47 +0000
+Message-ID: <602202.r6386216069@nixpkgs.nixlore.dev>
+In-Reply-To: <602202@nixpkgs.nixlore.dev>
+References: <602202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603222
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602202#pullrequestreview-6386216069
+X-GitHub-Login: nightconcept
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 699b22648880c5fd7f50fd7ad4d669119ca88f09.
+Approved.
+
+Approved automatically following the successful run of `nixpkgs-review`.
+
+Reviewed-by: nightconcept <nightconcept@users.noreply.github.com>
