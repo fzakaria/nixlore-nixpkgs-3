@@ -1,36 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "athas" <athas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flix: 0.81.0 -> 0.82.3
-Date: Thu, 17 Dec 2026 07:25:20 +0000
-Message-ID: <603535.patch.20c1302433fd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flix: 0.81.0 -> 0.82.3
+Date: Thu, 17 Dec 2026 07:48:28 +0000
+Message-ID: <603535.r6387086516@nixpkgs.nixlore.dev>
 In-Reply-To: <603535@nixpkgs.nixlore.dev>
 References: <603535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603535/commits/20c1302433fd2e4859551c3c9c619ed638fc4631
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603535#pullrequestreview-6387086516
+X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217074828._PcYrBf82QtNaSXs46e4cUzjzywOF5yGiX8IEMBN5Ps@z>
 
----
- pkgs/by-name/fl/flix/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/fl/flix/package.nix b/pkgs/by-name/fl/flix/package.nix
-index 311685214c45..15c0a8315295 100644
---- a/pkgs/by-name/fl/flix/package.nix
-+++ b/pkgs/by-name/fl/flix/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "flix";
--  version = "0.81.0";
-+  version = "0.82.3";
- 
-   src = fetchurl {
-     url = "https://github.com/flix/flix/releases/download/v${version}/flix.jar";
--    sha256 = "sha256-itwg1g4qYieqFneCRIAy6xeoe1WRr3pAwY8yiXMsm3Q=";
-+    sha256 = "sha256-vwBz0I9o8oNR/+/2VV3lQGXGpwtXHnA4qCq0gm8W2vI=";
-   };
- 
-   dontUnpack = true;
+Reviewed-by: athas <athas@users.noreply.github.com>
