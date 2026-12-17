@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qui: 1.36.1 -> 1.38.0
-Date: Thu, 17 Dec 2026 20:50:32 +0000
-Message-ID: <602726.c7820543484@nixpkgs.nixlore.dev>
-In-Reply-To: <602726@nixpkgs.nixlore.dev>
-References: <602726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] libraw: add patch for CVE-2026-135167
+Date: Thu, 17 Dec 2026 20:50:45 +0000
+Message-ID: <601353.r6399981542@nixpkgs.nixlore.dev>
+In-Reply-To: <601353@nixpkgs.nixlore.dev>
+References: <601353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602726#issuecomment-7820543484
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601353#pullrequestreview-6399981542
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #603921
+Approved.
+
+Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
