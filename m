@@ -1,28 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.meilisearch: 0.43.0 -> 0.43.2
-Date: Thu, 17 Dec 2026 09:39:19 +0000
-Message-ID: <603603.c7801724317@nixpkgs.nixlore.dev>
-In-Reply-To: <603603@nixpkgs.nixlore.dev>
-References: <603603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rekor-cli: 1.6.5 -> 1.6.6
+Date: Thu, 17 Dec 2026 09:40:37 +0000
+Message-ID: <602747.r6388624656@nixpkgs.nixlore.dev>
+In-Reply-To: <602747@nixpkgs.nixlore.dev>
+References: <602747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603603#issuecomment-7801724317
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602747#pullrequestreview-6388624656
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Approved.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 603603`
-Commit: `9929341348115736d72ce9b09b0af93334ca28c9`
+Command: `nixpkgs-review pr 602747`
+Commit: `d6117bd5c1baff67f51ecaab48c0662073690dd5`
 
 ---
 ### `x86_64-linux`
 
   ✅ 2 packages built:
 
-- python314Packages.meilisearch
-- python313Packages.meilisearch
+- rekor-cli
+- rekor-server
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
