@@ -1,20 +1,50 @@
 From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dotnet: Fix Zsh completions and generate native completions for SDK 10+
-Date: Fri, 18 Dec 2026 17:05:59 +0000
-Message-ID: <596042.c7847594633@nixpkgs.nixlore.dev>
-In-Reply-To: <596042@nixpkgs.nixlore.dev>
-References: <596042@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] dotnetCorePackages.dotnet_{10..11}.vmr: use system libraries
+Date: Thu, 17 Dec 2026 19:59:14 +0000
+Message-ID: <603906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596042#issuecomment-7847594633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603906
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218170559.qOgqPGToxVfo9rTKBgwVrE6Jg042OnKoyUKboIF62pI@z>
+Message-ID: <20261217195914.jNC7gI3IU1bq8SHaDrVtjRyq_Ql5DjB1rvyZNrpvS4Q@z>
 
-> Hey, I've identified this as breaking my pkgs.libation build on aarch64-linux:
+## Things done
 
-What makes you suspect this change?  Your build failure is from 10.0.15, but I think this was merged when we had 10.0.14.  I wonder if it's the same thing as #603842
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Edit: I was wrong about the versions.  10.0.15 was when it was merged.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603906
+base-commit: 386834dc402c2222ff8e77f8104aae91cc1ea671
