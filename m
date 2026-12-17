@@ -1,28 +1,28 @@
 From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] orbiscreen: init at 0.53.4
-Date: Thu, 17 Dec 2026 22:16:07 +0000
-Message-ID: <603919.rc4969990065@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 22:16:19 +0000
+Message-ID: <603919.rc4969992270@nixpkgs.nixlore.dev>
 In-Reply-To: <603919.patch.94479f36f122@nixpkgs.nixlore.dev>
 References: <603919@nixpkgs.nixlore.dev> <603919.patch.94479f36f122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603919#discussion_r4969990065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603919#discussion_r4969992270
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217221607.-tw0zweajKQpz1SiWU3-XA-d8MhRBV13p-tXIPFc2Lc@z>
+Message-ID: <20261217221619.0gaZChQ56FN3P15tIbleskVHcXUUn01Ir0CWcMP0HS4@z>
 
 > diff --git a/pkgs/by-name/or/orbiscreen/package.nix b/pkgs/by-name/or/orbiscreen/package.nix
 > @@ -0,0 +1,120 @@
 > [...]
-> +
-> +  qtWrapperArgs = [
-> +    "--set"
-> +    "ORBISCREEN_CLIENT_DIR"
-> +    "$out/share/orbiscreen/client"
-> +  ];
-> +
 > +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "Turn Android devices into high-performance secondary monitors for Linux";
+> +    homepage = "https://orbiscreen.com";
+> +    changelog = "https://github.com/shadow-x78/orbiscreen/releases";
+> +    license = licenses.gpl3Plus;
+> +    maintainers = [ ];
 
-Please leave a comment about why not, or look into enabling tests if possible.
+New packages without maintainers are not accepted; please add yourself in a separate commit by following the instructions in [maintainers/README.md](https://github.com/NixOS/nixpkgs/tree/master/maintainers/README.md). (Please add it as the first commit in this PR instead of in another PR.)
