@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyduotecno: 2024.10.1 -> 2026.12.4
-Date: Thu, 17 Dec 2026 18:27:27 +0000
-Message-ID: <603567.merged.1797532047@nixpkgs.nixlore.dev>
-In-Reply-To: <603567@nixpkgs.nixlore.dev>
-References: <603567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temporal-ui-server: 2.58.1 -> 2.60.1
+Date: Thu, 17 Dec 2026 18:27:52 +0000
+Message-ID: <601535.c7816457367@nixpkgs.nixlore.dev>
+In-Reply-To: <601535@nixpkgs.nixlore.dev>
+References: <601535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603567
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601535#issuecomment-7816457367
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a41b4e81bb87db1fcc55fa0ba8c532de7c03612.
+@NixOS/nixpkgs-merge-bot merge
