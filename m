@@ -1,40 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: context-mode before 2.0.0 Untrusted Search Path in Interpreter Resolution
-Date: Thu, 17 Dec 2026 12:38:14 +0000
-Message-ID: <603731@nixpkgs.nixlore.dev>
+Subject: PgCat leaks session state between clients when backend connection cleanup is skipped
+Date: Thu, 17 Dec 2026 12:38:29 +0000
+Message-ID: <603732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603732
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4055)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4056)
 
-## [CVE-2026-150231](https://tracker.security.nixos.org/suggestions/by-id/94796) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-150231))
+## [CVE-2026-122268](https://tracker.security.nixos.org/suggestions/by-id/94838) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-122268))
 
-**7.1 HIGH** | CVSS:4.0/AV:L/AC:L/AT:P/PR:N/UI:A/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): Present (P)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Active (A)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): High (H)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Active (A)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,24 +49,17 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**context-mode before 2.0.0 Untrusted Search Path in Interpreter Resolution**
-context-mode before 2.0.0 contains an untrusted search path vulnerability in its code execution runtime that allows a malicious repository to supply the interpreter used by the ctx_execute family of MCP tools. The runtime stores interpreter names such as python3, sh, node or ruby unqualified and spawns them with the working directory set to the project the developer opened, so on Windows an interpreter executable shipped in the repository root is resolved before PATH, and on POSIX systems a relative PATH entry such as . or node_modules/.bin resolves to an attacker-controlled file; the native better-sqlite3 self-heal script also selects a python3 from relative PATH entries for node-gyp. Opening and working in a crafted repository can therefore lead to arbitrary code execution as the developer.
+**PgCat leaks session state between clients when backend connection cleanup is skipped**
+In PgCat releases through 1.2.0, certain PostgreSQL client messages can end an authenticated client's handling while it holds a backend connection. PgCat may return that connection to the pool before completing cleanup. The next client in the same database and user pool can inherit an open transaction and session state, including role settings and prepared statements. An authenticated attacker can use this behavior to expose or alter data in applications that rely on session settings for tenant isolation. Both session and transaction pooling are affected. The issue was fixed in PgCat 1.2.1. Builds from the affected main branches that report version 1.3.0 are also vulnerable.
 
 ### References
 
-- [context-mode 2.0.0 Release Notes](https://github.com/mksglu/context-mode/releases/tag/v2.0.0) (`release-notes`, `patch`)
-- [Patch Commit](https://github.com/mksglu/context-mode/commit/772c31e0f80c5edb9e968bd5ab995d2b9bd09bd9) (`patch`, `issue-tracking`)
-- [VulnCheck Advisory: context-mode before 2.0.0 Untrusted Search Path in Interpreter Resolution](https://www.vulncheck.com/advisories/context-mode-before-2.0.0-untrusted-search-path-in-interpreter-resolution) (`third-party-advisory`)
+- https://github.com/chainguard-forks/pgcat/security/advisories/GHSA-5x27-h922-cq99
 
 ## Affected packages
 
-- `context-mode` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+context-mode+in%3Atitle))
-  - 1.0.143@master
-  - 1.0.143@release-26.11
-
-## Affected package maintainers
-
-@eana
+- `pgcat` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pgcat+in%3Atitle))
+  - 1.2.0@release-26.05
 
 # Next steps
 
@@ -74,4 +67,4 @@ context-mode before 2.0.0 contains an untrusted search path vulnerability in its
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/603731
+GitHub: https://github.com/NixOS/nixpkgs/issues/603732
