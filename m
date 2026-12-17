@@ -1,30 +1,18 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "tioan" <tioan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dcm2niix: add myself as maintainer
-Date: Thu, 17 Dec 2026 19:07:35 +0000
-Message-ID: <603890.patch.82afae735771@nixpkgs.nixlore.dev>
-In-Reply-To: <603890@nixpkgs.nixlore.dev>
-References: <603890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocket-id: 2.19.3 -> 3.2.0
+Date: Thu, 17 Dec 2026 19:07:38 +0000
+Message-ID: <600960.c7817505098@nixpkgs.nixlore.dev>
+In-Reply-To: <600960@nixpkgs.nixlore.dev>
+References: <600960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603890/commits/82afae735771bcaf2da843e149e721100c9f4a98
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960#issuecomment-7817505098
+X-GitHub-Login: tioan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dc/dcm2niix/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+On the current state (821eda2d, pocket-id 3.2.0, x86_64-linux), nixosTests.pocket-id still fails for me with an AssertionError. With the two /healthz lines from my earlier comment in nixos/tests/pocket-id.nix, the test passes, also with --rebuild. So far the PR only changes package.nix, so the test adjustment is still missing.
 
-diff --git a/pkgs/by-name/dc/dcm2niix/package.nix b/pkgs/by-name/dc/dcm2niix/package.nix
-index eb9f2933bd1f..e5e30ab0dc63 100644
---- a/pkgs/by-name/dc/dcm2niix/package.nix
-+++ b/pkgs/by-name/dc/dcm2niix/package.nix
-@@ -85,6 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [
-       ashgillman
-+      bcdarwin
-       rbreslow
-     ];
-     platforms = lib.platforms.all;
+Translated from German.
+Assisted-by: Claude Code (Claude Sonnet 5.5)
