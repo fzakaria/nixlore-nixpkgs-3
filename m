@@ -1,16 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosign: 3.1.3 -> 3.1.6
-Date: Thu, 17 Dec 2026 09:39:14 +0000
-Message-ID: <593478.c7801722240@nixpkgs.nixlore.dev>
-In-Reply-To: <593478@nixpkgs.nixlore.dev>
-References: <593478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.meilisearch: 0.43.0 -> 0.43.2
+Date: Thu, 17 Dec 2026 09:39:19 +0000
+Message-ID: <603603.c7801724317@nixpkgs.nixlore.dev>
+In-Reply-To: <603603@nixpkgs.nixlore.dev>
+References: <603603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593478#issuecomment-7801722240
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603603#issuecomment-7801724317
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #603608
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603603`
+Commit: `9929341348115736d72ce9b09b0af93334ca28c9`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python314Packages.meilisearch
+- python313Packages.meilisearch
