@@ -1,28 +1,19 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] nodejs_27: 27.0.0-alpha.0.3.0 -> 27.0.0-alpha.0.4.0
-Date: Thu, 17 Dec 2026 18:30:39 +0000
-Message-ID: <603876.c7816534514@nixpkgs.nixlore.dev>
-In-Reply-To: <603876@nixpkgs.nixlore.dev>
-References: <603876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/openfga: init
+Date: Thu, 17 Dec 2026 18:30:48 +0000
+Message-ID: <575139.r6397668140@nixpkgs.nixlore.dev>
+In-Reply-To: <575139@nixpkgs.nixlore.dev>
+References: <575139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603876#issuecomment-7816534514
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575139#pullrequestreview-6397668140
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changes to the package look good to me.
 
-Command: `nixpkgs-review pr 603876`
-Commit: `66d7267aecaa829f9c75b303de5551401e0ee917`
-
----
-### `aarch64-darwin`
-
-  ✅ 2 packages built:
-
-- nodejs-slim_27
-- nodejs_27
+Reviewed-by: jlesquembre <jlesquembre@users.noreply.github.com>
