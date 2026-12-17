@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] serf: enable strictDeps, enable structuredAttrs, modernize
-Date: Thu, 17 Dec 2026 18:39:35 +0000
-Message-ID: <603879.closed.1797532775@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 18:39:36 +0000
+Message-ID: <603879.reopened.1797532776@nixpkgs.nixlore.dev>
 In-Reply-To: <603879@nixpkgs.nixlore.dev>
 References: <603879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
