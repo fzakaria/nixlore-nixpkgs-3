@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cht-sh: 0-unstable-2026-09-22 -> 0-unstable-2026-12-14
-Date: Thu, 17 Dec 2026 08:59:44 +0000
-Message-ID: <603593.patch.10c082da8898@nixpkgs.nixlore.dev>
-In-Reply-To: <603593@nixpkgs.nixlore.dev>
-References: <603593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] vivliostyle: 11.6.0 -> 11.6.1
+Date: Thu, 17 Dec 2026 08:59:50 +0000
+Message-ID: <603533.c7800737517@nixpkgs.nixlore.dev>
+In-Reply-To: <603533@nixpkgs.nixlore.dev>
+References: <603533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603593/commits/10c082da8898a4c2d086cc6f2fdd4317560368a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603533#issuecomment-7800737517
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/cht-sh/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@phanirithvij wants to merge this PR.
 
-diff --git a/pkgs/by-name/ch/cht-sh/package.nix b/pkgs/by-name/ch/cht-sh/package.nix
-index e5863c669e64..3cb5e2207538 100644
---- a/pkgs/by-name/ch/cht-sh/package.nix
-+++ b/pkgs/by-name/ch/cht-sh/package.nix
-@@ -13,7 +13,7 @@
- 
- stdenv.mkDerivation {
-   pname = "cht.sh";
--  version = "0-unstable-2026-09-22";
-+  version = "0-unstable-2026-12-14";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -27,8 +27,8 @@ stdenv.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "chubin";
-     repo = "cheat.sh";
--    rev = "06af0000259bde1a347da368225c5962d7ffed3e";
--    sha256 = "v9NpTSBMAYIt14jSAQJQAUsBUvVjRQDo6VUc2p1lwBE=";
-+    rev = "daaf777ab6d56b9ab94bd5ad3111dcb0255cc46d";
-+    sha256 = "/gQKsyriUNhAhIQXuS3t/vyO+Wlr707Os01pdDSl4eA=";
-   };
- 
-   # Fix ".cht.sh-wrapped" in the help message
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages on the release-26.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
