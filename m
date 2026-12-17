@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [backport 26.05] nixos/discourse: tighten permission of mail-receiver service state directory
-Date: Thu, 17 Dec 2026 21:16:29 +0000
-Message-ID: <602955.c7821229306@nixpkgs.nixlore.dev>
-In-Reply-To: <602955@nixpkgs.nixlore.dev>
-References: <602955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] forgejo: 17.0.3 -> 17.0.4, forgejo-lts: 15.0.13 -> 15.0.14
+Date: Thu, 17 Dec 2026 21:16:45 +0000
+Message-ID: <603918.merged.1797542205@nixpkgs.nixlore.dev>
+In-Reply-To: <603918@nixpkgs.nixlore.dev>
+References: <603918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602955#issuecomment-7821229306
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603918
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/security-advisory-services-discourse-admin-api-key-locally-world-readable-with-mail-receiver-enabled/81849/1
+Merged into master as be93190a5f4372395419fd1be231c1471650a5c4.
