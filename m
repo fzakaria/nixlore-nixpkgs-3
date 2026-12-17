@@ -1,30 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cqlsh-rs: 0.5.18 -> 0.5.20
-Date: Thu, 17 Dec 2026 00:30:21 +0000
-Message-ID: <603412.c7790517462@nixpkgs.nixlore.dev>
-In-Reply-To: <603412@nixpkgs.nixlore.dev>
-References: <603412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xterm: set luit path
+Date: Thu, 17 Dec 2026 00:30:25 +0000
+Message-ID: <601138.rc4955367201@nixpkgs.nixlore.dev>
+In-Reply-To: <601138.rc4950424539@nixpkgs.nixlore.dev>
+References: <601138@nixpkgs.nixlore.dev> <601138.rc4950424539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603412#issuecomment-7790517462
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601138#discussion_r4955367201
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aaronjheng wants to merge this PR.
+> diff --git a/nixos/tests/xterm.nix b/nixos/tests/xterm.nix
+> @@ -5,15 +5,31 @@
+> [...]
+> -    machine.screenshot("window")
+> +
+> +    with subtest("Paste UTF-8 text into an ISO-8859-5 application"):
+> +        machine.succeed(
+> +            "DISPLAY=:0 xterm -en ISO-8859-5 "
+> +            "-e sh -c 'head -n 1 > /tmp/paste' >&2 &"
+> +        )
+> +        machine.wait_for_file("/tmp/paste")
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: aaronjheng is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: aaronjheng is a maintainer of all touched packages on the master branch.
+Good point, I can add wait_for_window() here.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+---
+
+...Your comment made me wonder!
+
+I took a closer look and there's a bit more to it. wait_for_window() currently just checks window titles in `xwininfo -root -tree`, so it can return before the window is even mapped, let alone focused.
+
+I managed to reproduce this pretty reliably under CPU load with IceWM. Open a second xterm, wait_for_window(), send Enter, and the first xterm receives it. I wonder if [1335393938c8](https://github.com/NixOS/nixpkgs/commit/1335393938c8662a91de50cd6526a2196a608732) made this easier to hit.
+
+I tried making wait_for_window() check for IsViewable Xprop too, which _seems_ to help. But this still doesn't guarantee focus. Plus there are some legit test scenarios where unmapped windows are actually expected.
+
+Not sure how to proceed here. Maybe an opt-in argument to wait_for_window()? Or a separate helper for "waiting for window focus"? @NixOS/test-driver @KiaraGrouwstra thoughts?
