@@ -1,37 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yarp: 4.0.2 -> 4.1.0
-Date: Thu, 17 Dec 2026 21:25:17 +0000
-Message-ID: <603938.patch.5bbe394ee56e@nixpkgs.nixlore.dev>
-In-Reply-To: <603938@nixpkgs.nixlore.dev>
-References: <603938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.{mcap,mcap-protobuf-support}: init
+Date: Thu, 17 Dec 2026 21:25:44 +0000
+Message-ID: <560364.c7821474381@nixpkgs.nixlore.dev>
+In-Reply-To: <560364@nixpkgs.nixlore.dev>
+References: <560364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603938/commits/5bbe394ee56e5dc62334594290d5dc3236fd1408
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560364#issuecomment-7821474381
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yarp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> @Guelakais, please try to find a bit more kindness for your fellow contributor. It's a pity they didn't find your prior work first, but now that the two of you are talking, it seems like this PR has converged on a package implementation for mcap that shares the strengths of both of your approaches. That's a good thing!
+> 
+> @joe-saronic, perhaps you could extend @Guelakais a Co-authored-by: credit on the one commit in this PR where you substantially borrowed from their earlier PR? Then I can approve and merge this.
+> 
+> (@Guelakais, I assume that since both times @joe-saronic offered to add you to the maintainers attribute you didn't respond, that's not something you think should block us; but if that's wrong, speak up.)
 
-diff --git a/pkgs/by-name/ya/yarp/package.nix b/pkgs/by-name/ya/yarp/package.nix
-index 4df5367c9723..a5c463e7df2a 100644
---- a/pkgs/by-name/ya/yarp/package.nix
-+++ b/pkgs/by-name/ya/yarp/package.nix
-@@ -10,12 +10,12 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "yarp";
--  version = "4.0.2";
-+  version = "4.1.0";
-   src = fetchFromGitHub {
-     owner = "robotology";
-     repo = "yarp";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-psXd+7BqK8/OvK459i3m2+0rwYgi0bu7bgaLXgL3xmo=";
-+    hash = "sha256-c3LOy6jp8QuqiPrQMWX5Z+0Y/d68KydtFcOK0EbNCWU=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Honestly, I believe my proposed solution was perfectly fair. Furthermore, his package is inferior because it includes features that are already marked as deprecated in the Git documentation. For example 'noneConeMode'. Not only is his package not "better," but it’s also more vulnerable. On top of that, his original package declaration was structured differently—I used `fetchFromGitHub`, while he used `fetchFromPyPI`. I built it directly from the Git source, whereas he pulled in a pre-built package. Honestly, this is ridiculous. He simply copied my code and is now telling me, "one of us will get merged first and the other can rebase.". What is it that you actually want from me? If @joe-saronic drops `nonConeMode`—since it’s deprecated—and declares 'sparse-checkout' to be his actual, substantive contribution, then fine by me. You won’t get any more willingness to compromise.
