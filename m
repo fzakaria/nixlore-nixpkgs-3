@@ -1,23 +1,19 @@
 From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libeufin: fix and tidy source build
-Date: Thu, 17 Dec 2026 10:52:32 +0000
-Message-ID: <603615.rc4960983174@nixpkgs.nixlore.dev>
-In-Reply-To: <603615.patch.acb0846a248a@nixpkgs.nixlore.dev>
-References: <603615@nixpkgs.nixlore.dev> <603615.patch.acb0846a248a@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 10:53:22 +0000
+Message-ID: <603615.r6389732502@nixpkgs.nixlore.dev>
+In-Reply-To: <603615@nixpkgs.nixlore.dev>
+References: <603615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603615#discussion_r4960983174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603615#pullrequestreview-6389732502
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libeufin/package.nix b/pkgs/by-name/li/libeufin/package.nix
-> @@ -19,17 +19,14 @@ stdenv.mkDerivation (finalAttrs: {
->    version = "1.3.0";
->  
->    src = fetchgit {
-> -    url = "https://git-www.taler.net/libeufin.git/";
-> +    url = "https://git.taler.net/libeufin.git/";
+Approved.
 
-This was originally what we were using for taler sources, until it started hosting some video file instead of git sources. That's when we switched to the new `https://git-www.taler.net`, which the [project's homepage](https://www.taler.net/en/development.html) links to, but apparently that's part of their demo as it requires a taler wallet to access. Hope this url stays working, but if now we can try switching to `git://git.taler.net`.
+Thanks for the fix. I can migrate the urls of the other taler components in a followup.
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
