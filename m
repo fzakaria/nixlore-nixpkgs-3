@@ -1,24 +1,55 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] matrix-synapse-unwrapped: 1.167.0 -> 1.167.1
-Date: Thu, 17 Dec 2026 11:34:39 +0000
-Message-ID: <603643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-synapse-unwrapped: 1.167.0 -> 1.167.1
+Date: Thu, 17 Dec 2026 11:34:40 +0000
+Message-ID: <603643.patch.4e1ef7c501c8@nixpkgs.nixlore.dev>
+In-Reply-To: <603643@nixpkgs.nixlore.dev>
+References: <603643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603643/commits/4e1ef7c501c8b324c3dfaa5d2b4f4ff218f73c75
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #603628.
+https://github.com/element-hq/synapse/blob/v1.167.1/CHANGES.md
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Fixes:
+GHSA-8rmq-64fp-85fp, GHSA-gww6-985p-v6q7, GHSA-x5rg-w87j-96q7,
+GHSA-85qm-j8xp-c5c8, GHSA-5932-7xvf-gh5q, GHSA-g6m5-2jr6-xcjx
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 74b897d301b90d55959ded08f85e26923dffd68b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603643
-base-commit: 63655e0aeacfda1dd21c463ffd9ed8b9c09f5b73
+ pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
+index d89d3acb9468..758bda7e0ea3 100644
+--- a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
++++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
+@@ -14,14 +14,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "matrix-synapse";
+-  version = "1.167.0";
++  version = "1.167.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "element-hq";
+     repo = "synapse";
+     rev = "v${version}";
+-    hash = "sha256-T8VxGB4sRgyBqidCXGJmQBFWgUzNuHHb4z9WAdUMTtA=";
++    hash = "sha256-Yg8vnWTrQAfDNTMPL74Gj7zbAEZFK3DT0GyqsZOrm/M=";
+   };
+ 
+   patches = [
+@@ -32,7 +32,7 @@ python3Packages.buildPythonApplication rec {
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit pname version src;
+-    hash = "sha256-y+wJCnLT1o8m0ZZvtEZcdMxXgTkXD6wHTeCPJPlDGUA=";
++    hash = "sha256-Za3ZuZ08GNLtFs7gcBIStIuOATmREPX5gl5id1w3px8=";
+   };
+ 
+   build-system =
