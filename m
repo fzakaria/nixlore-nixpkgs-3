@@ -1,79 +1,73 @@
 From: "Lucas Ransan" <lucas@ransan.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] ocamlPackages.camlid: init at 0.3
-Date: Thu, 17 Dec 2026 11:06:03 +0000
-Message-ID: <603639.patch.ab94a6826f86@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] ocamlPackages.flint: 0.4.2 -> 0.5.0
+Date: Thu, 17 Dec 2026 11:06:04 +0000
+Message-ID: <603639.patch.0617facb63b8@nixpkgs.nixlore.dev>
 In-Reply-To: <603639@nixpkgs.nixlore.dev>
 References: <603639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603639/commits/ab94a6826f869f3807c317dc24d4658ade8282ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603639/commits/0617facb63b812738722d0d1c333c74e75955287
 X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/camlid/default.nix          | 40 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/camlid/default.nix
+ .../ocaml-modules/flint/default.nix           | 23 +++++++++++++++----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/camlid/default.nix b/pkgs/development/ocaml-modules/camlid/default.nix
-new file mode 100644
-index 000000000000..12f378dc92c7
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/camlid/default.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  buildDunePackage,
+diff --git a/pkgs/development/ocaml-modules/flint/default.nix b/pkgs/development/ocaml-modules/flint/default.nix
+index c7b56fb2ecf3..5f2c1c44b08c 100644
+--- a/pkgs/development/ocaml-modules/flint/default.nix
++++ b/pkgs/development/ocaml-modules/flint/default.nix
+@@ -1,23 +1,29 @@
+ {
+   lib,
+   buildDunePackage,
+-  fetchzip,
 +  fetchFromGitHub,
-+
-+  zarith,
-+  ctypes,
-+  dune-configurator,
-+  fmt,
-+}:
-+
-+buildDunePackage (finalAttrs: {
-+  pname = "camlid";
-+  version = "0.3";
-+
-+  __structuredAttrs = true;
-+
+ 
+   flint-c,
+   zarith,
+   ctypes,
+   dune-configurator,
++  camlid,
++  dune-site,
+ }:
+ 
+ buildDunePackage (finalAttrs: {
+   pname = "flint";
+-  version = "0.4.2";
++  version = "0.5.0";
+ 
+   __structuredAttrs = true;
+ 
+-  src = fetchzip {
+-    url = "https://github.com/bobot/ocaml-flint/releases/download/0.4.2/flint-0.4.2.tbz";
+-    hash = "sha256-dZiznSROdHrQdqgxu8wXtBiQE0gCnHQjbQ+QDzCdygo=";
 +  minimalOCamlVersion = "4.14";
 +
 +  src = fetchFromGitHub {
 +    owner = "bobot";
-+    repo = "camlid";
++    repo = "ocaml-flint";
 +    tag = finalAttrs.version;
-+    hash = "sha256-OOgI+xWxkmCntOsCVfwz+2Wu5GV0AURqS1ChKJQTgoQ=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    dune-configurator
-+    fmt
++    hash = "sha256-YYVQop5AijTzG4Pf31FsUT/jvlzOhvjpLQOv7je6IB8=";
+   };
+ 
+   dontConfigure = true; # ./configure directory
+@@ -27,8 +33,15 @@ buildDunePackage (finalAttrs: {
+     zarith
+     ctypes
+     dune-configurator
++    camlid
 +  ];
 +
++  checkInputs = [
++    dune-site
+   ];
+ 
 +  doCheck = true;
 +
-+  meta = {
-+    description = "C Binding generator for OCaml inspired by camlidl";
-+    homepage = "https://github.com/bobot/camlid";
-+    license = lib.licenses.lgpl21Only;
-+    maintainers = with lib.maintainers; [ luc65r ];
-+  };
-+})
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 3e58b02dcdf9..05c30f45907a 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -196,6 +196,8 @@ let
- 
-         camlgpc = callPackage ../development/ocaml-modules/camlgpc { };
- 
-+        camlid = callPackage ../development/ocaml-modules/camlid { };
-+
-         camlidl = callPackage ../development/tools/ocaml/camlidl { };
- 
-         camlimages = callPackage ../development/ocaml-modules/camlimages { };
+   meta = {
+     description = "OCaml stubs for Flint2, Arb, Antic, Calcium";
+     homepage = "https://github.com/bobot/ocaml-flint";
