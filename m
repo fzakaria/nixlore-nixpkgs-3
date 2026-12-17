@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] akkoma: 3.20.1 -> 3.20.3
-Date: Thu, 17 Dec 2026 15:21:02 +0000
-Message-ID: <603813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncoid: Fix overlapping syncoid commands
+Date: Thu, 17 Dec 2026 15:21:03 +0000
+Message-ID: <561827.r6394223422@nixpkgs.nixlore.dev>
+In-Reply-To: <561827@nixpkgs.nixlore.dev>
+References: <561827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603813
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561827#pullrequestreview-6394223422
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #602753.
+Approved.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/603813
-base-commit: 244f9b0dc61a2c6f0b51797045bbe860f5b50e2b
+Reviewed-by: ju1m <ju1m@users.noreply.github.com>
