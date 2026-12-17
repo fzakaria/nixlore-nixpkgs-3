@@ -11,10 +11,12 @@ X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217111409.oJJF0cUVfmWrcC_Y1CNeiOSIwGUKCdFyjfyp4o6kHUs@z>
 
 #### [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 5f22a9c3ef4d59bc22adf0812afa7b6b2128ba6c → 9d32eeb39a3ef7752de2d9eeb8680fe1bbb0d632
 
-Expand this for more info.
+Expand this for more info
+
 To reproduce this, run:
 ```sh
 npb -s x86_64-linux --base 5f22a9c3ef4d59bc22adf0812afa7b6b2128ba6c --head 5f22a9c3ef4d59bc22adf0812afa7b6b2128ba6c --patch 5f22a9c3ef4d59bc22adf0812afa7b6b2128ba6c...9d32eeb39a3ef7752de2d9eeb8680fe1bbb0d632
