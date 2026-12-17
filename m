@@ -1,19 +1,27 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "PierreBorine" <PierreBorine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sable-next-unwrapped, sable-next: init at 26.12.2
-Date: Thu, 17 Dec 2026 22:30:43 +0000
-Message-ID: <577286.r6401455313@nixpkgs.nixlore.dev>
-In-Reply-To: <577286@nixpkgs.nixlore.dev>
-References: <577286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprscratch: 0.7.0 -> 0.7.1
+Date: Thu, 17 Dec 2026 22:30:44 +0000
+Message-ID: <603973.c7823249101@nixpkgs.nixlore.dev>
+In-Reply-To: <603973@nixpkgs.nixlore.dev>
+References: <603973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577286#pullrequestreview-6401455313
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603973#issuecomment-7823249101
+X-GitHub-Login: PierreBorine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: ToasterUwU <ToasterUwU@users.noreply.github.com>
+Command: `nixpkgs-review pr 603973`
+Commit: `f2d80764f1f93b725cb379244509861742baaf18`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- hyprscratch
