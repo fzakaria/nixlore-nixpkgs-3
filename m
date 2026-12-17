@@ -11,5 +11,6 @@ X-GitHub-Login: JohnMolotov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217055218.nYvurnDrBcStH2j52IIjC77ga_dMKSwUdKhw6GBakq4@z>
 
-Switched to a fork because nixpkgs dropped qt5.qtwebengine
+Switched to a qt6 fork of qqsp because nixpkgs dropped qt5.qtwebengine
