@@ -1,15 +1,27 @@
-From: "iclanzan" <iclanzan@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] droid-juicer: init at 0.4.3
-Date: Thu, 17 Dec 2026 23:03:17 +0000
-Message-ID: <603632.c7823976948@nixpkgs.nixlore.dev>
-In-Reply-To: <603632@nixpkgs.nixlore.dev>
-References: <603632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] verus: init at 0.2026.12.06.d8ac11a
+Date: Thu, 17 Dec 2026 22:38:38 +0000
+Message-ID: <595697.rc4970227496@nixpkgs.nixlore.dev>
+In-Reply-To: <595697.patch.b8e1bf242e97@nixpkgs.nixlore.dev>
+References: <595697@nixpkgs.nixlore.dev> <595697.patch.b8e1bf242e97@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603632#issuecomment-7823976948
-X-GitHub-Login: iclanzan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#discussion_r4970227496
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pixel 3. I worked around it by temporarily changing the contents of `/sys/module/firmware_class/parameters/path`.
+> diff --git a/pkgs/by-name/cv/cvc5/package.nix b/pkgs/by-name/cv/cvc5/package.nix
+> @@ -48,7 +49,14 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    # Bug fixes from the cvc5 source tree
+> +    (symfpu.overrideAttrs {
+> +      postPatch = ''
+> +        for p in ${finalAttrs.src}/cmake/deps-utils/symfpu-*.patch; do
+> +          patch -p1 < "$p"
+> +        done
+> +      '';
+> +    })
+
+Why don't you incorporate the patch directly into `symfpu`? According to the contribution guides, we should generally avoid using `overrideAttrs` within `nixpkgs`, as it significantly increases Nix's evaluation time.
