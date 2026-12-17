@@ -1,28 +1,15 @@
-From: "DuskyElf" <DuskyElf@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/wezterm: init
-Date: Thu, 17 Dec 2026 08:00:35 +0000
-Message-ID: <599780.rc4958977959@nixpkgs.nixlore.dev>
-In-Reply-To: <599780.patch.0688e82a97b5@nixpkgs.nixlore.dev>
-References: <599780@nixpkgs.nixlore.dev> <599780.patch.0688e82a97b5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terminal-space-program: 0.72.0 -> 0.75.2
+Date: Thu, 17 Dec 2026 09:43:16 +0000
+Message-ID: <603507.merged.1797500596@nixpkgs.nixlore.dev>
+In-Reply-To: <603507@nixpkgs.nixlore.dev>
+References: <603507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#discussion_r4958977959
-X-GitHub-Login: DuskyElf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603507
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217080035.3RlFudHrAXTN9YlbBgfomNg_1vXELR6gSreC83rPXV0@z>
 
-> diff --git a/nixos/modules/programs/wezterm.nix b/nixos/modules/programs/wezterm.nix
-> @@ -0,0 +1,132 @@
-> [...]
-> +
-> +        colorScheme = mkStringOption "the used color_scheme" "FunForrest";
-> +
-> +        enable = lib.mkEnableOption "wezterm, a GPU-accelerated cross-platform terminal emulator";
-> +
-> +        package = lib.mkPackageOption pkgs "wezterm" { };
-> +
-> +        fontSize = mkIntOption 10 "wetzterms font_size";
-
-typo: `wetzterms` should be `wezterm`
+Merged into master as 67b1cabaebc711c7a9733083e917019b5f36a8ae.
