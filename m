@@ -1,43 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pypdf: 7.4.0 -> 7.4.1
-Date: Thu, 17 Dec 2026 22:21:55 +0000
-Message-ID: <603972.patch.c3ccc7a649ea@nixpkgs.nixlore.dev>
-In-Reply-To: <603972@nixpkgs.nixlore.dev>
-References: <603972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] nixos/wezterm: init
+Date: Thu, 17 Dec 2026 22:22:00 +0000
+Message-ID: <599780.r6401348963@nixpkgs.nixlore.dev>
+In-Reply-To: <599780@nixpkgs.nixlore.dev>
+References: <599780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603972/commits/c3ccc7a649eab1b8b83459e78eb4e4721eb90af8
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#pullrequestreview-6401348963
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/py-pdf/pypdf/compare/7.4.0...7.4.1
+Changes requested.
 
-Changelog: https://github.com/py-pdf/pypdf/blob/7.4.1/CHANGELOG.md
----
- pkgs/development/python-modules/pypdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pypdf/default.nix b/pkgs/development/python-modules/pypdf/default.nix
-index b3be6960a98a..ad395ebfa1aa 100644
---- a/pkgs/development/python-modules/pypdf/default.nix
-+++ b/pkgs/development/python-modules/pypdf/default.nix
-@@ -26,7 +26,7 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "pypdf";
--  version = "7.4.0";
-+  version = "7.4.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -35,7 +35,7 @@ buildPythonPackage (finalAttrs: {
-     tag = finalAttrs.version;
-     # fetch sample files used in tests
-     fetchSubmodules = true;
--    hash = "sha256-Ps+dbIDkloQbt84XnCN77AvBz0G8164stRE8lociELE=";
-+    hash = "sha256-rtP2bQyj4qJlB9vNVxnRtCEVIivBKTlx7dc3zQZUFL0=";
-   };
- 
-   outputs = [
+The PR's base branch is set to `master`, but 20 commits from the `staging-nixos` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging-nixos` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging-nixos HEAD)
+  git rebase --onto 4324a9e62d29c4c6ce208b891430cb61458fa2b4 7647e668f16324552a57e5a9591baaf086a4c42f
+  git push --force-with-lease
+  ```
