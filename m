@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pjungkamp" <pjungkamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.persist-queue: 1.1.0 -> 1.1.1
-Date: Thu, 17 Dec 2026 19:16:01 +0000
-Message-ID: <603895.patch.376d3f7b6e6e@nixpkgs.nixlore.dev>
-In-Reply-To: <603895@nixpkgs.nixlore.dev>
-References: <603895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kakoune-unwrapped: Improve cross-compilation and tests
+Date: Thu, 17 Dec 2026 19:17:15 +0000
+Message-ID: <603884.c7817771539@nixpkgs.nixlore.dev>
+In-Reply-To: <603884@nixpkgs.nixlore.dev>
+References: <603884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603895/commits/376d3f7b6e6ef1d047fb03ca3ac79d6a5b57a147
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603884#issuecomment-7817771539
+X-GitHub-Login: pjungkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/persist-queue/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/persist-queue/default.nix b/pkgs/development/python-modules/persist-queue/default.nix
-index 41aff20516e1..d8369a542ac1 100644
---- a/pkgs/development/python-modules/persist-queue/default.nix
-+++ b/pkgs/development/python-modules/persist-queue/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "persist-queue";
--  version = "1.1.0";
-+  version = "1.1.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "peter-wangxu";
-     repo = "persist-queue";
-     tag = "v${version}";
--    hash = "sha256-8LtXTpwAk71sjxvZudwk+4P4ohlWC0zagr5F8PTkTwk=";
-+    hash = "sha256-Et8sn0AFD2zbBAqtEWOgh3Winoe3R7rdVmYUmnUpU64=";
-   };
- 
-   build-system = [ setuptools ];
+@ofborg build kakoune-unwrapped
