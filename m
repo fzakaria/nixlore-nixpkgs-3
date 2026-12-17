@@ -1,18 +1,18 @@
 From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] verus: init at 0.2026.12.13.c2ee748
-Date: Thu, 17 Dec 2026 23:03:18 +0000
-Message-ID: <595697.rc4970472539@nixpkgs.nixlore.dev>
-In-Reply-To: <595697.patch.f58b04995710@nixpkgs.nixlore.dev>
-References: <595697@nixpkgs.nixlore.dev> <595697.patch.f58b04995710@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 23:05:23 +0000
+Message-ID: <595697.r6401556359@nixpkgs.nixlore.dev>
+In-Reply-To: <595697@nixpkgs.nixlore.dev>
+References: <595697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#discussion_r4970472539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#pullrequestreview-6401556359
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217230318.SAqsUeklTKawnax5qqAdewhaTOswLOCwF03CDW1V0Xw@z>
+Message-ID: <20261217230523.1J34LkR1RONSNJrQ5abvHZxFBlUboYw2uyxezznsln8@z>
 
-> diff --git a/pkgs/by-name/ve/verus/update-pins.sh b/pkgs/by-name/ve/verus/update-pins.sh
+Changes requested.
 
-please just tell me, why don't you trust nix in building it's own packages inside of nix? What have you against nix?
+your changes have let me back with more confusion. Please. I'm an experienced rust developer myself. I just want to help you.
