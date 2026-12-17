@@ -11,7 +11,7 @@ X-GitHub-Login: MarkRijckenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217225411.5UZsYXnEuLVbRbw-jBbQAaBh2BZtwt7Z8T4_RTHksb4@z>
+Message-ID: <20261217225411.HeaGzvsYhrdHJ0AZ-WwH7Vq1CK8Ix4Bm-aXt1PJN2C4@z>
 
 Report and the proposed patch for eid-mw , written by SubQ Savant 1.4 Free in opencode2:
 
@@ -58,6 +58,8 @@ GetLong(…, default) (both overloads)	treat LONG_MIN as "not found"
 GetLong(name, section)	plain fallback on LONG_MIN
 eidmw_config_get_log_level	no throw; also fixes inverted wstring::compare logic
 The patch
+
+`
 --- a/cardcomm/pkcs11/src/common/configuration.cpp
 +++ b/cardcomm/pkcs11/src/common/configuration.cpp
 @@ CConfig::Init()
@@ -269,6 +271,9 @@ The patch
  		return LOG_LEVEL_PKCS11_NONE;
  		// } -- but default to none, too
  	}
+
+`
+
 Note the bonus bug fixed by the last hunk: wstring::compare returns 0 on equality, so the old code returned INFO for every level that was not "info" - the log level was effectively always INFO (or whatever the first non-matching branch was).
 Why this is enough for this crash
 - CDataFile::GetString already returns L"" for a missing key and GetLong returns LONG_MIN; the throwing behaviour was added only in CConfig.
