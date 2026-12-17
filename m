@@ -1,24 +1,30 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wiki-js_3: init at 3.6.1
-Date: Fri, 04 Dec 2026 13:03:36 +0000
-Message-ID: <593662.rc4800156451@nixpkgs.nixlore.dev>
-In-Reply-To: <593662.patch.91ab2ab39da0@nixpkgs.nixlore.dev>
-References: <593662@nixpkgs.nixlore.dev> <593662.patch.91ab2ab39da0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geonkick: 3.9.1 -> 3.9.2
+Date: Thu, 17 Dec 2026 12:59:58 +0000
+Message-ID: <603657.c7806724909@nixpkgs.nixlore.dev>
+In-Reply-To: <603657@nixpkgs.nixlore.dev>
+References: <603657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662#discussion_r4800156451
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603657#issuecomment-7806724909
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261204130336.R-CE_vFISsse7l33FHX25rkXzcurtlmGG6G_AwdWgTw@z>
 
-> diff --git a/nixos/modules/services/web-apps/wiki-js.nix b/nixos/modules/services/web-apps/wiki-js.nix
-> @@ -18,6 +40,10 @@ in
->    options.services.wiki-js = {
->      enable = mkEnableOption "wiki-js";
->  
-> +    package = mkPackageOption pkgs "wiki-js" {
-> +      default = "wiki-js_3";
+@magnetophon wants to merge this PR.
 
-I would make the default unset here, so it fails loudly, because upgrading to v3 from v2 requires manual intervention.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: magnetophon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: magnetophon is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
