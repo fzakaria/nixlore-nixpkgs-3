@@ -1,60 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] glibc.passthru.tests.withCheck: Fix C++ tests on non-minimal-bootstrap systems
-Date: Thu, 17 Dec 2026 20:25:00 +0000
-Message-ID: <603914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodi: remove unused libgcrypt and libgpg-error
+Date: Thu, 17 Dec 2026 23:09:27 +0000
+Message-ID: <603874.merged.1797548967@nixpkgs.nixlore.dev>
+In-Reply-To: <603874@nixpkgs.nixlore.dev>
+References: <603874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603914
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603874
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217202500.xxmW_8t8v8B1RMszbYHCcQ9yUQrd_BUwFCyOsxFBBV8@z>
 
-Fixes #601978
-
-See #601978 and each commit's comments for explanations.
-
-`glibc.passthru.tests.withCheck` is borked on master (patch fails to apply), so I'm submitting this against staging…
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-  Everything I do is 100% Human :green_heart:, I'm of the opinion that we should be forbidding LLM-assisted contributions of any kind.
-  `#NoAI`
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] powerpc64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-    (this is a change to `glibc`'s `passthru.tests`, so… basically, yeaj)
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/603914
-base-commit: faafa6b17a74c4428bb4038f8293b79ed3e4a511
+Merged into master as 71c9091c3210dabaac43b63185f092446435c2a7.
