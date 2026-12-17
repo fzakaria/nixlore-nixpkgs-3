@@ -1,28 +1,15 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "iclanzan" <iclanzan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] verus: init at 0.2026.12.06.d8ac11a
-Date: Thu, 17 Dec 2026 17:55:47 +0000
-Message-ID: <595697.rc4966665265@nixpkgs.nixlore.dev>
-In-Reply-To: <595697.patch.618c0cb4768b@nixpkgs.nixlore.dev>
-References: <595697@nixpkgs.nixlore.dev> <595697.patch.618c0cb4768b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] droid-juicer: init at 0.4.3
+Date: Thu, 17 Dec 2026 23:03:17 +0000
+Message-ID: <603632.c7823976948@nixpkgs.nixlore.dev>
+In-Reply-To: <603632@nixpkgs.nixlore.dev>
+References: <603632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#discussion_r4966665265
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603632#issuecomment-7823976948
+X-GitHub-Login: iclanzan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217175547.2vkbApTWVcUZud_AfN1GsZksjuPOk8DrZlZAgI6hx1I@z>
 
-> diff --git a/pkgs/by-name/ve/verus/package.nix b/pkgs/by-name/ve/verus/package.nix
-> @@ -0,0 +1,140 @@
-> [...]
-> +  verusfmt,
-> +  z3,
-> +  zstd,
-> +  withSingular ? false,
-> +}:
-> +
-> +let
-> +  inherit (rustPackages_1_100) cargo rustPlatform rustc;
-
-why exactly this version? What happens with the default? Please add at least a comment, explaining, what's going on here.
+Pixel 3. I worked around it by temporarily changing the contents of `/sys/module/firmware_class/parameters/path`.
