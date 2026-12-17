@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.jedi: 0.20.1 -> 0.20.2
-Date: Thu, 17 Dec 2026 22:18:22 +0000
-Message-ID: <602600.merged.1797545902@nixpkgs.nixlore.dev>
-In-Reply-To: <602600@nixpkgs.nixlore.dev>
-References: <602600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefly-iii: 6.7.15 -> 6.7.21
+Date: Thu, 17 Dec 2026 22:18:38 +0000
+Message-ID: <603663.merged.1797545918@nixpkgs.nixlore.dev>
+In-Reply-To: <603663@nixpkgs.nixlore.dev>
+References: <603663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602600
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603663
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ee7ac79296a55251d9060415571afde49163c3dc.
+Merged into master as 5d2b4db141c58bc1dfaa5175b8fcc9e3fbbabcc4.
