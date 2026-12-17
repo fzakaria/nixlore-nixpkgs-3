@@ -1,45 +1,407 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] luaPackages.xml2lua: 1.6-2 -> 1.7-0
-Date: Mon, 14 Dec 2026 17:03:28 +0000
-Message-ID: <602399.patch.d954030f1468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] luaPackages: update on 2026-12-14
+Date: Thu, 17 Dec 2026 10:25:26 +0000
+Message-ID: <602399.c7802887704@nixpkgs.nixlore.dev>
 In-Reply-To: <602399@nixpkgs.nixlore.dev>
 References: <602399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602399/commits/d954030f146890c9df8576c41079472835ff1252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602399#issuecomment-7802887704
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217102526.9uo1qU9zCqWRgucFqMQQATC68OAwCjIwJvPng-RXrc8@z>
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `4209a96b5f78b251aee3d04db31053bdf31fbee0`
 
 ---
- pkgs/development/lua-modules/generated-packages.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 14dd044b3320..8aad3ced7bc4 100644
---- a/pkgs/development/lua-modules/generated-packages.nix
-+++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -6921,17 +6921,17 @@ final: prev: {
-     }:
-     buildLuarocksPackage {
-       pname = "xml2lua";
--      version = "1.6-2";
-+      version = "1.7-0";
-       knownRockspec =
-         (fetchurl {
--          url = "mirror://luarocks/xml2lua-1.6-2.rockspec";
--          sha256 = "1fh57kv95a18q4869hmr4fbzbnlmq5z83mkkixvwzg3szf9kvfcn";
-+          url = "mirror://luarocks/xml2lua-1.7-0.rockspec";
-+          sha256 = "0nas5qcay84459n6krn2b2sg4pvbzb5gx8h2r02kr6d4l3idwhf3";
-         }).outPath;
-       src = fetchFromGitHub {
-         owner = "manoelcampos";
-         repo = "xml2lua";
--        tag = "v1.6-2";
--        hash = "sha256-4il5mmRLtuyCJ2Nm1tKv2hXk7rmiq7Fppx9LMbjkne0=";
-+        tag = "v1.7-0";
-+        hash = "sha256-X3W0SjrAraz0jgVGGt9qRDt97xcM7t11Z2m4vdMG0fg=";
-       };
- 
-       disabled = luaOlder "5.1";
+  ⏩ 32 packages marked as broken and skipped:
+
+- lua52Packages.lz-n
+- lua52Packages.lzn-auto-require
+- lua52Packages.rocks-config-nvim
+- lua52Packages.rocks-dev-nvim
+- lua52Packages.rocks-git-nvim
+- lua52Packages.rocks-lazy-nvim
+- lua52Packages.rocks-nvim
+- lua52Packages.rustaceanvim
+- lua53Packages.lz-n
+- lua53Packages.lzn-auto-require
+- lua53Packages.rocks-config-nvim
+- lua53Packages.rocks-dev-nvim
+- lua53Packages.rocks-git-nvim
+- lua53Packages.rocks-lazy-nvim
+- lua53Packages.rocks-nvim
+- lua53Packages.rustaceanvim
+- lua54Packages.lz-n
+- lua54Packages.lzn-auto-require
+- lua54Packages.rocks-config-nvim
+- lua54Packages.rocks-dev-nvim
+- lua54Packages.rocks-git-nvim
+- lua54Packages.rocks-lazy-nvim
+- lua54Packages.rocks-nvim
+- lua54Packages.rustaceanvim
+- lua55Packages.lz-n
+- lua55Packages.lzn-auto-require
+- lua55Packages.rocks-config-nvim
+- lua55Packages.rocks-dev-nvim
+- lua55Packages.rocks-git-nvim
+- lua55Packages.rocks-lazy-nvim
+- lua55Packages.rocks-nvim
+- lua55Packages.rustaceanvim
+
+  ✅ 88 packages built:
+
+- lua51Packages.coop-nvim
+- lua51Packages.fzf-lua
+- lua51Packages.ldbus
+- lua51Packages.lua-resty-openidc
+- lua51Packages.lua-resty-session
+- lua51Packages.lz-n
+- lua51Packages.lze
+- lua51Packages.lzn-auto-require
+- lua51Packages.rocks-config-nvim
+- lua51Packages.rocks-dev-nvim
+- lua51Packages.rocks-git-nvim
+- lua51Packages.rocks-lazy-nvim
+- lua51Packages.rocks-nvim
+- lua51Packages.rustaceanvim
+- lua52Packages.coop-nvim
+- lua52Packages.fzf-lua
+- lua52Packages.ldbus
+- lua52Packages.lua-resty-openidc
+- lua52Packages.lua-resty-session
+- lua52Packages.lze
+- lua53Packages.coop-nvim
+- lua53Packages.fzf-lua
+- lua53Packages.ldbus
+- lua53Packages.lua-resty-openidc
+- lua53Packages.lua-resty-session
+- lua53Packages.lze
+- lua54Packages.coop-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.ldbus
+- lua54Packages.lua-resty-openidc
+- lua54Packages.lua-resty-session
+- lua54Packages.lze
+- lua55Packages.coop-nvim
+- lua55Packages.fzf-lua
+- lua55Packages.ldbus
+- lua55Packages.lua-resty-openidc
+- lua55Packages.lua-resty-session
+- lua55Packages.lze
+- luajitPackages.coop-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.ldbus
+- luajitPackages.lua-resty-openidc
+- luajitPackages.lua-resty-session
+- luajitPackages.lz-n
+- luajitPackages.lze
+- luajitPackages.lzn-auto-require
+- luajitPackages.rocks-config-nvim
+- luajitPackages.rocks-dev-nvim
+- luajitPackages.rocks-git-nvim
+- luajitPackages.rocks-lazy-nvim
+- luajitPackages.rocks-nvim
+- luajitPackages.rustaceanvim
+- vimPlugins.CopilotChat-nvim
+- vimPlugins.advanced-git-search-nvim
+- vimPlugins.aerial-nvim
+- vimPlugins.atlas-nvim
+- vimPlugins.claude-fzf-history-nvim
+- vimPlugins.claude-fzf-nvim
+- vimPlugins.codecompanion-history-nvim
+- vimPlugins.codecompanion-nvim
+- vimPlugins.coerce-nvim
+- vimPlugins.coop-nvim
+- vimPlugins.easy-dotnet-nvim
+- vimPlugins.fzf-lua
+- vimPlugins.himalaya-vim9
+- vimPlugins.just-nvim
+- vimPlugins.live-preview-nvim
+- vimPlugins.lz-n
+- vimPlugins.lze
+- vimPlugins.lzn-auto-require
+- vimPlugins.nvim-neoclip-lua
+- vimPlugins.nvim-notify
+- vimPlugins.nvim-scissors
+- vimPlugins.obsidian-nvim
+- vimPlugins.octo-nvim
+- vimPlugins.perfanno-nvim
+- vimPlugins.rocks-config-nvim
+- vimPlugins.rocks-dev-nvim
+- vimPlugins.rocks-lazy-nvim
+- vimPlugins.rocks-nvim
+- vimPlugins.rustaceanvim
+- vimPlugins.solarized-osaka-nvim
+- vimPlugins.tokyonight-nvim
+- vimPlugins.rocks-git-nvim
+- vimPlugins.vimtex
+- vimPlugins.wiki-vim
+- vimPlugins.zk-nvim
+- vimPlugins.vectorcode-nvim
+
+---
+### `aarch64-linux`
+
+  ⏩ 32 packages marked as broken and skipped:
+
+- lua52Packages.lz-n
+- lua52Packages.lzn-auto-require
+- lua52Packages.rocks-config-nvim
+- lua52Packages.rocks-dev-nvim
+- lua52Packages.rocks-git-nvim
+- lua52Packages.rocks-lazy-nvim
+- lua52Packages.rocks-nvim
+- lua52Packages.rustaceanvim
+- lua53Packages.lz-n
+- lua53Packages.lzn-auto-require
+- lua53Packages.rocks-config-nvim
+- lua53Packages.rocks-dev-nvim
+- lua53Packages.rocks-git-nvim
+- lua53Packages.rocks-lazy-nvim
+- lua53Packages.rocks-nvim
+- lua53Packages.rustaceanvim
+- lua54Packages.lz-n
+- lua54Packages.lzn-auto-require
+- lua54Packages.rocks-config-nvim
+- lua54Packages.rocks-dev-nvim
+- lua54Packages.rocks-git-nvim
+- lua54Packages.rocks-lazy-nvim
+- lua54Packages.rocks-nvim
+- lua54Packages.rustaceanvim
+- lua55Packages.lz-n
+- lua55Packages.lzn-auto-require
+- lua55Packages.rocks-config-nvim
+- lua55Packages.rocks-dev-nvim
+- lua55Packages.rocks-git-nvim
+- lua55Packages.rocks-lazy-nvim
+- lua55Packages.rocks-nvim
+- lua55Packages.rustaceanvim
+
+  ✅ 87 packages built:
+
+- lua51Packages.coop-nvim
+- lua51Packages.fzf-lua
+- lua51Packages.ldbus
+- lua51Packages.lua-resty-openidc
+- lua51Packages.lua-resty-session
+- lua51Packages.lz-n
+- lua51Packages.lze
+- lua51Packages.lzn-auto-require
+- lua51Packages.rocks-config-nvim
+- lua51Packages.rocks-dev-nvim
+- lua51Packages.rocks-git-nvim
+- lua51Packages.rocks-lazy-nvim
+- lua51Packages.rocks-nvim
+- lua51Packages.rustaceanvim
+- lua52Packages.coop-nvim
+- lua52Packages.fzf-lua
+- lua52Packages.ldbus
+- lua52Packages.lua-resty-openidc
+- lua52Packages.lua-resty-session
+- lua52Packages.lze
+- lua53Packages.coop-nvim
+- lua53Packages.fzf-lua
+- lua53Packages.ldbus
+- lua53Packages.lua-resty-openidc
+- lua53Packages.lua-resty-session
+- lua53Packages.lze
+- lua54Packages.coop-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.ldbus
+- lua54Packages.lua-resty-openidc
+- lua54Packages.lua-resty-session
+- lua54Packages.lze
+- lua55Packages.coop-nvim
+- lua55Packages.fzf-lua
+- lua55Packages.ldbus
+- lua55Packages.lua-resty-openidc
+- lua55Packages.lua-resty-session
+- lua55Packages.lze
+- luajitPackages.coop-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.ldbus
+- luajitPackages.lua-resty-openidc
+- luajitPackages.lua-resty-session
+- luajitPackages.lz-n
+- luajitPackages.lze
+- luajitPackages.lzn-auto-require
+- luajitPackages.rocks-config-nvim
+- luajitPackages.rocks-dev-nvim
+- luajitPackages.rocks-git-nvim
+- luajitPackages.rocks-lazy-nvim
+- luajitPackages.rocks-nvim
+- luajitPackages.rustaceanvim
+- vimPlugins.CopilotChat-nvim
+- vimPlugins.advanced-git-search-nvim
+- vimPlugins.aerial-nvim
+- vimPlugins.atlas-nvim
+- vimPlugins.claude-fzf-history-nvim
+- vimPlugins.claude-fzf-nvim
+- vimPlugins.codecompanion-history-nvim
+- vimPlugins.codecompanion-nvim
+- vimPlugins.coerce-nvim
+- vimPlugins.coop-nvim
+- vimPlugins.easy-dotnet-nvim
+- vimPlugins.fzf-lua
+- vimPlugins.himalaya-vim9
+- vimPlugins.just-nvim
+- vimPlugins.live-preview-nvim
+- vimPlugins.lz-n
+- vimPlugins.lze
+- vimPlugins.lzn-auto-require
+- vimPlugins.nvim-neoclip-lua
+- vimPlugins.nvim-notify
+- vimPlugins.nvim-scissors
+- vimPlugins.obsidian-nvim
+- vimPlugins.octo-nvim
+- vimPlugins.perfanno-nvim
+- vimPlugins.rocks-config-nvim
+- vimPlugins.rocks-dev-nvim
+- vimPlugins.rocks-git-nvim
+- vimPlugins.rocks-lazy-nvim
+- vimPlugins.rocks-nvim
+- vimPlugins.rustaceanvim
+- vimPlugins.solarized-osaka-nvim
+- vimPlugins.tokyonight-nvim
+- vimPlugins.vimtex
+- vimPlugins.wiki-vim
+- vimPlugins.zk-nvim
+
+---
+### `aarch64-darwin`
+
+  ⏩ 32 packages marked as broken and skipped:
+
+- lua52Packages.lz-n
+- lua52Packages.lzn-auto-require
+- lua52Packages.rocks-config-nvim
+- lua52Packages.rocks-dev-nvim
+- lua52Packages.rocks-git-nvim
+- lua52Packages.rocks-lazy-nvim
+- lua52Packages.rocks-nvim
+- lua52Packages.rustaceanvim
+- lua53Packages.lz-n
+- lua53Packages.lzn-auto-require
+- lua53Packages.rocks-config-nvim
+- lua53Packages.rocks-dev-nvim
+- lua53Packages.rocks-git-nvim
+- lua53Packages.rocks-lazy-nvim
+- lua53Packages.rocks-nvim
+- lua53Packages.rustaceanvim
+- lua54Packages.lz-n
+- lua54Packages.lzn-auto-require
+- lua54Packages.rocks-config-nvim
+- lua54Packages.rocks-dev-nvim
+- lua54Packages.rocks-git-nvim
+- lua54Packages.rocks-nvim
+- lua54Packages.rustaceanvim
+- lua54Packages.rocks-lazy-nvim
+- lua55Packages.lz-n
+- lua55Packages.lzn-auto-require
+- lua55Packages.rocks-config-nvim
+- lua55Packages.rocks-dev-nvim
+- lua55Packages.rocks-git-nvim
+- lua55Packages.rocks-nvim
+- lua55Packages.rustaceanvim
+- lua55Packages.rocks-lazy-nvim
+
+  ✅ 88 packages built:
+
+- lua51Packages.coop-nvim
+- lua51Packages.ldbus
+- lua51Packages.lua-resty-openidc
+- lua51Packages.lua-resty-session
+- lua51Packages.lz-n
+- lua51Packages.lze
+- lua51Packages.lzn-auto-require
+- lua51Packages.rocks-config-nvim
+- lua51Packages.rocks-dev-nvim
+- lua51Packages.rocks-git-nvim
+- lua51Packages.rocks-lazy-nvim
+- lua51Packages.rocks-nvim
+- lua51Packages.rustaceanvim
+- lua52Packages.coop-nvim
+- lua52Packages.fzf-lua
+- lua52Packages.ldbus
+- lua52Packages.lua-resty-openidc
+- lua52Packages.lua-resty-session
+- lua52Packages.lze
+- lua53Packages.coop-nvim
+- lua53Packages.fzf-lua
+- lua53Packages.ldbus
+- lua53Packages.lua-resty-openidc
+- lua53Packages.lua-resty-session
+- lua53Packages.lze
+- lua54Packages.coop-nvim
+- lua54Packages.fzf-lua
+- lua51Packages.fzf-lua
+- lua54Packages.ldbus
+- lua54Packages.lua-resty-session
+- lua54Packages.lze
+- lua54Packages.lua-resty-openidc
+- lua55Packages.coop-nvim
+- lua55Packages.fzf-lua
+- lua55Packages.ldbus
+- lua55Packages.lua-resty-session
+- lua55Packages.lze
+- lua55Packages.lua-resty-openidc
+- luajitPackages.coop-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.ldbus
+- luajitPackages.lua-resty-openidc
+- luajitPackages.lua-resty-session
+- luajitPackages.lze
+- luajitPackages.lz-n
+- luajitPackages.lzn-auto-require
+- luajitPackages.rocks-config-nvim
+- luajitPackages.rocks-dev-nvim
+- luajitPackages.rocks-git-nvim
+- luajitPackages.rocks-nvim
+- luajitPackages.rocks-lazy-nvim
+- luajitPackages.rustaceanvim
+- vimPlugins.advanced-git-search-nvim
+- vimPlugins.aerial-nvim
+- vimPlugins.CopilotChat-nvim
+- vimPlugins.claude-fzf-history-nvim
+- vimPlugins.claude-fzf-nvim
+- vimPlugins.codecompanion-history-nvim
+- vimPlugins.codecompanion-nvim
+- vimPlugins.coerce-nvim
+- vimPlugins.coop-nvim
+- vimPlugins.easy-dotnet-nvim
+- vimPlugins.fzf-lua
+- vimPlugins.himalaya-vim9
+- vimPlugins.just-nvim
+- vimPlugins.live-preview-nvim
+- vimPlugins.lz-n
+- vimPlugins.lze
+- vimPlugins.lzn-auto-require
+- vimPlugins.nvim-neoclip-lua
+- vimPlugins.nvim-notify
+- vimPlugins.nvim-scissors
+- vimPlugins.obsidian-nvim
+- vimPlugins.octo-nvim
+- vimPlugins.perfanno-nvim
+- vimPlugins.rocks-config-nvim
+- vimPlugins.rocks-dev-nvim
+- vimPlugins.rocks-git-nvim
+- vimPlugins.rocks-lazy-nvim
+- vimPlugins.atlas-nvim
+- vimPlugins.rocks-nvim
+- vimPlugins.solarized-osaka-nvim
+- vimPlugins.tokyonight-nvim
+- vimPlugins.rustaceanvim
+- vimPlugins.vimtex
+- vimPlugins.wiki-vim
+- vimPlugins.zk-nvim
+- vimPlugins.vectorcode-nvim
