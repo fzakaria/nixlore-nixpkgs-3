@@ -1,62 +1,64 @@
 From: "Nick Sweeting" <git@sweeting.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] podcast-archiver: init at 2.3.5
-Date: Thu, 17 Dec 2026 11:13:23 +0000
-Message-ID: <603641.patch.93b2bb2276d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] sharepoint-to-text: init at 3.0.0
+Date: Thu, 17 Dec 2026 11:13:24 +0000
+Message-ID: <603641.patch.5bde99097341@nixpkgs.nixlore.dev>
 In-Reply-To: <603641@nixpkgs.nixlore.dev>
 References: <603641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603641/commits/93b2bb2276d8e0562a98d8c06c85bc00454519e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603641/commits/5bde9909734175fedbc309cd0144ce27229b5a0c
 X-GitHub-Login: pirate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217111323.WvKgAaXUwGlN_FRF2A6Gq-ynNcTzimuBu2QnomDR7aE@z>
+Message-ID: <20261217111324.N0HaTSgQWRT9fu-mIspVjPPsNzuWrofQIh1aLWXJRwA@z>
 
 Assisted-by: OpenAI Codex (GPT-6)
 ---
- pkgs/by-name/po/podcast-archiver/package.nix | 35 ++++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/po/podcast-archiver/package.nix
+ .../by-name/sh/sharepoint-to-text/package.nix | 37 +++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/sh/sharepoint-to-text/package.nix
 
-diff --git a/pkgs/by-name/po/podcast-archiver/package.nix b/pkgs/by-name/po/podcast-archiver/package.nix
+diff --git a/pkgs/by-name/sh/sharepoint-to-text/package.nix b/pkgs/by-name/sh/sharepoint-to-text/package.nix
 new file mode 100644
-index 000000000000..9c6d7e509a4b
+index 000000000000..12f98fa42e9b
 --- /dev/null
-+++ b/pkgs/by-name/po/podcast-archiver/package.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/by-name/sh/sharepoint-to-text/package.nix
+@@ -0,0 +1,37 @@
 +{
 +  lib,
 +  python3Packages,
 +  versionCheckHook,
 +}:
 +python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "podcast-archiver";
-+  version = "2.3.5";
++  pname = "sharepoint-to-text";
++  version = "3.0.0";
 +  pyproject = true;
 +  src = python3Packages.fetchPypi {
-+    pname = "podcast_archiver";
++    pname = "sharepoint_to_text";
 +    inherit (finalAttrs) version;
-+    hash = "sha256-HBV98SAtHOBeIwPX1ynk4eh7ogLLpvUcYCSziiI2uTc=";
++    hash = "sha256-fb/odqNfIg3kOGg8osKJ2V5c8RiqMPZLNce1FQfwKDw=";
 +  };
-+  build-system = [ python3Packages.poetry-core ];
++  build-system = [ python3Packages.hatchling ];
 +  dependencies = with python3Packages; [
-+    feedparser
-+    platformdirs
-+    pydantic
-+    python-slugify
-+    pyyaml
-+    requests
-+    rich-click
-+    tqdm
++    charset-normalizer
++    defusedxml
++    mail-parser
++    msg-parser
++    olefile
++    openpyxl
++    pycryptodome
++    pypdf
++    pyxlsb
++    xlrd
 +  ];
-+  pythonImportsCheck = [ "podcast_archiver.cli" ];
++  pythonImportsCheck = [ "sharepoint2text.cli" ];
 +  nativeInstallCheckInputs = [ versionCheckHook ];
 +  meta = {
-+    description = "Archive podcast episodes from RSS feeds";
-+    homepage = "https://codeberg.org/janw/podcast-archiver";
-+    license = lib.licenses.mit;
++    description = "Extract text from Office documents, email and other SharePoint files";
++    homepage = "https://github.com/Horsmann/sharepoint-to-text";
++    license = lib.licenses.asl20;
 +    maintainers = [ lib.maintainers.pirate ];
-+    mainProgram = "podcast-archiver";
++    mainProgram = "sharepoint2text";
 +  };
 +})
