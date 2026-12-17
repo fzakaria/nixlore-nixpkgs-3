@@ -1,30 +1,16 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/wezterm: init
-Date: Thu, 17 Dec 2026 22:34:48 +0000
-Message-ID: <599780.rc4970188365@nixpkgs.nixlore.dev>
-In-Reply-To: <599780.patch.bb23eff096fb@nixpkgs.nixlore.dev>
-References: <599780@nixpkgs.nixlore.dev> <599780.patch.bb23eff096fb@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 22:35:38 +0000
+Message-ID: <599780.r6401465499@nixpkgs.nixlore.dev>
+In-Reply-To: <599780@nixpkgs.nixlore.dev>
+References: <599780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#discussion_r4970188365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#pullrequestreview-6401465499
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217223448.s34Y-eZBCwVeRfMVk0SaVXcU-lZNxrVRIOHi-_ZH2K8@z>
+Message-ID: <20261217223538.T78LxC3aR7jLbgwDGD_8OzzyhU9bsJCMleqdz2UTcCA@z>
 
-> diff --git a/nixos/modules/programs/wezterm.nix b/nixos/modules/programs/wezterm.nix
-> @@ -0,0 +1,135 @@
-> [...]
-> +
-> +  mkFullScreen = ''
-> +    wezterm.on("gui-startup", function(cmd)
-> +      -- Spawn the initial window/tab/pane
-> +      local tab, pane, window = wezterm.mux.spawn_window(cmd or {})
-> +      window:gui_window():perform_action(wezterm.action.ToggleFullScreen, pane)
-> +    end)
-> +  '';
-
-```suggestion
-```
-I am not interested in maintaining such opinionated code snippets.
+I think the most important feature the module should have is, that the remote mux server should be started on a headless system. Otherwise, I do not see why we should have such a thin wrapper module.
