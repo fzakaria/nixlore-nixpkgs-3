@@ -1,46 +1,28 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] serf: add pkgConfigModules/testMetaPkgConfig
-Date: Thu, 17 Dec 2026 18:30:26 +0000
-Message-ID: <603879.patch.4b06f98112a3@nixpkgs.nixlore.dev>
-In-Reply-To: <603879@nixpkgs.nixlore.dev>
-References: <603879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] nodejs_27: 27.0.0-alpha.0.3.0 -> 27.0.0-alpha.0.4.0
+Date: Thu, 17 Dec 2026 18:30:39 +0000
+Message-ID: <603876.c7816534514@nixpkgs.nixlore.dev>
+In-Reply-To: <603876@nixpkgs.nixlore.dev>
+References: <603876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603879/commits/4b06f98112a3fd97088bf49dd862425ac2d32a2c
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603876#issuecomment-7816534514
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/serf/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/se/serf/package.nix b/pkgs/by-name/se/serf/package.nix
-index 1cc5192ae3b5..b5acf5b9e034 100644
---- a/pkgs/by-name/se/serf/package.nix
-+++ b/pkgs/by-name/se/serf/package.nix
-@@ -11,6 +11,7 @@
-   pkg-config,
-   libiconv,
-   fetchpatch,
-+  testers,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -61,6 +62,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   enableParallelBuilding = true;
- 
-+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+
-   __structuredAttrs = true;
- 
-   meta = {
-@@ -71,5 +74,6 @@ stdenv.mkDerivation (finalAttrs: {
-       raskin
-     ];
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    pkgConfigModules = [ "serf-1" ];
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603876`
+Commit: `66d7267aecaa829f9c75b303de5551401e0ee917`
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- nodejs-slim_27
+- nodejs_27
