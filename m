@@ -1,64 +1,56 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ocrmypdf: 17.14.2 -> 17.15.1
-Date: Wed, 16 Dec 2026 23:10:06 +0000
-Message-ID: <602577.c7788798041@nixpkgs.nixlore.dev>
-In-Reply-To: <602577@nixpkgs.nixlore.dev>
-References: <602577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kakounePlugins.hop-kak: avoid leaveDotGit for hash stability
+Date: Thu, 17 Dec 2026 11:03:52 +0000
+Message-ID: <603638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602577#issuecomment-7788798041
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603638
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217110352.CPlr-oXtEwYo21hjM9d-dsDpWYXGrdmPLD7VmiWIqnc@z>
 
-## `nixpkgs-review` result
+Extends #598551
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Using leaveDotGit with fetchgit makes it difficult to make a source package reproducible because the contents of the .git directory are unstable.  Drop leaveDotGit from the the build of hop-kak's source, and provide a fake git executable at build time that provides the same information as hop-kak's build script expects without relying on a .git directory existing.
 
-Command: `nixpkgs-review pr 602577`
-Commit: `9d32eeb39a3ef7752de2d9eeb8680fe1bbb0d632`
+At least on x86\_64-linux, the output derivation is byte-for-byte identical before and after this change.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ⏩ 2 packages present in ofBorg's evaluation, but not found in the checkout:
-
-- python314Packages.sane
-- python315Packages.sane
-
-  ❌ 1 package failed to build:
-
-- scantpaper
-
-  ✅ 5 packages built:
-
-- python314Packages.python-sane
-- python315Packages.python-sane
-- ocrmypdf (python314Packages.ocrmypdf)
-- ocrfeeder
-- paperless-ngx
-
----
-
-scantpaper
-<pre>
-scantpaper/tests/test_imageview.py::test_imageview_draw
-  /build/source/scantpaper/imageview.py:478: DeprecationWarning: Gtk.StyleContext.get_background_color is deprecated
-    bgcol = style.get_background_color(Gtk.StateFlags.NORMAL)
-
-scantpaper/tests/test_simplelist.py::test_error
-  /build/source/scantpaper/simplelist.py:58: UserWarning: column type &#x27;new&#x27; has no &#x27;type&#x27; field; did you create a custom column type incorrectly?
-  limping along with &#x27;&lt;class &#x27;str&#x27;&gt;&#x27;
-    warn(
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-================================ tests coverage ================================
-_______________ coverage: platform linux, python 3.14.11-final-0 _______________
-
-Coverage HTML written to dir htmlcov
-Required test coverage of 98% reached. Total coverage: 98.93%
-=========================== short test summary info ============================
-FAILED scantpaper/tests/test_211_tools.py::test_analyse_blank - IndexError: list index out of range
-FAILED scantpaper/tests/test_211_tools.py::test_analyse_dark - IndexError: list index out of range
-= 2 failed, 977 passed, 1 skipped, 5 xfailed, 842 warnings in 301.37s (0:05:01) =</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/603638
+base-commit: 7a7b8ebbebe421d28f0fa60122ab662aab66eacf
