@@ -1,15 +1,40 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvswitch: add upstream kernel system test suite
-Date: Thu, 17 Dec 2026 22:46:33 +0000
-Message-ID: <603483.c7823615911@nixpkgs.nixlore.dev>
-In-Reply-To: <603483@nixpkgs.nixlore.dev>
-References: <603483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyelectra: 2.1.0 -> 2.5.0
+Date: Thu, 17 Dec 2026 22:40:47 +0000
+Message-ID: <603981.patch.d640030f8c28@nixpkgs.nixlore.dev>
+In-Reply-To: <603981@nixpkgs.nixlore.dev>
+References: <603981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603483#issuecomment-7823615911
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603981/commits/d640030f8c283975a5e6b2de94bd00ec3b044f2c
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217224047.MOXlwhDxpE47tFF142WBDvIzZE5g2lNWTgfW9fYQTHE@z>
 
-@adamcstephens my thinking was that these suites are primarily to validate the package itself. That they run in a NixOS test is an implementation detail. We do the same for OVN, which is the example I follow here. Not sure what Hydra coverage gives us here. But I'm happy to change the direction. Let me know.
+---
+ pkgs/development/python-modules/pyelectra/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyelectra/default.nix b/pkgs/development/python-modules/pyelectra/default.nix
+index 01aecac85893..a959978fad78 100644
+--- a/pkgs/development/python-modules/pyelectra/default.nix
++++ b/pkgs/development/python-modules/pyelectra/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pyelectra";
+-  version = "2.1.0";
++  version = "2.5.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "jafar-atili";
+     repo = "pyelectra";
+     tag = finalAttrs.version;
+-    hash = "sha256-GLnRcastKEqx30GsGhveQ+QPJWqtgr4uQ0Z1fmJJ3xI=";
++    hash = "sha256-bRahQ7oMfXPlCM7KiVClooDkFO+Cj3eGvTMNl/FpYTo=";
+   };
+ 
+   build-system = [ setuptools ];
