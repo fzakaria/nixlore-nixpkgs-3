@@ -1,28 +1,30 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atuin: fix cross compiling
-Date: Thu, 17 Dec 2026 17:12:29 +0000
-Message-ID: <603495.c7814150378@nixpkgs.nixlore.dev>
-In-Reply-To: <603495@nixpkgs.nixlore.dev>
-References: <603495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temporal-ui-server: 2.58.1 -> 2.60.1
+Date: Thu, 17 Dec 2026 18:35:05 +0000
+Message-ID: <601535.c7816656358@nixpkgs.nixlore.dev>
+In-Reply-To: <601535@nixpkgs.nixlore.dev>
+References: <601535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603495#issuecomment-7814150378
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601535#issuecomment-7816656358
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@jlesquembre wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jlesquembre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: jlesquembre is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 603495 --additional-package pkgsCross.aarch64-multiplatform.atuin`
-Commit: `4ea91c0849815d040359f4500378f9913b067216`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- atuin
-- pkgsCross.aarch64-multiplatform.atuin
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
