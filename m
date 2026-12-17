@@ -1,44 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lux-cli: 0.55.4 -> 0.55.10
-Date: Thu, 17 Dec 2026 19:13:09 +0000
-Message-ID: <603894.patch.526c0cec2e9c@nixpkgs.nixlore.dev>
-In-Reply-To: <603894@nixpkgs.nixlore.dev>
-References: <603894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/wezterm: init
+Date: Thu, 17 Dec 2026 19:15:02 +0000
+Message-ID: <599780.c7817708881@nixpkgs.nixlore.dev>
+In-Reply-To: <599780@nixpkgs.nixlore.dev>
+References: <599780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603894/commits/526c0cec2e9c1555fc4f170a570d183c696991ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#issuecomment-7817708881
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lux-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> ???
 
-diff --git a/pkgs/by-name/lu/lux-cli/package.nix b/pkgs/by-name/lu/lux-cli/package.nix
-index c9709305de6e..a41b8327b52e 100644
---- a/pkgs/by-name/lu/lux-cli/package.nix
-+++ b/pkgs/by-name/lu/lux-cli/package.nix
-@@ -21,18 +21,18 @@
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lux-cli";
- 
--  version = "0.55.4";
-+  version = "0.55.10";
- 
-   src = fetchFromGitHub {
-     owner = "lumen-oss";
-     repo = "lux";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-vDuHefIIQhVw453szPx1Wlg2lmKb5zGrkM0KIUzx9Z0=";
-+    hash = "sha256-Ae+qdsVDyP3+YKqX9zqgfuFsKHsXdMcaiGdHuo20Prw=";
-   };
- 
-   buildAndTestSubdir = "lux-cli";
- 
--  cargoHash = "sha256-5Lp2w3mqOYX+xLvNBK43L1DaHKnLKqaVDlEKBiFjYEI=";
-+  cargoHash = "sha256-8gzDKdJv+P08XacQYsXvXgosiyTOBPMAZSIvY/in/yo=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+I was referring to your push after my suggestion.
+
+
+> Unfortunately, I can’t really do much with this—especially since no error log was included to show exactly what the problem is. So... should I just leave it as is?
+
+nixpkgs-review finished with no build failures. The ⏩ icon means skipped, not failed.
