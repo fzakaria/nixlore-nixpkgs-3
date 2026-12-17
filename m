@@ -1,15 +1,15 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terminal-space-program: 0.72.0 -> 0.75.2
-Date: Thu, 17 Dec 2026 09:30:25 +0000
-Message-ID: <603507.c7801499846@nixpkgs.nixlore.dev>
-In-Reply-To: <603507@nixpkgs.nixlore.dev>
-References: <603507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxcaml: 5.2.0+ox -> 5.4.0-ox9
+Date: Thu, 17 Dec 2026 09:30:24 +0000
+Message-ID: <602105.c7801499462@nixpkgs.nixlore.dev>
+In-Reply-To: <602105@nixpkgs.nixlore.dev>
+References: <602105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603507#issuecomment-7801499846
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602105#issuecomment-7801499462
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Please double-check the AI policy, in particular regarding the co-authored-by part of your commit message.
