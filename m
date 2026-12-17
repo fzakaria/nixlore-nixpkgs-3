@@ -1,38 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wtwitch: 2.6.3 -> 2.7.0
-Date: Thu, 17 Dec 2026 12:58:08 +0000
-Message-ID: <603761.patch.f3d16c1f8389@nixpkgs.nixlore.dev>
-In-Reply-To: <603761@nixpkgs.nixlore.dev>
-References: <603761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dwarf-fortress-packages.dwarf-fortress_0_44_12: fix evaluation without gtk2
+Date: Thu, 17 Dec 2026 12:58:33 +0000
+Message-ID: <603762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603761/commits/f3d16c1f838992ff99a57631bd2b4ba9d383d9d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603762
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wt/wtwitch/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes Dwarf Fortress 0.44.12 build with unfuck using `gtk3`, instead of the EOL and marked broken `gtk2`.
+The same change that upstream did for 0.47.05 applies, so let's use that to have it working again.
 
-diff --git a/pkgs/by-name/wt/wtwitch/package.nix b/pkgs/by-name/wt/wtwitch/package.nix
-index 5ed33e44d2b8..63a42e0d3ddb 100644
---- a/pkgs/by-name/wt/wtwitch/package.nix
-+++ b/pkgs/by-name/wt/wtwitch/package.nix
-@@ -24,13 +24,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "wtwitch";
--  version = "2.6.3";
-+  version = "2.7.0";
- 
-   src = fetchFromCodeberg {
-     owner = "krathalan";
-     repo = "wtwitch";
-     tag = finalAttrs.version;
--    hash = "sha256-2YLBuxGwGkav3zB2qMqM6yRXf7ZLqgULoJV4s5p+hSw=";
-+    hash = "sha256-O7cUcB5DJMZh6T2vw8VgUWLsDcXMbgHTPyfxJ5nkA4o=";
-   };
- 
-   # hardcode SCRIPT_NAME because #150841
+CMake 4 error surfaced after switching to gtk3 so the separate commit fixes that.
+
+- https://github.com/NixOS/nixpkgs/issues/410814
+
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603762
+base-commit: 722abdacbf7ae24e706661d2cba41f47566a7623
