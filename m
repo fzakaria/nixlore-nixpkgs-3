@@ -1,15 +1,17 @@
-From: "guitargeek" <guitargeek@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythia: fix the run path its plugins are found on
-Date: Thu, 17 Dec 2026 15:28:18 +0000
-Message-ID: <603815.c7810956054@nixpkgs.nixlore.dev>
-In-Reply-To: <603815@nixpkgs.nixlore.dev>
-References: <603815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-support/dotnet: get rid of all uses of `rec`
+Date: Thu, 17 Dec 2026 15:28:47 +0000
+Message-ID: <602808.c7810970293@nixpkgs.nixlore.dev>
+In-Reply-To: <602808@nixpkgs.nixlore.dev>
+References: <602808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603815#issuecomment-7810956054
-X-GitHub-Login: guitargeek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602808#issuecomment-7810970293
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl, I'm experimenting with using the CMS experiment software stack with Nix, and this is one of the patches I require to use the nix packages as-is.
+> rec's scoping issues
+
+Do you just mean how it's difficult to spot the recursive references, or is there a more serious problem?
