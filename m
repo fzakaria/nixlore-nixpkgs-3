@@ -1,12 +1,12 @@
 From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] libraw: add patch for CVE-2026-135167
-Date: Thu, 17 Dec 2026 20:50:45 +0000
-Message-ID: <601353.r6399981542@nixpkgs.nixlore.dev>
-In-Reply-To: <601353@nixpkgs.nixlore.dev>
-References: <601353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.11] libgcrypt: 1.12.4 -> 1.12.5
+Date: Thu, 17 Dec 2026 20:51:09 +0000
+Message-ID: <600929.r6399988027@nixpkgs.nixlore.dev>
+In-Reply-To: <600929@nixpkgs.nixlore.dev>
+References: <600929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601353#pullrequestreview-6399981542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600929#pullrequestreview-6399988027
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
