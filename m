@@ -1,15 +1,23 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] bcachefs-tools: 1.39.7 -> 1.40.2
-Date: Thu, 17 Dec 2026 19:47:15 +0000
-Message-ID: <601905.c7818637009@nixpkgs.nixlore.dev>
-In-Reply-To: <601905@nixpkgs.nixlore.dev>
-References: <601905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/wezterm: init
+Date: Thu, 17 Dec 2026 19:15:02 +0000
+Message-ID: <599780.c7817708881@nixpkgs.nixlore.dev>
+In-Reply-To: <599780@nixpkgs.nixlore.dev>
+References: <599780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601905#issuecomment-7818637009
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#issuecomment-7817708881
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217191502.0v9c2O_6Ixvff9Lsx2YskawtdJDCUiYyfLMFynatzm8@z>
 
-Yes sorry for the noise. I wanted to run it on somewhat powerful machine but I ran it on github actions runner and forgot to cancel.
+> ???
+
+I was referring to your push after my suggestion.
+
+
+> Unfortunately, I can’t really do much with this—especially since no error log was included to show exactly what the problem is. So... should I just leave it as is?
+
+nixpkgs-review finished with no build failures. nixpkgs-review blacklists it so it doesn't run the test hmm, I'll try to run the test locally
