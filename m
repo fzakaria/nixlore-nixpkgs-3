@@ -1,31 +1,19 @@
-From: "Richard Scharf" <72913455+RichardScharf@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] madness-interactive-reloaded: disable IL trimming for full mod support
-Date: Sat, 12 Dec 2026 20:28:55 +0000
-Message-ID: <601528.patch.507db64e12fe@nixpkgs.nixlore.dev>
-In-Reply-To: <601528@nixpkgs.nixlore.dev>
-References: <601528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargoSetupHook: bridge PKG_CONFIG*_FOR_BUILD to HOST_PKG_CONFIG*
+Date: Thu, 17 Dec 2026 00:25:26 +0000
+Message-ID: <603459.r6382861872@nixpkgs.nixlore.dev>
+In-Reply-To: <603459@nixpkgs.nixlore.dev>
+References: <603459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601528/commits/507db64e12fe72146a550e077a342b9af4d11b99
-X-GitHub-Login: RichardScharf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603459#pullrequestreview-6382861872
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/madness-interactive-reloaded/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/ma/madness-interactive-reloaded/package.nix b/pkgs/by-name/ma/madness-interactive-reloaded/package.nix
-index 99aea6eda8cc..8e817d330989 100644
---- a/pkgs/by-name/ma/madness-interactive-reloaded/package.nix
-+++ b/pkgs/by-name/ma/madness-interactive-reloaded/package.nix
-@@ -109,8 +109,6 @@ buildDotnetModule rec {
-   env.DOTNET_ROOT = "${dotnet-sdk}/share/dotnet";
- 
-   dotnetFlags = [
--    "-p:PublishTrimmed=true"
--    "-p:TrimMode=partial"
-     "-p:DebugType=none"
-   ];
- 
+The PR's base branch is set to `master`, but this PR causes 49732 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
