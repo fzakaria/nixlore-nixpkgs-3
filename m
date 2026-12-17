@@ -1,40 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: CISA ADP Vulnrichment
-Date: Thu, 17 Dec 2026 12:30:47 +0000
-Message-ID: <603666@nixpkgs.nixlore.dev>
+Subject: AsyncSSH 1.13.1 before 2.24.2 Authentication Bypass via Host-Based Authentication
+Date: Thu, 17 Dec 2026 12:30:53 +0000
+Message-ID: <603667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603667
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3992)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3993)
 
-## [CVE-2026-135412](https://tracker.security.nixos.org/suggestions/by-id/92940) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-135412))
+## [CVE-2026-151769](https://tracker.security.nixos.org/suggestions/by-id/92944) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-151769))
 
-**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+**7.4 HIGH** | CVSS:4.0/AV:N/AC:H/AT:P/PR:H/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
+- Attack Complexity (AC): High (H)
+- Attack Requirement (AT): Present (P)
+- Privileges Required (PR): High (H)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Requirement (MAT): Present (P)
+- Modified Privileges Required (MPR): High (H)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,23 +49,27 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**CISA ADP Vulnrichment**
-Inefficient algorithmic complexity in the certificate verification error path in OpenVPN version 2.6.0 through 2.6.23 and 2.7_alpha1 through 2.7.9 built against Mbed TLS v3.x allows remote unauthenticated attackers to cause a denial of service via a crafted certificate.
+**AsyncSSH 1.13.1 before 2.24.2 Authentication Bypass via Host-Based Authentication**
+AsyncSSH 1.13.1 before 2.24.2 contains an authentication bypass vulnerability in SSHServerConnection.validate_host_based_auth() that passes the unverified client-claimed host name to validate_host_based_user(). Attackers holding one trusted client host's private key can claim another trusted host's name to log in as users restricted to that host.
 
 ### References
 
-- https://community.openvpn.net/Security%20Announcements/CVE-2026-135412 (`vendor-advisory`)
+- [AsyncSSH v2.24.2 Release Notes](https://github.com/ronf/asyncssh/releases/tag/v2.24.2) (`release-notes`)
+- [GitHub Security Advisory (GHSA-q4wc-j7xw-w4wp)](https://github.com/ronf/asyncssh/security/advisories/GHSA-q4wc-j7xw-w4wp) (`vendor-advisory`)
+- https://github.com/ronf/asyncssh/blob/v2.24.1/asyncssh/connection.py#L6062-L6102 (`technical-description`)
+- https://github.com/ronf/asyncssh/commit/302763acc1a25891db256d7880e8be9efa8a5b4a (`patch`)
+- [VulnCheck Advisory: AsyncSSH 1.13.1 before 2.24.2 Authentication Bypass via Host-Based Authentication](https://www.vulncheck.com/advisories/asyncssh-1.13.1-before-2.24.2-authentication-bypass-via-host-based-authentication) (`third-party-advisory`)
 
 ## Affected packages
 
-- `openvpn` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+openvpn+in%3Atitle))
-  - 2.6.23@master
-  - 2.6.23@release-26.05
-  - 2.6.23@release-26.11
-
-## Affected package maintainers
-
-@peterhoeg
+- `python313Packages.asyncssh` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.asyncssh+in%3Atitle))
+  - 2.24.1@master
+  - 2.22.0@release-26.05
+  - 2.24.1@release-26.11
+- `python314Packages.asyncssh` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.asyncssh+in%3Atitle))
+  - 2.24.1@master
+  - 2.22.0@release-26.05
+  - 2.24.1@release-26.11
 
 # Next steps
 
@@ -73,4 +77,4 @@ Inefficient algorithmic complexity in the certificate verification error path in
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/603666
+GitHub: https://github.com/NixOS/nixpkgs/issues/603667
