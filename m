@@ -1,39 +1,24 @@
-From: "emilylange" <git@emilylange.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests/forgejo: fix v17.0.4/v15.0.14 compat
-Date: Thu, 17 Dec 2026 21:17:16 +0000
-Message-ID: <603932.patch.a99752dbcc41@nixpkgs.nixlore.dev>
-In-Reply-To: <603932@nixpkgs.nixlore.dev>
-References: <603932@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.11] forgejo: 17.0.3 -> 17.0.4, forgejo-lts: 15.0.13 -> 15.0.14
+Date: Thu, 17 Dec 2026 21:17:24 +0000
+Message-ID: <603933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603932/commits/a99752dbcc41c49db3d5e0ffbd10581cf27d877d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603933
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-POST /user/keys requires basic auth now to prevent access token
-privilege escalation.
+Bot-based backport to `release-26.11`, triggered by a label in #603918.
 
-https://codeberg.org/forgejo/forgejo/pulls/15690/commits/5fbf8e90f022b791ffc2a3cb29ada12ffd3c0d3d
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-(cherry picked from commit ccca687734b120c2367b205129269d84b9f23b15)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- nixos/tests/forgejo.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/nixos/tests/forgejo.nix b/nixos/tests/forgejo.nix
-index 1dc3f5a53843..b03d856e38dc 100644
---- a/nixos/tests/forgejo.nix
-+++ b/nixos/tests/forgejo.nix
-@@ -190,9 +190,8 @@ let
-           )
- 
-           server.succeed(
--              "curl --fail -X POST http://localhost:3000/api/v1/user/keys "
-+              "curl --fail -X POST http://test:totallysafe@localhost:3000/api/v1/user/keys "
-               + "-H 'Accept: application/json' -H 'Content-Type: application/json' "
--              + f"-H 'Authorization: token {api_token}'"
-               + ' -d \'{"key":"${snakeOilPublicKey}","read_only":true,"title":"SSH"}\'''
-           )
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/603933
+base-commit: d33083e70a19ddc785e800fe616d5458c4651efb
