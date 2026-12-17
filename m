@@ -1,15 +1,41 @@
-From: "Gernomaly" <Gernomaly@users.noreply.github.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mautrix-telegram: migrate to Go-based bridgev2 bridge
-Date: Thu, 17 Dec 2026 21:40:36 +0000
-Message-ID: <510662.c7821926475@nixpkgs.nixlore.dev>
-In-Reply-To: <510662@nixpkgs.nixlore.dev>
-References: <510662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mkMautrixBridge: init
+Date: Thu, 17 Dec 2026 21:40:52 +0000
+Message-ID: <600133.rc4969590119@nixpkgs.nixlore.dev>
+In-Reply-To: <600133.patch.deb3225ad395@nixpkgs.nixlore.dev>
+References: <600133@nixpkgs.nixlore.dev> <600133.patch.deb3225ad395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510662#issuecomment-7821926475
-X-GitHub-Login: Gernomaly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133#discussion_r4969590119
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-whats the status here? Due ot the telegram bridge being one of the most used bridges (from my anecdotal evidence), we should reopen the discussion.
+> diff --git a/doc/build-helpers/special/mkmautrixbridge.section.md b/doc/build-helpers/special/mkmautrixbridge.section.md
+> @@ -0,0 +1,88 @@
+> [...]
+> +# Using goolm instead of libolm
+> +
+> +```nix
+> +{ pkgs, ... }:
+> +{
+> +  services.mautrix-whatsapp.package = pkgs.mautrix-whatsapp.override { withGoolm = true; };
+> +}
+> +```
+
+goolm is now the default, see for example https://github.com/NixOS/nixpkgs/pull/603306
+
+
+````suggestion
+:::{.example #ex-pkgs-mkMautrixBridge-libolm}
+
+# Using libolm instead of goolm
+
+```nix
+{ pkgs, ... }:
+{
+  services.mautrix-whatsapp.package = pkgs.mautrix-whatsapp.override { withGoolm = false; };
+}
+```
+````
