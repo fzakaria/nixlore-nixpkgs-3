@@ -1,19 +1,28 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensearch: 3.5.0 -> 3.10.1
-Date: Thu, 17 Dec 2026 18:01:40 +0000
-Message-ID: <603831.c7815599741@nixpkgs.nixlore.dev>
-In-Reply-To: <603831@nixpkgs.nixlore.dev>
-References: <603831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] martin: adding darwin support
+Date: Thu, 17 Dec 2026 18:01:43 +0000
+Message-ID: <594959.c7815601335@nixpkgs.nixlore.dev>
+In-Reply-To: <594959@nixpkgs.nixlore.dev>
+References: <594959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603831#issuecomment-7815599741
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594959#issuecomment-7815601335
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I note `opensearch` has no maintainers, so perhaps you may want to become a maintainer, @kyle-bookbub.
+## `nixpkgs-review` result
 
-I've opened https://github.com/NixOS/nixpkgs/pull/603866, which adds support for automatic PRs (provided the build works when updated) via @r-ryantm. This package did not have any support for an `updateScript` before, due to custom logic needed.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-If we can merge this PR (I'll approve it, but I'm a maintainer, not a committer) and https://github.com/NixOS/nixpkgs/pull/603866, then we can hopefully keep OpenSearch updated in future.
+Command: `nixpkgs-review pr 594959`
+Commit: `0c01904e411d9be5f26b6a07d9ae43777a0fb6d6`
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- maplibre-native
+- martin
