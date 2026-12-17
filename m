@@ -1,15 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wifi-qr: fix hash after upstream re-tagged v0.5
-Date: Thu, 17 Dec 2026 14:21:37 +0000
-Message-ID: <603196.merged.1797517297@nixpkgs.nixlore.dev>
-In-Reply-To: <603196@nixpkgs.nixlore.dev>
-References: <603196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] nodejs_26: 26.15.0 -> 26.15.1
+Date: Thu, 17 Dec 2026 14:23:14 +0000
+Message-ID: <603783.merged.1797517394@nixpkgs.nixlore.dev>
+In-Reply-To: <603783@nixpkgs.nixlore.dev>
+References: <603783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603196
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603783
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08278dad9762d19c062e620e3331ee811ad7bcc3.
+Merged into release-26.11 as bf1a8a90bbf48b68b6e91740403a349bb039a432.
