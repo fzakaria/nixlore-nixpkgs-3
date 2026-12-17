@@ -1,36 +1,16 @@
 From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/wezterm: init
-Date: Thu, 17 Dec 2026 19:46:42 +0000
-Message-ID: <599780.rc4968123690@nixpkgs.nixlore.dev>
-In-Reply-To: <599780.patch.3b6e229d9322@nixpkgs.nixlore.dev>
-References: <599780@nixpkgs.nixlore.dev> <599780.patch.3b6e229d9322@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 19:48:45 +0000
+Message-ID: <599780.c7818685169@nixpkgs.nixlore.dev>
+In-Reply-To: <599780@nixpkgs.nixlore.dev>
+References: <599780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#discussion_r4968123690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#issuecomment-7818685169
 X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217194642.aBAZQ1wDuz1S1uOX6_ZCUXBwDnAuK8x5Mh-aSC735b8@z>
+Message-ID: <20261217194845.CGlF9SSYqsxRBhPGimGOwgB5bFAfMkIx8SGvq-3hUKc@z>
 
-> diff --git a/nixos/modules/programs/wezterm.nix b/nixos/modules/programs/wezterm.nix
-> @@ -0,0 +1,132 @@
-> [...]
-> +
-> +        colorScheme = mkStringOption "the used color_scheme" "FunForrest";
-> +
-> +        enable = lib.mkEnableOption "wezterm, a GPU-accelerated cross-platform terminal emulator";
-> +
-> +        package = lib.mkPackageOption pkgs "wezterm" { };
-> +
-> +        fontSize = mkIntOption "wezterms font_size" 10;
-
-wezterm supports floating point `fontSize`
-
-```suggestion
-        fontSize = lib.mkOption {
-          type = lib.types.number;
-          default = 10;
-          description = "wezterm font_size";
-        };
-```
+Rest seems fine to me : )
