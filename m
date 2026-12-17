@@ -1,30 +1,22 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] vivliostyle: 11.6.0 -> 11.6.1
-Date: Thu, 17 Dec 2026 08:27:47 +0000
-Message-ID: <603533.c7799990961@nixpkgs.nixlore.dev>
-In-Reply-To: <603533@nixpkgs.nixlore.dev>
-References: <603533@nixpkgs.nixlore.dev>
+Subject: Re: neovim: installation fails with '.../share/applications/nvim.desktop': No such file or directory
+Date: Thu, 17 Dec 2026 08:28:23 +0000
+Message-ID: <603517.c7800004825@nixpkgs.nixlore.dev>
+In-Reply-To: <603517@nixpkgs.nixlore.dev>
+References: <603517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603533#issuecomment-7799990961
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603517#issuecomment-7800004825
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 1a164748c5d5451df848db85587cb879247d700a → 1a164748c5d5451df848db85587cb879247d700a\*
-```sh
-npb -s x86_64-linux --base 1a164748c5d5451df848db85587cb879247d700a --head 1a164748c5d5451df848db85587cb879247d700a --patch 7c7c85c202566a3147e7ddbfdc3cc67d1d207804...3cc56660d384586d67f4ad574a0bb714533c1641
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+Home-manager uses nixpkgs' `wrapNeovimUnstable`, which has to be updated to be compatible with the latest Neovim version. It is in `nixos-unstable`, but home-manager uses your system `pkgs` and not `pkgs-unstable`
 
-### `x86_64-linux`
+https://github.com/nix-community/home-manager/blob/8427ce843886296bcba163ed3c6ed4368a676362/modules/programs/neovim/default.nix#L519
 
-✅ → ✅ · 1 package
-- `vivliostyle`
+I only see these solutions:
+- Wrap `neovim-unwrapped` in a simple wrapper that just renames the `.desktop` file
+- Switch everything to nixos-unstable (despite the name, it is very stable. "Unstable" here means that breaking changes come without warnings. Neovim 0.13 is a breaking change, so we cannot backport it)
+- Use out-of-tree solution like [`nix-wrapper-modules`](https://github.com/nix-community/nix-wrapper-modules) or [`nixvim`](https://github.com/nix-community/nixvim)
