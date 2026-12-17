@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/21] music-assistant: 2.10.16 -> 2.11.0
-Date: Thu, 17 Dec 2026 23:43:14 +0000
-Message-ID: <568727.closed.1797550994@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 23:43:15 +0000
+Message-ID: <568727.reopened.1797550995@nixpkgs.nixlore.dev>
 In-Reply-To: <568727@nixpkgs.nixlore.dev>
 References: <568727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -11,6 +11,6 @@ X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217234314.RYybkzlh1-xBnRCLKmnohL5s-ggUWKGvTvnDsiox8Wk@z>
+Message-ID: <20261217234315.Si69U7ti_y-yIHG8cjpWEWTS-xU43ApZ8K7I9eEfkY0@z>
 
-Closed without merging.
+Reopened.
