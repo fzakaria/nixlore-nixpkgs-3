@@ -1,28 +1,28 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: venomous-maker Grav before 1.19.3 SMTP Command Injection via SmtpClient Envelope Addresses
-Date: Thu, 17 Dec 2026 12:39:37 +0000
-Message-ID: <603747@nixpkgs.nixlore.dev>
+Subject: ntopng through 7.0 Missing Authorization via REST v2 Alert Delete and Acknowledge Endpoints
+Date: Thu, 17 Dec 2026 12:39:44 +0000
+Message-ID: <603748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603748
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4071)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4072)
 
-## [CVE-2026-154200](https://tracker.security.nixos.org/suggestions/by-id/95684) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-154200))
+## [CVE-2026-154388](https://tracker.security.nixos.org/suggestions/by-id/95763) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-154388))
 
-**6.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N
+**7.1 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
 - Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Integrity (VI): High (H)
 - Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
@@ -30,10 +30,10 @@ Content-Transfer-Encoding: 8bit
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
+- Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
 - Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
 - Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
@@ -49,28 +49,28 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**venomous-maker Grav before 1.19.3 SMTP Command Injection via SmtpClient Envelope Addresses**
-venomous-maker Grav before 1.19.3 contains an SMTP command injection vulnerability in SmtpClient.send() in lib/net/smtp.grav that fails to reject carriage return or line feed characters in envelope addresses. Attackers supplying addresses passed to EmailMessage.from(), to(), cc() or bcc() can inject SMTP commands into MAIL FROM and RCPT TO lines to add recipients or send forged messages.
+**ntopng through 7.0 Missing Authorization via REST v2 Alert Delete and Acknowledge Endpoints**
+ntopng through 7.0 contains a missing authorization vulnerability in the REST v2 delete/am_host/alerts.lua and acknowledge/<type>/alerts.lua endpoints that lets authenticated non-administrator users modify alerts. Attackers without the alerts capability can delete all active monitoring alerts and acknowledge alerts across all hosts, networks and interfaces to hide security events.
 
 ### References
 
-- https://github.com/venomous-maker/Grav/issues/3 (`issue-tracking`)
-- [Grav v1.19.3 Release Notes](https://github.com/venomous-maker/Grav/releases/tag/v1.19.3) (`release-notes`)
-- https://github.com/venomous-maker/Grav/blob/v1.19.2/lib/net/smtp.grav#L105-L109 (`technical-description`)
-- https://github.com/venomous-maker/Grav/blob/v1.19.2/lib/net/smtp.grav#L244-L250 (`technical-description`)
-- https://github.com/venomous-maker/Grav/commit/8407e70f33f560341d72cbbfb17c3095b3917faa (`patch`)
-- [VulnCheck Advisory: venomous-maker Grav before 1.19.3 SMTP Command Injection via SmtpClient Envelope Addresses](https://www.vulncheck.com/advisories/venomous-maker-grav-before-1.19.3-smtp-command-injection-via-smtpclient-envelope-addresses) (`third-party-advisory`)
+- https://github.com/ntop/ntopng/pull/11261 (`patch`, `issue-tracking`)
+- https://github.com/ntop/ntopng/commit/2ff378e9e6ff9533727aa180a241a1319c4e32f6 (`patch`)
+- https://github.com/ntop/ntopng/commit/8855a1e4557767aff63708888b7844229565fd36 (`patch`)
+- https://github.com/ntop/ntopng/blob/7.0/scripts/lua/rest/v2/delete/am_host/alerts.lua#L19-L32 (`technical-description`)
+- https://github.com/ntop/ntopng/blob/7.0/scripts/lua/rest/v2/acknowledge/system/alerts.lua#L20-L32 (`technical-description`)
+- [VulnCheck Advisory: ntopng through 7.0 Missing Authorization via REST v2 Alert Delete and Acknowledge Endpoints](https://www.vulncheck.com/advisories/ntopng-through-7.0-missing-authorization-via-rest-v2-alert-delete-and-acknowledge-endpoints) (`third-party-advisory`)
 
 ## Affected packages
 
-- `grav` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+grav+in%3Atitle))
-  - 1.7.53.5@master
-  - 1.7.53.5@release-26.05
-  - 1.7.53.5@release-26.11
+- `ntopng` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ntopng+in%3Atitle))
+  - 7.0@master
+  - 6.6@release-26.05
+  - 7.0@release-26.11
 
 ## Affected package maintainers
 
-@rycee
+@bjornfor
 
 # Next steps
 
@@ -78,4 +78,4 @@ venomous-maker Grav before 1.19.3 contains an SMTP command injection vulnerabili
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/603747
+GitHub: https://github.com/NixOS/nixpkgs/issues/603748
