@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cacert: 3.131.1 -> 3.135
-Date: Thu, 17 Dec 2026 19:20:36 +0000
-Message-ID: <603896.patch.2e55038bf959@nixpkgs.nixlore.dev>
-In-Reply-To: <603896@nixpkgs.nixlore.dev>
-References: <603896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rockstarlang: 2.0.31 -> 2.0.52
+Date: Thu, 17 Dec 2026 19:03:00 +0000
+Message-ID: <602535.r6398187586@nixpkgs.nixlore.dev>
+In-Reply-To: <602535@nixpkgs.nixlore.dev>
+References: <602535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603896/commits/2e55038bf959aa38bfacf3e569f4c17ad53713f3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602535#pullrequestreview-6398187586
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217190300.JCNOSvHT_xskZN6Xpgg4pRXUaWhHaPtAyFYzlAvEA1o@z>
 
----
- pkgs/by-name/ca/cacert/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ca/cacert/package.nix b/pkgs/by-name/ca/cacert/package.nix
-index 0c5f16b2ab7a..8d28f4837ba8 100644
---- a/pkgs/by-name/ca/cacert/package.nix
-+++ b/pkgs/by-name/ca/cacert/package.nix
-@@ -20,7 +20,7 @@ let
-     lib.concatStringsSep "\n\n" extraCertificateStrings
-   );
- 
--  version = "3.131.1";
-+  version = "3.135";
-   meta = {
-     homepage = "https://firefox-source-docs.mozilla.org/security/nss/runbooks/rootstore.html#root-store-consumers";
-     description = "Bundle of X.509 certificates of public Certificate Authorities (CA)";
-@@ -52,7 +52,7 @@ stdenv.mkDerivation {
-         "https://hg-edge.mozilla.org/projects/nss/raw-file/${tag}/${file}"
-         "https://raw.githubusercontent.com/nss-dev/nss/refs/tags/${tag}/${file}"
-       ];
--    hash = "sha256-PsK00kDcEsdH6vRQBh24SvdXxIO72jAvninOtdcL5RA=";
-+    hash = "sha256-bRd+M6tUszjt/uJNw4aFhYM2NnFqMgpyUTerShWScpI=";
-   };
- 
-   unpackPhase = ''
+praise: my suggestion was fixed, I built it via nixpkgs-review locally and ran the binary, and it seems to work
+
+Reviewed-by: DuskyElf <DuskyElf@users.noreply.github.com>
