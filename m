@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustup: 1.29.3 -> 1.29.4
-Date: Thu, 17 Dec 2026 19:32:20 +0000
-Message-ID: <601479.closed.1797535940@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 19:32:22 +0000
+Message-ID: <601479.reopened.1797535942@nixpkgs.nixlore.dev>
 In-Reply-To: <601479@nixpkgs.nixlore.dev>
 References: <601479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
