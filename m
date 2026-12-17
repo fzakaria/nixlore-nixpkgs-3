@@ -1,53 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CorvetteCole" <CorvetteCole@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minuspod: 2.101.11 -> 2.102.25
-Date: Thu, 17 Dec 2026 05:54:41 +0000
-Message-ID: <603518.patch.520638ab58f2@nixpkgs.nixlore.dev>
-In-Reply-To: <603518@nixpkgs.nixlore.dev>
-References: <603518@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] code-cursor: 3.27.22 -> 3.35.4
+Date: Thu, 17 Dec 2026 05:56:55 +0000
+Message-ID: <603519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603518/commits/520638ab58f280d74341c5724b28242d6974e520
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603519
+X-GitHub-Login: CorvetteCole
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 61f84e0d4b8399b63ec694456d9eab0d07e78663)
----
- pkgs/by-name/mi/minuspod/frontend.nix | 2 +-
- pkgs/by-name/mi/minuspod/package.nix  | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+## Summary
 
-diff --git a/pkgs/by-name/mi/minuspod/frontend.nix b/pkgs/by-name/mi/minuspod/frontend.nix
-index 468b9b101efa..2684584c71e3 100644
---- a/pkgs/by-name/mi/minuspod/frontend.nix
-+++ b/pkgs/by-name/mi/minuspod/frontend.nix
-@@ -14,7 +14,7 @@ buildNpmPackage {
- 
-   nodejs = nodejs_26;
- 
--  npmDepsHash = "sha256-MR9ehQ5sVWip/G4tELxl4ybt4qA+YhfbVKTT5ImU3tc=";
-+  npmDepsHash = "sha256-s0ZS1TXlIiJRyMMtLINnkQdu2zZWgB8x/N0sNdSfR8M=";
- 
-   npmBuildScript = "build";
- 
-diff --git a/pkgs/by-name/mi/minuspod/package.nix b/pkgs/by-name/mi/minuspod/package.nix
-index 34fb921d0f32..3f44c5403e64 100644
---- a/pkgs/by-name/mi/minuspod/package.nix
-+++ b/pkgs/by-name/mi/minuspod/package.nix
-@@ -12,13 +12,13 @@
- }:
- 
- let
--  version = "2.101.11";
-+  version = "2.102.25";
- 
-   src = fetchFromGitHub {
-     owner = "ttlequals0";
-     repo = "MinusPod";
-     tag = "v${version}";
--    hash = "sha256-cvIWLZjdzoohf4VogKKXBhujHmqdE+jpo5crOtl2qWo=";
-+    hash = "sha256-5s9hVfgin7/C4TxFKhpEo3nl23xJTA4MOawkmuamQjs=";
-   };
- 
-   frontend = callPackage ./frontend.nix {
+Updates `code-cursor` from 3.27.22 to 3.35.4.
+
+A plain version bump no longer builds (see #600405). Two upstream changes had to be handled in the package:
+
+- Since 3.30, Cursor ships its bundled ripgrep at `resources/app/node_modules/@cursor/ripgrep-<platform>/bin/rg` instead of `@vscode/ripgrep/bin/rg`, and `@vscode/ripgrep` now resolves `rgPath` to the new location. `buildVscode`'s `postPatch` failed with `rm: cannot remove 'resources/app/node_modules/@vscode/ripgrep/bin/rg': No such file or directory`. This PR puts a placeholder at the old path so that step succeeds, then applies the same treatment to the real binary at the new path: replaced with nixpkgs' `ripgrep` on Linux, marked executable on Darwin.
+- The macOS DMG now contains `Grok Build.app` instead of `Cursor.app`, so `sourceRoot` is updated on Darwin. `buildVscode` still installs it as `Applications/Cursor.app`.
+
+`sources.json` was regenerated with the package's `update.sh`.
+
+Changelog: https://cursor.com/changelog
+
+Resolves #600405
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603519
+base-commit: 0098018506905fbc53b003e43c5e90624ccff5bc
