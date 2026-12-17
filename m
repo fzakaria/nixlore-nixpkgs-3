@@ -1,17 +1,16 @@
 From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] oelint-adv: 9.14.2 -> 9.15.2
-Date: Tue, 15 Dec 2026 09:10:50 +0000
-Message-ID: <602119.c7729615191@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 09:05:17 +0000
+Message-ID: <602119.c7800872650@nixpkgs.nixlore.dev>
 In-Reply-To: <602119@nixpkgs.nixlore.dev>
 References: <602119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602119#issuecomment-7729615191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602119#issuecomment-7800872650
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215091050.HEqOJYB1a8J4ccpu0_XzmoEbFbSDBu8Gb7xyR-3JxZ4@z>
 
 ## `nixpkgs-review` result
 
