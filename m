@@ -1,47 +1,15 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_26: 26.15.0 -> 26.15.1
-Date: Thu, 17 Dec 2026 13:36:46 +0000
-Message-ID: <603772.patch.611f667e3964@nixpkgs.nixlore.dev>
-In-Reply-To: <603772@nixpkgs.nixlore.dev>
-References: <603772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gssdp_1_6: enable strictDeps, structuredAttrs, modernize
+Date: Thu, 17 Dec 2026 13:37:06 +0000
+Message-ID: <602504.merged.1797514626@nixpkgs.nixlore.dev>
+In-Reply-To: <602504@nixpkgs.nixlore.dev>
+References: <602504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603772/commits/611f667e3964bf6fb3bd7f1e7e92051155cbb303
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602504
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v26.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/development/web/nodejs/v26.nix b/pkgs/development/web/nodejs/v26.nix
-index 832f21221928..91e71f978122 100644
---- a/pkgs/development/web/nodejs/v26.nix
-+++ b/pkgs/development/web/nodejs/v26.nix
-@@ -19,8 +19,8 @@ let
-       [ ];
- in
- buildNodejs {
--  version = "26.15.0";
--  sha256 = "b41e7fba2d7ecb25d3a6155bb6a4308023ac1df783e05ae078d3e24340235f4b";
-+  version = "26.15.1";
-+  sha256 = "d8c56403ffefb6540335541eb03261a3bb107ada6f4f5798b39890f35556e1f7";
-   patches =
-     (lib.optional (!(stdenv.hostPlatform.emulatorAvailable buildPackages)) (fetchpatch2 {
-       url = "https://raw.githubusercontent.com/buildroot/buildroot/2f0c31bffdb59fb224387e35134a6d5e09a81d57/package/nodejs/nodejs-src/0003-include-obj-name-in-shared-intermediate.patch";
-@@ -43,13 +43,6 @@ buildNodejs {
-       ./use-correct-env-in-tests.patch
-       ./bin-sh-node-run-v22.patch
-       ./use-nix-codesign.patch
--
--      # TODO: remove once upstream has caught up with updated histogram support
--      (fetchpatch2 {
--        url = "https://github.com/nodejs/node/commit/9f57d91e42c7400cf0a5d22ea2aface1e9077531.patch?full_index=1";
--        hash = "sha256-9mDytOz3MLHr/yUMmGELN6lp4PWrq5KqpfjyYejYjBQ=";
--        excludes = [ "deps/*" ];
--      })
-     ]
-     ++ gypPatches;
- }
+Merged into staging as 596be6be50cfd95943b61b7e32c374ef099e253a.
