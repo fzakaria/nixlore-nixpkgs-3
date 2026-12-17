@@ -1,80 +1,76 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Gimp: gimp: psd quick-mask path frees alpha channel name without bounds check
-Date: Thu, 17 Dec 2026 12:39:32 +0000
-Message-ID: <603746@nixpkgs.nixlore.dev>
+Subject: venomous-maker Grav before 1.19.3 SMTP Command Injection via SmtpClient Envelope Addresses
+Date: Thu, 17 Dec 2026 12:39:37 +0000
+Message-ID: <603747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603747
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4070)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4071)
 
-## [CVE-2026-154020](https://tracker.security.nixos.org/suggestions/by-id/95653) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-154020))
+## [CVE-2026-154200](https://tracker.security.nixos.org/suggestions/by-id/95684) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-154200))
 
-**5.5 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Local (L)
+**6.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Local (L)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): High (H)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**Gimp: gimp: psd quick-mask path frees alpha channel name without bounds check**
-A flaw was found in the file-psd plugin in GIMP. When loading a crafted PSD, the quick-mask channel path can read and free an alpha channel name pointer outside the bounds of the alpha_names array. Opening such a file can crash the plug-in.
+**venomous-maker Grav before 1.19.3 SMTP Command Injection via SmtpClient Envelope Addresses**
+venomous-maker Grav before 1.19.3 contains an SMTP command injection vulnerability in SmtpClient.send() in lib/net/smtp.grav that fails to reject carriage return or line feed characters in envelope addresses. Attackers supplying addresses passed to EmailMessage.from(), to(), cc() or bcc() can inject SMTP commands into MAIL FROM and RCPT TO lines to add recipients or send forged messages.
 
 ### References
 
-- [RHBZ#2600569](https://bugzilla.redhat.com/show_bug.cgi?id=2600569) (`issue-tracking`, `x_refsource_REDHAT`)
-- https://access.redhat.com/security/cve/CVE-2026-154020 (`x_refsource_REDHAT`, `vdb-entry`)
-- https://gitlab.gnome.org/GNOME/gimp/-/work_items/17056 (`exploit`)
-- https://gitlab.gnome.org/GNOME/gimp/-/commit/0a5a66b34e2d3f0a68d3c1932d544b54fb679a9b
+- https://github.com/venomous-maker/Grav/issues/3 (`issue-tracking`)
+- [Grav v1.19.3 Release Notes](https://github.com/venomous-maker/Grav/releases/tag/v1.19.3) (`release-notes`)
+- https://github.com/venomous-maker/Grav/blob/v1.19.2/lib/net/smtp.grav#L105-L109 (`technical-description`)
+- https://github.com/venomous-maker/Grav/blob/v1.19.2/lib/net/smtp.grav#L244-L250 (`technical-description`)
+- https://github.com/venomous-maker/Grav/commit/8407e70f33f560341d72cbbfb17c3095b3917faa (`patch`)
+- [VulnCheck Advisory: venomous-maker Grav before 1.19.3 SMTP Command Injection via SmtpClient Envelope Addresses](https://www.vulncheck.com/advisories/venomous-maker-grav-before-1.19.3-smtp-command-injection-via-smtpclient-envelope-addresses) (`third-party-advisory`)
 
 ## Affected packages
 
-- `gimp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gimp+in%3Atitle))
-  - 3.2.8@master
-  - 3.0.8@release-26.05
-  - 3.2.8@release-26.11
-- `gimp2` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gimp2+in%3Atitle))
-  - 2.10.38@release-26.05
-- `gimp3` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gimp3+in%3Atitle))
-  - 3.2.8@master
-  - 3.0.8@release-26.05
-  - 3.2.8@release-26.11
-- `gimpPlugins.gimp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gimpPlugins.gimp+in%3Atitle))
-  - 3.2.8@master
-  - 3.0.8@release-26.05
-  - 3.2.8@release-26.11
-- `gimp-with-plugins` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gimp-with-plugins+in%3Atitle))
-  - 3.2.8@master
-  - 3.0.8@release-26.05
-  - 3.2.8@release-26.11
-- `gimp2Plugins.gimp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gimp2Plugins.gimp+in%3Atitle))
-  - 2.10.38@release-26.05
-- `gimp2-with-plugins` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gimp2-with-plugins+in%3Atitle))
-  - 2.10.38@release-26.05
-- `gimp3-with-plugins` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gimp3-with-plugins+in%3Atitle))
-  - 3.2.8@master
-  - 3.0.8@release-26.05
-  - 3.2.8@release-26.11
+- `grav` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+grav+in%3Atitle))
+  - 1.7.53.5@master
+  - 1.7.53.5@release-26.05
+  - 1.7.53.5@release-26.11
 
 ## Affected package maintainers
 
-@jtojnar, @bddvlpr
+@rycee
 
 # Next steps
 
@@ -82,4 +78,4 @@ A flaw was found in the file-psd plugin in GIMP. When loading a crafted PSD, the
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/603746
+GitHub: https://github.com/NixOS/nixpkgs/issues/603747
