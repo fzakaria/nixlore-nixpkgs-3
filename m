@@ -1,44 +1,19 @@
-From: "Philipp Jungkamp" <philipp@jungkamp.dev>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kakoune: Run whole kakoune test suite
-Date: Thu, 17 Dec 2026 18:57:57 +0000
-Message-ID: <603884.patch.3e45d7ffc5cc@nixpkgs.nixlore.dev>
-In-Reply-To: <603884@nixpkgs.nixlore.dev>
-References: <603884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] autobrr: 1.92.0 -> 1.93.0
+Date: Thu, 17 Dec 2026 18:58:25 +0000
+Message-ID: <603883.r6398118312@nixpkgs.nixlore.dev>
+In-Reply-To: <603883@nixpkgs.nixlore.dev>
+References: <603883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603884/commits/3e45d7ffc5cc4275576500a29e7c8085f0bfbe7f
-X-GitHub-Login: pjungkamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603883#pullrequestreview-6398118312
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/kakoune/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/editors/kakoune/default.nix b/pkgs/applications/editors/kakoune/default.nix
-index c261ec8c3a6d..87f9082c990f 100644
---- a/pkgs/applications/editors/kakoune/default.nix
-+++ b/pkgs/applications/editors/kakoune/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  glibcLocalesUtf8,
-   fetchFromGitHub,
- }:
- 
-@@ -27,10 +28,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   enableParallelBuilding = true;
- 
--  doInstallCheck = true;
--  installCheckPhase = ''
--    $out/bin/kak -ui json -e "kill 0"
--  '';
-+  doCheck = true;
-+  preCheck = "export LC_ALL=en_US.UTF-8";
-+  nativeCheckInputs = lib.optionals stdenv.hostPlatform.isGnu [glibcLocalesUtf8];
- 
-   postInstall = ''
-     # make share/kak/autoload a directory, so we can use symlinkJoin with plugins
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: connor-grady <connor-grady@users.noreply.github.com>
