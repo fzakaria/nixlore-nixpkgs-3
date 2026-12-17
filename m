@@ -1,19 +1,30 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grimoire-deadlock: 1.35.1 -> 1.36.0
-Date: Thu, 17 Dec 2026 16:41:39 +0000
-Message-ID: <602324.r6395660249@nixpkgs.nixlore.dev>
-In-Reply-To: <602324@nixpkgs.nixlore.dev>
-References: <602324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] dropbear: 2026.91 -> 2026.92; dropbear: new maintainer
+Date: Thu, 17 Dec 2026 16:43:23 +0000
+Message-ID: <603832.c7813226857@nixpkgs.nixlore.dev>
+In-Reply-To: <603832@nixpkgs.nixlore.dev>
+References: <603832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602324#pullrequestreview-6395660249
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603832#issuecomment-7813226857
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@debtquity wants to merge this PR.
 
-Looks good. Thanks.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: debtquity is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :x: debtquity is a maintainer of all touched packages on the release-26.05 branch.
 
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+:x: Pull Request could not be merged (#305350)
