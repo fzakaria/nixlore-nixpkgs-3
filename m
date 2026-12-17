@@ -1,51 +1,63 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dcm2bids: init at 3.3.1
-Date: Thu, 17 Dec 2026 19:53:56 +0000
-Message-ID: <603903@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dcm2bids: init at 3.3.1
+Date: Thu, 17 Dec 2026 19:53:57 +0000
+Message-ID: <603903.patch.e4edf9e43a6d@nixpkgs.nixlore.dev>
+In-Reply-To: <603903@nixpkgs.nixlore.dev>
+References: <603903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603903/commits/e4edf9e43a6daddf377717a02eee2dc45641ec2c
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Init [dcm2bids](https://unfmontreal.github.io/Dcm2Bids/latest/), a confihigh-level DICOM-to-BIDS converter built on `dcm2niix`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603903
-base-commit: 207d2413a6ee50ae9bba59bdc207e794926a0261
+ pkgs/by-name/dc/dcm2bids/package.nix | 38 ++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/dc/dcm2bids/package.nix
+
+diff --git a/pkgs/by-name/dc/dcm2bids/package.nix b/pkgs/by-name/dc/dcm2bids/package.nix
+new file mode 100644
+index 000000000000..b7f8a1503181
+--- /dev/null
++++ b/pkgs/by-name/dc/dcm2bids/package.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  dcm2niix,
++}:
++
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "dcm2-bids";
++  version = "3.3.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "UNFmontreal";
++    repo = "Dcm2Bids";
++    tag = finalAttrs.version;
++    hash = "sha256-IPXevRDE3xHJVpqBt+BqOxte3mnbc2uJI0JXTf5YvBI=";
++  };
++
++  build-system = [
++    python3Packages.setuptools
++  ];
++
++  propagatedBuildInputs = [ dcm2niix ];
++
++  pythonImportsCheck = [
++    "dcm2bids"
++  ];
++
++  meta = {
++    description = "Reorganise NIfTI files from dcm2niix into the Brain Imaging Data Structure";
++    homepage = "https://unfmontreal.github.io/Dcm2Bids";
++    changelog = "https://github.com/UNFmontreal/Dcm2Bids/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ bcdarwin ];
++    mainProgram = "dcm2bids";
++  };
++})
