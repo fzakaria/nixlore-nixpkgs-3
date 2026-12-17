@@ -1,27 +1,17 @@
-From: "DuskyElf" <DuskyElf@users.noreply.github.com>
+From: "ThanePatrol" <ThanePatrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/wezterm: init
-Date: Thu, 17 Dec 2026 08:00:35 +0000
-Message-ID: <599780.rc4958977959@nixpkgs.nixlore.dev>
-In-Reply-To: <599780.patch.92abde81519d@nixpkgs.nixlore.dev>
-References: <599780@nixpkgs.nixlore.dev> <599780.patch.92abde81519d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thrift-ls: 0.2.12 -> 0.2.13
+Date: Thu, 17 Dec 2026 08:01:41 +0000
+Message-ID: <602315.r6387250928@nixpkgs.nixlore.dev>
+In-Reply-To: <602315@nixpkgs.nixlore.dev>
+References: <602315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#discussion_r4958977959
-X-GitHub-Login: DuskyElf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602315#pullrequestreview-6387250928
+X-GitHub-Login: ThanePatrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/wezterm.nix b/nixos/modules/programs/wezterm.nix
-> @@ -0,0 +1,132 @@
-> [...]
-> +
-> +        colorScheme = mkStringOption "the used color_scheme" "FunForrest";
-> +
-> +        enable = lib.mkEnableOption "wezterm, a GPU-accelerated cross-platform terminal emulator";
-> +
-> +        package = lib.mkPackageOption pkgs "wezterm" { };
-> +
-> +        fontSize = mkIntOption 10 "wetzterms font_size";
+Approved.
 
-typo: `wetzterms` should be `wezterm`
+Reviewed-by: ThanePatrol <ThanePatrol@users.noreply.github.com>
