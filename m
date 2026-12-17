@@ -1,95 +1,51 @@
-From: "Adam Dinwoodie" <adam@dinwoodie.org>
+From: "luc65r" <luc65r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kakounePlugins.hop-kak: avoid leaveDotGit for hash stability
-Date: Thu, 17 Dec 2026 11:03:53 +0000
-Message-ID: <603638.patch.494c4ff72722@nixpkgs.nixlore.dev>
-In-Reply-To: <603638@nixpkgs.nixlore.dev>
-References: <603638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] ocamlPackages.dolmen: 0.10 -> 0.11, alt-ergo: 2.6.5 -> 2.7.0pre3, colibri2: 0.6 -> 0.7.1, why3find: 1.3.1 -> 1.4.0
+Date: Thu, 17 Dec 2026 11:06:01 +0000
+Message-ID: <603639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603638/commits/494c4ff727227f304020ed1af97f21bf63cda640
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603639
+X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using leaveDotGit with fetchgit makes it difficult to make a source
-package reproducible because the contents of the .git directory are
-unstable.  Drop leaveDotGit from the the build of hop-kak's source, and
-provide a fake git executable at build time that provides the same
-information as hop-kak's build script expects without relying on a .git
-directory existing.
+## Things done
 
-At least on x86_64-linux, the output derivation is byte-for-byte
-identical before and after this change.
+Dolmen is a central library, so I had to update the dependent packages.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../editors/kakoune/plugins/overrides.nix     | 35 +++++++++++++------
- 1 file changed, 24 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/applications/editors/kakoune/plugins/overrides.nix b/pkgs/applications/editors/kakoune/plugins/overrides.nix
-index 088ca3af6df5..aef96dab43b2 100644
---- a/pkgs/applications/editors/kakoune/plugins/overrides.nix
-+++ b/pkgs/applications/editors/kakoune/plugins/overrides.nix
-@@ -15,6 +15,7 @@
-   lua5_5,
-   plan9port,
-   rustPlatform,
-+  writeShellApplication,
- }:
- 
- self: super: {
-@@ -153,24 +154,36 @@ self: super: {
-     '';
-   });
- 
--  hop-kak = rustPlatform.buildRustPackage {
-+  hop-kak = rustPlatform.buildRustPackage (finalAttrs: {
-     pname = "hop-kak";
-     version = "0.2.0";
- 
-     src = fetchgit {
-       url = "https://git.sr.ht/~hadronized/hop.kak";
-       rev = "7314ec64809a69e0044ba7ec57a18b43e3b5f005";
--      sha256 = "stmGZQU0tp+5xxrexKMzwSwHj5F/F4HzDO9BorNWC3w=";
--
--      # this package uses git to put the commit hash in the
--      # help dialog, so leave the .git folder so the command
--      # succeeds.
--      leaveDotGit = true;
-+      hash = "sha256-/J1iOkM+fkWXGYmzSS72mcBjY2Ew9Rx48I6cO+wlk3E=";
-     };
- 
--    nativeBuildInputs = [
--      git
--    ];
-+    # build.rs runs `git` to get the revision to use in the help text.  We
-+    # don't want to keep the .git directory in the src output, so instead
-+    # provide a fake git package at runtime that provides the same information
-+    # when invoked as expected, and errors out otherwise.
-+    nativeBuildInputs = let
-+      fakeGit = writeShellApplication {
-+        name = "git";
-+        text = ''
-+          if (( $# == 3 )) && [[ "$1" = rev-parse && "$2" = --short && "$3" = HEAD ]]; then
-+              printf '%s\n' ${lib.escapeShellArg (lib.sources.shortRev finalAttrs.src.rev)}
-+          else
-+              echo 'fake git wrapper called with unexpected arguments:' >&2
-+              printf '%q ' "$@" >&2
-+              printf '\n' >&2
-+              exit 64 # EX_USAGE
-+          fi
-+        '';
-+      };
-+    in
-+    [ fakeGit ];
- 
-     cargoHash = "sha256-cgUBa0rgfJFnosCgD20G1rlOl/nyXJ9bA9SSf4BuqAs=";
- 
-@@ -186,7 +199,7 @@ self: super: {
-       maintainers = with lib.maintainers; [ oleina ];
-       platforms = lib.platforms.all;
-     };
--  };
-+  });
- 
-   quickscope-kak = buildKakounePluginFrom2Nix rec {
-     pname = "quickscope-kak";
+GitHub: https://github.com/NixOS/nixpkgs/pull/603639
+base-commit: ba1ce10e295466d826ff50e4c5a13a30dc81477e
