@@ -1,31 +1,15 @@
-From: "Kevin Amado" <kamadorueda@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] drill: add kamadorueda to maintainers
-Date: Thu, 17 Dec 2026 21:49:24 +0000
-Message-ID: <603957.patch.cbc022f2a339@nixpkgs.nixlore.dev>
-In-Reply-To: <603957@nixpkgs.nixlore.dev>
-References: <603957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/vaultwarden: fix backup permissions
+Date: Thu, 17 Dec 2026 21:49:26 +0000
+Message-ID: <603753.c7822184565@nixpkgs.nixlore.dev>
+In-Reply-To: <603753@nixpkgs.nixlore.dev>
+References: <603753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603957/commits/cbc022f2a339997c2222fb1b7b98ec12d5d342cd
-X-GitHub-Login: kamadorueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603753#issuecomment-7822184565
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code
----
- pkgs/by-name/dr/drill/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/dr/drill/package.nix b/pkgs/by-name/dr/drill/package.nix
-index 5607bf663c7f..a949c7550eb2 100644
---- a/pkgs/by-name/dr/drill/package.nix
-+++ b/pkgs/by-name/dr/drill/package.nix
-@@ -51,6 +51,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     homepage = "https://github.com/fcsonline/drill";
-     changelog = "https://github.com/fcsonline/drill/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ kamadorueda ];
-     mainProgram = "drill";
-   };
- })
+Yeah, I don't know, maybe I get myself together and delete it with the next major issue 😂 Thanks for the fix anyhow!
