@@ -1,72 +1,37 @@
-From: "suorcd" <suorcd@users.noreply.github.com>
+From: "suorcd" <github@bobot.lol>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] angie: 1.12.6 -> 1.12.7
-Date: Thu, 17 Dec 2026 01:01:46 +0000
-Message-ID: <603468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] angie: 1.12.6 -> 1.12.7
+Date: Thu, 17 Dec 2026 01:01:47 +0000
+Message-ID: <603468.patch.cafebc5e8a19@nixpkgs.nixlore.dev>
+In-Reply-To: <603468@nixpkgs.nixlore.dev>
+References: <603468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603468/commits/cafebc5e8a19092350039b8538b98c14f079663e
 X-GitHub-Login: suorcd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump angie from 1.12.6 to 1.12.7, changing only the `version` and the source `hash` in `pkgs/servers/http/angie/default.nix`.
-
-Upstream release notes are at https://en.angie.software/news/releases/angie-1-12-7/ and the release tag is https://github.com/webserver-llc/angie/releases/tag/Angie-1.12.7.
-
-> Security: processing of a specially crafted file by the MP4 module could result in a buffer overflow, allowing an attacker to corrupt worker process memory (CVE-2026-141138); the fix was ported from nginx 1.31.11.
-
-> Security: when proxying over FastCGI, SCGI, or uwsgi with the "underscores_in_headers" directive enabled, a request containing two headers whose names differed only in a hyphen versus an underscore (for example, "X-Foo" and "X_Foo") could result in a buffer overflow, allowing an attacker to corrupt worker process memory (CVE-2026-141132); the fix was ported from nginx 1.31.11.
-
-###### Test results
-
-- `nix build .#angie` succeeded on x86_64-linux and `./result/bin/angie -v` reports `Angie/1.12.7`
-- all three `passthru.tests` passed, 42 `must succeed` and 3 `must fail` steps, 0 failures
-- `angie.passthru.tests.angie.basic`, `angie.passthru.tests.angie.http3` and `angie.passthru.tests.angie-api`, the last asserting that `.angie.version` is `1.12.7`
-- test script finished in 13.12 s, 15.84 s and 26.30 s
-
-###### Notes
-
-- both patches inherited from `pkgs/servers/http/nginx/generic.nix` still apply, at the same offsets as 1.12.6
-- a backport is wanted, since this release carries security fixes
-- #558139 inserts a line directly above `version`, so whichever of the two merges second needs a one-line rebase
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 Assisted-by: Hermes Agent (deepseek-v4.1-flash)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603468
-base-commit: ac09882257a6a58c2bfafd56225b0185adca5574
+ pkgs/servers/http/angie/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/angie/default.nix b/pkgs/servers/http/angie/default.nix
+index 861a6e6b3aaf..72de2829f9e7 100644
+--- a/pkgs/servers/http/angie/default.nix
++++ b/pkgs/servers/http/angie/default.nix
+@@ -9,11 +9,11 @@
+ 
+ callPackage ../nginx/generic.nix args rec {
+   pname = "angie";
+-  version = "1.12.6";
++  version = "1.12.7";
+ 
+   src = fetchurl {
+     url = "https://download.angie.software/files/angie-${version}.tar.gz";
+-    hash = "sha256-blh1qeQlEZ8mSZh27BARX9hNLmMvQh4pnbAULDHWsV4=";
++    hash = "sha256-XEJr2pfSBqqYqUofrhANTnjxMqlnVxkibIRlHRY/PqM=";
+   };
+ 
+   configureFlags = lib.optionals withAcme [
