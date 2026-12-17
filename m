@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_100/100]_leancrypto:_init_at_1.9.1,_gnutls:_build_with_l?= =?utf-8?q?eancrypto_for_PQC_(#38=E2=80=A6?=
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.7d6a618dd2b9@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] orbiscreen: init at 0.53.3
+Date: Thu, 17 Dec 2026 22:15:01 +0000
+Message-ID: <603919.rc4969978935@nixpkgs.nixlore.dev>
+In-Reply-To: <603919.patch.7891673d4d7c@nixpkgs.nixlore.dev>
+References: <603919@nixpkgs.nixlore.dev> <603919.patch.7891673d4d7c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/7d6a618dd2b9576ec6fbd3e96909ac7f1b51c48d
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603919#discussion_r4969978935
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7d6a618dd2b9576ec6fbd3e96909ac7f1b51c48d is a merge and has no patch of its own.]
+> diff --git a/pkgs/by-name/or/orbiscreen/Cargo.lock b/pkgs/by-name/or/orbiscreen/Cargo.lock
+
+Is the upstream lockfile insufficient for whatever reason? Committing lockfiles into Nixpkgs itself is very frowned upon when avoidable, as they contribute significantly to the size of the tarball.
