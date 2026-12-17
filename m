@@ -1,31 +1,57 @@
-From: "rntpts" <git@rntpts.de>
+From: "Shrub24" <Shrub24@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] readeck: enable structuredAttrs
-Date: Tue, 22 Dec 2026 00:24:02 +0000
-Message-ID: <605781.patch.323934f8717a@nixpkgs.nixlore.dev>
-In-Reply-To: <605781@nixpkgs.nixlore.dev>
-References: <605781@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] opentodo: init at 1.25.1
+Date: Thu, 17 Dec 2026 00:44:30 +0000
+Message-ID: <603465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605781/commits/323934f8717adb0ff35a49630c2d789bd076742f
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603465
+X-GitHub-Login: Shrub24
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217004430.ujjdV9UyTaTPLGQ-5sIpgdazHkqFAbW7AFe4etS3dF0@z>
+
+[OpenTodo](https://github.com/OpenTodoApp/OpenTodo) is a self-hosted, offline-first task manager under AGPL-3.0, a single Go server with an embedded web app. Users install the web app on their phones, and the server also offers CalDAV and MCP, and also ships ot, a command-line client. I've asked the upstream maintainer for their input and permission in https://github.com/OpenTodoApp/OpenTodo/issues/3136
+
+The PR adds:
+- opentodo: the server (cmd/opentodo), with the web app built from source and embedded.
+- opentodo-cli: the ot client (cmd/ot). It takes its version, source and vendorHash from opentodo
+- services.opentodo: a NixOS module with a VM test.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/re/readeck/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/re/readeck/package.nix b/pkgs/by-name/re/readeck/package.nix
-index ed37121b1f0d..7e63eb3db364 100644
---- a/pkgs/by-name/re/readeck/package.nix
-+++ b/pkgs/by-name/re/readeck/package.nix
-@@ -79,6 +79,8 @@ buildGoModule (finalAttrs: {
-     updateScript = nix-update-script { };
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Web application that lets you save the readable content of web pages you want to keep forever";
-     mainProgram = "readeck";
+GitHub: https://github.com/NixOS/nixpkgs/pull/603465
+base-commit: 3de88a443f4da475edc6cc4ef6ffe79dde803399
