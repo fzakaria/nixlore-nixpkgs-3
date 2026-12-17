@@ -1,73 +1,251 @@
 From: "Lucas Ransan" <lucas@ransan.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] ocamlPackages.flint: 0.4.2 -> 0.5.0
-Date: Thu, 17 Dec 2026 11:06:04 +0000
-Message-ID: <603639.patch.0617facb63b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] ocamlPackages.dolmen: 0.10 -> 0.11
+Date: Thu, 17 Dec 2026 11:06:05 +0000
+Message-ID: <603639.patch.100442443a6b@nixpkgs.nixlore.dev>
 In-Reply-To: <603639@nixpkgs.nixlore.dev>
 References: <603639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603639/commits/0617facb63b812738722d0d1c333c74e75955287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603639/commits/100442443a6b2453a0ca50c3bdd0d50a3b0ab458
 X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/flint/default.nix           | 23 +++++++++++++++----
- 1 file changed, 18 insertions(+), 5 deletions(-)
+ .../ocaml-modules/dolmen/default.nix          |  23 ++-
+ .../dolmen/linol-common-migration.patch       | 137 ------------------
+ .../development/ocaml-modules/dolmen/loop.nix |   2 +
+ pkgs/development/ocaml-modules/dolmen/lsp.nix |   2 -
+ 4 files changed, 18 insertions(+), 146 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/dolmen/linol-common-migration.patch
 
-diff --git a/pkgs/development/ocaml-modules/flint/default.nix b/pkgs/development/ocaml-modules/flint/default.nix
-index c7b56fb2ecf3..5f2c1c44b08c 100644
---- a/pkgs/development/ocaml-modules/flint/default.nix
-+++ b/pkgs/development/ocaml-modules/flint/default.nix
-@@ -1,23 +1,29 @@
+diff --git a/pkgs/development/ocaml-modules/dolmen/default.nix b/pkgs/development/ocaml-modules/dolmen/default.nix
+index 559e531b2914..62c6c39077a2 100644
+--- a/pkgs/development/ocaml-modules/dolmen/default.nix
++++ b/pkgs/development/ocaml-modules/dolmen/default.nix
+@@ -1,32 +1,41 @@
  {
    lib,
-   buildDunePackage,
--  fetchzip,
+-  fetchurl,
 +  fetchFromGitHub,
- 
-   flint-c,
-   zarith,
-   ctypes,
-   dune-configurator,
-+  camlid,
+   buildDunePackage,
+   menhir,
+   menhirLib,
+   fmt,
+   hmap,
+   qcheck,
++  uutf,
 +  dune-site,
  }:
  
  buildDunePackage (finalAttrs: {
-   pname = "flint";
--  version = "0.4.2";
-+  version = "0.5.0";
+   pname = "dolmen";
+-  version = "0.10";
++  version = "0.11";
  
-   __structuredAttrs = true;
- 
--  src = fetchzip {
--    url = "https://github.com/bobot/ocaml-flint/releases/download/0.4.2/flint-0.4.2.tbz";
--    hash = "sha256-dZiznSROdHrQdqgxu8wXtBiQE0gCnHQjbQ+QDzCdygo=";
-+  minimalOCamlVersion = "4.14";
-+
+-  src = fetchurl {
+-    url = "https://github.com/Gbury/dolmen/releases/download/v${finalAttrs.version}/dolmen-${finalAttrs.version}.tbz";
+-    hash = "sha256-xchfd+OSTzeOjYLxZu7+QTG04EG/nN7KRnQQ8zxx+mE=";
 +  src = fetchFromGitHub {
-+    owner = "bobot";
-+    repo = "ocaml-flint";
-+    tag = finalAttrs.version;
-+    hash = "sha256-YYVQop5AijTzG4Pf31FsUT/jvlzOhvjpLQOv7je6IB8=";
++    owner = "Gbury";
++    repo = "dolmen";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-vdnE/kqRF/c/ZdPLeE9mBuNYhOzdIw/ABPChfRydFk8=";
    };
  
-   dontConfigure = true; # ./configure directory
-@@ -27,8 +33,15 @@ buildDunePackage (finalAttrs: {
-     zarith
-     ctypes
-     dune-configurator
-+    camlid
+-  nativeBuildInputs = [ menhir ];
++  nativeBuildInputs = [
++    menhir
 +  ];
 +
-+  checkInputs = [
+   propagatedBuildInputs = [
 +    dune-site
+     menhirLib
+     fmt
+     hmap
++    uutf
    ];
  
-+  doCheck = true;
-+
-   meta = {
-     description = "OCaml stubs for Flint2, Arb, Antic, Calcium";
-     homepage = "https://github.com/bobot/ocaml-flint";
+   # Tests fail with menhir ≥ 20260122
+-  doCheck = false;
++  #doCheck = false;
+ 
+   checkInputs = [ qcheck ];
+ 
+diff --git a/pkgs/development/ocaml-modules/dolmen/linol-common-migration.patch b/pkgs/development/ocaml-modules/dolmen/linol-common-migration.patch
+deleted file mode 100644
+index cad42e5eb8a3..000000000000
+--- a/pkgs/development/ocaml-modules/dolmen/linol-common-migration.patch
++++ /dev/null
+@@ -1,137 +0,0 @@
+-diff --git i/src/lsp/diagnostic.ml w/src/lsp/diagnostic.ml
+-index 149cde11..bd93298a 100644
+---- i/src/lsp/diagnostic.ml
+-+++ w/src/lsp/diagnostic.ml
+-@@ -1,13 +1,12 @@
+--
+- (* This file is free software, part of dolmen. See file "LICENSE" for more information *)
+- 
+--type t = Lsp.Types.Diagnostic.t
+-+type t = Linol__.Common_.Lsp.Types.Diagnostic.t
+- 
+- let lsp_pos line character =
+--  Lsp.Types.Position.create ~line ~character
+-+  Linol__.Common_.Lsp.Types.Position.create ~line ~character
+- 
+- let lsp_range start end_ =
+--  Lsp.Types.Range.create ~start ~end_
+-+  Linol__.Common_.Lsp.Types.Range.create ~start ~end_
+- 
+- let start_pos = lsp_pos 1 1
+- let start_range = lsp_range start_pos start_pos
+-@@ -23,17 +22,15 @@ let range_of_loc = function
+-         (lsp_pos (l.stop_line - 1) l.stop_column)
+- 
+- let warn ?loc message =
+--  Lsp.Types.Diagnostic.create ()
+-+  Linol__.Common_.Lsp.Types.Diagnostic.create ()
+-     ~range:(range_of_loc loc)
+-     ~severity:Warning
+-     ~source:"dolmenls"
+-     ~message
+- 
+- let error ?loc message =
+--  Lsp.Types.Diagnostic.create ()
+-+  Linol__.Common_.Lsp.Types.Diagnostic.create ()
+-     ~range:(range_of_loc loc)
+-     ~severity:Error
+-     ~source:"dolmenls"
+-     ~message
+--
+--
+-diff --git i/src/lsp/main.ml w/src/lsp/main.ml
+-index 8d6fc760..b52dd25c 100644
+---- i/src/lsp/main.ml
+-+++ w/src/lsp/main.ml
+-@@ -3,7 +3,7 @@
+- 
+- let run () =
+-   let s = new Server.dolmen_lsp_server in
+--  let server = Linol_lwt.Jsonrpc2.create_stdio s in
+-+  let server = Linol_lwt.Jsonrpc2.create_stdio ~env:() s in
+-   let task = Linol_lwt.Jsonrpc2.run server in
+-   match Linol_lwt.run task with
+-   | () -> ()
+-diff --git i/src/lsp/server.ml w/src/lsp/server.ml
+-index e895cc6a..a01ed9fb 100644
+---- i/src/lsp/server.ml
+-+++ w/src/lsp/server.ml
+-@@ -44,25 +44,28 @@ class dolmen_lsp_server =
+-   object(self)
+-     inherit Linol_lwt.Jsonrpc2.server
+- 
+-+    method spawn_query_handler f = Linol_lwt.spawn f
+-+
+-     (* one env per document *)
+--    val buffers: (Lsp.Types.DocumentUri.t, State.t) Hashtbl.t = Hashtbl.create 32
+-+    val buffers: (Linol__.Common_.Lsp.Types.DocumentUri.t, State.t) Hashtbl.t = Hashtbl.create 32
+- 
+-     (* A list of include statements of the prelude files *)
+-     val mutable prelude = []
+- 
+-     method! config_sync_opts =
+-       (* configure how sync happens *)
+--      let change = Lsp.Types.TextDocumentSyncKind.Incremental in
+--      (* Lsp.Types.TextDocumentSyncKind.Full *)
+--      Lsp.Types.TextDocumentSyncOptions.create ~openClose:true ~change
+--        ~save:(Lsp.Types.SaveOptions.create ~includeText:false ())
+-+      let change = Linol__.Common_.Lsp.Types.TextDocumentSyncKind.Incremental in
+-+      (* Linol__.Common_.Lsp.Types.TextDocumentSyncKind.Full *)
+-+      Linol__.Common_.Lsp.Types.TextDocumentSyncOptions.create ~openClose:true ~change
+-+        ~save:(`SaveOptions (Linol__.Common_.Lsp.Types.SaveOptions.create ~includeText:false ()))
+-         ()
+- 
+-     method private _on_doc
+-         ~(notify_back:Linol_lwt.Jsonrpc2.notify_back)
+--        (uri:Lsp.Types.DocumentUri.t) (contents:string) =
+-+        (uri:Linol__.Common_.Lsp.Types.DocumentUri.t) (contents:string) =
+-       (* TODO: unescape uri/translate it to a correct path ? *)
+--      match Loop.process prelude (preprocess_uri uri) (Some contents) with
+-+      let uri_path = Linol__.Common_.Lsp.Uri.to_path uri in
+-+      match Loop.process prelude (preprocess_uri uri_path) (Some contents) with
+-       | Ok state ->
+-         let diags = State.get State.diagnostics state in
+-         Hashtbl.replace buffers uri state;
+-@@ -79,9 +82,9 @@ class dolmen_lsp_server =
+-       self#_on_doc ~notify_back d.uri new_content
+- 
+-     method! on_notification_unhandled
+--        ~notify_back:_ (n:Lsp.Client_notification.t) =
+-+        ~notify_back:_ (n:Linol__.Common_.Lsp.Client_notification.t) =
+-       match n with
+--      | Lsp.Client_notification.ChangeConfiguration { settings; } ->
+-+      | Linol__.Common_.Lsp.Client_notification.ChangeConfiguration { settings; } ->
+-         begin try
+-             prelude <- mk_prelude (parse_settings settings);
+-             Linol_lwt.Jsonrpc2.IO.return ()
+-@@ -89,7 +92,7 @@ class dolmen_lsp_server =
+-             Linol_lwt.Jsonrpc2.IO.failwith s
+-         end
+-       | _ ->
+--        Lwt.return ()
+-+        Linol_lwt.Jsonrpc2.IO.return ()
+- 
+-     method on_notif_doc_did_close ~notify_back d =
+-       Hashtbl.remove buffers d.uri;
+-diff --git i/src/lsp/state.ml w/src/lsp/state.ml
+-index f3e89640..3f8a36ab 100644
+---- i/src/lsp/state.ml
+-+++ w/src/lsp/state.ml
+-@@ -45,7 +45,7 @@ let warn ?file:_ ?loc t warn payload =
+-   in
+-   Format.kfprintf (fun _ ->
+-       let msg = Format.flush_str_formatter () in
+--      let d = Diagnostic.warn ~loc msg in
+-+      let d = Diagnostic.warn ~loc (`String msg) in
+-       add_diag d t) Format.str_formatter "%a"
+-     Dolmen_loop.Report.Warning.print (warn, payload)
+- 
+-@@ -67,7 +67,7 @@ let error ?file:_ ?loc t err payload =
+-   (* Print the error message *)
+-   Format.kfprintf (fun _ ->
+-       let msg = Format.flush_str_formatter () in
+--      let d = Diagnostic.error ~loc msg in
+-+      let d = Diagnostic.error ~loc (`String msg) in
+-       add_diag d t) Format.str_formatter "%a"
+-     Dolmen_loop.Report.Error.print (err, payload)
+- 
+diff --git a/pkgs/development/ocaml-modules/dolmen/loop.nix b/pkgs/development/ocaml-modules/dolmen/loop.nix
+index 9ffea0980c41..0ee207290e8a 100644
+--- a/pkgs/development/ocaml-modules/dolmen/loop.nix
++++ b/pkgs/development/ocaml-modules/dolmen/loop.nix
+@@ -6,6 +6,7 @@
+   dolmen_type,
+   gen,
+   pp_loc,
++  zarith,
+   mdx,
+ }:
+ 
+@@ -29,6 +30,7 @@ buildDunePackage {
+     dolmen_type
+     gen
+     pp_loc
++    zarith
+   ];
+ 
+   doCheck = true;
+diff --git a/pkgs/development/ocaml-modules/dolmen/lsp.nix b/pkgs/development/ocaml-modules/dolmen/lsp.nix
+index 2058432b5ded..0e55b3a6232f 100644
+--- a/pkgs/development/ocaml-modules/dolmen/lsp.nix
++++ b/pkgs/development/ocaml-modules/dolmen/lsp.nix
+@@ -14,8 +14,6 @@ buildDunePackage {
+   pname = "dolmen_lsp";
+   inherit (dolmen) src version;
+ 
+-  patches = [ ./linol-common-migration.patch ];
+-
+   buildInputs = [
+     dolmen
+     dolmen_loop
