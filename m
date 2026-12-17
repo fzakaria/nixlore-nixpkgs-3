@@ -1,8 +1,8 @@
 From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [Backport release-26.05] dropbear: 2026.91 -> 2026.92; dropbear: new maintainer
-Date: Thu, 17 Dec 2026 16:58:52 +0000
-Message-ID: <603832.closed.1797526732@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 16:58:56 +0000
+Message-ID: <603832.reopened.1797526736@nixpkgs.nixlore.dev>
 In-Reply-To: <603832@nixpkgs.nixlore.dev>
 References: <603832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
