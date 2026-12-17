@@ -1,50 +1,18 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "shadow-x78" <shadow-x78@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] erlang: set default version to 29
-Date: Thu, 17 Dec 2026 19:11:15 +0000
-Message-ID: <603892@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] orbiscreen: init at 0.53.3
+Date: Thu, 17 Dec 2026 20:43:15 +0000
+Message-ID: <603919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603892
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603919
+X-GitHub-Login: shadow-x78
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217191115.eg18yAe0-RdZKnNvSq9xfsX064GhPs8sA-JK0sCOpjs@z>
+Message-ID: <20261217204315.Ih6l0aIJfkBkPXUzTq7xwhcAtsApQrsHJNI8iBYvcas@z>
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Adds Orbiscreen, a Linux host app for using Android devices as secondary displays, with its Qt 6 GUI, GStreamer pipeline and EVDI/KWin backends.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603892
-base-commit: ead104aee68cd1c5ef63f5fa7c39efdc8bc3d139
+GitHub: https://github.com/NixOS/nixpkgs/pull/603919
+base-commit: bf739b22bcdea90da7c80cbff4fbdf1ebb53c26c
