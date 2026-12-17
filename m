@@ -1,31 +1,27 @@
 From: "paumr" <paumr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Update hans to version 2.0.0 and harden the module
-Date: Thu, 17 Dec 2026 16:38:12 +0000
-Message-ID: <602901.rc4965534432@nixpkgs.nixlore.dev>
-In-Reply-To: <602901.patch.d1ae6de0887d@nixpkgs.nixlore.dev>
-References: <602901@nixpkgs.nixlore.dev> <602901.patch.d1ae6de0887d@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 16:54:39 +0000
+Message-ID: <602901.r6394457636@nixpkgs.nixlore.dev>
+In-Reply-To: <602901@nixpkgs.nixlore.dev>
+References: <602901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602901#discussion_r4965534432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602901#pullrequestreview-6394457636
 X-GitHub-Login: paumr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217163812.QGkoKejETiVv3s6rE5U_YgdbByFHj1RC_1socSkb554@z>
+Message-ID: <20261217165439.qv2bGdixiqDFkDMbgMCPVJ_kE7m94pxdrg69K0HrrQU@z>
 
-> diff --git a/pkgs/by-name/ha/hans/package.nix b/pkgs/by-name/ha/hans/package.nix
-> @@ -1,44 +1,48 @@
-> [...]
->      '';
->      homepage = "https://code.gerade.org/hans/";
-> -    license = lib.licenses.gpl3Plus;
-> -    platforms = lib.platforms.linux;
-> +    changelog = "https://github.com/friedrich/hans/blob/v${finalAttrs.version}/CHANGES";
-> +    license = lib.licenses.mit;
-> +    platforms =
-> +      lib.platforms.linux ++ lib.platforms.darwin ++ lib.platforms.freebsd ++ lib.platforms.openbsd;
+Changes requested.
 
-is there a platform you are not supporting? if not, you can use:
-``` nix
-platforms = lib.platforms.all;
-```
+Hi,
+
+first of all: thanks for your contribution (and for picking up the nix maintenance of your own tool!).
+
+some of my comments are nits - feel free to ignore them.
+
+General note regarding nix contributions:
+As you could see the CI was not happy about your merge commit: https://github.com/NixOS/nixpkgs/actions/runs/49899509687/job/153782533243?pr=602901
+
+It would be nice if you could remove the merge commit & rebase on the current master.
