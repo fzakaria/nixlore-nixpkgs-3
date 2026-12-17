@@ -1,51 +1,49 @@
-From: "markasoftware" <markasoftware@users.noreply.github.com>
+From: "Mark Polyakov" <mark@markasoftware.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tinfoil-cli: 0.14.7 -> 0.19.40
-Date: Thu, 17 Dec 2026 07:13:23 +0000
-Message-ID: <603532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tinfoil-cli: 0.14.7 -> 0.19.40
+Date: Thu, 17 Dec 2026 07:13:24 +0000
+Message-ID: <603532.patch.4d3679fde679@nixpkgs.nixlore.dev>
+In-Reply-To: <603532@nixpkgs.nixlore.dev>
+References: <603532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603532/commits/4d3679fde6791f89664abab94059559f5bb636f3
 X-GitHub-Login: markasoftware
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Auto update script + disable a couple new tests that can't easily run in the sandbox.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603532
-base-commit: 9b8b26614eefc226378d68689c855f1a564d5013
+ pkgs/by-name/ti/tinfoil-cli/package.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ti/tinfoil-cli/package.nix b/pkgs/by-name/ti/tinfoil-cli/package.nix
+index 87cd3b02c8a1..45a4499b9da7 100644
+--- a/pkgs/by-name/ti/tinfoil-cli/package.nix
++++ b/pkgs/by-name/ti/tinfoil-cli/package.nix
+@@ -7,19 +7,21 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "tinfoil-cli";
+-  version = "0.14.7";
++  version = "0.19.40";
+ 
+   src = fetchFromGitHub {
+     owner = "tinfoilsh";
+     repo = "tinfoil-cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-csFYToNR1CyVNtrXxdFJ90qAotWa/EDcRE2rvC/MG18=";
++    hash = "sha256-duXaQmMV803MSRPjx+gwc0AuSR1DlPKMN/Q8NY7xeXg=";
+   };
+ 
+-  vendorHash = "sha256-VyZfBhmbH8PiY4RE7e6XFrYztSRzFo3BzFFcf4QcU34=";
++  vendorHash = "sha256-Hvt4XjR0DJwptvQRd5QCCbNl06VlsB8bYEQFUBnr3EU=";
+ 
+-  # The attestation test requires internet access
+-  checkFlags = [ "-skip=TestAttestationVerifySEV" ];
++  # AttestationVerifySEV requires net. SelfUpdateRejectsUnsafeTargets matching regex requires setuid/setgid
++  checkFlags = [
++    "-skip=TestAttestationVerifySEV|TestSelfUpdateRejectsUnsafeTargets/[gu]rwxr-xr-x"
++  ];
+ 
+   postInstall = ''
+     mv $out/bin/tinfoil-cli $out/bin/tinfoil
