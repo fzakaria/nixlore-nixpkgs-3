@@ -1,56 +1,56 @@
-From: "Marie Ramlow" <marie@marie.cologne>
+From: "nolight132" <nolight132@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] renovate: cleanup
-Date: Sun, 06 Dec 2026 11:24:30 +0000
-Message-ID: <598285.patch.d2bdb4db743f@nixpkgs.nixlore.dev>
-In-Reply-To: <598285@nixpkgs.nixlore.dev>
-References: <598285@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sonora: init at 0.54.0
+Date: Thu, 17 Dec 2026 00:16:18 +0000
+Message-ID: <603458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598285/commits/d2bdb4db743fa987f4461a7f806ffe28ceb282d5
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603458
+X-GitHub-Login: nolight132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217001618.3KFzfhv_FIN3CehFl_8faa7LxFTr5-SLuvHtieLZbJo@z>
 
-COREPACK_ENABLE_STRICT is no longer needed.
-Move nodejs version relaxing to postPatch, where it belongs.
+Add [Sonora](https://github.com/sonorahq/sonora), a cross-provider music player.
+
+Supersedes #559258 (@Ra77a3l3-jar, let me know if you want to be added as a maintainer)
+
+Assisted by: Claude Code (Claude Opus 5.5). Some of the concepts used in this package were new to me, such as using the dynamic linker for launching external binaries. AI was used for research and review in this PR.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/re/renovate/package.nix | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/by-name/re/renovate/package.nix b/pkgs/by-name/re/renovate/package.nix
-index 52e7d336f446..2ac41eba5cd5 100644
---- a/pkgs/by-name/re/renovate/package.nix
-+++ b/pkgs/by-name/re/renovate/package.nix
-@@ -38,6 +38,9 @@ stdenv.mkDerivation (finalAttrs: {
-   postPatch = ''
-     substituteInPlace package.json \
-       --replace-fail "0.0.0-semantic-release" "${finalAttrs.version}"
-+
-+    # relax nodejs version
-+    yq '.engines.node = "${nodejs.version}"' -i package.json
-   '';
- 
-   nativeBuildInputs = [
-@@ -63,18 +66,12 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-OPFBZau9827ys8GBZf2yjF9yupZiqvaou+75b6ewsRM=";
-   };
- 
--  env.COREPACK_ENABLE_STRICT = 0;
--
--  buildPhase = ''
--    runHook preBuild
--
--    # relax nodejs version
--    yq '.engines.node = "${nodejs.version}"' -i package.json
--  ''
-   # pnpm install gets run with --ignore-scripts so we need to manually build native dependencies (e.g. re2)
-   # Keep https://github.com/renovatebot/renovate/blob/main/pnpm-workspace.yaml#L9 in mind when updating,
-   # new native dependencies could bloat up binary size.
--  + ''
-+  buildPhase = ''
-+    runHook preBuild
-+
-     pnpm rebuild
-     pnpm build
-     pnpm prune --prod --ignore-scripts
+GitHub: https://github.com/NixOS/nixpkgs/pull/603458
+base-commit: 1df80b4e835157f8a68163d87a25da9362067295
