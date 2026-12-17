@@ -1,28 +1,28 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.labgrid: 26.0.1 -> 26.1
-Date: Wed, 16 Dec 2026 16:55:53 +0000
-Message-ID: <603248.rc4949780507@nixpkgs.nixlore.dev>
-In-Reply-To: <603248@nixpkgs.nixlore.dev>
-References: <603248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/wezterm: init
+Date: Thu, 17 Dec 2026 08:00:35 +0000
+Message-ID: <599780.rc4958977959@nixpkgs.nixlore.dev>
+In-Reply-To: <599780.patch.0688e82a97b5@nixpkgs.nixlore.dev>
+References: <599780@nixpkgs.nixlore.dev> <599780.patch.0688e82a97b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603248#discussion_r4949780507
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#discussion_r4958977959
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216165553.nwMxmtsNM5R-nsVL-TMwl2rUHIWf68ahgwo3kMBmeMw@z>
+Message-ID: <20261217080035.3RlFudHrAXTN9YlbBgfomNg_1vXELR6gSreC83rPXV0@z>
 
-> diff --git a/pkgs/development/python-modules/labgrid/default.nix b/pkgs/development/python-modules/labgrid/default.nix
-> @@ -79,13 +92,18 @@ buildPythonPackage (finalAttrs: {
+> diff --git a/nixos/modules/programs/wezterm.nix b/nixos/modules/programs/wezterm.nix
+> @@ -0,0 +1,132 @@
 > [...]
->      pytest-benchmark
->      pytest-mock
->      pytest-dependency
->      util-linux
->      py-netgear-plus
->    ];
->  
-> +  disabledTestPahs = [
+> +
+> +        colorScheme = mkStringOption "the used color_scheme" "FunForrest";
+> +
+> +        enable = lib.mkEnableOption "wezterm, a GPU-accelerated cross-platform terminal emulator";
+> +
+> +        package = lib.mkPackageOption pkgs "wezterm" { };
+> +
+> +        fontSize = mkIntOption 10 "wetzterms font_size";
 
-Should be removed, no longer required.
+typo: `wetzterms` should be `wezterm`
