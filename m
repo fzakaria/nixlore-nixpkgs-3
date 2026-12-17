@@ -1,33 +1,18 @@
-From: "assembledev" <assembledev@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] edgepad: init at 0.4.2; nixos/edgepad: init module
-Date: Thu, 19 Nov 2026 16:47:31 +0000
-Message-ID: <590512.c7015739709@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 20:06:33 +0000
+Message-ID: <590512.c7819212443@nixpkgs.nixlore.dev>
 In-Reply-To: <590512@nixpkgs.nixlore.dev>
 References: <590512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590512#issuecomment-7015739709
-X-GitHub-Login: assembledev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590512#issuecomment-7819212443
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261119164731.xe2zBT-Z_-012o4TUmLMijLvtPge773nSyD9_Vnbz8c@z>
+Message-ID: <20261217200633.OYDRRrA4wCcbo4j7-ah6eeXqjad2d-Re16TaXUSOmdg@z>
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 590512`
-Commit: `b0e66a4ccb0c5d0cc6994b869dc7566c68d88579`
-
----
-### `x86_64-linux`
-
-  ⏩ 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  ✅ 1 package built:
-
-- edgepad
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8206
