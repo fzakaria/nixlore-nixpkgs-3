@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pylacus: 1.28.1 -> 1.28.2
-Date: Tue, 22 Dec 2026 08:06:04 +0000
-Message-ID: <605903.patch.cf3922d2298a@nixpkgs.nixlore.dev>
-In-Reply-To: <605903@nixpkgs.nixlore.dev>
-References: <605903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libeufin: fix and tidy source build
+Date: Thu, 17 Dec 2026 10:52:32 +0000
+Message-ID: <603615.rc4960983174@nixpkgs.nixlore.dev>
+In-Reply-To: <603615.patch.acb0846a248a@nixpkgs.nixlore.dev>
+References: <603615@nixpkgs.nixlore.dev> <603615.patch.acb0846a248a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605903/commits/cf3922d2298a32e3e6e4e60f8e7425aabb5e8804
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603615#discussion_r4960983174
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217105232.CYdihP3uEyBBrO7PSWKU-TY8CjBPqQ72r3Tjf3D1ti4@z>
 
----
- pkgs/development/python-modules/pylacus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/li/libeufin/package.nix b/pkgs/by-name/li/libeufin/package.nix
+> @@ -19,17 +19,14 @@ stdenv.mkDerivation (finalAttrs: {
+>    version = "1.3.0";
+>  
+>    src = fetchgit {
+> -    url = "https://git-www.taler.net/libeufin.git/";
+> +    url = "https://git.taler.net/libeufin.git/";
 
-diff --git a/pkgs/development/python-modules/pylacus/default.nix b/pkgs/development/python-modules/pylacus/default.nix
-index 3fba3d5fc418..6f9238b2f146 100644
---- a/pkgs/development/python-modules/pylacus/default.nix
-+++ b/pkgs/development/python-modules/pylacus/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pylacus";
--  version = "1.28.1";
-+  version = "1.28.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ail-project";
-     repo = "PyLacus";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DDb2n9hs6jrxi5wxO8eeFtwtjPbuRhsPZh720S2HSt8=";
-+    hash = "sha256-fXOOuMSdMvH3CMMk1EIsSEThn3Fi8GbSe4SNkLtyfko=";
-   };
- 
-   build-system = [ poetry-core ];
+This was originally what we were using for taler sources, until it started hosting some video file instead of git sources. That's when we switched to the new `https://git-www.taler.net`, which the [project's homepage](https://www.taler.net/en/development.html) links to, but apparently that's part of their demo as it requires a taler wallet to access. Hope this url stays working, but if not we can try switching to `git://git.taler.net`.
