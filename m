@@ -1,36 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.msgraph-sdk: 1.67.0 -> 1.68.0
-Date: Thu, 17 Dec 2026 09:38:53 +0000
-Message-ID: <603602.c7801713498@nixpkgs.nixlore.dev>
-In-Reply-To: <603602@nixpkgs.nixlore.dev>
-References: <603602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] cosign: 3.1.3 -> 3.1.6
+Date: Thu, 17 Dec 2026 09:39:10 +0000
+Message-ID: <603608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603602#issuecomment-7801713498
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603608
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #593478.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 603602`
-Commit: `6fe80d38f7466e05e6773667d6afac9cc55c7e0c`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 10 packages built:
-
-- python314Packages.msgraph-sdk
-- python314Packages.mailsuite
-- cartography
-- prowler
-- python313Packages.msgraph-sdk
-- python313Packages.mailsuite
-- python314Packages.parsedmarc
-- parsedmarc
-- python313Packages.parsedmarc
-- authentik
+GitHub: https://github.com/NixOS/nixpkgs/pull/603608
+base-commit: 05596745ef4ec424e03a616e80255b5731c09758
