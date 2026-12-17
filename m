@@ -1,27 +1,27 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "RAVENz46" <RAVENz46@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/66] `rocmPackages_10`: package set init for 10.0
-Date: Thu, 17 Dec 2026 03:27:09 +0000
-Message-ID: <598757.rc4956804259@nixpkgs.nixlore.dev>
-In-Reply-To: <598757.rc4943968683@nixpkgs.nixlore.dev>
-References: <598757@nixpkgs.nixlore.dev> <598757.rc4943968683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] browsers: 1.0.4 -> 1.0.8
+Date: Thu, 17 Dec 2026 03:27:19 +0000
+Message-ID: <603388.c7793976651@nixpkgs.nixlore.dev>
+In-Reply-To: <603388@nixpkgs.nixlore.dev>
+References: <603388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757#discussion_r4956804259
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603388#issuecomment-7793976651
+X-GitHub-Login: RAVENz46
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/10/rocprim/default.nix b/pkgs/development/rocm-modules/10/rocprim/default.nix
-> @@ -48,9 +53,26 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    ];
-> +
-> +  patches =
-> +    lib.optionals buildTests [
-> +      # should be removalable during 10.3
-> +      (fetchpatch2 {
-> +        name = "rocm-libraries pr 14753 - guard int128 for gcc 16";
-> +        url = "https://github.com/ROCm/rocm-libraries/commit/2474983bf1b3b928c362b795306896c5354ca443.patch?full_index=1";
+## `nixpkgs-review` result
 
-From my understanding it's necessary to keep github from 'changing' the patch when it figures the internal hash references need to be longer to be unambiguous. Is that old news?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603388`
+Commit: `60e83d93bd182f068d9632d2bb1d28ce4da51247`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- browsers
