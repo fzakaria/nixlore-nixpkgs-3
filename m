@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pykdebugparser: 1.10.0 -> 1.10.2
-Date: Thu, 17 Dec 2026 18:04:08 +0000
-Message-ID: <603526.merged.1797530648@nixpkgs.nixlore.dev>
-In-Reply-To: <603526@nixpkgs.nixlore.dev>
-References: <603526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] verus: init at 0.2026.12.06.d8ac11a
+Date: Thu, 17 Dec 2026 18:04:29 +0000
+Message-ID: <595697.r6396855007@nixpkgs.nixlore.dev>
+In-Reply-To: <595697@nixpkgs.nixlore.dev>
+References: <595697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603526
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#pullrequestreview-6396855007
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4324a9e62d29c4c6ce208b891430cb61458fa2b4.
+Changes requested.
+
+It's simple. more Comments and enable checking. `doCheck = true;` is default for `buildRustPackages`. So, just delete the `doCheck` entry.
