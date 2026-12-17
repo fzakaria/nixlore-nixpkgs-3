@@ -1,33 +1,17 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stalwart_1: 1.2.4 -> 1.3.1; stalwart_1.spam-filter: 3.0.5 -> 3.0.6; stalwart_1.webui: 2.2.0 -> 2.3.1
-Date: Thu, 17 Dec 2026 08:55:29 +0000
-Message-ID: <603561.c7800634205@nixpkgs.nixlore.dev>
-In-Reply-To: <603561@nixpkgs.nixlore.dev>
-References: <603561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ladybird: 0-unstable-2026-11-01 -> 2026.51.0
+Date: Thu, 17 Dec 2026 08:57:37 +0000
+Message-ID: <584562.c7800684846@nixpkgs.nixlore.dev>
+In-Reply-To: <584562@nixpkgs.nixlore.dev>
+References: <584562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603561#issuecomment-7800634205
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584562#issuecomment-7800684846
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> @fgaz do you think we can merge this now?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 603561 --include-pr 552103 --additional-package stalwart_1.webui --additional-package nixosTests.stalwart1_0 --additional-package stalwart_1.spam-filter`
-Commit: `424c147d34366114af28c863d666df91e6c96f3f`
-
----
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- nixosTests.stalwart1_0
-
-  ✅ 3 packages built:
-
-- stalwart_1
-- stalwart_1.spam-filter
-- stalwart_1.webui
+@schembriaiden sorry, I won't review this as things stand. See https://github.com/fgaz#ai-policy
