@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gabor Nagy" <Aigeruth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] nixos/vaultwarden: fix backup permissions
-Date: Thu, 17 Dec 2026 19:00:57 +0000
-Message-ID: <603887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/vaultwarden: fix backup permissions
+Date: Thu, 17 Dec 2026 19:00:58 +0000
+Message-ID: <603887.patch.2069915cfde2@nixpkgs.nixlore.dev>
+In-Reply-To: <603887@nixpkgs.nixlore.dev>
+References: <603887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603887/commits/2069915cfde2257bbf919f7ea8581bb750147129
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #603753.
+Without the umask being set, the backed up files have 0644 permissions,
+meaning they're world readable.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 27f1c079e2e8d2aad5d7e26008bcd99af0450aaa)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603887
-base-commit: cf34cd031b3cafc6babb1ad6207a3447d88348d2
+ nixos/modules/services/security/vaultwarden/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/security/vaultwarden/default.nix b/nixos/modules/services/security/vaultwarden/default.nix
+index 34a577f54b47..1a2a670f9bd4 100644
+--- a/nixos/modules/services/security/vaultwarden/default.nix
++++ b/nixos/modules/services/security/vaultwarden/default.nix
+@@ -337,6 +337,7 @@ in
+           Type = "oneshot";
+           User = lib.mkDefault user;
+           Group = lib.mkDefault group;
++          UMask = "0077";
+           ExecStart = "${pkgs.bash}/bin/bash ${./backup.sh}";
+         };
+         wantedBy = [ "multi-user.target" ];
