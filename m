@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] egl-x11: 1.0.6 -> 1.0.7
-Date: Thu, 17 Dec 2026 14:37:20 +0000
-Message-ID: <603795.patch.56e8d14163f9@nixpkgs.nixlore.dev>
-In-Reply-To: <603795@nixpkgs.nixlore.dev>
-References: <603795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] php: 8.3.37 -> 8.3.38, 8.4.28 -> 8.4.29, 8.5.13 -> 8.5.14, 8.6.0 -> 8.6.1
+Date: Thu, 17 Dec 2026 14:37:21 +0000
+Message-ID: <603790.r6393405716@nixpkgs.nixlore.dev>
+In-Reply-To: <603790@nixpkgs.nixlore.dev>
+References: <603790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603795/commits/56e8d14163f9c1aeaa0dc86b7156d464747d2982
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603790#pullrequestreview-6393405716
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/eg/egl-x11/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/eg/egl-x11/package.nix b/pkgs/by-name/eg/egl-x11/package.nix
-index bf281fd3a01e..8482a6d467ce 100644
---- a/pkgs/by-name/eg/egl-x11/package.nix
-+++ b/pkgs/by-name/eg/egl-x11/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "egl-x11";
--  version = "1.0.6";
-+  version = "1.0.7";
- 
-   src = fetchFromGitHub {
-     owner = "NVIDIA";
-     repo = "egl-x11";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7IJXGLLz0hE8iHiA3Dll8Q1WJzoJn7ObFX5D/ELoo6g=";
-+    hash = "sha256-DDx0c1NzGq/ntSpcDZRkAyJfCJA8j9m29fOxiHV/4XI=";
-   };
- 
-   depsBuildBuild = [
+The PR's base branch is set to `master`, and this PR causes 656 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
