@@ -1,40 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Teleport 15.0.0 before 19.0.0 Missing Admin Action MFA Check When Reading Auth Connector Secrets
-Date: Thu, 17 Dec 2026 12:37:39 +0000
-Message-ID: <603724@nixpkgs.nixlore.dev>
+Subject: GPAC MP4Box through 26.07.0 NULL Pointer Dereference via gf_node_replace_child
+Date: Thu, 17 Dec 2026 12:37:42 +0000
+Message-ID: <603725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603725
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4048)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4049)
 
-## [CVE-2026-150017](https://tracker.security.nixos.org/suggestions/by-id/94535) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-150017))
+## [CVE-2026-152919](https://tracker.security.nixos.org/suggestions/by-id/94594) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-152919))
 
-**5.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
+**6.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): Present (P)
-- Privileges Required (PR): High (H)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): None (N)
 - Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): None (N)
+- Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): High (H)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
 - Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,31 +49,31 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**Teleport 15.0.0 before 19.0.0 Missing Admin Action MFA Check When Reading Auth Connector Secrets**
-Teleport 15.0.0 before 19.0.0 does not enforce admin action MFA when GitHub, OIDC and SAML auth connectors are read with their secrets. With admin action MFA enabled, Teleport requires a fresh MFA check for sensitive operations such as reading certificate authority secrets, but the connector read endpoints in lib/auth/auth_with_roles.go return connectors including OIDC and GitHub client secrets and SAML signing keys without one. An attacker who holds an administrator's session or credentials, but not the administrator's MFA device, can read these secrets, for example with tctl get --with-secrets.
+**GPAC MP4Box through 26.07.0 NULL Pointer Dereference via gf_node_replace_child**
+GPAC MP4Box through 26.07.0 contains a NULL pointer dereference vulnerability in gf_node_replace_child() that allows attackers to crash the application by supplying a crafted XMT scene. Attackers can trigger an indexed Replace command targeting an MFNode field with a NULL child node, causing an unchecked dereference and denial of service.
 
 ### References
 
-- https://github.com/gravitational/teleport/pull/67593
-- https://github.com/gravitational/teleport/blob/branch/v19/CHANGELOG.md
-- https://github.com/gravitational/teleport/commit/c33da95ee3830d9fdd7da45cd773af7c9ab55664
+- https://github.com/gpac/gpac/issues/4142 (`issue-tracking`)
+- https://github.com/gpac/gpac/commit/d61668af61986652ec1951ac9a31c66075efbf77 (`patch`)
+- https://github.com/gpac/gpac/blob/v26.07.0/src/scenegraph/commands.c#L341-L345 (`technical-description`)
+- https://github.com/gpac/gpac/blob/v26.07.0/src/scenegraph/base_scenegraph.c#L2459-L2473 (`technical-description`)
+- [VulnCheck Advisory: GPAC MP4Box through 26.07.0 NULL Pointer Dereference via gf_node_replace_child](https://www.vulncheck.com/advisories/gpac-mp4box-through-26.07.0-null-pointer-dereference-via-gf-node-replace-child) (`third-party-advisory`)
 
 ## Affected packages
 
-- `teleport` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+teleport+in%3Atitle))
-  - 18.10.0@master
-  - 18.10.0@release-26.05
-  - 18.10.0@release-26.11
-- `teleport_17` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+teleport_17+in%3Atitle))
-  - 17.7.26@release-26.05
-- `teleport_18` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+teleport_18+in%3Atitle))
-  - 18.10.0@master
-  - 18.10.0@release-26.05
-  - 18.10.0@release-26.11
+- `gpac` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gpac+in%3Atitle))
+  - 26.07.0@master
+  - 26.07.0@release-26.05
+  - 26.07.0@release-26.11
+- `gpac-unstable` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gpac-unstable+in%3Atitle))
+  - 26.07.0-unstable-2026-11-18@master
+  - 26.07.0-unstable-2026-08-04@release-26.05
+  - 26.07.0-unstable-2026-11-18@release-26.11
 
 ## Affected package maintainers
 
-@arianvp, @andersk, @sigma, @techknowlogick, @justinas, @tomberek, @JuliusFreudenberger
+@mgdelacroix, @thesn10
 
 # Next steps
 
@@ -81,4 +81,4 @@ Teleport 15.0.0 before 19.0.0 does not enforce admin action MFA when GitHub, OID
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/603724
+GitHub: https://github.com/NixOS/nixpkgs/issues/603725
