@@ -1,54 +1,55 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wandio: 4.2.7-1 -> 4.2.8-1
-Date: Thu, 17 Dec 2026 15:38:19 +0000
-Message-ID: <603511.c7811264210@nixpkgs.nixlore.dev>
-In-Reply-To: <603511@nixpkgs.nixlore.dev>
-References: <603511@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sssd: fix CVE-2026-146567
+Date: Thu, 17 Dec 2026 14:56:12 +0000
+Message-ID: <603805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603511#issuecomment-7811264210
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603805
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217145612.4VVJHDYPoOkuMkkkNI8EleoQP5YUsKbbkFbYsiTJHiA@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Backport the upstream fix to default to fully qualified user and group names for id_provider = idp. This prevents Entra ID groups from matching privileged local groups by name under the default settings.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+Upstream: https://github.com/SSSD/sssd/pull/9804
+Related: https://github.com/NixOS/nixpkgs/issues/603751
 
-Command: `nixpkgs-review pr 603511`
-Commit: [`6b6abe63acc0200a5b50e1847df334519334fca4`](https://github.com/NixOS/nixpkgs/commit/6b6abe63acc0200a5b50e1847df334519334fca4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6b6abe63acc0200a5b50e1847df334519334fca4..pull/603511/head))
-Merge: [`ee8cc4efc1fa4aa3e0664b0c9ffb45e73f530584`](https://github.com/NixOS/nixpkgs/commit/ee8cc4efc1fa4aa3e0664b0c9ffb45e73f530584)
+## Things done
 
-Triggered by @felbinger (26925347)
-Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/50086144365/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 5 packages built:
-
-- libtrace
-- libflowmanager
-- wandio
-- libprotoident
-- netcap
-
----
-### `aarch64-linux`
-:white_check_mark: 5 packages built:
-
-- libtrace
-- libflowmanager
-- wandio
-- libprotoident
-- netcap
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 5 packages built:
-
-- libflowmanager
-- libprotoident
-- libtrace
-- netcap
-- wandio
+GitHub: https://github.com/NixOS/nixpkgs/pull/603805
+base-commit: cedfe51f8955fc67efb9626810b7e0f79a49ad1b
