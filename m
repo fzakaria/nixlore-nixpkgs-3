@@ -1,88 +1,57 @@
-From: "uku" <hi@uku.moe>
+From: "Shrub24" <Shrub24@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tauon: use finalAttrs
-Date: Fri, 25 Dec 2026 17:01:51 +0000
-Message-ID: <607298.patch.b5aefb014938@nixpkgs.nixlore.dev>
-In-Reply-To: <607298@nixpkgs.nixlore.dev>
-References: <607298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] opentodo: init at 1.29.0
+Date: Thu, 17 Dec 2026 00:44:30 +0000
+Message-ID: <603465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607298/commits/b5aefb0149389f6e25285b37d468b3fee1131035
-X-GitHub-Login: uku3lig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603465
+X-GitHub-Login: Shrub24
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217004430.YAiGzBbqja8cg7nsAiYiouFbBHoRhlipcu3vM-DM-H8@z>
+
+[OpenTodo](https://github.com/OpenTodoApp/OpenTodo) is a self-hosted, offline-first task manager under AGPL-3.0, a single Go server with an embedded web app. Users install the web app on their phones, and the server also offers CalDAV and MCP, and also ships ot, a command-line client. I've asked the upstream maintainer for their input and permission in https://github.com/OpenTodoApp/OpenTodo/issues/3136
+
+The PR adds:
+- opentodo: the server (cmd/opentodo), with the web app built from source and embedded.
+- opentodo-cli: the ot client (cmd/ot). It takes its version, source and vendorHash from opentodo
+- services.opentodo: a NixOS module with a VM test.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/ta/tauon/package.nix | 25 ++++++++++++-------------
- 1 file changed, 12 insertions(+), 13 deletions(-)
-
-diff --git a/pkgs/by-name/ta/tauon/package.nix b/pkgs/by-name/ta/tauon/package.nix
-index ba2b357a3362..e38fb5d2944e 100644
---- a/pkgs/by-name/ta/tauon/package.nix
-+++ b/pkgs/by-name/ta/tauon/package.nix
-@@ -32,19 +32,23 @@
-   rustPlatform,
-   withDiscordRPC ? true,
- }:
--let
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "tauon-music-box";
-   version = "14.0.0";
-+
-+  pyproject = true;
-+
-   src = fetchFromGitHub {
-     owner = "Taiko2k";
-     repo = "Tauon";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-IKPNXKVI1hDrl3uJEBqYu2HU4YewaP1L0tJ6bup3YG8=";
-   };
- 
-   lrclib-solver = rustPlatform.buildRustPackage {
-     pname = "lrclib-solver";
--    inherit version;
--    src = "${src}/src/lrclib-solver";
-+    inherit (finalAttrs) version;
-+    src = "${finalAttrs.src}/src/lrclib-solver";
-     cargoHash = "sha256-uNEf0d462W9mJHGLeAE/aLjpyzKT5orKZ7BYQ+53msY=";
- 
-     meta = {
-@@ -57,11 +61,6 @@ let
-       platforms = lib.platforms.linux ++ lib.platforms.darwin;
-     };
-   };
--in
--python3Packages.buildPythonApplication {
--  pname = "tauon-music-box";
--  pyproject = true;
--  inherit version src;
- 
-   postUnpack = ''
-     rmdir source/src/phazor/kissfft
-@@ -185,16 +184,16 @@ python3Packages.buildPythonApplication {
-     mkdir -p $out/share/icons/hicolor/scalable/apps
-     install -Dm644 extra/tauonmb{,-symbolic}.svg $out/share/icons/hicolor/scalable/apps
- 
--    ln -s ${lib.getExe lrclib-solver} $out/${python3Packages.python.sitePackages}/tauon/lrclib-solver
-+    ln -s ${lib.getExe finalAttrs.lrclib-solver} $out/${python3Packages.python.sitePackages}/tauon/lrclib-solver
-   '';
- 
--  passthru = { inherit lrclib-solver; };
-+  passthru = { inherit (finalAttrs) lrclib-solver; };
- 
-   meta = {
-     description = "Linux desktop music player from the future";
-     mainProgram = "tauon";
-     homepage = "https://tauonmusicbox.rocks/";
--    changelog = "https://github.com/Taiko2k/Tauon/releases/tag/v${version}";
-+    changelog = "https://github.com/Taiko2k/Tauon/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.gpl3;
-     maintainers = with lib.maintainers; [
-       jansol
-@@ -202,4 +201,4 @@ python3Packages.buildPythonApplication {
-     ];
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-   };
--}
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/603465
+base-commit: fe26bfef8c0855b6797f103d4354c25645fef303
