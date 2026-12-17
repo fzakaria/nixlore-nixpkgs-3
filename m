@@ -1,29 +1,18 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "XBadFellaX" <XBadFellaX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pinchflat-ngx: 2026.11.2 -> 2026.12.0
-Date: Wed, 16 Dec 2026 19:49:51 +0000
-Message-ID: <603031.rc4952196723@nixpkgs.nixlore.dev>
-In-Reply-To: <603031.patch.e9639fed96e3@nixpkgs.nixlore.dev>
-References: <603031@nixpkgs.nixlore.dev> <603031.patch.e9639fed96e3@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 14:43:16 +0000
+Message-ID: <603031.r6393514156@nixpkgs.nixlore.dev>
+In-Reply-To: <603031@nixpkgs.nixlore.dev>
+References: <603031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603031#discussion_r4952196723
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603031#pullrequestreview-6393514156
+X-GitHub-Login: XBadFellaX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216194951.JCeWdNTGQpOmeYhmbbXSGBNq4wm14gA55nkiuosOb5E@z>
+Message-ID: <20261217144316.s4F2T9LXiT_2QAd0ei5J_-drv7PPyNpltBgKDShxK3g@z>
 
-> diff --git a/pkgs/by-name/pi/pinchflat-ngx/package.nix b/pkgs/by-name/pi/pinchflat-ngx/package.nix
-> @@ -1,27 +1,32 @@
->  {
->    apprise,
-> -  beamPackages,
-> +  beam29Packages,
->    esbuild,
->    fetchFromGitHub,
->    fetchYarnDeps,
-> +  ffmpeg,
+Approved.
 
-```suggestion
-  ffmpeg-headless,
-```
+Reviewed-by: XBadFellaX <XBadFellaX@users.noreply.github.com>
