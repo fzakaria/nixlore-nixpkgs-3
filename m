@@ -1,15 +1,17 @@
-From: "Eschguy" <Eschguy@users.noreply.github.com>
+From: "maj0e" <maj0e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pocket-id: 2.19.3 -> 3.2.0
-Date: Thu, 17 Dec 2026 20:42:20 +0000
-Message-ID: <600960.c7820331589@nixpkgs.nixlore.dev>
-In-Reply-To: <600960@nixpkgs.nixlore.dev>
-References: <600960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.quarto.quarto: 1.140.0 -> 1.141.0
+Date: Thu, 17 Dec 2026 20:43:13 +0000
+Message-ID: <602203.r6399869011@nixpkgs.nixlore.dev>
+In-Reply-To: <602203@nixpkgs.nixlore.dev>
+References: <602203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960#issuecomment-7820331589
-X-GitHub-Login: Eschguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602203#pullrequestreview-6399869011
+X-GitHub-Login: maj0e
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tioan @gepbird I've added the test fixes and added in some warnings and assertions
+Approved.
+
+Reviewed-by: maj0e <maj0e@users.noreply.github.com>
