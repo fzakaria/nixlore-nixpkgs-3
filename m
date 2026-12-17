@@ -1,116 +1,59 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] throne: add update script for srslist
-Date: Thu, 17 Dec 2026 13:56:02 +0000
-Message-ID: <603778.patch.351c543bdb62@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/throne: add corresponding commands as comments after allowed action ids
+Date: Thu, 17 Dec 2026 13:56:03 +0000
+Message-ID: <603778.patch.9a8f7736e741@nixpkgs.nixlore.dev>
 In-Reply-To: <603778@nixpkgs.nixlore.dev>
 References: <603778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603778/commits/351c543bdb62303b3b1387b25a9ab2f6657ead26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603778/commits/9a8f7736e74198039ab9887dccc00a5f32772398
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/th/throne/package.nix | 39 ++++++++++--------------------
- pkgs/by-name/th/throne/update.sh   | 11 +++++++++
- 2 files changed, 24 insertions(+), 26 deletions(-)
- create mode 100755 pkgs/by-name/th/throne/update.sh
+ nixos/modules/programs/throne.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/th/throne/package.nix b/pkgs/by-name/th/throne/package.nix
-index 9874e4e23992..6de8441daf23 100644
---- a/pkgs/by-name/th/throne/package.nix
-+++ b/pkgs/by-name/th/throne/package.nix
-@@ -4,9 +4,7 @@
+diff --git a/nixos/modules/programs/throne.nix b/nixos/modules/programs/throne.nix
+index b4d0682cfcd4..80923f5fdd52 100644
+--- a/nixos/modules/programs/throne.nix
++++ b/nixos/modules/programs/throne.nix
+@@ -47,14 +47,14 @@ in
+       ) "cap_net_admin,cap_net_raw,cap_net_bind_service,cap_sys_ptrace,cap_dac_read_search+ep";
+     };
  
-   buildGoModule,
-   fetchFromGitHub,
--  fetchurl,
-   makeDesktopItem,
--  nix-update-script,
+-    # avoid resolvectl password prompt popping up three times
+-    # https://github.com/SagerNet/sing-tun/blob/0686f8c4f210f4e7039c352d42d762252f9d9cf5/tun_linux.go#L1062
++    # avoid resolvectl password prompt popping up when using TUN mode
++    # https://github.com/SagerNet/sing-tun/blob/adc31e26d330ac3dc03cae1d8c268b6971dd62fd/tun_linux.go#L1191-L1228
+     # We use a hack here to determine whether the requested process is ThroneCore
+     # Detect whether its capabilities contain at least `net_admin` and `net_raw`.
+     # This does not reduce security, as we can already bypass `resolved` with them.
+     # Alternatives to consider:
+     # 1. Use suid to execute as a specific user, and check username with polkit.
+-    #    However, NixOS module doesn't let us to set setuid and capabilities at the
++    #    However, NixOS module doesn't let us set setuid and capabilities at the
+     #    same time, and it's tricky to make both work together because of some security
+     #    considerations in the kernel.
+     # 2. Check cmdline to get executable path. This is insecure because the process can
+@@ -72,12 +72,12 @@ in
+           ''
+             polkit.addRule(function(action, subject) {
+               const allowedActionIds = [
+-                "org.freedesktop.resolve1.flush-caches",
+-                "org.freedesktop.resolve1.revert",
+-                "org.freedesktop.resolve1.set-default-route",
+-                "org.freedesktop.resolve1.set-dns-over-tls",
+-                "org.freedesktop.resolve1.set-dns-servers",
+-                "org.freedesktop.resolve1.set-domains"
++                "org.freedesktop.resolve1.flush-caches",      // resolvectl flush
++                "org.freedesktop.resolve1.revert",            // resolvectl revert
++                "org.freedesktop.resolve1.set-default-route", // resolvectl default-route
++                "org.freedesktop.resolve1.set-dns-over-tls",  // resolvectl dnsovertls
++                "org.freedesktop.resolve1.set-dns-servers",   // resolvectl dns
++                "org.freedesktop.resolve1.set-domains"        // resolvectl domain
+               ];
  
-   protobuf,
-   protoc-gen-go,
-@@ -17,13 +15,6 @@
-   ninja,
- 
-   qt6Packages,
--
--  # To get the latest revision go to the rule-set branch and get the revision of the last commit
--  # Link: https://github.com/throneproj/routeprofiles/tree/rule-set
--  throne-srslist-info ? {
--    rev = "570200c88e2bdc691250b5bc9c9c0a0366e4cdfa";
--    hash = "sha256-UsYKYi2RFYfK+VsTYEbexWGo4HrT+VXWVWLWZsmKvmc=";
--  },
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -37,6 +28,15 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-1a/CtwUQacpw2hBVDUfOjriyBY5pucBjHog6QlGGeJQ=";
-   };
- 
-+  # This is updated to the latest revision every time the update script is run
-+  passthru.srslist = fetchFromGitHub {
-+    name = "throne-${finalAttrs.version}-srslist";
-+    owner = "throneproj";
-+    repo = "routeprofiles";
-+    rev = "e741f5b3de438793ce379ab813c7a211f84fb34b";
-+    hash = "sha256-CEdEWXmw92A9c2yln0wcAPE8ggCiZFHlDIXJBYSM9Mg=";
-+  };
-+
-   # NKR_ELEVATION_HINT contains spaces
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -69,17 +69,9 @@ stdenv.mkDerivation (finalAttrs: {
-   # suppress errors in 3rdparty/simple-protobuf
-   env.NIX_CFLAGS_COMPILE = "-Wno-error=maybe-uninitialized";
- 
--  preBuild =
--    let
--      srslist = fetchurl {
--        name = "throne-srslist-${throne-srslist-info.rev}.h";
--        url = "https://raw.githubusercontent.com/throneproj/routeprofiles/${throne-srslist-info.rev}/srslist.h";
--        hash = throne-srslist-info.hash;
--      };
--    in
--    ''
--      ln -s ${srslist} ./srslist.h
--    '';
-+  preBuild = ''
-+    ln -s ${finalAttrs.passthru.srslist}/srslist.h ./srslist.h
-+  '';
- 
-   # we'll wrap manually
-   dontWrapQtApps = true;
-@@ -172,12 +164,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ];
-   };
- 
--  passthru.updateScript = nix-update-script {
--    extraArgs = [
--      "--subpackage"
--      "core"
--    ];
--  };
-+  passthru.updateScript = ./update.sh;
- 
-   meta = {
-     description = "Qt based cross-platform GUI proxy configuration manager";
-diff --git a/pkgs/by-name/th/throne/update.sh b/pkgs/by-name/th/throne/update.sh
-new file mode 100755
-index 000000000000..f8d7d9ba9e63
---- /dev/null
-+++ b/pkgs/by-name/th/throne/update.sh
-@@ -0,0 +1,11 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p common-updater-scripts curl jq nix-update
-+#shellcheck shell=bash
-+set -euo pipefail
-+
-+nix-update throne --subpackage core
-+
-+url="https://api.github.com/repos/throneproj/routeprofiles/commits/rule-set"
-+rev="$(curl -fsSL "$url" | jq -r .sha)"
-+update-source-version throne.srslist "$rev" --source-key=out --version-key=rev
-+
+               if (allowedActionIds.indexOf(action.id) !== -1) {
