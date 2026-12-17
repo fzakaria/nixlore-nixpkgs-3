@@ -1,57 +1,154 @@
-From: "Shrub24" <Shrub24@users.noreply.github.com>
+From: "Saurabh" <jhanjeesaurabh@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] opentodo: init at 1.25.1
-Date: Thu, 17 Dec 2026 00:44:30 +0000
-Message-ID: <603465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] opentodo: init at 1.29.0
+Date: Thu, 17 Dec 2026 00:44:31 +0000
+Message-ID: <603465.patch.2cbe7b4e0c61@nixpkgs.nixlore.dev>
+In-Reply-To: <603465@nixpkgs.nixlore.dev>
+References: <603465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603465/commits/2cbe7b4e0c61ce7dc3b58e1d9286c0144aa398da
 X-GitHub-Login: Shrub24
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217004430.UT6mt2OAzQIReslAEUOlOpyE6h-G4iUuTjFiSyVI7X0@z>
 
-[OpenTodo](https://github.com/OpenTodoApp/OpenTodo) is a self-hosted, offline-first task manager under AGPL-3.0, a single Go server with an embedded web app. Users install the web app on their phones, and the server also offers CalDAV and MCP, and also ships ot, a command-line client. I've asked the upstream maintainer for their input and permission in https://github.com/OpenTodoApp/OpenTodo/issues/3136
-
-The PR adds:
-- opentodo: the server (cmd/opentodo), with the web app built from source and embedded.
-- opentodo-cli: the ot client (cmd/ot). It takes its version, source and vendorHash from opentodo
-- services.opentodo: a NixOS module with a VM test.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Pi (Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603465
-base-commit: fe26bfef8c0855b6797f103d4354c25645fef303
+ pkgs/by-name/op/opentodo/package.nix | 128 +++++++++++++++++++++++++++
+ 1 file changed, 128 insertions(+)
+ create mode 100644 pkgs/by-name/op/opentodo/package.nix
+
+diff --git a/pkgs/by-name/op/opentodo/package.nix b/pkgs/by-name/op/opentodo/package.nix
+new file mode 100644
+index 000000000000..dc73fab072e3
+--- /dev/null
++++ b/pkgs/by-name/op/opentodo/package.nix
+@@ -0,0 +1,128 @@
++{
++  lib,
++  buildGoModule,
++  buildNpmPackage,
++  fetchFromGitHub,
++  fetchurl,
++  jq,
++  nix-update-script,
++  nixosTests,
++  versionCheckHook,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "opentodo";
++  version = "1.29.0";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "OpenTodoApp";
++    repo = "OpenTodo";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-sY/HNiWOTZObIdIyfhza1oAcR3/DhEZQEbIDjPCCnrg=";
++  };
++
++  vendorHash = "sha256-vJWRSoPZjwtVrAPTGFRA6s+jA8pIGL0CJWherZniORc=";
++
++  subPackages = [ "cmd/opentodo" ];
++
++  # Static, as upstream builds it; the SQLite driver is pure Go.
++  env.CGO_ENABLED = 0;
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=v${finalAttrs.version}"
++  ];
++
++  # Replace upstream's placeholder with the web app, which the binary embeds.
++  preBuild = ''
++    rm -rf internal/web/dist
++    cp -r --no-preserve=mode ${finalAttrs.passthru.web} internal/web/dist
++  '';
++
++  # Keep vendorHash independent of the web app.
++  overrideModAttrs = _: { preBuild = ""; };
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru = {
++    # The release signs the web app's file list, and installed apps that trusted
++    # that signature refuse an unsigned one. The signature stays valid only
++    # while the files it lists are byte for byte the release's.
++    webManifest = fetchurl {
++      url = "https://github.com/OpenTodoApp/OpenTodo/releases/download/v${finalAttrs.version}/opentodo-web-manifest-v${finalAttrs.version}.json";
++      hash = "sha256-2UmyLFV8QsHe5OVpsNpHVD78AEHJi3UsxYNXrs+Y0KI=";
++    };
++
++    web = buildNpmPackage {
++      pname = "opentodo-web";
++      inherit (finalAttrs) version src;
++
++      sourceRoot = "${finalAttrs.src.name}/web";
++      # The build reads docs and fixtures from the whole tree and writes to
++      # ../internal/web/dist, outside the npm root.
++      postUnpack = ''
++        chmod -R u+w "$sourceRoot/.."
++      '';
++
++      npmDepsHash = "sha256-JWLlRBfFA6V8YsGr92UEIw3Ka47z42Gyg0yZSgB8VMk=";
++
++      env.OPENTODO_VERSION = "v${finalAttrs.version}";
++
++      nativeBuildInputs = [ jq ];
++
++      installPhase = ''
++        runHook preInstall
++
++        dist=../internal/web/dist
++        if ! jq -e --slurpfile release ${finalAttrs.passthru.webManifest} \
++          '.format == $release[0].format and .payload == $release[0].payload' \
++          "$dist/app-manifest.json" >/dev/null; then
++          echo "opentodo-web: the built app differs from the files the v${finalAttrs.version} release signs" >&2
++          exit 1
++        fi
++        cp ${finalAttrs.passthru.webManifest} "$dist/app-manifest.json"
++        cp -r "$dist" "$out"
++
++        runHook postInstall
++      '';
++    };
++
++    websign = buildGoModule {
++      pname = "opentodo-websign";
++      inherit (finalAttrs)
++        version
++        src
++        vendorHash
++        env
++        ;
++      subPackages = [ "cmd/websign" ];
++      meta.mainProgram = "websign";
++    };
++
++    # Lets nix-update find the web app's npmDepsHash.
++    inherit (finalAttrs.passthru.web) npmDeps;
++
++    tests.nixos = nixosTests.opentodo;
++
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--custom-dep"
++        "webManifest"
++      ];
++    };
++  };
++
++  meta = {
++    description = "Self-hosted, offline-first task manager with a web app, CalDAV and MCP";
++    homepage = "https://open-todo.app";
++    changelog = "https://github.com/OpenTodoApp/OpenTodo/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ Shrub24 ];
++    platforms = lib.platforms.unix;
++    mainProgram = "opentodo";
++  };
++})
