@@ -1,28 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/wezterm: init
-Date: Thu, 17 Dec 2026 22:31:34 +0000
-Message-ID: <599780.rc4970153720@nixpkgs.nixlore.dev>
-In-Reply-To: <599780.patch.0c0acfe204ef@nixpkgs.nixlore.dev>
-References: <599780@nixpkgs.nixlore.dev> <599780.patch.0c0acfe204ef@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 22:32:10 +0000
+Message-ID: <599780.rc4970160207@nixpkgs.nixlore.dev>
+In-Reply-To: <599780.patch.6cb19429c420@nixpkgs.nixlore.dev>
+References: <599780@nixpkgs.nixlore.dev> <599780.patch.6cb19429c420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#discussion_r4970153720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#discussion_r4970160207
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217223134.ziPfSm5iuBpvXwUb-EArznQa9mqa7BtOq4CGQT2N1AQ@z>
+Message-ID: <20261217223210.ddB8g-dk5Z7nF2GpwDhn4nWvjwz8mriqUtVwTGQHs6o@z>
 
-> diff --git a/nixos/tests/wezterm.nix b/nixos/tests/wezterm.nix
-> @@ -0,0 +1,51 @@
+> diff --git a/nixos/modules/programs/wezterm.nix b/nixos/modules/programs/wezterm.nix
+> @@ -0,0 +1,135 @@
 > [...]
-> +    assert '["saturation"] = 1' in config
-> +    assert 'wezterm.on("gui-startup", function(cmd)' in config
-> +    assert "window:gui_window():perform_action(wezterm.action.ToggleFullScreen, pane)" in config
-> +    assert config.rstrip().endswith("return config")
-> +
-> +    # Verify wezterm is installed.
-> +    machine.succeed("command -v wezterm")
-> +    machine.succeed("wezterm --version")
+> +                  type = lib.types.str;
+> +                in
+> +                lib.mkOption {
+> +                  inherit description default example;
+> +                };
+> +            };
+> +          };
+> +        };
 
-And this is a package test
+Why are there explicit setting for those?
