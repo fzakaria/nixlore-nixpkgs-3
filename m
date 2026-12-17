@@ -1,17 +1,21 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopass-summon-provider: 1.17.6 -> 1.17.8
-Date: Thu, 17 Dec 2026 15:04:36 +0000
-Message-ID: <603789.r6393916160@nixpkgs.nixlore.dev>
-In-Reply-To: <603789@nixpkgs.nixlore.dev>
-References: <603789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: scripts should all be patches for running on the host
+Date: Thu, 17 Dec 2026 15:04:42 +0000
+Message-ID: <603662.c7810232973@nixpkgs.nixlore.dev>
+In-Reply-To: <603662@nixpkgs.nixlore.dev>
+References: <603662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603789#pullrequestreview-6393916160
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603662#issuecomment-7810232973
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+thanks for the fix.
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+For stable branch I think we just revert rather than fix since the fix might trigger other bugs.
+
+I dont do cross so my ability to review this is limited. Is there anything that can be improved upstream side ?
+
+Sometimes I see `stdenv.canExecute .,..` stuff. Could withManpage depend on that maybe ? ie `withManpage = stdenv.canExecute` and so you wont have manpages in cross ? Not saying it's better, maybe less brittle as it would not depend on upstream Makefile implementation. Drawback is you wont get manpages on cross.
