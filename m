@@ -1,15 +1,27 @@
-From: "shadow-x78" <shadow-x78@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] orbiscreen: init at 0.53.4
-Date: Thu, 17 Dec 2026 23:15:05 +0000
-Message-ID: <603919.c7824229261@nixpkgs.nixlore.dev>
-In-Reply-To: <603919@nixpkgs.nixlore.dev>
-References: <603919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/wezterm: init
+Date: Thu, 17 Dec 2026 23:15:22 +0000
+Message-ID: <599780.rc4970585292@nixpkgs.nixlore.dev>
+In-Reply-To: <599780.rc4970153720@nixpkgs.nixlore.dev>
+References: <599780@nixpkgs.nixlore.dev> <599780.rc4970153720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603919#issuecomment-7824229261
-X-GitHub-Login: shadow-x78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#discussion_r4970585292
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I used AI to fix my English since it is not my first language. The code and packaging are mine, and I will write my comments directly from now on.
+> diff --git a/nixos/tests/wezterm.nix b/nixos/tests/wezterm.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    assert '["saturation"] = 1' in config
+> +    assert 'wezterm.on("gui-startup", function(cmd)' in config
+> +    assert "window:gui_window():perform_action(wezterm.action.ToggleFullScreen, pane)" in config
+> +    assert config.rstrip().endswith("return config")
+> +
+> +    # Verify wezterm is installed.
+> +    machine.succeed("command -v wezterm")
+> +    machine.succeed("wezterm --version")
+
+Yes? We've a package option in the module. Why exactly is this a problem? I'm confused, to be honest.
