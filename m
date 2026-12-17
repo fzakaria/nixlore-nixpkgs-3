@@ -1,48 +1,26 @@
-From: "shimun" <shimun@shimun.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] etesync-dav: update to 0.37.0
-Date: Thu, 17 Dec 2026 18:29:54 +0000
-Message-ID: <603878.patch.98432f0185f9@nixpkgs.nixlore.dev>
-In-Reply-To: <603878@nixpkgs.nixlore.dev>
-References: <603878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dsssl: init at 1.79; docbook2x: added __structuredAttrs = true; docbook-utils: init at 0.6.15; openjade: added dsssl installation; fcron: modernizing; nixos/system/services/fcron: init; nixos/tests: added fcron modularServices test
+Date: Thu, 17 Dec 2026 18:30:02 +0000
+Message-ID: <601807.r6397654405@nixpkgs.nixlore.dev>
+In-Reply-To: <601807@nixpkgs.nixlore.dev>
+References: <601807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603878/commits/98432f0185f98f01da0cb031b0891563644a7726
-X-GitHub-Login: shimunn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601807#pullrequestreview-6397654405
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/et/etesync-dav/package.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/et/etesync-dav/package.nix b/pkgs/by-name/et/etesync-dav/package.nix
-index 980b8fa8cb2f..1e1082e894b8 100644
---- a/pkgs/by-name/et/etesync-dav/package.nix
-+++ b/pkgs/by-name/et/etesync-dav/package.nix
-@@ -16,22 +16,17 @@ let
- in
- pythonPackages.buildPythonApplication (finalAttrs: {
-   pname = "etesync-dav";
--  version = "0.35.1";
-+  version = "0.37.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "etesync";
-     repo = "etesync-dav";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-y4BhU2kSn+RWqc5+pJQFhbwfat9cMWD0ED0EXJp25cY=";
-+    hash = "sha256-6QH0ps/lQ25V5Z2QSg3onYtd7mQnDHVz+oEss6b8wzg=";
-   };
- 
--  patches = [
--    # https://github.com/etesync/etesync-dav/pull/365
--    ./radicale-3-6-compat.patch
--  ];
--
--  build-system = with pythonPackages; [ setuptools ];
-+  build-system = with pythonPackages; [ setuptools hatchling ];
- 
-   pythonRelaxDeps = [ "radicale" ];
- 
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
