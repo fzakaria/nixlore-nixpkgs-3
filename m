@@ -1,39 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mtr: 0.96 -> 0.97
-Date: Thu, 17 Dec 2026 21:42:33 +0000
-Message-ID: <603950.patch.cc8676f4bb7c@nixpkgs.nixlore.dev>
-In-Reply-To: <603950@nixpkgs.nixlore.dev>
-References: <603950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ungoogled-chromium: 159.0.8154.58-1 -> 159.0.8154.107-1
+Date: Thu, 17 Dec 2026 21:42:54 +0000
+Message-ID: <603928.merged.1797543774@nixpkgs.nixlore.dev>
+In-Reply-To: <603928@nixpkgs.nixlore.dev>
+References: <603928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603950/commits/cc8676f4bb7cd065ae5596c19299e74922db6102
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603928
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/traviscross/mtr/compare/v0.96...v0.97
----
- pkgs/by-name/mt/mtr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/mt/mtr/package.nix b/pkgs/by-name/mt/mtr/package.nix
-index da646238a720..6e09ea2082a0 100644
---- a/pkgs/by-name/mt/mtr/package.nix
-+++ b/pkgs/by-name/mt/mtr/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mtr${lib.optionalString withGtk "-gui"}";
--  version = "0.96";
-+  version = "0.97";
- 
-   src = fetchFromGitHub {
-     owner = "traviscross";
-     repo = "mtr";
-     rev = "v${version}";
--    sha256 = "sha256-Oit0jEm1g+jYCIoTak/mcdlF14GDkDOAWKmX2mYw30M=";
-+    sha256 = "sha256-WTrghvHOaysXzJxqllhq/G9+rIsVIXznwtP0UodXQiw=";
-   };
- 
-   # we need this before autoreconfHook does its thing
+Merged into master as 9141ba547e572eb0cbf8254604a735cb19de5dfb.
