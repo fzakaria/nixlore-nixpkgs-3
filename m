@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.pcsx2: 0-unstable-2026-12-05 -> 0-unstable-2026-12-15
-Date: Thu, 17 Dec 2026 10:02:08 +0000
-Message-ID: <603013.c7802299268@nixpkgs.nixlore.dev>
-In-Reply-To: <603013@nixpkgs.nixlore.dev>
-References: <603013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] retroarch-assets: 1.22.0-unstable-2026-11-09 -> 1.22.0-unstable-2026-12-13
+Date: Thu, 17 Dec 2026 10:02:09 +0000
+Message-ID: <603159.c7802299681@nixpkgs.nixlore.dev>
+In-Reply-To: <603159@nixpkgs.nixlore.dev>
+References: <603159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603013#issuecomment-7802299268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603159#issuecomment-7802299681
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
