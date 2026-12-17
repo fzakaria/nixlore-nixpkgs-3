@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttt: 1.14.0 -> 2.0.0
-Date: Thu, 17 Dec 2026 02:59:48 +0000
-Message-ID: <603239.c7793445218@nixpkgs.nixlore.dev>
-In-Reply-To: <603239@nixpkgs.nixlore.dev>
-References: <603239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inventree: 1.7.2 -> 1.7.6
+Date: Thu, 17 Dec 2026 02:59:49 +0000
+Message-ID: <602158.c7793445567@nixpkgs.nixlore.dev>
+In-Reply-To: <602158@nixpkgs.nixlore.dev>
+References: <602158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603239#issuecomment-7793445218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602158#issuecomment-7793445567
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zendo wants to merge this PR.
+@kurogeek wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: zendo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: zendo is a maintainer of all touched packages on the master branch.
+- :white_check_mark: kurogeek is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: kurogeek is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
