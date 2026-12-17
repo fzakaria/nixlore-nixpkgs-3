@@ -1,57 +1,44 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "karlbeecken" <karlbeecken@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-multipart: 0.0.34 -> 0.0.36
-Date: Thu, 17 Dec 2026 22:17:48 +0000
-Message-ID: <603968.patch.da01028c6844@nixpkgs.nixlore.dev>
-In-Reply-To: <603968@nixpkgs.nixlore.dev>
-References: <603968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rauthy: 0.38.3 -> 0.38.4
+Date: Thu, 17 Dec 2026 22:18:16 +0000
+Message-ID: <603945.c7822963846@nixpkgs.nixlore.dev>
+In-Reply-To: <603945@nixpkgs.nixlore.dev>
+References: <603945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603968/commits/da01028c68440fa4c2b4f182fc5ac64528a5fe04
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603945#issuecomment-7822963846
+X-GitHub-Login: karlbeecken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Kludex/python-multipart/compare/0.0.34...0.0.36
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/Kludex/python-multipart/blob/0.0.36/CHANGELOG.md
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 603945`
+Commit: [`4ce173b081a4450d22841e88e27e879a3fa1b161`](https://github.com/NixOS/nixpkgs/commit/4ce173b081a4450d22841e88e27e879a3fa1b161) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4ce173b081a4450d22841e88e27e879a3fa1b161..pull/603945/head))
+Merge: [`421c84a804a45f2df37ace6a162bc498bfd32abb`](https://github.com/NixOS/nixpkgs/commit/421c84a804a45f2df37ace6a162bc498bfd32abb)
+
+Logs: https://github.com/karlbeecken/nixpkgs-review-gha/actions/runs/50163476604/attempts/1
+
 ---
- .../python-modules/python-multipart/default.nix        | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/python-multipart/default.nix b/pkgs/development/python-modules/python-multipart/default.nix
-index b8a5f5ce422e..b3658291ba78 100644
---- a/pkgs/development/python-modules/python-multipart/default.nix
-+++ b/pkgs/development/python-modules/python-multipart/default.nix
-@@ -5,6 +5,7 @@
-   hatchling,
-   pytestCheckHook,
-   pyyaml,
-+  uv-dynamic-versioning,
- 
-   # for passthru.tests
-   asgi-csrf,
-@@ -16,17 +17,20 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "python-multipart";
--  version = "0.0.34";
-+  version = "0.0.36";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Kludex";
-     repo = "python-multipart";
-     tag = finalAttrs.version;
--    hash = "sha256-yZgoUykuPrqEqjnbzbLBoIxk1DXVsK3osyEjnvIoato=";
-+    hash = "sha256-lMaecjnvVHa4fNgaHfAxHvisKIrxr6tvCJfS7QYq6sg=";
-   };
- 
--  build-system = [ hatchling ];
-+  build-system = [
-+    hatchling
-+    uv-dynamic-versioning
-+  ];
- 
-   pythonImportsCheck = [ "python_multipart" ];
- 
+  :white_check_mark: 1 package built:
+
+- rauthy
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rauthy
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- rauthy
