@@ -1,17 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Eschguy" <Eschguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yt-dlp: remove literal quotes from wrapper PATH
-Date: Thu, 17 Dec 2026 01:31:45 +0000
-Message-ID: <602072.r6383504297@nixpkgs.nixlore.dev>
-In-Reply-To: <602072@nixpkgs.nixlore.dev>
-References: <602072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocket-id: 2.19.3 -> 3.2.0
+Date: Thu, 17 Dec 2026 01:32:45 +0000
+Message-ID: <600960.c7791774198@nixpkgs.nixlore.dev>
+In-Reply-To: <600960@nixpkgs.nixlore.dev>
+References: <600960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602072#pullrequestreview-6383504297
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960#issuecomment-7791774198
+X-GitHub-Login: Eschguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Should module/test changes be in this PR or in their own separate PRs?
