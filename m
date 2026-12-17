@@ -1,64 +1,95 @@
 From: "Nick Sweeting" <git@sweeting.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] sharepoint-to-text: init at 3.0.0
-Date: Thu, 17 Dec 2026 11:13:24 +0000
-Message-ID: <603641.patch.5bde99097341@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] abxbus-js: init at 2.5.109
+Date: Thu, 17 Dec 2026 11:13:25 +0000
+Message-ID: <603641.patch.bd46338cfc66@nixpkgs.nixlore.dev>
 In-Reply-To: <603641@nixpkgs.nixlore.dev>
 References: <603641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603641/commits/5bde9909734175fedbc309cd0144ce27229b5a0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603641/commits/bd46338cfc66877f76c1b2399aadbb3bfd5b458a
 X-GitHub-Login: pirate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217111324.N0HaTSgQWRT9fu-mIspVjPPsNzuWrofQIh1aLWXJRwA@z>
+Message-ID: <20261217111325.cft-jPQ6S-9P-UH9L8FIy4ahG_D8eTsCo9B-QPcK2k4@z>
 
 Assisted-by: OpenAI Codex (GPT-6)
 ---
- .../by-name/sh/sharepoint-to-text/package.nix | 37 +++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/sh/sharepoint-to-text/package.nix
+ pkgs/by-name/ab/abxbus-js/package.nix | 68 +++++++++++++++++++++++++++
+ 1 file changed, 68 insertions(+)
+ create mode 100644 pkgs/by-name/ab/abxbus-js/package.nix
 
-diff --git a/pkgs/by-name/sh/sharepoint-to-text/package.nix b/pkgs/by-name/sh/sharepoint-to-text/package.nix
+diff --git a/pkgs/by-name/ab/abxbus-js/package.nix b/pkgs/by-name/ab/abxbus-js/package.nix
 new file mode 100644
-index 000000000000..12f98fa42e9b
+index 000000000000..d3be763ef6b6
 --- /dev/null
-+++ b/pkgs/by-name/sh/sharepoint-to-text/package.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/by-name/ab/abxbus-js/package.nix
+@@ -0,0 +1,68 @@
 +{
 +  lib,
-+  python3Packages,
-+  versionCheckHook,
++  stdenvNoCC,
++  fetchFromGitHub,
++  fetchPnpmDeps,
++  pnpmConfigHook,
++  pnpm_10,
++  nodejs,
 +}:
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "sharepoint-to-text";
-+  version = "3.0.0";
-+  pyproject = true;
-+  src = python3Packages.fetchPypi {
-+    pname = "sharepoint_to_text";
-+    inherit (finalAttrs) version;
-+    hash = "sha256-fb/odqNfIg3kOGg8osKJ2V5c8RiqMPZLNce1FQfwKDw=";
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "abxbus-js";
++  version = "2.5.109";
++  src = fetchFromGitHub {
++    owner = "ArchiveBox";
++    repo = "abxbus";
++    rev = "ccfcaf55063e6ffbf1ae6a42cc199e85ebe30eca";
++    hash = "sha256-FWrXfKqJ6rp9u6HUcWD16vJNSb/6/MYEFuDv9GeLzqA=";
 +  };
-+  build-system = [ python3Packages.hatchling ];
-+  dependencies = with python3Packages; [
-+    charset-normalizer
-+    defusedxml
-+    mail-parser
-+    msg-parser
-+    olefile
-+    openpyxl
-+    pycryptodome
-+    pypdf
-+    pyxlsb
-+    xlrd
++  sourceRoot = "${finalAttrs.src.name}/abxbus-ts";
++  pnpmDeps = fetchPnpmDeps {
++    inherit (finalAttrs)
++      pname
++      version
++      src
++      sourceRoot
++      ;
++    pnpm = pnpm_10;
++    fetcherVersion = 5;
++    hash = "sha256-9coeQGFsyqwX+I/klFCD3pfhcWVqHl7GFnNp+Or4FvU=";
++  };
++  nativeBuildInputs = [
++    nodejs
++    pnpm_10
++    pnpmConfigHook
 +  ];
-+  pythonImportsCheck = [ "sharepoint2text.cli" ];
-+  nativeInstallCheckInputs = [ versionCheckHook ];
++  buildPhase = ''
++    runHook preBuild
++    pnpm run build
++    runHook postBuild
++  '';
++  installPhase = ''
++    runHook preInstall
++    # Only the JS runtime belongs on NODE_PATH. Leave build tools and optional transports out.
++    rm -rf node_modules
++    pnpm install --prod --offline --frozen-lockfile --ignore-scripts
++    mkdir -p "$out/lib/node_modules/abxbus"
++    cp -r package.json dist node_modules "$out/lib/node_modules/abxbus/"
++    runHook postInstall
++  '';
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++    cd "$TMPDIR"
++    NODE_PATH="$out/lib/node_modules" node <<'JS'
++    const assert = require("node:assert/strict");
++    assert.equal(typeof require("abxbus").EventBus, "function");
++    assert.equal(typeof require("abxbus/retry").retry, "function");
++    JS
++    runHook postInstallCheck
++  '';
 +  meta = {
-+    description = "Extract text from Office documents, email and other SharePoint files";
-+    homepage = "https://github.com/Horsmann/sharepoint-to-text";
-+    license = lib.licenses.asl20;
++    description = "JavaScript event bus for ArchiveBox plugins";
++    homepage = "https://github.com/ArchiveBox/abxbus";
++    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.pirate ];
-+    mainProgram = "sharepoint2text";
++    platforms = nodejs.meta.platforms;
 +  };
 +})
