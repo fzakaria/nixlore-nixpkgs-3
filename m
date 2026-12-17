@@ -1,25 +1,27 @@
-From: "71rd" <71rd@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] schildi-revenge: 26.10.26 -> 26.11.22
-Date: Thu, 17 Dec 2026 16:30:04 +0000
-Message-ID: <603827.c7812813856@nixpkgs.nixlore.dev>
-In-Reply-To: <603827@nixpkgs.nixlore.dev>
-References: <603827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] robotframework-robocop: init at 9.5.1
+Date: Thu, 17 Dec 2026 16:30:19 +0000
+Message-ID: <600903.rc4965419644@nixpkgs.nixlore.dev>
+In-Reply-To: <600903.rc4965081640@nixpkgs.nixlore.dev>
+References: <600903@nixpkgs.nixlore.dev> <600903.rc4965081640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603827#issuecomment-7812813856
-X-GitHub-Login: 71rd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600903#discussion_r4965419644
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> diff --git a/pkgs/by-name/ro/robotframework-robocop/package.nix b/pkgs/by-name/ro/robotframework-robocop/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    mcp = [
+> +      fastmcp
+> +      pydantic
+> +    ];
+> +  };
+> +
+> +  postInstall = ''
+> +    rm $out/bin/robocop-mcp
 
-Command: `nixpkgs-review`
-Commit: `3cc984da805545453cf9dc587e9b142d6ccad0a4`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- schildi-revenge
+Added a comment in 876aa63: fastmcp is broken with mcp >= 2, so `robocop-mcp` fails on import. It comes back when fastmcp builds again.
