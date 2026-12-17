@@ -1,27 +1,37 @@
 From: "Tiebe" <Tiebe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bitfocus-companion: more customisation over LD_LIBRARY_PATH
-Date: Thu, 17 Dec 2026 13:57:14 +0000
-Message-ID: <601630.rc4963255546@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 13:58:22 +0000
+Message-ID: <601630.rc4963271452@nixpkgs.nixlore.dev>
 In-Reply-To: <601630.patch.a07e124ad798@nixpkgs.nixlore.dev>
 References: <601630@nixpkgs.nixlore.dev> <601630.patch.a07e124ad798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601630#discussion_r4963255546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601630#discussion_r4963271452
 X-GitHub-Login: Tiebe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/bi/bitfocus-companion/package.nix b/pkgs/by-name/bi/bitfocus-companion/package.nix
-> @@ -85,11 +90,10 @@ stdenv.mkDerivation rec {
+> @@ -144,12 +148,7 @@ stdenv.mkDerivation rec {
 > [...]
->    buildInputs = [
-> -    libusb1
->      nodejs_26
->      electron
-> -    udev
-> -  ];
-> +  ]
-> +  ++ moduleLibraries;
+>        --add-flags $out/share/bitfocus-companion/dist/main.js \
+> -      --set LD_LIBRARY_PATH "${
+> -        lib.makeLibraryPath [
+> -          libusb1
+> -          udev
+> -        ]
+> -      }" \
+> +      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath moduleLibraries}" \
 
-Correct me if I'm wrong, but I believe the libraries would only be needed at runtime, right? So we should be fine to remove this here, and only change the `LD_LIBRARY_PATH`
+And then this would become:
+
+```
+lib.makeLibraryPath (
+  [
+    libusb1
+    udev
+  ]
+  ++ extraModuleLibraries
+)
+```
