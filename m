@@ -1,29 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/wezterm: init
-Date: Thu, 17 Dec 2026 22:34:48 +0000
-Message-ID: <599780.rc4970188365@nixpkgs.nixlore.dev>
-In-Reply-To: <599780.patch.5ef5873be843@nixpkgs.nixlore.dev>
-References: <599780@nixpkgs.nixlore.dev> <599780.patch.5ef5873be843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jimtcl: fix pkg-config detection when cross-compiling
+Date: Thu, 17 Dec 2026 22:34:49 +0000
+Message-ID: <572641.merged.1797546889@nixpkgs.nixlore.dev>
+In-Reply-To: <572641@nixpkgs.nixlore.dev>
+References: <572641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#discussion_r4970188365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572641
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/wezterm.nix b/nixos/modules/programs/wezterm.nix
-> @@ -0,0 +1,135 @@
-> [...]
-> +
-> +  mkFullScreen = ''
-> +    wezterm.on("gui-startup", function(cmd)
-> +      -- Spawn the initial window/tab/pane
-> +      local tab, pane, window = wezterm.mux.spawn_window(cmd or {})
-> +      window:gui_window():perform_action(wezterm.action.ToggleFullScreen, pane)
-> +    end)
-> +  '';
-
-```suggestion
-```
-I am not interested in maintaining such opinionated code snippets.
+Merged into master as c01893b2ed44ab798830cb0cb505ea95429d2995.
