@@ -1,91 +1,51 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] testers.hasPkgConfigModules: allow versions to be specified per module
-Date: Thu, 17 Dec 2026 11:55:36 +0000
-Message-ID: <603652.patch.a58a994f97b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] multipath-tools: add hasPkgConfigModules
+Date: Thu, 17 Dec 2026 11:55:37 +0000
+Message-ID: <603652.patch.62fae11c44e4@nixpkgs.nixlore.dev>
 In-Reply-To: <603652@nixpkgs.nixlore.dev>
 References: <603652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603652/commits/a58a994f97b29d65f98744aefdd7c3154abfcb7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603652/commits/62fae11c44e4331350b6fc962a0a94595b8ec2a3
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../testers/hasPkgConfigModules/tester.nix    | 33 +++++++++++++++----
- 1 file changed, 26 insertions(+), 7 deletions(-)
+ pkgs/by-name/mu/multipath-tools/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/build-support/testers/hasPkgConfigModules/tester.nix b/pkgs/build-support/testers/hasPkgConfigModules/tester.nix
-index b0b76f1e70d0..a929d0abf841 100644
---- a/pkgs/build-support/testers/hasPkgConfigModules/tester.nix
-+++ b/pkgs/build-support/testers/hasPkgConfigModules/tester.nix
-@@ -8,19 +8,33 @@
- # Tester arguments
- {
-   package,
--  moduleNames ? package.meta.pkgConfigModules,
-+  moduleNames ? package.meta.pkgConfigModules or null,
-+  moduleVersions ? null,
-   testName ? "check-pkg-config-${package.pname or package.name}",
-   version ? package.version or null,
-   versionCheck ? false,
+diff --git a/pkgs/by-name/mu/multipath-tools/package.nix b/pkgs/by-name/mu/multipath-tools/package.nix
+index 9ee7bbaeeadb..2a9fff5289fc 100644
+--- a/pkgs/by-name/mu/multipath-tools/package.nix
++++ b/pkgs/by-name/mu/multipath-tools/package.nix
+@@ -18,6 +18,7 @@
+ 
+   cmocka,
+   nixosTests,
++  testers,
  }:
  
-+# Versions in moduleVersions can override the default version
-+# If we don't specify list of names of modules explicitly (either via package.meta.pkgConfigModules or as an argument
-+# passed to this function), use the names of the attributes of moduleVersions.
-+# If we do specify a list of names of modules explicitly, we cannot define additional modules in moduleVersions, but
-+# we don't have to specify a new version for all of them.
-+assert moduleVersions != null || moduleNames != null;
-+assert moduleVersions != null && moduleNames != null -> lib.subtractLists moduleNames (lib.attrNames moduleVersions) == [ ];
-+let
-+  moduleNames' = if moduleNames != null then moduleNames else lib.attrNames moduleVersions;
-+in
- runCommand testName
-   {
-     nativeBuildInputs = [ pkg-config ];
-     buildInputs = [ package ];
--    inherit moduleNames version versionCheck;
-+    inherit moduleVersions version versionCheck;
-+    moduleNames = moduleNames';
-+    strictDeps = true;
-+    __structuredAttrs = true;
-     meta = {
--      description = "Test whether ${package.name} exposes pkg-config modules ${lib.concatStringsSep ", " moduleNames}";
-+      description = "Test whether ${package.name} exposes pkg-config modules ${lib.concatStringsSep ", " moduleNames'}";
-     }
-     # Make sure licensing info etc is preserved, as this is a concern for e.g. cache.nixos.org,
-     # as hydra can't check this meta info in dependencies.
-@@ -41,22 +55,27 @@ runCommand testName
-     touch "$out"
-     notFound=0
-     versionMismatch=0
--    for moduleName in $moduleNames; do
-+    for moduleName in "''${moduleNames[@]}"; do
-       echo "checking pkg-config module $moduleName in $buildInputs"
-       set +e
-       moduleVersion="$($PKG_CONFIG --modversion $moduleName)"
-       r=$?
-       set -e
-+      if [ -n "''${moduleVersions["$moduleName"]}" ]; then
-+        expectedVersion="''${moduleVersions[$moduleName]}"
-+      else
-+        expectedVersion=$version
-+      fi
-       if [[ $r = 0 ]]; then
--        if [[ "$moduleVersion" == "$version" ]]; then
-+        if [[ "$moduleVersion" == "$expectedVersion" ]]; then
-           echo "✅ pkg-config module $moduleName exists and has version $moduleVersion"
-         else
-           echo "${
-             if versionCheck then "❌" else "ℹ️"
--          } pkg-config module $moduleName exists at version $moduleVersion != $version (drv version)"
-+          } pkg-config module $moduleName exists at version $moduleVersion != $expectedVersion (drv version)"
-           ((versionMismatch+=1))
-         fi
--        printf '%s\t%s\n' "$moduleName" "$version" >> "$out"
-+        printf '%s\t%s\n' "$moduleName" "$expectedVersion" >> "$out"
-       else
-         echo "❌ pkg-config module $moduleName was not found"
-         ((notFound+=1))
+ stdenv.mkDerivation (finalAttrs: {
+@@ -69,6 +70,13 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+   checkInputs = [ cmocka ];
+ 
++  passthru.tests.pkg-config = testers.hasPkgConfigModules {
++    package = finalAttrs.finalPackage;
++    moduleVersions = {
++      libdmmp = "0.2.0";
++    };
++  };
++
+   doInstallCheck = true;
+ 
+   meta = {
+@@ -76,5 +84,6 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "http://christophe.varoqui.free.fr/";
+     license = lib.licenses.gpl2Plus;
+     platforms = lib.platforms.linux;
++    pkgConfigModules = [ "libdmmp" ];
+   };
+ })
