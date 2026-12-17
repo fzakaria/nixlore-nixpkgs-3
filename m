@@ -1,37 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plus42: 1.5.4 -> 1.5.5
-Date: Thu, 17 Dec 2026 12:48:47 +0000
-Message-ID: <603756.patch.fa1fbe2ba0b9@nixpkgs.nixlore.dev>
-In-Reply-To: <603756@nixpkgs.nixlore.dev>
-References: <603756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] novywave: init at 0.2.1
+Date: Thu, 17 Dec 2026 12:48:49 +0000
+Message-ID: <603536.c7806445562@nixpkgs.nixlore.dev>
+In-Reply-To: <603536@nixpkgs.nixlore.dev>
+References: <603536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603756/commits/fa1fbe2ba0b975691cb7102922f4a8dc3e9955c3
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603536#issuecomment-7806445562
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 96d01adf57831b14331c51082e6165a519306ee1)
----
- pkgs/by-name/pl/plus42/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `npb` result for [#603536](https://github.com/NixOS/nixpkgs/pull/603536)
 
-diff --git a/pkgs/by-name/pl/plus42/package.nix b/pkgs/by-name/pl/plus42/package.nix
-index 4d0b6a39b9d5..c69a52db70c7 100644
---- a/pkgs/by-name/pl/plus42/package.nix
-+++ b/pkgs/by-name/pl/plus42/package.nix
-@@ -11,11 +11,11 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "plus42";
--  version = "1.5.4";
-+  version = "1.5.5";
- 
-   src = fetchurl {
-     url = "https://thomasokken.com/plus42/upstream/plus42-upstream-${finalAttrs.version}.tgz";
--    hash = "sha256-V50fRDecqSXv7t5Y/TfC9nSQdVUFpUWMV3PIPKhrY4k=";
-+    hash = "sha256-kxtAAoTfzLUNyc+I9qHNq34MhVE7YITIQV0IZ64dp/s=";
-   };
- 
-   nativeBuildInputs = [
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/50049057635/attempts/1
+
+#### [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 2ace87242c9552268cebb4715f762fdfbd0deb90 → db5a6c980fd5a92936a6c1d77acab9e4f64ccd3c (`aarch64-linux`, `x86_64-linux`)
+
+Expand this for more info
+
+To reproduce this, run:
+```sh
+npb -s aarch64-linux -s x86_64-linux --base 2ace87242c9552268cebb4715f762fdfbd0deb90 --head db5a6c980fd5a92936a6c1d77acab9e4f64ccd3c
+```
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+---
+### `aarch64-linux`
+
+➖ → ✅ · 1 package
+- `novywave`
+
+---
+
+---
+### `x86_64-linux`
+
+➖ → ✅ · 1 package
+- `novywave`
