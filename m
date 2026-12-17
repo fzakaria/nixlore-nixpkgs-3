@@ -1,40 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Stump before 0.1.15 Missing Authorization via GraphQL Library.series Resolver
-Date: Thu, 17 Dec 2026 12:37:45 +0000
-Message-ID: <603726@nixpkgs.nixlore.dev>
+Subject: Logseq through 2.0.4 CLI OS Command Injection via cli.edn OAuth Endpoint
+Date: Thu, 17 Dec 2026 12:37:48 +0000
+Message-ID: <603727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603727
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4050)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4051)
 
-## [CVE-2026-152920](https://tracker.security.nixos.org/suggestions/by-id/94596) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-152920))
+## [CVE-2026-152869](https://tracker.security.nixos.org/suggestions/by-id/94606) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-152869))
 
-**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
+**8.5 HIGH** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,26 +49,25 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**Stump before 0.1.15 Missing Authorization via GraphQL Library.series Resolver**
-Stump before 0.1.15 contains a missing authorization vulnerability in its GraphQL API that allows authenticated users to bypass per-user age restrictions and hidden-library filtering. Attackers with age-restricted accounts can send libraryById queries selecting series or queries selecting a series' oneshot book to retrieve restricted series and book metadata.
+**Logseq through 2.0.4 CLI OS Command Injection via cli.edn OAuth Endpoint**
+Logseq through 2.0.4 contains an OS command injection vulnerability in its CLI on Windows that allows attackers to execute commands by supplying a malicious ./logseq/cli.edn. Attackers can place an oauth-authorize-endpoint or oauth-logout-endpoint value containing a double quote and & in a cloned repository, executing commands via cmd.exe when users run logseq login or logout.
 
 ### References
 
-- [Stump v0.1.15 Release Notes](https://github.com/stumpapp/stump/releases/tag/v0.1.15) (`release-notes`)
-- https://github.com/stumpapp/stump/commit/b120c6a4148d7ba23655ba8957243d4eb8e128ed (`patch`)
-- https://github.com/stumpapp/stump/blob/v0.1.14/crates/graphql/src/object/series.rs#L96-L111 (`technical-description`)
-- https://github.com/stumpapp/stump/blob/v0.1.14/crates/graphql/src/object/library.rs#L251-L268 (`technical-description`)
-- [VulnCheck Advisory: Stump before 0.1.15 Missing Authorization via GraphQL Library.series Resolver](https://www.vulncheck.com/advisories/stump-before-0.1.15-missing-authorization-via-graphql-library-series-resolver) (`third-party-advisory`)
+- https://github.com/logseq/logseq/blob/2.0.4/cli/lib/cli_config.ml#L42-L45 (`technical-description`)
+- https://github.com/logseq/logseq/blob/2.0.4/cli/lib/auth_state.ml#L296-L305 (`technical-description`)
+- https://github.com/logseq/logseq/blob/2.0.4/cli/lib/platform/node/cli_unix.ml#L565-L583 (`technical-description`)
+- [VulnCheck Advisory: Logseq through 2.0.4 CLI OS Command Injection via cli.edn OAuth Endpoint](https://www.vulncheck.com/advisories/logseq-through-2.0.4-cli-os-command-injection-via-cli-edn-oauth-endpoint) (`third-party-advisory`)
 
 ## Affected packages
 
-- `stump` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+stump+in%3Atitle))
-  - 0.1.14@master
-  - 0.1.14@release-26.11
+- `logseq_2` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+logseq_2+in%3Atitle))
+  - 2.0.2@master
+  - 2.0.2@release-26.11
 
 ## Affected package maintainers
 
-@jvanbruegge, @stepbrobd, @tr3foil
+@TomaSajt
 
 # Next steps
 
@@ -76,4 +75,4 @@ Stump before 0.1.15 contains a missing authorization vulnerability in its GraphQ
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/603726
+GitHub: https://github.com/NixOS/nixpkgs/issues/603727
