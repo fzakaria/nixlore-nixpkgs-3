@@ -1,43 +1,54 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pyyaml: 6.0.4 -> 6.0.5
-Date: Thu, 17 Dec 2026 22:10:41 +0000
-Message-ID: <603965.patch.27c6612a313f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pyyaml: use finalAttrs
+Date: Thu, 17 Dec 2026 22:10:42 +0000
+Message-ID: <603965.patch.7dbf44d02553@nixpkgs.nixlore.dev>
 In-Reply-To: <603965@nixpkgs.nixlore.dev>
 References: <603965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603965/commits/27c6612a313fee2f62919165c5247b91b31eadc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603965/commits/7dbf44d025533eee6d0da25295c83e14ceb50c08
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/yaml/pyyaml/compare/6.0.4...6.0.5
-
-Changelog: https://github.com/yaml/pyyaml/blob/refs/tags/6.0.5/CHANGES
-(cherry picked from commit 17c7a91fb0f1096c912245df10e3f01c2a68f9c8)
+(cherry picked from commit b0a05fd3591d8677ff265259835dff6a4a3b3854)
 ---
- pkgs/development/python-modules/pyyaml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyyaml/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyyaml/default.nix b/pkgs/development/python-modules/pyyaml/default.nix
-index bbedc21c3a47..a10d391de788 100644
+index a10d391de788..3334bc0db9a5 100644
 --- a/pkgs/development/python-modules/pyyaml/default.nix
 +++ b/pkgs/development/python-modules/pyyaml/default.nix
-@@ -10,14 +10,14 @@
+@@ -8,7 +8,7 @@
+   pytestCheckHook,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "pyyaml";
--  version = "6.0.4";
-+  version = "6.0.5";
+   version = "6.0.5";
    pyproject = true;
- 
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "yaml";
      repo = "pyyaml";
-     tag = version;
--    hash = "sha256-7EKChsoRuDFyTlemqBNorX6IgoY4wD5n/4QzEMatL1o=";
-+    hash = "sha256-HOc6K4EXLW+v8pStka4y8s5XcLX1YdzRzgYbfg4Z92M=";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-HOc6K4EXLW+v8pStka4y8s5XcLX1YdzRzgYbfg4Z92M=";
    };
  
-   build-system = [
+@@ -32,10 +32,10 @@ buildPythonPackage rec {
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+   meta = {
+-    changelog = "https://github.com/yaml/pyyaml/blob/${src.rev}/CHANGES";
++    changelog = "https://github.com/yaml/pyyaml/blob/${finalAttrs.src.tag}/CHANGES";
+     description = "Next generation YAML parser and emitter for Python";
+     homepage = "https://github.com/yaml/pyyaml";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ dotlambda ];
+   };
+-}
++})
