@@ -1,64 +1,57 @@
-From: "RakTikoo" <rakshittikoo17@gmail.com>
+From: "RakTikoo" <RakTikoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ci-command-truth: init at 0.4.1
-Date: Thu, 17 Dec 2026 21:28:12 +0000
-Message-ID: <603942.patch.e9fba74ed736@nixpkgs.nixlore.dev>
-In-Reply-To: <603942@nixpkgs.nixlore.dev>
-References: <603942@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] phantomdep-pr-gate: init at 0.3.1
+Date: Thu, 17 Dec 2026 21:28:14 +0000
+Message-ID: <603943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603942/commits/e9fba74ed736d51b94aef1b496246532e9df3114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603943
 X-GitHub-Login: RakTikoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Muse (Muse Wonder)
----
- pkgs/by-name/ci/ci-command-truth/package.nix | 38 ++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/ci/ci-command-truth/package.nix
+New package: phantomdep-pr-gate 0.3.1 — Audit the dependencies a pull request adds for phantom packages, typosquats and newborn names on npm and PyPI
 
-diff --git a/pkgs/by-name/ci/ci-command-truth/package.nix b/pkgs/by-name/ci/ci-command-truth/package.nix
-new file mode 100644
-index 000000000000..7c954a6656b8
---- /dev/null
-+++ b/pkgs/by-name/ci/ci-command-truth/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchPypi,
-+}:
-+
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "ci-command-truth";
-+  version = "0.4.1";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    pname = "ci_command_truth";
-+    inherit (finalAttrs) version;
-+    hash = "sha256-RDgbs2NAbwCXZhc+4iltnmjcvVabKAqPxzfy4baxTwU=";
-+  };
-+
-+  build-system = with python3Packages; [ setuptools ];
-+
-+  pythonImportsCheck = [ "ci_command_truth" ];
-+
-+  doInstallCheck = true;
-+
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    $out/bin/ci-command-truth --help > /dev/null
-+
-+    runHook postInstallCheck
-+  '';
-+
-+  meta = {
-+    description = "Verify that every run: command in GitHub workflows actually exists: npm/make/just/task targets, script files and python -m modules";
-+    homepage = "https://github.com/RakTikoo/ci-command-truth";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ RakTikoo ];
-+  };
-+})
+Homepage: https://github.com/RakTikoo/phantomdep-pr-gate
+
+Test report: built with `nix-build -A phantomdep-pr-gate` on x86_64-linux. The build's `pythonImportsCheck` (phantomdep) and the install check (`phantomdep --help`) pass.
+
+This PR also adds the maintainer entry `RakTikoo` (the package's author). The same entry is carried by the other four init PRs in this set; whichever merges first brings it in.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603943
+base-commit: ab71120657ea1c2cca539514b2a7e046fc074b94
