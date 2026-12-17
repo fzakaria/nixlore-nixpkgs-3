@@ -1,17 +1,259 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trompeloeil: 49 -> 50
-Date: Thu, 17 Dec 2026 08:07:04 +0000
-Message-ID: <603192.r6387334230@nixpkgs.nixlore.dev>
-In-Reply-To: <603192@nixpkgs.nixlore.dev>
-References: <603192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] maven: 3.10.2 -> 3.10.3
+Date: Thu, 17 Dec 2026 08:07:55 +0000
+Message-ID: <600379.c7799528335@nixpkgs.nixlore.dev>
+In-Reply-To: <600379@nixpkgs.nixlore.dev>
+References: <600379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603192#pullrequestreview-6387334230
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600379#issuecomment-7799528335
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600379 --package cfr --package megabasterd --package jsign --package trimmomatic --package tuxguitar --package bytecode-viewer --package maven --package schemaspy --package tinymediamanager --package tika --package digital --package keycloak.passthru.plugins.keycloak-2fa-app-authenticator --package lizzieyzy --package slipstream --package apgdiff --package sqlline --package keycloak.passthru.plugins.keycloak-home-idp-discovery --package h2 --package scenebuilder --package keycloak.passthru.plugins.keycloak-secrets-vault-provider --package java-language-server --package s3proxy --package jmc2obj --package lemminx --package gephi --package keycloak.passthru.plugins.keycloak-restrict-client-auth --package google-api-java-client --package open-pdf-sign --package nzbhydra2 --package keycloak.passthru.plugins.keycloak-enforce-mfa-authenticator --package fop --package sonar-scanner-cli --package ninjabrain-bot --package quark-goldleaf --package cryptomator-cli --package openapi-generator-cli --package keycloak.passthru.plugins.keycloak-orgs --package global-platform-pro --package keycloak.passthru.plugins.keycloak-magic-link --package jugglinglab --package ns-usbloader --package cryptomator --package pdfsam-basic --package gol --package jaxodraw --package keycloak.passthru.plugins.keycloak-2fa-email-authenticator --package joularjx --package sonarlint-ls --package opendataloader-pdf --package kotlin-interactive-shell --package checkstyle --package commafeed --package tabula-java --package polyglot --package jol --package swagger-codegen3 --package mvnd --package cratedb --package mariadb-connector-java --package convertwithmoss --package jpmml-evaluator --package openrefine --package filius --package anyk --package secp256k1-jdk --package mustang-cli --package exificient --package keycloak-config-cli --package zxing --package forge-mtg --package certificate-ripper --package keycloak.passthru.plugins.keycloak-remember-me-authenticator --package verapdf --package jchempaint --package sportstracker --package vatprism --package keycloak.passthru.plugins.keycloak-discord --package protege --package dependency-track --package mmj2 --package keycloak.passthru.plugins.keycloak-2fa-sms-authenticator`
+Commit: `d29d3a025c309f7c449289bf41ae0783ecbc6869`
+
+---
+### `x86_64-linux`
+
+  ✅ 81 packages built:
+
+- anyk
+- exificient
+- filius
+- apgdiff
+- fop
+- bytecode-viewer
+- gephi
+- gol
+- google-api-java-client
+- h2
+- global-platform-pro
+- forge-mtg
+- certificate-ripper
+- jchempaint
+- jol
+- jmc2obj
+- joularjx
+- jpmml-evaluator
+- jsign
+- jugglinglab
+- cfr
+- keycloak-config-cli
+- keycloak.passthru.plugins.keycloak-2fa-app-authenticator
+- keycloak.passthru.plugins.keycloak-2fa-email-authenticator
+- keycloak.passthru.plugins.keycloak-2fa-sms-authenticator
+- keycloak.passthru.plugins.keycloak-discord
+- keycloak.passthru.plugins.keycloak-enforce-mfa-authenticator
+- keycloak.passthru.plugins.keycloak-magic-link
+- keycloak.passthru.plugins.keycloak-home-idp-discovery
+- keycloak.passthru.plugins.keycloak-orgs
+- keycloak.passthru.plugins.keycloak-secrets-vault-provider
+- keycloak.passthru.plugins.keycloak-restrict-client-auth
+- keycloak.passthru.plugins.keycloak-remember-me-authenticator
+- lemminx
+- lizzieyzy
+- maven
+- mariadb-connector-java
+- kotlin-interactive-shell
+- megabasterd
+- mmj2
+- mvnd
+- mustang-cli
+- ninjabrain-bot
+- open-pdf-sign
+- opendataloader-pdf
+- openrefine
+- checkstyle
+- polyglot
+- protege
+- jaxodraw
+- s3proxy
+- nzbhydra2
+- schemaspy
+- cryptomator-cli
+- slipstream
+- sonar-scanner-cli
+- sonarlint-ls
+- dependency-track
+- scenebuilder
+- swagger-codegen3
+- tabula-java
+- tika
+- sqlline
+- digital
+- cryptomator
+- vatprism
+- quark-goldleaf
+- verapdf
+- zxing
+- ns-usbloader
+- openapi-generator-cli
+- tuxguitar
+- sportstracker
+- java-language-server
+- convertwithmoss
+- cratedb
+- commafeed
+- secp256k1-jdk
+- trimmomatic
+- pdfsam-basic
+- tinymediamanager
+
+---
+### `aarch64-linux`
+
+  ✅ 76 packages built:
+
+- anyk
+- digital
+- apgdiff
+- cfr
+- certificate-ripper
+- bytecode-viewer
+- exificient
+- checkstyle
+- dependency-track
+- filius
+- cryptomator-cli
+- global-platform-pro
+- gol
+- google-api-java-client
+- h2
+- jchempaint
+- jmc2obj
+- joularjx
+- jol
+- jpmml-evaluator
+- keycloak-config-cli
+- keycloak.passthru.plugins.keycloak-2fa-app-authenticator
+- keycloak.passthru.plugins.keycloak-2fa-email-authenticator
+- jugglinglab
+- jsign
+- keycloak.passthru.plugins.keycloak-2fa-sms-authenticator
+- keycloak.passthru.plugins.keycloak-discord
+- keycloak.passthru.plugins.keycloak-enforce-mfa-authenticator
+- keycloak.passthru.plugins.keycloak-home-idp-discovery
+- keycloak.passthru.plugins.keycloak-magic-link
+- keycloak.passthru.plugins.keycloak-remember-me-authenticator
+- keycloak.passthru.plugins.keycloak-orgs
+- keycloak.passthru.plugins.keycloak-restrict-client-auth
+- keycloak.passthru.plugins.keycloak-secrets-vault-provider
+- kotlin-interactive-shell
+- maven
+- mariadb-connector-java
+- lizzieyzy
+- megabasterd
+- mmj2
+- mvnd
+- ninjabrain-bot
+- open-pdf-sign
+- mustang-cli
+- opendataloader-pdf
+- openapi-generator-cli
+- protege
+- s3proxy
+- polyglot
+- schemaspy
+- openrefine
+- slipstream
+- sonar-scanner-cli
+- sonarlint-ls
+- sqlline
+- swagger-codegen3
+- tabula-java
+- jaxodraw
+- tika
+- nzbhydra2
+- verapdf
+- zxing
+- tuxguitar
+- forge-mtg
+- gephi
+- fop
+- sportstracker
+- quark-goldleaf
+- scenebuilder
+- lemminx
+- ns-usbloader
+- java-language-server
+- vatprism
+- secp256k1-jdk
+- trimmomatic
+- tinymediamanager
+
+---
+### `aarch64-darwin`
+
+  ✅ 64 packages built:
+
+- apgdiff
+- checkstyle
+- cfr
+- certificate-ripper
+- exificient
+- bytecode-viewer
+- h2
+- jchempaint
+- jol
+- jpmml-evaluator
+- jsign
+- keycloak-config-cli
+- keycloak.passthru.plugins.keycloak-2fa-app-authenticator
+- keycloak.passthru.plugins.keycloak-2fa-sms-authenticator
+- keycloak.passthru.plugins.keycloak-discord
+- keycloak.passthru.plugins.keycloak-home-idp-discovery
+- keycloak.passthru.plugins.keycloak-magic-link
+- keycloak.passthru.plugins.keycloak-orgs
+- keycloak.passthru.plugins.keycloak-remember-me-authenticator
+- keycloak.passthru.plugins.keycloak-restrict-client-auth
+- keycloak.passthru.plugins.keycloak-secrets-vault-provider
+- kotlin-interactive-shell
+- lemminx
+- lizzieyzy
+- mariadb-connector-java
+- maven
+- megabasterd
+- mustang-cli
+- mvnd
+- ninjabrain-bot
+- digital
+- open-pdf-sign
+- openapi-generator-cli
+- filius
+- protege
+- openrefine
+- s3proxy
+- ns-usbloader
+- schemaspy
+- secp256k1-jdk
+- slipstream
+- sonar-scanner-cli
+- sonarlint-ls
+- sqlline
+- swagger-codegen3
+- tabula-java
+- quark-goldleaf
+- tika
+- tuxguitar
+- trimmomatic
+- verapdf
+- scenebuilder
+- fop
+- gol
+- gephi
+- jmc2obj
+- java-language-server
+- dependency-track
+- google-api-java-client
+- keycloak.passthru.plugins.keycloak-2fa-email-authenticator
+- keycloak.passthru.plugins.keycloak-enforce-mfa-authenticator
+- forge-mtg
+- jugglinglab
+- jaxodraw
