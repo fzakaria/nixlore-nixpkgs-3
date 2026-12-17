@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] framework-tool-tui: 0.9.0 -> 0.10.1
-Date: Thu, 17 Dec 2026 23:12:17 +0000
-Message-ID: <603655.c7824170154@nixpkgs.nixlore.dev>
-In-Reply-To: <603655@nixpkgs.nixlore.dev>
-References: <603655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] verus: init at 0.2026.12.06.d8ac11a
+Date: Thu, 17 Dec 2026 23:12:57 +0000
+Message-ID: <595697.rc4970563866@nixpkgs.nixlore.dev>
+In-Reply-To: <595697.rc4970256773@nixpkgs.nixlore.dev>
+References: <595697@nixpkgs.nixlore.dev> <595697.rc4970256773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603655#issuecomment-7824170154
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#discussion_r4970563866
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@autra wants to merge this PR.
+> diff --git a/pkgs/by-name/cv/cvc5/update-cadical.sh b/pkgs/by-name/cv/cvc5/update-cadical.sh
+> @@ -0,0 +1,16 @@
+> [...]
+> +cadical=$(grep 'set(CaDiCaL_VERSION "rel-' "$src/cmake/FindCaDiCaL.cmake" | cut -d '"' -f 2 | cut -d - -f 2)
+> +
+> +if ! nix-instantiate --eval --argstr version "$cadical" \
+> +  -E '{ version }: with import ./. { }; (cadical.override { inherit version; }).src.outputHash' >/dev/null; then
+> +  echo "cvc5 needs cadical $cadical, which nixpkgs does not have" >&2
+> +  exit 1
+> +fi
+> +sed -i "/cadical.override/s/[0-9][0-9.]*/$cadical/" "$package"
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: autra is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: autra is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+These are update scripts that maintainers and r-ryantm run to bump versions. They never run during a build. Shell update scripts are standard nixpkgs practice
