@@ -1,18 +1,18 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hostapd 2.12 through 2.12.2 Heap Out-of-Bounds Write via wpa_verify_key_mic()
-Date: Thu, 17 Dec 2026 12:30:34 +0000
-Message-ID: <603664@nixpkgs.nixlore.dev>
+Subject: CISA ADP Vulnrichment
+Date: Thu, 17 Dec 2026 12:30:44 +0000
+Message-ID: <603665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603665
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3990)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3991)
 
-## [CVE-2026-151535](https://tracker.security.nixos.org/suggestions/by-id/92939) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-151535))
+## [CVE-2026-142094](https://tracker.security.nixos.org/suggestions/by-id/93605) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-142094))
 
 **7.1 HIGH** | CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
@@ -49,27 +49,23 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**hostapd 2.12 through 2.12.2 Heap Out-of-Bounds Write via wpa_verify_key_mic()**
-hostapd 2.12 through 2.12.2 contains a heap out-of-bounds read and write vulnerability in wpa_verify_key_mic() in src/ap/wpa_auth.c that allows unauthenticated attackers to corrupt heap memory via mismatched Key MIC lengths. Attackers within radio range of an OWE access point can handshake with group 19, reassociate with group 21, and send a short EAPOL-Key message 2/4 to corrupt heap state and crash hostapd.
+**CISA ADP Vulnrichment**
+OpenVPN version 2.4.0 through 2.7.9 allows adjacent-network attackers to cause a denial of service via a crafted UDP datagram using an improper source address.
 
 ### References
 
-- https://git.w1.fi/cgit/hostap/tree/src/ap/wpa_auth.c?h=hostap_2_12_2#n2426 (`technical-description`)
-- https://git.w1.fi/cgit/hostap/tree/src/ap/wpa_auth.c?h=hostap_2_12_2#n2626 (`technical-description`)
-- https://git.w1.fi/cgit/hostap/commit/?id=09891aa1c512215547c5ec5eafa896c486fdb171 (`patch`)
-- https://git.w1.fi/cgit/hostap/commit/?id=7da34adc7607970bbf8259c66a9888837b037b34 (`patch`)
-- [VulnCheck Advisory: hostapd 2.12 through 2.12.2 Heap Out-of-Bounds Write via wpa_verify_key_mic()](https://www.vulncheck.com/advisories/hostapd-2.12-through-2.12.2-heap-out-of-bounds-write-via-wpa-verify-key-mic) (`third-party-advisory`)
+- https://community.openvpn.net/Security%20Announcements/CVE-2026-142094 (`vendor-advisory`)
 
 ## Affected packages
 
-- `hostapd` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+hostapd+in%3Atitle))
-  - 2.12@master
-  - 2.11@release-26.05
-  - 2.12@release-26.11
+- `openvpn` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+openvpn+in%3Atitle))
+  - 2.6.23@master
+  - 2.6.23@release-26.05
+  - 2.6.23@release-26.11
 
 ## Affected package maintainers
 
-@oddlama
+@peterhoeg
 
 # Next steps
 
@@ -77,4 +73,4 @@ hostapd 2.12 through 2.12.2 contains a heap out-of-bounds read and write vulnera
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/603664
+GitHub: https://github.com/NixOS/nixpkgs/issues/603665
