@@ -1,64 +1,63 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] whisrs: 0.2.4 -> 0.3.1
-Date: Thu, 17 Dec 2026 09:08:53 +0000
-Message-ID: <603595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] whisrs: 0.2.4 -> 0.3.1
+Date: Thu, 17 Dec 2026 09:08:54 +0000
+Message-ID: <603595.patch.f7170835dac5@nixpkgs.nixlore.dev>
+In-Reply-To: <603595@nixpkgs.nixlore.dev>
+References: <603595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603595/commits/f7170835dac562af337efc151e5b85178e21fc0f
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217090853.5k2hTgnU918bFcxCFwVjnj9QAWR3jjUDBsTCID-9jpw@z>
 
-Update whisrs from 0.2.4 to 0.3.0.
+Changelog: https://github.com/y0sif/whisrs/compare/v0.2.4...v0.3.1
+Release notes:
+- https://github.com/y0sif/whisrs/releases/tag/v0.3.0
+- https://github.com/y0sif/whisrs/releases/tag/v0.3.1
 
-Changelog: https://github.com/y0sif/whisrs/releases/tag/v0.3.0
+The new local-transcribe feature (on by default) adds the whisrs-engine
+worker, which cargo installs beside whisrsd. The upstream udev rule is
+now contrib/70-whisrs.rules.
 
-- No config migration. New optional keys: `[local-transcribe]` backend (offline Parakeet and Cohere Transcribe models), `[hotkeys] hold` for push-to-talk (keys or mouse buttons), and `[llm] reasoning_effort`.
-- New CLI subcommand `whisrs hold start|stop|cancel` for compositor key bindings.
-- The new `local-transcribe` feature (on by default) builds `whisrs-engine`, a worker that `whisrsd` starts from its own directory or `PATH`. Cargo installs it in `$out/bin` beside `whisrsd`.
-- `remove_filler_words` with `language = "auto"` no longer removes the built-in English list.
-- The upstream udev rule is now `contrib/70-whisrs.rules`. It is still not installed; NixOS users use `hardware.uinput.enable`.
-
-The NixOS uinput patch and the systemd unit `substituteInPlace` still apply.
-
-Tests: all cargo tests pass. `whisrs --version`, `whisrsd --version`, `whisrs-engine --version` print 0.3.0; `whisrs --help`, `whisrsd --help` and `whisrs hold --help` work.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy]. Claude Code (claude-opus-5-5) did the update, the tests, and drafted this description. The commit has an `Assisted-by:` trailer.
-- Built on platform (tested on x86_64-linux only):
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603595
-base-commit: 63a419783d5c5c899846b90c9dcdb1e2825cf652
+ pkgs/by-name/wh/whisrs/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/wh/whisrs/package.nix b/pkgs/by-name/wh/whisrs/package.nix
+index e66976ff44ce..39dfd845c6ff 100644
+--- a/pkgs/by-name/wh/whisrs/package.nix
++++ b/pkgs/by-name/wh/whisrs/package.nix
+@@ -18,7 +18,7 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "whisrs";
+-  version = "0.2.4";
++  version = "0.3.1";
+ 
+   __structuredAttrs = true;
+ 
+@@ -26,10 +26,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "y0sif";
+     repo = "whisrs";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-/1OjOfwomzo/F9Mt5nEwlI1Hjhoa4bC4va/CqiWpXo4=";
++    hash = "sha256-QaFMsUkkHcZBnDLnyTV0GvikCbz6dAL5rsy/686z4/Q=";
+   };
+ 
+-  cargoHash = "sha256-D1ziNgfHSuf9RJNWvZlA97/yUBOJ9HtVE7kcUc71uTE=";
++  cargoHash = "sha256-5ld45TukGmvsfYJ/sddHvtfQaigpfDyv2zCLF5Ptu8s=";
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -47,7 +47,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   patches = [ ./nixos-uinput-setup.patch ];
+ 
+-  # contrib/99-whisrs.rules is deliberately not installed: it grants /dev/uinput
++  # contrib/70-whisrs.rules is deliberately not installed: it grants /dev/uinput
+   # to the `input` group and would override the `uinput` group set by NixOS's
+   # hardware.uinput.enable. Users should enable that option instead.
+   postInstall = ''
