@@ -1,36 +1,30 @@
 From: "Eva Emmerich" <eva@evaemmerich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add SolidEva
-Date: Thu, 17 Dec 2026 10:16:25 +0000
-Message-ID: <603622.patch.173fb632c1c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] m1n1: add SolidEva to maintainers
+Date: Thu, 17 Dec 2026 10:16:26 +0000
+Message-ID: <603622.patch.2c1c7ad8ed5c@nixpkgs.nixlore.dev>
 In-Reply-To: <603622@nixpkgs.nixlore.dev>
 References: <603622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603622/commits/173fb632c1c0bfd66809a78ce7f1b9b5eda475f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603622/commits/2c1c7ad8ed5c1683899f21657365cbed328849c6
 X-GitHub-Login: SolidEva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/m1/m1n1/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ddb22f5c73c0..18679ae0eeae 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -28400,6 +28400,13 @@
-     github = "soispha";
-     githubId = 132207423;
+diff --git a/pkgs/by-name/m1/m1n1/package.nix b/pkgs/by-name/m1/m1n1/package.nix
+index 0b40d2f06338..a6185baf60e7 100644
+--- a/pkgs/by-name/m1/m1n1/package.nix
++++ b/pkgs/by-name/m1/m1n1/package.nix
+@@ -153,6 +153,7 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       flokli
+       sempiternal-aurora
++      SolidEva
+     ];
+     platforms = [ "aarch64-linux" ];
    };
-+  SolidEva = {
-+    name = "Eva Emmerich";
-+    email = "eva@evaemmerich.com";
-+    matrix = "@ev4:ev4.me";
-+    github = "SolidEva";
-+    githubId = 12972568;
-+  };
-   Soliprem = {
-     email = "me@soliprem.eu";
-     matrix = "@soliprem:soliprem.eu";
