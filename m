@@ -1,28 +1,18 @@
 From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] verus: init at 0.2026.12.06.d8ac11a
-Date: Thu, 17 Dec 2026 23:12:57 +0000
-Message-ID: <595697.rc4970563866@nixpkgs.nixlore.dev>
-In-Reply-To: <595697.rc4970256773@nixpkgs.nixlore.dev>
-References: <595697@nixpkgs.nixlore.dev> <595697.rc4970256773@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 23:14:20 +0000
+Message-ID: <595697.rc4970576045@nixpkgs.nixlore.dev>
+In-Reply-To: <595697.rc4970472539@nixpkgs.nixlore.dev>
+References: <595697@nixpkgs.nixlore.dev> <595697.rc4970472539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#discussion_r4970563866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#discussion_r4970576045
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217231257.NyiM1rnrvaVJALMz4Nxrq7bHjHa5M23ro7-AanmoqDo@z>
+Message-ID: <20261217231420.bOwCzzsl_jhD6N80djD3v5BNz-_GLYCc40uIZ9ecfhI@z>
 
-> diff --git a/pkgs/by-name/cv/cvc5/update-cadical.sh b/pkgs/by-name/cv/cvc5/update-cadical.sh
-> @@ -0,0 +1,16 @@
-> [...]
-> +cadical=$(grep 'set(CaDiCaL_VERSION "rel-' "$src/cmake/FindCaDiCaL.cmake" | cut -d '"' -f 2 | cut -d - -f 2)
-> +
-> +if ! nix-instantiate --eval --argstr version "$cadical" \
-> +  -E '{ version }: with import ./. { }; (cadical.override { inherit version; }).src.outputHash' >/dev/null; then
-> +  echo "cvc5 needs cadical $cadical, which nixpkgs does not have" >&2
-> +  exit 1
-> +fi
-> +sed -i "/cadical.override/s/[0-9][0-9.]*/$cadical/" "$package"
+> diff --git a/pkgs/by-name/ve/verus/update-pins.sh b/pkgs/by-name/ve/verus/update-pins.sh
 
-These are update scripts that maintainers and r-ryantm run to bump versions. They never run during a build. Shell update scripts are standard nixpkgs practice
+See my reply above
