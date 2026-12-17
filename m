@@ -1,40 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.btsocket: 0.3.0 -> 0.3.1
-Date: Thu, 17 Dec 2026 08:35:02 +0000
-Message-ID: <603579.patch.ad5b5c984b19@nixpkgs.nixlore.dev>
-In-Reply-To: <603579@nixpkgs.nixlore.dev>
-References: <603579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.bring-api: 1.1.2 -> 1.2.0
+Date: Thu, 17 Dec 2026 08:35:10 +0000
+Message-ID: <603580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603579/commits/ad5b5c984b194d08a702db50b6d0f202292d0d62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603580
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ukBaz/python-btsocket/compare/v0.3.0...v0.3.1
----
- pkgs/development/python-modules/btsocket/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog: https://github.com/miaucl/bring-api/releases/tag/1.2.0
 
-diff --git a/pkgs/development/python-modules/btsocket/default.nix b/pkgs/development/python-modules/btsocket/default.nix
-index 79cf7c93baa5..acf67a6870aa 100644
---- a/pkgs/development/python-modules/btsocket/default.nix
-+++ b/pkgs/development/python-modules/btsocket/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "btsocket";
--  version = "0.3.0";
-+  version = "0.3.1";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "ukBaz";
-     repo = "python-btsocket";
-     tag = "v${version}";
--    hash = "sha256-/T89GZJth7pBGQuN1ytCf649oWv7aZcfPHjYoftbLw8=";
-+    hash = "sha256-3SZxpOOKuNoQBtDUXVjpnSugLuZLLtGVc8djH2ktjvI=";
-   };
- 
-   nativeCheckInputs = [ pytestCheckHook ];
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603580
+base-commit: b9dd39d76f0a58ba23e9f8a954c600dc6a9dc792
