@@ -1,16 +1,16 @@
-From: "ser" <ser@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] bulwark: 1.14.2 -> 1.24.0, nixos/bulwark: remove default policies and refer to upstream; update upstream config references, bulwark-plugins: add missing plugins from extension store, bulwark-plugins: update
-Date: Thu, 17 Dec 2026 12:07:42 +0000
-Message-ID: <574920.c7805412090@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 21:43:36 +0000
+Message-ID: <574920.c7822010119@nixpkgs.nixlore.dev>
 In-Reply-To: <574920@nixpkgs.nixlore.dev>
 References: <574920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#issuecomment-7805412090
-X-GitHub-Login: ser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#issuecomment-7822010119
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217120742.AGhpL6W4qn85glkU6kFhiWVnPh8g8ryU5mQhJA5GH4c@z>
+Message-ID: <20261217214336.ObnBdm0u0tfzSgajJ0EupgCXGMAMd5paATxDZ5CHdyA@z>
 
-Works for me! Big thanks.
+is this ready? there seems to be a WIP commit? maybe a less verbose commit history would be good as well? :)
