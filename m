@@ -1,29 +1,29 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Net-SNMP snmpd 5.10.pre1 before 5.10.rc2 Improper Privilege Management via Writable NET-SNMP-EXTEND-MIB
-Date: Thu, 17 Dec 2026 12:31:08 +0000
-Message-ID: <603671@nixpkgs.nixlore.dev>
+Subject: Kavita through 0.9.1.4 Missing Authorization in Reader Bookmark Endpoints
+Date: Thu, 17 Dec 2026 12:31:11 +0000
+Message-ID: <603672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603672
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3997)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3998)
 
-## [CVE-2026-151974](https://tracker.security.nixos.org/suggestions/by-id/92999) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-151974))
+## [CVE-2026-150222](https://tracker.security.nixos.org/suggestions/by-id/93068) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-150222))
 
-**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): High (H)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
@@ -32,9 +32,9 @@ Content-Transfer-Encoding: 8bit
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,24 +49,26 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**Net-SNMP snmpd 5.10.pre1 before 5.10.rc2 Improper Privilege Management via Writable NET-SNMP-EXTEND-MIB**
-Net-SNMP snmpd 5.10.pre1 before 5.10.rc2 contains an improper privilege management vulnerability that allows SNMP write users to modify nsExtendConfigTable without the ENABLE_EXTEND_WRITE_ACCESS guard. Attackers with a writable community or SNMPv3 user can create an nsExtendConfigTable row with arbitrary commands, run it, and execute commands as the snmpd process, typically root.
+**Kavita through 0.9.1.4 Missing Authorization in Reader Bookmark Endpoints**
+Kavita through 0.9.1.4 contains a missing authorization vulnerability in the reader bookmark endpoints that allows authenticated users with the Bookmark role to access series in libraries they have not been granted. The BookmarkPage action in ReaderController (POST /api/reader/bookmark) performs no chapter access check and stores the client-supplied series and chapter IDs, and GetAllBookmarkDtos in UserRepository, used by POST /api/reader/all-bookmarks, does not filter results by library access. Attackers can bookmark a chapter in a restricted library, forcing the server to extract and cache it, and then read that series' metadata and server filesystem path through the bookmark list.
 
 ### References
 
-- https://github.com/net-snmp/net-snmp/commit/23e80979c7093762946c79984a048aa0f03be8fc (`patch`, `technical-description`)
-- https://github.com/net-snmp/net-snmp/commit/706a7ad40f3c296fef18ebe5b6e4b8c21cc093c4 (`patch`)
-- https://github.com/net-snmp/net-snmp/commit/940c53fdf275eada9318ac8b84cbee8f5e6313da (`release-notes`, `patch`)
-- https://github.com/net-snmp/net-snmp/blob/v5.10.rc1/agent/mibgroup/agent/extend.c#L156-L163 (`technical-description`)
-- https://github.com/net-snmp/net-snmp/blob/v5.10.rc1/agent/mibgroup/agent/extend.c#L787-L788 (`technical-description`)
-- [VulnCheck Advisory: Net-SNMP snmpd 5.10.pre1 before 5.10.rc2 Improper Privilege Management via Writable NET-SNMP-EXTEND-MIB](https://www.vulncheck.com/advisories/net-snmp-snmpd-5.10-pre1-before-5.10-rc2-improper-privilege-management-via-writable-net-snmp-extend-mib) (`third-party-advisory`)
+- [Fix Commit: chapter access check in BookmarkPage](https://github.com/Kareadita/Kavita/commit/4a57570c5aee9f36fe176d7f14fbc0fcc7640510) (`patch`)
+- [Fix Commit: library access filter in GetAllBookmarkDtos](https://github.com/Kareadita/Kavita/commit/66edcdfccca0672a1a2bc585b1fc3845b0e4218e) (`patch`)
+- [Vulnerable code: ReaderController.cs (BookmarkPage)](https://github.com/Kareadita/Kavita/blob/v0.9.1.4/Kavita.Server/Controllers/ReaderController.cs) (`technical-description`)
+- [VulnCheck Advisory: Kavita through 0.9.1.4 Missing Authorization in Reader Bookmark Endpoints](https://www.vulncheck.com/advisories/kavita-through-0.9.1.4-missing-authorization-in-reader-bookmark-endpoints) (`third-party-advisory`)
 
 ## Affected packages
 
-- `net-snmp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+net-snmp+in%3Atitle))
-  - 5.9.5.2@master
-  - 5.9.5.2@release-26.05
-  - 5.9.5.2@release-26.11
+- `kavita` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+kavita+in%3Atitle))
+  - 0.9.1.4@master
+  - 0.9.0.2@release-26.05
+  - 0.9.1.4@release-26.11
+
+## Affected package maintainers
+
+@nevivurn, @Misterio77
 
 # Next steps
 
@@ -74,4 +76,4 @@ Net-SNMP snmpd 5.10.pre1 before 5.10.rc2 contains an improper privilege manageme
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/603671
+GitHub: https://github.com/NixOS/nixpkgs/issues/603672
