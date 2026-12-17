@@ -1,16 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "justDeeevin" <justDeeevin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] musivault: init at 1.16.2; nixos/musivault: init module
-Date: Wed, 16 Dec 2026 22:43:15 +0000
-Message-ID: <523085.c7788193450@nixpkgs.nixlore.dev>
-In-Reply-To: <523085@nixpkgs.nixlore.dev>
-References: <523085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grimoire-deadlock: 1.35.1 -> 1.36.0
+Date: Thu, 17 Dec 2026 16:08:31 +0000
+Message-ID: <602324.c7812150436@nixpkgs.nixlore.dev>
+In-Reply-To: <602324@nixpkgs.nixlore.dev>
+References: <602324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523085#issuecomment-7788193450
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602324#issuecomment-7812150436
+X-GitHub-Login: justDeeevin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216224315.4NiOh3ycqkzGVxwfCybOEiLX6RgufPdwkmPUHUKXlyY@z>
 
-Also please change the PR title to `musivault: init at 1.16.2; nixos/musivault: init module`
+i have fixed it :>
