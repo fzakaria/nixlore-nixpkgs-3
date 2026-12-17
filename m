@@ -1,38 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] python3Packages.alibabacloud-vpc20160428: 7.5.0 -> 7.6.0
-Date: Thu, 17 Dec 2026 08:16:09 +0000
-Message-ID: <603568.patch.fac8b28b3f6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] python3Packages.alibabacloud-ecs20140526: 7.12.0 -> 7.12.1
+Date: Thu, 17 Dec 2026 08:16:10 +0000
+Message-ID: <603568.patch.bf97994a4982@nixpkgs.nixlore.dev>
 In-Reply-To: <603568@nixpkgs.nixlore.dev>
 References: <603568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603568/commits/fac8b28b3f6cb179d39887083d868dd2eed0c1a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603568/commits/bf97994a49829a1d837f3621e447d6be374e3881
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/alibabacloud-vpc20160428/default.nix       | 4 ++--
+ .../python-modules/alibabacloud-ecs20140526/default.nix       | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/alibabacloud-vpc20160428/default.nix b/pkgs/development/python-modules/alibabacloud-vpc20160428/default.nix
-index ac81672013a7..f684b63fb665 100644
---- a/pkgs/development/python-modules/alibabacloud-vpc20160428/default.nix
-+++ b/pkgs/development/python-modules/alibabacloud-vpc20160428/default.nix
+diff --git a/pkgs/development/python-modules/alibabacloud-ecs20140526/default.nix b/pkgs/development/python-modules/alibabacloud-ecs20140526/default.nix
+index 07ed21f93f66..5b18379dfaca 100644
+--- a/pkgs/development/python-modules/alibabacloud-ecs20140526/default.nix
++++ b/pkgs/development/python-modules/alibabacloud-ecs20140526/default.nix
 @@ -10,13 +10,13 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "alibabacloud-vpc20160428";
--  version = "7.5.0";
-+  version = "7.6.0";
+   pname = "alibabacloud-ecs20140526";
+-  version = "7.12.0";
++  version = "7.12.1";
    pyproject = true;
  
    src = fetchPypi {
-     pname = "alibabacloud_vpc20160428";
+     pname = "alibabacloud_ecs20140526";
      inherit (finalAttrs) version;
--    hash = "sha256-ELs13PoWEXvGUQ1d05LgjKEKFaTj/+pBNNmVuyW4ESw=";
-+    hash = "sha256-fYahc/GaQZkq1fywm9nC3026NJNTQiJCHo6RKSJWgo8=";
+-    hash = "sha256-g5uAOjabpi1yfKD9yMyxpT4aJga0MREgqi8yxgPSY9w=";
++    hash = "sha256-gzdcz63ZbKf9Pl4s7xINBbjISF+RjSd0BtpfUaNuli4=";
    };
  
    build-system = [ setuptools ];
