@@ -1,12 +1,12 @@
 From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode-dts2repl: 0-unstable-2026-12-10 -> 0-unstable-2026-12-15
-Date: Thu, 17 Dec 2026 09:10:18 +0000
-Message-ID: <603594.c7800997892@nixpkgs.nixlore.dev>
-In-Reply-To: <603594@nixpkgs.nixlore.dev>
-References: <603594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oelint-adv: 9.14.2 -> 9.15.2
+Date: Thu, 17 Dec 2026 09:10:50 +0000
+Message-ID: <602119.c7801011230@nixpkgs.nixlore.dev>
+In-Reply-To: <602119@nixpkgs.nixlore.dev>
+References: <602119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603594#issuecomment-7800997892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602119#issuecomment-7801011230
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 603594`
-Commit: `461a5aeaeb02d75bb7814476498132892c00ea9c`
+Command: `nixpkgs-review pr 602119`
+Commit: `1f6b77fcc2b4d97455b28c057b17d6836f461a72`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 package built:
+  ✅ 2 packages built:
 
-- renode-dts2repl
+- oelint-adv
+- bitbake-language-server
