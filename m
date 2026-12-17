@@ -1,40 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.theben-conexa-smgw: 0.4.4 -> 0.4.5
-Date: Thu, 17 Dec 2026 09:16:43 +0000
-Message-ID: <603601.patch.2e2bebe076e9@nixpkgs.nixlore.dev>
-In-Reply-To: <603601@nixpkgs.nixlore.dev>
-References: <603601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.msgraph-sdk: 1.67.0 -> 1.68.0
+Date: Thu, 17 Dec 2026 09:17:25 +0000
+Message-ID: <603602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603601/commits/2e2bebe076e91ed791772bfe88e031e1c237327a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603602
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/theben-conexa-smgw/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/microsoftgraph/msgraph-sdk-python/compare/v1.67.0...v1.68.0
 
-diff --git a/pkgs/development/python-modules/theben-conexa-smgw/default.nix b/pkgs/development/python-modules/theben-conexa-smgw/default.nix
-index cb3ccde66653..0898e339bcf4 100644
---- a/pkgs/development/python-modules/theben-conexa-smgw/default.nix
-+++ b/pkgs/development/python-modules/theben-conexa-smgw/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "theben-conexa-smgw";
--  version = "0.4.4";
-+  version = "0.4.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.14";
-@@ -19,7 +19,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "michael.dluhosch";
-     repo = "theben-conexa-smgw";
-     tag = finalAttrs.version;
--    hash = "sha256-tYi5ZDSy52+0UCT49ATeTknxDDsNFf6aqwiwpMJUI7U=";
-+    hash = "sha256-Cs6Vg0D/VodsHh6xLglYoBnoHPr2QLBf+dii/P6et/I=";
-   };
- 
-   build-system = [
+Changelog: https://github.com/microsoftgraph/msgraph-sdk-python/blob/v1.68.0/CHANGELOG.md
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603602
+base-commit: beedcf3d7fa270cb546a729555d16dfe460ea30e
