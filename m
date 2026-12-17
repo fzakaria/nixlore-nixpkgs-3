@@ -1,49 +1,50 @@
-From: "yangm97" <yangm97@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode: Copilot's static-PIE tgrep binary segfaults after autoPatchelfHook adds RUNPATH
-Date: Thu, 17 Dec 2026 20:37:49 +0000
-Message-ID: <593403.c7820210182@nixpkgs.nixlore.dev>
-In-Reply-To: <593403@nixpkgs.nixlore.dev>
-References: <593403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] erlang: set default version to 29
+Date: Thu, 17 Dec 2026 19:11:15 +0000
+Message-ID: <603892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/593403#issuecomment-7820210182
-X-GitHub-Login: yangm97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603892
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217191115.DNxojg5fxHAvjbFz8GL3-0Pkuzb98qWVBxqqwgsaGJY@z>
 
-Seeing as applying the PR for this fix triggered a rebuild of everything (as you would expect since it changes `autoPatchelf`) I slopped away a very ugly workaround, for anyone interested: 
+## Things done
 
-```
-            (final: prev: {
-              vscode =
-                let
-                  vscode = prev.vscode;
-                  copilotTgrep = prev.fetchurl {
-                    name = "copilot-tgrep-1.0.73";
-                    url = "https://unpkg.com/@github/copilot-linux-x64@1.0.73/tgrep/bin/linux-x64/tgrep";
-                    hash = "sha256-HfweGALqXJZNmnRHNcsuYAcIk8bUCKqhrTpzy+XFamk=";
-                  };
-                in
-                if prev.stdenv.hostPlatform.system == "x86_64-linux" then
-                  prev.runCommand "${vscode.name}-with-copilot-tgrep" {
-                    inherit (vscode) version meta;
-                    nativeBuildInputs = [ prev.findutils ];
-                  } ''
-                    mkdir -p "$out"
-                    cp -a ${vscode}/. "$out/"
-                    chmod -R u+w "$out"
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-                    if [ -z "$(find "$out" -type f -name tgrep -print -quit)" ]; then
-                      echo "No bundled tgrep executables found in ${vscode}" >&2
-                      exit 1
-                    fi
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-                    find "$out" -type f -name tgrep \
-                      -exec install -m755 ${copilotTgrep} {} \;
-                  ''
-                else
-                  vscode
-                ;
-            })
-```
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603892
+base-commit: ead104aee68cd1c5ef63f5fa7c39efdc8bc3d139
