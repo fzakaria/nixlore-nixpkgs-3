@@ -1,16 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bstone: modernize, add Darwin
-Date: Thu, 17 Dec 2026 16:18:12 +0000
-Message-ID: <590489.c7812456804@nixpkgs.nixlore.dev>
-In-Reply-To: <590489@nixpkgs.nixlore.dev>
-References: <590489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aurral: 3.2.0 -> 3.4.0
+Date: Thu, 17 Dec 2026 16:18:23 +0000
+Message-ID: <601436.c7812462820@nixpkgs.nixlore.dev>
+In-Reply-To: <601436@nixpkgs.nixlore.dev>
+References: <601436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590489#issuecomment-7812456804
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601436#issuecomment-7812462820
+X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/user-attachments/assets/a59b3190-a87b-4367-98aa-7ce1be62204c
-https://github.com/user-attachments/assets/cf7dace3-f087-4aaf-ace6-f7d7f099031d
+@booxter I believe we may need to revert back to 3.1.0 when moving to 3.4.0 is not an option. What is your feeling about that? Or else, I could make a patch for the broken test that I did for upstream and landed on 3.3.0.
