@@ -1,15 +1,28 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.countryguess: 0.4.9 -> 0.4.10
-Date: Fri, 18 Dec 2026 15:47:02 +0000
-Message-ID: <603949.merged.1797608822@nixpkgs.nixlore.dev>
-In-Reply-To: <603949@nixpkgs.nixlore.dev>
-References: <603949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/wezterm: init
+Date: Thu, 17 Dec 2026 23:16:19 +0000
+Message-ID: <599780.rc4970593932@nixpkgs.nixlore.dev>
+In-Reply-To: <599780.rc4970160207@nixpkgs.nixlore.dev>
+References: <599780@nixpkgs.nixlore.dev> <599780.rc4970160207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603949
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#discussion_r4970593932
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217231619.qsbL8x5OL1VmX-bCBcd5L6GJNQ5E4muvRB_hcH2RkQI@z>
 
-Merged into master as c07e0e3f01bc17f8be24dc6bb4a783472827aa70.
+> diff --git a/nixos/modules/programs/wezterm.nix b/nixos/modules/programs/wezterm.nix
+> @@ -0,0 +1,135 @@
+> [...]
+> +                  type = lib.types.str;
+> +                in
+> +                lib.mkOption {
+> +                  inherit description default example;
+> +                };
+> +            };
+> +          };
+> +        };
+
+Because Sometimes I need to sleep, work or study. I just didn't have time to implement the others
