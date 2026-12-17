@@ -1,36 +1,28 @@
 From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/wezterm: init
-Date: Tue, 15 Dec 2026 15:59:19 +0000
-Message-ID: <599780.rc4932427360@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 08:00:35 +0000
+Message-ID: <599780.rc4958977959@nixpkgs.nixlore.dev>
 In-Reply-To: <599780.patch.5ef5873be843@nixpkgs.nixlore.dev>
 References: <599780@nixpkgs.nixlore.dev> <599780.patch.5ef5873be843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#discussion_r4932427360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#discussion_r4958977959
 X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215155919.d8tCpwzD5AY2ui_Dc2rYGND9q4vldMVhYWYLDcTDwYM@z>
+Message-ID: <20261217080035._ZuWvbDNECRag9uL_JPuteIg33pDu6JXZxw_fUqa_5g@z>
 
 > diff --git a/nixos/modules/programs/wezterm.nix b/nixos/modules/programs/wezterm.nix
-> @@ -0,0 +1,110 @@
+> @@ -0,0 +1,132 @@
 > [...]
-> +      description = description;
-> +      type = lib.types.str;
-> +    };
 > +
-> +  settings = cfg.settings // {
-> +    enable_scroll_bar = cfg.scrollBar.enable;
-> +    min_scroll_bar_height = cfg.scrollBar.minHeight;
-> +    color_scheme = cfg.colorSchme;
+> +        colorScheme = mkStringOption "the used color_scheme" "FunForrest";
+> +
+> +        enable = lib.mkEnableOption "wezterm, a GPU-accelerated cross-platform terminal emulator";
+> +
+> +        package = lib.mkPackageOption pkgs "wezterm" { };
+> +
+> +        fontSize = mkIntOption 10 "wetzterms font_size";
 
-nitpick(non-blocking): this always overrides settings.color_scheme, settings.enable_scroll_bar and settings.min_scroll_bar_height, even when the dedicated options are not set. Let settings win.
-
-```suggestion
-  settings = {
-    enable_scroll_bar = cfg.scrollBar.enable;
-    min_scroll_bar_height = cfg.scrollBar.minHeight;
-    color_scheme = cfg.colorSchme;
-  } // cfg.settings;
-```
+typo: `wetzterms` should be `wezterm`
