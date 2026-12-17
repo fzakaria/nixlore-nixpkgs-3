@@ -1,26 +1,56 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "nolight132" <nolight132@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rewindvm: init at 0.20.0
-Date: Sat, 19 Dec 2026 00:18:20 +0000
-Message-ID: <604425.r6420195446@nixpkgs.nixlore.dev>
-In-Reply-To: <604425@nixpkgs.nixlore.dev>
-References: <604425@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sonora: init at 0.55.0
+Date: Thu, 17 Dec 2026 00:16:18 +0000
+Message-ID: <603458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604425#pullrequestreview-6420195446
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603458
+X-GitHub-Login: nolight132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217001618.ECE_NHRK5cxe988Lvya1mbyDlNfIbRckeFzSiHJGSM4@z>
 
-I tried to build the guest kernel with `linuxManualConfig` to avoid a second kernel builder. It does not work for this: `build.nix` builds from `$dev/lib/modules/<version>/source`, that path goes into the DWARF, and so the build IDs in `vmlinux` change with the output path. Two builds that differ only in `pname` give different `vmlinux` files, even with your `NIX_*` overrides. So a standalone derivation is fine, but please change the comment at the top of `kernel.nix` to give this reason. The "thousands of modules" reason is not correct: `u-root.kernel-amd64` builds a kernel without modules with `linuxManualConfig`.
+Add [Sonora](https://github.com/sonorahq/sonora), a cross-provider music player.
 
-Some things that would make `kernel.nix` smaller, mostly on the upstream side:
+Supersedes #559258 (@Ra77a3l3-jar, let me know if you want to be added as a maintainer)
 
-- Ship a `series` file in `guest/linux` and apply it in `postPatch`, so nixpkgs does not copy the patch list.
-- Move the config merge and check into a script in `guest/linux` that the flake and nixpkgs both call.
-- Replace the `NIX_*FLAGS` check in `buildPhase` with a `passthru.tests` entry that builds with two `pname`s and compares `vmlinux`. That would have found the DWARF problem above.
-- Is the source overlay in `postFixup` needed here, or is plain `separateDebugInfo` enough?
+Assisted by: Claude Code (Claude Opus 5.5). Some of the concepts used in this package were new to me, such as using the dynamic linker for launching external binaries. AI was used for research and review in this PR.
 
-7.2 is EOL. Is there a plan to move to 6.18 LTS, so `src` can come from `linux_6_18.src`?
+## Things done
 
-`kernel.debug` is not in the closure and is not a Hydra job, so I am not sure cache.nixos.org will have it. If it does not, the first `rewind gdb` builds the kernel locally.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603458
+base-commit: 24590700e6a46cfd92dddb70c1a0989a996a4a4f
