@@ -1,60 +1,57 @@
-From: "Nick Sweeting" <git@sweeting.me>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] {podcast-archiver,sharepoint-to-text}: use top-level fetchPypi
-Date: Thu, 17 Dec 2026 11:13:29 +0000
-Message-ID: <603641.patch.b1dd8c92599a@nixpkgs.nixlore.dev>
-In-Reply-To: <603641@nixpkgs.nixlore.dev>
-References: <603641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] various: fix source and changelog URLs
+Date: Thu, 17 Dec 2026 11:18:19 +0000
+Message-ID: <603642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603641/commits/b1dd8c92599af868fa3384352f465977e7188464
-X-GitHub-Login: pirate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603642
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenAI Codex (GPT-6)
----
- pkgs/by-name/po/podcast-archiver/package.nix   | 3 ++-
- pkgs/by-name/sh/sharepoint-to-text/package.nix | 3 ++-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+We were originally using `https://git.taler.net`, but that stopped working a while ago and we had to switch to `https://git-www.taler.net`.
 
-diff --git a/pkgs/by-name/po/podcast-archiver/package.nix b/pkgs/by-name/po/podcast-archiver/package.nix
-index 9c6d7e509a4b..17619baf7765 100644
---- a/pkgs/by-name/po/podcast-archiver/package.nix
-+++ b/pkgs/by-name/po/podcast-archiver/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  fetchPypi,
-   python3Packages,
-   versionCheckHook,
- }:
-@@ -7,7 +8,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "podcast-archiver";
-   version = "2.3.5";
-   pyproject = true;
--  src = python3Packages.fetchPypi {
-+  src = fetchPypi {
-     pname = "podcast_archiver";
-     inherit (finalAttrs) version;
-     hash = "sha256-HBV98SAtHOBeIwPX1ynk4eh7ogLLpvUcYCSziiI2uTc=";
-diff --git a/pkgs/by-name/sh/sharepoint-to-text/package.nix b/pkgs/by-name/sh/sharepoint-to-text/package.nix
-index 12f98fa42e9b..a766d83e6095 100644
---- a/pkgs/by-name/sh/sharepoint-to-text/package.nix
-+++ b/pkgs/by-name/sh/sharepoint-to-text/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  fetchPypi,
-   python3Packages,
-   versionCheckHook,
- }:
-@@ -7,7 +8,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "sharepoint-to-text";
-   version = "3.0.0";
-   pyproject = true;
--  src = python3Packages.fetchPypi {
-+  src = fetchPypi {
-     pname = "sharepoint_to_text";
-     inherit (finalAttrs) version;
-     hash = "sha256-fb/odqNfIg3kOGg8osKJ2V5c8RiqMPZLNce1FQfwKDw=";
+Now, apparently the roles have been reversed as the latter is being used for demo purposes, requiring a taler wallet to access and the former is available again.
+
+If the former stops working again, we can consider switching to `git://git.taler.net`, which hopefully wouldn't have any of these issues.
+
+Followup to https://github.com/NixOS/nixpkgs/pull/603615
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603642
+base-commit: 7a7b8ebbebe421d28f0fa60122ab662aab66eacf
