@@ -1,16 +1,42 @@
-From: "kaynetik" <kaynetik@users.noreply.github.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] anomaly-hex: 3.4.0 -> 3.9.1
-Date: Sun, 13 Dec 2026 13:48:57 +0000
-Message-ID: <595970.c7673460884@nixpkgs.nixlore.dev>
-In-Reply-To: <595970@nixpkgs.nixlore.dev>
-References: <595970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mkMautrixBridge: init
+Date: Thu, 17 Dec 2026 21:40:52 +0000
+Message-ID: <600133.rc4969590119@nixpkgs.nixlore.dev>
+In-Reply-To: <600133.patch.4167cf88f321@nixpkgs.nixlore.dev>
+References: <600133@nixpkgs.nixlore.dev> <600133.patch.4167cf88f321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595970#issuecomment-7673460884
-X-GitHub-Login: kaynetik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133#discussion_r4969590119
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213134857.vl_DMYHqPvM6_6ufjOMaWXdIGiL2AiRL9u3u9KaP8cM@z>
+Message-ID: <20261217214052.fE9juYIC4cKCEOByv92WrKXK4G0mS2ei8eWFEvL_xtA@z>
 
-Well, I do hope someone with a committer bit will notice this before it goes to 3.9.x 😂
+> diff --git a/doc/build-helpers/special/mkmautrixbridge.section.md b/doc/build-helpers/special/mkmautrixbridge.section.md
+> @@ -0,0 +1,88 @@
+> [...]
+> +# Using goolm instead of libolm
+> +
+> +```nix
+> +{ pkgs, ... }:
+> +{
+> +  services.mautrix-whatsapp.package = pkgs.mautrix-whatsapp.override { withGoolm = true; };
+> +}
+> +```
+
+goolm is now the default, see for example https://github.com/NixOS/nixpkgs/pull/603306
+
+
+````suggestion
+:::{.example #ex-pkgs-mkMautrixBridge-libolm}
+
+# Using libolm instead of goolm
+
+```nix
+{ pkgs, ... }:
+{
+  services.mautrix-whatsapp.package = pkgs.mautrix-whatsapp.override { withGoolm = false; };
+}
+```
+````
