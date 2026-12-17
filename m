@@ -1,57 +1,56 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyduotecno: 2024.10.1 -> 2026.12.4
-Date: Thu, 17 Dec 2026 08:05:03 +0000
-Message-ID: <603567.patch.59b42927c451@nixpkgs.nixlore.dev>
-In-Reply-To: <603567@nixpkgs.nixlore.dev>
-References: <603567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.yolink-api: 0.6.6 -> 0.7.2
+Date: Thu, 17 Dec 2026 08:05:42 +0000
+Message-ID: <603544.c7799475258@nixpkgs.nixlore.dev>
+In-Reply-To: <603544@nixpkgs.nixlore.dev>
+References: <603544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603567/commits/59b42927c4518abe22b509f67c134eacba333737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603544#issuecomment-7799475258
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Cereal2nd/pyDuotecno/releases/tag/2026.12.4
----
- .../development/python-modules/pyduotecno/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pyduotecno/default.nix b/pkgs/development/python-modules/pyduotecno/default.nix
-index bfa557c2761c..daf4c4b3b4b0 100644
---- a/pkgs/development/python-modules/pyduotecno/default.nix
-+++ b/pkgs/development/python-modules/pyduotecno/default.nix
-@@ -1,24 +1,31 @@
- {
-   lib,
-+  aiohttp,
-   buildPythonPackage,
-   fetchFromGitHub,
-   setuptools,
-+  yarl,
- }:
- 
- buildPythonPackage rec {
-   pname = "pyduotecno";
--  version = "2024.10.1";
-+  version = "2026.12.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Cereal2nd";
-     repo = "pyDuotecno";
-     tag = version;
--    hash = "sha256-I/ZA2ooa6nunUr/4K+FWAGMOdcJDfGzE99jJ8zTe2Po=";
-+    hash = "sha256-t0/CIo2vqhyUM2yLzxAAzk8f39n9taGwEZSTOfJr2XU=";
-   };
- 
-   build-system = [ setuptools ];
- 
-+  dependencies = [
-+    aiohttp
-+    yarl
-+  ];
-+
-   # Module has no tests
-   doCheck = false;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603544`
+Commit: `b39456e42c607f8ef560f818c7d31c6135db8e7b`
+
+---
+### `x86_64-linux`
+
+  ❌ 1 package failed to build:
+
+- tests.home-assistant-components.yolink
+
+  ✅ 2 packages built:
+
+- python313Packages.yolink-api
+- python314Packages.yolink-api
+
+---
+
+tests.home-assistant-components.yolink
+<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonCatchConflictsPhase&quot; }
+Running phase: pythonRemoveBinBytecodePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRemoveBinBytecodePhase&quot; }
+Running phase: pythonImportsCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonImportsCheckPhase&quot; }
+Executing pythonImportsCheckPhase
+Running phase: pytestcachePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pytestcachePhase&quot; }
+Running phase: pytestRemoveBytecodePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pytestRemoveBytecodePhase&quot; }
+Running phase: pytestCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pytestCheckPhase&quot; }
+Executing pytestCheckPhase
+setting known thread variables to default: 1
+ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMBA_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+pytest flags: -m pytest tests/components/yolink --dist=loadfile --showlocals
+ImportError while loading conftest &#x27;/build/source/tests/components/yolink/conftest.py&#x27;.
+tests/components/yolink/conftest.py:9: in &lt;module&gt;
+    from yolink.home_manager import YoLinkHome
+E   ModuleNotFoundError: No module named &#x27;yolink.home_manager&#x27;</pre>
