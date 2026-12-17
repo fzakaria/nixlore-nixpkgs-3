@@ -1,15 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] _86box{,-with-roms}: use strictDeps and structuredAttrs, migrate roms variant to by-name
+Subject: Re: [PATCH 0/1] nixos/doc: fix wrong url in the manual header which redirects to nixpkgs
 Date: Thu, 17 Dec 2026 08:48:19 +0000
-Message-ID: <580958.merged.1797497299@nixpkgs.nixlore.dev>
-In-Reply-To: <580958@nixpkgs.nixlore.dev>
-References: <580958@nixpkgs.nixlore.dev>
+Message-ID: <602313.merged.1797497299@nixpkgs.nixlore.dev>
+In-Reply-To: <602313@nixpkgs.nixlore.dev>
+References: <602313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580958
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602313
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e22da2c65f8321a7783d09e8367c2cf6db66c991.
+Merged into master as beedcf3d7fa270cb546a729555d16dfe460ea30e.
