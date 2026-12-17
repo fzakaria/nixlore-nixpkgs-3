@@ -1,12 +1,12 @@
 From: "Nick Sweeting" <git@sweeting.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] abxbus-js: init at 2.5.109
-Date: Thu, 17 Dec 2026 11:13:25 +0000
-Message-ID: <603641.patch.bd46338cfc66@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] mercury-parser: init at 3.1.2
+Date: Thu, 17 Dec 2026 11:13:26 +0000
+Message-ID: <603641.patch.680d1d5b4ec6@nixpkgs.nixlore.dev>
 In-Reply-To: <603641@nixpkgs.nixlore.dev>
 References: <603641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603641/commits/bd46338cfc66877f76c1b2399aadbb3bfd5b458a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603641/commits/680d1d5b4ec6fa0036542b75210a877afb57dfef
 X-GitHub-Login: pirate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,81 +14,44 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenAI Codex (GPT-6)
 ---
- pkgs/by-name/ab/abxbus-js/package.nix | 68 +++++++++++++++++++++++++++
- 1 file changed, 68 insertions(+)
- create mode 100644 pkgs/by-name/ab/abxbus-js/package.nix
+ pkgs/by-name/me/mercury-parser/package.nix | 31 ++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/me/mercury-parser/package.nix
 
-diff --git a/pkgs/by-name/ab/abxbus-js/package.nix b/pkgs/by-name/ab/abxbus-js/package.nix
+diff --git a/pkgs/by-name/me/mercury-parser/package.nix b/pkgs/by-name/me/mercury-parser/package.nix
 new file mode 100644
-index 000000000000..d3be763ef6b6
+index 000000000000..fbeb3ee495bf
 --- /dev/null
-+++ b/pkgs/by-name/ab/abxbus-js/package.nix
-@@ -0,0 +1,68 @@
++++ b/pkgs/by-name/me/mercury-parser/package.nix
+@@ -0,0 +1,31 @@
 +{
 +  lib,
-+  stdenvNoCC,
 +  fetchFromGitHub,
-+  fetchPnpmDeps,
-+  pnpmConfigHook,
-+  pnpm_10,
-+  nodejs,
++  buildNpmPackage,
++  versionCheckHook,
 +}:
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "abxbus-js";
-+  version = "2.5.109";
++buildNpmPackage (finalAttrs: {
++  pname = "mercury-parser";
++  version = "3.1.2";
 +  src = fetchFromGitHub {
-+    owner = "ArchiveBox";
-+    repo = "abxbus";
-+    rev = "ccfcaf55063e6ffbf1ae6a42cc199e85ebe30eca";
-+    hash = "sha256-FWrXfKqJ6rp9u6HUcWD16vJNSb/6/MYEFuDv9GeLzqA=";
++    owner = "jocmp";
++    repo = "mercury-parser";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-yE/odH1Q0TmiWe0VwcizCxuJuuYard9PEGXQp/5gRpY=";
 +  };
-+  sourceRoot = "${finalAttrs.src.name}/abxbus-ts";
-+  pnpmDeps = fetchPnpmDeps {
-+    inherit (finalAttrs)
-+      pname
-+      version
-+      src
-+      sourceRoot
-+      ;
-+    pnpm = pnpm_10;
-+    fetcherVersion = 5;
-+    hash = "sha256-9coeQGFsyqwX+I/klFCD3pfhcWVqHl7GFnNp+Or4FvU=";
-+  };
-+  nativeBuildInputs = [
-+    nodejs
-+    pnpm_10
-+    pnpmConfigHook
-+  ];
-+  buildPhase = ''
-+    runHook preBuild
-+    pnpm run build
-+    runHook postBuild
++  # The CLI parses --version but omits it from the call to its entry point.
++  postPatch = ''
++    substituteInPlace cli.js --replace-fail 'addExtractor || x' 'addExtractor || x, version'
 +  '';
-+  installPhase = ''
-+    runHook preInstall
-+    # Only the JS runtime belongs on NODE_PATH. Leave build tools and optional transports out.
-+    rm -rf node_modules
-+    pnpm install --prod --offline --frozen-lockfile --ignore-scripts
-+    mkdir -p "$out/lib/node_modules/abxbus"
-+    cp -r package.json dist node_modules "$out/lib/node_modules/abxbus/"
-+    runHook postInstall
-+  '';
++  makeCacheWritable = true;
++  npmDepsHash = "sha256-/nFa2ohkfBrze5spT1OFYlgjJN5XJSDOufTGMlCe5aQ=";
 +  doInstallCheck = true;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+    cd "$TMPDIR"
-+    NODE_PATH="$out/lib/node_modules" node <<'JS'
-+    const assert = require("node:assert/strict");
-+    assert.equal(typeof require("abxbus").EventBus, "function");
-+    assert.equal(typeof require("abxbus/retry").retry, "function");
-+    JS
-+    runHook postInstallCheck
-+  '';
++  nativeInstallCheckInputs = [ versionCheckHook ];
 +  meta = {
-+    description = "JavaScript event bus for ArchiveBox plugins";
-+    homepage = "https://github.com/ArchiveBox/abxbus";
++    description = "Extract article content and metadata from web pages";
++    homepage = "https://github.com/jocmp/mercury-parser";
 +    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.pirate ];
-+    platforms = nodejs.meta.platforms;
++    mainProgram = "mercury-parser";
 +  };
 +})
