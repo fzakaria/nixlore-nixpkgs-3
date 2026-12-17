@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.tagoio-sdk: 5.1.10 -> 5.1.11
-Date: Thu, 17 Dec 2026 07:46:50 +0000
-Message-ID: <603539.c7799047906@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 07:47:08 +0000
+Message-ID: <603539.c7799054169@nixpkgs.nixlore.dev>
 In-Reply-To: <603539@nixpkgs.nixlore.dev>
 References: <603539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603539#issuecomment-7799047906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603539#issuecomment-7799054169
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
