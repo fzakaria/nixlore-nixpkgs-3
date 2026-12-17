@@ -1,80 +1,47 @@
-From: "aviraL27" <aviraL27@users.noreply.github.com>
+From: "aviraL27" <aviral.5015.xo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libredb-studio: init at 2.3.0
-Date: Thu, 17 Dec 2026 13:43:55 +0000
-Message-ID: <603774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add aviraL27 and cevheri
+Date: Thu, 17 Dec 2026 13:43:56 +0000
+Message-ID: <603774.patch.436a9e297bde@nixpkgs.nixlore.dev>
+In-Reply-To: <603774@nixpkgs.nixlore.dev>
+References: <603774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603774/commits/436a9e297bdeb4a8fd105dbff7e2c90e1dcfd98e
 X-GitHub-Login: aviraL27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LibreDB Studio is a web-based database IDE. This PR adds version 2.3.0 so it can be run with `nix run nixpkgs#libredb-studio`. Homepage: <https://libredb.org>
-
-I packaged the upstream release tarballs instead of building from source. Upstream ships a Bun lockfile, so a source build would mean maintaining a second lockfile and handling native dependencies in the Nix sandbox. The discussion is in [LibreDB issue #970](https://github.com/libredb/libredb-studio/issues/970) and [nixpkgs issue #255890](https://github.com/NixOS/nixpkgs/issues/255890).
-
-The package runs the release payload with nixpkgs Node.js 24. The upstream launcher listens on loopback by default and stores first-run credentials in the user's XDG state directory. The derivation keeps the provider files unmodified, because Studio verifies their digests.
-
-AI disclosure: I used Codex GPT-6 to help with packaging and verification. I reviewed the diff myself.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux (WSL2, sandbox enabled)
-  - [x] aarch64-linux (QEMU emulation, sandbox enabled)
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-    - Server starts on both architectures, first-run credentials are saved outside the Nix store, and login works.
-    - SQLite and DuckDB queries pass on both architectures. Schema listing was verified for SQLite on both.
-    - `better-sqlite3` loads on both, with no `PROVIDER_DIGEST_MISMATCH` in the startup logs.
-    - A live PostgreSQL query and schema listing also pass on x86_64.
-  - [x] Ran `nixpkgs-review` on the staged changes (`nixpkgs-review wip --staged`) before opening this PR. One package built on each Linux architecture. Report below.
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-nixpkgs-review report
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review --package libredb-studio`
-
+Assisted-by: OpenAI Codex GPT-6
 ---
-### `x86_64-linux`
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-  ✅ 1 package built:
-
-- libredb-studio
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- libredb-studio
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/603774
-base-commit: 27c05e2941629503c76504fa10cf5c4d792f917f
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 476f84abf522..dbabf86c2fcf 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3111,6 +3111,11 @@
+     name = "Antoine Viallon";
+     keys = [ { fingerprint = "4AC4 A28D 7208 FC6F 2B51  5EA9 D126 B13A B555 E16F"; } ];
+   };
++  aviraL27 = {
++    name = "aviraL27";
++    github = "aviraL27";
++    githubId = 217732712;
++  };
+   avitex = {
+     email = "theavitex@gmail.com";
+     github = "avitex";
+@@ -5142,6 +5147,11 @@
+     githubId = 118519066;
+     name = "Ceridwen Weaving";
+   };
++  cevheri = {
++    name = "Mehmet Cevheri BOZOGLAN";
++    github = "cevheri";
++    githubId = 12383547;
++  };
+   cfouche = {
+     email = "chaddai.fouche@gmail.com";
+     github = "Chaddai";
