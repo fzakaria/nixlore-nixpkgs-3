@@ -1,84 +1,17 @@
-From: "padhia" <padhia@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kcl-language-server: closure pulls in gcc and rustc
-Date: Thu, 17 Dec 2026 13:15:30 +0000
-Message-ID: <603765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] markdown2html-converter: 1.1.12 -> 2.1.1
+Date: Thu, 17 Dec 2026 13:15:56 +0000
+Message-ID: <599670.c7807147040@nixpkgs.nixlore.dev>
+In-Reply-To: <599670@nixpkgs.nixlore.dev>
+References: <599670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603765
-X-GitHub-Login: padhia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599670#issuecomment-7807147040
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+I would also like version 2 of markdown2html-converter.
 
-- Unstable (27.05)
-
-### Describe the bug
-
-kcl-language-server closure has a huge size (~ 1.7 GB), primarily due to rustc and gcc being included in the closure.
-
-### Steps to reproduce
-
-nix-store -q --references /nix/store/m2dwvwk9i312k80r8jjdd4n11fhjvw55-kcl-language-server-0.11.2-unstable-2025-10-26/
-
-### Minimal reproducer
-
-```nix
-
-```
-
-### Expected behaviour
-
-gcc and rustc are probably not required at run-time
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.3.9, NixOS, 27.05 (Axolotl), 27.05.20261215.0e38b80`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Determinate Nix 3.25.0) 2.35.6`
- - channels(padhia): `""`
- - channels(root): `""`
- - nixpkgs: `/nix/store/7h7rlkx7mp8w7v5ga1vpzizh8knmrxkp-source`
-
-### Notify maintainers
-
-@selfuryon 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/603765
+I built this PR and the binary seems to work fine.  The changes look right to me.
