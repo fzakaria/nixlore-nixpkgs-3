@@ -1,10 +1,12 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "Thierry Delafontaine" <delafthi@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] proton-pass-cli: 2.8.1 -> 2.8.2
-Date: Thu, 17 Dec 2026 12:35:54 +0000
-Message-ID: <603706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] proton-pass-cli: 2.8.1 -> 2.8.2
+Date: Thu, 17 Dec 2026 12:35:55 +0000
+Message-ID: <603706.patch.cbb2c64b47e6@nixpkgs.nixlore.dev>
+In-Reply-To: <603706@nixpkgs.nixlore.dev>
+References: <603706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603706/commits/cbb2c64b47e6ffdc6778af04866efd08b2cc92de
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,41 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/protonpass/pass-cli/blob/main/CHANGELOG.md#282-2026-12-17
 Diff: https://github.com/protonpass/pass-cli/compare/2.8.1...2.8.2
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603706
-base-commit: bd13476479be75ad86d7084d0b994ac6012b704a
+ pkgs/by-name/pr/proton-pass-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pr/proton-pass-cli/package.nix b/pkgs/by-name/pr/proton-pass-cli/package.nix
+index 7fd27087fed2..bb2a8020714b 100644
+--- a/pkgs/by-name/pr/proton-pass-cli/package.nix
++++ b/pkgs/by-name/pr/proton-pass-cli/package.nix
+@@ -15,7 +15,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "proton-pass-cli";
+-  version = "2.8.1";
++  version = "2.8.2";
+ 
+   __structuredAttrs = true;
+ 
+@@ -23,10 +23,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "protonpass";
+     repo = "pass-cli";
+     tag = finalAttrs.version;
+-    hash = "sha256-YlBTTRkeJOr6NcL5A7KaXQddSjzfsSQCtsgZEk004Zo=";
++    hash = "sha256-tbn4Fd8ID2lDSxB14n3p9c4L6fQGJUs6CdbfeXRmB9k=";
+   };
+ 
+-  cargoHash = "sha256-ojEu303Fw6Kp3LfL6eGBVsK1HHJpKUCWf8Kw/WTQzDA=";
++  cargoHash = "sha256-LeBZUf8RSiBDL5HuTqT3S2zKHgq4yiOcFTlXp8ggsfc=";
+ 
+   # pass-uniffi-bindgen generates the Python bindings via maturin; its source
+   # directory is not published in the GitHub repo, so it can't be a member
