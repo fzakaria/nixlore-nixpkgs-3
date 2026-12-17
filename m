@@ -1,13 +1,13 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Rixxc" <Rixxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zxing-cpp: 3.1.1 -> 3.2.2
-Date: Thu, 17 Dec 2026 20:19:35 +0000
-Message-ID: <603647.c7819605840@nixpkgs.nixlore.dev>
-In-Reply-To: <603647@nixpkgs.nixlore.dev>
-References: <603647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] age-keylookup: 0.10.0 -> 0.11.0
+Date: Thu, 17 Dec 2026 20:20:34 +0000
+Message-ID: <603436.c7819638067@nixpkgs.nixlore.dev>
+In-Reply-To: <603436@nixpkgs.nixlore.dev>
+References: <603436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603647#issuecomment-7819605840
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603436#issuecomment-7819638067
+X-GitHub-Login: Rixxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
