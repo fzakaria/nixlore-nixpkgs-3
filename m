@@ -1,40 +1,31 @@
-From: "K900" <me@0upti.me>
+From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdePackages.kalgebra: add missing kirigami-addons dependency
-Date: Thu, 17 Dec 2026 13:47:35 +0000
-Message-ID: <603777.patch.038af55e8a04@nixpkgs.nixlore.dev>
-In-Reply-To: <603777@nixpkgs.nixlore.dev>
-References: <603777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] plus42: 1.5.4 -> 1.5.5
+Date: Thu, 17 Dec 2026 13:48:04 +0000
+Message-ID: <603756.r6392534879@nixpkgs.nixlore.dev>
+In-Reply-To: <603756@nixpkgs.nixlore.dev>
+References: <603756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603777/commits/038af55e8a0408eda135e099b024c8b3d7ef3c07
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603756#pullrequestreview-6392534879
+X-GitHub-Login: elfenermarcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #603627.
----
- pkgs/kde/gear/kalgebra/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Approved.
 
-diff --git a/pkgs/kde/gear/kalgebra/default.nix b/pkgs/kde/gear/kalgebra/default.nix
-index 1b3cd47fc93e..da42972d15de 100644
---- a/pkgs/kde/gear/kalgebra/default.nix
-+++ b/pkgs/kde/gear/kalgebra/default.nix
-@@ -2,6 +2,7 @@
-   mkKdeDerivation,
-   qtsvg,
-   qtwebengine,
-+  kirigami-addons,
-   ncurses,
-   readline,
- }:
-@@ -11,6 +12,8 @@ mkKdeDerivation {
-   extraBuildInputs = [
-     qtsvg
-     qtwebengine
-+    # used by mobile frontend
-+    kirigami-addons
-     ncurses
-     readline
-   ];
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603756`
+Commit: `fa1fbe2ba0b975691cb7102922f4a8dc3e9955c3`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- plus42
+
+Reviewed-by: elfenermarcell <elfenermarcell@users.noreply.github.com>
