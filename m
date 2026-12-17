@@ -1,6 +1,6 @@
 From: "vpayno" <vpayno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.vendor-reset: install module through modules_install
+Subject: [PATCH 0/2] linuxPackages.vendor-reset: install module through modules_install
 Date: Thu, 17 Dec 2026 16:27:47 +0000
 Message-ID: <603830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -9,7 +9,7 @@ X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217162747.jZFe0Za0195IS4Q8jcZxQFEiulP7nK5tJW_rbi6DOH4@z>
+Message-ID: <20261217162747.PFVYiJVCPoqAI976yW1XyDcNGV4eEOd3Zlm2AG2PLDw@z>
 
 - before PR
 ```text
@@ -82,4 +82,4 @@ ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x1002", ATTR{device}=="0x1681",
 
 ---
 GitHub: https://github.com/NixOS/nixpkgs/pull/603830
-base-commit: 294bdf740d1e4c8bcdbbf354c798dbaff0b455da
+base-commit: b045701b6f9fc981bd10e3ee025d7a565cdf48f6
