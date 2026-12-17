@@ -1,15 +1,34 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyelectra: 2.1.0 -> 2.5.0
-Date: Thu, 17 Dec 2026 22:40:47 +0000
-Message-ID: <603981.patch.d640030f8c28@nixpkgs.nixlore.dev>
-In-Reply-To: <603981@nixpkgs.nixlore.dev>
-References: <603981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.11] aurral: fix date-dependent tests
+Date: Thu, 17 Dec 2026 22:41:50 +0000
+Message-ID: <603899.c7823510875@nixpkgs.nixlore.dev>
+In-Reply-To: <603899@nixpkgs.nixlore.dev>
+References: <603899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603981/commits/d640030f8c283975a5e6b2de94bd00ec3b044f2c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603899#issuecomment-7823510875
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d640030f8c283975a5e6b2de94bd00ec3b044f2c is not available, so this message has no patch.]
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603899`
+Commit: `54210d2dc7e5c0aed524abf898a96c60b2eeb549`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- aurral
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- aurral
