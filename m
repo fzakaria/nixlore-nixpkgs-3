@@ -1,29 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tomhesse" <tomhesse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oci: 2.192.0 -> 2.194.0
-Date: Thu, 17 Dec 2026 16:14:30 +0000
-Message-ID: <600889.c7812342603@nixpkgs.nixlore.dev>
-In-Reply-To: <600889@nixpkgs.nixlore.dev>
-References: <600889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] musivault: init at 1.16.2; nixos/musivault: init module
+Date: Thu, 17 Dec 2026 16:15:25 +0000
+Message-ID: <523085.rc4965201355@nixpkgs.nixlore.dev>
+In-Reply-To: <523085.rc4954316030@nixpkgs.nixlore.dev>
+References: <523085@nixpkgs.nixlore.dev> <523085.rc4954316030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600889#issuecomment-7812342603
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523085#discussion_r4965201355
+X-GitHub-Login: tomhesse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FKouhai wants to merge this PR.
+> diff --git a/pkgs/by-name/mu/musivault/backend.nix b/pkgs/by-name/mu/musivault/backend.nix
+> @@ -0,0 +1,46 @@
+> +{
+> +  buildNpmPackage,
+> +  nodejs_24,
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: FKouhai is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-
-:x: Pull Request could not be merged (#305350)
+Not needed, nodejs is 24 already (upstream uses 20, which is EOL). Dropped the pin everywhere.
