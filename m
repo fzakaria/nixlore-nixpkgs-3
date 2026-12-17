@@ -1,60 +1,76 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Librepo: librepo: integer overflow in xml parser leads to out-of-bounds write when parsing crafted repository metadata
-Date: Thu, 17 Dec 2026 12:39:00 +0000
-Message-ID: <603741@nixpkgs.nixlore.dev>
+Subject: Hacdias WebDAV 5.14.2 before 5.15.1 Authorization Bypass via Path Rule Shadowing
+Date: Thu, 17 Dec 2026 12:39:09 +0000
+Message-ID: <603742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603742
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4065)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4066)
 
-## [CVE-2026-154031](https://tracker.security.nixos.org/suggestions/by-id/95436) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-154031))
+## [CVE-2026-150516](https://tracker.security.nixos.org/suggestions/by-id/95466) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-150516))
 
-**6.6 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H
-- CVSS version (CVSS): 3.1
+**8.6 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Privileges Required (PR): High (H)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): High (H)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Privileges Required (MPR): High (H)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): High (H)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): High (H)
-- Modified Availability (MA): High (H)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**Librepo: librepo: integer overflow in xml parser leads to out-of-bounds write when parsing crafted repository metadata**
-A flaw was found in librepo, the library Red Hat Enterprise Linux package-management tools use to download and read repository information. An integer overflow in the handling of element text while parsing repository metadata allows an attacker controlling repository content to make the client write out of bounds on the heap during a routine, possibly unattended metadata refresh. A successful exploitation can cause memory corruption in the package-management process, which typically runs with root privileges; a crash (denial of service) is possible even where code execution is not achieved. Red Hat shipped repositories are not exposed; the attack requires a third-party repository the attacker controls or can intercept.
+**Hacdias WebDAV 5.14.2 before 5.15.1 Authorization Bypass via Path Rule Shadowing**
+Hacdias WebDAV 5.14.2 before 5.15.1 contains an incorrect authorization vulnerability in UserPermissions.allowedAt in lib/permissions.go that applies broader path rules to bare collection requests. Attackers can MOVE, COPY, DELETE, or PROPFIND a denied collection like /data/secret using permissions of a broader /data/ rule, reading or deleting protected files, unauthenticated when no users block exists.
 
 ### References
 
-- [RHBZ#2599643](https://bugzilla.redhat.com/show_bug.cgi?id=2599643) (`issue-tracking`, `x_refsource_REDHAT`)
-- https://access.redhat.com/security/cve/CVE-2026-154031 (`x_refsource_REDHAT`, `vdb-entry`)
+- [webdav v5.15.1 Release Notes](https://github.com/hacdias/webdav/releases/tag/v5.15.1) (`release-notes`)
+- https://github.com/hacdias/webdav/blob/v5.15.0/lib/permissions.go#L38-L47 (`technical-description`)
+- [GitHub Security Advisory (GHSA-93vf-vcw9-7v4f)](https://github.com/hacdias/webdav/security/advisories/GHSA-93vf-vcw9-7v4f) (`exploit`, `vendor-advisory`)
+- https://github.com/hacdias/webdav/blob/v5.15.0/lib/permissions.go#L94-L114 (`technical-description`)
+- https://github.com/hacdias/webdav/commit/3ded167a52b0babc082d2a2fb3cfa6c3f873209e (`patch`)
+- [VulnCheck Advisory: Hacdias WebDAV 5.14.2 before 5.15.1 Authorization Bypass via Path Rule Shadowing](https://www.vulncheck.com/advisories/hacdias-webdav-5.14.2-before-5.15.1-authorization-bypass-via-path-rule-shadowing) (`third-party-advisory`)
 
 ## Affected packages
 
-- `librepo` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+librepo+in%3Atitle))
-  - 1.20.0@master
-  - 1.20.0@release-26.05
-  - 1.20.0@release-26.11
-- `python313Packages.librepo` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.librepo+in%3Atitle))
-  - 1.20.0@master
-  - 1.20.0@release-26.05
-  - 1.20.0@release-26.11
-- `python314Packages.librepo` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.librepo+in%3Atitle))
-  - 1.20.0@master
-  - 1.20.0@release-26.05
-  - 1.20.0@release-26.11
+- `webdav` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+webdav+in%3Atitle))
+  - 5.18.0@master
+  - 5.11.9@release-26.05
+  - 5.17.3@release-26.11
+
+## Affected package maintainers
+
+@pbsds, @pmeiyu
 
 # Next steps
 
@@ -62,4 +78,4 @@ A flaw was found in librepo, the library Red Hat Enterprise Linux package-manage
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/603741
+GitHub: https://github.com/NixOS/nixpkgs/issues/603742
