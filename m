@@ -1,50 +1,15 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paseo: 0.21.5 -> 0.21.6
-Date: Thu, 17 Dec 2026 18:19:54 +0000
-Message-ID: <603875.patch.5ef7b67d6089@nixpkgs.nixlore.dev>
-In-Reply-To: <603875@nixpkgs.nixlore.dev>
-References: <603875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liblqr1: enable strictDeps, enable structuredAttrs, modernize
+Date: Thu, 17 Dec 2026 18:20:02 +0000
+Message-ID: <603146.merged.1797531602@nixpkgs.nixlore.dev>
+In-Reply-To: <603146@nixpkgs.nixlore.dev>
+References: <603146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603875/commits/5ef7b67d6089cedb16c3091687125d03611796d6
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603146
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/getpaseo/paseo/compare/v0.21.5...v0.21.6
-
-Changelog: https://github.com/getpaseo/paseo/blob/refs/tags/v0.21.6/CHANGELOG.md
----
- pkgs/by-name/pa/paseo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/pa/paseo/package.nix b/pkgs/by-name/pa/paseo/package.nix
-index 19011317561b..8e11ec024f28 100644
---- a/pkgs/by-name/pa/paseo/package.nix
-+++ b/pkgs/by-name/pa/paseo/package.nix
-@@ -14,7 +14,7 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "paseo";
--  version = "0.21.5";
-+  version = "0.21.6";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -23,13 +23,13 @@ buildNpmPackage (finalAttrs: {
-     owner = "getpaseo";
-     repo = "paseo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-O6hag4+NOuojLfLJRrsfEHB1w5drHLS7buCqeFNIKS0=";
-+    hash = "sha256-qdtioybKiKponpY65lAaKs6K0EWRq4Y4P7ghGkde2gs=";
-   };
- 
-   nodejs = nodejs_26;
- 
-   npmDepsFetcherVersion = 2;
--  npmDepsHash = "sha256-snh+Jb/hkyJs1s4T/QYcYvR8HoQQl9UGq/97jbAzpNQ=";
-+  npmDepsHash = "sha256-oC69SQcVUTAmiPsHOVv27rsqZCsibqqpFUBXT4JUvnk=";
- 
-   npmRebuildFlags = [ "--ignore-scripts" ];
- 
+Merged into staging as 5a539a61545dca44024cd2e79b1ed4b0e6e91ff2.
