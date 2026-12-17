@@ -1,43 +1,42 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] horizon-launcher: init at 0.2.109
-Date: Wed, 16 Dec 2026 06:32:49 +0000
-Message-ID: <602406.c7761609132@nixpkgs.nixlore.dev>
-In-Reply-To: <602406@nixpkgs.nixlore.dev>
-References: <602406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.tagoio-sdk: 5.1.10 -> 5.1.11
+Date: Thu, 17 Dec 2026 07:30:07 +0000
+Message-ID: <603539.patch.b716c9c9e031@nixpkgs.nixlore.dev>
+In-Reply-To: <603539@nixpkgs.nixlore.dev>
+References: <603539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602406#issuecomment-7761609132
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603539/commits/b716c9c9e0312fbca20813cf9d9acfad3930dce1
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Diff: https://github.com/tago-io/sdk-python/compare/v5.1.10...v5.1.11
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
-
-Command: `nixpkgs-review pr 602406`
-Commit: [`881ab167c64296f9f8cf0efda29c8ff9204aa3fe`](https://github.com/NixOS/nixpkgs/commit/881ab167c64296f9f8cf0efda29c8ff9204aa3fe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/881ab167c64296f9f8cf0efda29c8ff9204aa3fe..pull/602406/head))
-Merge: [`9c18527c3512eae970b505842b354291dbc0af10`](https://github.com/NixOS/nixpkgs/commit/9c18527c3512eae970b505842b354291dbc0af10)
-
-Triggered by @DuskyElf (91879372)
-Logs: https://github.com/DuskyElf/nixpkgs-review-gha/actions/runs/49732884858/attempts/1
-
+Changelog: https://github.com/tago-io/sdk-python/releases/tag/v5.1.11
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
+ pkgs/development/python-modules/tagoio-sdk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-- horizon-launcher-unwrapped
-- horizon-launcher
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+diff --git a/pkgs/development/python-modules/tagoio-sdk/default.nix b/pkgs/development/python-modules/tagoio-sdk/default.nix
+index 05d2405f8793..f8edfbfe5603 100644
+--- a/pkgs/development/python-modules/tagoio-sdk/default.nix
++++ b/pkgs/development/python-modules/tagoio-sdk/default.nix
+@@ -15,14 +15,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "tagoio-sdk";
+-  version = "5.1.10";
++  version = "5.1.11";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "tago-io";
+     repo = "sdk-python";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-/80QTLi4emHL/t+kkPVJ0fuMxrTBMl+tdctNeuC7PYw=";
++    hash = "sha256-1B/ZYc5FYU7+8gJtL/BKMatgoIQjqHbR3KPjMeSrs3U=";
+   };
+ 
+   pythonRelaxDeps = [ "requests" ];
