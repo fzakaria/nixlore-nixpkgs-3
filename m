@@ -1,19 +1,50 @@
-From: "rschulman" <rschulman@users.noreply.github.com>
+From: "phodina" <phodina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yoke: init at 0.22.2
-Date: Wed, 30 Dec 2026 17:40:47 +0000
-Message-ID: <577127.c8229343565@nixpkgs.nixlore.dev>
-In-Reply-To: <577127@nixpkgs.nixlore.dev>
-References: <577127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] droid-juicer: init at 0.4.3
+Date: Thu, 17 Dec 2026 10:29:52 +0000
+Message-ID: <603632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577127#issuecomment-8229343565
-X-GitHub-Login: rschulman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603632
+X-GitHub-Login: phodina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217102952.QRMIPuPxTFLxuv8DrF3xbJ0tOMAH_JUHWNRBs5K03MI@z>
 
-I've updated the `replaceVars` to include the initial "v". That is working locally for me now.
+## Things done
 
-The wasm installers you point to are "flights" that install certain functionality in a kubernetes cluster. The related binaries are tools that interact with that functionality from outside the cluster, so they're not replicated by the wasm.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Question: Yoke has a new version out since I opened this PR. Would it be better to update to that new version in this PR or to get this merged then open a new PR to bump the version? Thanks!
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603632
+base-commit: d03620059790458378de27cb3a0330e0edc74fcd
