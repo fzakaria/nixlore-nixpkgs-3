@@ -1,22 +1,27 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgudev: enable structuredAttrs, modernize
-Date: Thu, 17 Dec 2026 17:30:41 +0000
-Message-ID: <600307.r6396606116@nixpkgs.nixlore.dev>
-In-Reply-To: <600307@nixpkgs.nixlore.dev>
-References: <600307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] dropbear: 2026.92 -> 2026.93
+Date: Thu, 17 Dec 2026 17:31:19 +0000
+Message-ID: <603850.c7814715662@nixpkgs.nixlore.dev>
+In-Reply-To: <603850@nixpkgs.nixlore.dev>
+References: <603850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600307#pullrequestreview-6396606116
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603850#issuecomment-7814715662
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-- Diff LGTM
-- After rebasing on the merge base between `master` and `staging` (2910898284a214eb61f1ac6ed9b3784ee26434d1 at the time of writing):
-  - Verified that `libgudev{,.tests}` build on `x86_64-linux` and `aarch64-linux`
-  - No CA hash change on `x86_64-linux`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+Command: `nixpkgs-review pr 603850`
+Commit: `2c8b1e68fb30ca6200e759476e1363d8eef56a5f`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- dropbear
