@@ -1,161 +1,82 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-brush: init at 2.34.0
-Date: Thu, 19 Nov 2026 09:17:32 +0000
-Message-ID: <590295.patch.30f363ac2d75@nixpkgs.nixlore.dev>
-In-Reply-To: <590295@nixpkgs.nixlore.dev>
-References: <590295@nixpkgs.nixlore.dev>
+Subject: python3-saml through 1.16.0 Signature Wrapping via validate_metadata_sign
+Date: Thu, 17 Dec 2026 12:37:31 +0000
+Message-ID: <603723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590295/commits/30f363ac2d75e82a6a7c9f09e9dbc6fe4554b739
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603723
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
----
- pkgs/by-name/op/open-brush/package.nix | 135 +++++++++++++++++++++++++
- 1 file changed, 135 insertions(+)
- create mode 100644 pkgs/by-name/op/open-brush/package.nix
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4047)
 
-diff --git a/pkgs/by-name/op/open-brush/package.nix b/pkgs/by-name/op/open-brush/package.nix
-new file mode 100644
-index 000000000000..9951083bc31f
---- /dev/null
-+++ b/pkgs/by-name/op/open-brush/package.nix
-@@ -0,0 +1,135 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchzip,
-+  autoPatchelfHook,
-+  copyDesktopItems,
-+  makeDesktopItem,
-+  makeWrapper,
-+  alsa-lib,
-+  dbus,
-+  cairo,
-+  libGL,
-+  libpulseaudio,
-+  libwebp,
-+  libx11,
-+  libxcursor,
-+  libxext,
-+  libxi,
-+  libxinerama,
-+  libxkbcommon,
-+  libxrandr,
-+  libxscrnsaver,
-+  libxxf86vm,
-+  pango,
-+  udev,
-+  vulkan-loader,
-+  wayland,
-+  zlib,
-+
-+  nix-update-script,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "open-brush";
-+  version = "2.34.0";
-+
-+  # source build is not worth it for unity based projects
-+  src = fetchzip {
-+    url = "https://github.com/icosa-foundation/open-brush/releases/download/${finalAttrs.version}/OpenBrush_Linux_${finalAttrs.version}.zip";
-+    hash = "sha256-CXKsOOaCZItDn1Q3TGTyvZZuFTCFXN0Bqpci1nN9JnY=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    copyDesktopItems
-+    makeWrapper
-+  ];
-+
-+  runtimeDependencies = [
-+    alsa-lib
-+    cairo
-+    dbus
-+    libGL
-+    libpulseaudio
-+    libwebp
-+    libx11
-+    libxcursor
-+    libxext
-+    libxi
-+    libxinerama
-+    libxkbcommon
-+    libxrandr
-+    libxscrnsaver
-+    libxxf86vm
-+    pango
-+    udev
-+    vulkan-loader
-+    wayland
-+  ];
-+
-+  buildInputs = finalAttrs.runtimeDependencies ++ [
-+    stdenv.cc.cc.lib
-+    zlib
-+  ];
-+
-+  appendRunpaths = [
-+    (lib.makeLibraryPath finalAttrs.runtimeDependencies)
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p "$out/opt/open-brush"
-+    cp -r * "$out/opt/open-brush/"
-+    chmod +x "$out/opt/open-brush/OpenBrush"
-+
-+    mkdir -p "$out/bin"
-+    makeWrapper "$out/opt/open-brush/OpenBrush" "$out/bin/open-brush" \
-+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath finalAttrs.runtimeDependencies}"
-+
-+    mkdir -p "$out/share/icons/hicolor/128x128/apps"
-+    ln -s "$out/opt/open-brush/OpenBrush_Data/Resources/UnityPlayer.png" "$out/share/icons/hicolor/128x128/apps/open-brush.png"
-+    ln -s "$out/bin/open-brush" "$out/bin/OpenBrush"
-+
-+    runHook postInstall
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "open-brush";
-+      desktopName = "Open Brush";
-+      comment = finalAttrs.meta.description;
-+      icon = "open-brush";
-+      exec = "open-brush";
-+      categories = [
-+        "Graphics"
-+        "3DGraphics"
-+      ];
-+      actions = {
-+        "Monoscopic" = {
-+          name = "Desktop (Monoscopic) Mode";
-+          exec = "open-brush --EnableMonoscopicMode";
-+        };
-+      };
-+    })
-+  ];
-+
-+  # Has many pre-releases we should only package latest release
-+  # https://github.com/icosa-foundation/open-brush/releases/latest
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Open source evolution of Tilt Brush for 3D painting in VR";
-+    homepage = "https://openbrush.app";
-+    changelog = "https://github.com/icosa-foundation/open-brush/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.asl20;
-+    teams = with lib.teams; [ ngi ];
-+    mainProgram = "open-brush";
-+    platforms = [ "x86_64-linux" ];
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+  };
-+})
+## [CVE-2026-152871](https://tracker.security.nixos.org/suggestions/by-id/94517) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-152871))
+
+**9.1 CRITICAL** | CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): High (H)
+- Attack Requirement (AT): Present (P)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Requirement (MAT): Present (P)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**python3-saml through 1.16.0 Signature Wrapping via validate_metadata_sign**
+python3-saml through 1.16.0 contains a metadata signature wrapping vulnerability in OneLogin_Saml2_Utils.validate_metadata_sign() that fails to verify the signature Reference URI targets the trusted root element. Attackers who can supply or alter SAML metadata can nest a genuinely signed descriptor inside a forged root EntityDescriptor with attacker-chosen entityID, SSO endpoint and certificate to impersonate the identity provider and log in as any user.
+
+### References
+
+- https://github.com/SAML-Toolkits/python3-saml/blob/v1.16.0/src/onelogin/saml2/utils.py#L889-L906 (`technical-description`)
+- https://github.com/SAML-Toolkits/python3-saml/blob/v1.16.0/src/onelogin/saml2/utils.py#L950-L975 (`technical-description`)
+- [VulnCheck Advisory: python3-saml through 1.16.0 Signature Wrapping via validate_metadata_sign](https://www.vulncheck.com/advisories/python3-saml-through-1.16.0-signature-wrapping-via-validate-metadata-sign) (`third-party-advisory`)
+
+## Affected packages
+
+- `python313Packages.python3-saml` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.python3-saml+in%3Atitle))
+  - 1.16.0@master
+  - 1.16.0@release-26.05
+  - 1.16.0@release-26.11
+- `python314Packages.python3-saml` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.python3-saml+in%3Atitle))
+  - 1.16.0@master
+  - 1.16.0@release-26.05
+  - 1.16.0@release-26.11
+
+## Affected package maintainers
+
+@zhaofengli
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/603723
