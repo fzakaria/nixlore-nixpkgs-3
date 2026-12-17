@@ -1,16 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] forgejo: 17.0.3 -> 17.0.4, forgejo-lts: 15.0.13 -> 15.0.14
+Subject: [PATCH 3/3] nixos/tests/forgejo: fix v17.0.4/v15.0.14 compat
 Date: Thu, 17 Dec 2026 21:17:16 +0000
-Message-ID: <603918.c7821248548@nixpkgs.nixlore.dev>
-In-Reply-To: <603918@nixpkgs.nixlore.dev>
-References: <603918@nixpkgs.nixlore.dev>
+Message-ID: <603932.patch.a99752dbcc41@nixpkgs.nixlore.dev>
+In-Reply-To: <603932@nixpkgs.nixlore.dev>
+References: <603932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603918#issuecomment-7821248548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603932/commits/a99752dbcc41c49db3d5e0ffbd10581cf27d877d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #603932
+POST /user/keys requires basic auth now to prevent access token
+privilege escalation.
+
+https://codeberg.org/forgejo/forgejo/pulls/15690/commits/5fbf8e90f022b791ffc2a3cb29ada12ffd3c0d3d
+
+(cherry picked from commit ccca687734b120c2367b205129269d84b9f23b15)
+---
+ nixos/tests/forgejo.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/nixos/tests/forgejo.nix b/nixos/tests/forgejo.nix
+index 1dc3f5a53843..b03d856e38dc 100644
+--- a/nixos/tests/forgejo.nix
++++ b/nixos/tests/forgejo.nix
+@@ -190,9 +190,8 @@ let
+           )
+ 
+           server.succeed(
+-              "curl --fail -X POST http://localhost:3000/api/v1/user/keys "
++              "curl --fail -X POST http://test:totallysafe@localhost:3000/api/v1/user/keys "
+               + "-H 'Accept: application/json' -H 'Content-Type: application/json' "
+-              + f"-H 'Authorization: token {api_token}'"
+               + ' -d \'{"key":"${snakeOilPublicKey}","read_only":true,"title":"SSH"}\'''
+           )
+ 
