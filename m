@@ -1,41 +1,44 @@
 From: "Philipp Jungkamp" <philipp@jungkamp.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kakoune: Use correct makeFlags for cross compilation
-Date: Thu, 17 Dec 2026 18:57:56 +0000
-Message-ID: <603884.patch.282da9a32659@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kakoune: Run whole kakoune test suite
+Date: Thu, 17 Dec 2026 18:57:57 +0000
+Message-ID: <603884.patch.3e45d7ffc5cc@nixpkgs.nixlore.dev>
 In-Reply-To: <603884@nixpkgs.nixlore.dev>
 References: <603884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603884/commits/282da9a32659a348a43a0e08d27c59b1b6382451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603884/commits/3e45d7ffc5cc4275576500a29e7c8085f0bfbe7f
 X-GitHub-Login: pjungkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/kakoune/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/kakoune/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/editors/kakoune/default.nix b/pkgs/applications/editors/kakoune/default.nix
-index 39ddff428362..c261ec8c3a6d 100644
+index c261ec8c3a6d..87f9082c990f 100644
 --- a/pkgs/applications/editors/kakoune/default.nix
 +++ b/pkgs/applications/editors/kakoune/default.nix
-@@ -16,6 +16,8 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   stdenv,
++  glibcLocalesUtf8,
+   fetchFromGitHub,
+ }:
  
-   makeFlags = [
-     "debug=no"
-+    "os=${stdenv.hostPlatform.uname.system}"
-+    "CXX=${stdenv.cc.targetPrefix}c++"
-     "PREFIX=${placeholder "out"}"
-   ];
- 
-@@ -24,9 +26,6 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
+@@ -27,10 +28,9 @@ stdenv.mkDerivation (finalAttrs: {
  
    enableParallelBuilding = true;
--  preBuild = ''
--    appendToVar makeFlags "CXX=$CXX"
--  '';
  
-   doInstallCheck = true;
-   installCheckPhase = ''
+-  doInstallCheck = true;
+-  installCheckPhase = ''
+-    $out/bin/kak -ui json -e "kill 0"
+-  '';
++  doCheck = true;
++  preCheck = "export LC_ALL=en_US.UTF-8";
++  nativeCheckInputs = lib.optionals stdenv.hostPlatform.isGnu [glibcLocalesUtf8];
+ 
+   postInstall = ''
+     # make share/kak/autoload a directory, so we can use symlinkJoin with plugins
