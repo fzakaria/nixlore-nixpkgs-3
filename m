@@ -1,149 +1,51 @@
-From: "Michael Banucu" <michael.banucu@googlemail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freebuff: init at 0.2.39
-Date: Thu, 17 Dec 2026 21:21:49 +0000
-Message-ID: <603936.patch.5f2238fa6d30@nixpkgs.nixlore.dev>
-In-Reply-To: <603936@nixpkgs.nixlore.dev>
-References: <603936@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mtr: 0.96 -> 0.97
+Date: Thu, 17 Dec 2026 21:42:32 +0000
+Message-ID: <603950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603936/commits/5f2238fa6d30b813acd5d9d6584bce9062e4a2d1
-X-GitHub-Login: MBanucu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603950
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Binary package of the upstream Freebuff CLI release tarball. The Bun standalone payload breaks under patchelf, so the wrapper invokes the nixpkgs glibc loader explicitly; CODEBUFF_RG_PATH points at nixpkgs ripgrep because the store is read-only. Adds mbanucu as maintainer.
+Changes: https://github.com/traviscross/mtr/compare/v0.96...v0.97
 
-Assisted-by: Muse (Muse Spark 1.3)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- maintainers/maintainer-list.nix      |   6 ++
- pkgs/by-name/fr/freebuff/package.nix | 103 +++++++++++++++++++++++++++
- 2 files changed, 109 insertions(+)
- create mode 100644 pkgs/by-name/fr/freebuff/package.nix
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 20481581ed22..58c629cc217a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -19119,6 +19119,12 @@
-     githubId = 613740;
-     name = "Martin Baillie";
-   };
-+  mbanucu = {
-+    email = "michael.banucu@googlemail.com";
-+    github = "MBanucu";
-+    githubId = 23436598;
-+    name = "Michael Banucu";
-+  };
-   mbarneyjr = {
-     email = "mbarneyme@gmail.com";
-     github = "mbarneyjr";
-diff --git a/pkgs/by-name/fr/freebuff/package.nix b/pkgs/by-name/fr/freebuff/package.nix
-new file mode 100644
-index 000000000000..32fa22324977
---- /dev/null
-+++ b/pkgs/by-name/fr/freebuff/package.nix
-@@ -0,0 +1,103 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  buildFHSEnv,
-+  writeShellScriptBin,
-+  ripgrep,
-+}:
-+
-+let
-+  version = "0.2.39";
-+  sources = {
-+    x86_64-linux = {
-+      target = "linux-x64";
-+      hash = "sha256-838488035fc9af0fc3f032088db4334b5a1493e3476339e6c0a445d4880fa16d";
-+    };
-+    aarch64-linux = {
-+      target = "linux-arm64";
-+      hash = "sha256-812dd8bf7d75dedea5b663e60addc8a816320be9da085e106e0a27228a8bf61c";
-+    };
-+    x86_64-darwin = {
-+      target = "darwin-x64";
-+      hash = "sha256-46cb5d7d9938e942173a6b8baa1294d3f201a42511c5908b59d3a763738b1755";
-+    };
-+    aarch64-darwin = {
-+      target = "darwin-arm64";
-+      hash = "sha256-ecbfe5a6c92635149c4b86a15ef8a1b87298af4bb9f9a3af2751dcf928f242f3";
-+    };
-+  };
-+  source =
-+    sources.${stdenvNoCC.hostPlatform.system}
-+      or (throw "freebuff: unsupported system ${stdenvNoCC.hostPlatform.system}");
-+
-+  binary = stdenvNoCC.mkDerivation {
-+    pname = "freebuff-binary";
-+    inherit version;
-+
-+    src = fetchurl {
-+      url = "https://www.codebuff.com/api/releases/download/${version}/freebuff-${source.target}.tar.gz";
-+      sha256 = lib.removePrefix "sha256-" source.hash;
-+    };
-+
-+    unpackPhase = ''
-+      runHook preUnpack
-+      mkdir source && tar xzf $src -C source
-+      runHook postUnpack
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+      mkdir -p $out/libexec/freebuff
-+      cp source/freebuff source/tree-sitter.wasm $out/libexec/freebuff/
-+      chmod +x $out/libexec/freebuff/freebuff
-+      runHook postInstall
-+    '';
-+
-+    # Do not patchelf or strip: the Bun standalone payload appended to
-+    # the ELF breaks under patchelf (the binary degrades to plain bun,
-+    # --version prints the Bun version). On Linux the FHS environment
-+    # below provides /lib64/ld-linux so the binary execs directly;
-+    # invoking the loader explicitly instead would make
-+    # process.execPath point at the loader and break the CLI's
-+    # terminal command broker, which respawns itself.
-+    dontStrip = true;
-+    dontPatchELF = true;
-+  };
-+
-+  # The store is read-only, so the embedded ripgrep cannot self-extract
-+  # next to the binary: point the CLI at nixpkgs ripgrep instead.
-+  rgEnv = ''export CODEBUFF_RG_PATH="''${CODEBUFF_RG_PATH:-${lib.getExe ripgrep}}"'';
-+in
-+(if stdenvNoCC.hostPlatform.isLinux then
-+  buildFHSEnv {
-+    name = "freebuff";
-+    # Bind the whole filesystem so the CLI can run with any cwd
-+    # (default FHSEnv only binds $HOME; bwrap chdir fails elsewhere).
-+    extraBwrapArgs = [
-+      "--bind"
-+      "/"
-+      "/"
-+    ];
-+    runScript = writeShellScriptBin "freebuff-inner" ''
-+      ${rgEnv}
-+      exec ${binary}/libexec/freebuff/freebuff "$@"
-+    '' + "/bin/freebuff-inner";
-+  }
-+else
-+  writeShellScriptBin "freebuff" ''
-+    ${rgEnv}
-+    exec ${binary}/libexec/freebuff/freebuff "$@"
-+  '')
-+// {
-+  meta = {
-+    description = "AI coding agent CLI by Codebuff";
-+    homepage = "https://www.codebuff.com";
-+    changelog = "https://github.com/CodebuffAI/freebuff/releases";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ mbanucu ];
-+    mainProgram = "freebuff";
-+    platforms = builtins.attrNames sources;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+  };
-+}
+GitHub: https://github.com/NixOS/nixpkgs/pull/603950
+base-commit: 80bd7b9f0f60ac070d5746c0ad6f5a78c41c6e04
