@@ -1,27 +1,15 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "maxbrunet" <maxbrunet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/wezterm: init
-Date: Thu, 17 Dec 2026 14:13:48 +0000
-Message-ID: <599780.rc4963483860@nixpkgs.nixlore.dev>
-In-Reply-To: <599780.rc4958977959@nixpkgs.nixlore.dev>
-References: <599780@nixpkgs.nixlore.dev> <599780.rc4958977959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] automatic-timezoned: 2.0.177 -> 2.0.178
+Date: Thu, 17 Dec 2026 14:13:56 +0000
+Message-ID: <603771.c7808732271@nixpkgs.nixlore.dev>
+In-Reply-To: <603771@nixpkgs.nixlore.dev>
+References: <603771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#discussion_r4963483860
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603771#issuecomment-7808732271
+X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/wezterm.nix b/nixos/modules/programs/wezterm.nix
-> @@ -0,0 +1,132 @@
-> [...]
-> +
-> +        colorScheme = mkStringOption "the used color_scheme" "FunForrest";
-> +
-> +        enable = lib.mkEnableOption "wezterm, a GPU-accelerated cross-platform terminal emulator";
-> +
-> +        package = lib.mkPackageOption pkgs "wezterm" { };
-> +
-> +        fontSize = mkIntOption 10 "wetzterms font_size";
-
-done
+@NixOS/nixpkgs-merge-bot merge
