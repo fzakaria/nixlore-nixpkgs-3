@@ -1,15 +1,24 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_27: 27.0.0-alpha.0.3.0 -> 27.0.0-alpha.0.4.0
-Date: Thu, 17 Dec 2026 18:21:12 +0000
-Message-ID: <603859.merged.1797531672@nixpkgs.nixlore.dev>
-In-Reply-To: <603859@nixpkgs.nixlore.dev>
-References: <603859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] nodejs_27: 27.0.0-alpha.0.3.0 -> 27.0.0-alpha.0.4.0
+Date: Thu, 17 Dec 2026 18:22:00 +0000
+Message-ID: <603876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603859
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603876
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec9b0bc741fc3ca22e325c37f021940caa727597.
+Bot-based backport to `release-26.11`, triggered by a label in #603859.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603876
+base-commit: ed6469a1edf67078e198fe16bb792bd6e69ad662
