@@ -1,29 +1,30 @@
-From: "Tiebe" <Tiebe@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitfocus-companion: more customisation over LD_LIBRARY_PATH
-Date: Thu, 17 Dec 2026 13:59:30 +0000
-Message-ID: <601630.r6392669160@nixpkgs.nixlore.dev>
-In-Reply-To: <601630@nixpkgs.nixlore.dev>
-References: <601630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npq: 3.27.7 -> 3.27.9
+Date: Thu, 17 Dec 2026 14:00:07 +0000
+Message-ID: <603336.c7808339090@nixpkgs.nixlore.dev>
+In-Reply-To: <603336@nixpkgs.nixlore.dev>
+References: <603336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601630#pullrequestreview-6392669160
-X-GitHub-Login: Tiebe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603336#issuecomment-7808339090
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@Kynson wants to merge this PR.
 
-Awesome, that's even better!
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Kynson is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Kynson is a maintainer of all touched packages on the master branch.
 
-With these changes, it should also be a lot more readable to use the extra libraries, since you don't need the `previous`, but it'd look like this:
-
-```
-pkgs.bitfocus-companion.override {
-  extraModuleLibraries = with pkgs; [
-    alsa-lib
-    libpulseaudio
-    pipewire
-  ];
-}
-```
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
