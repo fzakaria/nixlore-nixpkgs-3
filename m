@@ -1,52 +1,266 @@
-From: "natsukagami" <natsukagami@users.noreply.github.com>
+From: "Natsu Kagami" <nki@nkagami.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atc: init at 0.3.0
-Date: Thu, 17 Dec 2026 12:52:43 +0000
-Message-ID: <603759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atc: init at 0.3.0
+Date: Thu, 17 Dec 2026 12:52:44 +0000
+Message-ID: <603759.patch.536932169461@nixpkgs.nixlore.dev>
+In-Reply-To: <603759@nixpkgs.nixlore.dev>
+References: <603759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603759/commits/536932169461677bceea59a22e107053c0e2ca77
 X-GitHub-Login: natsukagami
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New package `atc`, a Scala 3-based agent harness that focuses on capablity-based safety. 
-Homepage: https://github.com/lampepfl/atc
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: atc 0.3.0 (Gemini 4 Neon)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603759
-base-commit: 722abdacbf7ae24e706661d2cba41f47566a7623
+ pkgs/by-name/at/atc/package.nix | 240 ++++++++++++++++++++++++++++++++
+ 1 file changed, 240 insertions(+)
+ create mode 100644 pkgs/by-name/at/atc/package.nix
+
+diff --git a/pkgs/by-name/at/atc/package.nix b/pkgs/by-name/at/atc/package.nix
+new file mode 100644
+index 000000000000..dee790dbda67
+--- /dev/null
++++ b/pkgs/by-name/at/atc/package.nix
+@@ -0,0 +1,240 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  mill,
++  jdk,
++  bashNonInteractive,
++  makeWrapper,
++  jq,
++  coreutils,
++  gnugrep,
++  gnused,
++  findutils,
++  antigravity-cli,
++  claude-code,
++  writableTmpDirAsHomeHook,
++  versionCheckHook,
++  nix-update-script,
++  enableAgy ? false,
++  enableClaudeCode ? false,
++  javaOpts ? [ ],
++}:
++
++let
++  millWithJdk = mill.override { jre = jdk; };
++  javaOptsStr = if builtins.isList javaOpts then lib.concatStringsSep " " javaOpts else javaOpts;
++
++  runtimePath = [
++    coreutils
++    gnugrep
++    gnused
++    findutils
++  ]
++  ++ lib.optional enableAgy antigravity-cli
++  ++ lib.optional enableClaudeCode claude-code;
++in
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "atc";
++  version = "0.3.0";
++
++  src = fetchFromGitHub {
++    owner = "lampepfl";
++    repo = "atc";
++    tag = finalAttrs.version;
++    hash = "sha256-MqrbilZqt0jPDpD3e4kCsD+4gME0btVn0RrnAzsKBM0=";
++  };
++
++  depHash = "sha256-OXVbRBIyqcLihlCXNld52Ow96q/dP1iEITCZEUCEkAI=";
++
++  # Fixed-output derivation that runs `mill __.prepareOffline` and exports the
++  # populated Coursier cache (verifying all cached files listed in
++  # `out/*/prepareOffline.json`) as a content-addressed derivation.
++  millCache = stdenvNoCC.mkDerivation {
++    pname = "${finalAttrs.pname}-mill-cache";
++    inherit (finalAttrs) version src;
++
++    strictDeps = true;
++
++    nativeBuildInputs = [
++      millWithJdk
++      jdk
++      jq
++    ];
++
++    outputHashAlgo = "sha256";
++    outputHashMode = "recursive";
++    outputHash = finalAttrs.depHash;
++
++    dontConfigure = true;
++    dontFixup = true;
++
++    buildPhase = ''
++      runHook preBuild
++
++      export HOME="$TMPDIR/home"
++      export XDG_CACHE_HOME="$TMPDIR/xdg-cache"
++      export COURSIER_CACHE="$TMPDIR/coursier"
++      mkdir -p "$HOME" "$XDG_CACHE_HOME" "$COURSIER_CACHE"
++
++      # On macOS, OpenJDK reads user.home from getpwuid rather than $HOME
++      # (which is /var/empty in the Nix sandbox).
++      JAVA_TOOL_OPTIONS="-Duser.home=$HOME" \
++        mill --no-daemon __.prepareOffline
++
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p "$out"
++
++      # Copy the Coursier cache populated by `mill __.prepareOffline` (including Mill's
++      # launcher daemon, meta-build, and module POMs/JARs/checksums), dropping transient
++      # lock, partial, error, and freshness-check files so the FOD stays reproducible.
++      cp -r "$COURSIER_CACHE/." "$out/"
++      find "$out" -type f \( \
++        -name '*.lock' -o \
++        -name '*.part' -o \
++        -name '*.ttl' -o \
++        -name '*.checked' -o \
++        -name '*.error' \
++      \) -delete
++      find "$out" -type d -empty -delete
++
++      # Ensure every cached artifact reported by `out/*/prepareOffline.json` is captured.
++      jq -r --arg cache "$COURSIER_CACHE" '
++        .value[]
++        | if contains("::$COURSIER/") then split("::$COURSIER/")[1]
++          elif contains(":" + $cache + "/") then split(":" + $cache + "/")[1]
++          else empty
++          end
++      ' out/*/prepareOffline.json \
++        | sort -u \
++        | while IFS= read -r rel; do
++            if [[ ! -f "$out/$rel" && -f "$COURSIER_CACHE/$rel" ]]; then
++              install -Dm644 "$COURSIER_CACHE/$rel" "$out/$rel"
++            fi
++          done
++
++      runHook postInstall
++    '';
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    millWithJdk
++    jdk
++    makeWrapper
++  ];
++
++  buildInputs = [
++    bashNonInteractive
++  ];
++
++  dontConfigure = true;
++
++  buildPhase =
++    assert lib.assertMsg (lib.versionAtLeast jdk.version "21") ''
++      atc requires Java 21 or newer, but ${jdk.name} is ${jdk.version}
++    '';
++    ''
++      runHook preBuild
++
++      export HOME="$TMPDIR/home"
++      export XDG_CACHE_HOME="$TMPDIR/xdg-cache"
++      export COURSIER_CACHE="$TMPDIR/coursier"
++      mkdir -p "$HOME" "$XDG_CACHE_HOME"
++      cp -r "${finalAttrs.millCache}" "$COURSIER_CACHE"
++      chmod -R u+w "$COURSIER_CACHE"
++
++      # On macOS, OpenJDK reads user.home from getpwuid rather than $HOME
++      # (which is /var/empty in the Nix sandbox). Scope to mill so it does not
++      # leak into `atc rebuild-cache` in installPhase.
++      JAVA_TOOL_OPTIONS="-Duser.home=$HOME" \
++        mill --no-daemon --offline dist
++
++      runHook postBuild
++    '';
++
++  installPhase = ''
++    runHook preInstall
++
++    cacheDir="$out/share/atc/jars"
++    install -Dm644 out/dist.dest/atc.jar "$cacheDir/atc.jar"
++    install -Dm644 out/dist.dest/atc-lib.jar "$cacheDir/atc-lib.jar"
++    printf 'nix|v%s\n' "${finalAttrs.version}" > "$cacheDir/release.txt"
++
++    install -Dm755 atc "$out/libexec/atc"
++    patchShebangs "$out/libexec/atc"
++
++    # Match Nix's canonical store mtime (1970-01-01 00:00:01 UTC) before training
++    # the AOT/CDS startup cache so the JVM does not reject the cache for a changed
++    # jar timestamp after Nix finalizes the store path.
++    TZ=UTC touch -t 197001010000.01 "$cacheDir/atc.jar" "$cacheDir/atc-lib.jar"
++
++    # Pre-build the JVM startup cache matching this Nix JDK, release, and javaOpts
++    # before placing the distro.txt marker.
++    HOME="$TMPDIR/home" \
++    PATH="${
++      lib.makeBinPath [
++        jdk
++        coreutils
++        gnugrep
++        gnused
++        findutils
++      ]
++    }:$PATH" \
++    ATC_CACHE_DIR="$cacheDir" \
++    ATC_JAVA_OPTS=${lib.escapeShellArg javaOptsStr} \
++      "$out/libexec/atc" rebuild-cache
++    chmod 644 "$cacheDir/startup/key.txt"
++
++    printf 'Nix\n' > "$cacheDir/distro.txt"
++
++    # Use makeWrapper (not wrapProgram) so $0 matches BASH_SOURCE[0] in the script.
++    makeWrapper "$out/libexec/atc" "$out/bin/atc" \
++      --prefix PATH : "${lib.makeBinPath [ jdk ]}" \
++      --suffix PATH : "${lib.makeBinPath runtimePath}" \
++      --set ATC_CACHE_DIR "$cacheDir" \
++      ${lib.optionalString (
++        javaOptsStr != ""
++      ) "--set-default ATC_JAVA_OPTS ${lib.escapeShellArg javaOptsStr}"}
++
++    runHook postInstall
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [
++    writableTmpDirAsHomeHook
++    versionCheckHook
++  ];
++  versionCheckKeepEnvironment = [ "HOME" ];
++  versionCheckProgramArg = "--version";
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--subpackage=millCache" ];
++  };
++
++  meta = {
++    description = "Agents with Tracked Capabilities";
++    longDescription = ''
++      ATC (Agents with Tracked Capabilities) is an interactive coding agent
++      that executes LLM-generated Scala 3 snippets in a persistent,
++      capability-checked REPL rather than giving models direct shell access.
++      Using Scala 3 capture checking and safe mode, it statically tracks
++      effects across the filesystem, processes, network, and typed classified
++      data so agent code cannot forge capabilities or leak secrets.
++      At runtime, a host policy enforces deny-by-default permissions with
++      granular path, command, and host rules and interactive elevation prompts.
++    '';
++    homepage = "https://lampepfl.github.io/atc";
++    changelog = "https://github.com/lampepfl/atc/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ natsukagami ];
++    mainProgram = "atc";
++    platforms = mill.meta.platforms;
++  };
++})
