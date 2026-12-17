@@ -1,54 +1,67 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] esphome: 2026.11.3 -> 2026.12.1
-Date: Thu, 17 Dec 2026 22:20:56 +0000
-Message-ID: <603971@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] esphome: 2026.11.3 -> 2026.12.1
+Date: Thu, 17 Dec 2026 22:20:57 +0000
+Message-ID: <603971.patch.f7e7b33d7057@nixpkgs.nixlore.dev>
+In-Reply-To: <603971@nixpkgs.nixlore.dev>
+References: <603971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603971/commits/f7e7b33d705720ca6b56794902f48d2d1c01e68d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217222056.matgEBelDv53IXbYilrjS_6SCIuMKmiIwr55Ep4qlxI@z>
 
 Diff: https://github.com/esphome/esphome/compare/2026.11.3...2026.12.1
 
 Changelog: https://github.com/esphome/esphome/releases/tag/2026.12.1
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603971
-base-commit: 4a5cb124c2923fe72a6291d9d9da5747d67b4ef5
+ pkgs/by-name/es/esphome/package.nix | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/es/esphome/package.nix b/pkgs/by-name/es/esphome/package.nix
+index 2728db7a8840..5ec471310021 100644
+--- a/pkgs/by-name/es/esphome/package.nix
++++ b/pkgs/by-name/es/esphome/package.nix
+@@ -20,14 +20,14 @@ let
+ in
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "esphome";
+-  version = "2026.11.3";
++  version = "2026.12.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "esphome";
+     repo = "esphome";
+     tag = finalAttrs.version;
+-    hash = "sha256-Dpcwsl1jL5xEO6DbEXox2DvwvWSKWv8MCpuc+yajNoc=";
++    hash = "sha256-lCM/ENlw7ti8j0NgpowTOXdKS6liehWdOk6tz24F6UQ=";
+   };
+ 
+   patches = [
+@@ -178,15 +178,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     "tests/unit_tests/test_platformio_toolchain.py::test_run_platformio_cli_does_not_set_pythonexepath_without_strip"
+     "tests/unit_tests/test_platformio_toolchain.py::test_run_platformio_cli_sets_environment_variables"
+     "tests/unit_tests/test_platformio_toolchain.py::test_run_platformio_cli_strips_win_long_path_prefix"
+-    #  attempts to download a remote asset from github
+-    "tests/component_tests/lvgl/test_list_outside_block.py::test_dynamic_widget_creates_correctly"
+-    "tests/component_tests/lvgl/test_list_outside_block.py::test_dynamic_widget_type_use_define_is_registered"
+-    "tests/component_tests/lvgl/test_list_outside_block.py::test_dynamic_widget_style_use_defines_are_registered"
+     # platformio builds; requires networking for dependency resolution
+     "tests/integration"
+-    # tries to dynamically patch platformio module
+-    "tests/unit_tests/test_writer.py"
+-    "tests/unit_tests/test_espidf_component.py"
+     # depends on yamlrocks, which is not packaged in nixpkgs
+     "tests/script/test_sync_dependency_versions.py"
+     # expects PYTHONPATH to be set up in a very specific way
+@@ -195,6 +188,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     "tests/unit_tests/test_main.py::test_upload_using_esptool_arduino_toolchain"
+     # we are not always on apple silicon
+     "tests/unit_tests/test_platformio_pch_script.py::test_pch_script_gcc10_wrapper_on_apple_silicon"
++    # venv cannot be created
++    "tests/script/test_setup.py::test_environment_ready_against_real_interpreter"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # OSError: No username set in the environment
