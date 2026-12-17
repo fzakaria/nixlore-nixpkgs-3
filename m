@@ -1,463 +1,164 @@
 From: "Naxdy" <naxdy@naxdy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/initrd: add `boot.initrd.credentials`
-Date: Thu, 17 Dec 2026 12:56:00 +0000
-Message-ID: <603760.patch.d3f5c9e98299@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/initrd-secrets-encrypted: init
+Date: Thu, 17 Dec 2026 12:56:01 +0000
+Message-ID: <603760.patch.ea4624c6ae3b@nixpkgs.nixlore.dev>
 In-Reply-To: <603760@nixpkgs.nixlore.dev>
 References: <603760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603760/commits/d3f5c9e98299d7acc8ca341815f6eb3406f109ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603760/commits/ea4624c6ae3becf09583a120b45d84de4c9025f2
 X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-By: omp / DeepSeek V4.1 Flash 1214
 ---
- .../manual/release-notes/rl-2705.section.md   |   5 +
- nixos/modules/system/activation/bootspec.nix  |   4 +-
- nixos/modules/system/boot/initrd-openvpn.nix  |   4 +-
- nixos/modules/system/boot/initrd-ssh.nix      |   2 +-
- nixos/modules/system/boot/kernel.nix          |   8 +-
- nixos/modules/system/boot/stage-1.nix         | 190 +++++++++++++++++-
- .../system/boot/systemd/initrd-secrets.nix    |  82 ++++++--
- 7 files changed, 269 insertions(+), 26 deletions(-)
+ nixos/tests/all-tests.nix                |   1 +
+ nixos/tests/initrd-secrets-encrypted.nix | 125 +++++++++++++++++++++++
+ 2 files changed, 126 insertions(+)
+ create mode 100644 nixos/tests/initrd-secrets-encrypted.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 1bb7f22e75ae..ad2de837f5f3 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -14,6 +14,9 @@
- 
- - [Cloud Foundry CLI](https://github.com/cloudfoundry/cli), the command line client for Cloud Foundry, with declarative plugin management. Available as [programs.cloudfoundry-cli](#opt-programs.cloudfoundry-cli.enable).
- 
-+- `boot.initrd.credentials` has been added as a future replacement for `boot.initrd.secrets`.
-+  It is backed by `systemd-creds` and allows for encrypting credentials before they are copied to the initrd, though the default configuration continues to use plaintext secrets.
-+
- - [LiberaForms](https://liberaforms.org), a libre software tool for creating online forms. Available as [services.liberaforms](#opt-services.liberaforms.enable).
- 
- - [Musivault](https://github.com/Jeanball/Musivault), a web application to catalog and explore your vinyl and CD collection. Available as [services.musivault](#opt-services.musivault.enable).
-@@ -108,6 +111,8 @@
- 
- - `services.hister` was renamed to `services.nogon`, existing data at `/var/lib/hister` should continue working till nixos 27.11.
- 
-+- `boot.initrd.secrets` has been marked as deprecated in favor of `boot.initrd.credentials.creds`, but will continue to function as before until 27.11.
-+
- - GARM can be configured declaratively with [services.garm.provision](#opt-services.garm.provision.enable), which applies its admin user, credentials, repositories, pools and scale sets with [garm-reconcile](https://github.com/katexochen/garm-reconcile).
- 
- - The new option {option}`boot.loader.limine.installDeviceTree` passes the devicetree blob set by {option}`hardware.deviceTree.name` to Linux, like {option}`boot.loader.systemd-boot.installDeviceTree`.
-diff --git a/nixos/modules/system/activation/bootspec.nix b/nixos/modules/system/activation/bootspec.nix
-index 9f8c1da7359f..99efef289a5b 100644
---- a/nixos/modules/system/activation/bootspec.nix
-+++ b/nixos/modules/system/activation/bootspec.nix
-@@ -14,7 +14,9 @@ let
-   children = lib.mapAttrs (
-     childName: childConfig: childConfig.configuration.system.build.toplevel
-   ) config.specialisation;
--  hasAtLeastOneInitrdSecret = lib.length (lib.attrNames config.boot.initrd.secrets) > 0;
-+  hasAtLeastOneInitrdSecret =
-+    lib.length (lib.attrNames config.boot.initrd.secrets) > 0
-+    || lib.length (lib.attrNames config.boot.initrd.credentials.creds) > 0;
-   schemas = {
-     v1 = rec {
-       filename = "boot.json";
-diff --git a/nixos/modules/system/boot/initrd-openvpn.nix b/nixos/modules/system/boot/initrd-openvpn.nix
-index d221a2c85827..2157ea4e133b 100644
---- a/nixos/modules/system/boot/initrd-openvpn.nix
-+++ b/nixos/modules/system/boot/initrd-openvpn.nix
-@@ -29,7 +29,7 @@ in
-     };
- 
-     boot.initrd.network.openvpn.configuration = mkOption {
--      type = types.path; # Same type as boot.initrd.secrets
-+      type = types.path; # Same type as boot.initrd.credentials.creds
-       description = ''
-         The configuration file for OpenVPN.
- 
-@@ -66,7 +66,7 @@ in
-       "${pkgs.glibc}/lib/libnss_dns.so.2"
-     ];
- 
--    boot.initrd.secrets = {
-+    boot.initrd.credentials.creds = {
-       "/etc/initrd.ovpn" = cfg.configuration;
-     };
- 
-diff --git a/nixos/modules/system/boot/initrd-ssh.nix b/nixos/modules/system/boot/initrd-ssh.nix
-index febd93d66f3c..ab0d0434b931 100644
---- a/nixos/modules/system/boot/initrd-ssh.nix
-+++ b/nixos/modules/system/boot/initrd-ssh.nix
-@@ -230,7 +230,7 @@ in
-         Please set 'boot.initrd.systemd.users.root.shell' instead of 'boot.initrd.network.ssh.shell'
-       '';
- 
--      boot.initrd.secrets = listToAttrs (
-+      boot.initrd.credentials.creds = listToAttrs (
-         map (path: nameValuePair (initrdKeyPath path) path) cfg.hostKeys
-       );
- 
-diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
-index 2fb9f2114c36..2b857735d005 100644
---- a/nixos/modules/system/boot/kernel.nix
-+++ b/nixos/modules/system/boot/kernel.nix
-@@ -416,9 +416,11 @@ in
-             ln -s ${initrdPath} $out/initrd
-           ''}
- 
--          ${optionalString (config.boot.initrd.secrets != { }) ''
--            ln -s ${config.system.build.initialRamdiskSecretAppender}/bin/append-initrd-secrets $out
--          ''}
-+          ${optionalString (config.boot.initrd.secrets != { } || config.boot.initrd.credentials.creds != { })
-+            ''
-+              ln -s ${config.system.build.initialRamdiskSecretAppender}/bin/append-initrd-secrets $out
-+            ''
-+          }
- 
-           ln -s ${config.hardware.firmware}/lib/firmware $out/firmware
-         '';
-diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
-index 0bae8f4ccd80..b79e352ff354 100644
---- a/nixos/modules/system/boot/stage-1.nix
-+++ b/nixos/modules/system/boot/stage-1.nix
-@@ -25,6 +25,7 @@ let
-     literalMD
-     mapAttrsToList
-     mkIf
-+    mkRenamedOptionModule
-     mkMerge
-     mkOption
-     mkRemovedOptionModule
-@@ -45,8 +46,8 @@ let
-   # mounting `/`, like `/` on a loopback).
-   fileSystems = filter utils.fsNeededForBoot config.system.build.fileSystems;
- 
--  # Script to add secret files to the initrd at bootloader update time
--  initialRamdiskSecretAppender =
-+  # Script to add credentials to the initrd at bootloader update time
-+  initialRamdiskSecretAppenderLegacy =
-     let
-       compressorExe = config.system.build.initialRamdisk.compressorExecutableFunction pkgs;
-     in
-@@ -98,8 +99,79 @@ let
-         ${compressorExe} ${lib.escapeShellArgs config.system.build.initialRamdisk.compressorArgs} >> "$1"
-     '';
- 
--in
-+  initialRamdiskSecretAppenderCreds =
-+    let
-+      compressorExe = config.system.build.initialRamdisk.compressorExecutableFunction pkgs;
-+      credentials = config.boot.initrd.credentials;
-+      systemdCreds = "${config.boot.initrd.systemd.package}/bin/systemd-creds";
-+      keyArg = "--with-key=${if credentials.key == null then "null" else credentials.key}";
-+      credentialName = dest: "nixos-initrd-${lib.hashString "sha256" dest}";
-+    in
-+    pkgs.writeScriptBin "append-initrd-secrets" ''
-+      #!${pkgs.bash}/bin/bash -e
-+      function usage {
-+        echo "USAGE: $0 INITRD_FILE" >&2
-+        echo "Appends this configuration's secrets to INITRD_FILE" >&2
-+      }
-+
-+      if [ $# -ne 1 ]; then
-+        usage
-+        exit 1
-+      fi
-+
-+      if [ "$1"x = "--helpx" ]; then
-+        usage
-+        exit 0
-+      fi
-+
-+      ${lib.optionalString (credentials.creds == { }) "exit 0"}
- 
-+      export PATH=${pkgs.coreutils}/bin:${pkgs.cpio}/bin:${pkgs.gzip}/bin:${pkgs.findutils}/bin
-+
-+      function cleanup {
-+        if [ -n "$tmp" -a -d "$tmp" ]; then
-+          rm -fR "$tmp"
-+        fi
-+      }
-+      trap cleanup EXIT
-+
-+      tmp=$(mktemp -d ''${TMPDIR:-/tmp}/initrd-secrets.XXXXXXXXXX)
-+
-+      ${lib.concatStringsSep "\n" (
-+        mapAttrsToList (
-+          dest: source:
-+          let
-+            source' = if source == null then dest else toString source;
-+            archiveRel = ".initrd-secrets/${lib.removePrefix "/" dest}";
-+            output = ''"$tmp"/${lib.escapeShellArg archiveRel}'';
-+          in
-+          ''
-+            mkdir -p "$(dirname ${output})"
-+            ${lib.escapeShellArg systemdCreds} ${
-+              lib.escapeShellArgs (
-+                credentials.encryptExtraArgs
-+                ++ [
-+                  keyArg
-+                  "--name=${credentialName dest}"
-+                ]
-+              )
-+            } encrypt ${lib.escapeShellArg source'} ${output}
-+            chmod ${lib.escapeShellArg "--reference=${source'}"} ${output}
-+          ''
-+        ) credentials.creds
-+      )}
-+
-+      # mindepth 1 so that we don't change the mode of /
-+      (cd "$tmp" && find . -mindepth 1 | xargs touch -amt 197001010000 && find . -mindepth 1 -print0 | sort -z | cpio --quiet -o -H newc -R +0:+0 --reproducible --null) | \
-+        ${compressorExe} ${lib.escapeShellArgs config.system.build.initialRamdisk.compressorArgs} >> "$1"
-+    '';
-+
-+  initialRamdiskSecretAppender =
-+    if (config.boot.initrd.credentials.creds != { }) then
-+      initialRamdiskSecretAppenderCreds
-+    else
-+      initialRamdiskSecretAppenderLegacy;
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 7216c7e31aa2..153903159479 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -921,6 +921,7 @@ in
+   initrd-network-openvpn = handleTestOn [ "x86_64-linux" "i686-linux" ] ./initrd-network-openvpn { };
+   initrd-secrets = handleTest ./initrd-secrets.nix { };
+   initrd-secrets-changing = handleTest ./initrd-secrets-changing.nix { };
++  initrd-secrets-encrypted = runTest ./initrd-secrets-encrypted.nix;
+   input-remapper = runTest ./input-remapper.nix;
+   inspircd = runTest ./inspircd.nix;
+   installed-tests = recurseIntoAttrs (handleTest ./installed-tests { });
+diff --git a/nixos/tests/initrd-secrets-encrypted.nix b/nixos/tests/initrd-secrets-encrypted.nix
+new file mode 100644
+index 000000000000..cc41a56ccfb0
+--- /dev/null
++++ b/nixos/tests/initrd-secrets-encrypted.nix
+@@ -0,0 +1,125 @@
++{
++  pkgs,
++  ...
++}:
++let
++  secretText = "uhh-ooh-uhh-security";
++  secret = pkgs.writeText "initrd-secret" secretText;
 +in
- {
-   options = {
- 
-@@ -188,6 +260,8 @@ in
-         also for past generations, so if secrets are moved or deleted
-         you will also have to garbage collect the generations that
-         use those secrets.
++{
++  name = "initrd-secrets-encrypted";
 +
-+        Deprecated as of 27.05 in favor of {option}`boot.initrd.credentials.creds`.
-       '';
-       example = literalExpression ''
-         { "/etc/dropbear/dropbear_rsa_host_key" =
-@@ -196,6 +270,75 @@ in
-       '';
-     };
- 
-+    boot.initrd.credentials = {
-+      creds = mkOption {
-+        default = { };
-+        type = types.attrsOf (types.nullOr types.path);
-+        description = ''
-+          Credentials to append to the initrd using {command}`systemd-creds`.
-+          The attribute name is the path the credential should have inside the initrd,
-+          the value is the path it should be copied from (or null for the same path
-+          inside and out).
++  meta.broken = pkgs.stdenv.hostPlatform.isAarch64;
 +
-+          By default, credentials are _not_ encrypted. To change this, set
-+          {option}`boot.initrd.credentials.key` accordingly.
++  nodes.machine =
++    { pkgs, ... }:
++    {
++      virtualisation.useBootLoader = true;
++      virtualisation.useBIOSBoot = true;
++      virtualisation.tpm.enable = true;
 +
-+          Note that `nixos-rebuild switch` will generate the initrd
-+          also for past generations, so if credentials are moved or deleted
-+          you will also have to garbage collect the generations that
-+          use those credentials.
-+        '';
-+        example = literalExpression ''
-+          { "/etc/dropbear/dropbear_rsa_host_key" =
-+              ./secret-dropbear-key;
-+          }
-+        '';
-+      };
++      boot.initrd.systemd.tpm2.enable = true;
++      boot.loader.grub.enable = true;
++      boot.loader.grub.copyKernels = true;
++      environment.systemPackages = with pkgs; [
++        coreutils
++        findutils
++        gnugrep
++        zstd
++      ];
++      # The main generation has no initrd credentials, so the bootloader
++      # installation performed during the sandboxed image build succeeds
++      # without a TPM. The encrypted credentials are installed at runtime,
++      # when the emulated TPM is available.
++      specialisation.encrypted.configuration = {
++        boot.initrd.credentials.creds."/test" = secret;
++        # During the image build auto-initrd falls back to the null key;
++        # installing the bootloader at runtime with the TPM present uses TPM2.
++        boot.initrd.credentials.key = "auto-initrd";
 +
-+      key = mkOption {
-+        default = null;
-+        type = types.nullOr types.str;
-+        description = ''
-+          The key type passed to {command}`systemd-creds encrypt --with-key=`.
-+          When `null` (the default), `--with-key=null` is used, which does not
-+          encrypt the credentials. See {manpage}`systemd-creds(1)` for the
-+          available key types.
++        boot.initrd.kernelModules = [ "tpm_tis" ];
++        boot.initrd.systemd.services.initrd-nixos-copy-secrets = {
++          wants = [ "tpm2.target" ];
++          after = [
++            "systemd-modules-load.service"
++            "tpm2.target"
++          ];
++        };
 +
-+          Note: When choosing to encrypt your credentials, it is recommended to thoroughly
-+          test the reliability of your encryption, especially when using any of the
-+          methods involving a TPM, to ensure your system remains bootable in the event
-+          of flaky hardware or other faults. Alternatively, avoid relying on encrypted
-+          credentials for required units.
++        testing.initrdBackdoor = true;
 +
-+          Also keep in mind that encrypting your credentials may not provide
-+          full protection against a particularly sophisticated attacker, as dTPMs may be
-+          susceptible to bus sniffing attacks, and fTPMs may be susceptible to other
-+          exploits that can compromise their internal state.
-+
-+          Therefore, it is recommended to avoid including credentials that cannot be
-+          easily revoked or distrusted.
-+        '';
-+      };
-+
-+      encryptExtraArgs = mkOption {
-+        default = [ ];
-+        type = types.listOf types.str;
-+        description = ''
-+          Extra arguments passed to {command}`systemd-creds encrypt`.
-+        '';
-+        example = literalExpression ''[ "--tpm2-device=auto" ]'';
-+      };
-+
-+      decryptExtraArgs = mkOption {
-+        default = [ ];
-+        type = types.listOf types.str;
-+        description = ''
-+          Extra arguments passed to {command}`systemd-creds decrypt`.
-+        '';
-+        example = literalExpression ''[ "--tpm2-signature=/etc/systemd/tpm2-pcr-signature.json" ]'';
++        # Hold the decryption service until the test has checked the initrd.
++        boot.initrd.systemd.services.hold-before-decrypt = {
++          wantedBy = [ "sysinit.target" ];
++          before = [ "initrd-nixos-copy-secrets.service" ];
++          unitConfig.DefaultDependencies = false;
++          script = ''
++            export PATH=/bin:/sbin
++            touch /run/hold-before-decrypt
++            while [ ! -e /run/release-decrypt ]; do
++              sleep 0.1
++            done
++          '';
++          serviceConfig.Type = "oneshot";
++        };
 +      };
 +    };
 +
-     boot.initrd.supportedFilesystems = mkOption {
-       default = { };
-       inherit (options.boot.supportedFilesystems) example type description;
-@@ -262,8 +405,49 @@ in
-           world-readable in the Nix store!
-         '';
-       }
-+      {
-+        assertion =
-+          !config.boot.loader.supportsInitrdSecrets
-+          -> all (
-+            source: builtins.isPath source || (builtins.isString source && hasPrefix builtins.storeDir source)
-+          ) (attrValues config.boot.initrd.credentials.creds);
-+        message = ''
-+          boot.initrd.credentials.creds values must be unquoted paths when
-+          using a bootloader that doesn't natively support initrd
-+          secrets, e.g.:
++  testScript =
++    { nodes, ... }:
++    let
++      encryptedSystem = nodes.machine.specialisation.encrypted.configuration.system.build.toplevel;
++    in
++    # python
++    ''
++      machine.wait_for_unit("multi-user.target")
 +
-+            boot.initrd.credentials.creds = {
-+              "/etc/secret" = /path/to/secret;
-+            };
++      with subtest("install an encrypted generation at runtime"):
++        switch_output = machine.succeed(
++          "${encryptedSystem}/bin/switch-to-configuration boot 2>&1"
++        )
++        assert "Using a null key" not in switch_output, switch_output
++        assert "TPM2 sealing didn't work" not in switch_output, switch_output
++        machine.succeed("sync")
 +
-+          Note that this will result in all secrets being stored
-+          world-readable in the Nix store!
-+        '';
-+      }
-+      {
-+        assertion =
-+          (config.boot.initrd.credentials.key != null) -> config.boot.loader.supportsInitrdSecrets;
-+        message = ''
-+          You're using a bootloader that doesn't natively support initrd secrets,
-+          but have chosen to encrypt your secrets.
++      with subtest("boot partition artifacts contain no plaintext secret"):
++        boot_files = machine.succeed(
++          "${pkgs.findutils}/bin/find /boot -type f"
++        ).splitlines()
++        assert boot_files, "no files found on /boot"
++        zstd_files = 0
++        for boot_file in boot_files:
++          machine.fail(
++            f"${pkgs.gnugrep}/bin/grep -a -q -- '${secretText}' {boot_file}"
++          )
++          is_zstd = machine.succeed(
++            f"if ${pkgs.zstd}/bin/zstd -t {boot_file} 2>/dev/null; then echo yes; else echo no; fi"
++          ).strip()
++          if is_zstd == "yes":
++            zstd_files += 1
++            machine.succeed(
++              f"${pkgs.zstd}/bin/zstd -dc {boot_file} > /tmp/boot-artifact.decompressed"
++            )
++            machine.fail(
++            "${pkgs.gnugrep}/bin/grep -a -q -- '${secretText}' /tmp/boot-artifact.decompressed"
++            )
++        assert zstd_files >= 2, boot_files
++        assert any(path.endswith("-secrets") for path in boot_files), boot_files
++        assert any(path.endswith("-initrd") for path in boot_files), boot_files
 +
-+          Either switch to a bootloader that supports initrd secrets, or set
-+          `config.boot.initrd.credentials.key = null`.
-+        '';
-+      }
-+      {
-+        assertion = (config.boot.initrd.secrets == { }) || (config.boot.initrd.credentials.creds == { });
-+        message = ''
-+          Only one of `config.boot.initrd.secrets` or `config.boot.initrd.credentials.creds` may
-+          be specified at a time.
-+        '';
-+      }
-     ];
- 
-+    warnings = lib.optional (config.boot.initrd.secrets != { }) ''
-+      The option `boot.initrd.secrets` is deprecated and will be removed in 27.11, please use `boot.initrd.credentials.creds`.
++      machine.crash()
++
++      with subtest("the initrd contains only ciphertext before the decryption service runs"):
++        machine.wait_for_file("/run/hold-before-decrypt")
++        machine.succeed("test -e /.initrd-secrets/test")
++        machine.fail("test -e /test")
++        ciphertext = machine.succeed("cat /.initrd-secrets/test")
++        assert "${secretText}" not in ciphertext, ciphertext
++
++      machine.succeed("touch /run/release-decrypt")
++      machine.wait_for_unit("initrd.target")
++
++      with subtest("the decryption service installs the plaintext credential"):
++        assert machine.succeed("cat /test").strip() == "${secretText}"
 +    '';
-+
-     system.build = mkMerge [
-       {
-         inherit
-diff --git a/nixos/modules/system/boot/systemd/initrd-secrets.nix b/nixos/modules/system/boot/systemd/initrd-secrets.nix
-index 2443661fc529..818b7a575ac0 100644
---- a/nixos/modules/system/boot/systemd/initrd-secrets.nix
-+++ b/nixos/modules/system/boot/systemd/initrd-secrets.nix
-@@ -5,19 +5,37 @@
-   ...
- }:
- 
-+let
-+  credentialName = dest: "nixos-initrd-${lib.hashString "sha256" dest}";
-+  archivePath = dest: "/.initrd-secrets/${lib.removePrefix "/" dest}";
-+  targetPath = dest: "/${lib.removePrefix "/" dest}";
-+in
- {
-   config = lib.mkIf config.boot.initrd.enable {
--    # Copy secrets into the initrd if they cannot be appended
-+    # Copy credentials into the initrd if they cannot be appended
-     boot.initrd.systemd.contents = lib.mkIf (!config.boot.loader.supportsInitrdSecrets) (
--      lib.mapAttrs' (
--        dest: source:
--        lib.nameValuePair "/.initrd-secrets/${dest}" { source = if source == null then dest else source; }
--      ) config.boot.initrd.secrets
-+      if (config.boot.initrd.credentials.creds != { }) then
-+        (lib.mapAttrs' (
-+          dest: source:
-+          lib.nameValuePair (archivePath dest) {
-+            source = if source == null then dest else source;
-+          }
-+        ) config.boot.initrd.credentials.creds)
-+      else
-+        (lib.mapAttrs' (
-+          dest: source:
-+          lib.nameValuePair "/.initrd-secrets/${dest}" { source = if source == null then dest else source; }
-+        ) config.boot.initrd.secrets)
-     );
- 
--    # Copy secrets to their respective locations
-+    # dlopened by systemd-creds, invisible to make-initrd-ng
-+    boot.initrd.systemd.storePaths = lib.optional (
-+      config.boot.initrd.credentials.creds != { }
-+    ) "${pkgs.openssl.out}/lib/libcrypto.so.3";
-+
-+    # Copy credentials to their respective locations
-     boot.initrd.systemd.services.initrd-nixos-copy-secrets =
--      lib.mkIf (config.boot.initrd.secrets != { })
-+      lib.mkIf ((config.boot.initrd.secrets != { }) || (config.boot.initrd.credentials.creds != { }))
-         {
-           description = "Copy secrets into place";
-           # Run as early as possible
-@@ -28,17 +46,49 @@
-           ];
-           conflicts = [ "shutdown.target" ];
-           unitConfig.DefaultDependencies = false;
-+          path =
-+            lib.optionals
-+              (config.boot.loader.supportsInitrdSecrets && (config.boot.initrd.credentials.creds != { }))
-+              [
-+                config.boot.initrd.systemd.package
-+                pkgs.coreutils
-+              ];
- 
--          # We write the secrets to /.initrd-secrets and move them because this allows
--          # secrets to be written to /run. If we put the secret directly to /run and
--          # drop this service, we'd mount the /run tmpfs over the secret, making it
-+          # We write the credentials to /.initrd-secrets and move them because this allows
-+          # credentials to be written to /run. If we put the credential directly to /run and
-+          # drop this service, we'd mount the /run tmpfs over the credential, making it
-           # invisible in stage 2.
--          script = ''
--            for secret in $(cd /.initrd-secrets; find . -type f -o -type l); do
--              mkdir -p "$(dirname "/$secret")"
--              cp "/.initrd-secrets/$secret" "/$secret"
--            done
--          '';
-+          script =
-+            if (config.boot.loader.supportsInitrdSecrets && config.boot.initrd.credentials.creds != { }) then
-+              lib.concatStringsSep "\n" (
-+                lib.mapAttrsToList (
-+                  dest: _:
-+                  let
-+                    archive = archivePath dest;
-+                    target = targetPath dest;
-+                  in
-+                  # bash
-+                  ''
-+                    if [ -e ${lib.escapeShellArg archive} ]; then
-+                      mkdir -p "$(dirname ${lib.escapeShellArg target})"
-+                      systemd-creds ${
-+                        lib.escapeShellArgs (
-+                          config.boot.initrd.credentials.decryptExtraArgs ++ [ "--name=${credentialName dest}" ]
-+                        )
-+                      } decrypt ${lib.escapeShellArg archive} ${lib.escapeShellArg target}
-+                      chmod ${lib.escapeShellArg "--reference=${archive}"} ${lib.escapeShellArg target}
-+                    fi
-+                  ''
-+                ) config.boot.initrd.credentials.creds
-+              )
-+            else
-+              # bash
-+              ''
-+                for secret in $(cd /.initrd-secrets; find . -type f -o -type l); do
-+                  mkdir -p "$(dirname "/$secret")"
-+                  cp "/.initrd-secrets/$secret" "/$secret"
-+                done
-+              '';
- 
-           serviceConfig = {
-             Type = "oneshot";
++}
