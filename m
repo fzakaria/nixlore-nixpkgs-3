@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vhs: 2.0.0 -> 2.0.1
-Date: Thu, 17 Dec 2026 05:07:10 +0000
-Message-ID: <603191.merged.1797484030@nixpkgs.nixlore.dev>
-In-Reply-To: <603191@nixpkgs.nixlore.dev>
-References: <603191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] requestly: 26.6.29 -> 26.12.16
+Date: Thu, 17 Dec 2026 05:08:14 +0000
+Message-ID: <603202.r6385462999@nixpkgs.nixlore.dev>
+In-Reply-To: <603202@nixpkgs.nixlore.dev>
+References: <603202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603191
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603202#pullrequestreview-6385462999
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4132f72a86895fcc6ed7ab31f016d55f7459a026.
+Approved.
+
+Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>
