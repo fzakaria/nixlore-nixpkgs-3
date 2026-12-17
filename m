@@ -1,15 +1,17 @@
-From: "activexray" <activexray@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enzyme: 0.0.312 -> 0.0.318
-Date: Thu, 17 Dec 2026 20:22:20 +0000
-Message-ID: <603902.c7819695426@nixpkgs.nixlore.dev>
-In-Reply-To: <603902@nixpkgs.nixlore.dev>
-References: <603902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] musivault: init at 1.16.2; nixos/musivault: init module
+Date: Thu, 17 Dec 2026 20:22:29 +0000
+Message-ID: <523085.c7819700171@nixpkgs.nixlore.dev>
+In-Reply-To: <523085@nixpkgs.nixlore.dev>
+References: <523085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603902#issuecomment-7819695426
-X-GitHub-Login: activexray
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523085#issuecomment-7819700171
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8207
