@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ser" <ser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] plus42: 1.5.4 -> 1.5.5
-Date: Thu, 17 Dec 2026 13:56:26 +0000
-Message-ID: <603756.merged.1797515786@nixpkgs.nixlore.dev>
-In-Reply-To: <603756@nixpkgs.nixlore.dev>
-References: <603756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/stalwart: update module for 0.16/1.0+
+Date: Thu, 17 Dec 2026 13:56:41 +0000
+Message-ID: <552103.c7808240700@nixpkgs.nixlore.dev>
+In-Reply-To: <552103@nixpkgs.nixlore.dev>
+References: <552103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603756
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552103#issuecomment-7808240700
+X-GitHub-Login: ser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 9cd1eb15e69cebf3936e6bb5d27b153454358daf.
+I think it's worth to think about https://inbuxa.org/ module at once and share as much as possible with it
