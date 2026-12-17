@@ -1,28 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/wezterm: init
-Date: Thu, 17 Dec 2026 22:31:29 +0000
-Message-ID: <599780.rc4970152712@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 22:31:34 +0000
+Message-ID: <599780.rc4970153720@nixpkgs.nixlore.dev>
 In-Reply-To: <599780.patch.fd7eb7ba4053@nixpkgs.nixlore.dev>
 References: <599780@nixpkgs.nixlore.dev> <599780.patch.fd7eb7ba4053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#discussion_r4970152712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#discussion_r4970153720
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217223129.hJ2Nhs_Hlu6c3H0lqJtqrZFAlnQqS5_Iz4LI0nChZds@z>
+Message-ID: <20261217223134.86TjQsmxnw9mzi9_zL9BErPs0pKYg2ReZ2Gu-JArmiA@z>
 
 > diff --git a/nixos/tests/wezterm.nix b/nixos/tests/wezterm.nix
 > @@ -0,0 +1,51 @@
 > [...]
-> +    assert 'config["window_background_image"] = "/home/ulysses/Pictures/yogul.jpg"' in config
-> +    assert 'config["window_background_image_hsb"] =' in config
-> +    assert '["brightness"] = 0.1' in config
-> +    assert '["hue"] = 1' in config
 > +    assert '["saturation"] = 1' in config
 > +    assert 'wezterm.on("gui-startup", function(cmd)' in config
 > +    assert "window:gui_window():perform_action(wezterm.action.ToggleFullScreen, pane)" in config
 > +    assert config.rstrip().endswith("return config")
+> +
+> +    # Verify wezterm is installed.
+> +    machine.succeed("command -v wezterm")
+> +    machine.succeed("wezterm --version")
 
-This is just testing if the module system is working
+And this is a package test
