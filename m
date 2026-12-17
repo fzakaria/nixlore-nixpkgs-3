@@ -1,27 +1,30 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rift-wm: 0.8.5 -> 0.9.1
-Date: Thu, 17 Dec 2026 00:30:00 +0000
-Message-ID: <595960.c7790510168@nixpkgs.nixlore.dev>
-In-Reply-To: <595960@nixpkgs.nixlore.dev>
-References: <595960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dingtalk-workspace-cli: 1.0.71 -> 1.0.72
+Date: Thu, 17 Dec 2026 00:30:19 +0000
+Message-ID: <603262.c7790516956@nixpkgs.nixlore.dev>
+In-Reply-To: <603262@nixpkgs.nixlore.dev>
+References: <603262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595960#issuecomment-7790510168
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603262#issuecomment-7790516956
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@aaronjheng wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: aaronjheng is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: aaronjheng is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 595960`
-Commit: `6bab5a5c793a221246ba35e7a328df78a7e5d207`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- rift-wm
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
