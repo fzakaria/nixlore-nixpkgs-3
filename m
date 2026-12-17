@@ -1,49 +1,61 @@
-From: "phodina" <phodina@users.noreply.github.com>
+From: "Petr Hodina" <petr.hodina@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pil-squasher: init at 0-unstable-2024-06-11
-Date: Thu, 17 Dec 2026 12:41:57 +0000
-Message-ID: <603752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pil-squasher: init at 0-unstable-2024-06-11
+Date: Thu, 17 Dec 2026 12:41:58 +0000
+Message-ID: <603752.patch.9e625ee80413@nixpkgs.nixlore.dev>
+In-Reply-To: <603752@nixpkgs.nixlore.dev>
+References: <603752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603752/commits/9e625ee80413f763c2d8c65bb0e60e760a1929eb
 X-GitHub-Login: phodina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Petr Hodina <petr.hodina@protonmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603752
-base-commit: 80bff6481a27b0ce2db10c61162c2d596e7e536f
+ pkgs/by-name/pi/pil-squasher/package.nix | 35 ++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/pi/pil-squasher/package.nix
+
+diff --git a/pkgs/by-name/pi/pil-squasher/package.nix b/pkgs/by-name/pi/pil-squasher/package.nix
+new file mode 100644
+index 000000000000..b44702dc16dd
+--- /dev/null
++++ b/pkgs/by-name/pi/pil-squasher/package.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  unstableGitUpdater,
++}:
++
++stdenv.mkDerivation {
++  pname = "pil-squasher";
++  version = "0-unstable-2024-06-11";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "linux-msm";
++    repo = "pil-squasher";
++    rev = "3c9f8b8756ba6e4dbf9958570fd4c9aea7a70cf4";
++    hash = "sha256-MEW85w3RQhY3tPaWtH7OO22VKZrjwYUWBWnF3IF4YC0=";
++  };
++
++  makeFlags = [ "prefix=${placeholder "out"}" ];
++
++  strictDeps = true;
++
++  passthru.updateScript = unstableGitUpdater { };
++
++  meta = {
++    description = "Squash split Qualcomm PIL firmware images (mdt + bXX) into a single mbn";
++    homepage = "https://github.com/linux-msm/pil-squasher";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ phodina ];
++    mainProgram = "pil-squasher";
++    platforms = lib.platforms.linux;
++  };
++}
