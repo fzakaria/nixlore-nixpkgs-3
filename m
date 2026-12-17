@@ -1,51 +1,39 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] urdfdom-headers: 3.0.0 -> 3.0.1, urdfdom: 6.0.0 -> 6.0.2
-Date: Thu, 17 Dec 2026 21:22:30 +0000
-Message-ID: <603937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] urdfdom-headers: 3.0.0 -> 3.0.1
+Date: Thu, 17 Dec 2026 21:22:31 +0000
+Message-ID: <603937.patch.23713add6f96@nixpkgs.nixlore.dev>
+In-Reply-To: <603937@nixpkgs.nixlore.dev>
+References: <603937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603937/commits/23713add6f961cf756ce1e3d95eab427d70547ad
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-while here, modernize & adopt
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Diff: https://github.com/ros/urdfdom_headers/compare/3.0.0...3.0.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603937
-base-commit: ab71120657ea1c2cca539514b2a7e046fc074b94
+ pkgs/by-name/ur/urdfdom-headers/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ur/urdfdom-headers/package.nix b/pkgs/by-name/ur/urdfdom-headers/package.nix
+index 48965207c181..dd7093239f63 100644
+--- a/pkgs/by-name/ur/urdfdom-headers/package.nix
++++ b/pkgs/by-name/ur/urdfdom-headers/package.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "urdfdom-headers";
+-  version = "3.0.0";
++  version = "3.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ros";
+     repo = "urdfdom_headers";
+     tag = finalAttrs.version;
+-    hash = "sha256-9bKUuHKSzYiKNDbZwMkB9rbeDC1CUv4X8wDBKkuJkp8=";
++    hash = "sha256-02tzejgWhcN74ybqq3tJno/xXJkyOQjnGkdSS2ncxVs=";
+   };
+ 
+   patches = [
