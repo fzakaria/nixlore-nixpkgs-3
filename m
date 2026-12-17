@@ -1,27 +1,17 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/wezterm: init
-Date: Thu, 17 Dec 2026 23:13:42 +0000
-Message-ID: <599780.rc4970570415@nixpkgs.nixlore.dev>
-In-Reply-To: <599780.rc4970152712@nixpkgs.nixlore.dev>
-References: <599780@nixpkgs.nixlore.dev> <599780.rc4970152712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] verus: init at 0.2026.12.06.d8ac11a
+Date: Thu, 17 Dec 2026 23:14:20 +0000
+Message-ID: <595697.rc4970576045@nixpkgs.nixlore.dev>
+In-Reply-To: <595697.rc4970472539@nixpkgs.nixlore.dev>
+References: <595697@nixpkgs.nixlore.dev> <595697.rc4970472539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#discussion_r4970570415
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#discussion_r4970576045
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/wezterm.nix b/nixos/tests/wezterm.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +    assert 'config["window_background_image"] = "/home/ulysses/Pictures/yogul.jpg"' in config
-> +    assert 'config["window_background_image_hsb"] =' in config
-> +    assert '["brightness"] = 0.1' in config
-> +    assert '["hue"] = 1' in config
-> +    assert '["saturation"] = 1' in config
-> +    assert 'wezterm.on("gui-startup", function(cmd)' in config
-> +    assert "window:gui_window():perform_action(wezterm.action.ToggleFullScreen, pane)" in config
-> +    assert config.rstrip().endswith("return config")
+> diff --git a/pkgs/by-name/ve/verus/update-pins.sh b/pkgs/by-name/ve/verus/update-pins.sh
 
-Yeah. I sometimes have hard times to know, what nix does. Tests let me sleept better.
+See my reply above
