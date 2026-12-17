@@ -1,47 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 2.5.1 -> 2.6.1
-Date: Thu, 17 Dec 2026 20:00:13 +0000
-Message-ID: <603606.c7819044962@nixpkgs.nixlore.dev>
-In-Reply-To: <603606@nixpkgs.nixlore.dev>
-References: <603606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slack: 4.53.292 -> 4.53.304
+Date: Thu, 17 Dec 2026 20:00:15 +0000
+Message-ID: <603525.c7819046102@nixpkgs.nixlore.dev>
+In-Reply-To: <603525@nixpkgs.nixlore.dev>
+References: <603525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603606#issuecomment-7819044962
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603525#issuecomment-7819046102
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+@faukah wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: faukah is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: faukah is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 603606`
-Commit: [`a19d387d0d06218d8b539c9391de04d84cf140fc`](https://github.com/NixOS/nixpkgs/commit/a19d387d0d06218d8b539c9391de04d84cf140fc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a19d387d0d06218d8b539c9391de04d84cf140fc..pull/603606/head))
-Merge: [`7d8842ce5a55ade0d98e7d37d579d3b40a9767da`](https://github.com/NixOS/nixpkgs/commit/7d8842ce5a55ade0d98e7d37d579d3b40a9767da)
-
-Triggered by @MishowHD (84620724)
-Logs: https://github.com/MishowHD/nixpkgs-review-gha/actions/runs/50022573147/attempts/13
-
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- opencode
-- opencode-desktop
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- opencode
-- opencode-desktop
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- opencode-desktop
-:white_check_mark: 1 package built:
-
-- opencode
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
