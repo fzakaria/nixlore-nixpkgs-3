@@ -1,50 +1,16 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "ArtifyCZ" <ArtifyCZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mediawiki: 1.46.3 -> 1.46.5
-Date: Thu, 17 Dec 2026 22:29:58 +0000
-Message-ID: <603978.patch.5c341d8faa25@nixpkgs.nixlore.dev>
-In-Reply-To: <603978@nixpkgs.nixlore.dev>
-References: <603978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openttd-jgrpp: 0.73.5 -> 0.74.0
+Date: Thu, 17 Dec 2026 23:58:43 +0000
+Message-ID: <602316.c7825154999@nixpkgs.nixlore.dev>
+In-Reply-To: <602316@nixpkgs.nixlore.dev>
+References: <602316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603978/commits/5c341d8faa25f206d14cf63ca6111cd6d7dae062
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602316#issuecomment-7825154999
+X-GitHub-Login: ArtifyCZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/mediawiki.nix | 2 +-
- pkgs/by-name/me/mediawiki/package.nix         | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/modules/services/web-apps/mediawiki.nix b/nixos/modules/services/web-apps/mediawiki.nix
-index fa1db472ea8f..89fd792c3226 100644
---- a/nixos/modules/services/web-apps/mediawiki.nix
-+++ b/nixos/modules/services/web-apps/mediawiki.nix
-@@ -272,7 +272,7 @@ in
- 
-       # https://www.mediawiki.org/wiki/Compatibility#PHP
-       phpPackage = mkPackageOption pkgs "php" { } // {
--        default = pkgs.php83.buildEnv {
-+        default = pkgs.php84.buildEnv {
-           extensions = { all, enabled }: enabled ++ (with all; [ apcu ]);
-         };
-       };
-diff --git a/pkgs/by-name/me/mediawiki/package.nix b/pkgs/by-name/me/mediawiki/package.nix
-index ecc64527600b..5d09784e7af3 100644
---- a/pkgs/by-name/me/mediawiki/package.nix
-+++ b/pkgs/by-name/me/mediawiki/package.nix
-@@ -7,11 +7,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "mediawiki";
--  version = "1.46.3";
-+  version = "1.46.5";
- 
-   src = fetchurl {
-     url = "https://releases.wikimedia.org/mediawiki/${lib.versions.majorMinor version}/mediawiki-${version}.tar.gz";
--    hash = "sha256-x0mHzC2nyIw2RMEGomTMVYwwJvL5rWMqNGWSWvs6E5U=";
-+    hash = "sha256-F4kGH3k8loPOD1DOCKR9M0TIwQWRuFZEleUzWfRKWPA=";
-   };
- 
-   patches = [
+I am wondering why this update wasn't done by [r-ryantm](https://github.com/r-ryantm) :thinking: 
+(I mean the update automation/update scripts)
