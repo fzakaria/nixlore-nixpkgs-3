@@ -1,15 +1,15 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "Necoro" <Necoro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/ccache: love and attention
-Date: Thu, 17 Dec 2026 01:07:30 +0000
-Message-ID: <592824.c7791276288@nixpkgs.nixlore.dev>
-In-Reply-To: <592824@nixpkgs.nixlore.dev>
-References: <592824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dokuwiki: 2026-07-14c -> 2026-07-14d
+Date: Thu, 17 Dec 2026 01:14:05 +0000
+Message-ID: <600139.c7791406570@nixpkgs.nixlore.dev>
+In-Reply-To: <600139@nixpkgs.nixlore.dev>
+References: <600139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592824#issuecomment-7791276288
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600139#issuecomment-7791406570
+X-GitHub-Login: Necoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If there is no feedback on this I intend to self-merge it at the beginning of the new year — more delay than I would usually apply, to account for end-of-year vacations and such.
+This fixes a security issue (https://github.com/dokuwiki/dokuwiki/issues/4848), so it would be great to get this in and also backported
