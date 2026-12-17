@@ -1,37 +1,19 @@
-From: "Emily" <vcs@emily.moe>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux/common-config: adjust reserved certificate space for secp384r1
-Date: Thu, 17 Dec 2026 01:39:55 +0000
-Message-ID: <603475.patch.2093c2707344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kmodigest: 0.1.0 -> 0.2.0
+Date: Thu, 17 Dec 2026 01:49:50 +0000
+Message-ID: <603475.r6383665536@nixpkgs.nixlore.dev>
 In-Reply-To: <603475@nixpkgs.nixlore.dev>
 References: <603475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603475/commits/2093c270734459aaf87588e1bd6c0bd95da246d6
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603475#pullrequestreview-6383665536
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217013955.zglj852962IslOVoG8RUVPUji7Q7Bi0IOvDBXfT4yzk@z>
 
----
- pkgs/os-specific/linux/kernel/common-config.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 78e819501280..effc31889349 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -854,11 +854,11 @@ let
-       CRYPTO_ECDSA = yes;
-       CRYPTO_MLDSA = whenAtLeast "7.0" yes;
- 
--      # Reserve enough space for 12000 single‐module certificates.
-+      # Reserve enough space for 10758 single‐module certificates.
-       # Current `allmodconfig` builds produce in the region of ~7500 to
-       # ~9000 in‐tree modules, so this should be sufficient margin.
-       SYSTEM_EXTRA_CERTIFICATE = yes;
--      SYSTEM_EXTRA_CERTIFICATE_SIZE = freeform (toString (12000 * 260));
-+      SYSTEM_EXTRA_CERTIFICATE_SIZE = freeform (toString (10758 * 290));
- 
-       SECONDARY_TRUSTED_KEYRING = yes;
-       SYSTEM_BLACKLIST_KEYRING = yes;
+The PR's base branch is set to `staging-nixos`, but this PR causes 1800 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
