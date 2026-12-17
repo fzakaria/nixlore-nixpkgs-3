@@ -1,19 +1,22 @@
 From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xcalib: 0.11 -> 0.12
-Date: Mon, 07 Dec 2026 21:51:11 +0000
-Message-ID: <598964@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] drill: 0.9.0 -> 0.9.1
+Date: Thu, 17 Dec 2026 21:49:22 +0000
+Message-ID: <603957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603957
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207215111.vDeeQVfTr-97_YQ49cwvtC_DZTAuMu-ul936hXQwFQo@z>
+Message-ID: <20261217214922.da_5X2eZfbbhWabh4BNE4CUcZ2UlDzT8p17eJJZl02c@z>
+
+Changelog: https://github.com/fcsonline/drill/releases/tag/0.9.1
 
 Assisted-by: Claude Code (claude-sonnet-5-6)
 
 ## Things done
+
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
@@ -48,5 +51,5 @@ Assisted-by: Claude Code (claude-sonnet-5-6)
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598964
+GitHub: https://github.com/NixOS/nixpkgs/pull/603957
 base-commit: 5a58e4223f2b67e5e227577aa1f10e51b9e71104
