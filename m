@@ -1,65 +1,55 @@
-From: "Kevin Amado" <kamadorueda@gmail.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xcalib: 0.11 -> 0.12
-Date: Mon, 07 Dec 2026 21:51:13 +0000
-Message-ID: <598964.patch.506be4823023@nixpkgs.nixlore.dev>
-In-Reply-To: <598964@nixpkgs.nixlore.dev>
-References: <598964@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] drill: 0.9.0 -> 0.9.1
+Date: Thu, 17 Dec 2026 21:49:22 +0000
+Message-ID: <603957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598964/commits/506be48230233c84b931891b63f313e498e4bba9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603957
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217214922.ye24ZQKY8aPbCjj20VdH40rW34ENGILmUobywgVTGSg@z>
+
+Changelog: https://github.com/fcsonline/drill/releases/tag/0.9.1
 
 Assisted-by: Claude Code (claude-sonnet-5-6)
----
- pkgs/by-name/xc/xcalib/package.nix | 17 ++++++-----------
- 1 file changed, 6 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/xc/xcalib/package.nix b/pkgs/by-name/xc/xcalib/package.nix
-index 7bade8caa6be..f036be87043d 100644
---- a/pkgs/by-name/xc/xcalib/package.nix
-+++ b/pkgs/by-name/xc/xcalib/package.nix
-@@ -8,28 +8,20 @@
-   libxxf86vm,
-   libxrandr,
-   samurai,
--  fetchpatch,
-+  versionCheckHook,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xcalib";
--  version = "0.11";
-+  version = "0.12";
- 
-   src = fetchFromCodeberg {
-     owner = "OpenICC";
-     repo = "xcalib";
-     tag = finalAttrs.version;
--    hash = "sha256-o0pizV4Qrb9wfVKVNH2Ifb9tr7N7iveVHQB39WVCl8w=";
-+    hash = "sha256-7b31BV+n9gBYOHR2Dzaocb3AUDvOlDp7brEM1d0IN8c=";
-   };
- 
--  patches = [
--    # bump min cmake to v3.5
--    (fetchpatch {
--      url = "https://codeberg.org/OpenICC/xcalib/commit/e8566ead8c043b5f0003c3613b91deab6430eac8.patch";
--      hash = "sha256-gZc4itfsP5T68ZucdYJWJ4sL11xFaw5ePABsmEYHxrU=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     cmake
-     ninja
-@@ -42,6 +34,9 @@ stdenv.mkDerivation (finalAttrs: {
-     samurai
-   ];
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-   meta = {
-     inherit (finalAttrs.src.meta) homepage;
-     description = "Tiny monitor calibration loader for X and MS-Windows";
+## Things done
+
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603957
+base-commit: 5a58e4223f2b67e5e227577aa1f10e51b9e71104
