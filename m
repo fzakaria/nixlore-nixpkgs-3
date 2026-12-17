@@ -1,112 +1,56 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mujoco: 4.1.0 -> 4.2.0
-Date: Thu, 17 Dec 2026 18:06:37 +0000
-Message-ID: <603588.c7815771157@nixpkgs.nixlore.dev>
-In-Reply-To: <603588@nixpkgs.nixlore.dev>
-References: <603588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mujoco: 4.1.0 -> 4.2.0
+Date: Thu, 17 Dec 2026 08:46:38 +0000
+Message-ID: <603588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603588#issuecomment-7815771157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603588
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217084638.6_oprDd5Y8rqDoPOu1LT1AtNtl-fQTbV2Qg1txAyIyg@z>
 
-## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Diff: https://github.com/google-deepmind/mujoco/compare/4.1.0...4.2.0
+Changelog: https://mujoco.readthedocs.io/en/4.2.0/changelog.html
 
-Command: `nixpkgs-review pr 603588`
-Commit: `f41dc5a89521da7a043c7cd38fd38220319f139f`
+cc @samuela @tmplt
 
----
-### `x86_64-linux`
+## Things done
 
-  ✅ 40 packages built:
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-- mujoco
-- python313Packages.mujoco-core
-- python313Packages.mujoco
-- python314Packages.dm-control
-- python313Packages.dm-control
-- python314Packages.mjviser
-- python314Packages.mujoco
-- python314Packages.mujoco-core
-- python314Packages.mujoco-mjx
-- python314Packages.mujoco-warp
-- python313Packages.mjviser
-- python314Packages.gymnasium
-- python314Packages.ale-py
-- python314Packages.lerobot
-- python314Packages.pettingzoo
-- python314Packages.shimmy
-- python314Packages.stable-baselines3
-- python314Packages.brax
-- python314Packages.evosax
-- python314Packages.tianshou
-- minari
-- python314Packages.minari
-- python313Packages.mujoco-warp
-- python314Packages.skrl
-- python313Packages.mujoco-mjx
-- python314Packages.vmas
-- python313Packages.brax
-- python313Packages.evosax
-- python313Packages.gymnasium
-- python313Packages.ale-py
-- python313Packages.stable-baselines3
-- python313Packages.minari
-- python313Packages.pettingzoo
-- python313Packages.tianshou
-- python313Packages.shimmy
-- python313Packages.lerobot
-- python313Packages.vmas
-- python313Packages.skrl
-- python314Packages.torchrl
-- python313Packages.torchrl
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-
-  ✅ 40 packages built:
-
-- mujoco
-- python313Packages.mujoco-core
-- python313Packages.mujoco
-- python313Packages.dm-control
-- python314Packages.mujoco
-- python314Packages.mujoco-core
-- python314Packages.dm-control
-- python313Packages.mjviser
-- python314Packages.mjviser
-- python314Packages.mujoco-mjx
-- python314Packages.mujoco-warp
-- python313Packages.mujoco-warp
-- python313Packages.mujoco-mjx
-- python314Packages.gymnasium
-- python314Packages.minari
-- python314Packages.pettingzoo
-- minari
-- python313Packages.gymnasium
-- python313Packages.ale-py
-- python314Packages.ale-py
-- python313Packages.minari
-- python313Packages.stable-baselines3
-- python314Packages.shimmy
-- python313Packages.lerobot
-- python313Packages.pettingzoo
-- python313Packages.shimmy
-- python314Packages.brax
-- python314Packages.evosax
-- python314Packages.tianshou
-- python314Packages.lerobot
-- python313Packages.tianshou
-- python314Packages.stable-baselines3
-- python313Packages.brax
-- python313Packages.evosax
-- python313Packages.vmas
-- python314Packages.vmas
-- python313Packages.skrl
-- python314Packages.skrl
-- python313Packages.torchrl
-- python314Packages.torchrl
+GitHub: https://github.com/NixOS/nixpkgs/pull/603588
+base-commit: 27c05e2941629503c76504fa10cf5c4d792f917f
