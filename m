@@ -1,41 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cacert: 3.131.1 -> 3.135
-Date: Thu, 17 Dec 2026 20:21:38 +0000
-Message-ID: <603911.patch.403f7d7dfade@nixpkgs.nixlore.dev>
-In-Reply-To: <603911@nixpkgs.nixlore.dev>
-References: <603911@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.11] cacert: 3.131.1 -> 3.135
+Date: Thu, 17 Dec 2026 20:21:46 +0000
+Message-ID: <603912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603911/commits/403f7d7dfade601fdaf63cd1ae7e69627fc2fd51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603912
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2e55038bf959aa38bfacf3e569f4c17ad53713f3)
----
- pkgs/by-name/ca/cacert/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-26.11`, triggered by a label in #603896.
 
-diff --git a/pkgs/by-name/ca/cacert/package.nix b/pkgs/by-name/ca/cacert/package.nix
-index 3111bcae9003..84b41886baee 100644
---- a/pkgs/by-name/ca/cacert/package.nix
-+++ b/pkgs/by-name/ca/cacert/package.nix
-@@ -20,7 +20,7 @@ let
-     lib.concatStringsSep "\n\n" extraCertificateStrings
-   );
- 
--  version = "3.131.1";
-+  version = "3.135";
-   meta = {
-     homepage = "https://firefox-source-docs.mozilla.org/security/nss/runbooks/rootstore.html#root-store-consumers";
-     description = "Bundle of X.509 certificates of public Certificate Authorities (CA)";
-@@ -52,7 +52,7 @@ stdenv.mkDerivation {
-         "https://hg-edge.mozilla.org/projects/nss/raw-file/${tag}/${file}"
-         "https://raw.githubusercontent.com/nss-dev/nss/refs/tags/${tag}/${file}"
-       ];
--    hash = "sha256-PsK00kDcEsdH6vRQBh24SvdXxIO72jAvninOtdcL5RA=";
-+    hash = "sha256-bRd+M6tUszjt/uJNw4aFhYM2NnFqMgpyUTerShWScpI=";
-   };
- 
-   unpackPhase = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603912
+base-commit: 8a48678317bd4095bb8e8dabd15abdae6cf31912
