@@ -11,6 +11,7 @@ X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217032303.vFbk-NPUVj9viCwW7uZcxr2CkMudjqqXhzN3bCuda6M@z>
 
 > diff --git a/pkgs/development/rocm-modules/10/llvm/default.nix b/pkgs/development/rocm-modules/10/llvm/default.nix
 > @@ -293,86 +292,15 @@ let
@@ -24,4 +25,4 @@ Content-Transfer-Encoding: 8bit
 > +      [ ]
 > +      ++ old.patches
 
-Nope, probably cycled a few changes through the line. I'll add it back.
+Nope, probably cycled a few changes through the line. I'll revisit the file.
