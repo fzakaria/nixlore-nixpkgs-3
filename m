@@ -1,15 +1,40 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ETCaton" <ETCaton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/wezterm: init
-Date: Thu, 17 Dec 2026 22:35:38 +0000
-Message-ID: <599780.r6401465499@nixpkgs.nixlore.dev>
-In-Reply-To: <599780@nixpkgs.nixlore.dev>
-References: <599780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mat2: fix broken build
+Date: Thu, 17 Dec 2026 22:35:50 +0000
+Message-ID: <603855.c7823367797@nixpkgs.nixlore.dev>
+In-Reply-To: <603855@nixpkgs.nixlore.dev>
+References: <603855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#pullrequestreview-6401465499
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603855#issuecomment-7823367797
+X-GitHub-Login: ETCaton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the most important feature the module should have is, that the remote mux server should be started on a headless system. Otherwise, I do not see why we should have such a thin wrapper module.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603855`
+Commit: `e9ac6098c232c9c6e6398181a5d0021d77a2143f`
+
+---
+### `aarch64-linux`
+
+  ✅ 4 packages built:
+
+- mat2
+- python313Packages.mat2
+- python314Packages.mat2
+- metadata-cleaner
+
+---
+### `aarch64-darwin`
+
+  ✅ 4 packages built:
+
+- mat2
+- metadata-cleaner
+- python314Packages.mat2
+- python313Packages.mat2
