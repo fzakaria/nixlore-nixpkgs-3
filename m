@@ -1,17 +1,15 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] verus: init at 0.2026.12.06.d8ac11a
-Date: Thu, 17 Dec 2026 22:39:26 +0000
-Message-ID: <595697.c7823458149@nixpkgs.nixlore.dev>
-In-Reply-To: <595697@nixpkgs.nixlore.dev>
-References: <595697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qpdf: 12.4.2 -> 12.4.3
+Date: Thu, 17 Dec 2026 22:40:25 +0000
+Message-ID: <598094.closed.1797547225@nixpkgs.nixlore.dev>
+In-Reply-To: <598094@nixpkgs.nixlore.dev>
+References: <598094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#issuecomment-7823458149
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598094
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's simple. more Comments and enable checking. `doCheck = true;` is default for `buildRustPackages`. So, just delete the `doCheck` entry.
-
-It was not simple and deleting the `doCheck` entry was nowhere near enough, but it's enabled now, if you want to check the updated version
+Closed without merging.
