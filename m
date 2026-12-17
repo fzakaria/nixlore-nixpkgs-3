@@ -1,17 +1,24 @@
-From: "guitargeek" <guitargeek@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythia: fix the run path its plugins are found on
-Date: Thu, 17 Dec 2026 21:11:16 +0000
-Message-ID: <603815.rc4969233680@nixpkgs.nixlore.dev>
-In-Reply-To: <603815.rc4966535487@nixpkgs.nixlore.dev>
-References: <603815@nixpkgs.nixlore.dev> <603815.rc4966535487@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nixos/dockerRegistry: use types.submodule+freeformType for extraConfig
+Date: Thu, 17 Dec 2026 21:11:49 +0000
+Message-ID: <603931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603815#discussion_r4969233680
-X-GitHub-Login: guitargeek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603931
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/py/pythia/test-lhapdf-plugin.cc b/pkgs/by-name/py/pythia/test-lhapdf-plugin.cc
+Bot-based backport to `release-26.05`, triggered by a label in #567462.
 
-Done, the test now compiles `examples/main204.cc` from the tarball. It doesn't use the examples' Makefile, because that puts Pythia's lib directory on the program's own run path, and the point is that a program which only links Pythia finds the plugin.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603931
+base-commit: c667bdf31309ac3569c50f81e1043ccf82f14088
