@@ -1,24 +1,55 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Ruben_B=C3=B8rseth?= <rubbr@sundhedsdata.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] sysdig: build driver with kernelModuleMakeFlags
-Date: Thu, 17 Dec 2026 22:08:32 +0000
-Message-ID: <603963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sysdig: build driver with kernelModuleMakeFlags
+Date: Thu, 17 Dec 2026 22:08:33 +0000
+Message-ID: <603963.patch.0f654233a311@nixpkgs.nixlore.dev>
+In-Reply-To: <603963@nixpkgs.nixlore.dev>
+References: <603963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603963/commits/0f654233a3110ffabf50a5ca584685bf3ae778d8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #580470.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: claude
+(cherry picked from commit 012db4a587ff39cec7750f72678b7978798ca36f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603963
-base-commit: 91bb037476e975eb2c017eb07f50eff6e85a2758
+ pkgs/os-specific/linux/sysdig/default.nix | 17 ++---------------
+ 1 file changed, 2 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/sysdig/default.nix b/pkgs/os-specific/linux/sysdig/default.nix
+index bbf03f18e69c..5e000c913555 100644
+--- a/pkgs/os-specific/linux/sysdig/default.nix
++++ b/pkgs/os-specific/linux/sysdig/default.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   cmake,
+   kernel,
++  kernelModuleMakeFlags ? [ ],
+   installShellFiles,
+   pkg-config,
+   luajit,
+@@ -161,21 +162,7 @@ stdenv.mkDerivation {
+       rmdir $out/etc
+     ''
+     + lib.optionalString (kernel != null) ''
+-      make install_driver
+-      kernel_dev=${kernel.dev}
+-      kernel_dev=''${kernel_dev#${builtins.storeDir}/}
+-      kernel_dev=''${kernel_dev%%-linux*dev*}
+-      if test -f "$out/lib/modules/${kernel.modDirVersion}/extra/scap.ko"; then
+-          sed -i "s#$kernel_dev#................................#g" $out/lib/modules/${kernel.modDirVersion}/extra/scap.ko
+-      else
+-          for i in $out/lib/modules/${kernel.modDirVersion}/{extra,updates}/scap.ko.xz; do
+-            if test -f "$i"; then
+-              xz -d $i
+-              sed -i "s#$kernel_dev#................................#g" ''${i%.xz}
+-              xz -9 ''${i%.xz}
+-            fi
+-          done
+-      fi
++      make install_driver ${lib.escapeShellArgs kernelModuleMakeFlags}
+     '';
+ 
+   meta = {
