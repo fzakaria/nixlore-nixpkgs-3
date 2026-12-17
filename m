@@ -1,27 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/wezterm: init
-Date: Thu, 17 Dec 2026 22:32:10 +0000
-Message-ID: <599780.rc4970160207@nixpkgs.nixlore.dev>
-In-Reply-To: <599780.patch.5ef5873be843@nixpkgs.nixlore.dev>
-References: <599780@nixpkgs.nixlore.dev> <599780.patch.5ef5873be843@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 22:32:54 +0000
+Message-ID: <599780.rc4970167990@nixpkgs.nixlore.dev>
+In-Reply-To: <599780.r6401465499@nixpkgs.nixlore.dev>
+References: <599780@nixpkgs.nixlore.dev> <599780.r6401465499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#discussion_r4970160207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#discussion_r4970167990
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/wezterm.nix b/nixos/modules/programs/wezterm.nix
-> @@ -0,0 +1,135 @@
-> [...]
-> +                  type = lib.types.str;
-> +                in
-> +                lib.mkOption {
-> +                  inherit description default example;
-> +                };
-> +            };
-> +          };
-> +        };
+> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
 
-Why are there explicit setting for those?
+Neither this ...
