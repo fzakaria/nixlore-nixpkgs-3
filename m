@@ -1,63 +1,48 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] renode-dts2repl: 0-unstable-2026-12-10 -> 0-unstable-2026-12-15
-Date: Thu, 17 Dec 2026 09:03:39 +0000
-Message-ID: <603594@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] renode-dts2repl: 0-unstable-2026-12-10 -> 0-unstable-2026-12-15
+Date: Thu, 17 Dec 2026 09:03:40 +0000
+Message-ID: <603594.patch.461a5aeaeb02@nixpkgs.nixlore.dev>
+In-Reply-To: <603594@nixpkgs.nixlore.dev>
+References: <603594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603594/commits/461a5aeaeb02d75bb7814476498132892c00ea9c
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update renode-dts2repl to the latest upstream main commit.
-
-Upstream changes since 65c6103 (data and overlay files only, no code change):
-- nxp,mke17z9: stub missing OSC32_CR register
-- nxp,mcxw236: mirror syscon to the non-secure addresses, stub secure ANACTRL registers
-- stm32n6: stub RCC initialization
-- models: set default number of MPU regions for Cortex-R8 cores
+This update adds overlay stubs for NXP MKE17Z9 (OSC32_CR) and MCXW236
+(secure ANACTRL, non-secure syscon mirror) and for STM32N6 RCC
+initialization. It also sets the default number of MPU regions for
+Cortex-R8 cores.
 
 Changes: https://github.com/antmicro/dts2repl/compare/65c610379a9c...4f4f86871a8f
 
-This PR was prepared with AI assistance (Claude Code). I reviewed the change, the upstream diff, and the test results. Tested on x86_64-linux only.
-
-Package check: `dts2repl --help` runs, and a small Cortex-R8 DTS (GICv1, SRAM, NS16550) converts to a `.repl` with `numberOfMPURegions: 16`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603594
-base-commit: beedcf3d7fa270cb546a729555d16dfe460ea30e
+ pkgs/by-name/re/renode-dts2repl/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/re/renode-dts2repl/package.nix b/pkgs/by-name/re/renode-dts2repl/package.nix
+index 85b51bf71394..8dca62dd2177 100644
+--- a/pkgs/by-name/re/renode-dts2repl/package.nix
++++ b/pkgs/by-name/re/renode-dts2repl/package.nix
+@@ -7,14 +7,14 @@
+ 
+ python3.pkgs.buildPythonApplication {
+   pname = "renode-dts2repl";
+-  version = "0-unstable-2026-12-10";
++  version = "0-unstable-2026-12-15";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "antmicro";
+     repo = "dts2repl";
+-    rev = "65c610379a9c3b5dfdf11c1736da955299b4d907";
+-    hash = "sha256-kS3iET3uFLyrXekO1L5M1RCiFRdfW6cNoq8gu7dgz54=";
++    rev = "4f4f86871a8f222179f5c79b7a728cc6520bc804";
++    hash = "sha256-2U0GGYnGf1aSOGkxw5CS1ki9X3KP5qfuxzLakpuQf/0=";
+   };
+ 
+   nativeBuildInputs = [
