@@ -1,39 +1,55 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tplink-omada-client: 1.5.14 -> 1.5.15
-Date: Thu, 17 Dec 2026 07:30:18 +0000
-Message-ID: <603540.patch.2c2772e10729@nixpkgs.nixlore.dev>
-In-Reply-To: <603540@nixpkgs.nixlore.dev>
-References: <603540@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_python3Packages.validate-pyproject-schema-store:_20?= =?utf-8?q?26.12.13_->_2026.1=E2=80=A6?=
+Date: Thu, 17 Dec 2026 07:30:27 +0000
+Message-ID: <603541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603540/commits/2c2772e10729bd7d9ea476bbcea166054998e8e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603541
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/MarkGodwin/tplink-omada-api/releases/tag/release%2Fv1.5.15
----
- .../python-modules/tplink-omada-client/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+…2.15
 
-diff --git a/pkgs/development/python-modules/tplink-omada-client/default.nix b/pkgs/development/python-modules/tplink-omada-client/default.nix
-index cb6dda01065a..3229a3d2c872 100644
---- a/pkgs/development/python-modules/tplink-omada-client/default.nix
-+++ b/pkgs/development/python-modules/tplink-omada-client/default.nix
-@@ -9,13 +9,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "tplink-omada-client";
--  version = "1.5.14";
-+  version = "1.5.15";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "tplink_omada_client";
-     inherit (finalAttrs) version;
--    hash = "sha256-VFQssY0Ax+GZFEoP6nSvDUk0dissJd2bpwLvBJU0v7E=";
-+    hash = "sha256-NmCBbUUnI1Cn4f3MtbBil3/L4bbc9X+lGCXo4K+B5L8=";
-   };
- 
-   build-system = [ hatchling ];
+Diff: https://github.com/henryiii/validate-pyproject-schema-store/compare/2026.12.13...2026.12.15
+
+Changelog: https://github.com/henryiii/validate-pyproject-schema-store/releases/tag/2026.12.15
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603541
+base-commit: 1464fbff0fcc7378e593acd5a1866e1f287c1a6c
