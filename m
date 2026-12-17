@@ -1,52 +1,42 @@
-From: "nmouha" <nmouha@users.noreply.github.com>
+From: "Nicky Mouha" <nmouha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mat2: fix broken build
-Date: Thu, 17 Dec 2026 17:29:14 +0000
-Message-ID: <603855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mat2: fix broken build
+Date: Thu, 17 Dec 2026 17:29:15 +0000
+Message-ID: <603855.patch.e9ac6098c232@nixpkgs.nixlore.dev>
+In-Reply-To: <603855@nixpkgs.nixlore.dev>
+References: <603855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603855/commits/e9ac6098c232c9c6e6398181a5d0021d77a2143f
 X-GitHub-Login: nmouha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To fix the broken mat2 package, use this upstream patch: https://github.com/jvoisin/mat2/pull/73
-Hydra failure: https://hydra.nixos.org/build/357673276
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603855
-base-commit: 904a2ec1a7a0557c117fb8d78ec69f7aa97d27bc
+ pkgs/development/python-modules/mat2/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/python-modules/mat2/default.nix b/pkgs/development/python-modules/mat2/default.nix
+index f1a165d94cb6..8dae9c4524f6 100644
+--- a/pkgs/development/python-modules/mat2/default.nix
++++ b/pkgs/development/python-modules/mat2/default.nix
+@@ -3,6 +3,7 @@
+   buildPythonPackage,
+   pytestCheckHook,
+   fetchFromGitHub,
++  fetchpatch2,
+   replaceVars,
+   exiftool,
+   ffmpeg_8,
+@@ -48,6 +49,11 @@ buildPythonPackage (finalAttrs: {
+     ./executable-name.patch
+     # hardcode path to mat2 executable
+     ./tests.patch
++    # https://github.com/jvoisin/mat2/commit/4d2ec1523b058629a2b95fac9468d1218d7f7799
++    (fetchpatch2 {
++      url = "https://github.com/jvoisin/mat2/commit/4d2ec1523b058629a2b95fac9468d1218d7f7799.patch";
++      hash = "sha256-0TBhEOcE/BCtr457dKCNOTGK1kNlRSKlST4qWL+ZB3M=";
++    })
+   ];
+ 
+   postPatch = ''
