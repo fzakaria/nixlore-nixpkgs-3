@@ -1,54 +1,168 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "Grayson Tinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] go_1_28: init at 1.28rc1
-Date: Thu, 17 Dec 2026 17:57:03 +0000
-Message-ID: <603867@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] go: factor out bootstrap into versioned builders
+Date: Thu, 17 Dec 2026 17:57:04 +0000
+Message-ID: <603867.patch.2bfe28e96296@nixpkgs.nixlore.dev>
+In-Reply-To: <603867@nixpkgs.nixlore.dev>
+References: <603867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603867/commits/2bfe28e9629623ee47679379b37ddb02f29eb690
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217175703.KvkaC6-MRbmWMczeGdxN5Ug_t7YYNYNcu8XcrSzvuNk@z>
 
-The first commit is designed to make bootstrapping from source easier, without shifting anything over yet. It also allows each Go toolchain to independently select the bootstrap toolchain it will be used with. The second commit then uses this to add Go 1.28 without updating the binary bootstrap, instead, it depends on the 1.26 toolchain we already have.
-
-I don't think there's anything to be done about the nixpkgs-vet failure.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+The goal of this commit is to make bootstrapping from source
+easier, both for out-of-tree users, and for in-tree if wanted.
+Additionally, having the bootstrap toolchain separated by
+version makes adding new versions with new requirements simpler.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603867
-base-commit: 4324a9e62d29c4c6ce208b891430cb61458fa2b4
+ pkgs/development/compilers/go/1.26.nix    |  2 +
+ pkgs/development/compilers/go/1.27.nix    |  2 +
+ pkgs/development/compilers/go/generic.nix | 55 +++++++++++++----------
+ 3 files changed, 36 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/development/compilers/go/1.26.nix b/pkgs/development/compilers/go/1.26.nix
+index cfd20ee56cf2..9bb54a8d5c56 100644
+--- a/pkgs/development/compilers/go/1.26.nix
++++ b/pkgs/development/compilers/go/1.26.nix
+@@ -2,6 +2,7 @@
+   buildGo126Module,
+   callPackage,
+   fetchurl,
++  buildPackages,
+ }:
+ 
+ let
+@@ -37,4 +38,5 @@ mkGoDerivation (finalAttrs: {
+       "arm64"
+     ];
+   };
++  bootstrap = buildPackages.callPackage ./bootstrap124.nix { };
+ })
+diff --git a/pkgs/development/compilers/go/1.27.nix b/pkgs/development/compilers/go/1.27.nix
+index 3e398bef7a3e..1d56f1d088ed 100644
+--- a/pkgs/development/compilers/go/1.27.nix
++++ b/pkgs/development/compilers/go/1.27.nix
+@@ -2,6 +2,7 @@
+   buildGo127Module,
+   callPackage,
+   fetchurl,
++  buildPackages,
+ }:
+ 
+ let
+@@ -39,4 +40,5 @@ mkGoDerivation (finalAttrs: {
+       "arm64"
+     ];
+   };
++  bootstrap = buildPackages.callPackage ./bootstrap124.nix { };
+ })
+diff --git a/pkgs/development/compilers/go/generic.nix b/pkgs/development/compilers/go/generic.nix
+index 990ecfe5c82f..240adfb27452 100644
+--- a/pkgs/development/compilers/go/generic.nix
++++ b/pkgs/development/compilers/go/generic.nix
+@@ -7,6 +7,7 @@
+   mailcap,
+   buildPackages,
+   targetPackages,
++  gccgo,
+   # for testing
+   callPackage,
+ }:
+@@ -16,11 +17,17 @@ lib.extendMkDerivation {
+   excludeDrvArgNames = [
+     "buildGoModule"
+     "internalPIESupport"
++    "bootstrap"
++    "bootstrapOnly"
+   ];
+   extendDrvArgs =
+     finalAttrs:
+     {
+       patches ? [ ],
++      bootstrap,
++      # Whether this toolchain is included solely for use in bootstrapping a later version
++      bootstrapOnly ? false,
++      # For tests only, which we don't care about when bootstrapping
+       buildGoModule,
+       # An attrset representing the platforms the toolchain supports
+       # PIE with internal linking for. The key is the GOOS; the value
+@@ -30,8 +37,6 @@ lib.extendMkDerivation {
+       ...
+     }:
+     let
+-      goBootstrap = buildPackages.callPackage ./bootstrap124.nix { };
+-
+       isCross = !(lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform);
+     in
+     {
+@@ -49,24 +54,27 @@ lib.extendMkDerivation {
+         patchShebangs .
+       '';
+ 
+-      patches = [
+-        (replaceVars ./iana-etc-1.25.patch {
+-          iana = iana-etc;
+-        })
+-        # Patch the mimetype database location which is missing on NixOS.
+-        # but also allow static binaries built with NixOS to run outside nix
+-        (replaceVars ./mailcap-1.17.patch {
+-          inherit mailcap;
+-        })
+-        # prepend the nix path to the zoneinfo files but also leave the original value for static binaries
+-        # that run outside a nix server
+-        (replaceVars ./tzdata-1.19.patch {
+-          inherit tzdata;
+-        })
+-        ./remove-tools-1.11.patch
+-        ./go-env-go_ldso.patch
+-      ]
+-      ++ patches;
++      # When bootstrapping, we want the toolchain unpatched for reproducibility + compatibility
++      patches = lib.optionals (!bootstrapOnly) (
++        [
++          (replaceVars ./iana-etc-1.25.patch {
++            iana = iana-etc;
++          })
++          # Patch the mimetype database location which is missing on NixOS.
++          # but also allow static binaries built with NixOS to run outside nix
++          (replaceVars ./mailcap-1.17.patch {
++            inherit mailcap;
++          })
++          # prepend the nix path to the zoneinfo files but also leave the original value for static binaries
++          # that run outside a nix server
++          (replaceVars ./tzdata-1.19.patch {
++            inherit tzdata;
++          })
++          ./remove-tools-1.11.patch
++          ./go-env-go_ldso.patch
++        ]
++        ++ patches
++      );
+ 
+       env = {
+         # These control the architectures we're building the toolchain itself for in make.bash.
+@@ -94,7 +102,8 @@ lib.extendMkDerivation {
+           else
+             1;
+ 
+-        GOROOT_BOOTSTRAP = "${goBootstrap}/share/go";
++        # gccgo has stdenv compiled in as libgo. The regular toolchain doesn't and needs it's source files
++        GOROOT_BOOTSTRAP = if (bootstrap == gccgo) then bootstrap else "${bootstrap}/share/go";
+       }
+       // lib.optionalAttrs isCross {
+         # Go's "target architecture" is our host, so these variables are the compilers for
+@@ -175,10 +184,10 @@ lib.extendMkDerivation {
+         runHook postInstall
+       '';
+ 
+-      disallowedReferences = [ goBootstrap ];
++      disallowedReferences = [ bootstrap ];
+ 
+       passthru = {
+-        inherit goBootstrap;
++        inherit bootstrap;
+         tests = callPackage ./tests.nix {
+           go = finalAttrs.finalPackage;
+           inherit buildGoModule;
