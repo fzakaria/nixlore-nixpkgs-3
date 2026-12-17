@@ -1,63 +1,57 @@
-From: "RakTikoo" <rakshittikoo17@gmail.com>
+From: "RakTikoo" <RakTikoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] blockrandom: init at 0.1.0
-Date: Thu, 17 Dec 2026 21:27:57 +0000
-Message-ID: <603939.patch.65b6e74b6fd3@nixpkgs.nixlore.dev>
-In-Reply-To: <603939@nixpkgs.nixlore.dev>
-References: <603939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kicad-preflight: init at 0.7.1
+Date: Thu, 17 Dec 2026 21:28:02 +0000
+Message-ID: <603940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603939/commits/65b6e74b6fd3b57fb8fb1978df9d18814aa85a7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603940
 X-GitHub-Login: RakTikoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Muse (Muse Wonder)
----
- pkgs/by-name/bl/blockrandom/package.nix | 37 +++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/bl/blockrandom/package.nix
+New package: kicad-preflight 0.7.1 — Pre-order checks for KiCad PCB projects: BOM, Gerber, netlist/ERC-lite and schematic-PCB parity checks
 
-diff --git a/pkgs/by-name/bl/blockrandom/package.nix b/pkgs/by-name/bl/blockrandom/package.nix
-new file mode 100644
-index 000000000000..6cf6b3ac6786
---- /dev/null
-+++ b/pkgs/by-name/bl/blockrandom/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchPypi,
-+}:
-+
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "blockrandom";
-+  version = "0.1.0";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-9L+9P7OhcYRXWRecn474lx/axJxGV52dAn6OFTLUHVI=";
-+  };
-+
-+  build-system = with python3Packages; [ setuptools ];
-+
-+  pythonImportsCheck = [ "blockrandom" ];
-+
-+  doInstallCheck = true;
-+
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    $out/bin/blockrandom --help > /dev/null
-+
-+    runHook postInstallCheck
-+  '';
-+
-+  meta = {
-+    description = "Seeded permuted-block randomization lists for small clinical trials, with a sealed list and an audit log";
-+    homepage = "https://github.com/RakTikoo/blockrandom";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ RakTikoo ];
-+  };
-+})
+Homepage: https://github.com/RakTikoo/kicad-preflight
+
+Test report: built with `nix-build -A kicad-preflight` on x86_64-linux. The build's `pythonImportsCheck` (preflight) and the install check (`kicad-preflight --help`) pass.
+
+This PR also adds the maintainer entry `RakTikoo` (the package's author). The same entry is carried by the other four init PRs in this set; whichever merges first brings it in.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603940
+base-commit: ab71120657ea1c2cca539514b2a7e046fc074b94
