@@ -1,19 +1,15 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/haproxy: reload on config change
-Date: Thu, 17 Dec 2026 21:18:07 +0000
-Message-ID: <603373.r6400392746@nixpkgs.nixlore.dev>
-In-Reply-To: <603373@nixpkgs.nixlore.dev>
-References: <603373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] traefik: 3.7.16 -> 3.8.0
+Date: Thu, 17 Dec 2026 21:18:18 +0000
+Message-ID: <595142.closed.1797542298@nixpkgs.nixlore.dev>
+In-Reply-To: <595142@nixpkgs.nixlore.dev>
+References: <595142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603373#pullrequestreview-6400392746
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595142
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Huh, I didn't notice this, but indeed, I also have a similar change in my configs. Thanks!
-
-Reviewed-by: vifino <vifino@users.noreply.github.com>
+Closed without merging.
