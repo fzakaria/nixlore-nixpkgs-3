@@ -1,19 +1,19 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] dropbear: 2026.91 -> 2026.92; dropbear: new maintainer
-Date: Thu, 17 Dec 2026 16:40:47 +0000
-Message-ID: <603832.r6395642749@nixpkgs.nixlore.dev>
-In-Reply-To: <603832@nixpkgs.nixlore.dev>
-References: <603832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grimoire-deadlock: 1.35.1 -> 1.36.0
+Date: Thu, 17 Dec 2026 16:41:39 +0000
+Message-ID: <602324.r6395660249@nixpkgs.nixlore.dev>
+In-Reply-To: <602324@nixpkgs.nixlore.dev>
+References: <602324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603832#pullrequestreview-6395642749
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602324#pullrequestreview-6395660249
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-@NixOS/nixpkgs-merge-bot merge
+Looks good. Thanks.
 
-Reviewed-by: debtquity <debtquity@users.noreply.github.com>
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
