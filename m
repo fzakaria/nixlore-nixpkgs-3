@@ -1,114 +1,56 @@
-From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
+From: "fifal" <fifal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking: `finalAttrs` in `appimageTools`-based packages
-Date: Fri, 23 Oct 2026 22:05:56 +0000
-Message-ID: <578068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] photocraft: 0.23.1 -> 0.24.6; craft-i18n: 0-unstable-2026-11-11 -> 0-unstable-2026-12-09
+Date: Thu, 17 Dec 2026 17:34:57 +0000
+Message-ID: <603858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578068
-X-GitHub-Login: bitbloxhub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603858
+X-GitHub-Login: fifal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261023220556._4Rz-vYlYekT-XuOzyIbBT6F4KnTwX5Nw4JKcHG9pyM@z>
+Message-ID: <20261217173457.XDGVkbtA8J00p9LImPLFQzh8eILIdB4K5sJIV8VP0pg@z>
 
-After https://github.com/NixOS/nixpkgs/pull/498806, we can now use `finalAttrs.contents` instead of manually invoking `appimageTools.extract`. This brings us the usual `finalAttrs` benefits, as well as reducing boilerplate when the extracted AppImage is needed.
+Hi,
 
-Specifially, this makes overriding `src` override the extracted AppImage contents that are often used in `extraInstallCommands`.
+I've updated the photocraft to the newest release [0.24.6](https://github.com/storytold/photocraft/releases/tag/v0.24.6).
 
-## Packages
-(The creation of this list was assisted by GPT-6-Luna in Pi via the `openai-codex` provider)
-(Excludes packages fixed in https://github.com/NixOS/nixpkgs/pull/578434)
-- [x] `altair` — https://github.com/NixOS/nixpkgs/pull/579726
-- [x] `ankama-launcher` — https://github.com/NixOS/nixpkgs/pull/579729
-- [x] `apidog` — https://github.com/NixOS/nixpkgs/pull/579728
-- [x] `beyond-all-reason` — https://github.com/NixOS/nixpkgs/pull/579723
-- [x] `bloomrpc` — https://github.com/NixOS/nixpkgs/pull/579725
-- [x] `buckets` — https://github.com/NixOS/nixpkgs/pull/580198
-- [x] `buttercup-desktop` — https://github.com/NixOS/nixpkgs/pull/580199
-- [x] `cables` — https://github.com/NixOS/nixpkgs/pull/580194
-- [x] `caido-desktop` — https://github.com/NixOS/nixpkgs/pull/580195
-- [x] `capacities` — https://github.com/NixOS/nixpkgs/pull/580197
-- [x] `caprine-bin` — https://github.com/NixOS/nixpkgs/pull/590621
-- [ ] `chatzone-desktop`
-- [x] `cisco-packet-tracer_9` — https://github.com/NixOS/nixpkgs/pull/591343
-- [x] `clash-nyanpasu` — https://github.com/NixOS/nixpkgs/pull/591338
-- [ ] `clickup`
-- [x] `clockify` — https://github.com/NixOS/nixpkgs/pull/590105
-- [x] `cubelify` — https://github.com/NixOS/nixpkgs/pull/591337
-- [ ] `cura-appimage`
-- [ ] `dbgate`
-- [x] `deskreen` — https://github.com/NixOS/nixpkgs/pull/591336
-- [ ] `electron-mail`
-- [ ] `freelens-bin`
-- [ ] `ftb-app` — https://github.com/NixOS/nixpkgs/pull/599770
-- [ ] `gdevelop`
-- [ ] `golden-cheetah-bin`
-- [x] `gsender` — https://github.com/NixOS/nixpkgs/pull/590073
-- [x] `hamrs` — https://github.com/NixOS/nixpkgs/pull/580224
-- [x] `hamrs-pro` — https://github.com/NixOS/nixpkgs/pull/580225
-- [ ] `hamsket`
-- [ ] `handheld-daemon-ui`
-- [ ] `heynote`
-- [x] `hifile` — https://github.com/NixOS/nixpkgs/pull/595420
-- [ ] `hoppscotch`
-- [x] `httpie-desktop` — https://github.com/NixOS/nixpkgs/pull/582282
-- [ ] `hydralauncher`
-- [ ] `insomnia`
-- [ ] `jan`
-- [ ] `jet-pilot` — https://github.com/NixOS/nixpkgs/pull/590597
-- [x] `kchat` — https://github.com/NixOS/nixpkgs/pull/591334
-- [ ] `keet`
-- [x] `kirimoto` — https://github.com/NixOS/nixpkgs/pull/591330
-- [x] `kmeet` — https://github.com/NixOS/nixpkgs/pull/591310
-- [ ] `krunker`
-- [x] `ledger-live-desktop` — https://github.com/NixOS/nixpkgs/pull/591306
-- [x] `lens` — https://github.com/NixOS/nixpkgs/pull/590093
-- [x] `lmstudio` — https://github.com/NixOS/nixpkgs/pull/589665
-- [x] `lmstudio-bionic` — https://github.com/NixOS/nixpkgs/pull/590065
-- [ ] `losslesscut-bin`
-- [x] `lunar-client` — https://github.com/NixOS/nixpkgs/pull/590090
-- [ ] `lunatask`
-- [x] `mochi` — https://github.com/NixOS/nixpkgs/pull/591027
-- [ ] `mqttx`
-- [ ] `muffon`
-- [ ] `mycrypto`
-- [ ] `nosql-booster`
-- [ ] `nosql-workbench`
-- [x] `notable` — https://github.com/NixOS/nixpkgs/pull/590124
-- [x] `notesnook` — https://github.com/NixOS/nixpkgs/pull/591024
-- [ ] `p3x-onenote`
-- [x] `parsify` — https://github.com/NixOS/nixpkgs/pull/591009
-- [ ] `pinokio`
-- [ ] `pureref`
-- [ ] `qidi-slicer-bin`
-- [ ] `qidi-studio`
-- [ ] `quba`
-- [x] `railway-wallet` — https://github.com/NixOS/nixpkgs/pull/591003
-- [ ] `rambox` — https://github.com/NixOS/nixpkgs/pull/591001
-- [ ] `redact`
-- [ ] `saleae-logic-2`
-- [ ] `simplex-chat-desktop`
-- [ ] `snipaste`
-- [ ] `sonixd`
-- [ ] `sozi`
-- [ ] `spinshare`
-- [ ] `ssb-patchwork`
-- [x] `steam-rom-manager` — https://github.com/NixOS/nixpkgs/pull/590999
-- [ ] `sunsama`
-- [ ] `timeular`
-- [x] `trezor-suite` — https://github.com/NixOS/nixpkgs/pull/590997
-- [x] `trucky` — https://github.com/NixOS/nixpkgs/pull/590592
-- [ ] `tutanota-desktop`
-- [ ] `upscayl`
-- [ ] `vial`
-- [x] `vita3k` — https://github.com/NixOS/nixpkgs/pull/588506
-- [ ] `volanta`
-- [x] `wootility` — https://github.com/NixOS/nixpkgs/pull/590089
-- [ ] `wowup-cf`
-- [x] `xlights` — https://github.com/NixOS/nixpkgs/pull/589661
-- [ ] `xnviewmp` — https://github.com/NixOS/nixpkgs/pull/590995
-- [x] `zecwallet-lite` — https://github.com/NixOS/nixpkgs/pull/590589
-- [x] `zettlr` — https://github.com/NixOS/nixpkgs/pull/590992
+I've also updated craft-i18n to newer version. The craft-i18n is used both by photocraft and wordcraft so I chose the newer pinned version which is currently in wordcraft 0.21.0 that is present in nixpkgs  (https://github.com/storytold/wordcraft/blob/v0.21.0/craft-i18n.rev)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/578068
+GitHub: https://github.com/NixOS/nixpkgs/pull/603858
+base-commit: da641c0fc938a630e2b8d8ff34a4e3e4a1837b2b
