@@ -1,110 +1,56 @@
-From: =?utf-8?q?Dimitrije_Radojevi=C4=87?= <me@dimitrije.website>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oxcaml: 5.2.0+ox -> 5.4.0-ox9
-Date: Sun, 13 Dec 2026 22:50:21 +0000
-Message-ID: <602105.patch.92457283c508@nixpkgs.nixlore.dev>
-In-Reply-To: <602105@nixpkgs.nixlore.dev>
-References: <602105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-roborock: 7.26.1 -> 7.41.0
+Date: Thu, 17 Dec 2026 08:16:31 +0000
+Message-ID: <603555.c7799732272@nixpkgs.nixlore.dev>
+In-Reply-To: <603555@nixpkgs.nixlore.dev>
+References: <603555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602105/commits/92457283c5085aef3f08487a90c3443b62d159fe
-X-GitHub-Login: dimitrijer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603555#issuecomment-7799732272
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OxCaml moved to an OCaml 5.4-based release line. The current Jane Street
-v0.18 preview libraries require 5.4.0-ox9.
+## `nixpkgs-review` result
 
-Following upstream's default.nix: drop --enable-runtime5 (now the only
-runtime), set dontFixLibtool, and drop the vectorizer .dump.expected
-workaround.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Command: `nixpkgs-review pr 603555`
+Commit: `fd9ce1289551b896ea2e657b01234fc73208cf16`
+
 ---
- pkgs/by-name/ox/oxcaml/package.nix | 26 +++++++++++++++-----------
- 1 file changed, 15 insertions(+), 11 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ox/oxcaml/package.nix b/pkgs/by-name/ox/oxcaml/package.nix
-index 5b6f151c294b..a7669b338048 100644
---- a/pkgs/by-name/ox/oxcaml/package.nix
-+++ b/pkgs/by-name/ox/oxcaml/package.nix
-@@ -1,5 +1,5 @@
- # This derivation is based on upstream:
--# https://github.com/oxcaml/oxcaml/blob/2fa02927477e84914033bb252723bcd0bb56a5ec/default.nix
-+# https://github.com/oxcaml/oxcaml/blob/c4aac9393f6763c9697206a972e112eb89bcc244/default.nix
- {
-   lib,
-   stdenv,
-@@ -26,7 +26,8 @@
-   framePointers ? addressSanitizer,
-   multidomain ? false,
-   ocamltest ? true,
--  pollInsertion ? false,
-+  # configure only allows multiple domains with poll insertion enabled.
-+  pollInsertion ? multidomain,
-   stackChecks ? false,
-   warnError ? true,
-   syntaxQuotations ? false,
-@@ -65,22 +66,23 @@ let
-   mkFlag = bool: name: if bool then "--enable-${name}" else "--disable-${name}";
- 
-   effectiveStdenv = if addressSanitizer then clangStdenv else stdenv;
-+
-+  version = "5.4.0-ox9";
- in
- 
- effectiveStdenv.mkDerivation {
-   pname = "oxcaml";
--  version = "5.2.0+ox";
-+  inherit version;
- 
-   src = fetchFromGitHub {
-     owner = "oxcaml";
-     repo = "oxcaml";
--    # The 5.2.0minus-40 tag at time of writing.
--    rev = "2fa02927477e84914033bb252723bcd0bb56a5ec";
--    hash = "sha256-W5/JMiZJvelNtnQZ1KvkvgzsdxKls/0BPO4Zw/XRT6I=";
-+    # The 5.4.0-ox9 tag at time of writing.
-+    rev = "c4aac9393f6763c9697206a972e112eb89bcc244";
-+    hash = "sha256-9JcNBPHqfR4Ga+4G4cSH2unoeQaLYDtbMC4pSsGAAIM=";
-   };
- 
-   configureFlags = [
--    "--enable-runtime5"
-     "--cache-file=/dev/null"
-     "--with-objcopy=${llvm}/bin/llvm-objcopy"
-     "--enable-assembler-suitable-for-dissector=${llvm}/bin/llvm-mc"
-@@ -123,6 +125,10 @@ effectiveStdenv.mkDerivation {
-   separateDebugInfo = false;
-   setOutputFlags = false;
- 
-+  # Nothing here runs libtool, so stop configurePhase from rewriting
-+  # sys_lib_search_path in the checked-in build-aux/ltmain.sh.
-+  dontFixLibtool = true;
-+
-   postPatch = ''
-     substituteInPlace Makefile Makefile.ox \
-       --replace-fail 'SHELL = /usr/bin/env bash' 'SHELL = ${bash}/bin/bash'
-@@ -132,9 +138,6 @@ effectiveStdenv.mkDerivation {
-       testsuite/tests/typing-jkind-bounds/poly-variant-limit/test_ikinds.ml \
-       --replace-fail '/usr/bin/env bash' '${bash}/bin/bash'
- 
--    # Upstream has this file on main branch, empty.
--    touch oxcaml/tests/backend/vectorizer/test_register_compatible_vectorized.cmx.dump.expected
--
-     patchShebangs --build .
-   '';
- 
-@@ -178,10 +181,11 @@ effectiveStdenv.mkDerivation {
-   passthru = {
-     # Read by nixpkgs' findlib and the OCaml build-support helpers.
-     nativeCompilers = true;
--    inherit bootCompiler;
-+    inherit bootCompiler multidomain;
-   };
- 
-   meta = {
-+    branch = lib.versions.majorMinor version;
-     description = "Performance-focused fork of OCaml, home of Flambda 2";
-     homepage = "https://oxcaml.org/";
-     # Like OCaml itself: LGPL 2.1 with a linking exception.
+  ❌ 1 package failed to build:
+
+- tests.home-assistant-components.roborock
+
+  ✅ 2 packages built:
+
+- python314Packages.python-roborock
+- python313Packages.python-roborock
+
+---
+
+tests.home-assistant-components.roborock
+<pre>tests/components/roborock/test_diagnostics.py: 4 warnings
+tests/components/roborock/test_image.py: 58 warnings
+tests/components/roborock/test_init.py: 101 warnings
+tests/components/roborock/test_number.py: 24 warnings
+tests/components/roborock/test_select.py: 137 warnings
+tests/components/roborock/test_sensor.py: 60 warnings
+tests/components/roborock/test_switch.py: 168 warnings
+tests/components/roborock/test_time.py: 36 warnings
+tests/components/roborock/test_vacuum.py: 434 warnings
+  /nix/store/7sf32wwbwrkiaavk3b71d6xylaksdcjw-python3.14-python-roborock-7.41.0/lib/python3.14/site-packages/roborock/data/v1/v1_containers.py:276: DeprecationWarning: StatusV2.dock_state is deprecated and will be removed in a future release. Use StatusTrait.dock_state or get_dock_state instead.
+    return self.dock_state == RoborockDockState.charging
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------------------- snapshot report summary ----------------------------
+1 snapshot failed. 140 snapshots passed. 121 snapshots unused.
+
+Re-run pytest with --snapshot-update to delete unused snapshots.
+=========================== short test summary info ============================
+FAILED tests/components/roborock/test_sensor.py::test_sensors - AssertionError: assert [+ received] == [- snapshot]
+================ 1 failed, 310 passed, 2424 warnings in 19.24s =================</pre>
