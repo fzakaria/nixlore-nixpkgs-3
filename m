@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sigwood: 1.2.0 -> 1.2.1
-Date: Thu, 17 Dec 2026 14:51:07 +0000
-Message-ID: <603804.patch.1d089a823d44@nixpkgs.nixlore.dev>
-In-Reply-To: <603804@nixpkgs.nixlore.dev>
-References: <603804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [26.05] php: 8.3.37 -> 8.3.38, 8.4.28 -> 8.4.29, 8.5.13 -> 8.5.14, 8.2.36 -> 8.2.37
+Date: Thu, 17 Dec 2026 14:51:45 +0000
+Message-ID: <603800.r6393671019@nixpkgs.nixlore.dev>
+In-Reply-To: <603800@nixpkgs.nixlore.dev>
+References: <603800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603804/commits/1d089a823d446a8f9f2f91f2842041ce1841282d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603800#pullrequestreview-6393671019
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sigwood/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/si/sigwood/package.nix b/pkgs/by-name/si/sigwood/package.nix
-index 11c499885cc7..991bb9ec9f82 100644
---- a/pkgs/by-name/si/sigwood/package.nix
-+++ b/pkgs/by-name/si/sigwood/package.nix
-@@ -8,14 +8,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "sigwood";
--  version = "1.2.0";
-+  version = "1.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "helixmap";
-     repo = "sigwood";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-oNcrSXnDDs3NDXBxu8U93rdt8VXxYqwAXaq+6Ugr1cE=";
-+    hash = "sha256-w4RuirBtgTqkX99KF6q2eT+rpwXQg4WySU7yxuDZE+E=";
-   };
- 
-   pythonRelaxDeps = [ "pandas" ];
+The PR's base branch is set to `release-26.05`, and this PR causes 683 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-26.05`).
+If it does not cause a mass rebuild, this message can be ignored.
