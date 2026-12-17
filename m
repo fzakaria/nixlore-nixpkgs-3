@@ -1,32 +1,54 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "MishowHD" <MishowHD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] traefik: 3.8.0 -> 3.8.3, add adamcstephens as maintainer
-Date: Mon, 14 Dec 2026 14:52:07 +0000
-Message-ID: <602346.c7703071191@nixpkgs.nixlore.dev>
-In-Reply-To: <602346@nixpkgs.nixlore.dev>
-References: <602346@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencode: 2.5.1 -> 2.6.1
+Date: Thu, 17 Dec 2026 09:36:28 +0000
+Message-ID: <603606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602346#issuecomment-7703071191
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603606
+X-GitHub-Login: MishowHD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214145207.7lsbMegOM4DVmJLQ87UFgdYi0GmJmCm3bDZWs78QBmI@z>
+Message-ID: <20261217093628.QHPOKQL80qMRFyNhBvpE2S8yV6p2LUOLaxAkCFJUxgk@z>
 
-## `nixpkgs-review` result
+Diff: https://github.com/anomalyco/opencode/compare/v2.5.1...v2.6.1
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changelog: https://github.com/anomalyco/opencode/releases/tag/v2.6.1
 
-Command: `nixpkgs-review pr 602346 --additional-package traefik.tests`
-Commit: `8413ece35d2cfba1011b79db8e473e34b6c413cb`
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- traefik.tests.traefik
-
-  ✅ 1 package built:
-
-- traefik
+GitHub: https://github.com/NixOS/nixpkgs/pull/603606
+base-commit: 7c940bb893ef75e54001183e86dfcd9b5cb6770f
