@@ -1,15 +1,32 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "guitargeek" <guitargeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.11] godot_4_8: init at 4.8-stable
-Date: Thu, 17 Dec 2026 15:24:12 +0000
-Message-ID: <603384.merged.1797521052@nixpkgs.nixlore.dev>
-In-Reply-To: <603384@nixpkgs.nixlore.dev>
-References: <603384@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythia: fix the run path its plugins are found on
+Date: Thu, 17 Dec 2026 15:26:37 +0000
+Message-ID: <603815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603384
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603815
+X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as fe72c3da047a91629145c9123def8f1f275584de.
+Pythia opens its plugins by file name alone: libpythia8lhapdf6.so, once a PDF set of LHAPDF is asked for ("PDF:pSet = LHAPDF6:..."). They are then looked up on the run path of libpythia8, which Pythia's Makefile sets to "../lib:$(PREFIX_LIB)".
+
+On Linux, the fixup phase shrinks that to the directories of the libraries libpythia8 links. Its own directory is not one of them, so what was left was "../lib", relative to the working directory, and a program linked against Pythia stopped in its initialisation, unless LD_LIBRARY_PATH named Pythia's lib directory:
+
+```
+  PYTHIA Error in dlopen_plugin: libpythia8lhapdf6.so: cannot open
+  shared object file: No such file or directory
+  PYTHIA Error in BeamSetup::initPDFs: could not set up PDF for beam A
+  PYTHIA Abort from BeamSetup::initBeams: PDF initialization failed
+```
+
+On Darwin, the two directories with the colon between them are one run path entry, of a directory that does not exist.
+
+Make the run path the library's own directory: in the Makefile, and on ELF once more after the fixup.
+
+Assisted-by: Claude Fable 5.2
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603815
+base-commit: 8637fc0af97427746a7f523a4d4a7758064e2c31
