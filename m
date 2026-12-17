@@ -1,31 +1,30 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] irori-unwrapped: omit unwind tables to reduce size
-Date: Thu, 17 Dec 2026 15:12:32 +0000
-Message-ID: <603810.patch.965d51bd25a6@nixpkgs.nixlore.dev>
-In-Reply-To: <603810@nixpkgs.nixlore.dev>
-References: <603810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-monitor: 4.0.0 -> 4.0.2
+Date: Thu, 17 Dec 2026 15:13:20 +0000
+Message-ID: <603806.c7810497696@nixpkgs.nixlore.dev>
+In-Reply-To: <603806@nixpkgs.nixlore.dev>
+References: <603806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603810/commits/965d51bd25a6a34078af77b8e07534e31e37f799
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603806#issuecomment-7810497696
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ir/irori-unwrapped/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@iamanaws wants to merge this PR.
 
-diff --git a/pkgs/by-name/ir/irori-unwrapped/package.nix b/pkgs/by-name/ir/irori-unwrapped/package.nix
-index efdf373d9f99..336b60e31fca 100644
---- a/pkgs/by-name/ir/irori-unwrapped/package.nix
-+++ b/pkgs/by-name/ir/irori-unwrapped/package.nix
-@@ -97,7 +97,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     CARGO_PROFILE_RELEASE_LTO = "thin";
-   }
-   // lib.optionalAttrs stdenv.hostPlatform.isLinux {
--    RUSTFLAGS = "-C link-arg=-fuse-ld=lld -C link-arg=-Wl,--icf=safe -C link-arg=-Wl,-z,pack-relative-relocs";
-+    RUSTFLAGS = "-C link-arg=-fuse-ld=lld -C link-arg=-Wl,--icf=safe -C link-arg=-Wl,-z,pack-relative-relocs -C force-unwind-tables=no";
-   };
- 
-   nativeCheckInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: iamanaws is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
