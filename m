@@ -1,42 +1,36 @@
-From: "Marie Ramlow" <marie@marie.cologne>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fritz-exporter: 4.0.3 -> 4.1.0
-Date: Thu, 17 Dec 2026 14:48:27 +0000
-Message-ID: <603802.patch.92147926e7b3@nixpkgs.nixlore.dev>
-In-Reply-To: <603802@nixpkgs.nixlore.dev>
-References: <603802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopass-hibp: 1.17.6 -> 1.17.8
+Date: Thu, 17 Dec 2026 14:48:28 +0000
+Message-ID: <603788.c7809737451@nixpkgs.nixlore.dev>
+In-Reply-To: <603788@nixpkgs.nixlore.dev>
+References: <603788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603802/commits/92147926e7b37c7e96ef590e25c94c597dd2c013
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603788#issuecomment-7809737451
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pdreker/fritz_exporter/compare/fritzexporter-v4.0.3...fritzexporter-v4.1.0
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/pdreker/fritz_exporter/blob/fritzexporter-v4.1.0/CHANGELOG.md
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 603788`
+Commit: [`d577dab423f9cb7e0c942410fe90fc9a7cb3e234`](https://github.com/NixOS/nixpkgs/commit/d577dab423f9cb7e0c942410fe90fc9a7cb3e234) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d577dab423f9cb7e0c942410fe90fc9a7cb3e234..pull/603788/head))
+Merge: [`e07d5aa2bccd7231a3499c632eeb6e2f7b7e7067`](https://github.com/NixOS/nixpkgs/commit/e07d5aa2bccd7231a3499c632eeb6e2f7b7e7067)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/50079508607/attempts/1
+
 ---
- pkgs/by-name/fr/fritz-exporter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/fr/fritz-exporter/package.nix b/pkgs/by-name/fr/fritz-exporter/package.nix
-index 4246be6147de..67e5a921eb76 100644
---- a/pkgs/by-name/fr/fritz-exporter/package.nix
-+++ b/pkgs/by-name/fr/fritz-exporter/package.nix
-@@ -6,14 +6,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "fritz-exporter";
--  version = "4.0.3";
-+  version = "4.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pdreker";
-     repo = "fritz_exporter";
-     tag = "fritzexporter-v${finalAttrs.version}";
--    hash = "sha256-bt5ab3ozAISsM3NiUiOHhFdwXtopKaops3jps7Bu7UQ=";
-+    hash = "sha256-zGWCaBT4QUBULeXo6+CXqMgktPwXoTj2V50LDOvm9+Q=";
-   };
- 
-   postPatch = ''
+- gopass-hibp
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- gopass-hibp
