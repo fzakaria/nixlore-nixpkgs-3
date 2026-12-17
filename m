@@ -1,20 +1,21 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "np" <np@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/wezterm: init
-Date: Thu, 17 Dec 2026 22:30:11 +0000
-Message-ID: <599780.r6401448679@nixpkgs.nixlore.dev>
-In-Reply-To: <599780@nixpkgs.nixlore.dev>
-References: <599780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.libagent: 0.16.1 -> 0.16.2, python3Packages.trezor-agent: modernize
+Date: Thu, 17 Dec 2026 22:32:57 +0000
+Message-ID: <538899.c7823300022@nixpkgs.nixlore.dev>
+In-Reply-To: <538899@nixpkgs.nixlore.dev>
+References: <538899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#pullrequestreview-6401448679
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538899#issuecomment-7823300022
+X-GitHub-Login: np
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217223011.TuESJuU2h3XWkvOAN6sFW6o6A3pWbdmDLKQfoRN4xRg@z>
 
-Changes requested.
+> Hi, is there any progress on this? Happy to support maintaining the pkg if needed.
 
-The PR's base branch is set to `master`, but this PR causes 1421 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Hi,
+
+@vojczejk you're now added as a maintainer, what do you think of the PR?
+
+@mmahut does it look good?
