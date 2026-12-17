@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "benneti" <benneti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eduke32: 0-unstable-2026-11-26 -> 0-unstable-2026-12-12
-Date: Thu, 17 Dec 2026 18:51:38 +0000
-Message-ID: <603882.patch.818b69e7b1fb@nixpkgs.nixlore.dev>
-In-Reply-To: <603882@nixpkgs.nixlore.dev>
-References: <603882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-credential-gopass: 1.17.6 -> 1.17.8
+Date: Thu, 17 Dec 2026 18:52:30 +0000
+Message-ID: <603786.r6398029250@nixpkgs.nixlore.dev>
+In-Reply-To: <603786@nixpkgs.nixlore.dev>
+References: <603786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603882/commits/818b69e7b1fb90be38b218859a848376b36e1615
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603786#pullrequestreview-6398029250
+X-GitHub-Login: benneti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ed/eduke32/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ed/eduke32/package.nix b/pkgs/by-name/ed/eduke32/package.nix
-index 64fd056fff3d..67e7faa0470f 100644
---- a/pkgs/by-name/ed/eduke32/package.nix
-+++ b/pkgs/by-name/ed/eduke32/package.nix
-@@ -27,14 +27,14 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "eduke32";
--  version = "0-unstable-2026-11-26";
-+  version = "0-unstable-2026-12-12";
- 
-   src = fetchFromGitLab {
-     domain = "voidpoint.io";
-     owner = "terminx";
-     repo = "eduke32";
--    rev = "0baaeaab4d4169e6842a45002298b4458aff49a0";
--    hash = "sha256-oy/kGIXkVw6II/RMy+P79dw75iAevCggaTojgqQp36o=";
-+    rev = "1ca05156a456ee0a60a6a0cb1c73c814369bea8c";
-+    hash = "sha256-GBpewScV3yxEqWdpqqELKAiTUvIxWWCkR9f5XYSyFns=";
-     deepClone = true;
-     leaveDotGit = true;
-     postFetch = ''
+Reviewed-by: benneti <benneti@users.noreply.github.com>
