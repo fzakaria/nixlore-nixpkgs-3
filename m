@@ -1,45 +1,46 @@
 From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cinny-unwrapped: 5.0.2 -> 5.0.3
-Date: Thu, 17 Dec 2026 15:05:05 +0000
-Message-ID: <603808.patch.e129621280a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cinny-desktop: 5.0.2 -> 5.0.3
+Date: Thu, 17 Dec 2026 15:05:06 +0000
+Message-ID: <603808.patch.1676778d4ce2@nixpkgs.nixlore.dev>
 In-Reply-To: <603808@nixpkgs.nixlore.dev>
 References: <603808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603808/commits/e129621280a356c2adfcc2b11a974a267647a518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603808/commits/1676778d4ce28886f39f90944cfd5d938f2c3a04
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217150505.-JH3QiPVcZ6o-xKxDcSCtoe0KoRRnZRUcfd0OclQnTk@z>
+Message-ID: <20261217150506.3t4Czt-_xizHNpLsPjLHeMfGuDV9N0sG0hZmiMiD0_g@z>
 
-Changelog: https://github.com/cinnyapp/cinny/releases/tag/v5.0.3
+Changelog: https://github.com/cinnyapp/cinny-desktop/releases/tag/v5.0.3
 ---
- pkgs/by-name/ci/cinny-unwrapped/package.nix | 6 +++---
+ pkgs/by-name/ci/cinny-desktop/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ci/cinny-unwrapped/package.nix b/pkgs/by-name/ci/cinny-unwrapped/package.nix
-index ca9f8129b31e..d6a3386fbe74 100644
---- a/pkgs/by-name/ci/cinny-unwrapped/package.nix
-+++ b/pkgs/by-name/ci/cinny-unwrapped/package.nix
-@@ -7,17 +7,17 @@
- buildNpmPackage (finalAttrs: {
-   pname = "cinny-unwrapped";
-   # Remember to update cinny-desktop when bumping this version.
+diff --git a/pkgs/by-name/ci/cinny-desktop/package.nix b/pkgs/by-name/ci/cinny-desktop/package.nix
+index 6db8211f534b..16ff755a7d42 100644
+--- a/pkgs/by-name/ci/cinny-desktop/package.nix
++++ b/pkgs/by-name/ci/cinny-desktop/package.nix
+@@ -21,18 +21,18 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cinny-desktop";
 -  version = "5.0.2";
 +  version = "5.0.3";
  
-   # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "cinnyapp";
-     repo = "cinny";
+     repo = "cinny-desktop";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-xKZjBNrf5MXoqqMaE2W1pUeckDwSmD6IXDiFI8qnFHU=";
-+    hash = "sha256-qojg5Eni/pqwVWIZZo10ZmdD1ZVXnlOW34c6Wn4elK8=";
+-    hash = "sha256-3Dsi7SC09hVovv/VX4OJ97pXvge15Gevnfg+0uQTBa4=";
++    hash = "sha256-V/8IqlnCwVxCvrZQrPWiabzWgT2qX7Blnj367NNHnqM=";
    };
  
--  npmDepsHash = "sha256-lKqTL/XJlCrpCdfwi8xvPnQ0XaCXalAgFhWEFRQrCvI=";
-+  npmDepsHash = "sha256-oJFD5GDemkKL58gyIBSYcoeuf/urpEhCYk8muRuHths=";
+   sourceRoot = "${finalAttrs.src.name}/src-tauri";
  
-   # Skip rebuilding native modules since they're not needed for the web app
-   npmRebuildFlags = [
+-  cargoHash = "sha256-3FGOkBq+gZdWqqckvM7uAygX202KMXLjJrnvmgW+ns4=";
++  cargoHash = "sha256-iWvcMzEMqEfxmhx2nfNbddQ+uwKuEKXLdk8L98YV2/U=";
+ 
+   postPatch =
+     let
