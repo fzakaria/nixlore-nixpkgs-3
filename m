@@ -1,39 +1,17 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-mahjongg: 51.1 -> 51.2
-Date: Thu, 17 Dec 2026 18:59:15 +0000
-Message-ID: <603885.patch.edbc055bbb38@nixpkgs.nixlore.dev>
-In-Reply-To: <603885@nixpkgs.nixlore.dev>
-References: <603885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kew: 4.4.3 -> 4.4.5
+Date: Thu, 17 Dec 2026 18:59:20 +0000
+Message-ID: <603807.r6398132516@nixpkgs.nixlore.dev>
+In-Reply-To: <603807@nixpkgs.nixlore.dev>
+References: <603807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603885/commits/edbc055bbb387ed993fcf0bfede0793f05469117
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603807#pullrequestreview-6398132516
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://gitlab.gnome.org/GNOME/gnome-mahjongg/-/raw/51.2/NEWS
+Approved.
 
-diff: https://gitlab.gnome.org/GNOME/gnome-mahjongg/-/compare/51.1...51.2?
----
- pkgs/by-name/gn/gnome-mahjongg/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/gn/gnome-mahjongg/package.nix b/pkgs/by-name/gn/gnome-mahjongg/package.nix
-index 657ddf06e938..06e06cdcf4e0 100644
---- a/pkgs/by-name/gn/gnome-mahjongg/package.nix
-+++ b/pkgs/by-name/gn/gnome-mahjongg/package.nix
-@@ -19,11 +19,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-mahjongg";
--  version = "51.1";
-+  version = "51.2";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-mahjongg/${lib.versions.major finalAttrs.version}/gnome-mahjongg-${finalAttrs.version}.tar.xz";
--    hash = "sha256-LvmhzSRtjMyczSf6Q1+XKoHe+c8+zMTIgMu4kp/7iCE=";
-+    hash = "sha256-Ne34K5VQQVN+vGq//CvM0jeApdNPxQvEuMLRNTV5IeQ=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
