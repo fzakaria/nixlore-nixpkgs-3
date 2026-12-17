@@ -1,27 +1,27 @@
 From: "paumr" <paumr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Update hans to version 2.0.0 and harden the module
-Date: Thu, 17 Dec 2026 15:33:49 +0000
-Message-ID: <602901.rc4964651301@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 15:50:11 +0000
+Message-ID: <602901.rc4964898585@nixpkgs.nixlore.dev>
 In-Reply-To: <602901.patch.fa601926d53e@nixpkgs.nixlore.dev>
 References: <602901@nixpkgs.nixlore.dev> <602901.patch.fa601926d53e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602901#discussion_r4964651301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602901#discussion_r4964898585
 X-GitHub-Login: paumr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217153349.lookVwsfmoTFZpEjN9E8vDI9F__c3zu5rRctf40l1-M@z>
+Message-ID: <20261217155011.o_TDO08OksiMRE_XlZwRiuNdTQrkbNiUw_KxAay3eJk@z>
 
-> diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-> @@ -19,6 +19,11 @@
->    It drops the configuration wizard, renames the per-second hook `on-<cycle>-running` to `on-<cycle>-tick`, and changes the JSON-RPC wire, so a running server must be restarted after upgrading.
->    See the [release notes](https://github.com/pimalaya/comodoro/releases/tag/v3.0.0) and the [migration guide](https://github.com/pimalaya/comodoro/blob/v3.0.0/MIGRATION.md).
-> 
-> +- `hans` has been updated from 1.1 to 2.0.0, a rewrite in Rust that stays compatible with 1.1 clients and servers.
-> +  A passphrase is now required, and it is no longer accepted with `-p`; use `--passphrase-file` or the `HANS_PASSPHRASE` environment variable.
+> diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+> @@ -62,6 +62,14 @@
+>    Existing configurations that set `settings.oidc` without `enable` must
+>    now also set `settings.oidc.enable = true` to enable OIDC.
+>  
+> +- `hans` was updated to 2.0.0, a rewrite in Rust. The `services.hans` module changed with it:
+> +  - `passwordFile` is now required, since Hans 2.0.0 needs a passphrase. The file is passed to the service as a systemd credential, so it only needs to be readable by root.
 
-maybe we could reword this a bit clearer, and target it more towards the nix specific changes, e.g.:
-```
-Passphrases cannot be passed via `-p` anymore, instead use `services.hans.server.passwordFile` and `services.hans.client.<name>.passwordFile`.
-```
+> so it only needs to be readable by root.
+
+this does not sound like a USP. 
+Since this is the manual maybe also refer to `services.hans.server.passwordFile` etc?
