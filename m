@@ -1,18 +1,18 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] php85: 8.5.13 -> 8.5.14
-Date: Thu, 17 Dec 2026 14:46:33 +0000
-Message-ID: <603800.patch.e6fdc283418d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] php84: 8.4.28 -> 8.4.29
+Date: Thu, 17 Dec 2026 14:46:34 +0000
+Message-ID: <603800.patch.23e3ac72be22@nixpkgs.nixlore.dev>
 In-Reply-To: <603800@nixpkgs.nixlore.dev>
 References: <603800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603800/commits/e6fdc283418d841e2b5cc2fc40987bb4c779886c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603800/commits/23e3ac72be220482a3cc8b3f9c2884c16ec995d0
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://www.php.net/ChangeLog-8.php#8.5.14
+ChangeLog: https://www.php.net/ChangeLog-8.php#8.4.29
 Fixes the following vulns:
 * GHSA-6mvj-rw88-vq2q
 * GHSA-q3c8-9r63-7m6r
@@ -30,22 +30,23 @@ Fixes the following vulns:
 * GHSA-8w5p-3fr7-83xp
 * GHSA-m3cg-vcm6-v2vc
 
-(cherry picked from commit cf109a23bd94101403518064dbdd5ad8b6e54086)
+(cherry picked from commit 437058a7e4d6b232283cfcb3c38f81b7b1f94691)
 ---
  pkgs/development/interpreters/php/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index d4715f81c0ab..01bd5d7cfbdc 100644
+index 01bd5d7cfbdc..ac2147a30210 100644
 --- a/pkgs/development/interpreters/php/default.nix
 +++ b/pkgs/development/interpreters/php/default.nix
-@@ -81,7 +81,7 @@ in
-     hash = "sha256-sjqhvlt0YprWJP0BNlwOTfbYh4RzmD8zc0lDPvNJwfc=";
+@@ -77,8 +77,8 @@ in
+     hash = "sha256-eDe0PNThjbXerCHubwCGbkd5pwXy5U+uqDyKbPVv0dg=";
+   };
+   php84 = mkPhp {
+-    version = "8.4.28";
+-    hash = "sha256-sjqhvlt0YprWJP0BNlwOTfbYh4RzmD8zc0lDPvNJwfc=";
++    version = "8.4.29";
++    hash = "sha256-eJUQUG+RV7Z8hIyfFnTXL8/LNK7egOGGYNM2aeTa+fc=";
    };
    php85 = mkPhp {
--    version = "8.5.13";
--    hash = "sha256-R9UMNgFnhKSnHwGc17+inDHkvg3iLT+gYJWygKYpni8=";
-+    version = "8.5.14";
-+    hash = "sha256-WUYwOQMRtaVBTBCXYpDBx8zInf1lJ+qMqSh7ZkMJPFU=";
-   };
- }
+     version = "8.5.14";
