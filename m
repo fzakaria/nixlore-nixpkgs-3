@@ -9,9 +9,11 @@ X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217031035.ekTW9uvK674xNsh-5PYdOmvEnYNX6D7woyCe4YsSlgg@z>
+Message-ID: <20261217031035.if1GNQW2EgyVdmR5c64aFmCBFtsH0at7KGe0e4KDSic@z>
 
-Import wayland-session.nix into the dwl module
+Import wayland-session.nix into the dwl module. This might make dwl less "suckless" lol.
+
+I tested this on my machine.
 
 ## Things done
 
