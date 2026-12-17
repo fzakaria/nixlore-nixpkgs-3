@@ -1,24 +1,30 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_rocqPackages.ITree:_5.5.1_=E2=86=92_5.5.2?=
-Date: Thu, 17 Dec 2026 08:38:41 +0000
-Message-ID: <603524.rc4959388465@nixpkgs.nixlore.dev>
-In-Reply-To: <603524.rc4958403958@nixpkgs.nixlore.dev>
-References: <603524@nixpkgs.nixlore.dev> <603524.rc4958403958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.powerfox: 3.0.0 -> 3.0.0
+Date: Thu, 17 Dec 2026 08:39:08 +0000
+Message-ID: <603564.c7800252583@nixpkgs.nixlore.dev>
+In-Reply-To: <603564@nixpkgs.nixlore.dev>
+References: <603564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603524#discussion_r4959388465
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603564#issuecomment-7800252583
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocq-modules/jasmin/default.nix b/pkgs/development/rocq-modules/jasmin/default.nix
-> @@ -20,13 +20,15 @@
->      in
->      with lib.versions;
->      lib.switch coq.coq-version [
-> -      (case (range "9.0" "9.1") "2026.09.0")
-> +      (case (isEq "9.3") "2026.09.1")
-> +      (case (range "9.0" "9.1") "2026.09.1")
+## `nixpkgs-review` result
 
-No. There is a bug in 9.2.0, fixed in 9.3.0 (still there in 9.2.1).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603564`
+Commit: `006ec9b9ccf668793f3461dee6a54e5f2c7e2ecf`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- python314Packages.powerfox
+- python313Packages.powerfox
+- tests.home-assistant-components.powerfox
+- tests.home-assistant-components.powerfox_local
