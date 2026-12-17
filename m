@@ -1,74 +1,45 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ownCloud Infinite Scale through 8.2.4 File Extension Policy Bypass via Upload-Metadata
-Date: Thu, 17 Dec 2026 12:36:02 +0000
-Message-ID: <603709@nixpkgs.nixlore.dev>
+Subject: CryptX versions before 0.091_002 for Perl allow CPU exhaustion via an oversized modulus or public exponent in Crypt::PK::RSA import_key
+Date: Thu, 17 Dec 2026 12:36:05 +0000
+Message-ID: <603710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603710
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4034)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4035)
 
-## [CVE-2026-152884](https://tracker.security.nixos.org/suggestions/by-id/93976) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-152884))
+## [CVE-2026-151776](https://tracker.security.nixos.org/suggestions/by-id/93999) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-151776))
 
-**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+**CryptX versions before 0.091_002 for Perl allow CPU exhaustion via an oversized modulus or public exponent in Crypt::PK::RSA import_key**
+CryptX versions before 0.091_002 for Perl allow CPU exhaustion via an oversized modulus or public exponent in Crypt::PK::RSA import_key.
 
-**ownCloud Infinite Scale through 8.2.4 File Extension Policy Bypass via Upload-Metadata**
-ownCloud Infinite Scale (ocis) through 8.2.4 contains a policy bypass vulnerability in the proxy Policies middleware that trusts the client-supplied tus Upload-Metadata filename. Authenticated users with upload permission can send a WebDAV PUT for evil.exe with a harmless.txt metadata filename to bypass administrator-configured file extension policies.
+Crypt::PK::RSA provides RSA public key cryptography.
+
+A key given as a hash of hex strings, a JWK or an ssh-rsa key has each component converted to a number before its size is compared with a fixed buffer, 1024 bytes for the modulus and 128 bytes for the public exponent. The conversion takes time quadratic in the component's length, so an oversized one is rejected only after that time is spent. A DER or PEM key has no limit on its public exponent. It is accepted, and each later public key operation takes time proportional to the exponent's length.
+
+An attacker who can supply an RSA public key can make import_key, and each signature verification with a key it accepts, take seconds of CPU time.
 
 ### References
 
-- https://github.com/owncloud/ocis/blob/v8.2.4/services/proxy/pkg/middleware/policies.go#L67-L76 (`technical-description`)
-- [VulnCheck Advisory: ownCloud Infinite Scale through 8.2.4 File Extension Policy Bypass via Upload-Metadata](https://www.vulncheck.com/advisories/owncloud-infinite-scale-through-8.2.4-file-extension-policy-bypass-via-upload-metadata) (`third-party-advisory`)
+- https://metacpan.org/release/MIK/CryptX-0.092/changes (`release-notes`)
+- http://www.openwall.com/lists/oss-security/2026/12/15/4
+- https://github.com/DCIT/perl-CryptX/security/advisories/GHSA-qpmj-77hq-wc76 (`vendor-advisory`)
+- https://github.com/DCIT/perl-CryptX/commit/aa0f11c1485b031c5a0e7e568e5e160d0caa1989.patch (`patch`)
 
 ## Affected packages
 
-- `ocis` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ocis+in%3Atitle))
-  - 5.0.9@release-26.05
-- `ocis_5-bin` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ocis_5-bin+in%3Atitle))
-  - 5.0.9@master
-  - 5.0.9@release-26.05
-  - 5.0.9@release-26.11
-
-## Affected package maintainers
-
-@Ramblurr
+- `perlPackages.CryptX` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perlPackages.CryptX+in%3Atitle))
+  - 0.089@master
+  - 0.089@release-26.05
+  - 0.089@release-26.11
+- `perl5Packages.CryptX` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perl5Packages.CryptX+in%3Atitle))
+  - 0.089@master
+  - 0.089@release-26.05
+  - 0.089@release-26.11
 
 # Next steps
 
@@ -76,4 +47,4 @@ ownCloud Infinite Scale (ocis) through 8.2.4 contains a policy bypass vulnerabil
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/603709
+GitHub: https://github.com/NixOS/nixpkgs/issues/603710
