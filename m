@@ -1,22 +1,56 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "Shrub24" <Shrub24@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/release-small: add ncdu
-Date: Thu, 17 Dec 2026 00:40:35 +0000
-Message-ID: <597623.c7790733746@nixpkgs.nixlore.dev>
-In-Reply-To: <597623@nixpkgs.nixlore.dev>
-References: <597623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Opentodo
+Date: Thu, 17 Dec 2026 00:44:30 +0000
+Message-ID: <603465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597623#issuecomment-7790733746
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603465
+X-GitHub-Login: Shrub24
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217004035.nrcPdIGJiZuIm_W9mPc0owVzl7ZpkoY-ygAodoABLyo@z>
 
-clang is a mass-rebuild, so at least the default clang should be only updated via staging cycles and will always be cached on master/small. it looks like ncdu depends on clang 22 via zig 0.17, which can change on master, but presumably does not rebuild very often? it should only really be rebuilt if someone makes changes to clang on master that are conditional on version, which is really not that common.
+OpenTodo is a self-hosted, offline-first task manager under AGPL-3.0, a single Go server with an embedded web app. Users install the web app on their phones, and the server also offers CalDAV and MCP, and also ships ot, a command-line client.
 
-> You mean you'd neither include clang itself? Even if that speeds up countless packages builds on systems running on -small?
+## Things done
+The PR adds:
+- opentodo: the server (cmd/opentodo), with the web app built from source and embedded.
+- opentodo-cli: the ot client (cmd/ot). It takes its version, source and vendorHash from opentodo
+- services.opentodo: a NixOS module with a VM test.
+- maintainer entry
 
-given that it is only for the small number of users who critically depend on a tool using the non-default clang, yes. it certainly doesn't make sense to pick and choose clang versions that way.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-the small channels are meant to update fast. blocking release-small on a big-parallel build is imo a bad idea, given our aarch64-linux big-parallel is chronically underresourced. that could very easily add hours to a channel update on the -small channels, which is antithetical to the point.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603465
+base-commit: 507e6457747f16ce69cffdc8030db6e88ee88f70
