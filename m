@@ -1,17 +1,17 @@
 From: "paumr" <paumr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Update hans to version 2.0.0 and harden the module
-Date: Thu, 17 Dec 2026 15:50:11 +0000
-Message-ID: <602901.rc4964898585@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 15:53:02 +0000
+Message-ID: <602901.rc4964941843@nixpkgs.nixlore.dev>
 In-Reply-To: <602901.patch.f95c62938f46@nixpkgs.nixlore.dev>
 References: <602901@nixpkgs.nixlore.dev> <602901.patch.f95c62938f46@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602901#discussion_r4964898585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602901#discussion_r4964941843
 X-GitHub-Login: paumr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217155011.4vFUYCrs9iSil3YDG_AwUPXWRcFlDzlPBQNYG6Q8t44@z>
+Message-ID: <20261217155302.rI0vYSy_bTx9fCc3eLMF36d7onF4VLOSeGXtp1D4vLA@z>
 
 > diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
 > @@ -62,6 +62,14 @@
@@ -20,8 +20,8 @@ Message-ID: <20261217155011.4vFUYCrs9iSil3YDG_AwUPXWRcFlDzlPBQNYG6Q8t44@z>
 >  
 > +- `hans` was updated to 2.0.0, a rewrite in Rust. The `services.hans` module changed with it:
 > +  - `passwordFile` is now required, since Hans 2.0.0 needs a passphrase. The file is passed to the service as a systemd credential, so it only needs to be readable by root.
+> +  - The services run as the dynamic user `hans-service` with only `CAP_NET_RAW` and `CAP_NET_ADMIN`, instead of starting as root and switching to the `hans` user.
 
-> so it only needs to be readable by root.
+> instead of starting as root and switching to the `hans` user.
 
-this does not sound like a USP. 
-Since this is the manual maybe also refer to `services.hans.server.passwordFile` etc?
+same as above, maybe remove this part?
