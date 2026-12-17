@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iodine: 0.8.0 -> 0.9.1
-Date: Thu, 17 Dec 2026 22:38:53 +0000
-Message-ID: <598749.c7823444788@nixpkgs.nixlore.dev>
-In-Reply-To: <598749@nixpkgs.nixlore.dev>
-References: <598749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] verus: init at 0.2026.12.06.d8ac11a
+Date: Thu, 17 Dec 2026 22:39:26 +0000
+Message-ID: <595697.c7823458149@nixpkgs.nixlore.dev>
+In-Reply-To: <595697@nixpkgs.nixlore.dev>
+References: <595697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598749#issuecomment-7823444788
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#issuecomment-7823458149
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-[056](https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/50168417499/job/154709790269#step:6:1058)
-  iodine>  5/12 iodine:common           FAIL            0.01s   exit status 1
-  iodine> >>> ASAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1 MESON_TEST_ITERATION=1 MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 MALLOC_PERTURB_=243 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 /build/source/build/test_common
-  iodine>  ✀
-  iodine> Running suite(s): common
-  iodine> 75%: Checks: 12, Failures: 3, Errors: 0
-  iodine> ../tests/common.c:209:F:Common:test_parse_format_ipv4:0: Assertion 'get_addr(host, 53, 2, 0, &addr, &addrlen) == 0' failed: get_addr(host, 53, 2, 0, &addr, &addrlen) == -1, 0 == 0
-  iodine> ../tests/common.c:229:F:Common:test_parse_format_ipv4_listen_all:0: Assertion 'get_addr(host, 53, 2, 0, &addr, &addrlen) == 0' failed: get_addr(host, 53, 2, 0, &addr, &addrlen) == -1, 0 == 0
-  iodine> ../tests/common.c:279:F:Common:test_parse_format_ipv4_mapped_ipv6:0: Assertion 'get_addr(v4mapped, 53, 10, 0, &addr, &addrlen) == 0' failed: get_addr(v4mapped, 53, 10, 0, &addr, &addrlen) == -1, 0 == 0
-  iodine> 
-  iodine>
-```
+> It's simple. more Comments and enable checking. `doCheck = true;` is default for `buildRustPackages`. So, just delete the `doCheck` entry.
+
+It was not simple and deleting the `doCheck` entry was nowhere near enough, but it's enabled now, if you want to check the updated version
