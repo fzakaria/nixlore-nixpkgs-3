@@ -1,51 +1,47 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "Henri Menke" <henri@henrimenke.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sccache: fix static build
-Date: Thu, 17 Dec 2026 11:48:45 +0000
-Message-ID: <603649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sccache: fix static build
+Date: Thu, 17 Dec 2026 11:48:46 +0000
+Message-ID: <603649.patch.850838c379c2@nixpkgs.nixlore.dev>
+In-Reply-To: <603649@nixpkgs.nixlore.dev>
+References: <603649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603649/commits/850838c379c2a0b53310ff7588aa644499e1dc8d
 X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ap-1 enabled the tests for sccache in https://github.com/NixOS/nixpkgs/pull/601084, but one test doesn't work when sccache is built as a static binary.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603649
-base-commit: 2ace87242c9552268cebb4715f762fdfbd0deb90
+ pkgs/by-name/sc/sccache/package.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/by-name/sc/sccache/package.nix b/pkgs/by-name/sc/sccache/package.nix
+index 58dd38cb9150..3bc527f94dae 100644
+--- a/pkgs/by-name/sc/sccache/package.nix
++++ b/pkgs/by-name/sc/sccache/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   fetchFromGitHub,
+   fetchpatch,
+   rustPlatform,
+@@ -71,6 +72,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     cacert
+   ];
+ 
++  checkFlags = [
++    "--exact"
++  ] ++ lib.optionals stdenv.hostPlatform.isStatic [
++    # ldd failed on a non-ET_EXEC elf
++    "--skip=compiler::rust::test_toolchain_package_through_symlinked_libdir"
++  ];
++
++  cargoTestFlags = [
++    "--no-fail-fast"
++  ];
++
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+ 
