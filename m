@@ -1,40 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] muffin: 6.8.8 -> 6.8.9
-Date: Thu, 17 Dec 2026 02:21:47 +0000
-Message-ID: <603486.patch.7d9d2b94c328@nixpkgs.nixlore.dev>
-In-Reply-To: <603486@nixpkgs.nixlore.dev>
-References: <603486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {redshift,gammastep}: move to pkgs/by-name, convert to finalAttrs, clean up args
+Date: Thu, 17 Dec 2026 02:23:29 +0000
+Message-ID: <603480.c7792762341@nixpkgs.nixlore.dev>
+In-Reply-To: <603480@nixpkgs.nixlore.dev>
+References: <603480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603486/commits/7d9d2b94c3286140aca8c1d0ed3f14a25fe31f3c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603480#issuecomment-7792762341
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mu/muffin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mu/muffin/package.nix b/pkgs/by-name/mu/muffin/package.nix
-index 516a3dd77367..01ef9689c6fc 100644
---- a/pkgs/by-name/mu/muffin/package.nix
-+++ b/pkgs/by-name/mu/muffin/package.nix
-@@ -46,7 +46,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "muffin";
--  version = "6.8.8";
-+  version = "6.8.9";
- 
-   outputs = [
-     "out"
-@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "linuxmint";
-     repo = "muffin";
-     rev = finalAttrs.version;
--    hash = "sha256-opQ445w/er8ifWkboXIEbNlPhKNJItkWy8CkjZZp9qo=";
-+    hash = "sha256-NHzuIQZSWyHSdhxr+8XcHdBfasyof6wF7s6WDpHxeKc=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bda747a`](https://github.com/Defelo/nixpkgs-review-gha/commit/bda747a41a2100557c257fc24e49c0ae3b0d7c70))
+
+Command: `nixpkgs-review pr 603480 --tests`
+Commit: [`93d7db56a565a2e286c1365e8d08043e967a0a5b`](https://github.com/NixOS/nixpkgs/commit/93d7db56a565a2e286c1365e8d08043e967a0a5b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/93d7db56a565a2e286c1365e8d08043e967a0a5b..pull/603480/head))
+Merge: [`781881e5efdc9e3150149341748d0b9660836d96`](https://github.com/NixOS/nixpkgs/commit/781881e5efdc9e3150149341748d0b9660836d96)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/49956607193/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- gammastep
+- redshift
+- better-control
+- smart-wallpaper
+- CuboCore.coretoppings
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- gammastep
+- redshift
+- better-control
+- CuboCore.coretoppings
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- gammastep
+- redshift
