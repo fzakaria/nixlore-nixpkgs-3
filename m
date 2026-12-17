@@ -1,79 +1,40 @@
 From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] irori-unwrapped: 1.6.5 -> 1.6.7
-Date: Thu, 17 Dec 2026 15:12:30 +0000
-Message-ID: <603810.patch.67f1e0f548d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] irori-unwrapped: add protontricks to wrapper
+Date: Thu, 17 Dec 2026 15:12:31 +0000
+Message-ID: <603810.patch.0edc4043e828@nixpkgs.nixlore.dev>
 In-Reply-To: <603810@nixpkgs.nixlore.dev>
 References: <603810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603810/commits/67f1e0f548d4475b115cc2d866abd367fea26df2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603810/commits/0edc4043e828953ad0bf3ade43e5bbf3840f26cf
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/irori-app/irori/compare/v1.6.5...v1.6.7
-
-Changelog: https://github.com/irori-app/irori/releases/tag/v1.6.7
 ---
- pkgs/by-name/ir/irori-unwrapped/package.nix | 19 ++++++++-----------
- 1 file changed, 8 insertions(+), 11 deletions(-)
+ pkgs/by-name/ir/irori-unwrapped/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/by-name/ir/irori-unwrapped/package.nix b/pkgs/by-name/ir/irori-unwrapped/package.nix
-index d721d5b493f2..e2aa350db0d1 100644
+index e2aa350db0d1..efdf373d9f99 100644
 --- a/pkgs/by-name/ir/irori-unwrapped/package.nix
 +++ b/pkgs/by-name/ir/irori-unwrapped/package.nix
-@@ -53,7 +53,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "irori-unwrapped";
--  version = "1.6.5";
-+  version = "1.6.7";
- 
-   __structuredAttrs = true;
- 
-@@ -61,7 +61,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "irori-app";
-     repo = "irori";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-W/l3E7ccP+wu7z8Dqo29ZOBHJNAhmR02gImLrLWc6tw=";
-+    hash = "sha256-Wf17gerGLBAiXCqMEz9ZpIsNdi3n5X6EP69ShlPfov4=";
-   };
- 
-   nativeBuildInputs = [
-@@ -89,7 +89,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     webkitgtk_4_1
-   ];
- 
--  cargoHash = "sha256-TWZwo3cxGHxm1/Fo0/UYWV8VJ6w9UDmqllElyVtcKWo=";
-+  cargoHash = "sha256-wTXEgLhdlmVbdCPmBqc38wS0r0Bj10AqBkBOIyPx24M=";
- 
-   env = {
-     CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "16";
-@@ -110,13 +110,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   doCheck = !stdenv.hostPlatform.isDarwin;
- 
-   checkFlags = [
--    "--skip=allocator::tests::linux_mimalloc_disables_thp_without_prctl_thp_disable"
--    "--skip=sync::tests::syncs_with_another_device_through_a_folder"
--    "--skip=aurelia::tests::cli_wrapper_parses_all_json_commands_and_streams_progress"
--    "--skip=aurelia::tests::steam_store_ops_and_automatic_vac_fallback_end_to_end"
--    "--skip=workshop::tests::workshop_adapter_roundtrips_browse_status_subscribe_and_unsubscribe"
--    "--skip=install::update::tests::streaming_update_space_uses_largest_staged_file_not_sum_of_replacements"
--    "--skip=palette::tests::ui::finds_games_by_search_and_follows_the_running_ones"
-+    "--skip"
-+    "allocator::tests::linux_mimalloc_disables_thp_without_prctl_thp_disable"
-+    "--skip"
-+    "install::update::tests::streaming_update_space_uses_largest_staged_file_not_sum_of_replacements"
-   ];
- 
-   postInstall =
-@@ -209,7 +206,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   cargoTestFlags = [ "--workspace" ] ++ lib.optionals (!withWebLogin) [ "--exclude=irori-sign-in" ];
- 
-   checkType = "ci";
--  dontUseCargoParallelTests = true;
-+  useNextest = true;
-   dontWrapGApps = true;
- 
-   passthru = {
+@@ -30,6 +30,7 @@
+   perl,
+   pkg-config,
+   procps,
++  protontricks,
+   pulseaudio,
+   python3,
+   rustPlatform,
+@@ -190,6 +191,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+               umu-launcher # Proton games
+             ]
+           )
++        } ${
++          lib.optionalString (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64)
++            "--suffix PATH : ${lib.makeBinPath [ protontricks ]}"
+         }
+     ''
+     + lib.optionalString stdenv.hostPlatform.isLinux ''
