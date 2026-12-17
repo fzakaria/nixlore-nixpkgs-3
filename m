@@ -1,24 +1,19 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "vpayno" <vpayno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] wine64: build with LLVM from Nixpkgs instead of a binary distribution
-Date: Sun, 06 Dec 2026 15:15:51 +0000
-Message-ID: <598316.rc4817382820@nixpkgs.nixlore.dev>
-In-Reply-To: <598316.patch.f4fe4e1972cc@nixpkgs.nixlore.dev>
-References: <598316@nixpkgs.nixlore.dev> <598316.patch.f4fe4e1972cc@nixpkgs.nixlore.dev>
+Subject: Re: linux: aggregateModules fails when external kernel modules lack .ko.cer files
+Date: Thu, 17 Dec 2026 03:09:20 +0000
+Message-ID: <575192.c7793627490@nixpkgs.nixlore.dev>
+In-Reply-To: <575192@nixpkgs.nixlore.dev>
+References: <575192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598316#discussion_r4817382820
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575192#issuecomment-7793627490
+X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261206151551.2Bv04E5ZbgN4Ci6KxeHnhLTm7mwYRTeh4fRV_Tnw-Qg@z>
 
-> diff --git a/pkgs/applications/emulators/wine/base.nix b/pkgs/applications/emulators/wine/base.nix
-> @@ -302,6 +302,9 @@ stdenv.mkDerivation (
->      # Just here to avoid rebuilds for now.
->      env.NIX_CFLAGS_COMPILE = "";
->  
-> +    # Wine uses, e.g., `arm64ec-windows` instead of `arm64ec-w64-mingw32`, which causes tons of wrapper warnings.
-> +    NIX_CC_WRAPPER_SUPPRESS_TARGET_WARNING = stdenv.hostPlatform.isAarch64;
+these are ready for review:
 
-Could this live in `env` for consistency?
+- https://github.com/NixOS/nixpkgs/pull/599088: veikk-linux-driver
+- https://github.com/NixOS/nixpkgs/pull/588465: rtl8821cu
+- https://github.com/NixOS/nixpkgs/pull/588440: qc71_laptop
