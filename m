@@ -1,15 +1,15 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "damhiya" <damhiya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: update releaser keyring
-Date: Thu, 17 Dec 2026 16:20:45 +0000
-Message-ID: <603823.merged.1797524445@nixpkgs.nixlore.dev>
-In-Reply-To: <603823@nixpkgs.nixlore.dev>
-References: <603823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/46] Add coq Matrix package 8.18
+Date: Thu, 17 Dec 2026 16:23:14 +0000
+Message-ID: <373307.c7812612998@nixpkgs.nixlore.dev>
+In-Reply-To: <373307@nixpkgs.nixlore.dev>
+References: <373307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603823
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373307#issuecomment-7812612998
+X-GitHub-Login: damhiya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54e3979e3eafe03d35bb06ec0c798ef8bb07d225.
+@RungChungo it seems that you assigned me as a maintainer of this package by mistake! Will you take the maintainer position?
