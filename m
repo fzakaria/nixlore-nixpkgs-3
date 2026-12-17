@@ -1,28 +1,17 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchgit: miscellaneous tidying
-Date: Thu, 17 Dec 2026 23:27:58 +0000
-Message-ID: <595660.rc4970699963@nixpkgs.nixlore.dev>
-In-Reply-To: <595660.rc4958937593@nixpkgs.nixlore.dev>
-References: <595660@nixpkgs.nixlore.dev> <595660.rc4958937593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] verus: init at 0.2026.12.06.d8ac11a
+Date: Thu, 17 Dec 2026 23:29:09 +0000
+Message-ID: <595697.rc4970710454@nixpkgs.nixlore.dev>
+In-Reply-To: <595697.rc4970394391@nixpkgs.nixlore.dev>
+References: <595697@nixpkgs.nixlore.dev> <595697.rc4970394391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595660#discussion_r4970699963
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#discussion_r4970710454
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217232758.5RCK4SFgEQGFAT3sHunIvahOk7VmKCM4-6VOkZctUAg@z>
 
-> diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
-> @@ -316,6 +316,15 @@ make_deterministic_repo(){
-> [...]
->      (
->      cd "$repo"
-> +
-> +    # Detect and fail if the repo uses reftables, as this function doesn't
-> +    # (yet) make those deterministic.
-> +    if [[ -e .git/reftable ]]; then
-> +        echo 'cannot make a reftable-based Git repository deterministic' >&2
-> +        echo 'consider setting `GIT_DEFAULT_REF_FORMAT=files` in your derivation environment' >&2
+> diff --git a/pkgs/by-name/ve/verus/package.nix b/pkgs/by-name/ve/verus/package.nix
 
-Good suggestion!
+It's a separate `cargo run` for the manifest generator, so `cargoBuildFlags` doesn't apply to it. I dropped `--release` since the generator isn't installed.
