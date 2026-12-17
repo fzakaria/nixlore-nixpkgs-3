@@ -1,15 +1,16 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "womeier" <womeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] verus-bin: init at version 0.2025.08.23.bb6fd4e
-Date: Thu, 17 Dec 2026 18:20:49 +0000
-Message-ID: <452386.closed.1797531649@nixpkgs.nixlore.dev>
-In-Reply-To: <452386@nixpkgs.nixlore.dev>
-References: <452386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocqPackages.wasmcert: release v2.2.2
+Date: Thu, 17 Dec 2026 18:20:59 +0000
+Message-ID: <603833.c7816263662@nixpkgs.nixlore.dev>
+In-Reply-To: <603833@nixpkgs.nixlore.dev>
+References: <603833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452386
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603833#issuecomment-7816263662
+X-GitHub-Login: womeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+green here and "green" at https://github.com/rocq-community/coq-nix-toolbox/pull/558
+@vbgl
