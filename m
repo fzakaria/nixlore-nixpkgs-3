@@ -1,32 +1,33 @@
-From: "MarkRijckenberg" <MarkRijckenberg@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steamwebhelper crashloops due to reading /run/current-system/sw/lib/libbeidpkcs11.so from ~/.pki/nssdb/pkcs11.txt on NixOS 24.05.20240323.44d0940 (Uakari) x86_64
-Date: Thu, 17 Dec 2026 23:18:12 +0000
-Message-ID: <298662.c7824294801@nixpkgs.nixlore.dev>
-In-Reply-To: <298662@nixpkgs.nixlore.dev>
-References: <298662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flann: disable parallel checking
+Date: Thu, 17 Dec 2026 23:18:13 +0000
+Message-ID: <603982.c7824294973@nixpkgs.nixlore.dev>
+In-Reply-To: <603982@nixpkgs.nixlore.dev>
+References: <603982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298662#issuecomment-7824294801
-X-GitHub-Login: MarkRijckenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603982#issuecomment-7824294973
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Verified, not just written:
-- Generated as a real unified diff from the eID v5.2.2 source after applying all changes programmatically (every replacement asserted to match exactly once).
-- patch -p1 --dry-run succeeds against v5.2.2 (the version nixpkgs ships today).
-- patch -p1 --dry-run also succeeds against v6.0.0 (the newest upstream tag), with only line-number offsets.
-Hunks:
-Hunk	What it fixes
-@@ -69	CConfig::Init: never throws; corrected inverted getpwuid_r check
-@@ -178	GetStringInt(location): returns L"" instead of throwing EIDMW_CONF
-@@ -187	GetStringInt(name, section): plain USER→SYSTEM fallback, no try/catch
-@@ -230, @@ -263	GetString: default-fallback without exceptions
-@@ -290 … @@ -344	GetLong overloads: LONG_MIN means "not found", no throw
-@@ -472	eidmw_config_get_log_level: fixed inverted wstring::compare logic
-Apply with:
-patch -p1 < /tmp/configuration.cpp.patch   # from the eid-mw source root
-Not done: compiling the patched module or re-running the Steam experiment against the patched build - the patch is verified to apply, not yet verified at runtime. That is the next step if you want it.
-Build · SubQ Savant 1.4 Free · 2m 18s · 88.8 tok/s
+## `nixpkgs-review` result
 
-[configuration.cpp.patch](https://github.com/user-attachments/files/36522970/configuration.cpp.patch)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603982 --package flann.passthru.tests --package flann`
+Commit: `ed21cff7c997641705f0570180d01860b6db633f`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 tests built:
+
+- flann.passthru.tests.flann-python
+- flann.passthru.tests.pkg-config
+- flann.passthru.tests.flann-clang
+
+  ✅ 1 package built:
+
+- flann
