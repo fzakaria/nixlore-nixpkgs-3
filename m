@@ -1,16 +1,17 @@
-From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] croc: 11.6.8 -> 11.7.3
-Date: Thu, 17 Dec 2026 09:49:21 +0000
-Message-ID: <602968.c7801977010@nixpkgs.nixlore.dev>
-In-Reply-To: <602968@nixpkgs.nixlore.dev>
-References: <602968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.simple-parsing: 0.1.9 -> 0.1.10
+Date: Thu, 17 Dec 2026 09:49:34 +0000
+Message-ID: <603246.r6388777366@nixpkgs.nixlore.dev>
+In-Reply-To: <603246@nixpkgs.nixlore.dev>
+References: <603246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602968#issuecomment-7801977010
-X-GitHub-Login: jon-garmilla-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603246#pullrequestreview-6388777366
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kaynetik  thanks for adressing to me, I appreciate it . However, could you explain it a little more in detail ? 
-I am new on this so I would like to improve . If you willing to explain in more detail contact  me via mail or any other media
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
