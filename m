@@ -1,86 +1,65 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.python-sbom-backend: init at 0.1.1
-Date: Thu, 17 Dec 2026 00:27:01 +0000
-Message-ID: <603463.patch.ff85abc30797@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.python-sbom: 0.5.0 -> 0.6.0
+Date: Thu, 17 Dec 2026 00:27:02 +0000
+Message-ID: <603463.patch.c08eb86dc4f8@nixpkgs.nixlore.dev>
 In-Reply-To: <603463@nixpkgs.nixlore.dev>
 References: <603463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603463/commits/ff85abc3079775d95539ed69e6899c5e7e7c7eec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603463/commits/c08eb86dc4f864e10e927461177afada13872b36
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-sbom-backend/default.nix           | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-sbom-backend/default.nix
+Diff: https://github.com/tox-dev/python-sbom/compare/0.5.0...0.6.0
 
-diff --git a/pkgs/development/python-modules/python-sbom-backend/default.nix b/pkgs/development/python-modules/python-sbom-backend/default.nix
-new file mode 100644
-index 000000000000..acb478e472f5
---- /dev/null
-+++ b/pkgs/development/python-modules/python-sbom-backend/default.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  flit-core,
-+  pytest-mock,
-+  pytestCheckHook,
-+  python-sbom,
-+  uv-build,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "python-sbom-backend";
-+  version = "0.1.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "tox-dev";
-+    repo = "python-sbom";
-+    tag = "python-sbom-backend/${finalAttrs.version}";
-+    hash = "sha256-4cHWuOm3nABz8Kx0XCG9GwZsdusHzFv17CMDZrwJvjc=";
-+  };
-+
-+  sourceRoot = "${finalAttrs.src.name}/python-sbom-backend";
-+
-+  build-system = [ uv-build ];
-+
-+  nativeCheckInputs = [
-+    flit-core
-+    pytest-mock
-+    pytestCheckHook
-+  ];
-+
-+  pytestFlags = [
-+    "-p"
-+    "no:cacheprovider"
-+  ];
-+
-+  pythonImportsCheck = [ "python_sbom_backend" ];
-+
-+  meta = {
-+    description = "Build backend for python-sbom";
-+    homepage = "https://github.com/tox-dev/python-sbom";
-+    license = lib.licenses.mit;
-+    inherit (python-sbom.meta) maintainers;
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f4aac9b95c65..a2a3fe925863 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17621,6 +17621,8 @@ self: super: with self; {
+Changelog: https://github.com/tox-dev/python-sbom/releases/tag/0.6.0
+---
+ pkgs/development/python-modules/python-sbom/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-sbom/default.nix b/pkgs/development/python-modules/python-sbom/default.nix
+index 7cbbd9ccd3a0..a766ffca125d 100644
+--- a/pkgs/development/python-modules/python-sbom/default.nix
++++ b/pkgs/development/python-modules/python-sbom/default.nix
+@@ -20,6 +20,7 @@
+   poetry-core,
+   pytest-mock,
+   pytestCheckHook,
++  python-sbom-backend,
+   scikit-build-core,
+   setuptools,
+   spdx-tools,
+@@ -30,14 +31,14 @@
  
-   python-sbom = callPackage ../development/python-modules/python-sbom { inherit (pkgs) cmake; };
+ buildPythonPackage (finalAttrs: {
+   pname = "python-sbom";
+-  version = "0.5.0";
++  version = "0.6.0";
+   pyproject = true;
  
-+  python-sbom-backend = callPackage ../development/python-modules/python-sbom-backend { };
+   src = fetchFromGitHub {
+     owner = "tox-dev";
+     repo = "python-sbom";
+     tag = finalAttrs.version;
+-    hash = "sha256-+Hm571vb/5aiSO6DGw/veL8ipW20m3oBTflETaL3vik=";
++    hash = "sha256-w/ICGLbhNnLTKeImwalPAZmBa6AtX0ZR13aExOjNFWI=";
+   };
+ 
+   postPatch = ''
+@@ -97,11 +98,14 @@ buildPythonPackage (finalAttrs: {
+     gitMinimal
+     meson-python
+     poetry-core
++    python-sbom-backend
+     scikit-build-core
+     uv-build
+     versionCheckHook
+   ];
+ 
++  env.EXAMPLE_BACKEND = "flit_core";
 +
-   python-secp256k1-cardano = callPackage ../development/python-modules/python-secp256k1-cardano { };
- 
-   python-slugify = callPackage ../development/python-modules/python-slugify { };
+   disabledTestPaths = [
+     # Require unpackaged build system dependencies
+     "tests/examples/cibuildwheel"
