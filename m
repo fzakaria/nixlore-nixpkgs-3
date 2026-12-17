@@ -1,54 +1,31 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] serf: enable strictDeps, enable structuredAttrs, modernize
-Date: Thu, 17 Dec 2026 18:30:23 +0000
-Message-ID: <603879@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] serf: enable strictDeps
+Date: Thu, 17 Dec 2026 18:30:24 +0000
+Message-ID: <603879.patch.c403c869aa5a@nixpkgs.nixlore.dev>
+In-Reply-To: <603879@nixpkgs.nixlore.dev>
+References: <603879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603879/commits/c403c869aa5aef887a73097b9a3880195cbfe8a5
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217183023.BPNjiIPFLueRAFOZ1y4Z1_gBcEKZtkqkssZ22twj3fU@z>
-
-No change in CA hash of the output.
-
-Looking at the way we have to look for `$dev` config scripts: would it be a good idea to add a meta attribute for that so we can get it directly from the package?
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603879
-base-commit: 944f095c67114d17fd22848d88a1aaea2d150c47
+ pkgs/by-name/se/serf/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/se/serf/package.nix b/pkgs/by-name/se/serf/package.nix
+index 66fae8ea5aa6..75dd43a1357b 100644
+--- a/pkgs/by-name/se/serf/package.nix
++++ b/pkgs/by-name/se/serf/package.nix
+@@ -35,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optional (!stdenv.hostPlatform.isCygwin) libkrb5;
+ 
++  strictDeps = true;
++
+   patches = [
+     ./scons.patch
+ 
