@@ -1,40 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.persist-queue: 1.1.0 -> 1.1.1
-Date: Thu, 17 Dec 2026 19:16:01 +0000
-Message-ID: <603895.patch.376d3f7b6e6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.persist-queue: migrate to finalAttrs
+Date: Thu, 17 Dec 2026 19:16:02 +0000
+Message-ID: <603895.patch.e4f65c67dd48@nixpkgs.nixlore.dev>
 In-Reply-To: <603895@nixpkgs.nixlore.dev>
 References: <603895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603895/commits/376d3f7b6e6ef1d047fb03ca3ac79d6a5b57a147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603895/commits/e4f65c67dd48974180d945e1c85e4e028ea518d5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217191601.fE2DZWZYziUJ_qBatDO5_k1mTjWr7NBWVzuQXMUw4_c@z>
 
 ---
- pkgs/development/python-modules/persist-queue/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/persist-queue/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/persist-queue/default.nix b/pkgs/development/python-modules/persist-queue/default.nix
-index 41aff20516e1..d8369a542ac1 100644
+index d8369a542ac1..c4cf58708399 100644
 --- a/pkgs/development/python-modules/persist-queue/default.nix
 +++ b/pkgs/development/python-modules/persist-queue/default.nix
-@@ -15,14 +15,14 @@
+@@ -13,7 +13,7 @@
+   setuptools,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "persist-queue";
--  version = "1.1.0";
-+  version = "1.1.1";
+   version = "1.1.1";
    pyproject = true;
- 
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "peter-wangxu";
      repo = "persist-queue";
-     tag = "v${version}";
--    hash = "sha256-8LtXTpwAk71sjxvZudwk+4P4ohlWC0zagr5F8PTkTwk=";
-+    hash = "sha256-Et8sn0AFD2zbBAqtEWOgh3Winoe3R7rdVmYUmnUpU64=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-Et8sn0AFD2zbBAqtEWOgh3Winoe3R7rdVmYUmnUpU64=";
    };
  
-   build-system = [ setuptools ];
+@@ -49,10 +49,10 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "persistqueue" ];
+ 
+   meta = {
+-    changelog = "https://github.com/peter-wangxu/persist-queue/releases/tag/${src.tag}";
++    changelog = "https://github.com/peter-wangxu/persist-queue/releases/tag/${finalAttrs.src.tag}";
+     description = "Thread-safe disk based persistent queue in Python";
+     homepage = "https://github.com/peter-wangxu/persist-queue";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ huantian ];
+   };
+-}
++})
