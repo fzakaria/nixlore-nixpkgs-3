@@ -1,19 +1,20 @@
-From: "shelvacu" <shelvacu@users.noreply.github.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] losslesscut: fix and enhance unstable version updating and fix the unstable version date
-Date: Thu, 17 Dec 2026 19:03:03 +0000
-Message-ID: <602117.r6397876921@nixpkgs.nixlore.dev>
-In-Reply-To: <602117@nixpkgs.nixlore.dev>
-References: <602117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rockstarlang: 2.0.31 -> 2.0.52
+Date: Thu, 17 Dec 2026 19:03:00 +0000
+Message-ID: <602535.r6398187586@nixpkgs.nixlore.dev>
+In-Reply-To: <602535@nixpkgs.nixlore.dev>
+References: <602535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602117#pullrequestreview-6397876921
-X-GitHub-Login: shelvacu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602535#pullrequestreview-6398187586
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217190300.RQn6Lt7FuUXhGkdmA7BnY6_7mfhvIWZ8SkY7Z4S7GtA@z>
 
-Changes requested.
+Approved.
 
-So, the reason we are shipping an `-unstable` version in the first place is because of a single commit that updates electron, right? I was fine with that when the assumption was, surely mifi will include that in the next version. Since that's not the case, I'd instead much rather keep that as a patch that we apply, and just clone releases like normal. That should avoid the need for all of this code.
+praise: my suggestion was fixed, I built it via nixpkgs-review locally
 
-If we can switch to release + patch this is all irrelevant but: I find myself struggling to properly review this code. I don't really understand what situations you're accomodating, and why so much is needed. I assume the automated updater will be calling the script with no args, so when do you want to call it with args?
+Reviewed-by: DuskyElf <DuskyElf@users.noreply.github.com>
