@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zxing-cpp: add gst-plugins-bad and prison to passthru.tests
-Date: Thu, 17 Dec 2026 19:39:36 +0000
-Message-ID: <603900.closed.1797536376@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 19:39:37 +0000
+Message-ID: <603900.reopened.1797536377@nixpkgs.nixlore.dev>
 In-Reply-To: <603900@nixpkgs.nixlore.dev>
 References: <603900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
