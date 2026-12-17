@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samirbgno" <samirbgno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geonkick: 3.9.1 -> 3.9.2
-Date: Thu, 17 Dec 2026 12:08:38 +0000
-Message-ID: <603657.patch.c8b52b4b6d4d@nixpkgs.nixlore.dev>
-In-Reply-To: <603657@nixpkgs.nixlore.dev>
-References: <603657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] insomnia: 13.3.1 -> 13.5.0
+Date: Thu, 17 Dec 2026 12:08:46 +0000
+Message-ID: <603658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603657/commits/c8b52b4b6d4d5bf2f4901c42e5dd7eb98a61e7ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603658
+X-GitHub-Login: samirbgno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/geonkick/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bumps insomnia to 13.5.0, also adding myself as maintainer in a separate commit.
 
-diff --git a/pkgs/by-name/ge/geonkick/package.nix b/pkgs/by-name/ge/geonkick/package.nix
-index 0eddaf4e70d9..4679d52aec08 100644
---- a/pkgs/by-name/ge/geonkick/package.nix
-+++ b/pkgs/by-name/ge/geonkick/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "geonkick";
--  version = "3.9.1";
-+  version = "3.9.2";
- 
-   src = fetchFromGitLab {
-     owner = "Geonkick-Synthesizer";
-     repo = "geonkick";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-hvkj2fUNqn2ZR0rt19pvd5H/HHh+9ZNfvbhjxGR1WNM=";
-+    hash = "sha256-eNxzistWfjtUXRaLzZBsO8gvXLjUplMwQuT4t/ofylc=";
-   };
- 
-   nativeBuildInputs = [
+Changelog: https://github.com/Kong/insomnia/releases/tag/core@13.5.0
+
+## Things done
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603658
+base-commit: f38338249b441c33fcb0c61d1f89af1543001c01
