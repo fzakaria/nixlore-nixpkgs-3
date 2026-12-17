@@ -1,6 +1,6 @@
 From: "bouk" <bouk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3: move `libpython3.x.a` to a separate output
+Subject: python3: `libpython3.x.a` bloats the package
 Date: Thu, 17 Dec 2026 09:31:43 +0000
 Message-ID: <603604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -9,6 +9,7 @@ X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217093143.DiMLKXewveyqVXTnAncNMVhoVz90F8aCgOgfQF_L-_A@z>
 
 ### Nixpkgs version
 
