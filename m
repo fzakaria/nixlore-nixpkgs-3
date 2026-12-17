@@ -1,58 +1,15 @@
-From: "r0chd" <oskarrochowiak@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libudev-nihil: init at 0.1.0
-Date: Thu, 17 Dec 2026 15:30:38 +0000
-Message-ID: <603817.patch.b9d0028ce9d3@nixpkgs.nixlore.dev>
-In-Reply-To: <603817@nixpkgs.nixlore.dev>
-References: <603817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.rocm-core: modernize
+Date: Thu, 17 Dec 2026 15:31:15 +0000
+Message-ID: <571991.c7811046421@nixpkgs.nixlore.dev>
+In-Reply-To: <571991@nixpkgs.nixlore.dev>
+References: <571991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603817/commits/b9d0028ce9d3f82e8f6fcea8a2648339a61c4fe7
-X-GitHub-Login: r0chd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571991#issuecomment-7811046421
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libudev-nihil/package.nix | 33 +++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/li/libudev-nihil/package.nix
-
-diff --git a/pkgs/by-name/li/libudev-nihil/package.nix b/pkgs/by-name/li/libudev-nihil/package.nix
-new file mode 100644
-index 000000000000..dad5941e5412
---- /dev/null
-+++ b/pkgs/by-name/li/libudev-nihil/package.nix
-@@ -0,0 +1,33 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  zig_0_17,
-+  hwdata,
-+  fetchFromTangled,
-+}:
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  __structuredAttrs = true;
-+  pname = "libudev-nihil";
-+  version = "0.1.0";
-+
-+  src = fetchFromTangled {
-+    did = "did:plc:zs5aqbtp2n5ei2pbdqrq5ot6";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-CJqGNKLpl/QdA51Jy80ndb7PLvIkt7jhqAhDfsbZ1ZU=";
-+  };
-+
-+  nativeBuildInputs = [ zig_0_17.hook ];
-+
-+  zigBuildFlags = [
-+    "-Dusb-ids-path=${hwdata}/share/hwdata/usb.ids"
-+  ];
-+
-+  meta = {
-+    description = "Feature rich, daemonless replacement for libudev";
-+    homepage = "https://tangled.org/r0chd.pl/libudev-nihil";
-+    license = lib.licenses.isc;
-+    maintainers = [ lib.maintainers.r0chd ];
-+    pkgConfigModules = [ "libudev" ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
+What is the actual attrpath? It looks like it should be `something.rocm-cmake` (not `rocm-core`), but it also causes zero rebuilds. Is the top-level `rocmPackages_10` gone or something?
