@@ -1,91 +1,80 @@
-From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
+From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nezha: 2.12.1 -> 2.12.3; nezha-agent: 2.5.2 -> 2.12.3; nezha-theme-admin: 2.7.1 -> 2.12.1; nezha-theme-user: 2.7.0 -> 2.7.2
-Date: Sun, 20 Dec 2026 15:26:32 +0000
-Message-ID: <598215.c7889341223@nixpkgs.nixlore.dev>
-In-Reply-To: <598215@nixpkgs.nixlore.dev>
-References: <598215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/initrd: add `boot.initrd.credentials`
+Date: Thu, 17 Dec 2026 12:55:59 +0000
+Message-ID: <603760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598215#issuecomment-7889341223
-X-GitHub-Login: MoraxycBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603760
+X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217125559.r7ujyARkWsTCeVu2ZDV3xD3n_GxeUVqo8qUGyZ4TMMs@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Sort of in similar spirit as https://github.com/NixOS/nixpkgs/pull/493445 , but with (hopefully) less wide-reaching consequences. Instead of just copying the "secrets" to the initrd, we use `systemd-creds` to (potentially) encrypt them beforehand, and again during the initrd phase to (potentially) decrypt them before anything uses them.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+I say "potentially", because `systemd-creds` actually supports plaintext secrets by specifying `--with-key=null`, which is also the default in the current setup in order to better maintain backward compatibility with existing configurations. The one "honest caveat" I came across while working on this is that `systemd-creds` doesn't support secrets that are larger than 1 MB in size, so if anyone relies on that, these would have to be split up or copied to the initrd using a different mechanism.
 
-Command: `nixpkgs-review pr 598215`
-Commit: [`b2de6455c7023eccb7cbc705ad1e2cc051e8c791`](https://github.com/NixOS/nixpkgs/commit/b2de6455c7023eccb7cbc705ad1e2cc051e8c791) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b2de6455c7023eccb7cbc705ad1e2cc051e8c791..pull/598215/head))
-Merge: [`1cd3be6dabe38f8579d59b79c5fb79d868154e6c`](https://github.com/NixOS/nixpkgs/commit/1cd3be6dabe38f8579d59b79c5fb79d868154e6c)
+As part of this PR, we introduce a new option set under `boot.initrd.credentials`:
 
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/50642050054/attempts/1
+- `boot.initrd.credentials.creds` is added as the future replacement of `boot.initrd.secrets`, and the latter marked as deprecated
+- `boot.initrd.credentials.key` specified the value of the `--with-key` argument, with `null` being the default. I thought about making this into an enum, but didn't want to add additional maintainer burden to keep updating this whenever systemd adds new options here, though I could be persuaded otherwise.
+- `boot.initrd.credentials.encryptExtraArgs` and `boot.initrd.credentials.decryptExtraArgs` are extra arguments that are appended to the encrypt and decrypt operations respectively. End users can use these to set up actual encryption, e.g. against a TPM policy, or raw PCR registers.
 
-Download packages from cache:
+I purposely didn't include any extra plumbing for encrypting against TPM registers / policies / etc., since I believe bootloader options would be better suited for that. Not least to also not instill a false sense of security when encryption is enabled, but secure boot isn't.
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nix-cache.qaq.li/moraxyc' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    moraxyc:fLUN1qkE59zF7jNqc2paA06LcxLzcoBMyGfWLOKU2NY=
-  ' \
-  /nix/store/ihcyagfa7ry9z06jkrfc4yk1hyb1ahha-nezha-theme-admin-2.12.1 \
-  /nix/store/xn0isj4ax40fjg0q0mv8x53hvnivsb41-nezha-theme-user-2.7.2 \
-  /nix/store/ls17xvwd992xn0gxsj73q62aqx0jckbg-nezha-2.12.3 \
-  /nix/store/2qgnybrp73p1mp9583g2q019cq9la21w-nezha-agent-2.12.3
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nix-cache.qaq.li/moraxyc' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    moraxyc:fLUN1qkE59zF7jNqc2paA06LcxLzcoBMyGfWLOKU2NY=
-  ' \
-  /nix/store/d8kczkcxqmx3q0yqhk4hka3ml5l64y8m-nezha-2.12.3 \
-  /nix/store/aif6bkrxx2f4ng70kj1f2fap94drfwyz-nezha-theme-admin-2.12.1 \
-  /nix/store/7n9v6n8jdrv47380b8l484hjihcn519k-nezha-agent-2.12.3 \
-  /nix/store/c2nyjgd1jg8k020x17n2pklxsf45ba0h-nezha-theme-user-2.7.2
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nix-cache.qaq.li/moraxyc' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    moraxyc:fLUN1qkE59zF7jNqc2paA06LcxLzcoBMyGfWLOKU2NY=
-  ' \
-  /nix/store/vm2m5cpdypak5lmdrhy57fdnflk0v7bp-nezha-2.12.3 \
-  /nix/store/37jx969xic773bn2my7lw0i93hjsdaif-nezha-agent-2.12.3 \
-  /nix/store/j4hzqdng2f8d3dmxy1qjzkqg5ir3ccyh-nezha-theme-user-2.7.2 \
-  /nix/store/02igc5wcdwi8lrc0j4ai8yvdrk8jaz5j-nezha-theme-admin-2.12.1
-```
----
-### `x86_64-linux`
-:white_check_mark: 4 packages built:
+The renaming from "secrets" to "credentials" is done in part due to bring the nomenclature in line with that of `systemd-creds`, but also to make the intended use case more obvious. Because even when using encryption, TPMs aren't immune to attacks (see more below). I did leave some parts out on purpose however, like `append-initrd-secrets`, since I know that there are a number of third-party tools that depend on the naming of some of these.
 
-- nezha-agent
-- nezha-theme-user
-- nezha-theme-admin
-- nezha
+I ran all existing tests that had anything to do with initrd secrets that I could find, and all passed without modification. I also had a clanker whip up a test in a separate commit to assert that encrypting against an emulated TPM works properly, and that the plaintext contents of the secret are nowhere to be found on the initrd before decryption.
 
----
-### `aarch64-linux`
-:white_check_mark: 4 packages built:
+For now the new implementation exists alongside the existing `boot.initrd.secrets`, but in the future (targeting 27.11), it's intended for it to serve as a full replacement, either by aliasing `boot.initrd.secrets` to `boot.initrd.credentials.creds` (which should work without requiring any further changes), or by throwing an appropriate error.
 
-- nezha-agent
-- nezha-theme-admin
-- nezha-theme-user
-- nezha
+#### Background
+
+Right now, "secrets" in the initrd aren't really secret, since even on a system protected with FDE, they have to sit on an unencrypted partition by design. My goal was to implement a way to have these secrets be encrypted as well, so a lost / stolen device doesn't immediately result in the compromise of these secrets. With secure boot now also being supported in-tree by way of limine, having a way to encrypt secrets baked in to NixOS is the logical next step imo.
+
+Note however that both dTPMs and fTPMs can and have been compromised to varying degrees, so any credentials that are encrypted like this should be able to be distrusted easily (e.g. VPN private keys that can just be revoked, or SSH host keys where regenerating them won't lead to disruption and it is possible to distrust them easily), and one should avoid putting long-lived secrets onto unencrypted partitions, or even encrypted partitions that decrypt unattended.
+
+#### AI Use
+
+LLMs were used during the research phase, but didn't write any code of the actual implementation. The new test is 100% turbo vibes however (yes, including the `uhh-ohh-uhh-security` string, lmao).
+
+The code comments in the new test are also AI generated. I've purposely left them in for the initial review pass, but am planning to remove them before merge, to comply with the rule regarding LLM prose in comments.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [x] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 4 packages built:
-
-- nezha
-- nezha-agent
-- nezha-theme-admin
-- nezha-theme-user
+GitHub: https://github.com/NixOS/nixpkgs/pull/603760
+base-commit: 5a2972d30f24ba9d051b95996d8fcb75dffa09bc
