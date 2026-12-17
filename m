@@ -1,27 +1,34 @@
-From: "tomhesse" <tomhesse@users.noreply.github.com>
+From: "phodina" <phodina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] musivault: init at 1.16.2; nixos/musivault: init module
-Date: Thu, 17 Dec 2026 16:14:08 +0000
-Message-ID: <523085.rc4965182533@nixpkgs.nixlore.dev>
-In-Reply-To: <523085.rc4954301749@nixpkgs.nixlore.dev>
-References: <523085@nixpkgs.nixlore.dev> <523085.rc4954301749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sensorbox: init at 0.2.0
+Date: Thu, 17 Dec 2026 16:04:12 +0000
+Message-ID: <603822.c7812018312@nixpkgs.nixlore.dev>
+In-Reply-To: <603822@nixpkgs.nixlore.dev>
+References: <603822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523085#discussion_r4965182533
-X-GitHub-Login: tomhesse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603822#issuecomment-7812018312
+X-GitHub-Login: phodina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/musivault/package.nix b/pkgs/by-name/mu/musivault/package.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +    makeWrapper ${nodejs_24}/bin/node $out/bin/musivault \
-> +      --add-flags "$out/opt/dist/server.js" \
-> +      --set NODE_ENV production
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  passthru = {
+## `nixpkgs-review` result
 
-Added. The upstream backend lockfile is missing resolved/integrity for 131 of 303 packages, so the script regenerates it with npm-lockfile-fix before nix-update. It reproduces the current lockfile and hashes for 1.16.2.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603822`
+Commit: `21a1f7554b8a6044551e0c95611cb862fe92d54a`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- sensorbox
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- sensorbox
