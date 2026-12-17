@@ -1,15 +1,15 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nix-nvim: init at 0-unstable-2026-12-15
-Date: Thu, 17 Dec 2026 22:03:03 +0000
-Message-ID: <603214.closed.1797544983@nixpkgs.nixlore.dev>
-In-Reply-To: <603214@nixpkgs.nixlore.dev>
-References: <603214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] traefik: 3.8.0 -> 3.8.3, add adamcstephens as maintainer
+Date: Thu, 17 Dec 2026 22:03:28 +0000
+Message-ID: <603954.merged.1797545008@nixpkgs.nixlore.dev>
+In-Reply-To: <603954@nixpkgs.nixlore.dev>
+References: <603954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603214
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603954
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-26.11 as 91bb037476e975eb2c017eb07f50eff6e85a2758.
