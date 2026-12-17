@@ -1,45 +1,19 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 2.5.1 -> 2.6.1
-Date: Thu, 17 Dec 2026 21:17:50 +0000
-Message-ID: <603606.c7821262487@nixpkgs.nixlore.dev>
-In-Reply-To: <603606@nixpkgs.nixlore.dev>
-References: <603606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/haproxy: reload on config change
+Date: Thu, 17 Dec 2026 21:18:07 +0000
+Message-ID: <603373.r6400392746@nixpkgs.nixlore.dev>
+In-Reply-To: <603373@nixpkgs.nixlore.dev>
+References: <603373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603606#issuecomment-7821262487
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603373#pullrequestreview-6400392746
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+Huh, I didn't notice this, but indeed, I also have a similar change in my configs. Thanks!
 
-Command: `nixpkgs-review pr 603606`
-Commit: [`016433d38a292d197b01c9a92dac97b2f860ab40`](https://github.com/NixOS/nixpkgs/commit/016433d38a292d197b01c9a92dac97b2f860ab40) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/016433d38a292d197b01c9a92dac97b2f860ab40..pull/603606/head))
-Merge: [`6fa30b3142326e142ae943d4292546b651f678b3`](https://github.com/NixOS/nixpkgs/commit/6fa30b3142326e142ae943d4292546b651f678b3)
-
-Triggered by @MishowHD (84620724)
-Logs: https://github.com/MishowHD/nixpkgs-review-gha/actions/runs/50022573147/attempts/14
-
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- opencode
-- opencode-desktop
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- opencode-desktop
-- opencode
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- opencode
-- opencode-desktop
+Reviewed-by: vifino <vifino@users.noreply.github.com>
