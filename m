@@ -1,15 +1,60 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] orbiscreen: init at 0.53.4
-Date: Thu, 17 Dec 2026 23:08:45 +0000
-Message-ID: <603919.c7824095793@nixpkgs.nixlore.dev>
-In-Reply-To: <603919@nixpkgs.nixlore.dev>
-References: <603919@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] glibc.passthru.tests.withCheck: Fix C++ tests on non-minimal-bootstrap systems
+Date: Thu, 17 Dec 2026 20:25:00 +0000
+Message-ID: <603914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603919#issuecomment-7824095793
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603914
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261217202500.xxmW_8t8v8B1RMszbYHCcQ9yUQrd_BUwFCyOsxFBBV8@z>
 
-Could you confirm that you're complying with the AI policy, in particular the requirements that issue/PR descriptions and comments must be human-written?
+Fixes #601978
+
+See #601978 and each commit's comments for explanations.
+
+`glibc.passthru.tests.withCheck` is borked on master (patch fails to apply), so I'm submitting this against staging…
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+  Everything I do is 100% Human :green_heart:, I'm of the opinion that we should be forbidding LLM-assisted contributions of any kind.
+  `#NoAI`
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] powerpc64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+    (this is a change to `glibc`'s `passthru.tests`, so… basically, yeaj)
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603914
+base-commit: faafa6b17a74c4428bb4038f8293b79ed3e4a511
