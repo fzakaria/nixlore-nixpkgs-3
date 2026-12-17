@@ -1,17 +1,29 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] _86box{,-with-roms}: use strictDeps and structuredAttrs, migrate roms variant to by-name
-Date: Thu, 17 Dec 2026 08:41:18 +0000
-Message-ID: <580958.r6387784142@nixpkgs.nixlore.dev>
-In-Reply-To: <580958@nixpkgs.nixlore.dev>
-References: <580958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyduotecno: 2024.10.1 -> 2026.12.4
+Date: Thu, 17 Dec 2026 08:42:00 +0000
+Message-ID: <603567.c7800318570@nixpkgs.nixlore.dev>
+In-Reply-To: <603567@nixpkgs.nixlore.dev>
+References: <603567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580958#pullrequestreview-6387784142
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603567#issuecomment-7800318570
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603567`
+Commit: `59b42927c4518abe22b509f67c134eacba333737`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python313Packages.pyduotecno
+- python314Packages.pyduotecno
+- tests.home-assistant-components.duotecno
