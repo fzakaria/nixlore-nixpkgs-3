@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefly-iii: 6.7.15 -> 6.7.21
-Date: Thu, 17 Dec 2026 22:20:01 +0000
-Message-ID: <603663.c7823003715@nixpkgs.nixlore.dev>
-In-Reply-To: <603663@nixpkgs.nixlore.dev>
-References: <603663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] orbiscreen: init at 0.53.3
+Date: Thu, 17 Dec 2026 22:20:09 +0000
+Message-ID: <603919.r6401259252@nixpkgs.nixlore.dev>
+In-Reply-To: <603919@nixpkgs.nixlore.dev>
+References: <603919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603663#issuecomment-7823003715
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603919#pullrequestreview-6401259252
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #603969
+Changes requested.
+
+Welcome to Nixpkgs! I've left you a few comments on the derivation. However, I'm not totally sure whether this package qualifies for inclusion in Nixpkgs.. Have you read the requirements outlined in pkgs/README.md? If it doesn't, other options including the NUR and adding a `flake.nix` do exist.
+
+Also, we highly recommend you don't remove the default PR template. It contains a lot of helpful information both for you and for reviewers.
