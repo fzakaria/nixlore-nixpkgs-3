@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lefthook: 2.2.4 -> 2.3.3
-Date: Thu, 17 Dec 2026 06:43:44 +0000
-Message-ID: <602431.merged.1797489824@nixpkgs.nixlore.dev>
-In-Reply-To: <602431@nixpkgs.nixlore.dev>
-References: <602431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] php86Extensions.{amqp,wikidiff2}: unmark broken
+Date: Thu, 17 Dec 2026 06:45:04 +0000
+Message-ID: <603241.merged.1797489904@nixpkgs.nixlore.dev>
+In-Reply-To: <603241@nixpkgs.nixlore.dev>
+References: <603241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602431
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603241
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68a8a2d10eae020060f7975898cb83a3ce05d426.
+Merged into release-26.11 as 7c7c85c202566a3147e7ddbfdc3cc67d1d207804.
