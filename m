@@ -1,30 +1,15 @@
-From: "Eva Emmerich" <eva@evaemmerich.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] m1n1: add SolidEva to maintainers
-Date: Thu, 17 Dec 2026 10:16:26 +0000
-Message-ID: <603622.patch.587e37608f2c@nixpkgs.nixlore.dev>
-In-Reply-To: <603622@nixpkgs.nixlore.dev>
-References: <603622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.dream-pure: 1.0.0 -> 2.0.0
+Date: Thu, 17 Dec 2026 10:16:34 +0000
+Message-ID: <602745.merged.1797502594@nixpkgs.nixlore.dev>
+In-Reply-To: <602745@nixpkgs.nixlore.dev>
+References: <602745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603622/commits/587e37608f2cfd8e87ba526a4bb30e0fc34e811c
-X-GitHub-Login: SolidEva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602745
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/m1/m1n1/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/m1/m1n1/package.nix b/pkgs/by-name/m1/m1n1/package.nix
-index 0b40d2f06338..a6185baf60e7 100644
---- a/pkgs/by-name/m1/m1n1/package.nix
-+++ b/pkgs/by-name/m1/m1n1/package.nix
-@@ -153,6 +153,7 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       flokli
-       sempiternal-aurora
-+      SolidEva
-     ];
-     platforms = [ "aarch64-linux" ];
-   };
+Merged into master as a9a8ba1a232576ba25ba577591b2c23b3d417aae.
