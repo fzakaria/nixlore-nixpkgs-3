@@ -1,36 +1,48 @@
 From: =?utf-8?q?Th=C3=A9o_Barnouin?= <theo.barnouin@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] bftools: 7.3.0 -> 8.5.0
-Date: Thu, 17 Dec 2026 08:16:43 +0000
-Message-ID: <603569.patch.1c40a3c913d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] bftools: add default maintainer
+Date: Thu, 17 Dec 2026 08:16:44 +0000
+Message-ID: <603569.patch.4ef5184aba3d@nixpkgs.nixlore.dev>
 In-Reply-To: <603569@nixpkgs.nixlore.dev>
 References: <603569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603569/commits/1c40a3c913d5bd4ec273e556cd2ce0132354e5dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603569/commits/4ef5184aba3de7233a3bcde1900edeb43b1ee604
 X-GitHub-Login: technics3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bf/bftools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ maintainers/maintainer-list.nix     | 6 ++++++
+ pkgs/by-name/bf/bftools/package.nix | 2 +-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 86de3fc8b7d8..c5a397efdd69 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -29632,6 +29632,12 @@
+     githubId = 164197;
+     name = "techknowlogick";
+   };
++  technics3 = {
++    email = "theo.barnouin@france-bioimaging.org";
++    name = "technics3";
++    github = "technics3";
++    githubId = 62108509;
++  };
+   technobaboo = {
+     github = "technobaboo";
+     githubId = 4541968;
 diff --git a/pkgs/by-name/bf/bftools/package.nix b/pkgs/by-name/bf/bftools/package.nix
-index 4dabaf55a19e..67a5485652a2 100644
+index 67a5485652a2..cb6aaaca3e2d 100644
 --- a/pkgs/by-name/bf/bftools/package.nix
 +++ b/pkgs/by-name/bf/bftools/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bftools";
--  version = "7.3.0";
-+  version = "8.5.0";
- 
-   src = fetchzip {
-     url = "http://downloads.openmicroscopy.org/bio-formats/${finalAttrs.version}/artifacts/bftools.zip";
--    hash = "sha256-EQ7P07d53e6Q/9Wt2Pa1h0TfuYblOZeByGW30oE3i6M=";
-+    hash = "sha256-B6O7HT3oTaOnCWVaEAjLLZsZvsxbrUrkESYzrsk4BHg=";
+@@ -44,6 +44,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.gpl2;
+     platforms = lib.platforms.all;
+     homepage = "https://www.openmicroscopy.org/bio-formats/";
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ technics3 ];
    };
- 
-   installPhase = ''
+ })
