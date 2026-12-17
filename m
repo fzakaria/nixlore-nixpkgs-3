@@ -1,55 +1,81 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coreboot-toolchain: simplify src fetching
-Date: Thu, 17 Dec 2026 12:49:13 +0000
-Message-ID: <603757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coreboot-toolchain: simplify src fetching
+Date: Thu, 17 Dec 2026 12:49:14 +0000
+Message-ID: <603757.patch.2aa788930512@nixpkgs.nixlore.dev>
+In-Reply-To: <603757@nixpkgs.nixlore.dev>
+References: <603757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603757/commits/2aa78893051235bf0e2f3507512205268fbf14f6
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Extends #598551
+Download release archives using `fetchzip` rather than downloading from
+the Git repository.  Notably, this allows us to use the pre-generated
+.crossgcc-version file included in the release tarball rather than
+needing complicated postFetch code to generate it ourselves.
 
-Download release archives using `fetchzip` rather than downloading from the Git repository.  Notably, this allows us to use the pre-generated .crossgcc-version file included in the release tarball rather than needing complicated postFetch code to generate it ourselves.
-
-This does change the version that's reported: upstream calculates the crossgcc version based on the latest commit in the crossgcc subdirectory, while our code was calculating it based on the latest commit in the whole repository.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+This does change the version that's reported: upstream calculates the
+crossgcc version based on the latest commit in the crossgcc
+subdirectory, while our code was calculating it based on the latest
+commit in the whole repository.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603757
-base-commit: 722abdacbf7ae24e706661d2cba41f47566a7623
+ .../tools/misc/coreboot-toolchain/default.nix | 24 +++++--------------
+ 1 file changed, 6 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
+index 59263c1aea1c..3664f633d63f 100644
+--- a/pkgs/development/tools/misc/coreboot-toolchain/default.nix
++++ b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
+@@ -1,8 +1,4 @@
+-{
+-  stdenv,
+-  lib,
+-  callPackage,
+-}:
++{ lib, callPackage }:
+ let
+   common =
+     arch:
+@@ -11,9 +7,8 @@ let
+         bison,
+         callPackage,
+         curl,
+-        fetchgit,
++        fetchzip,
+         flex,
+-        getopt,
+         git,
+         gnat14,
+         gcc14,
+@@ -28,16 +23,9 @@ let
+         pname = "coreboot-toolchain-${arch}";
+         version = "26.09";
+ 
+-        src = fetchgit {
+-          url = "https://review.coreboot.org/coreboot";
+-          rev = finalAttrs.version;
+-          hash = "sha256-4NA1T7o/pWobo08B89VyuITaYkMVq5e+bTBys07BnrE=";
+-          fetchSubmodules = false;
+-          leaveDotGit = true;
+-          postFetch = ''
+-            PATH=${lib.makeBinPath [ getopt ]}:$PATH ${stdenv.shell} $out/util/crossgcc/buildgcc -W > $out/.crossgcc_version
+-            rm -rf $out/.git
+-          '';
++        src = fetchzip {
++          url = "https://coreboot.org/releases/coreboot-${finalAttrs.version}.tar.xz";
++          hash = "sha256-QnX9Ur0J9vxQQ3BdQDcqqEO3+5gyLgfCaGnWki6JXLM=";
+         };
+ 
+         archives = ./stable.nix;
+@@ -71,7 +59,7 @@ let
+         '';
+ 
+         buildPhase = ''
+-          export CROSSGCC_VERSION=$(cat .crossgcc_version)
++          export CROSSGCC_VERSION=$(cat .crossgcc-version)
+           make crossgcc-${arch} CPUS=$NIX_BUILD_CORES DEST=$out
+         '';
+ 
