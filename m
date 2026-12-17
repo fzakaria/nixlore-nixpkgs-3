@@ -1,51 +1,38 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "Connor Grady" <connor.grady@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] autobrr: 1.92.0 -> 1.93.0
-Date: Thu, 17 Dec 2026 18:25:34 +0000
-Message-ID: <603877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] autobrr: 1.92.0 -> 1.93.0
+Date: Thu, 17 Dec 2026 18:25:35 +0000
+Message-ID: <603877.patch.b7bd1287805c@nixpkgs.nixlore.dev>
+In-Reply-To: <603877@nixpkgs.nixlore.dev>
+References: <603877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603877/commits/b7bd1287805cbb5d93e95436a7b971f66d71b722
 X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[changelog](https://github.com/autobrr/autobrr/compare/v1.92.0...v1.93.0)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603877
-base-commit: be520f51158af67891a7f6dd77124c94af04c29f
+ pkgs/by-name/au/autobrr/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/au/autobrr/package.nix b/pkgs/by-name/au/autobrr/package.nix
+index d6ffcc1f92e7..b418dd5609e9 100644
+--- a/pkgs/by-name/au/autobrr/package.nix
++++ b/pkgs/by-name/au/autobrr/package.nix
+@@ -18,13 +18,13 @@ let
+ in
+ buildGoModule (finalAttrs: {
+   pname = "autobrr";
+-  version = "1.92.0";
++  version = "1.93.0";
+ 
+   src = fetchFromGitHub {
+     owner = "autobrr";
+     repo = "autobrr";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-bGSYI2l1+Vu8A9/QlDYyvfmJNUCgKPRc0K9v+OlNAkc=";
++    hash = "sha256-0ZZvX4V8UVZVhyoMFTFHF6WBJ3qwpNswtSKeInBojhY=";
+   };
+ 
+   vendorHash = "sha256-mLlO+6JQtiwBibqUxc9MsZ//LqQlRS2ICtPozr7JevY=";
