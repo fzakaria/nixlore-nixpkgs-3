@@ -1,17 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] robotframework-robocop: init at 9.5.1
-Date: Thu, 17 Dec 2026 17:37:10 +0000
-Message-ID: <603853.r6396731581@nixpkgs.nixlore.dev>
-In-Reply-To: <603853@nixpkgs.nixlore.dev>
-References: <603853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocket-id: 2.19.3 -> 3.2.0
+Date: Thu, 17 Dec 2026 17:38:36 +0000
+Message-ID: <600960.c7814922759@nixpkgs.nixlore.dev>
+In-Reply-To: <600960@nixpkgs.nixlore.dev>
+References: <600960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603853#pullrequestreview-6396731581
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960#issuecomment-7814922759
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+This PR because it's related to the v2 -> v3 update.
