@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] node-pre-gyp: 2.0.1 -> 3.0.0
-Date: Thu, 17 Dec 2026 21:06:28 +0000
-Message-ID: <603926.patch.de1b1250aa2a@nixpkgs.nixlore.dev>
-In-Reply-To: <603926@nixpkgs.nixlore.dev>
-References: <603926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crush: 0.105.0 -> 1.0.0
+Date: Thu, 17 Dec 2026 21:07:11 +0000
+Message-ID: <603794.c7820979940@nixpkgs.nixlore.dev>
+In-Reply-To: <603794@nixpkgs.nixlore.dev>
+References: <603794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603926/commits/de1b1250aa2a209fcac78e67a42c178b21581ab5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603794#issuecomment-7820979940
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/node-pre-gyp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/no/node-pre-gyp/package.nix b/pkgs/by-name/no/node-pre-gyp/package.nix
-index b0f6a990dea4..552455455d55 100644
---- a/pkgs/by-name/no/node-pre-gyp/package.nix
-+++ b/pkgs/by-name/no/node-pre-gyp/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage rec {
-   pname = "node-pre-gyp";
--  version = "2.0.1";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "mapbox";
-     repo = "node-pre-gyp";
-     tag = "v${version}";
--    hash = "sha256-9MADe6oY28MBAdQsu/ddVveZYwD4xeVNKUffhcvK+Q0=";
-+    hash = "sha256-fVyN/itrAYbXSNVz1ZPR62+L9EFa1eQTtVWn+PQoMAk=";
-   };
- 
--  npmDepsHash = "sha256-yNu66HlkOVsYv60saTf7M4QuN9B2euYFu5WB7UAwhUw=";
-+  npmDepsHash = "sha256-qPCXdt13OwC32oJdwX3136JmUYPWFAgNGYuyQm7+S1Y=";
- 
-   dontNpmBuild = true;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 603794`
+Commit: [`325a6c1d88ab99538f7c85f21171325f21429170`](https://github.com/NixOS/nixpkgs/commit/325a6c1d88ab99538f7c85f21171325f21429170) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/325a6c1d88ab99538f7c85f21171325f21429170..pull/603794/head))
+Merge: [`57253f8059e979402efcdc76738fb09cba9f5386`](https://github.com/NixOS/nixpkgs/commit/57253f8059e979402efcdc76738fb09cba9f5386)
+
+Triggered by @DaVinci42 (4347318)
+Logs: https://github.com/DaVinci42/nixpkgs-review-gha/actions/runs/50078506258/attempts/17
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- crush
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- crush
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- crush
