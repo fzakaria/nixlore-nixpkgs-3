@@ -1,28 +1,46 @@
-From: "benmccann" <benmccann@users.noreply.github.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.{mcap,mcap-protobuf-support}: init
-Date: Mon, 14 Dec 2026 17:35:45 +0000
-Message-ID: <560364.rc4917362878@nixpkgs.nixlore.dev>
-In-Reply-To: <560364.patch.bd1f182e4e2e@nixpkgs.nixlore.dev>
-References: <560364@nixpkgs.nixlore.dev> <560364.patch.bd1f182e4e2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openwebstart: init at 1.14.1
+Date: Thu, 17 Dec 2026 11:48:29 +0000
+Message-ID: <603648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560364#discussion_r4917362878
-X-GitHub-Login: benmccann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603648
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214173545.l9iw_UBR1vnjiVtk-SablgLLcmLmY8VA6sruOzBH5Qk@z>
+Message-ID: <20261217114829.hAFvZafYrYfBtVcjZ-WmlOobGo4q8FzIBeinOL9IRNY@z>
 
-> diff --git a/pkgs/development/python-modules/mcap/default.nix b/pkgs/development/python-modules/mcap/default.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +  ];
-> +
-> +  pythonImportsCheck = [ "mcap" ];
-> +
-> +  passthru.tests = {
-> +    # the whole suite, with the fixtures placed where the tests expect them
-> +    # relative to their monorepo home at python/mcap/tests
-> +    full = finalAttrs.finalPackage.overrideAttrs (old: {
+openwebstart:
+- a modern java iced-tea successor
+- will replace the current package adoptopenjdk-icedtea-web
+   - maintainerless
+   - latest release 1.1.8 Oct 28, 2021:
+      - should be removed from nixos tree because compromised CAs
+      - shoudl be removed from nixos because of missing all >5 Years of security fixes!
 
- passthru.tests.full builds with the same name as the package (python3.14-mcap-1.4.0), which makes nixpkgs-review output confusing. Give it a distinct name.
+https://github.com/karakun/OpenWebStart
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603648
+base-commit: 2ace87242c9552268cebb4715f762fdfbd0deb90
