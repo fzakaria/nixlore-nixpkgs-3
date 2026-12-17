@@ -1,64 +1,88 @@
-From: "MBanucu" <MBanucu@users.noreply.github.com>
+From: "Michael Banucu" <michael.banucu@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencode: 2.5.1 -> 2.6.0, drop libxcb
-Date: Thu, 17 Dec 2026 14:35:12 +0000
-Message-ID: <603793@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencode: 2.5.1 -> 2.6.0, drop libxcb
+Date: Thu, 17 Dec 2026 14:35:13 +0000
+Message-ID: <603793.patch.9565da6dcb0b@nixpkgs.nixlore.dev>
+In-Reply-To: <603793@nixpkgs.nixlore.dev>
+References: <603793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603793/commits/9565da6dcb0b3cd55e1e0628a766af60277b7c37
 X-GitHub-Login: MBanucu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #599209
-
-- The version bump, hashes, and build adjustments (dropping the removed `./packages/app` and `./packages/desktop` bun filters, adding `--skip-web-ui`) are taken from #603606. This PR additionally drops `libxcb`.
-- opencode 2.6.0 pins `@opentui/core` 0.9.18, the first stable release after anomalyco/opentui#2224 (`edb2755d`), which no longer loads `libxcb`.
-
-Draft: LLM assistance was used and is disclosed in the commit trailer; author review is pending.
-
-Testing:
-
-- Built on x86_64-linux: `nix build` succeeded, both fixed-output hashes verified, `versionCheckHook` passed. Sandboxing was off for this build (VM lacks namespaces).
-- `opencode --version` (v2.6.0) and `--help` work.
-- `libxcb` is absent from the wrapper `LD_LIBRARY_PATH` and not mapped in the running TUI (still present transitively in the runtime closure via `libpulseaudio`).
-- Image paste in the TUI (Ctrl+V, PNG on clipboard, no `xclip`/`xsel`/`wl-paste` in `PATH`) works on X11.
-- Image paste also works under Mutter 46.2 (GNOME compositor, no data-control protocol advertised) with a PNG on the Wayland clipboard, via Mutter's XWayland clipboard bridge; Wayland-only without XWayland does not paste, as expected without data-control.
-- Not tested: `nixpkgs-review`, aarch64, darwin, `opencode serve`/web UI.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Muse (Muse Spark)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603793
-base-commit: 1df80b4e835157f8a68163d87a25da9362067295
+ pkgs/by-name/op/opencode/package.nix | 15 ++++-----------
+ 1 file changed, 4 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+index b82005622fac..6b7846296e20 100644
+--- a/pkgs/by-name/op/opencode/package.nix
++++ b/pkgs/by-name/op/opencode/package.nix
+@@ -6,7 +6,6 @@
+   darwin,
+   fetchFromGitHub,
+   installShellFiles,
+-  libxcb,
+   libpulseaudio,
+   makeBinaryWrapper,
+   models-dev,
+@@ -73,7 +72,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "opencode";
+-  version = "2.5.1";
++  version = "2.6.0";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -82,7 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "anomalyco";
+     repo = "opencode";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-X+eH+8sXI22E69d5zDWLtISmPag/T/32Q8qt7euEM2c=";
++    hash = "sha256-yaloR64pt3spAjsFL/UHSA4+SW4XD/jCQjEZrwFMpLE=";
+   };
+ 
+   postPatch =
+@@ -101,7 +100,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   bunDeps = fetchBunDeps {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-JD3M2ZXdpoOSLM6KawcIaSvYvPe0FDRtvhLalgnf3pA=";
++    hash = "sha256-7kLQ0Jzj/itC3SIMnw899GAYEfnXFN37RNgq3cadj7g=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -134,9 +133,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     bun install \
+       --filter './' \
+-      --filter './packages/app' \
+       --filter './packages/cli' \
+-      --filter './packages/desktop' \
+       --offline \
+       --frozen-lockfile \
+       --ignore-scripts
+@@ -150,7 +147,7 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook preBuild
+ 
+     cd ./packages/cli
+-    bun --bun ./script/build.ts --single --skip-install --skip-ripgrep
++    bun --bun ./script/build.ts --single --skip-install --skip-ripgrep --skip-web-ui
+     bun --bun ./script/schema.ts cli.json
+     bun --bun ../schema/script/config-schema.ts config.json
+ 
+@@ -180,10 +177,6 @@ stdenv.mkDerivation (finalAttrs: {
+           # attention sound is silently dropped.
+           alsa-lib
+           libpulseaudio
+-          # OpenTUI dlopens libxcb for its X11 clipboard fallback when the
+-          # Wayland compositor does not expose a data-control protocol
+-          # (e.g. GNOME/Mutter).
+-          libxcb
+         ]
+       })
+     ''}
