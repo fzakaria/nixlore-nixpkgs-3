@@ -1,15 +1,15 @@
-From: "Eschguy" <Eschguy@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pocket-id: 2.19.3 -> 3.2.0
-Date: Thu, 17 Dec 2026 23:52:25 +0000
-Message-ID: <600960.c7825033068@nixpkgs.nixlore.dev>
-In-Reply-To: <600960@nixpkgs.nixlore.dev>
-References: <600960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] apery: unbreak src, correct updateScript to bump cargoHash
+Date: Thu, 17 Dec 2026 23:52:41 +0000
+Message-ID: <603374.merged.1797551561@nixpkgs.nixlore.dev>
+In-Reply-To: <603374@nixpkgs.nixlore.dev>
+References: <603374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960#issuecomment-7825033068
-X-GitHub-Login: Eschguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603374
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverted the `concatMap` change, my bad.
+Merged into master as c0aeb4743da23159918d86595a994491ed1dcffa.
