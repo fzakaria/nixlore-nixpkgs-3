@@ -1,51 +1,38 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "Karolis Stasaitis" <contact@carlossless.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sby: 0.71 -> 0.72
-Date: Thu, 17 Dec 2026 17:26:00 +0000
-Message-ID: <603852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sby: 0.71 -> 0.72
+Date: Thu, 17 Dec 2026 17:26:01 +0000
+Message-ID: <603852.patch.833876ccc982@nixpkgs.nixlore.dev>
+In-Reply-To: <603852@nixpkgs.nixlore.dev>
+References: <603852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603852/commits/833876ccc982d9898e786eab5b8bc1f7f9503fef
 X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/YosysHQ/sby/compare/v0.71...v0.72
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603852
-base-commit: 85f7c2cbfc16e15c818e07df78af4f490ee70d06
+ pkgs/by-name/sb/sby/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sb/sby/package.nix b/pkgs/by-name/sb/sby/package.nix
+index a447841a2c89..61a5a2ad4b13 100644
+--- a/pkgs/by-name/sb/sby/package.nix
++++ b/pkgs/by-name/sb/sby/package.nix
+@@ -20,13 +20,13 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sby";
+-  version = "0.71";
++  version = "0.72";
+ 
+   src = fetchFromGitHub {
+     owner = "YosysHQ";
+     repo = "sby";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-cWkqWYZfW+TEv796GsJvQ3P/TGswltFFEmHpA0IIcjE=";
++    hash = "sha256-2WXSL6INLeDLmzwtX729Jb206PptYjjfGDNlidjVLto=";
+   };
+ 
+   postPatch = ''
