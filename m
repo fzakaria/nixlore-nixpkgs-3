@@ -1,36 +1,18 @@
-From: "DuskyElf" <DuskyElf@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/wezterm: init
-Date: Thu, 17 Dec 2026 19:46:42 +0000
-Message-ID: <599780.rc4968123690@nixpkgs.nixlore.dev>
-In-Reply-To: <599780.patch.72b5972001dd@nixpkgs.nixlore.dev>
-References: <599780@nixpkgs.nixlore.dev> <599780.patch.72b5972001dd@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 22:30:11 +0000
+Message-ID: <599780.r6401448679@nixpkgs.nixlore.dev>
+In-Reply-To: <599780@nixpkgs.nixlore.dev>
+References: <599780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#discussion_r4968123690
-X-GitHub-Login: DuskyElf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#pullrequestreview-6401448679
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217194642.rJ9pWxMxaMK7nFUp_iiEAKKId4ADnMx4DQokG3mVI-8@z>
+Message-ID: <20261217223011.eENYeMAJrO4cJeiEIixx9awVEv8PqlsHVRfIqFTUz4M@z>
 
-> diff --git a/nixos/modules/programs/wezterm.nix b/nixos/modules/programs/wezterm.nix
-> @@ -0,0 +1,132 @@
-> [...]
-> +
-> +        colorScheme = mkStringOption "the used color_scheme" "FunForrest";
-> +
-> +        enable = lib.mkEnableOption "wezterm, a GPU-accelerated cross-platform terminal emulator";
-> +
-> +        package = lib.mkPackageOption pkgs "wezterm" { };
-> +
-> +        fontSize = mkIntOption "wezterms font_size" 10;
-
-wezterm supports floating point `fontSize`
-
-```suggestion
-        fontSize = lib.mkOption {
-          type = lib.types.number;
-          default = 10;
-          description = "wezterm font_size";
-        };
-```
+The PR's base branch is set to `master`, but this PR causes 1421 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
