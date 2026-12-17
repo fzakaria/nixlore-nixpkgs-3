@@ -1,13 +1,13 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "dvaerum" <dvaerum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xdg-utils-nu: init at 0-unstable-2026-12-05
-Date: Thu, 17 Dec 2026 19:32:24 +0000
-Message-ID: <595518.c7818188332@nixpkgs.nixlore.dev>
-In-Reply-To: <595518@nixpkgs.nixlore.dev>
-References: <595518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustnet: 1.6.0 -> 1.8.0
+Date: Thu, 17 Dec 2026 19:33:16 +0000
+Message-ID: <602573.c7818212231@nixpkgs.nixlore.dev>
+In-Reply-To: <602573@nixpkgs.nixlore.dev>
+References: <602573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595518#issuecomment-7818188332
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602573#issuecomment-7818212231
+X-GitHub-Login: dvaerum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,14 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 595518`
-Commit: `3fd65e3f6d5d3ce772a5a7b9f9da43346c1b3af2`
+Command: `nixpkgs-review pr 602573`
+Commit: `fbb1b80ac34b164babf49e589826c08c979b90c4`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
-  ✅ 3 packages built:
+  ✅ 1 package built:
 
-- nushellPlugins.dbus
-- nushellPlugins.xdg
-- xdg-utils-nu
+- rustnet
