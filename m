@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] openvswitch: 4.0.0 -> 4.0.1
-Date: Thu, 17 Dec 2026 03:39:46 +0000
-Message-ID: <603498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openvswitch: 4.0.0 -> 4.0.1
+Date: Thu, 17 Dec 2026 03:39:47 +0000
+Message-ID: <603498.patch.215eded65407@nixpkgs.nixlore.dev>
+In-Reply-To: <603498@nixpkgs.nixlore.dev>
+References: <603498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603498/commits/215eded65407237d67c3679894adfec78e4f86eb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #603478.
+https://github.com/openvswitch/ovs/blob/branch-4.0/NEWS
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit b89dc8940c354dbd16f201d4792f2c3ceb6163bb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603498
-base-commit: 189e38fbb61e8da510c51eeb5f89ca908da4cdef
+ pkgs/by-name/op/openvswitch/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/op/openvswitch/package.nix b/pkgs/by-name/op/openvswitch/package.nix
+index 29ed0b5e82c7..cc97f2fd60ff 100644
+--- a/pkgs/by-name/op/openvswitch/package.nix
++++ b/pkgs/by-name/op/openvswitch/package.nix
+@@ -32,13 +32,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = if withDPDK then "openvswitch-dpdk" else "openvswitch";
+-  version = "4.0.0";
++  version = "4.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "openvswitch";
+     repo = "ovs";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-+WjpNJkM3AztBY1gPO6RdujGi86GDTjskJyDK16/9Dc=";
++    hash = "sha256-KK6NlDPu03JDCJo0UlKYzJ4tDLC7jTlGItnjZhMvSoA=";
+   };
+ 
+   outputs = [
