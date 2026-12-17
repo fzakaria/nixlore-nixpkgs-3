@@ -1,50 +1,54 @@
-From: "np" <np@users.noreply.github.com>
+From: "PierreBorine" <PierreBorine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] python3Packages.libagent: 0.16.1 -> 0.16.2, python3Packages.trezor-agent: modernize
-Date: Mon, 06 Jul 2026 07:36:59 +0000
-Message-ID: <538899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hyprscratch: 0.7.0 -> 0.7.1
+Date: Thu, 17 Dec 2026 22:23:59 +0000
+Message-ID: <603973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538899
-X-GitHub-Login: np
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603973
+X-GitHub-Login: PierreBorine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260706073659.foxeLZrcTNHlYAIFDIDO1oEqQcocYMeKj2rZrF1hyMo@z>
+Message-ID: <20261217222359.OVQQGkx1h8PajO7NIJJqQ0ZLfyiqTLPinoPDn7te5Mc@z>
 
-## Summary
+Updated to [0.7.1](https://github.com/sashetophizika/hyprscratch/releases/tag/v0.7.1).
 
-The trezor-agent 0.13.0 bump originally in this PR has since landed on master via #554025. What remains is a libagent update and a packaging cleanup.
+Also bundle the output of the new `install-lua` command which should be placed inside `.config/hypr/`, will be very convenient for the home-manager module.
 
-**libagent: 0.16.1 -> 0.16.2**
+## Things done
 
-- Drops the `ecdsa` dependency, which is marked insecure (CVE-2024-23342), so `trezor-agent` builds again without permitting it
-- `onlykey-agent` uses a fork of libagent that still needs `ecdsa`, so it is now added there explicitly (it still has to be permitted, as on master)
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-**trezor-agent**
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- Fetch from GitHub instead of PyPI, and add an `updateScript`
-- Use `pyproject = true` with `build-system`/`dependencies`
-- Remove unused dependencies (including `pinentry` and its callsite override, as pinentry is handled in `libagent`) and the obsolete `postPatch`
-- Fix `pythonImportsCheck` to `trezor_agent` (was `libagent`)
-- Fix license to `lgpl3Only` (matches upstream)
-- Update description to reflect GPG/age support
-- Add vojczejk as maintainer, following their offer in the comments (to be confirmed by them)
-
-Supersedes #499028 — builds on @amozeo's work, whose commit is kept here.
-
-pbsds edit: closes https://github.com/NixOS/nixpkgs/pull/499028
-
-## Test plan
-
-- [x] Build `python3Packages.libagent` (with its tests), `python3Packages.trezor-agent` and `trezor-agent` on x86_64-linux, without permitting insecure packages
-- [x] Build `onlykey-agent` on x86_64-linux, with `python3.14-ecdsa-0.19.2` permitted
-- [x] SSH agent: pairing and signing with a Trezor Safe 7 over USB (tested before `keyrings-alt` was dropped from this PR)
-- [x] Verify GPG agent functionality
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-https://claude.ai/code/session_01NeFHfhm6NVcGqr4U6Yw6iv
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538899
-base-commit: d1500c6f1c515db171197cc41d204d4b8a957cc1
+GitHub: https://github.com/NixOS/nixpkgs/pull/603973
+base-commit: 90835ff4ff75a5b17e5b58be4b9348c9e7275194
