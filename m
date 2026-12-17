@@ -1,31 +1,37 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] irori-unwrapped: omit unwind tables to reduce size
-Date: Thu, 17 Dec 2026 15:12:31 +0000
-Message-ID: <603810.patch.6791d28fc2c7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] irori-unwrapped: 1.6.5 -> 1.6.7
+Date: Thu, 17 Dec 2026 16:32:22 +0000
+Message-ID: <603810.c7812882546@nixpkgs.nixlore.dev>
 In-Reply-To: <603810@nixpkgs.nixlore.dev>
 References: <603810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603810/commits/6791d28fc2c727c9aca643aefbb9866cb382ea0d
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603810#issuecomment-7812882546
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ir/irori-unwrapped/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ir/irori-unwrapped/package.nix b/pkgs/by-name/ir/irori-unwrapped/package.nix
-index 46fd773c93c5..96738db338e1 100644
---- a/pkgs/by-name/ir/irori-unwrapped/package.nix
-+++ b/pkgs/by-name/ir/irori-unwrapped/package.nix
-@@ -96,7 +96,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     CARGO_PROFILE_RELEASE_LTO = "thin";
-   }
-   // lib.optionalAttrs stdenv.hostPlatform.isLinux {
--    RUSTFLAGS = "-C link-arg=-fuse-ld=lld -C link-arg=-Wl,--icf=safe -C link-arg=-Wl,-z,pack-relative-relocs";
-+    RUSTFLAGS = "-C link-arg=-fuse-ld=lld -C link-arg=-Wl,--icf=safe -C link-arg=-Wl,-z,pack-relative-relocs -C force-unwind-tables=no";
-   };
- 
-   nativeCheckInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 603810`
+Commit: [`bbef59834100e9bc815f8f3108ebf3f78a9ffae4`](https://github.com/NixOS/nixpkgs/commit/bbef59834100e9bc815f8f3108ebf3f78a9ffae4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bbef59834100e9bc815f8f3108ebf3f78a9ffae4..pull/603810/head))
+Merge: [`ee923cacbee8ae73d81a2b07e2bbd5f251fb5e08`](https://github.com/NixOS/nixpkgs/commit/ee923cacbee8ae73d81a2b07e2bbd5f251fb5e08)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/50092770692/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- irori-unwrapped
+- irori
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- irori-unwrapped
