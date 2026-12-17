@@ -1,22 +1,55 @@
-From: "friedow" <friedow@users.noreply.github.com>
+From: "pjungkamp" <pjungkamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/tree: remove empty title files
-Date: Tue, 22 Sep 2026 15:07:42 +0000
-Message-ID: <565872.rc4073181390@nixpkgs.nixlore.dev>
-In-Reply-To: <565872.patch.f6a4540be612@nixpkgs.nixlore.dev>
-References: <565872@nixpkgs.nixlore.dev> <565872.patch.f6a4540be612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kakoune-unwrapped: Improve cross-compilation and tests
+Date: Thu, 17 Dec 2026 18:57:55 +0000
+Message-ID: <603884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565872#discussion_r4073181390
-X-GitHub-Login: friedow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603884
+X-GitHub-Login: pjungkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260922150742.b00Rxz8LiRLzLtXXZQE3p362lBzhzPBJy5durf0bWm4@z>
+Message-ID: <20261217185755.HgE1OxgpnHn3FjsxBj1Yi3nSTDIDPwKsz6LF52-GXMk@z>
 
-> diff --git a/doc/getting-started/getting-started.part.md b/doc/getting-started/getting-started.part.md
-> @@ -1 +0,0 @@
-> -# Getting started {#getting-started}
+Some small improvents for the kakoune derivation:
 
-Those files served as major headlines in the continuous html of the manual. Removing them also broke the current html manual since its one big document which you can continuously scoll. This is missing some of its headlines now.
+- Properly set all cross-compilation build flags, which fixes cross-compilation to openbsd (`pkgsCross.x86_64-openbsd.kakoune-unwrapped` succeeds). Other cross-compilations continue to work as before (NetBSD, FreeBSD, Linux GNU/musl).
+- Run the test suite as part native builds. The test suite needs a UTF8 locale which needs `glibcLocalesUtf8` for GNU stdenv. MacOS should already ship with a UTF8 locale accessible to build as `en_US.UTF-8` (Could someone do a `nixpkgs-review` on a darwin host here?). MUSL is already UTF8 compatible for the purposes of the tests (is has no support for other locales). The test suite takes about 15 seconds.
 
-https://github.com/user-attachments/assets/8f24d886-9dad-4d71-ba43-e0ea6c155d53
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603884
+base-commit: 7c940bb893ef75e54001183e86dfcd9b5cb6770f
