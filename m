@@ -1,96 +1,48 @@
-From: "Adam Dinwoodie" <adam@dinwoodie.org>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kakounePlugins.hop-kak: avoid leaveDotGit for hash stability
-Date: Thu, 17 Dec 2026 11:03:53 +0000
-Message-ID: <603638.patch.1ddbb49fb50b@nixpkgs.nixlore.dev>
-In-Reply-To: <603638@nixpkgs.nixlore.dev>
-References: <603638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ocrmypdf: 17.14.2 -> 17.15.1
+Date: Thu, 17 Dec 2026 11:14:09 +0000
+Message-ID: <602577.c7804098078@nixpkgs.nixlore.dev>
+In-Reply-To: <602577@nixpkgs.nixlore.dev>
+References: <602577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603638/commits/1ddbb49fb50ba3289e980c35fa9f609806cf748b
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602577#issuecomment-7804098078
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using leaveDotGit with fetchgit makes it difficult to make a source
-package reproducible because the contents of the .git directory are
-unstable.  Drop leaveDotGit from the the build of hop-kak's source, and
-provide a fake git executable at build time that provides the same
-information as hop-kak's build script expects without relying on a .git
-directory existing.
+#### [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 5f22a9c3ef4d59bc22adf0812afa7b6b2128ba6c → 9d32eeb39a3ef7752de2d9eeb8680fe1bbb0d632
 
-At least on x86_64-linux, the output derivation is byte-for-byte
-identical before and after this change.
----
- .../editors/kakoune/plugins/overrides.nix     | 36 +++++++++++++------
- 1 file changed, 25 insertions(+), 11 deletions(-)
+Expand this for more info.
+To reproduce this, run:
+```sh
+npb -s x86_64-linux --base 5f22a9c3ef4d59bc22adf0812afa7b6b2128ba6c --head 5f22a9c3ef4d59bc22adf0812afa7b6b2128ba6c --patch 5f22a9c3ef4d59bc22adf0812afa7b6b2128ba6c...9d32eeb39a3ef7752de2d9eeb8680fe1bbb0d632
+```
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-diff --git a/pkgs/applications/editors/kakoune/plugins/overrides.nix b/pkgs/applications/editors/kakoune/plugins/overrides.nix
-index 088ca3af6df5..20750b1324a8 100644
---- a/pkgs/applications/editors/kakoune/plugins/overrides.nix
-+++ b/pkgs/applications/editors/kakoune/plugins/overrides.nix
-@@ -15,6 +15,7 @@
-   lua5_5,
-   plan9port,
-   rustPlatform,
-+  writeShellApplication,
- }:
- 
- self: super: {
-@@ -153,24 +154,37 @@ self: super: {
-     '';
-   });
- 
--  hop-kak = rustPlatform.buildRustPackage {
-+  hop-kak = rustPlatform.buildRustPackage (finalAttrs: {
-     pname = "hop-kak";
-     version = "0.2.0";
- 
-     src = fetchgit {
-       url = "https://git.sr.ht/~hadronized/hop.kak";
-       rev = "7314ec64809a69e0044ba7ec57a18b43e3b5f005";
--      sha256 = "stmGZQU0tp+5xxrexKMzwSwHj5F/F4HzDO9BorNWC3w=";
--
--      # this package uses git to put the commit hash in the
--      # help dialog, so leave the .git folder so the command
--      # succeeds.
--      leaveDotGit = true;
-+      hash = "sha256-/J1iOkM+fkWXGYmzSS72mcBjY2Ew9Rx48I6cO+wlk3E=";
-     };
- 
--    nativeBuildInputs = [
--      git
--    ];
-+    # build.rs runs `git` to get the revision to use in the help text.  We
-+    # don't want to keep the .git directory in the src output, so instead
-+    # provide a fake git package at runtime that provides the same information
-+    # when invoked as expected, and errors out otherwise.
-+    nativeBuildInputs =
-+      let
-+        fakeGit = writeShellApplication {
-+          name = "git";
-+          text = ''
-+            if (( $# == 3 )) && [[ "$1" = rev-parse && "$2" = --short && "$3" = HEAD ]]; then
-+                printf '%s\n' ${lib.escapeShellArg (lib.sources.shortRev finalAttrs.src.rev)}
-+            else
-+                echo 'fake git wrapper called with unexpected arguments:' >&2
-+                printf '%q ' "$@" >&2
-+                printf '\n' >&2
-+                exit 64 # EX_USAGE
-+            fi
-+          '';
-+        };
-+      in
-+      [ fakeGit ];
- 
-     cargoHash = "sha256-cgUBa0rgfJFnosCgD20G1rlOl/nyXJ9bA9SSf4BuqAs=";
- 
-@@ -186,7 +200,7 @@ self: super: {
-       maintainers = with lib.maintainers; [ oleina ];
-       platforms = lib.platforms.all;
-     };
--  };
-+  });
- 
-   quickscope-kak = buildKakounePluginFrom2Nix rec {
-     pname = "quickscope-kak";
+### `x86_64-linux`
+
+🚫 → ❌ · 1 package
+- `scantpaper`
+
+✅ → ✅ · 4 packages (3 unique)
+- `ocrmypdf` = `python314Packages.ocrmypdf`
+- `paperless-ngx.tests.paperless`
+- `paperless-ngx`
+
+➖ → ✅ · 2 packages
+- `python314Packages.python-sane`
+- `python315Packages.python-sane`
+
+❌ → ➖ · 2 packages
+- `python314Packages.sane`
+- `python315Packages.sane`
+
+🚫 → ✅ · 1 package
+- `ocrfeeder`
