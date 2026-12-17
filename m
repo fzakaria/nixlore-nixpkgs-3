@@ -1,28 +1,19 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "m0nhawk" <m0nhawk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rift-wm: 0.8.5 -> 0.9.1
-Date: Tue, 15 Dec 2026 15:43:07 +0000
-Message-ID: <595960.c7740596807@nixpkgs.nixlore.dev>
-In-Reply-To: <595960@nixpkgs.nixlore.dev>
-References: <595960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: consolidate the release updater
+Date: Thu, 17 Dec 2026 00:29:41 +0000
+Message-ID: <602849.r6382902360@nixpkgs.nixlore.dev>
+In-Reply-To: <602849@nixpkgs.nixlore.dev>
+References: <602849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595960#issuecomment-7740596807
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602849#pullrequestreview-6382902360
+X-GitHub-Login: m0nhawk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215154307.ilgBIH1vEaqW-wPtiyrQoBXp1zNcem_luJkvH99Ed-A@z>
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Looks good, would be a nice addition to simplify codex maintenance.
 
-Command: `nixpkgs-review pr 595960`
-Commit: `c5f80de840cefa542a12e5495dcd25c22cf9199b`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- rift-wm
+Reviewed-by: m0nhawk <m0nhawk@users.noreply.github.com>
