@@ -1,15 +1,15 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] dropbear: 2026.94 -> 2026.95
-Date: Thu, 17 Dec 2026 18:43:35 +0000
-Message-ID: <603869.c7816881076@nixpkgs.nixlore.dev>
-In-Reply-To: <603869@nixpkgs.nixlore.dev>
-References: <603869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastcore: 2.3.20 -> 2.3.24
+Date: Thu, 17 Dec 2026 18:44:00 +0000
+Message-ID: <603548.merged.1797533040@nixpkgs.nixlore.dev>
+In-Reply-To: <603548@nixpkgs.nixlore.dev>
+References: <603548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603869#issuecomment-7816881076
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603548
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #603683
+Merged into master as 6a2e22ce08e093803e8156cc3390625bf3fd9b87.
