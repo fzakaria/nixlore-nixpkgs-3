@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] alist: 3.66.0 -> 3.69.0
-Date: Thu, 17 Dec 2026 17:23:20 +0000
-Message-ID: <602391.c7814494268@nixpkgs.nixlore.dev>
-In-Reply-To: <602391@nixpkgs.nixlore.dev>
-References: <602391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] nezha: 2.8.4 -> 2.12.1
+Date: Thu, 17 Dec 2026 17:23:21 +0000
+Message-ID: <602718.c7814494716@nixpkgs.nixlore.dev>
+In-Reply-To: <602718@nixpkgs.nixlore.dev>
+References: <602718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602391#issuecomment-7814494268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602718#issuecomment-7814494716
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
