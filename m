@@ -1,42 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jellyfin-tui: 1.6.1 -> 1.6.2
-Date: Thu, 17 Dec 2026 15:23:09 +0000
-Message-ID: <603814.patch.6bfc50709781@nixpkgs.nixlore.dev>
-In-Reply-To: <603814@nixpkgs.nixlore.dev>
-References: <603814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-vcache: 3.2.0 -> 3.4.0
+Date: Thu, 17 Dec 2026 15:23:34 +0000
+Message-ID: <598507.c7810810723@nixpkgs.nixlore.dev>
+In-Reply-To: <598507@nixpkgs.nixlore.dev>
+References: <598507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603814/commits/6bfc507097816b593b928814947faf616d3e5a14
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598507#issuecomment-7810810723
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/je/jellyfin-tui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/je/jellyfin-tui/package.nix b/pkgs/by-name/je/jellyfin-tui/package.nix
-index 28eff1f0e389..f364328bc3ad 100644
---- a/pkgs/by-name/je/jellyfin-tui/package.nix
-+++ b/pkgs/by-name/je/jellyfin-tui/package.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "jellyfin-tui";
--  version = "1.6.1";
-+  version = "1.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "dhonus";
-     repo = "jellyfin-tui";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EHlK2K22xXyNDOKKFdZ/yuACq0ozsNGBAs69/DkINWo=";
-+    hash = "sha256-eIyji92B1o/kIrtNvipjpCJ28fDVMHvOEbcKEiILge4=";
-   };
- 
--  cargoHash = "sha256-uuQhEOQs5FIKF8c4EAkEHN95/xjRwUR+F7o4FFgmVq0=";
-+  cargoHash = "sha256-iIC7lzee8x807Wewj53rObD63GeS6fa5w4P5WL5nJ4I=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 598507`
+Commit: [`bd18cea92fb45fa50a2e57e3883ad8541e375e5a`](https://github.com/NixOS/nixpkgs/commit/bd18cea92fb45fa50a2e57e3883ad8541e375e5a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bd18cea92fb45fa50a2e57e3883ad8541e375e5a..pull/598507/head))
+Merge: [`7e062cfc60456fc1a82c2272f115ffee852b4743`](https://github.com/NixOS/nixpkgs/commit/7e062cfc60456fc1a82c2272f115ffee852b4743)
+
+Triggered by @felbinger (26925347)
+Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/50086259545/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- python314Packages.django-vcache
+- python313Packages.django-vcache
+- glitchtip
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- python313Packages.django-vcache
+- python314Packages.django-vcache
+- glitchtip
