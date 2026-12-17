@@ -1,89 +1,106 @@
 From: "David McFarland" <corngood@corngood.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] dotnetCorePackages.dotnet_{10..11}.vmr: use system libraries
-Date: Thu, 17 Dec 2026 19:59:15 +0000
-Message-ID: <603906.patch.346f98f43855@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] dotnetCorePackages.patchNupkgs: fix patching race
+Date: Thu, 17 Dec 2026 19:59:16 +0000
+Message-ID: <603906.patch.21c33fce305c@nixpkgs.nixlore.dev>
 In-Reply-To: <603906@nixpkgs.nixlore.dev>
 References: <603906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603906/commits/346f98f43855f79b2c3d7e815c6fe57047586f3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603906/commits/21c33fce305c91a74010b3d499eed2e8db36410a
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Concurrent patching was allowed to happen because the output file would
+always be atomically replaced with a patched version. This breaks ilc,
+because if it's replaced while running, it's unable to find its own
+path, and can't load shared libraries from the executable dir.
 ---
- .../compilers/dotnet/source/vmr.nix           | 31 +++++++++++++++++--
- 1 file changed, 29 insertions(+), 2 deletions(-)
+ .../compilers/dotnet/patch-nupkgs.nix         | 57 ++++++++++++-------
+ 1 file changed, 35 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/development/compilers/dotnet/source/vmr.nix b/pkgs/development/compilers/dotnet/source/vmr.nix
-index 12629ff6fd57..8662d1950bfb 100644
---- a/pkgs/development/compilers/dotnet/source/vmr.nix
-+++ b/pkgs/development/compilers/dotnet/source/vmr.nix
-@@ -1,8 +1,8 @@
- {
-   llvmPackages_20,
-   lib,
-+  fetchFromGitHub,
-   fetchurl,
--  fetchpatch2,
-   dotnetCorePackages,
-   jq,
-   curl,
-@@ -33,6 +33,9 @@
-   runCommand,
-   pkgsBuildHost,
-   sigtool,
-+  libunwind,
-+  rapidjson,
-+  zstd,
- 
-   baseName ? "dotnet",
-   bootstrapSdk,
-@@ -64,6 +67,23 @@ let
- 
-   _icu = if isDarwin then darwin.ICU else icu;
- 
-+  _libunwind = libunwind.overrideAttrs (
-+    old:
-+    if (lib.versionAtLeast old.version "1.10") then
-+      lib.warn "dotnet/source/vmr: using original libunwind. override can be removed" { }
-+    else
-+      rec {
-+        version = "1.10.0-rc2";
-+
-+        src = fetchFromGitHub {
-+          owner = "libunwind";
-+          repo = "libunwind";
-+          tag = "v${version}";
-+          hash = "sha256-v1gWgy3IZfWGdhyOHKvSYlBrohN2DNtUgOJNVxdxOak=";
-+        };
+diff --git a/pkgs/development/compilers/dotnet/patch-nupkgs.nix b/pkgs/development/compilers/dotnet/patch-nupkgs.nix
+index ca830830b495..9b00a0128155 100644
+--- a/pkgs/development/compilers/dotnet/patch-nupkgs.nix
++++ b/pkgs/development/compilers/dotnet/patch-nupkgs.nix
+@@ -44,23 +44,35 @@ writeShellScriptBin "patch-nupkgs" (
+   ''
+     set -euo pipefail
+     shopt -s nullglob
++  ''
++  + lib.optionalString stdenv.hostPlatform.isLinux ''
+     isELF() {
+-        local fn="$1"
+-        local fd
+-        local magic
+-        exec {fd}< "$fn"
+-        read -r -n 4 -u "$fd" magic
+-        exec {fd}<&-
+-        if [ "$magic" = $'\177ELF' ]; then return 0; else return 1; fi
++      local fn="$1"
++      local fd
++      local magic
++      exec {fd}< "$fn"
++      read -r -n 4 -u "$fd" magic
++      exec {fd}<&-
++      if [ "$magic" = $'\177ELF' ]; then return 0; else return 1; fi
+     }
+-    cd "$1"
+   ''
+-  + lib.optionalString stdenv.hostPlatform.isLinux ''
+-    for x in */* */*; do
++  + ''
++    cd "$1"
++    for x in */*; do
+       # .nupkg.metadata is written last, so we know the packages is complete
+       [[ -d "$x" ]] && [[ -f "$x"/.nupkg.metadata ]] \
+         && [[ ! -f "$x"/.nix-patched ]] || continue
++      while true; do
++        mkdir -- "$x"/.nix-patching && break || sleep 0.1
++      done
++      [[ ! -f "$x"/.nix-patched ]] || {
++        rmdir -- "$x"/.nix-patching
++        continue
 +      }
-+  );
-+
-   version = release;
- 
-   runtimeDeps =
-@@ -80,6 +100,13 @@ let
-     ]
-     ++ lib.optionals hostPlatform.isDarwin [
-       krb5
-+    ]
-+    ++ lib.optionals (lib.versionAtLeast version "10") [
-+      _libunwind
-+      rapidjson
-+    ]
-+    ++ lib.optionals (lib.versionAtLeast version "11") [
-+      zstd
-     ];
- 
- in
-@@ -515,7 +542,7 @@ stdenv.mkDerivation {
-   ]
-   ++ lib.optionals (lib.versionAtLeast version "10" && hasRuntime) [
-     "--with-system-libs"
--    "brotli"
-+    "all"
-   ]
-   # https://github.com/dotnet/source-build/issues/5521
-   ++ lib.optionals (version == "11.0.0-preview.2") [
+       echo "Patching package $x"
++  ''
++  + lib.optionalString stdenv.hostPlatform.isLinux ''
++    #
+       find "$x" -type f -print0 | while IFS= read -rd "" p; do
+         if [[ "$p" != *.nix-patched ]] \
+           && isELF "$p" \
+@@ -90,20 +102,21 @@ writeShellScriptBin "patch-nupkgs" (
+           mv "$tmp" "$p"
+         fi
+       done
+-      touch "$x"/.nix-patched
+-    done
+   ''
+   + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    for x in microsoft.dotnet.ilcompiler/*; do
+-      # .nupkg.metadata is written last, so we know the packages is complete
+-      [[ -d "$x" ]] && [[ -f "$x"/.nupkg.metadata ]] \
+-        && [[ ! -f "$x"/.nix-patched-ilcompiler ]] || continue
+-      echo "Patching package $x"
+-      pushd "$x"
+-      sed -i 's: -no_code_signature_warning::g' build/Microsoft.NETCore.Native.targets
+-      sed -i 's:Include="-ld_classic"::g' build/Microsoft.NETCore.Native.Unix.targets
+-      touch .nix-patched-ilcompiler
+-      popd
++    #
++      if [[ x == microsoft.dotnet.ilcompiler/* ]]; then
++        pushd "$x"
++        sed -i 's: -no_code_signature_warning::g' build/Microsoft.NETCore.Native.targets
++        sed -i 's:Include="-ld_classic"::g' build/Microsoft.NETCore.Native.Unix.targets
++        touch .nix-patched-ilcompiler
++        popd
++      fi
++  ''
++  + ''
++      touch "$x"/.nix-patched
++      rmdir -- "$x"/.nix-patching
+     done
+   ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ""
+ )
