@@ -1,39 +1,81 @@
-From: "Wolfgang Meier" <womeier@posteo.de>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocqPackages.wasmcert: release version 2.2.2
-Date: Thu, 17 Dec 2026 16:37:43 +0000
-Message-ID: <603833.patch.a65874d83482@nixpkgs.nixlore.dev>
-In-Reply-To: <603833@nixpkgs.nixlore.dev>
-References: <603833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ladybird: 0-unstable-2026-11-01 -> 2026.51.1
+Date: Thu, 17 Dec 2026 17:51:27 +0000
+Message-ID: <584562.c7815272651@nixpkgs.nixlore.dev>
+In-Reply-To: <584562@nixpkgs.nixlore.dev>
+References: <584562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603833/commits/a65874d834820da8d23e9bd6ad2e0dfda36e6299
-X-GitHub-Login: womeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584562#issuecomment-7815272651
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/rocq-modules/wasmcert/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/rocq-modules/wasmcert/default.nix b/pkgs/development/rocq-modules/wasmcert/default.nix
-index 505720ee17eb..5e291a93fbed 100644
---- a/pkgs/development/rocq-modules/wasmcert/default.nix
-+++ b/pkgs/development/rocq-modules/wasmcert/default.nix
-@@ -30,7 +30,7 @@ mkCoqDerivation {
-     lib.switch
-       [ coq.coq-version mathcomp-boot.version ]
-       [
--        (case (lib.versions.range "9.2" "9.2") (lib.versions.range "2.4" "2.6") "2.2.1") # wasmcert 2.2.1 also supports Rocq 9.1 but would break CertiRocq
-+        (case (lib.versions.range "9.2" "9.2") (lib.versions.range "2.4" "2.6") "2.2.2") # wasmcert 2.2.2 also supports Rocq 9.1 but would break CertiRocq
-         (case (lib.versions.range "8.20" "9.1") (lib.versions.range "2.4" "2.5") "2.2.0")
-       ]
-       null;
-@@ -38,6 +38,7 @@ mkCoqDerivation {
-   release."2.1.0".hash = "sha256-k094mxDLLeelYP+ABm+dm6Y5YrachrbhNeZhfwLHNRo=";
-   release."2.2.0".hash = "sha256-GsfNpXgCG6XGqDE+bekzwZsWIHyjDTzWRuNnjCtS/88=";
-   release."2.2.1".hash = "sha256-RtJXfaX/04+BuMWjnq6PKOyNm5Ed5v/ZP71C9Q8iSVk=";
-+  release."2.2.2".hash = "sha256-uK4Fbl6t3W6PJNZupJFDdRzmdLpg7gI7Y4YdxhXTTcw=";
- 
-   mlPlugin = true;
-   useDune = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 584562 --tests`
+Commit: [`47000bea9b2bfe04c6cc25914fe69551ce0ba8bb`](https://github.com/NixOS/nixpkgs/commit/47000bea9b2bfe04c6cc25914fe69551ce0ba8bb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/47000bea9b2bfe04c6cc25914fe69551ce0ba8bb..pull/584562/head))
+Merge: [`2770b6d834af37aa20e6578368d264fb729acd52`](https://github.com/NixOS/nixpkgs/commit/2770b6d834af37aa20e6578368d264fb729acd52)
+
+Triggered by @schembriaiden (81376423)
+Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/50103262003/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://schembriaiden.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    schembriaiden.cachix.org-1:RZFUtz2M+lZMB92WeB1Sr7HuwEmE5AIKgswai7oG8is=
+  ' \
+  /nix/store/b5jhnqsdqqsrv3knfja60cz1g7q11pdn-vm-test-run-ladybird \
+  /nix/store/174qqfimbdp5srm9bclh1a0bw53n10dw-ladybird-2026.51.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://schembriaiden.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    schembriaiden.cachix.org-1:RZFUtz2M+lZMB92WeB1Sr7HuwEmE5AIKgswai7oG8is=
+  ' \
+  /nix/store/7cam5blycbd2df510i1hx4j7xy0pcx63-ladybird-2026.51.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://schembriaiden.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    schembriaiden.cachix.org-1:RZFUtz2M+lZMB92WeB1Sr7HuwEmE5AIKgswai7oG8is=
+  ' \
+  /nix/store/xbm3ay0fav4wiidiwz9s4k2n5qzxlcls-ladybird-2026.51.1
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 test built:
+
+- ladybird.tests.nixosTest
+:white_check_mark: 1 package built:
+
+- ladybird
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- ladybird
+:grey_question: 1 package not supported on this runner:
+
+- ladybird.tests.nixosTest
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- ladybird
