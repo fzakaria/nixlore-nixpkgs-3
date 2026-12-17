@@ -1,17 +1,17 @@
 From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/wezterm: init
-Date: Thu, 17 Dec 2026 08:00:35 +0000
-Message-ID: <599780.rc4958977959@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 19:46:42 +0000
+Message-ID: <599780.rc4968123690@nixpkgs.nixlore.dev>
 In-Reply-To: <599780.patch.19758ac500bc@nixpkgs.nixlore.dev>
 References: <599780@nixpkgs.nixlore.dev> <599780.patch.19758ac500bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#discussion_r4958977959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#discussion_r4968123690
 X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217080035.rB6TMbgZNOUKS8zLwzLmzU2gzvamurN1ck1sBRrjaM8@z>
+Message-ID: <20261217194642.AdKm3t3UEZPLTFnAvzUX26Z_UiuurzBX0W5ByrZ72_s@z>
 
 > diff --git a/nixos/modules/programs/wezterm.nix b/nixos/modules/programs/wezterm.nix
 > @@ -0,0 +1,132 @@
@@ -23,6 +23,14 @@ Message-ID: <20261217080035.rB6TMbgZNOUKS8zLwzLmzU2gzvamurN1ck1sBRrjaM8@z>
 > +
 > +        package = lib.mkPackageOption pkgs "wezterm" { };
 > +
-> +        fontSize = mkIntOption 10 "wetzterms font_size";
+> +        fontSize = mkIntOption "wezterms font_size" 10;
 
-typo: `wetzterms` should be `wezterm`
+wezterm supports floating point `fontSize`
+
+```suggestion
+        fontSize = lib.mkOption {
+          type = lib.types.number;
+          default = 10;
+          description = "wezterm font_size";
+        };
+```
