@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cosign: legacy attestation payload case confusion lets verify-attestation evaluate unsigned content
-Date: Thu, 17 Dec 2026 10:17:15 +0000
-Message-ID: <603607.closed.1797502635@nixpkgs.nixlore.dev>
-In-Reply-To: <603607@nixpkgs.nixlore.dev>
-References: <603607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.mgba: 0-unstable-2026-12-01 -> 0-unstable-2026-12-08
+Date: Thu, 17 Dec 2026 10:17:59 +0000
+Message-ID: <603102.r6389214477@nixpkgs.nixlore.dev>
+In-Reply-To: <603102@nixpkgs.nixlore.dev>
+References: <603102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603607
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603102#pullrequestreview-6389214477
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
