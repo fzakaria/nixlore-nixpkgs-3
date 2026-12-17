@@ -1,28 +1,15 @@
-From: "vringar" <vringar@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antlr3_5: make code generation reproducible
-Date: Thu, 17 Dec 2026 13:53:35 +0000
-Message-ID: <582738.rc4963206211@nixpkgs.nixlore.dev>
-In-Reply-To: <582738.patch.c278829bf7d2@nixpkgs.nixlore.dev>
-References: <582738@nixpkgs.nixlore.dev> <582738.patch.c278829bf7d2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wiki-js_3: init at 3.6.1
+Date: Thu, 17 Dec 2026 13:53:52 +0000
+Message-ID: <593662.merged.1797515632@nixpkgs.nixlore.dev>
+In-Reply-To: <593662@nixpkgs.nixlore.dev>
+References: <593662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582738#discussion_r4963206211
-X-GitHub-Login: vringar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/antlr3_5/package.nix b/pkgs/by-name/an/antlr3_5/package.nix
-> @@ -28,18 +37,132 @@ stdenv.mkDerivation rec {
-> [...]
-> +            'import org.antlr.runtime.*;' \
-> +            'class Smoke {' \
-> +            '  public static void main(String[] args) throws Exception {' \
-> +            '    RewriteParser parser = new RewriteParser(new CommonTokenStream(new RewriteLexer(new ANTLRStringStream("abc123"))));' \
-> +            '    if (!"(123 abc)".equals(((org.antlr.runtime.tree.Tree) parser.a().getTree()).toStringTree())) throw new AssertionError();' \
-> +            '    if (parser.getNumberOfSyntaxErrors() != 0) throw new AssertionError();' \
-> +            '  }' \
-> +            '}' > Smoke.java
-
-Why not check in Smoke.java?
-Idk what the best practice is here, but this is a completely static file right?
+Merged into master as b033b9b3284c7398be6c3f7cacb6f21ec8ba6d92.
