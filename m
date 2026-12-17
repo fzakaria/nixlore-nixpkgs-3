@@ -1,16 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] qpdf: 12.4.2 -> 12.4.3
-Date: Tue, 08 Dec 2026 23:32:39 +0000
-Message-ID: <598094.c7534716513@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 22:40:25 +0000
+Message-ID: <598094.closed.1797547225@nixpkgs.nixlore.dev>
 In-Reply-To: <598094@nixpkgs.nixlore.dev>
 References: <598094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598094#issuecomment-7534716513
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598094
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208233239.F_im9ilqoipQIp5pZPPpGqPQcPGaYbp4NHLF3pfTBiQ@z>
+Message-ID: <20261217224025.ELP3mUMqpdQ-EgQUEFdCIkb2TMAw0I1R6RHZ6qUxWzI@z>
 
-This breaks pikepdf: https://github.com/pikepdf/pikepdf/issues/773
+Closed without merging.
