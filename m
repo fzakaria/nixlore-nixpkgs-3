@@ -1,30 +1,53 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.plant: 2026.12.0 -> 2026.12.2
-Date: Thu, 17 Dec 2026 22:46:03 +0000
-Message-ID: <602824.c7823604497@nixpkgs.nixlore.dev>
-In-Reply-To: <602824@nixpkgs.nixlore.dev>
-References: <602824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flann: disable parallel checking
+Date: Thu, 17 Dec 2026 22:46:21 +0000
+Message-ID: <603982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602824#issuecomment-7823604497
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603982
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+The test executables open shared HDF5 datasets for writing and use the same temporary index file. Running them concurrently causes lock failures and corrupts saved indexes.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`624a2c3`](https://github.com/Defelo/nixpkgs-review-gha/commit/624a2c3d2cfeaf2d4263ff894a3558f5bab91778))
+Assisted-by: GPT-6.3 Astra
 
-Command: `nixpkgs-review pr 602824`
-Commit: [`215ea5368d79268bbac1fc866e95ce1bc98c69b7`](https://github.com/NixOS/nixpkgs/commit/215ea5368d79268bbac1fc866e95ce1bc98c69b7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/215ea5368d79268bbac1fc866e95ce1bc98c69b7..pull/602824/head))
-Merge: [`e28bea6f9d395e07fa9242c893266fac1d3b7378`](https://github.com/NixOS/nixpkgs/commit/e28bea6f9d395e07fa9242c893266fac1d3b7378)
+## Things done
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/50175162730/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- home-assistant-custom-components.plant
+GitHub: https://github.com/NixOS/nixpkgs/pull/603982
+base-commit: e703ae96dd6c5b0d4c55c709b7712e5e89dbee29
