@@ -1,42 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.cyclopts: 5.7.5 -> 5.7.6
-Date: Thu, 17 Dec 2026 08:36:08 +0000
-Message-ID: <603584.patch.c41eb59e7b26@nixpkgs.nixlore.dev>
-In-Reply-To: <603584@nixpkgs.nixlore.dev>
-References: <603584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiowmi: 0.2.3 -> 1.1.3
+Date: Thu, 17 Dec 2026 08:36:19 +0000
+Message-ID: <603573.c7800187248@nixpkgs.nixlore.dev>
+In-Reply-To: <603573@nixpkgs.nixlore.dev>
+References: <603573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603584/commits/c41eb59e7b268b6911a159d17050b97e544f9150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603573#issuecomment-7800187248
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/BrianPugh/cyclopts/compare/v5.7.5...v5.7.6
+## `nixpkgs-review` result
 
-Changelog: https://github.com/BrianPugh/cyclopts/releases/tag/v5.7.6
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603573`
+Commit: `c6932a04eb567b401a5095d2649258b59dece4fe`
+
 ---
- pkgs/development/python-modules/cyclopts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/cyclopts/default.nix b/pkgs/development/python-modules/cyclopts/default.nix
-index 1966c81cc0f1..9436490f39eb 100644
---- a/pkgs/development/python-modules/cyclopts/default.nix
-+++ b/pkgs/development/python-modules/cyclopts/default.nix
-@@ -28,14 +28,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "cyclopts";
--  version = "5.7.5";
-+  version = "5.7.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "BrianPugh";
-     repo = "cyclopts";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-u9cDvD5/soRwyNpgnfWhw8qTk1W0keTTGm+fe+Le2Uc=";
-+    hash = "sha256-JwBkHHge1c5HoftV1q/fKsyvvFWCCisnB2ZFufUHTtI=";
-   };
- 
-   pythonRelaxDeps = [ "rich-rst" ];
+  ✅ 2 packages built:
+
+- python313Packages.aiowmi
+- python314Packages.aiowmi
