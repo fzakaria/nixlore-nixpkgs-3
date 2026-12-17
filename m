@@ -1,106 +1,46 @@
 From: "David McFarland" <corngood@corngood.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] dotnetCorePackages.patchNupkgs: fix patching race
-Date: Thu, 17 Dec 2026 19:59:16 +0000
-Message-ID: <603906.patch.21c33fce305c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] dotnetCorePackages.dotnet_{8..11}.vmr.stage0.vmr: patch nupkgs before ilc
+Date: Thu, 17 Dec 2026 19:59:17 +0000
+Message-ID: <603906.patch.479f12af3416@nixpkgs.nixlore.dev>
 In-Reply-To: <603906@nixpkgs.nixlore.dev>
 References: <603906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603906/commits/21c33fce305c91a74010b3d499eed2e8db36410a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603906/commits/479f12af3416f67d1fdb0d328a4e04ddf9405bc1
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Concurrent patching was allowed to happen because the output file would
-always be atomically replaced with a patched version. This breaks ilc,
-because if it's replaced while running, it's unable to find its own
-path, and can't load shared libraries from the executable dir.
+This fixes ilc errors in aspnetcore.
 ---
- .../compilers/dotnet/patch-nupkgs.nix         | 57 ++++++++++++-------
- 1 file changed, 35 insertions(+), 22 deletions(-)
+ pkgs/development/compilers/dotnet/patch-nupkgs.nix              | 2 +-
+ .../compilers/dotnet/source/patch-restored-packages.proj        | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/dotnet/patch-nupkgs.nix b/pkgs/development/compilers/dotnet/patch-nupkgs.nix
-index ca830830b495..9b00a0128155 100644
+index 9b00a0128155..fa60a4ac6fe8 100644
 --- a/pkgs/development/compilers/dotnet/patch-nupkgs.nix
 +++ b/pkgs/development/compilers/dotnet/patch-nupkgs.nix
-@@ -44,23 +44,35 @@ writeShellScriptBin "patch-nupkgs" (
-   ''
-     set -euo pipefail
-     shopt -s nullglob
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isLinux ''
-     isELF() {
--        local fn="$1"
--        local fd
--        local magic
--        exec {fd}< "$fn"
--        read -r -n 4 -u "$fd" magic
--        exec {fd}<&-
--        if [ "$magic" = $'\177ELF' ]; then return 0; else return 1; fi
-+      local fn="$1"
-+      local fd
-+      local magic
-+      exec {fd}< "$fn"
-+      read -r -n 4 -u "$fd" magic
-+      exec {fd}<&-
-+      if [ "$magic" = $'\177ELF' ]; then return 0; else return 1; fi
-     }
--    cd "$1"
-   ''
--  + lib.optionalString stdenv.hostPlatform.isLinux ''
--    for x in */* */*; do
-+  + ''
-+    cd "$1"
-+    for x in */*; do
-       # .nupkg.metadata is written last, so we know the packages is complete
-       [[ -d "$x" ]] && [[ -f "$x"/.nupkg.metadata ]] \
-         && [[ ! -f "$x"/.nix-patched ]] || continue
-+      while true; do
-+        mkdir -- "$x"/.nix-patching && break || sleep 0.1
-+      done
-+      [[ ! -f "$x"/.nix-patched ]] || {
-+        rmdir -- "$x"/.nix-patching
-+        continue
-+      }
-       echo "Patching package $x"
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isLinux ''
-+    #
-       find "$x" -type f -print0 | while IFS= read -rd "" p; do
-         if [[ "$p" != *.nix-patched ]] \
-           && isELF "$p" \
-@@ -90,20 +102,21 @@ writeShellScriptBin "patch-nupkgs" (
-           mv "$tmp" "$p"
-         fi
-       done
--      touch "$x"/.nix-patched
--    done
+@@ -105,7 +105,7 @@ writeShellScriptBin "patch-nupkgs" (
    ''
    + lib.optionalString stdenv.hostPlatform.isDarwin ''
--    for x in microsoft.dotnet.ilcompiler/*; do
--      # .nupkg.metadata is written last, so we know the packages is complete
--      [[ -d "$x" ]] && [[ -f "$x"/.nupkg.metadata ]] \
--        && [[ ! -f "$x"/.nix-patched-ilcompiler ]] || continue
--      echo "Patching package $x"
--      pushd "$x"
--      sed -i 's: -no_code_signature_warning::g' build/Microsoft.NETCore.Native.targets
--      sed -i 's:Include="-ld_classic"::g' build/Microsoft.NETCore.Native.Unix.targets
--      touch .nix-patched-ilcompiler
--      popd
-+    #
-+      if [[ x == microsoft.dotnet.ilcompiler/* ]]; then
-+        pushd "$x"
-+        sed -i 's: -no_code_signature_warning::g' build/Microsoft.NETCore.Native.targets
-+        sed -i 's:Include="-ld_classic"::g' build/Microsoft.NETCore.Native.Unix.targets
-+        touch .nix-patched-ilcompiler
-+        popd
-+      fi
-+  ''
-+  + ''
-+      touch "$x"/.nix-patched
-+      rmdir -- "$x"/.nix-patching
-     done
-   ''
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ""
- )
+     #
+-      if [[ x == microsoft.dotnet.ilcompiler/* ]]; then
++      if [[ $x == microsoft.dotnet.ilcompiler/* ]]; then
+         pushd "$x"
+         sed -i 's: -no_code_signature_warning::g' build/Microsoft.NETCore.Native.targets
+         sed -i 's:Include="-ld_classic"::g' build/Microsoft.NETCore.Native.Unix.targets
+diff --git a/pkgs/development/compilers/dotnet/source/patch-restored-packages.proj b/pkgs/development/compilers/dotnet/source/patch-restored-packages.proj
+index 17afb946565f..66892926be51 100644
+--- a/pkgs/development/compilers/dotnet/source/patch-restored-packages.proj
++++ b/pkgs/development/compilers/dotnet/source/patch-restored-packages.proj
+@@ -2,7 +2,7 @@
+   <Target Name="PatchIlasm" AfterTargets="ResolveIlToolPaths">
+     <Exec Command="patch-nupkgs '$(NUGET_PACKAGES)' 2>&amp;1"/>
+   </Target>
+-  <Target Name="PatchCrossgen" AfterTargets="Restore;_PrepareForReadyToRunCompilation;PrepareForCrossGen">
++  <Target Name="PatchCrossgen" AfterTargets="Restore;_PrepareForReadyToRunCompilation;PrepareForCrossGen;WriteIlcRspFileForCompilation">
+     <Exec Command="patch-nupkgs '$(NUGET_PACKAGES)' 2>&amp;1"/>
+   </Target>
+ </Project>
