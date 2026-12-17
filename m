@@ -1,18 +1,36 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] verus: init at 0.2026.12.06.d8ac11a
-Date: Thu, 17 Dec 2026 18:04:29 +0000
-Message-ID: <595697.r6396855007@nixpkgs.nixlore.dev>
-In-Reply-To: <595697@nixpkgs.nixlore.dev>
-References: <595697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/wezterm: init
+Date: Thu, 17 Dec 2026 19:46:42 +0000
+Message-ID: <599780.rc4968123690@nixpkgs.nixlore.dev>
+In-Reply-To: <599780.patch.5ef5873be843@nixpkgs.nixlore.dev>
+References: <599780@nixpkgs.nixlore.dev> <599780.patch.5ef5873be843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#pullrequestreview-6396855007
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#discussion_r4968123690
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217180429.Q7VRrgkMVKJeG0jhA7OJilZ-acUI7jYbthq3pxrbbpo@z>
+Message-ID: <20261217194642.T_lLiGd7rahRX5TpmL7fnNXXVBbpTDehLcmp2wtAj-I@z>
 
-Changes requested.
+> diff --git a/nixos/modules/programs/wezterm.nix b/nixos/modules/programs/wezterm.nix
+> @@ -0,0 +1,132 @@
+> [...]
+> +
+> +        colorScheme = mkStringOption "the used color_scheme" "FunForrest";
+> +
+> +        enable = lib.mkEnableOption "wezterm, a GPU-accelerated cross-platform terminal emulator";
+> +
+> +        package = lib.mkPackageOption pkgs "wezterm" { };
+> +
+> +        fontSize = mkIntOption "wezterms font_size" 10;
 
-It's simple. more Comments and enable checking. `doCheck = true;` is default for `buildRustPackages`. So, just delete the `doCheck` entry.
+wezterm supports floating point `fontSize`
+
+```suggestion
+        fontSize = lib.mkOption {
+          type = lib.types.number;
+          default = 10;
+          description = "wezterm font_size";
+        };
+```
