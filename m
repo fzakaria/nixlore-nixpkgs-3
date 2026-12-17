@@ -1,39 +1,39 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pnpm from 11.5.3 before 11.28.5 Lockfile Verifier Bypass via Variations Resolution
-Date: Thu, 17 Dec 2026 12:34:20 +0000
-Message-ID: <603686@nixpkgs.nixlore.dev>
+Subject: GPAC MP4Box through 26.07.0 Use-After-Free in gf_filter_packet_destroy
+Date: Thu, 17 Dec 2026 12:34:23 +0000
+Message-ID: <603687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603687
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4012)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4013)
 
-## [CVE-2026-151531](https://tracker.security.nixos.org/suggestions/by-id/93418) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-151531))
+## [CVE-2026-151975](https://tracker.security.nixos.org/suggestions/by-id/93436) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-151975))
 
-**7.7 HIGH** | CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+**6.9 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:L/VI:L/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Attack Requirement (AT): Present (P)
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): Low (L)
 - Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Attack Requirement (MAT): Present (P)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
 - Modified Vulnerable System Impact Availability (MVA): High (H)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
@@ -49,49 +49,32 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**pnpm from 11.5.3 before 11.28.5 Lockfile Verifier Bypass via Variations Resolution**
-pnpm from 11.5.3 before 11.28.5 contains a verification bypass that lets attackers evade tarball URL binding by wrapping attacker tarballs in variations resolutions within pnpm-lock.yaml. Attackers can submit a crafted lockfile impersonating an allowBuilds-approved package like esbuild, causing CI/CD pnpm install to run malicious lifecycle scripts.
+**GPAC MP4Box through 26.07.0 Use-After-Free in gf_filter_packet_destroy**
+GPAC MP4Box through 26.07.0 contains a use-after-free vulnerability in gf_filter_packet_destroy() that allows attackers to crash the application through failed filter setup. Attackers can supply a crafted scene imported with MP4Box -add referencing a fragment-only or CGI-parameter source URL, causing freed PID structures to be read and MP4Box to crash.
 
 ### References
 
-- [GitHub Security Advisory (GHSA-vhr2-359g-qgjm)](https://github.com/pnpm/pnpm/security/advisories/GHSA-vhr2-359g-qgjm) (`vendor-advisory`)
-- [VulnCheck Advisory: pnpm from 11.5.3 before 11.28.5 Lockfile Verifier Bypass via Variations Resolution](https://www.vulncheck.com/advisories/pnpm-from-11.5.3-before-11.28.5-lockfile-verifier-bypass-via-variations-resolution) (`third-party-advisory`)
+- https://github.com/gpac/gpac/issues/4144 (`issue-tracking`)
+- https://github.com/gpac/gpac/commit/e2a3ecb7b3c0d58a074915e735f40b91ae196c81 (`patch`)
+- https://github.com/gpac/gpac/blob/v26.07.0/src/filter_core/filter.c#L3655-L3675 (`technical-description`)
+- https://github.com/gpac/gpac/blob/v26.07.0/src/filter_core/filter_session.c#L763-L769 (`technical-description`)
+- https://github.com/gpac/gpac/blob/v26.07.0/src/filter_core/filter_session.c#L3663-L3686 (`technical-description`)
+- [VulnCheck Advisory: GPAC MP4Box through 26.07.0 Use-After-Free in gf_filter_packet_destroy](https://www.vulncheck.com/advisories/gpac-mp4box-through-26.07.0-use-after-free-in-gf-filter-packet-destroy) (`third-party-advisory`)
 
 ## Affected packages
 
-- `pnpm` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pnpm+in%3Atitle))
-  - 12.9.0@master
-  - 11.27.0@release-26.05
-  - 12.9.0@release-26.11
-- `pnpm_8` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pnpm_8+in%3Atitle))
-  - 8.15.9@release-26.05
-- `pnpm_9` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pnpm_9+in%3Atitle))
-  - 9.15.9@release-26.05
-- `pnpm_10` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pnpm_10+in%3Atitle))
-  - 10.34.7@master
-  - 10.34.0@release-26.05
-  - 10.34.7@release-26.11
-- `pnpm_11` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pnpm_11+in%3Atitle))
-  - 11.27.0@master
-  - 11.27.0@release-26.05
-  - 11.27.0@release-26.11
-- `pnpm_12` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pnpm_12+in%3Atitle))
-  - 12.9.0@master
-  - 12.9.0@release-26.05
-  - 12.9.0@release-26.11
-- `pnpm_10_29_2` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pnpm_10_29_2+in%3Atitle))
-  - 10.29.2@master
-  - 10.29.2@release-26.05
-  - 10.29.2@release-26.11
-- `pnpm_10_34_0` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pnpm_10_34_0+in%3Atitle))
-  - 10.34.0@master
-  - 10.34.0@release-26.11
-- `pnpm_10_latest` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pnpm_10_latest+in%3Atitle))
-  - 10.34.5@release-26.05
+- `gpac` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gpac+in%3Atitle))
+  - 26.07.0@master
+  - 26.07.0@release-26.05
+  - 26.07.0@release-26.11
+- `gpac-unstable` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gpac-unstable+in%3Atitle))
+  - 26.07.0-unstable-2026-11-18@master
+  - 26.07.0-unstable-2026-08-04@release-26.05
+  - 26.07.0-unstable-2026-11-18@release-26.11
 
 ## Affected package maintainers
 
-@Scrumplex, @gepbird
+@mgdelacroix, @thesn10
 
 # Next steps
 
@@ -99,4 +82,4 @@ pnpm from 11.5.3 before 11.28.5 contains a verification bypass that lets attacke
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/603686
+GitHub: https://github.com/NixOS/nixpkgs/issues/603687
