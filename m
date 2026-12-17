@@ -1,18 +1,17 @@
-From: "womeier" <womeier@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocqPackages.wasmcert: release v2.2.2
-Date: Thu, 17 Dec 2026 18:20:59 +0000
-Message-ID: <603833.c7816263662@nixpkgs.nixlore.dev>
-In-Reply-To: <603833@nixpkgs.nixlore.dev>
-References: <603833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nori, nori-cli: init at 1.3.5
+Date: Thu, 17 Dec 2026 18:23:57 +0000
+Message-ID: <585652.c7816349871@nixpkgs.nixlore.dev>
+In-Reply-To: <585652@nixpkgs.nixlore.dev>
+References: <585652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603833#issuecomment-7816263662
-X-GitHub-Login: womeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585652#issuecomment-7816349871
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217182059.qrTmUm-GCcn81W0KzhOoGzaxNpERzoJDE1ABX2GTicA@z>
 
-green here and "green" at https://github.com/rocq-community/coq-nix-toolbox/pull/558 (the relevant jobs succeed)
+For some reason i cant mark any of my previous review comments as resolved. Maybe its a permissions thing. 
 
-@vbgl
+But either way, i will take another look, but from skimming over it, it seems like all my issues were addressed
