@@ -1,27 +1,30 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sphinx-mdinclude: fix build
-Date: Thu, 17 Dec 2026 12:40:07 +0000
-Message-ID: <588103.rc4962265139@nixpkgs.nixlore.dev>
-In-Reply-To: <588103.rc4573572295@nixpkgs.nixlore.dev>
-References: <588103@nixpkgs.nixlore.dev> <588103.rc4573572295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwproton-bin: dwproton-11.0-18 -> dwproton-11.0-19
+Date: Thu, 17 Dec 2026 12:41:15 +0000
+Message-ID: <603634.c7806254962@nixpkgs.nixlore.dev>
+In-Reply-To: <603634@nixpkgs.nixlore.dev>
+References: <603634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588103#discussion_r4962265139
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603634#issuecomment-7806254962
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sphinx-mdinclude/default.nix b/pkgs/development/python-modules/sphinx-mdinclude/default.nix
-> @@ -38,6 +38,10 @@ buildPythonPackage rec {
->  
->    nativeCheckInputs = [ pytestCheckHook ];
->  
-> +  disabledTests = [
-> +    "test_inline_html"
+@Renna42 wants to merge this PR.
 
-After some investigation, I can confirm that this is a real bug. The plugin generates malformed RST when converting Markdown with inline HTML:
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Renna42 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Renna42 is a maintainer of all touched packages on the master branch.
 
-The plugin translates `this is <s>html</s>.` into `` this is :raw-html-md:`<s>`html</s>. `` instead of `` this is :raw-html-md:`<s>html</s>`. ``
-
-I'll see if I can offer a fix.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
