@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.11] forgejo: 17.0.3 -> 17.0.4, forgejo-lts: 15.0.13 -> 15.0.14
-Date: Thu, 17 Dec 2026 21:17:24 +0000
-Message-ID: <603933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] forgejo: 17.0.3 -> 17.0.4
+Date: Thu, 17 Dec 2026 21:17:25 +0000
+Message-ID: <603933.patch.723ee6fe8ca7@nixpkgs.nixlore.dev>
+In-Reply-To: <603933@nixpkgs.nixlore.dev>
+References: <603933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603933/commits/723ee6fe8ca7f59677e8cb6a2c72c7007af6cb29
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #603918.
+https://codeberg.org/forgejo/forgejo/releases/tag/v17.0.4
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit cec6194fd2ff15fc1c8b21cbe0032dd9601875ea)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603933
-base-commit: d33083e70a19ddc785e800fe616d5458c4651efb
+ pkgs/by-name/fo/forgejo/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fo/forgejo/package.nix b/pkgs/by-name/fo/forgejo/package.nix
+index c2443110c169..091a8fb18d33 100644
+--- a/pkgs/by-name/fo/forgejo/package.nix
++++ b/pkgs/by-name/fo/forgejo/package.nix
+@@ -1,8 +1,8 @@
+ import ./generic.nix {
+-  version = "17.0.3";
+-  hash = "sha256-G5mom6auVdi5iBV0AWiPHJBUhqa3fmGMBrtkTMU7fz0=";
++  version = "17.0.4";
++  hash = "sha256-VXA++imP5V3GT8isF+8JnISPUO4DGpGLcLUePZNn1yY=";
+   npmDepsHash = "sha256-DpKuQ+jVijX0BdldFjkS+8nseJ5DXR4xw+PHGBwHKLQ=";
+-  vendorHash = "sha256-HRjGncX8oOLqF4+fohgfDx8NPjtW9YzBFsL0JbEfG/E=";
++  vendorHash = "sha256-ijZs27g3zv1ND1dcxhEzAZSoZWcOP0OTI7lvqhRNrwA=";
+   lts = false;
+   nixUpdateExtraArgs = [
+     "--override-filename"
