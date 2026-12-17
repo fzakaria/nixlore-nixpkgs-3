@@ -1,22 +1,22 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: CISA ADP Vulnrichment
-Date: Thu, 17 Dec 2026 12:30:44 +0000
-Message-ID: <603665@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 12:30:47 +0000
+Message-ID: <603666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603666
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3991)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3992)
 
-## [CVE-2026-142094](https://tracker.security.nixos.org/suggestions/by-id/93605) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-142094))
+## [CVE-2026-135412](https://tracker.security.nixos.org/suggestions/by-id/92940) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-135412))
 
-**7.1 HIGH** | CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Adjacent (A)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
@@ -27,7 +27,7 @@ Content-Transfer-Encoding: 8bit
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Adjacent (A)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
@@ -50,11 +50,11 @@ Content-Transfer-Encoding: 8bit
 - Exploit Maturity (E): Not Defined (X)
 
 **CISA ADP Vulnrichment**
-OpenVPN version 2.4.0 through 2.7.9 allows adjacent-network attackers to cause a denial of service via a crafted UDP datagram using an improper source address.
+Inefficient algorithmic complexity in the certificate verification error path in OpenVPN version 2.6.0 through 2.6.23 and 2.7_alpha1 through 2.7.9 built against Mbed TLS v3.x allows remote unauthenticated attackers to cause a denial of service via a crafted certificate.
 
 ### References
 
-- https://community.openvpn.net/Security%20Announcements/CVE-2026-142094 (`vendor-advisory`)
+- https://community.openvpn.net/Security%20Announcements/CVE-2026-135412 (`vendor-advisory`)
 
 ## Affected packages
 
@@ -73,4 +73,4 @@ OpenVPN version 2.4.0 through 2.7.9 allows adjacent-network attackers to cause a
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/603665
+GitHub: https://github.com/NixOS/nixpkgs/issues/603666
