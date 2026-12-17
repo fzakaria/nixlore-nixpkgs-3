@@ -1,21 +1,15 @@
-From: "rwxae" <rwxae@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zellijPlugins.room: 1.2.1 -> 1.2.2
-Date: Thu, 17 Dec 2026 11:32:21 +0000
-Message-ID: <603493.r6390321563@nixpkgs.nixlore.dev>
-In-Reply-To: <603493@nixpkgs.nixlore.dev>
-References: <603493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gftools: 0.10.9 -> 0.10.10
+Date: Thu, 17 Dec 2026 11:33:18 +0000
+Message-ID: <603570.merged.1797507198@nixpkgs.nixlore.dev>
+In-Reply-To: <603570@nixpkgs.nixlore.dev>
+References: <603570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603493#pullrequestreview-6390321563
-X-GitHub-Login: rwxae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603570
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-https://github.com/user-attachments/assets/5bbf131e-8196-4bf5-b4f9-dbe451dde664
-
-Reviewed-by: rwxae <rwxae@users.noreply.github.com>
+Merged into master as c532f93975d1a00177d92b9772a17fd992b74071.
