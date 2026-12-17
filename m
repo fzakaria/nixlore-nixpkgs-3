@@ -1,20 +1,17 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "nyanotech" <nyanotech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] orbiscreen: init at 0.53.3
-Date: Thu, 17 Dec 2026 22:20:09 +0000
-Message-ID: <603919.r6401259252@nixpkgs.nixlore.dev>
-In-Reply-To: <603919@nixpkgs.nixlore.dev>
-References: <603919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxmark3: add withBluez option
+Date: Thu, 17 Dec 2026 22:47:54 +0000
+Message-ID: <596551.r6401667157@nixpkgs.nixlore.dev>
+In-Reply-To: <596551@nixpkgs.nixlore.dev>
+References: <596551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603919#pullrequestreview-6401259252
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596551#pullrequestreview-6401667157
+X-GitHub-Login: nyanotech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217222009.pb3UNgImXoi4U4h3YtxR-0nLdDx8GKqodf3FvhB1-X0@z>
 
-Changes requested.
+Approved.
 
-Welcome to Nixpkgs! I've left you a few comments on the derivation. However, I'm not totally sure whether this package qualifies for inclusion in Nixpkgs.. Have you read the requirements outlined in pkgs/README.md? If it doesn't, other options including the NUR and adding a `flake.nix` do exist.
-
-Also, we highly recommend you don't remove the default PR template. It contains a lot of helpful information both for you and for reviewers.
+Reviewed-by: nyanotech <nyanotech@users.noreply.github.com>
