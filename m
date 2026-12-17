@@ -1,28 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go_1_28: init at 1.28rc1
-Date: Thu, 17 Dec 2026 18:07:01 +0000
-Message-ID: <603867.rc4966825070@nixpkgs.nixlore.dev>
-In-Reply-To: <603867.patch.148e4b8054a2@nixpkgs.nixlore.dev>
-References: <603867@nixpkgs.nixlore.dev> <603867.patch.148e4b8054a2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure-mcp-light: 0.2.2 -> 0.2.3
+Date: Thu, 17 Dec 2026 18:28:08 +0000
+Message-ID: <602044.c7816464787@nixpkgs.nixlore.dev>
+In-Reply-To: <602044@nixpkgs.nixlore.dev>
+References: <602044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603867#discussion_r4966825070
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602044#issuecomment-7816464787
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217180701.CGOcXlBL6f-EEPUKeg8VRHp1oYoK1LYPaa7gIGStP_s@z>
 
-> diff --git a/pkgs/development/compilers/go/1.28.nix b/pkgs/development/compilers/go/1.28.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  buildGoModule = buildGo128Module;
-> +  internalPIESupport = {
-> +    android = [ "arm64" ];
-> +    darwin = [
-> +      "amd64"
-> +      "arm64"
-> +    ];
-> +    linux = [
-
-FreeBSD support got reverted, I'm afraid
+@NixOS/nixpkgs-merge-bot merge
