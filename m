@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] martin: adding darwin support
-Date: Thu, 17 Dec 2026 19:54:33 +0000
-Message-ID: <594959.merged.1797537273@nixpkgs.nixlore.dev>
-In-Reply-To: <594959@nixpkgs.nixlore.dev>
-References: <594959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_26: 26.15.0 -> 26.15.1
+Date: Thu, 17 Dec 2026 19:54:49 +0000
+Message-ID: <603772.c7818876367@nixpkgs.nixlore.dev>
+In-Reply-To: <603772@nixpkgs.nixlore.dev>
+References: <603772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594959
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603772#issuecomment-7818876367
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 386834dc402c2222ff8e77f8104aae91cc1ea671.
+It’s building for me on aarch64-darwin
