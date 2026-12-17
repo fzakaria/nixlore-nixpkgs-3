@@ -1,23 +1,18 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "KGB33" <KGB33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mautrix-whatsapp: 26.11 -> 26.12, use goolm by default
-Date: Wed, 16 Dec 2026 17:55:24 +0000
-Message-ID: <603306@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luaPackages.fennel: set meta.mainProgram
+Date: Thu, 17 Dec 2026 21:17:41 +0000
+Message-ID: <603934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603306
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603934
+X-GitHub-Login: KGB33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216175524.1TiNgGm4gYd25U5WR7L5U2ZhlG63VpZei7OeZ3p224Q@z>
 
-[Release post](https://mau.fi/blog/2026-12-mautrix-release/)
-[Release notes](https://github.com/mautrix/whatsapp/releases/tag/v0.2612.0)
-[Diff](https://github.com/mautrix/whatsapp/compare/v0.2611.0...v0.2612.0)
+Set `meta.mainProgram` to enable use with `lib.getExe`.
 
-goolm is now the default for the mautrix ecosystem. I believe the best route is to enable it by default in nixos-unstable, and leave libolm as default for 26.11.
-
-- 26.11: #603308
+See also: https://github.com/nix-community/home-manager/pull/10311 (closed)
 
 ## Things done
 
@@ -30,7 +25,7 @@ goolm is now the default for the mautrix ecosystem. I believe the best route is 
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -54,5 +49,5 @@ goolm is now the default for the mautrix ecosystem. I believe the best route is 
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603306
-base-commit: a263d0bc0d53e171ab48db6e0411c59436749888
+GitHub: https://github.com/NixOS/nixpkgs/pull/603934
+base-commit: be93190a5f4372395419fd1be231c1471650a5c4
