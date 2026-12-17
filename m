@@ -1,18 +1,18 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "evysgarden" <evysgarden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] element-desktop: 1.12.33 -> 1.12.38
-Date: Mon, 14 Dec 2026 11:46:03 +0000
-Message-ID: <592161.r6329883978@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 14:05:44 +0000
+Message-ID: <592161.c7808499044@nixpkgs.nixlore.dev>
 In-Reply-To: <592161@nixpkgs.nixlore.dev>
 References: <592161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592161#pullrequestreview-6329883978
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592161#issuecomment-7808499044
+X-GitHub-Login: evysgarden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214114603.w1QDKRb4Kv69-W1EW9fuMErNE5-dyQQIwbzN74yxxRE@z>
+Message-ID: <20261217140544.gyDaYVlgB0M6h5-eFuYk0uN8JpNBw7_yc22J3nSXQ6w@z>
 
-Changes requested.
+@teutat3s could you update directly to 1.12.38? it just released and contains 10 security fixes.
 
-Just some small changes
+see https://github.com/element-hq/element-web/releases/tag/v1.12.38
