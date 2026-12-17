@@ -1,73 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] [Backport release-26.05] meilisearch: 1.58.0 -> 1.60.1
-Date: Thu, 17 Dec 2026 20:53:52 +0000
-Message-ID: <603923.patch.f732b2b15571@nixpkgs.nixlore.dev>
-In-Reply-To: <603923@nixpkgs.nixlore.dev>
-References: <603923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensearch: add updateScript
+Date: Thu, 17 Dec 2026 20:54:02 +0000
+Message-ID: <603866.r6400030070@nixpkgs.nixlore.dev>
+In-Reply-To: <603866@nixpkgs.nixlore.dev>
+References: <603866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603923/commits/f732b2b155713398934ee6231a5dd059393fd5e4
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603866#pullrequestreview-6400030070
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The following security issues resolved by backport:
+Approved.
 
-Resolves: https://github.com/NixOS/nixpkgs/issues/603722
-Resolves: https://github.com/NixOS/nixpkgs/issues/599291
-Resolves: https://github.com/NixOS/nixpkgs/issues/590436
+lgtm, too bad the package is not simply using github sources, then it would have been `passthru.updateScript = nix-update-script { }` :D
 
-(cherry picked from commit 1c0958ab85b320eaf7ed5123641acb7e1e044a06)
----
- pkgs/by-name/me/meilisearch/package.nix | 28 ++++++++++++++++++++++---
- 1 file changed, 25 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/me/meilisearch/package.nix b/pkgs/by-name/me/meilisearch/package.nix
-index 9578708fad34..06729a46781f 100644
---- a/pkgs/by-name/me/meilisearch/package.nix
-+++ b/pkgs/by-name/me/meilisearch/package.nix
-@@ -11,18 +11,40 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "meilisearch";
--  version = "1.58.0";
-+  version = "1.60.1";
-+
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "meilisearch";
-     repo = "meilisearch";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Tkdrlm7JqRVcYpmNsbCw4esSqkbWVCSe6PwgevXzWK8=";
-+
-+    # Store Git commit information used by the build script that won't be
-+    # available once the .git directory is deleted.
-+    forceFetchGit = true;
-+    postCheckout = ''
-+      (
-+          cd "$out"
-+          hash="$(git rev-parse HEAD)"
-+          message="$(git log -1 --pretty=format:%B)"
-+          timestamp="$(git log -1 --pretty=format:%cI)"
-+          describe="$(git describe --always --tags)"
-+          printf 'declare -x %s=%q\n' \
-+                  VERGEN_GIT_SHA "$hash" \
-+                  VERGEN_GIT_COMMIT_MESSAGE "$message" \
-+                  VERGEN_GIT_COMMIT_TIMESTAMP "$timestamp" \
-+                  VERGEN_GIT_DESCRIBE "$describe" |
-+              tee build-env
-+      )
-+    '';
-+
-+    hash = "sha256-x86TZbyLVEuXJD4IbT5vOHToeXiWz2Rk5slwBpawrG8=";
-   };
- 
-   cargoBuildFlags = [ "--package=meilisearch" ];
- 
--  cargoHash = "sha256-Wua43qaoKmGwYm58vA+r20hftdmF7rj5TDMZW+d8dNg=";
-+  cargoHash = "sha256-gIpi7JAo+gvbvPvbF/w34UDi1MP8NXhxSk+WwvWv1pE=";
- 
-   # Default features include mini dashboard which downloads something from the internet.
-   buildNoDefaultFeatures = true;
+Reviewed-by: makefu <makefu@users.noreply.github.com>
