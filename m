@@ -1,46 +1,19 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "KristijanZic" <KristijanZic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-brush: init at 2.32.0
-Date: Thu, 17 Dec 2026 12:16:49 +0000
-Message-ID: <590295.c7805640895@nixpkgs.nixlore.dev>
-In-Reply-To: <590295@nixpkgs.nixlore.dev>
-References: <590295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rift-wm: 0.8.5 -> 0.9.1
+Date: Thu, 17 Dec 2026 12:17:12 +0000
+Message-ID: <595960.r6391050078@nixpkgs.nixlore.dev>
+In-Reply-To: <595960@nixpkgs.nixlore.dev>
+References: <595960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590295#issuecomment-7805640895
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595960#pullrequestreview-6391050078
+X-GitHub-Login: KristijanZic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `npb` result for [#590295](https://github.com/NixOS/nixpkgs/pull/590295)
+Approved.
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/50049236630/attempts/1
+lgtm! 🚀
 
-#### [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 7a7b8ebbebe421d28f0fa60122ab662aab66eacf → 058fdc61235b0043f4077d48dabbbfd8213543e0 (`aarch64-linux`, `x86_64-linux`)
-
-Expand this for more info
-
-To reproduce this, run:
-```sh
-npb -s aarch64-linux -s x86_64-linux --base 7a7b8ebbebe421d28f0fa60122ab662aab66eacf --head 058fdc61235b0043f4077d48dabbbfd8213543e0
-```
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
-
----
-### `aarch64-linux`
-
-➖ → ⏩ · 1 package
-- `open-brush`
-
----
-
----
-### `x86_64-linux`
-
-➖ → ✅ · 1 package
-- `open-brush`
+Reviewed-by: KristijanZic <KristijanZic@users.noreply.github.com>
