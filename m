@@ -1,37 +1,36 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nano: 9.3 -> 9.4
-Date: Thu, 17 Dec 2026 21:48:56 +0000
-Message-ID: <603956.patch.88f80043f7bb@nixpkgs.nixlore.dev>
-In-Reply-To: <603956@nixpkgs.nixlore.dev>
-References: <603956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonora: init at 0.54.0
+Date: Thu, 17 Dec 2026 21:49:07 +0000
+Message-ID: <603458.c7822175609@nixpkgs.nixlore.dev>
+In-Reply-To: <603458@nixpkgs.nixlore.dev>
+References: <603458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603956/commits/88f80043f7bbc24784051202efa4b74374c29be0
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603458#issuecomment-7822175609
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://www.nano-editor.org/news.php
----
- pkgs/by-name/na/nano/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/na/nano/package.nix b/pkgs/by-name/na/nano/package.nix
-index 2221057b3b38..bf8522b0e45f 100644
---- a/pkgs/by-name/na/nano/package.nix
-+++ b/pkgs/by-name/na/nano/package.nix
-@@ -31,11 +31,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "nano";
--  version = "9.3";
-+  version = "9.4";
- 
-   src = fetchurl {
-     url = "mirror://gnu/nano/nano-${version}.tar.xz";
--    hash = "sha256-qa/8UslZbuBoK83UzrPAsjXrIh2D1zPf2bDf9FiXyw0=";
-+    hash = "sha256-87aI9Q10WM1s/OoSAKja10Bf6S2nA2IA637PQkgMmb4=";
-   };
- 
-   nativeBuildInputs = [ texinfo ] ++ lib.optional enableNls gettext;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 603458`
+Commit: [`a56e90a4d627a446dd90c843c19bd8bdd654f6da`](https://github.com/NixOS/nixpkgs/commit/a56e90a4d627a446dd90c843c19bd8bdd654f6da) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a56e90a4d627a446dd90c843c19bd8bdd654f6da..pull/603458/head))
+Merge: [`1662cfb0cc4fb45102e6f84c5f1caac22acb3058`](https://github.com/NixOS/nixpkgs/commit/1662cfb0cc4fb45102e6f84c5f1caac22acb3058)
+
+Triggered by @nolight132 (71591964)
+Logs: https://github.com/nolight132/nixpkgs-review-gha/actions/runs/50154626193/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- sonora
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- sonora
