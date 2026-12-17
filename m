@@ -1,35 +1,30 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] python313Packages.comicapi: unpin rapidfuzz
-Date: Thu, 17 Dec 2026 22:36:39 +0000
-Message-ID: <603980.patch.17ef40d14386@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] librelane: unpin rapidfuzz
+Date: Thu, 17 Dec 2026 22:36:40 +0000
+Message-ID: <603980.patch.bdf0fdd917f6@nixpkgs.nixlore.dev>
 In-Reply-To: <603980@nixpkgs.nixlore.dev>
 References: <603980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603980/commits/17ef40d14386dab0239c1de71d10dd64c657c8d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603980/commits/bdf0fdd917f6d5dcf124d26c5c7162f0e8dd975c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217223639.oY9HlDOwYF0jHOB7eQE4UVxEHAul1ribvLLD1n0f8Ac@z>
 
 ---
- pkgs/development/python-modules/comicapi/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/li/librelane/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/comicapi/default.nix b/pkgs/development/python-modules/comicapi/default.nix
-index 8bf544179073..8cf84687e464 100644
---- a/pkgs/development/python-modules/comicapi/default.nix
-+++ b/pkgs/development/python-modules/comicapi/default.nix
-@@ -63,7 +63,10 @@ buildPythonPackage rec {
+diff --git a/pkgs/by-name/li/librelane/package.nix b/pkgs/by-name/li/librelane/package.nix
+index 3838fafa0065..df26fce88650 100644
+--- a/pkgs/by-name/li/librelane/package.nix
++++ b/pkgs/by-name/li/librelane/package.nix
+@@ -63,6 +63,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
  
-   nativeCheckInputs = [ pytestCheckHook ] ++ lib.concatAttrValues optional-dependencies;
- 
--  pythonRelaxDeps = [ "pycountry" ];
-+  pythonRelaxDeps = [
-+    "pycountry"
+   pythonRelaxDeps = [
+     "click"
 +    "rapidfuzz"
-+  ];
- 
-   disabledTests = [
-     # AssertionError
+     # librelane pins cloup<4; every name it imports from cloup still exists in
+     # cloup 4.0.0.
+     "cloup"
