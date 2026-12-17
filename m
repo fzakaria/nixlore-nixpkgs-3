@@ -1,28 +1,23 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/wezterm: init
-Date: Thu, 17 Dec 2026 14:13:48 +0000
-Message-ID: <599780.rc4963483860@nixpkgs.nixlore.dev>
-In-Reply-To: <599780.rc4958977959@nixpkgs.nixlore.dev>
-References: <599780@nixpkgs.nixlore.dev> <599780.rc4958977959@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2026 19:15:02 +0000
+Message-ID: <599780.c7817708881@nixpkgs.nixlore.dev>
+In-Reply-To: <599780@nixpkgs.nixlore.dev>
+References: <599780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#discussion_r4963483860
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#issuecomment-7817708881
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217141348.EzACVXSEojtrKd7U229Let7tDbJLmiQX-5rK1QTnkqA@z>
+Message-ID: <20261217191502.H_582_0Y1aH77IAnyE6LynFSMi5Ab4_xwjyiXuwbLVQ@z>
 
-> diff --git a/nixos/modules/programs/wezterm.nix b/nixos/modules/programs/wezterm.nix
-> @@ -0,0 +1,132 @@
-> [...]
-> +
-> +        colorScheme = mkStringOption "the used color_scheme" "FunForrest";
-> +
-> +        enable = lib.mkEnableOption "wezterm, a GPU-accelerated cross-platform terminal emulator";
-> +
-> +        package = lib.mkPackageOption pkgs "wezterm" { };
-> +
-> +        fontSize = mkIntOption 10 "wetzterms font_size";
+> ???
 
-done
+I was referring to your push after my suggestion.
+
+
+> Unfortunately, I can’t really do much with this—especially since no error log was included to show exactly what the problem is. So... should I just leave it as is?
+
+nixpkgs-review finished with no build failures. nixpkgs-review blacklists it so it doesn't run the test hmm, I'll try to run the test locally
