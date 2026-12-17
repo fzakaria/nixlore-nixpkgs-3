@@ -1,42 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tagoio-sdk: 5.1.10 -> 5.1.11
-Date: Thu, 17 Dec 2026 07:30:07 +0000
-Message-ID: <603539.patch.645488a3a6ad@nixpkgs.nixlore.dev>
-In-Reply-To: <603539@nixpkgs.nixlore.dev>
-References: <603539@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tplink-omada-client: 1.5.14 -> 1.5.15
+Date: Thu, 17 Dec 2026 07:30:17 +0000
+Message-ID: <603540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603539/commits/645488a3a6adf24850e2dd84bee972937dcd1271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603540
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tago-io/sdk-python/compare/v5.1.10...v5.1.11
+Changelog: https://github.com/MarkGodwin/tplink-omada-api/releases/tag/release%2Fv1.5.15
 
-Changelog: https://github.com/tago-io/sdk-python/releases/tag/v5.1.11
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/python-modules/tagoio-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/tagoio-sdk/default.nix b/pkgs/development/python-modules/tagoio-sdk/default.nix
-index 05d2405f8793..f8edfbfe5603 100644
---- a/pkgs/development/python-modules/tagoio-sdk/default.nix
-+++ b/pkgs/development/python-modules/tagoio-sdk/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "tagoio-sdk";
--  version = "5.1.10";
-+  version = "5.1.11";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tago-io";
-     repo = "sdk-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/80QTLi4emHL/t+kkPVJ0fuMxrTBMl+tdctNeuC7PYw=";
-+    hash = "sha256-1B/ZYc5FYU7+8gJtL/BKMatgoIQjqHbR3KPjMeSrs3U=";
-   };
- 
-   pythonRelaxDeps = [ "requests" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/603540
+base-commit: 1464fbff0fcc7378e593acd5a1866e1f287c1a6c
