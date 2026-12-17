@@ -1,44 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mago: 1.66.2 -> 1.66.3
-Date: Thu, 17 Dec 2026 08:27:26 +0000
-Message-ID: <603574.patch.0d0ffc3e1889@nixpkgs.nixlore.dev>
-In-Reply-To: <603574@nixpkgs.nixlore.dev>
-References: <603574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] vivliostyle: 11.6.0 -> 11.6.1
+Date: Thu, 17 Dec 2026 08:27:47 +0000
+Message-ID: <603533.c7799990961@nixpkgs.nixlore.dev>
+In-Reply-To: <603533@nixpkgs.nixlore.dev>
+References: <603533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603574/commits/0d0ffc3e1889087219fa757e9e2251679a9178c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603533#issuecomment-7799990961
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mago/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 1a164748c5d5451df848db85587cb879247d700a → 1a164748c5d5451df848db85587cb879247d700a\*
+```sh
+npb -s x86_64-linux --base 1a164748c5d5451df848db85587cb879247d700a --head 1a164748c5d5451df848db85587cb879247d700a --patch 7c7c85c202566a3147e7ddbfdc3cc67d1d207804...3cc56660d384586d67f4ad574a0bb714533c1641
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-diff --git a/pkgs/by-name/ma/mago/package.nix b/pkgs/by-name/ma/mago/package.nix
-index 616e47039e63..3dfa7c0042fd 100644
---- a/pkgs/by-name/ma/mago/package.nix
-+++ b/pkgs/by-name/ma/mago/package.nix
-@@ -13,18 +13,18 @@
- 
- rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mago";
--  version = "1.66.2";
-+  version = "1.66.3";
-   __darwinAllowLocalNetworking = true;
- 
-   src = fetchFromGitHub {
-     owner = "carthage-software";
-     repo = "mago";
-     tag = finalAttrs.version;
--    hash = "sha256-PejtgVG3xRRibHf0qBYT1srIwidOgiXmXHKIIrwL7Y0=";
-+    hash = "sha256-1CFCmTsQ6Uu4vfvj7Vqf+y/RijhKHL+sYPLXT38Bijk=";
-     forceFetchGit = true; # Does not download all files otherwise
-   };
- 
--  cargoHash = "sha256-VkYUU+iHas7b1qPVWswh/TAOrxOyXxvkMuSh6jd9bKo=";
-+  cargoHash = "sha256-isOc5BWgzcQFcQwOOwVjswTvQYilbRG8NxIs3f89eX4=";
- 
-   env = {
-     # Get openssl-sys to use pkg-config
+### `x86_64-linux`
+
+✅ → ✅ · 1 package
+- `vivliostyle`
