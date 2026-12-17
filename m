@@ -1,19 +1,15 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] autobrr: 1.92.0 -> 1.93.0
-Date: Thu, 17 Dec 2026 18:58:25 +0000
-Message-ID: <603883.r6398118312@nixpkgs.nixlore.dev>
-In-Reply-To: <603883@nixpkgs.nixlore.dev>
-References: <603883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.solax_modbus: 2026.11.04 -> 2026.12.01
+Date: Thu, 17 Dec 2026 18:58:32 +0000
+Message-ID: <602772.c7817267463@nixpkgs.nixlore.dev>
+In-Reply-To: <602772@nixpkgs.nixlore.dev>
+References: <602772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603883#pullrequestreview-6398118312
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602772#issuecomment-7817267463
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
 @NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: connor-grady <connor-grady@users.noreply.github.com>
