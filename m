@@ -1,31 +1,15 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bookstack: 26.09.3 -> 26.12.1
-Date: Thu, 17 Dec 2026 13:32:55 +0000
-Message-ID: <603770.c7807596739@nixpkgs.nixlore.dev>
-In-Reply-To: <603770@nixpkgs.nixlore.dev>
-References: <603770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] firefly-iii-data-importer: 2.3.10 -> 2.3.12
+Date: Thu, 17 Dec 2026 13:34:28 +0000
+Message-ID: <603768.merged.1797514468@nixpkgs.nixlore.dev>
+In-Reply-To: <603768@nixpkgs.nixlore.dev>
+References: <603768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603770#issuecomment-7807596739
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603768
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 603770 --package nixosTests.bookstack --package bookstack`
-Commit: `da55296ae70ab198c71d4c685e92f903cd642c28`
-
----
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- nixosTests.bookstack
-
-  ✅ 1 package built:
-
-- bookstack
+Merged into release-26.11 as c225e2b60fbdfae7deffdbc696d6738d53b30b91.
