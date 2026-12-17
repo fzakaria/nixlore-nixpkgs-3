@@ -1,42 +1,229 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] redshift: move to pkgs/by-name
-Date: Thu, 17 Dec 2026 02:07:04 +0000
-Message-ID: <603480.patch.0470c20b47ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] gammastep: move to pkgs/by-name
+Date: Thu, 17 Dec 2026 02:07:05 +0000
+Message-ID: <603480.patch.93d7db56a565@nixpkgs.nixlore.dev>
 In-Reply-To: <603480@nixpkgs.nixlore.dev>
 References: <603480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603480/commits/0470c20b47ca389604230be18d34fa882c12fb28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603480/commits/93d7db56a565a2e286c1365e8d08043e967a0a5b
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Split out from pkgs/applications/misc/redshift/default.nix into a
-standalone package.nix.
+standalone package.nix and remove the old shared directory and
+all-packages.nix entry.
 
 Also:
 - Convert stdenv.mkDerivation to use finalAttrs
-- Drop unused arguments (fetchFromGitLab, wayland-scanner, libayatana-appindicator)
+- Drop unused arguments (fetchFromGitHub, libappindicator)
 - Replace deprecated --replace with --replace-fail
-
-Assisted-by: Gemini 4
 ---
- pkgs/by-name/re/redshift/package.nix | 123 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |   1 -
- 2 files changed, 123 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/re/redshift/package.nix
+ pkgs/applications/misc/redshift/default.nix | 180 --------------------
+ pkgs/by-name/ga/gammastep/package.nix       | 127 ++++++++++++++
+ pkgs/top-level/all-packages.nix             |   4 -
+ 3 files changed, 127 insertions(+), 184 deletions(-)
+ delete mode 100644 pkgs/applications/misc/redshift/default.nix
+ create mode 100644 pkgs/by-name/ga/gammastep/package.nix
 
-diff --git a/pkgs/by-name/re/redshift/package.nix b/pkgs/by-name/re/redshift/package.nix
+diff --git a/pkgs/applications/misc/redshift/default.nix b/pkgs/applications/misc/redshift/default.nix
+deleted file mode 100644
+index d25a9054dbb5..000000000000
+--- a/pkgs/applications/misc/redshift/default.nix
++++ /dev/null
+@@ -1,180 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  fetchFromGitLab,
+-  autoconf,
+-  automake,
+-  gettext,
+-  intltool,
+-  libtool,
+-  pkg-config,
+-  wrapGAppsHook3,
+-  gobject-introspection,
+-  wayland-scanner,
+-  gtk3,
+-  python3Packages,
+-
+-  withQuartz ? stdenv.hostPlatform.isDarwin,
+-  withRandr ? stdenv.hostPlatform.isLinux,
+-  libxcb,
+-  withDrm ? stdenv.hostPlatform.isLinux,
+-  libdrm,
+-  withVidmode ? stdenv.hostPlatform.isLinux,
+-  libxxf86vm,
+-
+-  withGeolocation ? true,
+-  withCoreLocation ? withGeolocation && stdenv.hostPlatform.isDarwin,
+-  withGeoclue ? withGeolocation && stdenv.hostPlatform.isLinux,
+-  geoclue2,
+-  withAppIndicator ? stdenv.hostPlatform.isLinux,
+-  libappindicator,
+-  libayatana-appindicator,
+-}:
+-
+-let
+-  mkRedshift =
+-    {
+-      pname,
+-      version,
+-      src,
+-      meta,
+-    }:
+-    stdenv.mkDerivation rec {
+-      inherit
+-        pname
+-        version
+-        src
+-        meta
+-        ;
+-
+-      strictDeps = true;
+-
+-      depsBuildBuild = [ pkg-config ];
+-
+-      nativeBuildInputs = [
+-        autoconf
+-        automake
+-        gettext
+-        intltool
+-        libtool
+-        pkg-config
+-        wrapGAppsHook3
+-        python3Packages.wrapPython
+-        gobject-introspection
+-        python3Packages.python
+-      ]
+-      ++ lib.optionals (pname == "gammastep") [ wayland-scanner ];
+-
+-      configureFlags = [
+-        "--enable-randr=${lib.boolToYesNo withRandr}"
+-        "--enable-geoclue2=${lib.boolToYesNo withGeoclue}"
+-        "--enable-drm=${lib.boolToYesNo withDrm}"
+-        "--enable-vidmode=${lib.boolToYesNo withVidmode}"
+-        "--enable-quartz=${lib.boolToYesNo withQuartz}"
+-        "--enable-corelocation=${lib.boolToYesNo withCoreLocation}"
+-      ]
+-      ++ lib.optionals (pname == "gammastep") [
+-        "--with-systemduserunitdir=${placeholder "out"}/lib/systemd/user/"
+-        "--enable-apparmor"
+-      ];
+-
+-      buildInputs = [
+-        gtk3
+-      ]
+-      ++ lib.optional withRandr libxcb
+-      ++ lib.optional withGeoclue geoclue2
+-      ++ lib.optional withDrm libdrm
+-      ++ lib.optional withVidmode libxxf86vm
+-      ++ lib.optional withAppIndicator (
+-        if (pname != "gammastep") then libappindicator else libayatana-appindicator
+-      );
+-
+-      pythonPath = [
+-        python3Packages.pygobject3
+-        python3Packages.pyxdg
+-      ];
+-
+-      preConfigure = "./bootstrap";
+-
+-      dontWrapGApps = true;
+-
+-      preFixup = ''
+-        makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+-      '';
+-
+-      postFixup = ''
+-        wrapPythonPrograms
+-        wrapGApp $out/bin/${pname}
+-      '';
+-
+-      # the geoclue agent may inspect these paths and expect them to be
+-      # valid without having the correct $PATH set
+-      postInstall =
+-        if (pname == "gammastep") then
+-          ''
+-            substituteInPlace $out/share/applications/gammastep.desktop \
+-              --replace 'Exec=gammastep' "Exec=$out/bin/gammastep"
+-            substituteInPlace $out/share/applications/gammastep-indicator.desktop \
+-              --replace 'Exec=gammastep-indicator' "Exec=$out/bin/gammastep-indicator"
+-          ''
+-        else
+-          ''
+-            substituteInPlace $out/share/applications/redshift.desktop \
+-              --replace 'Exec=redshift' "Exec=$out/bin/redshift"
+-            substituteInPlace $out/share/applications/redshift-gtk.desktop \
+-              --replace 'Exec=redshift-gtk' "Exec=$out/bin/redshift-gtk"
+-          '';
+-
+-      enableParallelBuilding = true;
+-    };
+-in
+-rec {
+-  redshift = mkRedshift rec {
+-    pname = "redshift";
+-    version = "1.12";
+-
+-    src = fetchFromGitHub {
+-      owner = "sharpbracket";
+-      repo = "redshift";
+-      rev = "v${version}";
+-      sha256 = "12cb4gaqkybp4bkkns8pam378izr2mwhr2iy04wkprs2v92j7bz6";
+-    };
+-
+-    meta = {
+-      description = "Screen color temperature manager";
+-      longDescription = ''
+-        Redshift adjusts the color temperature according to the position
+-        of the sun. A different color temperature is set during night and
+-        daytime. During twilight and early morning, the color temperature
+-        transitions smoothly from night to daytime temperature to allow
+-        your eyes to slowly adapt. At night the color temperature should
+-        be set to match the lamps in your room.
+-      '';
+-      license = lib.licenses.gpl3Plus;
+-      homepage = "http://jonls.dk/redshift";
+-      platforms = lib.platforms.unix;
+-      mainProgram = "redshift";
+-      maintainers = [ lib.maintainers.kamadorueda ];
+-    };
+-  };
+-
+-  gammastep = mkRedshift rec {
+-    pname = "gammastep";
+-    version = "2.0.11";
+-
+-    src = fetchFromGitLab {
+-      owner = "chinstrap";
+-      repo = "gammastep";
+-      rev = "v${version}";
+-      hash = "sha256-c8JpQLHHLYuzSC9bdymzRTF6dNqOLwYqgwUOpKcgAEU=";
+-    };
+-
+-    meta = redshift.meta // {
+-      longDescription = "Gammastep" + lib.removePrefix "Redshift" redshift.meta.longDescription;
+-      homepage = "https://gitlab.com/chinstrap/gammastep";
+-      mainProgram = "gammastep";
+-      maintainers = with lib.maintainers; [ acidbong ];
+-    };
+-  };
+-}
+diff --git a/pkgs/by-name/ga/gammastep/package.nix b/pkgs/by-name/ga/gammastep/package.nix
 new file mode 100644
-index 000000000000..7424a470d24f
+index 000000000000..6b47a8ac738f
 --- /dev/null
-+++ b/pkgs/by-name/re/redshift/package.nix
-@@ -0,0 +1,123 @@
++++ b/pkgs/by-name/ga/gammastep/package.nix
+@@ -0,0 +1,127 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchFromGitHub,
++  fetchFromGitLab,
 +  autoconf,
 +  automake,
 +  gettext,
@@ -45,6 +232,7 @@ index 000000000000..7424a470d24f
 +  pkg-config,
 +  wrapGAppsHook3,
 +  gobject-introspection,
++  wayland-scanner,
 +  gtk3,
 +  python3Packages,
 +
@@ -61,18 +249,18 @@ index 000000000000..7424a470d24f
 +  withGeoclue ? withGeolocation && stdenv.hostPlatform.isLinux,
 +  geoclue2,
 +  withAppIndicator ? stdenv.hostPlatform.isLinux,
-+  libappindicator,
++  libayatana-appindicator,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "redshift";
-+  version = "1.12";
++  pname = "gammastep";
++  version = "2.0.11";
 +
-+  src = fetchFromGitHub {
-+    owner = "sharpbracket";
-+    repo = "redshift";
++  src = fetchFromGitLab {
++    owner = "chinstrap";
++    repo = "gammastep";
 +    rev = "v${finalAttrs.version}";
-+    sha256 = "12cb4gaqkybp4bkkns8pam378izr2mwhr2iy04wkprs2v92j7bz6";
++    hash = "sha256-c8JpQLHHLYuzSC9bdymzRTF6dNqOLwYqgwUOpKcgAEU=";
 +  };
 +
 +  strictDeps = true;
@@ -90,6 +278,7 @@ index 000000000000..7424a470d24f
 +    python3Packages.wrapPython
 +    gobject-introspection
 +    python3Packages.python
++    wayland-scanner
 +  ];
 +
 +  buildInputs = [
@@ -99,7 +288,7 @@ index 000000000000..7424a470d24f
 +  ++ lib.optional withGeoclue geoclue2
 +  ++ lib.optional withDrm libdrm
 +  ++ lib.optional withVidmode libxxf86vm
-+  ++ lib.optional withAppIndicator libappindicator;
++  ++ lib.optional withAppIndicator libayatana-appindicator;
 +
 +  configureFlags = [
 +    "--enable-randr=${lib.boolToYesNo withRandr}"
@@ -108,6 +297,8 @@ index 000000000000..7424a470d24f
 +    "--enable-vidmode=${lib.boolToYesNo withVidmode}"
 +    "--enable-quartz=${lib.boolToYesNo withQuartz}"
 +    "--enable-corelocation=${lib.boolToYesNo withCoreLocation}"
++    "--with-systemduserunitdir=${placeholder "out"}/lib/systemd/user/"
++    "--enable-apparmor"
 +  ];
 +
 +  pythonPath = [
@@ -120,10 +311,10 @@ index 000000000000..7424a470d24f
 +  # the geoclue agent may inspect these paths and expect them to be
 +  # valid without having the correct $PATH set
 +  postInstall = ''
-+    substituteInPlace $out/share/applications/redshift.desktop \
-+      --replace-fail 'Exec=redshift' "Exec=$out/bin/redshift"
-+    substituteInPlace $out/share/applications/redshift-gtk.desktop \
-+      --replace-fail 'Exec=redshift-gtk' "Exec=$out/bin/redshift-gtk"
++    substituteInPlace $out/share/applications/gammastep.desktop \
++      --replace-fail 'Exec=gammastep' "Exec=$out/bin/gammastep"
++    substituteInPlace $out/share/applications/gammastep-indicator.desktop \
++      --replace-fail 'Exec=gammastep-indicator' "Exec=$out/bin/gammastep-indicator"
 +  '';
 +
 +  dontWrapGApps = true;
@@ -134,7 +325,7 @@ index 000000000000..7424a470d24f
 +
 +  postFixup = ''
 +    wrapPythonPrograms
-+    wrapGApp $out/bin/redshift
++    wrapGApp $out/bin/gammastep
 +  '';
 +
 +  enableParallelBuilding = true;
@@ -142,7 +333,7 @@ index 000000000000..7424a470d24f
 +  meta = {
 +    description = "Screen color temperature manager";
 +    longDescription = ''
-+      Redshift adjusts the color temperature according to the position
++      Gammastep adjusts the color temperature according to the position
 +      of the sun. A different color temperature is set during night and
 +      daytime. During twilight and early morning, the color temperature
 +      transitions smoothly from night to daytime temperature to allow
@@ -150,21 +341,24 @@ index 000000000000..7424a470d24f
 +      be set to match the lamps in your room.
 +    '';
 +    license = lib.licenses.gpl3Plus;
-+    homepage = "http://jonls.dk/redshift";
++    homepage = "https://gitlab.com/chinstrap/gammastep";
 +    platforms = lib.platforms.unix;
-+    mainProgram = "redshift";
-+    maintainers = [ lib.maintainers.kamadorueda ];
++    mainProgram = "gammastep";
++    maintainers = with lib.maintainers; [ acidbong ];
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fc34c5c4882d..415e337f1df0 100644
+index 415e337f1df0..d02f76cae23a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9044,7 +9044,6 @@ with pkgs;
+@@ -9043,10 +9043,6 @@ with pkgs;
+ 
    xfce = recurseIntoAttrs (callPackage ../desktops/xfce { });
  
-   inherit (callPackages ../applications/misc/redshift { })
--    redshift
-     gammastep
-     ;
+-  inherit (callPackages ../applications/misc/redshift { })
+-    gammastep
+-    ;
+-
+   ### SCIENCE/CHEMISTY
  
+   pdb2pqr = with python3Packages; toPythonApplication pdb2pqr;
