@@ -1,42 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-fonts: 0-unstable-2026-11-26 -> 0-unstable-2026-12-17
-Date: Mon, 07 Dec 2026 02:43:04 +0000
-Message-ID: <598564.patch.475bf873d1ac@nixpkgs.nixlore.dev>
-In-Reply-To: <598564@nixpkgs.nixlore.dev>
-References: <598564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geonkick: 3.9.1 -> 3.9.2
+Date: Thu, 17 Dec 2026 12:56:54 +0000
+Message-ID: <603657.c7806645903@nixpkgs.nixlore.dev>
+In-Reply-To: <603657@nixpkgs.nixlore.dev>
+References: <603657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598564/commits/475bf873d1ac59ac61b124942ab29389b81a3891
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603657#issuecomment-7806645903
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/google-fonts/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/google-fonts/package.nix b/pkgs/by-name/go/google-fonts/package.nix
-index 937024768294..2cabd83c0662 100644
---- a/pkgs/by-name/go/google-fonts/package.nix
-+++ b/pkgs/by-name/go/google-fonts/package.nix
-@@ -8,7 +8,7 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "google-fonts";
--  version = "0-unstable-2026-11-26";
-+  version = "0-unstable-2026-12-17";
- 
-   # Adobe Blank is split out in a separate output,
-   # because it causes crashes with `libfontconfig`.
-@@ -21,8 +21,8 @@ stdenvNoCC.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "fonts";
--    rev = "5026800714d07231937d92eb4cceabf06e05d74e";
--    hash = "sha256-fSyJ+yJOQbN+bW3sxWRtFACe7zv6nPUobrFof6KEoYo=";
-+    rev = "731277002495d04cd9790f1ae3eddd88ec55a887";
-+    hash = "sha256-Li45UCJSGl9g7B0yC+ra+WM1zDs9kG/LQJvgfgNM5Ew=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 603657`
+Commit: [`c8b52b4b6d4d5bf2f4901c42e5dd7eb98a61e7ee`](https://github.com/NixOS/nixpkgs/commit/c8b52b4b6d4d5bf2f4901c42e5dd7eb98a61e7ee) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c8b52b4b6d4d5bf2f4901c42e5dd7eb98a61e7ee..pull/603657/head))
+Merge: [`6da2f940ccd6b115c92bc199b0169ad716d53f68`](https://github.com/NixOS/nixpkgs/commit/6da2f940ccd6b115c92bc199b0169ad716d53f68)
+
+Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/50056859045/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- geonkick
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- geonkick
