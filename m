@@ -1,54 +1,15 @@
-From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bookstack: 26.09.3 -> 26.12.1
-Date: Thu, 17 Dec 2026 13:28:08 +0000
-Message-ID: <603770.patch.da55296ae70a@nixpkgs.nixlore.dev>
-In-Reply-To: <603770@nixpkgs.nixlore.dev>
-References: <603770@nixpkgs.nixlore.dev>
+Subject: Re: BookStack before 26.12.1 Incorrect Authorization via Shelf Copy-Permissions Action
+Date: Thu, 17 Dec 2026 13:29:15 +0000
+Message-ID: <603734.c7807499078@nixpkgs.nixlore.dev>
+In-Reply-To: <603734@nixpkgs.nixlore.dev>
+References: <603734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603770/commits/da55296ae70ab198c71d4c685e92f903cd642c28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603734#issuecomment-7807499078
 X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also changed upstream to codeberg as that is the canonical home of
-bookstack now
----
- pkgs/by-name/bo/bookstack/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/bo/bookstack/package.nix b/pkgs/by-name/bo/bookstack/package.nix
-index 6f62809203fe..1f90ddce7357 100644
---- a/pkgs/by-name/bo/bookstack/package.nix
-+++ b/pkgs/by-name/bo/bookstack/package.nix
-@@ -1,6 +1,6 @@
- {
-   lib,
--  fetchFromGitHub,
-+  fetchFromCodeberg,
-   php83,
-   nixosTests,
-   dataDir ? "/var/lib/bookstack",
-@@ -8,16 +8,16 @@
- 
- php83.buildComposerProject2 (finalAttrs: {
-   pname = "bookstack";
--  version = "26.09.3";
-+  version = "26.12.1";
- 
--  src = fetchFromGitHub {
--    owner = "bookstackapp";
-+  src = fetchFromCodeberg {
-+    owner = "bookstack";
-     repo = "bookstack";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0N0OffidXzeo2fFfD+ASkFjNa6zJhOSfbUG48aFmNdo=";
-+    hash = "sha256-H/KuZ8wqrvrtdHprCHTj+PP1QhaXJInXBLBeFoTRoPg=";
-   };
- 
--  vendorHash = "sha256-3e9vgJVRS6Zjrd+xPIMwz+kvgGaHfcL57M2fz4F7y4U=";
-+  vendorHash = "sha256-6e76zkmAlSsk0w8PqUNorFUeXsjCu0Q4XPEDKDrTdTI=";
- 
-   passthru = {
-     phpPackage = php83;
+Fixed by https://github.com/NixOS/nixpkgs/pull/603770
