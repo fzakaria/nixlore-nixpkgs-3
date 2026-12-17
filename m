@@ -1,17 +1,17 @@
-From: "maj0e" <maj0e@users.noreply.github.com>
+From: "shadow-x78" <shadow-x78@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.quarto.quarto: 1.140.0 -> 1.141.0
-Date: Thu, 17 Dec 2026 20:43:13 +0000
-Message-ID: <602203.r6399869011@nixpkgs.nixlore.dev>
-In-Reply-To: <602203@nixpkgs.nixlore.dev>
-References: <602203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] orbiscreen: init at 0.53.3
+Date: Thu, 17 Dec 2026 20:43:15 +0000
+Message-ID: <603919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602203#pullrequestreview-6399869011
-X-GitHub-Login: maj0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603919
+X-GitHub-Login: shadow-x78
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Adds Orbiscreen, a Linux host app for using Android devices as secondary displays, with its Qt 6 GUI, GStreamer pipeline and EVDI/KWin backends.
 
-Reviewed-by: maj0e <maj0e@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603919
+base-commit: bf739b22bcdea90da7c80cbff4fbdf1ebb53c26c
