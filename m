@@ -1,31 +1,23 @@
-From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.firefly-iii: Changed known password for different one so that nixos test does not fail
-Date: Thu, 17 Dec 2026 12:26:51 +0000
-Message-ID: <603663.patch.e424ff44ac20@nixpkgs.nixlore.dev>
-In-Reply-To: <603663@nixpkgs.nixlore.dev>
-References: <603663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: fix source and changelog URLs
+Date: Thu, 17 Dec 2026 11:59:42 +0000
+Message-ID: <603642.rc4961776741@nixpkgs.nixlore.dev>
+In-Reply-To: <603642.patch.3179f3fd7987@nixpkgs.nixlore.dev>
+References: <603642@nixpkgs.nixlore.dev> <603642.patch.3179f3fd7987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603663/commits/e424ff44ac20d88fa8adbe55e55ff0282bc4630d
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603642#discussion_r4961776741
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/firefly-iii.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/gn/gnunet-gtk/package.nix b/pkgs/by-name/gn/gnunet-gtk/package.nix
+> @@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    meta = gnunet.meta // {
+>      description = "GNUnet GTK User Interface";
+> -    homepage = "https://git-www.taler.net/gnunet-gtk.git";
+> +    homepage = "https://git.taler.net/gnunet/gnunet-gtk";
 
-diff --git a/nixos/tests/firefly-iii.nix b/nixos/tests/firefly-iii.nix
-index 679ca304b617..99438346c7f8 100644
---- a/nixos/tests/firefly-iii.nix
-+++ b/nixos/tests/firefly-iii.nix
-@@ -2,7 +2,7 @@
- 
- let
-   db-pass = "Test2Test2";
--  app-key = "TestTestTestTestTestTestTestTest";
-+  app-key = "NixosTestNixosTestNixosTestNixos";
- in
- {
-   name = "firefly-iii";
+I get a 404 for this URL
