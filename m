@@ -1,24 +1,24 @@
 From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] djv: 3.1.1 -> 3.8.0, dependencies update, add VuiMuich to maintainers
-Date: Fri, 18 Dec 2026 12:22:49 +0000
-Message-ID: <604187.c7840231370@nixpkgs.nixlore.dev>
+Date: Fri, 18 Dec 2026 12:47:59 +0000
+Message-ID: <604187.c7840809207@nixpkgs.nixlore.dev>
 In-Reply-To: <604187@nixpkgs.nixlore.dev>
 References: <604187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604187#issuecomment-7840231370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604187#issuecomment-7840809207
 X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218122249.gan64jcyBSreTxmjq1YV1_18UF2SUTto3rI8yOCERgs@z>
+Message-ID: <20261218124759.8UY2Vcu9z40JTdZimK_zTDHKtSLerzWyQftNtzpP83Y@z>
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review pr 604187`
-Commit: `392e465ddc3e996a93e397a7964385667c8f701c`
+Commit: `b3c82aa27994604f048f604e2965bea7a75fd04e`
 
 ---
 ### `x86_64-linux`
@@ -27,5 +27,5 @@ Commit: `392e465ddc3e996a93e397a7964385667c8f701c`
 
 - feather-tk
 - subprocess-h
-- djv
 - tlrender
+- djv
