@@ -1,21 +1,24 @@
-From: "lukasgierth" <lukasgierth@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] purple-ssh: 3.35.1 -> 3.35.2
-Date: Fri, 18 Dec 2026 08:26:53 +0000
-Message-ID: <604098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.pylibacl: 0.7.3 -> 0.8.0
+Date: Fri, 18 Dec 2026 08:54:50 +0000
+Message-ID: <604107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604098
-X-GitHub-Login: lukasgierth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604107
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218082653.n4T5urwqHAw8igk-f-VpAUT8ENw-UIOUaMWzEryx2jM@z>
+
+- **python3Packages.pylibacl: build from source**
+- **python3Packages.pylibacl: add phanirithvij as maintainer**
+- **python3Packages.pylibacl: 0.7.3 -> 0.8.0**
+
+replaces, closes https://github.com/NixOS/nixpkgs/pull/603066
+
+With `sandbox` and `filter-syscalls` disabled, the full tests succeed.
 
 ## Things done
-
-Updated to the latest release v3.35.2
-
-https://github.com/erickochen/purple/releases/tag/v3.35.2
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
@@ -24,8 +27,8 @@ https://github.com/erickochen/purple/releases/tag/v3.35.2
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -50,5 +53,5 @@ https://github.com/erickochen/purple/releases/tag/v3.35.2
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604098
-base-commit: 86944541398d7c66f28d1a826037a84b9314fe63
+GitHub: https://github.com/NixOS/nixpkgs/pull/604107
+base-commit: 65eb235809627158dade6996c6fe63d349355b14
