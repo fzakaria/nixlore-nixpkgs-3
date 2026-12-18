@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.theodore: 0-unstable-2026-08-17 -> 0-unstable-2026-12-18
-Date: Fri, 18 Dec 2026 21:32:28 +0000
-Message-ID: <604416.patch.033e1291bdfb@nixpkgs.nixlore.dev>
-In-Reply-To: <604416@nixpkgs.nixlore.dev>
-References: <604416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-twitter: init at 26.12
+Date: Fri, 18 Dec 2026 21:32:48 +0000
+Message-ID: <603360.c7853948244@nixpkgs.nixlore.dev>
+In-Reply-To: <603360@nixpkgs.nixlore.dev>
+References: <603360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604416/commits/033e1291bdfbecda4991908bf5d9f5218675463b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603360#issuecomment-7853948244
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/theodore.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/theodore.nix b/pkgs/by-name/li/libretroPackages/cores/theodore.nix
-index 92a0a3ae00f7..cfc0cc32d4a1 100644
---- a/pkgs/by-name/li/libretroPackages/cores/theodore.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/theodore.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "theodore";
--  version = "0-unstable-2026-08-17";
-+  version = "0-unstable-2026-12-18";
- 
-   src = fetchFromGitHub {
-     owner = "Zlika";
-     repo = "theodore";
--    rev = "4d469ce0f71ee046ceb78cdbf8e9f18364aaa918";
--    hash = "sha256-5QSbU35DrjwyJnVG5Fsy8VXTJiXuHU3iOmyD8/yzQX8=";
-+    rev = "5d3cf97e91efd7c3ce0e297d187d65a4a7bac106";
-+    hash = "sha256-EA9MmHORk2HfuwxjjavF50i2CnJDuKFubeFkmhuA+6o=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603360`
+Commit: `cbda7a4f1613051d76712330b7be184596f5f2fe`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- mautrix-twitter
