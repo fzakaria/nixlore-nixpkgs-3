@@ -1,41 +1,15 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "b12f" <b12f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] coal: fix cmake for octomap v2
-Date: Fri, 27 Nov 2026 20:22:28 +0000
-Message-ID: <594333.patch.63ccfbac6132@nixpkgs.nixlore.dev>
-In-Reply-To: <594333@nixpkgs.nixlore.dev>
-References: <594333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-runner: allow uuid to be null
+Date: Fri, 18 Dec 2026 12:28:37 +0000
+Message-ID: <602985.c7840362607@nixpkgs.nixlore.dev>
+In-Reply-To: <602985@nixpkgs.nixlore.dev>
+References: <602985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594333/commits/63ccfbac61327eb418c072d4e76980fad4e51d05
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602985#issuecomment-7840362607
+X-GitHub-Login: b12f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/coal/package.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/pkgs/by-name/co/coal/package.nix b/pkgs/by-name/co/coal/package.nix
-index 98d764680a91..80784f14b4a0 100644
---- a/pkgs/by-name/co/coal/package.nix
-+++ b/pkgs/by-name/co/coal/package.nix
-@@ -22,6 +22,18 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-lCTybqJPP7CuqdACjzuiR/kufu6fJxKhpa71/Z3oWXA=";
-   };
- 
-+  # fix octomap v2 support
-+  # ref. https://github.com/coal-library/coal/issues/928
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt --replace-fail \
-+      "ADD_PROJECT_DEPENDENCY(octomap 1.8.0 PKG_CONFIG_REQUIRES \"octomap >= 1.8\")" \
-+      "ADD_PROJECT_DEPENDENCY(octomap REQUIRED CONFIG)"
-+
-+    substituteInPlace src/CMakeLists.txt --replace-fail \
-+      "TARGETS octomap" \
-+      "TARGETS octomap::octomap"
-+  '';
-+
-   strictDeps = true;
- 
-   nativeBuildInputs = jrl-cmakemodules.docsNativeBuildInputs;
+PR: https://code.forgejo.org/forgejo/runner/pulls/1831
