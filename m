@@ -1,51 +1,50 @@
-From: "Wolfgang Meier" <womeier@posteo.de>
+From: "Merded" <Merded@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] rocqPackages.CertiRocq: put core theories first on Dune's load path
-Date: Fri, 18 Dec 2026 10:28:01 +0000
-Message-ID: <604141.patch.b6ef08141ed9@nixpkgs.nixlore.dev>
-In-Reply-To: <604141@nixpkgs.nixlore.dev>
-References: <604141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wiki-js_3: 3.6.1 -> 3.10.1
+Date: Fri, 18 Dec 2026 23:02:34 +0000
+Message-ID: <604439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604141/commits/b6ef08141ed938cac8adc874c448ee0ae682c26a
-X-GitHub-Login: womeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439
+X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218230234.SeGFsUJCS_bmaq7_yHnubgGzONSyLNEkVsJ-Lm52wTg@z>
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../rocq-modules/CertiRocq/default.nix         | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/rocq-modules/CertiRocq/default.nix b/pkgs/development/rocq-modules/CertiRocq/default.nix
-index 47b62d4d7dbb..f5341e1d87c0 100644
---- a/pkgs/development/rocq-modules/CertiRocq/default.nix
-+++ b/pkgs/development/rocq-modules/CertiRocq/default.nix
-@@ -50,13 +50,25 @@ let
-   packages = {
-     core = [ ];
-     vanilla = [ "core" ];
--    compiler = [ "vanilla" ];
--    checker = [ "vanilla" ];
-+    # Dune resolves the CertiRocq theory from the first matching directory.
-+    # Put the core theories before packages that install only subdirectories.
-+    compiler = [
-+      "core"
-+      "vanilla"
-+    ];
-+    checker = [
-+      "core"
-+      "vanilla"
-+    ];
-     cli = [
-+      "core"
-       "compiler"
-       "checker"
-     ];
--    voreader-plugin = [ "cli" ];
-+    voreader-plugin = [
-+      "core"
-+      "cli"
-+    ];
-   };
- 
-   packageInfo = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/604439
+base-commit: 044ee9dd9daa8f47de8c165167c9a7ddd75fe89e
