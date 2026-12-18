@@ -1,31 +1,28 @@
-From: "Rishab Garg" <mail@rishab-garg.de>
+From: "RisGar" <RisGar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Apply suggestion from @connor-grady
-Date: Fri, 18 Dec 2026 02:33:00 +0000
-Message-ID: <604033.patch.62d2ecf3cb2f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] jellyfin-mpv-shim: support darwin
+Date: Fri, 18 Dec 2026 02:43:34 +0000
+Message-ID: <604033.c7828359588@nixpkgs.nixlore.dev>
 In-Reply-To: <604033@nixpkgs.nixlore.dev>
 References: <604033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604033/commits/62d2ecf3cb2f8e81734dba3ca11b053c764da20b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604033#issuecomment-7828359588
 X-GitHub-Login: RisGar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218024334.oPjzohzLEnbHITBMsvXoAmoUCZZi87R6XJOnCJg5alg@z>
 
-Co-authored-by: Connor Grady <50903811+connor-grady@users.noreply.github.com>
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604033`
+Commit: `8b60ea741709c8967ea8250ecaa45cbab4860889`
+
 ---
- pkgs/by-name/je/jellyfin-mpv-shim/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+### `aarch64-darwin`
 
-diff --git a/pkgs/by-name/je/jellyfin-mpv-shim/package.nix b/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
-index 449211ae7cfb..5945f034e342 100644
---- a/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
-+++ b/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
-@@ -66,7 +66,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       --replace-fail '"python-mpv>=' '"mpv>='
-   '';
- 
--  # Install all the icons for the desktop item
-   postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-     install -Dm644 -t "$out"/share/applications jellyfin_mpv_shim/integration/com.github.iwalton3.jellyfin-mpv-shim.desktop
-     install -Dm644 -t "$out"/share/metainfo jellyfin_mpv_shim/integration/com.github.iwalton3.jellyfin-mpv-shim.appdata.xml
+  ✅ 1 package built:
+
+- jellyfin-mpv-shim
