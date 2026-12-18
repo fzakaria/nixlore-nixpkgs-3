@@ -1,15 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] editorconfig-checker: 4.0.2 -> 4.1.0
-Date: Fri, 18 Dec 2026 21:57:52 +0000
-Message-ID: <604305.merged.1797631072@nixpkgs.nixlore.dev>
-In-Reply-To: <604305@nixpkgs.nixlore.dev>
-References: <604305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] mautrix-irc: init at 0-unstable-2026-12-16
+Date: Fri, 18 Dec 2026 21:58:25 +0000
+Message-ID: <604419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604305
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604419
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aed57759c27d27b4c975a60d7f8a18896b8220b5.
+Bot-based backport to `release-26.11`, triggered by a label in #603358.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604419
+base-commit: 458eea23fac6699754aa45b16e705cbb3ce75ef3
