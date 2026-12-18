@@ -1,53 +1,38 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Gliczy" <gliczy.h@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] video-compare: 20261004 -> 20261123
-Date: Fri, 18 Dec 2026 18:06:43 +0000
-Message-ID: <604333@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] video-compare: 20261004 -> 20261224
+Date: Fri, 18 Dec 2026 18:06:46 +0000
+Message-ID: <604333.patch.4ad862ff64f0@nixpkgs.nixlore.dev>
+In-Reply-To: <604333@nixpkgs.nixlore.dev>
+References: <604333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604333/commits/4ad862ff64f04e580f6571a978a2a1e943fc9fea
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218180643.UeI2Uitp6Nlx9iF5Y7rQqEoT3iMHSL7z5zkbcFqHXcE@z>
-
-Diff: https://github.com/pixop/video-compare/compare/20261004...20261123
-Changelogs: [20261122](https://github.com/pixop/video-compare/releases/tag/20261122), [20261123](https://github.com/pixop/video-compare/releases/tag/20261123)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604333
-base-commit: e65348fc760aa5b070e0ad0081c16b6b6a27d39d
+ pkgs/by-name/vi/video-compare/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/vi/video-compare/package.nix b/pkgs/by-name/vi/video-compare/package.nix
+index 9038cae6057e..ac6304185841 100644
+--- a/pkgs/by-name/vi/video-compare/package.nix
++++ b/pkgs/by-name/vi/video-compare/package.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "video-compare";
+-  version = "20261004";
++  version = "20261224";
+ 
+   src = fetchFromGitHub {
+     owner = "pixop";
+     repo = "video-compare";
+     tag = finalAttrs.version;
+-    hash = "sha256-WeZDRVNEaa6A+TulOiHa7dQak2WTTNPT8TQPiG+fxQw=";
++    hash = "sha256-Hw9aXxjQ/8ksk5eGQCu3btr8oH7nfFUMjWiAgIsOtPA=";
+   };
+ 
+   postPatch = ''
