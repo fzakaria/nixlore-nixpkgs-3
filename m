@@ -1,35 +1,41 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] python3Packages.emmiai-noether: skip failing tests
-Date: Fri, 18 Dec 2026 23:03:33 +0000
-Message-ID: <604439.patch.fffdf8f3a5ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] python3Packages.fakeredis: fix Darwin build
+Date: Fri, 18 Dec 2026 23:03:34 +0000
+Message-ID: <604439.patch.2edf317e9021@nixpkgs.nixlore.dev>
 In-Reply-To: <604439@nixpkgs.nixlore.dev>
 References: <604439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439/commits/fffdf8f3a5eaa87509637586b0446e823c0b0bae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439/commits/2edf317e902164a63c20648191c6c4af616b7295
 X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/emmiai-noether/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/python-modules/fakeredis/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/emmiai-noether/default.nix b/pkgs/development/python-modules/emmiai-noether/default.nix
-index 9f8649dddf01..3222d8c3fdfe 100644
---- a/pkgs/development/python-modules/emmiai-noether/default.nix
-+++ b/pkgs/development/python-modules/emmiai-noether/default.nix
-@@ -100,6 +100,12 @@ buildPythonPackage (finalAttrs: {
-     "test_total_cpu_count_mac"
-     "test_total_cpu_count_windows"
+diff --git a/pkgs/development/python-modules/fakeredis/default.nix b/pkgs/development/python-modules/fakeredis/default.nix
+index 0d29df5c9c19..6f729fabd26c 100644
+--- a/pkgs/development/python-modules/fakeredis/default.nix
++++ b/pkgs/development/python-modules/fakeredis/default.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   pytest9_1CheckHook,
+   redisTestHook,
++  stdenv,
  
-+    # pytest 9.2.0 tries to iterate over 0-d tensors in pytest.approx
-+    "test_get_model_state_dict"
-+
-+    # pydantic 2.14 preserves OrderedDict, so yaml.dump emits tags that yaml.safe_load cannot parse
-+    "test_save_resolved"
-+
-     # Numerical precision assertion errors since torch was updated to 2.12.0
-     # AssertionError: Output is not as expected
-     "test_ab_upt_determinism_regression_check"
+   hatchling,
+   hypothesis,
+@@ -71,6 +72,10 @@ buildPythonPackage (finalAttrs: {
+     # valkey 9.2 lets EXEC take arguments, so a bad argument outside MULTI
+     # yields "EXEC without MULTI" instead of EXECABORT
+     "test_exec_bad_arguments[Strict"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # on aarch64-darwin, expects 2.4 and gets 2.4000000000000004
++    "test_increx_byfloat_bounds[Strict"
+   ];
+ 
+   preCheck = ''
