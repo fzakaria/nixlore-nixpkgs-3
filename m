@@ -1,19 +1,21 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] bcachefs-tools: 1.39.7 -> 1.40.2
-Date: Fri, 18 Dec 2026 02:28:20 +0000
-Message-ID: <601905.c7828097641@nixpkgs.nixlore.dev>
-In-Reply-To: <601905@nixpkgs.nixlore.dev>
-References: <601905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bstone: modernize, add Darwin
+Date: Fri, 18 Dec 2026 02:30:07 +0000
+Message-ID: <590489.r6403767300@nixpkgs.nixlore.dev>
+In-Reply-To: <590489@nixpkgs.nixlore.dev>
+References: <590489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601905#issuecomment-7828097641
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590489#pullrequestreview-6403767300
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218022820.HaVOxUqeOKMGVKP1dCiTsbSmOxPeeVOvBmhX6gR_Qmo@z>
+Message-ID: <20261218023007.1X5QM1HFlh3w1SI7pian5CEW0H0Fd0j17RQuj38nDx8@z>
 
-The failures existed previously
-https://hydra.nixos.org/job/nixos/unstable/nixos.tests.installer.bcachefsEncryptedRcKernel.x86_64-linux
-https://hydra.nixos.org/job/nixos/unstable/nixos.tests.installer.bcachefsEncrypted.x86_64-linux
-https://hydra.nixos.org/job/nixos/unstable/nixos.tests.installer.bcachefsEncryptedLatestKernel.x86_64-linux
+Approved.
+
+LGTM! Thanks
+Running nixpkgs-review-gha one more time, but diff matches what I already built locally earlier today.
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
