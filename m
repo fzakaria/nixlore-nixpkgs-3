@@ -1,23 +1,20 @@
-From: "ZackaryLoevseth" <ZackaryLoevseth@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] freeswitch: 1.11.1 -> 1.11.5, sofia_sip: 1.13.17 -> 1.13.20, spandsp3: 3.0.0 -> 3.1.1
-Date: Fri, 18 Dec 2026 02:52:01 +0000
-Message-ID: <595060.rc4972255777@nixpkgs.nixlore.dev>
-In-Reply-To: <595060.rc4754626469@nixpkgs.nixlore.dev>
-References: <595060@nixpkgs.nixlore.dev> <595060.rc4754626469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jactionlint: 2.7.1 -> 3.0.0; rename to arbitre
+Date: Fri, 18 Dec 2026 02:47:07 +0000
+Message-ID: <604031.c7828422931@nixpkgs.nixlore.dev>
+In-Reply-To: <604031@nixpkgs.nixlore.dev>
+References: <604031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595060#discussion_r4972255777
-X-GitHub-Login: ZackaryLoevseth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604031#issuecomment-7828422931
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218024707.JJ_1NFM5uemG5RuoNfXiIiULGwAJdm_7AwJJ4nLzkQo@z>
 
-> diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-> @@ -9,6 +9,9 @@
-> 
-> +- `freeswitch` has been updated to 1.11.4, which removes `mod_com_g729` from its source tree.
-> +  `codecs.com_g729` is no longer available in the module set passed to `freeswitch.override { modules = ...; }`.
+> I'll do a PR upstream
 
-Dropped the release note, agreed it's not needed since com_g729 isn't on by default.
+I cannot because [it's restricted](https://github.com/jdx/arbitre/pulls), but I created jdx/arbitre#438 instead
 
-I also moved this to freeswitch 1.11.5, the security release from 8 Dec. It needs sofia-sip >= 1.13.20 and a system libsrtp2, so sofia_sip goes to 1.13.20 and freeswitch now takes srtp. Rebased on master, which already has the glibc 2.44 fix, so that commit is gone. freeswitch, sofia_sip (tests pass) and spandsp3 build on x86_64-linux. I haven't rerun nixpkgs-review on this push yet.
+_**Edit**: added https://github.com/NixOS/nixpkgs/blob/fd5bd028369c002d9e50e431dcb9311a32550dd0/pkgs/by-name/ar/arbitre/package.nix#L45-L49 so it passes for now, will remove it as soon as it's fixed_
