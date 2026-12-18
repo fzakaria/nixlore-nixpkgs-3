@@ -1,40 +1,15 @@
-From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] avd-fw: 0.2 -> 0.2.1
-Date: Fri, 18 Dec 2026 09:25:12 +0000
-Message-ID: <604123.patch.4b7eda293fd5@nixpkgs.nixlore.dev>
-In-Reply-To: <604123@nixpkgs.nixlore.dev>
-References: <604123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] incus: 7.7 -> 7.8
+Date: Fri, 18 Dec 2026 10:38:27 +0000
+Message-ID: <604093.merged.1797590307@nixpkgs.nixlore.dev>
+In-Reply-To: <604093@nixpkgs.nixlore.dev>
+References: <604093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604123/commits/4b7eda293fd549b826385849315b4e9e3f6a81f9
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604093
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/av/avd-fw/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/av/avd-fw/package.nix b/pkgs/by-name/av/avd-fw/package.nix
-index 06cd45997aae..44425b068b70 100644
---- a/pkgs/by-name/av/avd-fw/package.nix
-+++ b/pkgs/by-name/av/avd-fw/package.nix
-@@ -10,7 +10,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "avd-fw";
--  version = "0.2";
-+  version = "0.2.1";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -19,7 +19,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     owner = "AsahiLinux";
-     repo = "avd-fw";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ib8vn/PbBNv3BWPuWmRZ+dXEcPuJ21Wl+cynf0WPySc=";
-+    hash = "sha256-bd+v0IrOI0QT88G1M+8ySfidihRpyF62CeLfiirCYKg=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 19bc851a345b0d34ee3a68a3a3361f70028841ad.
