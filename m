@@ -1,98 +1,56 @@
-From: "TMLoew" <46111712+TMLoew@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.canvasapi: init at 3.6.0
-Date: Mon, 26 Oct 2026 06:54:06 +0000
-Message-ID: <579104.patch.ee1c8e8e8b3b@nixpkgs.nixlore.dev>
-In-Reply-To: <579104@nixpkgs.nixlore.dev>
-References: <579104@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] basalt-llm: 0.8.0 -> 0.9.0
+Date: Fri, 18 Dec 2026 17:57:08 +0000
+Message-ID: <604330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579104/commits/ee1c8e8e8b3ba04f4d5694f6fce19c3b6b27e5a7
-X-GitHub-Login: TMLoew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604330
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218175708.JsCcJhCD7shSur3xts9rlK3gJVxYJWW3G-wyLueK5LM@z>
 
-canvasapi is a Python wrapper for the Instructure Canvas LMS REST API,
-maintained by the University of Central Florida.
 
-https://github.com/ucfopen/canvasapi
+Diff: https://github.com/jesdga95/basalt/compare/v0.8.0...v0.9.0
+Changelog: https://github.com/jesdga95/basalt/releases/tag/v0.9.0
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+cc @ConnorBaker @SomeoneSerge @YorikSar @samuela @81reap @ethancedwards8
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../python-modules/canvasapi/default.nix      | 53 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/canvasapi/default.nix
-
-diff --git a/pkgs/development/python-modules/canvasapi/default.nix b/pkgs/development/python-modules/canvasapi/default.nix
-new file mode 100644
-index 000000000000..2b1bc7a40bf9
---- /dev/null
-+++ b/pkgs/development/python-modules/canvasapi/default.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  arrow,
-+  pytz,
-+  requests,
-+
-+  # tests
-+  pytestCheckHook,
-+  requests-mock,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "canvasapi";
-+  version = "3.6.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "ucfopen";
-+    repo = "canvasapi";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-o89rt5Bwz71io1hYwTslm3Q1LMaB8trcfntNcXftF8Y=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    arrow
-+    pytz
-+    requests
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    requests-mock
-+  ];
-+
-+  pythonImportsCheck = [ "canvasapi" ];
-+
-+  meta = {
-+    description = "Python API wrapper for Instructure's Canvas LMS";
-+    homepage = "https://github.com/ucfopen/canvasapi";
-+    changelog = "https://github.com/ucfopen/canvasapi/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ TMLoew ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0fcfa0011049..3b7875557635 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2953,6 +2953,8 @@ self: super: with self; {
- 
-   cantools = callPackage ../development/python-modules/cantools { };
- 
-+  canvasapi = callPackage ../development/python-modules/canvasapi { };
-+
-   capstone = callPackage ../development/python-modules/capstone { inherit (pkgs) capstone; };
- 
-   capstone_4 = callPackage ../development/python-modules/capstone/4.nix {
+GitHub: https://github.com/NixOS/nixpkgs/pull/604330
+base-commit: c5ba9ffde0700afc4c13fe9f99b47f6fa551a299
