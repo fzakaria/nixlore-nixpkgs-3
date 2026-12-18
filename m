@@ -1,36 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "daniellaing" <daniellaing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.publicsuffixlist: 1.1.2.20261216 -> 1.1.2.20261218
-Date: Fri, 18 Dec 2026 13:20:49 +0000
-Message-ID: <604190.c7841584163@nixpkgs.nixlore.dev>
-In-Reply-To: <604190@nixpkgs.nixlore.dev>
-References: <604190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.mongodb.mongodb-vscode: 1.18.0 -> 1.18.5
+Date: Fri, 18 Dec 2026 13:21:00 +0000
+Message-ID: <593717.r6411120203@nixpkgs.nixlore.dev>
+In-Reply-To: <593717@nixpkgs.nixlore.dev>
+References: <593717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604190#issuecomment-7841584163
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593717#pullrequestreview-6411120203
+X-GitHub-Login: daniellaing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved
 
-Command: `nixpkgs-review pr 604190`
-Commit: `1e41c5b1e04385f4e94c80737c9c1940f02e4692`
+Checked
+- [x] No breaking changes upstream
+- [x] Package builds successfully on x86_64 linux: `nix build github:r-ryantm/nixpkgs/17b16eaaa8757c9fc6c4dce38f8540a4e4f20e22#vscode-extensions.mongodb.mongodb-vscode`
+- [x] Diff is version and hashes only
+- [x] Earlier run of `nixpkgs-review` reports no failures
 
----
-### `x86_64-linux`
-
-  ✅ 10 packages built:
-
-- python313Packages.publicsuffixlist
-- python314Packages.publicsuffixlist
-- trustymail
-- python314Packages.checkdmarc
-- parsedmarc
-- python314Packages.parsedmarc
-- shelfmark
-- python313Packages.checkdmarc
-- python313Packages.parsedmarc
-- pretalx
+Reviewed-by: daniellaing <daniellaing@users.noreply.github.com>
