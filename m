@@ -1,15 +1,15 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-authentication-service: 1.31.0 -> 1.31.1
-Date: Fri, 18 Dec 2026 10:40:24 +0000
-Message-ID: <603898.c7837945486@nixpkgs.nixlore.dev>
-In-Reply-To: <603898@nixpkgs.nixlore.dev>
-References: <603898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sslh: 2.3.1 -> 2.3.2
+Date: Fri, 18 Dec 2026 10:40:25 +0000
+Message-ID: <603469.merged.1797590425@nixpkgs.nixlore.dev>
+In-Reply-To: <603469@nixpkgs.nixlore.dev>
+References: <603469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603898#issuecomment-7837945486
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603469
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably, but I wanted to let a maintainer add the labels.
+Merged into master as 560564d81b3a7764ee37c153fe8219accf593ae9.
