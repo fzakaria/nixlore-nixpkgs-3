@@ -1,15 +1,17 @@
-From: "lonerOrz" <lonerOrz@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kazumi: 2.4.8 -> 2.5.0
-Date: Fri, 18 Dec 2026 02:45:12 +0000
-Message-ID: <603917.c7828387454@nixpkgs.nixlore.dev>
-In-Reply-To: <603917@nixpkgs.nixlore.dev>
-References: <603917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jactionlint: 2.7.1 -> 3.0.0; rename to arbitre
+Date: Fri, 18 Dec 2026 02:47:07 +0000
+Message-ID: <604031.c7828422931@nixpkgs.nixlore.dev>
+In-Reply-To: <604031@nixpkgs.nixlore.dev>
+References: <604031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603917#issuecomment-7828387454
-X-GitHub-Login: lonerOrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604031#issuecomment-7828422931
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> I'll do a PR upstream
+
+I cannot because [it's restricted](https://github.com/jdx/arbitre/pulls), but I created jdx/arbitre#438 instead
