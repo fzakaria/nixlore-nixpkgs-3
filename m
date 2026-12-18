@@ -1,75 +1,65 @@
-From: "Artur Sannikov" <git-sign@asannikov.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] biomcp: init at 1.0.1
-Date: Sun, 27 Dec 2026 17:25:49 +0000
-Message-ID: <608138.patch.918bc684251b@nixpkgs.nixlore.dev>
-In-Reply-To: <608138@nixpkgs.nixlore.dev>
-References: <608138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] djv: 3.1.1 -> 3.8.0, dependencies update, add VuiMuich to maintainers
+Date: Fri, 18 Dec 2026 12:16:15 +0000
+Message-ID: <604187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608138/commits/918bc684251bc206cfefb15de3b19ad88a709d8a
-X-GitHub-Login: artur-sannikov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604187
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218121615.T2ryhCFcWFgaMRmIr3xJfOV1tPQyx0VEfe3cr-9JfUw@z>
+
+Diff: https://github.com/grizzlypeak3d/DJV/compare/3.1.1...3.8.0
+Changelog: https://github.com/grizzlypeak3d/DJV/releases (3.2.0 through 3.8.0)
+
+- **feather-tk: 0.4.0 -> 0.21.0**
+- **subprocess-h: init at unstable-2026-08-14**
+- **tlrender: 0.10.0 -> 0.29.0**
+- **djv: 3.1.1 -> 3.8.0**
+- **djv, tlrender, feather-tk: add VuiMuich to maintainers**
+
+Along those version bumps I tried to clean up a little bit in the dependencies, like removing `SDL2`.
+
+Ai Disclaimer: Anthropic Claude Sonnet 5.5 in chat mode was used to debug build errors and find obsolete dependencies.
+
+Closes #576046
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/bi/biomcp/package.nix | 50 ++++++++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/bi/biomcp/package.nix
-
-diff --git a/pkgs/by-name/bi/biomcp/package.nix b/pkgs/by-name/bi/biomcp/package.nix
-new file mode 100644
-index 000000000000..07c9547faeb4
---- /dev/null
-+++ b/pkgs/by-name/bi/biomcp/package.nix
-@@ -0,0 +1,50 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  sqlite,
-+  zstd,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "biomcp";
-+  version = "1.0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "genomoncology";
-+    repo = "biomcp";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-jb8SHUgC284VmOA6SBEfZBjued5IYqxT367frrvoepI=";
-+  };
-+
-+  # build.rs refuses to build without a full commit hash
-+  # We need to set the environment variable to a hash
-+  # https://github.com/genomoncology/biomcp/blob/499b7cb9dc2beec56fa7d38ec52066ab4f142cf3/crates/biomcp/build.rs
-+  env.BIOMCP_BUILD_REVISION = "499b7cb9dc2beec56fa7d38ec52066ab4f142cf3";
-+
-+  cargoHash = "sha256-L4p/c9bLJ27lf/ggyjuwJHSGihl0Dq0mavnM2wm1h9M=";
-+
-+  # Otherwise it also builds biodata-convert-example binary
-+  cargoBuildFlags = [
-+    "--package"
-+    "biomcp"
-+  ];
-+
-+  doCheck = false;
-+
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [
-+    sqlite
-+    zstd
-+  ];
-+
-+  meta = {
-+    description = "Biomedical MCP server and command line tool for PubMed, ClinicalTrials.gov, ClinVar, openFDA and more";
-+    homepage = "https://biomcp.org";
-+    license = lib.licenses.mit;
-+    mainProgram = "biomcp";
-+    maintainers = [ "artur-sannikov" ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/604187
+base-commit: 8a6d559279454df4e22d7fb930d542ac40dc6245
