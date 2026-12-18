@@ -1,38 +1,20 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "andrew-field" <andrew-field@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] forgejo: move to finalAttrs and simplify overrideAttrs
-Date: Fri, 18 Dec 2026 15:25:32 +0000
-Message-ID: <604233.c7844860921@nixpkgs.nixlore.dev>
-In-Reply-To: <604233@nixpkgs.nixlore.dev>
-References: <604233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quill-log: init at 10.1.0
+Date: Fri, 18 Dec 2026 15:43:29 +0000
+Message-ID: <602827.c7845372126@nixpkgs.nixlore.dev>
+In-Reply-To: <602827@nixpkgs.nixlore.dev>
+References: <602827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604233#issuecomment-7844860921
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602827#issuecomment-7845372126
+X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218152532.As3hCqjcxketLWIW0m-UMr-XDNA6InmHo43Q8ZzIC_g@z>
+Message-ID: <20261218154329.OlpbVSETX0EABczYzAvLtxNNyCL_jHrJXWycPxVNo3U@z>
 
-## `nixpkgs-review` result
+> Ah, my mistake, didn't realize this was already packaged with the newer version.
+> 
+> @odygrd hi! Thanks for updating the upstream code, that helps a lot. If that weren't the case, I'd be fine with adding the new 10.1 package temporarily, but now that your patch is available, we could actually apply it to iw4x ahead of time and wouldn't need a separate quill-log package at all. @andrew-field what do you think about that approach?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 604233 --additional-package forgejo.tests --additional-package forgejo-lts.tests`
-Commit: `245718667a8381902c34550f91970dbf0a338462`
-
----
-### `x86_64-linux`
-
-  ✅ 6 tests built:
-
-- forgejo-lts.tests.sqlite3
-- forgejo.tests.postgres
-- forgejo-lts.tests.postgres
-- forgejo-lts.tests.mysql
-- forgejo.tests.mysql
-- forgejo.tests.sqlite3
-
-  ✅ 2 packages built:
-
-- forgejo
-- forgejo-lts
+Yes indeed an upstream patch and/or intermediate nix patch seems cleaner than having two packages :) I hope it is merged soon. If only the bdep and bpkg projects would be updated to use the latest libodb and libodb-sqlite versions in the same way.
