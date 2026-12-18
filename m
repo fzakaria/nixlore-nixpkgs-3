@@ -1,27 +1,28 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ruby: patch ruby shebangs for executable scripts in gems
-Date: Sat, 12 Dec 2026 12:43:04 +0000
-Message-ID: <601321@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitkraken: remove unused libgnome-keyring
+Date: Fri, 18 Dec 2026 08:53:50 +0000
+Message-ID: <604105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601321
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604105
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212124304.ZKPHE437gut_UAP2TsasD0kDY8bRP4pPFUocdwAGfOc@z>
+
+libgnome-keyring is outdated and not used anymore, I inspected DT_NEEDED, dl_open calls and ran a grep in the asar file to find references, but found none
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [X] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -46,5 +47,5 @@ Message-ID: <20261212124304.ZKPHE437gut_UAP2TsasD0kDY8bRP4pPFUocdwAGfOc@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601321
-base-commit: daf4feb8bdfddab789265a25d6be47309f79a82e
+GitHub: https://github.com/NixOS/nixpkgs/pull/604105
+base-commit: 65eb235809627158dade6996c6fe63d349355b14
