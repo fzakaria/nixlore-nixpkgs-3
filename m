@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.enocean-async: 0.20.1 -> 0.20.7
-Date: Fri, 18 Dec 2026 06:07:38 +0000
-Message-ID: <604061.merged.1797574058@nixpkgs.nixlore.dev>
-In-Reply-To: <604061@nixpkgs.nixlore.dev>
-References: <604061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] opengist: 1.15.2 -> 1.15.3
+Date: Fri, 18 Dec 2026 06:08:22 +0000
+Message-ID: <604037.c7831968259@nixpkgs.nixlore.dev>
+In-Reply-To: <604037@nixpkgs.nixlore.dev>
+References: <604037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604061
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604037#issuecomment-7831968259
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2aba0900fca9fc9945e1326c1547be52fbb93410.
+I'll open a new pr
