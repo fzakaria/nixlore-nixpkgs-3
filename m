@@ -1,26 +1,53 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CONTRIBUTING: disallow LLMs for translations of prose
-Date: Fri, 18 Dec 2026 17:51:57 +0000
-Message-ID: <599954.c7848791195@nixpkgs.nixlore.dev>
-In-Reply-To: <599954@nixpkgs.nixlore.dev>
-References: <599954@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.228 -> 3.1.229
+Date: Fri, 18 Dec 2026 17:54:20 +0000
+Message-ID: <604325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599954#issuecomment-7848791195
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604325
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218175157.GeZLAoVKYs0dcE9fHBkiKm3tC8J6fRN_5ORuaEqBANc@z>
 
-Inspired by the wisdom of some Fediverse people, here's a datapoint about my modest personal experience of being on the language-learner side of this. I encourage @wolfgangwalther, @7c6f434c, and @pluiedev to share theirs, and note that this is what @nix-julia already has indeed provided!
+Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/3.1.228...3.1.229
 
-My Finnish, French, and German are at a very low level, that I can often surmise the meaning of a news piece by picking out the keywords and frequent constructs, and I can reproduce short template exchanges at the groceries, but I do not have the confidence of reading texts I do not know beforehand to be correct[^1]. On the multiple occasions that I tried automatic translation (e.g. for official exchange, grant applications, et c), my Finnish friends had always informed me the produced artifact suffered from flaws subtly distorting their meaning, suggesting the opposite of the intended meaning, or using constructs that are not comprehensible by native speakers.
+Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.1.229/CHANGELOG.md
 
-For Spoken Finnish, it is a frequent complaint among language learners around here, that faced with someone speaking imperfectly, the native Finnish speakers do not wait before switching to English, which they apparently find more efficient than trying to reverse-engineer the subtly malformed speech.
+## Things done
 
-For Written Finnish, such as exchange with authorities, what often happens is I receive correspondence in Finnish, which I interpret using the "Tools", and I send my replies in English, and they keep replying in Finnish, and we just keep it that way. I imagine that in slightly more nationalistic environments, people and institutions might be inclined to insist on responses in the local language, possibly promoting the use of "Tools", but, frankly, I suspect that the way Finns currently do it is more friction-less for everyone.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-EDIT: P.S. Obviously, validating and synthesizing specifically English is a substantially easier task
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-[^1]: It's all Markdown to me: any string is valid input
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604325
+base-commit: f3ef1e368fc7d94e10c08949b92edf0f846f29c1
