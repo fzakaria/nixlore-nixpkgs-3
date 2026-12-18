@@ -1,19 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cppcheck: 2.22.0 -> 2.23.0 (re-enable pcre support)
-Date: Fri, 18 Dec 2026 20:59:32 +0000
-Message-ID: <604334.r6418009673@nixpkgs.nixlore.dev>
-In-Reply-To: <604334@nixpkgs.nixlore.dev>
-References: <604334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.urwid: 4.0.11 -> 5.2.1
+Date: Fri, 18 Dec 2026 21:00:05 +0000
+Message-ID: <506794.c7853221196@nixpkgs.nixlore.dev>
+In-Reply-To: <506794@nixpkgs.nixlore.dev>
+References: <506794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604334#pullrequestreview-6418009673
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506794#issuecomment-7853221196
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Wait for
 
-Thanks!
+* https://github.com/pimutils/khal/pull/1491
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+to be in a release.
