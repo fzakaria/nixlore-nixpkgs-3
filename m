@@ -1,17 +1,19 @@
-From: "Samasaur1" <Samasaur1@users.noreply.github.com>
+From: "JakeHPark" <JakeHPark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swift: 6.4.2 -> 6.4.4
-Date: Fri, 18 Dec 2026 04:38:19 +0000
-Message-ID: <604038.r6404802434@nixpkgs.nixlore.dev>
-In-Reply-To: <604038@nixpkgs.nixlore.dev>
-References: <604038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tradingview: 3.5.0 -> 3.5.1
+Date: Fri, 18 Dec 2026 04:39:45 +0000
+Message-ID: <590224.r6404816056@nixpkgs.nixlore.dev>
+In-Reply-To: <590224@nixpkgs.nixlore.dev>
+References: <590224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604038#pullrequestreview-6404802434
-X-GitHub-Login: Samasaur1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590224#pullrequestreview-6404816056
+X-GitHub-Login: JakeHPark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Everything else looks good to me
+Works fine!
+
+Reviewed-by: JakeHPark <JakeHPark@users.noreply.github.com>
