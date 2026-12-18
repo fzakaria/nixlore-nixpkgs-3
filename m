@@ -1,17 +1,17 @@
-From: "MishowHD" <MishowHD@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opencode: 2.5.1 -> 2.6.5
-Date: Fri, 18 Dec 2026 16:14:10 +0000
-Message-ID: <603606.rc4980016997@nixpkgs.nixlore.dev>
+Date: Fri, 18 Dec 2026 16:19:25 +0000
+Message-ID: <603606.rc4980085073@nixpkgs.nixlore.dev>
 In-Reply-To: <603606.rc4979497735@nixpkgs.nixlore.dev>
 References: <603606@nixpkgs.nixlore.dev> <603606.rc4979497735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603606#discussion_r4980016997
-X-GitHub-Login: MishowHD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603606#discussion_r4980085073
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218161410.T4sJvp5_cMUbsaSWUAIcCAGEtkbWCkeTatBfNNGKdBQ@z>
+Message-ID: <20261218161925.T37DTfitf2m2wfX5NKRi9YZcY-I7woz6ZTY0gl6NSLg@z>
 
 > diff --git a/pkgs/by-name/op/opencode-desktop/package.nix b/pkgs/by-name/op/opencode-desktop/package.nix
 > @@ -1,227 +1,360 @@
@@ -25,4 +25,4 @@ Message-ID: <20261218161410.T4sJvp5_cMUbsaSWUAIcCAGEtkbWCkeTatBfNNGKdBQ@z>
 > +  # They are duplicated here because the upstream source is fetched as a fixed-output derivation.
 > +  ghosttyVersion = "1.4.0-main+83fb956";
 
-how do you wanna do it?
+I'm not yet sure. Let me think about it.
