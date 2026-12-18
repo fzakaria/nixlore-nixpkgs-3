@@ -1,30 +1,18 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] djv: 3.1.1 -> 3.8.0, dependencies update, add VuiMuich to maintainers
-Date: Fri, 18 Dec 2026 12:47:59 +0000
-Message-ID: <604187.c7840809207@nixpkgs.nixlore.dev>
-In-Reply-To: <604187@nixpkgs.nixlore.dev>
-References: <604187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-unwrapped: apply CVE-2026-152809.patch
+Date: Fri, 18 Dec 2026 10:18:17 +0000
+Message-ID: <604136.r6408646663@nixpkgs.nixlore.dev>
+In-Reply-To: <604136@nixpkgs.nixlore.dev>
+References: <604136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604187#issuecomment-7840809207
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604136#pullrequestreview-6408646663
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218101817.RMTXeYd5mbVCeYywhXxpbq8ZIRErwbz_8vH6PBRmZVo@z>
 
-## `nixpkgs-review` result
+The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 604187`
-Commit: `b3c82aa27994604f048f604e2965bea7a75fd04e`
-
----
-### `x86_64-linux`
-
-  ✅ 4 packages built:
-
-- feather-tk
-- subprocess-h
-- tlrender
-- djv
+Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then target the correct branch (probably `release-26.11` or `master`) instead.
