@@ -1,34 +1,31 @@
-From: "VuiMuich" <vuimuich@quantentunnel.de>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] tlrender: add vuimuich to maintainers
-Date: Fri, 18 Dec 2026 12:16:22 +0000
-Message-ID: <604187.patch.13fccd3850b3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] djv: 3.1.1 -> 3.8.0, dependencies update, add VuiMuich to maintainers
+Date: Fri, 18 Dec 2026 12:22:49 +0000
+Message-ID: <604187.c7840231370@nixpkgs.nixlore.dev>
 In-Reply-To: <604187@nixpkgs.nixlore.dev>
 References: <604187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604187/commits/13fccd3850b359851d59677e96db8ee73a56eea4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604187#issuecomment-7840231370
 X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218122249.gan64jcyBSreTxmjq1YV1_18UF2SUTto3rI8yOCERgs@z>
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604187`
+Commit: `392e465ddc3e996a93e397a7964385667c8f701c`
 
 ---
- pkgs/by-name/tl/tlrender/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/tl/tlrender/package.nix b/pkgs/by-name/tl/tlrender/package.nix
-index 28b3fd0aa255..4448fa30796d 100644
---- a/pkgs/by-name/tl/tlrender/package.nix
-+++ b/pkgs/by-name/tl/tlrender/package.nix
-@@ -130,7 +130,10 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-     homepage = "https://github.com/grizzlypeak3d/tlRender";
-     license = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [ yzx9 ];
-+    maintainers = with lib.maintainers; [
-+      yzx9
-+      vuimuich
-+    ];
-     platforms = with lib.platforms; linux ++ darwin;
-   };
- })
+  ✅ 4 packages built:
+
+- feather-tk
+- subprocess-h
+- djv
+- tlrender
