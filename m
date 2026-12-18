@@ -1,16 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_jasmin-compiler:_2026.09.0_=E2=86=92_2026.09.1?=
-Date: Fri, 18 Dec 2026 08:11:42 +0000
-Message-ID: <603065.c7834545516@nixpkgs.nixlore.dev>
-In-Reply-To: <603065@nixpkgs.nixlore.dev>
-References: <603065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosign: 3.1.6 -> 3.1.7
+Date: Fri, 18 Dec 2026 08:12:05 +0000
+Message-ID: <603988.r6406953621@nixpkgs.nixlore.dev>
+In-Reply-To: <603988@nixpkgs.nixlore.dev>
+References: <603988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603065#issuecomment-7834545516
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603988#pullrequestreview-6406953621
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #604094
+Approved.
+
+Looks good.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603988`
+Commit: `132a6980afc2f8b2d8077977503111c3afe26627`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- cosign
+- bluebuild
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
