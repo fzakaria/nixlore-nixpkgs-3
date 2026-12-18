@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] meilisearch: add debtquity as maintainer
-Date: Fri, 18 Dec 2026 00:42:56 +0000
-Message-ID: <604014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] meilisearch: add debtquity as maintainer
+Date: Fri, 18 Dec 2026 00:42:57 +0000
+Message-ID: <604014.patch.5bf62bd5e6c9@nixpkgs.nixlore.dev>
+In-Reply-To: <604014@nixpkgs.nixlore.dev>
+References: <604014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604014/commits/5bf62bd5e6c9c940e866479bc9efb48aaa697938
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #603927.
+* add self as maintainer, I use this frequently and can keep it updated
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1349bafc58b4ffb7f359446a4d1e64047c44f3e5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604014
-base-commit: 88f20e74cf7ce13451f414bbda995a3a220435e0
+ pkgs/by-name/me/meilisearch/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/me/meilisearch/package.nix b/pkgs/by-name/me/meilisearch/package.nix
+index 75b01b1a675f..0033d19ea710 100644
+--- a/pkgs/by-name/me/meilisearch/package.nix
++++ b/pkgs/by-name/me/meilisearch/package.nix
+@@ -45,6 +45,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       happysalada
+       bbenno
++      debtquity
+     ];
+     platforms = [
+       "aarch64-linux"
