@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tempo: 3.1.1 -> 3.1.2
-Date: Fri, 18 Dec 2026 08:31:34 +0000
-Message-ID: <603396.c7835029759@nixpkgs.nixlore.dev>
-In-Reply-To: <603396@nixpkgs.nixlore.dev>
-References: <603396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syft: 1.57.2 -> 1.58.0
+Date: Fri, 18 Dec 2026 08:31:35 +0000
+Message-ID: <603470.c7835030194@nixpkgs.nixlore.dev>
+In-Reply-To: <603470@nixpkgs.nixlore.dev>
+References: <603470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603396#issuecomment-7835029759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603470#issuecomment-7835030194
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
