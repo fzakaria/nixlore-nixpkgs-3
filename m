@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github: Bump peter-evans/create-pull-request from 8.1.3 to 8.1.4
-Date: Fri, 18 Dec 2026 17:29:47 +0000
-Message-ID: <604166.c7848208414@nixpkgs.nixlore.dev>
-In-Reply-To: <604166@nixpkgs.nixlore.dev>
-References: <604166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dotnet: Fix Zsh completions and generate native completions for SDK 10+
+Date: Fri, 18 Dec 2026 17:30:39 +0000
+Message-ID: <596042.c7848230757@nixpkgs.nixlore.dev>
+In-Reply-To: <596042@nixpkgs.nixlore.dev>
+References: <596042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604166#issuecomment-7848208414
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596042#issuecomment-7848230757
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #604318
+This one might be related, but it's on darwin: https://hydra.nixos.org/build/357753406/step/1/log
+
+Also, the subsequent build passed, so the package is not currently broken.
