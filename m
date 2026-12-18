@@ -1,55 +1,137 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xsystem4: init at 1.0.0-unstable-2026-12-17
-Date: Fri, 18 Dec 2026 11:28:52 +0000
-Message-ID: <604172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xsystem4: init at 1.0.0-unstable-2026-12-17
+Date: Fri, 18 Dec 2026 11:28:53 +0000
+Message-ID: <604172.patch.5bc9c4db4d92@nixpkgs.nixlore.dev>
+In-Reply-To: <604172@nixpkgs.nixlore.dev>
+References: <604172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604172/commits/5bc9c4db4d92dab0380a054dda935977f72d6a52
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-init [xsystem4](https://github.com/nunuhara/xsystem4), a cross-platform implementation of AliceSoft's System 4 engine.
-
-unstable release because it includes the most up-to-date game compatibility and upstream didn't cut a release in a while.
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604172
-base-commit: 13025af01f69a40e0d97d48e22f282edbeaf95d8
+ pkgs/by-name/xs/xsystem4/package.nix | 111 +++++++++++++++++++++++++++
+ 1 file changed, 111 insertions(+)
+ create mode 100644 pkgs/by-name/xs/xsystem4/package.nix
+
+diff --git a/pkgs/by-name/xs/xsystem4/package.nix b/pkgs/by-name/xs/xsystem4/package.nix
+new file mode 100644
+index 000000000000..716ace751123
+--- /dev/null
++++ b/pkgs/by-name/xs/xsystem4/package.nix
+@@ -0,0 +1,111 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  bison,
++  flex,
++  meson,
++  ninja,
++  pkg-config,
++  SDL2,
++  cglm,
++  chibi,
++  ffmpeg-headless,
++  freetype,
++  glew,
++  libffi,
++  libjpeg,
++  libpng,
++  libsndfile,
++  libwebp,
++  readline,
++  zlib,
++  writableTmpDirAsHomeHook,
++  versionCheckHook,
++  unstableGitUpdater,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "xsystem4";
++  version = "1.0.0-unstable-2026-12-17";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "nunuhara";
++    repo = "xsystem4";
++    rev = "65427de689f7df33538abe172b453dd1874a3851";
++    fetchSubmodules = true;
++    hash = "sha256-Ab3qxWjzu2H2/eZLqJTP2QW9HfLxA55iMwwyhKMOvfY=";
++  };
++
++  postPatch = ''
++    substituteInPlace src/version.h.in \
++      --replace-fail "@VCS_TAG@" "${finalAttrs.version}"
++  '';
++
++  nativeBuildInputs = [
++    bison
++    flex
++    meson
++    ninja
++    pkg-config
++  ];
++
++  buildInputs = [
++    SDL2
++    cglm
++    chibi
++    ffmpeg-headless
++    freetype
++    glew
++    libffi
++    libjpeg
++    libpng
++    libsndfile
++    libwebp
++    readline
++    zlib
++  ];
++
++  # Report game errors in a message box instead of the debugger
++  mesonBuildType = "release";
++
++  mesonFlags = [
++    (lib.mesonEnable "opengles" false)
++  ];
++
++  # Don't install the static libsys4 library
++  mesonInstallFlags = [ "--skip-subprojects" ];
++
++  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
++  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++
++  checkPhase = ''
++    runHook preCheck
++
++    src/xsystem4 ../test/Run/test.ain
++
++    runHook postCheck
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  # Ignore the "nightly" and "alpha-*" tags
++  passthru.updateScript = unstableGitUpdater { tagFormat = "[0-9]*"; };
++
++  meta = {
++    description = "Implementation of AliceSoft's System 4 game engine";
++    homepage = "https://github.com/nunuhara/xsystem4";
++    license = with lib.licenses; [
++      gpl2Plus
++      ofl # HanaMinA.ttf
++      bsd3 # VL-Gothic-Regular.ttf
++    ];
++    maintainers = with lib.maintainers; [ iedame ];
++    mainProgram = "xsystem4";
++    platforms = lib.platforms.unix;
++  };
++})
