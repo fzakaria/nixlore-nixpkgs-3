@@ -1,54 +1,40 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "0x7A6B2E63" <0x7A6B2E63@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-lc: fix static cross compilation
-Date: Fri, 18 Dec 2026 23:41:49 +0000
-Message-ID: <604408.c7856517830@nixpkgs.nixlore.dev>
-In-Reply-To: <604408@nixpkgs.nixlore.dev>
-References: <604408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zxc: init at v1.1.0
+Date: Fri, 18 Dec 2026 23:35:48 +0000
+Message-ID: <604449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604408#issuecomment-7856517830
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604449
+X-GitHub-Login: 0x7A6B2E63
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218233548.50DgThN9RX1hQk90tVosNQk9hsi8EB2mrPguwwg72QU@z>
 
-I was originally writing this as a PR, but it ended up being a lot closer to what you have here than it was at first, so I'll just leave the description here as a comment instead:
+zxc v1.1.0 - Lossless compression C library built for ultra-fast decode. Developed by [@hellobertrand](https://github.com/hellobertrand).
 
-Having linkmode=external is necessary for the static checkPhase, but breaks static+cross buildPhase. Instead of defining it for the entire derivation, move it inside preCheck instead, which allows them to both build fine.
+I propose myself as a maintainer.
 
-Doing it this way also makes it more clear that the importance of this flag is scoped only to the tests, which I think is useful for understanding in the future. This is also why I've chosean to add the extra gating, instead of just leaving it as static: documentation as code as to when this is actually needed, to help any potential investigators in the future. It would also be nice to write an explanatory comment to go with it, but that would require a deeper understanding of what's happening here than I have.
+## Things done
 
-With this patch, all of these build: `nix build .#aws-lc .#pkgsStatic.aws-lc .#pkgsCross.aarch64-multiplatform.aws-lc .#pkgsCross.aarch64-multiplatform.pkgsStatic.aws-lc`
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [X] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-```diff
-diff --git a/pkgs/by-name/aw/aws-lc/package.nix b/pkgs/by-name/aw/aws-lc/package.nix
-index 009fa15589..4f018f2df9 100644
---- a/pkgs/by-name/aw/aws-lc/package.nix
-+++ b/pkgs/by-name/aw/aws-lc/package.nix
-@@ -72,8 +72,6 @@ stdenv.mkDerivation (finalAttrs: {
-     "dev"
-   ];
-
--  env.GOFLAGS = lib.optionalString stdenv.hostPlatform.isStatic "-ldflags=-linkmode=external";
--
-   depsBuildBuild = [ go ];
-   nativeBuildInputs = [
-     writableTmpDirAsHomeHook
-@@ -119,7 +117,13 @@ stdenv.mkDerivation (finalAttrs: {
-
-   doCheck = enableTests;
-   checkTarget = "run_tests";
--  preCheck = "export AWS_LC_NUM_TEST_WORKERS=$NIX_BUILD_CORES";
-+  preCheck = ''
-+    export AWS_LC_NUM_TEST_WORKERS=$NIX_BUILD_CORES
-+  ''
-+  # Nobody knows why. Enabling unconditionally doesn't break things but apepars to be unnecessary.
-+  + lib.optionalString (stdenv.hostPlatform.isStatic && stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    export GOFLAGS="-ldflags=-linkmode=external"
-+  '';
-
-   postInstall = ''
-     moveToOutput lib/crypto/cmake "$dev"
-```
-
-Feel free to use it or ignore it.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604449
+base-commit: 28d7844fd038745cc566b4395db559dbf7432128
