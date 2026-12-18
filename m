@@ -1,10 +1,12 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gotenberg: 9.11.1 -> 9.16.0
-Date: Fri, 18 Dec 2026 01:42:40 +0000
-Message-ID: <604024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gotenberg: 9.11.1 -> 9.16.0
+Date: Fri, 18 Dec 2026 01:42:41 +0000
+Message-ID: <604024.patch.345306a7dff9@nixpkgs.nixlore.dev>
+In-Reply-To: <604024@nixpkgs.nixlore.dev>
+References: <604024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604024/commits/345306a7dff90081115fc9dc7b2012b2f39bf40b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,67 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/gotenberg/gotenberg/compare/v9.11.1...v9.16.0
 
 Changelog: https://github.com/gotenberg/gotenberg/releases/tag/v9.16.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604024
-base-commit: 65474b922ed0192d28545ac0a81a301c7ec962c1
+ pkgs/by-name/go/gotenberg/package.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/go/gotenberg/package.nix b/pkgs/by-name/go/gotenberg/package.nix
+index 2e8bac3865d3..c60130135cd5 100644
+--- a/pkgs/by-name/go/gotenberg/package.nix
++++ b/pkgs/by-name/go/gotenberg/package.nix
+@@ -18,23 +18,24 @@ let
+ 
+   lok = buildGoModule (finalAttrs: {
+     pname = "lok";
+-    version = "0.0.9";
++    version = "0.0.16";
+ 
+     src = fetchFromGitHub {
+       owner = "gotenberg";
+       repo = "lok";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-mVXBJEaF2oudK0l+9eKKk/1jkXw2CP1B62ye3EOJ3C4=";
++      hash = "sha256-gz5/i5KdvJolwwOauobHCKtNLRaQrZ+mfe7LRsfMGcc=";
+     };
+ 
+     patches = [ ./lok-script-xlb-writable.patch ];
+ 
+     postPatch = ''
++      substituteInPlace go.mod --replace-fail 'go 1.27.5' 'go 1.27.4'
+       substituteInPlace pkg/lok/internal/cgo/lokbridge.c \
+         --replace-fail 'dlopen("libnss3.so",' 'dlopen("${lib.getLib nss}/lib/libnss3.so",'
+     '';
+ 
+-    vendorHash = "sha256-lFHOhmkkcCuh8apZZURReuYhPPSasgpyifWLDPMXIOg=";
++    vendorHash = "sha256-ZMcvoAnp/8D/YEgeDfH04IG8CcMfWG5RPHICSw5BlQg=";
+ 
+     buildInputs = [ libreoffice-unwrapped ];
+ 
+@@ -50,7 +51,7 @@ let
+ in
+ buildGoModule (finalAttrs: {
+   pname = "gotenberg";
+-  version = "9.11.1";
++  version = "9.16.0";
+ 
+   outputs = [
+     "out"
+@@ -61,14 +62,14 @@ buildGoModule (finalAttrs: {
+     owner = "gotenberg";
+     repo = "gotenberg";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-H3mQHTSSGQPKXO3eFtxrCtjVn3WiqH21oXCJIjYDr8Q=";
++    hash = "sha256-XKDezWpT3vi1YQ0OMZXPLJWD03PGO/2Ci80M88Pz5qg=";
+   };
+ 
+-  vendorHash = "sha256-b1fDgU89ab5RXRsbu5gDJCXEcbri3VTa+91PDcYWfz4=";
++  vendorHash = "sha256-i2iK3UWV3WeMgqODFDT9cbbmb7zD5hVFr9/LLBO83ok=";
+ 
+   postPatch = ''
+-    # github.com/gotenberg/litho explicitly requires Go 1.27.3
+-    substituteInPlace go.mod --replace-fail 'go 1.27.4' 'go 1.27.3'
++    # github.com/gotenberg/litho explicitly requires Go 1.27.4
++    substituteInPlace go.mod --replace-fail 'go 1.27.5' 'go 1.27.4'
+ 
+     find ./pkg -name '*_test.go' -exec sed -i -e 's#/tests#${finalAttrs.src}#g' {} \;
+ 
