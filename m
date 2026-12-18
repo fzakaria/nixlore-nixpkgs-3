@@ -1,38 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ruixi-rebirth" <Ruixi-rebirth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] memtest86plus: 9.00 -> 9.20
-Date: Fri, 04 Dec 2026 02:39:52 +0000
-Message-ID: <597304.patch.cd47c8d49b26@nixpkgs.nixlore.dev>
-In-Reply-To: <597304@nixpkgs.nixlore.dev>
-References: <597304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] binance: init at 2.6.1
+Date: Fri, 18 Dec 2026 16:32:01 +0000
+Message-ID: <604289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597304/commits/cd47c8d49b2615b911594ba1c6a6f6bf9590f25a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604289
+X-GitHub-Login: Ruixi-rebirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218163201.J19kJBuNo0KUJxV2u1QwUlNpbSXJ4sPHg640m4uG7Bk@z>
+
+Add the Binance desktop client (`2.6.1`) packaged from the upstream Linux `.deb` release.
+
+Homepage: https://www.binance.com
+
+- Uses `nixpkgs`'s `electron` instead of the bundled EOL Electron (`42.3.3`), with `ELECTRON_FORCE_IS_PACKAGED=1` and `autoPatchelfHook` for native `.node` bindings
+- Disables built-in auto-update by only installing `app.asar` and `app.asar.unpacked`
+- Supports Wayland/Ozone (`NIXOS_OZONE_WL`), `commandLineArgs`, and `passthru.updateScript`
+
+Related to #302179
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/me/memtest86plus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/me/memtest86plus/package.nix b/pkgs/by-name/me/memtest86plus/package.nix
-index 91e9537f0ea1..b2cea330c333 100644
---- a/pkgs/by-name/me/memtest86plus/package.nix
-+++ b/pkgs/by-name/me/memtest86plus/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "memtest86+";
--  version = "9.00";
-+  version = "9.20";
- 
-   src = fetchFromGitHub {
-     owner = "memtest86plus";
-     repo = "memtest86plus";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-+IX0QyeYwbCqy3ewMEMCFjfFA1RfEgULfr+gxSLQrFw=";
-+    hash = "sha256-OcdVzn+uZhftrgukdrUhrDQH5XTDvWjmMzQz4baP97s=";
-   };
- 
-   # Binaries are booted directly by BIOS/UEFI or bootloader
+GitHub: https://github.com/NixOS/nixpkgs/pull/604289
+base-commit: 4985d5cb18c4280ae89f4a3212c6db865c7a87f0
