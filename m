@@ -1,18 +1,28 @@
-From: "timhae" <timhae@users.noreply.github.com>
+From: "Jerryx0709" <Jerryx0709@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] aria2-next: init at 3.1.5
-Date: Sun, 13 Dec 2026 16:15:25 +0000
-Message-ID: <548401.r6320841656@nixpkgs.nixlore.dev>
-In-Reply-To: <548401@nixpkgs.nixlore.dev>
-References: <548401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vinegar: split with fhs wrapped version
+Date: Fri, 18 Dec 2026 17:45:29 +0000
+Message-ID: <604321.c7848628898@nixpkgs.nixlore.dev>
+In-Reply-To: <604321@nixpkgs.nixlore.dev>
+References: <604321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548401#pullrequestreview-6320841656
-X-GitHub-Login: timhae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604321#issuecomment-7848628898
+X-GitHub-Login: Jerryx0709
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213161525.MyfBA4e8xn-WSUHlWrTotyacShg2jpGb6J8abHcYl_I@z>
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: timhae <timhae@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604321`
+Commit: `c02c2176bf7a7e70801895faabc89b7ecfa51fca`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- vinegar-unwrapped
+- vinegar
