@@ -1,84 +1,66 @@
 From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] dux-calendar: 2.1.2 -> 2.2.0
-Date: Fri, 18 Dec 2026 12:37:05 +0000
-Message-ID: <604193.patch.7d691f71290f@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] nixos/dux-calendar: remove quickshell
+Date: Fri, 18 Dec 2026 12:37:06 +0000
+Message-ID: <604193.patch.ce47ab2e6411@nixpkgs.nixlore.dev>
 In-Reply-To: <604193@nixpkgs.nixlore.dev>
 References: <604193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604193/commits/7d691f71290f79b01f9e3e52534b20479abad75e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604193/commits/ce47ab2e6411237c63cc19abfc1ab8901a990fe3
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218123705.vX_aKeTb4afHzYwnx1I6D7SqST3rDLd9EtgBxe7E30w@z>
+Message-ID: <20261218123706.-klkusQLuuXXWIPWJTddcbbLMBj-6BaA_EBGM-3xhL8@z>
 
 ---
- pkgs/by-name/du/dux-calendar/package.nix | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ nixos/modules/programs/dux-calendar.nix | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/du/dux-calendar/package.nix b/pkgs/by-name/du/dux-calendar/package.nix
-index 489025e89426..002fde4cd0b7 100644
---- a/pkgs/by-name/du/dux-calendar/package.nix
-+++ b/pkgs/by-name/du/dux-calendar/package.nix
-@@ -1,15 +1,17 @@
+diff --git a/nixos/modules/programs/dux-calendar.nix b/nixos/modules/programs/dux-calendar.nix
+index 6f309798491b..a3b0feca147a 100644
+--- a/nixos/modules/programs/dux-calendar.nix
++++ b/nixos/modules/programs/dux-calendar.nix
+@@ -9,15 +9,20 @@ let
+   cfg = config.programs.dux-calendar;
+ in
  {
-   lib,
-   buildGo127Module,
-+  dux-qt-runtime,
-   fetchFromGitHub,
-   installShellFiles,
-+  makeWrapper,
-   nix-update-script,
-   stdenv,
- }:
++  imports = [
++    (lib.mkRemovedOptionModule [
++      "programs"
++      "dux-calendar"
++      "quickshell"
++      "package"
++    ] "Dux Calendar now uses dux-qt-runtime, which is included with the package.")
++  ];
++
+   options.programs.dux-calendar = {
+     enable = lib.mkEnableOption "Dux Calendar, a standalone calendar application";
  
- buildGo127Module (finalAttrs: {
-   pname = "dux-calendar";
--  version = "2.1.2";
-+  version = "2.2.0";
+     package = lib.mkPackageOption pkgs "dux-calendar" { };
  
-   __structuredAttrs = true;
+-    quickshell.package = lib.mkPackageOption pkgs "quickshell" {
+-      extraDescription = "The Quickshell package used to run the calendar interface.";
+-    };
+-
+     systemd = {
+       enable = lib.mkEnableOption "starting Dux Calendar with the graphical session";
  
-@@ -18,21 +20,21 @@ buildGo127Module (finalAttrs: {
-     repo = "dux-calendar";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-8S/mHD5H7n/8ByHEjnOkMXIGoV77QdKM2TuLQZK5lIs=";
-+    hash = "sha256-prIE67nZ37QQ+eYqHZDR3IVB3yqjKSbGnVilMsLhYVU=";
+@@ -37,16 +42,12 @@ in
    };
  
-   modRoot = "core";
+   config = lib.mkIf cfg.enable {
+-    environment.systemPackages = [
+-      cfg.package
+-      cfg.quickshell.package
+-    ];
++    environment.systemPackages = [ cfg.package ];
  
--  vendorHash = "sha256-JT6mHK52mIJh4lzVWYVpqNY2S2oeinSWBIKaI3TiY34=";
-+  vendorHash = "sha256-N15SmKrJABfSvU4kfw9bhw7Jh9eQ9KafdHWxQ71wG6s=";
+     systemd.packages = lib.mkIf cfg.systemd.enable [ cfg.package ];
+     systemd.user.services.dcal = lib.mkIf cfg.systemd.enable {
+       wantedBy = [ cfg.systemd.target ];
+       restartIfChanged = cfg.systemd.restartIfChanged;
+-      path = [ cfg.quickshell.package ];
+     };
+   };
  
-   subPackages = [ "cmd/dcal" ];
- 
--  # Embeds the quickshell UI into the binary, as upstream's Makefile does for
-+  # Embeds the QML UI into the binary, as upstream's Makefile does for
-   # releases. Untagged builds carry no UI and require an external shell dir.
-   tags = [ "withshell" ];
- 
-   postPatch = ''
--    make -C core sync-shell
-+    make -C core QTRUNTIME=0 sync-shell
-   '';
- 
-   ldflags = [
-@@ -41,9 +43,14 @@ buildGo127Module (finalAttrs: {
-     "-X main.Version=${finalAttrs.version}"
-   ];
- 
--  nativeBuildInputs = [ installShellFiles ];
-+  nativeBuildInputs = [
-+    installShellFiles
-+    makeWrapper
-+  ];
- 
-   postInstall = ''
-+    ${dux-qt-runtime.wrapDuxApp { program = "dcal"; }}
-+
-     install -Dm644 $src/assets/dev.duxlabs.calendar.desktop \
-       $out/share/applications/dev.duxlabs.calendar.desktop
-     install -Dm644 $src/assets/dev.duxlabs.calendar.svg \
