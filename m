@@ -1,32 +1,53 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.ImageScale: move env variable into env
-Date: Fri, 18 Dec 2026 01:42:00 +0000
-Message-ID: <604023.patch.732b8720ae82@nixpkgs.nixlore.dev>
-In-Reply-To: <604023@nixpkgs.nixlore.dev>
-References: <604023@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gotenberg: 9.11.1 -> 9.16.0
+Date: Fri, 18 Dec 2026 01:42:40 +0000
+Message-ID: <604024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604023/commits/732b8720ae82d4035ef9965307fac8a5bd611cb5
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604024
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-stdenv exports this anyway, but morally it belongs in env.
----
- pkgs/top-level/perl-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Diff: https://github.com/gotenberg/gotenberg/compare/v9.11.1...v9.16.0
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 87880f6f8a72..e08541fba5ed 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -17656,7 +17656,7 @@ with self;
-     propagatedBuildInputs = [ pkgs.zlib ];
-     # -ffast-math makes GCC emit libmvec calls (e.g. _ZGVbN2v_cos), so link libm
-     # explicitly to pull in libmvec through glibc's AS_NEEDED linker script.
--    NIX_LDFLAGS = "-lm";
-+    env.NIX_LDFLAGS = "-lm";
-     makeMakerFlags = [
-       "--with-jpeg-includes=${pkgs.libjpeg.dev}/include"
-       "--with-jpeg-libs=${pkgs.libjpeg.out}/lib"
+Changelog: https://github.com/gotenberg/gotenberg/releases/tag/v9.16.0
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604024
+base-commit: 65474b922ed0192d28545ac0a81a301c7ec962c1
