@@ -1,65 +1,42 @@
-From: "Dmitry Bogatov" <kaction.cc@gmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] stdenv: run pre/post hooks automatically
-Date: Tue, 20 Oct 2026 10:27:35 +0000
-Message-ID: <576327.patch.ea3cf3dd93d8@nixpkgs.nixlore.dev>
-In-Reply-To: <576327@nixpkgs.nixlore.dev>
-References: <576327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] incus-lts: 7.0.2-unstable-2026-11-27 -> 7.0.2-unstable-2026-12-18
+Date: Fri, 18 Dec 2026 19:31:31 +0000
+Message-ID: <604344.c7851189839@nixpkgs.nixlore.dev>
+In-Reply-To: <604344@nixpkgs.nixlore.dev>
+References: <604344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576327/commits/ea3cf3dd93d8821926fba43ab053b445323f973f
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604344#issuecomment-7851189839
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes: NixOS/nixpkgs#175605
----
- pkgs/stdenv/generic/setup.sh | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index eed3f63d6144..84723ea67046 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -195,12 +195,26 @@ _logHook() {
- ######################################################################
- # Hook handling.
- 
-+# Keep track if pre/post hook was already run, so whether the package uses
-+# explicit "runHook" or not, hook runs exactly one. In rare cases when
-+# derivation needs to skip particular hook or run it multiple times, it can
-+# manipulate this hashmap directly.
-+declare -A runHookDone
-+
- # Run all hooks with the specified name in the order in which they
- # were added, stopping if any fails (returns a non-zero exit
- # code). The hooks for <hookName> are the shell function or variable
- # <hookName>, and the values of the shell array ‘<hookName>Hooks’.
- runHook() {
-     local hookName="$1"
-+    if [[ "$hookName" =~ ^(pre|post)[a-zA-Z] ]]; then
-+        if [[ -v runHookDone[$hookName] ]] ; then
-+            echo >&2 "ignoring duplicate 'runHook $hookName' call. Explicit runHook in package definitions are deprecated since #576327."
-+            return 0
-+        fi
-+        runHookDone[$hookName]=1
-+    fi
-+
-     shift
-     local hooksSlice="${hookName%Hook}Hooks[@]"
- 
-@@ -1758,10 +1772,14 @@ runPhase() {
-     local startTime endTime
-     startTime=$(date +"%s")
- 
-+    [[ "$curPhase" =~ ^(.*)Phase$ ]] && runHook "pre${BASH_REMATCH[1]^}"
-+
-     # Evaluate the variable named $curPhase if it exists, otherwise the
-     # function named $curPhase.
-     eval "${!curPhase:-$curPhase}"
- 
-+    [[ "$curPhase" =~ ^(.*)Phase$ ]] && runHook "post${BASH_REMATCH[1]^}"
-+
-     endTime=$(date +"%s")
- 
-     showPhaseFooter "$curPhase" "$startTime" "$endTime"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604344 --additional-package incus-lts.tests`
+Commit: `f814c4cee71d7eab11524c1030b6606126a24f12`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- incus-lts.tests
+
+  ✅ 1 package built:
+
+- incus-lts
+
+---
+### `aarch64-linux`
+
+  ✅ 1 test built:
+
+- incus-lts.tests
+
+  ✅ 1 package built:
+
+- incus-lts
