@@ -1,101 +1,68 @@
 From: "VuiMuich" <vuimuich@quantentunnel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] djv: 3.1.1 -> 3.8.0
-Date: Fri, 18 Dec 2026 12:16:19 +0000
-Message-ID: <604187.patch.4c422f7b3f9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] djv, tlrender, feather-tk: add VuiMuich to maintainers
+Date: Fri, 18 Dec 2026 12:16:20 +0000
+Message-ID: <604187.patch.b3c82aa27994@nixpkgs.nixlore.dev>
 In-Reply-To: <604187@nixpkgs.nixlore.dev>
 References: <604187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604187/commits/4c422f7b3f9c0cc883cc1f4220d6078df46cee09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604187/commits/b3c82aa27994604f048f604e2965bea7a75fd04e
 X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dj/djv/package.nix | 34 ++++++++++++++++++++-------------
- 1 file changed, 21 insertions(+), 13 deletions(-)
+ pkgs/by-name/dj/djv/package.nix        | 5 ++++-
+ pkgs/by-name/fe/feather-tk/package.nix | 5 ++++-
+ pkgs/by-name/tl/tlrender/package.nix   | 5 ++++-
+ 3 files changed, 12 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/dj/djv/package.nix b/pkgs/by-name/dj/djv/package.nix
-index d98a14672b1b..ac4de67e561c 100644
+index ac4de67e561c..da960ca44c3f 100644
 --- a/pkgs/by-name/dj/djv/package.nix
 +++ b/pkgs/by-name/dj/djv/package.nix
-@@ -5,7 +5,6 @@
-   cmake,
-   pkg-config,
-   feather-tk,
--  ffmpeg_7,
-   freetype,
-   glfw,
-   imath,
-@@ -17,39 +16,37 @@
-   opencolorio,
-   opentimelineio,
-   plutovg,
--  SDL2,
-+  sdl3,
-   tlrender,
-+  python3,
-+  wrapGAppsHook3,
-+  ffmpeg,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "djv";
--  version = "3.1.1";
-+  version = "3.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "grizzlypeak3d";
-     repo = "djv";
-     tag = finalAttrs.version;
--    hash = "sha256-/SakJ23mi/dz8eUt2UtcgfLtFZiCHy1ME+jWdNS8+Fw=";
-+    hash = "sha256-7yzt+d361SQhhgFdLs+G3xeeKlqA4HNAi3k0g0vuhBY=";
+@@ -80,7 +80,10 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Professional review software for VFX, animation, and film production";
+     homepage = "https://darbyjohnston.github.io/DJV/";
+     platforms = with lib.platforms; linux ++ darwin;
+-    maintainers = with lib.maintainers; [ blitz ];
++    maintainers = with lib.maintainers; [
++      blitz
++      vuimuich
++    ];
+     license = lib.licenses.bsd3;
+     mainProgram = "djv";
    };
- 
--  postPatch = ''
--    substituteInPlace cmake/Modules/djvPackage.cmake \
--      --replace-fail \
--        ' ''${CMAKE_INSTALL_PREFIX}/etc/tlRender/LICENSE_' \
--        " ${tlrender}/etc/tlRender/LICENSE_"
--  '';
--
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-+    python3
-+    wrapGAppsHook3
-   ];
- 
-   buildInputs = [
-     feather-tk
--    ffmpeg_7
-+    ffmpeg
-     freetype
-     glfw
-     imath
-@@ -62,9 +59,20 @@ stdenv.mkDerivation (finalAttrs: {
-     opencolorio
-     opentimelineio
-     plutovg
--    SDL2
-+    sdl3
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "DJV_TLRENDER_PACKAGE" true)
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail 'find_package(tlRender REQUIRED)' \
-+        'find_package(tlRender REQUIRED)
-+         find_package(ftk REQUIRED)'
-+  '';
-+
-   # GLFW requires a working X11 session.
-   doCheck = false;
- 
+diff --git a/pkgs/by-name/fe/feather-tk/package.nix b/pkgs/by-name/fe/feather-tk/package.nix
+index a7027b3a2c91..3634f8818361 100644
+--- a/pkgs/by-name/fe/feather-tk/package.nix
++++ b/pkgs/by-name/fe/feather-tk/package.nix
+@@ -93,7 +93,10 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Lightweight toolkit for building cross-platform applications";
+     homepage = "https://github.com/grizzlypeak3d/feather-tk";
+     license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ liberodark ];
++    maintainers = with lib.maintainers; [
++      liberodark
++      vuimuich
++    ];
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+     badPlatforms = [
+       # Broken on darwin with latest SDK, see https://github.com/grizzlypeak3d/feather-tk/issues/1
+diff --git a/pkgs/by-name/tl/tlrender/package.nix b/pkgs/by-name/tl/tlrender/package.nix
+index 28b3fd0aa255..4448fa30796d 100644
+--- a/pkgs/by-name/tl/tlrender/package.nix
++++ b/pkgs/by-name/tl/tlrender/package.nix
+@@ -130,7 +130,10 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+     homepage = "https://github.com/grizzlypeak3d/tlRender";
+     license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ yzx9 ];
++    maintainers = with lib.maintainers; [
++      yzx9
++      vuimuich
++    ];
+     platforms = with lib.platforms; linux ++ darwin;
+   };
+ })
