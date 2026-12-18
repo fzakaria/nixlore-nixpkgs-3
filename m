@@ -1,15 +1,15 @@
-From: "MishowHD" <MishowHD@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Dux suite: Update to 2.2.0
-Date: Fri, 18 Dec 2026 13:13:51 +0000
-Message-ID: <604193.c7841417622@nixpkgs.nixlore.dev>
-In-Reply-To: <604193@nixpkgs.nixlore.dev>
-References: <604193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Opencloud updates for 2026-12-18
+Date: Fri, 18 Dec 2026 13:14:00 +0000
+Message-ID: <604203.merged.1797599640@nixpkgs.nixlore.dev>
+In-Reply-To: <604203@nixpkgs.nixlore.dev>
+References: <604203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604193#issuecomment-7841417622
-X-GitHub-Login: MishowHD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604203
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is it ok to use security label? this update fixes some GHSAs
+Merged into master as cda4861446c00e2ec4962d0fd10cfc110ccc82a0.
