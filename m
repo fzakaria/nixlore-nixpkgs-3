@@ -1,19 +1,15 @@
-From: "jlamur" <jlamur@users.noreply.github.com>
+From: "womeier" <womeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calamares-nixos-extensions: check internet only with cache.nixos.org
-Date: Fri, 18 Dec 2026 14:00:27 +0000
-Message-ID: <604217.c7842578196@nixpkgs.nixlore.dev>
-In-Reply-To: <604217@nixpkgs.nixlore.dev>
-References: <604217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocqPackages.wasmcert: release v2.2.2
+Date: Fri, 18 Dec 2026 14:00:47 +0000
+Message-ID: <603833.c7842586124@nixpkgs.nixlore.dev>
+In-Reply-To: <603833@nixpkgs.nixlore.dev>
+References: <603833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604217#issuecomment-7842578196
-X-GitHub-Login: jlamur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603833#issuecomment-7842586124
+X-GitHub-Login: womeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you think it is wiser to make this check not required instead of this PR then? Or maybe to both remove this URL and make the check not required?
-
-IMHO, it's okay to leave the internet check required if it checks only cache.nixos.org, because in most (all?) cases, the installer will need to download things from the cache.
-
-Let me know what you prefer.
+thanks.
