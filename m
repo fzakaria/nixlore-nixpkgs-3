@@ -1,28 +1,20 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] verus: init at 0.2026.12.20.7c69201
-Date: Fri, 18 Dec 2026 00:24:35 +0000
-Message-ID: <595697.rc4971179739@nixpkgs.nixlore.dev>
-In-Reply-To: <595697.rc4970227496@nixpkgs.nixlore.dev>
-References: <595697@nixpkgs.nixlore.dev> <595697.rc4970227496@nixpkgs.nixlore.dev>
+Date: Fri, 18 Dec 2026 15:16:23 +0000
+Message-ID: <595697.r6412947627@nixpkgs.nixlore.dev>
+In-Reply-To: <595697@nixpkgs.nixlore.dev>
+References: <595697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#discussion_r4971179739
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#pullrequestreview-6412947627
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218002435.1rSS3KZkVDxctoZSyc27eLNK7G3-dbCRVv7arVjbMkk@z>
+Message-ID: <20261218151623._uee3NqGqkiOEFWZZr5ieTa8c06hq6Gzdt8-2SOTf6U@z>
 
-> diff --git a/pkgs/by-name/cv/cvc5/package.nix b/pkgs/by-name/cv/cvc5/package.nix
-> @@ -48,7 +49,14 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    # Bug fixes from the cvc5 source tree
-> +    (symfpu.overrideAttrs {
-> +      postPatch = ''
-> +        for p in ${finalAttrs.src}/cmake/deps-utils/symfpu-*.patch; do
-> +          patch -p1 < "$p"
-> +        done
-> +      '';
-> +    })
+Approved.
 
-I'm going to deal with this in a separate PR since it also involves changes to `isabelle`. For now I removed the commits that aren't directly necessary for `verus`
+To be honest, I’m really looking forward to it ending up in the `nixpkgs` package repositories. I just saw a post about it on `code the moon` yesterday! :D
+
+Reviewed-by: Guelakais <Guelakais@users.noreply.github.com>
