@@ -1,53 +1,52 @@
-From: "alfarel" <alfarelcynthesis@proton.me>
+From: "Uzlkav" <Uzlkav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tauon: 14.0.0 -> 15.2.0
-Date: Thu, 10 Dec 2026 17:48:13 +0000
-Message-ID: <600440.patch.293b0c8f14aa@nixpkgs.nixlore.dev>
-In-Reply-To: <600440@nixpkgs.nixlore.dev>
-References: <600440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kanata: 1.12.0 -> 1.13.0
+Date: Fri, 18 Dec 2026 20:10:37 +0000
+Message-ID: <604380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600440/commits/293b0c8f14aabff05e928a83821f5347b0ec2fb1
-X-GitHub-Login: alfarelcynthesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604380
+X-GitHub-Login: Uzlkav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218201037.v8v4UDChspUUE5fyfDURsZ0mE9042bvMLN2VPt4GyXQ@z>
+
+## Things done
+Update kanata to 1.13.0
+https://github.com/jtroo/kanata/releases/tag/v1.13.0
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/ta/tauon/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ta/tauon/package.nix b/pkgs/by-name/ta/tauon/package.nix
-index c21f238c3416..bb1cb4b8dd25 100644
---- a/pkgs/by-name/ta/tauon/package.nix
-+++ b/pkgs/by-name/ta/tauon/package.nix
-@@ -31,14 +31,15 @@
-   pulseaudio,
-   rustPlatform,
-   withDiscordRPC ? true,
-+  withTransliteration ? true,
- }:
- let
--  version = "14.0.0";
-+  version = "15.2.0";
-   src = fetchFromGitHub {
-     owner = "Taiko2k";
-     repo = "Tauon";
-     tag = "v${version}";
--    hash = "sha256-IKPNXKVI1hDrl3uJEBqYu2HU4YewaP1L0tJ6bup3YG8=";
-+    hash = "sha256-MVOjSNZqs4anroGaeeUMRuzeHU2GVwYSiJtQtGxr5gM=";
-   };
- 
-   lrclib-solver = rustPlatform.buildRustPackage {
-@@ -135,9 +136,12 @@ python3Packages.buildPythonApplication {
-       setproctitle
-       tidalapi
-       unidecode
-+      watchdog
-       zeroconf
-     ]
-     ++ lib.optional withDiscordRPC pypresence
-+    # ~400MB with DB
-+    ++ lib.optional withTransliteration janome
-     ++ lib.optional stdenv.hostPlatform.isLinux dbus-python;
- 
-   makeWrapperArgs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/604380
+base-commit: f4a364593feb84d01559efbb8db3c1eeaa82e53c
