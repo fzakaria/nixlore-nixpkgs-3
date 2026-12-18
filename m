@@ -1,17 +1,17 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "Jerryx0709" <Jerryx0709@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pocket-id: 2.19.3 -> 3.2.0
-Date: Fri, 18 Dec 2026 22:40:55 +0000
-Message-ID: <600960.r6419194493@nixpkgs.nixlore.dev>
-In-Reply-To: <600960@nixpkgs.nixlore.dev>
-References: <600960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vinegar: split with fhs wrapped version
+Date: Fri, 18 Dec 2026 22:41:12 +0000
+Message-ID: <604321.c7855391182@nixpkgs.nixlore.dev>
+In-Reply-To: <604321@nixpkgs.nixlore.dev>
+References: <604321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960#pullrequestreview-6419194493
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604321#issuecomment-7855391182
+X-GitHub-Login: Jerryx0709
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> That makes sense, personally I would make kombucha overridable instead so its version can be managed declaratively with an overlay and make an update script for it as well, but we can also have a separate fhs version similarly to vscode
 
-Reviewed-by: debtquity <debtquity@users.noreply.github.com>
+I'll try doing that and see how it turns out. An update script would certainly be helpful, though it might break sometimes with testing tags getting deleted (Pretty sure the update script gets pre-release tags too right?)
