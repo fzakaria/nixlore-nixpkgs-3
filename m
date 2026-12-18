@@ -1,24 +1,52 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] peertube: 9.0.0 -> 9.0.1
-Date: Fri, 18 Dec 2026 09:59:35 +0000
-Message-ID: <604131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] peertube: 9.0.0 -> 9.0.1
+Date: Fri, 18 Dec 2026 09:59:36 +0000
+Message-ID: <604131.patch.e16c02f7d630@nixpkgs.nixlore.dev>
+In-Reply-To: <604131@nixpkgs.nixlore.dev>
+References: <604131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604131/commits/e16c02f7d630b5cfe030de0d4c659c4a6f726f6a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #602681.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/Chocobozzz/PeerTube/blob/v9.0.1/CHANGELOG.md
+Diff: https://github.com/Chocobozzz/PeerTube/compare/v9.0.0...v9.0.1
+(cherry picked from commit 9a7dac695995e8d64d6a1732c773b125bd3e032a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604131
-base-commit: ef2acfe662819ffca5bd6c59559ecd4679b2b568
+ pkgs/by-name/pe/peertube/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pe/peertube/package.nix b/pkgs/by-name/pe/peertube/package.nix
+index df2874c31e49..14292dc3ca6c 100644
+--- a/pkgs/by-name/pe/peertube/package.nix
++++ b/pkgs/by-name/pe/peertube/package.nix
+@@ -22,7 +22,7 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "peertube";
+-  version = "9.0.0";
++  version = "9.0.1";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "Chocobozzz";
+     repo = "PeerTube";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-P/JrSSCt8Am8dHYxzFjJdfuuEgke3+4Vx2ON1YCipYE=";
++    hash = "sha256-7JUNqVb5b8GxHxLFJDMkIKjdgI6v1wEn6FKaUGAE5wU=";
+   };
+ 
+   outputs = [
+@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit (finalAttrs) pname version src;
+     pnpm = pnpm_12;
+     fetcherVersion = 5;
+-    hash = "sha256-e+e8YCgxqbi+ip7qFdSEYugNkLUUsIQcD6Rtid3hjng=";
++    hash = "sha256-4GADhDU5MfY7phykV7nylu08injxfw73lr1txdkEG80=";
+   };
+ 
+   nativeBuildInputs = [
