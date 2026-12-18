@@ -1,58 +1,63 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wiki-js_3: 3.6.1 -> 3.10.1
-Date: Sat, 19 Dec 2026 00:34:08 +0000
-Message-ID: <604439.c7857479334@nixpkgs.nixlore.dev>
-In-Reply-To: <604439@nixpkgs.nixlore.dev>
-References: <604439@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.nvidiaPackages.vulkan_beta: 621.73.04 -> 621.73.07
+Date: Fri, 18 Dec 2026 23:42:41 +0000
+Message-ID: <604451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439#issuecomment-7857479334
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604451
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218234241.NHnjVegfUvb2yxZWL9wdApaxqOkz3k1pAnuedSbdwEI@z>
 
-## :white_check_mark: `nixpkgs-review` result
+- December 18th, 2026 - Windows 621.72, Linux 621.73.07
+  - New:
+    - [VK_NV_application_driver_state](https://registry.khronos.org/vulkan/specs/latest/man/html/VK_NV_application_driver_state.html) [Windows] (Requires upcoming Vulkan loader support)
+    - [VK_NV_video_encode_downsampled_pictures](https://registry.khronos.org/vulkan/specs/latest/man/html/VK_NV_video_encode_downsampled_pictures.html)
+    - [VK_NV_video_encode_rate_limited_quantization_map](https://registry.khronos.org/vulkan/specs/latest/man/html/VK_NV_video_encode_rate_limited_quantization_map.html)
+    - [VK_NV_ycbcr_image_mipmaps](https://registry.khronos.org/vulkan/specs/latest/man/html/VK_NV_ycbcr_image_mipmaps.html)
+  - Fixes:
+    - Fix an exception in vkCreateShadersEXT when shaders query the size, levels or samples of combined image samplers with VK_EXT_descriptor_heap
+    - Fix VK_EXT_descriptor_heap embedded sampler slots not being released when pipelines and shader objects are destroyed
+    - Fix 16-bit integer texture conversions saturating instead of truncating
+    - Fix matrix multiplications returning +0.0 instead of -0.0 with SignedZeroInfNanPreserve
+    - Vulkan Video fixes for H.264 and H.265 decode error concealment, and for transfers recorded before video operations on video queues that also support compute
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+## Things done
 
-Command: `nixpkgs-review pr 604439`
-Commit: [`23db2f16f449db9fc215b88cafdeca331c7f3e59`](https://github.com/NixOS/nixpkgs/commit/23db2f16f449db9fc215b88cafdeca331c7f3e59) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/23db2f16f449db9fc215b88cafdeca331c7f3e59..pull/604439/head))
-Merge: [`4192da55b62c050037ad4b2bf602442632c18740`](https://github.com/NixOS/nixpkgs/commit/4192da55b62c050037ad4b2bf602442632c18740)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @Merded (41290484)
-Logs: https://github.com/Merded/nixpkgs-review-gha/actions/runs/50418419888/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Download packages from cache:
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://merded.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    merded.cachix.org-1:PriR6GbCZkQDYVoQdrOCXQTwquDUUelaiBbYNDR7EX0=
-  ' \
-  /nix/store/x5m9mi88zz1v6ki4jw0r3ryb5iawnvb7-wiki-js_3-3.10.1
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://merded.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    merded.cachix.org-1:PriR6GbCZkQDYVoQdrOCXQTwquDUUelaiBbYNDR7EX0=
-  ' \
-  /nix/store/b1fiwv4b27hzqpd5qq2krc9ay1hcr6c9-wiki-js_3-3.10.1
-```
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- wiki-js_3
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- wiki-js_3
+GitHub: https://github.com/NixOS/nixpkgs/pull/604451
+base-commit: 28d7844fd038745cc566b4395db559dbf7432128
