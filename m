@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] pretix: 2026.10.1 -> 2026.10.2
-Date: Fri, 18 Dec 2026 16:31:08 +0000
-Message-ID: <604286@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pretix: 2026.10.1 -> 2026.10.2
+Date: Fri, 18 Dec 2026 16:31:09 +0000
+Message-ID: <604286.patch.045cd12b1273@nixpkgs.nixlore.dev>
+In-Reply-To: <604286@nixpkgs.nixlore.dev>
+References: <604286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604286/commits/045cd12b127395889f17f4c24d7ddacea6952c08
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #604278.
+https://github.com/pretix/pretix/compare/v2026.10.1...v2026.10.2
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Fixes: CVE-2026-154258, CVE-2026-154256, CVE-2026-154257, CVE-2026-154259
+(cherry picked from commit 3840d1b33cdde5d668a86d0a682269cc3e9c144b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604286
-base-commit: 664370ece212ec0003f8f587103cf74d61f29ea5
+ pkgs/by-name/pr/pretix/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pr/pretix/package.nix b/pkgs/by-name/pr/pretix/package.nix
+index c0e3db3df63b..5979e38c96a6 100644
+--- a/pkgs/by-name/pr/pretix/package.nix
++++ b/pkgs/by-name/pr/pretix/package.nix
+@@ -41,14 +41,14 @@ let
+ in
+ pythonPackages.buildPythonApplication (finalAttrs: {
+   pname = "pretix";
+-  version = "2026.10.1";
++  version = "2026.10.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pretix";
+     repo = "pretix";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Uw6ZyFW6gtJbiRD2CMz55ePMnPqyCzIT2CPo7eZFWcs=";
++    hash = "sha256-7o2BcBgA89SZlrVDxHOxHmpkYcrbmlBc3ULn5Vqfe0g=";
+   };
+ 
+   patches = [
