@@ -1,15 +1,15 @@
-From: "giorgiga" <giorgiga@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: snapper miss its bash completion
-Date: Fri, 18 Dec 2026 19:50:45 +0000
-Message-ID: <213993.closed.1797623445@nixpkgs.nixlore.dev>
-In-Reply-To: <213993@nixpkgs.nixlore.dev>
-References: <213993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] retroshare: switch from libgnome-keyring to libsecret
+Date: Fri, 18 Dec 2026 19:51:13 +0000
+Message-ID: <604114.merged.1797623473@nixpkgs.nixlore.dev>
+In-Reply-To: <604114@nixpkgs.nixlore.dev>
+References: <604114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213993
-X-GitHub-Login: giorgiga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604114
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 7915b642a53291e4ee34eb47b734038e33787bfb.
