@@ -1,37 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fakiolinho" <fakiolinho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mobile-broadband-provider-info: 20240407 -> 20261111
-Date: Fri, 18 Dec 2026 20:41:54 +0000
-Message-ID: <604395.patch.dfc954653e36@nixpkgs.nixlore.dev>
-In-Reply-To: <604395@nixpkgs.nixlore.dev>
-References: <604395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] pq-doctor: init at 0.20.1
+Date: Fri, 18 Dec 2026 16:20:33 +0000
+Message-ID: <604279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604395/commits/dfc954653e3660021ffc8628cb2e594c669b1799
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604279
+X-GitHub-Login: fakiolinho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218162033.Vz6b0M1Z_Et8PzVN3B-5mF2GHthUWZu6fZQwT5d0rqE@z>
 
-(cherry picked from commit 3396c302823b3f15c91ec092649979bc57bbea6e)
+## Description
+
+Adds `pq-doctor` 0.20.1, an open-source post-quantum readiness audit CLI:
+
+- Audits TLS, SSH, outbound runtimes, databases, tunnels, containers, Kubernetes services and cloud accounts for negotiated hybrid ML-KEM key exchange, signature algorithms and certificate keys.
+- Emits CycloneDX 1.6 CBOMs (`--cbom`), validated against the official CycloneDX 1.6 schema in upstream CI.
+- Prints a per-layer verdict and a fix plan (`heal`); changes nothing itself.
+- Builds from source with `rustPlatform.buildRustPackage`, uses nixpkgs' `aws-lc`, and installs the binary, bash/fish/zsh completions and the man page.
+
+Upstream: https://github.com/fakiolinho/pq-doctor · https://fakiolinho.github.io/pq-doctor/
+
+## Changes
+
+- `pkgs/by-name/pq/pq-doctor/package.nix`
+- `maintainers/maintainer-list.nix`: adds `fakiolinho` (GitHub ID 2962687)
+
+## Testing
+
+- Upstream CI runs the full test suite on Linux, macOS and Windows for v0.20.1.
+- `nix-build -A pq-doctor` was run in an `aarch64-linux` `nixos/nix` container; the build phase succeeded and the test suite ran. `inetutils` is added to `nativeCheckInputs` because `tests/merge.rs` calls the `hostname` command, which is not in the minimal Nix build PATH.
+
 ---
- pkgs/by-name/mo/mobile-broadband-provider-info/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/mo/mobile-broadband-provider-info/package.nix b/pkgs/by-name/mo/mobile-broadband-provider-info/package.nix
-index 20058aa6a22d..4cfb6e126db8 100644
---- a/pkgs/by-name/mo/mobile-broadband-provider-info/package.nix
-+++ b/pkgs/by-name/mo/mobile-broadband-provider-info/package.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mobile-broadband-provider-info";
--  version = "20240407";
-+  version = "20261111";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${version}/${pname}-${version}.tar.xz";
--    hash = "sha256-ib/v8hX0v/jpw/8uwlJQ/bCA0R6b+lnG/HGYKsAcgUo=";
-+    hash = "sha256-5ZHB0yfClpZLGumeb5RYlSsfjiczemvEs/Po5VAWoYI=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/604279
+base-commit: d510c96839bc8b6c71501af03eb117003a057cc2
