@@ -1,27 +1,15 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-26.11] mautrix-whatsapp: 26.11 -> 26.12
-Date: Fri, 18 Dec 2026 21:36:00 +0000
-Message-ID: <603308.c7854013629@nixpkgs.nixlore.dev>
-In-Reply-To: <603308@nixpkgs.nixlore.dev>
-References: <603308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] aggregateModules: Fix no-module case
+Date: Fri, 18 Dec 2026 21:36:29 +0000
+Message-ID: <579390.c7854023447@nixpkgs.nixlore.dev>
+In-Reply-To: <579390@nixpkgs.nixlore.dev>
+References: <579390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603308#issuecomment-7854013629
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579390#issuecomment-7854023447
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 603308`
-Commit: `fe78c54636808eb60e6df193ecbba9a4042e37a5`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- mautrix-whatsapp
+This fixes Mobile NixOS. Without this PR, I can't build the Linux kernel for my device anymore but with this PR applied, I can again.
