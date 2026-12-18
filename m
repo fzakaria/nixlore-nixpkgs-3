@@ -1,31 +1,35 @@
 From: "Katalin Rebhan" <kat@knifepoint.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] .mailmap: update dblsaiko
-Date: Fri, 18 Dec 2026 23:14:17 +0000
-Message-ID: <604441.patch.1b9d5dc30711@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] maintainers: update dblsaiko
+Date: Fri, 18 Dec 2026 23:14:18 +0000
+Message-ID: <604441.patch.0ebbd6c1a64c@nixpkgs.nixlore.dev>
 In-Reply-To: <604441@nixpkgs.nixlore.dev>
 References: <604441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604441/commits/1b9d5dc307111252e9d10fa100b693a8c5ae3f8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604441/commits/0ebbd6c1a64cc2bfd5b9979eee212e4bfb5281ba
 X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .mailmap | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ maintainers/maintainer-list.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/.mailmap b/.mailmap
-index 272fd0fb6365..b17716123cac 100644
---- a/.mailmap
-+++ b/.mailmap
-@@ -18,7 +18,7 @@ jopejoe1 <nixpkgs@missing.ninja> <34899572+jopejoe1@users.noreply.github.com>
- jopejoe1 <nixpkgs@missing.ninja> <jopejoe1@missing.ninja>
- jopejoe1 <nixpkgs@missing.ninja> <jopejoe1>
- Jörg Thalheim <joerg@thalheim.io> <Mic92@users.noreply.github.com>
--Katalin Rebhan <me@dblsaiko.net>
-+Katalin Rebhan <kat@knifepoint.net> <me@dblsaiko.net>
- Lin Jian <me@linj.tech> <linj.dev@outlook.com>
- Lin Jian <me@linj.tech> <75130626+jian-lin@users.noreply.github.com>
- Marie Ramlow <marie@marie.cologne> <me@nycode.dev>
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e4211dc2f66a..9aa4624f8039 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6991,10 +6991,11 @@
+     keys = [ { fingerprint = "B26F 9AD8 DA20 3392 EF87  C61A BB99 9F83 D9A1 9A36"; } ];
+   };
+   dblsaiko = {
+-    email = "me@dblsaiko.net";
++    email = "kat@knifepoint.net";
+     github = "dblsaiko";
+     githubId = 3987560;
+     name = "Katalin Rebhan";
++    keys = [ { fingerprint = "BA3F EAA0 FBC2 B330 E8B0  9EB8 80C7 6986 CA8F 2DE3"; } ];
+   };
+   dbohdan = {
+     email = "dbohdan@dbohdan.com";
