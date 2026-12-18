@@ -1,27 +1,50 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "womeier" <womeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/security/pam: install unix_chkpwd wrapper with capabilities instead of setuid
-Date: Wed, 05 Aug 2026 08:29:37 +0000
-Message-ID: <524904.rc3719095249@nixpkgs.nixlore.dev>
-In-Reply-To: <524904.patch.77d32017d73f@nixpkgs.nixlore.dev>
-References: <524904@nixpkgs.nixlore.dev> <524904.patch.77d32017d73f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rocqPackages.CertiRocq: release preparation
+Date: Fri, 18 Dec 2026 10:27:57 +0000
+Message-ID: <604141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524904#discussion_r3719095249
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604141
+X-GitHub-Login: womeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260805082937.yLsK1_f73cN8xlOyF-PyrUZs9VNqlNgNNeuIUbcpIAE@z>
+Message-ID: <20261218102757.0rIoQpycXJJ-gVzgUM9EtCR_K0AGdot3UyJpq3sitpY@z>
 
-> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-> @@ -2551,7 +2551,7 @@ in
->  
->      security.wrappers = {
->        unix_chkpwd = {
-> -        setuid = true;
-> +        capabilities = "cap_dac_read_search,cap_audit_write=ep";
->          owner = "root";
->          group = "root";
+## Things done
 
-unix_chkpwd(8) is recommending setgid shadow, but this seem to work.
-I'm not an expert on PAM and I don't know of a reliable way to test this, though: I've tried running some `nixosTests.user-*` and they're passing even with no capabilities nor setuid/setgid.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604141
+base-commit: 8b192ba8139646ed5b6abfbc6e0aee0ae49be8d0
