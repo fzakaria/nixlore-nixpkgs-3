@@ -1,32 +1,31 @@
-From: "joel" <joel.edwardson1@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hyprwhspr-rs: add joeledwardson to maintainers
-Date: Fri, 18 Dec 2026 13:19:19 +0000
-Message-ID: <604211.patch.65aa916fd26a@nixpkgs.nixlore.dev>
-In-Reply-To: <604211@nixpkgs.nixlore.dev>
-References: <604211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202612171 -> 0.1.202612181
+Date: Fri, 18 Dec 2026 13:19:37 +0000
+Message-ID: <604191.c7841555938@nixpkgs.nixlore.dev>
+In-Reply-To: <604191@nixpkgs.nixlore.dev>
+References: <604191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604211/commits/65aa916fd26ad6e3424ba70a94ad9906c81a7409
-X-GitHub-Login: joeledwardson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604191#issuecomment-7841555938
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
----
- pkgs/by-name/hy/hyprwhspr-rs/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/hy/hyprwhspr-rs/package.nix b/pkgs/by-name/hy/hyprwhspr-rs/package.nix
-index 239c9fd3f2ee..405a73f94203 100644
---- a/pkgs/by-name/hy/hyprwhspr-rs/package.nix
-+++ b/pkgs/by-name/hy/hyprwhspr-rs/package.nix
-@@ -65,6 +65,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     license = lib.licenses.mit;
-     platforms = lib.platforms.linux;
-     mainProgram = "hyprwhspr-rs";
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ joeledwardson ];
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604191`
+Commit: `44ba866c813b730bcb9fea0c3d7722d155d7e756`
+
+---
+### `x86_64-linux`
+
+  ✅ 5 packages built:
+
+- python313Packages.iamdata
+- python313Packages.py-iam-expand
+- python314Packages.iamdata
+- python314Packages.py-iam-expand
+- prowler
