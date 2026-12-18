@@ -1,15 +1,17 @@
 From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatgpt: 26.1212.41233 -> 26.1215.22330
-Date: Fri, 18 Dec 2026 19:34:41 +0000
-Message-ID: <604282.c7851267448@nixpkgs.nixlore.dev>
-In-Reply-To: <604282@nixpkgs.nixlore.dev>
-References: <604282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bark-server: 2.4.0 -> 2.4.1
+Date: Fri, 18 Dec 2026 19:35:30 +0000
+Message-ID: <604010.r6416954126@nixpkgs.nixlore.dev>
+In-Reply-To: <604010@nixpkgs.nixlore.dev>
+References: <604010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604282#issuecomment-7851267448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604010#pullrequestreview-6416954126
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
