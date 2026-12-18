@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lukasgierth" <lukasgierth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fosrl-newt: 1.20.1 -> 1.23.0
-Date: Fri, 18 Dec 2026 08:56:58 +0000
-Message-ID: <604108.patch.0ebd4c20f8bb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-newt: 1.20.1 -> 1.23.0
+Date: Fri, 18 Dec 2026 09:22:02 +0000
+Message-ID: <604108.c7836140208@nixpkgs.nixlore.dev>
 In-Reply-To: <604108@nixpkgs.nixlore.dev>
 References: <604108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604108/commits/0ebd4c20f8bbe7e1ff8ee663a18ff36c2102a1c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604108#issuecomment-7836140208
+X-GitHub-Login: lukasgierth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218092202.qQXKFjEN1t5LkXeOBx3qkP6OMdjv0G0wxZ3xSzUtwGk@z>
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604108`
+Commit: `c4b10f0b34998a653ab60f951ecee9faf24379ec`
 
 ---
- pkgs/by-name/fo/fosrl-newt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/fo/fosrl-newt/package.nix b/pkgs/by-name/fo/fosrl-newt/package.nix
-index 14a6b16782d5..06b056b31ac7 100644
---- a/pkgs/by-name/fo/fosrl-newt/package.nix
-+++ b/pkgs/by-name/fo/fosrl-newt/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "newt";
--  version = "1.20.1";
-+  version = "1.23.0";
- 
-   src = fetchFromGitHub {
-     owner = "fosrl";
-     repo = "newt";
-     tag = finalAttrs.version;
--    hash = "sha256-S/ZQR0/1BFoqapk2kkzO9ahK09vSLT9C9YUblBnr08Y=";
-+    hash = "sha256-wzcAi41PSf6XpLzJhC4J3YRR8oZ0r7noo6kb2IJa7lY=";
-   };
- 
--  vendorHash = "sha256-AYihZwCkuxRcHqMDnQJJEvbcSxPLLf3ws/vW+1qJBig=";
-+  vendorHash = "sha256-6102OzGYL3esWPLTwh5ZRpJuskFxeeXqVxa1hLL7+oU=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
+  ✅ 2 packages built:
+
+- fosrl-newt
+- pangolin-cli
