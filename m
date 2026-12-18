@@ -1,205 +1,71 @@
-From: "Eamon Caton" <eamon@cy2sec.comm.eng.osaka-u.ac.jp>
+From: "DarkGuibrine" <DarkGuibrine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zap: add darwin support
-Date: Sat, 31 Oct 2026 02:05:08 +0000
-Message-ID: <581227.patch.149965f9019c@nixpkgs.nixlore.dev>
-In-Reply-To: <581227@nixpkgs.nixlore.dev>
-References: <581227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] keyguard: 3.11.0 -> 4.1.0
+Date: Fri, 18 Dec 2026 01:56:20 +0000
+Message-ID: <604029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581227/commits/149965f9019c04965f13c0987fb2b790d8c0fb8b
-X-GitHub-Login: ETCaton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604029
+X-GitHub-Login: DarkGuibrine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218015620.UcITre0zmc1qSAd6pkXzeKgkb4h0GUTOYspnlNs34HA@z>
+
+Updates keyguard from 3.11.0 to 4.1.0.
+
+Also tries to fix 2 problems I found: the update.sh could not read the hash that Nix printed, and the Gradle heap was too low for compilation, so I raised it from 4 to 6 GiB.
+
+Built on my machine x86_64-linux.
+
+Original wording (Portuguese)
+Atualiza o keyguard da versao 3.11.0 pra versao 4.1.0.
+
+E tambem tenta corrigir 2 problemas que encontrei. o update.sh nao conseguia ler o hash que o nix imprimia e o Heap do Gradle estava baixo de mais pra compilaçao aumentei de 4 pra 6 gigas.
+
+Buildado na minha maquina x86_64-linux.
+
+Fecha #603506.
+
+Closes #603506
+
+Changelog: https://github.com/AChep/keyguard-app/releases/tag/r20261231
+
+I used OpenCode with DeepSeek V4.1 Flash 1214 to assist me. I reviewed and tested the result.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/za/zap/package.nix | 162 ++++++++++++++++++--------------
- 1 file changed, 94 insertions(+), 68 deletions(-)
-
-diff --git a/pkgs/by-name/za/zap/package.nix b/pkgs/by-name/za/zap/package.nix
-index 83af16ef821f..6200ef11599e 100644
---- a/pkgs/by-name/za/zap/package.nix
-+++ b/pkgs/by-name/za/zap/package.nix
-@@ -1,88 +1,114 @@
- {
--  lib,
--  stdenv,
-+  copyDesktopItems,
-   fetchurl,
-   jre,
-+  lib,
-   makeDesktopItem,
--  copyDesktopItems,
-   runtimeShell,
-+  stdenv,
-   unzip,
- }:
- 
--stdenv.mkDerivation (finalAttrs: {
--  pname = "zap";
--  version = "2.17.0";
--  src = fetchurl {
--    url = "https://github.com/zaproxy/zaproxy/releases/download/v${finalAttrs.version}/ZAP_${finalAttrs.version}_Linux.tar.gz";
--    hash = "sha256-7+eZqqNifbaDtD8AycIQrqC3XADMjwoPBDTRK7Pd3lo=";
--  };
-+stdenv.mkDerivation (
-+  finalAttrs:
-+  {
-+    pname = "zap";
-+    version = "2.17.0";
-+    src =
-+      if stdenv.hostPlatform.isDarwin then
-+        fetchurl {
-+          url = "https://github.com/zaproxy/zaproxy/releases/download/v${finalAttrs.version}/ZAP_${finalAttrs.version}_Crossplatform.zip";
-+          hash = "sha256-lMj3Z7HC6U8Ntms65WUU1eP1pyjuG2x5jgyP4tYfv/A=";
-+        }
-+      else
-+        fetchurl {
-+          url = "https://github.com/zaproxy/zaproxy/releases/download/v${finalAttrs.version}/ZAP_${finalAttrs.version}_Linux.tar.gz";
-+          hash = "sha256-7+eZqqNifbaDtD8AycIQrqC3XADMjwoPBDTRK7Pd3lo=";
-+        };
- 
--  desktopItems = [
--    (makeDesktopItem {
--      name = "zap";
--      exec = "zap";
--      icon = "zap";
--      desktopName = "Zed Attack Proxy";
--      categories = [
--        "Development"
--        "Security"
--        "System"
--      ];
--    })
--  ];
-+    zapHome =
-+      if stdenv.hostPlatform.isDarwin then
-+        ''\$HOME/Library/Application\ Support/ZAP''
-+      else
-+        ''\$HOME/.ZAP'';
- 
--  buildInputs = [ jre ];
-+    desktopItems = lib.optionals stdenv.hostPlatform.isLinux [
-+      (makeDesktopItem {
-+        name = "zap";
-+        exec = "zap";
-+        icon = "zap";
-+        desktopName = "Zed Attack Proxy";
-+        categories = [
-+          "Development"
-+          "Security"
-+          "System"
-+        ];
-+      })
-+    ];
- 
--  nativeBuildInputs = [
--    copyDesktopItems
--    unzip
--  ];
-+    buildInputs = [ jre ];
- 
--  # From https://github.com/zaproxy/zaproxy/blob/master/zap/src/main/java/org/parosproxy/paros/Constant.java
--  version_tag = "20012000";
-+    nativeBuildInputs =
-+      if stdenv.hostPlatform.isDarwin then
-+        [ unzip ]
-+      else
-+        [
-+          copyDesktopItems
-+          unzip
-+        ];
- 
--  # Copying config and adding version tag before first use to avoid permission
--  # issues if zap tries to copy config on it's own.
--  installPhase = ''
--    runHook preInstall
-+    # From https://github.com/zaproxy/zaproxy/blob/master/zap/src/main/java/org/parosproxy/paros/Constant.java
-+    version_tag = "20012000";
- 
--    mkdir -p $out/{bin,share}
-+    # Copying config and adding version tag before first use to avoid permission
-+    # issues if zap tries to copy config on it's own.
-+    installPhase = ''
-+        runHook preInstall
- 
--    cp -pR . "$out/share/zap/"
-+        mkdir -p $out/{bin,share}
- 
--    for size in 16 32 48 64 128 256 512 1024; do
--      iconDir="$out/share/icons/hicolor/''${size}x''${size}/apps"
--      mkdir -p "$iconDir"
--      unzip -p "zap-${finalAttrs.version}.jar" "resource/zap''${size}x''${size}.png" > "$iconDir/zap.png"
--    done
-+        cp -pR . "$out/share/zap/"
- 
--    cat >> "$out/bin/zap" << EOF
--    #!${runtimeShell}
--    export PATH="${lib.makeBinPath [ jre ]}:\$PATH"
--    export JAVA_HOME='${jre}'
--    if ! [ -f "\$HOME/.ZAP/config.xml" ];then
--      mkdir -p "\$HOME/.ZAP"
--      head -n 2 $out/share/zap/xml/config.xml > "\$HOME/.ZAP/config.xml"
--      echo "<version>${finalAttrs.version_tag}</version>" >> "\$HOME/.ZAP/config.xml"
--      tail -n +3 $out/share/zap/xml/config.xml >> "\$HOME/.ZAP/config.xml"
--    fi
--    exec "$out/share/zap/zap.sh"  "\$@"
--    EOF
-+      for size in 16 32 48 64 128 256 512 1024; do
-+        iconDir="$out/share/icons/hicolor/''${size}x''${size}/apps"
-+        mkdir -p "$iconDir"
-+        unzip -p "zap-${finalAttrs.version}.jar" "resource/zap''${size}x''${size}.png" > "$iconDir/zap.png"
-+      done
- 
--    chmod u+x  "$out/bin/zap"
-+        cat >> "$out/bin/zap" << EOF
-+        #!${runtimeShell}
-+        export PATH="${lib.makeBinPath [ jre ]}:\$PATH"
-+        export JAVA_HOME='${jre}'
-+        if ! [ -f "\$HOME/.ZAP/config.xml" ];then
-+          mkdir -p "\$HOME/.ZAP"
-+          head -n 2 $out/share/zap/xml/config.xml > "\$HOME/.ZAP/config.xml"
-+          echo "<version>${finalAttrs.version_tag}</version>" >> "\$HOME/.ZAP/config.xml"
-+          tail -n +3 $out/share/zap/xml/config.xml >> "\$HOME/.ZAP/config.xml"
-+        fi
-+        exec "$out/share/zap/zap.sh"  "\$@"
-+        EOF
- 
--    runHook postInstall
--  '';
-+        chmod u+x  "$out/bin/zap"
- 
--  meta = {
--    homepage = "https://www.zaproxy.org/";
--    description = "Java application for web penetration testing";
--    maintainers = with lib.maintainers; [
--      mog
--      rafael
--    ];
--    platforms = lib.platforms.linux;
--    license = lib.licenses.asl20;
--    mainProgram = "zap";
--  };
--})
-+        runHook postInstall
-+    '';
-+
-+    meta = {
-+      homepage = "https://www.zaproxy.org/";
-+      description = "Java application for web penetration testing";
-+      maintainers = with lib.maintainers; [
-+        mog
-+        rafael
-+      ];
-+      platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+      license = lib.licenses.asl20;
-+      mainProgram = "zap";
-+    };
-+  }
-+  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-+    # Remove webdriver add-ons for different platforms
-+    postPatch = ''
-+      rm plugin/webdriverlinux-*.zap plugin/webdriverwindows-*.zap
-+    '';
-+  }
-+)
+GitHub: https://github.com/NixOS/nixpkgs/pull/604029
+base-commit: 34fa3d5f9f53a4d2293b8ab756dfb4800c3ddccb
