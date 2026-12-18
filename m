@@ -1,39 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tptp: 10.0.0 -> 10.0.1
-Date: Fri, 18 Dec 2026 19:07:29 +0000
-Message-ID: <604356.patch.8951964c66e9@nixpkgs.nixlore.dev>
-In-Reply-To: <604356@nixpkgs.nixlore.dev>
-References: <604356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] aseprite: 1.3.18.6 -> 1.3.18.7
+Date: Fri, 18 Dec 2026 19:09:37 +0000
+Message-ID: <604357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604356/commits/8951964c66e95cc3c2fa141cfe9babf4a4f27cad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604357
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tp/tptp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bump, simplify the patches, fix desktop integration and enable install checks
 
-diff --git a/pkgs/by-name/tp/tptp/package.nix b/pkgs/by-name/tp/tptp/package.nix
-index 426b6e0cfc7f..309d7128a552 100644
---- a/pkgs/by-name/tp/tptp/package.nix
-+++ b/pkgs/by-name/tp/tptp/package.nix
-@@ -12,14 +12,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "TPTP";
--  version = "10.0.0";
-+  version = "10.0.1";
- 
-   src = fetchurl {
-     urls = [
-       "https://tptp.org/TPTP/Distribution/TPTP-v${version}.tgz"
-       "https://storage.googleapis.com/tptp-web/TPTP/Archive/TPTP-v${version}.tgz"
-     ];
--    hash = "sha256-8jwsuExQHyyUQaTAVhEdTbmh4H3HRCF2BWP/DikXSZ4=";
-+    hash = "sha256-4b6wtSFzFZz+cGvo62WYDYvkgtxD035uEppuRQBkpvU=";
-   };
- 
-   nativeBuildInputs = [
+Also some cleanup for `skia-aseprite`
+
+Changelog: https://github.com/aseprite/aseprite/releases/tag/v1.3.18.7
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604357
+base-commit: 5717fec439dc8cdce78f03b550b95739cc15651f
