@@ -1,15 +1,27 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 1.4.0 -> 1.5.0
-Date: Fri, 18 Dec 2026 12:49:15 +0000
-Message-ID: <603847.merged.1797598155@nixpkgs.nixlore.dev>
-In-Reply-To: <603847@nixpkgs.nixlore.dev>
-References: <603847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mistral-vibe: 3.2.2 -> 3.2.3
+Date: Fri, 18 Dec 2026 12:49:26 +0000
+Message-ID: <602610.rc4977582480@nixpkgs.nixlore.dev>
+In-Reply-To: <602610.patch.d4dc91ba6d6a@nixpkgs.nixlore.dev>
+References: <602610@nixpkgs.nixlore.dev> <602610.patch.d4dc91ba6d6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602610#discussion_r4977582480
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 3b14ac781b9e0e52063b9722f913f3da4e0849b9.
+> diff --git a/pkgs/by-name/mi/mistral-vibe/package.nix b/pkgs/by-name/mi/mistral-vibe/package.nix
+> @@ -15,29 +15,34 @@
+> [...]
+>    patches = [
+>      # os.nice() fails with EPERM in the sandbox
+>      ./tolerate-unavailable-nice.patch
+>    ];
+>  
+> -  postPatch =
+> +  postPatch = ''
+>      # The e2e tests expect the `vibe` executables to sit next to the Python interpreter
+
+Please, leave the comments out of Nix strings.
