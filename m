@@ -1,110 +1,29 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.jaraco-path: avoid rebuilds on non-darwin platforms
-Date: Fri, 18 Dec 2026 02:28:23 +0000
-Message-ID: <604032.patch.ea2132178895@nixpkgs.nixlore.dev>
-In-Reply-To: <604032@nixpkgs.nixlore.dev>
-References: <604032@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_rocmPackages_7.2.3_=E2=86=92_10.1?=
+Date: Fri, 18 Dec 2026 02:36:00 +0000
+Message-ID: <563157.c7828229785@nixpkgs.nixlore.dev>
+In-Reply-To: <563157@nixpkgs.nixlore.dev>
+References: <563157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604032/commits/ea2132178895b50f094ccc0f7123d9cb3cb36811
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563157#issuecomment-7828229785
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218023600.5xhgrZAF1fs5U3ynl0bLvVr-MB8d7chXMXDoCnVmUyI@z>
 
----
- .../python-modules/jaraco-path/default.nix    | 84 +++++++++----------
- 1 file changed, 42 insertions(+), 42 deletions(-)
-
-diff --git a/pkgs/development/python-modules/jaraco-path/default.nix b/pkgs/development/python-modules/jaraco-path/default.nix
-index 990cead42bab..6f8c6a24b917 100644
---- a/pkgs/development/python-modules/jaraco-path/default.nix
-+++ b/pkgs/development/python-modules/jaraco-path/default.nix
-@@ -8,45 +8,45 @@
-   stdenv,
- }:
- 
--buildPythonPackage rec {
--  pname = "jaraco-path";
--  version = "3.7.2";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "jaraco";
--    repo = "jaraco.path";
--    tag = "v${version}";
--    hash = "sha256-uLkNMhB7aeDJ3fF0Ynjd8MD6+CTKKH8vsB5cH9RPcok=";
--  };
--
--  build-system = [ setuptools-scm ];
--
--  pythonImportsCheck = [ "jaraco.path" ];
--
--  dependencies = lib.optionals stdenv.hostPlatform.isDarwin [
--    pyobjc-framework-Cocoa
--  ];
--
--  # Depend on pyobjc-framework-Cocoa on macOS
--  # https://github.com/jaraco/jaraco.path/pull/10
--  patches = [
--    ./darwin-pyobjc-framework-Cocoa.patch
--  ];
--
--  nativeCheckInputs = [ pytestCheckHook ];
--
--  # test_is_hidden_Darwin assumes ~/Library exists and is hidden, which is not
--  # true in the Nix build sandbox.
--  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
--    "test_is_hidden_Darwin"
--  ];
--
--  meta = {
--    changelog = "https://github.com/jaraco/jaraco.path/blob/${src.tag}/NEWS.rst";
--    description = "Miscellaneous path functions";
--    homepage = "https://github.com/jaraco/jaraco.path";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ dotlambda ];
--  };
--}
-+buildPythonPackage (
-+  rec {
-+    pname = "jaraco-path";
-+    version = "3.7.2";
-+    pyproject = true;
-+
-+    src = fetchFromGitHub {
-+      owner = "jaraco";
-+      repo = "jaraco.path";
-+      tag = "v${version}";
-+      hash = "sha256-uLkNMhB7aeDJ3fF0Ynjd8MD6+CTKKH8vsB5cH9RPcok=";
-+    };
-+
-+    build-system = [ setuptools-scm ];
-+
-+    pythonImportsCheck = [ "jaraco.path" ];
-+
-+    nativeCheckInputs = [ pytestCheckHook ];
-+
-+    meta = {
-+      changelog = "https://github.com/jaraco/jaraco.path/blob/${src.tag}/NEWS.rst";
-+      description = "Miscellaneous path functions";
-+      homepage = "https://github.com/jaraco/jaraco.path";
-+      license = lib.licenses.mit;
-+      maintainers = with lib.maintainers; [ dotlambda ];
-+    };
-+  }
-+  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-+    dependencies = [
-+      pyobjc-framework-Cocoa
-+    ];
-+
-+    patches = [
-+      ./darwin-pyobjc-framework-Cocoa.patch
-+    ];
-+
-+    # test_is_hidden_Darwin assumes ~/Library exists and is hidden.
-+    disabledTests = [
-+      "test_is_hidden_Darwin"
-+    ];
-+  }
-+)
+https://github.com/NixOS/nixpkgs/pull/598757 progresses. Follow up work:
+- run a 10.1 update and added llvm work to support llvm 24 base version on llvm 23
+- run a 10.2 update on the 10.1 update (maybe same PR, different commits)
+- https://github.com/NixOS/nixpkgs/pull/600067 -> requires a different change to work for /10, enable `rocshmem` for `rccl` 
+- ollama update to allow building against 10 (ollama does not currently support 10 officially)
+- torch/torchcodec update to allow working with 10
+- vllm and related packages update to 10 support
+  - https://github.com/NixOS/nixpkgs/pull/600068
+  - https://github.com/NixOS/nixpkgs/pull/592609 (seems to make assumptions about flydsl being present)
+- opensplat update to allow working with 10 
+- `spirv` support via `spirv-llvm-translator` rocm fork
+- test fixes for `hipblaslt`, `rocfft`, `hipfft` https://github.com/NixOS/nixpkgs/pull/598757#issuecomment-7684343809 
+- https://github.com/NixOS/nixpkgs/pull/602167 merge in full removal of extended isa support
+- https://github.com/NixOS/nixpkgs/pull/597499 double check this doesn't get reintroduced.
