@@ -1,53 +1,32 @@
-From: "tomhesse" <tomhesse@users.noreply.github.com>
+From: "Tom Hesse" <contact@tomhesse.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] sonarr, radarr, prowlarr: let Nix handle updates
-Date: Fri, 18 Dec 2026 19:58:03 +0000
-Message-ID: <604374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] sonarr: let Nix handle updates
+Date: Fri, 18 Dec 2026 19:58:04 +0000
+Message-ID: <604374.patch.7dd44cf1851e@nixpkgs.nixlore.dev>
+In-Reply-To: <604374@nixpkgs.nixlore.dev>
+References: <604374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604374/commits/7dd44cf1851ea5a3274037eb976979b8fd695f2e
 X-GitHub-Login: tomhesse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sonarr, Radarr and Prowlarr read the package_info from their binaries' parent directory. The file contains information about how the apps get updated. When there is no package_info or it's missing `UpdateMethod=External` the internal updater stays enabled, which does not work on NixOS because of the read-only store. This PR adds the package_info for Radarr and Prowlarr and sets the UpdateMethod for Sonarr. Lidarr is already shipping `UpdateMethod=External`. This PR also moves Radarr's and Prowlarr's binaries into lib/<app>/bin to align with Sonarr and Lidarr.
-
-AI Disclaimer: Anthropic's Claude Opus 5.5 helped with the code and tests. I reviewed the code and verified the tests locally.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604374
-base-commit: 7915b642a53291e4ee34eb47b734038e33787bfb
+ pkgs/by-name/so/sonarr/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/so/sonarr/package.nix b/pkgs/by-name/so/sonarr/package.nix
+index 4b49584ac1fa..e1b8e6af68c0 100644
+--- a/pkgs/by-name/so/sonarr/package.nix
++++ b/pkgs/by-name/so/sonarr/package.nix
+@@ -105,6 +105,8 @@ buildDotnetModule {
+       packageInfo = writers.writeText "package_info" ''
+         PackageVersion=${version}
+         PackageAuthor=[NixOS](https://nixos.org)
++        UpdateMethod=External
++        UpdateMethodMessage=Sonarr is managed by Nix. Update it through your system configuration.
+       '';
+     in
+     lib.optionalString withFFmpeg ''
