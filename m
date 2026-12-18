@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vpayno" <vpayno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/etc: Deterministic NixOS rw-etc mount ordering
-Date: Fri, 18 Dec 2026 05:03:07 +0000
-Message-ID: <570131.c7830829762@nixpkgs.nixlore.dev>
-In-Reply-To: <570131@nixpkgs.nixlore.dev>
-References: <570131@nixpkgs.nixlore.dev>
+Subject: Re: linux: aggregateModules fails when external kernel modules lack .ko.cer files
+Date: Fri, 18 Dec 2026 05:03:39 +0000
+Message-ID: <575192.c7830840345@nixpkgs.nixlore.dev>
+In-Reply-To: <575192@nixpkgs.nixlore.dev>
+References: <575192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570131#issuecomment-7830829762
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575192#issuecomment-7830840345
+X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+VMware draft PR: https://github.com/NixOS/nixpkgs/pull/604063
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8209
+How do we run two module_installs for to directories/modules?
+
+vmnet and vmmon are in two separate directories, vmnet-only and vmmon-only.
+
+I can build one or the other, but not both.
