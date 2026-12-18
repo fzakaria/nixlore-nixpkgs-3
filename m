@@ -1,44 +1,54 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "RisGar" <RisGar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushell: 0.117.0 -> 0.118.0
-Date: Tue, 29 Dec 2026 22:37:44 +0000
-Message-ID: <609102.c8202173024@nixpkgs.nixlore.dev>
-In-Reply-To: <609102@nixpkgs.nixlore.dev>
-References: <609102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jellyfin-mpv-shim: support darwin
+Date: Fri, 18 Dec 2026 02:32:56 +0000
+Message-ID: <604033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609102#issuecomment-8202173024
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604033
+X-GitHub-Login: RisGar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218023256.xTkRIpNzpjTvHUK8_IEip7cBbLntoKK8Cx0WPve0WJM@z>
 
-## `nixpkgs-review` result
+Allows jellyfin-mpv-shim to work on darwin by only building with `wrapGAppsHook3` and `pygobject3` on linux.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The Linux derivation is unchanged.
 
-Command: `nixpkgs-review pr 609102`
-Commit: `5757678b9f532018e0c8f655dbb7c6e258da54d8`
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ⏩ 3 packages blacklisted:
-
-- tests.writers.path.nuDocComment
-- tests.writers.simple.nu
-- tests.writers.simple.nuDocComment
-
-  ✅ 12 packages built:
-
-- bat-extras.batdiff
-- bat-extras.batman
-- bat-extras.batpipe
-- bat-extras.batgrep
-- bat-extras.core
-- bat-extras.batwatch
-- nushell
-- nushellPlugins.formats
-- nushellPlugins.gstat
-- nushellPlugins.polars
-- nushellPlugins.query
-- bat-extras.prettybat
+GitHub: https://github.com/NixOS/nixpkgs/pull/604033
+base-commit: ada48306cf67a81646f260b130074ae4d92e2b6a
