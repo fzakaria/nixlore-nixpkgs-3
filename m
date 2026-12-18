@@ -1,17 +1,16 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] portable `argv` construction
-Date: Fri, 18 Dec 2026 10:33:37 +0000
-Message-ID: <583340.rc4976188520@nixpkgs.nixlore.dev>
-In-Reply-To: <583340.patch.427a5835e1ed@nixpkgs.nixlore.dev>
-References: <583340@nixpkgs.nixlore.dev> <583340.patch.427a5835e1ed@nixpkgs.nixlore.dev>
+Date: Fri, 18 Dec 2026 12:50:22 +0000
+Message-ID: <583340.rc4977591846@nixpkgs.nixlore.dev>
+In-Reply-To: <583340.rc4976188520@nixpkgs.nixlore.dev>
+References: <583340@nixpkgs.nixlore.dev> <583340.rc4976188520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583340#discussion_r4976188520
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583340#discussion_r4977591846
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218103337.NOpjRiFn98xCRKTZyvGcU5U66Z__fxsDD2aCq7JbSMY@z>
 
 > diff --git a/modules/generic/pkgs/by-name/gh/ghostunnel/commands/ghostunnel.nix b/modules/generic/pkgs/by-name/gh/ghostunnel/commands/ghostunnel.nix
 > @@ -0,0 +1,116 @@
@@ -25,4 +24,7 @@ Message-ID: <20261218103337.NOpjRiFn98xCRKTZyvGcU5U66Z__fxsDD2aCq7JbSMY@z>
 > +    ../../../../../../../lib/modules/generic/assertions.nix
 > +    (lib.modules.importApply ../../../../../../../lib/modules/generic/command-line.nix {
 
-I completely understand your reasoning. Unfortunately, it’s quite difficult to adapt to this style of programming—especially when we’re working within `nixpkgs`. I think it would be much simpler if we just imported the main `lib` module from `nixpkgs` as `lib`—or, to be even more declarative, as (`libStd` /`libNixpkgs`). We could then pull in any other library modules from wherever else they might reside with other names (`libGhostunnel` fore exampel). That way, it’s clear what’s going on. Relying on file paths can easily lead to confusion—especially since we’re in a Linux environment, where someone might think: "Going up six directories just to dive back down into three others is way too cumbersome; I’ll just create a hard link!" You really don’t want your code structure to encourage people to resort to—how should I put this?—a kind of "dangerous pragmatism.". Even if this is a perfectly normal way of doing things among Nix programmers, it leaves me with an uneasy feeling. :/
+i feel ya.
+in retrospect, i got some mixed feelings on this as well.
+the underlying question here perhaps is which version the user intended to follow here - and frankly, i'm not sure we really have a good way to do that.
+i guess we can probably settle for having it just use lib for now.
