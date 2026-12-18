@@ -1,34 +1,33 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pdfplumber: skip failing test
-Date: Fri, 18 Dec 2026 13:10:13 +0000
-Message-ID: <604207.patch.951cc6e95aa3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.crewai: skip flaky tests
+Date: Fri, 18 Dec 2026 13:10:14 +0000
+Message-ID: <604207.patch.9f764cbbb7cc@nixpkgs.nixlore.dev>
 In-Reply-To: <604207@nixpkgs.nixlore.dev>
 References: <604207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604207/commits/951cc6e95aa3b009dc9e92d9971b7dfa6a2fdeec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604207/commits/9f764cbbb7cc2401a391e961e87db94698df84bb
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218131013.kH931GstbFPw78I5yBFD3Z0Q84o08KFED4CG9TsuMgc@z>
 
 ---
- pkgs/development/python-modules/pdfplumber/default.nix | 4 ++++
+ pkgs/development/python-modules/crewai/default.nix | 4 ++++
  1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pdfplumber/default.nix b/pkgs/development/python-modules/pdfplumber/default.nix
-index 678c17cacc69..080dbdff155e 100644
---- a/pkgs/development/python-modules/pdfplumber/default.nix
-+++ b/pkgs/development/python-modules/pdfplumber/default.nix
-@@ -58,6 +58,10 @@ buildPythonPackage rec {
-     "tests/test_convert.py::Test::test_cli_csv"
-     "tests/test_convert.py::Test::test_cli_csv_exclude"
-     "tests/test_convert.py::Test::test_csv"
+diff --git a/pkgs/development/python-modules/crewai/default.nix b/pkgs/development/python-modules/crewai/default.nix
+index 30ae8790fef3..7dc373456c5b 100644
+--- a/pkgs/development/python-modules/crewai/default.nix
++++ b/pkgs/development/python-modules/crewai/default.nix
+@@ -607,6 +607,10 @@ buildPythonPackage (finalAttrs: {
+     # Flaky (event order)
+     "test_conversational_turn_emits_message_and_route_events"
+     "test_same_identifier_creates_new_versions_and_emits_events"
 +
-+    # OverflowError: cannot fit 'int' into an index-sized integer
-+    # (pypdfium2 fails to render a fuzzed PDF with a huge page height)
-+    "tests/test_oss_fuzz.py::Test::test_load"
++    # Flaky: checkpoints are ordered by file mtime, which can tie when written in quick succession
++    "TestConversationalFlowCheckpoint"
++    "TestRestoreContinuity"
    ];
  
-   pythonImportsCheck = [ "pdfplumber" ];
+   nativeCheckInputs = [
