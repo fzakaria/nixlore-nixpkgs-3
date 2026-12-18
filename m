@@ -11,6 +11,7 @@ X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218125928.dDsaZNac1d3lgwg_wLgbPy_0su_fd4EhxzL-lRMVFXQ@z>
 
 > diff --git a/pkgs/by-name/ca/cartes/package.nix b/pkgs/by-name/ca/cartes/package.nix
 > @@ -0,0 +1,229 @@
@@ -24,4 +25,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with lib.maintainers; [ prince213 ];
 > +    teams = with lib.teams; [ ngi ];
 
-Please add geospatial team as well
+Please add geospatial team as well.
