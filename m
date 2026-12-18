@@ -1,17 +1,15 @@
-From: "Myzel394" <Myzel394@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deck-app: 1.4.7 -> 1.4.8
-Date: Fri, 18 Dec 2026 16:54:42 +0000
-Message-ID: <604274.r6414499669@nixpkgs.nixlore.dev>
-In-Reply-To: <604274@nixpkgs.nixlore.dev>
-References: <604274@nixpkgs.nixlore.dev>
+Subject: Re: orca-slicer: gpu artifacts when opening interface (nvidia nouveau)
+Date: Fri, 18 Dec 2026 16:54:48 +0000
+Message-ID: <598347.c7847314764@nixpkgs.nixlore.dev>
+In-Reply-To: <598347@nixpkgs.nixlore.dev>
+References: <598347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604274#pullrequestreview-6414499669
-X-GitHub-Login: Myzel394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598347#issuecomment-7847314764
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Myzel394 <Myzel394@users.noreply.github.com>
+I suggest asking on https://discourse.nixos.org/ for additional help on diagnosing the nouveau issue, if it's a config issue or something else.
