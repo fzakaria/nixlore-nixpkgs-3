@@ -1,15 +1,15 @@
-From: "womeier" <womeier@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocqPackages.wasmcert: release v2.2.2
-Date: Fri, 18 Dec 2026 14:00:47 +0000
-Message-ID: <603833.c7842586124@nixpkgs.nixlore.dev>
-In-Reply-To: <603833@nixpkgs.nixlore.dev>
-References: <603833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] swiftPackages.swift-crypto: 5.2.0 -> 5.3.0
+Date: Fri, 18 Dec 2026 14:00:57 +0000
+Message-ID: <604042.merged.1797602457@nixpkgs.nixlore.dev>
+In-Reply-To: <604042@nixpkgs.nixlore.dev>
+References: <604042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603833#issuecomment-7842586124
-X-GitHub-Login: womeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604042
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks.
+Merged into release-26.11 as ef9d402eb3bb834877346d799f52ad1238c6c9f6.
