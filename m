@@ -1,44 +1,43 @@
-From: "Marc Jakobi" <marc@jakobi.dev>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/92] neovim-unwrapped: apply CVE-2026-152809.patch
-Date: Fri, 18 Dec 2026 20:43:36 +0000
-Message-ID: <604396.patch.b2742d75a054@nixpkgs.nixlore.dev>
+Subject: [PATCH 57/92] wasm-pack: 0.15.1 -> 0.15.2
+Date: Fri, 18 Dec 2026 20:43:37 +0000
+Message-ID: <604396.patch.00cea165a189@nixpkgs.nixlore.dev>
 In-Reply-To: <604396@nixpkgs.nixlore.dev>
 References: <604396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604396/commits/b2742d75a0546e03ea9f86802c37400c4dea8c53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604396/commits/00cea165a189f86cd6e98cafeecdaf36e5521ab0
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not-cherry-picked-because: neovim-unwrapped on master is on 0.13
+(cherry picked from commit 8d4987ee618344bcdd03f0ec4778789f197e53c7)
 ---
- pkgs/by-name/ne/neovim-unwrapped/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/wa/wasm-pack/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ne/neovim-unwrapped/package.nix b/pkgs/by-name/ne/neovim-unwrapped/package.nix
-index 05977ae5accb..dc457a64c8b4 100644
---- a/pkgs/by-name/ne/neovim-unwrapped/package.nix
-+++ b/pkgs/by-name/ne/neovim-unwrapped/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   cmake,
-   gettext,
-   libuv,
-@@ -121,6 +122,12 @@ stdenv.mkDerivation (
-       # necessary so that nix can handle `UpdateRemotePlugins` for the plugins
-       # it installs. See https://github.com/neovim/neovim/issues/9413.
-       ./system_rplugin_manifest.patch
-+
-+      # CVE-2026-152809
-+      (fetchpatch {
-+        url = "https://github.com/neovim/neovim/commit/ec234193ef0bec3f17ee133a8bf8f32eaa5ff39b.patch";
-+        hash = "sha256-w6HeJt0jqjpbXaziX/Wjoy+6UyvS+16WZn++8CYTjPo=";
-+      })
-     ];
+diff --git a/pkgs/by-name/wa/wasm-pack/package.nix b/pkgs/by-name/wa/wasm-pack/package.nix
+index fb3c59e1596f..7f774b49b015 100644
+--- a/pkgs/by-name/wa/wasm-pack/package.nix
++++ b/pkgs/by-name/wa/wasm-pack/package.nix
+@@ -9,16 +9,16 @@
  
-     inherit lua;
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "wasm-pack";
+-  version = "0.15.1";
++  version = "0.15.2";
+ 
+   src = fetchFromGitHub {
+     owner = "wasm-bindgen";
+     repo = "wasm-pack";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ixtvG3V/SRwfGiyhlX7L/tCx/GU5EdY36/ticFWRpeM=";
++    hash = "sha256-gkvJGBkymZhMl0MY73otbj+e3wzSoqWMe9D7Yw7TfmU=";
+   };
+ 
+-  cargoHash = "sha256-XdNmuUXctBqp30Xtei1lrw6M6wL5hcN2XAmTMJGo6AE=";
++  cargoHash = "sha256-6pjLSwn+otrLDegu6oitnQxJbdaW32jcqbUpFmb+yfE=";
+ 
+   nativeBuildInputs = [
+     cmake
