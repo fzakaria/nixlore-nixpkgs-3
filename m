@@ -1,29 +1,29 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sby: 0.71 -> 0.72
-Date: Thu, 17 Dec 2026 17:26:00 +0000
-Message-ID: <603852@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] avd-fw: 0.2 -> 0.2.1
+Date: Fri, 18 Dec 2026 09:25:11 +0000
+Message-ID: <604123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603852
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604123
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217172600.fz3jJrouEZJZdB7qTQXUnC5RlwOXfJVQQaA6IDubn_0@z>
+Message-ID: <20261218092511.FIYZVTxrzBD1VhYn8rnz4lDvvEyjhTtqnv2_1gBOjfg@z>
 
-https://github.com/YosysHQ/sby/compare/v0.71...v0.72
+Successfully booted on my M2 MBA
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -48,5 +48,5 @@ https://github.com/YosysHQ/sby/compare/v0.71...v0.72
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603852
-base-commit: 85f7c2cbfc16e15c818e07df78af4f490ee70d06
+GitHub: https://github.com/NixOS/nixpkgs/pull/604123
+base-commit: 19bc851a345b0d34ee3a68a3a3361f70028841ad
