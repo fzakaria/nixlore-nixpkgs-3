@@ -1,60 +1,16 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-chrome: 159.0.8154.107 -> 159.0.8154.112
-Date: Fri, 18 Dec 2026 16:24:47 +0000
-Message-ID: <604283.patch.b70f70f2f76a@nixpkgs.nixlore.dev>
-In-Reply-To: <604283@nixpkgs.nixlore.dev>
-References: <604283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 159.0.8154.107 -> 159.0.8154.112
+Date: Fri, 18 Dec 2026 16:24:49 +0000
+Message-ID: <604265.c7846493642@nixpkgs.nixlore.dev>
+In-Reply-To: <604265@nixpkgs.nixlore.dev>
+References: <604265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604283/commits/b70f70f2f76a1fe15707e0784a77ada01a54fc26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604265#issuecomment-7846493642
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release announcement: https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01147941507.html
-
-(cherry picked from commit aa0b591b82a06760df983d51d6d8ea292a4b24f9)
----
- pkgs/by-name/go/google-chrome/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index 0dc42818e239..54ad83a0ea29 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -180,7 +180,7 @@ let
- 
-   linux = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta;
--    version = "159.0.8154.107";
-+    version = "159.0.8154.112";
- 
-     src =
-       let
-@@ -195,8 +195,8 @@ let
-         url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_${debArch}.deb";
-         hash =
-           {
--            amd64 = "sha256-66DMhZz1pBUW/HTK/8/aVjDaOkTLiXQlAP0XJCRoX7I=";
--            arm64 = "sha256-6V+/ODJaMG5uriCviXuP42ImS1sobqriadGG/Ou7B+A=";
-+            amd64 = "sha256-QRRc0de0Wh5hOMtd1Xrzzq3VAGk8ARY4yb78i+jO3oQ=";
-+            arm64 = "sha256-Uy7becNHQvLBpHRYGsUZwLy5+gqUKOaapYEzTlJkbVs=";
-           }
-           .${debArch};
-       };
-@@ -306,11 +306,11 @@ let
- 
-   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta;
--    version = "159.0.8154.108";
-+    version = "159.0.8154.113";
- 
-     src = fetchurl {
--      url = "https://dl.google.com/release2/chrome/adyw427vpw4om2faimd5t6gauaxq_159.0.8154.108/GoogleChrome-159.0.8154.108.dmg";
--      hash = "sha256-r/+o0NhztiNrHWDdy7ON+EgLjbvLNsqBCxjXbgLcLvQ=";
-+      url = "https://dl.google.com/release2/chrome/khtsgx7k5hrysnek3qemxf6x4a_159.0.8154.113/GoogleChrome-159.0.8154.113.dmg";
-+      hash = "sha256-pLMwJAXPcqKyE6h4UGETu8v2sxeFwTNmIrErl+j2M3w=";
-     };
- 
-     dontPatch = true;
+Successfully created backport PR for `release-26.05`:
+- #604283
