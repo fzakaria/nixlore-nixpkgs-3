@@ -1,24 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] mediawiki: 1.46.3 -> 1.46.5
-Date: Fri, 18 Dec 2026 21:17:00 +0000
-Message-ID: <604411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mediawiki: 1.46.3 -> 1.46.5
+Date: Fri, 18 Dec 2026 21:17:01 +0000
+Message-ID: <604411.patch.29791e9ffd9b@nixpkgs.nixlore.dev>
+In-Reply-To: <604411@nixpkgs.nixlore.dev>
+References: <604411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604411/commits/29791e9ffd9bee8e441761844d3bf8a919a74a54
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #603978.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 5c341d8faa25f206d14cf63ca6111cd6d7dae062)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604411
-base-commit: 2b2785c256ea2e5000fccd42d45cb92b60eae79c
+ nixos/modules/services/web-apps/mediawiki.nix | 2 +-
+ pkgs/by-name/me/mediawiki/package.nix         | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/mediawiki.nix b/nixos/modules/services/web-apps/mediawiki.nix
+index fa1db472ea8f..89fd792c3226 100644
+--- a/nixos/modules/services/web-apps/mediawiki.nix
++++ b/nixos/modules/services/web-apps/mediawiki.nix
+@@ -272,7 +272,7 @@ in
+ 
+       # https://www.mediawiki.org/wiki/Compatibility#PHP
+       phpPackage = mkPackageOption pkgs "php" { } // {
+-        default = pkgs.php83.buildEnv {
++        default = pkgs.php84.buildEnv {
+           extensions = { all, enabled }: enabled ++ (with all; [ apcu ]);
+         };
+       };
+diff --git a/pkgs/by-name/me/mediawiki/package.nix b/pkgs/by-name/me/mediawiki/package.nix
+index ecc64527600b..5d09784e7af3 100644
+--- a/pkgs/by-name/me/mediawiki/package.nix
++++ b/pkgs/by-name/me/mediawiki/package.nix
+@@ -7,11 +7,11 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "mediawiki";
+-  version = "1.46.3";
++  version = "1.46.5";
+ 
+   src = fetchurl {
+     url = "https://releases.wikimedia.org/mediawiki/${lib.versions.majorMinor version}/mediawiki-${version}.tar.gz";
+-    hash = "sha256-x0mHzC2nyIw2RMEGomTMVYwwJvL5rWMqNGWSWvs6E5U=";
++    hash = "sha256-F4kGH3k8loPOD1DOCKR9M0TIwQWRuFZEleUzWfRKWPA=";
+   };
+ 
+   patches = [
