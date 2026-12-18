@@ -1,23 +1,84 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] freeswitch: 1.11.1 -> 1.11.5, sofia_sip: 1.13.17 -> 1.13.20, spandsp3: 3.0.0 -> 3.1.1
-Date: Tue, 01 Dec 2026 13:14:15 +0000
-Message-ID: <595060.rc4754626469@nixpkgs.nixlore.dev>
-In-Reply-To: <595060@nixpkgs.nixlore.dev>
-References: <595060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.jaraco-path: unbreak on darwin
+Date: Fri, 18 Dec 2026 02:28:22 +0000
+Message-ID: <604032.patch.7cc6d3870f34@nixpkgs.nixlore.dev>
+In-Reply-To: <604032@nixpkgs.nixlore.dev>
+References: <604032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595060#discussion_r4754626469
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604032/commits/7cc6d3870f342fee6703f8352779fcbaed784b0c
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261201131415.pFHShq7e2PkdtOLQc7IEAzJb2wcs_QTlYpAXX7PhU3E@z>
 
-> diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-> @@ -9,6 +9,9 @@
-> 
-> +- `freeswitch` has been updated to 1.11.4, which removes `mod_com_g729` from its source tree.
-> +  `codecs.com_g729` is no longer available in the module set passed to `freeswitch.override { modules = ...; }`.
+It was marked broken before pyobjc-core and pyobjc-framework-Cocoa were
+packaged.
+---
+ .../darwin-pyobjc-framework-Cocoa.patch        | 13 +++++++++++++
+ .../python-modules/jaraco-path/default.nix     | 18 +++++++++++++++++-
+ 2 files changed, 30 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/jaraco-path/darwin-pyobjc-framework-Cocoa.patch
 
-We should be able to backport this change to 26.11. Maybe add this to 26.11 release notes?
-Also com_g729 is not enabled by default, change log entry probably not really needed
+diff --git a/pkgs/development/python-modules/jaraco-path/darwin-pyobjc-framework-Cocoa.patch b/pkgs/development/python-modules/jaraco-path/darwin-pyobjc-framework-Cocoa.patch
+new file mode 100644
+index 000000000000..841cf16c9bfd
+--- /dev/null
++++ b/pkgs/development/python-modules/jaraco-path/darwin-pyobjc-framework-Cocoa.patch
+@@ -0,0 +1,13 @@
++diff --git a/pyproject.toml b/pyproject.toml
++index f1fa5fb..6122acf 100644
++--- a/pyproject.toml
+++++ b/pyproject.toml
++@@ -18,7 +18,7 @@ classifiers = [
++ ]
++ requires-python = ">=3.8"
++ dependencies = [
++-	'pyobjc; platform_system == "Darwin" and platform_python_implementation != "PyPy"',
+++	'pyobjc-framework-Cocoa; platform_system == "Darwin" and platform_python_implementation != "PyPy"',
++ ]
++ dynamic = ["version"]
++ 
+diff --git a/pkgs/development/python-modules/jaraco-path/default.nix b/pkgs/development/python-modules/jaraco-path/default.nix
+index 1fdc2213128a..990cead42bab 100644
+--- a/pkgs/development/python-modules/jaraco-path/default.nix
++++ b/pkgs/development/python-modules/jaraco-path/default.nix
+@@ -3,6 +3,7 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   setuptools-scm,
++  pyobjc-framework-Cocoa,
+   pytestCheckHook,
+   stdenv,
+ }:
+@@ -23,14 +24,29 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "jaraco.path" ];
+ 
++  dependencies = lib.optionals stdenv.hostPlatform.isDarwin [
++    pyobjc-framework-Cocoa
++  ];
++
++  # Depend on pyobjc-framework-Cocoa on macOS
++  # https://github.com/jaraco/jaraco.path/pull/10
++  patches = [
++    ./darwin-pyobjc-framework-Cocoa.patch
++  ];
++
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
++  # test_is_hidden_Darwin assumes ~/Library exists and is hidden, which is not
++  # true in the Nix build sandbox.
++  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
++    "test_is_hidden_Darwin"
++  ];
++
+   meta = {
+     changelog = "https://github.com/jaraco/jaraco.path/blob/${src.tag}/NEWS.rst";
+     description = "Miscellaneous path functions";
+     homepage = "https://github.com/jaraco/jaraco.path";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ dotlambda ];
+-    broken = stdenv.hostPlatform.isDarwin; # pyobjc is missing
+   };
+ }
