@@ -1,91 +1,15 @@
-From: "Perchun Pak" <git@perchun.it>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] t3code: sort package arguments
-Date: Fri, 18 Dec 2026 19:22:45 +0000
-Message-ID: <604362.patch.29a9b0f13e4f@nixpkgs.nixlore.dev>
-In-Reply-To: <604362@nixpkgs.nixlore.dev>
-References: <604362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swift: 6.4.2 -> 6.4.4
+Date: Fri, 18 Dec 2026 19:23:04 +0000
+Message-ID: <604038.c7850978890@nixpkgs.nixlore.dev>
+In-Reply-To: <604038@nixpkgs.nixlore.dev>
+References: <604038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604362/commits/29a9b0f13e4f5efe73a3363263aec4b02a7b9528
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604038#issuecomment-7850978890
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/t3/t3code/unwrapped.nix | 46 ++++++++++++++--------------
- 1 file changed, 23 insertions(+), 23 deletions(-)
-
-diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwrapped.nix
-index 5fadee79995e..066b2d76531c 100644
---- a/pkgs/by-name/t3/t3code/unwrapped.nix
-+++ b/pkgs/by-name/t3/t3code/unwrapped.nix
-@@ -1,35 +1,21 @@
- {
-+  lib,
-+  alsa-lib,
-+  at-spi2-core,
-+  cacert,
-   cctools,
-   copyDesktopItems,
-+  dbus,
-   electron_44,
-+  expat,
-   fetchFromGitHub,
-+  fetchPnpmDeps,
-+  glib,
-   installShellFiles,
-   jq,
--  lib,
-+  libgbm,
-   libicns,
-   libsecret,
--  makeBinaryWrapper,
--  makeDesktopItem,
--  nix-update-script,
--  node-gyp,
--  nodejs_26,
--  pkg-config,
--  python3,
--  spdx-license-list-data,
--  stdenv,
--  writeDarwinBundle,
--  xcbuild,
--  fetchPnpmDeps,
--  pnpm_12,
--  pnpmConfigHook,
--  pnpmBuildHook,
--  cacert,
--  alsa-lib,
--  at-spi2-core,
--  dbus,
--  expat,
--  glib,
--  libgbm,
-   libx11,
-   libxcb,
-   libxcomposite,
-@@ -38,9 +24,23 @@
-   libxfixes,
-   libxkbcommon,
-   libxrandr,
-+  makeBinaryWrapper,
-+  makeDesktopItem,
-+  nix-update-script,
-+  node-gyp,
-+  nodejs_26,
-   nspr,
-   nss,
-+  pkg-config,
-+  pnpmBuildHook,
-+  pnpmConfigHook,
-+  pnpm_12,
-+  python3,
-+  spdx-license-list-data,
-+  stdenv,
-   systemd,
-+  writeDarwinBundle,
-+  xcbuild,
- }:
- 
- stdenv.mkDerivation (
+aarch64-linux built successfully. x86_64-linux is still in progress.
