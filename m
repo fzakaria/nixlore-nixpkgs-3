@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tpansino" <tpansino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sslscan: 2.2.4 -> 2.2.5
-Date: Fri, 18 Dec 2026 06:58:50 +0000
-Message-ID: <604081.patch.7ae584ee1774@nixpkgs.nixlore.dev>
-In-Reply-To: <604081@nixpkgs.nixlore.dev>
-References: <604081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] codex-acp: 2.9.0 -> 2.16.1
+Date: Fri, 18 Dec 2026 06:59:30 +0000
+Message-ID: <604082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604081/commits/7ae584ee177411265220d7b4bbc1c96673057ac3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604082
+X-GitHub-Login: tpansino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ss/sslscan/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+[Changelog](https://github.com/agentclientprotocol/codex-acp/releases)
 
-diff --git a/pkgs/by-name/ss/sslscan/package.nix b/pkgs/by-name/ss/sslscan/package.nix
-index 1e4220e7cf11..11e4425222fc 100644
---- a/pkgs/by-name/ss/sslscan/package.nix
-+++ b/pkgs/by-name/ss/sslscan/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sslscan";
--  version = "2.2.4";
-+  version = "2.2.5";
- 
-   src = fetchFromGitHub {
-     owner = "rbsec";
-     repo = "sslscan";
-     tag = finalAttrs.version;
--    hash = "sha256-P73uxrC5HYbZkK5CAVdAMFDUF1C84i661UeqdhF6ry4=";
-+    hash = "sha256-+viH4haznScwHnyLpTaf0Q7isBvh7ToeT7AZaoF6Yh4=";
-   };
- 
-   buildInputs = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Build-time `npm test` suite with Nix sandboxing enabled.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604082
+base-commit: 2aba0900fca9fc9945e1326c1547be52fbb93410
