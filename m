@@ -1,33 +1,19 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "airRnot1106" <airRnot1106@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 2.5.1 -> 2.6.4
-Date: Fri, 18 Dec 2026 15:31:49 +0000
-Message-ID: <603606.rc4979497757@nixpkgs.nixlore.dev>
-In-Reply-To: <603606.patch.121a8878c2a1@nixpkgs.nixlore.dev>
-References: <603606@nixpkgs.nixlore.dev> <603606.patch.121a8878c2a1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jactionlint: 2.7.1 -> 3.0.0; rename to arbitre
+Date: Fri, 18 Dec 2026 15:32:06 +0000
+Message-ID: <604031.r6413202344@nixpkgs.nixlore.dev>
+In-Reply-To: <604031@nixpkgs.nixlore.dev>
+References: <604031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603606#discussion_r4979497757
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604031#pullrequestreview-6413202344
+X-GitHub-Login: airRnot1106
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencode-desktop/package.nix b/pkgs/by-name/op/opencode-desktop/package.nix
-> @@ -1,227 +1,360 @@
-> [...]
-> +    done
-> +  '';
-> +
-> +  preBuild = ''
-> +    # vendored git workspace crates are flattened to <name>-<version>, so rune-paint/build.rs
-> +    # cannot resolve ../rune-render/src/shaders. Stage the WGSL files inside rune-paint's
-> +    # built-in shaders/ fallback (matching Rune's published .crate layout).
-> +    vendor_dir="$NIX_BUILD_TOP/$(basename "$cargoDeps")"
+Approved.
 
-the cargo dependencies are copied to `$(stripHash "$cargoDeps")`. See
+Thank you!
 
-https://github.com/NixOS/nixpkgs/blob/d01072898fae3fb63f98cad35d79288cd9273938/pkgs/build-support/rust/hooks/cargo-setup-hook.sh#L17
-
-```suggestion
-    vendor_dir="$NIX_BUILD_TOP/$(stripHash "$cargoDeps")"
-```
+Reviewed-by: airRnot1106 <airRnot1106@users.noreply.github.com>
