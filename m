@@ -1,48 +1,49 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pylibacl: 0.7.3 -> 0.8.0
-Date: Fri, 18 Dec 2026 10:28:10 +0000
-Message-ID: <604107.c7837676377@nixpkgs.nixlore.dev>
-In-Reply-To: <604107@nixpkgs.nixlore.dev>
-References: <604107@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] earthbuild: 0.8.18 -> 0.8.20
+Date: Fri, 18 Dec 2026 10:29:24 +0000
+Message-ID: <604142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604107#issuecomment-7837676377
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604142
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `npb` result for [#604107](https://github.com/NixOS/nixpkgs/pull/604107)
+## Things done
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/50275894901/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-#### [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 65eb235809627158dade6996c6fe63d349355b14 → 49c131d22ad80265be12f6ac15ee5247d6689733 (`x86_64-linux`)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Expand this for more info
-
-To reproduce this, run:
-```sh
-npb -p datalad -p python314Packages.datalad -p python314Packages.datalad-core -p datalad-gooey -p python314Packages.datalad-gooey -p python314Packages.datalad-next -p python314Packages.heudiconv -s x86_64-linux --base 65eb235809627158dade6996c6fe63d349355b14 --head 49c131d22ad80265be12f6ac15ee5247d6689733
-```
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-
----
-### `x86_64-linux`
-
-✅ → ❌ · 2 packages
-- `datalad`
-- `python314Packages.datalad`
-
-✅ → 🚫 · 5 packages
-- `datalad-gooey`
-- `python314Packages.datalad-core`
-- `python314Packages.datalad-gooey`
-- `python314Packages.datalad-next`
-- `python314Packages.heudiconv`
+GitHub: https://github.com/NixOS/nixpkgs/pull/604142
+base-commit: b2481bf2bff8e3004e0db229e65bd433630909af
