@@ -1,34 +1,33 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] python3Packages.langchain-protocol: substituteInPlace -> pythonRelaxBuildSystem for hatchling
-Date: Fri, 18 Dec 2026 23:03:49 +0000
-Message-ID: <604439.patch.6bcb57178d96@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] python3Packages.langsmith: substituteInPlace -> pythonRelaxBuildSystem for hatchling
+Date: Fri, 18 Dec 2026 23:03:50 +0000
+Message-ID: <604439.patch.7002ae371995@nixpkgs.nixlore.dev>
 In-Reply-To: <604439@nixpkgs.nixlore.dev>
 References: <604439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439/commits/6bcb57178d9611d6cc38bb2cf8a7fe8fdb29c416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439/commits/7002ae371995633ff3769f940761a9207e40c534
 X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/langchain-protocol/default.nix            | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/development/python-modules/langsmith/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-protocol/default.nix b/pkgs/development/python-modules/langchain-protocol/default.nix
-index 7ffd634843e3..e8f3e5ccf521 100644
---- a/pkgs/development/python-modules/langchain-protocol/default.nix
-+++ b/pkgs/development/python-modules/langchain-protocol/default.nix
-@@ -21,10 +21,7 @@ buildPythonPackage (finalAttrs: {
- 
-   sourceRoot = "${finalAttrs.src.name}/streaming/py";
+diff --git a/pkgs/development/python-modules/langsmith/default.nix b/pkgs/development/python-modules/langsmith/default.nix
+index 29ddb94d86fd..fb01ab8b6772 100644
+--- a/pkgs/development/python-modules/langsmith/default.nix
++++ b/pkgs/development/python-modules/langsmith/default.nix
+@@ -51,9 +51,7 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-ta7AE9R4owTIHjmDhFx0iGdx+0pPuFUCMFCEwvXvnh0=";
+   };
  
 -  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "hatchling>=1.26,<1.30" "hatchling"
+-    sed -i -E 's/"hatchling==[^"]+"/"hatchling"/' pyproject.toml
 -  '';
 +  pythonRelaxBuildSystem = [ "hatchling" ];
  
-   build-system = [
-     hatchling
+   pythonRelaxDeps = [ "orjson" ];
+ 
