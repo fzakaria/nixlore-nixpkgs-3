@@ -1,15 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-cli: 1.1.17123800 -> 1.1.17205650
-Date: Fri, 18 Dec 2026 19:17:20 +0000
-Message-ID: <604128.c7850838284@nixpkgs.nixlore.dev>
-In-Reply-To: <604128@nixpkgs.nixlore.dev>
-References: <604128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 3.4.3 -> 4.0.0
+Date: Fri, 18 Dec 2026 19:17:51 +0000
+Message-ID: <603364.c7850850454@nixpkgs.nixlore.dev>
+In-Reply-To: <603364@nixpkgs.nixlore.dev>
+References: <603364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604128#issuecomment-7850838284
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603364#issuecomment-7850850454
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mknudsen thank you for PR, please keep original PR template in the future
+> > Btw, do you know if there's a way not to take any settings from the DB?
+> 
+> Not without patching
+
+Honestly, I would appreciate Nixpkgs having an optional patch for that and introducing a NixOS option `ignoreDBConfig`.
