@@ -1,39 +1,271 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "HypnoticOcelot" <57046530+RealHypnoticOcelot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] terraform-providers.supabase_supabase: 1.12.1 -> 1.13.0
-Date: Fri, 18 Dec 2026 23:02:49 +0000
-Message-ID: <604439.patch.b2b1f8b76393@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] omnircm: init at 1.1.1
+Date: Fri, 18 Dec 2026 23:02:50 +0000
+Message-ID: <604439.patch.ca729ed17d08@nixpkgs.nixlore.dev>
 In-Reply-To: <604439@nixpkgs.nixlore.dev>
 References: <604439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439/commits/b2b1f8b76393ea864d74889aefcf1daa3024ba98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439/commits/ca729ed17d086eb02348f793abe6a62a4debc54d
 X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/om/omnircm/deps.json   | 142 ++++++++++++++++++++++++++++
+ pkgs/by-name/om/omnircm/package.nix |  96 +++++++++++++++++++
+ 2 files changed, 238 insertions(+)
+ create mode 100644 pkgs/by-name/om/omnircm/deps.json
+ create mode 100644 pkgs/by-name/om/omnircm/package.nix
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index adf373b05f1b..831b459d405a 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1282,13 +1282,13 @@
-     "vendorHash": "sha256-fqB23TvKmpWs8i7AFT4AdQNUWNVfz1yI9toxiQcpwRo="
-   },
-   "supabase_supabase": {
--    "hash": "sha256-Xl4iKqkUe9MeV1vpjM2Brv7t/cLFspLBQQsDwJMjL5k=",
-+    "hash": "sha256-bztVRXOzzVyYJXzN2qBU1Tbza3fpg7RyOD4bHit9KOc=",
-     "homepage": "https://registry.terraform.io/providers/supabase/supabase",
-     "owner": "supabase",
-     "repo": "terraform-provider-supabase",
--    "rev": "v1.12.1",
-+    "rev": "v1.13.0",
-     "spdx": "MIT",
--    "vendorHash": "sha256-7KFKwA8m/aVa6CyWxO6A6Ld3beG7boJ846HNOLdwl9U="
-+    "vendorHash": "sha256-I+wxjR0SAwTaciBs9Mm9BXnfuCBRhlSIEP2gt61x5gk="
-   },
-   "sysdiglabs_sysdig": {
-     "hash": "sha256-HTHoMX0pK8j9Uw8K/cxHHRpkMs5vFsCBAxCa1MU1+a8=",
+diff --git a/pkgs/by-name/om/omnircm/deps.json b/pkgs/by-name/om/omnircm/deps.json
+new file mode 100644
+index 000000000000..d98fe08653e5
+--- /dev/null
++++ b/pkgs/by-name/om/omnircm/deps.json
+@@ -0,0 +1,142 @@
++[
++  {
++    "pname": "Avalonia",
++    "version": "11.2.7",
++    "hash": "sha256-WXMsXV1xRvgDcLcEvxUCK9hOXOhYKzizOuJw0fyDz6U="
++  },
++  {
++    "pname": "Avalonia.Angle.Windows.Natives",
++    "version": "2.1.22045.20230930",
++    "hash": "sha256-RxPcWUT3b/+R3Tu5E5ftpr5ppCLZrhm+OTsi0SwW3pc="
++  },
++  {
++    "pname": "Avalonia.BuildServices",
++    "version": "0.0.31",
++    "hash": "sha256-wgtodGf644CsUZEBIpFKcUjYHTbnu7mZmlr8uHIxeKA="
++  },
++  {
++    "pname": "Avalonia.Controls.ColorPicker",
++    "version": "11.2.7",
++    "hash": "sha256-xTG0LUEgI+gs+nwSyijAZ8pLR6u1PkAcBRWLC4LAwZ4="
++  },
++  {
++    "pname": "Avalonia.Controls.DataGrid",
++    "version": "11.2.7",
++    "hash": "sha256-hxi7u+d/CkqBqHkJo0hbSnHYM9CLTmd3G4Z5gJQtKR4="
++  },
++  {
++    "pname": "Avalonia.Desktop",
++    "version": "11.2.7",
++    "hash": "sha256-j9o9OuaNhOKrkUfY5I2kp8N+aDP/xcTD2Es48o64INs="
++  },
++  {
++    "pname": "Avalonia.Diagnostics",
++    "version": "11.2.7",
++    "hash": "sha256-zCT+HFN2z9TFFuzfMD0Bw3D6UgW5Kp2OZsAf733+jP0="
++  },
++  {
++    "pname": "Avalonia.Fonts.Inter",
++    "version": "11.2.7",
++    "hash": "sha256-HJPHFEHUmvuAl4oeC0U+RGKt55qg7wdYooFVZm/rmTc="
++  },
++  {
++    "pname": "Avalonia.FreeDesktop",
++    "version": "11.2.7",
++    "hash": "sha256-on2Fwm37hV2duC2kYbDfIo5SdBqJM61YSI7wtQrmFvM="
++  },
++  {
++    "pname": "Avalonia.Native",
++    "version": "11.2.7",
++    "hash": "sha256-82QIEiB50Quk4paFWpkMArKf7TBtgy4BhywS57tUB7c="
++  },
++  {
++    "pname": "Avalonia.Remote.Protocol",
++    "version": "11.2.7",
++    "hash": "sha256-Kry9PxzsqZeQKEFOFWme2m2O+aVYuC4ixJ12n9TmOzA="
++  },
++  {
++    "pname": "Avalonia.Skia",
++    "version": "11.2.7",
++    "hash": "sha256-RUb31FfQJKWWv1vYlfcly4s0mfips7/6YVu1M9PSFdk="
++  },
++  {
++    "pname": "Avalonia.Themes.Fluent",
++    "version": "11.2.7",
++    "hash": "sha256-QL2i0X/E2cz2xeUfQb2ISifg5a4c0sXDVbBhq9DVq2c="
++  },
++  {
++    "pname": "Avalonia.Themes.Simple",
++    "version": "11.2.7",
++    "hash": "sha256-2RcyFgnX1jVKZ0jcZ9ae2Ml15I2fBRAFhtJOo0m1FNE="
++  },
++  {
++    "pname": "Avalonia.Win32",
++    "version": "11.2.7",
++    "hash": "sha256-pOBcMcGE3XFrdikgh4XwVB8WbK+1rgNUbOpjJ11sVGc="
++  },
++  {
++    "pname": "Avalonia.X11",
++    "version": "11.2.7",
++    "hash": "sha256-5yadbNSkrHrjFBrEY3uCjF9yERZqK5peh7PIAx9E3HU="
++  },
++  {
++    "pname": "HarfBuzzSharp",
++    "version": "7.3.0.3",
++    "hash": "sha256-1vDIcG1aVwVABOfzV09eAAbZLFJqibip9LaIx5k+JxM="
++  },
++  {
++    "pname": "HarfBuzzSharp.NativeAssets.Linux",
++    "version": "7.3.0.3",
++    "hash": "sha256-HW5r16wdlgDMbE/IfE5AQGDVFJ6TS6oipldfMztx+LM="
++  },
++  {
++    "pname": "HarfBuzzSharp.NativeAssets.macOS",
++    "version": "7.3.0.3",
++    "hash": "sha256-UpAVfRIYY8Wh8xD4wFjrXHiJcvlBLuc2Xdm15RwQ76w="
++  },
++  {
++    "pname": "HarfBuzzSharp.NativeAssets.WebAssembly",
++    "version": "7.3.0.3",
++    "hash": "sha256-jHrU70rOADAcsVfVfozU33t/5B5Tk0CurRTf4fVQe3I="
++  },
++  {
++    "pname": "HarfBuzzSharp.NativeAssets.Win32",
++    "version": "7.3.0.3",
++    "hash": "sha256-v/PeEfleJcx9tsEQAo5+7Q0XPNgBqiSLNnB2nnAGp+I="
++  },
++  {
++    "pname": "MicroCom.Runtime",
++    "version": "0.11.0",
++    "hash": "sha256-VdwpP5fsclvNqJuppaOvwEwv2ofnAI5ZSz2V+UEdLF0="
++  },
++  {
++    "pname": "SkiaSharp",
++    "version": "2.88.9",
++    "hash": "sha256-jZ/4nVXYJtrz9SBf6sYc/s0FxS7ReIYM4kMkrhZS+24="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.Linux",
++    "version": "2.88.9",
++    "hash": "sha256-mQ/oBaqRR71WfS66mJCvcc3uKW7CNEHoPN2JilDbw/A="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.macOS",
++    "version": "2.88.9",
++    "hash": "sha256-qvGuAmjXGjGKMzOPBvP9VWRVOICSGb7aNVejU0lLe/g="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.WebAssembly",
++    "version": "2.88.9",
++    "hash": "sha256-vgFL4Pdy3O1RKBp+T9N3W4nkH9yurZ0suo8u3gPmmhY="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.Win32",
++    "version": "2.88.9",
++    "hash": "sha256-kP5XM5GgwHGfNJfe4T2yO5NIZtiF71Ddp0pd1vG5V/4="
++  },
++  {
++    "pname": "Tmds.DBus.Protocol",
++    "version": "0.20.0",
++    "hash": "sha256-CRW/tkgsuBiBJfRwou12ozRQsWhHDooeP88E5wWpWJw="
++  }
++]
+diff --git a/pkgs/by-name/om/omnircm/package.nix b/pkgs/by-name/om/omnircm/package.nix
+new file mode 100644
+index 000000000000..d1bfb6a4a5b9
+--- /dev/null
++++ b/pkgs/by-name/om/omnircm/package.nix
+@@ -0,0 +1,96 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildDotnetModule,
++  copyDesktopItems,
++  dotnetCorePackages,
++  imagemagick,
++  libGL,
++  libusb1,
++  makeDesktopItem,
++  nix-update-script,
++  udevCheckHook,
++}:
++
++buildDotnetModule (finalAttrs: {
++  pname = "omnircm";
++  version = "1.1.1";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "DefenderOfHyrule";
++    repo = "OmniRCM";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-u3xeBibPUTepAl3SZpuSI2s4y8pU60zlMCO5p7FHzMQ=";
++  };
++
++  postPatch = ''
++    substituteInPlace MainWindow.axaml.cs \
++      --replace-fail '_ = CheckForUpdateAsync();' ""
++    substituteInPlace AutostartManager.cs \
++      --replace-fail 'Exec=\"{Environment.ProcessPath}\"' 'Exec=OmniRCM'
++    substituteInPlace rcm/DesktopLauncherInstaller.cs \
++      --replace-fail 'Exec=\"{exe}\"' 'Exec=OmniRCM'
++  '';
++
++  nativeBuildInputs = [
++    copyDesktopItems
++    imagemagick
++  ];
++
++  runtimeDeps = [
++    libGL
++    libusb1
++  ];
++
++  dotnet-sdk = dotnetCorePackages.sdk_10_0;
++  dotnet-runtime = dotnetCorePackages.runtime_10_0;
++
++  projectFile = "OmniRCM.csproj";
++  nugetDeps = ./deps.json;
++
++  executables = [ "OmniRCM" ];
++
++  postInstall = ''
++    mkdir -p $out/lib/udev/rules.d $out/share/icons/hicolor/512x512/apps
++    echo 'SUBSYSTEMS=="usb", ATTRS{manufacturer}=="NVIDIA Corp.", ATTRS{product}=="APX", MODE="0666"' \
++      > $out/lib/udev/rules.d/70-switch.rules
++    magick Assets/icon.png -resize 512x512 $out/share/icons/hicolor/512x512/apps/omnircm.png
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ udevCheckHook ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "omnircm";
++      exec = "OmniRCM";
++      desktopName = "OmniRCM";
++      comment = "Nintendo Switch RCM payload injector";
++      icon = "omnircm";
++      categories = [ "Utility" ];
++    })
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Payload injector for the Nintendo Switch";
++    homepage = "https://github.com/DefenderOfHyrule/OmniRCM";
++    changelog = "https://github.com/DefenderOfHyrule/OmniRCM/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.gpl3Only;
++    sourceProvenance = with lib.sourceTypes; [
++      fromSource
++      binaryBytecode
++      binaryNativeCode
++    ];
++    maintainers = with lib.maintainers; [ hypnoticocelot ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++    ];
++    mainProgram = "OmniRCM";
++  };
++})
