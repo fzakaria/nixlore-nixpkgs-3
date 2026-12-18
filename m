@@ -1,95 +1,69 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] python3Packages.skytemple-files: fix build
-Date: Fri, 18 Dec 2026 23:03:31 +0000
-Message-ID: <604439.patch.5caef4fada7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] python3Packages.setuptools-dso: 2.12.3 -> 2.12.4
+Date: Fri, 18 Dec 2026 23:03:32 +0000
+Message-ID: <604439.patch.735a6e71b900@nixpkgs.nixlore.dev>
 In-Reply-To: <604439@nixpkgs.nixlore.dev>
 References: <604439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439/commits/5caef4fada7c1bd2eb35930494c3a933391293e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439/commits/735a6e71b900e833db2b75aabeb13c02769e3c75
 X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/epics-base/setuptools_dso/compare/2.12.3...2.12.4
 ---
- .../skytemple-files/default.nix               |  6 +++
- .../skytemple-files/pillow-13.patch           | 52 +++++++++++++++++++
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/python-modules/skytemple-files/pillow-13.patch
+ .../python-modules/setuptools-dso/default.nix   | 17 +++++------------
+ 1 file changed, 5 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/skytemple-files/default.nix b/pkgs/development/python-modules/skytemple-files/default.nix
-index da4073032608..e8297da31e23 100644
---- a/pkgs/development/python-modules/skytemple-files/default.nix
-+++ b/pkgs/development/python-modules/skytemple-files/default.nix
-@@ -46,6 +46,12 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-s7r6wS7H19+is3CFr+dLaTiq0N/gaO/8IFknmr+OAJk=";
+diff --git a/pkgs/development/python-modules/setuptools-dso/default.nix b/pkgs/development/python-modules/setuptools-dso/default.nix
+index 4c506a4d9547..d37f9e05c472 100644
+--- a/pkgs/development/python-modules/setuptools-dso/default.nix
++++ b/pkgs/development/python-modules/setuptools-dso/default.nix
+@@ -1,6 +1,5 @@
+ {
+   lib,
+-  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+ 
+@@ -12,16 +11,16 @@
+   pytestCheckHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "setuptools-dso";
+-  version = "2.12.3";
++  version = "2.12.4";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "epics-base";
+     repo = "setuptools_dso";
+-    tag = version;
+-    hash = "sha256-M2Gca1QA9fuSvnzKLqY/RaN+NBRAiThl0tkdMbrhGVo=";
++    tag = finalAttrs.version;
++    hash = "sha256-oCu+TDLss2Q8mbyun7O5IElnwFUCJPCgNwl2mcYYieU=";
    };
  
-+  patches = [
-+    # Fix compatibility with Pillow 13, pending upstream inclusion:
-+    # https://github.com/SkyTemple/skytemple-files/pull/593
-+    ./pillow-13.patch
-+  ];
-+
-   postPatch = ''
-     substituteInPlace \
-       skytemple_files/patch/arm_patcher.py \
-diff --git a/pkgs/development/python-modules/skytemple-files/pillow-13.patch b/pkgs/development/python-modules/skytemple-files/pillow-13.patch
-new file mode 100644
-index 000000000000..159073d567aa
---- /dev/null
-+++ b/pkgs/development/python-modules/skytemple-files/pillow-13.patch
-@@ -0,0 +1,52 @@
-+diff --git a/skytemple_files/common/tiled_image.py b/skytemple_files/common/tiled_image.py
-+index 5e906a45..e1278cad 100644
-+--- a/skytemple_files/common/tiled_image.py
-++++ b/skytemple_files/common/tiled_image.py
-+@@ -145,7 +145,7 @@ def to_pil(
-+             tile_data = tiles[0]
-+         # Since our PIL image has one big flat palette, we need to calculate the offset to that
-+         pal_start_offset = number_of_cols_per_pal * tile_mapping.pal_idx
-+-        for idx, pal in enumerate(iter_fn(tile_data)):
-++        for idx, pal in enumerate(iter_fn(bytes(tile_data))):
-+             real_pal = pal_start_offset + pal
-+             x_in_tile, y_in_tile = _px_pos_flipped(
-+                 idx % tile_dim,
-+@@ -164,7 +164,7 @@ def to_pil(
-+ 
-+     im = Image.frombuffer("P", (img_width, img_height), pil_img_data, "raw", "P", 0, 1)
-+ 
-+-    im.putpalette(chain.from_iterable(palettes))
-++    im.putpalette(list(chain.from_iterable(palettes)))
-+     return im
-+ 
-+ 
-+@@ -267,7 +267,7 @@ def from_pil(
-+         )
-+ 
-+     # Build new palette
-+-    new_palette = memoryview(pil.palette.palette)
-++    new_palette = pil.palette.palette
-+     palettes: list[list[int]] = []
-+     for i, col in enumerate(new_palette):
-+         if i % (single_palette_size * 3) == 0:
-+diff --git a/skytemple_files/common/util.py b/skytemple_files/common/util.py
-+index d15fc3ba..cd07f953 100644
-+--- a/skytemple_files/common/util.py
-++++ b/skytemple_files/common/util.py
-+@@ -15,6 +15,7 @@
-+ #  You should have received a copy of the GNU General Public License
-+ #  along with SkyTemple.  If not, see <https://www.gnu.org/licenses/>.
-+ from __future__ import annotations
-++from PIL.Image import Dither
-+ 
-+ import atexit
-+ import bisect
-+@@ -758,7 +759,7 @@ def simple_quant(img: Image.Image, can_have_transparency: bool = True) -> Image.
-+         if img.mode != "RGB":
-+             img = img.convert("RGB")
-+         transparency_map = [False for px in img.getdata()]
-+-    qimg = img.quantize(15, dither=0)
-++    qimg = img.quantize(15, dither=Dither.NONE)
-+     # Get the original palette and add the transparent color
-+     qimg.putpalette([0, 0, 0] + qimg.getpalette()[:762])  # type: ignore
-+     # Shift up all pixel values by 1 and add the transparent pixels
+   build-system = [ setuptools ];
+@@ -31,16 +30,10 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
+-    # distutils.compilers.C.errors.CompileError: command '/nix/store/...-clang-wrapper-21.1.2/bin/clang' failed with exit code 1
+-    # fatal error: 'string' file not found
+-    "test_cxx"
+-  ];
+-
+   meta = {
+     description = "Setuptools extension for building non-Python Dynamic Shared Objects";
+     homepage = "https://github.com/mdavidsaver/setuptools_dso";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ marius851000 ];
+   };
+-}
++})
