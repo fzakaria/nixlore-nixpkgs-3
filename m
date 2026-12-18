@@ -1,54 +1,30 @@
-From: "oddlama" <oddlama@oddlama.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wpa_supplicant: add patches for CVE-2026-151535
-Date: Fri, 18 Dec 2026 09:26:05 +0000
-Message-ID: <604124.patch.d42be65ff34b@nixpkgs.nixlore.dev>
-In-Reply-To: <604124@nixpkgs.nixlore.dev>
-References: <604124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] inko: 0.21.1 -> 0.22.0
+Date: Fri, 18 Dec 2026 09:26:11 +0000
+Message-ID: <604101.c7836232613@nixpkgs.nixlore.dev>
+In-Reply-To: <604101@nixpkgs.nixlore.dev>
+References: <604101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604124/commits/d42be65ff34b60e0e4c691d581e8176da10234a7
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604101#issuecomment-7836232613
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wpa_supplicant links the same authenticator code (src/ap/wpa_auth.c) for AP, P2P GO, and mesh mode.
+@phanirithvij wants to merge this PR.
 
-https://tracker.security.nixos.org/issues/NIXPKGS-2026-3990
----
- pkgs/by-name/wp/wpa_supplicant/package.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages on the release-26.11 branch.
 
-diff --git a/pkgs/by-name/wp/wpa_supplicant/package.nix b/pkgs/by-name/wp/wpa_supplicant/package.nix
-index 4daa1800d259..3cb167cbac3d 100644
---- a/pkgs/by-name/wp/wpa_supplicant/package.nix
-+++ b/pkgs/by-name/wp/wpa_supplicant/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch,
-   openssl,
-   pkg-config,
-   libnl,
-@@ -29,6 +30,20 @@ stdenv.mkDerivation (finalAttrs: {
-   patches = [
-     ./multiple-configs.patch
-     ./revert-change-breaking-auth-broadcom.patch
-+
-+    # CVE-2026-151535: heap out-of-bounds access in wpa_verify_key_mic(),
-+    # reachable through the AP/P2P GO/mesh authenticator.
-+    # https://tracker.security.nixos.org/issues/NIXPKGS-2026-3990
-+    (fetchpatch {
-+      name = "CVE-2026-151535-1.patch";
-+      url = "https://git.w1.fi/cgit/hostap/patch/?id=7da34adc7607970bbf8259c66a9888837b037b34";
-+      hash = "sha256-brNd2wHRaGYpWxd4RMuX4DXlQcIJhVZs77Tp6hpqFeo=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2026-151535-2.patch";
-+      url = "https://git.w1.fi/cgit/hostap/patch/?id=09891aa1c512215547c5ec5eafa896c486fdb171";
-+      hash = "sha256-USrUF2TM5L5mORtdhDEffkGQ/P428enOsrXzHbSWESQ=";
-+    })
-   ]
-   ++ lib.optional unprivileged ./unprivileged-daemon.patch;
- 
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
