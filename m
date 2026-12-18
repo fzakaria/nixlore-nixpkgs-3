@@ -1,17 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "semka612" <semka612@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basalt-llm: init at 0.8.0
-Date: Fri, 18 Dec 2026 17:03:29 +0000
-Message-ID: <604140.r6414636406@nixpkgs.nixlore.dev>
-In-Reply-To: <604140@nixpkgs.nixlore.dev>
-References: <604140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neuro-karaoke-wrapper: init at 1.8.1
+Date: Fri, 18 Dec 2026 17:03:39 +0000
+Message-ID: <564974.closed.1797613419@nixpkgs.nixlore.dev>
+In-Reply-To: <564974@nixpkgs.nixlore.dev>
+References: <564974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604140#pullrequestreview-6414636406
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564974
+X-GitHub-Login: semka612
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
+Closed without merging.
