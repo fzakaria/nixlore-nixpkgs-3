@@ -1,50 +1,50 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_cloudcompare:_2.13.2-unstable-2026-08-21_=E2=86=92_?= =?utf-8?q?2.14.0?=
-Date: Fri, 18 Dec 2026 19:58:21 +0000
-Message-ID: <604375@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_cloudcompare:_2.13.2-unstable-2026-08-21_=E2=86=92_?= =?utf-8?q?2.14.0?=
+Date: Fri, 18 Dec 2026 19:58:22 +0000
+Message-ID: <604375.patch.39921b3f1724@nixpkgs.nixlore.dev>
+In-Reply-To: <604375@nixpkgs.nixlore.dev>
+References: <604375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604375/commits/39921b3f1724966f93bcec44925cdbeb59c7c972
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/CloudCompare/CloudCompare/releases/tag/v2.14.0
-
-## Things done
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604375
-base-commit: 7915b642a53291e4ee34eb47b734038e33787bfb
+ pkgs/by-name/cl/cloudcompare/package.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/cl/cloudcompare/package.nix b/pkgs/by-name/cl/cloudcompare/package.nix
+index 49765a469ade..487db7234ad2 100644
+--- a/pkgs/by-name/cl/cloudcompare/package.nix
++++ b/pkgs/by-name/cl/cloudcompare/package.nix
+@@ -26,7 +26,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "cloudcompare";
+-  version = "2.13.2-unstable-2026-08-21";
++  version = "2.14.0";
+ 
+   scriptDeps = true;
+   __structuredAttrs = true;
+@@ -34,8 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "CloudCompare";
+     repo = "CloudCompare";
+-    rev = "be1fdb0fd05ec42d6922d7f18b22aab71c168ad6";
+-    hash = "sha256-dlB3d6AE8R5SjjVUHvYv3D4FjlOnEHHLoDexejwUp6U=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-v3wEIkChGSIu9FZbqxob5hXXaL/pJBB4xwoK5+E5vqo=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -80,7 +80,6 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DPLUGIN_IO_QE57=ON"
+     "-DPLUGIN_IO_QFBX=OFF" # Autodesk FBX SDK is gratis+proprietary; not packaged in nixpkgs
+     "-DPLUGIN_IO_QLAS=ON" # required for .las/.laz support
+-    "-DLASZIP_INCLUDE_DIR=${lib.getInclude laszip}/include/laszip"
+     "-DPLUGIN_IO_QPHOTOSCAN=ON"
+     "-DPLUGIN_IO_QRDB=OFF" # Riegl rdblib is proprietary; not packaged in nixpkgs
+ 
