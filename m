@@ -1,15 +1,15 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim-unwrapped: apply CVE-2026-152809.patch
-Date: Fri, 18 Dec 2026 12:48:12 +0000
-Message-ID: <604136.closed.1797598092@nixpkgs.nixlore.dev>
-In-Reply-To: <604136@nixpkgs.nixlore.dev>
-References: <604136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.huggingface-hub: 2.4.0 -> 2.8.0
+Date: Fri, 18 Dec 2026 12:48:14 +0000
+Message-ID: <600710.merged.1797598094@nixpkgs.nixlore.dev>
+In-Reply-To: <600710@nixpkgs.nixlore.dev>
+References: <600710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604136
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600710
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 087e7298b451cfdb70fb673a6740673922d775f4.
