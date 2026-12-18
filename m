@@ -1,16 +1,20 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "dmfrpro" <dmfrpro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jactionlint: 2.7.1 -> 3.0.0; rename to arbitre
-Date: Fri, 18 Dec 2026 03:16:53 +0000
-Message-ID: <604031.c7828950092@nixpkgs.nixlore.dev>
+Date: Fri, 18 Dec 2026 03:21:29 +0000
+Message-ID: <604031.c7829037546@nixpkgs.nixlore.dev>
 In-Reply-To: <604031@nixpkgs.nixlore.dev>
 References: <604031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604031#issuecomment-7828950092
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604031#issuecomment-7829037546
+X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218031653.i7D6kxN0QhUHCQf_bsGE2U5-3WjRMDpBypVPU-kLUNI@z>
+Message-ID: <20261218032129.PwSBFtAGG1dgxmtcsXLuxU8JzDBU5YRghRw2xgJnKqg@z>
 
-https://github.com/user-attachments/assets/0702b0d2-9b1d-4e53-b6e5-5bdf6bb6fa09
+> [#604031 (comment)](https://github.com/NixOS/nixpkgs/pull/604031#event-39801361640) @dmfrpro is there something I should know about?
+
+I'm working on upstreaming userspace stack for qualcomm laptops (fastrpc, VA driver, TEE stack, LLM inference stack including llama-cpp backend for qcom Hexagon) and don't understand do I actually have right to open projects and "tracking" issues as a regular member?
+
+I'd be glad if you give some advices regarding this kind of platform upstreaming which looks similar to projects like nixos-cuda
