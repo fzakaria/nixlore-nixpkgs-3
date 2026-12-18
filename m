@@ -1,55 +1,385 @@
-From: "Jerryx0709" <Jerryx0709@users.noreply.github.com>
+From: "Jerryx0709" <hujerryx77@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vinegar: split with fhs wrapped version
-Date: Fri, 18 Dec 2026 17:38:48 +0000
-Message-ID: <604321@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vinegar: split with fhs wrapped version
+Date: Fri, 18 Dec 2026 17:38:49 +0000
+Message-ID: <604321.patch.c02c2176bf7a@nixpkgs.nixlore.dev>
+In-Reply-To: <604321@nixpkgs.nixlore.dev>
+References: <604321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604321/commits/c02c2176bf7a7e70801895faabc89b7ecfa51fca
 X-GitHub-Login: Jerryx0709
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Splits the package `vinegar` into `vinegar-unwrapped` and `vinegar`. With the new `vinegar` package wrapped with `buildFHSEnv` as suggested by @effects3d (upstream maintainer of the kombucha patches).
-
-Not sure if this is the optimal way to do this as the package `vinegar-unwrapped` needs the user to supply themselves a wine build for studio to work. I couldn't find enough documentation about this.
-
-Both packages builded on x86_64-linux and `vinegar` was tested and working.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604321
-base-commit: 32b40177b8fac30a89cc4b8cf1ef5117bedb1946
+ pkgs/by-name/vi/vinegar-unwrapped/package.nix | 116 +++++++++
+ pkgs/by-name/vi/vinegar/package.nix           | 231 +++---------------
+ 2 files changed, 153 insertions(+), 194 deletions(-)
+ create mode 100644 pkgs/by-name/vi/vinegar-unwrapped/package.nix
+
+diff --git a/pkgs/by-name/vi/vinegar-unwrapped/package.nix b/pkgs/by-name/vi/vinegar-unwrapped/package.nix
+new file mode 100644
+index 000000000000..44244c678774
+--- /dev/null
++++ b/pkgs/by-name/vi/vinegar-unwrapped/package.nix
+@@ -0,0 +1,116 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  glib,
++  makeBinaryWrapper,
++  pkg-config,
++  cairo,
++  gdk-pixbuf,
++  graphene,
++  gtk4,
++  libadwaita,
++  pango,
++  vulkan-headers,
++  vulkan-loader,
++  symlinkJoin,
++  nix-update-script,
++  gettext,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "vinegar-unwrapped";
++  version = "1.9.4";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "vinegarhq";
++    repo = "vinegar";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-5RwRiHVOYxMBL92Z8H+0VxJtz6Y7yXpv70UqesLINCk=";
++  };
++
++  vendorHash = "sha256-kS8awIGI5xHY4i7hvKMLcZKdMiFaoirokd3TSpMbC8c=";
++
++  nativeBuildInputs = [
++    glib
++    makeBinaryWrapper
++    pkg-config
++    gettext
++  ];
++
++  buildInputs = [
++    cairo
++    gdk-pixbuf
++    glib.out
++    graphene
++    gtk4
++    libadwaita
++    pango.out
++    vulkan-headers
++    vulkan-loader
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    make PREFIX=$out
++
++    runHook postBuild
++  '';
++
++  # We don't have buildGoDir and $exclude due to the Makefile skipping the default Go build phase
++  checkPhase = ''
++    runHook preCheck
++
++    GOFLAGS=''${GOFLAGS//-trimpath/} go test ./...
++
++    runHook postCheck
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    make PREFIX=$out install
++
++    runHook postInstall
++  '';
++
++  postInstall = ''
++    wrapProgram $out/bin/vinegar \
++      --set-default PUREGOTK_LIB_FOLDER ${finalAttrs.passthru.libraryPath}/lib
++  '';
++
++  passthru = {
++    libraryPath = symlinkJoin {
++      name = "vinegar-puregotk-lib-folder";
++      paths = [
++        cairo
++        gdk-pixbuf
++        glib.out
++        graphene
++        gtk4
++        libadwaita
++        pango.out
++        vulkan-loader
++      ];
++    };
++
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    changelog = "https://github.com/vinegarhq/vinegar/releases/tag/v${finalAttrs.version}";
++    description = "Open-source, minimal, configurable, fast bootstrapper for running Roblox Studio on Linux";
++    homepage = "https://github.com/vinegarhq/vinegar";
++    license = lib.licenses.gpl3Only;
++    mainProgram = "vinegar";
++    maintainers = with lib.maintainers; [
++      HeitorAugustoLN
++      jerryx77
++    ];
++    platforms = [ "x86_64-linux" ];
++    sourceProvenance = [ lib.sourceTypes.fromSource ];
++  };
++})
+diff --git a/pkgs/by-name/vi/vinegar/package.nix b/pkgs/by-name/vi/vinegar/package.nix
+index 67923fd8a192..148e47aaf627 100644
+--- a/pkgs/by-name/vi/vinegar/package.nix
++++ b/pkgs/by-name/vi/vinegar/package.nix
+@@ -1,201 +1,44 @@
+ {
+   lib,
+-  buildGoModule,
+-  wine64Packages,
+-  fetchFromGitHub,
+-  glib,
+-  makeBinaryWrapper,
+-  pkg-config,
+-  cairo,
+-  gdk-pixbuf,
+-  graphene,
+-  gtk4,
+-  libadwaita,
+-  libGL,
+-  libxkbcommon,
+-  pango,
+-  vulkan-headers,
+-  vulkan-loader,
+-  wayland,
+-  winetricks,
+-  libxfixes,
+-  libxcursor,
+-  libx11,
+-  symlinkJoin,
+-  nix-update-script,
+-  gettext,
+-  fetchurl,
++  buildFHSEnv,
++  vinegar-unwrapped,
+ }:
+-let
+-  # Based on wine 11.22
+-  kombuchaPatches = fetchFromGitHub {
+-    name = "kombucha";
+-    owner = "vinegarhq";
+-    repo = "kombucha";
+-    tag = "20261213220021";
+-    hash = "sha256-jO62tbmR9p+3wJK7/Tbtnx5/Px/cn0u9Tf9hgjM9jDQ=";
+-    meta.license = lib.licenses.lgpl21Only;
+-  };
+ 
+-  wineVersion = "11.22";
+-
+-  wine =
+-    (wine64Packages.unstable.override {
+-      dbusSupport = true;
+-      embedInstallers = true;
+-      pulseaudioSupport = true;
+-      x11Support = true;
+-      waylandSupport = true;
+-      alsaSupport = false;
+-    }).overrideAttrs
+-      (oldAttrs: {
+-        # Match upstream wine release for this kombucha release.
+-        # Upstream devs downgraded wine 11.23 to 11.22 due to "a regression that would need further investigation"
+-        # https://github.com/vinegarhq/kombucha/commit/7e443243989571011fe1937458a843b33429f978
+-        version = wineVersion;
+-        src = fetchurl {
+-          url = "https://dl.winehq.org/wine/source/11.x/wine-${wineVersion}.tar.xz";
+-          hash = "sha256-8XLpwb5z6GIFferh8OA86VkZmGxd+KGOHAgpw0hjye4=";
+-        };
+-
+-        # https://github.com/vinegarhq/kombucha/blob/20261129140919/.github/workflows/build.yml
+-        configureFlags =
+-          lib.remove "--enable-win64" (oldAttrs.configureFlags or [ ])
+-          ++ import ./kombucha-configure-flags.nix;
+-        patches =
+-          oldAttrs.patches or [ ]
+-          ++ map (name: "${kombuchaPatches}/patches/${name}") [
+-            "0001-winex11.drv-Move-Xfixes-extension-query-to-process_a.patch"
+-            "0002-winex11-Use-XFixes-to-hide-cursor-before-warping-it.patch"
+-            "0003-explorer-Enable-virtual-desktop-shell-by-default.patch"
+-            "0004-ntdll-Add-kombucha_hacks.patch"
+-            "0005-ntdll-HACK-Search-for-ucrtbase-using-common-rules.patch"
+-            "0006-ntdll-Keep-more-LFH-block-groups-alive.patch"
+-            "0007-ntdll-Use-default-loadorder-for-DXVK-DLLs.patch"
+-            "0008-server-wineboot-Remove-syswow64-support-and-unnecess.patch"
+-            "0009-win32u-Don-t-load-bitmap-only-TTF-fonts-without-bitm.patch"
+-            "0010-wine.inf-Add-KombuchaOverrides.patch"
+-            "0011-wineboot-Add-WINEBOOT_HIDE_DIALOG-environment-variab.patch"
+-            "0012-winex11-Raise-hidden-windows-above-siblings-in-virtu.patch"
+-            "0013-winex11.drv-Use-the-Win32-move-loop-under-Xwayland.patch"
+-            "0014-winex11.drv-Don-t-let-the-WM-override-a-withdrawn-de.patch"
+-            "0015-winex11.drv-Lock-the-cursor-under-Xwayland-when-it-s.patch"
+-            "0016-wined3d-Detach-GL-contexts-from-destroyed-swapchains.patch"
+-          ];
+-      });
+-in
+-buildGoModule (finalAttrs: {
++buildFHSEnv {
+   pname = "vinegar";
+-  version = "1.9.4";
+-
+-  __structuredAttrs = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "vinegarhq";
+-    repo = "vinegar";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-5RwRiHVOYxMBL92Z8H+0VxJtz6Y7yXpv70UqesLINCk=";
+-  };
+-
+-  vendorHash = "sha256-kS8awIGI5xHY4i7hvKMLcZKdMiFaoirokd3TSpMbC8c=";
+-
+-  nativeBuildInputs = [
+-    glib
+-    makeBinaryWrapper
+-    pkg-config
+-    gettext
+-  ];
+-
+-  buildInputs = [
+-    cairo
+-    gdk-pixbuf
+-    glib.out
+-    graphene
+-    gtk4
+-    libadwaita
+-    libGL
+-    libxkbcommon
+-    pango.out
+-    vulkan-headers
+-    vulkan-loader
+-    wayland
+-    wine
+-    winetricks
+-    libx11
+-    libxcursor
+-    libxfixes
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace internal/config/config.go \
+-      --replace-fail 'cfg.Studio.WineRoot = dirs.WinePath' 'cfg.Studio.WineRoot = "${wine}"'
+-  '';
+-
+-  buildPhase = ''
+-    runHook preBuild
+-
+-    make PREFIX=$out
+-
+-    runHook postBuild
+-  '';
+-
+-  # We don't have buildGoDir and $exclude due to the Makefile skipping the default Go build phase
+-  checkPhase = ''
+-    runHook preCheck
+-
+-    GOFLAGS=''${GOFLAGS//-trimpath/} go test ./...
+-
+-    runHook postCheck
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    make PREFIX=$out install
+-
+-    runHook postInstall
+-  '';
++  inherit (vinegar-unwrapped) version meta;
++
++  runScript = lib.getExe vinegar-unwrapped;
++
++  targetPkgs =
++    pkgs: with pkgs; [
++      vinegar-unwrapped
++      dbus
++      fontconfig
++      freetype
++      gnutls
++      libglvnd
++      libpulseaudio
++      libunwind
++      libv4l
++      SDL2
++      udev
++      vulkan-loader
++      libx11
++      libxcomposite
++      libxcursor
++      libxext
++      libxfixes
++      libxi
++      libxrandr
++      libxrender
++      libxkbcommon
++      wayland
++      xkeyboard-config
++    ];
+ 
+-  postInstall = ''
+-    wrapProgram $out/bin/vinegar \
+-      --prefix PATH : ${
+-        lib.makeBinPath [
+-          wine
+-          winetricks
+-        ]
+-      } \
+-      --set-default PUREGOTK_LIB_FOLDER ${finalAttrs.passthru.libraryPath}/lib
++  extraInstallCommands = ''
++    ln -s ${vinegar-unwrapped}/share $out/share
++    ln -s ${vinegar-unwrapped}/lib $out/lib
+   '';
+-
+-  passthru = {
+-    libraryPath = symlinkJoin {
+-      name = "vinegar-puregotk-lib-folder";
+-      paths = [
+-        cairo
+-        gdk-pixbuf
+-        glib.out
+-        graphene
+-        gtk4
+-        libadwaita
+-        pango.out
+-        vulkan-loader
+-      ];
+-    };
+-
+-    updateScript = nix-update-script { };
+-  };
+-
+-  meta = {
+-    changelog = "https://github.com/vinegarhq/vinegar/releases/tag/v${finalAttrs.version}";
+-    description = "Open-source, minimal, configurable, fast bootstrapper for running Roblox Studio on Linux";
+-    homepage = "https://github.com/vinegarhq/vinegar";
+-    license = lib.licenses.gpl3Only;
+-    mainProgram = "vinegar";
+-    maintainers = with lib.maintainers; [
+-      HeitorAugustoLN
+-      jerryx77
+-    ];
+-    platforms = [ "x86_64-linux" ];
+-    sourceProvenance = [ lib.sourceTypes.fromSource ];
+-  };
+-})
++}
