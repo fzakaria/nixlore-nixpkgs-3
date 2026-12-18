@@ -1,64 +1,51 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clash-rs: 0.12.0 -> 0.13.0
-Date: Sun, 13 Dec 2026 01:32:26 +0000
-Message-ID: <601629.patch.5b570f36b20b@nixpkgs.nixlore.dev>
-In-Reply-To: <601629@nixpkgs.nixlore.dev>
-References: <601629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librenms: 26.10.2 -> 26.12.1
+Date: Fri, 18 Dec 2026 01:03:30 +0000
+Message-ID: <604017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601629/commits/5b570f36b20b28e9514cce1250d8ecea479982a5
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604017
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clash-rs/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Diff: https://github.com/librenms/librenms/compare/26.10.2...26.12.1
 
-diff --git a/pkgs/by-name/cl/clash-rs/package.nix b/pkgs/by-name/cl/clash-rs/package.nix
-index 85af076f57c0..8928e6313b31 100644
---- a/pkgs/by-name/cl/clash-rs/package.nix
-+++ b/pkgs/by-name/cl/clash-rs/package.nix
-@@ -16,13 +16,13 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "clash-rs";
--  version = "0.12.0";
-+  version = "0.13.0";
- 
-   src = fetchFromGitHub {
--    owner = "Watfaq-legacy";
-+    owner = "oxi-proxy";
-     repo = "clash-rs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FH0Y8KzAEYX4pJs19ycxGfMS6pY/Ln0NbsxAvBxBCz0=";
-+    hash = "sha256-cHfstAr56xT8bRRFGdJnFxQbzAE6R1hCHuAz6Dx/Vqc=";
-   };
- 
-   patches = [
-@@ -30,13 +30,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     ./skip-npm-ci.patch
-   ];
- 
--  cargoHash = "sha256-RNtseWMb9AXLiV2eoGjjrA2swV+QDm617+Ynxplcu7k=";
-+  cargoHash = "sha256-h9x6jKbXcD5sK7qmH1VlWptmY+5J8PbQT2juYPyBD20=";
- 
-   npmDeps = fetchNpmDeps {
-     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
-     inherit (finalAttrs) src;
-     sourceRoot = "${finalAttrs.src.name}/clash-dashboard";
--    hash = "sha256-qqPp+AA+UTXczM42q3yxUkYb96H9cfCaBVGMI+Zn2vU=";
-+    hash = "sha256-/OwUSOcT13yfWImq+K3zG/CKnry0LAXJxwF/cwWt6QQ=";
-   };
- 
-   npmRoot = "clash-dashboard";
-@@ -88,7 +88,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   meta = {
-     description = "Custom protocol, rule based network proxy software";
--    homepage = "https://github.com/Watfaq-legacy/clash-rs";
-+    homepage = "https://docs.oxi-proxy.dev/clash/";
-     mainProgram = "clash";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ aaronjheng ];
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604017
+base-commit: 1319ce1b1b5282da594397b2d3c4d6aa14321ee7
