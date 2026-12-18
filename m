@@ -1,28 +1,32 @@
-From: "f2k1de" <f2k1de@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] schildi-revenge: 26.10.26 -> 26.12.18
-Date: Fri, 18 Dec 2026 16:21:50 +0000
-Message-ID: <604259.c7846417474@nixpkgs.nixlore.dev>
-In-Reply-To: <604259@nixpkgs.nixlore.dev>
-References: <604259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] element-web-unwrapped, element-desktop: 1.12.33 -> 1.12.38
+Date: Fri, 18 Dec 2026 16:27:50 +0000
+Message-ID: <592161.c7846570415@nixpkgs.nixlore.dev>
+In-Reply-To: <592161@nixpkgs.nixlore.dev>
+References: <592161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604259#issuecomment-7846417474
-X-GitHub-Login: f2k1de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592161#issuecomment-7846570415
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218162150.wFn9BhRb9rxTDaxABPeaP-lzxwyeEr58krYUTJplWy0@z>
 
-## `nixpkgs-review` result
+Could you try adding the following to `element-web-unwrapped`?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```nix
+env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+  NX_DAEMON = "false";
+  NX_ISOLATE_PLUGINS = "false";
+};
+```
 
-Command: `nixpkgs-review pr 604259`
-Commit: `d95bfede8e72eab193f5c13899372707a9eb9c19`
+And changing the build command to:
 
----
-### `x86_64-linux`
+```nix
+faketty pnpm run build --outputStyle=static
+```
 
-  ✅ 1 package built:
+This should avoid potential Nx daemon and plugin socket issues in the Darwin sandbox and make the build logs more readable.
 
-- schildi-revenge
+This worked locally on `aarch64-darwin`, although with sandboxing disabled. We would need another CI run to confirm whether it resolves the sandboxed build failure.
