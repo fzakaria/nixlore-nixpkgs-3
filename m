@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_libglycin:_2.2.3_=E2=86=92_2.2.6?=
-Date: Fri, 18 Dec 2026 07:47:17 +0000
-Message-ID: <599079.closed.1797580037@nixpkgs.nixlore.dev>
-In-Reply-To: <599079@nixpkgs.nixlore.dev>
-References: <599079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf-zsh-plugin: 1.0.0-unstable-2026-11-02 -> 1.0.0-unstable-2026-12-16
+Date: Fri, 18 Dec 2026 07:49:00 +0000
+Message-ID: <603479.c7833989354@nixpkgs.nixlore.dev>
+In-Reply-To: <603479@nixpkgs.nixlore.dev>
+References: <603479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599079
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603479#issuecomment-7833989354
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge
