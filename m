@@ -1,30 +1,30 @@
-From: "VlaDexa" <VlaDexa@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ollama: 0.40.22 -> 0.40.25
-Date: Sat, 19 Dec 2026 22:14:50 +0000
-Message-ID: <604822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.jaraco-path: unbreak on darwin, avoid rebuilds on non-darwin platforms
+Date: Fri, 18 Dec 2026 02:28:21 +0000
+Message-ID: <604032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604822
-X-GitHub-Login: VlaDexa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604032
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219221450.3ppoBg5CoxUxYy-SQC288tDoM7LXZASubsZPqcFp_0Y@z>
+Message-ID: <20261218022821.WHXU4W1s-Af4ypFHdJFYp92SLIfors3bsQOskPIxIQY@z>
 
-Diff: https://github.com/ollama/ollama/compare/v0.40.22...v0.40.25
+Unbreaks yt-dlp on aarch64-darwin.
 
-Changelog: https://github.com/ollama/ollama/releases/tag/v0.40.25
+closes https://github.com/NixOS/nixpkgs/pull/585954
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -50,5 +50,5 @@ Changelog: https://github.com/ollama/ollama/releases/tag/v0.40.25
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604822
-base-commit: 443a1647d4ac96602cef5dbc306f40c774b8194c
+GitHub: https://github.com/NixOS/nixpkgs/pull/604032
+base-commit: 8039c7d3e7b459747b46f10e09ccaa2792f45583
