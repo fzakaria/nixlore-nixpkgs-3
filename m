@@ -1,15 +1,17 @@
-From: "LQR471814" <LQR471814@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: river-bedload
-Date: Fri, 18 Dec 2026 02:59:09 +0000
-Message-ID: <597153.c7828626898@nixpkgs.nixlore.dev>
-In-Reply-To: <597153@nixpkgs.nixlore.dev>
-References: <597153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbsigntool: backport upstream patch for openssl providers
+Date: Fri, 18 Dec 2026 03:00:30 +0000
+Message-ID: <602562.r6404013266@nixpkgs.nixlore.dev>
+In-Reply-To: <602562@nixpkgs.nixlore.dev>
+References: <602562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597153#issuecomment-7828626898
-X-GitHub-Login: LQR471814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602562#pullrequestreview-6404013266
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like [river-bedload](https://git.sr.ht/~novakane/river-bedload) itself is no longer maintained and has been out of sync with changes to Wayland libs for a while so I think it is fine to drop it.
+Approved.
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
