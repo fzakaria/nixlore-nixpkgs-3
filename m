@@ -1,19 +1,39 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "0x7A6B2E63" <0x7A6B2E63@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 8.38.0 -> 8.39.2
-Date: Fri, 18 Dec 2026 23:35:37 +0000
-Message-ID: <604255.r6419701494@nixpkgs.nixlore.dev>
-In-Reply-To: <604255@nixpkgs.nixlore.dev>
-References: <604255@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zxc: init at v1.1.0
+Date: Fri, 18 Dec 2026 23:35:48 +0000
+Message-ID: <604449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604255#pullrequestreview-6419701494
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604449
+X-GitHub-Login: 0x7A6B2E63
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+zxc v1.1.0 - Lossless compression C library built for ultra-fast decode. Developed by [@hellobertrand](https://github.com/hellobertrand).
 
-Approved automatically on behalf of @iamanaws (78835633) following the successful run of `nixpkgs-review` ([Logs](https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/50391532465/attempts/2))
+I propose myself as a maintainer.
 
-Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [X] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604449
+base-commit: 044ee9dd9daa8f47de8c165167c9a7ddd75fe89e
