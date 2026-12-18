@@ -1,91 +1,52 @@
-From: "Perchun Pak" <git@perchun.it>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] t3code: sort package arguments
-Date: Fri, 18 Dec 2026 19:22:45 +0000
-Message-ID: <604362.patch.48a7e203b42b@nixpkgs.nixlore.dev>
-In-Reply-To: <604362@nixpkgs.nixlore.dev>
-References: <604362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ttf-indic: use installFonts, finalAttrs
+Date: Fri, 18 Dec 2026 22:57:52 +0000
+Message-ID: <604438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604362/commits/48a7e203b42b875d61267a3ba2fb664bd6f0116d
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604438
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218225752.eUsogioTvM77HK_5fAkzGDAR6LBO-KM970WqwCrhAZI@z>
+
+## Things done
+
+- https://github.com/NixOS/nixpkgs/issues/495640
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/t3/t3code/unwrapped.nix | 46 ++++++++++++++--------------
- 1 file changed, 23 insertions(+), 23 deletions(-)
-
-diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwrapped.nix
-index 3c3e6b56ab07..8bcc802cca6c 100644
---- a/pkgs/by-name/t3/t3code/unwrapped.nix
-+++ b/pkgs/by-name/t3/t3code/unwrapped.nix
-@@ -1,35 +1,21 @@
- {
-+  lib,
-+  alsa-lib,
-+  at-spi2-core,
-+  cacert,
-   cctools,
-   copyDesktopItems,
-+  dbus,
-   electron_44,
-+  expat,
-   fetchFromGitHub,
-+  fetchPnpmDeps,
-+  glib,
-   installShellFiles,
-   jq,
--  lib,
-+  libgbm,
-   libicns,
-   libsecret,
--  makeBinaryWrapper,
--  makeDesktopItem,
--  nix-update-script,
--  node-gyp,
--  nodejs_26,
--  pkg-config,
--  python3,
--  spdx-license-list-data,
--  stdenv,
--  writeDarwinBundle,
--  xcbuild,
--  fetchPnpmDeps,
--  pnpm_12,
--  pnpmConfigHook,
--  pnpmBuildHook,
--  cacert,
--  alsa-lib,
--  at-spi2-core,
--  dbus,
--  expat,
--  glib,
--  libgbm,
-   libx11,
-   libxcb,
-   libxcomposite,
-@@ -38,9 +24,23 @@
-   libxfixes,
-   libxkbcommon,
-   libxrandr,
-+  makeBinaryWrapper,
-+  makeDesktopItem,
-+  nix-update-script,
-+  node-gyp,
-+  nodejs_26,
-   nspr,
-   nss,
-+  pkg-config,
-+  pnpmBuildHook,
-+  pnpmConfigHook,
-+  pnpm_12,
-+  python3,
-+  spdx-license-list-data,
-+  stdenv,
-   systemd,
-+  writeDarwinBundle,
-+  xcbuild,
- }:
- 
- stdenv.mkDerivation (
+GitHub: https://github.com/NixOS/nixpkgs/pull/604438
+base-commit: 8ac91319e85142e36882c2bd7188850690198c97
