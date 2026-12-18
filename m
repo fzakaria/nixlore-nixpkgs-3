@@ -1,126 +1,15 @@
-From: "Ruixi-rebirth" <ruixirebirth@gmail.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] binance: init at 2.6.1
-Date: Fri, 18 Dec 2026 16:32:02 +0000
-Message-ID: <604289.patch.82433b16314a@nixpkgs.nixlore.dev>
-In-Reply-To: <604289@nixpkgs.nixlore.dev>
-References: <604289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo: make patchable
+Date: Fri, 18 Dec 2026 16:32:37 +0000
+Message-ID: <604220.c7846690848@nixpkgs.nixlore.dev>
+In-Reply-To: <604220@nixpkgs.nixlore.dev>
+References: <604220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604289/commits/82433b16314ad9e93e66e8a72dc181bd667c92d4
-X-GitHub-Login: Ruixi-rebirth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604220#issuecomment-7846690848
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/binance/package.nix | 101 ++++++++++++++++++++++++++++
- 1 file changed, 101 insertions(+)
- create mode 100644 pkgs/by-name/bi/binance/package.nix
-
-diff --git a/pkgs/by-name/bi/binance/package.nix b/pkgs/by-name/bi/binance/package.nix
-new file mode 100644
-index 000000000000..ae552de33f5a
---- /dev/null
-+++ b/pkgs/by-name/bi/binance/package.nix
-@@ -0,0 +1,101 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  dpkg,
-+  autoPatchelfHook,
-+  makeWrapper,
-+  wrapGAppsHook3,
-+  procps,
-+  alsa-lib,
-+  at-spi2-core,
-+  gtk3,
-+  libgbm,
-+  libglvnd,
-+  libnotify,
-+  libsecret,
-+  libxscrnsaver,
-+  libxtst,
-+  nss,
-+  xdg-utils,
-+  commandLineArgs ? "",
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "binance";
-+  version = "2.6.1";
-+
-+  src = fetchurl {
-+    url = "https://download.binance.com/desktop/linux/production/binance-${finalAttrs.version}-amd64-linux.deb";
-+    hash = "sha512-plYOMx1lt+/esU8bRVmNVNmtJCoZalaPCPkoDUlrGV7TzeRfZ2xeVzSem0HJYfGsLSZCZ7OY/w4EGbAE1IFmPA==";
-+  };
-+
-+  nativeBuildInputs = [
-+    dpkg
-+    autoPatchelfHook
-+    makeWrapper
-+    wrapGAppsHook3
-+  ];
-+
-+  buildInputs = [
-+    stdenv.cc.cc.lib
-+    alsa-lib
-+    at-spi2-core
-+    gtk3
-+    libgbm
-+    libsecret
-+    libxscrnsaver
-+    libxtst
-+    nss
-+  ];
-+
-+  runtimeDependencies = [
-+    libglvnd
-+    libnotify
-+  ];
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+  dontWrapGApps = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin $out/lib/binance $out/share
-+    cp -r opt/Binance/* $out/lib/binance/
-+    cp -r usr/share/* $out/share/
-+
-+    # Disable built-in auto-updater.
-+    rm -f "$out/lib/binance/resources/app-update.yml" \
-+      "$out/lib/binance/resources/package-type"
-+
-+    substituteInPlace "$out/share/applications/binance.desktop" \
-+      --replace-fail "/opt/Binance/binance" "$out/bin/binance"
-+
-+    runHook postInstall
-+  '';
-+
-+  postFixup = ''
-+    makeWrapper "$out/lib/binance/binance" "$out/bin/binance" \
-+      "''${gappsWrapperArgs[@]}" \
-+      --suffix PATH : "${
-+        lib.makeBinPath [
-+          # Used at runtime for periodic resource monitoring
-+          procps
-+          xdg-utils
-+        ]
-+      }" \
-+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
-+      --add-flags ${lib.escapeShellArg commandLineArgs}
-+  '';
-+
-+  meta = {
-+    description = "Binance Desktop Application";
-+    homepage = "https://www.binance.com/";
-+    mainProgram = "binance";
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ Ruixi-rebirth ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+})
+in favor of https://github.com/NixOS/nixpkgs/pull/604233
