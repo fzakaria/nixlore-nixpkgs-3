@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "xqtc161" <xqtc161@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] Merge branch 'staging-nixos' into staging-next
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.a4109c5b7b36@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ziglint: 0.9.0 -> 0.11.1
+Date: Fri, 18 Dec 2026 18:06:21 +0000
+Message-ID: <604086.c7849143758@nixpkgs.nixlore.dev>
+In-Reply-To: <604086@nixpkgs.nixlore.dev>
+References: <604086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/a4109c5b7b36f1caa02087b755947a9f32e72dd2
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604086#issuecomment-7849143758
+X-GitHub-Login: xqtc161
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a4109c5b7b36f1caa02087b755947a9f32e72dd2 is a merge and has no patch of its own.]
+Thanks for submitting this. I was quite busy the past couple of days and missed the new releases.
