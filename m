@@ -1,52 +1,30 @@
-From: "naderhaj" <naderhaj@users.noreply.github.com>
+From: "Nader Hajlaoui" <hajlaoui.nader@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tmuxPlugins.yank: add naderhaj to maintainers
-Date: Fri, 18 Dec 2026 10:38:36 +0000
-Message-ID: <604144@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tmuxPlugins.yank: add naderhaj to maintainers
+Date: Fri, 18 Dec 2026 10:38:37 +0000
+Message-ID: <604144.patch.af0468c6cf82@nixpkgs.nixlore.dev>
+In-Reply-To: <604144@nixpkgs.nixlore.dev>
+References: <604144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604144/commits/af0468c6cf825154c8010fa76a7f5a01ae833fd7
 X-GitHub-Login: naderhaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I use this plugin daily on `aarch64-darwin`
-
-## Things done
-I added myself as a maintainer. I started looking at #603086
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604144
-base-commit: 19bc851a345b0d34ee3a68a3a3361f70028841ad
+ pkgs/misc/tmux-plugins/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+index fd3dd8ad4357..715f7bd5f6a2 100644
+--- a/pkgs/misc/tmux-plugins/default.nix
++++ b/pkgs/misc/tmux-plugins/default.nix
+@@ -1325,6 +1325,7 @@ in
+     };
+     meta = {
+       homepage = "https://github.com/tmux-plugins/tmux-yank";
++      maintainers = with lib.maintainers; [ naderhaj ];
+     };
+   };
+ 
