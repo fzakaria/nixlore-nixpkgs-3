@@ -1,48 +1,59 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "rachalaraj" <rachalaraj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpac-unstable: migrate override wrapper to by-name
-Date: Fri, 18 Dec 2026 16:04:07 +0000
-Message-ID: <604269.patch.56adf3b449c5@nixpkgs.nixlore.dev>
-In-Reply-To: <604269@nixpkgs.nixlore.dev>
-References: <604269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] caelestia-shell: 2.5.0 -> 2.6.0
+Date: Fri, 18 Dec 2026 16:04:32 +0000
+Message-ID: <604270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604269/commits/56adf3b449c5c9b8cf1d3ca0ce1f78a010347bd8
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604270
+X-GitHub-Login: rachalaraj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gp/gpac-unstable/package.nix | 7 +++++++
- pkgs/top-level/all-packages.nix           | 4 ----
- 2 files changed, 7 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/by-name/gp/gpac-unstable/package.nix
+Updates `caelestia-shell` from 2.5.0 to 2.6.0.
 
-diff --git a/pkgs/by-name/gp/gpac-unstable/package.nix b/pkgs/by-name/gp/gpac-unstable/package.nix
-new file mode 100644
-index 000000000000..463d69762e48
---- /dev/null
-+++ b/pkgs/by-name/gp/gpac-unstable/package.nix
-@@ -0,0 +1,7 @@
-+{
-+  gpac,
-+}:
-+
-+gpac.override {
-+  releaseChannel = "unstable";
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 399c3cb87b32..504d4f204e0d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9808,10 +9808,6 @@ with pkgs;
-     withData = true;
-   };
- 
--  gpac-unstable = callPackage ../by-name/gp/gpac/package.nix {
--    releaseChannel = "unstable";
--  };
--
-   clipse-x11 = callPackage ../by-name/cl/clipse/package.nix {
-     enableWayland = false;
-     enableX11 = true;
+[Upstream release notes](https://github.com/caelestia-dots/shell/releases/tag/v2.6.0)
+
+This release adds video wallpaper support and Visage face authentication.
+The new media code needs Qt Multimedia at build time and runtime, so I added `qt6.qtmultimedia` to the plugin and shell inputs.
+I also patch the new `assets/pam.d/visage` file to use `/run/current-system/sw/lib/security/pam_visage.so`, matching the existing `fprint` and `howdy` patches.
+
+I built the package and its reverse dependencies `airlock` and `flightdeck` on `x86_64-linux`, and `caelestia-shell --version` runs.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604270
+base-commit: c07e0e3f01bc17f8be24dc6bb4a783472827aa70
