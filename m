@@ -1,12 +1,12 @@
 From: "Tom Hesse" <contact@tomhesse.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] radarr: add package_info, let Nix handle updates
-Date: Fri, 18 Dec 2026 19:58:05 +0000
-Message-ID: <604374.patch.d73a30282407@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] prowlarr: add package_info, let Nix handle updates
+Date: Fri, 18 Dec 2026 19:58:06 +0000
+Message-ID: <604374.patch.efa7430de0e9@nixpkgs.nixlore.dev>
 In-Reply-To: <604374@nixpkgs.nixlore.dev>
 References: <604374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604374/commits/d73a302824076d9ac095bc527e90a842f04d1ddd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604374/commits/efa7430de0e9810f8ef6edd15b4304c14c7660c5
 X-GitHub-Login: tomhesse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,49 +14,30 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude (claude-opus-5-5)
 ---
- nixos/tests/radarr.nix             | 23 +++++++++++++++++------
- pkgs/by-name/ra/radarr/package.nix | 21 ++++++++++++++++-----
- 2 files changed, 33 insertions(+), 11 deletions(-)
+ nixos/tests/prowlarr.nix             |  4 ++++
+ pkgs/by-name/pr/prowlarr/package.nix | 17 ++++++++++++++---
+ 2 files changed, 18 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/radarr.nix b/nixos/tests/radarr.nix
-index 49737485826e..d26fbea97f37 100644
---- a/nixos/tests/radarr.nix
-+++ b/nixos/tests/radarr.nix
-@@ -7,12 +7,23 @@
-   nodes.machine =
-     { pkgs, ... }:
-     {
--      services.radarr.enable = true;
-+      services.radarr = {
-+        enable = true;
-+        settings.auth.apikey = "radarrnixostest";
-+      };
-     };
+diff --git a/nixos/tests/prowlarr.nix b/nixos/tests/prowlarr.nix
+index 7e9a5388f5a4..00c070158c7e 100644
+--- a/nixos/tests/prowlarr.nix
++++ b/nixos/tests/prowlarr.nix
+@@ -25,6 +25,10 @@
+       wait_for_prowlarr()
+       prowlarr_api("tag", """--json '{"label": "migrated"}'""")
  
--  testScript = ''
--    machine.wait_for_unit("radarr.service")
--    machine.wait_for_open_port(7878)
--    machine.succeed("curl --fail http://localhost:7878/")
--  '';
-+  testScript =
-+    { nodes, ... }:
-+    ''
-+      import json
++    with subtest("Prowlarr leaves updates to Nix"):
++      status = json.loads(prowlarr_api("system/status"))
++      assert status["packageUpdateMechanism"] == "external", status
 +
-+      machine.wait_for_unit("radarr.service")
-+      machine.wait_for_open_port(7878)
-+      machine.succeed("curl --fail http://localhost:7878/")
-+
-+      with subtest("Radarr leaves updates to Nix"):
-+        status = json.loads(machine.succeed("curl --fail --header 'X-Api-Key: ${nodes.machine.services.radarr.settings.auth.apikey}' http://localhost:7878/api/v3/system/status"))
-+        assert status["packageUpdateMechanism"] == "external", status
-+    '';
- }
-diff --git a/pkgs/by-name/ra/radarr/package.nix b/pkgs/by-name/ra/radarr/package.nix
-index 485ba66a87f6..14456e86e0b6 100644
---- a/pkgs/by-name/ra/radarr/package.nix
-+++ b/pkgs/by-name/ra/radarr/package.nix
-@@ -12,6 +12,7 @@
+     with subtest("Prowlarr's state moves to a custom data directory"):
+       machine.succeed("systemctl stop prowlarr.service")
+       machine.succeed("mv /var/lib/private/prowlarr /srv/prowlarr")
+diff --git a/pkgs/by-name/pr/prowlarr/package.nix b/pkgs/by-name/pr/prowlarr/package.nix
+index 21b10435c99f..eba62fa50c15 100644
+--- a/pkgs/by-name/pr/prowlarr/package.nix
++++ b/pkgs/by-name/pr/prowlarr/package.nix
+@@ -10,6 +10,7 @@
    fixup-yarn-lock,
    nodejs,
    nixosTests,
@@ -64,36 +45,29 @@ index 485ba66a87f6..14456e86e0b6 100644
    # update script
    writers,
    python3Packages,
-@@ -38,7 +39,7 @@ let
+@@ -37,7 +38,7 @@ let
    };
    rid = dotnetCorePackages.systemToDotnetRid stdenvNoCC.hostPlatform.system;
  in
 -buildDotnetModule {
 +buildDotnetModule (finalAttrs: {
-   pname = "radarr";
+   pname = "prowlarr";
    inherit version src;
  
-@@ -66,13 +67,16 @@ buildDotnetModule {
+@@ -63,8 +64,11 @@ buildDotnetModule {
    postBuild = ''
      yarn --offline run build --env production
    '';
-+  installPath = "${placeholder "out"}/lib/radarr/bin";
++  installPath = "${placeholder "out"}/lib/prowlarr/bin";
 +
-   postInstall =
-     lib.optionalString withFFmpeg ''
--      rm -- "$out/lib/radarr/ffprobe"
--      ln -s -- "$ffprobe" "$out/lib/radarr/ffprobe"
-+      rm -- "$dotnetInstallPath"/ffprobe
-+      ln -s -- "$ffprobe" "$dotnetInstallPath"/ffprobe
-     ''
-     + ''
--      cp -a -- _output/UI "$out/lib/radarr/UI"
-+      cp -a -- _output/UI "$dotnetInstallPath"/UI
-+      cp -- ${finalAttrs.passthru.package_info} "$dotnetInstallPath"/../package_info
-     '';
+   postInstall = ''
+-    cp -a -- _output/UI "$out/lib/prowlarr/UI"
++    cp -a -- _output/UI "$dotnetInstallPath"/UI
++    cp -- ${finalAttrs.passthru.package_info} "$dotnetInstallPath"/../package_info
+   '';
  
    nugetDeps = ./deps.json;
-@@ -154,6 +158,13 @@ buildDotnetModule {
+@@ -141,6 +145,13 @@ buildDotnetModule {
    ];
  
    passthru = {
@@ -101,14 +75,14 @@ index 485ba66a87f6..14456e86e0b6 100644
 +      PackageAuthor = "[NixOS](https://nixos.org)";
 +      PackageVersion = finalAttrs.version;
 +      UpdateMethod = "External";
-+      UpdateMethodMessage = "Radarr is managed by Nix. Update it through your system configuration.";
++      UpdateMethodMessage = "Prowlarr is managed by Nix. Update it through your system configuration.";
 +    };
 +
      tests = {
-       inherit (nixosTests) radarr;
+       inherit (nixosTests) prowlarr;
      };
-@@ -186,4 +197,4 @@ buildDotnetModule {
-     mainProgram = "Radarr";
+@@ -172,4 +183,4 @@ buildDotnetModule {
+     mainProgram = "Prowlarr";
      # platforms inherited from dotnet-sdk.
    };
 -}
