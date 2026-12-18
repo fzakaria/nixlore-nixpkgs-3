@@ -1,17 +1,15 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: claude-code: wrapper's LD_LIBRARY_PATH leaks into every command Claude Code runs and breaks programs built against an older glibc
-Date: Fri, 18 Dec 2026 09:56:59 +0000
-Message-ID: <583171.c7836948761@nixpkgs.nixlore.dev>
-In-Reply-To: <583171@nixpkgs.nixlore.dev>
-References: <583171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] misskey: 2026.10.1 -> 2026.12.0
+Date: Fri, 18 Dec 2026 09:57:14 +0000
+Message-ID: <588477.merged.1797587834@nixpkgs.nixlore.dev>
+In-Reply-To: <588477@nixpkgs.nixlore.dev>
+References: <588477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583171#issuecomment-7836948761
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588477
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm this on x86_64-linux (nixos-unstable at 23bf3288d87f, claude-code 2.1.347, glibc 2.44).
-
-A shorter reproducer that does not need Playwright: in a Claude Code session, `nix shell nixpkgs/nixos-25.05#alsa-utils -c aplay --version` fails because the inherited `libasound.so.2` from alsa-lib 1.2.16.1 needs `GLIBC_2.43`, and with `env -u LD_LIBRARY_PATH` in front it prints the version.
+Merged into master as 6c32a0ec008f236dbb50090e53f6e3b04efd82f5.
