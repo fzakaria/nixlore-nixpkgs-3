@@ -1,38 +1,38 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python3Packages.pylsqpack: 0.3.24 -> 1.0.0
-Date: Fri, 18 Dec 2026 20:42:41 +0000
-Message-ID: <604396.patch.36b931d99b09@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.pylsqpack: 1.0.0 -> 1.1.3
+Date: Fri, 18 Dec 2026 20:42:42 +0000
+Message-ID: <604396.patch.47a90477ee66@nixpkgs.nixlore.dev>
 In-Reply-To: <604396@nixpkgs.nixlore.dev>
 References: <604396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604396/commits/36b931d99b09b08264f433fb4c1bd752e3b783d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604396/commits/47a90477ee66e0baf83df1953cd65c1ab2d1875d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2d571bb2d3e45647e895ddbf630e8b3862a3c37f)
+(cherry picked from commit f32ef3677776ec0e8f1c0ea7563da4e2ac41647c)
 ---
  pkgs/development/python-modules/pylsqpack/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pylsqpack/default.nix b/pkgs/development/python-modules/pylsqpack/default.nix
-index 508a5c81cc99..16e84e80b6c6 100644
+index 16e84e80b6c6..d2105d151e68 100644
 --- a/pkgs/development/python-modules/pylsqpack/default.nix
 +++ b/pkgs/development/python-modules/pylsqpack/default.nix
 @@ -8,12 +8,12 @@
  
  buildPythonPackage rec {
    pname = "pylsqpack";
--  version = "0.3.24";
-+  version = "1.0.0";
+-  version = "1.0.0";
++  version = "1.1.3";
    pyproject = true;
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-jsRV9EYUIo+J441AwbHjeJViDiDsayHjtWL6i3miOJA=";
-+    hash = "sha256-RnStwsgzwccKNkVPV3Tp3vlPwxCeSoRk2ASvKiAwlXo=";
+-    hash = "sha256-RnStwsgzwccKNkVPV3Tp3vlPwxCeSoRk2ASvKiAwlXo=";
++    hash = "sha256-zU3hyRS+I56ZtiUfDAPO7KX+TRncZ7cn6SHc89NYfU0=";
    };
  
    build-system = [ setuptools ];
