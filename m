@@ -1,42 +1,32 @@
 From: "Rishab Garg" <mail@rishab-garg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] Apply suggestion from @connor-grady
-Date: Fri, 18 Dec 2026 02:32:58 +0000
-Message-ID: <604033.patch.21f00e1c7865@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] Apply suggestion from @connor-grady
+Date: Fri, 18 Dec 2026 02:32:59 +0000
+Message-ID: <604033.patch.a27061c1aa71@nixpkgs.nixlore.dev>
 In-Reply-To: <604033@nixpkgs.nixlore.dev>
 References: <604033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604033/commits/21f00e1c786534ce2b97a998150c1023ef43e13a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604033/commits/a27061c1aa71459e73da9f636d4c934487912551
 X-GitHub-Login: RisGar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218023258.Fi5nDgSLOaH5C32iBOkc4DRoZfOo6L5jsHYx_65IBkU@z>
+Message-ID: <20261218023259.7JMHET-eehUsJjELC4iursKm9jvljzveqrGZ-HRIAy4@z>
 
 Co-authored-by: Connor Grady <50903811+connor-grady@users.noreply.github.com>
 ---
- pkgs/by-name/je/jellyfin-mpv-shim/package.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ pkgs/by-name/je/jellyfin-mpv-shim/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/je/jellyfin-mpv-shim/package.nix b/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
-index 62a4f13d6976..b8e99b84020a 100644
+index b8e99b84020a..449211ae7cfb 100644
 --- a/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
 +++ b/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
-@@ -26,13 +26,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     ./darwin-posix-config.patch
-   ];
- 
--  nativeBuildInputs =
--    lib.optionals stdenv.hostPlatform.isLinux [
--      wrapGAppsHook3
--    ]
--    ++ [
--      gobject-introspection
--    ];
-+  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-+    gobject-introspection
-+    wrapGAppsHook3
-+  ];
- 
-   build-system = with python3Packages; [ setuptools ];
- 
+@@ -119,6 +119,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       jojosch
+     ];
+     mainProgram = "jellyfin-mpv-shim";
+-    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    platforms = with lib.platforms; darwin ++ linux;
+   };
+ })
