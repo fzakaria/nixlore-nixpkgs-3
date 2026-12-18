@@ -1,51 +1,63 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] theano: use installFonts, finalAttrs
-Date: Fri, 18 Dec 2026 23:03:04 +0000
-Message-ID: <604440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] theano: use installFonts, finalAttrs
+Date: Fri, 18 Dec 2026 23:03:05 +0000
+Message-ID: <604440.patch.aacf474a6749@nixpkgs.nixlore.dev>
+In-Reply-To: <604440@nixpkgs.nixlore.dev>
+References: <604440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604440/commits/aacf474a6749457ddb86193ec0085fcabc6953a3
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- https://github.com/NixOS/nixpkgs/issues/495640
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604440
-base-commit: 8ac91319e85142e36882c2bd7188850690198c97
+ pkgs/by-name/th/theano/package.nix | 19 ++++++++-----------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/th/theano/package.nix b/pkgs/by-name/th/theano/package.nix
+index 972924099bf8..2d474a958b0c 100644
+--- a/pkgs/by-name/th/theano/package.nix
++++ b/pkgs/by-name/th/theano/package.nix
+@@ -2,27 +2,24 @@
+   lib,
+   stdenvNoCC,
+   fetchzip,
++  installFonts,
+ }:
+ 
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "theano";
+   version = "2.0";
+ 
+   src = fetchzip {
+-    url = "https://github.com/akryukov/theano/releases/download/v${version}/theano-${version}.otf.zip";
++    url = "https://github.com/akryukov/theano/releases/download/v${finalAttrs.version}/theano-${finalAttrs.version}.otf.zip";
+     stripRoot = false;
+     hash = "sha256-9wnwHcRHB+AToOvGwZSXvHkQ8hqMd7Sdl26Ty/IwbPw=";
+   };
+ 
+-  installPhase = ''
+-    runHook preInstall
++  nativeBuildInputs = [ installFonts ];
+ 
+-    mkdir -p $out/share/fonts/opentype
+-    mkdir -p $out/share/doc/${pname}-${version}
+-    cp *.otf $out/share/fonts/opentype
+-    cp *.txt $out/share/doc/${pname}-${version}
+-
+-    runHook postInstall
++  postInstall = ''
++    mkdir -p $out/share/doc/theano-${finalAttrs.version}
++    cp *.txt $out/share/doc/theano-${finalAttrs.version}
+   '';
+ 
+   meta = {
+@@ -35,4 +32,4 @@ stdenvNoCC.mkDerivation rec {
+     license = lib.licenses.ofl;
+     platforms = lib.platforms.all;
+   };
+-}
++})
