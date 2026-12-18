@@ -1,27 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/initrd: add `boot.initrd.credentials`
-Date: Thu, 17 Dec 2026 12:56:48 +0000
-Message-ID: <603760.r6391640711@nixpkgs.nixlore.dev>
+Date: Fri, 18 Dec 2026 02:58:50 +0000
+Message-ID: <603760.r6403999247@nixpkgs.nixlore.dev>
 In-Reply-To: <603760@nixpkgs.nixlore.dev>
 References: <603760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603760#pullrequestreview-6391640711
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603760#pullrequestreview-6403999247
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217125648.oPV2ScYIj023yA8CN_T4XGQjlzJtAIHc-AFklsz-qpA@z>
+Message-ID: <20261218025850.wA8STL9Q2dWHuG-va2FwwbogLb8pN0Bm0WnJNzlTspQ@z>
 
-Thanks for contributing to the documentation.
+Changes requested.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+We usually go about this via a deprecation phase, I fully agree that initrd """secrets""" have to go nonetheless, but I think boot-critical items deserve a full deprecation cycle for 27.05 (we are at the start, so it's the time to land this) *then* we remove them for 27.11. All of that should be communicated from the get-go.
