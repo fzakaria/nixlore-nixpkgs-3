@@ -1,16 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] music-assistant: 2.10.16 -> 2.11.0
-Date: Thu, 17 Dec 2026 23:43:15 +0000
-Message-ID: <568727.reopened.1797550995@nixpkgs.nixlore.dev>
-In-Reply-To: <568727@nixpkgs.nixlore.dev>
-References: <568727@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_rocmPackages_7.2.3_=E2=86=92_10.1?=
+Date: Fri, 18 Dec 2026 02:36:00 +0000
+Message-ID: <563157.c7828229785@nixpkgs.nixlore.dev>
+In-Reply-To: <563157@nixpkgs.nixlore.dev>
+References: <563157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563157#issuecomment-7828229785
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217234315.u1AxZqHDRpLLStq7iYjp79_YHAAeLBrssx-H2AVKbP8@z>
 
-Reopened.
+https://github.com/NixOS/nixpkgs/pull/598757 progresses. Follow up work:
+- run a 10.1 update and added llvm work to support llvm 24 base version on llvm 23
+- run a 10.2 update on the 10.1 update (maybe same PR, different commits)
+- https://github.com/NixOS/nixpkgs/pull/600067 -> requires a different change to work for /10, enable `rocshmem` for `rccl` 
+- ollama update to allow building against 10 (ollama did not support 10 when the work started)
+- torch update to allow working with 10
+- vllm and related packages update to 10 support
+  - https://github.com/NixOS/nixpkgs/pull/600068
+  - https://github.com/NixOS/nixpkgs/pull/592609 (seems to make assumptions about flydsl being present)
+- `spirv` support via `spirv-llvm-translator` rocm fork
+- test fixes for `hipblaslt`, `rocfft`, `hipfft` https://github.com/NixOS/nixpkgs/pull/598757#issuecomment-7684343809
