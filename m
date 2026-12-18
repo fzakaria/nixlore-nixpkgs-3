@@ -1,20 +1,30 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jactionlint: 2.7.1 -> 3.0.0; rename to arbitre
-Date: Fri, 18 Dec 2026 02:47:07 +0000
-Message-ID: <604031.c7828422931@nixpkgs.nixlore.dev>
-In-Reply-To: <604031@nixpkgs.nixlore.dev>
-References: <604031@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_rocmPackages_7.2.3_=E2=86=92_10.1?=
+Date: Fri, 18 Dec 2026 02:36:00 +0000
+Message-ID: <563157.c7828229785@nixpkgs.nixlore.dev>
+In-Reply-To: <563157@nixpkgs.nixlore.dev>
+References: <563157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604031#issuecomment-7828422931
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563157#issuecomment-7828229785
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218024707.JJ_1NFM5uemG5RuoNfXiIiULGwAJdm_7AwJJ4nLzkQo@z>
+Message-ID: <20261218023600.Pa2-T-4Q5CZDahkt_qxWwd12_3VMIVpBhfQ5zOa09_M@z>
 
-> I'll do a PR upstream
-
-I cannot because [it's restricted](https://github.com/jdx/arbitre/pulls), but I created jdx/arbitre#438 instead
-
-_**Edit**: added https://github.com/NixOS/nixpkgs/blob/fd5bd028369c002d9e50e431dcb9311a32550dd0/pkgs/by-name/ar/arbitre/package.nix#L45-L49 so it passes for now, will remove it as soon as it's fixed_
+https://github.com/NixOS/nixpkgs/pull/598757 progresses. Follow up work:
+- run a 10.1 update and added llvm work to support llvm 24 base version on llvm 23
+- run a 10.2 update on the 10.1 update (maybe same PR, different commits)
+- https://github.com/NixOS/nixpkgs/pull/600067 -> requires a different change to work for /10, enable `rocshmem` for `rccl` 
+- ollama update to allow building against 10 (ollama does not currently support 10 officially)
+- torch/torchcodec update to allow working with 10
+- vllm and related packages update to 10 support
+  - https://github.com/NixOS/nixpkgs/pull/600068
+  - https://github.com/NixOS/nixpkgs/pull/592609 (seems to make assumptions about flydsl being present)
+- opensplat update to allow working with 10 
+- `spirv` support via `spirv-llvm-translator` rocm fork
+- test fixes for `hipblaslt`, `rocfft`, `hipfft` https://github.com/NixOS/nixpkgs/pull/598757#issuecomment-7684343809 
+- https://github.com/NixOS/nixpkgs/pull/602167 merge in full removal of extended isa support
+- https://github.com/NixOS/nixpkgs/pull/597499 double check this doesn't get reintroduced.
+- `hipblaslt` per architecture build splitting, either via `kpack` or file system manipulation like `composablekernel`
