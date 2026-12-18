@@ -1,15 +1,24 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghc: fix loongarch64-linux build
-Date: Fri, 18 Dec 2026 18:18:39 +0000
-Message-ID: <591044.merged.1797617919@nixpkgs.nixlore.dev>
-In-Reply-To: <591044@nixpkgs.nixlore.dev>
-References: <591044@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] ghc: fix loongarch64-linux build
+Date: Fri, 18 Dec 2026 18:19:03 +0000
+Message-ID: <604336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591044
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604336
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d943b1f811bf74854567b53851677ce9e10e9375.
+Bot-based backport to `release-26.11`, triggered by a label in #591044.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604336
+base-commit: 5622ab6b6cb927424aa210edbc602c844cdbbde8
