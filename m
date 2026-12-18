@@ -1,58 +1,26 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "locnide" <locnide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mautrix-meta: 26.11 -> 26.12, use goolm by default
-Date: Wed, 16 Dec 2026 18:32:10 +0000
-Message-ID: <603332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] taskopen: add ember5222 to maintainers
+Date: Fri, 18 Dec 2026 21:07:30 +0000
+Message-ID: <598406.c7853385471@nixpkgs.nixlore.dev>
+In-Reply-To: <598406@nixpkgs.nixlore.dev>
+References: <598406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603332
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598406#issuecomment-7853385471
+X-GitHub-Login: locnide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216183210.6E5H91ju5G7JF53eVtVMmhm7tzmaRpz6gStJw_tnB04@z>
+Message-ID: <20261218210730.ZAxprVuTC9TXBZU6C2aPZeTWqBkq8L-QCZgmjRoVzzc@z>
 
-[Release post](https://mau.fi/blog/2026-12-mautrix-release/)
-[Release notes](https://github.com/mautrix/meta/releases/tag/v0.2612.0)
-[Diff](https://github.com/mautrix/meta/compare/v0.2611.0...v0.2612.0)
+Hello @ember5222 , I got the package to work. There is an untagged `2.0.4` version that remove the libpcre dependency : https://github.com/jschlatow/taskopen/blob/24a49a369bdfb6cb13fa8e9f288ff4b15a3b01f3/NEWS#L3
 
-goolm is now the default for the mautrix ecosystem. I believe the best route is to enable it by default in nixos-unstable, and leave libolm as default for 26.11.
-
-- 26.11: #603333
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Here is the diff : https://github.com/locnide/nixpkgs/commit/dd0f115d02987d4bdf87bdfb37b65ed41c378c87
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603332
-base-commit: 37263c378cb7914a9176fc48ca621c60f53b2ffc
+
+However, taskopen now has a dependency and need a lockfile for `buildNimPackage`.
+I had to fix the dependencies to specific commits for `nim_lk` to work, see https://github.com/jschlatow/taskopen/commit/77885d776d00858ad8791b30aabdf859253a00d5
+Otherwise, it would create the lockfile with an old version of `regex` (that doesn’t even conform to the requirement declaration), I don’t know why.
+
+Since i’m no longer using the makefile, there are also scripts missing (`addnote`, `editnote`, …), and [other things](https://github.com/jschlatow/taskopen/blob/24a49a369bdfb6cb13fa8e9f288ff4b15a3b01f3/Makefile#L41-L53)
