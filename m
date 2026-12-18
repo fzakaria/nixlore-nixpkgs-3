@@ -1,46 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DiogoAlbq" <DiogoAlbq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dux-calendar: 2.1.2 -> 2.2.0
-Date: Fri, 18 Dec 2026 16:23:15 +0000
-Message-ID: <604280.patch.5bacb5c46bc3@nixpkgs.nixlore.dev>
-In-Reply-To: <604280@nixpkgs.nixlore.dev>
-References: <604280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ra: init at 0.1.0
+Date: Fri, 18 Dec 2026 16:23:19 +0000
+Message-ID: <604281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604280/commits/5bacb5c46bc380c19ffff0338a8055f2b6214432
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604281
+X-GitHub-Login: DiogoAlbq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/du/dux-calendar/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Initial package for **Ra** (https://github.com/DiogoAlbq/Ra), a Steam launch wrapper and GPU tuning/telemetry suite for Linux.
 
-diff --git a/pkgs/by-name/du/dux-calendar/package.nix b/pkgs/by-name/du/dux-calendar/package.nix
-index 489025e89426..327e725ee1ff 100644
---- a/pkgs/by-name/du/dux-calendar/package.nix
-+++ b/pkgs/by-name/du/dux-calendar/package.nix
-@@ -9,7 +9,7 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "dux-calendar";
--  version = "2.1.2";
-+  version = "2.2.0";
- 
-   __structuredAttrs = true;
- 
-@@ -18,12 +18,12 @@ buildGo127Module (finalAttrs: {
-     repo = "dux-calendar";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-8S/mHD5H7n/8ByHEjnOkMXIGoV77QdKM2TuLQZK5lIs=";
-+    hash = "sha256-prIE67nZ37QQ+eYqHZDR3IVB3yqjKSbGnVilMsLhYVU=";
-   };
- 
-   modRoot = "core";
- 
--  vendorHash = "sha256-JT6mHK52mIJh4lzVWYVpqNY2S2oeinSWBIKaI3TiY34=";
-+  vendorHash = "sha256-N15SmKrJABfSvU4kfw9bhw7Jh9eQ9KafdHWxQ71wG6s=";
- 
-   subPackages = [ "cmd/dcal" ];
- 
+## Things done
+
+- Added \pkgs/by-name/ra/ra/package.nix\ and \pkgs/by-name/ra/ra/Cargo.lock\.
+- Verified build and unit tests locally with \
+ix-build -A ra --no-out-link\ on \x86_64-linux\ (10/10 Rust unit tests passed).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604281
+base-commit: d510c96839bc8b6c71501af03eb117003a057cc2
