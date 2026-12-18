@@ -1,16 +1,18 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "dmfrpro" <dmfrpro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jactionlint: 2.7.1 -> 3.1.0; rename to arbitre
-Date: Fri, 18 Dec 2026 17:50:39 +0000
-Message-ID: <604031.c7848759190@nixpkgs.nixlore.dev>
+Date: Fri, 18 Dec 2026 20:30:51 +0000
+Message-ID: <604031.r6417641710@nixpkgs.nixlore.dev>
 In-Reply-To: <604031@nixpkgs.nixlore.dev>
 References: <604031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604031#issuecomment-7848759190
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604031#pullrequestreview-6417641710
+X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218175039.A_Ufs6FFRkYRKfcfmfX5nmhJ6O5rQ2pJ8icPk6bKrrM@z>
+Message-ID: <20261218203051.ynktm8v0_0kFN1_v3LIYSzWdaWicCAdYWJsDBgNOQe8@z>
 
-Okay, now even aarch64-darwin (sandbox = true) passes, it's ready to be merged
+Approved.
+
+Reviewed-by: dmfrpro <dmfrpro@users.noreply.github.com>
