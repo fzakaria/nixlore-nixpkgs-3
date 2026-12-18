@@ -1,15 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krb5: 1.22.3 -> 1.22.5
-Date: Fri, 18 Dec 2026 21:11:40 +0000
-Message-ID: <602590.merged.1797628300@nixpkgs.nixlore.dev>
-In-Reply-To: <602590@nixpkgs.nixlore.dev>
-References: <602590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] krb5: 1.22.3 -> 1.22.5
+Date: Fri, 18 Dec 2026 21:12:10 +0000
+Message-ID: <604406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602590
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604406
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e2802ce2f712ab085ed5374f9daa0bb79b577f83.
+Bot-based backport to `staging-26.05`, triggered by a label in #602590.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604406
+base-commit: a115aeab6af503034ea3b9845080e519dd1efeaa
