@@ -1,67 +1,15 @@
-From: "loynoir" <loynoir@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [feat] NixOS virtual machines asynchrounous test
-Date: Fri, 18 Dec 2026 03:24:05 +0000
-Message-ID: <604045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbsigntool: backport upstream patch for openssl providers
+Date: Fri, 18 Dec 2026 03:24:54 +0000
+Message-ID: <602562.merged.1797564294@nixpkgs.nixlore.dev>
+In-Reply-To: <602562@nixpkgs.nixlore.dev>
+References: <602562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/604045
-X-GitHub-Login: loynoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602562
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## feat
-
-NixOS virtual machines asynchrounous test
-
-## description
-
-https://nix.dev/tutorials/nixos/integration-testing-using-virtual-machines.html#minimal-example
-
-`runNixOSTest` `testScript` seems must be sync python
-```python
-machine.wait_for_unit("default.target")
-machine.succeed("su -- alice -c 'expensive cmd args'")
-machine.fail("su -- root -c 'expensive cmd args'")
-```
-Would be nice if
-
-- provide rust crate `test_driver` with async method
-
-- able to write async test in rust.
-```rust
-use nixos_test::Machine;
-use std::sync::LazyLock;
-use tokio::sync::{Mutex, OnceCell};
-
-static MACHINE: LazyLock<Mutex<Machine>> = LazyLock::new(|| Mutex::new(Machine::new()));
-static DEFAULT_TARGET: LazyLock<OnceCell<()>> = LazyLock::new(OnceCell::new);
-
-async fn ensure_default_target() {
-    DEFAULT_TARGET
-        .get_or_init(|| async {
-            MACHINE.lock().await.wait_for_unit("default.target").await;
-        })
-        .await;
-}
-
-#[tokio::test]
-async fn wait_for_default_target() {
-    ensure_default_target().await;
-}
-
-#[tokio::test]
-async fn alice_has_firefox() {
-    ensure_default_target().await;
-    MACHINE.lock().await.succeed("su -- alice -c 'expensive cmd args'").await;
-}
-
-#[tokio::test]
-async fn root_has_no_firefox() {
-    ensure_default_target().await;
-    MACHINE.lock().await.fail("su -- root -c 'expensive cmd args'").await;
-}
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/604045
+Merged into master as 85cbaf3486d2ca7a497711744cb0322cfdacabe4.
