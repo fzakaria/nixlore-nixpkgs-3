@@ -1,64 +1,26 @@
-From: "iacapuca" <iacapuca@users.noreply.github.com>
+From: "locnide" <locnide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] chaptarr: init at 0.9.1000
-Date: Fri, 18 Dec 2026 20:16:52 +0000
-Message-ID: <604381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] taskopen: add ember5222 to maintainers
+Date: Fri, 18 Dec 2026 21:07:30 +0000
+Message-ID: <598406.c7853385471@nixpkgs.nixlore.dev>
+In-Reply-To: <598406@nixpkgs.nixlore.dev>
+References: <598406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604381
-X-GitHub-Login: iacapuca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598406#issuecomment-7853385471
+X-GitHub-Login: locnide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218201652.F27TsIfksnRDrethnl8PYCIN4J9dCGg7ulWh3tja67Y@z>
+Message-ID: <20261218210730.Py6mGceG3d475vqrufFApVhoCnmviVKdy1tCakTnxXU@z>
 
-Chaptarr is an audiobook and eBook collection manager, a fork of Readarr
-(https://github.com/Chaptarr/chaptarr, GPL-3.0). 
-Upstream only ships a Docker image, so this packages it from source and adds a NixOS module and test.
+Hello @ember5222 , I got the package to work. There is an untagged `2.0.4` version that remove the libpcre dependency : https://github.com/jschlatow/taskopen/blob/24a49a369bdfb6cb13fa8e9f288ff4b15a3b01f3/NEWS#L3
 
-This PR adds:
-
-- New maintainer: `iacapuca`
-- Package `chaptarr` at version 0.9.1000
-- NixOS module `services.chaptarr`
-
-AI disclosure: the package, module and test were written with the help of
-Claude Code (claude-sonnet-5-5). 
-I reviewed the code and tested it as listed below.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Here is the diff : https://github.com/locnide/nixpkgs/commit/dd0f115d02987d4bdf87bdfb37b65ed41c378c87
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604381
-base-commit: 37263c378cb7914a9176fc48ca621c60f53b2ffc
+
+However, taskopen now has a dependency and need a lockfile for `buildNimPackage`.
+I had to fix the dependencies to specific commits for `nim_lk` to work, see https://github.com/jschlatow/taskopen/commit/77885d776d00858ad8791b30aabdf859253a00d5
+Otherwise, it would create the lockfile with an old version of `regex` (`0.8.0`. It doesn’t even conform to the requirement declaration that requires `regex >= 0.19.0`), I don’t know why.
+
+Since i’m no longer using the makefile, there are also scripts missing (`addnote`, `editnote`, …), and [other things](https://github.com/jschlatow/taskopen/blob/24a49a369bdfb6cb13fa8e9f288ff4b15a3b01f3/Makefile#L41-L53)
