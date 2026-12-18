@@ -1,46 +1,25 @@
-From: "paepckehh" <paepckehh@users.noreply.github.com>
+From: "dmfrpro" <dmfrpro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openwebstart: init at 1.14.1
-Date: Thu, 17 Dec 2026 11:48:29 +0000
-Message-ID: <603648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] optee: 4.7.0 -> 4.11.0, add riscv support
+Date: Fri, 18 Dec 2026 02:05:03 +0000
+Message-ID: <602133.rc4971935249@nixpkgs.nixlore.dev>
+In-Reply-To: <602133.rc4971782323@nixpkgs.nixlore.dev>
+References: <602133@nixpkgs.nixlore.dev> <602133.rc4971782323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603648
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#discussion_r4971935249
+X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217114829.hAFvZafYrYfBtVcjZ-WmlOobGo4q8FzIBeinOL9IRNY@z>
+Message-ID: <20261218020503.-DUxzho3NbMEJHYqHGkMXpsSpTApbziInZ_5viADSP8@z>
 
-openwebstart:
-- a modern java iced-tea successor
-- will replace the current package adoptopenjdk-icedtea-web
-   - maintainerless
-   - latest release 1.1.8 Oct 28, 2021:
-      - should be removed from nixos tree because compromised CAs
-      - shoudl be removed from nixos because of missing all >5 Years of security fixes!
+> diff --git a/nixos/tests/optee.nix b/nixos/tests/optee.nix
+> @@ -66,5 +68,6 @@
+>      out = machine.succeed("${pkgs.opensc}/bin/pkcs11-tool --module ${lib.getLib pkgs.optee-client}/lib/libckteec.so --list-token-slots")
+>      if out.find("OP-TEE PKCS11 TA") < 0:
+>          raise Exception("optee pkcs11 token not found")
+> +    machine.succeed("xtest")
 
-https://github.com/karakun/OpenWebStart
+xtest is basically an ultimate (and the only official) testing tool which does unit tests, integration tests, regression tests, pkcs11 unit tests and so on, but it actually completes fast
 
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/603648
-base-commit: 2ace87242c9552268cebb4715f762fdfbd0deb90
+On a real hardware like smartphone it runs for ~2 minutes (I literally run it on cheap smartphones on my job almost every day), so for TCG it will be like 3-5 minutes I guess.
