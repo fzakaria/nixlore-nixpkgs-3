@@ -1,67 +1,24 @@
-From: "Sergey" <merdedok@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wiki-js_3: 3.6.1 -> 3.10.1
-Date: Fri, 18 Dec 2026 23:02:35 +0000
-Message-ID: <604439.patch.5f42d3adee08@nixpkgs.nixlore.dev>
-In-Reply-To: <604439@nixpkgs.nixlore.dev>
-References: <604439@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] necesse-server: 1.4.0-27036130 -> 1.4.0-27112537
+Date: Fri, 18 Dec 2026 23:35:21 +0000
+Message-ID: <604448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439/commits/5f42d3adee082d03e2fecdf91337f5e985758858
-X-GitHub-Login: Merded
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604448
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wiki-js_3/package.nix | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #598060.
 
-diff --git a/pkgs/by-name/wi/wiki-js_3/package.nix b/pkgs/by-name/wi/wiki-js_3/package.nix
-index b889a529ab2b..e7ecf363080a 100644
---- a/pkgs/by-name/wi/wiki-js_3/package.nix
-+++ b/pkgs/by-name/wi/wiki-js_3/package.nix
-@@ -9,7 +9,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wiki-js_3";
--  version = "3.6.1";
-+  version = "3.10.1";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "requarks";
-     repo = "wiki";
-     rev = finalAttrs.version;
--    hash = "sha256-6FUOG53t1Q18fCNCLg7vBrhBop44ypC5sOzPAcIQ+Cs=";
-+    hash = "sha256-ijveyo4SDVfGbMX8GlMjDloCif9J881kOZHddWFa0Ps=";
- 
-     postFetch = ''
-       ${lib.getExe npm-lockfile-fix} -r $out/frontend/package-lock.json
-@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) version src;
-     pname = "${finalAttrs.pname}-backend";
-     sourceRoot = "${finalAttrs.src.name}/backend";
--    npmDepsHash = "sha256-lvHbAMLWuGQSEAw0pxP1Xs7niFkeq0iEbGQxEAbXkMA=";
-+    npmDepsHash = "sha256-FhgnfLV+OIs1ARt6lBfWjw5bmJjddYg2GoKHo/6WGYs=";
- 
-     dontNpmBuild = true;
- 
-@@ -81,7 +81,16 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     tests = { inherit (nixosTests.wiki-js) v3; };
--    updateScript = nix-update-script { };
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--subpackage"
-+        "frontend"
-+        "--subpackage"
-+        "backend"
-+        "--subpackage"
-+        "blocks"
-+      ];
-+    };
-   };
- 
-   meta = {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604448
+base-commit: 458eea23fac6699754aa45b16e705cbb3ce75ef3
