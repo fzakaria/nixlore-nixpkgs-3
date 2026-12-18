@@ -1,55 +1,132 @@
-From: "jannickr2j1" <jannickr2j1@users.noreply.github.com>
+From: "JannickR2j1" <184571256+jannickr2j1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fred-tv: init at 1.9.1
-Date: Fri, 18 Dec 2026 19:21:33 +0000
-Message-ID: <604361@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fred-tv: init at 1.9.1
+Date: Fri, 18 Dec 2026 19:21:35 +0000
+Message-ID: <604361.patch.c026589eb956@nixpkgs.nixlore.dev>
+In-Reply-To: <604361@nixpkgs.nixlore.dev>
+References: <604361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604361/commits/c026589eb956408aab30ea2c41e2c92299530092
 X-GitHub-Login: jannickr2j1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218192133.-V4Y6DprFKRv3F_Uj5t35IbQSLwFitDM8n3VdtUMIXs@z>
 
-# Fred TV
-- Added Fred TV (formerly Open TV), an open-source, cross-platform IPTV player supporting M3U playlists and Xtream Codes.
-- Packaged the application from source to make it available natively through Nixpkgs without requiring Flatpak.
-- Homepage: https://github.com/Fredolx/open-tv
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: OpenAI Codex (GPT-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604361
-base-commit: 8ac91319e85142e36882c2bd7188850690198c97
+ pkgs/by-name/fr/fred-tv/package.nix | 106 ++++++++++++++++++++++++++++
+ 1 file changed, 106 insertions(+)
+ create mode 100644 pkgs/by-name/fr/fred-tv/package.nix
+
+diff --git a/pkgs/by-name/fr/fred-tv/package.nix b/pkgs/by-name/fr/fred-tv/package.nix
+new file mode 100644
+index 000000000000..dafed973ff95
+--- /dev/null
++++ b/pkgs/by-name/fr/fred-tv/package.nix
+@@ -0,0 +1,106 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  fetchNpmDeps,
++  cargo-tauri,
++  nodejs,
++  npmHooks,
++  pkg-config,
++  wrapGAppsHook3,
++  gtk3,
++  libayatana-appindicator,
++  openssl,
++  sqlite,
++  webkitgtk_4_1,
++  ffmpeg,
++  mpv,
++  yt-dlp,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "fred-tv";
++  version = "1.9.1";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "Fredolx";
++    repo = "open-tv";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-OhsjOGeqm7XzQRpkHJFUoLLEvs2QkFK82eLVm/9sl7I=";
++  };
++
++  cargoRoot = "src-tauri";
++  buildAndTestSubdir = finalAttrs.cargoRoot;
++  cargoHash = "sha256-E3e56AX9QjLOpWLi34LV+EFsJdnzBVMQW+z4bKTfh9U=";
++
++  npmDeps = fetchNpmDeps {
++    inherit (finalAttrs) src;
++    hash = "sha256-druM8FwaRv0oY5ifvkfRK7pD8UTXnJ89djLOoWPGfy8=";
++  };
++
++  nativeBuildInputs = [
++    cargo-tauri.hook
++    nodejs
++    npmHooks.npmConfigHook
++    pkg-config
++    wrapGAppsHook3
++  ];
++
++  buildInputs = [
++    gtk3
++    # Tauri probes AppIndicator when bundling even with the tray gated to macOS and Windows.
++    libayatana-appindicator
++    openssl
++    sqlite
++    webkitgtk_4_1
++  ];
++
++  env.LIBSQLITE3_SYS_USE_PKG_CONFIG = "1";
++
++  # Tauri invokes ng directly, outside npm run.
++  preBuild = ''
++    export PATH="$PWD/node_modules/.bin:$PATH"
++  '';
++
++  postInstall = ''
++    # Upstream's XDG entry matches AppStream and leaves renderer selection to WebKit.
++    id=dev.fredol.open-tv
++    rm "$out"/share/applications/*.desktop
++    substitute flatpak/open_tv.desktop "$out/share/applications/$id.desktop" \
++      --replace-fail "Exec=open_tv" "Exec=$out/bin/open_tv"
++
++    # Tauri labels the 256px image as 256x256@2.
++    icons="$out/share/icons/hicolor"
++    mv "$icons/256x256@2" "$icons/256x256"
++    for icon in "$icons"/*/apps/*.png; do
++      mv "$icon" "$(dirname "$icon")/$id.png"
++    done
++
++    # AppStream disallows plaintext URLs in descriptions. The homepage has its own tag.
++    mkdir -p "$out/share/metainfo"
++    substitute "flatpak/$id.metainfo.xml" "$out/share/metainfo/$id.metainfo.xml" \
++      --replace-fail " (https://github.com/Fredolx/open-tv)" ""
++  '';
++
++  preFixup = ''
++    gappsWrapperArgs+=(--prefix PATH : ${
++      lib.makeBinPath [
++        mpv
++        ffmpeg
++        yt-dlp
++      ]
++    })
++  '';
++
++  meta = {
++    description = "IPTV client with M3U and Xtream Codes support";
++    homepage = "https://github.com/Fredolx/open-tv";
++    changelog = "https://github.com/Fredolx/open-tv/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl2Only;
++    mainProgram = "open_tv";
++    maintainers = [ lib.maintainers.jannickr2j1 ];
++    platforms = [ "x86_64-linux" ];
++  };
++})
