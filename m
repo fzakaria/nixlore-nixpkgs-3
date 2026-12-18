@@ -1,15 +1,19 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] mautrix-zulip: init at 25.11-unstable-2026-11-25
-Date: Fri, 18 Dec 2026 22:24:22 +0000
-Message-ID: <604420.reopened.1797632662@nixpkgs.nixlore.dev>
-In-Reply-To: <604420@nixpkgs.nixlore.dev>
-References: <604420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitkraken: 12.6.1 -> 12.7.0
+Date: Fri, 18 Dec 2026 22:24:35 +0000
+Message-ID: <588764.r6419016983@nixpkgs.nixlore.dev>
+In-Reply-To: <588764@nixpkgs.nixlore.dev>
+References: <588764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604420
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588764#pullrequestreview-6419016983
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: nicolas-goudry <nicolas-goudry@users.noreply.github.com>
