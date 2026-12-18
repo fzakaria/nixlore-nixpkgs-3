@@ -1,33 +1,16 @@
-From: "Ray" <30580339+uigleki@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdePackages.qtutilities: fix patch hash
-Date: Fri, 18 Dec 2026 07:08:19 +0000
-Message-ID: <604084.patch.9b42fd72d116@nixpkgs.nixlore.dev>
-In-Reply-To: <604084@nixpkgs.nixlore.dev>
-References: <604084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.qtutilities: fix patch hash
+Date: Fri, 18 Dec 2026 07:08:20 +0000
+Message-ID: <603194.c7833140636@nixpkgs.nixlore.dev>
+In-Reply-To: <603194@nixpkgs.nixlore.dev>
+References: <603194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604084/commits/9b42fd72d116271780dd32540fd5a177d620c040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603194#issuecomment-7833140636
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
-(cherry picked from commit 2b3ceb1f11712488753f8266989e273b0cf7fb44)
----
- pkgs/development/libraries/qtutilities/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/qtutilities/default.nix b/pkgs/development/libraries/qtutilities/default.nix
-index 59811d7e20b0..24f7a1832bc0 100644
---- a/pkgs/development/libraries/qtutilities/default.nix
-+++ b/pkgs/development/libraries/qtutilities/default.nix
-@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (fetchpatch {
-       name = "fix-quick-controls-style-module-name.patch";
-       url = "https://github.com/Martchus/qtutilities/commit/4ab34adf6d8ab95cce2c49bf4ee3478eb9981fae.diff";
--      hash = "sha256-w4fD73eiDZMy2iZtDykAAdI0GT4/9PptCxbiQPX5ZP4=";
-+      hash = "sha256-Sk1ecwlQ69jtEO1rU3oUD9qK2YQ/rPCKzpUg7iROrsk=";
-     })
-   ];
- 
+Successfully created backport PR for `release-26.11`:
+- #604084
