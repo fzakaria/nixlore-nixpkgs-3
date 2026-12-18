@@ -1,27 +1,27 @@
-From: "grubmeshi" <grubmeshi@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] meshstack-cli: 0.10.0 -> 0.13.0
-Date: Fri, 18 Dec 2026 10:59:55 +0000
-Message-ID: <604147.c7838380357@nixpkgs.nixlore.dev>
-In-Reply-To: <604147@nixpkgs.nixlore.dev>
-References: <604147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 2.5.1 -> 2.6.3
+Date: Fri, 18 Dec 2026 11:01:17 +0000
+Message-ID: <603606.rc4976478712@nixpkgs.nixlore.dev>
+In-Reply-To: <603606.rc4976441005@nixpkgs.nixlore.dev>
+References: <603606@nixpkgs.nixlore.dev> <603606.rc4976441005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604147#issuecomment-7838380357
-X-GitHub-Login: grubmeshi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603606#discussion_r4976478712
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/op/opencode-desktop/package.nix b/pkgs/by-name/op/opencode-desktop/package.nix
+> @@ -1,227 +1,354 @@
+> [...]
+> +  # They are duplicated here because the upstream source is fetched as a fixed-output derivation.
+> +  ghosttyVersion = "1.4.0-main+83fb956";
+> +  aroccGithub = "git+https://github.com/Vexu/arocc#d0c8c4d9c55daa7ef6e40cf0f630a5b5e900989b";
+>  
+> -  __structuredAttrs = true;
+> -  strictDeps = true;
+> +  ghosttyVtTarball = fetchurl {
+> +    url = "https://tip.files.ghostty.org/83fb95624b0439ee660c2679b43b38c8b63769cd/libghostty-vt-source.tar.gz";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 604147`
-Commit: `323dc8e2331ccd42fba605dc4e94f17f0345555f`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- meshstack-cli
+I’ve taken a look at the upstream Nix code, and it turns out these aren't issues you introduced—the upstream code itself just wasn’t perfectly written to begin with. I have no further questions.
