@@ -1,15 +1,19 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-brush: init at 2.34.0
-Date: Fri, 18 Dec 2026 13:35:02 +0000
-Message-ID: <590295.merged.1797600902@nixpkgs.nixlore.dev>
-In-Reply-To: <590295@nixpkgs.nixlore.dev>
-References: <590295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Dux suite: Update to 2.2.0
+Date: Fri, 18 Dec 2026 13:35:29 +0000
+Message-ID: <604193.c7841960144@nixpkgs.nixlore.dev>
+In-Reply-To: <604193@nixpkgs.nixlore.dev>
+References: <604193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590295
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604193#issuecomment-7841960144
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d568df4fc1cf74d98e01cc39d39eef2561d6c7c6.
+> is it ok to use security label? this update fixes some GHSAs
+
+I couldn't see any of them in the changelog, but I don't see any opposition to it if there were any fixed.
+
+I guess that would mean that we have to backport right?
