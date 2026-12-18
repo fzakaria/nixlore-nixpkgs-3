@@ -1,27 +1,36 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "fakiolinho" <fakiolinho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 2.5.1 -> 2.6.4
-Date: Fri, 18 Dec 2026 16:19:47 +0000
-Message-ID: <603606.rc4980090160@nixpkgs.nixlore.dev>
-In-Reply-To: <603606.rc4979497735@nixpkgs.nixlore.dev>
-References: <603606@nixpkgs.nixlore.dev> <603606.rc4979497735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pq-doctor: init at 0.20.1
+Date: Fri, 18 Dec 2026 16:20:33 +0000
+Message-ID: <604279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603606#discussion_r4980090160
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604279
+X-GitHub-Login: fakiolinho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencode-desktop/package.nix b/pkgs/by-name/op/opencode-desktop/package.nix
-> @@ -1,227 +1,360 @@
-> [...]
-> -  inherit (opencode)
-> -    version
-> -    src
-> -    bunDeps
-> -    ;
-> +  # These values are pinned in packages/desktop/crates/terminal/build_support.rs and build.rs.
-> +  # They are duplicated here because the upstream source is fetched as a fixed-output derivation.
-> +  ghosttyVersion = "1.4.0-main+83fb956";
+## Description
 
-This shouldn't be blocking. We can add that later as well.
+Adds `pq-doctor` 0.20.1, an open-source post-quantum readiness audit CLI:
+
+- Audits TLS, SSH, outbound runtimes, databases, tunnels, containers, Kubernetes services and cloud accounts for negotiated hybrid ML-KEM key exchange, signature algorithms and certificate keys.
+- Emits CycloneDX 1.6 CBOMs (`--cbom`), validated against the official CycloneDX 1.6 schema in upstream CI.
+- Prints a per-layer verdict and a fix plan (`heal`); changes nothing itself.
+- Builds from source with `rustPlatform.buildRustPackage`, uses nixpkgs' `aws-lc`, and installs the binary, bash/fish/zsh completions and the man page.
+
+Upstream: https://github.com/fakiolinho/pq-doctor · https://fakiolinho.github.io/pq-doctor/
+
+## Changes
+
+- `pkgs/by-name/pq/pq-doctor/package.nix`
+- `maintainers/maintainer-list.nix`: adds `fakiolinho` (GitHub ID 2962687)
+
+## Testing
+
+- Upstream CI runs the full test suite on Linux, macOS and Windows for v0.20.1.
+- `nix-build -A pq-doctor` was run in an `aarch64-linux` `nixos/nix` container; the build phase succeeded and the test suite ran. `inetutils` is added to `nativeCheckInputs` because `tests/merge.rs` calls the `hostname` command, which is not in the minimal Nix build PATH.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604279
+base-commit: d510c96839bc8b6c71501af03eb117003a057cc2
