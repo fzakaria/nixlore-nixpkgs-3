@@ -1,15 +1,39 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] famistudio: 4.5.4 -> 4.5.5
-Date: Fri, 18 Dec 2026 19:27:30 +0000
-Message-ID: <601208.merged.1797622050@nixpkgs.nixlore.dev>
-In-Reply-To: <601208@nixpkgs.nixlore.dev>
-References: <601208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] incus-lts: 7.0.2-unstable-2026-11-27 -> 7.0.2-unstable-2026-12-18
+Date: Fri, 18 Dec 2026 19:29:06 +0000
+Message-ID: <604344.r6416852755@nixpkgs.nixlore.dev>
+In-Reply-To: <604344@nixpkgs.nixlore.dev>
+References: <604344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601208
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604344#pullrequestreview-6416852755
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08e82d1c7ce953b48e13b40992c52abaa8441973.
+Approved.
+
+Yes, for me it succeeded:
+
+```
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/604344
+--------- Report for 'aarch64-linux' ---------
+1 test built:
+incus-lts.tests
+
+1 package built:
+incus-lts
+
+--------- Report for 'x86_64-linux' ---------
+1 test built:
+incus-lts.tests
+
+1 package built:
+incus-lts
+```
+
+Thanks :)
+
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
