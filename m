@@ -1,28 +1,28 @@
 From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obs-studio-plugins.obs-face-tracker: init at 0.9.1
-Date: Fri, 18 Dec 2026 10:52:07 +0000
-Message-ID: <604149@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obs-studio-plugins.obs-source-copy: init at 0.4.0
+Date: Fri, 18 Dec 2026 10:54:39 +0000
+Message-ID: <604150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604150
 X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218105207.ZSyd1o0AEsKCiptrmAq7TSlcbFcN_uM6Ims63qqFYRI@z>
+Message-ID: <20261218105439.ClBQScEspn96EzQ60k6Ueex2-H3GKVb_X053tefzy5o@z>
 
-Adds the face tracker plugin, includes options to install unfree face tracking models that cannot be used commercially
+Plugin for OBS Studio to copy and paste scenes, sources and filters
 
 ## Things done
 
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [X] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -48,5 +48,5 @@ Adds the face tracker plugin, includes options to install unfree face tracking m
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604149
+GitHub: https://github.com/NixOS/nixpkgs/pull/604150
 base-commit: ec9b303de775f9fca3e480b9c19b7d23c4fb370c
