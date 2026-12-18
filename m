@@ -1,18 +1,17 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jay: init modules and add myself as maintainers list
-Date: Fri, 18 Dec 2026 14:45:43 +0000
-Message-ID: <600167.c7843829242@nixpkgs.nixlore.dev>
-In-Reply-To: <600167@nixpkgs.nixlore.dev>
-References: <600167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jinja2-cli: add jonasfranke to maintainers
+Date: Fri, 18 Dec 2026 14:48:28 +0000
+Message-ID: <599798.c7843898780@nixpkgs.nixlore.dev>
+In-Reply-To: <599798@nixpkgs.nixlore.dev>
+References: <599798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600167#issuecomment-7843829242
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599798#issuecomment-7843898780
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218144543.Rpv2r_id9EUWl1-DhvU3J5047wGxWUpT0knzsEcpghg@z>
 
-> is there anymore i have to do to get merge? thanks
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Yes. You'll to write a note to the release notes, because you've added a new module to nixos and you'll have to find a reviewer with merge access. You should add the notes bevore reaching someone with merge access
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8217
