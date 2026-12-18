@@ -1,141 +1,30 @@
-From: "dependabot" <dependabot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .github: Bump cachix/install-nix-action from 31.11.5 to 32.1.1
-Date: Fri, 18 Dec 2026 11:23:38 +0000
-Message-ID: <604168.patch.379f9025b102@nixpkgs.nixlore.dev>
-In-Reply-To: <604168@nixpkgs.nixlore.dev>
-References: <604168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] opengist: drop custom update script
+Date: Fri, 18 Dec 2026 11:24:36 +0000
+Message-ID: <604160.c7838936278@nixpkgs.nixlore.dev>
+In-Reply-To: <604160@nixpkgs.nixlore.dev>
+References: <604160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604168/commits/379f9025b102ea6f5a23fedbb4b52609359163ff
-X-GitHub-Login: dependabot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604160#issuecomment-7838936278
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps [cachix/install-nix-action](https://github.com/cachix/install-nix-action) from 31.11.5 to 32.1.1.
-- [Release notes](https://github.com/cachix/install-nix-action/releases)
-- [Changelog](https://github.com/cachix/install-nix-action/blob/master/RELEASE.md)
-- [Commits](https://github.com/cachix/install-nix-action/compare/3dc140bfc76c49fbd4dd958429132e3746bcb086...f0447bf06aa65bf41cbcb8dc59be1676534b620c)
+@phanirithvij wants to merge this PR.
 
----
-updated-dependencies:
-- dependency-name: cachix/install-nix-action
-  dependency-version: 32.1.1
-  dependency-type: direct:production
-  update-type: version-update:semver-major
-...
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages on the release-26.11 branch.
 
-Signed-off-by: dependabot[bot] <support@github.com>
----
- .github/workflows/build.yml | 2 +-
- .github/workflows/check.yml | 2 +-
- .github/workflows/eval.yml  | 8 ++++----
- .github/workflows/lint.yml  | 8 ++++----
- 4 files changed, 10 insertions(+), 10 deletions(-)
-
-diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
-index 5245efd5406b..4e8aa01c28dd 100644
---- a/.github/workflows/build.yml
-+++ b/.github/workflows/build.yml
-@@ -55,7 +55,7 @@ jobs:
-           merged-as-untrusted-at: ${{ inputs.mergedSha }}
-           target-as-trusted-at: ${{ inputs.targetSha }}
- 
--      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
-+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
-         with:
-           # Sandbox is disabled on MacOS by default.
-           extra_nix_config: sandbox = true
-diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
-index 9bbf1e12fd41..a42345a56c23 100644
---- a/.github/workflows/check.yml
-+++ b/.github/workflows/check.yml
-@@ -224,7 +224,7 @@ jobs:
-           merged-as-untrusted-at: ${{ inputs.mergedSha }}
-           target-as-trusted-at: ${{ inputs.targetSha }}
- 
--      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
-+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
- 
-       - uses: cachix/cachix-action@ae1cbf444b9889291590b7d87f4b676406df16aa # v17
-         continue-on-error: true
-diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index fd1765e208fd..579c481792b5 100644
---- a/.github/workflows/eval.yml
-+++ b/.github/workflows/eval.yml
-@@ -142,7 +142,7 @@ jobs:
-             core.info(`Found pinned.json commit: ${ciPinBumpCommit}`)
- 
-       - name: Install Nix
--        uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
-+        uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
- 
-       - name: Load supported versions
-         id: versions
-@@ -186,7 +186,7 @@ jobs:
-           target-as-trusted-at: ${{ inputs.targetSha }}
- 
-       - name: Install Nix
--        uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
-+        uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
- 
-       - uses: cachix/cachix-action@ae1cbf444b9889291590b7d87f4b676406df16aa # v17
-         continue-on-error: true
-@@ -272,7 +272,7 @@ jobs:
-           merge-multiple: true
- 
-       - name: Install Nix
--        uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
-+        uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
- 
-       - name: Combine all output paths and eval stats
-         run: |
-@@ -478,7 +478,7 @@ jobs:
-           merged-as-untrusted-at: ${{ inputs.mergedSha }}
- 
-       - name: Install Nix
--        uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
-+        uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
- 
-       - name: Ensure flake outputs on all systems still evaluate
-         run: nix flake check --all-systems --no-build './nixpkgs/untrusted?shallow=1'
-diff --git a/.github/workflows/lint.yml b/.github/workflows/lint.yml
-index 6b9f0667397b..a03af938b9d1 100644
---- a/.github/workflows/lint.yml
-+++ b/.github/workflows/lint.yml
-@@ -31,7 +31,7 @@ jobs:
-         with:
-           merged-as-untrusted-at: ${{ inputs.mergedSha }}
- 
--      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
-+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
- 
-       # TODO: Figure out how to best enable caching for the treefmt job. Cachix won't work well,
-       # because the cache would be invalidated on every commit - treefmt checks every file.
-@@ -62,7 +62,7 @@ jobs:
-         with:
-           merged-as-untrusted-at: ${{ inputs.mergedSha }}
- 
--      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
-+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
- 
-       - uses: cachix/cachix-action@ae1cbf444b9889291590b7d87f4b676406df16aa # v17
-         continue-on-error: true
-@@ -88,7 +88,7 @@ jobs:
-           merged-as-untrusted-at: ${{ inputs.mergedSha }}
-           target-as-trusted-at: ${{ inputs.targetSha }}
- 
--      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
-+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
- 
-       - uses: cachix/cachix-action@ae1cbf444b9889291590b7d87f4b676406df16aa # v17
-         continue-on-error: true
-@@ -118,7 +118,7 @@ jobs:
-           merged-as-untrusted-at: ${{ inputs.mergedSha }}
-           target-as-trusted-at: ${{ inputs.targetSha }}
- 
--      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
-+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
- 
-       - uses: cachix/cachix-action@ae1cbf444b9889291590b7d87f4b676406df16aa # v17
-         continue-on-error: true
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
