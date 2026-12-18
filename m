@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-talk-desktop: 2.3.5 -> 2.3.6
-Date: Fri, 18 Dec 2026 08:31:31 +0000
-Message-ID: <601720.c7835028579@nixpkgs.nixlore.dev>
-In-Reply-To: <601720@nixpkgs.nixlore.dev>
-References: <601720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leo-editor: 6.9.0-4 -> 6.9.1
+Date: Fri, 18 Dec 2026 08:31:32 +0000
+Message-ID: <602335.c7835029028@nixpkgs.nixlore.dev>
+In-Reply-To: <602335@nixpkgs.nixlore.dev>
+References: <602335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601720#issuecomment-7835028579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602335#issuecomment-7835029028
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
