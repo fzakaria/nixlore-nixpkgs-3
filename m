@@ -1,40 +1,30 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] incus-ui-canonical: 0.23.1.2 -> 0.23.1.3
-Date: Fri, 18 Dec 2026 18:47:45 +0000
-Message-ID: <604348.patch.a72d1993d265@nixpkgs.nixlore.dev>
-In-Reply-To: <604348@nixpkgs.nixlore.dev>
-References: <604348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-bigtable: 2.51.1 -> 2.52.0
+Date: Fri, 18 Dec 2026 18:48:13 +0000
+Message-ID: <603620.c7850142794@nixpkgs.nixlore.dev>
+In-Reply-To: <603620@nixpkgs.nixlore.dev>
+References: <603620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604348/commits/a72d1993d2652c8e4bcf33322dab81b91a5b6439
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603620#issuecomment-7850142794
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zabbly/incus-ui-canonical/compare/incus-0.23.1.2...incus-0.23.1.3
----
- pkgs/by-name/in/incus-ui-canonical/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/in/incus-ui-canonical/package.nix b/pkgs/by-name/in/incus-ui-canonical/package.nix
-index 70a9b02ee8d6..fe1405891d28 100644
---- a/pkgs/by-name/in/incus-ui-canonical/package.nix
-+++ b/pkgs/by-name/in/incus-ui-canonical/package.nix
-@@ -20,14 +20,14 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "incus-ui-canonical";
--  version = "0.23.1.2";
-+  version = "0.23.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "zabbly";
-     repo = "incus-ui-canonical";
-     # only use tags prefixed by incus- they are the tested fork versions
-     tag = "incus-${finalAttrs.version}";
--    hash = "sha256-fcKgsunYytjVEpwrS1twzLDfvuzpVKqc7CU3qS9ZKAc=";
-+    hash = "sha256-5v7wAShAzY2FQozipWAX4lU2OCtfKEH4Jos36iGvIjE=";
-   };
- 
-   offlineCache = fetchYarnDeps {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603620 --checkout commit`
+Commit: `53eaf72d06c3253ba7595ae3309e176cd8438b79`
+
+---
+### `aarch64-darwin`
+
+  ✅ 4 packages built:
+
+- python313Packages.google-cloud-bigtable
+- python314Packages.google-cloud-bigtable
+- python313Packages.daft
+- python314Packages.daft
