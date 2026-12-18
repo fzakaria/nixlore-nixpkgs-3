@@ -1,21 +1,22 @@
-From: "grubmeshi" <grubmeshi@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] meshstack-cli: 0.10.0 -> 0.13.0
-Date: Fri, 18 Dec 2026 10:44:27 +0000
-Message-ID: <604147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alvr: ffmpeg_6 fix build failure by disabling svt-av1
+Date: Fri, 18 Dec 2026 10:50:49 +0000
+Message-ID: <604148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604147
-X-GitHub-Login: grubmeshi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604148
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218104427.4wV6MewMhzd0CV4n3QNQbj0WtPj_tch3O1RDmwG55po@z>
+Message-ID: <20261218105049.Pbl4UuxyuMBGUZhX-m8ocJZcLFcT1EvIXxs7t5MNf7g@z>
+
+Previously ffmpeg_6 included patches to work with svt-av1, but since bumping in #599486, these are no longer needed.
+Because alvr ffmpeg pins ffmpeg to version 6.0.0, this breaks the build. However upstream ALVR ffmpeg doesn't use svt-av1, so we can just disable it (https://github.com/alvr-org/ALVR/blob/a9f6542fa507a841f40ab4f3fcb531427cd02550/alvr/xtask/src/dependencies.rs#L153-L178)
+
+Closes #604151 
 
 ## Things done
-
-I want to backport the version bumps for the meshstack-cli package here, as this package is under heavy development and the jump from 0.10.0 to 0.13.0 is quite worthwhile to have backported.
-
-I'm the main maintainer for that CLI, and I hope that this backport is ok for you. Otherwise, let me now.
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
@@ -50,5 +51,5 @@ I'm the main maintainer for that CLI, and I hope that this backport is ok for yo
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604147
-base-commit: 5744e69f7197f984c43848f7d59eae4afc7a2787
+GitHub: https://github.com/NixOS/nixpkgs/pull/604148
+base-commit: ec9b303de775f9fca3e480b9c19b7d23c4fb370c
