@@ -1,52 +1,18 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] incus: 7.7 -> 7.8
-Date: Fri, 18 Dec 2026 07:56:06 +0000
-Message-ID: <604093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opengist: drop custom update script
+Date: Fri, 18 Dec 2026 08:05:45 +0000
+Message-ID: <604083.rc4974617507@nixpkgs.nixlore.dev>
+In-Reply-To: <604083.rc4974501262@nixpkgs.nixlore.dev>
+References: <604083@nixpkgs.nixlore.dev> <604083.rc4974501262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604093
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604083#discussion_r4974617507
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218075606.110l2YGyFpLBbDrhGB4L2T8IY9g8hLAfLTDwDKuJ2L4@z>
+Message-ID: <20261218080545.m2ys0EqlPAYSOckau3IdWkjWo1H2UjLjZckO1CjINLE@z>
 
-Changelog: https://github.com/lxc/incus/releases/tag/v7.8.0
+> diff --git a/pkgs/by-name/op/opengist/package-lock.json b/pkgs/by-name/op/opengist/package-lock.json
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/604093
-base-commit: 1dfa8f5582c87f776364d14b60a822189de0360a
+It was always available in upstream repository. It was my mistake to add it in https://github.com/NixOS/nixpkgs/pull/586587 with git add (update script was creating the lock file in the package's directory, so it got added too).
