@@ -1,42 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] augustus-go: 0.14.68 -> 0.17.0
-Date: Fri, 18 Dec 2026 18:49:24 +0000
-Message-ID: <604349.patch.fba2299611b9@nixpkgs.nixlore.dev>
-In-Reply-To: <604349@nixpkgs.nixlore.dev>
-References: <604349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] node-red: 5.0.11 -> 5.0.12
+Date: Fri, 18 Dec 2026 18:50:29 +0000
+Message-ID: <604339.c7850196600@nixpkgs.nixlore.dev>
+In-Reply-To: <604339@nixpkgs.nixlore.dev>
+References: <604339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604349/commits/fba2299611b9c89f2e44263c9bc661dcdf87a0a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604339#issuecomment-7850196600
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/augustus-go/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/au/augustus-go/package.nix b/pkgs/by-name/au/augustus-go/package.nix
-index ec3176ab950c..5668077a1d2e 100644
---- a/pkgs/by-name/au/augustus-go/package.nix
-+++ b/pkgs/by-name/au/augustus-go/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "augustus-go";
--  version = "0.14.68";
-+  version = "0.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "praetorian-inc";
-     repo = "augustus";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Ms+jyV9KwBavCLjHFg/3167QKBlrXFWXoZBU6/VJrzs=";
-+    hash = "sha256-Hy1wU+poCxyRAKnDVhvLPY/2NDOpOtaG9h1+I/d1N7o=";
-   };
- 
--  vendorHash = "sha256-51h+WNPJMo4GNIhrObGZ51IevENPLW/ukx1Sw7ikGH8=";
-+  vendorHash = "sha256-Ni7pSiOZN1PxDpHRPPz0KY7Pga/q6YakObflP1ifsrM=";
- 
-   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604339 --additional-package node-red.tests`
+Commit: `77671ec1a2561fc0b2d5b4b9285d55c1f56709d7`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- node-red.tests.node-red
+
+  ✅ 1 package built:
+
+- node-red
+
+---
+### `aarch64-linux`
+
+  ❌ 1 package failed to build:
+
+- node-red.tests.node-red
+
+  ✅ 1 package built:
+
+- node-red
+
+---
+
+node-red.tests.node-red
+<pre>    ^
+  File &quot;/nix/store/7byszk117ra2gfb6xh76m956vdfz9kfx-nixos-test-driver-1.1/lib/python3.14/site-packages/test_driver/machine/__init__.py&quot;, line 497, in systemctl
+    return self.execute(self._systemctl_command(q, user))
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/nix/store/7byszk117ra2gfb6xh76m956vdfz9kfx-nixos-test-driver-1.1/lib/python3.14/site-packages/test_driver/machine/__init__.py&quot;, line 996, in execute
+    return self._execute(
+           ~~~~~~~~~~~~~^
+        command=command,
+        ^^^^^^^^^^^^^^^^
+    ...&lt;2 lines&gt;...
+        timeout=as_timedelta(timeout) if timeout is not None else None,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File &quot;/nix/store/7byszk117ra2gfb6xh76m956vdfz9kfx-nixos-test-driver-1.1/lib/python3.14/site-packages/test_driver/machine/__init__.py&quot;, line 1285, in _execute
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File &quot;/nix/store/7byszk117ra2gfb6xh76m956vdfz9kfx-nixos-test-driver-1.1/lib/python3.14/site-packages/test_driver/machine/__init__.py&quot;, line 1446, in connect
+    raise RuntimeError(&quot;Shell did not start in time&quot;)
+RuntimeError: Shell did not start in time</pre>
