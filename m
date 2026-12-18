@@ -1,39 +1,16 @@
-From: "iacapuca" <iacapuca@users.noreply.github.com>
+From: "womeier" <womeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] chaptarr: init at 0.9.1000
-Date: Fri, 18 Dec 2026 20:16:52 +0000
-Message-ID: <604381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rocqPackages.parseque: 0.3.1 -> 0.3.2
+Date: Fri, 18 Dec 2026 20:20:09 +0000
+Message-ID: <604383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604381
-X-GitHub-Login: iacapuca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604383
+X-GitHub-Login: womeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218201652.dQet8zZQcK9Lfzay3AkNzM5kv68G0kLlfLwZcPhkdb8@z>
+Message-ID: <20261218202009.gZVRaBVUq09Dae_56PvjRYR-DvuTx3kqSqecLpP1jBk@z>
 
-# Chaptarr
-- Chaptarr is an audiobook and eBook collection manager, a fork of Readarr (https://github.com/Chaptarr/chaptarr, GPL-3.0). 
-- Upstream only ships a Docker image, so this packages it from source and adds a NixOS module and test.
-
-Notes on the package:
-
-- Built with `buildDotnetModule` (.NET 10) plus a yarn/webpack frontend
-  (`yarnConfigHook`, `fetchYarnDeps`). NuGet dependencies are pinned in
-  `deps.json`, generated with the stock `passthru.fetch-deps`.
-- `postPatch` moves `src/NuGet.config` to the source root, so `fetch-deps` can
-  see the Servarr Azure feeds. Sonarr's package does the same.
-- ffmpeg is added to `PATH`, since upstream looks up `ffmpeg`/`ffprobe` there.
-- Version 0.9.1000 is the current stable release. Upstream marks 0.9.1001 and
-  0.9.1002 as pre-releases. `updateScript` follows GitHub's "latest" release.
-- `doCheck = false`: the upstream test suite is large and I have not tried to
-  run it here yet.
-
-The module (`services.chaptarr`) follows `services.readarr`. The NixOS test
-starts the service in a VM and checks that `/ping` answers.
-
-AI disclosure: the package, module and test were written with the help of
-Claude Code (claude-sonnet-5-5). 
-I reviewed the code and tested it as listed below.
 
 ## Things done
 
@@ -46,13 +23,13 @@ I reviewed the code and tested it as listed below.
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
-  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
@@ -70,5 +47,5 @@ I reviewed the code and tested it as listed below.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604381
+GitHub: https://github.com/NixOS/nixpkgs/pull/604383
 base-commit: 7915b642a53291e4ee34eb47b734038e33787bfb
