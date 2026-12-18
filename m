@@ -1,34 +1,55 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "tpansino" <tpansino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] beam29Packages.erlang: 29.2 -> 29.2.1
-Date: Mon, 21 Dec 2026 17:09:45 +0000
-Message-ID: <605618.patch.a0cdc8ee2014@nixpkgs.nixlore.dev>
-In-Reply-To: <605618@nixpkgs.nixlore.dev>
-References: <605618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] codex-acp: 2.9.0 -> 2.16.2
+Date: Fri, 18 Dec 2026 06:59:30 +0000
+Message-ID: <604082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605618/commits/a0cdc8ee2014eba1954b0ce5f2fcfd6fd74c3b88
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604082
+X-GitHub-Login: tpansino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218065930.Iyd9C4PIPlQxtZ957MoTGA1AH4TaVwm87--ZcgFHi_0@z>
 
-Diff: https://github.com/erlang/otp/compare/OTP-29.2...OTP-29.2.1
+[Changelog](https://github.com/agentclientprotocol/codex-acp/releases)
 
-Changelog: https://github.com/erlang/otp/releases/tag/OTP-29.2.1
+_Assisted-by: Codex (GPT-6)_
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Build-time `npm test` suite with Nix sandboxing enabled.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/interpreters/erlang/29.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/interpreters/erlang/29.nix b/pkgs/development/interpreters/erlang/29.nix
-index 47c3175814cf..efbf2f3a4674 100644
---- a/pkgs/development/interpreters/erlang/29.nix
-+++ b/pkgs/development/interpreters/erlang/29.nix
-@@ -1,6 +1,6 @@
- genericBuilder:
- 
- genericBuilder {
--  version = "29.2";
--  hash = "sha256-OPnaTEYUxTP4wDJDFckecc0+EzMx9HckCScwomOhNg4=";
-+  version = "29.2.1";
-+  hash = "sha256-sdeMARr51b9BCRbsC8LU4xI2tj8vLAX+PxgMhTtkDFI=";
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/604082
+base-commit: 4fbf1fd3dde0c91ced7f13d3243099c5cd40f965
