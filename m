@@ -1,27 +1,16 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_rocmPackages_7.2.3_=E2=86=92_10.1?=
-Date: Fri, 18 Dec 2026 02:36:00 +0000
-Message-ID: <563157.c7828229785@nixpkgs.nixlore.dev>
-In-Reply-To: <563157@nixpkgs.nixlore.dev>
-References: <563157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylibacl: 0.7.3 -> 0.8.0
+Date: Fri, 18 Dec 2026 02:43:18 +0000
+Message-ID: <603066.c7828354994@nixpkgs.nixlore.dev>
+In-Reply-To: <603066@nixpkgs.nixlore.dev>
+References: <603066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563157#issuecomment-7828229785
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603066#issuecomment-7828354994
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218023600.iSAXlkFZOUOfqbgZ7zuXHEaL50Yuyq7I4tB273xtOfk@z>
 
-https://github.com/NixOS/nixpkgs/pull/598757 progresses. Follow up work:
-- run a 10.1 update and added llvm work to support llvm 24 base version on llvm 23
-- run a 10.2 update on the 10.1 update (maybe same PR, different commits)
-- https://github.com/NixOS/nixpkgs/pull/600067 -> requires a different change to work for /10, enable `rocshmem` for `rccl` 
-- ollama update to allow building against 10 (ollama does not currently support 10 officially)
-- torch/torchcodec update to allow working with 10
-- vllm and related packages update to 10 support
-  - https://github.com/NixOS/nixpkgs/pull/600068
-  - https://github.com/NixOS/nixpkgs/pull/592609 (seems to make assumptions about flydsl being present)
-- opensplat update to allow working with 10 
-- `spirv` support via `spirv-llvm-translator` rocm fork
-- test fixes for `hipblaslt`, `rocfft`, `hipfft` https://github.com/NixOS/nixpkgs/pull/598757#issuecomment-7684343809
+https://pylibacl.k1024.org/news.html#version-0-8-0
+https://github.com/iustin/pylibacl/releases/tag/v0.8.0
