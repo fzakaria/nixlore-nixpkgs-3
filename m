@@ -1,56 +1,27 @@
-From: "RisGar" <RisGar@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jellyfin-mpv-shim: support darwin
-Date: Fri, 18 Dec 2026 02:32:56 +0000
-Message-ID: <604033@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_rocmPackages_7.2.3_=E2=86=92_10.1?=
+Date: Fri, 18 Dec 2026 02:36:00 +0000
+Message-ID: <563157.c7828229785@nixpkgs.nixlore.dev>
+In-Reply-To: <563157@nixpkgs.nixlore.dev>
+References: <563157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604033
-X-GitHub-Login: RisGar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563157#issuecomment-7828229785
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218023256.UIkvA0ikcEpabKcrNBby7zEEJ6QTO7abjyLVvss-BAY@z>
+Message-ID: <20261218023600.iSAXlkFZOUOfqbgZ7zuXHEaL50Yuyq7I4tB273xtOfk@z>
 
-Allows jellyfin-mpv-shim to work on darwin by only building with `wrapGAppsHook3` and `pygobject3` on linux.
-
-Additionally patches the source to use XDG dirs for darwin too, to allow integration for tools like homeManager.
-
-The Linux derivation is unchanged.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/604033
-base-commit: 0c7e5c3cc0021f6e2a122b141430b6dda1594f13
+https://github.com/NixOS/nixpkgs/pull/598757 progresses. Follow up work:
+- run a 10.1 update and added llvm work to support llvm 24 base version on llvm 23
+- run a 10.2 update on the 10.1 update (maybe same PR, different commits)
+- https://github.com/NixOS/nixpkgs/pull/600067 -> requires a different change to work for /10, enable `rocshmem` for `rccl` 
+- ollama update to allow building against 10 (ollama does not currently support 10 officially)
+- torch/torchcodec update to allow working with 10
+- vllm and related packages update to 10 support
+  - https://github.com/NixOS/nixpkgs/pull/600068
+  - https://github.com/NixOS/nixpkgs/pull/592609 (seems to make assumptions about flydsl being present)
+- opensplat update to allow working with 10 
+- `spirv` support via `spirv-llvm-translator` rocm fork
+- test fixes for `hipblaslt`, `rocfft`, `hipfft` https://github.com/NixOS/nixpkgs/pull/598757#issuecomment-7684343809
