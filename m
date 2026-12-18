@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] humanbound: 2.17.0 -> 2.18.0
-Date: Fri, 18 Dec 2026 19:03:55 +0000
-Message-ID: <604354.patch.9b54472fcccf@nixpkgs.nixlore.dev>
-In-Reply-To: <604354@nixpkgs.nixlore.dev>
-References: <604354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] incus-lts: 7.0.2-unstable-2026-11-27 -> 7.0.2-unstable-2026-12-18
+Date: Fri, 18 Dec 2026 19:04:05 +0000
+Message-ID: <604344.c7850520040@nixpkgs.nixlore.dev>
+In-Reply-To: <604344@nixpkgs.nixlore.dev>
+References: <604344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604354/commits/9b54472fcccf11729669bf12db48d652ff6c9b22
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604344#issuecomment-7850520040
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/humanbound/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/humanbound/default.nix b/pkgs/development/python-modules/humanbound/default.nix
-index 2da78fa88189..dc86750eb964 100644
---- a/pkgs/development/python-modules/humanbound/default.nix
-+++ b/pkgs/development/python-modules/humanbound/default.nix
-@@ -36,14 +36,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "humanbound";
--  version = "2.17.0";
-+  version = "2.18.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "humanbound";
-     repo = "humanbound";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NmuzWseLzKXpfOS+gsbibOU7f/XSNlq5M7FYY/jzyWw=";
-+    hash = "sha256-wtDWlUuSprQYY0QLlhOFrG3xWkgxrfJykw2kZ5VZxZ4=";
-   };
- 
-   build-system = [ setuptools ];
+the aarch64-linux is a timeout because the build host, not necessarily the PR.
