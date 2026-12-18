@@ -1,42 +1,31 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python3Packages.opentelemetry-instrumentation-sqlalchemy: support SQLAlchemy 2.1
-Date: Fri, 18 Dec 2026 23:03:15 +0000
-Message-ID: <604439.patch.57bf76625010@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] snet: fix version
+Date: Fri, 18 Dec 2026 23:03:16 +0000
+Message-ID: <604439.patch.bf0e7c2c94fd@nixpkgs.nixlore.dev>
 In-Reply-To: <604439@nixpkgs.nixlore.dev>
 References: <604439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439/commits/57bf7662501098b65e8ac8a9391c4754550f90a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439/commits/bf0e7c2c94fdf411c4884fdf0b201060ba36795d
 X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allow SQLAlchemy 2.1 by backporting upstream constraint change.
-
-Assisted-by: Devin SWE-2.1
 ---
- .../opentelemetry-instrumentation-sqlalchemy/default.nix  | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/sn/snet/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-sqlalchemy/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-sqlalchemy/default.nix
-index f17e6bb9a2ec..35a993d187be 100644
---- a/pkgs/development/python-modules/opentelemetry-instrumentation-sqlalchemy/default.nix
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-sqlalchemy/default.nix
-@@ -24,8 +24,16 @@ buildPythonPackage {
+diff --git a/pkgs/by-name/sn/snet/package.nix b/pkgs/by-name/sn/snet/package.nix
+index 6b58ee56338b..fb8b641a0346 100644
+--- a/pkgs/by-name/sn/snet/package.nix
++++ b/pkgs/by-name/sn/snet/package.nix
+@@ -6,7 +6,7 @@
  
-   sourceRoot = "${opentelemetry-instrumentation.src.name}/instrumentation/opentelemetry-instrumentation-sqlalchemy";
+ buildGoModule {
+   pname = "snet";
+-  version = "unstable-2021-11-26";
++  version = "0.12.0-unstable-2021-11-26";
  
-+  postPatch = ''
-+    sed -i -E 's/sqlalchemy >= 1\.0\.0, < [0-9.]+/sqlalchemy >= 1.0.0/' src/opentelemetry/instrumentation/sqlalchemy/package.py
-+  '';
-+
-   build-system = [ hatchling ];
- 
-+  pythonRelaxDeps = [
-+    "sqlalchemy"
-+  ];
-+
-   dependencies = [
-     opentelemetry-api
-     opentelemetry-instrumentation
+   src = fetchFromGitHub {
+     owner = "monsterxx03";
