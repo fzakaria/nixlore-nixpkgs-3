@@ -1,37 +1,38 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.pylsqpack: 1.0.0 -> 1.1.3
-Date: Fri, 18 Dec 2026 20:38:30 +0000
-Message-ID: <604391.patch.f32ef3677776@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.aioquic: 1.7.2 -> 1.9.3
+Date: Fri, 18 Dec 2026 20:38:31 +0000
+Message-ID: <604391.patch.cc3fde05447f@nixpkgs.nixlore.dev>
 In-Reply-To: <604391@nixpkgs.nixlore.dev>
 References: <604391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604391/commits/f32ef3677776ec0e8f1c0ea7563da4e2ac41647c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604391/commits/cc3fde05447ffce6116294828d68614ae3ffd37f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/aiortc/aioquic/blob/1.9.3/docs/changelog.rst
 ---
- pkgs/development/python-modules/pylsqpack/default.nix | 4 ++--
+ pkgs/development/python-modules/aioquic/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylsqpack/default.nix b/pkgs/development/python-modules/pylsqpack/default.nix
-index 16e84e80b6c6..d2105d151e68 100644
---- a/pkgs/development/python-modules/pylsqpack/default.nix
-+++ b/pkgs/development/python-modules/pylsqpack/default.nix
-@@ -8,12 +8,12 @@
+diff --git a/pkgs/development/python-modules/aioquic/default.nix b/pkgs/development/python-modules/aioquic/default.nix
+index d54954d777d9..43ada44e4da6 100644
+--- a/pkgs/development/python-modules/aioquic/default.nix
++++ b/pkgs/development/python-modules/aioquic/default.nix
+@@ -15,12 +15,12 @@
  
  buildPythonPackage rec {
-   pname = "pylsqpack";
--  version = "1.0.0";
-+  version = "1.1.3";
+   pname = "aioquic";
+-  version = "1.7.2";
++  version = "1.9.3";
    pyproject = true;
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-RnStwsgzwccKNkVPV3Tp3vlPwxCeSoRk2ASvKiAwlXo=";
-+    hash = "sha256-zU3hyRS+I56ZtiUfDAPO7KX+TRncZ7cn6SHc89NYfU0=";
+-    hash = "sha256-Te98sKaS3BLJlcw5epP0G3jMMLe/B4dpw6O7G6nc82I=";
++    hash = "sha256-+/Urv/hNew/ml/tFJvaGoHg6r/4n4Ozwfr45f3L0TTY=";
    };
  
    build-system = [ setuptools ];
