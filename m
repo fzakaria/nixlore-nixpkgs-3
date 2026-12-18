@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ray" <30580339+uigleki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] kdePackages.qtutilities: fix patch hash
-Date: Fri, 18 Dec 2026 07:08:18 +0000
-Message-ID: <604084@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdePackages.qtutilities: fix patch hash
+Date: Fri, 18 Dec 2026 07:08:19 +0000
+Message-ID: <604084.patch.9b42fd72d116@nixpkgs.nixlore.dev>
+In-Reply-To: <604084@nixpkgs.nixlore.dev>
+References: <604084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604084/commits/9b42fd72d116271780dd32540fd5a177d620c040
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #603194.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (claude-opus-5-5)
+(cherry picked from commit 2b3ceb1f11712488753f8266989e273b0cf7fb44)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604084
-base-commit: 15eb2a0a32d15796271f61b2d325fd1309bed3e5
+ pkgs/development/libraries/qtutilities/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/qtutilities/default.nix b/pkgs/development/libraries/qtutilities/default.nix
+index 59811d7e20b0..24f7a1832bc0 100644
+--- a/pkgs/development/libraries/qtutilities/default.nix
++++ b/pkgs/development/libraries/qtutilities/default.nix
+@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (fetchpatch {
+       name = "fix-quick-controls-style-module-name.patch";
+       url = "https://github.com/Martchus/qtutilities/commit/4ab34adf6d8ab95cce2c49bf4ee3478eb9981fae.diff";
+-      hash = "sha256-w4fD73eiDZMy2iZtDykAAdI0GT4/9PptCxbiQPX5ZP4=";
++      hash = "sha256-Sk1ecwlQ69jtEO1rU3oUD9qK2YQ/rPCKzpUg7iROrsk=";
+     })
+   ];
+ 
