@@ -1,28 +1,21 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Jerryx0709" <Jerryx0709@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-gvoice: init at 26.12
-Date: Fri, 18 Dec 2026 21:52:52 +0000
-Message-ID: <603357.rc4983735797@nixpkgs.nixlore.dev>
-In-Reply-To: <603357.patch.1746943e236f@nixpkgs.nixlore.dev>
-References: <603357@nixpkgs.nixlore.dev> <603357.patch.1746943e236f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vinegar: split with fhs wrapped version
+Date: Fri, 18 Dec 2026 22:01:21 +0000
+Message-ID: <604321.c7854542318@nixpkgs.nixlore.dev>
+In-Reply-To: <604321@nixpkgs.nixlore.dev>
+References: <604321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603357#discussion_r4983735797
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604321#issuecomment-7854542318
+X-GitHub-Login: Jerryx0709
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218215252.ehHTbyNo_ChwaxS5cgodP7pqv771NySAYEvQzIzxaFQ@z>
 
-> diff --git a/pkgs/by-name/ma/mautrix-gvoice/package.nix b/pkgs/by-name/ma/mautrix-gvoice/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +    "main.Tag=${finalAttrs.tag}"
-> +  ];
-> +
-> +  doCheck = true;
-> +
-> +  passthru = {
-> +    updateScript = nix-update-script { };
-> +    tests.version = testers.testVersion {
+> I don't understand why we need this, can you explain it to me?
 
-should use `versionCheckHook` in `installCheckPhase` instead, see https://ryantm.github.io/nixpkgs/hooks/versionCheckHook/#versioncheckhook
+Currently, we are pinning vinegar to use a specific version of kombucha, but when running the command `vinegar manage` the user is supposed to be able to change and decide their own version of kombucha to use, which might depend on their system, if the kombucha build is changed from there, it breaks vinegar due to kombucha now being managed by vinegar in a non Fhs compliant environment.
+
+Kombucha is also updating fairly quickly and has a lot of testing builds that might get deprecated/old really quickly (There were 4 updates in the last 2 days that then got deleted because they were testing updates, though they were still available to the other builds, as in builds where kombucha is managed by vinegar.
+
+These two are things that we currently are not able to achieve in terms of keeping upstream behavior of the software. Also, reproducibility and offline availability of vinegar in general is a meh because it fetches pre-compiled binaries already (Roblox Studio builds)
