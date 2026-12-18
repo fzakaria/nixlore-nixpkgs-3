@@ -1,18 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python314Packages.mcap-ros2-support: init at 0.6.0; python314Packages.rosbag-resurrector: init at 0.9.0;
-Date: Tue, 15 Dec 2026 13:07:31 +0000
-Message-ID: <520196.c7735971966@nixpkgs.nixlore.dev>
-In-Reply-To: <520196@nixpkgs.nixlore.dev>
-References: <520196@nixpkgs.nixlore.dev>
+Date: Fri, 18 Dec 2026 10:01:27 +0000
+Message-ID: <520196.rc4975846761@nixpkgs.nixlore.dev>
+In-Reply-To: <520196.patch.1a09df7ffeab@nixpkgs.nixlore.dev>
+References: <520196@nixpkgs.nixlore.dev> <520196.patch.1a09df7ffeab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#issuecomment-7735971966
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4975846761
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215130731.g9XuN5OWj2GCpS2bksAwF0HUBkAtpjm8ey6eo_4yAJ4@z>
+Message-ID: <20261218100127.9mQtR_GpTGwcm-Dh8zooS7C7sv28FHYIjrj1Uv3l9dE@z>
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +  passthru.tests.version = testers.testVersion {
+> +    package = finalAttrs.finalPackage;
+> +    command = "resurrector --version";
+> +  };
+> +
+> +  meta = {
+> +    changelog = "https://github.com/vikramnagashoka/rosbag-resurrector/releases/tag/${finalAttrs.src.tag}";
+> +    description = "Pandas-like analysis for robotics bag files with health checks, sync, ML export, semantic search, and WebSocket bridge.";
 
-https://discourse.nixos.org/t/prs-in-distress/3604/150
+No `.` at end of description, IIRC that's instructed at `pkgs/README.md`.
