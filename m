@@ -1,34 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] cosign: 3.1.6 -> 3.1.7
-Date: Fri, 18 Dec 2026 08:28:21 +0000
-Message-ID: <604096.r6407191290@nixpkgs.nixlore.dev>
-In-Reply-To: <604096@nixpkgs.nixlore.dev>
-References: <604096@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_libglycin:_2.2.3_=E2=86=92_2.2.6?=
+Date: Fri, 18 Dec 2026 08:29:59 +0000
+Message-ID: <599079.c7834991133@nixpkgs.nixlore.dev>
+In-Reply-To: <599079@nixpkgs.nixlore.dev>
+References: <599079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604096#pullrequestreview-6407191290
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599079#issuecomment-7834991133
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 604096`
-Commit: `ab497f5dbf18982ca1735add7d03f9a4b4af032e`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- cosign
-- bluebuild
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+No worries!
