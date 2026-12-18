@@ -1,43 +1,30 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.easy-file: fix build
-Date: Fri, 18 Dec 2026 18:01:13 +0000
-Message-ID: <604331.patch.70ab2c8f9f0a@nixpkgs.nixlore.dev>
-In-Reply-To: <604331@nixpkgs.nixlore.dev>
-References: <604331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spruce: 1.35.28 -> 1.35.31
+Date: Fri, 18 Dec 2026 18:01:26 +0000
+Message-ID: <598277.c7849023603@nixpkgs.nixlore.dev>
+In-Reply-To: <598277@nixpkgs.nixlore.dev>
+References: <598277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604331/commits/70ab2c8f9f0a75e39e113e7f002487b92ac1e782
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598277#issuecomment-7849023603
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I won't comment on the usefulness of a function `hasSubDirectories` that
-randomly (and knowingly!) returns wrong results depending on the
-filesystem.
+@rissson wants to merge this PR.
 
-Happy vibe-coding, I guess.
----
- .../development/haskell-modules/configuration-common.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: rissson is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: rissson is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 7c118c3bb81f..f2db575c4d9c 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2734,6 +2734,15 @@ with haskellLib;
-   # Too strict bounds on hspec < 2.11
-   fuzzyset_0_2_4 = doJailbreak super.fuzzyset_0_2_4;
- 
-+  easy-file = overrideCabal (drv: {
-+    # Fails a test about `hasSubDirectories`, which returns wrong results depending on the filesystem:
-+    # https://github.com/kazu-yamamoto/easy-file/blob/896247e61b25dc3fea348416faa53232db842e7c/System/EasyFile/Missing.hs#L41-L44
-+    testFlags = drv.testFlags or [ ] ++ [
-+      "-p"
-+      "!/hasSubDirectories/"
-+    ];
-+  }) super.easy-file;
-+
-   # 2026-04-27 too strict bounds on thread-utils-context < 0.4
-   # https://github.com/iand675/hs-opentelemetry/issues/218
-   hs-opentelemetry-api = doJailbreak super.hs-opentelemetry-api;
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
