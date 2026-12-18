@@ -1,109 +1,23 @@
-From: "Giorgio Gallo" <giorgio.gallo@bitnic.it>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/snapper: use systemd units from upstream
-Date: Fri, 18 Dec 2026 16:42:42 +0000
-Message-ID: <604300.patch.84b36ead73bc@nixpkgs.nixlore.dev>
-In-Reply-To: <604300@nixpkgs.nixlore.dev>
-References: <604300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/67] `rocmPackages_10`: package set init for 10.0
+Date: Fri, 18 Dec 2026 16:44:14 +0000
+Message-ID: <598757.rc4980388655@nixpkgs.nixlore.dev>
+In-Reply-To: <598757.rc4886807371@nixpkgs.nixlore.dev>
+References: <598757@nixpkgs.nixlore.dev> <598757.rc4886807371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604300/commits/84b36ead73bccec9142dbf5834d4334e996d3d5d
-X-GitHub-Login: giorgiga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757#discussion_r4980388655
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218164414.8Xx391t5tldGsRpIj_soR9rDsUGVQZ6eQV2kbeAWWVY@z>
 
----
- nixos/modules/services/misc/snapper.nix | 67 +++++++------------------
- 1 file changed, 17 insertions(+), 50 deletions(-)
+> diff --git a/pkgs/by-name/fr/frugally-deep/package.nix b/pkgs/by-name/fr/frugally-deep/package.nix
+> @@ -63,7 +63,6 @@ stdenv.mkDerivation (finalAttrs: {
+>        {
+>          frugally-deep = finalAttrs.finalPackage;
+>        };
+> -  passthru.updateScript = gitUpdater;
 
-diff --git a/nixos/modules/services/misc/snapper.nix b/nixos/modules/services/misc/snapper.nix
-index ed4d2ca317bc..81ec7ec4dc3d 100644
---- a/nixos/modules/services/misc/snapper.nix
-+++ b/nixos/modules/services/misc/snapper.nix
-@@ -162,7 +162,11 @@ in
-       type = lib.types.bool;
-       default = false;
-       description = ''
--        Whether to snapshot root on boot
-+        Whether to snapshot root on boot.
-+
-+        If you enable this, you'll also have to provide a `root` configuration
-+        (using `services.snapper.configs.root`, or creating
-+        `/etc/snapper/configs/root` by other means).
-       '';
-     };
- 
-@@ -276,61 +280,24 @@ in
- 
-       services.dbus.packages = [ pkgs.snapper ];
- 
--      systemd.services.snapperd = {
--        description = "DBus interface for snapper";
--        inherit documentation;
--        serviceConfig = {
--          Type = "dbus";
--          BusName = "org.opensuse.Snapper";
--          ExecStart = "${pkgs.snapper}/bin/snapperd";
--          CapabilityBoundingSet = "CAP_DAC_OVERRIDE CAP_FOWNER CAP_CHOWN CAP_FSETID CAP_SETFCAP CAP_SYS_ADMIN CAP_SYS_MODULE CAP_IPC_LOCK CAP_SYS_NICE";
--          LockPersonality = true;
--          NoNewPrivileges = false;
--          PrivateNetwork = true;
--          ProtectHostname = true;
--          RestrictAddressFamilies = "AF_UNIX";
--          RestrictRealtime = true;
--        };
--      };
-+      systemd.packages = [ pkgs.snapper ];
- 
--      systemd.services.snapper-timeline = {
--        description = "Timeline of Snapper Snapshots";
--        inherit documentation;
--        requires = [ "local-fs.target" ];
--        serviceConfig.ExecStart = "${pkgs.snapper}/lib/snapper/systemd-helper --timeline";
--      };
-+      systemd.timers.snapper-timeline.wantedBy = [ "timers.target" ];
-+      systemd.timers.snapper-cleanup.wantedBy = [ "timers.target" ];
- 
--      systemd.timers.snapper-timeline = {
--        wantedBy = [ "timers.target" ];
--        timerConfig = {
--          Persistent = cfg.persistentTimer;
--          OnCalendar = cfg.snapshotInterval;
--        };
--      };
-+      systemd.timers.snapper-boot.wantedBy = lib.optional cfg.snapshotRootOnBoot "timers.target";
- 
--      systemd.services.snapper-cleanup = {
--        description = "Cleanup of Snapper Snapshots";
--        inherit documentation;
--        serviceConfig.ExecStart = "${pkgs.snapper}/lib/snapper/systemd-helper --cleanup";
--      };
-+      # to enable snbk:
-+      # systemd.timers.snapper-backup.wantedBy = [ "timers.target" ];
-+      # systemd.services.snapper-sync.wantedBy = [ "timers.target" ];
- 
--      systemd.timers.snapper-cleanup = {
--        description = "Cleanup of Snapper Snapshots";
--        inherit documentation;
--        wantedBy = [ "timers.target" ];
--        requires = [ "local-fs.target" ];
--        timerConfig.OnBootSec = "10m";
--        timerConfig.OnUnitActiveSec = cfg.cleanupInterval;
-+      systemd.timers.snapper-timeline.timerConfig = {
-+        Persistent = cfg.persistentTimer;
-+        OnCalendar = cfg.snapshotInterval;
-       };
- 
--      systemd.services.snapper-boot = lib.mkIf cfg.snapshotRootOnBoot {
--        description = "Take snapper snapshot of root on boot";
--        inherit documentation;
--        serviceConfig.ExecStart = "${pkgs.snapper}/bin/snapper --config root create --cleanup-algorithm number --description boot";
--        serviceConfig.Type = "oneshot";
--        requires = [ "local-fs.target" ];
--        wantedBy = [ "multi-user.target" ];
--        unitConfig.ConditionPathExists = "/etc/snapper/configs/root";
-+      systemd.timers.snapper-cleanup.timerConfig = {
-+        OnUnitActiveSec = cfg.cleanupInterval;
-       };
- 
-       assertions = lib.concatMap (
+no, the package cannot be changed independently of it's use in miopen tests. It not updating because this statement was invalid saved wasted time/effort. Atm /7 /10 happen to both work with this version. That diverges somewhere 10.1/10.2/10.3.
