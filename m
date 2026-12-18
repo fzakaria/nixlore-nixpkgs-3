@@ -1,15 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] padthv1: 1.5.2 -> 1.5.3
-Date: Fri, 18 Dec 2026 04:28:16 +0000
-Message-ID: <604016.c7830177426@nixpkgs.nixlore.dev>
-In-Reply-To: <604016@nixpkgs.nixlore.dev>
-References: <604016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-studio: 2026.2.2.11 -> 2026.2.3.6
+Date: Fri, 18 Dec 2026 04:29:40 +0000
+Message-ID: <603389.merged.1797568180@nixpkgs.nixlore.dev>
+In-Reply-To: <603389@nixpkgs.nixlore.dev>
+References: <603389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604016#issuecomment-7830177426
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603389
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 4fbf7c18d61498628dac65271bbc465c1b4a2217.
