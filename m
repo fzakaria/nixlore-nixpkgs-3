@@ -1,42 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ruixi-rebirth" <Ruixi-rebirth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] samrewritten: 1.6.8 -> 1.6.9
-Date: Sat, 26 Dec 2026 06:14:05 +0000
-Message-ID: <607532.patch.b950cb468b4a@nixpkgs.nixlore.dev>
-In-Reply-To: <607532@nixpkgs.nixlore.dev>
-References: <607532@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] binance: init at 2.6.1
+Date: Fri, 18 Dec 2026 16:32:01 +0000
+Message-ID: <604289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607532/commits/b950cb468b4a85d5828bece720a6f1e8d488961e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604289
+X-GitHub-Login: Ruixi-rebirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218163201.tpBvcxuw3985Zj4hR47_KLAkiEfZ_gD2iAfINzar7UY@z>
+
+Add the Binance desktop client (`2.6.1`) packaged from the upstream Linux `.deb` release.
+
+Homepage: https://www.binance.com
+
+- Uses `nixpkgs`'s `electron` instead of the bundled EOL Electron (`42.3.3`), with `ELECTRON_FORCE_IS_PACKAGED=1` and `autoPatchelfHook` for native `.node` bindings
+- Disables built-in auto-update by only installing `app.asar` and `app.asar.unpacked`
+- Supports Wayland/Ozone (`NIXOS_OZONE_WL`), `commandLineArgs`, and `passthru.updateScript`
+
+Related to #302179
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/sa/samrewritten/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/sa/samrewritten/package.nix b/pkgs/by-name/sa/samrewritten/package.nix
-index 5ddde76aa4ee..3dfe3552a06c 100644
---- a/pkgs/by-name/sa/samrewritten/package.nix
-+++ b/pkgs/by-name/sa/samrewritten/package.nix
-@@ -15,16 +15,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "samrewritten";
--  version = "1.6.8";
-+  version = "1.6.9";
- 
-   src = fetchFromGitHub {
-     owner = "PaulCombal";
-     repo = "SamRewritten";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-XL6HMGNmVj0izf+sulVQy7C5TxMGAcfpFnlGMuEFtao=";
-+    hash = "sha256-jmGQebiyngo5BkhOuZh5jMgfFqFCQ8gv04gyMgCrDME=";
-   };
- 
--  cargoHash = "sha256-RQXfSv1oSMmUxntk6DxgAXwqj7cOqZ/T1QU4AGt6Rn8=";
-+  cargoHash = "sha256-m9cz+KaR8ufrmSUVkkXzmFq1YENq+1dlYXrHzmPyIzI=";
- 
-   # Tests require network access and a running Steam client. Skipping.
-   doCheck = false;
+GitHub: https://github.com/NixOS/nixpkgs/pull/604289
+base-commit: 63eac685f2beb6e28e96bc91d3ae71005c374ffb
