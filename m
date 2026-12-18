@@ -1,39 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/92] freerdp: 3.33.1 -> 3.34.0
-Date: Fri, 18 Dec 2026 20:42:41 +0000
-Message-ID: <604396.patch.e3a1000454c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/92] librelp: 1.12.0 -> 1.15.0
+Date: Fri, 18 Dec 2026 20:42:42 +0000
+Message-ID: <604396.patch.8334dcec9688@nixpkgs.nixlore.dev>
 In-Reply-To: <604396@nixpkgs.nixlore.dev>
 References: <604396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604396/commits/e3a1000454c5b0faf6692303161305d9d1015b42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604396/commits/8334dcec9688e521744e291aed06b6fa64d858e8
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 58a991d4354f722a9ef42a530e246f6ef2987492)
+(cherry picked from commit 247221250cab2897f0f31ea2ea1fe90a00ed45be)
 ---
- pkgs/by-name/fr/freerdp/package.nix | 4 ++--
+ pkgs/by-name/li/librelp/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fr/freerdp/package.nix b/pkgs/by-name/fr/freerdp/package.nix
-index 63e4ca8c8775..aecd3c844770 100644
---- a/pkgs/by-name/fr/freerdp/package.nix
-+++ b/pkgs/by-name/fr/freerdp/package.nix
-@@ -72,13 +72,13 @@
+diff --git a/pkgs/by-name/li/librelp/package.nix b/pkgs/by-name/li/librelp/package.nix
+index c8fb20a39c18..7749f40067fb 100644
+--- a/pkgs/by-name/li/librelp/package.nix
++++ b/pkgs/by-name/li/librelp/package.nix
+@@ -11,13 +11,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "freerdp";
--  version = "3.33.1";
-+  version = "3.34.0";
+   pname = "librelp";
+-  version = "1.12.0";
++  version = "1.15.0";
  
    src = fetchFromGitHub {
-     owner = "FreeRDP";
-     repo = "FreeRDP";
-     tag = finalAttrs.version;
--    hash = "sha256-MjfkJKZhVq2Kp4JvUy04CtwXZFslO6RMmOgBTIf4duk=";
-+    hash = "sha256-uTni9ds9Uom0mA8/uyTHMOtjxTtc8AH24fxQPrKCj6Y=";
+     owner = "rsyslog";
+     repo = "librelp";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-VWW5EM1INxBACoQsIN+mxsJjUKDFbfh2mqdvB/3W6Xw=";
++    sha256 = "sha256-O/7rzB5tnVH9ujk2q7FD2+ovAaiJ7OJ+WeuHGV7UJI8=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [
