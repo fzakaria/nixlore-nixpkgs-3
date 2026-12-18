@@ -1,15 +1,26 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] incus-lts: 7.0.2-unstable-2026-11-27 -> 7.0.2-unstable-2026-12-18
-Date: Fri, 18 Dec 2026 20:17:18 +0000
-Message-ID: <604365.merged.1797625038@nixpkgs.nixlore.dev>
-In-Reply-To: <604365@nixpkgs.nixlore.dev>
-References: <604365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chaptarr: init at 0.9.1000
+Date: Fri, 18 Dec 2026 20:17:32 +0000
+Message-ID: <604381.r6417478743@nixpkgs.nixlore.dev>
+In-Reply-To: <604381@nixpkgs.nixlore.dev>
+References: <604381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604365
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604381#pullrequestreview-6417478743
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 76ef7a5d48e2aab0143c246ac9fa8df26b96c1bb.
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
