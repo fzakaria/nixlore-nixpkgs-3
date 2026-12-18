@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mautrix-slack: 26.11 -> 26.12, use goolm by default
-Date: Fri, 18 Dec 2026 19:49:20 +0000
-Message-ID: <603324.r6417142512@nixpkgs.nixlore.dev>
-In-Reply-To: <603324@nixpkgs.nixlore.dev>
-References: <603324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mautrix-gmessages: 26.11 -> 26.12, use goolm by default
+Date: Fri, 18 Dec 2026 19:49:55 +0000
+Message-ID: <603297.c7851613061@nixpkgs.nixlore.dev>
+In-Reply-To: <603297@nixpkgs.nixlore.dev>
+References: <603297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603324#pullrequestreview-6417142512
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603297#issuecomment-7851613061
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+By request of @pyrox0, I've removed support for libolm entirely in unstable, considering upstream plans for eventual removal.
