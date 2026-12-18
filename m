@@ -1,30 +1,18 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] element-web-unwrapped, element-desktop: 1.12.33 -> 1.12.38
-Date: Mon, 14 Dec 2026 11:45:24 +0000
-Message-ID: <592161.rc4912453751@nixpkgs.nixlore.dev>
-In-Reply-To: <592161.patch.dd25b71a7494@nixpkgs.nixlore.dev>
-References: <592161@nixpkgs.nixlore.dev> <592161.patch.dd25b71a7494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fastrpc: init at 1.0.10
+Date: Fri, 18 Dec 2026 04:02:31 +0000
+Message-ID: <595228.c7829731373@nixpkgs.nixlore.dev>
+In-Reply-To: <595228@nixpkgs.nixlore.dev>
+References: <595228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592161#discussion_r4912453751
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595228#issuecomment-7829731373
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214114524.Jnny2vPUBdxQpZ3ajJqOVYbnAvwKkQaU32yIa6suBX8@z>
+Message-ID: <20261218040231.VmvMpHbGdeW6sPcNOFSEGUM9u9dg3G6ryGRdsiaSyGM@z>
 
-> diff --git a/pkgs/by-name/el/element-web-unwrapped/package.nix b/pkgs/by-name/el/element-web-unwrapped/package.nix
-> @@ -83,21 +25,21 @@ let
-> [...]
-> +    hash = "sha256-SnZjhi7gXH+e8uI2DIKjLw7qwJN3vVailJSMU3hqxck=";
->    };
->  
->    pnpmDeps = fetchPnpmDeps {
->      pname = "element";
->      inherit (finalAttrs) version src;
->      inherit pnpm;
->      fetcherVersion = 4;
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-    fetcherVersion = 5;
-```
+https://discourse.nixos.org/t/snapdragon-x1-x2-elite-support/81852/1
