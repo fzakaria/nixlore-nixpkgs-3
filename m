@@ -1,51 +1,48 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clipse-x11: migrate override wrapper to by-name
-Date: Fri, 18 Dec 2026 14:14:33 +0000
-Message-ID: <604225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clipse-x11: migrate override wrapper to by-name
+Date: Fri, 18 Dec 2026 14:14:34 +0000
+Message-ID: <604225.patch.40a2c6d81959@nixpkgs.nixlore.dev>
+In-Reply-To: <604225@nixpkgs.nixlore.dev>
+References: <604225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604225/commits/40a2c6d819590902f3e291ed5a95b1a657fdef7c
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-migrate `clipse-x11` wrapper to by-name
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604225
-base-commit: 90e403a85e8911a93f84c225ac38b31a0a1d61ac
+ pkgs/by-name/cl/clipse-x11/package.nix | 7 +++++++
+ pkgs/top-level/all-packages.nix        | 5 -----
+ 2 files changed, 7 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/by-name/cl/clipse-x11/package.nix
+
+diff --git a/pkgs/by-name/cl/clipse-x11/package.nix b/pkgs/by-name/cl/clipse-x11/package.nix
+new file mode 100644
+index 000000000000..cc6b2c5f7a5e
+--- /dev/null
++++ b/pkgs/by-name/cl/clipse-x11/package.nix
+@@ -0,0 +1,7 @@
++{
++  clipse,
++}:
++clipse.override {
++  enableWayland = false;
++  enableX11 = true;
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a1794d8a4803..2ce36babc499 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9810,10 +9810,5 @@ with pkgs;
+     releaseChannel = "unstable";
+   };
+ 
+-  clipse-x11 = callPackage ../by-name/cl/clipse/package.nix {
+-    enableWayland = false;
+-    enableX11 = true;
+-  };
+-
+   feishin-web = feishin.override { webVersion = true; };
+ }
