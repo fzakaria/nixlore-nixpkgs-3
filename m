@@ -1,23 +1,33 @@
-From: "dehnert" <dehnert@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] utils.genJqSecretsReplacement: Allow naming credentials
-Date: Fri, 18 Dec 2026 19:03:01 +0000
-Message-ID: <604352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] t3code: provide browser libraries for runtime
+Date: Fri, 18 Dec 2026 19:22:43 +0000
+Message-ID: <604362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604352
-X-GitHub-Login: dehnert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604362
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218190301.Dx8gzA5xTD6UsUcBKTT9T3gZPxDBG9PCpVdAcBublmo@z>
 
-This adds a new `credential` option to `genJqSecretsReplacement`. If set, it specifies the name of the systemd credential that is used. When loading from a *file*, this is merely aesthetic. However, systemd also supports loading credentials from a socket (see `LoadCredential=` in systemd.exec(5)), in which case the credential name (and requesting unit) is passed to the service listening on the socket. This option therefore facilitates fetching secrets from some form of secret manager service, by letting the admin specify a credential name that the secret manager is expecting to provide.
+An agent encountered this error while trying to preview a graph it was trying to render using T3Code's native tooling.
+```json
+{
+  "error": {
+    "_tag": "OrchestratorMcpFailure",
+    "operation": "preview",
+    "failureCount": 1,
+    "message": "This host is missing libraries T3's browser needs (libglib-2.0.so.0, libgobject-2.0.so.0, libnspr4.so, libnss3.so, libnssutil3.so, libgio-2.0.so.0, libatk-1.0.so.0, libatk-bridge-2.0.so.0, libdbus-1.so.3, libX11.so.6, libXcomposite.so.1, libXdamage.so.1, libXext.so.6, libXfixes.so.3, libXrandr.so.2, libgbm.so.1, libexpat.so.1, libxcb.so.1, libxkbcommon.so.0, libudev.so.1, libasound.so.2, libatspi.so.0). Run `sudo env \"PATH=$PATH\" t3 browser setup --base-dir /home/perchun/.t3` on the host to install them, then try again."
+  }
+}
+```
+The graph itself was rendered fine though
 
-I use this to fetch secrets from Vault, using a service similar to the one in https://medium.com/@umglurf/using-systemd-credentials-to-pass-secrets-from-hashicorp-vault-to-systemd-services-928f0e804518
+https://github.com/user-attachments/assets/a5667703-85d2-4e57-acc1-b02a024bd358
+
+(only code) Assisted-by: Codex <GPT-6.3 Astra>
 
 ## Things done
-
-Added a new `credential` option to `genJqSecretsReplacement`, and tests to verify that credentials are named as expected (with and without specifying the new option).
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
@@ -26,30 +36,16 @@ Added a new `credential` option to `genJqSecretsReplacement`, and tests to verif
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [NixOS tests] in [nixos/tests].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
-
-(I think possibly this warrants a NixOS release note, but I'm not sure and haven't yet tried to write one.)
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 604352`
-Commit: `6e0406302d2a1a483dcde188b9db50a3fb39cefb`
-
----
-### `x86_64-linux`
-
-  ⏩ 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
@@ -66,5 +62,5 @@ Commit: `6e0406302d2a1a483dcde188b9db50a3fb39cefb`
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604352
-base-commit: 5717fec439dc8cdce78f03b550b95739cc15651f
+GitHub: https://github.com/NixOS/nixpkgs/pull/604362
+base-commit: de3d95dacd5b45b53ae5e23df4df5e21ff320f4c
