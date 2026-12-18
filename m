@@ -1,23 +1,30 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] famistudio: 4.5.4 -> 4.5.5
-Date: Fri, 18 Dec 2026 19:20:04 +0000
-Message-ID: <601208.r6416723245@nixpkgs.nixlore.dev>
-In-Reply-To: <601208@nixpkgs.nixlore.dev>
-References: <601208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rea: 7.1.0 -> 7.2.0
+Date: Fri, 18 Dec 2026 19:20:59 +0000
+Message-ID: <601512.rc4982223208@nixpkgs.nixlore.dev>
+In-Reply-To: <601512.patch.17ac60fac26b@nixpkgs.nixlore.dev>
+References: <601512@nixpkgs.nixlore.dev> <601512.patch.17ac60fac26b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601208#pullrequestreview-6416723245
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601512#discussion_r4982223208
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/re/rea/darwin-helpers.nix b/pkgs/by-name/re/rea/darwin-helpers.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +  strictDeps = true;
+> +  nativeBuildInputs = [ swift ];
+> +  dontConfigure = true;
+> +
+> +  buildPhase = ''
+> +    runHook preBuild
+> +    swiftc -O -parse-as-library \
 
-https://github.com/user-attachments/assets/df7cd4a8-6ed5-4418-99df-67fd81bfc9eb
-
-https://github.com/user-attachments/assets/3e9b67ad-b499-44bc-aa4a-25c8658611be
-
-Works fine.
-
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+```suggestion
+    swiftc -O -parse-as-library -target ${stdenv.hostPlatform.swift.triple} \
+```
+Otherwise, this will build the helpers for the macOS version of the build machine.
