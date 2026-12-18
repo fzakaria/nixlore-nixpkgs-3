@@ -1,85 +1,71 @@
-From: "networkException" <git@nwex.de>
+From: "DarkGuibrine" <DarkGuibrine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ungoogled-chromium: 159.0.8154.107-1 -> 159.0.8154.112-1
-Date: Thu, 17 Dec 2026 21:43:48 +0000
-Message-ID: <603952.patch.38f29e0fe271@nixpkgs.nixlore.dev>
-In-Reply-To: <603952@nixpkgs.nixlore.dev>
-References: <603952@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] keyguard: 3.11.0 -> 3.15.0
+Date: Fri, 18 Dec 2026 01:56:20 +0000
+Message-ID: <604029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603952/commits/38f29e0fe271da13be569f649abd5fdb58556a1c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604029
+X-GitHub-Login: DarkGuibrine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218015620.8V-L_lmTkk4oidcDzxOmx_X0mBILwyWOypSEAp20jAg@z>
 
-https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01147941507.html
+Updates keyguard from 3.11.0 to 3.15.0.
 
-This update includes 16 security fixes.
+Also tries to fix 2 problems I found: the update.sh could not read the hash that Nix printed, and the Gradle heap was too low for compilation, so I raised it from 4 to 6 GiB.
 
-CVEs:
-CVE-2026-155242 CVE-2026-155243 CVE-2026-155244 CVE-2026-155245
-CVE-2026-155246 CVE-2026-155247 CVE-2026-155248 CVE-2026-155249
-CVE-2026-155250 CVE-2026-155251 CVE-2026-155252 CVE-2026-155253
-CVE-2026-155254 CVE-2026-155255 CVE-2026-155256 CVE-2026-155257
+Built on my machine x86_64-linux and also in the review-gha Actions.
 
-(cherry picked from commit c9b390f6661d679585180d2722ad03adf9a46702)
+Original wording (Portuguese)
+Atualiza o keyguard da versao 3.11.0 pra versao 3.15.0.
+
+E tambem tenta corrigir 2 problemas que encontrei. o update.sh nao conseguia ler o hash que o nix imprimia e o Heap do Gradle estava baixo de mais pra compilaçao aumentei de 4 pra 6 gigas.
+
+Buildado na minha maquina x86_64-linux e tambem no actions do review-gha.
+
+Fecha #603506.
+
+Closes #603506
+
+Changelog: https://github.com/AChep/keyguard-app/releases/tag/r20261217
+
+I used OpenCode with DeepSeek V4.1 Flash 1214 to assist me. I reviewed and tested the result.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../networking/browsers/chromium/info.json     | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
-index 8b2319cf8fdf..979796c24217 100644
---- a/pkgs/applications/networking/browsers/chromium/info.json
-+++ b/pkgs/applications/networking/browsers/chromium/info.json
-@@ -858,7 +858,7 @@
-     }
-   },
-   "ungoogled-chromium": {
--    "version": "159.0.8154.107",
-+    "version": "159.0.8154.112",
-     "deps": {
-       "depot_tools": {
-         "rev": "c4cdaeebba9b9ed92d041997317ffdbd042158ac",
-@@ -870,16 +870,16 @@
-         "hash": "sha256-nNCLvBf3YU1axEWxRYLR2pcpzB/O1VZKcC0yTK4eHRs="
-       },
-       "ungoogled-patches": {
--        "rev": "159.0.8154.107-1",
--        "hash": "sha256-LpJWaaoXnlFJjq2cURwMXJjQ65YpmuADtf82ji9tDUQ="
-+        "rev": "159.0.8154.112-1",
-+        "hash": "sha256-rMMZcgCOmQeDRzWlAGWd9u+i1EMLIls4Kh8CkgHQ0/8="
-       },
-       "npmHash": "sha256-P7EOD/Tsur9/R6/lYSMxPjzwWaje10VepIZUUQo3dU0="
-     },
-     "DEPS": {
-       "src": {
-         "url": "https://chromium.googlesource.com/chromium/src.git",
--        "rev": "2a7b1f031fc4b877e64bbd3fd319b8ebe3d95db2",
--        "hash": "sha256-KdtfUBhZuhp5FFcpty6zELCspn2qShMU+u21hDGoOOc=",
-+        "rev": "320e043c27115e490236803d38a3bac84239eff5",
-+        "hash": "sha256-R6IxonDa0wPBzIskGCgeLWt5/WjFvGjjOXDc9SDM2R4=",
-         "postFetch": "find $out/third_party/blink/{manual_tests,perf_tests,tools,web_tests} $out/{chrome,chrome/updater,media,components,content}/test/data $out/third_party/sqlite/fuzz $out/tools/perf/testdata -type f ! -regex '.*\\.\\(gn\\|gni\\|grd\\|grdp\\|pydeps\\)$' -delete"
-       },
-       "src/third_party/clang-format/script": {
-@@ -984,8 +984,8 @@
-       },
-       "src/third_party/dawn": {
-         "url": "https://dawn.googlesource.com/dawn.git",
--        "rev": "0628d9c29036aa59b0a6a27b9586ae8bf5340719",
--        "hash": "sha256-Ic0gNL0W+jXlgZgCgQkANkVVLRAkKBt6jIfwlClEAgM="
-+        "rev": "0538bada48babf48af3401c0a34706536fd46a3d",
-+        "hash": "sha256-ph/Yw30UT0PDC2Aniu0NK6iZauqHPI9H99c7zElw/8Y="
-       },
-       "src/third_party/dawn/third_party/glfw3/src": {
-         "url": "https://chromium.googlesource.com/external/github.com/glfw/glfw",
-@@ -1154,8 +1154,8 @@
-       },
-       "src/third_party/ffmpeg": {
-         "url": "https://chromium.googlesource.com/chromium/third_party/ffmpeg.git",
--        "rev": "50888952b9399d6f95316f19916d1a8ba31765d5",
--        "hash": "sha256-+oEBChSdxKBi4F6sjZOwK/dGktwxMzOv5SgF+FQzCIA="
-+        "rev": "69fcec9338cdd9f1c48ee80851c2edbb337328b7",
-+        "hash": "sha256-EjlCzt5zHOXHBgw1I+gbEu7qNBuBCbIjvEpDSuRNkCA="
-       },
-       "src/third_party/flac": {
-         "url": "https://chromium.googlesource.com/chromium/deps/flac.git",
+GitHub: https://github.com/NixOS/nixpkgs/pull/604029
+base-commit: 34fa3d5f9f53a4d2293b8ab756dfb4800c3ddccb
