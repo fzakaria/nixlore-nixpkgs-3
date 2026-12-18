@@ -1,27 +1,24 @@
-From: "grubmeshi" <grubmeshi@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] meshstack-cli: 0.10.0 -> 0.13.0
-Date: Fri, 18 Dec 2026 10:44:27 +0000
-Message-ID: <604147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obs-studio-plugins.obs-audio-monitor: init at 0.10.1
+Date: Fri, 18 Dec 2026 10:56:12 +0000
+Message-ID: <604152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604147
-X-GitHub-Login: grubmeshi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604152
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218104427.QqUv5CEgc72Lsn1sXG7izohPpUZiwMDxHd4NKr4tPEg@z>
+Message-ID: <20261218105612.WwIIo8_8VBjb-oVQ_BgItFG0jXJRl5-MG8EkgnsWW_U@z>
+
+Plugin for OBS Studio to add an audio monitor filter and dock
 
 ## Things done
 
-I want to backport the version bumps for the meshstack-cli package here, as this package is under heavy development mainly by myself (see [releases](https://github.com/meshcloud/meshstack-cli/releases)) and the jump from 0.10.0 to 0.13.0 is quite worthwhile to have backported,
-so our other public repository can use stable nix channel only, see [here](https://github.com/meshcloud/building-block-runner/commit/8301c3b09e49153a2c9bc1c42d830f8237f75924).
-
-I'm the main maintainer for that CLI and the nixpkg here, and I hope that this backport is ok for you. Otherwise, let me know.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [X] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
@@ -51,5 +48,5 @@ I'm the main maintainer for that CLI and the nixpkg here, and I hope that this b
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604147
-base-commit: 5744e69f7197f984c43848f7d59eae4afc7a2787
+GitHub: https://github.com/NixOS/nixpkgs/pull/604152
+base-commit: ec9b303de775f9fca3e480b9c19b7d23c4fb370c
