@@ -1,39 +1,49 @@
-From: "naderhaj" <naderhaj@users.noreply.github.com>
+From: "womeier" <womeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.yank: 2.3.0-unstable-2023-07-19 -> 2.3.0
-Date: Fri, 18 Dec 2026 10:27:20 +0000
-Message-ID: <603086.r6408770254@nixpkgs.nixlore.dev>
-In-Reply-To: <603086@nixpkgs.nixlore.dev>
-References: <603086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rocqPackages.CertiRocq: release next gen preparation
+Date: Fri, 18 Dec 2026 10:27:57 +0000
+Message-ID: <604141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603086#pullrequestreview-6408770254
-X-GitHub-Login: naderhaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604141
+X-GitHub-Login: womeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## Things done
 
-The diff changed the `version`, and kept the `rev` as is.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Also, the code `acfd36e` is 28 commits newer than the `v2.3.0` release (fd80002).
-Hence, the old label `2.3.0-unstable-2023-07-19` is correct and this PR should be closed.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-```bash
-❯ gh pr diff 603086 --repo NixOS/nixpkgs
-   yank = mkTmuxPlugin {
-     pluginName = "yank";
--    version = "2.3.0-unstable-2023-07-19";
-+    version = "2.3.0";
-     src = fetchFromGitHub {
-       owner = "tmux-plugins";
-       repo = "tmux-yank";
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-❯ git ls-remote https://github.com/tmux-plugins/tmux-yank refs/tags/v2.3.0
-fd8000238b324005389076486a2e6e03dba1c64f        refs/tags/v2.3.0
-
-❯ gh api repos/tmux-plugins/tmux-yank/compare/v2.3.0...acfd36e4fcba99f8310a7dfb432111c242fe7392 \
-  --jq '"ahead_by: \(.ahead_by), behind_by: \(.behind_by)"'
-ahead_by: 28, behind_by: 0
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604141
+base-commit: b2481bf2bff8e3004e0db229e65bd433630909af
