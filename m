@@ -1,32 +1,32 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] xen: patch with XSA-538
-Date: Fri, 18 Dec 2026 06:20:45 +0000
-Message-ID: <604076.patch.5d081e6605f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] xen: patch with XSA-539
+Date: Fri, 18 Dec 2026 06:20:46 +0000
+Message-ID: <604076.patch.223a55ea12f4@nixpkgs.nixlore.dev>
 In-Reply-To: <604076@nixpkgs.nixlore.dev>
 References: <604076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604076/commits/5d081e6605f48b8c38990b7e0fe054bd5d3bdef3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604076/commits/223a55ea12f4910af70bd6b82b63e2ef63314ff2
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-           Xen Security Advisory CVE-2026-119787 / XSA-538
+           Xen Security Advisory CVE-2026-119788 / XSA-539
 
-             x86/NPT: use-after-free due to GFN truncation
+             libxl: OoB write in libxl__ms_vm_genid_set()
 
-When descending NPT page tables, truncation of the incoming GFN can
-occur, as it is expected that the upper bits are all zero.  Due to a
-missing bounds check they may not be, resulting in P2M and IOMMU
-mappings to potentially go out of sync: An entry may thus later be
-removed from the P2M (as the authoritative source) wihtout also being
-removed from the IOMMU page tables.
+The VM Generation ID lives at a fixed position in guest memory chosen by
+hvmloader, but the HVM_PARAM which hvmloader uses to communicates the
+location to the toolstack is generally writable by the guest kernel.
 
-Privilege escalation, information leaks, and Denial of Services (DoD)
-affecting the entire host are all possible.
+When libxl comes to update the Generation ID, it maps only a single page
+of guest RAM, without checking whether the ID crosses a page boundary.
 
-https://xenbits.xenproject.org/xsa/advisory-538.html
+A malicious guest kernel can cause libxl to write up to 15 bytes
+out-of-bounds.  libxl typically runs as a root process in dom0.
+
+https://xenbits.xenproject.org/xsa/advisory-539.html
 
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
@@ -34,16 +34,16 @@ Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
  1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
-index 5dab190f2935..6a809f8d17d0 100644
+index 6a809f8d17d0..06820904e026 100644
 --- a/pkgs/by-name/xe/xen/package.nix
 +++ b/pkgs/by-name/xe/xen/package.nix
-@@ -216,6 +216,10 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://xenbits.xenproject.org/xsa/xsa537.patch";
-       hash = "sha256-IcKpeMV3+hJ87YywwOdASpAuZPNYaiAFnjEINCH6y3Y=";
+@@ -220,6 +220,10 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://xenbits.xenproject.org/xsa/xsa538.patch";
+       hash = "sha256-kYLQTqJQudmLYi3bcOJv8vR7lD+t2DJtJzc5tYvoL2E=";
      })
 +    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa538.patch";
-+      hash = "sha256-kYLQTqJQudmLYi3bcOJv8vR7lD+t2DJtJzc5tYvoL2E=";
++      url = "https://xenbits.xenproject.org/xsa/xsa539.patch";
++      hash = "sha256-axESW5qTOWcJONs18iSDU63Od+VCsa6xCDdJ/DWCuoE=";
 +    })
      (fetchpatch {
        url = "https://xenbits.xenproject.org/xsa/xsa542-4.22.patch";
