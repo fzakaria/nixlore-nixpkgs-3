@@ -1,15 +1,17 @@
-From: "pta2002" <pta2002@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Backport_to_Stable:_qui_1.26.0_=E2=86=92_1.35.0?=
-Date: Fri, 18 Dec 2026 17:43:11 +0000
-Message-ID: <586111.closed.1797615791@nixpkgs.nixlore.dev>
-In-Reply-To: <586111@nixpkgs.nixlore.dev>
-References: <586111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.bgutil-ytdlp-pot-provider: adopt, add deno support
+Date: Fri, 18 Dec 2026 17:44:16 +0000
+Message-ID: <603427.rc4981116176@nixpkgs.nixlore.dev>
+In-Reply-To: <603427.patch.4652aa35953f@nixpkgs.nixlore.dev>
+References: <603427@nixpkgs.nixlore.dev> <603427.patch.4652aa35953f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/586111
-X-GitHub-Login: pta2002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603427#discussion_r4981116176
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/bgutil-ytdlp-pot-provider/default.nix b/pkgs/development/python-modules/bgutil-ytdlp-pot-provider/default.nix
+
+nit, we can also drop `npmDepsFetcherVersion = 3;` here, `fetchNpmDeps` ignores it and v3 doesn't exist (see #548225)
