@@ -1,62 +1,124 @@
-From: "mael-queau" <mael-queau@users.noreply.github.com>
+From: =?utf-8?q?Ma=C3=ABl_Qu=C3=A9au?= <mael.queau@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pumpkin: Fix misconfigured source version
-Date: Fri, 18 Dec 2026 16:34:44 +0000
-Message-ID: <604293@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pumpkin: fix source package version mismatch
+Date: Fri, 18 Dec 2026 16:34:46 +0000
+Message-ID: <604293.patch.9f9b2929cbc0@nixpkgs.nixlore.dev>
+In-Reply-To: <604293@nixpkgs.nixlore.dev>
+References: <604293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604293/commits/9f9b2929cbc08f0f4e1db6f8ffe54fee57daf48b
 X-GitHub-Login: mael-queau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218163444.Xo6DRAhrW52wOzxC3qgmq90PN6sUbIpncpg_sRJbgFg@z>
 
-When using Pumpkin-MC and trying to get it configured on my NixOS machine, I kept running into errors related to Minecraft world version mismatches, and the server kept running on an older version of Minecraft, which didn't match the version in nixpkgs.
-
-I looked into the package code here, and noticed that for the last two version bumps, only its version attribute had been updated, but that the actual source version that was fetched when building the package hadn't been updated with it.
-
-So I tried updating it in order to have the two versions up-to-date and synced up, and did some work to adapt the package in order for it to build correctly. I mainly looked at the source repo's `flake.nix` and reproduced their logic here, and used it for a bit in addition to running the necessary tests. I also tested the `services.pumpkin` NixOS integration.
-
-As a side-note, I have taken the liberty to delete a few comments that weren't present in their `flake.nix` in order not to give future maintainers the impression that they represented a decision made specifically for building within nixpkgs.
-
-This is my first time contributing here so I'd love any feedback you could give me, but I hope I did everything correctly!
-
-I've gone ahead and added myself as a maintainer as well, if that's okay with you.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+   The last two version bumps (0.2.0 -> 0.2.2 and 0.2.2 -> 0.3.0), only the package's display version was updated, but the release tag meant to be pulled in order to build it was left unchanged. I updated the source version to match the package's version so that both would be up-to-date, and adapted the file in order to get the newer version building successfully.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604293
-base-commit: 786cef549f72846661d3f131ffd9bc37e1eb7408
+ pkgs/by-name/pu/pumpkin/package.nix | 51 ++++++++++++++++++++++-------
+ 1 file changed, 39 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/pu/pumpkin/package.nix b/pkgs/by-name/pu/pumpkin/package.nix
+index 105f18e599d9..3a6a0e98a6d4 100644
+--- a/pkgs/by-name/pu/pumpkin/package.nix
++++ b/pkgs/by-name/pu/pumpkin/package.nix
+@@ -1,12 +1,28 @@
+ {
+   lib,
+   rustPlatform,
++  fetchurl,
+   fetchFromGitHub,
++  aws-lc,
+   pkg-config,
+   zstd,
+   nix-update-script,
+   nixosTests,
+ }:
++let
++  # As per https://github.com/Pumpkin-MC/Pumpkin/blob/master/flake.nix :
++  # > The vanilla datapack is not in the repository. The pumpkin-data build script
++  # > downloads the server jar for it, which the build sandbox forbids, so fetch the
++  # > jar here and hand it to the script. Keep the url and hash in step with
++  # > MC_VERSION in crates/pumpkin-data/build.rs.
++  #
++  # (The license should stay the same however, since this jar file is only used for building
++  # pumpkin's binary, and not redistributed)
++  minecraft-server-jar = fetchurl {
++    url = "https://piston-data.mojang.com/v1/objects/61082a6d523bb729ae1e775a0c3c74bdee576c27/server.jar";
++    hash = "sha256-G3EIAi1ziqVYrkg0zDYfn8AIL2O51JYvIbGRhm5iRl0=";
++  };
++in
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "pumpkin";
+@@ -16,41 +32,51 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "Pumpkin-MC";
+     repo = "Pumpkin";
+-    tag = "0.2.0+26.3-26.51";
+-    hash = "sha256-hV4xWPvdd/vdNEfR6fw0J6jk4JtHIfjC7XtyOLIy8d8=";
++    tag = finalAttrs.version;
++    hash = "sha256-+n2KOyaW1CxyEPu94kU+K/DL/Uo914hFY41Ae8eNBNQ=";
+     fetchSubmodules = true;
+   };
+ 
+-  cargoHash = "sha256-AgIPV5zexoA4OqTS4navDQM0U29Tg63JPnIjPrI4ssA=";
++  cargoHash = "sha256-ytZNjOohzpzThcQkQnloN1vGzLayLvnaqByEMUD5gw8=";
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [
++    pkg-config
++  ];
+ 
+-  buildInputs = [ zstd ];
++  buildInputs = [
++    aws-lc
++    zstd
++  ];
+ 
+   cargoBuildFlags = [
+     "--package"
+     "pumpkin"
+   ];
++
+   cargoTestFlags = [
++    "--package"
++    "pumpkin"
+     "--"
+-    # require network access / system CA certificates, fail in sandbox
+-    "--skip=license_checker_offline_and_grace_period"
++    # Tests that can't succeed without network access
+     "--skip=telemetry::tests::telemetry_client_send_heartbeat_and_shutdown"
++    "--skip=update_checker::tests::check_for_updates_http"
+   ];
+ 
+-  doCheck = true;
+   # ice_socket_uses_the_shared_udp_port binds a UDP socket on 127.0.0.1
+   __darwinAllowLocalNetworking = true;
+ 
++  # Flags taken from https://github.com/Pumpkin-MC/Pumpkin/blob/master/flake.nix :
+   env = {
+-    # reduce peak RAM usage during the build
++    # Reduce peak RAM usage during the build
+     CARGO_PROFILE_RELEASE_LTO = "thin";
+-    # split codegen into more units (should reduce memory peak)
++    # Split codegen into more units (should reduce memory peak)
+     CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "16";
+-    # rustc overflows its default 8 MiB stack on pumpkin-data's large generated matches
+-    RUST_MIN_STACK = 67108864;
++    # Provide the `server.jar` we downloaded
++    PUMPKIN_MINECRAFT_SERVER_JAR = minecraft-server-jar;
+   };
+ 
++  doCheck = true;
++
+   passthru = {
+     updateScript = nix-update-script { };
+     tests = {
+@@ -65,6 +91,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       DerGrumpf
+       jk
++      mael-queau
+     ];
+     mainProgram = "pumpkin";
+     platforms = lib.platforms.unix;
