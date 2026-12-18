@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.satel-integra: 1.7.1 -> 1.8.0
-Date: Fri, 18 Dec 2026 05:25:22 +0000
-Message-ID: <604070.patch.27425e0956a0@nixpkgs.nixlore.dev>
-In-Reply-To: <604070@nixpkgs.nixlore.dev>
-References: <604070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sssd: fix CVE-2026-146567
+Date: Fri, 18 Dec 2026 05:26:06 +0000
+Message-ID: <603805.c7831235087@nixpkgs.nixlore.dev>
+In-Reply-To: <603805@nixpkgs.nixlore.dev>
+References: <603805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604070/commits/27425e0956a0f9a4e3abebef34b78ca58bd899a2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603805#issuecomment-7831235087
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/satel-integra/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/satel-integra/default.nix b/pkgs/development/python-modules/satel-integra/default.nix
-index f0fbbfa63c74..30038c1a1798 100644
---- a/pkgs/development/python-modules/satel-integra/default.nix
-+++ b/pkgs/development/python-modules/satel-integra/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "satel-integra";
--  version = "1.7.1";
-+  version = "1.8.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "c-soft";
-     repo = "satel_integra";
-     tag = version;
--    hash = "sha256-erNkq/azDvgpWmihbArIGJlD7qjWxa/G0L5k+vjPdWw=";
-+    hash = "sha256-tTZfLb7it2B5rhpquP6nB+RIVunkdTpEtFs1a1Nz3NQ=";
-   };
- 
-   build-system = [
+I don't think we should backport this. Backporting it to the current stable release will break authn and authz for anyone running Entra. For mitigation on the 26.11, users can set `use_fully_qualified_names = true`.
