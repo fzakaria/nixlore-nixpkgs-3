@@ -1,8 +1,8 @@
 From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mautrix-gvoice: init at 26.12
-Date: Fri, 18 Dec 2026 19:57:27 +0000
-Message-ID: <603357.closed.1797623847@nixpkgs.nixlore.dev>
+Date: Fri, 18 Dec 2026 19:57:31 +0000
+Message-ID: <603357.reopened.1797623851@nixpkgs.nixlore.dev>
 In-Reply-To: <603357@nixpkgs.nixlore.dev>
 References: <603357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
