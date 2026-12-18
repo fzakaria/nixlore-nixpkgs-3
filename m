@@ -1,44 +1,19 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retroshare: switch from libgnome-keyring to libsecret
-Date: Fri, 18 Dec 2026 10:06:57 +0000
-Message-ID: <604114.c7837182319@nixpkgs.nixlore.dev>
-In-Reply-To: <604114@nixpkgs.nixlore.dev>
-References: <604114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] optee: 4.7.0 -> 4.11.0, add riscv support
+Date: Fri, 18 Dec 2026 10:07:40 +0000
+Message-ID: <602133.c7837201242@nixpkgs.nixlore.dev>
+In-Reply-To: <602133@nixpkgs.nixlore.dev>
+References: <602133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604114#issuecomment-7837182319
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#issuecomment-7837201242
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+The nixosTests.optee run timed out at 300s waiting for the VM to boot (never even reaching `xtest`), which is already happening on Hydra `master` too (6 of the last 7 fresh runs failed at ~303–313s, e.g. [357407707](https://hydra.nixos.org/build/357407707), and the one pass [353997098](https://hydra.nixos.org/build/353997098) barely booted in 296s).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+Even if we squeeze boot back under 300s, a TCG VM test this fragile is a pain to keep working while burning CI/Hydra resources, and adding `xtest` on top makes that worse.
 
-Command: `nixpkgs-review pr 604114`
-Commit: [`a0eba504737e36aa1765fb4b45c44d5c9530ef46`](https://github.com/NixOS/nixpkgs/commit/a0eba504737e36aa1765fb4b45c44d5c9530ef46) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a0eba504737e36aa1765fb4b45c44d5c9530ef46..pull/604114/head))
-Merge: [`f3ffe4f6eeaebf76d9f4ef59cf5e2e2da91fd291`](https://github.com/NixOS/nixpkgs/commit/f3ffe4f6eeaebf76d9f4ef59cf5e2e2da91fd291)
-
-Triggered by @Letgamer (62446107)
-Logs: https://github.com/Letgamer/nixpkgs-review-gha/actions/runs/50263164158/attempts/2
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- retroshare
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- retroshare
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Could we drop the `nixosTests.optee: run xtest` commit from this PR? Everything else looks ready (`pkgsCross.riscv64.opteeQemuRiscv64` built fine too).
