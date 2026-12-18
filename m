@@ -1,29 +1,30 @@
-From: "snue" <snue@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdata: 2.12.3 -> 2.13.1
-Date: Mon, 23 Nov 2026 19:04:24 +0000
-Message-ID: <590575.c7111054604@nixpkgs.nixlore.dev>
-In-Reply-To: <590575@nixpkgs.nixlore.dev>
-References: <590575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] bookstack: 26.09.3 -> 26.12.1
+Date: Fri, 18 Dec 2026 17:34:44 +0000
+Message-ID: <604251.c7848341379@nixpkgs.nixlore.dev>
+In-Reply-To: <604251@nixpkgs.nixlore.dev>
+References: <604251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590575#issuecomment-7111054604
-X-GitHub-Login: snue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604251#issuecomment-7848341379
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261123190424.1rPx38EeyXJBR77S9a-Tm5dEP8Yse79tlJ_FKyQWce4@z>
 
-> > Thanks for preparing the update. Do we really want to enable both IPMI plugins by default on Linux? I think only the new go based plugin should be shipped by default and FreeIPMI an optional fallback. I haven't checked the logs when running this config yet. Currently running a `nixpkgs-review`.
-> 
-> I just followed the upstream build flags, to be as little opinionated as possible. I assume upstream has a reason to build both.
+@savyajha wants to merge this PR.
 
-All good. FreeIPMI can still be selected through config this way and the runtime takes care of not loading both. You can ignore my remarks about that.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: savyajha is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: savyajha is a maintainer of all touched packages on the release-26.05 branch.
 
-> 
-> > The aarch64 test failed on my builder in the `nixpkgs-review`. The guest ssh backdoor didn't come up. Not related to the package update.
-> 
-> What build flags did you use? It builds with:
-
-It builds fine on aarch64-linux for me as well, and the NixOS VM Test failure is likely just a hiccup of my aarch64 builder and should not be related to the package update. I can try rerunning to confirm it works.
-
-**edit**: confirmed it works on retry. Looks like my first attempt executed the test locally in TCG mode instead of the remote builder.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
