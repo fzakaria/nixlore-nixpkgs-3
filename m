@@ -1,52 +1,35 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib.licenses: add cc-pddc
-Date: Fri, 18 Dec 2026 21:10:03 +0000
-Message-ID: <604405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib.licenses: add cc-pddc
+Date: Fri, 18 Dec 2026 21:10:04 +0000
+Message-ID: <604405.patch.cdba5a8f653b@nixpkgs.nixlore.dev>
+In-Reply-To: <604405@nixpkgs.nixlore.dev>
+References: <604405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604405/commits/cdba5a8f653be6cb1fe27a32a1637e09dab69609
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://spdx.org/licenses/CC-PDDC.html
-https://gitlab.gnome.org/GNOME/mobile-broadband-provider-info/-/blob/20240407/COPYING?ref_type=tags
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604405
-base-commit: 37263c378cb7914a9176fc48ca621c60f53b2ffc
+ lib/licenses/licenses.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/lib/licenses/licenses.nix b/lib/licenses/licenses.nix
+index afc7f6a66e21..2ea18af306d2 100644
+--- a/lib/licenses/licenses.nix
++++ b/lib/licenses/licenses.nix
+@@ -448,6 +448,11 @@ lib.mapAttrs mkLicense (
+       fullName = "Creative Commons Attribution Share Alike 4.0";
+     };
+ 
++    cc-pddc = {
++      spdxId = "CC-PDDC";
++      fullName = "Creative Commons Public Domain Dedication and Certification";
++    };
++
+     cc-sa-10 = {
+       spdxId = "CC-SA-1.0";
+       fullName = "Creative Commons Share Alike 1.0";
