@@ -1,60 +1,43 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 72/92] google-chrome: 159.0.8154.107 -> 159.0.8154.112
-Date: Fri, 18 Dec 2026 20:43:52 +0000
-Message-ID: <604396.patch.c7b8919018be@nixpkgs.nixlore.dev>
+Subject: [PATCH 73/92] pretix: 2026.10.1 -> 2026.10.2
+Date: Fri, 18 Dec 2026 20:43:53 +0000
+Message-ID: <604396.patch.045cd12b1273@nixpkgs.nixlore.dev>
 In-Reply-To: <604396@nixpkgs.nixlore.dev>
 References: <604396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604396/commits/c7b8919018be446b8ef0889c27d21445e7a3f720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604396/commits/045cd12b127395889f17f4c24d7ddacea6952c08
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release announcement: https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01147941507.html
+https://github.com/pretix/pretix/compare/v2026.10.1...v2026.10.2
 
-(cherry picked from commit aa0b591b82a06760df983d51d6d8ea292a4b24f9)
+Fixes: CVE-2026-154258, CVE-2026-154256, CVE-2026-154257, CVE-2026-154259
+(cherry picked from commit 3840d1b33cdde5d668a86d0a682269cc3e9c144b)
 ---
- pkgs/by-name/go/google-chrome/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/pr/pretix/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index 21798a68f6de..c8bda681bee1 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -181,7 +181,7 @@ let
+diff --git a/pkgs/by-name/pr/pretix/package.nix b/pkgs/by-name/pr/pretix/package.nix
+index c0e3db3df63b..5979e38c96a6 100644
+--- a/pkgs/by-name/pr/pretix/package.nix
++++ b/pkgs/by-name/pr/pretix/package.nix
+@@ -41,14 +41,14 @@ let
+ in
+ pythonPackages.buildPythonApplication (finalAttrs: {
+   pname = "pretix";
+-  version = "2026.10.1";
++  version = "2026.10.2";
+   pyproject = true;
  
-   linux = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta;
--    version = "159.0.8154.107";
-+    version = "159.0.8154.112";
+   src = fetchFromGitHub {
+     owner = "pretix";
+     repo = "pretix";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Uw6ZyFW6gtJbiRD2CMz55ePMnPqyCzIT2CPo7eZFWcs=";
++    hash = "sha256-7o2BcBgA89SZlrVDxHOxHmpkYcrbmlBc3ULn5Vqfe0g=";
+   };
  
-     src =
-       let
-@@ -196,8 +196,8 @@ let
-         url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_${debArch}.deb";
-         hash =
-           {
--            amd64 = "sha256-66DMhZz1pBUW/HTK/8/aVjDaOkTLiXQlAP0XJCRoX7I=";
--            arm64 = "sha256-6V+/ODJaMG5uriCviXuP42ImS1sobqriadGG/Ou7B+A=";
-+            amd64 = "sha256-QRRc0de0Wh5hOMtd1Xrzzq3VAGk8ARY4yb78i+jO3oQ=";
-+            arm64 = "sha256-Uy7becNHQvLBpHRYGsUZwLy5+gqUKOaapYEzTlJkbVs=";
-           }
-           .${debArch};
-       };
-@@ -310,11 +310,11 @@ let
- 
-   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta;
--    version = "159.0.8154.108";
-+    version = "159.0.8154.113";
- 
-     src = fetchurl {
--      url = "https://dl.google.com/release2/chrome/adyw427vpw4om2faimd5t6gauaxq_159.0.8154.108/GoogleChrome-159.0.8154.108.dmg";
--      hash = "sha256-r/+o0NhztiNrHWDdy7ON+EgLjbvLNsqBCxjXbgLcLvQ=";
-+      url = "https://dl.google.com/release2/chrome/khtsgx7k5hrysnek3qemxf6x4a_159.0.8154.113/GoogleChrome-159.0.8154.113.dmg";
-+      hash = "sha256-pLMwJAXPcqKyE6h4UGETu8v2sxeFwTNmIrErl+j2M3w=";
-     };
- 
-     dontPatch = true;
+   patches = [
