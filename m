@@ -1,41 +1,51 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] haskellPackages.{alex,doctemplates}: disable optimization with quick flavour
-Date: Fri, 18 Dec 2026 18:19:05 +0000
-Message-ID: <604336.patch.1feb0b15cbb7@nixpkgs.nixlore.dev>
-In-Reply-To: <604336@nixpkgs.nixlore.dev>
-References: <604336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zsync2: move libgcrypt to propagatedBuildInputs
+Date: Fri, 18 Dec 2026 18:19:10 +0000
+Message-ID: <604337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604336/commits/1feb0b15cbb71419e0c9714aa3bed7955bf47e00
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604337
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4249ee668be809a6b9bd6ea629bdb4817cb42da9)
----
- .../development/haskell-modules/configuration-common.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+`appimageupdate` fails without libgcrypt, which is only needed as a dependency of zsync2.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 448bc7325527..85528f9623f0 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1360,8 +1360,17 @@ with haskellLib;
-   alex = overrideCabal (drv: {
-     testSystemDepends = (drv.testSystemDepends or [ ]) ++ [ pkgs.which ];
-     preCheck = ''export PATH="$PWD/dist/build/alex:$PATH"'';
-+    configureFlags =
-+      (drv.configureFlags or [ ])
-+      ++ lib.optional ((super.ghc.baseFlavour or null) == "quick") "--disable-optimization";
-   }) super.alex;
- 
-+  doctemplates = overrideCabal (drv: {
-+    configureFlags =
-+      (drv.configureFlags or [ ])
-+      ++ lib.optional ((super.ghc.baseFlavour or null) == "quick") "--disable-optimization";
-+  }) super.doctemplates;
-+
-   # 2025-01-27: allow aeson >= 2.2, 9.8 versions of text and bytestring
-   dhall-json = doJailbreak super.dhall-json;
-   # 2025-02-10: jailbreak due to aeson < 2.2, hnix < 0.17, transformers < 0.6, turtle < 1.6
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604337
+base-commit: d943b1f811bf74854567b53851677ce9e10e9375
