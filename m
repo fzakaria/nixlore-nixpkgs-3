@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] necesse-server: 1.4.0-27036130 -> 1.4.0-27112537
-Date: Fri, 18 Dec 2026 23:40:00 +0000
-Message-ID: <604448.c7856484240@nixpkgs.nixlore.dev>
-In-Reply-To: <604448@nixpkgs.nixlore.dev>
-References: <604448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] source2viewer-cli: 21.1 -> 21.2
+Date: Fri, 18 Dec 2026 23:40:01 +0000
+Message-ID: <604450.c7856484589@nixpkgs.nixlore.dev>
+In-Reply-To: <604450@nixpkgs.nixlore.dev>
+References: <604450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604448#issuecomment-7856484240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604450#issuecomment-7856484589
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
