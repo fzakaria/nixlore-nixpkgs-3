@@ -1,15 +1,21 @@
-From: "Serendipia2" <Serendipia2@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: orca-slicer: gpu artifacts when opening interface (nvidia nouveau)
-Date: Fri, 18 Dec 2026 15:54:03 +0000
-Message-ID: <598347.c7845642395@nixpkgs.nixlore.dev>
-In-Reply-To: <598347@nixpkgs.nixlore.dev>
-References: <598347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/67] `rocmPackages_10`: package set init for 10.0
+Date: Fri, 18 Dec 2026 15:55:01 +0000
+Message-ID: <598757.r6413556436@nixpkgs.nixlore.dev>
+In-Reply-To: <598757@nixpkgs.nixlore.dev>
+References: <598757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598347#issuecomment-7845642395
-X-GitHub-Login: Serendipia2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757#pullrequestreview-6413556436
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eclairevoyant Would you recommend me to post this error elsewhere or that is all for it? Sorry, I am not very familiar with all of this.
+Approved.
+
+Great, thanks a lot for the huge effort @anund!
+
+Looks good to merge this.
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
