@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Nivalux" <Nivalux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] opengist: drop custom update script
-Date: Fri, 18 Dec 2026 11:31:10 +0000
-Message-ID: <604160.merged.1797593470@nixpkgs.nixlore.dev>
-In-Reply-To: <604160@nixpkgs.nixlore.dev>
-References: <604160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.huggingface-hub: 2.4.0 -> 2.8.0
+Date: Fri, 18 Dec 2026 11:32:21 +0000
+Message-ID: <600710.c7839106984@nixpkgs.nixlore.dev>
+In-Reply-To: <600710@nixpkgs.nixlore.dev>
+References: <600710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604160
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600710#issuecomment-7839106984
+X-GitHub-Login: Nivalux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 1c33b0899faa3e32cdcdfc5ee7582e3f1543a3ed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600710 --package python3Packages.huggingface-hub`
+Commit: `6f13705e47d409ac220799060da5b73be4b3426e`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- python3Packages.huggingface-hub
