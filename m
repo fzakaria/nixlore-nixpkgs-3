@@ -1,45 +1,39 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] nix-du: 1.2.5 -> 1.2.6
-Date: Fri, 18 Dec 2026 23:02:39 +0000
-Message-ID: <604439.patch.f52e6e2da827@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] libretro.genesis-plus-gx: 0-unstable-2026-11-25 -> 0-unstable-2026-12-25
+Date: Fri, 18 Dec 2026 23:02:40 +0000
+Message-ID: <604439.patch.675233677c26@nixpkgs.nixlore.dev>
 In-Reply-To: <604439@nixpkgs.nixlore.dev>
 References: <604439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439/commits/f52e6e2da8273dcf43f1e6d8aa72873f613ffd93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439/commits/675233677c26fba9f8b2d3ce91dd0ed5fa52541f
 X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/symphorien/nix-du/compare/v1.2.5...v1.2.6
-
-Changelog: https://github.com/symphorien/nix-du/blob/v1.2.6/CHANGELOG.md
 ---
- pkgs/by-name/ni/nix-du/package.nix | 6 +++---
+ pkgs/by-name/li/libretroPackages/cores/genesis-plus-gx.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nix-du/package.nix b/pkgs/by-name/ni/nix-du/package.nix
-index bba9b7eacac6..684b5f809384 100644
---- a/pkgs/by-name/ni/nix-du/package.nix
-+++ b/pkgs/by-name/ni/nix-du/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nix-du";
--  version = "1.2.5";
-+  version = "1.2.6";
+diff --git a/pkgs/by-name/li/libretroPackages/cores/genesis-plus-gx.nix b/pkgs/by-name/li/libretroPackages/cores/genesis-plus-gx.nix
+index a19e156a1f33..1c5be145eb91 100644
+--- a/pkgs/by-name/li/libretroPackages/cores/genesis-plus-gx.nix
++++ b/pkgs/by-name/li/libretroPackages/cores/genesis-plus-gx.nix
+@@ -5,13 +5,13 @@
+ }:
+ mkLibretroCore {
+   core = "genesis-plus-gx";
+-  version = "0-unstable-2026-11-25";
++  version = "0-unstable-2026-12-25";
  
    src = fetchFromGitHub {
-     owner = "symphorien";
-     repo = "nix-du";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OQj7buzGBHRLDoOfJ7/sDR+eTKnW9BCuC0LETlrzpcg=";
-+    hash = "sha256-OnWZLx7PXi9R75w/Y1uFptuqedHUI3N2vMTosDWvRo4=";
+     owner = "libretro";
+     repo = "Genesis-Plus-GX";
+-    rev = "51348f65738b0c75f4b8b4488fbc67645e3769af";
+-    hash = "sha256-dDkUm2SJv30MVd2KXcSL0Bj0bf0x/DrwG7JkrOF7hLk=";
++    rev = "5d0164bc3f6795c84bc1f0035554743d14604acc";
++    hash = "sha256-Mqb0HMoriXxLbtLBMOzedNYk2wPXRH/CWqNpNQzgtYI=";
    };
  
--  cargoHash = "sha256-4YVP9bMie1Q3pMhb4A6d1cFeMgZZykGXLYBieUC+e8c=";
-+  cargoHash = "sha256-XEyUn8/zomFTn6uGYPLmra1rro7N4U9WgeLh1iIpWnA=";
- 
-   doCheck = true;
-   nativeCheckInputs = [
+   meta = {
