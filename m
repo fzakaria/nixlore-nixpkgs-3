@@ -1,61 +1,19 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] casadi: add passthru.{tests.cmake-config,updateScript}
-Date: Thu, 05 Nov 2026 19:58:45 +0000
-Message-ID: <583763.patch.5c188c2f5fb9@nixpkgs.nixlore.dev>
-In-Reply-To: <583763@nixpkgs.nixlore.dev>
-References: <583763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] lean4: 4.35.0 -> 4.37.1, unify with `leanPackages.lean4`
+Date: Fri, 18 Dec 2026 14:24:03 +0000
+Message-ID: <587419.r6412121042@nixpkgs.nixlore.dev>
+In-Reply-To: <587419@nixpkgs.nixlore.dev>
+References: <587419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583763/commits/5c188c2f5fb9b4d03557f5e44a02fad318fc84bc
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587419#pullrequestreview-6412121042
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/casadi/package.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/ca/casadi/package.nix b/pkgs/by-name/ca/casadi/package.nix
-index 9f7c8f47a425..c4060397f044 100644
---- a/pkgs/by-name/ca/casadi/package.nix
-+++ b/pkgs/by-name/ca/casadi/package.nix
-@@ -19,6 +19,7 @@
-   llvmPackages,
-   mumps,
-   ninja,
-+  nix-update-script,
-   osqp,
-   pkg-config,
-   pythonSupport ? false,
-@@ -31,6 +32,7 @@
-   superscs,
-   spral,
-   swig,
-+  testers,
-   tinyxml-2,
-   withUnfree ? false,
- }:
-@@ -186,6 +188,15 @@ stdenv.mkDerivation (finalAttrs: {
-   strictDeps = true;
-   __structuredAttrs = true;
- 
-+  passthru = {
-+    tests = {
-+      cmake-config = testers.hasCmakeConfigModules {
-+        package = finalAttrs.finalPackage;
-+      };
-+    };
-+    updateScript = nix-update-script { };
-+  };
-+
-   meta = {
-     description = "Symbolic framework for numeric optimization";
-     longDescription = ''
-@@ -201,5 +212,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.lgpl3Only;
-     maintainers = with lib.maintainers; [ nim65s ];
-     platforms = lib.platforms.all;
-+    cmakeConfigModules = [ "casadi" ];
-   };
- })
+Sorry for the delay in letting this languish, let's try to resume our usual pace for the next time.
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
