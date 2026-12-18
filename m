@@ -1,32 +1,54 @@
-From: "Kevin Amado" <kamadorueda@gmail.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pesign: add kamadorueda to maintainers
-Date: Fri, 18 Dec 2026 03:58:46 +0000
-Message-ID: <604053.patch.4f393357d6bc@nixpkgs.nixlore.dev>
-In-Reply-To: <604053@nixpkgs.nixlore.dev>
-References: <604053@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ipv6calc: 4.4.0 -> 4.4.1
+Date: Fri, 18 Dec 2026 03:58:47 +0000
+Message-ID: <604054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604053/commits/4f393357d6bc5a8bc45961c158e6516f273f9d8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604054
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code
----
- pkgs/by-name/pe/pesign/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Update ipv6calc 4.4.0 -> 4.4.1 ([ChangeLog](https://github.com/pbiering/ipv6calc/blob/4.4.1/ChangeLog)). The glibc 2.44 build fix patch is dropped because 4.4.1 already contains it. Adds myself as maintainer (the package had none). Note: the upstream 4.4.1 tag still reports `4.4.0` in `ipv6calc --version` (VERSION and configure.ac were not bumped upstream), so `versionCheckHook` is not added.
 
-diff --git a/pkgs/by-name/pe/pesign/package.nix b/pkgs/by-name/pe/pesign/package.nix
-index c89ff4043a78..721d82cdc5e8 100644
---- a/pkgs/by-name/pe/pesign/package.nix
-+++ b/pkgs/by-name/pe/pesign/package.nix
-@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Signing tools for PE-COFF binaries. Compliant with the PE and Authenticode specifications";
-     homepage = "https://github.com/rhboot/pesign";
-     license = lib.licenses.gpl2Only;
--    maintainers = [ ];
-+    maintainers = [ lib.maintainers.kamadorueda ];
-     # efivar is currently Linux-only.
-     platforms = lib.platforms.linux;
-   };
+This change was prepared with AI assistance (Claude Code); I reviewed it and ran the checks below.
+
+## Things done
+
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604054
+base-commit: fc1401ee23b33c6c6d8dd7d306c6060eaba0cc0b
