@@ -1,31 +1,79 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.phart: add changelog to meta
-Date: Fri, 18 Dec 2026 13:12:55 +0000
-Message-ID: <604210.patch.74fdf774fd53@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.phart: modernzie
+Date: Fri, 18 Dec 2026 13:12:56 +0000
+Message-ID: <604210.patch.917634db6a25@nixpkgs.nixlore.dev>
 In-Reply-To: <604210@nixpkgs.nixlore.dev>
 References: <604210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604210/commits/74fdf774fd5353a149c655b5480622df3fbc262d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604210/commits/917634db6a25ba0d80df8ce909690d7cf1344b24
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218131255.QCBp5gRZYSdiR46K8KOKRbYvGeS6KbXGS_8-DOl8kgo@z>
 
 ---
- pkgs/development/python-modules/phart/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../python-modules/phart/default.nix          | 25 ++++++-------------
+ 1 file changed, 8 insertions(+), 17 deletions(-)
 
 diff --git a/pkgs/development/python-modules/phart/default.nix b/pkgs/development/python-modules/phart/default.nix
-index 2908f89850a5..cad05b66ffb1 100644
+index cad05b66ffb1..679927474ff2 100644
 --- a/pkgs/development/python-modules/phart/default.nix
 +++ b/pkgs/development/python-modules/phart/default.nix
-@@ -48,6 +48,7 @@ buildPythonPackage (finalAttrs: {
+@@ -8,31 +8,21 @@
+   pytestCheckHook,
+   pytest-cov-stub,
+   pydot,
+-  pythonAtLeast,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "phart";
+   version = "2.3.2";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit (finalAttrs) pname version;
+     hash = "sha256-iBl2Gdobo+Xz68b41XvQzfOD/1Js7WDODAxe5gQAd4Q=";
+   };
+ 
+-  pyproject = true;
+-
+-  build-system = [
+-    hatchling
+-  ];
+-
+-  preCheck = ''
+-    export PATH=$out/bin:$PATH
+-  '';
++  build-system = [ hatchling ];
+ 
+-  dependencies = [
+-    networkx
+-  ];
++  dependencies = [ networkx ];
+ 
+   nativeCheckInputs = [
+     numpy
+@@ -41,9 +31,11 @@ buildPythonPackage (finalAttrs: {
+     pydot
+   ];
+ 
+-  pythonImportsCheck = [
+-    "phart"
+-  ];
++  pythonImportsCheck = [ "phart" ];
++
++  preCheck = ''
++    export PATH=$out/bin:$PATH
++  '';
+ 
    meta = {
      description = "Python Hierarchical ASCII Representation Tool";
-     homepage = "https://github.com/scottvr/phart";
-+    changelog = "https://github.com/scottvr/phart/releases/tag/${finalAttrs.src.tag}";
+@@ -51,6 +43,5 @@ buildPythonPackage (finalAttrs: {
+     changelog = "https://github.com/scottvr/phart/releases/tag/${finalAttrs.src.tag}";
      license = lib.licenses.mit;
      maintainers = with lib.maintainers; [ b-rodrigues ];
-     broken = !pythonAtLeast "3.14";
+-    broken = !pythonAtLeast "3.14";
+   };
+ })
