@@ -1,44 +1,39 @@
-From: "jlamur" <jlamur@users.noreply.github.com>
+From: "Jules Lamur" <contact@juleslamur.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] calamares-nixos-extensions: check internet only with cache.nixos.org
-Date: Fri, 18 Dec 2026 13:47:17 +0000
-Message-ID: <604217@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] calamares-nixos-extensions: check internet only with cache.nixos.org
+Date: Fri, 18 Dec 2026 13:47:18 +0000
+Message-ID: <604217.patch.caa8d6737d7a@nixpkgs.nixlore.dev>
+In-Reply-To: <604217@nixpkgs.nixlore.dev>
+References: <604217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604217/commits/caa8d6737d7a2ae0852d52d90ebb0d2f1bae4f01
 X-GitHub-Login: jlamur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some users installing NixOS are behind proxies, firewalls, or even air gapped and have no access to geoip.kde.org. In that case, the installer used to lock them out of the next installation step just because they could not reach this URL.
+Some users installing NixOS are behind proxies, firewalls, or even air
+gapped and have no access to geoip.kde.org. In that case, the installer
+used to lock them out of the next installation step just because they
+could not reach this URL.
 
-Patch tested on 26.11 with `127.0.0.1 geoip.kde.org` in `/etc/hosts`. The timezone selection still works and defaults to `America/New_York` (the system's timezone).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Patch tested on 26.11 with `127.0.0.1 geoip.kde.org` in `/etc/hosts`.
+The timezone selection still works and defaults to `America/New_York`
+(the system's timezone).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604217
-base-commit: 8ff9574f368b9040d01fb749c16fa7709bf85c0d
+ .../calamares-nixos-extensions/src/config/modules/welcome.conf  | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ca/calamares-nixos-extensions/src/config/modules/welcome.conf b/pkgs/by-name/ca/calamares-nixos-extensions/src/config/modules/welcome.conf
+index 024e3041e6eb..3b2427e697ed 100644
+--- a/pkgs/by-name/ca/calamares-nixos-extensions/src/config/modules/welcome.conf
++++ b/pkgs/by-name/ca/calamares-nixos-extensions/src/config/modules/welcome.conf
+@@ -5,7 +5,7 @@ requirements:
+     requiredStorage: 10
+     requiredRam: 3.0
+ 
+-    internetCheckUrl: [ https://geoip.kde.org/v1/calamares, https://cache.nixos.org/ ]
++    internetCheckUrl: [ https://cache.nixos.org/ ]
+ 
+     check:
+         - storage
