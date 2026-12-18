@@ -1,55 +1,26 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jactionlint: 2.7.1 -> 3.0.0; rename to arbitre
-Date: Fri, 18 Dec 2026 02:38:51 +0000
-Message-ID: <604031.c7828278994@nixpkgs.nixlore.dev>
-In-Reply-To: <604031@nixpkgs.nixlore.dev>
-References: <604031@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_rocmPackages_7.2.3_=E2=86=92_10.1?=
+Date: Fri, 18 Dec 2026 02:36:00 +0000
+Message-ID: <563157.c7828229785@nixpkgs.nixlore.dev>
+In-Reply-To: <563157@nixpkgs.nixlore.dev>
+References: <563157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604031#issuecomment-7828278994
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563157#issuecomment-7828229785
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218023600.FpbW1tc6w2Q2vUtoKE85USeEwmO8dzv35ZAr87ok-Qc@z>
 
-## :x: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
-
-Command: `nixpkgs-review pr 604031`
-Commit: [`8de8fab32e37f947edc96987171d476f27ae618f`](https://github.com/NixOS/nixpkgs/commit/8de8fab32e37f947edc96987171d476f27ae618f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8de8fab32e37f947edc96987171d476f27ae618f..pull/604031/head))
-Merge: [`49e53355fbde9acced8703ea17c624ca48811381`](https://github.com/NixOS/nixpkgs/commit/49e53355fbde9acced8703ea17c624ca48811381)
-
-Triggered by @Malix-Labs (76160668)
-Logs: https://github.com/Malix-Labs/nixpkgs-review-gha/actions/runs/50207604872/attempts/1
-
----
-### `x86_64-linux`
-:fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
-
-- jactionlint
-:x: 1 package failed to build:
-
-- arbitre
-
----
-### `aarch64-linux`
-:fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
-
-- jactionlint
-:x: 1 package failed to build:
-
-- arbitre
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
-
-- jactionlint
-:x: 1 package failed to build:
-
-- arbitre
+https://github.com/NixOS/nixpkgs/pull/598757 progresses. Follow up work:
+- run a 10.1 update and added llvm work to support llvm 24 base version on llvm 23
+- run a 10.2 update on the 10.1 update (maybe same PR, different commits)
+- https://github.com/NixOS/nixpkgs/pull/600067 -> requires a different change to work for /10, enable `rocshmem` for `rccl` 
+- ollama update to allow building against 10 (ollama does not currently support 10 officially)
+- torch update to allow working with 10
+- vllm and related packages update to 10 support
+  - https://github.com/NixOS/nixpkgs/pull/600068
+  - https://github.com/NixOS/nixpkgs/pull/592609 (seems to make assumptions about flydsl being present)
+- `spirv` support via `spirv-llvm-translator` rocm fork
+- test fixes for `hipblaslt`, `rocfft`, `hipfft` https://github.com/NixOS/nixpkgs/pull/598757#issuecomment-7684343809
