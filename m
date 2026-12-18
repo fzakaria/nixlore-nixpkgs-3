@@ -1,30 +1,24 @@
-From: "Nader Hajlaoui" <hajlaoui.nader@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmuxPlugins.yank: add naderhaj to maintainers
-Date: Fri, 18 Dec 2026 10:38:37 +0000
-Message-ID: <604144.patch.af0468c6cf82@nixpkgs.nixlore.dev>
-In-Reply-To: <604144@nixpkgs.nixlore.dev>
-References: <604144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] incus: 7.7 -> 7.8
+Date: Fri, 18 Dec 2026 10:38:52 +0000
+Message-ID: <604145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604144/commits/af0468c6cf825154c8010fa76a7f5a01ae833fd7
-X-GitHub-Login: naderhaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604145
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/tmux-plugins/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-26.05`, triggered by a label in #604093.
 
-diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-index fd3dd8ad4357..715f7bd5f6a2 100644
---- a/pkgs/misc/tmux-plugins/default.nix
-+++ b/pkgs/misc/tmux-plugins/default.nix
-@@ -1325,6 +1325,7 @@ in
-     };
-     meta = {
-       homepage = "https://github.com/tmux-plugins/tmux-yank";
-+      maintainers = with lib.maintainers; [ naderhaj ];
-     };
-   };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604145
+base-commit: b568761eb16603c1beeb39f6a835ef35ed0e957b
