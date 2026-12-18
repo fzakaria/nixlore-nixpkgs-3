@@ -1,48 +1,68 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ziglint: 0.9.0 -> 0.11.1
-Date: Fri, 18 Dec 2026 07:15:39 +0000
-Message-ID: <604086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ziglint: 0.9.0 -> 0.11.1
+Date: Fri, 18 Dec 2026 07:15:40 +0000
+Message-ID: <604086.patch.6858d0497ee4@nixpkgs.nixlore.dev>
+In-Reply-To: <604086@nixpkgs.nixlore.dev>
+References: <604086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604086/commits/6858d0497ee4c88971cabc5d9b015af6fae2e84c
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AI-disclosure: Implemented with the Pi agent using GLM-5.3-Flash.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604086
-base-commit: 385f68d493e6ca312bf2085081de517c5c795d38
+ pkgs/by-name/zi/ziglint/package.nix | 23 +++++++++++++++--------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/zi/ziglint/package.nix b/pkgs/by-name/zi/ziglint/package.nix
+index 62ec19c7fe37..b086ba0ff0bd 100644
+--- a/pkgs/by-name/zi/ziglint/package.nix
++++ b/pkgs/by-name/zi/ziglint/package.nix
+@@ -2,30 +2,37 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  zig_0_16,
++  zig_0_17,
+   versionCheckHook,
+ }:
+ 
+ let
+-  zig = zig_0_16;
++  zig = zig_0_17;
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ziglint";
+-  version = "0.9.0";
++  version = "0.11.1";
+ 
+   src = fetchFromGitHub {
+     owner = "baskingspot";
+     repo = "ziglint";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-urHoWp+Nn1CBTlnfMGKMm9LAGYpmpUB3tIhB7qF9sdw=";
++    hash = "sha256-u0uTOUTCpZr4YkZ98tMIhEGA9Oc7y2Q1UWpn7euA/QM=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace build.zig \
+-      --replace-fail "getVersion(b)" '"${finalAttrs.version}"'
++  zigDeps = zig.fetchDeps {
++    inherit (finalAttrs) pname version src;
++    fetchAll = true;
++    hash = "sha256-etfBzB+qTElS7HicVeTLUFoJ0dWnl8YHcY9F3bzMp/4=";
++  };
++
++  postConfigure = ''
++    ln -s ${finalAttrs.zigDeps} "$ZIG_GLOBAL_CACHE_DIR/p"
+   '';
+ 
+-  nativeBuildInputs = [ zig.hook ];
++  zigBuildFlags = [ "-Dversion=${finalAttrs.version}" ];
++
++  nativeBuildInputs = [ zig ];
+ 
+   strictDeps = true;
+ 
