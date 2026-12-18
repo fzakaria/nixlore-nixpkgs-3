@@ -1,31 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "gcleroux" <gcleroux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pango: 1.58.2 -> 1.58.3
+Subject: Re: [PATCH 0/1] bazecor: 1.13.0 -> 1.14.0
 Date: Fri, 18 Dec 2026 20:30:55 +0000
-Message-ID: <600561.c7852523789@nixpkgs.nixlore.dev>
-In-Reply-To: <600561@nixpkgs.nixlore.dev>
-References: <600561@nixpkgs.nixlore.dev>
+Message-ID: <603418.r6417642547@nixpkgs.nixlore.dev>
+In-Reply-To: <603418@nixpkgs.nixlore.dev>
+References: <603418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600561#issuecomment-7852523789
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603418#pullrequestreview-6417642547
+X-GitHub-Login: gcleroux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 600561 --checkout commit --package pango.tests --package pango`
-Commit: `baf6252e624ef04a490913d05aa9534a62778e01`
-
----
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- pango.tests.pkg-config
-
-  ✅ 1 package built:
-
-- pango
+Reviewed-by: gcleroux <gcleroux@users.noreply.github.com>
