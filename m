@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bookstack: 26.09.3 -> 26.12.1
+Subject: Re: [PATCH 0/1] librenms: 26.10.2 -> 26.12.1
 Date: Fri, 18 Dec 2026 15:13:50 +0000
-Message-ID: <603770.c7844553311@nixpkgs.nixlore.dev>
-In-Reply-To: <603770@nixpkgs.nixlore.dev>
-References: <603770@nixpkgs.nixlore.dev>
+Message-ID: <604017.merged.1797606830@nixpkgs.nixlore.dev>
+In-Reply-To: <604017@nixpkgs.nixlore.dev>
+References: <604017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603770#issuecomment-7844553311
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604017
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #604252
+Merged into master as 71c81b8fc1f121b28af69f2dc173f2dbdb635f2a.
