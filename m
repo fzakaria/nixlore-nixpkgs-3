@@ -1,15 +1,17 @@
-From: "mcnesium" <mcnesium@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'master' into update-pangolin
-Date: Fri, 11 Dec 2026 14:57:37 +0000
-Message-ID: <600846.patch.931261375ca3@nixpkgs.nixlore.dev>
-In-Reply-To: <600846@nixpkgs.nixlore.dev>
-References: <600846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-matter-hub: 2.0.60 -> 2.1.1
+Date: Fri, 18 Dec 2026 11:04:58 +0000
+Message-ID: <594017.r6409345856@nixpkgs.nixlore.dev>
+In-Reply-To: <594017@nixpkgs.nixlore.dev>
+References: <594017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600846/commits/931261375ca388a9c00d9e6119c362461742c857
-X-GitHub-Login: mcnesium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594017#pullrequestreview-6409345856
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 931261375ca388a9c00d9e6119c362461742c857 is not available, so this message has no patch.]
+Approved.
+
+Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>
