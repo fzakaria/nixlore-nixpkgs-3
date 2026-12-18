@@ -1,69 +1,19 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ziglint: 0.9.0 -> 0.11.1
-Date: Fri, 18 Dec 2026 07:15:40 +0000
-Message-ID: <604086.patch.26a257114e4f@nixpkgs.nixlore.dev>
-In-Reply-To: <604086@nixpkgs.nixlore.dev>
-References: <604086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] woff2: 1.0.2 -> 1.0.3
+Date: Fri, 18 Dec 2026 07:18:11 +0000
+Message-ID: <604085.r6406292733@nixpkgs.nixlore.dev>
+In-Reply-To: <604085@nixpkgs.nixlore.dev>
+References: <604085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604086/commits/26a257114e4f9ca17f21261fd19c9549ea069a8a
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604085#pullrequestreview-6406292733
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Pi (GLM-5.3-Flash)
----
- pkgs/by-name/zi/ziglint/package.nix | 23 +++++++++++++++--------
- 1 file changed, 15 insertions(+), 8 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/zi/ziglint/package.nix b/pkgs/by-name/zi/ziglint/package.nix
-index 62ec19c7fe37..b086ba0ff0bd 100644
---- a/pkgs/by-name/zi/ziglint/package.nix
-+++ b/pkgs/by-name/zi/ziglint/package.nix
-@@ -2,30 +2,37 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  zig_0_16,
-+  zig_0_17,
-   versionCheckHook,
- }:
- 
- let
--  zig = zig_0_16;
-+  zig = zig_0_17;
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ziglint";
--  version = "0.9.0";
-+  version = "0.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "baskingspot";
-     repo = "ziglint";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-urHoWp+Nn1CBTlnfMGKMm9LAGYpmpUB3tIhB7qF9sdw=";
-+    hash = "sha256-u0uTOUTCpZr4YkZ98tMIhEGA9Oc7y2Q1UWpn7euA/QM=";
-   };
- 
--  postPatch = ''
--    substituteInPlace build.zig \
--      --replace-fail "getVersion(b)" '"${finalAttrs.version}"'
-+  zigDeps = zig.fetchDeps {
-+    inherit (finalAttrs) pname version src;
-+    fetchAll = true;
-+    hash = "sha256-etfBzB+qTElS7HicVeTLUFoJ0dWnl8YHcY9F3bzMp/4=";
-+  };
-+
-+  postConfigure = ''
-+    ln -s ${finalAttrs.zigDeps} "$ZIG_GLOBAL_CACHE_DIR/p"
-   '';
- 
--  nativeBuildInputs = [ zig.hook ];
-+  zigBuildFlags = [ "-Dversion=${finalAttrs.version}" ];
-+
-+  nativeBuildInputs = [ zig ];
- 
-   strictDeps = true;
- 
+The PR's base branch is set to `release-26.11`, but this PR causes 22829 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-26.11`).
