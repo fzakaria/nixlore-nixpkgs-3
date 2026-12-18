@@ -1,43 +1,72 @@
-From: "Jules Lamur" <contact@juleslamur.fr>
+From: "minimal" <minimal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calamares-nixos-extensions: do not require internet
-Date: Fri, 18 Dec 2026 13:47:18 +0000
-Message-ID: <604217.patch.4dcc80636fc1@nixpkgs.nixlore.dev>
-In-Reply-To: <604217@nixpkgs.nixlore.dev>
-References: <604217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] babashka: 1.13.229 -> 1.13.232
+Date: Fri, 18 Dec 2026 16:02:54 +0000
+Message-ID: <604267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604217/commits/4dcc80636fc11693c97cc14111528b8f4ccf47af
-X-GitHub-Login: jlamur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604267
+X-GitHub-Login: minimal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The installer checks internet availability by querying
-https://geoip.kde.org and https://cache.nixos.org.
+Update babashka and fix the update script so automatic updates work again.
 
-Some users installing NixOS are behind proxies, firewalls, or even air
-gapped and have no access to https://geoip.kde.org. In that case, the
-installer used to lock them out of the next installation step just
-because they could not reach this URL.
+update script error log: https://nixpkgs-update-logs.nixos.org/babashka-unwrapped/2026-12-18.log
+changelog: https://github.com/babashka/babashka/blob/v1.13.232/CHANGELOG.md
 
-This commit makes the internet step not required. Calamares still shows
-a warning if it detects that internet is not available but lets the
-user continue the installation.
+The update script was failing because of a libarchive 3.8.10 regression causing zip from pipe to fail.
+libarchive fix PR: https://github.com/libarchive/libarchive/issues/3639
+Since 3.8.11 is not in nixpkgs yet, change to downloading and extracting separately without a pipe.
 
-Patch tested on 26.11 with a
-`installation-cd-graphical-calamares-gnome.nix` ISO in a VM without network.
-The timezone selection still works and defaults to `America/New_York`
-(the system's timezone).
+Pi with (DeepSeek V4.1 Flash 1214) was used to diagnose the issue, draft the patch and test. I also ran the update commands manually to test and reviewed the code (after discussing with the Babashka maintainer).
+
+Tested by running
+```
+> nix-shell maintainers/scripts/update.nix --argstr package babashka-unwrapped --arg skip-prompt true
+NIX_PATH="nixpkgs=$PWD" NIX_CONFIG='keep-build-log = false' \
+        nix-build --no-out-link -A babashka
+/nix/store/i0865haniv2ljlsl5h957b5sjsd46r8w-babashka-1.13.232
+
+> /nix/store/i0865haniv2ljlsl5h957b5sjsd46r8w-babashka-1.13.232/bin/bb --version
+babashka v1.13.232
+```
+And tried my personal bb files.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../calamares-nixos-extensions/src/config/modules/welcome.conf   | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/by-name/ca/calamares-nixos-extensions/src/config/modules/welcome.conf b/pkgs/by-name/ca/calamares-nixos-extensions/src/config/modules/welcome.conf
-index 024e3041e6eb..7019ad2db2f4 100644
---- a/pkgs/by-name/ca/calamares-nixos-extensions/src/config/modules/welcome.conf
-+++ b/pkgs/by-name/ca/calamares-nixos-extensions/src/config/modules/welcome.conf
-@@ -17,4 +17,3 @@ requirements:
-     required:
-         - storage
-         - ram
--        - internet
+GitHub: https://github.com/NixOS/nixpkgs/pull/604267
+base-commit: c07e0e3f01bc17f8be24dc6bb4a783472827aa70
