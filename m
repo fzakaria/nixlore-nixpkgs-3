@@ -1,67 +1,15 @@
-From: "Sergey" <merdedok@gmail.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wiki-js_3: 3.6.1 -> 3.10.1
-Date: Fri, 18 Dec 2026 23:02:35 +0000
-Message-ID: <604439.patch.b678874f7ac6@nixpkgs.nixlore.dev>
-In-Reply-To: <604439@nixpkgs.nixlore.dev>
-References: <604439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide: install desktop entries (Rust packages)
+Date: Fri, 18 Dec 2026 23:53:29 +0000
+Message-ID: <601434.merged.1797638009@nixpkgs.nixlore.dev>
+In-Reply-To: <601434@nixpkgs.nixlore.dev>
+References: <601434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439/commits/b678874f7ac645f39366c70fde33ec0ecec8abd4
-X-GitHub-Login: Merded
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601434
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wiki-js_3/package.nix | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/wi/wiki-js_3/package.nix b/pkgs/by-name/wi/wiki-js_3/package.nix
-index b889a529ab2b..e7ecf363080a 100644
---- a/pkgs/by-name/wi/wiki-js_3/package.nix
-+++ b/pkgs/by-name/wi/wiki-js_3/package.nix
-@@ -9,7 +9,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wiki-js_3";
--  version = "3.6.1";
-+  version = "3.10.1";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "requarks";
-     repo = "wiki";
-     rev = finalAttrs.version;
--    hash = "sha256-6FUOG53t1Q18fCNCLg7vBrhBop44ypC5sOzPAcIQ+Cs=";
-+    hash = "sha256-ijveyo4SDVfGbMX8GlMjDloCif9J881kOZHddWFa0Ps=";
- 
-     postFetch = ''
-       ${lib.getExe npm-lockfile-fix} -r $out/frontend/package-lock.json
-@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) version src;
-     pname = "${finalAttrs.pname}-backend";
-     sourceRoot = "${finalAttrs.src.name}/backend";
--    npmDepsHash = "sha256-lvHbAMLWuGQSEAw0pxP1Xs7niFkeq0iEbGQxEAbXkMA=";
-+    npmDepsHash = "sha256-FhgnfLV+OIs1ARt6lBfWjw5bmJjddYg2GoKHo/6WGYs=";
- 
-     dontNpmBuild = true;
- 
-@@ -81,7 +81,16 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     tests = { inherit (nixosTests.wiki-js) v3; };
--    updateScript = nix-update-script { };
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--subpackage"
-+        "frontend"
-+        "--subpackage"
-+        "backend"
-+        "--subpackage"
-+        "blocks"
-+      ];
-+    };
-   };
- 
-   meta = {
+Merged into master as 24590700e6a46cfd92dddb70c1a0989a996a4a4f.
