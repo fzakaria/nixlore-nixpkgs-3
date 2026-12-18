@@ -1,15 +1,18 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] lixPackageSets.latest: 2.95 -> 2.96
-Date: Tue, 15 Dec 2026 22:23:43 +0000
-Message-ID: <602979.patch.2119b01c7e9d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] lixPackageSets: remove conditionals for versions no longer in nixpkgs
+Date: Fri, 18 Dec 2026 03:01:24 +0000
+Message-ID: <602979.r6404020690@nixpkgs.nixlore.dev>
 In-Reply-To: <602979@nixpkgs.nixlore.dev>
 References: <602979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602979/commits/2119b01c7e9d60feb5e7e1a0629cddbd89986001
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602979#pullrequestreview-6404020690
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218030124.Dt3aXalERcjUyr4djp8qzvmtVWgwFvE1qJNMEw35tKY@z>
 
-[nixlore: commit 2119b01c7e9d60feb5e7e1a0629cddbd89986001 is not available, so this message has no patch.]
+Approved.
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
