@@ -1,55 +1,31 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mobile-broadband-provider-info: add gnome team, modernize
-Date: Fri, 18 Dec 2026 20:56:34 +0000
-Message-ID: <604399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mobile-broadband-provider-info: add gnome team
+Date: Fri, 18 Dec 2026 20:56:35 +0000
+Message-ID: <604399.patch.c5daa492f154@nixpkgs.nixlore.dev>
+In-Reply-To: <604399@nixpkgs.nixlore.dev>
+References: <604399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604399/commits/c5daa492f154c6c788f088d3e22886969056be68
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218205634.kX--UwzrByam2QZvlhWMvxiVdbgFA2_wGW9j5lSRJQE@z>
-
-Has been part of recent GNOME updates:
-
-https://download.gnome.org/sources/gnome-build-meta/51/gnome-build-meta-51.2.news
-https://download.gnome.org/sources/gnome-build-meta/50/gnome-build-meta-50.7.news
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604399
-base-commit: 524d182de569e3967ad976331f71db669a6e39a6
+ pkgs/by-name/mo/mobile-broadband-provider-info/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/mo/mobile-broadband-provider-info/package.nix b/pkgs/by-name/mo/mobile-broadband-provider-info/package.nix
+index 4333b9830655..06dcedc1cf09 100644
+--- a/pkgs/by-name/mo/mobile-broadband-provider-info/package.nix
++++ b/pkgs/by-name/mo/mobile-broadband-provider-info/package.nix
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://gitlab.gnome.org/GNOME/mobile-broadband-provider-info";
+     changelog = "https://gitlab.gnome.org/GNOME/mobile-broadband-provider-info/-/blob/${version}/NEWS?ref_type=tags";
+     license = lib.licenses.cc-pddc;
+-    maintainers = [ ];
++    teams = [ lib.teams.gnome ];
+     platforms = lib.platforms.all;
+   };
+ }
