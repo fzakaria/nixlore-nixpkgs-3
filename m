@@ -11,7 +11,8 @@ X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218202627.kIP9adv-QmpzrkBJ0g71D7x_gwbdaw8kDl3zBGKKAJA@z>
 
 Changes requested.
 
-Please squash the third commit into the first one and make sure
+Please squash the third commit into the first one and make sure the djangocms-text commit comes before the django-cms one.
