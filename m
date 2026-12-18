@@ -1,39 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.yabause: 0-unstable-2026-05-30 -> 0-unstable-2026-12-13
-Date: Fri, 18 Dec 2026 11:28:19 +0000
-Message-ID: <604171.patch.7f98e8e84af6@nixpkgs.nixlore.dev>
-In-Reply-To: <604171@nixpkgs.nixlore.dev>
-References: <604171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xsystem4: init at 1.0.0-unstable-2026-12-17
+Date: Fri, 18 Dec 2026 11:28:52 +0000
+Message-ID: <604172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604171/commits/7f98e8e84af6f85f3b5350327823fc9e72a3656a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604172
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/yabause.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+init [xsystem4](https://github.com/nunuhara/xsystem4), a cross-platform implementation of AliceSoft's System 4 engine.
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/yabause.nix b/pkgs/by-name/li/libretroPackages/cores/yabause.nix
-index df0e6ae2a15e..5bf486c38ec0 100644
---- a/pkgs/by-name/li/libretroPackages/cores/yabause.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/yabause.nix
-@@ -6,13 +6,13 @@
- }:
- mkLibretroCore {
-   core = "yabause";
--  version = "0-unstable-2026-05-30";
-+  version = "0-unstable-2026-12-13";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "yabause";
--    rev = "8926b0c6c347f8c5c755911ddb0ac695420ffbf8";
--    hash = "sha256-6MTUq1p3PWNwPqFmLu21BVOrHBl1koEQ98d9+B8qYq8=";
-+    rev = "80f30ebb54f5799b5eab577cef4fffb94c9f5ece";
-+    hash = "sha256-4icu90kh23O2RpeY3+KC0b0nYx+doD+fv4qP1hLsa58=";
-   };
- 
-   makefile = "Makefile";
+unstable release because it includes the most up-to-date game compatibility and upstream didn't cut a release in a while.
+
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604172
+base-commit: 13025af01f69a40e0d97d48e22f282edbeaf95d8
