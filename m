@@ -1,65 +1,32 @@
 From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] nixos/dux-calendar: remove quickshell
-Date: Fri, 18 Dec 2026 12:37:06 +0000
-Message-ID: <604193.patch.ce47ab2e6411@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] nixos/rl-2705: document removal of Dux Quickshell options
+Date: Fri, 18 Dec 2026 12:37:07 +0000
+Message-ID: <604193.patch.304f0729cffa@nixpkgs.nixlore.dev>
 In-Reply-To: <604193@nixpkgs.nixlore.dev>
 References: <604193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604193/commits/ce47ab2e6411237c63cc19abfc1ab8901a990fe3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604193/commits/304f0729cffaaa43d85938c2ffcf4dcb8b1227c6
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/programs/dux-calendar.nix | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ nixos/doc/manual/release-notes/rl-2705.section.md | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/nixos/modules/programs/dux-calendar.nix b/nixos/modules/programs/dux-calendar.nix
-index 6f309798491b..a3b0feca147a 100644
---- a/nixos/modules/programs/dux-calendar.nix
-+++ b/nixos/modules/programs/dux-calendar.nix
-@@ -9,15 +9,20 @@ let
-   cfg = config.programs.dux-calendar;
- in
- {
-+  imports = [
-+    (lib.mkRemovedOptionModule [
-+      "programs"
-+      "dux-calendar"
-+      "quickshell"
-+      "package"
-+    ] "Dux Calendar now uses dux-qt-runtime, which is included with the package.")
-+  ];
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index 2a3ad5109485..40b8ceebaec2 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -29,6 +29,9 @@
+ - `bridge-utils` has been removed. Replace calls to the deprecated `brctl` command with `ip` and `bridge` from `iproute2`.
+   For example, use `ip link add name br0 type bridge` instead of `brctl addbr br0`.
+ 
++- Dux 2.2 uses `dux-qt-runtime` instead of Quickshell.
++  Remove the obsolete options `programs.dux-shell.quickshell.package`, `programs.dux-calendar.quickshell.package`, and `services.displayManager.dux-greeter.quickshell.package` from your configuration.
 +
-   options.programs.dux-calendar = {
-     enable = lib.mkEnableOption "Dux Calendar, a standalone calendar application";
+ - `extra-container` has been updated to 1.1.0, which changes how containers with `extra.enableSSH = true` get their authorized SSH key. The previous key location in `/tmp` allowed a local user to authorize their own key for root login to the container.
  
-     package = lib.mkPackageOption pkgs "dux-calendar" { };
- 
--    quickshell.package = lib.mkPackageOption pkgs "quickshell" {
--      extraDescription = "The Quickshell package used to run the calendar interface.";
--    };
--
-     systemd = {
-       enable = lib.mkEnableOption "starting Dux Calendar with the graphical session";
- 
-@@ -37,16 +42,12 @@ in
-   };
- 
-   config = lib.mkIf cfg.enable {
--    environment.systemPackages = [
--      cfg.package
--      cfg.quickshell.package
--    ];
-+    environment.systemPackages = [ cfg.package ];
- 
-     systemd.packages = lib.mkIf cfg.systemd.enable [ cfg.package ];
-     systemd.user.services.dcal = lib.mkIf cfg.systemd.enable {
-       wantedBy = [ cfg.systemd.target ];
-       restartIfChanged = cfg.systemd.restartIfChanged;
--      path = [ cfg.quickshell.package ];
-     };
-   };
- 
+   - Containers with `extra.enableSSH = true` require a public key. Build them with `extra-container --ssh`, or set the environment variable `extraContainerSSHPubKey` to the path of a public key file and build with `--impure`.
