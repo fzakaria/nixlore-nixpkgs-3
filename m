@@ -1,61 +1,45 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] alvr: fix build with rust 1.100 and clang 23
-Date: Fri, 18 Dec 2026 23:02:37 +0000
-Message-ID: <604439.patch.bd3ebc7011fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] nix-du: 1.2.4 -> 1.2.5
+Date: Fri, 18 Dec 2026 23:02:38 +0000
+Message-ID: <604439.patch.8f12a24ca770@nixpkgs.nixlore.dev>
 In-Reply-To: <604439@nixpkgs.nixlore.dev>
 References: <604439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439/commits/bd3ebc7011fb1853935f2ae6a26942658c8d6d8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439/commits/8f12a24ca7708e832eb348f3c2c89c40381cc7fb
 X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-6)
----
- pkgs/by-name/al/alvr/package.nix | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+Diff: https://github.com/symphorien/nix-du/compare/v1.2.4...v1.2.5
 
-diff --git a/pkgs/by-name/al/alvr/package.nix b/pkgs/by-name/al/alvr/package.nix
-index c120e7a17394..7d5c673b7ae6 100644
---- a/pkgs/by-name/al/alvr/package.nix
-+++ b/pkgs/by-name/al/alvr/package.nix
-@@ -43,6 +43,13 @@
-   xvidcore,
-   zstd,
- }:
-+let
-+  bindgenClang22Patch = fetchpatch {
-+    url = "https://github.com/rust-lang/rust-bindgen/commit/2426dd68cd12e0ac022bca18efb9c7d0acd27e12.patch";
-+    includes = [ "bindgen/clang.rs" ];
-+    hash = "sha256-PGESxnE2UrnQT8byYxU83+FlghsZJMUz4aOpCuEG+IE=";
-+  };
-+in
+Changelog: https://github.com/symphorien/nix-du/blob/v1.2.5/CHANGELOG.md
+---
+ pkgs/by-name/ni/nix-du/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ni/nix-du/package.nix b/pkgs/by-name/ni/nix-du/package.nix
+index 6032dbd53055..bba9b7eacac6 100644
+--- a/pkgs/by-name/ni/nix-du/package.nix
++++ b/pkgs/by-name/ni/nix-du/package.nix
+@@ -10,16 +10,16 @@
+ 
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "alvr";
+   pname = "nix-du";
+-  version = "1.2.4";
++  version = "1.2.5";
  
-@@ -69,6 +76,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     })
-   ];
+   src = fetchFromGitHub {
+     owner = "symphorien";
+     repo = "nix-du";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-pqsBWdCdLEdkubcVMuZzF425oU2zgsMSPeDElM+zYBE=";
++    hash = "sha256-OQj7buzGBHRLDoOfJ7/sDR+eTKnW9BCuC0LETlrzpcg=";
+   };
  
-+  postPatch = ''
-+    # Fix build with rust ≥1.100, fixed in ashpd 0.8.2
-+    substituteInPlace $cargoDepsCopy/*/ashpd-0.8.1/src/desktop/clipboard.rs \
-+      --replace-fail 'self.0.call("SetSelection"' 'self.0.call::<()>("SetSelection"'
-+
-+    # Fix bindgen <0.72.1 with clang ≥22
-+    for dir in $cargoDepsCopy/*/bindgen-*; do
-+      patch -p2 -d "$dir" < ${bindgenClang22Patch}
-+    done
-+
-+    # Cargo ≥1.100 nests the build directories one level deeper
-+    substituteInPlace alvr/filesystem/src/lib.rs \
-+      --replace-fail 'Path::new(env!("OUT_DIR"))' 'Path::new(env!("OUT_DIR")).parent().unwrap()'
-+    substituteInPlace alvr/vrcompositor_wrapper/build.rs \
-+      --replace-fail '../../..' '../../../..'
-+  '';
-+
-   env = {
-     NIX_CFLAGS_COMPILE = toString [
-       "-lbrotlicommon"
+-  cargoHash = "sha256-xotbDCuWUeahVsRoOiBdZDC3JpK2a9osbSyVtUyaBrg=";
++  cargoHash = "sha256-4YVP9bMie1Q3pMhb4A6d1cFeMgZZykGXLYBieUC+e8c=";
+ 
+   doCheck = true;
+   nativeCheckInputs = [
