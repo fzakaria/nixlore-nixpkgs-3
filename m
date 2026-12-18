@@ -1,25 +1,27 @@
-From: "daniellaing" <daniellaing@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.mongodb.mongodb-vscode: 1.18.0 -> 1.18.5
-Date: Fri, 18 Dec 2026 13:21:00 +0000
-Message-ID: <593717.r6411120203@nixpkgs.nixlore.dev>
-In-Reply-To: <593717@nixpkgs.nixlore.dev>
-References: <593717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lidarr: 3.1.6.5079 -> 4.0.0.5292
+Date: Fri, 18 Dec 2026 13:21:46 +0000
+Message-ID: <603185.rc4977931254@nixpkgs.nixlore.dev>
+In-Reply-To: <603185.rc4950700323@nixpkgs.nixlore.dev>
+References: <603185@nixpkgs.nixlore.dev> <603185.rc4950700323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593717#pullrequestreview-6411120203
-X-GitHub-Login: daniellaing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603185#discussion_r4977931254
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/li/lidarr/package.nix b/pkgs/by-name/li/lidarr/package.nix
+> @@ -22,18 +22,18 @@ let
+> [...]
+> -    hash = "sha256-vazxW5aYlUjXo2SNSyspc+hk1HoLHI0brbm7e/qSrk0=";
+> +    hash = "sha256-4Zyw8Y2i9TlwDgTLcUYUqYsM360cvA4mE5KvA6mhY9s=";
+>    };
+>  
+>    postPatch = ''
+>      mv src/NuGet.config NuGet.Config
+> -    rm -r src/Runtimes
+> +    substituteInPlace global.json --replace-warn "10.0.405" "${dotnetCorePackages.sdk_10_0.version}"
 
-Approved
-
-Checked
-- [x] No breaking changes upstream
-- [x] Package builds successfully on x86_64 linux: `nix build github:r-ryantm/nixpkgs/17b16eaaa8757c9fc6c4dce38f8540a4e4f20e22#vscode-extensions.mongodb.mongodb-vscode`
-- [x] Diff is version and hashes only
-- [x] Earlier run of `nixpkgs-review` reports no failures
-
-Reviewed-by: daniellaing <daniellaing@users.noreply.github.com>
+That landed, removed the hack.
