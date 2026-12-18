@@ -1,42 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.material-you-utilities: 2.2.2 -> 2.2.3
-Date: Fri, 18 Dec 2026 03:44:39 +0000
-Message-ID: <604050.patch.6f2bcb39496f@nixpkgs.nixlore.dev>
-In-Reply-To: <604050@nixpkgs.nixlore.dev>
-References: <604050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jactionlint: 2.7.1 -> 3.0.0; rename to arbitre
+Date: Fri, 18 Dec 2026 03:46:32 +0000
+Message-ID: <604031.c7829467370@nixpkgs.nixlore.dev>
+In-Reply-To: <604031@nixpkgs.nixlore.dev>
+References: <604031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604050/commits/6f2bcb39496fd9cf95fb4b2ba81189f71adf226e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604031#issuecomment-7829467370
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../material-you-utilities/package.nix                      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/material-you-utilities/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/material-you-utilities/package.nix
-index 4745ff579aad..52cec1c17e4d 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/material-you-utilities/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/material-you-utilities/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage rec {
-   pname = "material-you-utilities";
--  version = "2.2.2";
-+  version = "2.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "Nerwyn";
-     repo = "material-you-utilities";
-     tag = version;
--    hash = "sha256-KZGe1hAcAXJKe6ClnBKmgv7AFjI3ZGVGpoD/QJk17IM=";
-+    hash = "sha256-hMo3+21DFzz+KxoYIJc/s1/XnFd7VKV6pxiXa2A8tMw=";
-   };
- 
--  npmDepsHash = "sha256-gWMem4zntxHSZWWuP/SDPMzeiLYwpKR9VgFeslufcYM=";
-+  npmDepsHash = "sha256-MYaftr3mwkJupZg5GkiauQW7CaS3uIfpzoPkm7jk5ys=";
- 
-   installPhase = ''
-     runHook preInstall
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 604031`
+Commit: [`e2e0d80be7b927fbc59ac35de7b018557b3e21a6`](https://github.com/NixOS/nixpkgs/commit/e2e0d80be7b927fbc59ac35de7b018557b3e21a6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e2e0d80be7b927fbc59ac35de7b018557b3e21a6..pull/604031/head))
+Merge: [`6ecbcd38302999e15c33987ce62c1550e215b5d1`](https://github.com/NixOS/nixpkgs/commit/6ecbcd38302999e15c33987ce62c1550e215b5d1)
+
+Triggered by @Malix-Labs (76160668)
+Logs: https://github.com/Malix-Labs/nixpkgs-review-gha/actions/runs/50217167655/attempts/1
+
+---
+### `x86_64-linux`
+:fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
+
+- jactionlint
+:x: 1 package failed to build:
+
+- arbitre
+
+---
+### `aarch64-linux`
+:fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
+
+- jactionlint
+:x: 1 package failed to build:
+
+- arbitre
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
+
+- jactionlint
+:x: 1 package failed to build:
+
+- arbitre
