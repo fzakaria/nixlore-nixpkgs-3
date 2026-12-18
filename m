@@ -1,74 +1,28 @@
-From: "Logan Devine" <logan@zirco.dev>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mautrix-linkedin: init at 26.11
-Date: Wed, 16 Dec 2026 19:15:03 +0000
-Message-ID: <603359.patch.e0275c137654@nixpkgs.nixlore.dev>
-In-Reply-To: <603359@nixpkgs.nixlore.dev>
-References: <603359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/rayfish: init
+Date: Fri, 18 Dec 2026 20:51:54 +0000
+Message-ID: <601808.rc4983146872@nixpkgs.nixlore.dev>
+In-Reply-To: <601808.patch.7b71e793924f@nixpkgs.nixlore.dev>
+References: <601808@nixpkgs.nixlore.dev> <601808.patch.7b71e793924f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603359/commits/e0275c1376547d28f82cb67891f5bb7970f9c249
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601808#discussion_r4983146872
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218205154.IE_DF6qNmsZ0kQ_aDy92jfjCpjjDNBsjzv8OmUts1Hs@z>
 
----
- pkgs/by-name/ma/mautrix-linkedin/package.nix | 49 ++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/ma/mautrix-linkedin/package.nix
+> diff --git a/nixos/modules/services/networking/rayfish.nix b/nixos/modules/services/networking/rayfish.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +
+> +    networking.firewall = lib.mkIf cfg.openFirewall {
+> +      checkReversePath = lib.mkDefault "loose";
+> +      trustedInterfaces = [ "rayfish0" ];
+> +    };
+> +  };
+> +
+> +  meta.maintainers = with lib.maintainers; [ malix ];
 
-diff --git a/pkgs/by-name/ma/mautrix-linkedin/package.nix b/pkgs/by-name/ma/mautrix-linkedin/package.nix
-new file mode 100644
-index 000000000000..18e27a03c695
---- /dev/null
-+++ b/pkgs/by-name/ma/mautrix-linkedin/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  versionCheckHook,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "mautrix-linkedin";
-+  tag = "v0.2611.0";
-+  version = "26.11";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "mautrix";
-+    repo = "linkedin";
-+    tag = finalAttrs.tag;
-+    hash = "sha256-If4IipwjrFEfAy84Ea2QWnynlbAHalX2vf3CszQaPYg=";
-+  };
-+
-+  vendorHash = "sha256-mjL+Dyq/f1A1nShVXo0TH5VxuVFNvsG45OnUSfpW6O0=";
-+
-+  ldflags = [
-+    "-X"
-+    "main.Tag=${finalAttrs.tag}"
-+  ];
-+
-+  # will become the default at the next release, other bridges already use it
-+  tags = [ "goolm" ];
-+
-+  doCheck = true;
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    homepage = "https://github.com/mautrix/linkedin";
-+    description = "Matrix-LinkedIn DM puppeting bridge";
-+    license = lib.licenses.agpl3Plus;
-+    maintainers = with lib.maintainers; [
-+      logn
-+    ];
-+    mainProgram = "mautrix-linkedin";
-+  };
-+})
+can inherit maintainers for package here as well
