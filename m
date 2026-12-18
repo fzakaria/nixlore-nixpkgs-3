@@ -1,27 +1,58 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/wrappers: Fix build for systems without PIE support (armv7l 32 bit)
-Date: Tue, 29 Dec 2026 08:55:08 +0000
-Message-ID: <607723.rc5083808623@nixpkgs.nixlore.dev>
-In-Reply-To: <607723.rc5073828379@nixpkgs.nixlore.dev>
-References: <607723@nixpkgs.nixlore.dev> <607723.rc5073828379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] WIP nixos/edumeet: init
+Date: Fri, 18 Dec 2026 12:16:59 +0000
+Message-ID: <604189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607723#discussion_r5083808623
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604189
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218121659.bBfG2Hx0olBpcHn-4uecvrFtDdpM0ioXpuvWuuY2ucY@z>
 
-> diff --git a/nixos/modules/security/wrappers/wrapper.nix b/nixos/modules/security/wrappers/wrapper.nix
-> @@ -30,14 +33,28 @@ stdenv.mkDerivation {
-> [...]
->        mkdir -p $out/bin
->        $CC $CFLAGS ${./wrapper.c} -I${unsecvars} -o $out/bin/security-wrapper
->      '';
-> +  # PAM, sudo and friends execve these wrappers by path, so a wrapper with a
-> +  # PT_INTERP that does not exist on NixOS fails with ENOENT and takes all
-> +  # password authentication down with it. That is silent at build time, so
-> +  # check for it rather than shipping a broken setuid binary.
-> +  doInstallCheckPhase = stdenv.hostPlatform.isStatic;
+- **edumeet-room-server: init at 4.2-20261209-stable**
+- **edumeet-media-node: init at 4.2-20261209-stable**
+- **edumeet-management-server: init at 4.2-20261209-stable**
+- **edumeet-stats-dashboard: init at 0-unstable-2026-12-02**
+- **edumeet-client: init at 4.2-20261209-stable**
+- **nixos/edumeet: init**
+- **nixos/tests/edumeet: init**
 
-@GrimmTheShrimp apparently `installCheckPhase` doesn't run when `buildPlatform` cannot execute on `hostPlatform`, so in order for this check to be useful for people that cross compile full systems, we'll have to revert to `installPhase`..
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604189
+base-commit: 714c8468bac9c9e97fc4c22066d64d9c598d031c
