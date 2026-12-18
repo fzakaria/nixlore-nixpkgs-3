@@ -1,34 +1,39 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fakiolinho" <fakiolinho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql.withPackages: Fix meta
-Date: Thu, 24 Dec 2026 16:40:31 +0000
-Message-ID: <606511.rc5048344325@nixpkgs.nixlore.dev>
-In-Reply-To: <606511.patch.6fd7d3d5aeac@nixpkgs.nixlore.dev>
-References: <606511@nixpkgs.nixlore.dev> <606511.patch.6fd7d3d5aeac@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] pq-doctor: init at 0.58.0
+Date: Fri, 18 Dec 2026 16:20:33 +0000
+Message-ID: <604279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606511#discussion_r5048344325
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604279
+X-GitHub-Login: fakiolinho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224164031.EprIgg0EYSTnycqy025KLnnev4oIU2neLRAHWUDz9jY@z>
+Message-ID: <20261218162033.n2ppnlP42LRgDPSAERBYIRbVGV9eV2Qg9THM6-DuNq8@z>
 
-> diff --git a/pkgs/servers/sql/postgresql/wrapper.nix b/pkgs/servers/sql/postgresql/wrapper.nix
-> @@ -74,4 +74,19 @@ buildEnv (finalAttrs: {
-> [...]
-> +  meta = postgresql.meta // {
-> +    name = "${finalAttrs.pname}-${finalAttrs.version}";
-> +    description = "${postgresql.meta.description} (with the following external extensions: ${lib.join ", " (map (p: p.meta.name) installedExtensions)})";
-> +    outputsToInstall = [ "out" ];
-> +    license = lib.licenses.AND (
-> +      [
-> +        # Nixpkgs
-> +        lib.licenses.mit
+## Description
 
-Note my comment in https://github.com/NixOS/nixpkgs/pull/562151#issuecomment-5630297593 listed two possible ways to approach the question of "what is the license of a buildEnv result". I don't believe the answer with Nixpkgs' license is a good one, though.
+Adds `pq-doctor` 0.58.0, an open-source post-quantum readiness audit CLI:
 
-*A lot* of packages have files in them, that are only available in Nixpkgs and not the upstream source. These would, technically, all also have the MIT license for Nixpkgs applied. I don't think we should start this pattern here.
+- Audits TLS, SSH, outbound runtimes, databases, tunnels, containers, Kubernetes services and cloud accounts for negotiated hybrid ML-KEM key exchange, signature algorithms and certificate keys.
+- Inventories cloud data-at-rest encryption across AWS (KMS, S3, RDS instances/clusters, DynamoDB, Redshift, ElastiCache, EFS, EBS volumes/snapshots), GCP (Cloud Storage, Compute disks, Cloud SQL, BigQuery, Spanner, Filestore, Bigtable, Cloud KMS) and Azure (Key Vault keys, Storage, disks, SQL TDE, Cosmos DB, PostgreSQL/MySQL flexible servers).
+- Emits CycloneDX 1.6 CBOMs (`--cbom`), validated against the official CycloneDX 1.6 schema in upstream CI.
+- Prints a per-layer verdict and a fix plan (`heal`); changes nothing itself.
+- Builds from source with `rustPlatform.buildRustPackage`, uses nixpkgs `aws-lc`, and installs the binary, bash/fish/zsh completions and the man page.
 
+Upstream: https://github.com/fakiolinho/pq-doctor · https://fakiolinho.github.io/pq-doctor/
 
-```suggestion
-```
+## Changes
+
+- `pkgs/by-name/pq/pq-doctor/package.nix`
+- `maintainers/maintainer-list.nix`: adds `fakiolinho` (GitHub ID 2962687)
+
+## Testing
+
+- Upstream release CI for v0.58.0 passed the full test suite on Linux, macOS and Windows.
+- `nix build` of the updated package in a `nixos/nix` container passed, including the check phase and `versionCheckHook`.
+- Source and `cargoHash` were refreshed for v0.58.0.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604279
+base-commit: d510c96839bc8b6c71501af03eb117003a057cc2
