@@ -1,26 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "andrew-field" <andrew-field@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: add and enable zeroinitpaddingbits hardening flag
-Date: Fri, 18 Dec 2026 15:44:42 +0000
-Message-ID: <604262.r6413403552@nixpkgs.nixlore.dev>
-In-Reply-To: <604262@nixpkgs.nixlore.dev>
-References: <604262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quill-log: init at 10.1.0
+Date: Fri, 18 Dec 2026 15:43:29 +0000
+Message-ID: <602827.c7845372126@nixpkgs.nixlore.dev>
+In-Reply-To: <602827@nixpkgs.nixlore.dev>
+References: <602827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604262#pullrequestreview-6413403552
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602827#issuecomment-7845372126
+X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218154329.i7aWih2LawY6pYigWQovdng-9zC-0sou1ZqXJe_Nq_A@z>
 
-Thanks for contributing to the documentation.
+> Ah, my mistake, didn't realize this was already packaged with the newer version.
+> 
+> @odygrd hi! Thanks for updating the upstream code, that helps a lot. If that weren't the case, I'd be fine with adding the new 10.1 package temporarily, but now that your patch is available, we could actually apply it to iw4x ahead of time and wouldn't need a separate quill-log package at all. @andrew-field what do you think about that approach?
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Yes indeed an upstream patch and/or intermediate patch seems cleaner than having two packages :) I hope it is merged soon. If only the bdep and bpkg projects would be updated to use the latest libodb and libodb-sqlite versions in the same way.
