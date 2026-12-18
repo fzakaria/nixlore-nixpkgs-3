@@ -1,15 +1,17 @@
-From: "tomhesse" <tomhesse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sonarr, radarr, prowlarr: let Nix handle updates
-Date: Fri, 18 Dec 2026 20:14:35 +0000
-Message-ID: <604374.reopened.1797624875@nixpkgs.nixlore.dev>
-In-Reply-To: <604374@nixpkgs.nixlore.dev>
-References: <604374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krb5: 1.22.3 -> 1.22.4
+Date: Fri, 18 Dec 2026 20:14:55 +0000
+Message-ID: <602590.c7852153070@nixpkgs.nixlore.dev>
+In-Reply-To: <602590@nixpkgs.nixlore.dev>
+References: <602590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604374
-X-GitHub-Login: tomhesse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602590#issuecomment-7852153070
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> announcement: https://mailman.mit.edu/pipermail/kerberos-announce/2026q4/000212.html
+
+That's the announcement for 1.22.3.
