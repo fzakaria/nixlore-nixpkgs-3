@@ -1,29 +1,145 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resholve.mkDerivation: export the correct overrideAttrs
-Date: Fri, 18 Dec 2026 22:40:43 +0000
-Message-ID: <603305.c7855381062@nixpkgs.nixlore.dev>
-In-Reply-To: <603305@nixpkgs.nixlore.dev>
-References: <603305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pocket-id: 2.19.3 -> 3.2.0
+Date: Fri, 18 Dec 2026 22:40:49 +0000
+Message-ID: <600960.c7855383329@nixpkgs.nixlore.dev>
+In-Reply-To: <600960@nixpkgs.nixlore.dev>
+References: <600960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603305#issuecomment-7855381062
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960#issuecomment-7855383329
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This won't work as-is because overriding would just expose the unresholved copy.
+## `nixpkgs-review` result
 
-Oh. I just tested it, and you're right. I was under the impression that `lib.extendMkDerivation` handled the re-invocation of `transformDrv` for you... and an admittedly slapdash test I did before submitting this seemed to confirm that. What's the point of `transformDrv` being an argument to `lib.extendMkDerivation` then, rather than just calling it on the result? Well anyway, that means this isn't the simple-ish fix I imagined it to be.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Honestly, the more I think about it, the more this seems like it's obviously a bug in `lib.extendMkDerivation`. It offers a functionality (`transformDrv`) that fundamentally breaks `overrideAttrs` if used... when the whole point of the function is to preserve `overrideAttrs` functionality in custom builders. I notice that the only users of `transformDrv` in nixpkgs are python, chicken, and resholve... is this now the only reason we still need to use `overridePythonAttrs` rather than `overrideAttrs` on python packages?
+Command: `nixpkgs-review pr 600960 --tests`
+Commit: `bf80acdde8f61bdb04bbb7de1784d3690f5a0ef8`
 
-> keep the overrideAttrs name like everyone expects and depend on people who need it to figure out that the first override affects the inner drv but that ~chaining on a second will affect the outer drv. As pihole illustrates, this is a breaking change. I'm not sure if there's precedent here.
+---
+### `x86_64-linux`
 
-Sounds like a bad idea. Overrides *should* produce the "same" thing aside from the specified changes. Including how further override calls will affect the object. In general, it's not reasonable to expect code to be structured such that the number of total override calls is well understood.
+  ⏩ 3 packages marked as broken and skipped:
 
-> explicitly name distinct override(Inner|Unresholved)Attrs and override(Outer|Resholved)Attrs functions and either make plain overrideAttrs an error or point it at one of these. We might be able to avoid the breaking change if overrideAttrs points at the outer drv (but I do think that's what fewer people expect and causes more ongoing confusion).
+- nixos-install-tools.tests.nixos-tests.bcachefsEncryptedRcKernel
+- nixos-install-tools.tests.nixos-tests.switchFromByAttrToFlake
+- nixos-install-tools.tests.nixos-tests.switchToByAttr
 
-I guess this is the way to go, and I don't think avoiding the breaking change is worth keeping the unintuitive behavior.
+  ⏩ 44 packages blacklisted:
 
-For reference, I ran into this because I wanted to override the `src` on `pkgs.nix-direnv` to get a fix for an annoying bug, and found I *couldn't*. I've since found another workaround for the problem, but it illustrates that `.overrideAttrs` is normally, and should be, the thing you reach for when you want to modify "the arguments you see in the package.nix".
+- nixos-install-tools
+- nixos-install-tools.tests.nixos-install-help
+- nixos-install-tools.tests.nixos-tests.bcache
+- nixos-install-tools.tests.nixos-tests.btrfsSubvolDefault
+- nixos-install-tools.tests.nixos-tests.btrfsSimple
+- nixos-install-tools.tests.nixos-tests.btrfsSubvolEscape
+- nixos-install-tools.tests.nixos-tests.bcachefsEncryptedLatestKernel
+- nixos-install-tools.tests.nixos-tests.bcachefsSimple
+- nixos-install-tools.tests.nixos-tests.bcachefsMulti
+- nixos-install-tools.tests.nixos-tests.bcachefsEncrypted
+- nixos-install-tools.tests.nixos-tests.btrfsSubvols
+- nixos-install-tools.tests.nixos-tests.clevisLuksAskpassFallback
+- nixos-install-tools.tests.nixos-tests.clevisLuks
+- nixos-install-tools.tests.nixos-tests.clevisBcachefsFallback
+- nixos-install-tools.tests.nixos-tests.clevisBcachefs
+- nixos-install-tools.tests.nixos-tests.clevisLuksAskpass
+- nixos-install-tools.tests.nixos-tests.clevisLuksFallback
+- nixos-install-tools.tests.nixos-tests.clevisZfs
+- nixos-install-tools.tests.nixos-tests.encryptedFSWithKeyfile
+- nixos-install-tools.tests.nixos-tests.grubCryptodiskLegacyBios
+- nixos-install-tools.tests.nixos-tests.luksroot
+- nixos-install-tools.tests.nixos-tests.gptAutoRoot
+- nixos-install-tools.tests.nixos-tests.fullDiskEncryption
+- nixos-install-tools.tests.nixos-tests.clevisZfsParentDataset
+- nixos-install-tools.tests.nixos-tests.clevisZfsParentDatasetFallback
+- nixos-install-tools.tests.nixos-tests.clevisZfsFallback
+- nixos-install-tools.tests.nixos-tests.luksroot-format1
+- nixos-install-tools.tests.nixos-tests.luksroot-format2
+- nixos-install-tools.tests.nixos-tests.separateBoot
+- nixos-install-tools.tests.nixos-tests.separateBootZfs
+- nixos-install-tools.tests.nixos-tests.simple
+- nixos-install-tools.tests.nixos-tests.lvm
+- nixos-install-tools.tests.nixos-tests.separateBootFat
+- nixos-install-tools.tests.nixos-tests.simpleProvided
+- nixos-install-tools.tests.nixos-tests.simpleLabels
+- nixos-install-tools.tests.nixos-tests.simpleSpecialised
+- nixos-install-tools.tests.nixos-tests.simpleUefiGrub
+- nixos-install-tools.tests.nixos-tests.simpleUefiGrubSpecialisation
+- nixos-install-tools.tests.nixos-tests.switchToFlake
+- nixos-install-tools.tests.nixos-tests.swraid
+- nixos-install-tools.tests.nixos-tests.simpleUefiSystemdBoot
+- nixos-install-tools.tests.nixos-tests.stratisRoot
+- tests.nixos-functions.nixos-test
+- nixos-install-tools.tests.nixos-tests.zfsroot
+
+  ✅ 1 test built:
+
+- pocket-id.tests.pocket-id
+
+  ✅ 1 package built:
+
+- pocket-id
+
+---
+### `aarch64-linux`
+
+  ⏩ 1 package marked as broken and skipped:
+
+- nixos-install-tools.tests.nixos-tests.stratisRoot
+
+  ⏩ 8 packages blacklisted:
+
+- nixos-install-tools.tests.nixos-install-help
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+- nixos-install-tools.tests.nixos-tests.fullDiskEncryption
+- nixos-install-tools.tests.nixos-tests.gptAutoRoot
+- nixos-install-tools.tests.nixos-tests.simpleUefiGrubSpecialisation
+- nixos-install-tools.tests.nixos-tests.simpleUefiGrub
+- nixos-install-tools.tests.nixos-tests.simpleUefiSystemdBoot
+
+  ❌ 1 package failed to build:
+
+- pocket-id.tests.pocket-id
+
+  ✅ 1 package built:
+
+- pocket-id
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 test built:
+
+- pocket-id.tests.pocket-id
+
+  ✅ 1 package built:
+
+- pocket-id
+
+---
+
+pocket-id.tests.pocket-id
+<pre>    ^
+  File &quot;/nix/store/7byszk117ra2gfb6xh76m956vdfz9kfx-nixos-test-driver-1.1/lib/python3.14/site-packages/test_driver/machine/__init__.py&quot;, line 497, in systemctl
+    return self.execute(self._systemctl_command(q, user))
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/nix/store/7byszk117ra2gfb6xh76m956vdfz9kfx-nixos-test-driver-1.1/lib/python3.14/site-packages/test_driver/machine/__init__.py&quot;, line 996, in execute
+    return self._execute(
+           ~~~~~~~~~~~~~^
+        command=command,
+        ^^^^^^^^^^^^^^^^
+    ...&lt;2 lines&gt;...
+        timeout=as_timedelta(timeout) if timeout is not None else None,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File &quot;/nix/store/7byszk117ra2gfb6xh76m956vdfz9kfx-nixos-test-driver-1.1/lib/python3.14/site-packages/test_driver/machine/__init__.py&quot;, line 1285, in _execute
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File &quot;/nix/store/7byszk117ra2gfb6xh76m956vdfz9kfx-nixos-test-driver-1.1/lib/python3.14/site-packages/test_driver/machine/__init__.py&quot;, line 1446, in connect
+    raise RuntimeError(&quot;Shell did not start in time&quot;)
+RuntimeError: Shell did not start in time</pre>
