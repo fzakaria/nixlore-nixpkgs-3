@@ -1,40 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] fzf: 0.76.0 -> 0.77.0
-Date: Fri, 18 Dec 2026 23:03:07 +0000
-Message-ID: <604439.patch.cd651285fd16@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] pthon3Packages.perfplot: fix build
+Date: Fri, 18 Dec 2026 23:03:08 +0000
+Message-ID: <604439.patch.2ea1bfbae124@nixpkgs.nixlore.dev>
 In-Reply-To: <604439@nixpkgs.nixlore.dev>
 References: <604439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439/commits/cd651285fd169adc93001dd64510fe0347fa0b54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439/commits/2ea1bfbae12437cf2f7af862d626b4681e443fad
 X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fz/fzf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/perfplot/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/fz/fzf/package.nix b/pkgs/by-name/fz/fzf/package.nix
-index 07809fc53254..5a386407a3c1 100644
---- a/pkgs/by-name/fz/fzf/package.nix
-+++ b/pkgs/by-name/fz/fzf/package.nix
-@@ -11,7 +11,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "fzf";
--  version = "0.76.0";
-+  version = "0.77.0";
- 
-   __structuredAttrs = true;
- 
-@@ -19,7 +19,7 @@ buildGoModule (finalAttrs: {
-     owner = "junegunn";
-     repo = "fzf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BGcNH3VTWGtjpiGo7L3gD3L9uZlHu7L4FTTYxtq9UzM=";
-+    hash = "sha256-lEOZcUXsUr4a4io7Eu0ejJXYT/sDcnCMhSMrx1UoMP0=";
+diff --git a/pkgs/development/python-modules/perfplot/default.nix b/pkgs/development/python-modules/perfplot/default.nix
+index cf60da1cdb49..c5a2b89da71f 100644
+--- a/pkgs/development/python-modules/perfplot/default.nix
++++ b/pkgs/development/python-modules/perfplot/default.nix
+@@ -23,7 +23,9 @@ buildPythonPackage rec {
+     hash = "sha256-bu6eYQukhLE8sLkS3PbqTgXOqJFXJYXTcXAhmjaq48g=";
    };
  
-   vendorHash = "sha256-uzqrhBQRMzBdjuY+dWjVWkJDWqFSf57DhoU3W3amjCY=";
+-  nativeBuildInputs = [ flit-core ];
++  build-system = [ flit-core ];
++
++  pythonRelaxBuildSystem = [ "flit-core" ];
+ 
+   propagatedBuildInputs = [
+     matplotlib
