@@ -1,45 +1,17 @@
-From: "recutita" <recutita@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] llama-cpp: fix vulkan build with prefetch shaderc deps
-Date: Mon, 21 Dec 2026 03:56:21 +0000
-Message-ID: <605331@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aws-lc: fix static cross compilation
+Date: Fri, 18 Dec 2026 21:13:07 +0000
+Message-ID: <604408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605331
-X-GitHub-Login: recutita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604408
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221035621.YHdapviZapQXYVfr-QxeYFnd4PRYxLv5-ICJBzyT-7s@z>
+Message-ID: <20261218211307.SNkRiZ8zptAsFppXmWhcmeRa4RCh60cedp7FfD-IAkI@z>
 
-Follow-up #604538
-
-The upstream now uses the dependencies pinned in `sources.json` instead of using the system's shaderc during Vulkan builds. This broke `llama-cpp-vulkan` because the Nix sandbox has no network access. This was fixed by bundling them in `$out/third_party/` and passing the result via `GGML_VULKAN_SHADERC_SOURCE_DIR`.
-
-Additionally, update.sh now reads and updates shaderc and its dependencies from `ggml/src/ggml-vulkan/cmake/shaderc/sources.json`.
-
-### Verification
-On x86_64-linux, I built `llama-cpp-vulkan` and confirmed that `llama-bench` works.
-
-llama-bench output
-○ /nix/store/3cy9gx0z6hgnflymrqmvm9d4pbfsb8hv-llama-cpp-1.2.0/bin/llama-bench -hf unsloth/Qwe
-n3.5-0.8B-GGUF:Q8_0
-ggml_vulkan: Found 3 Vulkan devices:
-ggml_vulkan: 0 = AMD Ryzen 9 9950X3D 16-Core Processor (RADV RAPHAEL_MENDOCINO) (radv) | uma: 1 | rebar: 1 | fp16: dot2 | bf16: 0 | fp8: 0 | fp4: 0 | warp size: 32 | shared memory: 65536 | int dot: 1 | matrix cores: none
-ggml_vulkan: 1 = Intel(R) Graphics (BMG G31) (Intel open-source Mesa driver) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp8: 0 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: KHR_coopmat
-ggml_vulkan: 2 = Intel(R) Graphics (BMG G31) (Intel open-source Mesa driver) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp8: 0 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: KHR_coopmat
-load_backend: loaded Vulkan backend from /nix/store/3cy9gx0z6hgnflymrqmvm9d4pbfsb8hv-llama-cpp-1.2.0/bin/libggml-vulkan.so
-load_backend: loaded CPU backend from /nix/store/3cy9gx0z6hgnflymrqmvm9d4pbfsb8hv-llama-cpp-1.2.0/bin/libggml-cpu-zen4.so
-| model                          |       size |     params | backend    | ngl |            test |                  t/s |
-| ------------------------------ | ---------: | ---------: | ---------- | --: | --------------: | -------------------: |
-| qwen35 0.8B Q8_0               | 763.78 MiB |   752.39 M | Vulkan     |  -1 |           pp512 |    12181.08 ± 485.96 |
-| qwen35 0.8B Q8_0               | 763.78 MiB |   752.39 M | Vulkan     |  -1 |           tg128 |       269.28 ± 14.79 |
-
-build: 7b923e6 (13368)
-
-I also tested `update.sh` by replacing all dependency pins with dummy values in a worktree and confirming the script restored the correct revs and hashes from upstream's `sources.json`.
-
-### AI disclosure
-Mistral Vibe with Mistral 5 Flash high (Mistral) investigated the upstream CMake changes, drafted the package.nix and update.sh changes, and tested the update script. I chose the GGML_VULKAN_SHADERC_SOURCE_DIR approach, asked for update.sh to sync the dependency pins, wrote the commit message, and reviewed the full diff.
+Fix static cross builds missed by #582300 and add a test
 
 ## Things done
 
@@ -47,10 +19,10 @@ Mistral Vibe with Mistral 5 Flash high (Mistral) investigated the upstream CMake
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [ ] aarch64-linux
+  - [x] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -76,5 +48,5 @@ Mistral Vibe with Mistral 5 Flash high (Mistral) investigated the upstream CMake
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605331
-base-commit: c512b88a28d4ace285f1ad885c08060fe5062882
+GitHub: https://github.com/NixOS/nixpkgs/pull/604408
+base-commit: bb421d20ff62df8749276d2d5926a79e469a8fb8
