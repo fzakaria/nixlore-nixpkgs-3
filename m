@@ -1,24 +1,21 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Merded" <Merded@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ttf-indic: use installFonts, finalAttrs
-Date: Fri, 18 Dec 2026 22:57:52 +0000
-Message-ID: <604438@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wiki-js_3: 3.6.1 -> 3.10.1
+Date: Fri, 18 Dec 2026 23:02:34 +0000
+Message-ID: <604439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604438
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439
+X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218225752.eUsogioTvM77HK_5fAkzGDAR6LBO-KM970WqwCrhAZI@z>
 
 ## Things done
-
-- https://github.com/NixOS/nixpkgs/issues/495640
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
@@ -48,5 +45,5 @@ Message-ID: <20261218225752.eUsogioTvM77HK_5fAkzGDAR6LBO-KM970WqwCrhAZI@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604438
+GitHub: https://github.com/NixOS/nixpkgs/pull/604439
 base-commit: 8ac91319e85142e36882c2bd7188850690198c97
