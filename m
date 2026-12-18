@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] bookstack: 26.09.3 -> 26.12.1
-Date: Fri, 18 Dec 2026 17:34:44 +0000
-Message-ID: <604251.c7848341379@nixpkgs.nixlore.dev>
-In-Reply-To: <604251@nixpkgs.nixlore.dev>
-References: <604251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] bookstack: 26.09.3 -> 26.12.1
+Date: Fri, 18 Dec 2026 17:34:45 +0000
+Message-ID: <604252.c7848341810@nixpkgs.nixlore.dev>
+In-Reply-To: <604252@nixpkgs.nixlore.dev>
+References: <604252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604251#issuecomment-7848341379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604252#issuecomment-7848341810
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,6 +25,6 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
 - :white_check_mark: savyajha is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: savyajha is a maintainer of all touched packages on the release-26.05 branch.
+- :white_check_mark: savyajha is a maintainer of all touched packages on the release-26.11 branch.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
