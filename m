@@ -1,43 +1,24 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] feishin-web: migrate override wrapper to by-name
-Date: Fri, 18 Dec 2026 15:12:22 +0000
-Message-ID: <604249.patch.80bd5fc2b4eb@nixpkgs.nixlore.dev>
-In-Reply-To: <604249@nixpkgs.nixlore.dev>
-References: <604249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.11] evince: 48.4 -> 48.6, enable tests
+Date: Fri, 18 Dec 2026 15:12:28 +0000
+Message-ID: <604250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604249/commits/80bd5fc2b4eb1c87531c512696eaff256d974610
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604250
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fe/feishin-web/package.nix | 7 +++++++
- pkgs/top-level/all-packages.nix         | 1 -
- 2 files changed, 7 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/fe/feishin-web/package.nix
+Bot-based backport to `release-26.11`, triggered by a label in #603935.
 
-diff --git a/pkgs/by-name/fe/feishin-web/package.nix b/pkgs/by-name/fe/feishin-web/package.nix
-new file mode 100644
-index 000000000000..032aa26874bc
---- /dev/null
-+++ b/pkgs/by-name/fe/feishin-web/package.nix
-@@ -0,0 +1,7 @@
-+{
-+  feishin,
-+}:
-+
-+feishin.override {
-+  webVersion = true;
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 56cc3d0ee3fb..399c3cb87b32 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9817,5 +9817,4 @@ with pkgs;
-     enableX11 = true;
-   };
- 
--  feishin-web = feishin.override { webVersion = true; };
- }
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604250
+base-commit: d0b51efb684edd5ace2ae3fa984d97196e9affdd
