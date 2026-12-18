@@ -1,24 +1,19 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "2hexed" <2hexed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stump: 0.1.14 -> 0.1.16
-Date: Fri, 18 Dec 2026 10:03:32 +0000
-Message-ID: <604132@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] services/llama-cpp: Use the correct upstream default port 9931
+Date: Fri, 18 Dec 2026 11:10:32 +0000
+Message-ID: <604158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604132
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604158
+X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218100332.oxp0QfX06Y8GUl0F3yb4ARbSnfFrPf-95tUQGgtrE7M@z>
-
-Diff: https://github.com/stumpapp/stump/compare/v0.1.14...v0.1.16
-
-closes https://github.com/NixOS/nixpkgs/issues/603726
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
@@ -50,5 +45,5 @@ closes https://github.com/NixOS/nixpkgs/issues/603726
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604132
-base-commit: b2481bf2bff8e3004e0db229e65bd433630909af
+GitHub: https://github.com/NixOS/nixpkgs/pull/604158
+base-commit: ec9b303de775f9fca3e480b9c19b7d23c4fb370c
