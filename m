@@ -1,29 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] basalt-llm: init at 0.8.0
-Date: Fri, 18 Dec 2026 10:24:15 +0000
-Message-ID: <604140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] srecord: remove optional libgcrypt option
+Date: Fri, 18 Dec 2026 16:02:56 +0000
+Message-ID: <604268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604140
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604268
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218102415.8Czx6zGVphJd_4NanubmHi2O5sEpjmuB-zwYYMKtpGs@z>
+Message-ID: <20261218160256.hwAM9xdceuWuXi6bieMuPzRfMW4VwQCbD3qV4wPw7g4@z>
 
-Add [basalt](https://github.com/jesdga95/basalt), a local inference engine optimized for NVIDIA Blackwell.
+This removes the optional libgcrypt dependency as we want to reduce usage as much as possible
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [X] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -48,5 +48,5 @@ Add [basalt](https://github.com/jesdga95/basalt), a local inference engine optim
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604140
-base-commit: b2481bf2bff8e3004e0db229e65bd433630909af
+GitHub: https://github.com/NixOS/nixpkgs/pull/604268
+base-commit: 1f6d1ce6401995202c1bddb36a5465c13df02740
