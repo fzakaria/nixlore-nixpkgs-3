@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/{frigate,home-assistant}: fix preferLocalBuild typo
-Date: Fri, 18 Dec 2026 23:23:12 +0000
-Message-ID: <604418.merged.1797636192@nixpkgs.nixlore.dev>
-In-Reply-To: <604418@nixpkgs.nixlore.dev>
-References: <604418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] nixos/{frigate,home-assistant}: fix preferLocalBuild typo
+Date: Fri, 18 Dec 2026 23:23:38 +0000
+Message-ID: <604443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604418
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604443
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 044ee9dd9daa8f47de8c165167c9a7ddd75fe89e.
+Bot-based backport to `release-26.11`, triggered by a label in #604418.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604443
+base-commit: 458eea23fac6699754aa45b16e705cbb3ce75ef3
