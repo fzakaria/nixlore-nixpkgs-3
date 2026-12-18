@@ -1,47 +1,50 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mobile-broadband-provider-info: add pkg-config module test
-Date: Fri, 18 Dec 2026 20:56:37 +0000
-Message-ID: <604399.patch.bdbe39a75e34@nixpkgs.nixlore.dev>
-In-Reply-To: <604399@nixpkgs.nixlore.dev>
-References: <604399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rewindvm: init at 0.20.0
+Date: Fri, 18 Dec 2026 22:07:59 +0000
+Message-ID: <604425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604399/commits/bdbe39a75e3421eee2fc0ea80b9e274fc9e40e39
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604425
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218220759.Nt_LFSHOJ5v7jSwEGH54l6lXtm5wiXy6F5gxKiO2-9A@z>
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/mo/mobile-broadband-provider-info/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/mo/mobile-broadband-provider-info/package.nix b/pkgs/by-name/mo/mobile-broadband-provider-info/package.nix
-index 6ec9ae4e232b..0fd97a7686c0 100644
---- a/pkgs/by-name/mo/mobile-broadband-provider-info/package.nix
-+++ b/pkgs/by-name/mo/mobile-broadband-provider-info/package.nix
-@@ -7,6 +7,7 @@
-   libxml2,
-   meson,
-   ninja,
-+  testers,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -26,6 +27,9 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   passthru = {
-+    tests.pkg-config = testers.hasPkgConfigModules {
-+      package = finalAttrs.finalPackage;
-+    };
-     updateScript = gnome.updateScript {
-       packageName = "mobile-broadband-provider-info";
-     };
-@@ -38,5 +42,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.cc-pddc;
-     teams = [ lib.teams.gnome ];
-     platforms = lib.platforms.all;
-+    pkgConfigModules = [ "mobile-broadband-provider-info" ];
-   };
- })
+GitHub: https://github.com/NixOS/nixpkgs/pull/604425
+base-commit: 524d182de569e3967ad976331f71db669a6e39a6
