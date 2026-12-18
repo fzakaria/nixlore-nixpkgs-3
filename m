@@ -1,36 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vpayno" <vpayno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] talloc: 2.5.0 -> 2.6.0
-Date: Fri, 18 Dec 2026 03:37:55 +0000
-Message-ID: <604048.patch.289c2056f6a1@nixpkgs.nixlore.dev>
-In-Reply-To: <604048@nixpkgs.nixlore.dev>
-References: <604048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.shufflecake: install module through modules_install
+Date: Fri, 18 Dec 2026 03:38:38 +0000
+Message-ID: <604046.c7829336367@nixpkgs.nixlore.dev>
+In-Reply-To: <604046@nixpkgs.nixlore.dev>
+References: <604046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604048/commits/289c2056f6a143163a6df863877d2b790252853b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604046#issuecomment-7829336367
+X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/talloc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ta/talloc/package.nix b/pkgs/by-name/ta/talloc/package.nix
-index 18ef965c996f..77fc4b86b58b 100644
---- a/pkgs/by-name/ta/talloc/package.nix
-+++ b/pkgs/by-name/ta/talloc/package.nix
-@@ -16,11 +16,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "talloc";
--  version = "2.5.0";
-+  version = "2.6.0";
- 
-   src = fetchurl {
-     url = "mirror://samba/talloc/talloc-${version}.tar.gz";
--    sha256 = "sha256-kSr6I3UQrlQqdzOZjrGKErzaNatnKcji3bQ+jQ66sAc=";
-+    sha256 = "sha256-JuTPqvN++SS0UwefzAjvXethLK9lebEf4p6+3W9g2T0=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604046`
+Commit: `d1e1ec5168563a922ce8209b3508d2ce03f8928a`
+
+---
+### `aarch64-linux`
+
+  ✅ 5 packages built:
+
+- linuxKernel.packages.linux_6_12.shufflecake
+- linuxPackages_latest.shufflecake (linuxKernel.packages.linux_7_3.shufflecake)
+- linuxKernel.packages.linux_6_1.shufflecake
+- linuxKernel.packages.linux_6_6.shufflecake
+- linuxPackages.shufflecake (linuxKernel.packages.linux_6_18.shufflecake)
