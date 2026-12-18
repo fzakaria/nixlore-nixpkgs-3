@@ -1,18 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rift-wm: 0.8.5 -> 0.9.2
-Date: Thu, 17 Dec 2026 22:30:24 +0000
-Message-ID: <595960.r6401451082@nixpkgs.nixlore.dev>
-In-Reply-To: <595960@nixpkgs.nixlore.dev>
-References: <595960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] river-bedload: drop
+Date: Fri, 18 Dec 2026 14:38:39 +0000
+Message-ID: <604223.merged.1797604719@nixpkgs.nixlore.dev>
+In-Reply-To: <604223@nixpkgs.nixlore.dev>
+References: <604223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595960#pullrequestreview-6401451082
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604223
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217223024._MLBpvZWcvwoCPKa76EMm5UTpa5jc2rYNT9bP_a8wVs@z>
 
-Changes requested.
-
-0.9.2 is now released, https://github.com/acsandmann/rift/releases/tag/v0.9.2
+Merged into master as c6dc9fcbaa61a77cb5a702036e9764ee6eabf2df.
