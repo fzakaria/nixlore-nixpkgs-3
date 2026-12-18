@@ -1,30 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] btcd: 0.27.0 -> 0.28.0
-Date: Fri, 18 Dec 2026 02:30:27 +0000
-Message-ID: <604025.c7828133856@nixpkgs.nixlore.dev>
-In-Reply-To: <604025@nixpkgs.nixlore.dev>
-References: <604025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] bcachefs-tools: 1.39.7 -> 1.40.2
+Date: Fri, 18 Dec 2026 02:28:20 +0000
+Message-ID: <601905.c7828097641@nixpkgs.nixlore.dev>
+In-Reply-To: <601905@nixpkgs.nixlore.dev>
+References: <601905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604025#issuecomment-7828133856
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601905#issuecomment-7828097641
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218022820.HaVOxUqeOKMGVKP1dCiTsbSmOxPeeVOvBmhX6gR_Qmo@z>
 
-@0xB10C wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: 0xB10C is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: 0xB10C is a maintainer of all touched packages on the release-26.11 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
+The failures existed previously
+https://hydra.nixos.org/job/nixos/unstable/nixos.tests.installer.bcachefsEncryptedRcKernel.x86_64-linux
+https://hydra.nixos.org/job/nixos/unstable/nixos.tests.installer.bcachefsEncrypted.x86_64-linux
+https://hydra.nixos.org/job/nixos/unstable/nixos.tests.installer.bcachefsEncryptedLatestKernel.x86_64-linux
