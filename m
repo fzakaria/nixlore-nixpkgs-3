@@ -1,68 +1,27 @@
-From: "Mistyttm" <contact@mistyttm.dev>
+From: "grubmeshi" <grubmeshi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio-plugins.obs-source-dock: init at 0.5.1
-Date: Fri, 18 Dec 2026 10:59:52 +0000
-Message-ID: <604153.patch.789f46b4be4e@nixpkgs.nixlore.dev>
-In-Reply-To: <604153@nixpkgs.nixlore.dev>
-References: <604153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] meshstack-cli: 0.10.0 -> 0.13.0
+Date: Fri, 18 Dec 2026 10:59:55 +0000
+Message-ID: <604147.c7838380357@nixpkgs.nixlore.dev>
+In-Reply-To: <604147@nixpkgs.nixlore.dev>
+References: <604147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604153/commits/789f46b4be4e6c68c4a98eb1b477b2bd8895ee65
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604147#issuecomment-7838380357
+X-GitHub-Login: grubmeshi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../plugins/obs-source-dock/package.nix       | 43 +++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-source-dock/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-source-dock/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-source-dock/package.nix
-new file mode 100644
-index 000000000000..4b0e2f57cf83
---- /dev/null
-+++ b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-source-dock/package.nix
-@@ -0,0 +1,43 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  obs-studio,
-+  qt6,
-+  nix-update-script,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "obs-source-dock";
-+  version = "0.5.1";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "exeldro";
-+    repo = "obs-source-dock";
-+    tag = finalAttrs.version;
-+    hash = "sha256-nLoisn6m4/n/pSP32iMMXm2FA1JIIP0xJnqK/vPv08k=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  buildInputs = [
-+    obs-studio
-+    qt6.qtbase
-+  ];
-+
-+  dontWrapQtApps = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Plugin for OBS Studio to show sources in docks";
-+    homepage = "https://github.com/exeldro/obs-source-dock";
-+    maintainers = with lib.maintainers; [ mistyttm ];
-+    license = lib.licenses.gpl2Only;
-+    inherit (obs-studio.meta) platforms;
-+  };
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604147`
+Commit: `323dc8e2331ccd42fba605dc4e94f17f0345555f`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- meshstack-cli
