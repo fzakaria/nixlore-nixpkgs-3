@@ -1,19 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages.gendarme: 0.6 -> 0.7
-Date: Fri, 18 Dec 2026 13:32:47 +0000
-Message-ID: <600981.r6411299790@nixpkgs.nixlore.dev>
-In-Reply-To: <600981@nixpkgs.nixlore.dev>
-References: <600981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qui: 1.38.0 -> 1.39.0
+Date: Fri, 18 Dec 2026 13:34:23 +0000
+Message-ID: <604213.merged.1797600863@nixpkgs.nixlore.dev>
+In-Reply-To: <604213@nixpkgs.nixlore.dev>
+References: <604213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600981#pullrequestreview-6411299790
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604213
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thank you Phani.
-
-Reviewed-by: imincik <imincik@users.noreply.github.com>
+Merged into master as 1b95c7943a9a88abea32e6a3ecf0b30b65885526.
