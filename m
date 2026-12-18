@@ -1,60 +1,49 @@
-From: "Ruixi-rebirth" <Ruixi-rebirth@users.noreply.github.com>
+From: "Ruixi-rebirth" <ruixirebirth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] binance: init at 2.6.1
-Date: Fri, 18 Dec 2026 16:32:01 +0000
-Message-ID: <604289@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] binance: explicitly use X11 by default
+Date: Fri, 18 Dec 2026 16:32:05 +0000
+Message-ID: <604289.patch.c7984a9b3718@nixpkgs.nixlore.dev>
+In-Reply-To: <604289@nixpkgs.nixlore.dev>
+References: <604289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604289/commits/c7984a9b3718c9f8fafad8e6d573980ab9eb88b1
 X-GitHub-Login: Ruixi-rebirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218163201.J19kJBuNo0KUJxV2u1QwUlNpbSXJ4sPHg640m4uG7Bk@z>
 
-Add the Binance desktop client (`2.6.1`) packaged from the upstream Linux `.deb` release.
+Electron automatically selects Wayland even without explicit Wayland
+flags. Binance disables hardware acceleration by default, which can
+prevent hidden windows from emitting ready-to-show on native Wayland.
 
-Homepage: https://www.binance.com
+Default to --ozone-platform=x11 to ensure the main window appears.
 
-- Uses `nixpkgs`'s `electron` instead of the bundled EOL Electron (`42.3.3`), with `ELECTRON_FORCE_IS_PACKAGED=1` and `autoPatchelfHook` for native `.node` bindings
-- Disables built-in auto-update by only installing `app.asar` and `app.asar.unpacked`
-- Supports Wayland/Ozone (`NIXOS_OZONE_WL`), `commandLineArgs`, and `passthru.updateScript`
-
-Related to #302179
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+See https://github.com/electron/electron/issues/48859
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604289
-base-commit: 4985d5cb18c4280ae89f4a3212c6db865c7a87f0
+ pkgs/by-name/bi/binance/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/bi/binance/package.nix b/pkgs/by-name/bi/binance/package.nix
+index dd209bfc65d2..f8e14d87acaa 100644
+--- a/pkgs/by-name/bi/binance/package.nix
++++ b/pkgs/by-name/bi/binance/package.nix
+@@ -14,7 +14,10 @@
+   libsecret,
+   procps,
+   xdg-utils,
+-  commandLineArgs ? "",
++  # Binance disables hardware acceleration by default, which can prevent
++  # hidden Electron windows from emitting ready-to-show on native Wayland.
++  # See https://github.com/electron/electron/issues/48859
++  commandLineArgs ? "--ozone-platform=x11",
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -62,7 +65,6 @@ stdenv.mkDerivation (finalAttrs: {
+           xdg-utils
+         ]
+       }" \
+-      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
+       --add-flags ${lib.escapeShellArg commandLineArgs} \
+       --set-default ELECTRON_FORCE_IS_PACKAGED 1
+ 
