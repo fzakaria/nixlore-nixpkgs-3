@@ -1,37 +1,30 @@
-From: "mhdask" <mhdask@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bambuddy: 1.3.2 -> 1.4.0
-Date: Fri, 18 Dec 2026 17:14:45 +0000
-Message-ID: <604312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grocy: 4.7.1 -> 4.8.0
+Date: Fri, 18 Dec 2026 17:15:51 +0000
+Message-ID: <604313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604312
-X-GitHub-Login: mhdask
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604313
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218171445.kr_4HCuCqUqYnzk5gfMTwAVuTp0d3MA049O9RcD4_Vk@z>
+
+https://github.com/grocy/grocy/releases/tag/v4.8.0
 
 ## Things done
 
-Bumping bambuddy to 1.4.0
-https://github.com/maziggy/bambuddy/releases/tag/v1.4.0
-
-MCP support was added, and two new libraries included:
-```
-mcp
-mcp-types
-```
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -54,5 +47,5 @@ mcp-types
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604312
+GitHub: https://github.com/NixOS/nixpkgs/pull/604313
 base-commit: c70c6af71da95f11e32431fbb5282bb8da77a8b3
