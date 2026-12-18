@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xlights: 2026.18 -> 2026.22
-Date: Fri, 18 Dec 2026 08:31:28 +0000
-Message-ID: <582457.c7835027395@nixpkgs.nixlore.dev>
-In-Reply-To: <582457@nixpkgs.nixlore.dev>
-References: <582457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pluto: 5.24.5 -> 5.24.7
+Date: Fri, 18 Dec 2026 08:31:29 +0000
+Message-ID: <593246.c7835027805@nixpkgs.nixlore.dev>
+In-Reply-To: <593246@nixpkgs.nixlore.dev>
+References: <593246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582457#issuecomment-7835027395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593246#issuecomment-7835027805
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
