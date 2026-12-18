@@ -1,15 +1,15 @@
-From: "vladdeSV" <vladdeSV@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ladybird: 0-unstable-2026-11-01 -> 2026.51.1
-Date: Fri, 18 Dec 2026 08:49:15 +0000
-Message-ID: <584562.c7835413870@nixpkgs.nixlore.dev>
-In-Reply-To: <584562@nixpkgs.nixlore.dev>
-References: <584562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talloc: 2.5.0 -> 2.6.0
+Date: Fri, 18 Dec 2026 08:49:17 +0000
+Message-ID: <604048.c7835414347@nixpkgs.nixlore.dev>
+In-Reply-To: <604048@nixpkgs.nixlore.dev>
+References: <604048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584562#issuecomment-7835413870
-X-GitHub-Login: vladdeSV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604048#issuecomment-7835414347
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i've been running this as my primary browser for about a week now, WebGL works for me.
+@NixOS/nixpkgs-merge-bot merge
