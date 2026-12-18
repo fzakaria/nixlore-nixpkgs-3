@@ -1,59 +1,58 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] coal: fix cmake for octomap v2
-Date: Fri, 27 Nov 2026 20:22:28 +0000
-Message-ID: <594333.patch.61046236c08b@nixpkgs.nixlore.dev>
-In-Reply-To: <594333@nixpkgs.nixlore.dev>
-References: <594333@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] forgejo: move to finalAttrs and simplify overrideAttrs
+Date: Fri, 18 Dec 2026 14:34:44 +0000
+Message-ID: <604233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594333/commits/61046236c08bf1b131559b88be04098a0ff48aad
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604233
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218143444.-3wQ0REmO19RyWPjcJJ6kUkQqq4UcVQCuHQTBEVqsRE@z>
+
+rec -> finalAttrs
+
+Moving the frontend inside the main derivation gives us access to finalAttrs. It could live in passthru as well, but given that it's a hard dependency I'd lean towards a top-level attribute.
+
+These changes simplify using overrideAttrs and getting patches/src into the frontend without having to separately override there.
+
+Added structuredAttrs and strictDeps while I was in here.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/co/coal/package.nix | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/co/coal/package.nix b/pkgs/by-name/co/coal/package.nix
-index 98d764680a91..eb0ce2c8daea 100644
---- a/pkgs/by-name/co/coal/package.nix
-+++ b/pkgs/by-name/co/coal/package.nix
-@@ -5,6 +5,7 @@
-   boost,
-   eigen,
-   jrl-cmakemodules,
-+  llvmPackages,
-   assimp,
-   octomap,
-   qhull,
-@@ -22,6 +23,18 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-lCTybqJPP7CuqdACjzuiR/kufu6fJxKhpa71/Z3oWXA=";
-   };
- 
-+  # fix octomap v2 support
-+  # ref. https://github.com/coal-library/coal/issues/928
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt --replace-fail \
-+      "ADD_PROJECT_DEPENDENCY(octomap 1.8.0 PKG_CONFIG_REQUIRES \"octomap >= 1.8\")" \
-+      "ADD_PROJECT_DEPENDENCY(octomap REQUIRED CONFIG)"
-+
-+    substituteInPlace src/CMakeLists.txt --replace-fail \
-+      "TARGETS octomap" \
-+      "TARGETS octomap::octomap"
-+  '';
-+
-   strictDeps = true;
- 
-   nativeBuildInputs = jrl-cmakemodules.docsNativeBuildInputs;
-@@ -37,7 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
-     zlib
-     boost
-     eigen
--  ];
-+  ]
-+  ++ lib.optional stdenv.cc.isClang llvmPackages.openmp;
- 
-   cmakeFlags = jrl-cmakemodules.docsCmakeFlags ++ [
-     (lib.cmakeBool "COAL_BACKWARD_COMPATIBILITY_WITH_HPP_FCL" true)
+GitHub: https://github.com/NixOS/nixpkgs/pull/604233
+base-commit: 30c6051fc4903191a4ea2626bc31026c98d49562
