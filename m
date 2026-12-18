@@ -1,85 +1,46 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Graphviz before 16.1.3 NULL Pointer Dereference via flat_edges Rank 0 Loop
-Date: Fri, 18 Dec 2026 16:33:40 +0000
-Message-ID: <604292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 159.0.8154.107 -> 159.0.8154.112
+Date: Fri, 18 Dec 2026 16:34:12 +0000
+Message-ID: <604283.c7846730265@nixpkgs.nixlore.dev>
+In-Reply-To: <604283@nixpkgs.nixlore.dev>
+References: <604283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/604292
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604283#issuecomment-7846730265
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-4079)
+## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · bb7a522278fc0848803a539c63ef0149cb08b36a → b70f70f2f76a1fe15707e0784a77ada01a54fc26
+```sh
+npb -s x86_64-linux -s aarch64-linux -s aarch64-darwin --base bb7a522278fc0848803a539c63ef0149cb08b36a --head bb7a522278fc0848803a539c63ef0149cb08b36a --patch bb7a522278fc0848803a539c63ef0149cb08b36a...b70f70f2f76a1fe15707e0784a77ada01a54fc26
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-## [CVE-2025-71489](https://tracker.security.nixos.org/suggestions/by-id/95964) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2025-71489))
+### `x86_64-linux`
 
-**6.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+✅ → ✅ · 3 packages
+- `google-chrome.tests.version`
+- `google-chrome`
+- `netflix`
 
-**Graphviz before 16.1.3 NULL Pointer Dereference via flat_edges Rank 0 Loop**
-Graphviz before 16.1.3 contains a NULL pointer dereference vulnerability in the flat_edges function in lib/dotgen/flat.c that assumes the rank-0 node array is NULL-terminated. Attackers can supply a crafted DOT graph combining clusters, subgraphs and nslimit1=0 to crash dot or libgvc-based applications, causing denial of service.
+### `aarch64-linux`
 
-### References
+✅ → ✅ · 3 packages
+- `google-chrome.tests.version`
+- `google-chrome`
+- `netflix`
 
-- https://gitlab.com/graphviz/graphviz/-/issues/2753 (`issue-tracking`)
-- https://gitlab.com/graphviz/graphviz/-/issues/2754 (`issue-tracking`)
-- https://gitlab.com/graphviz/graphviz/-/releases/16.1.3 (`release-notes`)
-- https://gitlab.com/graphviz/graphviz/-/blob/16.1.2/lib/dotgen/flat.c#L276-L280 (`technical-description`)
-- https://gitlab.com/graphviz/graphviz/-/commit/0671a6dd0aac39eb482de05dd41d010893498d06 (`patch`)
-- [VulnCheck Advisory: Graphviz before 16.1.3 NULL Pointer Dereference via flat_edges Rank 0 Loop](https://www.vulncheck.com/advisories/graphviz-before-16.1.3-null-pointer-dereference-via-flat-edges-rank-0-loop) (`third-party-advisory`)
+### `aarch64-darwin`
 
-## Affected packages
-
-- `graphviz` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+graphviz+in%3Atitle))
-  - 15.1.1@master
-  - 12.2.1@release-26.05
-  - 15.1.1@release-26.11
-- `graphviz-nox` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+graphviz-nox+in%3Atitle))
-  - 15.1.1@master
-  - 12.2.1@release-26.05
-  - 15.1.1@release-26.11
-
-## Affected package maintainers
-
-@bjornfor, @7c6f434c
-
-# Next steps
-
-- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
-- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/604292
+✅ → ✅ · 3 packages
+- `google-chrome.tests.version`
+- `google-chrome`
+- `netflix`
