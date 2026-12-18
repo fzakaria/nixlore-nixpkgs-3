@@ -1,44 +1,30 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.pylibacl: 0.7.3 -> 0.8.0
-Date: Fri, 18 Dec 2026 08:54:53 +0000
-Message-ID: <604107.patch.678dede13e0d@nixpkgs.nixlore.dev>
-In-Reply-To: <604107@nixpkgs.nixlore.dev>
-References: <604107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pylibacl: 0.7.3 -> 0.8.0
+Date: Fri, 18 Dec 2026 13:16:35 +0000
+Message-ID: <604107.rc4977872726@nixpkgs.nixlore.dev>
+In-Reply-To: <604107.patch.678dede13e0d@nixpkgs.nixlore.dev>
+References: <604107@nixpkgs.nixlore.dev> <604107.patch.678dede13e0d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604107/commits/678dede13e0d186b248cb32a1c8c35609af8d6e5
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604107#discussion_r4977872726
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218131635.02tEDmyBSR9-vKaVmC7NVuG_RxJ0-AKb21qodE-ovTw@z>
 
-Changelog:
-https://github.com/iustin/pylibacl/blob/refs/tags/v0.8.0/NEWS.md
-Diff: https://github.com/iustin/pylibacl/compare/v0.7.3...v0.8.0
+> diff --git a/pkgs/development/python-modules/pylibacl/default.nix b/pkgs/development/python-modules/pylibacl/default.nix
+> @@ -1,28 +1,47 @@
+> [...]
+>  
+> -  src = fetchPypi {
+> -    inherit pname version;
+> -    hash = "sha256-nZ/7WA4MWC1d5ZgIf3X2lARYsjgQxhVSkUPGGxcr+SI=";
+> +  src = fetchFromGitHub {
+> +    owner = "iustin";
+> +    repo = "pylibacl";
+> +    rev = "v${finalAttrs.version}";
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
----
- pkgs/development/python-modules/pylibacl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pylibacl/default.nix b/pkgs/development/python-modules/pylibacl/default.nix
-index 856c79bf2438..3ae0e7ef37c6 100644
---- a/pkgs/development/python-modules/pylibacl/default.nix
-+++ b/pkgs/development/python-modules/pylibacl/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pylibacl";
--  version = "0.7.3";
-+  version = "0.8.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "iustin";
-     repo = "pylibacl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5R8/U9RNRO+z/SVoiT4pWKV13SP85IFI47w9oCL8Mrw=";
-+    hash = "sha256-NJThqEcc6hD/Mt6wxexgoXnGXoneJgnL2jto45BAkdQ=";
-   };
- 
-   build-system = [ setuptools ];
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
