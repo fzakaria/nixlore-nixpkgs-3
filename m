@@ -1,49 +1,52 @@
-From: "Letgamer" <alexstephan005@protonmail.com>
+From: "socatlolmeow" <socatlolmeow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] srecord: remove optional libgcrypt option
-Date: Fri, 18 Dec 2026 16:02:57 +0000
-Message-ID: <604268.patch.46d9508f3324@nixpkgs.nixlore.dev>
-In-Reply-To: <604268@nixpkgs.nixlore.dev>
-References: <604268@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] driftmusic: 1.7.0 -> 1.8.0
+Date: Fri, 18 Dec 2026 17:01:55 +0000
+Message-ID: <604307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604268/commits/46d9508f3324652b1ac8918c3882dd43eab89f74
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604307
+X-GitHub-Login: socatlolmeow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218170155.-Ozlrq6Rk2Zmgu_sbKMWVQHTQ5zSYfNs3WvbKCUScVw@z>
 
-This is done to improve the security and pqc posture in nixpkgs by reducing
-the amount of different crypto libraries.
+Changelog: https://github.com/drift-hq/drift/releases/tag/v1.8.0
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/sr/srecord/package.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/sr/srecord/package.nix b/pkgs/by-name/sr/srecord/package.nix
-index 0fdb192f0751..06ef6e575866 100644
---- a/pkgs/by-name/sr/srecord/package.nix
-+++ b/pkgs/by-name/sr/srecord/package.nix
-@@ -6,7 +6,6 @@
-   libtool,
-   groff,
-   ghostscript,
--  libgcrypt ? null,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -27,12 +26,11 @@ stdenv.mkDerivation (finalAttrs: {
-     ghostscript # ps2pdf
-   ];
- 
--  buildInputs = [
--    boost
--    libgcrypt
--  ];
-+  buildInputs = [ boost ];
- 
--  configureFlags = lib.optional (libgcrypt == null) "--without-gcrypt";
-+  configureFlags = [
-+    "--without-gcrypt"
-+  ];
- 
-   meta = {
-     description = "Collection of powerful tools for manipulating EPROM load files";
+GitHub: https://github.com/NixOS/nixpkgs/pull/604307
+base-commit: c70c6af71da95f11e32431fbb5282bb8da77a8b3
