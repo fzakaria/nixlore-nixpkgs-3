@@ -1,20 +1,18 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] nixos/movim: finalPackage pattern + canonicalScheme + systemd-nspawn + fixups
-Date: Sat, 12 Dec 2026 13:29:10 +0000
-Message-ID: <591174.r6313081733@nixpkgs.nixlore.dev>
+Date: Fri, 18 Dec 2026 18:29:09 +0000
+Message-ID: <591174.c7849689064@nixpkgs.nixlore.dev>
 In-Reply-To: <591174@nixpkgs.nixlore.dev>
 References: <591174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174#pullrequestreview-6313081733
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174#issuecomment-7849689064
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212132910.L78Cx93mjmr5eYhseamNX227QuVIqoCvi1jjabOfuNY@z>
+Message-ID: <20261218182909.wMLrhW2CSzKIFtb6FVIE69IQtgqezwsffbevHrYAzx4@z>
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-LGTM, all feedback addressed :)
-
-Reviewed-by: jackrosenberg <jackrosenberg@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8220
