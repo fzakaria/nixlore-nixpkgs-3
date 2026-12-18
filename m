@@ -1,17 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teamspeak6-client: 6.0.0-beta5.2 -> 6.0.0-beta5.3, fetch from Internet Archive
-Date: Fri, 18 Dec 2026 09:31:58 +0000
-Message-ID: <601375.r6407987727@nixpkgs.nixlore.dev>
-In-Reply-To: <601375@nixpkgs.nixlore.dev>
-References: <601375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] inko: 0.21.1 -> 0.22.0
+Date: Fri, 18 Dec 2026 09:32:48 +0000
+Message-ID: <604101.merged.1797586368@nixpkgs.nixlore.dev>
+In-Reply-To: <604101@nixpkgs.nixlore.dev>
+References: <604101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601375#pullrequestreview-6407987727
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604101
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Merged into release-26.11 as a3d07f6860390b5f6d4eb723b75879460a93907d.
