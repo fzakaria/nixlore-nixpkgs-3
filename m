@@ -1,64 +1,36 @@
-From: "rachalaraj" <rachalaraj@users.noreply.github.com>
+From: "Rachala Raj" <rachalaraj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] caelestia-shell: 2.5.0 -> 2.6.0
-Date: Fri, 18 Dec 2026 16:04:32 +0000
-Message-ID: <604270@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] caelestia-cli: disable python metadata check
+Date: Fri, 18 Dec 2026 16:04:34 +0000
+Message-ID: <604270.patch.be3dfeb856ea@nixpkgs.nixlore.dev>
+In-Reply-To: <604270@nixpkgs.nixlore.dev>
+References: <604270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604270/commits/be3dfeb856ea9c90aad6b39c8900729bee2c101b
 X-GitHub-Login: rachalaraj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218160432.vS5oHZXOtP5nldmpfICapts4030ZV3pzsbOssHokGMI@z>
+Message-ID: <20261218160434.b1c5n9uZg2Te6Q2nKBwV1--SdzWWoFFiBIJns2mx98c@z>
 
-Updates `caelestia-shell` from 2.5.0 to 2.6.0.
-
-[Upstream release notes](https://github.com/caelestia-dots/shell/releases/tag/v2.6.0)
-
-This release adds video wallpaper support and Visage face authentication.
-The new media code needs Qt Multimedia at build time and runtime, so I added `qt6.qtmultimedia` to the plugin and shell inputs.
-I also patch the new `assets/pam.d/visage` file to use `/run/current-system/sw/lib/security/pam_visage.so`, matching the existing `fprint` and `howdy` patches.
-
-`caelestia-cli` is a dependency of the shell.
-Its `pythonMetadataCheckPhase` fails when it is used via `toPythonModule`, because upstream's `pyproject.toml` names the distribution `caelestia`, while the repository and Nixpkgs package are named `caelestia-cli`.
-I disabled that check with a comment explaining the mismatch.
-
-I built `caelestia-cli`, including the `toPythonModule` path, `caelestia-shell`, and its reverse dependencies `airlock` and `flightdeck` on `x86_64-linux`, and `caelestia-shell --version` runs.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Upstream's pyproject.toml names the distribution `caelestia`, while the repository and package are named `caelestia-cli`. pythonMetadataCheckPhase resolves the distribution by pname and fails when the package is used via toPythonModule, so disable the check.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604270
-base-commit: c07e0e3f01bc17f8be24dc6bb4a783472827aa70
+ pkgs/by-name/ca/caelestia-cli/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/ca/caelestia-cli/package.nix b/pkgs/by-name/ca/caelestia-cli/package.nix
+index f2856c0a08e1..0682fa361d4c 100644
+--- a/pkgs/by-name/ca/caelestia-cli/package.nix
++++ b/pkgs/by-name/ca/caelestia-cli/package.nix
+@@ -42,6 +42,11 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+ 
+   pythonImportsCheck = [ "caelestia" ];
+ 
++  # Upstream's pyproject.toml names the distribution `caelestia`, while the
++  # repository and Nixpkgs package are named `caelestia-cli`. The metadata check
++  # resolves the distribution by pname, so disable it for toPythonModule users.
++  dontCheckPythonMetadata = true;
++
+   nativeBuildInputs = [ installShellFiles ];
+ 
+   runtimeDeps = [
