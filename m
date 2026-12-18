@@ -1,111 +1,51 @@
-From: "GuilhermePSF" <guilhermepsf23@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] souldew: init at 3.3.2
-Date: Fri, 18 Dec 2026 23:31:04 +0000
-Message-ID: <604445.patch.ad5eaa57b63d@nixpkgs.nixlore.dev>
-In-Reply-To: <604445@nixpkgs.nixlore.dev>
-References: <604445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imlib2{,Full}: enable strictDeps, structuredAttrs
+Date: Fri, 18 Dec 2026 23:31:51 +0000
+Message-ID: <604446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604445/commits/ad5eaa57b63d4773158128090e04b5b4aaa4ec86
-X-GitHub-Login: GuilhermePSF
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604446
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/souldew/package.nix | 86 +++++++++++++++++++++++++++++
- 1 file changed, 86 insertions(+)
- create mode 100644 pkgs/by-name/so/souldew/package.nix
+No changes in CA hashes of the outputs (for both `imlib2` and `imlib2Full`, when cherry-picked onto master).
 
-diff --git a/pkgs/by-name/so/souldew/package.nix b/pkgs/by-name/so/souldew/package.nix
-new file mode 100644
-index 000000000000..a9a7141ac0cd
---- /dev/null
-+++ b/pkgs/by-name/so/souldew/package.nix
-@@ -0,0 +1,86 @@
-+{
-+  lib,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  electron_43,
-+  jre,
-+  makeWrapper,
-+  makeDesktopItem,
-+  copyDesktopItems,
-+  nix-update-script,
-+}:
-+
-+buildNpmPackage (finalAttrs: {
-+  pname = "souldew";
-+  version = "3.3.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "souldewapp";
-+    repo = "souldew";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-TtwyjGjHgzmzQQyQJK0hrPTh9uF0IGgEeRCLxlCHz3A=";
-+  };
-+
-+  npmDepsHash = "sha256-TCOYm0iZkdjboU0Jcte9ocYyvMOztcWq9EMsSjd+IlI=";
-+
-+  env = {
-+    ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-+  };
-+
-+  npmInstallFlags = [ "--omit=dev" ];
-+  dontNpmBuild = true;
-+
-+  nativeBuildInputs = [
-+    copyDesktopItems
-+    makeWrapper
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/souldew
-+    cp -r electron server shared web tools package.json node_modules $out/share/souldew/
-+
-+    install -Dm644 build/icon.png $out/share/icons/hicolor/512x512/apps/souldew.png
-+    install -Dm644 build/icon.svg $out/share/icons/hicolor/scalable/apps/souldew.svg
-+
-+    makeWrapper ${lib.getExe electron_43} $out/bin/souldew \
-+      --add-flags "$out/share/souldew" \
-+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
-+      --prefix PATH : "${lib.makeBinPath [ jre ]}"
-+
-+    runHook postInstall
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "souldew";
-+      desktopName = "souldew";
-+      comment = "Pokémon SoulLinks and Nuzlockes with a built-in emulator";
-+      exec = "souldew %U";
-+      icon = "souldew";
-+      categories = [ "Game" ];
-+      keywords = [
-+        "Pokemon"
-+        "Pokémon"
-+        "SoulLink"
-+        "Nuzlocke"
-+        "Emulator"
-+        "Randomizer"
-+      ];
-+      startupWMClass = "souldew";
-+    })
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Pokemon SoulLinks and solo Nuzlockes with a built-in emulator, live tracking, randomizer, and real-time sync";
-+    homepage = "https://github.com/souldewapp/souldew";
-+    changelog = "https://github.com/souldewapp/souldew/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ guilhermepsf ];
-+    mainProgram = "souldew";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604446
+base-commit: e2802ce2f712ab085ed5374f9daa0bb79b577f83
