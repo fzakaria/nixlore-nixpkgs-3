@@ -1,32 +1,18 @@
 From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] signal-desktop: 8.38.0 -> 8.39.3
-Date: Fri, 18 Dec 2026 18:46:35 +0000
-Message-ID: <604255.c7850101343@nixpkgs.nixlore.dev>
+Date: Fri, 18 Dec 2026 18:46:39 +0000
+Message-ID: <604255.r6416252447@nixpkgs.nixlore.dev>
 In-Reply-To: <604255@nixpkgs.nixlore.dev>
 References: <604255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604255#issuecomment-7850101343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604255#pullrequestreview-6416252447
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218184635.4z4gLyldqLu69kkEElERV3d0bWokMnsbYBbcSGBvyas@z>
+Message-ID: <20261218184639.Wc9HgBu1gSkS2T-KJ0W2KP7h1clSD3UD-C8X4iy3d-A@z>
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 604255 --tests`
-Commit: `c54f183753db3a617d1a55182f7a3ab083d70502`
-
----
-### `aarch64-linux`
-
-  ✅ 1 test built:
-
-- signal-desktop.tests.application-launch
-
-  ✅ 1 package built:
-
-- signal-desktop
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
