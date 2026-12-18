@@ -1,25 +1,30 @@
-From: "danc86" <danc86@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openldap: 2.6.13 -> 2.7.1
-Date: Fri, 18 Dec 2026 23:29:37 +0000
-Message-ID: <571737.c7856302000@nixpkgs.nixlore.dev>
-In-Reply-To: <571737@nixpkgs.nixlore.dev>
-References: <571737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _3beans: 0-unstable-2026-08-05 -> 0-unstable-2026-12-15
+Date: Fri, 18 Dec 2026 23:29:44 +0000
+Message-ID: <603504.c7856304090@nixpkgs.nixlore.dev>
+In-Reply-To: <603504@nixpkgs.nixlore.dev>
+References: <603504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571737#issuecomment-7856302000
-X-GitHub-Login: danc86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603504#issuecomment-7856304090
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> my understanding is that the database format stuff with lmdb may require some manual care, but im not certain what form that takes. im looking at https://www.openldap.org/doc/admin27/appendix-upgrading.html; do we require any module changes?
+@AnnoyingRain5 wants to merge this PR.
 
-I came here because I saw a similar note in Fedora's OpenLDAP 2.7 change page and wanted to check how we will handle this in NixOS...
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: AnnoyingRain5 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: AnnoyingRain5 is a maintainer of all touched packages on the master branch.
 
-Specifically, quoting the OpenLDAP upgrading appendix doc, the old database must be exported using an *OpenLDAP 2.6 slapcat binary*.
-
-I had a quick look in the git history at how this was handled for previous OpenLDAP mdb version format changes... Commit 39ef6322b5b9dcddaee2a1caf7b07c09747784a2 back in 2022 was the last major bump from 2.4 straight to 2.6 and just came with a release note saying:
-
-> `openldap` (and therefore the slapd LDAP server) were updated to version 2.6.2. The project introduced backwards-incompatible changes, namely the removal of the bdb, hdb, ndb, and shell backends in slapd. Therefore before updating, dump your database `slapcat -n 1` in LDIF format, and reimport it after updating your `services.openldap.settings`, which represents your `cn=config`.
-
-I guess that's a bare minimum we could do here... It would be nicer if we treated this more like Postgres where both the 2.6 and 2.7 packages are available in nixpkgs so that we can run the slapcat from 2.6 and feed it to the slapadd from 2.7 in a single system, perhaps as an automatic migration done in the NixOS module...
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
