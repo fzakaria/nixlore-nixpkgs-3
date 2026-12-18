@@ -1,17 +1,15 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/network-interfaces-systemd: convert route options to networkd types, nixosTests.networking: test route options with networkd checks
-Date: Fri, 18 Dec 2026 05:37:41 +0000
-Message-ID: <596051.r6405274426@nixpkgs.nixlore.dev>
-In-Reply-To: <596051@nixpkgs.nixlore.dev>
-References: <596051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsshub: 2026.12.7-8827.gfddcef3 -> 2026.12.17-8890.g430a9f0
+Date: Fri, 18 Dec 2026 05:40:16 +0000
+Message-ID: <604055.merged.1797572416@nixpkgs.nixlore.dev>
+In-Reply-To: <604055@nixpkgs.nixlore.dev>
+References: <604055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596051#pullrequestreview-6405274426
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604055
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Skyb0rg007 <Skyb0rg007@users.noreply.github.com>
+Merged into master as ec6b91cd5417ea7f6b04db346c56fb096c761c46.
