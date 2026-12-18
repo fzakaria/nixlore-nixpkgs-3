@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-authentication-service: 1.31.0 -> 1.31.1
-Date: Fri, 18 Dec 2026 14:21:37 +0000
-Message-ID: <603898.c7843113425@nixpkgs.nixlore.dev>
-In-Reply-To: <603898@nixpkgs.nixlore.dev>
-References: <603898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] river-bedload: drop
+Date: Fri, 18 Dec 2026 14:22:14 +0000
+Message-ID: <604223.r6412091347@nixpkgs.nixlore.dev>
+In-Reply-To: <604223@nixpkgs.nixlore.dev>
+References: <604223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603898#issuecomment-7843113425
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604223#pullrequestreview-6412091347
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #604228
+Approved.
+
+LGTM
+
+Reviewed-by: yvnth <yvnth@users.noreply.github.com>
