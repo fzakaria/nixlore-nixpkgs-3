@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.plant: 2026.12.0 -> 2026.12.2
+Subject: Re: [PATCH 0/1] haproxy: 3.5.0 -> 3.5.1
 Date: Fri, 18 Dec 2026 20:28:15 +0000
-Message-ID: <602824.merged.1797625695@nixpkgs.nixlore.dev>
-In-Reply-To: <602824@nixpkgs.nixlore.dev>
-References: <602824@nixpkgs.nixlore.dev>
+Message-ID: <603854.merged.1797625695@nixpkgs.nixlore.dev>
+In-Reply-To: <603854@nixpkgs.nixlore.dev>
+References: <603854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602824
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603854
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c59e941836530c3ca4511229628d5db147616b4.
+Merged into master as 6c045e5d7be53db7d2638fadf2fecb03944b7516.
