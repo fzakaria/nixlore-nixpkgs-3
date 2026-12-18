@@ -1,15 +1,15 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "slashformotion" <slashformotion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/services/ttys/getty: console-getty.service fails to start in an Incus container by default
-Date: Fri, 18 Dec 2026 20:18:54 +0000
-Message-ID: <590710.closed.1797625134@nixpkgs.nixlore.dev>
-In-Reply-To: <590710@nixpkgs.nixlore.dev>
-References: <590710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jayjay: init at 0.3.20
+Date: Fri, 18 Dec 2026 20:19:01 +0000
+Message-ID: <578021.c7852240188@nixpkgs.nixlore.dev>
+In-Reply-To: <578021@nixpkgs.nixlore.dev>
+References: <578021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590710
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578021#issuecomment-7852240188
+X-GitHub-Login: slashformotion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+the `jayjay` binary did not work for me but with 0.3.25 it did work
