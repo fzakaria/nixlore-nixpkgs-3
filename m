@@ -1,39 +1,90 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.aioquic: 1.7.2 -> 1.9.3
-Date: Fri, 18 Dec 2026 20:42:44 +0000
-Message-ID: <604396.patch.5ab2d7bf3a93@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] mitmproxy: 12.3.1 -> 12.3.2
+Date: Fri, 18 Dec 2026 20:42:45 +0000
+Message-ID: <604396.patch.faf125e3bd29@nixpkgs.nixlore.dev>
 In-Reply-To: <604396@nixpkgs.nixlore.dev>
 References: <604396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604396/commits/5ab2d7bf3a939b2ab4a68d0c46181774b9bd0976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604396/commits/faf125e3bd29171a5130b1c9f98b3b80f7f557ac
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/aiortc/aioquic/blob/1.9.3/docs/changelog.rst
-(cherry picked from commit cc3fde05447ffce6116294828d68614ae3ffd37f)
----
- pkgs/development/python-modules/aioquic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/mitmproxy/mitmproxy/compare/v12.3.1...v12.3.2
 
-diff --git a/pkgs/development/python-modules/aioquic/default.nix b/pkgs/development/python-modules/aioquic/default.nix
-index d54954d777d9..43ada44e4da6 100644
---- a/pkgs/development/python-modules/aioquic/default.nix
-+++ b/pkgs/development/python-modules/aioquic/default.nix
-@@ -15,12 +15,12 @@
+Changelog: https://github.com/mitmproxy/mitmproxy/blob/v12.3.2/CHANGELOG.md
+(cherry picked from commit 26e53cac25f0d7b4829ebf248671153c980cf96d)
+---
+ pkgs/by-name/mi/mitmproxy/package.nix           |  9 +--------
+ .../python-modules/mitmproxy/default.nix        | 17 ++---------------
+ 2 files changed, 3 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/by-name/mi/mitmproxy/package.nix b/pkgs/by-name/mi/mitmproxy/package.nix
+index 464d1e6a92e4..468d41a92ce1 100644
+--- a/pkgs/by-name/mi/mitmproxy/package.nix
++++ b/pkgs/by-name/mi/mitmproxy/package.nix
+@@ -1,11 +1,4 @@
+ { python3Packages }:
+ 
+-let
+-  pythonPackages = python3Packages.overrideScope (
+-    final: prev: {
+-      aioquic = final.aioquic_1_2;
+-    }
+-  );
+-in
+-with pythonPackages;
++with python3Packages;
+ toPythonApplication mitmproxy
+diff --git a/pkgs/development/python-modules/mitmproxy/default.nix b/pkgs/development/python-modules/mitmproxy/default.nix
+index 8ac88f3fd2ec..a408cc8b364b 100644
+--- a/pkgs/development/python-modules/mitmproxy/default.nix
++++ b/pkgs/development/python-modules/mitmproxy/default.nix
+@@ -10,7 +10,6 @@
+   certifi,
+   cryptography,
+   fetchFromGitHub,
+-  fetchpatch,
+   flask,
+   h11,
+   h2,
+@@ -41,27 +40,16 @@
  
  buildPythonPackage rec {
-   pname = "aioquic";
--  version = "1.7.2";
-+  version = "1.9.3";
+   pname = "mitmproxy";
+-  version = "12.3.1";
++  version = "12.3.2";
    pyproject = true;
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Te98sKaS3BLJlcw5epP0G3jMMLe/B4dpw6O7G6nc82I=";
-+    hash = "sha256-+/Urv/hNew/ml/tFJvaGoHg6r/4n4Ozwfr45f3L0TTY=";
+   src = fetchFromGitHub {
+     owner = "mitmproxy";
+     repo = "mitmproxy";
+     tag = "v${version}";
+-    hash = "sha256-Hd8Nk9ycd74aXHodiPKMRGWArpduiAchtxscVZq4W1M=";
++    hash = "sha256-yIWc6kWdWVb5aXQRMUdhj54jHR6TICN9Qj3LD60e3MM=";
    };
  
-   build-system = [ setuptools ];
+-  patches = [
+-    # Use mitmproxy's own TLS client in test_emudhra, CPython's ssl module rejects
+-    # chains with compromised eMudhra intermediate keys since 3.13.18/3.14.10
+-    # https://github.com/python/cpython/issues/160040
+-    (fetchpatch {
+-      name = "fix-test-emudhra.patch";
+-      url = "https://github.com/mitmproxy/mitmproxy/commit/992052ee92d7ff4d240eafbe1afdf87c94b3f080.patch";
+-      hash = "sha256-kxCt72m8G+yoAWe8xsXjt1U6B2Sh02u8MCFiqi18lng=";
+-    })
+-  ];
+-
+   # pins many dependencies way to strict
+   pythonRelaxDeps = true;
+ 
+@@ -170,7 +158,6 @@ buildPythonPackage rec {
+   };
+ 
+   meta = {
+-    broken = lib.versionAtLeast aioquic.version "1.3";
+     description = "Man-in-the-middle proxy";
+     homepage = "https://mitmproxy.org/";
+     changelog = "https://github.com/mitmproxy/mitmproxy/blob/${src.tag}/CHANGELOG.md";
