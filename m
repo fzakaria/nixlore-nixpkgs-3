@@ -1,34 +1,26 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] incus: 7.7 -> 7.8
-Date: Fri, 18 Dec 2026 12:37:39 +0000
-Message-ID: <604145.r6410544691@nixpkgs.nixlore.dev>
-In-Reply-To: <604145@nixpkgs.nixlore.dev>
-References: <604145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Dux suite: Update to 2.2.0
+Date: Fri, 18 Dec 2026 12:37:52 +0000
+Message-ID: <604193.r6410547302@nixpkgs.nixlore.dev>
+In-Reply-To: <604193@nixpkgs.nixlore.dev>
+References: <604193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604145#pullrequestreview-6410544691
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604193#pullrequestreview-6410547302
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for contributing to the documentation.
 
-```
-https://github.com/NixOS/nixpkgs/pull/604145
---------- Report for 'aarch64-linux' ---------
-1 test built:
-incus.tests
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-1 package built:
-incus
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
---------- Report for 'x86_64-linux' ---------
-1 test built:
-incus.tests
-
-1 package built:
-incus
-```
-
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
