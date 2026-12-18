@@ -1,15 +1,26 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] vimPlugins: update on 2026-12-17
-Date: Fri, 18 Dec 2026 19:42:59 +0000
-Message-ID: <603633.merged.1797622979@nixpkgs.nixlore.dev>
-In-Reply-To: <603633@nixpkgs.nixlore.dev>
-References: <603633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mautrix-gmessages: 26.11 -> 26.12, use goolm by default
+Date: Fri, 18 Dec 2026 19:43:05 +0000
+Message-ID: <603297.r6417057948@nixpkgs.nixlore.dev>
+In-Reply-To: <603297@nixpkgs.nixlore.dev>
+References: <603297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603633
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603297#pullrequestreview-6417057948
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6033c09f241bd3c4260a83a546c3a84f7f2e06ca.
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
