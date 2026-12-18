@@ -1,38 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ruixi-rebirth" <Ruixi-rebirth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.types-pytz: 2026.6.0.20261217 -> 2026.6.0.20261223
-Date: Sat, 02 Jan 2027 13:19:28 +0000
-Message-ID: <610549.patch.e9d0a39fd69d@nixpkgs.nixlore.dev>
-In-Reply-To: <610549@nixpkgs.nixlore.dev>
-References: <610549@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] binance: init at 2.6.1
+Date: Fri, 18 Dec 2026 16:32:01 +0000
+Message-ID: <604289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610549/commits/e9d0a39fd69d301986ff198582ac5f94edf841ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604289
+X-GitHub-Login: Ruixi-rebirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218163201.g2SPINYTf61qdto7N9tWP2m1Ysb9SN0iN4LD8itaFkk@z>
+
+Add the Binance desktop client (`2.6.1`) packaged from the upstream Linux `.deb` release.
+
+Homepage: https://www.binance.com
+
+- Uses `nixpkgs`'s `electron` instead of the bundled EOL Electron (`42.3.3`), with `ELECTRON_FORCE_IS_PACKAGED=1` and `autoPatchelfHook` for native `.node` bindings
+- Disables built-in auto-update by only installing `app.asar` and `app.asar.unpacked`
+- Supports Wayland/Ozone (`NIXOS_OZONE_WL`), `commandLineArgs`, and `passthru.updateScript`
+
+Related to #302179
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/development/python-modules/types-pytz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/types-pytz/default.nix b/pkgs/development/python-modules/types-pytz/default.nix
-index 51a4f6376866..00c573a0111d 100644
---- a/pkgs/development/python-modules/types-pytz/default.nix
-+++ b/pkgs/development/python-modules/types-pytz/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "types-pytz";
--  version = "2026.6.0.20261217";
-+  version = "2026.6.0.20261223";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "types_pytz";
-     inherit (finalAttrs) version;
--    hash = "sha256-Ca4vOUjMZfbVIYR0Qd9FXk6qqj/LVrfH6FilPxnDAvE=";
-+    hash = "sha256-Y8auPrUjH9rVhkwkGmL9eSXJ2Z/a9E2VoKeCDv5BNCU=";
-   };
- 
-   build-system = [ setuptools ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/604289
+base-commit: 532a85ff020a2fd3cae7e68dab1093c342150220
