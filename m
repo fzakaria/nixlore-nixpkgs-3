@@ -1,60 +1,37 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fakiolinho" <fakiolinho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shishi: fix `tests` eval
-Date: Sat, 19 Dec 2026 21:04:28 +0000
-Message-ID: <604797.patch.0773faca0660@nixpkgs.nixlore.dev>
-In-Reply-To: <604797@nixpkgs.nixlore.dev>
-References: <604797@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] pq-doctor: init at 0.24.0
+Date: Fri, 18 Dec 2026 16:20:33 +0000
+Message-ID: <604279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604797/commits/0773faca06609550e8be5ec04650ce7a62bf4ee1
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604279
+X-GitHub-Login: fakiolinho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218162033.Kj2HkIvJnFXs3NRnkzbjnKDdGv53otWdB0rzzGu-qi8@z>
 
-Without the change the eval fails as:
+## Description
 
-```
-$ nix-instantiate -A shishi.tests
-error:
-       … while evaluating the attribute 'drvPath'
-         at lib/customisation.nix:422:13:
-          421|             assert condition;
-          422|             drv.drvPath;
-             |             ^
-          423|           outPath =
+Adds `pq-doctor` 0.24.0, an open-source post-quantum readiness audit CLI:
 
-       … while selecting an attribute
-         at «nix-internal»/derivation-internal.nix:50:17:
-           49|       outPath = strict.${outputName};
-           50|       drvPath = strict.drvPath;
-             |                 ^
-           51|       type = "derivation";
+- Audits TLS, SSH, outbound runtimes, databases, tunnels, containers, Kubernetes services and cloud accounts for negotiated hybrid ML-KEM key exchange, signature algorithms and certificate keys.
+- Emits CycloneDX 1.6 CBOMs (`--cbom`), validated against the official CycloneDX 1.6 schema in upstream CI.
+- Prints a per-layer verdict and a fix plan (`heal`); changes nothing itself.
+- Builds from source with `rustPlatform.buildRustPackage`, uses nixpkgs' `aws-lc`, and installs the binary, bash/fish/zsh completions and the man page.
 
-       … while evaluating derivation 'shishi-static-x86_64-unknown-linux-musl-1.0.3'
+Upstream: https://github.com/fakiolinho/pq-doctor · https://fakiolinho.github.io/pq-doctor/
 
-       … while evaluating derivation 'gnutls-static-x86_64-unknown-linux-musl-3.8.14'
+## Changes
 
-       … while evaluating derivation 'leancrypto-static-x86_64-unknown-linux-musl-1.9.1'
+- `pkgs/by-name/pq/pq-doctor/package.nix`
+- `maintainers/maintainer-list.nix`: adds `fakiolinho` (GitHub ID 2962687)
 
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+## Testing
 
-       error: attribute 'sharedLibrary' missing
-```
+- Upstream CI runs the full test suite on Linux, macOS and Windows for v0.24.0.
+- `nix-build -A pq-doctor` was run in an `aarch64-linux` `nixos/nix` container; the build phase succeeded and the test suite ran. `inetutils` is added to `nativeCheckInputs` because `tests/merge.rs` calls the `hostname` command, which is not in the minimal Nix build PATH.
+
 ---
- pkgs/by-name/le/leancrypto/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/le/leancrypto/package.nix b/pkgs/by-name/le/leancrypto/package.nix
-index 10191121a067..c3a6f87baaee 100644
---- a/pkgs/by-name/le/leancrypto/package.nix
-+++ b/pkgs/by-name/le/leancrypto/package.nix
-@@ -83,7 +83,7 @@ stdenv.mkDerivation rec {
-   __structuredAttrs = true;
- 
-   # Force static linking to optimize closure; see gnutls.
--  postInstall = ''
-+  postInstall = lib.optionalString stdenv.hostPlatform.hasSharedLibraries ''
-     rm "$out"/lib/*${stdenv.hostPlatform.extensions.sharedLibrary}*
-   '';
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/604279
+base-commit: d510c96839bc8b6c71501af03eb117003a057cc2
