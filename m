@@ -1,97 +1,27 @@
-From: "Mistyttm" <contact@mistyttm.dev>
+From: "J4MMlE" <J4MMlE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tdarr: 3.11.00 -> 3.14.00
-Date: Fri, 18 Dec 2026 12:04:42 +0000
-Message-ID: <604184.patch.8e7e8848b40c@nixpkgs.nixlore.dev>
-In-Reply-To: <604184@nixpkgs.nixlore.dev>
-References: <604184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] glab-tui: 0.9.1 -> 0.10.0
+Date: Fri, 18 Dec 2026 12:04:40 +0000
+Message-ID: <598174.rc4977130348@nixpkgs.nixlore.dev>
+In-Reply-To: <598174.rc4976797746@nixpkgs.nixlore.dev>
+References: <598174@nixpkgs.nixlore.dev> <598174.rc4976797746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604184/commits/8e7e8848b40c124966aa5dcb9021b351c2c5e862
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598174#discussion_r4977130348
+X-GitHub-Login: J4MMlE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/td/tdarr/mktdarr.nix | 4 ++--
- pkgs/by-name/td/tdarr/node.nix    | 6 +++---
- pkgs/by-name/td/tdarr/package.nix | 8 ++------
- pkgs/by-name/td/tdarr/server.nix  | 6 +++---
- 4 files changed, 10 insertions(+), 14 deletions(-)
+> diff --git a/pkgs/by-name/gl/glab-tui/package.nix b/pkgs/by-name/gl/glab-tui/package.nix
+> @@ -54,6 +59,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +    "--skip=backend::gh::tests::local_pr_diff_fetches_missing_commits_without_touching_the_clone"
+> +    "--skip=backend::logged_command::tests::rerun_of_a_failing_call_reports_its_stderr"
+> +    "--skip=backend::logged_command::tests::rerun_of_a_large_output_keeps_the_logged_prefix_and_marks_it_truncated"
+> +    "--skip=backend::logged_command::tests::rerun_replays_arguments_and_stdin_and_records_the_output"
+> +    "--skip=handlers::overlays::selector::tests::switching_repository_marks_cached_branches_and_environments_restored"
+> +    "--skip=handlers::overlays::selector::tests::switching_repository_onto_a_cached_branches_tab_shows_it_without_loading"
+> +    "--skip=utils::cache::tests::test_get_available_groups_derives_from_cache_repos"
+>    ];
 
-diff --git a/pkgs/by-name/td/tdarr/mktdarr.nix b/pkgs/by-name/td/tdarr/mktdarr.nix
-index e18b31e03dac..64907879cad7 100644
---- a/pkgs/by-name/td/tdarr/mktdarr.nix
-+++ b/pkgs/by-name/td/tdarr/mktdarr.nix
-@@ -142,9 +142,9 @@ stdenv.mkDerivation (finalAttrs: {
-     substituteInPlace node_modules/exiftool-vendored.pl/bin/exiftool \
-       --replace-fail "#!/usr/bin/perl" "#!${perl}/bin/perl"
- 
--    # * exiftool-vendored checks for /usr/bin/perl existence; when missing (NixOS), it sets ignoreShebang=true which breaks spawn by using shell:true with an env lacking PATH. Since we patched the shebang, force ignoreShebang to false.
-+    # * exiftool-vendored checks for /usr/bin/perl existence; when missing (NixOS), it sets ignoreShebang=true which breaks spawn by using shell:true with an env lacking PATH. Point it at nixpkgs perl instead.
-     substituteInPlace node_modules/exiftool-vendored/index.js \
--      --replace-fail '!_fs.existsSync("/usr/bin/perl")' 'false'
-+      --replace-fail 'var PERL = "/usr/bin/perl";' 'var PERL = "${perl}/bin/perl";'
- 
-     # * Substitute in nixpkgs version of pnpm as autopatchelf breaks the bundled copy see: https://github.com/NixOS/nixpkgs/issues/544841
-     rm ./runtime/pnpm
-diff --git a/pkgs/by-name/td/tdarr/node.nix b/pkgs/by-name/td/tdarr/node.nix
-index 5f1de1b50565..868cb0ab764b 100644
---- a/pkgs/by-name/td/tdarr/node.nix
-+++ b/pkgs/by-name/td/tdarr/node.nix
-@@ -5,9 +5,9 @@ mkTdarr {
-   component = "node";
- 
-   hashes = {
--    linux_x64 = "sha256-pgsW0ynmXJhzAEW8/F/FGizDsDti4iVRkPpWFw+78CM=";
--    linux_arm64 = "sha256-WT8Gt0PtBPFW/gDTVYTgCtB3kSGR4agHwpayWHhT6gs=";
--    darwin_arm64 = "sha256-W0hBLYhDOyD2Lps5m9/Bc7pXcdx+kvh/RGLPGuEJ3iU=";
-+    linux_x64 = "sha256-Eu3bagwPkHQVdOUXtIpbSh91sMb0ClTWcFIGy7XA3Uk=";
-+    linux_arm64 = "sha256-ChK16ATFKtvlRomDGxan3SA6vTwjCfDo7Yey61jQiM4=";
-+    darwin_arm64 = "sha256-v8kWURmSjRnwZlF7ugInEjc5kc8UiRbw5tsUh0+aUQk=";
-   };
- 
-   includeInPath = [ ccextractor ];
-diff --git a/pkgs/by-name/td/tdarr/package.nix b/pkgs/by-name/td/tdarr/package.nix
-index aeef4fa92d8a..ba16454f85b2 100644
---- a/pkgs/by-name/td/tdarr/package.nix
-+++ b/pkgs/by-name/td/tdarr/package.nix
-@@ -5,7 +5,7 @@
- }:
- 
- let
--  version = "3.11.00";
-+  version = "3.14.00";
- 
-   mkTdarr = callPackage ./mktdarr.nix { inherit version; };
-   server = callPackage ./server.nix { inherit mkTdarr; };
-@@ -36,11 +36,7 @@ symlinkJoin {
-     description = "Distributed transcode automation using FFmpeg/HandBrake (includes both server and node)";
-     homepage = "https://tdarr.io";
-     license = lib.licenses.unfree;
--    platforms = [
--      "x86_64-linux"
--      "aarch64-linux"
--      "aarch64-darwin"
--    ];
-+    platforms = lib.platforms.linux + lib.platforms.darwin;
-     maintainers = with lib.maintainers; [ mistyttm ];
-   };
- }
-diff --git a/pkgs/by-name/td/tdarr/server.nix b/pkgs/by-name/td/tdarr/server.nix
-index 21c1858daf01..7b59d9a79ece 100644
---- a/pkgs/by-name/td/tdarr/server.nix
-+++ b/pkgs/by-name/td/tdarr/server.nix
-@@ -5,9 +5,9 @@ mkTdarr {
-   component = "server";
- 
-   hashes = {
--    linux_x64 = "sha256-sb/hE7cIqIS8VUSunvtGz+qiNA1IsVCR1qPCH2tAal0=";
--    linux_arm64 = "sha256-+wUcTwed4855eSktU4wZTRBfuMRszB5T28lmY2z3HYg=";
--    darwin_arm64 = "sha256-xW2qVztJUe+CAihyubwEQsoEThnGau5TtTUQNIYGpCw=";
-+    linux_x64 = "sha256-PP8rA7VKC4Ans03AdCnvJqJIn8qIrxn0YZvueWzMlbk=";
-+    linux_arm64 = "sha256-lRG5apKwXFaZ+kedfy+jARsMefGxNFk3cAYRYbUSL04=";
-+    darwin_arm64 = "sha256-vyj3t/T7iYihbo3eUe/P05f4KkeGMwhVvjGnEIae3CI=";
-   };
- 
-   includeInPath = [ ccextractor ];
+Created upstream PR which is the right place to fix these instead of patching here. When it lands, the patching, skipping could be removed alltogether: https://github.com/rcieri/glab-tui/pull/952
