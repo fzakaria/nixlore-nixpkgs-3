@@ -1,245 +1,222 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pydantic-monty_1: init at 1.7.0
-Date: Fri, 18 Dec 2026 01:17:42 +0000
-Message-ID: <604020.patch.c56a339df739@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] open-webui: 0.13.4 -> 0.14.1
+Date: Fri, 18 Dec 2026 01:17:43 +0000
+Message-ID: <604020.patch.ec2ef3384a1a@nixpkgs.nixlore.dev>
 In-Reply-To: <604020@nixpkgs.nixlore.dev>
 References: <604020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604020/commits/c56a339df7396e9f0cfaa1afdd9cc36bc149ebcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604020/commits/ec2ef3384a1a6df28d324ebfa228ea6dbae75a5a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pydantic-monty-client/default.nix         | 88 +++++++++++++++++++
- .../pydantic-monty-runtime/default.nix        | 53 +++++++++++
- .../pydantic-monty_1/default.nix              | 43 +++++++++
- pkgs/top-level/python-packages.nix            |  8 ++
- 4 files changed, 192 insertions(+)
- create mode 100644 pkgs/development/python-modules/pydantic-monty-client/default.nix
- create mode 100644 pkgs/development/python-modules/pydantic-monty-runtime/default.nix
- create mode 100644 pkgs/development/python-modules/pydantic-monty_1/default.nix
+Diff: https://github.com/open-webui/open-webui/compare/v0.13.4...v0.14.1
 
-diff --git a/pkgs/development/python-modules/pydantic-monty-client/default.nix b/pkgs/development/python-modules/pydantic-monty-client/default.nix
-new file mode 100644
-index 000000000000..edefb547c82f
---- /dev/null
-+++ b/pkgs/development/python-modules/pydantic-monty-client/default.nix
-@@ -0,0 +1,88 @@
-+{
-+  lib,
-+  anyio,
-+  aws-lc,
-+  buildPythonPackage,
-+  dirty-equals,
-+  inline-snapshot,
-+  opentelemetry-sdk,
-+  pkg-config,
-+  pydantic-monty-runtime,
-+  pytest-examples,
-+  pytest-pretty,
-+  pytestCheckHook,
-+  rustPlatform,
-+  typing-extensions,
-+  websockets,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "pydantic-monty-client";
-+  inherit (pydantic-monty-runtime)
-+    version
-+    src
-+    cargoDeps
-+    cargoRoot
-+    ;
-+  pyproject = true;
-+
-+  sourceRoot = "${finalAttrs.src.name}/crates/monty-python";
-+
-+  env = {
-+    inherit (pydantic-monty-runtime.env) CARGO_TARGET_DIR;
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+  ];
-+
-+  buildInputs = [
-+    aws-lc
-+  ];
-+
-+  dependencies = [ typing-extensions ];
-+
-+  pytestFlags = [
-+    "-Wignore::pytest.PytestRemovedIn10Warning"
-+  ];
-+
-+  preCheck = ''
-+    cd ../..
-+  '';
-+
-+  # Avoid importing scripts/test_fixtures.py which replaces os.environ with a mock
-+  enabledTestPaths = [
-+    "crates/monty-python/tests"
-+  ];
-+
-+  disabledTestPaths = [
-+    # runs ruff from their crate inputs, but fails with lint checks
-+    "crates/monty-python/tests/test_readme_examples.py"
-+    # timing sensitive
-+    "crates/monty-python/tests/test_threading.py::test_parallel_exec_ext_functions"
-+  ];
-+
-+  nativeCheckInputs = [
-+    anyio
-+    dirty-equals
-+    inline-snapshot
-+    pydantic-monty-runtime
-+    opentelemetry-sdk
-+    pytest-examples
-+    pytest-pretty
-+    pytestCheckHook
-+    websockets
-+  ];
-+
-+  pythonImportsCheck = [ "pydantic_monty" ];
-+
-+  meta = {
-+    description = "Python client for the Monty sandbox";
-+    homepage = "https://github.com/pydantic/monty/tree/main/crates/monty-python";
-+    changelog = "https://github.com/pydantic/monty/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    inherit (pydantic-monty-runtime.meta) maintainers;
-+  };
-+})
-diff --git a/pkgs/development/python-modules/pydantic-monty-runtime/default.nix b/pkgs/development/python-modules/pydantic-monty-runtime/default.nix
-new file mode 100644
-index 000000000000..430ad592633f
---- /dev/null
-+++ b/pkgs/development/python-modules/pydantic-monty-runtime/default.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  pkg-config,
-+  pydantic-monty_1,
-+  rustPlatform,
-+  zstd,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "pydantic-monty-runtime";
-+  inherit (pydantic-monty_1) version src;
-+  pyproject = true;
-+
-+  cargoRoot = "../..";
-+  sourceRoot = "${finalAttrs.src.name}/crates/monty-runtime";
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs)
-+      pname
-+      src
-+      version
-+      cargoRoot
-+      sourceRoot
-+      ;
-+    hash = "sha256-QpIaDsQtRFyZcDHv49U2OIC/WBRwFIUa1aKoUCXWv78=";
-+  };
-+
-+  # The workspace root is outside of `sourceRoot`, hence not writable
-+  env.CARGO_TARGET_DIR = "./target";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+  ];
-+
-+  buildInputs = [
-+    zstd
-+  ];
-+
-+  nativeCheckInputs = [
-+    rustPlatform.cargoCheckHook
-+  ];
-+
-+  meta = {
-+    description = "Monty CLI binary — spawned as worker subprocesses by pydantic-monty";
-+    homepage = "https://github.com/pydantic/monty/blob/main/crates/monty-runtime";
-+    changelog = "https://github.com/pydantic/monty/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    inherit (pydantic-monty_1.meta) maintainers;
-+  };
-+})
-diff --git a/pkgs/development/python-modules/pydantic-monty_1/default.nix b/pkgs/development/python-modules/pydantic-monty_1/default.nix
-new file mode 100644
-index 000000000000..07f1b9a88954
---- /dev/null
-+++ b/pkgs/development/python-modules/pydantic-monty_1/default.nix
-@@ -0,0 +1,43 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatchling,
-+  pydantic-monty-client,
-+  pydantic-monty-runtime,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "pydantic-monty";
-+  version = "1.7.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "pydantic";
-+    repo = "monty";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-vF9QwFyJXpxWPvlonnJnd83Wfk4Z4y2f+nWGm6x+MEU=";
-+  };
-+
-+  sourceRoot = "${finalAttrs.src.name}/packages/pydantic-monty";
-+
-+  build-system = [ hatchling ];
-+
-+  dependencies = [
-+    pydantic-monty-client
-+    pydantic-monty-runtime
-+  ];
-+
-+  # tests are in the subpackages
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "pydantic_monty" ];
-+
-+  meta = {
-+    description = "Monty, the Python sandbox: bindings plus the worker binary";
-+    homepage = "https://github.com/pydantic/monty/tree/main/packages/pydantic-monty";
-+    changelog = "https://github.com/pydantic/monty/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ squat ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f4aac9b95c65..c5bac756cc40 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15144,6 +15144,14 @@ self: super: with self; {
-     inherit (pkgs) zstd;
+Changelog: https://github.com/open-webui/open-webui/blob/v0.14.1/CHANGELOG.md
+---
+ pkgs/by-name/op/open-webui/package.nix | 67 ++++++++++----------------
+ 1 file changed, 26 insertions(+), 41 deletions(-)
+
+diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
+index 7ce5bee16115..07116afc69f6 100644
+--- a/pkgs/by-name/op/open-webui/package.nix
++++ b/pkgs/by-name/op/open-webui/package.nix
+@@ -8,20 +8,24 @@
+ }:
+ let
+   pname = "open-webui";
+-  version = "0.13.4";
++  version = "0.14.1";
+ 
+   src = fetchFromGitHub {
+     owner = "open-webui";
+     repo = "open-webui";
+     tag = "v${version}";
+-    hash = "sha256-WIIkor+oU9Lr68AzBlmvdsTPbij+tW9ObXd81dGmIvo=";
++    hash = "sha256-/IK67evmZbD0R9isf3B8T1B54OPb8uJM7X81e1fM2EA=";
    };
  
-+  pydantic-monty-client = callPackage ../development/python-modules/pydantic-monty-client { };
+-  # we need datasets_3 for SpeechT5 embeddings
+-  datasets = python3Packages.datasets_3;
+-  colbert-ai = python3Packages.colbert-ai.override {
+-    inherit datasets;
+-  };
++  python3Packages' = python3Packages.overrideScope (
++    final: prev: {
++      colbert-ai = python3Packages.colbert-ai.override {
++        datasets = prev.datasets_3;
++      };
 +
-+  pydantic-monty-runtime = callPackage ../development/python-modules/pydantic-monty-runtime {
-+    inherit (pkgs) zstd;
-+  };
-+
-+  pydantic-monty_1 = callPackage ../development/python-modules/pydantic-monty_1 { };
-+
-   pydantic-scim = callPackage ../development/python-modules/pydantic-scim { };
++      pydantic-monty = prev.pydantic-monty_1;
++    }
++  );
  
-   pydantic-settings = callPackage ../development/python-modules/pydantic-settings { };
+   frontend = buildNpmPackage rec {
+     pname = "open-webui-frontend";
+@@ -35,7 +39,7 @@ let
+       url = "https://github.com/pyodide/pyodide/releases/download/${pyodideVersion}/pyodide-${pyodideVersion}.tar.bz2";
+     };
+ 
+-    npmDepsHash = "sha256-uw1FSeJxfCrqvxM6cPJcKOSOWG9g0VfaUUfGOVXIWco=";
++    npmDepsHash = "sha256-TnGdCKdTCToszY18SaTpBWzu9NBM/HaMDLV8IDo88ws=";
+ 
+     npmFlags = [ "--force" ];
+ 
+@@ -65,7 +69,7 @@ let
+     '';
+   };
+ in
+-python3Packages.buildPythonApplication (finalAttrs: {
++python3Packages'.buildPythonApplication (finalAttrs: {
+   inherit pname version src;
+   pyproject = true;
+ 
+@@ -82,10 +86,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   pythonRelaxDeps = true;
+ 
+   dependencies =
+-    with python3Packages;
++    with python3Packages';
+     [
+       accelerate
+-      aiocache
+       aiodns
+       aiofiles
+       aiohttp
+@@ -94,26 +97,24 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       anthropic
+       apscheduler
+       argon2-cffi
+-      asgiref
+       async-timeout
++      asyncssh
+       authlib
++      av
+       azure-ai-documentintelligence
+       azure-identity
+       azure-storage-blob
+       bcrypt
+       beautifulsoup4
+-      black
+       boto3
+       brotli
+-      brotlicffi
+       chardet
+       chromadb
+       cryptography
+-      datasets
++      # overrideScope cannot be used for datasets, as that breaks accelerate's tests
++      datasets_3
+       ddgs
+-      docx2txt
+       einops
+-      fake-useragent
+       fastapi
+       faster-whisper
+       fpdf2
+@@ -124,16 +125,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       google-cloud-storage
+       google-genai
+       google-re2
+-      googleapis-common-protos
+       hiredis
+       httpx
+       httpx2
++      icalendar
+       itsdangerous
++      jiter
+       joserfc
+-      langchain
+-      langchain-classic
+-      langchain-community
+-      langchain-text-splitters
+       ldap3
+       loguru
+       lxml
+@@ -141,10 +139,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       mcp
+       msoffcrypto-tool
+       nltk
++      olefile
+       onnxruntime
+       openai
+       opencv-python-headless
+-      openpyxl
+       opensearch-py
+       opentelemetry-api
+       opentelemetry-exporter-otlp
+@@ -158,32 +156,24 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       opentelemetry-instrumentation-sqlalchemy
+       opentelemetry-instrumentation-system-metrics
+       opentelemetry-sdk
+-      orjson
+       pandas
+       pillow
+-      psutil
+       psycopg
+       pyarrow
+       pycrdt
+       pydantic
+-      pydub
++      pydantic-monty
+       pyjwt
+       pymdown-extensions
+-      pymysql
+       pyotp
+-      pypandoc
+       pypdf
+-      python-docx
++      python-calamine
+       python-dotenv
+-      python-mimeparse
+       python-multipart
+-      python-pptx
+       python-socketio
++      python3-saml
+       pytube
+-      pytz
+-      pyxlsb
+       qrcode
+-      rank-bm25
+       rapidocr
+       redis
+       regex
+@@ -191,6 +181,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       restrictedpython
+       sentence-transformers
+       sentencepiece
++      snowballstemmer
+       soundfile
+       sqlalchemy
+       starlette-compress
+@@ -199,7 +190,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       transformers
+       uvicorn
+       validators
+-      xlrd
+       youtube-transcript-api
+     ]
+     ++ (with httpx.optional-dependencies; brotli ++ cli ++ http2 ++ socks ++ zstd)
+@@ -219,10 +209,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       mariadb
+     ];
+ 
+-    unstructured = [
+-      unstructured
+-    ];
+-
+     all = [
+       azure-search-documents
+       colbert-ai
+@@ -236,8 +222,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       weaviate-client
+     ]
+     ++ finalAttrs.passthru.optional-dependencies.mariadb
+-    ++ finalAttrs.passthru.optional-dependencies.postgres
+-    ++ finalAttrs.passthru.optional-dependencies.unstructured;
++    ++ finalAttrs.passthru.optional-dependencies.postgres;
+   };
+ 
+   pythonImportsCheck = [ "open_webui" ];
