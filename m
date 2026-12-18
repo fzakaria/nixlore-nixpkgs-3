@@ -1,34 +1,31 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] forgejo: move to finalAttrs and simplify overrideAttrs
-Date: Fri, 18 Dec 2026 14:34:44 +0000
-Message-ID: <604233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ani-cli: 5.1 -> 5.2, add yvnth as maintainer
+Date: Fri, 18 Dec 2026 14:51:24 +0000
+Message-ID: <604240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604233
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604240
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218143444.6fNaLtyx1GmtMO7GajlHjwA9r0xHofvstYAs8KaUC7c@z>
+Message-ID: <20261218145124.5L5lNSfdoNq-OYiZ2relQKXJANEQ6KZyPC5-hf4abLs@z>
 
-rec -> finalAttrs
+Change log: https://github.com/pystardust/ani-cli/releases
+Diff: https://github.com/pystardust/ani-cli/compare/v5.1...v5.2
 
-Moving the frontend inside the main derivation gives us access to finalAttrs. It could live in passthru as well, but given that it's a hard dependency I'd lean towards a top-level attribute.
-
-These changes simplify using overrideAttrs and getting patches/src into the frontend without having to separately override there.
-
-Added structuredAttrs and strictDeps while I was in here.
+Also, I would like to add myself as a maintainer of this package
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -54,5 +51,5 @@ Added structuredAttrs and strictDeps while I was in here.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604233
-base-commit: 30c6051fc4903191a4ea2626bc31026c98d49562
+GitHub: https://github.com/NixOS/nixpkgs/pull/604240
+base-commit: 0f822da81f750947e7accfab854389275cc073b2
