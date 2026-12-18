@@ -11,6 +11,7 @@ X-GitHub-Login: C0D3-M4513R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218073459.YNvOt2YBShxHt0RabSRkz6SBubpnDE1g2eIL6sqHkyQ@z>
 
 > diff --git a/pkgs/by-name/bi/bitfocus-companion/package.nix b/pkgs/by-name/bi/bitfocus-companion/package.nix
 > @@ -12,6 +12,11 @@
@@ -20,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  moduleLibraries ? [
 
-Changed meaning on `moduleLibraries`
+Changed meaning of `moduleLibraries`
