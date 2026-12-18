@@ -1,81 +1,28 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] mistral-vibe: 3.2.3 -> 3.2.7
-Date: Tue, 15 Dec 2026 02:21:08 +0000
-Message-ID: <602610.patch.95449caf9130@nixpkgs.nixlore.dev>
-In-Reply-To: <602610@nixpkgs.nixlore.dev>
-References: <602610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mistral-vibe: 3.2.2 -> 3.2.3
+Date: Fri, 18 Dec 2026 12:49:26 +0000
+Message-ID: <602610.rc4977582480@nixpkgs.nixlore.dev>
+In-Reply-To: <602610.patch.95449caf9130@nixpkgs.nixlore.dev>
+References: <602610@nixpkgs.nixlore.dev> <602610.patch.95449caf9130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602610/commits/95449caf9130a452782673cc41f77ee235a31ef9
-X-GitHub-Login: NikoPit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602610#discussion_r4977582480
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218124926.lgx0fOvIL8I6ojXK3ozFmFtSaX5yk2stVIbDTPc6hq4@z>
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/mi/mistral-vibe/package.nix | 10 ++++------
- pkgs/by-name/mi/mistral-vibe/vibe-rs.nix |  2 +-
- 2 files changed, 5 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/by-name/mi/mistral-vibe/package.nix b/pkgs/by-name/mi/mistral-vibe/package.nix
+> @@ -15,29 +15,34 @@
+> [...]
+>    patches = [
+>      # os.nice() fails with EPERM in the sandbox
+>      ./tolerate-unavailable-nice.patch
+>    ];
+>  
+> -  postPatch =
+> +  postPatch = ''
+>      # The e2e tests expect the `vibe` executables to sit next to the Python interpreter
 
-diff --git a/pkgs/by-name/mi/mistral-vibe/package.nix b/pkgs/by-name/mi/mistral-vibe/package.nix
-index 2070ef562df1..b755cf1917ff 100644
---- a/pkgs/by-name/mi/mistral-vibe/package.nix
-+++ b/pkgs/by-name/mi/mistral-vibe/package.nix
-@@ -15,14 +15,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "mistral-vibe";
--  version = "3.2.3";
-+  version = "3.2.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mistralai";
-     repo = "mistral-vibe";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IMzugOeCKewAuCEwj8uM+N5l5L5StLd/LrwcdOkU4HI=";
-+    hash = "sha256-rraFrAqBwbtKldgseTV3F/VSdCgjoGI8NeGIPeqNYhU=";
-   };
- 
-   patches = [
-@@ -49,7 +49,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
-     sourceRoot = "${finalAttrs.src.name}/${finalAttrs.cargoRoot}";
--    hash = "sha256-pE6+SVwQRCcanW3gmPYaHtx/CVXggglNuAIE+ZlPTwc=";
-+    hash = "sha256-4IjDxmUgBApVgNxYFnYmlKGPWcBqYkn60rkzIH+NWi0=";
-   };
- 
-   nativeBuildInputs = [
-@@ -81,9 +81,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     "opentelemetry-exporter-otlp-common"
-     # Not packaged in nixpkgs, and not imported by vibe
-     "mistralai-otel-observability"
--    # Not packaged in nixpkgs. Provides the `mistralai.vibe.harness` target runtime,
--    # which vibe itself does not import (only tests/app_server/test_session_api_rename.py)
--    "mistralai-vibe-harness"
-   ];
-   dependencies =
-     with python3Packages;
-@@ -131,6 +128,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       mcp-types
-       miniaudio
-       mistralai
-+      mistralai-vibe-harness
-       more-itertools
-       opentelemetry-api
-       opentelemetry-exporter-http-transport
-diff --git a/pkgs/by-name/mi/mistral-vibe/vibe-rs.nix b/pkgs/by-name/mi/mistral-vibe/vibe-rs.nix
-index 6b845bc545e7..bd22c2fbadf5 100644
---- a/pkgs/by-name/mi/mistral-vibe/vibe-rs.nix
-+++ b/pkgs/by-name/mi/mistral-vibe/vibe-rs.nix
-@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   sourceRoot = "${finalAttrs.src.name}/vibe/cli-rust";
- 
--  cargoHash = "sha256-tqs7ko+60Q5/hhlR75y3VMW95CzaT1o3swkF1Vz4oEM=";
-+  cargoHash = "sha256-pfmkeQnKLT1oNUpX3vuro0Q8ONPMzFVS5FNspbnl7V8=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Please, leave the comments out of Nix strings.
