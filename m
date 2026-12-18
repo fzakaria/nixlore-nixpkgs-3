@@ -1,57 +1,64 @@
-From: "Christian Friedow" <christian@friedow.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] vimPlugins.diffbandit-nvim: init at 0.5.0
-Date: Fri, 18 Dec 2026 23:02:55 +0000
-Message-ID: <604439.patch.79fed40affe9@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] zensical: 0.1.7 -> 0.1.8
+Date: Fri, 18 Dec 2026 23:02:56 +0000
+Message-ID: <604439.patch.3d66cf579e40@nixpkgs.nixlore.dev>
 In-Reply-To: <604439@nixpkgs.nixlore.dev>
 References: <604439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439/commits/79fed40affe92aba0431eee7dda84a81ab9a9faa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439/commits/3d66cf579e404e87b09273c953fdf9a835c4da72
 X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/CoreyKaylor/diffbandit.nvim
----
- .../applications/editors/vim/plugins/generated.nix | 14 ++++++++++++++
- .../editors/vim/plugins/vim-plugin-names           |  1 +
- 2 files changed, 15 insertions(+)
+Diff: https://github.com/zensical/zensical/compare/v0.1.7...v0.1.8
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 5c2d09aa47d6..302e2af3851e 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -5348,6 +5348,20 @@ final: prev: {
-     meta.hydraPlatforms = [ ];
+Changelog: https://github.com/zensical/zensical/releases/tag/v0.1.8
+---
+ pkgs/development/python-modules/zensical/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/zensical/default.nix b/pkgs/development/python-modules/zensical/default.nix
+index 7010796d81c6..f6b69d1352ec 100644
+--- a/pkgs/development/python-modules/zensical/default.nix
++++ b/pkgs/development/python-modules/zensical/default.nix
+@@ -24,19 +24,19 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "zensical";
+-  version = "0.1.7";
++  version = "0.1.8";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "zensical";
+     repo = "zensical";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-NgLzcaJ8JLFt+EhEH+GzUw/pWmD2oJpmY/+1HdVO0fE=";
++    hash = "sha256-xSH/qygVCgGVtbnULIDA2JEbu5WZDTGz5InOoNBU58I=";
    };
  
-+  diffbandit-nvim = buildVimPlugin {
-+    pname = "diffbandit.nvim";
-+    version = "0.5.0";
-+    src = fetchFromGitHub {
-+      owner = "CoreyKaylor";
-+      repo = "diffbandit.nvim";
-+      tag = "v0.5.0";
-+      hash = "sha256-n8tUn0i2jyTj6SHSaBumeYpRWZXWj8q0qHogRStQCwo=";
-+    };
-+    meta.homepage = "https://github.com/CoreyKaylor/diffbandit.nvim/";
-+    meta.license = getLicenseFromSpdxId "Apache-2.0";
-+    meta.hydraPlatforms = [ ];
-+  };
-+
-   diffs-nvim = buildVimPlugin {
-     pname = "diffs.nvim";
-     version = "0.4.0";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 3022bcca37e6..9a684e7212eb 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -380,6 +380,7 @@ https://github.com/onsails/diaglist.nvim/,,
- https://github.com/nvim-lua/diagnostic-nvim/,,
- https://github.com/3rd/diagram.nvim/,,
- https://github.com/monaqa/dial.nvim/,,
-+https://github.com/CoreyKaylor/diffbandit.nvim/,,
- https://github.com/barrettruth/diffs.nvim/,,
- https://github.com/dlyongemallo/diffview-plus.nvim/,,
- https://github.com/sindrets/diffview.nvim/,,
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-H6zZOgMk57PzraePQ5qZ7wigqhON7oMehd5EOOKxCUw=";
++    hash = "sha256-pjlhB1x/uB5ySQ7lpEf1ryMTVsMcvubK+siqPyLuJQY=";
+   };
+ 
+   nativeBuildInputs = with rustPlatform; [
+@@ -46,13 +46,13 @@ buildPythonPackage (finalAttrs: {
+ 
+   ui = buildPythonPackage (finalAttrs: {
+     pname = "zensical-ui";
+-    version = "0.0.46";
++    version = "0.0.47";
+     pyproject = true;
+     src = fetchFromGitHub {
+       owner = "zensical";
+       repo = "ui";
+       rev = "v${finalAttrs.version}";
+-      hash = "sha256-KcDV05Mm/14goeg8BjSLz8WMPiKkPzRjO6PxYOU8l+k=";
++      hash = "sha256-+atxYeC4++QUqZjllUMuVpPO1XSpZBwEOngtUrIw0Ac=";
+     };
+     build-system = [ hatchling ];
+   });
