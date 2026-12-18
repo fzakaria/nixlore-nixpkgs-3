@@ -1,29 +1,29 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ani-cli: 5.1 -> 5.2, add yvnth as maintainer
-Date: Fri, 18 Dec 2026 14:51:24 +0000
-Message-ID: <604240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.cryptpad: use containers
+Date: Fri, 18 Dec 2026 14:53:18 +0000
+Message-ID: <604241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604240
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604241
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218145124.Stz93i_p8PdkhflfwJzKAtWZtDBU1JlnNjVlywHL528@z>
 
-Change log: https://github.com/pystardust/ani-cli/releases
-Diff: https://github.com/pystardust/ani-cli/compare/v5.1...v5.2
+Run the cryptpad NixOS test in a container rather than a fully-fledged VM.  This permits the test to be run on a system that doesn't support KVM, as well as being quicker and having a smaller closure.
+
+Found when my test VM couldn't run the tests for #604239.
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -49,5 +49,5 @@ Diff: https://github.com/pystardust/ani-cli/compare/v5.1...v5.2
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604240
+GitHub: https://github.com/NixOS/nixpkgs/pull/604241
 base-commit: 0f822da81f750947e7accfab854389275cc073b2
