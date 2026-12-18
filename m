@@ -1,15 +1,19 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.cryptpad: use containers
-Date: Fri, 18 Dec 2026 15:16:11 +0000
-Message-ID: <604241.merged.1797606971@nixpkgs.nixlore.dev>
-In-Reply-To: <604241@nixpkgs.nixlore.dev>
-References: <604241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] verus: init at 0.2026.12.13.c2ee748
+Date: Fri, 18 Dec 2026 15:16:23 +0000
+Message-ID: <595697.r6412947627@nixpkgs.nixlore.dev>
+In-Reply-To: <595697@nixpkgs.nixlore.dev>
+References: <595697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604241
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#pullrequestreview-6412947627
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4b2ac30ad1070dc92e0cab949ee611fc5c623c7.
+Approved.
+
+To be honest, I’m really looking forward to it ending up in the `nixpkgs` package repositories. I just saw a post about it on `code the moon` yesterday! :D
+
+Reviewed-by: Guelakais <Guelakais@users.noreply.github.com>
