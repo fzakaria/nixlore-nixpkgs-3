@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.intesis-gw-modbus: 0.3.2 -> 0.4.0
-Date: Fri, 18 Dec 2026 19:11:20 +0000
-Message-ID: <604358.patch.959586820443@nixpkgs.nixlore.dev>
-In-Reply-To: <604358@nixpkgs.nixlore.dev>
-References: <604358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tigerbeetle: 0.18.0 -> 0.18.1
+Date: Fri, 18 Dec 2026 19:11:39 +0000
+Message-ID: <601601.c7850698142@nixpkgs.nixlore.dev>
+In-Reply-To: <601601@nixpkgs.nixlore.dev>
+References: <601601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604358/commits/959586820443c3aa3ad5931f24249673a8c1bc8b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601601#issuecomment-7850698142
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/intesis-gw-modbus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@DanielSidhion wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/intesis-gw-modbus/default.nix b/pkgs/development/python-modules/intesis-gw-modbus/default.nix
-index 7e4aef964b13..d6e17c350a54 100644
---- a/pkgs/development/python-modules/intesis-gw-modbus/default.nix
-+++ b/pkgs/development/python-modules/intesis-gw-modbus/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "intesis-gw-modbus";
--  version = "0.3.2";
-+  version = "0.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "TimoPtr";
-     repo = "intesis-gw-modbus";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HaNop9NDsEn0FjpT+Skff7KzOaw3ZtSyJBN8pCURMY0=";
-+    hash = "sha256-gHJTsgEOT/9NUyG/vY5XCHr3I+2Kp3Q5GXVLrUftwzE=";
-   };
- 
-   postPatch = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: DanielSidhion is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: DanielSidhion is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
