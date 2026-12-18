@@ -1,10 +1,12 @@
-From: "novmar" <novmar@users.noreply.github.com>
+From: "Marcel Novotny" <marceln@xcroco.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/jitsi-meet: drop prosody modules removed upstream
-Date: Fri, 18 Dec 2026 21:18:25 +0000
-Message-ID: <604412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/jitsi-meet: drop prosody modules removed upstream
+Date: Fri, 18 Dec 2026 21:18:26 +0000
+Message-ID: <604412.patch.9b677df3344f@nixpkgs.nixlore.dev>
+In-Reply-To: <604412@nixpkgs.nixlore.dev>
+References: <604412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604412/commits/9b677df3344f930d4352b234dbb8e41cff6f4e23
 X-GitHub-Login: novmar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,52 +14,67 @@ Content-Transfer-Encoding: 8bit
 
 Fixes #604382
 
-`nixosTests.jitsi-meet` (with the added assertion) on master fails with:
-```
-modulemanager: Error initializing module 'pubsub' on 'server': Pubsub should be loaded as a component, please see https://prosody.im/doc/modules/mod_pubsub
-modulemanager: Unable to load module 'av_moderation': .../mod_av_moderation/mod_av_moderation.lua: No such file or directory
-modulemanager: Unable to load module 'conference_duration_component': .../mod_conference_duration_component/mod_conference_duration_component.lua: No such file or directory
-modulemanager: Unable to load module 'room_metadata': .../mod_room_metadata/mod_room_metadata.lua: No such file or directory
-modulemanager: Unable to load module 'speakerstats': .../mod_speakerstats/mod_speakerstats.lua: No such file or directory
-```
-Upstream reference: https://github.com/jitsi/jitsi-meet/blob/9442/doc/debian/jitsi-meet-prosody/prosody.cfg.lua-jvb.example
-
-Disclosure: commit produced with omp (anthropic/claude-opus-5-5), see `Assisted-by:` trailer.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: omp (anthropic/claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604412
-base-commit: 28679c488ccdfdd4a664a8011454f5c310be71b0
+ nixos/modules/services/web-apps/jitsi-meet.nix | 8 --------
+ nixos/tests/jitsi-meet.nix                     | 3 +++
+ 2 files changed, 3 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/jitsi-meet.nix b/nixos/modules/services/web-apps/jitsi-meet.nix
+index a576c34bca26..36bbbb603f3c 100644
+--- a/nixos/modules/services/web-apps/jitsi-meet.nix
++++ b/nixos/modules/services/web-apps/jitsi-meet.nix
+@@ -305,21 +305,17 @@ in
+         }
+       ];
+       extraModules = [
+-        "pubsub"
+         "smacks"
+-        "speakerstats"
+         "external_services"
+         "conference_duration"
+         "muc_lobby_rooms"
+         "muc_breakout_rooms"
+-        "av_moderation"
+         "muc_hide_all"
+         "muc_meeting_id"
+         "muc_domain_mapper"
+         "muc_rate_limit"
+         "limits_exception"
+         "persistent_lobby"
+-        "room_metadata"
+       ];
+       extraPluginPaths = [ "${pkgs.jitsi-meet-prosody}/share/prosody-plugins" ];
+       extraConfig = lib.mkMerge [
+@@ -334,9 +330,6 @@ in
+           Component "speakerstats.${cfg.hostName}" "speakerstats_component"
+             muc_component = "conference.${cfg.hostName}"
+ 
+-          Component "conferenceduration.${cfg.hostName}" "conference_duration_component"
+-            muc_component = "conference.${cfg.hostName}"
+-
+           Component "endconference.${cfg.hostName}" "end_conference"
+             muc_component = "conference.${cfg.hostName}"
+ 
+@@ -383,7 +376,6 @@ in
+ 
+           av_moderation_component = "avmoderation.${cfg.hostName}"
+           speakerstats_component = "speakerstats.${cfg.hostName}"
+-          conference_duration_component = "conferenceduration.${cfg.hostName}"
+           end_conference_component = "endconference.${cfg.hostName}"
+ 
+           lobby_muc = "lobby.${cfg.hostName}"
+diff --git a/nixos/tests/jitsi-meet.nix b/nixos/tests/jitsi-meet.nix
+index a4435abeeaaa..7b80fce08b4a 100644
+--- a/nixos/tests/jitsi-meet.nix
++++ b/nixos/tests/jitsi-meet.nix
+@@ -69,6 +69,9 @@
+       server.wait_until_succeeds(
+           "journalctl -b -u prosody -o cat | grep -q 'Authenticated as jvb@auth.server'"
+       )
++      server.fail(
++          "journalctl -b -u prosody -o cat | grep -E 'Unable to load module|Error initializing module'"
++      )
+ 
+       client.wait_for_unit("network.target")
+ 
