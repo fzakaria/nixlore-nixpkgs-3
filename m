@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] mautrix-gvoice: init at 26.12
-Date: Fri, 18 Dec 2026 22:29:59 +0000
-Message-ID: <604428.c7855139558@nixpkgs.nixlore.dev>
-In-Reply-To: <604428@nixpkgs.nixlore.dev>
-References: <604428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] mautrix-irc: init at 0-unstable-2026-12-16
+Date: Fri, 18 Dec 2026 22:30:03 +0000
+Message-ID: <604419.c7855140694@nixpkgs.nixlore.dev>
+In-Reply-To: <604419@nixpkgs.nixlore.dev>
+References: <604419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604428#issuecomment-7855139558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604419#issuecomment-7855140694
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
