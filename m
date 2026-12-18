@@ -1,17 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komikku: 51.6.0 -> 51.7.0
-Date: Fri, 18 Dec 2026 14:54:44 +0000
-Message-ID: <603342.r6412616011@nixpkgs.nixlore.dev>
-In-Reply-To: <603342@nixpkgs.nixlore.dev>
-References: <603342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 8.36.0 -> 8.38.0
+Date: Fri, 18 Dec 2026 14:55:39 +0000
+Message-ID: <601587.merged.1797605739@nixpkgs.nixlore.dev>
+In-Reply-To: <601587@nixpkgs.nixlore.dev>
+References: <601587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603342#pullrequestreview-6412616011
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601587
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+Merged into master as 560dc1c6306062d84466440bc4fc058d2d962189.
