@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.oelint-parser: 8.13.2 -> 8.14.0
-Date: Fri, 18 Dec 2026 17:10:12 +0000
-Message-ID: <604310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.oelint-parser: 8.13.2 -> 8.14.0
+Date: Fri, 18 Dec 2026 17:10:13 +0000
+Message-ID: <604310.patch.ffd6ca4751fd@nixpkgs.nixlore.dev>
+In-Reply-To: <604310@nixpkgs.nixlore.dev>
+References: <604310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604310/commits/ffd6ca4751fd025a1dfa25c938c5d60cecd6fd58
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #604111.
+Changelog: https://github.com/priv-kweihmann/oelint-parser/releases/tag/8.14.0
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (claude-opus-5-5)
+(cherry picked from commit 819950cc6bd99ffb9cde76576e0568041cbab07d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604310
-base-commit: 91a27e21e57ad70945c2a9224a2bab72a5736467
+ pkgs/development/python-modules/oelint-parser/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/oelint-parser/default.nix b/pkgs/development/python-modules/oelint-parser/default.nix
+index a9f294b8cf23..b3faccd6e05c 100644
+--- a/pkgs/development/python-modules/oelint-parser/default.nix
++++ b/pkgs/development/python-modules/oelint-parser/default.nix
+@@ -13,14 +13,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "oelint-parser";
+-  version = "8.13.2";
++  version = "8.14.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "priv-kweihmann";
+     repo = "oelint-parser";
+     tag = finalAttrs.version;
+-    hash = "sha256-+r6ksbIdLxflCFCmiCTQEuUY5J9TeRFaLVjPQ3O35gE=";
++    hash = "sha256-J3c4JNCEeHCwgPddbGUl+LFI0CU3YQd5esqfYCp6dEw=";
+   };
+ 
+   pythonRelaxDeps = [ "regex" ];
