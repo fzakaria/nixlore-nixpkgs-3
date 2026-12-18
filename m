@@ -1,26 +1,46 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_rocmPackages_7.2.3_=E2=86=92_10.1?=
-Date: Fri, 18 Dec 2026 02:36:00 +0000
-Message-ID: <563157.c7828229785@nixpkgs.nixlore.dev>
-In-Reply-To: <563157@nixpkgs.nixlore.dev>
-References: <563157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bstone: modernize, add Darwin
+Date: Fri, 18 Dec 2026 02:38:38 +0000
+Message-ID: <590489.c7828275365@nixpkgs.nixlore.dev>
+In-Reply-To: <590489@nixpkgs.nixlore.dev>
+References: <590489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563157#issuecomment-7828229785
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590489#issuecomment-7828275365
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218023600.crDTk52Qodu5pMHl-w9coS7ExaqIAJ-xLAPyNuq2OC8@z>
 
-https://github.com/NixOS/nixpkgs/pull/598757 progresses. Follow up work:
-- run a 10.1 update and added llvm work to support llvm 24 base version on llvm 23
-- run a 10.2 update on the 10.1 update (maybe same PR, different commits)
-- https://github.com/NixOS/nixpkgs/pull/600067 -> requires a different change to work for /10, enable `rocshmem` for `rccl` 
-- ollama update to allow building against 10 (ollama did not support 10 when the work started, and still doesn't)
-- torch update to allow working with 10
-- vllm and related packages update to 10 support
-  - https://github.com/NixOS/nixpkgs/pull/600068
-  - https://github.com/NixOS/nixpkgs/pull/592609 (seems to make assumptions about flydsl being present)
-- `spirv` support via `spirv-llvm-translator` rocm fork
-- test fixes for `hipblaslt`, `rocfft`, `hipfft` https://github.com/NixOS/nixpkgs/pull/598757#issuecomment-7684343809
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 590489`
+Commit: [`b737a75b641ccc56a34fbe423522f27feebbcffd`](https://github.com/NixOS/nixpkgs/commit/b737a75b641ccc56a34fbe423522f27feebbcffd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b737a75b641ccc56a34fbe423522f27feebbcffd..pull/590489/head))
+Merge: [`900e01062a552b8b6f21062ed27725d7c0d12681`](https://github.com/NixOS/nixpkgs/commit/900e01062a552b8b6f21062ed27725d7c0d12681)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/50209975908/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- bstone
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- bstone
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- bstone
