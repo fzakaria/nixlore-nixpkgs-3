@@ -1,54 +1,43 @@
-From: "Ben McCann" <322311+benmccann@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hypothesis: set CI only in check phases
-Date: Fri, 18 Dec 2026 22:04:21 +0000
-Message-ID: <604424.patch.0a041d6cb0c1@nixpkgs.nixlore.dev>
-In-Reply-To: <604424@nixpkgs.nixlore.dev>
-References: <604424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mitmproxy: 12.3.1 -> 12.3.2
+Date: Fri, 18 Dec 2026 22:04:27 +0000
+Message-ID: <604391.c7854608628@nixpkgs.nixlore.dev>
+In-Reply-To: <604391@nixpkgs.nixlore.dev>
+References: <604391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604424/commits/0a041d6cb0c11057ef383916521b889efd8aab68
-X-GitHub-Login: benmccann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604391#issuecomment-7854608628
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5, claude-opus-5-5)
----
- pkgs/development/python-modules/hypothesis/default.nix   | 5 +++++
- pkgs/development/python-modules/hypothesis/setup-hook.sh | 3 ++-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/hypothesis/default.nix b/pkgs/development/python-modules/hypothesis/default.nix
-index f31279b145e4..1a6f58cd94d6 100644
---- a/pkgs/development/python-modules/hypothesis/default.nix
-+++ b/pkgs/development/python-modules/hypothesis/default.nix
-@@ -98,6 +98,9 @@ buildPythonPackage (finalAttrs: {
-   # Hypothesis by default activates several "Health Checks", including one that fires if the builder is "too slow".
-   # This check is disabled [1] if Hypothesis detects a CI environment, i.e. either `CI` or `TF_BUILD` is defined [2].
-   # We set `CI=1` here using a setup hook to avoid spurious failures [3].
-+  # The hook sets it only in the check phases, so that it does not leak into development shells,
-+  # where other tools also read `CI` [4].
-+  # TODO: set `HYPOTHESIS_CI` instead of `CI` once Hypothesis supports it [5].
-   #
-   # Example error message for reference:
-   # hypothesis.errors.FailedHealthCheck: Data generation is extremely slow: Only produced 2 valid examples in 1.28 seconds (1 invalid ones and 0 exceeded maximum size). Try decreasing size of the data you're generating (with e.g. max_size or max_leaves parameters).
-@@ -105,6 +108,8 @@ buildPythonPackage (finalAttrs: {
-   # [1]: https://github.com/HypothesisWorks/hypothesis/blob/hypothesis-python-6.130.9/hypothesis-python/src/hypothesis/_settings.py#L816-L828
-   # [2]: https://github.com/HypothesisWorks/hypothesis/blob/hypothesis-python-6.130.9/hypothesis-python/src/hypothesis/_settings.py#L756
-   # [3]: https://github.com/NixOS/nixpkgs/issues/393637
-+  # [4]: https://github.com/NixOS/nixpkgs/pull/535822
-+  # [5]: https://github.com/HypothesisWorks/hypothesis/pull/5063
-   setupHook = ./setup-hook.sh;
- 
-   disabledTests = [
-diff --git a/pkgs/development/python-modules/hypothesis/setup-hook.sh b/pkgs/development/python-modules/hypothesis/setup-hook.sh
-index 90986ac8bff9..f41f962b7e4a 100644
---- a/pkgs/development/python-modules/hypothesis/setup-hook.sh
-+++ b/pkgs/development/python-modules/hypothesis/setup-hook.sh
-@@ -2,4 +2,5 @@ hypothesisActivateProfileForCI() {
-     export CI=1
- }
- 
--postHooks+=(hypothesisActivateProfileForCI)
-+preCheckHooks+=(hypothesisActivateProfileForCI)
-+preInstallCheckHooks+=(hypothesisActivateProfileForCI)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`624a2c3`](https://github.com/Defelo/nixpkgs-review-gha/commit/624a2c3d2cfeaf2d4263ff894a3558f5bab91778))
+
+Command: `nixpkgs-review pr 604391 -p mitmproxy`
+Commit: [`f3a8216ef02c9a81419e6877357e2e5f02bdcab2`](https://github.com/NixOS/nixpkgs/commit/f3a8216ef02c9a81419e6877357e2e5f02bdcab2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f3a8216ef02c9a81419e6877357e2e5f02bdcab2..pull/604391/head))
+Merge: [`decc948359e1a628c7cf7d6aa9ec842d33ea49d7`](https://github.com/NixOS/nixpkgs/commit/decc948359e1a628c7cf7d6aa9ec842d33ea49d7)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/50393703625/attempts/2
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://gradient.c3d2.de/cache/nixpkgs-review-gha' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    gradient.c3d2.de-nixpkgs-review-gha:pXOmxNfDINod6RrtP069IQ9kXBga6IAz5K0PvUl7jLM=
+  ' \
+  /nix/store/d1hg6crcl01a3b7sdw0v7ilf0d65h58k-python3.14-mitmproxy-12.3.2-dist \
+  /nix/store/2n86z02zmpw1whll64mwbv9vw0fgb713-python3.14-mitmproxy-12.3.2
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mitmproxy
