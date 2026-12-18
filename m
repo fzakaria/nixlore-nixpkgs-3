@@ -11,6 +11,7 @@ X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218215628.JyWriCQzj782rmn8xW7b_C3UeedU8OHCLC4Ys9syfVQ@z>
 
 @tejing1 Could use your thoughts on something.
 
@@ -19,5 +20,3 @@ This won't work as-is because overriding would just expose the unresholved copy.
 The most obvious options to me are:
 1. keep the `overrideAttrs` name like everyone expects and depend on people who need it to figure out that the first override affects the inner drv but that ~chaining on a second will affect the outer drv. As pihole illustrates, this is a breaking change. I'm not sure if there's precedent here.
 2. explicitly name distinct `override(Inner|Unresholved)Attrs` and `override(Outer|Resholved)Attrs` functions and either make plain `overrideAttrs` an error or point it at one of these. We might be able to avoid the breaking change if `overrideAttrs` points at the outer drv (but I do think that's what fewer people expect and causes more ongoing confusion).
-
-Thoughts?
