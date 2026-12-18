@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "2hexed" <2hexed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opengist: drop custom update script
-Date: Fri, 18 Dec 2026 11:11:39 +0000
-Message-ID: <604083.c7838643369@nixpkgs.nixlore.dev>
-In-Reply-To: <604083@nixpkgs.nixlore.dev>
-References: <604083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services/llama-cpp: Use the correct upstream default port 9931
+Date: Fri, 18 Dec 2026 11:11:56 +0000
+Message-ID: <604158.c7838649941@nixpkgs.nixlore.dev>
+In-Reply-To: <604158@nixpkgs.nixlore.dev>
+References: <604158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604083#issuecomment-7838643369
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604158#issuecomment-7838649941
+X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #604160
+not required but i suppose we should backport this so channels users get this change
