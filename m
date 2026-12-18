@@ -1,52 +1,102 @@
-From: "esteve" <esteve@users.noreply.github.com>
+From: "Esteve Fernandez" <esteve@apache.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tangled-cli: init at 0.1.0
-Date: Fri, 18 Dec 2026 11:03:47 +0000
-Message-ID: <604155@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tangled-cli: init at 0.1.0
+Date: Fri, 18 Dec 2026 11:03:48 +0000
+Message-ID: <604155.patch.bf13fe1e48bf@nixpkgs.nixlore.dev>
+In-Reply-To: <604155@nixpkgs.nixlore.dev>
+References: <604155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604155/commits/bf13fe1e48bf0639f7b4a41eb6349ea8f120e36e
 X-GitHub-Login: esteve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218110347.XM9nU7E7255vrqdZybJ7afATIn60RM51nAQkwYSwES4@z>
-
-CLI for [Tangled](https://tangled.org), the code hosting platform based on ATProto.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604155
-base-commit: 14ceea29e51d0a93c8c4fd332d21da99e42c74e8
+ pkgs/by-name/ta/tangled-cli/package.nix | 77 +++++++++++++++++++++++++
+ 1 file changed, 77 insertions(+)
+ create mode 100644 pkgs/by-name/ta/tangled-cli/package.nix
+
+diff --git a/pkgs/by-name/ta/tangled-cli/package.nix b/pkgs/by-name/ta/tangled-cli/package.nix
+new file mode 100644
+index 000000000000..7cc2604abfef
+--- /dev/null
++++ b/pkgs/by-name/ta/tangled-cli/package.nix
+@@ -0,0 +1,77 @@
++{
++  lib,
++  stdenv,
++  rustPackages_1_100,
++  fetchFromTangled,
++  pkg-config,
++  aws-lc,
++  cacert,
++  installShellFiles,
++  versionCheckHook,
++  nix-update-script,
++  writableTmpDirAsHomeHook,
++}:
++
++# tangled-sdk overflows the query depth limit with rustc 1.99
++rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "tangled-cli";
++  version = "0.1.0";
++  __structuredAttrs = true;
++
++  src = fetchFromTangled {
++    did = "did:plc:j5hmlfdrwkvtxm7cjmu7j2is";
++    tag = "cli-v${finalAttrs.version}";
++    hash = "sha256-lEAKVEA6cCJab7mq4MaxKnunr6sYRS87QHDFXY0hxpk=";
++  };
++
++  cargoHash = "sha256-qtWNeNvYx1h0VozVropwbPbzhNKmTmIwxKA12AKJ2V4=";
++
++  cargoBuildFlags = [
++    "--package"
++    "tangled-cli"
++  ];
++  cargoTestFlags = finalAttrs.cargoBuildFlags;
++
++  nativeBuildInputs = [
++    installShellFiles
++    pkg-config
++  ];
++
++  buildInputs = [ aws-lc ];
++
++  nativeCheckInputs = [
++    cacert
++    writableTmpDirAsHomeHook
++  ];
++
++  # Tests start wiremock servers on localhost
++  __darwinAllowLocalNetworking = true;
++
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    generate() { HOME=$TMPDIR "$out/bin/tangled" __generate "$@"; }
++    for shell in bash zsh fish; do
++      generate completions "$shell" completions
++    done
++    installShellCompletion --cmd tangled \
++      --bash completions/tangled.bash \
++      --zsh completions/_tangled \
++      --fish completions/tangled.fish
++    generate man man
++    installManPage man/*
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version-regex=cli-v(.*)" ];
++  };
++
++  meta = {
++    description = "Work with Tangled repositories, issues and pull requests from the terminal";
++    homepage = "https://tangled.org/tangled.org/core";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ esteve ];
++    mainProgram = "tangled";
++  };
++})
