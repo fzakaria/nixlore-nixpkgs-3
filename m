@@ -1,19 +1,26 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bold: 0.2.0 -> 0.2.0-unstable-2025-07-22
-Date: Fri, 18 Dec 2026 19:45:38 +0000
-Message-ID: <604323.r6416933019@nixpkgs.nixlore.dev>
-In-Reply-To: <604323@nixpkgs.nixlore.dev>
-References: <604323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mautrix-whatsapp: 26.11 -> 26.12, use goolm by default
+Date: Fri, 18 Dec 2026 19:46:38 +0000
+Message-ID: <603306.r6417106790@nixpkgs.nixlore.dev>
+In-Reply-To: <603306@nixpkgs.nixlore.dev>
+References: <603306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604323#pullrequestreview-6416933019
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603306#pullrequestreview-6417106790
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this mostly looks solid, thanks! a few comments about the patching here but otherwise i think this should be fine.
+Thanks for contributing to the documentation.
 
-if you could upstream these patches to the upstream repository, that'd be great, though of course you're under no obligation to do that.
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-aside: you may at some point want to consider the `zig.fetchDeps` mechanism, fwict it's a bit nicer than the zon2nix stuff.
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
