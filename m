@@ -1,17 +1,15 @@
-From: "Jerryx0709" <Jerryx0709@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vinegar: split with fhs wrapped version
-Date: Fri, 18 Dec 2026 23:00:24 +0000
-Message-ID: <604321.c7855770945@nixpkgs.nixlore.dev>
-In-Reply-To: <604321@nixpkgs.nixlore.dev>
-References: <604321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] libnotify: 0.8.8 -> 0.8.9
+Date: Fri, 18 Dec 2026 23:02:20 +0000
+Message-ID: <604430.merged.1797634940@nixpkgs.nixlore.dev>
+In-Reply-To: <604430@nixpkgs.nixlore.dev>
+References: <604430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604321#issuecomment-7855770945
-X-GitHub-Login: Jerryx0709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604430
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I could add a suffix to those releases that should help in preventing the script from catching them, though I'm not sure what to use without overextending the tag length.
-
-I think it might be just better in case to make a custom update script that skips pre-releases if that's the case. No need to worry
+Merged into staging-26.05 as 4dc8372badb613a6775896f9a09c288789b42973.
