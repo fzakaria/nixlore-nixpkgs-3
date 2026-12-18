@@ -1,34 +1,42 @@
-From: "HypnoticOcelot" <57046530+RealHypnoticOcelot@users.noreply.github.com>
+From: "Levizor" <levizor@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] maintainers: add hypnoticocelot
-Date: Fri, 18 Dec 2026 23:02:51 +0000
-Message-ID: <604439.patch.b82df6266f6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] lsd: fix completion installation
+Date: Fri, 18 Dec 2026 23:02:52 +0000
+Message-ID: <604439.patch.eb993abaa3db@nixpkgs.nixlore.dev>
 In-Reply-To: <604439@nixpkgs.nixlore.dev>
 References: <604439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439/commits/b82df6266f6d79c5231f0a647951372461115b8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439/commits/eb993abaa3db3dbe1c8e4e885e73cc9ef4e777b3
 X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/ls/lsd/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a19cafbfcfa7..c49799688e2c 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -12248,6 +12248,11 @@
-     github = "hxtmdev";
-     githubId = 7771007;
-   };
-+  hypnoticocelot = {
-+    name = "HypnoticOcelot";
-+    github = "RealHypnoticOcelot";
-+    githubId = 57046530;
-+  };
-   hythera = {
-     name = "Hythera";
-     github = "Hythera";
+diff --git a/pkgs/by-name/ls/lsd/package.nix b/pkgs/by-name/ls/lsd/package.nix
+index c7f7dfb9085c..0f177934ca21 100644
+--- a/pkgs/by-name/ls/lsd/package.nix
++++ b/pkgs/by-name/ls/lsd/package.nix
+@@ -34,14 +34,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     libgit2
+   ];
+ 
++  env.SHELL_COMPLETIONS_DIR = "completions";
++
+   postInstall = ''
+     pandoc --standalone --to man doc/lsd.md -o lsd.1
+     installManPage lsd.1
+ 
+     installShellCompletion --cmd lsd \
+-      --bash $releaseDir/build/lsd-*/out/lsd.bash \
+-      --fish $releaseDir/build/lsd-*/out/lsd.fish \
+-      --zsh $releaseDir/build/lsd-*/out/_lsd
++      --bash $SHELL_COMPLETIONS_DIR/lsd.bash \
++      --fish $SHELL_COMPLETIONS_DIR/lsd.fish \
++      --zsh $SHELL_COMPLETIONS_DIR/_lsd
+   '';
+ 
+   nativeCheckInputs = [ git ];
