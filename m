@@ -1,27 +1,31 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pylibacl: 0.7.3 -> 0.8.0
-Date: Fri, 18 Dec 2026 18:46:28 +0000
-Message-ID: <604107.rc4981835898@nixpkgs.nixlore.dev>
-In-Reply-To: <604107.rc4977872726@nixpkgs.nixlore.dev>
-References: <604107@nixpkgs.nixlore.dev> <604107.rc4977872726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 8.38.0 -> 8.39.2
+Date: Fri, 18 Dec 2026 18:46:35 +0000
+Message-ID: <604255.c7850101343@nixpkgs.nixlore.dev>
+In-Reply-To: <604255@nixpkgs.nixlore.dev>
+References: <604255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604107#discussion_r4981835898
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604255#issuecomment-7850101343
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pylibacl/default.nix b/pkgs/development/python-modules/pylibacl/default.nix
-> @@ -1,28 +1,47 @@
-> [...]
->  
-> -  src = fetchPypi {
-> -    inherit pname version;
-> -    hash = "sha256-nZ/7WA4MWC1d5ZgIf3X2lARYsjgQxhVSkUPGGxcr+SI=";
-> +  src = fetchFromGitHub {
-> +    owner = "iustin";
-> +    repo = "pylibacl";
-> +    rev = "v${finalAttrs.version}";
+## `nixpkgs-review` result
 
-Done.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604255 --tests`
+Commit: `c54f183753db3a617d1a55182f7a3ab083d70502`
+
+---
+### `aarch64-linux`
+
+  ✅ 1 test built:
+
+- signal-desktop.tests.application-launch
+
+  ✅ 1 package built:
+
+- signal-desktop
