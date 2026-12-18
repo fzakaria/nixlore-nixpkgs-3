@@ -1,71 +1,15 @@
-From: "Logan Devine" <logan@zirco.dev>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mautrix-zulip: init at 25.11-unstable-2026-11-25
-Date: Wed, 16 Dec 2026 19:15:11 +0000
-Message-ID: <603361.patch.658c2fdbe5f2@nixpkgs.nixlore.dev>
-In-Reply-To: <603361@nixpkgs.nixlore.dev>
-References: <603361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mautrix-meta: 26.11 -> 26.12, use goolm by default
+Date: Fri, 18 Dec 2026 19:57:11 +0000
+Message-ID: <603332.closed.1797623831@nixpkgs.nixlore.dev>
+In-Reply-To: <603332@nixpkgs.nixlore.dev>
+References: <603332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603361/commits/658c2fdbe5f2598126878d5e5658580807d1bc30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603332
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mautrix-zulip/package.nix | 46 +++++++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/ma/mautrix-zulip/package.nix
-
-diff --git a/pkgs/by-name/ma/mautrix-zulip/package.nix b/pkgs/by-name/ma/mautrix-zulip/package.nix
-new file mode 100644
-index 000000000000..39b667470424
---- /dev/null
-+++ b/pkgs/by-name/ma/mautrix-zulip/package.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "mautrix-zulip";
-+  # mautrix-zulip hasn't seen releases since 2025, but there are important changes like
-+  # bumps to mautrix-go
-+  version = "25.11-unstable-2026-11-25";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "mautrix";
-+    repo = "zulip";
-+    rev = "6ead0e6332e7734b9343f3fa493a2f3151916bb4";
-+    hash = "sha256-pgm+TPUvJFV4kSAXzWb3stTyw0hwrzhJNbyvKJ0bVUk=";
-+  };
-+
-+  vendorHash = "sha256-EFKKYdw6lz1wl1mzkYhCzIssN6gZZeErjSxIb2LArFU=";
-+
-+  ldflags = [
-+    "-X"
-+    "main.Tag=v0.2511.0"
-+  ];
-+
-+  # will become the default at the next release, other bridges already use it
-+  tags = [ "goolm" ];
-+
-+  doCheck = true;
-+
-+  passthru.updateScript = nix-update-script { extraArgs = ["--version=branch"]; };
-+
-+  meta = {
-+    homepage = "https://github.com/mautrix/zulip";
-+    description = "Matrix-Zulip DM puppeting bridge";
-+    license = lib.licenses.agpl3Plus;
-+    maintainers = with lib.maintainers; [
-+      logn
-+    ];
-+    mainProgram = "mautrix-zulip";
-+  };
-+})
+Closed without merging.
