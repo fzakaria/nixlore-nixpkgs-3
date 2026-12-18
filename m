@@ -1,27 +1,27 @@
-From: "MishowHD" <MishowHD@users.noreply.github.com>
+From: "f2k1de" <f2k1de@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 2.5.1 -> 2.6.4
-Date: Fri, 18 Dec 2026 16:21:46 +0000
-Message-ID: <603606.rc4980116438@nixpkgs.nixlore.dev>
-In-Reply-To: <603606.rc4979497735@nixpkgs.nixlore.dev>
-References: <603606@nixpkgs.nixlore.dev> <603606.rc4979497735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] schildi-revenge: 26.10.26 -> 26.11.22
+Date: Fri, 18 Dec 2026 16:21:50 +0000
+Message-ID: <604259.c7846417474@nixpkgs.nixlore.dev>
+In-Reply-To: <604259@nixpkgs.nixlore.dev>
+References: <604259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603606#discussion_r4980116438
-X-GitHub-Login: MishowHD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604259#issuecomment-7846417474
+X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencode-desktop/package.nix b/pkgs/by-name/op/opencode-desktop/package.nix
-> @@ -1,227 +1,360 @@
-> [...]
-> -  inherit (opencode)
-> -    version
-> -    src
-> -    bunDeps
-> -    ;
-> +  # These values are pinned in packages/desktop/crates/terminal/build_support.rs and build.rs.
-> +  # They are duplicated here because the upstream source is fetched as a fixed-output derivation.
-> +  ghosttyVersion = "1.4.0-main+83fb956";
+## `nixpkgs-review` result
 
-I agree with you. Thanks for the suggestions!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604259`
+Commit: `d95bfede8e72eab193f5c13899372707a9eb9c19`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- schildi-revenge
