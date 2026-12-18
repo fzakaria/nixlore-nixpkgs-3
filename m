@@ -1,21 +1,44 @@
-From: "mcnesium" <git@mcnesium.com>
+From: "Marc Jakobi" <marc@jakobi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fosrl-pangolin: 1.27.1 -> 1.28.3
-Date: Fri, 11 Dec 2026 14:57:36 +0000
-Message-ID: <600846.patch.cf6e70f6aa5d@nixpkgs.nixlore.dev>
-In-Reply-To: <600846@nixpkgs.nixlore.dev>
-References: <600846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neovim-unwrapped: apply CVE-2026-152809.patch
+Date: Fri, 18 Dec 2026 10:18:02 +0000
+Message-ID: <604136.patch.b2742d75a054@nixpkgs.nixlore.dev>
+In-Reply-To: <604136@nixpkgs.nixlore.dev>
+References: <604136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600846/commits/cf6e70f6aa5dd379021edf4c1b4fb4f161afdfe9
-X-GitHub-Login: mcnesium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604136/commits/b2742d75a0546e03ea9f86802c37400c4dea8c53
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fosrl/pangolin/compare/1.27.1...1.28.3
-
-Changelog: https://github.com/fosrl/pangolin/releases/tag/1.28.3
+Not-cherry-picked-because: neovim-unwrapped on master is on 0.13
 ---
-[nixlore: this commit changes 56498 files, too many to show as a patch.]
+ pkgs/by-name/ne/neovim-unwrapped/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/cf6e70f6aa5dd379021edf4c1b4fb4f161afdfe9.patch
+diff --git a/pkgs/by-name/ne/neovim-unwrapped/package.nix b/pkgs/by-name/ne/neovim-unwrapped/package.nix
+index 05977ae5accb..dc457a64c8b4 100644
+--- a/pkgs/by-name/ne/neovim-unwrapped/package.nix
++++ b/pkgs/by-name/ne/neovim-unwrapped/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   cmake,
+   gettext,
+   libuv,
+@@ -121,6 +122,12 @@ stdenv.mkDerivation (
+       # necessary so that nix can handle `UpdateRemotePlugins` for the plugins
+       # it installs. See https://github.com/neovim/neovim/issues/9413.
+       ./system_rplugin_manifest.patch
++
++      # CVE-2026-152809
++      (fetchpatch {
++        url = "https://github.com/neovim/neovim/commit/ec234193ef0bec3f17ee133a8bf8f32eaa5ff39b.patch";
++        hash = "sha256-w6HeJt0jqjpbXaziX/Wjoy+6UyvS+16WZn++8CYTjPo=";
++      })
+     ];
+ 
+     inherit lua;
