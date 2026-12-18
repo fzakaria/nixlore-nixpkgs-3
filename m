@@ -1,43 +1,55 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "tpansino" <tpansino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ob-xf: 1.0.3 -> 1.1.0
-Date: Wed, 23 Dec 2026 18:09:08 +0000
-Message-ID: <605904.rc5036643522@nixpkgs.nixlore.dev>
-In-Reply-To: <605904.patch.3526111a74ec@nixpkgs.nixlore.dev>
-References: <605904@nixpkgs.nixlore.dev> <605904.patch.3526111a74ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] codex-acp: 2.9.0 -> 2.16.2
+Date: Fri, 18 Dec 2026 06:59:30 +0000
+Message-ID: <604082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605904#discussion_r5036643522
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604082
+X-GitHub-Login: tpansino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218065930.2w2yBIISLJJbDYqueK2DnRQW5JDb-k9ppEx5BHf-AoY@z>
 
-> diff --git a/pkgs/by-name/ob/ob-xf/package.nix b/pkgs/by-name/ob/ob-xf/package.nix
-> @@ -19,26 +20,32 @@
-> [...]
-> +
-> +      cat > BUILD_VERSION <<EOF
-> +      SST_VERSION_INFO
-> +      dbce2e0e
-> +      v${finalAttrs.version}
-> +      main
-> +      EOF
->    '';
+[Changelog](https://github.com/agentclientprotocol/codex-acp/releases)
 
-Why not just strip the date?
-```suggestion
-  postPatch = ''
-    # Upstream derives the fourth version component from the date, which is
-    # negative with SOURCE_DATE_EPOCH.
-    substituteInPlace CMakeLists.txt \
-      --replace-fail '.''${PART3}' ''
+_Assisted-by: Codex (GPT-6)_
 
-    cat > BUILD_VERSION <<EOF
-    SST_VERSION_INFO
-    dbce2e0e
-    v${finalAttrs.version}
-    main
-    ${finalAttrs.version}
-    EOF
-  '';
-```
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Build-time `npm test` suite with Nix sandboxing enabled.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604082
+base-commit: e20bc8393afac7dc29cdc0d27b868ccad9ebe67a
