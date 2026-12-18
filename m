@@ -1,172 +1,18 @@
-From: "Romain Paquet" <rpqt@rpqt.fr>
+From: "slashformotion" <slashformotion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jayjay: init at 0.3.25
-Date: Fri, 23 Oct 2026 20:09:07 +0000
-Message-ID: <578021.patch.74a463243ebe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jayjay: init at 0.3.25
+Date: Fri, 18 Dec 2026 20:19:01 +0000
+Message-ID: <578021.c7852240188@nixpkgs.nixlore.dev>
 In-Reply-To: <578021@nixpkgs.nixlore.dev>
 References: <578021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578021/commits/74a463243ebeb22326dad1253cd1269218faaf22
-X-GitHub-Login: rpqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578021#issuecomment-7852240188
+X-GitHub-Login: slashformotion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218201901.mCXHD41H_hQ3ylrAcCV9r15O4e1Vdk6hoySWCaYnq5E@z>
 
----
- pkgs/by-name/ja/jayjay/package.nix | 147 +++++++++++++++++++++++++++++
- 1 file changed, 147 insertions(+)
- create mode 100644 pkgs/by-name/ja/jayjay/package.nix
+the `jayjay` binary did not work for me but with 0.3.25 it did work 
 
-diff --git a/pkgs/by-name/ja/jayjay/package.nix b/pkgs/by-name/ja/jayjay/package.nix
-new file mode 100644
-index 000000000000..bd68c1b9b85d
---- /dev/null
-+++ b/pkgs/by-name/ja/jayjay/package.nix
-@@ -0,0 +1,147 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  makeBinaryWrapper,
-+  fontconfig,
-+  freetype,
-+  libxkbcommon,
-+  vulkan-loader,
-+  libGL,
-+  stdenv,
-+  wayland,
-+  libx11,
-+  libxcb,
-+  git,
-+  jujutsu,
-+  writableTmpDirAsHomeHook,
-+  makeFontsConf,
-+  dejavu_fonts,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "jayjay";
-+  version = "0.3.25";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "hewigovens";
-+    repo = "jayjay";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-5mhxkPQcBs9IZI519blQEoTVtBz19l1FJv1bCjiL5Ww=";
-+  };
-+
-+  cargoHash = "sha256-2hdaClP8QdAGy73fJ73SmjJtgUwPdrPhtYD2N5FqzmE=";
-+
-+  # Skip jayjay-uniffi, which only provides bindings for the macOS SwiftUI app
-+  cargoBuildFlags = [
-+    "-p"
-+    "jayjay-cli"
-+    "-p"
-+    "jayjay-gpui"
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace crates/jayjay-core/src/repo/command_process/tests.rs \
-+      --replace-fail '"/usr/bin/true"' '"true"'
-+
-+    substituteInPlace crates/jayjay-core/src/repo/platform/unix.rs \
-+      --replace-fail '"/usr/bin",' '"${git}/bin",' \
-+      --replace-fail '"/bin",' '"${jujutsu}/bin",'
-+
-+    # This test's child process uses an isolated config with an FHS font path
-+    substituteInPlace shell/gpui/src/app/fonts/platform/fontconfig.rs \
-+      --replace-fail '<dir>/usr/share/fonts</dir>' \
-+        "<dir>${dejavu_fonts}/share/fonts</dir>"
-+
-+    # GPUI UI tests locate elements through debug selectors, which GPUI only
-+    # records with debug_assertions, so they cannot pass in release-mode checks
-+    # https://github.com/zed-industries/zed/issues/65611
-+    rm -r shell/gpui/tests/gpui
-+  '';
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    makeBinaryWrapper
-+    rustPlatform.bindgenHook
-+  ];
-+
-+  buildInputs = [
-+    fontconfig
-+    freetype
-+    libxkbcommon
-+    vulkan-loader
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    wayland
-+    libx11
-+    libxcb
-+  ];
-+
-+  nativeCheckInputs = [
-+    git
-+    jujutsu
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  checkFlags = [
-+    # GPUI only records debug selectors with debug_assertions, see postPatch
-+    "--skip=diff::markdown_diff::blocks::tests::code_block_lines_fit_the_code_size_when_interface_text_is_smaller"
-+    "--skip=ui::app_menu::tests::menu_item_click_dispatches_its_action"
-+    "--skip=ui::app_menu::tests::menu_bar_menus_open_under_their_title"
-+  ];
-+
-+  preCheck = ''
-+    # Default code font detection is tested against the system monospace and sans-serif faces
-+    export FONTCONFIG_FILE=${
-+      makeFontsConf {
-+        fontDirectories = [ dejavu_fonts ];
-+        # The sandbox has no /etc/fonts/conf.d, which defines the generic family aliases
-+        includes = [ "${fontconfig.out}/etc/fonts/conf.d" ];
-+      }
-+    }
-+  '';
-+
-+  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-+    install -Dm644 shell/gpui/linux/dev.hewig.JayJay.desktop -t $out/share/applications
-+    install -Dm644 shell/gpui/linux/dev.hewig.JayJay.metainfo.xml -t $out/share/metainfo
-+    install -Dm644 docs/icon.svg $out/share/icons/hicolor/scalable/apps/dev.hewig.JayJay.svg
-+  '';
-+
-+  postFixup = ''
-+    ${lib.optionalString stdenv.hostPlatform.isLinux ''
-+      patchelf $out/bin/jayjay-gpui --add-rpath ${
-+        lib.makeLibraryPath [
-+          libGL
-+          vulkan-loader
-+          wayland
-+        ]
-+      }
-+    ''}
-+    for bin in $out/bin/*; do
-+      wrapProgram $bin --suffix PATH : ${
-+        lib.makeBinPath [
-+          git
-+          jujutsu
-+        ]
-+      }
-+    done
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "GUI and CLI for the Jujutsu version control system";
-+    homepage = "https://github.com/hewigovens/jayjay";
-+    changelog = "https://github.com/hewigovens/jayjay/releases/tag/${finalAttrs.src.tag}";
-+    license = with lib.licenses; [
-+      asl20 # crates/
-+      bsl11 # shell/ (GUI)
-+    ];
-+    maintainers = with lib.maintainers; [ rpqt ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "jayjay";
-+  };
-+})
+it was fixed in https://github.com/hewigovens/jayjay/commit/0151b13389d243c5b617e8753452e22d64020a94
