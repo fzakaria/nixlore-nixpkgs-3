@@ -1,29 +1,27 @@
-From: "RAVENz46" <RAVENz46@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kata-runtime: 3.32.0 -> 4.4.0, switch to runtime-rs
-Date: Sat, 14 Nov 2026 02:43:19 +0000
-Message-ID: <572500.rc4571018611@nixpkgs.nixlore.dev>
-In-Reply-To: <572500.patch.94d2251a22b2@nixpkgs.nixlore.dev>
-References: <572500@nixpkgs.nixlore.dev> <572500.patch.94d2251a22b2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_syncthingtray:_2.1.7_=E2=86=92_2.1.10?=
+Date: Fri, 18 Dec 2026 07:30:56 +0000
+Message-ID: <601889.rc4974266967@nixpkgs.nixlore.dev>
+In-Reply-To: <601889.patch.a8721caf363e@nixpkgs.nixlore.dev>
+References: <601889@nixpkgs.nixlore.dev> <601889.patch.a8721caf363e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572500#discussion_r4571018611
-X-GitHub-Login: RAVENz46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601889#discussion_r4974266967
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261114024319.e6XxB0GsSa0CGMFOCp96B_4mtxG__Y58oc1cBHbbtM4@z>
 
-> diff --git a/pkgs/by-name/ka/kata-runtime/package.nix b/pkgs/by-name/ka/kata-runtime/package.nix
-> @@ -28,42 +47,101 @@ let
+> diff --git a/pkgs/development/libraries/qtutilities/default.nix b/pkgs/development/libraries/qtutilities/default.nix
+> @@ -10,15 +11,26 @@
 > [...]
-> +      --replace-fail '&["/usr/sbin/useradd", "/sbin/useradd", "/bin/useradd"]' '&["${lib.getExe' shadow "useradd"}"]' \
-> +      --replace-fail '&["/usr/sbin/userdel", "/sbin/userdel", "/bin/userdel"]' '&["${lib.getExe' shadow "userdel"}"]' \
-> +      --replace-fail '&["/usr/sbin/nologin", "/sbin/nologin", "/bin/nologin"]' '&["${lib.getExe' shadow "nologin"}"]'
-> +  '';
+> +    # https://github.com/Martchus/qtutilities/pull/18
+> +    (fetchpatch {
+> +      name = "fix-quick-controls-style-module-name.patch";
+> +      url = "https://github.com/Martchus/qtutilities/commit/4ab34adf6d8ab95cce2c49bf4ee3478eb9981fae.diff";
+> +      hash = "sha256-w4fD73eiDZMy2iZtDykAAdI0GT4/9PptCxbiQPX5ZP4=";
+> +    })
+> +  ];
 > +
-> +  env = {
-> +    # Use the system OpenSSL rather than building the vendored openssl-src
-> +    OPENSSL_NO_VENDOR = 1;
 
-This is not required anymore due to https://github.com/NixOS/nixpkgs/pull/537108 .
-Just remove it.
+Looks like the `.diff` and `.patch` URLs do not produce diffs against the same base: `index b22eac3..531000d` for the former and `index d015732..2bfca0e` for the latter. The pinned hash matches the normalised `.patch` but not the `.diff` URL pinned here. I guess it worked only because it was already present in the local cache? That would explain the mismatch (issue https://github.com/NixOS/nixpkgs/issues/603171, fix https://github.com/NixOS/nixpkgs/pull/603194, backport https://github.com/NixOS/nixpkgs/pull/604084)
