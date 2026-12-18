@@ -1,32 +1,18 @@
-From: "Michael Paepcke" <git@paepcke.de>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/by-name/op/openwebstart/package.nix
-Date: Thu, 17 Dec 2026 11:48:32 +0000
-Message-ID: <603648.patch.bc1b1741743e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openwebstart: init at 1.14.1
+Date: Fri, 18 Dec 2026 06:23:11 +0000
+Message-ID: <603648.c7832239912@nixpkgs.nixlore.dev>
 In-Reply-To: <603648@nixpkgs.nixlore.dev>
 References: <603648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603648/commits/bc1b1741743ebecce2cdf53287cf39a3cbc2686a
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603648#issuecomment-7832239912
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218062311.x-jcuvyywm1SepTLpzZTnHcUPoJymuBP7s1y6bVZrks@z>
 
-Co-authored-by: Leonard Sheng Sheng Lee <leonard.sheng.sheng.lee@gmail.com>
----
- pkgs/by-name/op/openwebstart/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/by-name/op/openwebstart/package.nix b/pkgs/by-name/op/openwebstart/package.nix
-index 02afbc502323..4286d1ebac06 100644
---- a/pkgs/by-name/op/openwebstart/package.nix
-+++ b/pkgs/by-name/op/openwebstart/package.nix
-@@ -86,7 +86,7 @@ let
-     meta = {
-       description = "IcedTea-Web 2.x fat jar, the Java Web Start (JNLP) core used by OpenWebStart";
-       homepage = "https://github.com/AdoptOpenJDK/IcedTea-Web";
--      changelog = "https://github.com/AdoptOpenJDK/IcedTea-Web/releases/tag/icedtea-web-${finalAttrs.version}";
-+      changelog = "https://github.com/AdoptOpenJDK/IcedTea-Web/releases/tag/${finalAttrs.src.tag}";
-       license = lib.licenses.WITH lib.licenses.gpl2Only lib.licenses.classpathException20;
-       platforms = lib.platforms.linux;
-       sourceProvenance = with lib.sourceTypes; [
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8210
