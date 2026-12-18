@@ -1,28 +1,28 @@
-From: "benmccann" <benmccann@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
-Date: Mon, 14 Dec 2026 17:23:23 +0000
-Message-ID: <520196.rc4917172358@nixpkgs.nixlore.dev>
+Date: Fri, 18 Dec 2026 10:01:27 +0000
+Message-ID: <520196.rc4975846761@nixpkgs.nixlore.dev>
 In-Reply-To: <520196.patch.063809fae6b8@nixpkgs.nixlore.dev>
 References: <520196@nixpkgs.nixlore.dev> <520196.patch.063809fae6b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4917172358
-X-GitHub-Login: benmccann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4975846761
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214172323.FaIiPoTv5OWNZTDy1HsaJtFy-BSvAxU2tknqsdxds4k@z>
+Message-ID: <20261218100127.CRvZq8HHU4wvaIXq-ke-XW26v5e5CZyWIwAMzWuvhDk@z>
 
 > diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
-> @@ -0,0 +1,77 @@
+> @@ -0,0 +1,96 @@
 > [...]
-> +  httpx,
-> +  pillow,
-> +  psutil,
-> +  pytest-asyncio,
-> +  pytestCheckHook,
-> +}:
+> +  passthru.tests.version = testers.testVersion {
+> +    package = finalAttrs.finalPackage;
+> +    command = "resurrector --version";
+> +  };
 > +
-> +buildPythonPackage (finalAttrs: {
+> +  meta = {
+> +    changelog = "https://github.com/vikramnagashoka/rosbag-resurrector/releases/tag/${finalAttrs.src.tag}";
+> +    description = "Pandas-like analysis for robotics bag files with health checks, sync, ML export, semantic search, and WebSocket bridge.";
 
-rosbag-resurrector is broken. Its build fails the runtime dependency check with websockets not installed. Upstream's 0.9.0 lists websockets, httpx and Pillow as runtime dependencies. The PR leaves out websockets and puts the other two only in the test inputs. The PR's green checks don't build packages, which is how this slipped through.
+No `.` at end of description, IIRC that's instructed at `pkgs/README.md`.
