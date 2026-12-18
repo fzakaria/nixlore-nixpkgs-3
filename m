@@ -1,437 +1,770 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] edumeet-client: init at 4.2-20261209-stable
-Date: Fri, 18 Dec 2026 12:17:04 +0000
-Message-ID: <604189.patch.38723900b9fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] nixos/edumeet: init
+Date: Fri, 18 Dec 2026 12:17:05 +0000
+Message-ID: <604189.patch.32651f5c3c1b@nixpkgs.nixlore.dev>
 In-Reply-To: <604189@nixpkgs.nixlore.dev>
 References: <604189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604189/commits/38723900b9feb29b7d4e3d972136b991c870f402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604189/commits/32651f5c3c1b3159ae8b0808cfcb7901e53388cd
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ed/edumeet-client/missing-hashes.json     |  28 ++
- pkgs/by-name/ed/edumeet-client/package.nix    |  86 ++++++
- pkgs/by-name/ed/edumeet-client/update.py      | 265 ++++++++++++++++++
- pkgs/by-name/ed/edumeet-client/yarn-fix.patch |   9 +
- 4 files changed, 388 insertions(+)
- create mode 100644 pkgs/by-name/ed/edumeet-client/missing-hashes.json
- create mode 100644 pkgs/by-name/ed/edumeet-client/package.nix
- create mode 100755 pkgs/by-name/ed/edumeet-client/update.py
- create mode 100644 pkgs/by-name/ed/edumeet-client/yarn-fix.patch
+ nixos/modules/module-list.nix               |   1 +
+ nixos/modules/services/web-apps/edumeet.nix | 732 ++++++++++++++++++++
+ 2 files changed, 733 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/edumeet.nix
 
-diff --git a/pkgs/by-name/ed/edumeet-client/missing-hashes.json b/pkgs/by-name/ed/edumeet-client/missing-hashes.json
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 34952319ab8b..8d54d559e109 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1737,6 +1737,7 @@
+   ./services/web-apps/drasl.nix
+   ./services/web-apps/drupal.nix
+   ./services/web-apps/echoip.nix
++  ./services/web-apps/edumeet.nix
+   ./services/web-apps/elk.nix
+   ./services/web-apps/engelsystem.nix
+   ./services/web-apps/ente.nix
+diff --git a/nixos/modules/services/web-apps/edumeet.nix b/nixos/modules/services/web-apps/edumeet.nix
 new file mode 100644
-index 000000000000..4612d64debc6
+index 000000000000..b450d8237c82
 --- /dev/null
-+++ b/pkgs/by-name/ed/edumeet-client/missing-hashes.json
-@@ -0,0 +1,28 @@
++++ b/nixos/modules/services/web-apps/edumeet.nix
+@@ -0,0 +1,732 @@
 +{
-+  "@rolldown/binding-android-arm-eabi@npm:1.2.16": "39a073291e87ea6e5327c083178497fd65f621e61efdd1c291cc894a3564e08e4b7ea827a222c258040738bef16e5d5ea88448de1b1bae3f17bbfed597914692",
-+  "@rolldown/binding-android-arm64@npm:1.2.16": "4af95ef9672d75339352334092b9b24af99330a1d79424bde87af35ecfd71828637118589e8c7196205ab1fb5cc4ffc2a733780a1d125d89cc36824693db88f4",
-+  "@rolldown/binding-darwin-arm64@npm:1.2.16": "681ec3e81efa3ba3bd7c24cad9183d5decdf315f01dcc2a18f94dfe115d6c6dcd0590ca3b8310767d9c8d8fca53a21ceaece9cce297766d016837847d0892bd1",
-+  "@rolldown/binding-darwin-x64@npm:1.2.16": "5002c0b9fe063d36ab92ace6f00374226bb9cf16af4a9e33818d6449903d27f1e93924ff8f8641507e536a08eec03f490f1be377707d26e33cb01ceb5813d490",
-+  "@rolldown/binding-freebsd-x64@npm:1.2.16": "f5baf224cc4ca6e8cc449c1f452b5242ef09bd027e8846e8c867e76046a329474c9418edbe1e71562c640590ac2a93f0938a7aa2ad8e0b401fec60d69a76d0ea",
-+  "@rolldown/binding-linux-arm-gnueabihf@npm:1.2.16": "c09d097fffd69b947a2c081cbd5bb549e91770038e0b7d11ef5db2d4d8f0442f5518cadd7507412896df7aa95b82dabd0ce84031ba8c8db596994c5defe55fc9",
-+  "@rolldown/binding-linux-arm64-gnu@npm:1.2.16": "f9bb241c72848d4859526f1fd2d9a0d6caca3ced3d2c2a93fa0d951472480c480f120e36a4a53298ce87ad08372b8d7efffea24ade421c037b6c0596fabb5d78",
-+  "@rolldown/binding-linux-arm64-musl@npm:1.2.16": "66fa0272dc2508b40aedf75a243ab4cbef48837a1871597586156e756f296a839ae61323044c78b687be45e002b21be9e920b672e26b9d70392fafc7da94899e",
-+  "@rolldown/binding-linux-ppc64-gnu@npm:1.2.16": "7e1fbf12350365da9d535426ae548561f8663c26a6ab5380b523e35d38023db574e53516fc0e02732feab060d0a7cdc4d716c3b337bfcce96196d06576151c63",
-+  "@rolldown/binding-linux-s390x-gnu@npm:1.2.16": "0671c56ac26ab5fe0b6c8fa9ae637bf27f280d4ca4bf7e2a87cd06c41ae21a09090c74a6473b99262cdaaddade35dea20400ae026f32f4a0d9985aac1770650c",
-+  "@rolldown/binding-linux-x64-gnu@npm:1.2.16": "ada7dfa181b109649b0b678942f5587a2d27bff3ea7e5a2d512b71e9ea0577b108402b8fbe4bf2d815e8a0f62589f87cfb11622105eff02da95fef1ce080de62",
-+  "@rolldown/binding-linux-x64-musl@npm:1.2.16": "eb314dd1c4b748df225ace21fced4713cc145fed08b680e7c846f2d105b1d31ad60e189d745574bac013f8c04fe78a7199590d3c7b2a308cb76e3dcadec75b5f",
-+  "@rolldown/binding-openharmony-arm64@npm:1.2.16": "19db013a542c710d72f31c789c5350fdcfc0f8ab9fa2e3f3d04a8edd4ea2b6868b9488b6f05513c91762da266e0804a14850f55185391090364bd590833a8c2b",
-+  "@rolldown/binding-win32-arm64-msvc@npm:1.2.16": "fde1cd7854f022295efcab301314c6dced028c57c8779195867d34effbface7507990000ed1fc60b468d520d02f10bda3f307f514f4248156c15ced57dfec08e",
-+  "@rolldown/binding-win32-x64-msvc@npm:1.2.16": "c26ea72a39ca0c150669dd8692cfaaf9f7194bcf5758e990e5cb07cd72da45ba2d2016a39c5665093108cedd35b6c93f8899e5c2c1b1e44236c40c211df70a4f",
-+  "lightningcss-android-arm64@npm:1.33.0": "46c40a0474a7a9ddcdc33e0ea634912894a9360b6ba6f2bc42f1a817d16992784d2fe6f421d293a90ea94fb481503e27fdc54f0540de0b41d7028fe9e9c9e56a",
-+  "lightningcss-darwin-arm64@npm:1.33.0": "398b770e33f66db9e4c14e4a45d0e93fa59644bd29ce5082de79ee9560a5946321ac55e896aa7fb3f177d218bef3f2dca530e209a857f0f066bf3296f5dc0742",
-+  "lightningcss-darwin-x64@npm:1.33.0": "132bdab8f7b66dc99730f1ccfcb882880e411420e3f9ca764c348c686112d75962d5d7e928f3bbce7088c1be168d00ea8d722fd909033b807eef191b5a2832c0",
-+  "lightningcss-freebsd-x64@npm:1.33.0": "05001395776e994ea1254dcc2613f06b44458ba33769e3a1679a0f577e43632af378cc1582f3bd1cb36e480d237066a371bc04233d6c84f8e2fe9979ab4a4032",
-+  "lightningcss-linux-arm-gnueabihf@npm:1.33.0": "d0f6d993846992cf6db80f2992d0b89ffddd65a8260bbe6a1534bde28510bcfa214e8831df9ccfef5ede006a6368de1649e1d96a3e122169286647b704e08f5f",
-+  "lightningcss-linux-arm64-gnu@npm:1.33.0": "278a5c553e15ed7645d3e83a3b1515060e98a8742b7008af28d610d6495a09368e73ed8b90bcb537b37249bfc2446ef5b9614b3626222f25153c538909488548",
-+  "lightningcss-linux-arm64-musl@npm:1.33.0": "7aa2a2ef42e8c713e6e8eb947bf64d5272c6fdbfca7b4eb3adde555357652be27cc0d84d6fef6266543c2d303943a4c4472679d1e258458119b159f0ca868ffe",
-+  "lightningcss-linux-x64-gnu@npm:1.33.0": "fa57a09af3340dc5f11fdbff820fbb7b08e306e69350a500b523c88f54c1e3a40b3785fed6043d69e2e18bacd4b72410518c9b817ee987c704a80851d9201e45",
-+  "lightningcss-linux-x64-musl@npm:1.33.0": "4b0cad846f8fbe4ec321a45ef9c0d02cf4277980ac34dcfc7b422b34381e7cb11512819401b01bf029d10aa0fb8a35906ce850ba38d9f43605917ccc9b0b5d4a",
-+  "lightningcss-win32-arm64-msvc@npm:1.33.0": "5e4b58d7a41fe3c37ce2af7b1a95c3722a6064a84fb6286ba2cf1106651223403b5a5863ecd3eb8fb9732480e612e30d786b859329391b0197dffc88ca18c953",
-+  "lightningcss-win32-x64-msvc@npm:1.33.0": "7beb4c8580f9ea45fea6d92a8de42f706c4935b2ca68f4f5163a2bd9f6ed1574f7e53686e4927883078b07a4063a9fffdc4b41968568354259066c7a70c156a4"
-+}
-diff --git a/pkgs/by-name/ed/edumeet-client/package.nix b/pkgs/by-name/ed/edumeet-client/package.nix
-new file mode 100644
-index 000000000000..783404a37493
---- /dev/null
-+++ b/pkgs/by-name/ed/edumeet-client/package.nix
-@@ -0,0 +1,86 @@
-+{
++  config,
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  replaceVars,
-+  nodejs,
-+  yarn-berry_4,
++  pkgs,
++  ...
 +}:
 +
 +let
-+  yarn-berry = yarn-berry_4;
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "edumeet-client";
-+  version = "4.2-20261209-stable";
++  cfg = config.services.edumeet;
++  settingsFormat = pkgs.formats.json { };
 +
-+  src = fetchFromGitHub {
-+    owner = "edumeet";
-+    repo = "edumeet-client";
-+    rev = "326b8622221401f55d198a69b8275c6e68ac54d0";
-+    hash = "sha256-DAW3fBq1P6/disT/Z3EuWRX2i5W5pxJYWPWBeIvb024=";
-+  };
++  stateDir = "/var/lib/edumeet";
++  generatedMediaSecret = "${stateDir}/media-secret";
++  generatedCert = "${stateDir}/media-node-cert.pem";
++  generatedKey = "${stateDir}/media-node-key.pem";
++  generatedJwtPrivateKey = "${stateDir}/mgmt-jwt-private.pem";
++  generatedJwtPublicKey = "${stateDir}/mgmt-jwt-public.pem";
++  generatedAdminPassword = "${stateDir}/mgmt-admin-password";
 +
-+  patches = [
-+    (replaceVars ./yarn-fix.patch {
-+      YARN_LOCKFILE_VERSION_PLACEHOLDER = yarn-berry.lockfileVersion;
-+    })
-+  ];
++  mediaSecretPath = if cfg.mediaSecretFile != null then cfg.mediaSecretFile else generatedMediaSecret;
++  mediaNodeCertPath =
++    if cfg.mediaNode.certFile != null then cfg.mediaNode.certFile else generatedCert;
++  mediaNodeKeyPath = if cfg.mediaNode.keyFile != null then cfg.mediaNode.keyFile else generatedKey;
++  jwtPrivateKeyPath =
++    if cfg.managementServer.jwtPrivateKeyFile != null then
++      cfg.managementServer.jwtPrivateKeyFile
++    else
++      generatedJwtPrivateKey;
++  jwtPublicKeyPath =
++    if cfg.managementServer.jwtPublicKeyFile != null then
++      cfg.managementServer.jwtPublicKeyFile
++    else
++      generatedJwtPublicKey;
++  adminPasswordPath =
++    if cfg.managementServer.adminPasswordFile != null then
++      cfg.managementServer.adminPasswordFile
++    else
++      generatedAdminPassword;
 +
-+  missingHashes = ./missing-hashes.json;
++  clientConfig = lib.recursiveUpdate (
++    {
++      loginEnabled = cfg.managementServer.enable;
++      productionPort = 443;
++    }
++    // lib.optionalAttrs cfg.managementServer.enable {
++      managementUrl = "https://${cfg.hostName}/mgmt";
++    }
++  ) cfg.client.settings;
 +
-+  offlineCache = yarn-berry.fetchYarnBerryDeps {
-+    inherit (finalAttrs) src missingHashes patches;
-+    hash = "sha256-4q52L0wZcMPfQFX4KFkI8gJAxtf5b5CcPG+tpyMX90M=";
-+  };
-+
-+  nativeBuildInputs = [
-+    nodejs
-+    yarn-berry
-+    yarn-berry.yarnBerryConfigHook
-+  ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    yarn run build
-+
-+    runHook postBuild
++  clientConfigFile = pkgs.writeText "edumeet-client-config.js" ''
++    var config = ${builtins.toJSON clientConfig};
 +  '';
 +
-+  doCheck = true;
-+
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    yarn test
-+
-+    runHook postCheck
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    cp -r build $out
-+
-+    runHook postInstall
-+  '';
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  passthru = {
-+    updateScript = {
-+      command = [ ./update.py ];
-+      supportedFeatures = [ "commit" ];
++  defaultRoomConfig = {
++    liveReload = false;
++    listenHost = cfg.roomServer.listenAddress;
++    listenPort = toString cfg.roomServer.port;
++    defaultRoomSettings = {
++      defaultRole = {
++        name = "Default";
++        description = "Default role";
++        permissions = [
++          { name = "SEND_CHAT"; }
++          { name = "SHARE_AUDIO"; }
++          { name = "SHARE_VIDEO"; }
++          { name = "SHARE_SCREEN"; }
++          { name = "SHARE_EXTRA_VIDEO"; }
++          { name = "SHARE_FILE"; }
++          { name = "CHANGE_ROOM"; }
++        ];
++      };
++      locked = false;
++    };
++    mediaNodes = lib.optionals cfg.mediaNode.enable [
++      {
++        hostname = cfg.mediaNode.listenAddress;
++        port = cfg.mediaNode.port;
++        secret = "";
++        ca = mediaNodeCertPath;
++        latitude = cfg.mediaNode.latitude;
++        longitude = cfg.mediaNode.longitude;
++      }
++    ];
++  }
++  // lib.optionalAttrs cfg.managementServer.enable {
++    managementService = {
++      host = "http://${cfg.managementServer.listenAddress}:${toString cfg.managementServer.port}";
++      jwtPublicKeys = [ ];
 +    };
 +  };
 +
-+  meta = {
-+    description = "Web client for eduMEET WebRTC meeting service";
-+    homepage = "https://github.com/edumeet/edumeet-client";
-+    license = lib.licenses.mit;
-+    maintainers = [ ];
-+    platforms = lib.platforms.all;
++  baseRoomConfigFile = settingsFormat.generate "edumeet-room-server-config.json" (
++    lib.recursiveUpdate defaultRoomConfig cfg.roomServer.settings
++  );
++
++  defaultManagementConfig = {
++    host = cfg.managementServer.listenAddress;
++    port = cfg.managementServer.port;
++    public = "${cfg.managementServer.package}/lib/edumeet-management-server/public";
++    origins = [
++      "https://${cfg.hostName}"
++      "http://${cfg.hostName}"
++    ];
++    paginate = {
++      default = 100;
++      max = 1000;
++    };
++    postgresql = {
++      client = "pg";
++    }
++    // lib.optionalAttrs cfg.managementServer.database.createLocally {
++      connection = {
++        host = "/run/postgresql";
++        database = "edumeet";
++        user = "edumeet";
++      };
++    };
++    authentication = {
++      entity = "user";
++      service = "users";
++      secret = "";
++      authStrategies = [
++        "jwt"
++        "local"
++        "oauth"
++      ];
++      jwtOptions = {
++        header = {
++          typ = "access";
++        };
++        audience = "https://${cfg.hostName}/";
++        algorithm = "RS256";
++        expiresIn = "1d";
++      };
++      local = {
++        usernameField = "email";
++        passwordField = "password";
++      };
++      oauth = {
++        defaults = {
++          state = true;
++          nonce = true;
++          origin = "https://${cfg.hostName}/mgmt";
++        };
++        tenant = {
++          oauth = 2;
++        };
++      };
++    };
 +  };
-+})
-diff --git a/pkgs/by-name/ed/edumeet-client/update.py b/pkgs/by-name/ed/edumeet-client/update.py
-new file mode 100755
-index 000000000000..28e5b99533f5
---- /dev/null
-+++ b/pkgs/by-name/ed/edumeet-client/update.py
-@@ -0,0 +1,265 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i python3 -p python3 nix-update nixfmt git
 +
-+"""Lock-step updater for the eduMEET core packages pinned to edumeet/edumeet *-stable releases."""
++  baseManagementConfigFile = settingsFormat.generate "edumeet-management-server-config.json" (
++    lib.recursiveUpdate defaultManagementConfig cfg.managementServer.settings
++  );
++in
++{
++  options.services.edumeet = {
++    enable = lib.mkEnableOption "eduMEET WebRTC meeting service";
 +
-+import base64
-+import configparser
-+import hashlib
-+import io
-+import json
-+import os
-+import re
-+import subprocess
-+import sys
-+import tarfile
-+import urllib.request
-+from pathlib import Path
++    hostName = lib.mkOption {
++      type = lib.types.str;
++      example = "meet.example.org";
++      description = ''
++        FQDN of the eduMEET instance.
++      '';
++    };
 +
-+PACKAGES = (
-+    "edumeet-client",
-+    "edumeet-room-server",
-+    "edumeet-media-node",
-+    "edumeet-management-server",
-+)
++    openFirewall = lib.mkEnableOption "opening the eduMEET media node WebRTC port range in the firewall";
 +
-+UPSTREAM_UMBRELLA_REPO = "https://github.com/edumeet/edumeet.git"
-+STABLE_TAG_RE = re.compile(r"^refs/tags/((?:\d+\.)+\d+)-(\d{8})-stable$")
-+SEMVER_RE = re.compile(r'version = "([^"]+)";')
-+REV_RE = re.compile(r'rev = "([^"]+)";')
-+HASH_RE = re.compile(r'hash = "([^"]+)";')
-+HEX40_RE = re.compile(r"^[0-9a-f]{40}$")
-+SKIP_WRAPS = {"catch2.wrap", "wingetopt.wrap"}
++    mediaSecretFile = lib.mkOption {
++      type = lib.types.nullOr lib.types.path;
++      default = null;
++      description = ''
++        Path to a file containing the shared secret between the room server and
++        media node. When `null`, a random secret is generated on first start in
++        {file}`/var/lib/edumeet/media-secret`.
++      '';
++    };
 +
++    client = {
++      package = lib.mkPackageOption pkgs "edumeet-client" { };
 +
-+def log(msg: str) -> None:
-+    print(msg, file=sys.stderr, flush=True)
++      settings = lib.mkOption {
++        type = lib.types.attrs;
++        default = { };
++        example = lib.literalExpression ''
++          {
++            title = "eduMEET";
++            simulcast = true;
++          }
++        '';
++        description = ''
++          Settings written to `var config = ...;` in {file}`/config/config.js`
++          when {option}`services.edumeet.nginx.enable` is enabled.
++        '';
++      };
++    };
 +
++    roomServer = {
++      enable = lib.mkOption {
++        type = lib.types.bool;
++        default = true;
++        description = "Whether to enable the eduMEET room signaling server.";
++      };
 +
-+def http_get(url: str, headers: dict[str, str] | None = None) -> bytes:
-+    req = urllib.request.Request(url, headers=headers or {})
-+    with urllib.request.urlopen(req, timeout=60) as resp:
-+        return resp.read()
++      package = lib.mkPackageOption pkgs "edumeet-room-server" { };
 +
++      listenAddress = lib.mkOption {
++        type = lib.types.str;
++        default = "127.0.0.1";
++        description = "IP address on which the room server listens.";
++      };
 +
-+def http_get_json(url: str, headers: dict[str, str] | None = None) -> dict:
-+    return json.loads(http_get(url, headers=headers).decode("utf-8"))
++      port = lib.mkOption {
++        type = lib.types.port;
++        default = 8443;
++        description = "Port on which the room server listens.";
++      };
 +
++      settings = lib.mkOption {
++        type = settingsFormat.type;
++        default = { };
++        description = ''
++          Additional configuration merged into the room server's {file}`config.json`.
++        '';
++      };
++    };
 +
-+def get_latest_stable_tag() -> str:
-+    out = subprocess.check_output(
-+        ["git", "ls-remote", "--tags", UPSTREAM_UMBRELLA_REPO, "refs/tags/*-stable"],
-+        text=True,
-+    )
-+    candidates: list[tuple[tuple[tuple[int, ...], str], str]] = []
-+    for line in out.splitlines():
-+        parts = line.split("\t", 1)
-+        if len(parts) != 2:
-+            continue
-+        m = STABLE_TAG_RE.match(parts[1])
-+        if m:
-+            ver_tuple = tuple(int(x) for x in m.group(1).split("."))
-+            date_str = m.group(2)
-+            candidates.append(((ver_tuple, date_str), f"{m.group(1)}-{date_str}-stable"))
-+    if not candidates:
-+        raise RuntimeError(f"No *-stable tags found on {UPSTREAM_UMBRELLA_REPO}")
-+    candidates.sort(key=lambda item: item[0])
-+    return candidates[-1][1]
++    mediaNode = {
++      enable = lib.mkOption {
++        type = lib.types.bool;
++        default = true;
++        description = "Whether to enable the eduMEET media node SFU service.";
++      };
 +
++      package = lib.mkPackageOption pkgs "edumeet-media-node" { };
 +
-+def get_docker_revision(repo: str, tag: str) -> str:
-+    token_data = http_get_json(
-+        f"https://auth.docker.io/token?service=registry.docker.io&scope=repository:edumeet/{repo}:pull"
-+    )
-+    auth_header = {"Authorization": f"Bearer {token_data['token']}"}
-+    manifest = http_get_json(
-+        f"https://registry-1.docker.io/v2/edumeet/{repo}/manifests/{tag}",
-+        headers={
-+            **auth_header,
-+            "Accept": ", ".join(
-+                [
-+                    "application/vnd.oci.image.index.v1+json",
-+                    "application/vnd.docker.distribution.manifest.list.v2+json",
-+                    "application/vnd.oci.image.manifest.v1+json",
-+                    "application/vnd.docker.distribution.manifest.v2+json",
-+                ]
-+            ),
-+        },
-+    )
-+    manifests = manifest.get("manifests")
-+    if manifests:
-+        digest = manifests[0]["digest"]
-+        manifest = http_get_json(
-+            f"https://registry-1.docker.io/v2/edumeet/{repo}/manifests/{digest}",
-+            headers={
-+                **auth_header,
-+                "Accept": ", ".join(
-+                    [
-+                        "application/vnd.oci.image.manifest.v1+json",
-+                        "application/vnd.docker.distribution.manifest.v2+json",
-+                    ]
-+                ),
-+            },
-+        )
-+    config_digest = manifest["config"]["digest"]
-+    config = http_get_json(
-+        f"https://registry-1.docker.io/v2/edumeet/{repo}/blobs/{config_digest}",
-+        headers=auth_header,
-+    )
-+    rev = config.get("config", {}).get("Labels", {}).get("org.opencontainers.image.revision", "")
-+    if not HEX40_RE.match(rev):
-+        raise RuntimeError(
-+            f"Invalid or missing org.opencontainers.image.revision for edumeet/{repo}:{tag}: {rev!r}"
-+        )
-+    return rev
++      listenAddress = lib.mkOption {
++        type = lib.types.str;
++        default = "127.0.0.1";
++        description = "IP address on which the media node HTTPS control socket listens.";
++      };
 +
++      port = lib.mkOption {
++        type = lib.types.port;
++        default = 3000;
++        description = "Port on which the media node HTTPS control socket listens.";
++      };
 +
-+def extract_attr(text: str, pattern: re.Pattern[str], label: str, path: Path) -> str:
-+    m = pattern.search(text)
-+    if not m:
-+        raise RuntimeError(f"Could not find {label} in {path}")
-+    return m.group(1)
++      ip = lib.mkOption {
++        type = lib.types.str;
++        default = "127.0.0.1";
++        description = ''
++          IPv4 address used by mediasoup to bind WebRTC transports.
++        '';
++      };
 +
++      announcedIp = lib.mkOption {
++        type = lib.types.nullOr lib.types.str;
++        default = null;
++        description = ''
++          Public IPv4 address announced to WebRTC clients when behind NAT.
++        '';
++      };
 +
-+def replace_first(text: str, pattern: re.Pattern[str], replacement: str, path: Path) -> str:
-+    new_text, count = pattern.subn(replacement, text, count=1)
-+    if count != 1:
-+        raise RuntimeError(f"Expected 1 replacement for {pattern.pattern} in {path}, got {count}")
-+    return new_text
++      rtcMinPort = lib.mkOption {
++        type = lib.types.port;
++        default = 40000;
++        description = "Lower bound of the mediasoup WebRTC UDP/TCP port range.";
++      };
 +
++      rtcMaxPort = lib.mkOption {
++        type = lib.types.port;
++        default = 40249;
++        description = "Upper bound of the mediasoup WebRTC UDP/TCP port range.";
++      };
 +
-+def update_mediasoup_worker(pkg_dir: Path, media_node_rev: str) -> list[str]:
-+    yarn_lock = http_get(
-+        f"https://raw.githubusercontent.com/edumeet/edumeet-media-node/{media_node_rev}/yarn.lock"
-+    ).decode("utf-8")
-+    m = re.search(r'^"mediasoup@npm:[^"]+":\r?\n\s+version:\s+(\S+)', yarn_lock, re.MULTILINE)
-+    if not m:
-+        raise RuntimeError("Could not find resolved mediasoup version in edumeet-media-node/yarn.lock")
-+    new_ms_ver = m.group(1)
++      latitude = lib.mkOption {
++        type = lib.types.float;
++        default = 0.0;
++        description = "Media node geographic latitude advertised to the room server.";
++      };
 +
-+    worker_nix = pkg_dir / "mediasoup-worker.nix"
-+    worker_text = worker_nix.read_text(encoding="utf-8")
-+    old_ms_ver = extract_attr(worker_text, SEMVER_RE, "mediasoup-worker version", worker_nix)
-+    if old_ms_ver == new_ms_ver:
-+        return []
++      longitude = lib.mkOption {
++        type = lib.types.float;
++        default = 0.0;
++        description = "Media node geographic longitude advertised to the room server.";
++      };
 +
-+    log(f"Updating mediasoup-worker: {old_ms_ver} -> {new_ms_ver}")
-+    tgz_bytes = http_get(f"https://registry.npmjs.org/mediasoup/-/mediasoup-{new_ms_ver}.tgz")
-+    sri_hash = "sha256-" + base64.b64encode(hashlib.sha256(tgz_bytes).digest()).decode("ascii")
++      certFile = lib.mkOption {
++        type = lib.types.nullOr lib.types.path;
++        default = null;
++        description = ''
++          Path to the TLS certificate file for the media node control socket.
++          When `null`, a self-signed certificate is generated on first start.
++        '';
++      };
 +
-+    entries = []
-+    with tarfile.open(fileobj=io.BytesIO(tgz_bytes), mode="r:gz") as tf:
-+        for member in sorted(tf.getmembers(), key=lambda x: x.name):
-+            if not (member.name.startswith("package/worker/subprojects/") and member.name.endswith(".wrap")):
-+                continue
-+            wrap_name = member.name.rsplit("/", 1)[-1]
-+            if wrap_name in SKIP_WRAPS:
-+                continue
-+            cp = configparser.ConfigParser()
-+            extracted = tf.extractfile(member)
-+            if extracted is None:
-+                continue
-+            cp.read_string(extracted.read().decode("utf-8"))
-+            sec = cp["wrap-file"]
-+            entries.append(
-+                {
-+                    "url": sec["source_url"],
-+                    "name": sec["source_filename"],
-+                    "sha256": sec["source_hash"],
-+                }
-+            )
-+            if "patch_url" in sec:
-+                entries.append(
-+                    {
-+                        "url": sec["patch_url"],
-+                        "name": sec["patch_filename"],
-+                        "sha256": sec["patch_hash"],
-+                    }
-+                )
++      keyFile = lib.mkOption {
++        type = lib.types.nullOr lib.types.path;
++        default = null;
++        description = ''
++          Path to the TLS private key file for the media node control socket.
++          Must be set whenever {option}`services.edumeet.mediaNode.certFile` is set.
++        '';
++      };
 +
-+    subprojects_json = pkg_dir / "mediasoup-subprojects.json"
-+    subprojects_json.write_text(json.dumps(entries, indent=2) + "\n", encoding="utf-8")
++      extraArgs = lib.mkOption {
++        type = lib.types.listOf lib.types.str;
++        default = [ ];
++        description = "Extra command-line arguments passed to `edumeet-media-node`.";
++      };
++    };
 +
-+    worker_text = replace_first(worker_text, SEMVER_RE, f'version = "{new_ms_ver}";', worker_nix)
-+    worker_text = replace_first(worker_text, HASH_RE, f'hash = "{sri_hash}";', worker_nix)
-+    worker_nix.write_text(worker_text, encoding="utf-8")
-+    return [str(worker_nix), str(subprojects_json)]
++    managementServer = {
++      enable = lib.mkEnableOption "eduMEET management server";
 +
++      package = lib.mkPackageOption pkgs "edumeet-management-server" { };
 +
-+def main() -> None:
-+    nixpkgs_root = Path(__file__).resolve().parents[4]
-+    client_nix = nixpkgs_root / "pkgs/by-name/ed/edumeet-client/package.nix"
-+    current_version = extract_attr(
-+        client_nix.read_text(encoding="utf-8"),
-+        SEMVER_RE,
-+        "version",
-+        client_nix,
-+    )
++      listenAddress = lib.mkOption {
++        type = lib.types.str;
++        default = "127.0.0.1";
++        description = "IP address on which the management server listens.";
++      };
 +
-+    latest_tag = get_latest_stable_tag()
-+    if latest_tag == current_version:
-+        log(f"edumeet is already at {latest_tag}")
-+        if os.environ.get("UPDATE_NIX_ATTR_PATH"):
-+            print("[]")
-+        return
++      port = lib.mkOption {
++        type = lib.types.port;
++        default = 3030;
++        description = "Port on which the management server listens.";
++      };
 +
-+    log(f"Found new eduMEET rolling release tag: {current_version} -> {latest_tag}")
-+    revisions = {pkg: get_docker_revision(pkg, latest_tag) for pkg in PACKAGES}
++      database = {
++        createLocally = lib.mkOption {
++          type = lib.types.bool;
++          default = true;
++          description = ''
++            Whether to configure a local PostgreSQL database automatically.
++          '';
++        };
 +
-+    child_env = {k: v for k, v in os.environ.items() if not k.startswith("UPDATE_NIX_")}
-+    changes = []
-+    nix_files_to_format: list[str] = []
++        connectionFile = lib.mkOption {
++          type = lib.types.nullOr lib.types.path;
++          default = null;
++          description = ''
++            Path to a file containing a PostgreSQL connection URI when
++            {option}`services.edumeet.managementServer.database.createLocally` is false.
++          '';
++        };
++      };
 +
-+    for pkg in PACKAGES:
-+        pkg_dir = nixpkgs_root / "pkgs/by-name/ed" / pkg
-+        pkg_nix = pkg_dir / "package.nix"
-+        text = pkg_nix.read_text(encoding="utf-8")
-+        old_pkg_version = extract_attr(text, SEMVER_RE, "version", pkg_nix)
++      jwtPrivateKeyFile = lib.mkOption {
++        type = lib.types.nullOr lib.types.path;
++        default = null;
++        description = ''
++          Path to a PKCS#8 RSA private key PEM used by the management server to
++          sign JWTs. When `null`, an RS256 keypair is generated on first start.
++        '';
++      };
 +
-+        text = replace_first(text, SEMVER_RE, f'version = "{latest_tag}";', pkg_nix)
-+        text = replace_first(text, REV_RE, f'rev = "{revisions[pkg]}";', pkg_nix)
-+        pkg_nix.write_text(text, encoding="utf-8")
++      jwtPublicKeyFile = lib.mkOption {
++        type = lib.types.nullOr lib.types.path;
++        default = null;
++        description = ''
++          Path to the RSA public key PEM matching
++          {option}`services.edumeet.managementServer.jwtPrivateKeyFile`.
++        '';
++      };
 +
-+        extra_files: list[str] = []
-+        if pkg == "edumeet-media-node":
-+            extra_files.extend(update_mediasoup_worker(pkg_dir, revisions[pkg]))
++      adminUsername = lib.mkOption {
++        type = lib.types.str;
++        default = "edumeet-admin@localhost";
++        description = ''
++          Management server local account used by the room server to query managed rooms and tenants.
++        '';
++      };
 +
-+        log(f"Running nix-update --version=skip {pkg} (rev {revisions[pkg]})")
-+        subprocess.run(
-+            ["nix-update", "--version=skip", pkg],
-+            cwd=nixpkgs_root,
-+            env=child_env,
-+            stdout=sys.stderr,
-+            check=True,
-+        )
++      adminPasswordFile = lib.mkOption {
++        type = lib.types.nullOr lib.types.path;
++        default = null;
++        description = ''
++          Path to a file containing the password for
++          {option}`services.edumeet.managementServer.adminUsername`.
++          When `null`, a random password is generated on first start in
++          {file}`/var/lib/edumeet/mgmt-admin-password` and applied via `edumeet-management-set-password`.
++        '';
++      };
 +
-+        pkg_files = [str(pkg_nix)]
-+        missing_hashes = pkg_dir / "missing-hashes.json"
-+        if missing_hashes.exists():
-+            pkg_files.append(str(missing_hashes))
-+        pkg_files.extend(extra_files)
-+        nix_files_to_format.extend(f for f in pkg_files if f.endswith(".nix"))
++      settings = lib.mkOption {
++        type = settingsFormat.type;
++        default = { };
++        description = ''
++          Additional configuration merged into the management server's {file}`default.json`.
++        '';
++      };
++    };
 +
-+        changes.append(
++    nginx = {
++      enable = lib.mkOption {
++        type = lib.types.bool;
++        default = true;
++        description = ''
++          Whether to configure an nginx virtual host for {option}`services.edumeet.hostName`.
++        '';
++      };
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    assertions = [
++      {
++        assertion = (cfg.mediaNode.certFile == null) == (cfg.mediaNode.keyFile == null);
++        message = "services.edumeet.mediaNode.certFile and keyFile must either both be set or both be null.";
++      }
++      {
++        assertion =
++          !cfg.managementServer.enable
++          || (
++            (cfg.managementServer.jwtPrivateKeyFile == null) == (cfg.managementServer.jwtPublicKeyFile == null)
++          );
++        message = "services.edumeet.managementServer.jwtPrivateKeyFile and jwtPublicKeyFile must either both be set or both be null.";
++      }
++      {
++        assertion =
++          !cfg.managementServer.enable
++          || cfg.managementServer.database.createLocally
++          || cfg.managementServer.database.connectionFile != null
++          || (cfg.managementServer.settings ? postgresql);
++        message = "services.edumeet.managementServer needs database.createLocally = true, database.connectionFile, or settings.postgresql configured.";
++      }
++    ];
++
++    users.users.edumeet = {
++      isSystemUser = true;
++      group = "edumeet";
++    };
++    users.groups.edumeet = { };
++
++    services.postgresql =
++      lib.mkIf (cfg.managementServer.enable && cfg.managementServer.database.createLocally)
++        {
++          enable = true;
++          ensureUsers = [
 +            {
-+                "attrPath": pkg,
-+                "oldVersion": old_pkg_version,
-+                "newVersion": latest_tag,
-+                "files": pkg_files,
-+                "commitBody": f"https://github.com/edumeet/edumeet/releases/tag/{latest_tag}",
++              name = "edumeet";
++              ensureDBOwnership = true;
 +            }
-+        )
++          ];
++          ensureDatabases = [ "edumeet" ];
++        };
 +
-+    subprocess.run(
-+        ["nixfmt", *nix_files_to_format],
-+        cwd=nixpkgs_root,
-+        stdout=sys.stderr,
-+        check=True,
-+    )
++    systemd.services.edumeet-setup = {
++      description = "eduMEET key and secret initialization";
++      wantedBy = [ "multi-user.target" ];
++      path = [ pkgs.openssl ];
++      serviceConfig = {
++        Type = "oneshot";
++        RemainAfterExit = true;
++        StateDirectory = "edumeet";
++        StateDirectoryMode = "0750";
++        User = "root";
++        Group = "edumeet";
++      };
++      script = ''
++        install -d -m 0750 -o root -g edumeet ${stateDir}
++        ${lib.optionalString (cfg.mediaSecretFile == null) ''
++          if [ ! -s ${generatedMediaSecret} ]; then
++            umask 027
++            openssl rand -hex 32 > ${generatedMediaSecret}
++            chown root:edumeet ${generatedMediaSecret}
++            chmod 0640 ${generatedMediaSecret}
++          fi
++        ''}
++        ${lib.optionalString (cfg.mediaNode.enable && cfg.mediaNode.certFile == null) ''
++          if [ ! -s ${generatedCert} ] || [ ! -s ${generatedKey} ]; then
++            umask 027
++            openssl req -x509 -newkey rsa:2048 -nodes -days 3650 \
++              -keyout ${generatedKey} \
++              -out ${generatedCert} \
++              -subj "/CN=${cfg.mediaNode.ip}" \
++              -addext "subjectAltName=IP:${cfg.mediaNode.ip},IP:127.0.0.1,DNS:localhost"
++            chown root:edumeet ${generatedKey} ${generatedCert}
++            chmod 0640 ${generatedKey}
++            chmod 0644 ${generatedCert}
++          fi
++        ''}
++        ${lib.optionalString (cfg.managementServer.enable && cfg.managementServer.jwtPrivateKeyFile == null)
++          ''
++            if [ ! -s ${generatedJwtPrivateKey} ] || [ ! -s ${generatedJwtPublicKey} ]; then
++              umask 027
++              openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out ${generatedJwtPrivateKey}
++              openssl pkey -in ${generatedJwtPrivateKey} -pubout -out ${generatedJwtPublicKey}
++              chown root:edumeet ${generatedJwtPrivateKey} ${generatedJwtPublicKey}
++              chmod 0640 ${generatedJwtPrivateKey}
++              chmod 0644 ${generatedJwtPublicKey}
++            fi
++          ''
++        }
++        ${lib.optionalString (cfg.managementServer.enable && cfg.managementServer.adminPasswordFile == null)
++          ''
++            if [ ! -s ${generatedAdminPassword} ]; then
++              umask 027
++              openssl rand -hex 24 | tr -d '\n' > ${generatedAdminPassword}
++              chown root:edumeet ${generatedAdminPassword}
++              chmod 0640 ${generatedAdminPassword}
++            fi
++          ''
++        }
++      '';
++    };
 +
-+    if os.environ.get("UPDATE_NIX_ATTR_PATH"):
-+        print(json.dumps(changes))
++    systemd.services.edumeet-media-node = lib.mkIf cfg.mediaNode.enable {
++      description = "eduMEET media node";
++      wantedBy = [ "multi-user.target" ];
++      after = [
++        "network.target"
++        "edumeet-setup.service"
++      ];
++      requires = [ "edumeet-setup.service" ];
++      serviceConfig = {
++        User = "edumeet";
++        Group = "edumeet";
++        Restart = "on-failure";
++        RestartSec = "5s";
++        PrivateTmp = true;
++        LoadCredential = [
++          "media-secret:${mediaSecretPath}"
++          "media-node-cert:${mediaNodeCertPath}"
++          "media-node-key:${mediaNodeKeyPath}"
++        ];
++      };
++      script = ''
++        export MEDIA_SECRET
++        MEDIA_SECRET="$(<"$CREDENTIALS_DIRECTORY/media-secret")"
++        exec ${lib.getExe cfg.mediaNode.package} \
++          --listenHost ${lib.escapeShellArg cfg.mediaNode.listenAddress} \
++          --listenPort ${toString cfg.mediaNode.port} \
++          --ip ${lib.escapeShellArg cfg.mediaNode.ip} \
++          ${
++            lib.optionalString (
++              cfg.mediaNode.announcedIp != null
++            ) "--announcedIp ${lib.escapeShellArg cfg.mediaNode.announcedIp}"
++          } \
++          --rtcMinPort ${toString cfg.mediaNode.rtcMinPort} \
++          --rtcMaxPort ${toString cfg.mediaNode.rtcMaxPort} \
++          --cert "$CREDENTIALS_DIRECTORY/media-node-cert" \
++          --key "$CREDENTIALS_DIRECTORY/media-node-key" \
++          ${lib.escapeShellArgs cfg.mediaNode.extraArgs}
++      '';
++    };
 +
++    systemd.services.edumeet-management-server = lib.mkIf cfg.managementServer.enable {
++      description = "eduMEET management server";
++      wantedBy = [ "multi-user.target" ];
++      after = [
++        "network.target"
++        "edumeet-setup.service"
++      ]
++      ++ lib.optionals cfg.managementServer.database.createLocally [ "postgresql.target" ];
++      requires = [
++        "edumeet-setup.service"
++      ]
++      ++ lib.optionals cfg.managementServer.database.createLocally [ "postgresql.target" ];
++      path = [ pkgs.jq ];
++      environment = {
++        NODE_CONFIG_DIR = "/run/edumeet-management-server";
++        NODE_TLS_REJECT_UNAUTHORIZED = "1";
++        MGMT_URL = "https://${cfg.hostName}/mgmt";
++      };
++      serviceConfig = {
++        User = "edumeet";
++        Group = "edumeet";
++        Restart = "on-failure";
++        RestartSec = "5s";
++        RuntimeDirectory = "edumeet-management-server";
++        RuntimeDirectoryMode = "0700";
++        StateDirectory = "edumeet-management-server";
++        StateDirectoryMode = "0700";
++        PrivateTmp = true;
++        LoadCredential = [
++          "jwt-private-key:${jwtPrivateKeyPath}"
++          "mgmt-admin-password:${adminPasswordPath}"
++        ]
++        ++ lib.optionals (cfg.managementServer.database.connectionFile != null) [
++          "db-connection:${cfg.managementServer.database.connectionFile}"
++        ];
++      };
++      preStart = ''
++        tmp="$(mktemp)"
++        jq --rawfile secret "$CREDENTIALS_DIRECTORY/jwt-private-key" \
++          '.authentication.secret = $secret' \
++          ${baseManagementConfigFile} > "$tmp"
++        ${lib.optionalString (cfg.managementServer.database.connectionFile != null) ''
++          jq --rawfile conn "$CREDENTIALS_DIRECTORY/db-connection" \
++            '.postgresql.connection = ($conn | rtrimstr("\n"))' \
++            "$tmp" > "$tmp.db"
++          mv "$tmp.db" "$tmp"
++        ''}
++        mv "$tmp" /run/edumeet-management-server/default.json
++        chmod 0600 /run/edumeet-management-server/default.json
++        ${lib.getExe' cfg.managementServer.package "edumeet-management-migrate"}
++        marker="/var/lib/edumeet-management-server/.admin-password-initialized"
++        if [ ! -e "$marker" ] || [ "$CREDENTIALS_DIRECTORY/mgmt-admin-password" -nt "$marker" ]; then
++          printf '%s\n' "$(tr -d '\n' < "$CREDENTIALS_DIRECTORY/mgmt-admin-password")" | \
++            ${lib.getExe' cfg.managementServer.package "edumeet-management-set-password"} ${lib.escapeShellArg cfg.managementServer.adminUsername}
++          touch "$marker"
++        fi
++      '';
++      serviceConfig.ExecStart = lib.getExe cfg.managementServer.package;
++    };
 +
-+if __name__ == "__main__":
-+    main()
-diff --git a/pkgs/by-name/ed/edumeet-client/yarn-fix.patch b/pkgs/by-name/ed/edumeet-client/yarn-fix.patch
-new file mode 100644
-index 000000000000..00f25e6b1c49
---- /dev/null
-+++ b/pkgs/by-name/ed/edumeet-client/yarn-fix.patch
-@@ -0,0 +1,9 @@
-+--- a/yarn.lock
-++++ b/yarn.lock
-+@@ -2,5 +2,5 @@
-+ # Manual changes might be lost - proceed with caution!
-+ 
-+ __metadata:
-+-  version: 8
-++  version: @YARN_LOCKFILE_VERSION_PLACEHOLDER@
-+   cacheKey: 10c0
++    systemd.services.edumeet-room-server = lib.mkIf cfg.roomServer.enable {
++      description = "eduMEET room server";
++      wantedBy = [ "multi-user.target" ];
++      after = [
++        "network.target"
++        "edumeet-setup.service"
++      ]
++      ++ lib.optional cfg.mediaNode.enable "edumeet-media-node.service"
++      ++ lib.optional cfg.managementServer.enable "edumeet-management-server.service";
++      requires = [ "edumeet-setup.service" ];
++      path = [ pkgs.jq ];
++      environment = {
++        CONFIG_FILE = "/run/edumeet-room-server/config.json";
++        NODE_TLS_REJECT_UNAUTHORIZED = "1";
++      };
++      serviceConfig = {
++        User = "edumeet";
++        Group = "edumeet";
++        Restart = "on-failure";
++        RestartSec = "5s";
++        RuntimeDirectory = "edumeet-room-server";
++        RuntimeDirectoryMode = "0700";
++        PrivateTmp = true;
++        LoadCredential =
++          lib.optionals cfg.mediaNode.enable [ "media-secret:${mediaSecretPath}" ]
++          ++ lib.optionals cfg.managementServer.enable [
++            "jwt-public-key:${jwtPublicKeyPath}"
++            "mgmt-admin-password:${adminPasswordPath}"
++          ];
++      };
++      preStart = ''
++        cp ${baseRoomConfigFile} /run/edumeet-room-server/config.json
++        chmod 0600 /run/edumeet-room-server/config.json
++        ${lib.optionalString cfg.mediaNode.enable ''
++          tmp="$(mktemp)"
++          jq --rawfile secret "$CREDENTIALS_DIRECTORY/media-secret" \
++            '.mediaNodes[0].secret = ($secret | rtrimstr("\n"))' \
++            /run/edumeet-room-server/config.json > "$tmp"
++          mv "$tmp" /run/edumeet-room-server/config.json
++        ''}
++        ${lib.optionalString cfg.managementServer.enable ''
++          tmp="$(mktemp)"
++          jq --rawfile pub "$CREDENTIALS_DIRECTORY/jwt-public-key" \
++            '.managementService.jwtPublicKeys = [$pub]' \
++            /run/edumeet-room-server/config.json > "$tmp"
++          mv "$tmp" /run/edumeet-room-server/config.json
++        ''}
++      '';
++      script = ''
++        ${lib.optionalString cfg.managementServer.enable ''
++          export MANAGEMENT_USERNAME=${lib.escapeShellArg cfg.managementServer.adminUsername}
++          export MANAGEMENT_PASSWORD
++          MANAGEMENT_PASSWORD="$(tr -d '\n' < "$CREDENTIALS_DIRECTORY/mgmt-admin-password")"
++        ''}
++        exec ${lib.getExe cfg.roomServer.package}
++      '';
++    };
++
++    networking.firewall = lib.mkIf (cfg.openFirewall && cfg.mediaNode.enable) {
++      allowedTCPPortRanges = [
++        {
++          from = cfg.mediaNode.rtcMinPort;
++          to = cfg.mediaNode.rtcMaxPort;
++        }
++      ];
++      allowedUDPPortRanges = [
++        {
++          from = cfg.mediaNode.rtcMinPort;
++          to = cfg.mediaNode.rtcMaxPort;
++        }
++      ];
++    };
++
++    services.nginx = lib.mkIf cfg.nginx.enable {
++      enable = lib.mkDefault true;
++      virtualHosts.${cfg.hostName} = {
++        root = cfg.client.package;
++
++        locations = {
++          "= /config/config.js" = {
++            alias = clientConfigFile;
++            extraConfig = ''
++              add_header Cache-Control "no-store";
++            '';
++          };
++
++          "= /index.html" = {
++            extraConfig = ''
++              add_header Cache-Control "no-store";
++              try_files $uri =404;
++            '';
++          };
++
++          "/" = {
++            tryFiles = "$uri $uri/ /index.html";
++            extraConfig = ''
++              add_header Cache-Control "no-store";
++            '';
++          };
++        }
++        // lib.optionalAttrs cfg.roomServer.enable {
++          "/socket.io/" = {
++            proxyPass = "http://${cfg.roomServer.listenAddress}:${toString cfg.roomServer.port}";
++            proxyWebsockets = true;
++          };
++        }
++        // lib.optionalAttrs cfg.managementServer.enable {
++          "/mgmt/" = {
++            proxyPass = "http://${cfg.managementServer.listenAddress}:${toString cfg.managementServer.port}/";
++            proxyWebsockets = true;
++          };
++          "= /mgmt".return = "301 /mgmt/";
++          "/auth/" = {
++            proxyPass = "http://${cfg.managementServer.listenAddress}:${toString cfg.managementServer.port}";
++          };
++        };
++      };
++    };
++  };
++
++  meta.maintainers = [ ];
++}
