@@ -1,18 +1,37 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] redisinsight: 3.6.0 -> 3.12.0
-Date: Tue, 15 Dec 2026 08:47:47 +0000
-Message-ID: <553443.r6347358643@nixpkgs.nixlore.dev>
-In-Reply-To: <553443@nixpkgs.nixlore.dev>
-References: <553443@nixpkgs.nixlore.dev>
+Date: Fri, 18 Dec 2026 22:57:53 +0000
+Message-ID: <553443.rc4984307620@nixpkgs.nixlore.dev>
+In-Reply-To: <553443.patch.deffc3753170@nixpkgs.nixlore.dev>
+References: <553443@nixpkgs.nixlore.dev> <553443.patch.deffc3753170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553443#pullrequestreview-6347358643
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553443#discussion_r4984307620
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215084747.6xbBkdP_XIkjABvt-EHVId0B09cZl8vlsPlxX5Ac2Y8@z>
+Message-ID: <20261218225753.StEkYOWS3YZAaQDWuz9L0YHeLmoCeMUqYRXiUInJgf0@z>
 
-Approved.
+> diff --git a/pkgs/by-name/re/redisinsight/package.nix b/pkgs/by-name/re/redisinsight/package.nix
+> @@ -83,28 +74,18 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    rm -r "$npm_config_cache"
+>      cd redisinsight
+> -    yarnOfflineCache="$innerOfflineCache" yarnConfigHook
+> -    cd api
+> -    yarnOfflineCache="$apiOfflineCache" yarnConfigHook
+> -    cd ../..
+> +    npmDeps="$innerOfflineCache" npmConfigHook
+> +    npm run postinstall
 
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+`better-sqlite3` doesn't get built and uses prebuilt binaries. This crashes `redisinsight` with `libstdc++.so.6: cannot open shared object file`. We should build it explicitly
+
+```suggestion
+
+    pushd node_modules/better-sqlite3
+    rm -r prebuilds
+    node "$npm_config_node_gyp" rebuild --release --nodedir=${electron.headers}
+    popd
+
+```
