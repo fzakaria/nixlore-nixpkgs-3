@@ -1,162 +1,63 @@
-From: "MithicSpirit" <rpc01234@gmail.com>
+From: "novmar" <novmar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] raddebugger: init at 0.9.30-alpha
-Date: Fri, 02 Oct 2026 03:28:17 +0000
-Message-ID: <569274.patch.e3d17ecf998b@nixpkgs.nixlore.dev>
-In-Reply-To: <569274@nixpkgs.nixlore.dev>
-References: <569274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/jitsi-meet: drop prosody modules removed upstream
+Date: Fri, 18 Dec 2026 21:18:25 +0000
+Message-ID: <604412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569274/commits/e3d17ecf998b4ebe2cb9ac323d40c44bbdf7b09e
-X-GitHub-Login: MithicSpirit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604412
+X-GitHub-Login: novmar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/raddebugger/package.nix | 137 ++++++++++++++++++++++++
- 1 file changed, 137 insertions(+)
- create mode 100644 pkgs/by-name/ra/raddebugger/package.nix
+Fixes #604382
 
-diff --git a/pkgs/by-name/ra/raddebugger/package.nix b/pkgs/by-name/ra/raddebugger/package.nix
-new file mode 100644
-index 000000000000..331e311d2e2b
---- /dev/null
-+++ b/pkgs/by-name/ra/raddebugger/package.nix
-@@ -0,0 +1,137 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  bash,
-+  freetype,
-+  libx11,
-+  libxext,
-+  libxfixes,
-+  libxrandr,
-+  libGL,
-+  makeWrapper,
-+  libllvm,
-+  zenity,
-+  makeDesktopItem,
-+  copyDesktopItems,
-+  nix-update-script,
-+  raddebugger,
-+  gccStdenv,
-+  clangStdenv,
-+}:
-+
-+let
-+  compiler = stdenv.cc.cc.pname;
-+in
-+assert compiler == "gcc" || compiler == "clang";
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "raddebugger";
-+  version = "0.9.30-alpha";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "EpicGames";
-+    repo = "raddebugger";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-uC3PjxgEe/XrVn73+q2SOQElQ+C6i62ybBXhyegfjlc=";
-+  };
-+
-+  nativeBuildInputs = [
-+    bash
-+    makeWrapper
-+    copyDesktopItems
-+  ];
-+
-+  buildInputs = [
-+    freetype
-+    libx11
-+    libxext
-+    libxfixes
-+    libxrandr
-+    libGL
-+  ];
-+
-+  postPatch = ''
-+    patchShebangs build.sh
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    ./build.sh '${compiler}' release \
-+      raddbg raddbg_non_graphical raddbg_server radlink radbin \
-+      ${if finalAttrs.doCheck then "torture" else ""}
-+
-+    runHook postBuild
-+  '';
-+
-+  doCheck = false; # fails on my machine
-+
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    ./build/torture '*'
-+
-+    runHook postCheck
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm755 -t "$out/bin" \
-+      build/{raddbg,raddbg_non_graphical,raddbg_server,radlink,radbin}
-+    install -Dm644 data/logo.png "$out/share/icons/hicolor/256x256/raddbg.png"
-+
-+    runHook postInstall
-+  '';
-+
-+  postFixup = ''
-+    for prog in "$out/bin/"*; do
-+      wrapProgram "$prog" \
-+        --prefix PATH : "${
-+          lib.makeBinPath [
-+            zenity
-+            libllvm
-+          ]
-+        }"
-+    done
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "raddbg";
-+      desktopName = "RAD Debugger";
-+      genericName = "Debugger";
-+      comment = "Graphical debugger";
-+      icon = "raddbg";
-+      exec = "raddbg %U";
-+      terminal = false;
-+      categories = [
-+        "Development"
-+        "Debugger"
-+      ];
-+      startupNotify = true;
-+      startupWMClass = "RADDBG";
-+    })
-+  ];
-+
-+  passthru = {
-+    tests = {
-+      raddebugger-gcc = raddebugger.override { stdenv = gccStdenv; };
-+      raddebugger-clang = raddebugger.override { stdenv = clangStdenv; };
-+    };
-+    updateScript = nix-update-script { extraArgs = [ "--version=unstable" ]; };
-+  };
-+
-+  meta = {
-+    homepage = "https://github.com/EpicGames/raddebugger";
-+    description = "A native, user-mode, multi-process, graphical debugger.";
-+    license = lib.licenses.mit;
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = with lib.maintainers; [ mithicspirit ];
-+    mainProgram = "raddbg";
-+  };
-+})
+`nixosTests.jitsi-meet` (with the added assertion) on master fails with:
+```
+modulemanager: Error initializing module 'pubsub' on 'server': Pubsub should be loaded as a component, please see https://prosody.im/doc/modules/mod_pubsub
+modulemanager: Unable to load module 'av_moderation': .../mod_av_moderation/mod_av_moderation.lua: No such file or directory
+modulemanager: Unable to load module 'conference_duration_component': .../mod_conference_duration_component/mod_conference_duration_component.lua: No such file or directory
+modulemanager: Unable to load module 'room_metadata': .../mod_room_metadata/mod_room_metadata.lua: No such file or directory
+modulemanager: Unable to load module 'speakerstats': .../mod_speakerstats/mod_speakerstats.lua: No such file or directory
+```
+Upstream reference: https://github.com/jitsi/jitsi-meet/blob/9442/doc/debian/jitsi-meet-prosody/prosody.cfg.lua-jvb.example
+
+Disclosure: commit produced with omp (anthropic/claude-opus-5-5), see `Assisted-by:` trailer.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604412
+base-commit: 28679c488ccdfdd4a664a8011454f5c310be71b0
