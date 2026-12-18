@@ -1,15 +1,15 @@
 From: "Marios Fakiolas" <m.fakiolas@hotmail.gr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] pq-doctor: retrigger CI
-Date: Fri, 18 Dec 2026 16:20:36 +0000
-Message-ID: <604279.patch.aeb24b204d72@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] pq-doctor: retrigger CI
+Date: Fri, 18 Dec 2026 16:20:37 +0000
+Message-ID: <604279.patch.a269d4442561@nixpkgs.nixlore.dev>
 In-Reply-To: <604279@nixpkgs.nixlore.dev>
 References: <604279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604279/commits/aeb24b204d7268769e95f284b5d47cf6dae57aae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604279/commits/a269d4442561b0d726d65b1163de561989478645
 X-GitHub-Login: fakiolinho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218162036._-XSjR1vjOjgMRP-6_M05I-sRl6g2hRZNUlkhyh9aTA@z>
+Message-ID: <20261218162037.IIUS3I4cHcsl1yZdCAaun6xIGs0irOXB8I7QxR2t3ZI@z>
 
