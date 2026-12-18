@@ -1,31 +1,15 @@
-From: "royce-c" <114127058+royce-c@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/home-assistant: fix preferLocalBuild typo
-Date: Fri, 18 Dec 2026 21:48:29 +0000
-Message-ID: <604418.patch.43dc22b91e29@nixpkgs.nixlore.dev>
-In-Reply-To: <604418@nixpkgs.nixlore.dev>
-References: <604418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labplot: add ngi team
+Date: Fri, 18 Dec 2026 21:48:41 +0000
+Message-ID: <603661.merged.1797630521@nixpkgs.nixlore.dev>
+In-Reply-To: <603661@nixpkgs.nixlore.dev>
+References: <603661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604418/commits/43dc22b91e290bb5986934f5f19fd6e54f3d7e11
-X-GitHub-Login: royce-c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603661
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/home-automation/home-assistant.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
-index 93f0cce69f60..d7adc725c4a5 100644
---- a/nixos/modules/services/home-automation/home-assistant.nix
-+++ b/nixos/modules/services/home-automation/home-assistant.nix
-@@ -59,7 +59,7 @@ let
-     fn: yaml:
-     pkgs.runCommand fn
-       {
--        preferLocalBuilds = true;
-+        preferLocalBuild = true;
-       }
-       ''
-         cp ${format.generate fn yaml} $out
+Merged into master as 12b135dbce9d7bd52f26df351722254b828e826f.
