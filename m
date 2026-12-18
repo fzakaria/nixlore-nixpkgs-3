@@ -1,27 +1,17 @@
-From: "f2k1de" <f2k1de@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] schildi-revenge: 26.10.26 -> 26.11.22
-Date: Fri, 18 Dec 2026 16:21:50 +0000
-Message-ID: <604259.c7846417474@nixpkgs.nixlore.dev>
-In-Reply-To: <604259@nixpkgs.nixlore.dev>
-References: <604259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-cli: 1.1.17123800 -> 1.1.17205650
+Date: Fri, 18 Dec 2026 16:22:13 +0000
+Message-ID: <604128.r6413988196@nixpkgs.nixlore.dev>
+In-Reply-To: <604128@nixpkgs.nixlore.dev>
+References: <604128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604259#issuecomment-7846417474
-X-GitHub-Login: f2k1de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604128#pullrequestreview-6413988196
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 604259`
-Commit: `d95bfede8e72eab193f5c13899372707a9eb9c19`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- schildi-revenge
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
