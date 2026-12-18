@@ -1,50 +1,108 @@
-From: "womeier" <womeier@users.noreply.github.com>
+From: "Wolfgang Meier" <womeier@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rocqPackages.CertiRocq: release preparation
-Date: Fri, 18 Dec 2026 10:27:57 +0000
-Message-ID: <604141@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rocqPackages.metarocq: match the Dune meta-package dependencies
+Date: Fri, 18 Dec 2026 10:27:59 +0000
+Message-ID: <604141.patch.46445df6493b@nixpkgs.nixlore.dev>
+In-Reply-To: <604141@nixpkgs.nixlore.dev>
+References: <604141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604141/commits/46445df6493b700f963c4550ba749c0cfd40c460
 X-GitHub-Login: womeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218102757.0rIoQpycXJJ-gVzgUM9EtCR_K0AGdot3UyJpq3sitpY@z>
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+The Dune snapshot bundles the plugins with safechecker and erasure and no longer provides rocq-metarocq-quotation.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604141
-base-commit: 8b192ba8139646ed5b6abfbc6e0aee0ae49be8d0
+ .../rocq-modules/CertiRocq/default.nix        |  2 +-
+ .../rocq-modules/metarocq/default.nix         | 46 +++++++++++--------
+ 2 files changed, 29 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/development/rocq-modules/CertiRocq/default.nix b/pkgs/development/rocq-modules/CertiRocq/default.nix
+index 2ea7120d7ae7..5ebb57507bf4 100644
+--- a/pkgs/development/rocq-modules/CertiRocq/default.nix
++++ b/pkgs/development/rocq-modules/CertiRocq/default.nix
+@@ -34,7 +34,7 @@ let
+         wasmcert.version
+       ]
+       [
+-        (case "9.1" (lib.versions.isGe "3.17") (lib.versions.isGe "2.2.2") "unstable-2026-12-18")
++        (case "9.1" "3.18" (lib.versions.isGe "2.2.2") "unstable-2026-12-18")
+       ]
+       null;
+ 
+diff --git a/pkgs/development/rocq-modules/metarocq/default.nix b/pkgs/development/rocq-modules/metarocq/default.nix
+index 8e391aeffe0e..37efb44ed2be 100644
+--- a/pkgs/development/rocq-modules/metarocq/default.nix
++++ b/pkgs/development/rocq-modules/metarocq/default.nix
+@@ -81,6 +81,13 @@ let
+ 
+   template-pcuic = metarocq_ "template-pcuic";
+   template-rocq = metarocq_ "template";
++  commonInputs = [
++    equations
++    ExtLib
++    stdlib
++    coq.ocamlPackages.zarith
++    coq.ocamlPackages.stdlib-shims
++  ];
+ 
+   metarocq_ =
+     package:
+@@ -113,14 +120,7 @@ let
+           opam-name = "rocq-metarocq-" + package;
+ 
+           mlPlugin = true;
+-          propagatedBuildInputs = [
+-            equations
+-            ExtLib
+-            stdlib
+-            coq.ocamlPackages.zarith
+-            coq.ocamlPackages.stdlib-shims
+-          ]
+-          ++ metarocq-deps;
++          propagatedBuildInputs = commonInputs ++ metarocq-deps;
+ 
+           useDuneifVersion = usesDune;
+ 
+@@ -172,20 +172,30 @@ let
+           '';
+         }
+       );
+-      # plugins are now built as part of safechecker and erasure by the dune config
+       patched-derivation2 = patched-derivation1.overrideAttrs (
+         o:
+-        lib.optionalAttrs
+-          (
+-            lib.elem package [
+-              "safechecker"
+-              "erasure"
+-            ]
+-            && usesDune o.version
+-          )
++        if !usesDune o.version then
++          { }
++        else if package == "all" then
++          # rocq-metarocq.opam no longer includes quotation or separate plugin packages.
+           {
+-            propagatedBuildInputs = o.propagatedBuildInputs ++ [ template-pcuic ];
++            propagatedBuildInputs =
++              commonInputs
++              ++ map metarocq_ [
++                "safechecker"
++                "erasure"
++                "translations"
++              ];
+           }
++        else
++          lib.optionalAttrs
++            (lib.elem package [
++              "safechecker"
++              "erasure"
++            ])
++            {
++              propagatedBuildInputs = o.propagatedBuildInputs ++ [ template-pcuic ];
++            }
+       );
+       patched-derivation3 = patched-derivation2.overrideAttrs (
+         o:
