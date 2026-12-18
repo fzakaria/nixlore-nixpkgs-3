@@ -1,15 +1,38 @@
-From: "womeier" <womeier@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] rocqPackages.CertiRocq: inline the theories source filter
-Date: Fri, 18 Dec 2026 10:28:07 +0000
-Message-ID: <604141.patch.422e47265f2a@nixpkgs.nixlore.dev>
-In-Reply-To: <604141@nixpkgs.nixlore.dev>
-References: <604141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python3Packages.pylsqpack: 0.3.24 -> 1.0.0
+Date: Fri, 18 Dec 2026 20:42:41 +0000
+Message-ID: <604396.patch.626d003e78e8@nixpkgs.nixlore.dev>
+In-Reply-To: <604396@nixpkgs.nixlore.dev>
+References: <604396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604141/commits/422e47265f2a7bc72b28acc3cab93a5c5c38adb6
-X-GitHub-Login: womeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604396/commits/626d003e78e803340965635185017ef8b61b18b6
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 422e47265f2a7bc72b28acc3cab93a5c5c38adb6 is not available, so this message has no patch.]
+(cherry picked from commit 2d571bb2d3e45647e895ddbf630e8b3862a3c37f)
+---
+ pkgs/development/python-modules/pylsqpack/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pylsqpack/default.nix b/pkgs/development/python-modules/pylsqpack/default.nix
+index 508a5c81cc99..16e84e80b6c6 100644
+--- a/pkgs/development/python-modules/pylsqpack/default.nix
++++ b/pkgs/development/python-modules/pylsqpack/default.nix
+@@ -8,12 +8,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "pylsqpack";
+-  version = "0.3.24";
++  version = "1.0.0";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-jsRV9EYUIo+J441AwbHjeJViDiDsayHjtWL6i3miOJA=";
++    hash = "sha256-RnStwsgzwccKNkVPV3Tp3vlPwxCeSoRk2ASvKiAwlXo=";
+   };
+ 
+   build-system = [ setuptools ];
