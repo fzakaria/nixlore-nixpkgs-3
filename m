@@ -1,46 +1,38 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "MonkeFaceMode" <MonkeFaceMode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/22] gnome: 51.1 -> 51.2
-Date: Thu, 10 Dec 2026 21:53:02 +0000
-Message-ID: <600515@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Maintainers/adopt aranym
+Date: Fri, 18 Dec 2026 23:57:17 +0000
+Message-ID: <604454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600515
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604454
+X-GitHub-Login: MonkeFaceMode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210215302.CpIur_1rpuwBcGBJQd-skHQiSn8Rzek7tYsMX3eLij4@z>
-
-- Announcement: https://discourse.gnome.org/t/gnome-51-2-is-released/40751
-- Changelog: https://download.gnome.org/sources/gnome-build-meta/51/gnome-build-meta-51.2.news
-
-Some of the necessary updates are already on `staging` and/or `master`.
-
-Package updates that are handled separately as they need to go through staging:
-
-- https://github.com/NixOS/nixpkgs/pull/600536
-- https://github.com/NixOS/nixpkgs/pull/600538
-- https://github.com/NixOS/nixpkgs/pull/600553
-- https://github.com/NixOS/nixpkgs/pull/600556
-- https://github.com/NixOS/nixpkgs/pull/591847
-- https://github.com/NixOS/nixpkgs/pull/600561
-
-Previous GNOME update:
-
-- https://github.com/NixOS/nixpkgs/pull/584116
-
-Related: https://github.com/NixOS/nixpkgs/issues/575925
+Message-ID: <20261218235717.q4-rTKaeF-SSBvCtYJUytLQcYihlf9ovcQly6dQ_hCU@z>
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+Updated aranym from 1.1.0  to 2.1.0, adopted aranym. New features include (from the upstream change log):
+
+A new ARM JIT compiler
+
+the M bit in SR is kept on exceptions other than interrupts, and
+vectored (MFP, SCC) interrupts build the throwaway frame when M is set,
+as on the 68020 and later
+
+FCMP of two equal infinities compares equal (JIT and interpreter)
+
+full change log: https://github.com/aranym/aranym/releases/tag/ARANYM_2_1_0
+
+- [ x ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ x ] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [ x ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ x ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -66,5 +58,5 @@ Related: https://github.com/NixOS/nixpkgs/issues/575925
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600515
-base-commit: 1537a9aaf936817063268d22379484f985aef4f2
+GitHub: https://github.com/NixOS/nixpkgs/pull/604454
+base-commit: 24590700e6a46cfd92dddb70c1a0989a996a4a4f
