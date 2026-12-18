@@ -1,43 +1,36 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 66/92] evince: 48.4 -> 48.6
-Date: Fri, 18 Dec 2026 20:43:46 +0000
-Message-ID: <604396.patch.c6edd5d916d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 67/92] evince: enable tests
+Date: Fri, 18 Dec 2026 20:43:47 +0000
+Message-ID: <604396.patch.efbc08e3d3c2@nixpkgs.nixlore.dev>
 In-Reply-To: <604396@nixpkgs.nixlore.dev>
 References: <604396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604396/commits/c6edd5d916d1ffafb9f9733fe229d7a5456c35bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604396/commits/efbc08e3d3c2fd7deab26390fa171097e2618594
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/evince/-/compare/48.4...48.6
-
-(cherry picked from commit a3d6b81c37354bf8bf448fc17b90105fd582f5aa)
+(cherry picked from commit 9de681cd204d4494f91379df06ea1fc1e2136f11)
 ---
- pkgs/by-name/ev/evince/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ev/evince/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/by-name/ev/evince/package.nix b/pkgs/by-name/ev/evince/package.nix
-index 4a8c52b725dd..1da1736e26bd 100644
+index 1da1736e26bd..baf21b6053a9 100644
 --- a/pkgs/by-name/ev/evince/package.nix
 +++ b/pkgs/by-name/ev/evince/package.nix
-@@ -42,7 +42,7 @@
+@@ -126,6 +126,12 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DHAVE_STDLIB_H"
+   ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "evince";
--  version = "48.4";
-+  version = "48.6";
- 
-   outputs = [
-     "out"
-@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/evince/${lib.versions.major finalAttrs.version}/evince-${finalAttrs.version}.tar.xz";
--    hash = "sha256-8pbFxmKIZjXUzVl+isCvzeeYK+RIZTPCt/CVsmi+hmg=";
-+    hash = "sha256-lKowXsq3WI/XKGJIm7HMdRSKjzpfmT7TPmow0mccRz8=";
-   };
- 
-   depsBuildBuild = [
++  doCheck = true;
++
++  preCheck = ''
++    export XDG_DATA_DIRS="${shared-mime-info}/share:$XDG_DATA_DIRS"
++  '';
++
+   postInstall = ''
+     substituteInPlace $out/share/thumbnailers/evince.thumbnailer \
+       --replace-fail "TryExec=evince-thumbnailer" "TryExec=$out/bin/evince-thumbnailer" \
