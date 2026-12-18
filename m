@@ -1,49 +1,53 @@
-From: "Letgamer" <alexstephan005@protonmail.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxslt: remove optional cryptoSupport libgcrypt option
-Date: Fri, 18 Dec 2026 15:51:11 +0000
-Message-ID: <604264.patch.751bf44996c2@nixpkgs.nixlore.dev>
-In-Reply-To: <604264@nixpkgs.nixlore.dev>
-References: <604264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libxslt: remove optional cryptoSupport libgcrypt option
+Date: Fri, 18 Dec 2026 15:51:10 +0000
+Message-ID: <604264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604264/commits/751bf44996c2e4ce7f0d849db0d35b8fcb4b370f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604264
 X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218155110.q2oHqOsus12CKfNu2T0JGTfrdOenreHrx6wsSF4nvP8@z>
+
+Let's remove the unused cryptoSupport option as we want to rip out libgcrypt as much as possible.
+This came up in: https://github.com/NixOS/nixpkgs/pull/573710
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/li/libxslt/package.nix | 6 ------
- 1 file changed, 6 deletions(-)
-
-diff --git a/pkgs/by-name/li/libxslt/package.nix b/pkgs/by-name/li/libxslt/package.nix
-index 4e6561d0c271..5e2dae022e7a 100644
---- a/pkgs/by-name/li/libxslt/package.nix
-+++ b/pkgs/by-name/li/libxslt/package.nix
-@@ -10,8 +10,6 @@
-   gettext,
-   python3,
-   ncurses,
--  libgcrypt,
--  cryptoSupport ? false,
-   pythonSupport ? libxml2.pythonSupport,
-   gnome,
- }:
-@@ -85,9 +83,6 @@ stdenv.mkDerivation (finalAttrs: {
-     libxml2.py
-     python3
-     ncurses
--  ]
--  ++ lib.optionals cryptoSupport [
--    libgcrypt
-   ];
- 
-   propagatedBuildInputs = [
-@@ -97,7 +92,6 @@ stdenv.mkDerivation (finalAttrs: {
-   configureFlags = [
-     (lib.withFeature pythonSupport "python")
-     (lib.optionalString pythonSupport "PYTHON=${python3.pythonOnBuildForHost.interpreter}")
--    (lib.withFeature cryptoSupport "crypto")
-   ];
- 
-   enableParallelBuilding = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/604264
+base-commit: c07e0e3f01bc17f8be24dc6bb4a783472827aa70
