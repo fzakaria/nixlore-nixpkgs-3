@@ -1,53 +1,95 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] forgejo: make patchable
-Date: Fri, 18 Dec 2026 13:57:44 +0000
-Message-ID: <604220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] forgejo: make patchable
+Date: Fri, 18 Dec 2026 13:57:45 +0000
+Message-ID: <604220.patch.b1de38a41760@nixpkgs.nixlore.dev>
+In-Reply-To: <604220@nixpkgs.nixlore.dev>
+References: <604220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604220/commits/b1de38a417609a3896e33876f3cf5fd45bd47537
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been doing some local development on forgejo and so far, I've had to copy the whole forgejo derivation (or modify the one in nixpkgs), in order to deploy it, because `forgejo-frontend` is unreachable by regular override.
-
-This PR adds override attrs, to inject patches and vendor hashes, making it possible to easily derive patched forgejo builds from the derivation in nixpkgs.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: pi agent, deepseek-v4.1-flash-1214
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604220
-base-commit: 11c17926d1dad7c2129341a2bb8ec20d1cdce8f6
+ pkgs/by-name/fo/forgejo/generic.nix | 28 +++++++++++++++++++++++++---
+ 1 file changed, 25 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fo/forgejo/generic.nix b/pkgs/by-name/fo/forgejo/generic.nix
+index a18a36eb63b8..cc474283a7ca 100644
+--- a/pkgs/by-name/fo/forgejo/generic.nix
++++ b/pkgs/by-name/fo/forgejo/generic.nix
+@@ -9,6 +9,7 @@
+ }:
+ 
+ {
++  applyPatches,
+   bash,
+   brotli,
+   buildGoModule,
+@@ -22,6 +23,9 @@
+   nixosTests,
+   openssh,
+   sqliteSupport ? true,
++  extraPatches ? [ ],
++  overrideNpmDepsHash ? null,
++  overrideVendorHash ? null,
+   lndir,
+   runCommand,
+   stdenv,
+@@ -32,15 +36,29 @@
+ }:
+ 
+ let
+-  src = fetchFromCodeberg {
++  fetchedSrc = fetchFromCodeberg {
+     owner = "forgejo";
+     repo = "forgejo";
+     inherit rev hash;
+   };
+ 
++  src =
++    if extraPatches == [ ] then
++      fetchedSrc
++    else
++      applyPatches {
++        name = "forgejo-${version}-source";
++        src = fetchedSrc;
++        patches = extraPatches;
++      };
++
++  npmDepsHash' = if overrideNpmDepsHash != null then overrideNpmDepsHash else npmDepsHash;
++  vendorHash' = if overrideVendorHash != null then overrideVendorHash else vendorHash;
++
+   frontend = buildNpmPackage {
+     pname = "forgejo-frontend";
+-    inherit src version npmDepsHash;
++    inherit src version;
++    npmDepsHash = npmDepsHash';
+ 
+     buildPhase = ''
+       ./node_modules/.bin/webpack
+@@ -59,9 +77,10 @@ buildGoModule rec {
+   inherit
+     version
+     src
+-    vendorHash
+     ;
+ 
++  vendorHash = vendorHash';
++
+   subPackages = [
+     "."
+     "contrib/environment-to-ini"
+@@ -199,6 +218,9 @@ buildGoModule rec {
+     # allow nix-update to handle npmDepsHash
+     inherit (frontend) npmDeps;
+ 
++    # expose the current patch list so overlays can append to it
++    inherit extraPatches;
++
+     data-compressed =
+       runCommand "forgejo-data-compressed"
+         {
