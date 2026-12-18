@@ -1,33 +1,67 @@
-From: "kurogeek" <kurogeek@lmvhaus.com>
+From: "loynoir" <loynoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inventree: skip test_backup_command_e2e
-Date: Fri, 18 Dec 2026 03:23:33 +0000
-Message-ID: <604044.patch.f87e719781fc@nixpkgs.nixlore.dev>
-In-Reply-To: <604044@nixpkgs.nixlore.dev>
-References: <604044@nixpkgs.nixlore.dev>
+Subject: [feat] NixOS virtual machines asynchrounous test
+Date: Fri, 18 Dec 2026 03:24:05 +0000
+Message-ID: <604045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604044/commits/f87e719781fc6258de88f2eff6231216e6abea73
-X-GitHub-Login: kurogeek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/604045
+X-GitHub-Login: loynoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/inventree/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## feat
 
-diff --git a/pkgs/by-name/in/inventree/package.nix b/pkgs/by-name/in/inventree/package.nix
-index 8db28a9a3937..8aae928c55a8 100644
---- a/pkgs/by-name/in/inventree/package.nix
-+++ b/pkgs/by-name/in/inventree/package.nix
-@@ -232,6 +232,10 @@ python3Packages.buildPythonApplication rec {
-         "test_api_circular_unit"
-         # SCIM conformance checks added in scim2-tester 0.6 fail (upstream pins 0.5.2)
-         "test_suite"
-+        # django-dbbackup >= 5.4.3 restores sqlite backups through the backup API,
-+        # which refuses a connection with an open transaction, and the test runs
-+        # inside the TestCase atomic block
-+        "test_backup_command_e2e"
-       ];
-       skippedFuncScripts = map (funcName: ''
-         grep -rlZ ${funcName} . | while IFS= read -r -d "" file; do
+NixOS virtual machines asynchrounous test
+
+## description
+
+https://nix.dev/tutorials/nixos/integration-testing-using-virtual-machines.html#minimal-example
+
+`runNixOSTest` `testScript` seems must be sync python
+```python
+machine.wait_for_unit("default.target")
+machine.succeed("su -- alice -c 'expensive cmd args'")
+machine.fail("su -- root -c 'expensive cmd args'")
+```
+Would be nice if
+
+- provide rust crate `test_driver` with async method
+
+- able to write async test in rust.
+```rust
+use nixos_test::Machine;
+use std::sync::LazyLock;
+use tokio::sync::{Mutex, OnceCell};
+
+static MACHINE: LazyLock<Mutex<Machine>> = LazyLock::new(|| Mutex::new(Machine::new()));
+static DEFAULT_TARGET: LazyLock<OnceCell<()>> = LazyLock::new(OnceCell::new);
+
+async fn ensure_default_target() {
+    DEFAULT_TARGET
+        .get_or_init(|| async {
+            MACHINE.lock().await.wait_for_unit("default.target").await;
+        })
+        .await;
+}
+
+#[tokio::test]
+async fn wait_for_default_target() {
+    ensure_default_target().await;
+}
+
+#[tokio::test]
+async fn alice_has_firefox() {
+    ensure_default_target().await;
+    MACHINE.lock().await.succeed("su -- alice -c 'expensive cmd args'").await;
+}
+
+#[tokio::test]
+async fn root_has_no_firefox() {
+    ensure_default_target().await;
+    MACHINE.lock().await.fail("su -- root -c 'expensive cmd args'").await;
+}
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/604045
