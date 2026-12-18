@@ -1,51 +1,67 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Sergey" <merdedok@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jactionlint: 2.7.1 -> 3.1.0; rename to arbitre
-Date: Fri, 18 Dec 2026 23:34:14 +0000
-Message-ID: <604031.c7856383375@nixpkgs.nixlore.dev>
-In-Reply-To: <604031@nixpkgs.nixlore.dev>
-References: <604031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wiki-js_3: 3.6.1 -> 3.10.1
+Date: Fri, 18 Dec 2026 23:02:35 +0000
+Message-ID: <604439.patch.5f42d3adee08@nixpkgs.nixlore.dev>
+In-Reply-To: <604439@nixpkgs.nixlore.dev>
+References: <604439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604031#issuecomment-7856383375
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439/commits/5f42d3adee082d03e2fecdf91337f5e985758858
+X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
-
-Command: `nixpkgs-review pr 604031`
-Commit: [`245cc27004265b2ee91f68c08bd0521729110ed3`](https://github.com/NixOS/nixpkgs/commit/245cc27004265b2ee91f68c08bd0521729110ed3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/245cc27004265b2ee91f68c08bd0521729110ed3..pull/604031/head))
-Merge: [`4ea851597e88e8df17810c4ac7b90fd93e9533d4`](https://github.com/NixOS/nixpkgs/commit/4ea851597e88e8df17810c4ac7b90fd93e9533d4)
-
-Triggered by @Malix-Labs (76160668)
-Logs: https://github.com/Malix-Labs/nixpkgs-review-gha/actions/runs/50408276834/attempts/1
-
 ---
-### `x86_64-linux`
-:fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
+ pkgs/by-name/wi/wiki-js_3/package.nix | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-- jactionlint
-:white_check_mark: 1 package built:
-
-- arbitre
-
----
-### `aarch64-linux`
-:fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
-
-- jactionlint
-:white_check_mark: 1 package built:
-
-- arbitre
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
-
-- jactionlint
-:white_check_mark: 1 package built:
-
-- arbitre
+diff --git a/pkgs/by-name/wi/wiki-js_3/package.nix b/pkgs/by-name/wi/wiki-js_3/package.nix
+index b889a529ab2b..e7ecf363080a 100644
+--- a/pkgs/by-name/wi/wiki-js_3/package.nix
++++ b/pkgs/by-name/wi/wiki-js_3/package.nix
+@@ -9,7 +9,7 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wiki-js_3";
+-  version = "3.6.1";
++  version = "3.10.1";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "requarks";
+     repo = "wiki";
+     rev = finalAttrs.version;
+-    hash = "sha256-6FUOG53t1Q18fCNCLg7vBrhBop44ypC5sOzPAcIQ+Cs=";
++    hash = "sha256-ijveyo4SDVfGbMX8GlMjDloCif9J881kOZHddWFa0Ps=";
+ 
+     postFetch = ''
+       ${lib.getExe npm-lockfile-fix} -r $out/frontend/package-lock.json
+@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit (finalAttrs) version src;
+     pname = "${finalAttrs.pname}-backend";
+     sourceRoot = "${finalAttrs.src.name}/backend";
+-    npmDepsHash = "sha256-lvHbAMLWuGQSEAw0pxP1Xs7niFkeq0iEbGQxEAbXkMA=";
++    npmDepsHash = "sha256-FhgnfLV+OIs1ARt6lBfWjw5bmJjddYg2GoKHo/6WGYs=";
+ 
+     dontNpmBuild = true;
+ 
+@@ -81,7 +81,16 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   passthru = {
+     tests = { inherit (nixosTests.wiki-js) v3; };
+-    updateScript = nix-update-script { };
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--subpackage"
++        "frontend"
++        "--subpackage"
++        "backend"
++        "--subpackage"
++        "blocks"
++      ];
++    };
+   };
+ 
+   meta = {
