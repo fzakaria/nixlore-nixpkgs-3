@@ -1,15 +1,15 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] databricks-cli: 1.30.0 -> 1.32.0
-Date: Fri, 18 Dec 2026 08:07:53 +0000
-Message-ID: <604012.c7834445092@nixpkgs.nixlore.dev>
-In-Reply-To: <604012@nixpkgs.nixlore.dev>
-References: <604012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/telegraf: set service type to notify
+Date: Fri, 18 Dec 2026 08:10:19 +0000
+Message-ID: <604089.merged.1797581419@nixpkgs.nixlore.dev>
+In-Reply-To: <604089@nixpkgs.nixlore.dev>
+References: <604089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604012#issuecomment-7834445092
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604089
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 77271f82fd1fd1db3c862bff33ada3f0e20cec81.
