@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] star-history: 1.0.35 -> 1.0.36
-Date: Fri, 18 Dec 2026 08:51:31 +0000
-Message-ID: <603977.c7835461231@nixpkgs.nixlore.dev>
-In-Reply-To: <603977@nixpkgs.nixlore.dev>
-References: <603977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-mit: 6.6.2 -> 6.6.3
+Date: Fri, 18 Dec 2026 08:51:32 +0000
+Message-ID: <604062.c7835461580@nixpkgs.nixlore.dev>
+In-Reply-To: <604062@nixpkgs.nixlore.dev>
+References: <604062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603977#issuecomment-7835461231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604062#issuecomment-7835461580
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
