@@ -1,15 +1,24 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.trino: 0.340.0 -> 0.341.0
-Date: Fri, 18 Dec 2026 22:13:07 +0000
-Message-ID: <603721.merged.1797631987@nixpkgs.nixlore.dev>
-In-Reply-To: <603721@nixpkgs.nixlore.dev>
-References: <603721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] mautrix-linkedin: init at 26.11
+Date: Fri, 18 Dec 2026 22:13:25 +0000
+Message-ID: <604426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603721
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604426
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b762bba1b798c64dc36cad100e533949973952e1.
+Bot-based backport to `release-26.11`, triggered by a label in #603359.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604426
+base-commit: 458eea23fac6699754aa45b16e705cbb3ce75ef3
