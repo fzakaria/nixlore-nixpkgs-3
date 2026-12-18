@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/41] python3Packages.mypy-boto3-appstream: 1.45.0 -> 1.45.1
-Date: Fri, 18 Dec 2026 13:52:58 +0000
-Message-ID: <604219.patch.8e1118d8e834@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/41] python3Packages.mypy-boto3-cleanrooms: 1.45.0 -> 1.45.2
+Date: Fri, 18 Dec 2026 13:52:59 +0000
+Message-ID: <604219.patch.36704c59a18f@nixpkgs.nixlore.dev>
 In-Reply-To: <604219@nixpkgs.nixlore.dev>
 References: <604219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604219/commits/8e1118d8e834374474751055daedcd9d560c1625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604219/commits/36704c59a18ffef3eb814f1ffbbc09bcd4a47b65
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index e6ba0c8ad19c..fd04afdf6084 100644
+index fd04afdf6084..697ca0cc9bf3 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -127,8 +127,8 @@ in
-       "sha256-Ent6tHxktiStvix7PUA3ZH1quI06k5tY0T9wpZQZx2c=";
+@@ -207,8 +207,8 @@ in
+       "sha256-2wuSDHuyww5BPGiZC1UGeOwkQpGyzeATRsznqOmvb0o=";
  
-   mypy-boto3-appstream =
--    buildMypyBoto3Package "appstream" "1.45.0"
--      "sha256-hhSaDP88cP9fxhehfgLHv5nZI2yeb1iw6RUKK0+VDsg=";
-+    buildMypyBoto3Package "appstream" "1.45.1"
-+      "sha256-ShcJCOA1hN1/qXgOooDNDYScy/JWM5AtUQmzFwKw6N8=";
+   mypy-boto3-cleanrooms =
+-    buildMypyBoto3Package "cleanrooms" "1.45.0"
+-      "sha256-bhJLopnNXyrv38gpnPj0TIEGaSBrxihNcN0zgRyDKg8=";
++    buildMypyBoto3Package "cleanrooms" "1.45.2"
++      "sha256-W7gAjY3AvMRTSIqHu7BINiJRiF7O1FUMeIQD9rRWd5g=";
  
-   mypy-boto3-appsync =
-     buildMypyBoto3Package "appsync" "1.45.0"
+   mypy-boto3-cloud9 =
+     buildMypyBoto3Package "cloud9" "1.45.0"
