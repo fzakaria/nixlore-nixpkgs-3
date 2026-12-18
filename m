@@ -1,22 +1,55 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openttd-jgrpp: 0.73.5 -> 0.74.0
-Date: Fri, 18 Dec 2026 02:18:30 +0000
-Message-ID: <602316.c7827923633@nixpkgs.nixlore.dev>
-In-Reply-To: <602316@nixpkgs.nixlore.dev>
-References: <602316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jactionlint: 2.7.1 -> 3.0.0; rename to arbitre
+Date: Fri, 18 Dec 2026 02:19:37 +0000
+Message-ID: <604031.c7827943247@nixpkgs.nixlore.dev>
+In-Reply-To: <604031@nixpkgs.nixlore.dev>
+References: <604031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602316#issuecomment-7827923633
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604031#issuecomment-7827943247
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've decided to go a little more in detail since @ArtifyCZ seems curious how the update bot works:
-The bot [queues packages](https://nixpkgs-update-logs.nixos.org/~supervisor/queue.html) and go through them roughly every 10~12 days. Right now it is taking 10.5 days.
+## :x: `nixpkgs-review` result
 
-You can check the bot logs for this package here: https://nixpkgs-update-logs.nixos.org/openttd-jgrpp/
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-The gaming team uses this tool: https://nixkeeper.com/?pkg=openttd-jgrpp There you can check the next estimated date is Dec 21, 2026 (in 3 days) in the update failures panel, so if upstream cuts a new release before that and nothing needs manual changes, it will open a PR around that date.
+Command: `nixpkgs-review pr 604031`
+Commit: [`52b9fa0b7e3e6b24f4b2ca284959469daba44801`](https://github.com/NixOS/nixpkgs/commit/52b9fa0b7e3e6b24f4b2ca284959469daba44801) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/52b9fa0b7e3e6b24f4b2ca284959469daba44801..pull/604031/head))
+Merge: [`04354eecc30e103e3451391287056869714f32d6`](https://github.com/NixOS/nixpkgs/commit/04354eecc30e103e3451391287056869714f32d6)
 
-If you have any questions feel free to ping me or reach me on matrix. :)
+Triggered by @Malix-Labs (76160668)
+Logs: https://github.com/Malix-Labs/nixpkgs-review-gha/actions/runs/50206276028/attempts/1
+
+---
+### `x86_64-linux`
+:fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
+
+- jactionlint
+:x: 1 package failed to build:
+
+- arbitre
+
+---
+### `aarch64-linux`
+:fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
+
+- jactionlint
+:x: 1 package failed to build:
+
+- arbitre
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
+
+- jactionlint
+:x: 1 package failed to build:
+
+- arbitre
