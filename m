@@ -1,43 +1,54 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "tomhesse" <tomhesse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gradient: allow AF_NETLINK for server and worker
-Date: Fri, 01 Jan 2027 16:04:26 +0000
-Message-ID: <610204.patch.fb3cd3697205@nixpkgs.nixlore.dev>
-In-Reply-To: <610204@nixpkgs.nixlore.dev>
-References: <610204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] sonarr, radarr, prowlarr: let Nix handle updates
+Date: Fri, 18 Dec 2026 19:58:03 +0000
+Message-ID: <604374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610204/commits/fb3cd3697205ee0e9c30e3e6d8ea8572f0d50654
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604374
+X-GitHub-Login: tomhesse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218195803.ueUoqtunLb2_dQm3MHMfC0pN097sq0SWSzqCswg2vDs@z>
+
+Sonarr, Radarr and Prowlarr read the package_info from their binaries' parent directory. The file contains information about how the apps get updated. When there is no package_info or it's missing `UpdateMethod=External` the internal updater stays enabled, which does not work on NixOS because of the read-only store. This PR adds the package_info for Radarr and Prowlarr and sets the UpdateMethod for Sonarr. Lidarr is already shipping `UpdateMethod=External`. This PR also moves Radarr's and Prowlarr's binaries into `lib/<app>/bin` to align with Sonarr and Lidarr.
+
+AI Disclaimer: Anthropic's Claude Opus 5.5 helped with the code and tests. I reviewed the code and verified the tests locally.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../modules/services/continuous-integration/gradient/default.nix | 1 +
- .../modules/services/continuous-integration/gradient/worker.nix  | 1 +
- 2 files changed, 2 insertions(+)
-
-diff --git a/nixos/modules/services/continuous-integration/gradient/default.nix b/nixos/modules/services/continuous-integration/gradient/default.nix
-index 7bd3fa70978f..119a331b1328 100644
---- a/nixos/modules/services/continuous-integration/gradient/default.nix
-+++ b/nixos/modules/services/continuous-integration/gradient/default.nix
-@@ -496,6 +496,7 @@ in
-           RestrictAddressFamilies = [
-             "AF_INET"
-             "AF_INET6"
-+            "AF_NETLINK"
-             "AF_UNIX"
-           ];
-           RestrictNamespaces = true;
-diff --git a/nixos/modules/services/continuous-integration/gradient/worker.nix b/nixos/modules/services/continuous-integration/gradient/worker.nix
-index 4b616d14c2f3..f22c5d4f0a9b 100644
---- a/nixos/modules/services/continuous-integration/gradient/worker.nix
-+++ b/nixos/modules/services/continuous-integration/gradient/worker.nix
-@@ -168,6 +168,7 @@ in
-           RestrictAddressFamilies = [
-             "AF_INET"
-             "AF_INET6"
-+            "AF_NETLINK"
-             "AF_UNIX"
-           ];
-           RestrictNamespaces = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/604374
+base-commit: 84404af65a550142cdbccc7d75703f54adbb6eff
