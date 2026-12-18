@@ -1,131 +1,116 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] edumeet-stats-dashboard: init at 0-unstable-2026-12-02
-Date: Fri, 18 Dec 2026 12:17:03 +0000
-Message-ID: <604189.patch.ac68b2146120@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] edumeet-client: init at 4.2-20261209-stable
+Date: Fri, 18 Dec 2026 12:17:04 +0000
+Message-ID: <604189.patch.38723900b9fe@nixpkgs.nixlore.dev>
 In-Reply-To: <604189@nixpkgs.nixlore.dev>
 References: <604189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604189/commits/ac68b2146120002878b67ef2287c53707bd7bf9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604189/commits/38723900b9feb29b7d4e3d972136b991c870f402
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../0001-local-roboto-font.patch              | 25 ++++++
- .../0002-package-lock-resolved.patch          | 24 ++++++
- .../ed/edumeet-stats-dashboard/package.nix    | 83 +++++++++++++++++++
- 3 files changed, 132 insertions(+)
- create mode 100644 pkgs/by-name/ed/edumeet-stats-dashboard/0001-local-roboto-font.patch
- create mode 100644 pkgs/by-name/ed/edumeet-stats-dashboard/0002-package-lock-resolved.patch
- create mode 100644 pkgs/by-name/ed/edumeet-stats-dashboard/package.nix
+ .../ed/edumeet-client/missing-hashes.json     |  28 ++
+ pkgs/by-name/ed/edumeet-client/package.nix    |  86 ++++++
+ pkgs/by-name/ed/edumeet-client/update.py      | 265 ++++++++++++++++++
+ pkgs/by-name/ed/edumeet-client/yarn-fix.patch |   9 +
+ 4 files changed, 388 insertions(+)
+ create mode 100644 pkgs/by-name/ed/edumeet-client/missing-hashes.json
+ create mode 100644 pkgs/by-name/ed/edumeet-client/package.nix
+ create mode 100755 pkgs/by-name/ed/edumeet-client/update.py
+ create mode 100644 pkgs/by-name/ed/edumeet-client/yarn-fix.patch
 
-diff --git a/pkgs/by-name/ed/edumeet-stats-dashboard/0001-local-roboto-font.patch b/pkgs/by-name/ed/edumeet-stats-dashboard/0001-local-roboto-font.patch
+diff --git a/pkgs/by-name/ed/edumeet-client/missing-hashes.json b/pkgs/by-name/ed/edumeet-client/missing-hashes.json
 new file mode 100644
-index 000000000000..f72aeb4512db
+index 000000000000..4612d64debc6
 --- /dev/null
-+++ b/pkgs/by-name/ed/edumeet-stats-dashboard/0001-local-roboto-font.patch
-@@ -0,0 +1,25 @@
-+--- a/app/layout.tsx
-++++ b/app/layout.tsx
-+@@ -1,5 +1,5 @@
-+ import type { Metadata } from 'next';
-+-import { Roboto } from 'next/font/google';
-++import localFont from 'next/font/local';
-+ import './globals.css';
-+ import { ThemeInitializer } from '@/components/layout/ThemeInitializer';
-+ import { TzInitializer } from '@/components/layout/TzInitializer';
-+@@ -30,8 +30,12 @@
-+  * text blank while the face loads.
-+  */
-+-const roboto = Roboto({
-+-  subsets: ['latin'],
-+-  weight: ['300', '400', '500', '700'],
-++const roboto = localFont({
-++  src: [
-++    { path: './fonts/Roboto-Light.ttf', weight: '300', style: 'normal' },
-++    { path: './fonts/Roboto-Regular.ttf', weight: '400', style: 'normal' },
-++    { path: './fonts/Roboto-Medium.ttf', weight: '500', style: 'normal' },
-++    { path: './fonts/Roboto-Bold.ttf', weight: '700', style: 'normal' },
-++  ],
-+   display: 'swap',
-+   variable: '--font-roboto',
-+   fallback: ['system-ui', 'sans-serif'],
-diff --git a/pkgs/by-name/ed/edumeet-stats-dashboard/0002-package-lock-resolved.patch b/pkgs/by-name/ed/edumeet-stats-dashboard/0002-package-lock-resolved.patch
++++ b/pkgs/by-name/ed/edumeet-client/missing-hashes.json
+@@ -0,0 +1,28 @@
++{
++  "@rolldown/binding-android-arm-eabi@npm:1.2.16": "39a073291e87ea6e5327c083178497fd65f621e61efdd1c291cc894a3564e08e4b7ea827a222c258040738bef16e5d5ea88448de1b1bae3f17bbfed597914692",
++  "@rolldown/binding-android-arm64@npm:1.2.16": "4af95ef9672d75339352334092b9b24af99330a1d79424bde87af35ecfd71828637118589e8c7196205ab1fb5cc4ffc2a733780a1d125d89cc36824693db88f4",
++  "@rolldown/binding-darwin-arm64@npm:1.2.16": "681ec3e81efa3ba3bd7c24cad9183d5decdf315f01dcc2a18f94dfe115d6c6dcd0590ca3b8310767d9c8d8fca53a21ceaece9cce297766d016837847d0892bd1",
++  "@rolldown/binding-darwin-x64@npm:1.2.16": "5002c0b9fe063d36ab92ace6f00374226bb9cf16af4a9e33818d6449903d27f1e93924ff8f8641507e536a08eec03f490f1be377707d26e33cb01ceb5813d490",
++  "@rolldown/binding-freebsd-x64@npm:1.2.16": "f5baf224cc4ca6e8cc449c1f452b5242ef09bd027e8846e8c867e76046a329474c9418edbe1e71562c640590ac2a93f0938a7aa2ad8e0b401fec60d69a76d0ea",
++  "@rolldown/binding-linux-arm-gnueabihf@npm:1.2.16": "c09d097fffd69b947a2c081cbd5bb549e91770038e0b7d11ef5db2d4d8f0442f5518cadd7507412896df7aa95b82dabd0ce84031ba8c8db596994c5defe55fc9",
++  "@rolldown/binding-linux-arm64-gnu@npm:1.2.16": "f9bb241c72848d4859526f1fd2d9a0d6caca3ced3d2c2a93fa0d951472480c480f120e36a4a53298ce87ad08372b8d7efffea24ade421c037b6c0596fabb5d78",
++  "@rolldown/binding-linux-arm64-musl@npm:1.2.16": "66fa0272dc2508b40aedf75a243ab4cbef48837a1871597586156e756f296a839ae61323044c78b687be45e002b21be9e920b672e26b9d70392fafc7da94899e",
++  "@rolldown/binding-linux-ppc64-gnu@npm:1.2.16": "7e1fbf12350365da9d535426ae548561f8663c26a6ab5380b523e35d38023db574e53516fc0e02732feab060d0a7cdc4d716c3b337bfcce96196d06576151c63",
++  "@rolldown/binding-linux-s390x-gnu@npm:1.2.16": "0671c56ac26ab5fe0b6c8fa9ae637bf27f280d4ca4bf7e2a87cd06c41ae21a09090c74a6473b99262cdaaddade35dea20400ae026f32f4a0d9985aac1770650c",
++  "@rolldown/binding-linux-x64-gnu@npm:1.2.16": "ada7dfa181b109649b0b678942f5587a2d27bff3ea7e5a2d512b71e9ea0577b108402b8fbe4bf2d815e8a0f62589f87cfb11622105eff02da95fef1ce080de62",
++  "@rolldown/binding-linux-x64-musl@npm:1.2.16": "eb314dd1c4b748df225ace21fced4713cc145fed08b680e7c846f2d105b1d31ad60e189d745574bac013f8c04fe78a7199590d3c7b2a308cb76e3dcadec75b5f",
++  "@rolldown/binding-openharmony-arm64@npm:1.2.16": "19db013a542c710d72f31c789c5350fdcfc0f8ab9fa2e3f3d04a8edd4ea2b6868b9488b6f05513c91762da266e0804a14850f55185391090364bd590833a8c2b",
++  "@rolldown/binding-win32-arm64-msvc@npm:1.2.16": "fde1cd7854f022295efcab301314c6dced028c57c8779195867d34effbface7507990000ed1fc60b468d520d02f10bda3f307f514f4248156c15ced57dfec08e",
++  "@rolldown/binding-win32-x64-msvc@npm:1.2.16": "c26ea72a39ca0c150669dd8692cfaaf9f7194bcf5758e990e5cb07cd72da45ba2d2016a39c5665093108cedd35b6c93f8899e5c2c1b1e44236c40c211df70a4f",
++  "lightningcss-android-arm64@npm:1.33.0": "46c40a0474a7a9ddcdc33e0ea634912894a9360b6ba6f2bc42f1a817d16992784d2fe6f421d293a90ea94fb481503e27fdc54f0540de0b41d7028fe9e9c9e56a",
++  "lightningcss-darwin-arm64@npm:1.33.0": "398b770e33f66db9e4c14e4a45d0e93fa59644bd29ce5082de79ee9560a5946321ac55e896aa7fb3f177d218bef3f2dca530e209a857f0f066bf3296f5dc0742",
++  "lightningcss-darwin-x64@npm:1.33.0": "132bdab8f7b66dc99730f1ccfcb882880e411420e3f9ca764c348c686112d75962d5d7e928f3bbce7088c1be168d00ea8d722fd909033b807eef191b5a2832c0",
++  "lightningcss-freebsd-x64@npm:1.33.0": "05001395776e994ea1254dcc2613f06b44458ba33769e3a1679a0f577e43632af378cc1582f3bd1cb36e480d237066a371bc04233d6c84f8e2fe9979ab4a4032",
++  "lightningcss-linux-arm-gnueabihf@npm:1.33.0": "d0f6d993846992cf6db80f2992d0b89ffddd65a8260bbe6a1534bde28510bcfa214e8831df9ccfef5ede006a6368de1649e1d96a3e122169286647b704e08f5f",
++  "lightningcss-linux-arm64-gnu@npm:1.33.0": "278a5c553e15ed7645d3e83a3b1515060e98a8742b7008af28d610d6495a09368e73ed8b90bcb537b37249bfc2446ef5b9614b3626222f25153c538909488548",
++  "lightningcss-linux-arm64-musl@npm:1.33.0": "7aa2a2ef42e8c713e6e8eb947bf64d5272c6fdbfca7b4eb3adde555357652be27cc0d84d6fef6266543c2d303943a4c4472679d1e258458119b159f0ca868ffe",
++  "lightningcss-linux-x64-gnu@npm:1.33.0": "fa57a09af3340dc5f11fdbff820fbb7b08e306e69350a500b523c88f54c1e3a40b3785fed6043d69e2e18bacd4b72410518c9b817ee987c704a80851d9201e45",
++  "lightningcss-linux-x64-musl@npm:1.33.0": "4b0cad846f8fbe4ec321a45ef9c0d02cf4277980ac34dcfc7b422b34381e7cb11512819401b01bf029d10aa0fb8a35906ce850ba38d9f43605917ccc9b0b5d4a",
++  "lightningcss-win32-arm64-msvc@npm:1.33.0": "5e4b58d7a41fe3c37ce2af7b1a95c3722a6064a84fb6286ba2cf1106651223403b5a5863ecd3eb8fb9732480e612e30d786b859329391b0197dffc88ca18c953",
++  "lightningcss-win32-x64-msvc@npm:1.33.0": "7beb4c8580f9ea45fea6d92a8de42f706c4935b2ca68f4f5163a2bd9f6ed1574f7e53686e4927883078b07a4063a9fffdc4b41968568354259066c7a70c156a4"
++}
+diff --git a/pkgs/by-name/ed/edumeet-client/package.nix b/pkgs/by-name/ed/edumeet-client/package.nix
 new file mode 100644
-index 000000000000..7554a1705e41
+index 000000000000..783404a37493
 --- /dev/null
-+++ b/pkgs/by-name/ed/edumeet-stats-dashboard/0002-package-lock-resolved.patch
-@@ -0,0 +1,24 @@
-+--- a/package-lock.json
-++++ b/package-lock.json
-+@@ -1707,7 +1707,9 @@
-+           "url": "https://github.com/sponsors/ai"
-+         }
-+       ],
-+-      "license": "CC-BY-4.0"
-++      "license": "CC-BY-4.0",
-++      "resolved": "https://registry.npmjs.org/caniuse-lite/-/caniuse-lite-1.0.30001788.tgz",
-++      "integrity": "sha512-6q8HFp+lOQtcf7wBK+uEenxymVWkGKkjFpCvw5W25cmMwEDU45p1xQFBQv8JDlMMry7eNxyBaR+qxgmTUZkIRQ=="
-+     },
-+     "node_modules/client-only": {
-+       "version": "0.0.1",
-+@@ -2505,7 +2507,9 @@
-+         "use-sync-external-store": {
-+           "optional": true
-+         }
-+-      }
-++      },
-++      "resolved": "https://registry.npmjs.org/zustand/-/zustand-5.0.12.tgz",
-++      "integrity": "sha512-i77ae3aZq4dhMlRhJVCYgMLKuSiZAaUPAct2AksxQ+gOtimhGMdXljRT21P5BNpeT4kXlLIckvkPM029OljD7g=="
-+     }
-+   }
-+ }
-diff --git a/pkgs/by-name/ed/edumeet-stats-dashboard/package.nix b/pkgs/by-name/ed/edumeet-stats-dashboard/package.nix
-new file mode 100644
-index 000000000000..1e177501f37c
---- /dev/null
-+++ b/pkgs/by-name/ed/edumeet-stats-dashboard/package.nix
-@@ -0,0 +1,83 @@
++++ b/pkgs/by-name/ed/edumeet-client/package.nix
+@@ -0,0 +1,86 @@
 +{
 +  lib,
-+  buildNpmPackage,
++  stdenv,
 +  fetchFromGitHub,
++  replaceVars,
 +  nodejs,
-+  roboto,
-+  nix-update-script,
-+  basePath ? "",
-+  apiBaseUrl ? "",
++  yarn-berry_4,
 +}:
 +
-+buildNpmPackage (finalAttrs: {
-+  pname = "edumeet-stats-dashboard";
-+  version = "0-unstable-2026-12-02";
++let
++  yarn-berry = yarn-berry_4;
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "edumeet-client";
++  version = "4.2-20261209-stable";
 +
 +  src = fetchFromGitHub {
 +    owner = "edumeet";
-+    repo = "edumeet-stats-dashboard";
-+    rev = "0de41f4e4733e655e4f1ba8f0dc547755d0e3bbd";
-+    hash = "sha256-yqPdgHoOidFmaFW9Bh0CjpBTOf3oGh/JGkSWSaMnB7o=";
++    repo = "edumeet-client";
++    rev = "326b8622221401f55d198a69b8275c6e68ac54d0";
++    hash = "sha256-DAW3fBq1P6/disT/Z3EuWRX2i5W5pxJYWPWBeIvb024=";
 +  };
-+
-+  npmDepsHash = "sha256-4h+3QzkwO8Dfr3PMOxCVZzxuZLAnPP4m5r/9pthNeOw=";
 +
 +  patches = [
-+    ./0001-local-roboto-font.patch
-+    ./0002-package-lock-resolved.patch
++    (replaceVars ./yarn-fix.patch {
++      YARN_LOCKFILE_VERSION_PLACEHOLDER = yarn-berry.lockfileVersion;
++    })
 +  ];
 +
-+  env = {
-+    NEXT_TELEMETRY_DISABLED = "1";
-+    NEXT_PUBLIC_BASE_PATH = basePath;
-+    NEXT_PUBLIC_API_BASE_URL = apiBaseUrl;
++  missingHashes = ./missing-hashes.json;
++
++  offlineCache = yarn-berry.fetchYarnBerryDeps {
++    inherit (finalAttrs) src missingHashes patches;
++    hash = "sha256-4q52L0wZcMPfQFX4KFkI8gJAxtf5b5CcPG+tpyMX90M=";
 +  };
 +
-+  postPatch = ''
-+    mkdir -p app/fonts
-+    cp ${roboto}/share/fonts/truetype/Roboto-{Light,Regular,Medium,Bold}.ttf app/fonts/
++  nativeBuildInputs = [
++    nodejs
++    yarn-berry
++    yarn-berry.yarnBerryConfigHook
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    yarn run build
++
++    runHook postBuild
 +  '';
 +
 +  doCheck = true;
@@ -133,8 +118,7 @@ index 000000000000..1e177501f37c
 +  checkPhase = ''
 +    runHook preCheck
 +
-+    npm run typecheck
-+    npm test
++    yarn test
 +
 +    runHook postCheck
 +  '';
@@ -142,15 +126,7 @@ index 000000000000..1e177501f37c
 +  installPhase = ''
 +    runHook preInstall
 +
-+    mkdir -p $out/bin $out/lib/edumeet-stats-dashboard
-+    cp -r .next/standalone/. $out/lib/edumeet-stats-dashboard/
-+    cp -r public $out/lib/edumeet-stats-dashboard/public
-+    cp -r .next/static $out/lib/edumeet-stats-dashboard/.next/static
-+
-+    makeWrapper ${lib.getExe nodejs} $out/bin/edumeet-stats-dashboard \
-+      --add-flags "$out/lib/edumeet-stats-dashboard/server.js" \
-+      --set NODE_ENV production \
-+      --set NEXT_TELEMETRY_DISABLED 1
++    cp -r build $out
 +
 +    runHook postInstall
 +  '';
@@ -158,16 +134,304 @@ index 000000000000..1e177501f37c
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version=branch" ];
++  passthru = {
++    updateScript = {
++      command = [ ./update.py ];
++      supportedFeatures = [ "commit" ];
++    };
 +  };
 +
 +  meta = {
-+    description = "WebRTC call quality diagnostics dashboard for eduMEET";
-+    homepage = "https://github.com/edumeet/edumeet-stats-dashboard";
-+    license = lib.licenses.asl20;
-+    mainProgram = "edumeet-stats-dashboard";
++    description = "Web client for eduMEET WebRTC meeting service";
++    homepage = "https://github.com/edumeet/edumeet-client";
++    license = lib.licenses.mit;
 +    maintainers = [ ];
-+    platforms = lib.platforms.linux;
++    platforms = lib.platforms.all;
 +  };
 +})
+diff --git a/pkgs/by-name/ed/edumeet-client/update.py b/pkgs/by-name/ed/edumeet-client/update.py
+new file mode 100755
+index 000000000000..28e5b99533f5
+--- /dev/null
++++ b/pkgs/by-name/ed/edumeet-client/update.py
+@@ -0,0 +1,265 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i python3 -p python3 nix-update nixfmt git
++
++"""Lock-step updater for the eduMEET core packages pinned to edumeet/edumeet *-stable releases."""
++
++import base64
++import configparser
++import hashlib
++import io
++import json
++import os
++import re
++import subprocess
++import sys
++import tarfile
++import urllib.request
++from pathlib import Path
++
++PACKAGES = (
++    "edumeet-client",
++    "edumeet-room-server",
++    "edumeet-media-node",
++    "edumeet-management-server",
++)
++
++UPSTREAM_UMBRELLA_REPO = "https://github.com/edumeet/edumeet.git"
++STABLE_TAG_RE = re.compile(r"^refs/tags/((?:\d+\.)+\d+)-(\d{8})-stable$")
++SEMVER_RE = re.compile(r'version = "([^"]+)";')
++REV_RE = re.compile(r'rev = "([^"]+)";')
++HASH_RE = re.compile(r'hash = "([^"]+)";')
++HEX40_RE = re.compile(r"^[0-9a-f]{40}$")
++SKIP_WRAPS = {"catch2.wrap", "wingetopt.wrap"}
++
++
++def log(msg: str) -> None:
++    print(msg, file=sys.stderr, flush=True)
++
++
++def http_get(url: str, headers: dict[str, str] | None = None) -> bytes:
++    req = urllib.request.Request(url, headers=headers or {})
++    with urllib.request.urlopen(req, timeout=60) as resp:
++        return resp.read()
++
++
++def http_get_json(url: str, headers: dict[str, str] | None = None) -> dict:
++    return json.loads(http_get(url, headers=headers).decode("utf-8"))
++
++
++def get_latest_stable_tag() -> str:
++    out = subprocess.check_output(
++        ["git", "ls-remote", "--tags", UPSTREAM_UMBRELLA_REPO, "refs/tags/*-stable"],
++        text=True,
++    )
++    candidates: list[tuple[tuple[tuple[int, ...], str], str]] = []
++    for line in out.splitlines():
++        parts = line.split("\t", 1)
++        if len(parts) != 2:
++            continue
++        m = STABLE_TAG_RE.match(parts[1])
++        if m:
++            ver_tuple = tuple(int(x) for x in m.group(1).split("."))
++            date_str = m.group(2)
++            candidates.append(((ver_tuple, date_str), f"{m.group(1)}-{date_str}-stable"))
++    if not candidates:
++        raise RuntimeError(f"No *-stable tags found on {UPSTREAM_UMBRELLA_REPO}")
++    candidates.sort(key=lambda item: item[0])
++    return candidates[-1][1]
++
++
++def get_docker_revision(repo: str, tag: str) -> str:
++    token_data = http_get_json(
++        f"https://auth.docker.io/token?service=registry.docker.io&scope=repository:edumeet/{repo}:pull"
++    )
++    auth_header = {"Authorization": f"Bearer {token_data['token']}"}
++    manifest = http_get_json(
++        f"https://registry-1.docker.io/v2/edumeet/{repo}/manifests/{tag}",
++        headers={
++            **auth_header,
++            "Accept": ", ".join(
++                [
++                    "application/vnd.oci.image.index.v1+json",
++                    "application/vnd.docker.distribution.manifest.list.v2+json",
++                    "application/vnd.oci.image.manifest.v1+json",
++                    "application/vnd.docker.distribution.manifest.v2+json",
++                ]
++            ),
++        },
++    )
++    manifests = manifest.get("manifests")
++    if manifests:
++        digest = manifests[0]["digest"]
++        manifest = http_get_json(
++            f"https://registry-1.docker.io/v2/edumeet/{repo}/manifests/{digest}",
++            headers={
++                **auth_header,
++                "Accept": ", ".join(
++                    [
++                        "application/vnd.oci.image.manifest.v1+json",
++                        "application/vnd.docker.distribution.manifest.v2+json",
++                    ]
++                ),
++            },
++        )
++    config_digest = manifest["config"]["digest"]
++    config = http_get_json(
++        f"https://registry-1.docker.io/v2/edumeet/{repo}/blobs/{config_digest}",
++        headers=auth_header,
++    )
++    rev = config.get("config", {}).get("Labels", {}).get("org.opencontainers.image.revision", "")
++    if not HEX40_RE.match(rev):
++        raise RuntimeError(
++            f"Invalid or missing org.opencontainers.image.revision for edumeet/{repo}:{tag}: {rev!r}"
++        )
++    return rev
++
++
++def extract_attr(text: str, pattern: re.Pattern[str], label: str, path: Path) -> str:
++    m = pattern.search(text)
++    if not m:
++        raise RuntimeError(f"Could not find {label} in {path}")
++    return m.group(1)
++
++
++def replace_first(text: str, pattern: re.Pattern[str], replacement: str, path: Path) -> str:
++    new_text, count = pattern.subn(replacement, text, count=1)
++    if count != 1:
++        raise RuntimeError(f"Expected 1 replacement for {pattern.pattern} in {path}, got {count}")
++    return new_text
++
++
++def update_mediasoup_worker(pkg_dir: Path, media_node_rev: str) -> list[str]:
++    yarn_lock = http_get(
++        f"https://raw.githubusercontent.com/edumeet/edumeet-media-node/{media_node_rev}/yarn.lock"
++    ).decode("utf-8")
++    m = re.search(r'^"mediasoup@npm:[^"]+":\r?\n\s+version:\s+(\S+)', yarn_lock, re.MULTILINE)
++    if not m:
++        raise RuntimeError("Could not find resolved mediasoup version in edumeet-media-node/yarn.lock")
++    new_ms_ver = m.group(1)
++
++    worker_nix = pkg_dir / "mediasoup-worker.nix"
++    worker_text = worker_nix.read_text(encoding="utf-8")
++    old_ms_ver = extract_attr(worker_text, SEMVER_RE, "mediasoup-worker version", worker_nix)
++    if old_ms_ver == new_ms_ver:
++        return []
++
++    log(f"Updating mediasoup-worker: {old_ms_ver} -> {new_ms_ver}")
++    tgz_bytes = http_get(f"https://registry.npmjs.org/mediasoup/-/mediasoup-{new_ms_ver}.tgz")
++    sri_hash = "sha256-" + base64.b64encode(hashlib.sha256(tgz_bytes).digest()).decode("ascii")
++
++    entries = []
++    with tarfile.open(fileobj=io.BytesIO(tgz_bytes), mode="r:gz") as tf:
++        for member in sorted(tf.getmembers(), key=lambda x: x.name):
++            if not (member.name.startswith("package/worker/subprojects/") and member.name.endswith(".wrap")):
++                continue
++            wrap_name = member.name.rsplit("/", 1)[-1]
++            if wrap_name in SKIP_WRAPS:
++                continue
++            cp = configparser.ConfigParser()
++            extracted = tf.extractfile(member)
++            if extracted is None:
++                continue
++            cp.read_string(extracted.read().decode("utf-8"))
++            sec = cp["wrap-file"]
++            entries.append(
++                {
++                    "url": sec["source_url"],
++                    "name": sec["source_filename"],
++                    "sha256": sec["source_hash"],
++                }
++            )
++            if "patch_url" in sec:
++                entries.append(
++                    {
++                        "url": sec["patch_url"],
++                        "name": sec["patch_filename"],
++                        "sha256": sec["patch_hash"],
++                    }
++                )
++
++    subprojects_json = pkg_dir / "mediasoup-subprojects.json"
++    subprojects_json.write_text(json.dumps(entries, indent=2) + "\n", encoding="utf-8")
++
++    worker_text = replace_first(worker_text, SEMVER_RE, f'version = "{new_ms_ver}";', worker_nix)
++    worker_text = replace_first(worker_text, HASH_RE, f'hash = "{sri_hash}";', worker_nix)
++    worker_nix.write_text(worker_text, encoding="utf-8")
++    return [str(worker_nix), str(subprojects_json)]
++
++
++def main() -> None:
++    nixpkgs_root = Path(__file__).resolve().parents[4]
++    client_nix = nixpkgs_root / "pkgs/by-name/ed/edumeet-client/package.nix"
++    current_version = extract_attr(
++        client_nix.read_text(encoding="utf-8"),
++        SEMVER_RE,
++        "version",
++        client_nix,
++    )
++
++    latest_tag = get_latest_stable_tag()
++    if latest_tag == current_version:
++        log(f"edumeet is already at {latest_tag}")
++        if os.environ.get("UPDATE_NIX_ATTR_PATH"):
++            print("[]")
++        return
++
++    log(f"Found new eduMEET rolling release tag: {current_version} -> {latest_tag}")
++    revisions = {pkg: get_docker_revision(pkg, latest_tag) for pkg in PACKAGES}
++
++    child_env = {k: v for k, v in os.environ.items() if not k.startswith("UPDATE_NIX_")}
++    changes = []
++    nix_files_to_format: list[str] = []
++
++    for pkg in PACKAGES:
++        pkg_dir = nixpkgs_root / "pkgs/by-name/ed" / pkg
++        pkg_nix = pkg_dir / "package.nix"
++        text = pkg_nix.read_text(encoding="utf-8")
++        old_pkg_version = extract_attr(text, SEMVER_RE, "version", pkg_nix)
++
++        text = replace_first(text, SEMVER_RE, f'version = "{latest_tag}";', pkg_nix)
++        text = replace_first(text, REV_RE, f'rev = "{revisions[pkg]}";', pkg_nix)
++        pkg_nix.write_text(text, encoding="utf-8")
++
++        extra_files: list[str] = []
++        if pkg == "edumeet-media-node":
++            extra_files.extend(update_mediasoup_worker(pkg_dir, revisions[pkg]))
++
++        log(f"Running nix-update --version=skip {pkg} (rev {revisions[pkg]})")
++        subprocess.run(
++            ["nix-update", "--version=skip", pkg],
++            cwd=nixpkgs_root,
++            env=child_env,
++            stdout=sys.stderr,
++            check=True,
++        )
++
++        pkg_files = [str(pkg_nix)]
++        missing_hashes = pkg_dir / "missing-hashes.json"
++        if missing_hashes.exists():
++            pkg_files.append(str(missing_hashes))
++        pkg_files.extend(extra_files)
++        nix_files_to_format.extend(f for f in pkg_files if f.endswith(".nix"))
++
++        changes.append(
++            {
++                "attrPath": pkg,
++                "oldVersion": old_pkg_version,
++                "newVersion": latest_tag,
++                "files": pkg_files,
++                "commitBody": f"https://github.com/edumeet/edumeet/releases/tag/{latest_tag}",
++            }
++        )
++
++    subprocess.run(
++        ["nixfmt", *nix_files_to_format],
++        cwd=nixpkgs_root,
++        stdout=sys.stderr,
++        check=True,
++    )
++
++    if os.environ.get("UPDATE_NIX_ATTR_PATH"):
++        print(json.dumps(changes))
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/pkgs/by-name/ed/edumeet-client/yarn-fix.patch b/pkgs/by-name/ed/edumeet-client/yarn-fix.patch
+new file mode 100644
+index 000000000000..00f25e6b1c49
+--- /dev/null
++++ b/pkgs/by-name/ed/edumeet-client/yarn-fix.patch
+@@ -0,0 +1,9 @@
++--- a/yarn.lock
+++++ b/yarn.lock
++@@ -2,5 +2,5 @@
++ # Manual changes might be lost - proceed with caution!
++ 
++ __metadata:
++-  version: 8
+++  version: @YARN_LOCKFILE_VERSION_PLACEHOLDER@
++   cacheKey: 10c0
