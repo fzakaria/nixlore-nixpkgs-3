@@ -1,20 +1,27 @@
-From: "dmfrpro" <dmfrpro@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] fastrpc: init at 1.0.10
-Date: Fri, 18 Dec 2026 16:55:10 +0000
-Message-ID: <595228.c7847323855@nixpkgs.nixlore.dev>
+Date: Fri, 18 Dec 2026 17:07:48 +0000
+Message-ID: <595228.r6414706393@nixpkgs.nixlore.dev>
 In-Reply-To: <595228@nixpkgs.nixlore.dev>
 References: <595228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595228#issuecomment-7847323855
-X-GitHub-Login: dmfrpro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595228#pullrequestreview-6414706393
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218165510.XmhNxIqzPkMS1EpvHDrip10pfEoNXN-RbQIZtCP3fds@z>
+Message-ID: <20261218170748.9JLvyT-DXm0I8FL1g-coyAD58VGYy9cCYN3IcfUybR4@z>
 
-> @EpicEric , I've address the feedback. @dmfrpro , canv you test the updated package on your x2 elite?
+Thanks for contributing to the documentation.
 
-sure, could you also please consider adding nixos module? See https://github.com/dmfrpro/glymur-hardware - I did some refactor, you can kang the whole code
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-I'm also trying to upstream 2 bugs related to udev rules & hardcoder FHS paths, so we should probably wait till 1.0.11 bump
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
