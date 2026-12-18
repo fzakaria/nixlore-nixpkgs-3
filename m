@@ -1,8 +1,8 @@
 From: "tomhesse" <tomhesse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sonarr, radarr, prowlarr: let Nix handle updates
-Date: Fri, 18 Dec 2026 20:14:32 +0000
-Message-ID: <604374.closed.1797624872@nixpkgs.nixlore.dev>
+Date: Fri, 18 Dec 2026 20:14:35 +0000
+Message-ID: <604374.reopened.1797624875@nixpkgs.nixlore.dev>
 In-Reply-To: <604374@nixpkgs.nixlore.dev>
 References: <604374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
