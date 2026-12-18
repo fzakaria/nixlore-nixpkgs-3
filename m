@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] mautrix-linkedin: init at 26.11
-Date: Fri, 18 Dec 2026 22:30:06 +0000
-Message-ID: <604426.c7855141710@nixpkgs.nixlore.dev>
-In-Reply-To: <604426@nixpkgs.nixlore.dev>
-References: <604426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] mautrix-twitter: init at 26.12
+Date: Fri, 18 Dec 2026 22:30:07 +0000
+Message-ID: <604427.c7855142046@nixpkgs.nixlore.dev>
+In-Reply-To: <604427@nixpkgs.nixlore.dev>
+References: <604427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604426#issuecomment-7855141710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604427#issuecomment-7855142046
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
