@@ -1,18 +1,19 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tt-metal: 0.83.0 -> 0.84.0
-Date: Fri, 18 Dec 2026 20:48:04 +0000
-Message-ID: <604398@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mobile-broadband-provider-info: add gnome team, modernize
+Date: Fri, 18 Dec 2026 20:56:34 +0000
+Message-ID: <604399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604398
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604399
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218204804.5wUlNEkNzY8MIy_lit_GhAoUF0uwmzz3irAOcXgFqYs@z>
 
-Changelog : https://github.com/tenstorrent/tt-metal/releases/tag/v0.84.0
-Diff : https://github.com/tenstorrent/tt-metal/compare/v0.83.0...v0.84.0
+Has been part of recent GNOME updates:
+
+https://download.gnome.org/sources/gnome-build-meta/51/gnome-build-meta-51.2.news
+https://download.gnome.org/sources/gnome-build-meta/50/gnome-build-meta-50.7.news
 
 ## Things done
 
@@ -25,7 +26,7 @@ Diff : https://github.com/tenstorrent/tt-metal/compare/v0.83.0...v0.84.0
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -49,5 +50,5 @@ Diff : https://github.com/tenstorrent/tt-metal/compare/v0.83.0...v0.84.0
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604398
-base-commit: 71f71885f88d3b5497563e32e6dd71edf6b373f7
+GitHub: https://github.com/NixOS/nixpkgs/pull/604399
+base-commit: 37263c378cb7914a9176fc48ca621c60f53b2ffc
