@@ -1,28 +1,53 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krb5: 1.22.3 -> 1.22.5
-Date: Fri, 18 Dec 2026 20:41:22 +0000
-Message-ID: <602590.rc4983036821@nixpkgs.nixlore.dev>
-In-Reply-To: <602590.patch.46338ad9157c@nixpkgs.nixlore.dev>
-References: <602590@nixpkgs.nixlore.dev> <602590.patch.46338ad9157c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tt-metal: 0.83.0 -> 0.84.0
+Date: Fri, 18 Dec 2026 20:48:04 +0000
+Message-ID: <604398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602590#discussion_r4983036821
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604398
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218204122.QcuXAltEFSUW_wvHzZJw_7tAFRkhwIk6bNL72OahldY@z>
+Message-ID: <20261218204804.5wUlNEkNzY8MIy_lit_GhAoUF0uwmzz3irAOcXgFqYs@z>
 
-> diff --git a/pkgs/by-name/kr/krb5/package.nix b/pkgs/by-name/kr/krb5/package.nix
-> @@ -34,22 +34,16 @@
-> [...]
-> +    hash = "sha256-tGqZpeVuqPAn6TFd0KFJ83tyJX1Wxh1BXWKT1DZ09D0=";
->    };
->  
-> -  patches = [
-> -    # krb5 1.22.3 uses `secure_getenv` if available and falls back when it’s not. Unfortunately, this fallback is not
-> -    # linked everywhere it’s needed in the build. See: https://github.com/krb5/krb5/pull/1564.
-> -    # vendored: https://github.com/krb5/krb5/commit/76d5e90c8a686235b27c6b3934f8295a9c619e5e
-> -    ./add-libkrb5support-to-gssrpc-library-dependencies.patch
+Changelog : https://github.com/tenstorrent/tt-metal/releases/tag/v0.84.0
+Diff : https://github.com/tenstorrent/tt-metal/compare/v0.83.0...v0.84.0
 
-This file should be deleted.
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604398
+base-commit: 71f71885f88d3b5497563e32e6dd71edf6b373f7
