@@ -1,17 +1,15 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] incus-ui-canonical: 0.23.1.2 -> 0.23.1.3
-Date: Fri, 18 Dec 2026 20:49:43 +0000
-Message-ID: <604389.r6417883807@nixpkgs.nixlore.dev>
-In-Reply-To: <604389@nixpkgs.nixlore.dev>
-References: <604389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pango: 1.58.2 -> 1.58.3
+Date: Fri, 18 Dec 2026 20:50:12 +0000
+Message-ID: <600561.merged.1797627012@nixpkgs.nixlore.dev>
+In-Reply-To: <600561@nixpkgs.nixlore.dev>
+References: <600561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604389#pullrequestreview-6417883807
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600561
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+Merged into staging as 1c77d5bad978f217f2e37793db4c9fdbc289174b.
