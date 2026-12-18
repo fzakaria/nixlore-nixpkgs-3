@@ -1,46 +1,64 @@
-From: "Hannah" <salvadin2@gmail.com>
+From: "rachalaraj" <rachalaraj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/doc: refactor #nix:nixos.org to #users:nixos.org
-Date: Sat, 19 Dec 2026 10:06:38 +0000
-Message-ID: <604592.patch.0814be9ca7db@nixpkgs.nixlore.dev>
-In-Reply-To: <604592@nixpkgs.nixlore.dev>
-References: <604592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] caelestia-shell: 2.5.0 -> 2.6.0
+Date: Fri, 18 Dec 2026 16:04:32 +0000
+Message-ID: <604270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604592/commits/0814be9ca7dbbef513b917067a9b8bfdf408d24b
-X-GitHub-Login: winnpixie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604270
+X-GitHub-Login: rachalaraj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218160432.vS5oHZXOtP5nldmpfICapts4030ZV3pzsbOssHokGMI@z>
 
-Replaces broken Matrix room link with working one from NixOS [matrix] space.
+Updates `caelestia-shell` from 2.5.0 to 2.6.0.
+
+[Upstream release notes](https://github.com/caelestia-dots/shell/releases/tag/v2.6.0)
+
+This release adds video wallpaper support and Visage face authentication.
+The new media code needs Qt Multimedia at build time and runtime, so I added `qt6.qtmultimedia` to the plugin and shell inputs.
+I also patch the new `assets/pam.d/visage` file to use `/run/current-system/sw/lib/security/pam_visage.so`, matching the existing `fprint` and `howdy` patches.
+
+`caelestia-cli` is a dependency of the shell.
+Its `pythonMetadataCheckPhase` fails when it is used via `toPythonModule`, because upstream's `pyproject.toml` names the distribution `caelestia`, while the repository and Nixpkgs package are named `caelestia-cli`.
+I disabled that check with a comment explaining the mismatch.
+
+I built `caelestia-cli`, including the `toPythonModule` path, `caelestia-shell`, and its reverse dependencies `airlock` and `flightdeck` on `x86_64-linux`, and `caelestia-shell --version` runs.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .github/STALE-BOT.md        | 2 +-
- nixos/doc/manual/preface.md | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/.github/STALE-BOT.md b/.github/STALE-BOT.md
-index dff787300d40..1fefcf3f424a 100644
---- a/.github/STALE-BOT.md
-+++ b/.github/STALE-BOT.md
-@@ -4,7 +4,7 @@
- - Our stale bot will never close an issue or PR.
- - To remove the stale label, just leave a new comment.
- - _How to find the right people to ping?_ &rarr; [`git blame`](https://git-scm.com/docs/git-blame) to the rescue! (or GitHub's history and blame buttons.)
--- You can always ask for help on [our Discourse Forum](https://discourse.nixos.org/), [our Matrix room](https://matrix.to/#/#nix:nixos.org), or on the [#nixos IRC channel](https://web.libera.chat/#nixos).
-+- You can always ask for help on [our Discourse Forum](https://discourse.nixos.org/), [our Matrix room](https://matrix.to/#/#users:nixos.org), or on the [#nixos IRC channel](https://web.libera.chat/#nixos).
- 
- ## Suggestions for PRs
- 
-diff --git a/nixos/doc/manual/preface.md b/nixos/doc/manual/preface.md
-index 80906b663e6e..9557c519ba68 100644
---- a/nixos/doc/manual/preface.md
-+++ b/nixos/doc/manual/preface.md
-@@ -4,7 +4,7 @@ This manual describes how to install, use and extend NixOS, a Linux distribution
- 
- Additional information regarding the Nix package manager and the Nixpkgs project can be found in respectively the [Nix manual](https://nixos.org/nix/manual) and the [Nixpkgs manual](https://nixos.org/nixpkgs/manual).
- 
--If you encounter problems, please report them on the [`Discourse`](https://discourse.nixos.org), the [Matrix room](https://matrix.to/#/%23nix:nixos.org), or on the [`#nixos` channel on Libera.Chat](irc://irc.libera.chat/#nixos). Alternatively, consider [contributing to this manual](#chap-contributing). Bugs should be reported in [NixOS’ GitHub issue tracker](https://github.com/NixOS/nixpkgs/issues).
-+If you encounter problems, please report them on the [`Discourse`](https://discourse.nixos.org), the [Matrix room](https://matrix.to/#/%23users:nixos.org), or on the [`#nixos` channel on Libera.Chat](irc://irc.libera.chat/#nixos). Alternatively, consider [contributing to this manual](#chap-contributing). Bugs should be reported in [NixOS’ GitHub issue tracker](https://github.com/NixOS/nixpkgs/issues).
- 
- ::: {.note}
- Commands prefixed with `#` have to be run as root.
+GitHub: https://github.com/NixOS/nixpkgs/pull/604270
+base-commit: c07e0e3f01bc17f8be24dc6bb4a783472827aa70
