@@ -1,15 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.11] evince: 48.4 -> 48.6, enable tests
-Date: Fri, 18 Dec 2026 17:49:07 +0000
-Message-ID: <604250.merged.1797616147@nixpkgs.nixlore.dev>
-In-Reply-To: <604250@nixpkgs.nixlore.dev>
-References: <604250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jactionlint: 2.7.1 -> 3.0.0; rename to arbitre
+Date: Fri, 18 Dec 2026 17:50:39 +0000
+Message-ID: <604031.c7848759190@nixpkgs.nixlore.dev>
+In-Reply-To: <604031@nixpkgs.nixlore.dev>
+References: <604031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604250
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604031#issuecomment-7848759190
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 0b484f19d52edd513bc0590a8253373c43ae174d.
+Okay, now even aarch64-darwin (sandbox = true) passes, it's ready to be merged
