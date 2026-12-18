@@ -1,51 +1,53 @@
 From: "VuiMuich" <vuimuich@quantentunnel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] feather-tk: 0.4.0 -> 0.21.0
-Date: Fri, 18 Dec 2026 12:16:16 +0000
-Message-ID: <604187.patch.09a186b50596@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] subprocess-h: init at unstable-2026-08-14
+Date: Fri, 18 Dec 2026 12:16:17 +0000
+Message-ID: <604187.patch.4046729f6e7d@nixpkgs.nixlore.dev>
 In-Reply-To: <604187@nixpkgs.nixlore.dev>
 References: <604187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604187/commits/09a186b5059646d4c395ed636ef8174ad95685ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604187/commits/4046729f6e7d7b7329c8bf668ca8630c4e2bb53d
 X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fe/feather-tk/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/su/subprocess-h/package.nix | 28 ++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+ create mode 100644 pkgs/by-name/su/subprocess-h/package.nix
 
-diff --git a/pkgs/by-name/fe/feather-tk/package.nix b/pkgs/by-name/fe/feather-tk/package.nix
-index 7c49fba59346..a7027b3a2c91 100644
---- a/pkgs/by-name/fe/feather-tk/package.nix
-+++ b/pkgs/by-name/fe/feather-tk/package.nix
-@@ -22,17 +22,18 @@
-   enableTests ? false,
-   enableExamples ? false,
-   enableShared ? !stdenv.hostPlatform.isStatic,
-+  sdl3,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "feather-tk";
--  version = "0.4.0";
-+  version = "0.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "grizzlypeak3d";
-     repo = "feather-tk";
-     tag = finalAttrs.version;
--    hash = "sha256-hcV99y14o3YFUtKDLEKaR7MxBB3pBdd3sferrYvtvYw=";
-+    hash = "sha256-OwRFzfbs8pG0i0E3aAc6SddMpOUCfS9wJJE0Ilj0lD8=";
-   };
- 
-   nativeBuildInputs = [
-@@ -42,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    sdl3
-     freetype
-     glfw
-     lunasvg
+diff --git a/pkgs/by-name/su/subprocess-h/package.nix b/pkgs/by-name/su/subprocess-h/package.nix
+new file mode 100644
+index 000000000000..1b794d2c807f
+--- /dev/null
++++ b/pkgs/by-name/su/subprocess-h/package.nix
+@@ -0,0 +1,28 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++}:
++stdenv.mkDerivation {
++  pname = "subprocess-h";
++  version = "0-unstable-2026-08-14"; # commit date of the rev below
++
++  src = fetchFromGitHub {
++    owner = "sheredom";
++    repo = "subprocess.h";
++    rev = "0d76f78ff8b56d1240ffe6571d689c5e26299527";
++    hash = "sha256-RlkeMQgdrjuSHz3bedoke5RhjHVy/TJmhsZcPJ6Wr9o=";
++  };
++
++  dontBuild = true;
++
++  installPhase = "install -Dm644 subprocess.h $out/include/subprocess.h";
++
++  meta = {
++    description = "Single-header process launching library for C and C++";
++    homepage = "https://github.com/sheredom/subprocess.h";
++    maintainers = with lib.maintainers; [ vuimuich ];
++    license = lib.licenses.unlicense;
++    platforms = lib.platforms.all;
++  };
++}
