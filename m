@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python3Packages.tornado: 6.5.8 -> 6.6.1 (#596160)
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.c14419a79f4c@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-26.05] [Backport release-26.11] sympa: 6.2.76 -> 6.2.80
+Date: Fri, 18 Dec 2026 09:44:44 +0000
+Message-ID: <604120.merged.1797587084@nixpkgs.nixlore.dev>
+In-Reply-To: <604120@nixpkgs.nixlore.dev>
+References: <604120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/c14419a79f4c67708e313667301eef05f65f3245
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604120
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c14419a79f4c67708e313667301eef05f65f3245 is a merge and has no patch of its own.]
+Merged into release-26.05 as 2edb229d296bb529935b5d3e3993d7300029c5d6.
