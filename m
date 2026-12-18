@@ -1,72 +1,58 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/22] gnome: 51.1 -> 51.2
-Date: Thu, 10 Dec 2026 21:53:02 +0000
-Message-ID: <600515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-lc: fix static cross compilation
+Date: Fri, 18 Dec 2026 23:41:49 +0000
+Message-ID: <604408.c7856517830@nixpkgs.nixlore.dev>
+In-Reply-To: <604408@nixpkgs.nixlore.dev>
+References: <604408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600515
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604408#issuecomment-7856517830
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210215302.dc_b9M15T8xNDKNv_jgq7IBxJsfwP9SzwBl1nIfKW7Q@z>
+Message-ID: <20261218234149.J-jzKsr1BXYCYIGRnVKpeQrLZlTWvNVKlTsBYKbRxAs@z>
 
-- Announcement: https://discourse.gnome.org/t/gnome-51-2-is-released/40751
-- Changelog: https://download.gnome.org/sources/gnome-build-meta/51/gnome-build-meta-51.2.news
+~~Edit: This breaks checkPhase on `pkgsStatic.aws-lc` on aarch64-multiplatform somehow. ????~~ User error, sorry.
 
-Some of the necessary updates are already on `staging` and/or `master`.
 
-Package updates that are handled separately as they need to go through staging:
+I was originally writing this as a PR, but it ended up being a lot closer to what you have here than it was at first, so I'll just leave the description here as a comment instead:
 
-- https://github.com/NixOS/nixpkgs/pull/600536
-- https://github.com/NixOS/nixpkgs/pull/600538
-- https://github.com/NixOS/nixpkgs/pull/600553
-- https://github.com/NixOS/nixpkgs/pull/600556
-- https://github.com/NixOS/nixpkgs/pull/591847
-- https://github.com/NixOS/nixpkgs/pull/600561
+Having linkmode=external is necessary for the static checkPhase, but breaks static+cross buildPhase. Instead of defining it for the entire derivation, move it inside preCheck instead, which allows them to both build fine.
 
-Related issues:
+Doing it this way also makes it more clear that the importance of this flag is scoped only to the tests, which I think is useful for understanding in the future. This is also why I've chosen to also add the extra gating, instead of just leaving it as static: documentation as code as to when this is actually needed, to help any potential investigators in the future. It would also be nice to write an explanatory comment to go with it, but that would require a deeper understanding of what's happening here than I have.
 
-- https://github.com/NixOS/nixpkgs/issues/575925
+With this patch, all of these build: `nix build .#aws-lc .#pkgsStatic.aws-lc .#pkgsCross.aarch64-multiplatform.aws-lc .#pkgsCross.aarch64-multiplatform.pkgsStatic.aws-lc`
 
-Previous GNOME update:
+```diff
+diff --git a/pkgs/by-name/aw/aws-lc/package.nix b/pkgs/by-name/aw/aws-lc/package.nix
+index 009fa15589..4f018f2df9 100644
+--- a/pkgs/by-name/aw/aws-lc/package.nix
++++ b/pkgs/by-name/aw/aws-lc/package.nix
+@@ -72,8 +72,6 @@ stdenv.mkDerivation (finalAttrs: {
+     "dev"
+   ];
 
-- https://github.com/NixOS/nixpkgs/pull/584116
+-  env.GOFLAGS = lib.optionalString stdenv.hostPlatform.isStatic "-ldflags=-linkmode=external";
+-
+   depsBuildBuild = [ go ];
+   nativeBuildInputs = [
+     writableTmpDirAsHomeHook
+@@ -119,7 +117,13 @@ stdenv.mkDerivation (finalAttrs: {
 
-## Things done
+   doCheck = enableTests;
+   checkTarget = "run_tests";
+-  preCheck = "export AWS_LC_NUM_TEST_WORKERS=$NIX_BUILD_CORES";
++  preCheck = ''
++    export AWS_LC_NUM_TEST_WORKERS=$NIX_BUILD_CORES
++  ''
++  # Nobody knows why. Enabling unconditionally doesn't break things but apepars to be unnecessary.
++  + lib.optionalString (stdenv.hostPlatform.isStatic && stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    export GOFLAGS="-ldflags=-linkmode=external"
++  '';
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+   postInstall = ''
+     moveToOutput lib/crypto/cmake "$dev"
+```
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/600515
-base-commit: 1537a9aaf936817063268d22379484f985aef4f2
+Feel free to use it or ignore it.
