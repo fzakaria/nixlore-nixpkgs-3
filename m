@@ -1,38 +1,48 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "iacapuca" <iacapuca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mautrix-zulip: init at 25.11-unstable-2026-11-25
-Date: Wed, 16 Dec 2026 19:15:10 +0000
-Message-ID: <603361@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] chaptarr: init at 0.9.1000
+Date: Fri, 18 Dec 2026 20:16:52 +0000
+Message-ID: <604381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603361
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604381
+X-GitHub-Login: iacapuca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216191510.9kE3hnendWZE_yT6lKJOityM_O2Yxvp2iNpH_NWmhPo@z>
+Message-ID: <20261218201652.F27TsIfksnRDrethnl8PYCIN4J9dCGg7ulWh3tja67Y@z>
 
-Adds a package for [mautrix-twitter](https://github.com/mautrix/twitter).
+Chaptarr is an audiobook and eBook collection manager, a fork of Readarr
+(https://github.com/Chaptarr/chaptarr, GPL-3.0). 
+Upstream only ships a Docker image, so this packages it from source and adds a NixOS module and test.
 
-Split out & simplified from https://github.com/NixOS/nixpkgs/pull/579016.
+This PR adds:
+
+- New maintainer: `iacapuca`
+- Package `chaptarr` at version 0.9.1000
+- NixOS module `services.chaptarr`
+
+AI disclosure: the package, module and test were written with the help of
+Claude Code (claude-sonnet-5-5). 
+I reviewed the code and tested it as listed below.
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
@@ -50,5 +60,5 @@ Split out & simplified from https://github.com/NixOS/nixpkgs/pull/579016.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603361
-base-commit: 4ed1442bad4c02ecda785e84b8e3f1055bba8f96
+GitHub: https://github.com/NixOS/nixpkgs/pull/604381
+base-commit: 37263c378cb7914a9176fc48ca621c60f53b2ffc
