@@ -1,141 +1,110 @@
 From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] dux-qt-runtime: init at 0.4.86
-Date: Fri, 18 Dec 2026 12:36:57 +0000
-Message-ID: <604193.patch.c6a4b2a24662@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] dux-shell: 2.1.2 -> 2.2.0
+Date: Fri, 18 Dec 2026 12:36:58 +0000
+Message-ID: <604193.patch.30d23205f8cb@nixpkgs.nixlore.dev>
 In-Reply-To: <604193@nixpkgs.nixlore.dev>
 References: <604193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604193/commits/c6a4b2a24662ee790ee58c30a34d3a3ebb81d4b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604193/commits/30d23205f8cb93b2df8da6de14cc33ac4f9400f7
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/du/dux-qt-runtime/package.nix | 116 +++++++++++++++++++++
- 1 file changed, 116 insertions(+)
- create mode 100644 pkgs/by-name/du/dux-qt-runtime/package.nix
+ pkgs/by-name/du/dux-shell/package.nix | 31 +++++++++++++--------------
+ 1 file changed, 15 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/by-name/du/dux-qt-runtime/package.nix b/pkgs/by-name/du/dux-qt-runtime/package.nix
-new file mode 100644
-index 000000000000..217df5fcfe05
---- /dev/null
-+++ b/pkgs/by-name/du/dux-qt-runtime/package.nix
-@@ -0,0 +1,116 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  nix-update-script,
-+
-+  pkg-config,
-+  cmake,
-+  ninja,
-+  spirv-tools,
-+  vulkan-headers,
-+  qt6,
-+  cpptrace,
-+  cli11,
-+  wayland,
-+  wayland-protocols,
-+  wayland-scanner,
-+  libxcb,
-+  libdrm,
-+  libgbm,
-+  pipewire,
-+  pam,
-+  glib,
-+  polkit,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "dux-qt-runtime";
-+  version = "0.4.86";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "duxlabs-dev";
-+    repo = "dux-qt-runtime";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-w2xhmaGgSvensKfn1RTLUoeaVEB30nbIJywbBdGs9JI=";
-+  };
-+
-+  dontWrapQtApps = true;
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+    qt6.qtshadertools
-+    qt6.qtwayland # qtwaylandscanner
-+    spirv-tools
-+    wayland-scanner
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    qt6.qtbase
-+    qt6.qtdeclarative
-+    qt6.qtwayland
-+    qt6.qtsvg
-+    cli11
-+    wayland
-+    wayland-protocols
-+    libdrm
-+    libgbm
-+    vulkan-headers
-+    cpptrace
-+    libxcb
-+    pam
-+    pipewire
-+    glib
-+    polkit
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeFeature "DISTRIBUTOR" "Nixpkgs")
-+    (lib.cmakeFeature "GIT_REVISION" "tag-v${finalAttrs.version}")
-+  ];
-+
-+  cmakeBuildType = "RelWithDebInfo";
-+  separateDebugInfo = true;
-+  dontStrip = false;
-+
-+  # dux-go looks for the runtime next to the executable before trying dlopen
-+  # by soname. Keep both in libexec so the library stays out of PATH.
-+  passthru.wrapDuxApp =
-+    {
-+      program,
-+      extraQtPackages ? [ ],
-+      extraArgs ? "",
-+    }:
-+    let
-+      qtPackages = [
-+        qt6.qtbase
-+        qt6.qtdeclarative
-+        qt6.qtsvg
-+        qt6.qtwayland
-+      ]
-+      ++ extraQtPackages;
-+    in
-+    ''
-+      mkdir -p $out/libexec
-+      mv $out/bin/${program} $out/libexec/
-+      ln -s ${finalAttrs.finalPackage}/lib/libdux-qt-runtime.so.0 $out/libexec/
-+      makeWrapper $out/libexec/${program} $out/bin/${program} \
-+        ${lib.trim extraArgs} \
-+        --prefix NIXPKGS_QT6_QML_IMPORT_PATH : "${lib.makeSearchPath qt6.qtbase.qtQmlPrefix qtPackages}" \
-+        --prefix QT_PLUGIN_PATH : "${lib.makeSearchPath qt6.qtbase.qtPluginPrefix qtPackages}"
-+    '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    homepage = "https://github.com/duxlabs-dev/dux-qt-runtime";
-+    description = "Shared Qt Quick runtime for Dux desktop applications";
-+    license = lib.licenses.lgpl3Only;
-+    platforms = lib.platforms.linux;
-+    teams = [ lib.teams.duxlabs ];
-+  };
-+})
+diff --git a/pkgs/by-name/du/dux-shell/package.nix b/pkgs/by-name/du/dux-shell/package.nix
+index 16fe8047eafd..ab8165125c4c 100644
+--- a/pkgs/by-name/du/dux-shell/package.nix
++++ b/pkgs/by-name/du/dux-shell/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   buildGo127Module,
++  dux-qt-runtime,
+   fetchFromGitHub,
+   installShellFiles,
+   makeWrapper,
+@@ -10,7 +11,6 @@
+   kdePackages,
+   pam,
+   pam_u2f,
+-  qt6,
+ }:
+ 
+ buildGo127Module (
+@@ -23,13 +23,10 @@ buildGo127Module (
+       qtimageformats
+       kimageformats
+     ];
+-
+-    qmlImportPath = lib.concatStringsSep ":" (map (o: "${o}/${qt6.qtbase.qtQmlPrefix}") qmlPkgs);
+-    qtPluginPath = lib.concatStringsSep ":" (map (o: "${o}/${qt6.qtbase.qtPluginPrefix}") qmlPkgs);
+   in
+   {
+     pname = "dux-shell";
+-    version = "2.1.2";
++    version = "2.2.0";
+ 
+     __structuredAttrs = true;
+ 
+@@ -38,12 +35,12 @@ buildGo127Module (
+       repo = "dux-shell";
+       tag = "v${finalAttrs.version}";
+       fetchSubmodules = true;
+-      hash = "sha256-/YVTvaV+cy80+l0RqWDsnF2nhVdLDmNmcYeXESJ6HZo=";
++      hash = "sha256-BsjBcfCaOA/ZwMw+vqGbyQ5ejFAu2UbThTT0bn5bfw0=";
+     };
+ 
+     sourceRoot = "${finalAttrs.src.name}/core";
+ 
+-    vendorHash = "sha256-VP9hmrJwlnjISkLGPjn5Qd7DTbnZrv0KqlgclzXE1Bw=";
++    vendorHash = "sha256-WM2wo9z7JiOncoXfR3oixndoRwc1Iu6DrjrIx1iymBY=";
+ 
+     tags = [ "withshell" ];
+ 
+@@ -76,7 +73,7 @@ buildGo127Module (
+       substituteInPlace ../quickshell/assets/pam/other \
+         --replace-fail pam_deny.so ${pam}/lib/security/pam_deny.so
+ 
+-      make sync-shell
++      make QTRUNTIME=0 sync-shell
+     '';
+ 
+     postInstall = ''
+@@ -88,14 +85,16 @@ buildGo127Module (
+         $out/share/applications/dev.duxlabs.shell.notepad.desktop
+       install -D ${finalAttrs.src}/assets/dev.duxlabs.shell.svg \
+         $out/share/icons/hicolor/scalable/apps/dev.duxlabs.shell.svg
+-      install -D ${finalAttrs.src}/core/assets/danklogo.svg \
+-        $out/share/icons/hicolor/scalable/apps/danklogo.svg
+ 
+-      wrapProgram $out/bin/dms \
+-        --run 'export DMS_ORIG_NIXPKGS_QT6_QML_IMPORT_PATH="''${NIXPKGS_QT6_QML_IMPORT_PATH:-}"' \
+-        --run 'export DMS_ORIG_QT_PLUGIN_PATH="''${QT_PLUGIN_PATH:-}"' \
+-        --prefix "NIXPKGS_QT6_QML_IMPORT_PATH" ":" "${qmlImportPath}" \
+-        --prefix "QT_PLUGIN_PATH" ":" "${qtPluginPath}"
++      # Restore the original Qt paths when DMS launches other applications.
++      ${dux-qt-runtime.wrapDuxApp {
++        program = "dms";
++        extraQtPackages = qmlPkgs;
++        extraArgs = ''
++          --run 'export DMS_ORIG_NIXPKGS_QT6_QML_IMPORT_PATH="''${NIXPKGS_QT6_QML_IMPORT_PATH:-}"' \
++          --run 'export DMS_ORIG_QT_PLUGIN_PATH="''${QT_PLUGIN_PATH:-}"'
++        '';
++      }}
+ 
+       install -Dm644 ${finalAttrs.src}/assets/systemd/dms.service \
+         $out/lib/systemd/user/dms.service
+@@ -115,7 +114,7 @@ buildGo127Module (
+     };
+ 
+     meta = {
+-      description = "Desktop shell for Wayland compositors built with Quickshell and Go";
++      description = "Desktop shell for Wayland compositors built with Qt Quick and Go";
+       homepage = "https://duxlabs.dev";
+       changelog = "https://github.com/duxlabs-dev/dux-shell/releases/tag/v${finalAttrs.version}";
+       license = lib.licenses.mit;
