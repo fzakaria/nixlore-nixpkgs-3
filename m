@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "giorgiga" <giorgiga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apl387: 2026-11-24 -> 2026-12-18
-Date: Fri, 18 Dec 2026 20:21:51 +0000
-Message-ID: <604040.r6417532234@nixpkgs.nixlore.dev>
-In-Reply-To: <604040@nixpkgs.nixlore.dev>
-References: <604040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/snapper: create subvols automatically
+Date: Fri, 18 Dec 2026 20:21:55 +0000
+Message-ID: <368449.c7852309012@nixpkgs.nixlore.dev>
+In-Reply-To: <368449@nixpkgs.nixlore.dev>
+References: <368449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604040#pullrequestreview-6417532234
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368449#issuecomment-7852309012
+X-GitHub-Login: giorgiga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+@merrkry IMHO the details (owner/group/mode/qgroup) of the `.snapshot` directory should be configurable or, at the very least, there should be a way to disable adding the tmpfiles rule if one wants to DIY.
