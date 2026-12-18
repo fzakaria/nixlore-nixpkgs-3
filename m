@@ -1,31 +1,31 @@
-From: "David McFarland" <corngood@corngood.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] dotnetCorePackages.dotnet_{8..11}.vmr.stage0.vmr: patch nupkgs before ilc
-Date: Thu, 17 Dec 2026 19:59:17 +0000
-Message-ID: <603906.patch.7cba8eac2d83@nixpkgs.nixlore.dev>
-In-Reply-To: <603906@nixpkgs.nixlore.dev>
-References: <603906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] incus-lts: 7.0.2-unstable-2026-11-27 -> 7.0.2-unstable-2026-12-18
+Date: Fri, 18 Dec 2026 20:02:11 +0000
+Message-ID: <604365.c7851878070@nixpkgs.nixlore.dev>
+In-Reply-To: <604365@nixpkgs.nixlore.dev>
+References: <604365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603906/commits/7cba8eac2d83c8e25339c6d1144282f887078298
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604365#issuecomment-7851878070
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/dotnet/source/patch-restored-packages.proj        | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/compilers/dotnet/source/patch-restored-packages.proj b/pkgs/development/compilers/dotnet/source/patch-restored-packages.proj
-index 17afb946565f..287272e3eb31 100644
---- a/pkgs/development/compilers/dotnet/source/patch-restored-packages.proj
-+++ b/pkgs/development/compilers/dotnet/source/patch-restored-packages.proj
-@@ -2,7 +2,7 @@
-   <Target Name="PatchIlasm" AfterTargets="ResolveIlToolPaths">
-     <Exec Command="patch-nupkgs '$(NUGET_PACKAGES)' 2>&amp;1"/>
-   </Target>
--  <Target Name="PatchCrossgen" AfterTargets="Restore;_PrepareForReadyToRunCompilation;PrepareForCrossGen">
-+  <Target Name="PatchCrossgen" AfterTargets="Restore;_PrepareForReadyToRunCompilation;PrepareForCrossGen;PrepareForILLink">
-     <Exec Command="patch-nupkgs '$(NUGET_PACKAGES)' 2>&amp;1"/>
-   </Target>
- </Project>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604365 --additional-package incus-lts.tests`
+Commit: `7d1359b94322f23405962d219da765637e840794`
+
+---
+### `aarch64-linux`
+
+  ✅ 1 test built:
+
+- incus-lts.tests
+
+  ✅ 1 package built:
+
+- incus-lts
