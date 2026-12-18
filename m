@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] optee: 4.7.0 -> 4.11.0, add riscv support
-Date: Fri, 18 Dec 2026 16:39:59 +0000
-Message-ID: <602133.c7846875954@nixpkgs.nixlore.dev>
-In-Reply-To: <602133@nixpkgs.nixlore.dev>
-References: <602133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 159.0.8154.107 -> 159.0.8154.112
+Date: Fri, 18 Dec 2026 16:40:33 +0000
+Message-ID: <604283.merged.1797612033@nixpkgs.nixlore.dev>
+In-Reply-To: <604283@nixpkgs.nixlore.dev>
+References: <604283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#issuecomment-7846875954
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604283
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3597
+Merged into release-26.05 as 770e4de8605749c7bee41479c9f05cb5ca37c0b2.
