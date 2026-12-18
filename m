@@ -1,15 +1,17 @@
-From: "MishowHD" <MishowHD@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Dux suite: Update to 2.2.0
-Date: Fri, 18 Dec 2026 13:45:31 +0000
-Message-ID: <604193.c7842205069@nixpkgs.nixlore.dev>
-In-Reply-To: <604193@nixpkgs.nixlore.dev>
-References: <604193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.{changelog-d,dconf2nix}: Propagate maintainers
+Date: Fri, 18 Dec 2026 13:45:43 +0000
+Message-ID: <594070.c7842210671@nixpkgs.nixlore.dev>
+In-Reply-To: <594070@nixpkgs.nixlore.dev>
+References: <594070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604193#issuecomment-7842205069
-X-GitHub-Login: MishowHD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594070#issuecomment-7842210671
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah, i didn't see them in the changelogs. i helped fix this particular problem https://github.com/duxlabs-dev/dux-shell/security/advisories/GHSA-4fq9-8r29-r9cp.
+> The maintainer attribute could also be inserted into the expressions directly using `cabal2nix`'s `--maintainer` flag. Maybe that's feasible, especially if an update script exists.
+
+Thanks for the hint! I've changed the update script and removed the override for `dconf2nix`. For `changelog-d` it seems like Claude is our update script going by the commit history :|
