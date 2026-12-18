@@ -1,104 +1,62 @@
-From: "klein.c" <kleindotc@proton.me>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zxc: init at v1.1.0
-Date: Fri, 18 Dec 2026 23:35:50 +0000
-Message-ID: <604449.patch.f15b74745493@nixpkgs.nixlore.dev>
-In-Reply-To: <604449@nixpkgs.nixlore.dev>
-References: <604449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.nvidiaPackages.vulkan_beta: 621.73.04 -> 621.73.07
+Date: Fri, 18 Dec 2026 23:42:41 +0000
+Message-ID: <604451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604449/commits/f15b747454939d0e9c69ce776277b10910270033
-X-GitHub-Login: 0x7A6B2E63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604451
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: klein.c <kleindotc@proton.me>
----
- pkgs/by-name/zx/zxc/package.nix | 78 +++++++++++++++++++++++++++++++++
- 1 file changed, 78 insertions(+)
- create mode 100644 pkgs/by-name/zx/zxc/package.nix
+- December 18th, 2026 - Windows 621.72, Linux 621.73.07
+  - New:
+    - [VK_NV_application_driver_state](https://registry.khronos.org/vulkan/specs/latest/man/html/VK_NV_application_driver_state.html) [Windows] (Requires upcoming Vulkan loader support)
+    - [VK_NV_video_encode_downsampled_pictures](https://registry.khronos.org/vulkan/specs/latest/man/html/VK_NV_video_encode_downsampled_pictures.html)
+    - [VK_NV_video_encode_rate_limited_quantization_map](https://registry.khronos.org/vulkan/specs/latest/man/html/VK_NV_video_encode_rate_limited_quantization_map.html)
+    - [VK_NV_ycbcr_image_mipmaps](https://registry.khronos.org/vulkan/specs/latest/man/html/VK_NV_ycbcr_image_mipmaps.html)
+  - Fixes:
+    - Fix an exception in vkCreateShadersEXT when shaders query the size, levels or samples of combined image samplers with VK_EXT_descriptor_heap
+    - Fix VK_EXT_descriptor_heap embedded sampler slots not being released when pipelines and shader objects are destroyed
+    - Fix 16-bit integer texture conversions saturating instead of truncating
+    - Fix matrix multiplications returning +0.0 instead of -0.0 with SignedZeroInfNanPreserve
+    - Vulkan Video fixes for H.264 and H.265 decode error concealment, and for transfers recorded before video operations on video queues that also support compute
 
-diff --git a/pkgs/by-name/zx/zxc/package.nix b/pkgs/by-name/zx/zxc/package.nix
-new file mode 100644
-index 000000000000..760928e1d73d
---- /dev/null
-+++ b/pkgs/by-name/zx/zxc/package.nix
-@@ -0,0 +1,78 @@
-+{
-+  lib,
-+  stdenv,
-+  cmake,
-+  ninja,
-+  pkg-config,
-+  makeWrapper,
-+  less,
-+  gnugrep,
-+  bash,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  testers,
-+  ...
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "zxc";
-+  version = "1.1.0";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "hellobertrand";
-+    repo = "zxc";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-JNYs9sk+aTZO0j0S7Jqu8ITslJmSLrLF1Wc7PCleC28=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+    pkg-config
-+    makeWrapper
-+  ];
-+
-+  cmakeFlags = [
-+    "-DBUILD_SHARED_LIBS=ON"
-+    "-DZXC_NATIVE_ARCH=OFF"
-+    "-DZXC_INSTALL=ON"
-+  ];
-+
-+  # zxcless / zxcgrep resolve less, grep, sh and zxc vía PATH.
-+  postInstall = lib.optionalString (!stdenv.hostPlatform.isWindows) ''
-+    for prog in zxcless zxcgrep; do
-+      wrapProgram "$out/bin/$prog" \
-+       --prefix PATH : ${
-+         lib.makeBinPath [
-+           less
-+           gnugrep
-+           bash
-+         ]
-+       }:$out/bin
-+    done
-+  '';
-+
-+  doCheck = true;
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+    "man"
-+  ];
-+
-+  passthru = {
-+    tests.pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = with lib; {
-+    description = "Lossless compression C library built for ultra-fast decode (faster than LZ4 at better ratios)";
-+    homepage = "https://github.com/hellobertrand/zxc";
-+    changelog = "https://github.com/hellobertrand/zxc/releases/tag/v${finalAttrs.version}";
-+    license = licenses.bsd3;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ _0x7A6B2E63 ];
-+    mainProgram = "zxc";
-+    pkgConfigModules = [ "libzxc" ];
-+  };
-+})
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604451
+base-commit: 28d7844fd038745cc566b4395db559dbf7432128
