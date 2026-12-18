@@ -1,12 +1,12 @@
 From: "Rishab Garg" <mail@rishab-garg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Apply suggestion from @connor-grady
-Date: Fri, 18 Dec 2026 02:32:59 +0000
-Message-ID: <604033.patch.a27061c1aa71@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Apply suggestion from @connor-grady
+Date: Fri, 18 Dec 2026 02:33:00 +0000
+Message-ID: <604033.patch.62d2ecf3cb2f@nixpkgs.nixlore.dev>
 In-Reply-To: <604033@nixpkgs.nixlore.dev>
 References: <604033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604033/commits/a27061c1aa71459e73da9f636d4c934487912551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604033/commits/62d2ecf3cb2f8e81734dba3ca11b053c764da20b
 X-GitHub-Login: RisGar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,18 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Connor Grady <50903811+connor-grady@users.noreply.github.com>
 ---
- pkgs/by-name/je/jellyfin-mpv-shim/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/je/jellyfin-mpv-shim/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/by-name/je/jellyfin-mpv-shim/package.nix b/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
-index b8e99b84020a..449211ae7cfb 100644
+index 449211ae7cfb..5945f034e342 100644
 --- a/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
 +++ b/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
-@@ -119,6 +119,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       jojosch
-     ];
-     mainProgram = "jellyfin-mpv-shim";
--    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    platforms = with lib.platforms; darwin ++ linux;
-   };
- })
+@@ -66,7 +66,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       --replace-fail '"python-mpv>=' '"mpv>='
+   '';
+ 
+-  # Install all the icons for the desktop item
+   postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+     install -Dm644 -t "$out"/share/applications jellyfin_mpv_shim/integration/com.github.iwalton3.jellyfin-mpv-shim.desktop
+     install -Dm644 -t "$out"/share/metainfo jellyfin_mpv_shim/integration/com.github.iwalton3.jellyfin-mpv-shim.appdata.xml
