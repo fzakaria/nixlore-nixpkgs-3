@@ -1,51 +1,40 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] autokey, hpx: use GitHub releases for update scripts
-Date: Fri, 18 Dec 2026 17:13:23 +0000
-Message-ID: <604311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] autokey: use GitHub releases for update script
+Date: Fri, 18 Dec 2026 17:13:24 +0000
+Message-ID: <604311.patch.e75d9baa25f3@nixpkgs.nixlore.dev>
+In-Reply-To: <604311@nixpkgs.nixlore.dev>
+References: <604311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604311/commits/e75d9baa25f3972741f0b005448539f9008f14fc
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update scripts were picking up unrelated tags and failing
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex (GPT-6.3-Astra)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604311
-base-commit: c70c6af71da95f11e32431fbb5282bb8da77a8b3
+ pkgs/by-name/au/autokey/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/au/autokey/package.nix b/pkgs/by-name/au/autokey/package.nix
+index fc69b06426c2..de153edaf131 100644
+--- a/pkgs/by-name/au/autokey/package.nix
++++ b/pkgs/by-name/au/autokey/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   python3Packages,
+   fetchFromGitHub,
++  nix-update-script,
+   wrapGAppsHook3,
+   gobject-introspection,
+   imagemagick,
+@@ -90,6 +91,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     rm $out/bin/autokey-qt $out/share/applications/autokey-qt.desktop
+   '';
+ 
++  passthru.updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
++
+   meta = {
+     description = "Desktop automation utility for Linux and X11";
+     homepage = "https://github.com/autokey/autokey";
