@@ -1,35 +1,52 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.mypy-boto3-*: updates
-Date: Thu, 31 Dec 2026 15:13:34 +0000
-Message-ID: <609835.c8257765501@nixpkgs.nixlore.dev>
-In-Reply-To: <609835@nixpkgs.nixlore.dev>
-References: <609835@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] nixos/edumeet: init
+Date: Fri, 18 Dec 2026 12:16:59 +0000
+Message-ID: <604189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609835#issuecomment-8257765501
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604189
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218121659.X_8uXTZy1LazLJUtwLgqc_kLatVEpXtspX-eYP14Xjw@z>
 
-## `nixpkgs-review` result
+Packaging https://github.com/edumeet/edumeet based on their docker release cadence.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 609835`
-Commit: `402d661813f0a6d5b903baf6fe5ed9a7b50d781e`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 9 packages built:
-
-- python314Packages.boto3-stubs
-- python315Packages.boto3-stubs
-- python314Packages.mypy-boto3-emr-containers
-- python315Packages.mypy-boto3-emr-containers
-- python314Packages.mypy-boto3-connect
-- python315Packages.mypy-boto3-connect
-- python314Packages.mypy-boto3-sagemaker
-- python315Packages.mypy-boto3-sagemaker
-- aws-sam-cli
+GitHub: https://github.com/NixOS/nixpkgs/pull/604189
+base-commit: a65b900cf5a1d3ad83c773a8abe0cd3093c4628d
