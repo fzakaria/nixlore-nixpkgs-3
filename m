@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] qt{5,6}.qtbase, qt5.wrapQtAppsHook: support strictDeps (#601093)
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.491fe0ff4dcd@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flann: disable parallel checking
+Date: Fri, 18 Dec 2026 03:02:53 +0000
+Message-ID: <603982.merged.1797562973@nixpkgs.nixlore.dev>
+In-Reply-To: <603982@nixpkgs.nixlore.dev>
+References: <603982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/491fe0ff4dcdda2810237d08d51811bd98e1f5cf
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603982
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 491fe0ff4dcdda2810237d08d51811bd98e1f5cf is a merge and has no patch of its own.]
+Merged into staging-next as 91138a7167dafb554f24ab73695ca205e92dab2b.
