@@ -1,30 +1,29 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "RaHoni" <RaHoni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] forgejo: move to finalAttrs and simplify overrideAttrs
-Date: Fri, 18 Dec 2026 14:34:44 +0000
-Message-ID: <604233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextcloud{34,35}Packages.apps.memories: 11.1.4 -> 11.1.5
+Date: Fri, 18 Dec 2026 15:02:33 +0000
+Message-ID: <604245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604233
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604245
+X-GitHub-Login: RaHoni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218143444.-3wQ0REmO19RyWPjcJJ6kUkQqq4UcVQCuHQTBEVqsRE@z>
+Message-ID: <20261218150233.DZg-dlhh03wIA_5TqR7O0VyzoBte7uP2wwGENvioN4Y@z>
 
-rec -> finalAttrs
+Update nextcloud{34,35}Packages.apps.memories from 11.1.4 to 11.1.5
 
-Moving the frontend inside the main derivation gives us access to finalAttrs. It could live in passthru as well, but given that it's a hard dependency I'd lean towards a top-level attribute.
+https://github.com/pulsejet/memories/releases/tag/v11.1.5
+Changelog: [v11.1.4...v11.1.5](https://github.com/pulsejet/memories/compare/v11.1.4...v11.1.5)
 
-These changes simplify using overrideAttrs and getting patches/src into the frontend without having to separately override there.
-
-Added structuredAttrs and strictDeps while I was in here.
+Security: Update bundled exiftool to 13.69 for [CVE-2026-151084](https://github.com/advisories/GHSA-5w7m-q5vw-rhm2)
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
@@ -54,5 +53,5 @@ Added structuredAttrs and strictDeps while I was in here.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604233
-base-commit: 30c6051fc4903191a4ea2626bc31026c98d49562
+GitHub: https://github.com/NixOS/nixpkgs/pull/604245
+base-commit: 560dc1c6306062d84466440bc4fc058d2d962189
