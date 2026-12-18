@@ -1,18 +1,50 @@
-From: "carterjandrew" <carterjandrew@users.noreply.github.com>
+From: "Merded" <Merded@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/tailscale: tailscaled-set does not run on nixos-rebuild switch
-Date: Fri, 18 Dec 2026 23:52:35 +0000
-Message-ID: <570148.c7856721254@nixpkgs.nixlore.dev>
-In-Reply-To: <570148@nixpkgs.nixlore.dev>
-References: <570148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wiki-js_3: 3.6.1 -> 3.10.1
+Date: Fri, 18 Dec 2026 23:02:34 +0000
+Message-ID: <604439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570148#issuecomment-7856721254
-X-GitHub-Login: carterjandrew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439
+X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218230234.PMjKsEjSHrxrMMhtmIKhxPhe7NPP9VA8eEnAY0QyGlQ@z>
 
-Hey, so I haven't heard back from maintainers. But I've heard in [NixOS Discourse](https://discourse.nixos.org/t/first-nixpkgs-issue-would-love-to-know-if-this-makes-sense/81832/2) that it should be okay for me to write up a PR. I'm going to start with the approach I mentioned in my previous issue but I still have some things about that I'd love some advise on:
+## Things done
 
-1. Where would be a good place to document the dependency cycling issue that's present if we trigger after `multi-user.target`.
-2. Would it be worth creating a separate issue for fixing the dependency issue with `tailscale-serve.service`? (My intuition is no because this hopefully will be a pretty small change but I'm green here)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604439
+base-commit: 24590700e6a46cfd92dddb70c1a0989a996a4a4f
