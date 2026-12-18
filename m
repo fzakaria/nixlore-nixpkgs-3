@@ -1,89 +1,50 @@
-From: "eymeric" <hatchchien@protonmail.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] antares: 0.7.35 -> 1.0.0
-Date: Fri, 18 Dec 2026 11:33:43 +0000
-Message-ID: <604174.patch.fbe378f79258@nixpkgs.nixlore.dev>
-In-Reply-To: <604174@nixpkgs.nixlore.dev>
-References: <604174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] antares: 0.7.35 -> 1.0.0
+Date: Fri, 18 Dec 2026 11:33:42 +0000
+Message-ID: <604174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604174/commits/fbe378f7925881323b555cf90620791b2e31b31e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604174
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218113342.gkwhvRZnsFDhw9tYgVXZPlBCV7X7pDh9xWYNSQwbsFM@z>
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/an/antares/package.nix | 25 +++++++++++--------------
- 1 file changed, 11 insertions(+), 14 deletions(-)
-
-diff --git a/pkgs/by-name/an/antares/package.nix b/pkgs/by-name/an/antares/package.nix
-index 76d0112d1043..4590bd2fb4eb 100644
---- a/pkgs/by-name/an/antares/package.nix
-+++ b/pkgs/by-name/an/antares/package.nix
-@@ -6,31 +6,31 @@
-   nodejs_26,
-   makeDesktopItem,
-   copyDesktopItems,
--  icoutils,
-   fetchpatch2,
- }:
- 
- buildNpmPackage rec {
-   pname = "antares";
--  version = "0.7.35";
-+  version = "1.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "antares-sql";
-     repo = "antares";
-     tag = "v${version}";
--    hash = "sha256-A/ievIKXfFGu90aijxhmEWvfg2RqDtd7AtU+iyma3lU=";
-+    hash = "sha256-CQUAFVvVs6csbxOrkG9z7/oQ6v+ZSB7xMocdVeYzWBI=";
-   };
- 
--  npmDepsHash = "sha256-fx/qwz3znXkLi81VLW2tB7TAZGO4M1dkzjzKcj3M4NA=";
-+  npmDepsHash = "sha256-UQBB25StXno3utJX3mNZIC+K0hwtiQ2+NB8DVw+O0MA=";
- 
-   patches = [
-     # Since version 0.7.28, package-lock is not updated properly so this patch update it to be able to build the package
-     # This patch will probably be removed in the next version
-     # If it does not build without it, you just need to do a npm update in the antares project and copy the patch
--    # https://github.com/antares-sql/antares/pull/1050
-+    # Backport of the following PR to 1.0.0, as develop has a different lockfile:
-+    # https://github.com/antares-sql/antares/pull/1092
-     (fetchpatch2 {
--      url = "https://github.com/antares-sql/antares/commit/8fda56b28892dbaab2cbab0fee2db096bc4930c4.patch?full_index=1";
--      hash = "sha256-uDOEcakBuhbznb7eonJW2NC8QQX4HYR+6+Xa3TO6kFU=";
-+      url = "https://github.com/hatch01/antares/commit/f5fe762e240992193cbad1c27e084e155fbd07df.patch?full_index=1";
-+      hash = "sha256-3g3mvAx5UA1RhKudwZxQpVt+hj27bYaGEmBGo2PCH14=";
-     })
-   ];
- 
-@@ -40,7 +40,6 @@ buildNpmPackage rec {
- 
-   nativeBuildInputs = [
-     copyDesktopItems
--    icoutils
-   ];
- 
-   npmBuildScript = "compile";
-@@ -53,15 +52,13 @@ buildNpmPackage rec {
-     find -name "*.ts" | xargs rm -f
-     makeWrapper ${lib.getExe electron} $out/bin/antares \
-       --add-flags $out/lib/node_modules/antares/main.js
-+    for icon in assets/linux/*.png; do
-+      size=$(basename "$icon" .png)
-+      install -Dm644 "$icon" "$out/share/icons/hicolor/$size/apps/antares.png"
-+    done
-     runHook postInstall
--
--    # Install icon files
--    mkdir -pv $out/share/icon/
--    icotool -x assets/icon.ico
--    cp icon_1_256x256x32.png $out/share/icon/antares.png
-   '';
- 
--  npmFlags = [ "--legacy-peer-deps" ];
-   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-   env.PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1";
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/604174
+base-commit: 13025af01f69a40e0d97d48e22f282edbeaf95d8
