@@ -1,31 +1,24 @@
-From: "paumr" <paumr@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Update hans to version 2.0.0 and harden the module
-Date: Thu, 17 Dec 2026 16:38:12 +0000
-Message-ID: <602901.rc4965534432@nixpkgs.nixlore.dev>
-In-Reply-To: <602901.patch.235a1b42ceec@nixpkgs.nixlore.dev>
-References: <602901@nixpkgs.nixlore.dev> <602901.patch.235a1b42ceec@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] cinny{,-desktop}: 5.0.2 -> 5.0.3
+Date: Fri, 18 Dec 2026 00:42:31 +0000
+Message-ID: <604013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602901#discussion_r4965534432
-X-GitHub-Login: paumr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604013
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217163812.bD8mqkTSFXxsMEHL0mMCDkgRb6tIqc38pGoGmcJziqk@z>
 
-> diff --git a/pkgs/by-name/ha/hans/package.nix b/pkgs/by-name/ha/hans/package.nix
-> @@ -1,44 +1,48 @@
-> [...]
->      '';
->      homepage = "https://code.gerade.org/hans/";
-> -    license = lib.licenses.gpl3Plus;
-> -    platforms = lib.platforms.linux;
-> +    changelog = "https://github.com/friedrich/hans/blob/v${finalAttrs.version}/CHANGES";
-> +    license = lib.licenses.mit;
-> +    platforms =
-> +      lib.platforms.linux ++ lib.platforms.darwin ++ lib.platforms.freebsd ++ lib.platforms.openbsd;
+Bot-based backport to `release-26.11`, triggered by a label in #603808.
 
-is there a platform you are not supporting? if not, you can use:
-``` nix
-platforms = lib.platforms.all;
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604013
+base-commit: b84e8f0b7ede030cae7db075335c24292f5c6f3a
