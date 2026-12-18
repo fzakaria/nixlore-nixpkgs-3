@@ -1,17 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opengist: drop custom update script
-Date: Fri, 18 Dec 2026 07:56:04 +0000
-Message-ID: <604083.rc4974501262@nixpkgs.nixlore.dev>
-In-Reply-To: <604083.patch.bdbe0176c22d@nixpkgs.nixlore.dev>
-References: <604083@nixpkgs.nixlore.dev> <604083.patch.bdbe0176c22d@nixpkgs.nixlore.dev>
+Date: Fri, 18 Dec 2026 07:56:43 +0000
+Message-ID: <604083.c7834194996@nixpkgs.nixlore.dev>
+In-Reply-To: <604083@nixpkgs.nixlore.dev>
+References: <604083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604083#discussion_r4974501262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604083#issuecomment-7834194996
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opengist/package-lock.json b/pkgs/by-name/op/opengist/package-lock.json
-
-I guess this is removed because it is available in the upstream repository ?
+Please run `nixpkgs-review-gha` and it's good for me after that.
