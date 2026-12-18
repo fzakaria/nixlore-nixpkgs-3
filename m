@@ -1,23 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediawiki: 1.46.3 -> 1.46.5
-Date: Fri, 18 Dec 2026 21:07:44 +0000
-Message-ID: <603978.rc4983305720@nixpkgs.nixlore.dev>
-In-Reply-To: <603978.rc4982745623@nixpkgs.nixlore.dev>
-References: <603978@nixpkgs.nixlore.dev> <603978.rc4982745623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/rayfish: init
+Date: Fri, 18 Dec 2026 21:07:49 +0000
+Message-ID: <601808.r6417911549@nixpkgs.nixlore.dev>
+In-Reply-To: <601808@nixpkgs.nixlore.dev>
+References: <601808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603978#discussion_r4983305720
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601808#pullrequestreview-6417911549
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mediawiki.nix b/nixos/modules/services/web-apps/mediawiki.nix
-> @@ -272,7 +272,7 @@ in
->  
->        # https://www.mediawiki.org/wiki/Compatibility#PHP
->        phpPackage = mkPackageOption pkgs "php" { } // {
-> -        default = pkgs.php83.buildEnv {
-> +        default = pkgs.php84.buildEnv {
-
-Because dependencies in the composer json demand it which is not necessarily a problem when using the tarball from upstream, but when installing extensions with the composer.json with some custom code.
+i don't have commit bit so approval means nothing, but for the most part looks good to me. some minor suggestions in review.
