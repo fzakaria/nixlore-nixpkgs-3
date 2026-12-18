@@ -1,19 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim-unwrapped: apply CVE-2026-152809.patch
-Date: Fri, 18 Dec 2026 17:04:26 +0000
-Message-ID: <604136.r6414652195@nixpkgs.nixlore.dev>
-In-Reply-To: <604136@nixpkgs.nixlore.dev>
-References: <604136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] sysdig: build driver with kernelModuleMakeFlags
+Date: Fri, 18 Dec 2026 17:05:22 +0000
+Message-ID: <603963.merged.1797613522@nixpkgs.nixlore.dev>
+In-Reply-To: <603963@nixpkgs.nixlore.dev>
+References: <603963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604136#pullrequestreview-6414652195
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603963
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, but someone please run a nixpkgs-review
-
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+Merged into release-26.11 as 91a27e21e57ad70945c2a9224a2bab72a5736467.
