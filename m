@@ -1,39 +1,45 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bstone: modernize, add Darwin
-Date: Fri, 18 Dec 2026 02:38:38 +0000
-Message-ID: <590489.c7828275365@nixpkgs.nixlore.dev>
-In-Reply-To: <590489@nixpkgs.nixlore.dev>
-References: <590489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jactionlint: 2.7.1 -> 3.0.0; rename to arbitre
+Date: Fri, 18 Dec 2026 02:38:51 +0000
+Message-ID: <604031.c7828278994@nixpkgs.nixlore.dev>
+In-Reply-To: <604031@nixpkgs.nixlore.dev>
+References: <604031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590489#issuecomment-7828275365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604031#issuecomment-7828278994
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-Command: `nixpkgs-review pr 590489`
-Commit: [`b737a75b641ccc56a34fbe423522f27feebbcffd`](https://github.com/NixOS/nixpkgs/commit/b737a75b641ccc56a34fbe423522f27feebbcffd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b737a75b641ccc56a34fbe423522f27feebbcffd..pull/590489/head))
-Merge: [`900e01062a552b8b6f21062ed27725d7c0d12681`](https://github.com/NixOS/nixpkgs/commit/900e01062a552b8b6f21062ed27725d7c0d12681)
+Command: `nixpkgs-review pr 604031`
+Commit: [`8de8fab32e37f947edc96987171d476f27ae618f`](https://github.com/NixOS/nixpkgs/commit/8de8fab32e37f947edc96987171d476f27ae618f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8de8fab32e37f947edc96987171d476f27ae618f..pull/604031/head))
+Merge: [`49e53355fbde9acced8703ea17c624ca48811381`](https://github.com/NixOS/nixpkgs/commit/49e53355fbde9acced8703ea17c624ca48811381)
 
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/50209975908/attempts/1
+Triggered by @Malix-Labs (76160668)
+Logs: https://github.com/Malix-Labs/nixpkgs-review-gha/actions/runs/50207604872/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
+:fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
 
-- bstone
+- jactionlint
+:x: 1 package failed to build:
+
+- arbitre
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
+:fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
 
-- bstone
+- jactionlint
+:x: 1 package failed to build:
+
+- arbitre
 
 ---
 ### `x86_64-darwin`
@@ -41,6 +47,9 @@ Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/50209975908/atte
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
+:fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
 
-- bstone
+- jactionlint
+:x: 1 package failed to build:
+
+- arbitre
