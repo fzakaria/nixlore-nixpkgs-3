@@ -1,33 +1,31 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] pthon3Packages.perfplot: fix build
-Date: Fri, 18 Dec 2026 23:03:08 +0000
-Message-ID: <604439.patch.2ea1bfbae124@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python3Packages.webargs: fix build
+Date: Fri, 18 Dec 2026 23:03:09 +0000
+Message-ID: <604439.patch.bfac517798c5@nixpkgs.nixlore.dev>
 In-Reply-To: <604439@nixpkgs.nixlore.dev>
 References: <604439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439/commits/2ea1bfbae12437cf2f7af862d626b4681e443fad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439/commits/bfac517798c52872d98abad25d2f8f89f5da6e6a
 X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/perfplot/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/webargs/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/perfplot/default.nix b/pkgs/development/python-modules/perfplot/default.nix
-index cf60da1cdb49..c5a2b89da71f 100644
---- a/pkgs/development/python-modules/perfplot/default.nix
-+++ b/pkgs/development/python-modules/perfplot/default.nix
-@@ -23,7 +23,9 @@ buildPythonPackage rec {
-     hash = "sha256-bu6eYQukhLE8sLkS3PbqTgXOqJFXJYXTcXAhmjaq48g=";
-   };
+diff --git a/pkgs/development/python-modules/webargs/default.nix b/pkgs/development/python-modules/webargs/default.nix
+index ba24448c9689..76db651c2062 100644
+--- a/pkgs/development/python-modules/webargs/default.nix
++++ b/pkgs/development/python-modules/webargs/default.nix
+@@ -31,6 +31,8 @@ buildPythonPackage (finalAttrs: {
  
--  nativeBuildInputs = [ flit-core ];
-+  build-system = [ flit-core ];
-+
+   build-system = [ flit-core ];
+ 
 +  pythonRelaxBuildSystem = [ "flit-core" ];
- 
-   propagatedBuildInputs = [
-     matplotlib
++
+   dependencies = [
+     marshmallow
+     packaging
