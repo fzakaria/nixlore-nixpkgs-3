@@ -1,18 +1,27 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kmodigest: 0.1.0 -> 0.2.0
-Date: Thu, 17 Dec 2026 01:49:50 +0000
-Message-ID: <603475.r6383665536@nixpkgs.nixlore.dev>
-In-Reply-To: <603475@nixpkgs.nixlore.dev>
-References: <603475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] mautrix-irc: init at 0-unstable-2026-12-16
+Date: Fri, 18 Dec 2026 22:25:13 +0000
+Message-ID: <604419.c7855045501@nixpkgs.nixlore.dev>
+In-Reply-To: <604419@nixpkgs.nixlore.dev>
+References: <604419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603475#pullrequestreview-6383665536
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604419#issuecomment-7855045501
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217014950.8KCwgvlFEFH0bLKbOgk8rrKLoEqGl8e8bCC3qbD-bPc@z>
 
-The PR's base branch is set to `staging-nixos`, but this PR causes 1800 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604419`
+Commit: `95b7b800e67334474340c8023abb83dd420dbd0b`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- mautrix-irc
