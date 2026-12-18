@@ -1,43 +1,70 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "loynoir" <loynoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.torch-remat: 0.2.2 -> 0.2.3
-Date: Fri, 18 Dec 2026 04:09:30 +0000
-Message-ID: <604057.patch.8899158e78b3@nixpkgs.nixlore.dev>
-In-Reply-To: <604057@nixpkgs.nixlore.dev>
-References: <604057@nixpkgs.nixlore.dev>
+Subject: [feat] NixOS virtual machines asynchrounous test library
+Date: Fri, 18 Dec 2026 03:24:05 +0000
+Message-ID: <604045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604057/commits/8899158e78b3cdc0ea920b1a4fb6c059457e1a74
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/604045
+X-GitHub-Login: loynoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218032405.eqTAPNHtCHPpsi9L8gXbrnL0coeFB7Cx0CPDiWh8CGM@z>
+
+## feat
+
+NixOS virtual machines asynchrounous test library
+
+## description
+
+https://nix.dev/tutorials/nixos/integration-testing-using-virtual-machines.html#minimal-example
+
+`runNixOSTest` `testScript` seems must be sync python
+```python
+machine.wait_for_unit("default.target")
+machine.succeed("su -- alice -c 'expensive cmd args'")
+machine.fail("su -- root -c 'expensive cmd args'")
+```
+Would be nice if
+
+- provide asynchrounous test library with async method
+
+- able to write async test in like normal project
+
+- able to combine `build.rs` with `schemars` to render compile time variable instead of `pkgs.replaceVars` `key = "@key@"`
+```rust
+use nixos_test::Machine;
+use std::sync::LazyLock;
+use tokio::sync::{Mutex, OnceCell};
+
+static MACHINE: LazyLock<Mutex<Machine>> = LazyLock::new(|| Mutex::new(Machine::new()));
+static DEFAULT_TARGET: LazyLock<OnceCell<()>> = LazyLock::new(OnceCell::new);
+
+async fn ensure_default_target() {
+    DEFAULT_TARGET
+        .get_or_init(|| async {
+            MACHINE.lock().await.wait_for_unit("default.target").await;
+        })
+        .await;
+}
+
+#[tokio::test]
+async fn wait_for_default_target() {
+    ensure_default_target().await;
+}
+
+#[tokio::test]
+async fn alice_has_firefox() {
+    ensure_default_target().await;
+    MACHINE.lock().await.succeed("su -- alice -c 'expensive cmd args'").await;
+}
+
+#[tokio::test]
+async fn root_has_no_firefox() {
+    ensure_default_target().await;
+    MACHINE.lock().await.fail("su -- root -c 'expensive cmd args'").await;
+}
+```
 
 ---
- pkgs/development/python-modules/torch-remat/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/torch-remat/default.nix b/pkgs/development/python-modules/torch-remat/default.nix
-index 611031081eb4..fc0c13269aa1 100644
---- a/pkgs/development/python-modules/torch-remat/default.nix
-+++ b/pkgs/development/python-modules/torch-remat/default.nix
-@@ -16,17 +16,17 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "torch-remat";
--  version = "0.2.2";
-+  version = "0.2.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "meta-pytorch";
-     repo = "remat";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bUonwvGPaCJ29YxokoCTn8zSxcAxmxyQMeFtoAhC99s=";
-+    hash = "sha256-nUSVWDc9TKNRwm8bttF4fk8bLYgDKDFjwjlqJFFyp6Q=";
-   };
- 
--  # The version was not bumped in pyproject.toml for the v0.2.2 tag
-+  # The version was not bumped in pyproject.toml for the v0.2.3 tag
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace-fail \
+GitHub: https://github.com/NixOS/nixpkgs/issues/604045
