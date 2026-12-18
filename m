@@ -1,42 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.led-ble: 1.1.12 -> 1.1.13
-Date: Fri, 18 Dec 2026 17:54:46 +0000
-Message-ID: <604327.patch.48d1d1e15701@nixpkgs.nixlore.dev>
-In-Reply-To: <604327@nixpkgs.nixlore.dev>
-References: <604327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.credsweeper: 1.20.2 -> 1.21.0
+Date: Fri, 18 Dec 2026 17:55:28 +0000
+Message-ID: <604287.c7848880281@nixpkgs.nixlore.dev>
+In-Reply-To: <604287@nixpkgs.nixlore.dev>
+References: <604287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604327/commits/48d1d1e15701644207cff13b4e90681a2e7862b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604287#issuecomment-7848880281
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/led-ble/compare/v1.1.12...v1.1.13
+## `nixpkgs-review` result
 
-Changelog: https://github.com/Bluetooth-Devices/led-ble/blob/v1.1.13/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604287`
+Commit: `0390009872687bf7d7788865e13faf08ca5d637e`
+
 ---
- pkgs/development/python-modules/led-ble/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/led-ble/default.nix b/pkgs/development/python-modules/led-ble/default.nix
-index 23df3d52cbac..30dc6af74a18 100644
---- a/pkgs/development/python-modules/led-ble/default.nix
-+++ b/pkgs/development/python-modules/led-ble/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "led-ble";
--  version = "1.1.12";
-+  version = "1.1.13";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Bluetooth-Devices";
-     repo = "led-ble";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NPxDcdrcscvqfsJAqq4ZJEWedsWsPKBYEsiUambU7rA=";
-+    hash = "sha256-K42ApEssxCTO5vSzw5iiykwLEUNfNNAc1VEGVYwOwFY=";
-   };
- 
-   build-system = [ poetry-core ];
+  ❌ 1 package failed to build:
+
+- adscan
+
+  ✅ 3 packages built:
+
+- credsweeper
+- python314Packages.credsweeper
+- python313Packages.credsweeper
