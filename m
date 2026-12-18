@@ -1,18 +1,25 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/wezterm: init
-Date: Fri, 18 Dec 2026 09:46:29 +0000
-Message-ID: <599780.c7836681363@nixpkgs.nixlore.dev>
-In-Reply-To: <599780@nixpkgs.nixlore.dev>
-References: <599780@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] matrix-authentication-service: 1.31.0 -> 1.31.1
+Date: Fri, 18 Dec 2026 14:21:22 +0000
+Message-ID: <604227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#issuecomment-7836681363
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604227
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218094629.PtZK6hgo67ff9O-EYQM1HH4tXx5Anlm5Ob4nQpnijVI@z>
+Message-ID: <20261218142122.QG064UIeeaIzMk-iWtEhWWOMD7T12SoHj4FwSP2gCAU@z>
 
-> I think the most important feature the module should have is, that the remote mux server should be started on a headless system. Otherwise, I do not see why we should have such a thin wrapper module.
+Bot-based backport to `release-26.05`, triggered by a label in #603898.
 
-You're telling me to implement a modular services module for wezterm? I mean, you thrive a hard bargain. I'll look, what I can do.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604227
+base-commit: 994f40652c9c5a001957d7de80ddebbe53a386ac
