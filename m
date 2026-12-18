@@ -1,12 +1,12 @@
 From: "friedrich" <friedrich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Update hans to version 2.0.0 and harden the module
-Date: Fri, 18 Dec 2026 00:49:34 +0000
-Message-ID: <602901.rc4971369208@nixpkgs.nixlore.dev>
-In-Reply-To: <602901.rc4964898585@nixpkgs.nixlore.dev>
-References: <602901@nixpkgs.nixlore.dev> <602901.rc4964898585@nixpkgs.nixlore.dev>
+Date: Fri, 18 Dec 2026 00:50:06 +0000
+Message-ID: <602901.rc4971373542@nixpkgs.nixlore.dev>
+In-Reply-To: <602901.rc4964941843@nixpkgs.nixlore.dev>
+References: <602901@nixpkgs.nixlore.dev> <602901.rc4964941843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602901#discussion_r4971369208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602901#discussion_r4971373542
 X-GitHub-Login: friedrich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,5 +19,6 @@ Content-Transfer-Encoding: 8bit
 >  
 > +- `hans` was updated to 2.0.0, a rewrite in Rust. The `services.hans` module changed with it:
 > +  - `passwordFile` is now required, since Hans 2.0.0 needs a passphrase. The file is passed to the service as a systemd credential, so it only needs to be readable by root.
+> +  - The services run as the dynamic user `hans-service` with only `CAP_NET_RAW` and `CAP_NET_ADMIN`, instead of starting as root and switching to the `hans` user.
 
-Added `services.hans.server.passwordFile` and others and removed the root mention.
+Done.
