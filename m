@@ -1,51 +1,77 @@
-From: "en" <54501296+2hexed@users.noreply.github.com>
+From: "novmar" <novmar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pkgs/orca-ide: version and hash updates
-Date: Sat, 21 Nov 2026 20:05:06 +0000
-Message-ID: <591444.patch.539fbe728ba8@nixpkgs.nixlore.dev>
-In-Reply-To: <591444@nixpkgs.nixlore.dev>
-References: <591444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/jitsi-meet: drop prosody modules removed upstream
+Date: Fri, 18 Dec 2026 21:18:25 +0000
+Message-ID: <604412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591444/commits/539fbe728ba80ce3c3c0bbb04a458c4e87828dbf
-X-GitHub-Login: 2hexed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604412
+X-GitHub-Login: novmar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218211825._-j2Lw2RgSfSEGVfj13P60-bympQheCD8J2udwJjPa4@z>
+
+Fixes #604382
+
+Jitsi renamed its plugins and the default configuration no longer contains `speakerstats`, `av_moderation`, `room_metadata`; instead it uses `speakerstats_component`,
+`av_moderation_component`, `room_metadata_component`.
+`conference_duration_component` was removed, upstream uses the existing `conference_duration` module.
+The `pubsub` module must not be loaded globally, Prosody 13 only allows it as a component.
+Written by hand, machine translated, found with the help of an LLM.
+
+Original (Czech):
+Jitsi přejmenovalo doplňky a defaultní konfigurace už nemá `speakerstats`, `av_moderation`, `room_metadata`, ale místo toho používá `speakerstats_component`,
+`av_moderation_component`, `room_metadata_component`.
+`conference_duration_component` byl zrušen, upstream používá existující modul `conference_duration`
+Modul `pubsub` se nesmí načítat globálně, Prosody 13 ho povoluje jen jako komponentu.
+Psáno ručně, strojově přeloženo, nalezeno pomocí LLM.
+
+Prosody log:
+```
+modulemanager: Error initializing module 'pubsub' on 'server': Pubsub should be loaded as a component, please see https://prosody.im/doc/modules/mod_pubsub
+modulemanager: Unable to load module 'av_moderation': .../mod_av_moderation/mod_av_moderation.lua: No such file or directory
+modulemanager: Unable to load module 'conference_duration_component': .../mod_conference_duration_component/mod_conference_duration_component.lua: No such file or directory
+modulemanager: Unable to load module 'room_metadata': .../mod_room_metadata/mod_room_metadata.lua: No such file or directory
+modulemanager: Unable to load module 'speakerstats': .../mod_speakerstats/mod_speakerstats.lua: No such file or directory
+```
+
+Upstream reference config:
+https://github.com/jitsi/jitsi-meet/blob/9442/doc/debian/jitsi-meet-prosody/prosody.cfg.lua-jvb.example
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/or/orca-ide/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/or/orca-ide/package.nix b/pkgs/by-name/or/orca-ide/package.nix
-index ad9c23a42608..6b0f36287a5e 100644
---- a/pkgs/by-name/or/orca-ide/package.nix
-+++ b/pkgs/by-name/or/orca-ide/package.nix
-@@ -7,18 +7,18 @@
- 
- let
-   pname = "orca-ide";
--  version = "1.4.264";
-+  version = "1.4.314";
- 
-   src =
-     if stdenv.hostPlatform.system == "x86_64-linux" then
-       fetchurl {
-         url = "https://github.com/stablyai/orca/releases/download/v${version}/orca-linux.AppImage";
--        hash = "sha256-MRcPrNvTGreybWh2DkggxmIbmC87LUjjC5I63L8TxQo=";
-+        hash = "sha256-nGJ890IZGFIBM7E7N7eFkHGBDogO/o1tK88+wYzmv68=";
-       }
-     else if stdenv.hostPlatform.system == "aarch64-linux" then
-       fetchurl {
-         url = "https://github.com/stablyai/orca/releases/download/v${version}/orca-linux-arm64.AppImage";
--        hash = "";
-+        hash = "sha256-7c08Tu/dphoWxSv13UnnPfWMo55Hg05gybluJi80fwk=";
-       }
-     else
-       throw "Unsupported system: ${stdenv.hostPlatform.system}";
-@@ -50,4 +50,4 @@ appimageTools.wrapType2 {
-     ];
-     mainProgram = pname;
-   };
--}
-+}
-\ No newline at end of file
+GitHub: https://github.com/NixOS/nixpkgs/pull/604412
+base-commit: 28679c488ccdfdd4a664a8011454f5c310be71b0
