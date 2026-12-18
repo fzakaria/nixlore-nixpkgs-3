@@ -1,17 +1,17 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "MishowHD" <MishowHD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opencode: 2.5.1 -> 2.6.4
-Date: Fri, 18 Dec 2026 11:01:17 +0000
-Message-ID: <603606.rc4976478712@nixpkgs.nixlore.dev>
+Date: Fri, 18 Dec 2026 11:15:51 +0000
+Message-ID: <603606.rc4976626801@nixpkgs.nixlore.dev>
 In-Reply-To: <603606.rc4976441005@nixpkgs.nixlore.dev>
 References: <603606@nixpkgs.nixlore.dev> <603606.rc4976441005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603606#discussion_r4976478712
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603606#discussion_r4976626801
+X-GitHub-Login: MishowHD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218110117.aWeaxKhn1WHNURQrhY87vmXlJMTAVDEaRqQV860hzQA@z>
+Message-ID: <20261218111551.BbNDVI2KXCAXQ0_6PUW_D8etdxUgt4n1otcOcFQyt78@z>
 
 > diff --git a/pkgs/by-name/op/opencode-desktop/package.nix b/pkgs/by-name/op/opencode-desktop/package.nix
 > @@ -1,227 +1,354 @@
@@ -25,4 +25,4 @@ Message-ID: <20261218110117.aWeaxKhn1WHNURQrhY87vmXlJMTAVDEaRqQV860hzQA@z>
 > +  ghosttyVtTarball = fetchurl {
 > +    url = "https://tip.files.ghostty.org/83fb95624b0439ee660c2679b43b38c8b63769cd/libghostty-vt-source.tar.gz";
 
-I’ve taken a look at the upstream Nix code, and it turns out these aren't issues you introduced—the upstream code itself just wasn’t perfectly written to begin with. I have no further questions.
+Yes, i tried to stick with the upstream code, these fix you proposed are correct and i can try to modify the code as much as possible. What do you think we should do?
