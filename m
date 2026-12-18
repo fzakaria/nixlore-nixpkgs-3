@@ -1,15 +1,17 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] vimPlugins: update on 2026-12-17
-Date: Fri, 18 Dec 2026 19:36:24 +0000
-Message-ID: <603633.c7851307678@nixpkgs.nixlore.dev>
-In-Reply-To: <603633@nixpkgs.nixlore.dev>
-References: <603633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] artalk: 2.10.1-unstable-2026-12-07 -> 2.10.1
+Date: Fri, 18 Dec 2026 19:36:29 +0000
+Message-ID: <604112.r6416966981@nixpkgs.nixlore.dev>
+In-Reply-To: <604112@nixpkgs.nixlore.dev>
+References: <604112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603633#issuecomment-7851307678
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604112#pullrequestreview-6416966981
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PS I'm assuming your PR follows the guidelines mentioned above that are missing the checkmarks.
+Changes requested.
+
+This shouldn't be merged because it's a downgrade.
