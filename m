@@ -1,16 +1,18 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "dmfrpro" <dmfrpro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jactionlint: 2.7.1 -> 3.0.0; rename to arbitre
-Date: Fri, 18 Dec 2026 03:09:19 +0000
-Message-ID: <604031.c7828804436@nixpkgs.nixlore.dev>
+Date: Fri, 18 Dec 2026 03:16:15 +0000
+Message-ID: <604031.c7828935307@nixpkgs.nixlore.dev>
 In-Reply-To: <604031@nixpkgs.nixlore.dev>
 References: <604031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604031#issuecomment-7828804436
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604031#issuecomment-7828935307
+X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218030919.1jQS-5CQxtLVaqnR6poXlmvOnqXp0VmT35SJKSiBQYo@z>
+Message-ID: <20261218031615.FIRrxxqUEKw4MNyLpfAs0Om1b2DfmaGyN_F19os88rg@z>
 
-https://github.com/NixOS/nixpkgs/pull/604031#event-39801361640 @dmfrpro is there something I should know about?
+> [#604031 (comment)](https://github.com/NixOS/nixpkgs/pull/604031#event-39801361640) @dmfrpro is there something I should know about?
+
+Hi, didn't get you
