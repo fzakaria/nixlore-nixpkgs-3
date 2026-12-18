@@ -1,48 +1,25 @@
-From: "Yifei Sun" <ysun@duck.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stump: 0.1.14 -> 0.1.16
-Date: Fri, 18 Dec 2026 10:03:33 +0000
-Message-ID: <604132.patch.67ce8745afab@nixpkgs.nixlore.dev>
-In-Reply-To: <604132@nixpkgs.nixlore.dev>
-References: <604132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python314Packages.mcap: init at 1.7.0;python314Packages.mcap-ros2-support: init at 0.6.0; python314Packages.rosbag-resurrector: init at 0.9.0;
+Date: Fri, 18 Dec 2026 10:03:40 +0000
+Message-ID: <520196.rc4975869553@nixpkgs.nixlore.dev>
+In-Reply-To: <520196.patch.5feecc8dd9bb@nixpkgs.nixlore.dev>
+References: <520196@nixpkgs.nixlore.dev> <520196.patch.5feecc8dd9bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604132/commits/67ce8745afab2058858b56e08f003743f3515737
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4975869553
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/stumpapp/stump/compare/v0.1.14...v0.1.16
----
- pkgs/by-name/st/stump/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
+> @@ -72,16 +78,38 @@ buildPythonPackage (finalAttrs: {
+>  
+>    disabledTests = [
+>      # Flaky in the Nix sandbox: bridge subprocess may not bind/listen within the 10s startup timeout
+> -    "bridge_api"
+> +    "bridge_keeps_serving_past_a_pipe_buffer_of_access_log"
+> +    "start_works_when_log_dir_cannot_be_created"
+> +    "bridge_streams_what_it_can_with_the_loaded_definitions"
 
-diff --git a/pkgs/by-name/st/stump/package.nix b/pkgs/by-name/st/stump/package.nix
-index 038e52763e94..c4a45f574d19 100644
---- a/pkgs/by-name/st/stump/package.nix
-+++ b/pkgs/by-name/st/stump/package.nix
-@@ -24,13 +24,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "stump";
--  version = "0.1.14";
-+  version = "0.1.16";
- 
-   src = fetchFromGitHub {
-     owner = "stumpapp";
-     repo = "stump";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EkQId7cnqG0LGntwy8rEbrkPfqduGbD9VqlhGWsLuwk=";
-+    hash = "sha256-kZE0Q/AUOQfgOAB0iWw0TLm+wAP3L6IVl+lSTFVa15k=";
-   };
- 
-   frontend = stdenv.mkDerivation {
-@@ -64,7 +64,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   __structuredAttrs = true;
- 
--  cargoHash = "sha256-Ht7dueO7J7TAnMZnK0P36oDBlJYiTpKfJixq4ptCXJw=";
-+  cargoHash = "sha256-qOex4LxlBuh8auit7Wx/CuO21HKNULgDeXIuYpZeyJI=";
- 
-   cargoBuildFlags = [
-     "--package"
+These tests are flaky regardless of the `dashboard` addition to the `passthru` etc right? I'd add all of the changes to this expression as part of the `python3Package.rosbag-resurrector: init` commit.
