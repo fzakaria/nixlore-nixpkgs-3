@@ -1,12 +1,12 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] swift: 6.4.2 -> 6.4.4
-Date: Fri, 18 Dec 2026 13:54:02 +0000
-Message-ID: <604038.rc4978310132@nixpkgs.nixlore.dev>
+Date: Fri, 18 Dec 2026 13:54:12 +0000
+Message-ID: <604038.rc4978311868@nixpkgs.nixlore.dev>
 In-Reply-To: <604038.rc4972973228@nixpkgs.nixlore.dev>
 References: <604038@nixpkgs.nixlore.dev> <604038.rc4972973228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604038#discussion_r4978310132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604038#discussion_r4978311868
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      install_name_tool "$dylib" -id "$dylib" "''${args[@]}"
 > +      dylibs+=("$dylib")
 
-I also accumulate an array and do nothing with it. I’d originally planned to do the `-change`s in a separate pass, but then I realized I could do everything all at once.
+This should be addressed now.
