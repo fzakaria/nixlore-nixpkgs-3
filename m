@@ -1,64 +1,37 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] zensical: 0.1.7 -> 0.1.8
-Date: Fri, 18 Dec 2026 23:02:56 +0000
-Message-ID: <604439.patch.3d66cf579e40@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] release-unfree-redistributable: always exclude cuda
+Date: Fri, 18 Dec 2026 23:02:57 +0000
+Message-ID: <604439.patch.b521a4aee766@nixpkgs.nixlore.dev>
 In-Reply-To: <604439@nixpkgs.nixlore.dev>
 References: <604439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439/commits/3d66cf579e404e87b09273c953fdf9a835c4da72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439/commits/b521a4aee76602830842ca384eeb35ece295c8a6
 X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zensical/zensical/compare/v0.1.7...v0.1.8
-
-Changelog: https://github.com/zensical/zensical/releases/tag/v0.1.8
+follow up from b76e00dfdd452073b276af5ace43593704ca8dd2
 ---
- pkgs/development/python-modules/zensical/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/top-level/release-unfree-redistributable.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/zensical/default.nix b/pkgs/development/python-modules/zensical/default.nix
-index 7010796d81c6..f6b69d1352ec 100644
---- a/pkgs/development/python-modules/zensical/default.nix
-+++ b/pkgs/development/python-modules/zensical/default.nix
-@@ -24,19 +24,19 @@
+diff --git a/pkgs/top-level/release-unfree-redistributable.nix b/pkgs/top-level/release-unfree-redistributable.nix
+index 8ec12c4c4d2e..66591436dfaf 100644
+--- a/pkgs/top-level/release-unfree-redistributable.nix
++++ b/pkgs/top-level/release-unfree-redistributable.nix
+@@ -106,11 +106,12 @@ let
+     && (isRedistributable pkg)
+     && (isSource pkg)
+     && (canSubstituteSrc pkg)
++    && (isNotCudaPackage attrPath)
+     && (
+       full
+       ||
+         # We only build these heavy packages on releases
+-        ((isNotCudaPackage attrPath) && (isNotLinuxKernel attrPath))
++        (isNotLinuxKernel attrPath)
+     );
  
- buildPythonPackage (finalAttrs: {
-   pname = "zensical";
--  version = "0.1.7";
-+  version = "0.1.8";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "zensical";
-     repo = "zensical";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-NgLzcaJ8JLFt+EhEH+GzUw/pWmD2oJpmY/+1HdVO0fE=";
-+    hash = "sha256-xSH/qygVCgGVtbnULIDA2JEbu5WZDTGz5InOoNBU58I=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-H6zZOgMk57PzraePQ5qZ7wigqhON7oMehd5EOOKxCUw=";
-+    hash = "sha256-pjlhB1x/uB5ySQ7lpEf1ryMTVsMcvubK+siqPyLuJQY=";
-   };
- 
-   nativeBuildInputs = with rustPlatform; [
-@@ -46,13 +46,13 @@ buildPythonPackage (finalAttrs: {
- 
-   ui = buildPythonPackage (finalAttrs: {
-     pname = "zensical-ui";
--    version = "0.0.46";
-+    version = "0.0.47";
-     pyproject = true;
-     src = fetchFromGitHub {
-       owner = "zensical";
-       repo = "ui";
-       rev = "v${finalAttrs.version}";
--      hash = "sha256-KcDV05Mm/14goeg8BjSLz8WMPiKkPzRjO6PxYOU8l+k=";
-+      hash = "sha256-+atxYeC4++QUqZjllUMuVpPO1XSpZBwEOngtUrIw0Ac=";
-     };
-     build-system = [ hatchling ];
-   });
+   packages = packagesWith "" cond pkgs;
