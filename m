@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.11] evince: 48.4 -> 48.6, enable tests
-Date: Fri, 18 Dec 2026 15:12:28 +0000
-Message-ID: <604250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] evince: fix update script for versions 48.x
+Date: Fri, 18 Dec 2026 15:12:29 +0000
+Message-ID: <604250.patch.5d719eda74ea@nixpkgs.nixlore.dev>
+In-Reply-To: <604250@nixpkgs.nixlore.dev>
+References: <604250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604250/commits/5d719eda74ea01476cc8dd68f40d610867c58815
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #603935.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2e6ad99e3e730d52088c9822a525460bff70cf88)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604250
-base-commit: d0b51efb684edd5ace2ae3fa984d97196e9affdd
+ pkgs/by-name/ev/evince/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ev/evince/package.nix b/pkgs/by-name/ev/evince/package.nix
+index c872e89eadce..4a8c52b725dd 100644
+--- a/pkgs/by-name/ev/evince/package.nix
++++ b/pkgs/by-name/ev/evince/package.nix
+@@ -145,7 +145,7 @@ stdenv.mkDerivation (finalAttrs: {
+     updateScript = gnome.updateScript {
+       packageName = "evince";
+       # 49.alpha bumps API and breaks sushi.
+-      freeze = true;
++      freeze = "49.alpha";
+     };
+   };
+ 
