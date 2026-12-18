@@ -1,52 +1,28 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obs-studio-plugins.obs-audio-monitor: init at 0.10.1
-Date: Fri, 18 Dec 2026 10:56:12 +0000
-Message-ID: <604152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 2.5.1 -> 2.6.3
+Date: Fri, 18 Dec 2026 10:58:08 +0000
+Message-ID: <603606.rc4976441005@nixpkgs.nixlore.dev>
+In-Reply-To: <603606.patch.c210ba564f1b@nixpkgs.nixlore.dev>
+References: <603606@nixpkgs.nixlore.dev> <603606.patch.c210ba564f1b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604152
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603606#discussion_r4976441005
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218105612.WwIIo8_8VBjb-oVQ_BgItFG0jXJRl5-MG8EkgnsWW_U@z>
 
-Plugin for OBS Studio to add an audio monitor filter and dock
+> diff --git a/pkgs/by-name/op/opencode-desktop/package.nix b/pkgs/by-name/op/opencode-desktop/package.nix
+> @@ -1,227 +1,354 @@
+> [...]
+> +  # They are duplicated here because the upstream source is fetched as a fixed-output derivation.
+> +  ghosttyVersion = "1.4.0-main+83fb956";
+> +  aroccGithub = "git+https://github.com/Vexu/arocc#d0c8c4d9c55daa7ef6e40cf0f630a5b5e900989b";
+>  
+> -  __structuredAttrs = true;
+> -  strictDeps = true;
+> +  ghosttyVtTarball = fetchurl {
+> +    url = "https://tip.files.ghostty.org/83fb95624b0439ee660c2679b43b38c8b63769cd/libghostty-vt-source.tar.gz";
 
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/604152
-base-commit: ec9b303de775f9fca3e480b9c19b7d23c4fb370c
+Do we need to use this version because `opencode-desktop` is incompatible with the `ghostty-bin` or `ghostty` packages provided by `nixpkgs`?
+Can we just use nixpkgs's `ghostty`?
