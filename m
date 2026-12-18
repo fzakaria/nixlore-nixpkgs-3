@@ -1,38 +1,24 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diffoscope: 342 -> 343
-Date: Fri, 18 Dec 2026 21:39:05 +0000
-Message-ID: <604417.patch.80f12272613f@nixpkgs.nixlore.dev>
-In-Reply-To: <604417@nixpkgs.nixlore.dev>
-References: <604417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/92] [nixos-26.11] mitmproxy: 12.3.1 -> 12.3.2
+Date: Fri, 18 Dec 2026 21:39:16 +0000
+Message-ID: <604396.r6418484179@nixpkgs.nixlore.dev>
+In-Reply-To: <604396@nixpkgs.nixlore.dev>
+References: <604396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604417/commits/80f12272613f3d5f1e321d3a69b2c2bb1e5619dd
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604396#pullrequestreview-6418484179
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://diffoscope.org/news/diffoscope-343-released/
----
- pkgs/by-name/di/diffoscope/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/di/diffoscope/package.nix b/pkgs/by-name/di/diffoscope/package.nix
-index 138092acac5e..91548069110e 100644
---- a/pkgs/by-name/di/diffoscope/package.nix
-+++ b/pkgs/by-name/di/diffoscope/package.nix
-@@ -112,12 +112,12 @@ in
- # Note: when upgrading this package, please run the list-missing-tools.sh script as described below!
- python.pkgs.buildPythonApplication rec {
-   pname = "diffoscope";
--  version = "342";
-+  version = "343";
-   pyproject = true;
- 
-   src = fetchurl {
-     url = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
--    hash = "sha256-BOP6fM8nlTwkCqh6Elod5TggTIgM5nBHaQFuBDOd3ls=";
-+    hash = "sha256-j3SVhKVBQzIPdMEJx2LyIQnJa0rAR1IGggjzT2RG+8w=";
-   };
- 
-   outputs = [
+The PR's base branch is set to `staging-next-26.11`, but 86 commits from the `release-26.11` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `release-26.11` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging-next-26.11` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging-next-26.11 HEAD) $(git merge-base upstream/release-26.11 HEAD)
+  git rebase --onto b84e8f0b7ede030cae7db075335c24292f5c6f3a 66af5fcbfe9e9ee46805410a44ad2db8f2fc3b3b
+  git push --force-with-lease
+  ```
