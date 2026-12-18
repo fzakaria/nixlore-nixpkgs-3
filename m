@@ -1,15 +1,19 @@
-From: "Merded" <Merded@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wiki-js_3: 3.6.1 -> 3.10.1
-Date: Fri, 18 Dec 2026 23:02:34 +0000
-Message-ID: <604439@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] biboumi: 9.0-unstable-2025-10-27 -> 9.0-unstable-2026-10-17
+Date: Fri, 18 Dec 2026 23:14:16 +0000
+Message-ID: <604441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439
-X-GitHub-Login: Merded
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604441
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218230234.6rPQUim1FH7e2nBA8bQqPtvZyMujRK2rBu8bNt2p_Qo@z>
+Message-ID: <20261218231416.6OqmpPrRJ235zrTl720fMha6xjnTOVOcCmjY77p54Ro@z>
+
+Some additions since the last bump, notably (seemingly only half-working) typing chatstate support.
+
+https://codeberg.org/poezio/biboumi/compare/61242c35bc825d58c9db4301b5696bc17428bf98...4fbd270f0b2e704edd2f04099bcd6155a0474960
 
 ## Things done
 
@@ -20,10 +24,10 @@ Message-ID: <20261218230234.6rPQUim1FH7e2nBA8bQqPtvZyMujRK2rBu8bNt2p_Qo@z>
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -46,5 +50,5 @@ Message-ID: <20261218230234.6rPQUim1FH7e2nBA8bQqPtvZyMujRK2rBu8bNt2p_Qo@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604439
-base-commit: 24590700e6a46cfd92dddb70c1a0989a996a4a4f
+GitHub: https://github.com/NixOS/nixpkgs/pull/604441
+base-commit: 2e6d8899642daa4fcedc9854704f253205ef4b88
