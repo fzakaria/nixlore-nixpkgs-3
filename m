@@ -1,65 +1,50 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Merded" <Merded@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] writers: add optional mypy support to makePythonWriter
-Date: Tue, 16 Dec 2025 21:35:55 +0000
-Message-ID: <471464.patch.f4472d28c2ac@nixpkgs.nixlore.dev>
-In-Reply-To: <471464@nixpkgs.nixlore.dev>
-References: <471464@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] wiki-js_3: 3.6.1 -> 3.10.1
+Date: Fri, 18 Dec 2026 23:02:34 +0000
+Message-ID: <604439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471464/commits/f4472d28c2ac1f70d9d052df6d32ecb992484736
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439
+X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218230234.7Id8IpAnr4rK4rj3JkP1ZFh9SMQTDxf8192pFcrNA0k@z>
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/build-support/writers/scripts.nix | 20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
-index 441f47120d7f..818676fb573e 100644
---- a/pkgs/build-support/writers/scripts.nix
-+++ b/pkgs/build-support/writers/scripts.nix
-@@ -1213,7 +1213,10 @@ rec {
-     {
-       libraries ? [ ],
-       flakeIgnore ? [ ],
-+      mypyStrict ? false,
-       doCheck ? true,
-+      doCheckFlake8 ? doCheck && true,
-+      doCheckMypy ? doCheck && true,
-       ...
-     }@args:
-     let
-@@ -1225,7 +1228,10 @@ rec {
-       (removeAttrs args [
-         "libraries"
-         "flakeIgnore"
-+        "mypyIgnore"
-         "doCheck"
-+        "doCheckFlake8"
-+        "doCheckMypy"
-       ])
-       // {
-         interpreter =
-@@ -1234,9 +1240,17 @@ rec {
-           else
-             (python.withPackages (toFunction libraries)).interpreter;
-         check = optionalString (python.isPy3k && doCheck) (
--          buildPackages.writers.writeDash "pythoncheck.sh" ''
--            exec ${buildPythonPackages.flake8}/bin/flake8 --show-source ${ignoreAttribute} "$1"
--          ''
-+          buildPackages.writers.writeDash "pythoncheck.sh" (
-+            optionalString doCheckFlake8 ''
-+              ${lib.getExe buildPythonPackages.flake8} --show-source ${ignoreAttribute} "$1"
-+            ''
-+            + optionalString doCheckMypy ''
-+              ${lib.getExe buildPythonPackages.mypy}      \
-+                --show-error-context --no-error-summary   \
-+                ${optionalString (mypyStrict) "--strict"} \
-+                "$1"
-+            ''
-+          )
-         );
-       }
-     ) name;
+GitHub: https://github.com/NixOS/nixpkgs/pull/604439
+base-commit: 50db555cf05dd68c30e0559aa4ccee2fdd32c327
