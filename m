@@ -1,77 +1,40 @@
 From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] nixos/dux-greeter: remove quickshell
-Date: Fri, 18 Dec 2026 12:37:02 +0000
-Message-ID: <604193.patch.edd726ff762d@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] dux-gop: 2.1.1 -> 2.2.0
+Date: Fri, 18 Dec 2026 12:37:03 +0000
+Message-ID: <604193.patch.9e71673f1bf7@nixpkgs.nixlore.dev>
 In-Reply-To: <604193@nixpkgs.nixlore.dev>
 References: <604193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604193/commits/edd726ff762dcf46523c5039c47f726a6e79ad7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604193/commits/9e71673f1bf709821a5c70b35c63c39c23787224
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/display-managers/dux-greeter.nix | 27 +++++--------------
- 1 file changed, 7 insertions(+), 20 deletions(-)
+ pkgs/by-name/du/dux-gop/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/display-managers/dux-greeter.nix b/nixos/modules/services/display-managers/dux-greeter.nix
-index bf0d4dc2fb16..ae68a47e99b5 100644
---- a/nixos/modules/services/display-managers/dux-greeter.nix
-+++ b/nixos/modules/services/display-managers/dux-greeter.nix
-@@ -19,7 +19,6 @@ let
-     ;
+diff --git a/pkgs/by-name/du/dux-gop/package.nix b/pkgs/by-name/du/dux-gop/package.nix
+index 342fd8ecfe88..3e57a529bb14 100644
+--- a/pkgs/by-name/du/dux-gop/package.nix
++++ b/pkgs/by-name/du/dux-gop/package.nix
+@@ -8,7 +8,7 @@
  
-   cfg = config.services.displayManager.dux-greeter;
--  cfgShell = config.programs.dux-shell;
-   cfgAutoLogin = config.services.displayManager.autoLogin;
-   sessionData = config.services.displayManager.sessionData;
+ buildGo127Module (finalAttrs: {
+   pname = "dux-gop";
+-  version = "2.1.1";
++  version = "2.2.0";
  
-@@ -42,7 +41,6 @@ let
-   greeterScript = pkgs.writeShellScriptBin "dms-greeter-start" ''
-     export PATH=$PATH:${
-       makeBinPath [
--        cfg.quickshell.package
-         compositorPkg
-         pkgs.glib # provides gdbus, used by the fprintd hardware probe and portal reads
-       ]
-@@ -115,6 +113,13 @@ let
- in
- {
-   imports = [
-+    (lib.mkRemovedOptionModule [
-+      "services"
-+      "displayManager"
-+      "dux-greeter"
-+      "quickshell"
-+      "package"
-+    ] "Dux Greeter now uses dux-qt-runtime, which is included with the package.")
-     (lib.mkRenamedOptionModule
-       [ "services" "displayManager" "dms-greeter" ]
-       [ "services" "displayManager" "dux-greeter" ]
-@@ -222,24 +227,6 @@ in
-       '';
-     };
+   __structuredAttrs = true;
  
--    quickshell = {
--      package = mkOption {
--        type = types.package;
--        default = if cfgShell.enable then cfgShell.quickshell.package else pkgs.quickshell;
--        defaultText = literalExpression ''
--          if config.programs.dux-shell.enable
--          then config.programs.dux-shell.quickshell.package
--          else pkgs.quickshell;
--        '';
--        description = ''
--          The Quickshell package to use for the greeter.
--
--          Defaults to the quickshell package from `programs.dux-shell` if it is enabled,
--          otherwise defaults to `pkgs.quickshell`.
--        '';
--      };
--    };
--
-     logs = {
-       save = mkEnableOption "saving logs from Dux Greeter to a file";
+@@ -16,7 +16,7 @@ buildGo127Module (finalAttrs: {
+     owner = "duxlabs-dev";
+     repo = "dux-gop";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-cIgKTjylOaShxgTedHywHi4Sk3bzSrooY+E2grlK3WU=";
++    hash = "sha256-FsI+MP2f8vUqWQs0xyXk32J/IZGBGBPsNX85eEsr/WY=";
+   };
  
+   vendorHash = "sha256-ajtmBCQ4OdIpjOQeiL+hj3e6PL2Np4NLnMAcA1AsW/w=";
