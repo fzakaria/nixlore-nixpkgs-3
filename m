@@ -1,31 +1,29 @@
-From: "rntpts" <git@rntpts.de>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] winboat: enable structuredAttrs for guest-server
-Date: Fri, 18 Dec 2026 14:34:10 +0000
-Message-ID: <604232.patch.2ea010e5778b@nixpkgs.nixlore.dev>
-In-Reply-To: <604232@nixpkgs.nixlore.dev>
-References: <604232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo: make patchable
+Date: Fri, 18 Dec 2026 14:30:10 +0000
+Message-ID: <604220.c7843392454@nixpkgs.nixlore.dev>
+In-Reply-To: <604220@nixpkgs.nixlore.dev>
+References: <604220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604232/commits/2ea010e5778b4cd2146cbf0c6cdd136ee1709c2f
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604220#issuecomment-7843392454
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218143010.BirtbjIC7wW090zyUx_cce-xRGEDRJ2I-6HeI18dpzY@z>
 
----
- pkgs/by-name/wi/winboat/guest-server.nix | 2 ++
- 1 file changed, 2 insertions(+)
+I would favor moving to finalAttrs myself, and yes expose npmDepsHash and frontend in the main derivation. The frontend is a hard dependency here, so having it as an embedded attribute isn't costing us much and enabled easy overrideAttrs.
 
-diff --git a/pkgs/by-name/wi/winboat/guest-server.nix b/pkgs/by-name/wi/winboat/guest-server.nix
-index fbe0f6b612c5..15952eb6e1b5 100644
---- a/pkgs/by-name/wi/winboat/guest-server.nix
-+++ b/pkgs/by-name/wi/winboat/guest-server.nix
-@@ -31,6 +31,8 @@ buildGoModule.override { inherit go; } {
-     "-X main.CommitHash=${winboat.src.rev}"
-   ];
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     mainProgram = "winboat-server.exe";
-     description = "Guest server for winboat";
+Something like https://github.com/NixOS/nixpkgs/pull/604233
+
+This does patch unrelated code in the frontend derivation, but that shouldn't really matter imo.
+
+```
+nix-repl> (forgejo.overrideAttrs (old: {patches = old.patches ++ ["ok"]; })).frontend.patches
+[
+  /Users/adam/git/nixpkgs/pkgs/by-name/fo/forgejo/static-root-path.patch
+  «derivation /nix/store/2ayv8rqqkcpnwby5zz43wya72gw1n8g8-go_1_27.patch.drv»
+  "ok"
+]
+```
