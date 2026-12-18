@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-nixos-26.11] kmodigest: 0.1.0 -> 0.2.0
-Date: Fri, 18 Dec 2026 22:31:04 +0000
-Message-ID: <604431@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kmodigest: 0.1.0 -> 0.2.0
+Date: Fri, 18 Dec 2026 22:31:05 +0000
+Message-ID: <604431.patch.a5498f779fb8@nixpkgs.nixlore.dev>
+In-Reply-To: <604431@nixpkgs.nixlore.dev>
+References: <604431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604431/commits/a5498f779fb8ce4f1d9d91b466cdafd4e15ef48e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-nixos-26.11`, triggered by a label in #603475.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8b4cc5b29455d89397c2d805b7125898f48001d6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604431
-base-commit: 1e1bec8e94e844a1c82c09dc09c5db596bffdc3d
+ pkgs/by-name/km/kmodigest/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/km/kmodigest/package.nix b/pkgs/by-name/km/kmodigest/package.nix
+index 9b087428ae8d..977a9a49c389 100644
+--- a/pkgs/by-name/km/kmodigest/package.nix
++++ b/pkgs/by-name/km/kmodigest/package.nix
+@@ -6,16 +6,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "kmodigest";
+-  version = "0.1.0";
++  version = "0.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "emilazy";
+     repo = "boot-security-tools";
+     tag = "kmodigest/v${finalAttrs.version}";
+-    hash = "sha256-DXgDf6GHEz6N3YWwsBIQOZm7m5OCoJMeK+357zcU5tc=";
++    hash = "sha256-ZyAP7phTDvBiMyHaNLCjrVhu69iybBcc93ShO5IkKv0=";
+   };
+ 
+-  cargoHash = "sha256-tTsPubllIqtCoVGk81ZK34NkuqElm6OQjwWp4xdt/Ek=";
++  cargoHash = "sha256-W5Sg86mnoVvvtkT/tHI644GkR+kPATwIRMOi89A+RU8=";
+ 
+   buildAndTestSubdir = "kmodigest";
+ 
