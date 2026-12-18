@@ -1,8 +1,8 @@
 From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [release-26.11] mautrix-signal: 26.11 -> 26.12, libsignal-ffi: 0.106.1 -> 0.109.3
-Date: Fri, 18 Dec 2026 21:33:23 +0000
-Message-ID: <603320.closed.1797629603@nixpkgs.nixlore.dev>
+Date: Fri, 18 Dec 2026 21:33:28 +0000
+Message-ID: <603320.reopened.1797629608@nixpkgs.nixlore.dev>
 In-Reply-To: <603320@nixpkgs.nixlore.dev>
 References: <603320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
