@@ -1,53 +1,33 @@
-From: "kurogeek" <kurogeek@users.noreply.github.com>
+From: "kurogeek" <kurogeek@lmvhaus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] inventree: skip test_backup_command_e2e
-Date: Fri, 18 Dec 2026 03:23:32 +0000
-Message-ID: <604044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] inventree: skip test_backup_command_e2e
+Date: Fri, 18 Dec 2026 03:23:33 +0000
+Message-ID: <604044.patch.f87e719781fc@nixpkgs.nixlore.dev>
+In-Reply-To: <604044@nixpkgs.nixlore.dev>
+References: <604044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604044/commits/f87e719781fc6258de88f2eff6231216e6abea73
 X-GitHub-Login: kurogeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-django-dbbackup >= 5.4.3 restores sqlite backups through the backup API, which refuses a connection with an open transaction, and the test runs inside the TestCase atomic block.
-
-This will fix fail build of `inventree` on #600754  .
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604044
-base-commit: 6fe40b8ed5cf68aa735ee8f81c4470b354dfdb4b
+ pkgs/by-name/in/inventree/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/in/inventree/package.nix b/pkgs/by-name/in/inventree/package.nix
+index 8db28a9a3937..8aae928c55a8 100644
+--- a/pkgs/by-name/in/inventree/package.nix
++++ b/pkgs/by-name/in/inventree/package.nix
+@@ -232,6 +232,10 @@ python3Packages.buildPythonApplication rec {
+         "test_api_circular_unit"
+         # SCIM conformance checks added in scim2-tester 0.6 fail (upstream pins 0.5.2)
+         "test_suite"
++        # django-dbbackup >= 5.4.3 restores sqlite backups through the backup API,
++        # which refuses a connection with an open transaction, and the test runs
++        # inside the TestCase atomic block
++        "test_backup_command_e2e"
+       ];
+       skippedFuncScripts = map (funcName: ''
+         grep -rlZ ${funcName} . | while IFS= read -r -d "" file; do
