@@ -1,45 +1,26 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 2.5.1 -> 2.6.4
-Date: Fri, 18 Dec 2026 17:07:07 +0000
-Message-ID: <603606.c7847622789@nixpkgs.nixlore.dev>
-In-Reply-To: <603606@nixpkgs.nixlore.dev>
-References: <603606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fastrpc: init at 1.0.10
+Date: Fri, 18 Dec 2026 17:07:48 +0000
+Message-ID: <595228.r6414706393@nixpkgs.nixlore.dev>
+In-Reply-To: <595228@nixpkgs.nixlore.dev>
+References: <595228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603606#issuecomment-7847622789
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595228#pullrequestreview-6414706393
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Thanks for contributing to the documentation.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-Command: `nixpkgs-review pr 603606`
-Commit: [`89d2e88abaee5a905b30beadf7b1499b680780a8`](https://github.com/NixOS/nixpkgs/commit/89d2e88abaee5a905b30beadf7b1499b680780a8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/89d2e88abaee5a905b30beadf7b1499b680780a8..pull/603606/head))
-Merge: [`f89cc12e6893356f8afd08df740c6d1d470d2579`](https://github.com/NixOS/nixpkgs/commit/f89cc12e6893356f8afd08df740c6d1d470d2579)
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
-Triggered by @delafthi (50531499)
-Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/50336962428/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- opencode
-- opencode-desktop
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- opencode
-- opencode-desktop
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- opencode
-- opencode-desktop
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
