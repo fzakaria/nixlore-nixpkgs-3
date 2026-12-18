@@ -1,27 +1,25 @@
-From: "mcnesium" <mcnesium@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fosrl-pangolin: 1.28.2 -> 1.28.3
-Date: Fri, 18 Dec 2026 13:00:27 +0000
-Message-ID: <604202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Opencloud updates for 2026-12-18
+Date: Fri, 18 Dec 2026 13:01:12 +0000
+Message-ID: <604203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604202
-X-GitHub-Login: mcnesium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604203
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218130027.A_zH-SwvOj9dQLefPNn9bX-7TS3HydoxeTSAfffGHAU@z>
+Message-ID: <20261218130112.msMv7U8HO2ITsWHg7r12LO72FW7K_9qjHhhTTsmsWS0@z>
 
-Diff: https://github.com/fosrl/pangolin/compare/1.28.2...1.28.3
-
-Changelog: https://github.com/fosrl/pangolin/releases/tag/1.28.3
+Supersedes https://github.com/NixOS/nixpkgs/pull/604196
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
+  - [x] x86_64-linux
+  - [x] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
@@ -50,5 +48,5 @@ Changelog: https://github.com/fosrl/pangolin/releases/tag/1.28.3
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604202
+GitHub: https://github.com/NixOS/nixpkgs/pull/604203
 base-commit: 08f4331e1f9277a46895a159e8a8e884a174400a
