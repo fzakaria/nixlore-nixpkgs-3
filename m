@@ -1,90 +1,113 @@
-From: "LittleWhole" <dsling@umd.edu>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pairview: init at 0.4.0
-Date: Mon, 14 Dec 2026 23:33:41 +0000
-Message-ID: <602563.patch.291afaff642f@nixpkgs.nixlore.dev>
-In-Reply-To: <602563@nixpkgs.nixlore.dev>
-References: <602563@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.jaraco-path: avoid rebuilds on non-darwin platforms
+Date: Fri, 18 Dec 2026 02:28:23 +0000
+Message-ID: <604032.patch.1846956c3a90@nixpkgs.nixlore.dev>
+In-Reply-To: <604032@nixpkgs.nixlore.dev>
+References: <604032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602563/commits/291afaff642fed73cd50e34c82ce0209b105acf1
-X-GitHub-Login: LittleWhole
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604032/commits/1846956c3a90b04a5571c71f066ea7b160ef682e
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pa/pairview/package.nix | 65 ++++++++++++++++++++++++++++
- 1 file changed, 65 insertions(+)
- create mode 100644 pkgs/by-name/pa/pairview/package.nix
+ .../python-modules/jaraco-path/default.nix    | 87 ++++++++++---------
+ 1 file changed, 45 insertions(+), 42 deletions(-)
 
-diff --git a/pkgs/by-name/pa/pairview/package.nix b/pkgs/by-name/pa/pairview/package.nix
-new file mode 100644
-index 000000000000..af94f009afed
---- /dev/null
-+++ b/pkgs/by-name/pa/pairview/package.nix
-@@ -0,0 +1,65 @@
-+{
-+  lib,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  electron,
-+  makeWrapper,
-+  perl,
-+  wl-clipboard,
-+}:
+diff --git a/pkgs/development/python-modules/jaraco-path/default.nix b/pkgs/development/python-modules/jaraco-path/default.nix
+index 990cead42bab..99a48bce41e0 100644
+--- a/pkgs/development/python-modules/jaraco-path/default.nix
++++ b/pkgs/development/python-modules/jaraco-path/default.nix
+@@ -8,45 +8,48 @@
+   stdenv,
+ }:
+ 
+-buildPythonPackage rec {
+-  pname = "jaraco-path";
+-  version = "3.7.2";
+-  pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "jaraco";
+-    repo = "jaraco.path";
+-    tag = "v${version}";
+-    hash = "sha256-uLkNMhB7aeDJ3fF0Ynjd8MD6+CTKKH8vsB5cH9RPcok=";
+-  };
+-
+-  build-system = [ setuptools-scm ];
+-
+-  pythonImportsCheck = [ "jaraco.path" ];
+-
+-  dependencies = lib.optionals stdenv.hostPlatform.isDarwin [
+-    pyobjc-framework-Cocoa
+-  ];
+-
+-  # Depend on pyobjc-framework-Cocoa on macOS
+-  # https://github.com/jaraco/jaraco.path/pull/10
+-  patches = [
+-    ./darwin-pyobjc-framework-Cocoa.patch
+-  ];
+-
+-  nativeCheckInputs = [ pytestCheckHook ];
+-
+-  # test_is_hidden_Darwin assumes ~/Library exists and is hidden, which is not
+-  # true in the Nix build sandbox.
+-  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
+-    "test_is_hidden_Darwin"
+-  ];
+-
+-  meta = {
+-    changelog = "https://github.com/jaraco/jaraco.path/blob/${src.tag}/NEWS.rst";
+-    description = "Miscellaneous path functions";
+-    homepage = "https://github.com/jaraco/jaraco.path";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ dotlambda ];
+-  };
+-}
++buildPythonPackage (
++  rec {
++    pname = "jaraco-path";
++    version = "3.7.2";
++    pyproject = true;
 +
-+buildNpmPackage rec {
-+  pname = "pairview";
-+  version = "0.4.0";
-+  __structuredAttrs = true;
++    src = fetchFromGitHub {
++      owner = "jaraco";
++      repo = "jaraco.path";
++      tag = "v${version}";
++      hash = "sha256-uLkNMhB7aeDJ3fF0Ynjd8MD6+CTKKH8vsB5cH9RPcok=";
++    };
 +
-+  src = fetchFromGitHub {
-+    owner = "LittleWhole";
-+    repo = "pairview";
-+    rev = "v${version}";
-+    hash = "sha256-biOyXOntavZuuSO50tGPZrcEJnxKzUwwpauTxL2PWvA=";
-+  };
++    build-system = [ setuptools-scm ];
 +
-+  npmDepsHash = "sha256-bodocMRg3nArn8wxAlPRG+/WpI4qi6+/MMGXA74df3g=";
-+  ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-+  nativeBuildInputs = [ makeWrapper ];
++    pythonImportsCheck = [ "jaraco.path" ];
 +
-+  buildPhase = ''
-+    runHook preBuild
-+    npm run build
-+    runHook postBuild
-+  '';
++    nativeCheckInputs = [ pytestCheckHook ];
 +
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/share/pairview $out/bin $out/share/applications $out/share/icons/hicolor/512x512/apps $out/share/metainfo $out/share/licenses/pairview
-+    cp -r out package.json resources $out/share/pairview/
-+    npm prune --omit=dev
-+    cp -r node_modules $out/share/pairview/
-+    makeWrapper ${electron}/bin/electron $out/bin/pairview \
-+      --add-flags "$out/share/pairview" \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          perl
-+          wl-clipboard
-+        ]
-+      }
-+    cp resources/pairview.desktop $out/share/applications/pairview.desktop
-+    substituteInPlace $out/share/applications/pairview.desktop \
-+      --replace-fail "Exec=pairview" "Exec=$out/bin/pairview"
-+    cp resources/icon.png $out/share/icons/hicolor/512x512/apps/pairview.png
-+    cp resources/app.pairview.desktop.metainfo.xml $out/share/metainfo/
-+    cp LICENSE $out/share/licenses/pairview/LICENSE
-+    runHook postInstall
-+  '';
++    meta = {
++      changelog = "https://github.com/jaraco/jaraco.path/blob/${src.tag}/NEWS.rst";
++      description = "Miscellaneous path functions";
++      homepage = "https://github.com/jaraco/jaraco.path";
++      license = lib.licenses.mit;
++      maintainers = with lib.maintainers; [ dotlambda ];
++    };
++  }
++  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++    dependencies = [
++      pyobjc-framework-Cocoa
++    ];
 +
-+  meta = {
-+    description = "Fast paired RAW and JPEG photo viewer";
-+    homepage = "https://github.com/LittleWhole/pairview";
-+    changelog = "https://github.com/LittleWhole/pairview/blob/main/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.littlewhole ];
-+    mainProgram = "pairview";
-+    platforms = lib.platforms.linux;
-+  };
-+}
++    # Depend on pyobjc-framework-Cocoa on macOS
++    # https://github.com/jaraco/jaraco.path/pull/10
++    patches = [
++      ./darwin-pyobjc-framework-Cocoa.patch
++    ];
++
++    # test_is_hidden_Darwin assumes ~/Library exists and is hidden, which is not
++    # true in the Nix build sandbox.
++    disabledTests = [
++      "test_is_hidden_Darwin"
++    ];
++  }
++)
