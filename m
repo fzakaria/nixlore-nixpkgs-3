@@ -1,17 +1,17 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "MishowHD" <MishowHD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opencode: 2.5.1 -> 2.6.4
-Date: Fri, 18 Dec 2026 05:47:07 +0000
-Message-ID: <603606.rc4973426904@nixpkgs.nixlore.dev>
-In-Reply-To: <603606.patch.121a8878c2a1@nixpkgs.nixlore.dev>
-References: <603606@nixpkgs.nixlore.dev> <603606.patch.121a8878c2a1@nixpkgs.nixlore.dev>
+Date: Fri, 18 Dec 2026 10:52:22 +0000
+Message-ID: <603606.rc4976378259@nixpkgs.nixlore.dev>
+In-Reply-To: <603606.rc4973426904@nixpkgs.nixlore.dev>
+References: <603606@nixpkgs.nixlore.dev> <603606.rc4973426904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603606#discussion_r4973426904
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603606#discussion_r4976378259
+X-GitHub-Login: MishowHD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218054707.GtiI2hFwgAz6kIUug7V9U-iKBAhytziyqecSLmovz_4@z>
+Message-ID: <20261218105222.MozTDni0Jw_DrQ1wL_7lzBgn270ycSz4n_xV_8NZR4U@z>
 
 > diff --git a/pkgs/by-name/op/opencode-desktop/package.nix b/pkgs/by-name/op/opencode-desktop/package.nix
 > @@ -1,227 +1,400 @@
@@ -25,4 +25,4 @@ Message-ID: <20261218054707.GtiI2hFwgAz6kIUug7V9U-iKBAhytziyqecSLmovz_4@z>
 > -    '';
 > +  zigHashes = {
 
-Do we have to use the pre-packaged Zig? Can’t we just use the Zig provided by nixpkgs?
+i should have fixed it, tell me if you like it and then i can try to build it with nixpkgs-review
