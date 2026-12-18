@@ -1,38 +1,40 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.pylsqpack: 1.0.0 -> 1.1.3
-Date: Fri, 18 Dec 2026 20:42:42 +0000
-Message-ID: <604396.patch.c750eeb9d4ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.aioquic: 1.3.0 -> 1.7.2
+Date: Fri, 18 Dec 2026 20:42:43 +0000
+Message-ID: <604396.patch.86f00dcbbbad@nixpkgs.nixlore.dev>
 In-Reply-To: <604396@nixpkgs.nixlore.dev>
 References: <604396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604396/commits/c750eeb9d4ea645052d94bf0d88949c2cfbf90c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604396/commits/86f00dcbbbad4fc5f1a3bdb641b4438f1c1c705d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f32ef3677776ec0e8f1c0ea7563da4e2ac41647c)
+https://github.com/aiortc/aioquic/blob/1.7.2/docs/changelog.rst
+
+(cherry picked from commit 9c93748f208e9ae8d5a3192b2ab5f757fa7d02d3)
 ---
- pkgs/development/python-modules/pylsqpack/default.nix | 4 ++--
+ pkgs/development/python-modules/aioquic/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylsqpack/default.nix b/pkgs/development/python-modules/pylsqpack/default.nix
-index 16e84e80b6c6..d2105d151e68 100644
---- a/pkgs/development/python-modules/pylsqpack/default.nix
-+++ b/pkgs/development/python-modules/pylsqpack/default.nix
-@@ -8,12 +8,12 @@
+diff --git a/pkgs/development/python-modules/aioquic/default.nix b/pkgs/development/python-modules/aioquic/default.nix
+index ce7d3959d24c..d54954d777d9 100644
+--- a/pkgs/development/python-modules/aioquic/default.nix
++++ b/pkgs/development/python-modules/aioquic/default.nix
+@@ -15,12 +15,12 @@
  
  buildPythonPackage rec {
-   pname = "pylsqpack";
--  version = "1.0.0";
-+  version = "1.1.3";
+   pname = "aioquic";
+-  version = "1.3.0";
++  version = "1.7.2";
    pyproject = true;
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-RnStwsgzwccKNkVPV3Tp3vlPwxCeSoRk2ASvKiAwlXo=";
-+    hash = "sha256-zU3hyRS+I56ZtiUfDAPO7KX+TRncZ7cn6SHc89NYfU0=";
+-    hash = "sha256-KNBwshg+PnmvqdTnvVWJYNDVOuuYvAzwo1iyebp5fJI=";
++    hash = "sha256-Te98sKaS3BLJlcw5epP0G3jMMLe/B4dpw6O7G6nc82I=";
    };
  
    build-system = [ setuptools ];
