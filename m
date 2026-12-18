@@ -1,17 +1,19 @@
-From: "amz-x" <amz-x@users.noreply.github.com>
+From: "Summanis" <Summanis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.switchboard-plug-pantheon-shell: 8.3.0 -> 9.0.0
-Date: Fri, 18 Dec 2026 05:50:57 +0000
-Message-ID: <603522.r6405385884@nixpkgs.nixlore.dev>
-In-Reply-To: <603522@nixpkgs.nixlore.dev>
-References: <603522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ladybird: 0-unstable-2026-11-01 -> 2026.51.1
+Date: Fri, 18 Dec 2026 05:54:49 +0000
+Message-ID: <584562.c7831729489@nixpkgs.nixlore.dev>
+In-Reply-To: <584562@nixpkgs.nixlore.dev>
+References: <584562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603522#pullrequestreview-6405385884
-X-GitHub-Login: amz-x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584562#issuecomment-7831729489
+X-GitHub-Login: Summanis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: amz-x <amz-x@users.noreply.github.com>
+Built Ladybird from this PR, can confirm webGL works and gpu_painting is enabled
+Easy ```nix run``` for anyone who came across this PR wanting to test out the alpha (you'll still have to compile it):
+```
+nix run github:NixOS/nixpkgs/pull/584562/head#ladybird
+```
