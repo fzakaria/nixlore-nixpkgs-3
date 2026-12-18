@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "paumr" <paumr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] python3Packages.time-machine: fix build on exotic platforms
-Date: Fri, 18 Dec 2026 15:06:02 +0000
-Message-ID: <602426.merged.1797606362@nixpkgs.nixlore.dev>
-In-Reply-To: <602426@nixpkgs.nixlore.dev>
-References: <602426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Update hans to version 2.0.0 and harden the module
+Date: Fri, 18 Dec 2026 15:06:18 +0000
+Message-ID: <602901.rc4979179963@nixpkgs.nixlore.dev>
+In-Reply-To: <602901.rc4965096954@nixpkgs.nixlore.dev>
+References: <602901@nixpkgs.nixlore.dev> <602901.rc4965096954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602426
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602901#discussion_r4979179963
+X-GitHub-Login: paumr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 878fb5d501e3f78a214e9d9835d303e418aba026.
+> diff --git a/nixos/modules/services/networking/hans.nix b/nixos/modules/services/networking/hans.nix
+> @@ -1,151 +1,248 @@
+> [...]
+> +  };
+> +
+> +  passwordFileOption = lib.mkOption {
+> +    type = lib.types.str;
+> +    example = "/run/secrets/hans";
+> +    description = ''
+> +      File that contains the passphrase shared by client and server. It is
+> +      passed to the service as a systemd credential, so it only needs to be
+
+seems like `service` was indeed correct, lgtm
