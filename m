@@ -1,21 +1,22 @@
 From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cartes: init at 3-unstable-2026-12-15
-Date: Fri, 18 Dec 2026 12:59:28 +0000
-Message-ID: <602816.rc4977686920@nixpkgs.nixlore.dev>
+Date: Fri, 18 Dec 2026 13:00:46 +0000
+Message-ID: <602816.rc4977700364@nixpkgs.nixlore.dev>
 In-Reply-To: <602816.patch.4b0798da4db0@nixpkgs.nixlore.dev>
 References: <602816@nixpkgs.nixlore.dev> <602816.patch.4b0798da4db0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602816#discussion_r4977686920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602816#discussion_r4977700364
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218125928.CNgq5HXyAvXe77O22eIIqyqxSWLaFh8fZSk6lxo5GKk@z>
+Message-ID: <20261218130046.JGl1jpdzTHgIaSp5a8ygYG1IxqzLzNQAezda4TnXwb0@z>
 
 > diff --git a/pkgs/by-name/ca/cartes/package.nix b/pkgs/by-name/ca/cartes/package.nix
 > @@ -0,0 +1,229 @@
 > [...]
+> +  meta = {
 > +    description = "Web mapping application with transit support";
 > +    homepage = "https://cartes.app/";
 > +    downloadPage = "https://codeberg.org/cartes/web";
@@ -23,6 +24,5 @@ Message-ID: <20261218125928.CNgq5HXyAvXe77O22eIIqyqxSWLaFh8fZSk6lxo5GKk@z>
 > +    license = lib.licenses.agpl3Plus;
 > +    platforms = bun.meta.platforms;
 > +    maintainers = with lib.maintainers; [ prince213 ];
-> +    teams = with lib.teams; [ ngi ];
 
-Please add geospatial team as well.
+Please confirm with @Prince213 is interested in being maintainer.
