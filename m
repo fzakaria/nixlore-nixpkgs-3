@@ -1,62 +1,135 @@
-From: "mael-queau" <mael-queau@users.noreply.github.com>
+From: "mael-queau" <github.defendant847@passmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pumpkin: Fix misconfigured source version
-Date: Fri, 18 Dec 2026 16:34:44 +0000
-Message-ID: <604293@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pumpkin: implement `passthru.updateScript`
+Date: Fri, 18 Dec 2026 16:34:47 +0000
+Message-ID: <604293.patch.7edbcc9cc89d@nixpkgs.nixlore.dev>
+In-Reply-To: <604293@nixpkgs.nixlore.dev>
+References: <604293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604293/commits/7edbcc9cc89d823a380d96bd6783552e21f8f657
 X-GitHub-Login: mael-queau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218163444.ho4l6nOeryu7OuGR0WChgglwaNp9WFX6iE7W86t5W5w@z>
 
-When using Pumpkin-MC and trying to get it configured on my NixOS machine, I kept running into errors related to Minecraft world version mismatches, and the server kept running on an older version of Minecraft, which didn't match the version in nixpkgs.
-
-I looked into the package code here, and noticed that for the last two version bumps, only its version attribute had been updated, but that the actual source version that was fetched when building the package hadn't been updated with it.
-
-So I tried updating it in order to have the two versions up-to-date and synced up, and did some work to adapt the package in order for it to build correctly. I mainly looked at the source repo's `flake.nix` and reproduced their logic here, and used it for a bit in addition to running the necessary tests. I also tested the `services.pumpkin` NixOS integration.
-
-As a side-note, I have taken the liberty to delete a few comments that weren't present in their `flake.nix` in order not to give future maintainers the impression that they represented a decision made specifically for building within nixpkgs.
-
-This is my first time contributing here so I'd love any feedback you could give me, but I hope I did everything correctly!
-
-I've gone ahead and added myself as a maintainer as well, if that's okay with you.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Since building the package now includes a `fetchurl` to fetch `server.jar` from Mojang,
+a custom update script is necessary in order for automatic updates to work in the future.
+This achieves that by extracting the target Minecraft server.jar version from pumpkin's
+own version string, then using it to write the corresponding `fetchurl` call to a separate
+`deps.nix` file that is then imported by the main `package.nix`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604293
-base-commit: 6baf44d477d77527d39d85a36f41c708a3161a73
+ pkgs/by-name/pu/pumpkin/deps.nix    |  7 +++++
+ pkgs/by-name/pu/pumpkin/package.nix | 21 ++++----------
+ pkgs/by-name/pu/pumpkin/update.sh   | 44 +++++++++++++++++++++++++++++
+ 3 files changed, 56 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/by-name/pu/pumpkin/deps.nix
+ create mode 100755 pkgs/by-name/pu/pumpkin/update.sh
+
+diff --git a/pkgs/by-name/pu/pumpkin/deps.nix b/pkgs/by-name/pu/pumpkin/deps.nix
+new file mode 100644
+index 000000000000..7773a5e4ca3f
+--- /dev/null
++++ b/pkgs/by-name/pu/pumpkin/deps.nix
+@@ -0,0 +1,7 @@
++{ fetchurl }:
++{
++  minecraft-server-jar = fetchurl {
++    url = "https://piston-data.mojang.com/v1/objects/61082a6d523bb729ae1e775a0c3c74bdee576c27/server.jar";
++    hash = "sha256-G3EIAi1ziqVYrkg0zDYfn8AIL2O51JYvIbGRhm5iRl0=";
++  };
++}
+diff --git a/pkgs/by-name/pu/pumpkin/package.nix b/pkgs/by-name/pu/pumpkin/package.nix
+index 3a6a0e98a6d4..dbea80952ebd 100644
+--- a/pkgs/by-name/pu/pumpkin/package.nix
++++ b/pkgs/by-name/pu/pumpkin/package.nix
+@@ -3,27 +3,16 @@
+   rustPlatform,
+   fetchurl,
+   fetchFromGitHub,
+-  aws-lc,
+   pkg-config,
++  aws-lc,
+   zstd,
+-  nix-update-script,
+   nixosTests,
+ }:
++
+ let
+-  # As per https://github.com/Pumpkin-MC/Pumpkin/blob/master/flake.nix :
+-  # > The vanilla datapack is not in the repository. The pumpkin-data build script
+-  # > downloads the server jar for it, which the build sandbox forbids, so fetch the
+-  # > jar here and hand it to the script. Keep the url and hash in step with
+-  # > MC_VERSION in crates/pumpkin-data/build.rs.
+-  #
+-  # (The license should stay the same however, since this jar file is only used for building
+-  # pumpkin's binary, and not redistributed)
+-  minecraft-server-jar = fetchurl {
+-    url = "https://piston-data.mojang.com/v1/objects/61082a6d523bb729ae1e775a0c3c74bdee576c27/server.jar";
+-    hash = "sha256-G3EIAi1ziqVYrkg0zDYfn8AIL2O51JYvIbGRhm5iRl0=";
+-  };
++  deps = import ./deps.nix { inherit fetchurl; };
++  inherit (deps) minecraft-server-jar;
+ in
+-
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "pumpkin";
+   version = "0.3.0+26.4-26.70";
+@@ -78,7 +67,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   doCheck = true;
+ 
+   passthru = {
+-    updateScript = nix-update-script { };
++    updateScript = ./update.sh;
+     tests = {
+       nixos = nixosTests.pumpkin;
+     };
+diff --git a/pkgs/by-name/pu/pumpkin/update.sh b/pkgs/by-name/pu/pumpkin/update.sh
+new file mode 100755
+index 000000000000..c0939a8fa414
+--- /dev/null
++++ b/pkgs/by-name/pu/pumpkin/update.sh
+@@ -0,0 +1,44 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p bash curl coreutils jq nix nix-update
++
++set -euo pipefail
++
++# First update the package as usual
++nix-update pumpkin
++
++# Enter the package's directory
++cd "$(readlink -e "$(dirname "${BASH_SOURCE[0]}")")"
++
++# Extract the target server.jar version from pumpkin's version
++# Their version format is "<version>+<java_version>-<bedrock_version>"
++# For example: 0.3.1+26.4.1-26.70 -> 26.4.1
++version=$(sed -nE 's/^[[:space:]]*version = "(.*)";$/\1/p' package.nix | head -n1)
++mc_version=${version#*+}
++mc_version=${mc_version%-*}
++
++# Get the list of versions from Mojang and filter to get the corresponding one's download url
++manifest_url=https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
++package_url=$(curl -fsSL "$manifest_url" | jq -r --arg version "$mc_version" '.versions[] | select(.id == $version) | .url // empty')
++
++if [[ -z $package_url ]]; then
++    echo "Unable to find package url for version $mc_version in Mojang's manifest" >&2
++    exit 1
++fi
++
++server_url=$(curl -fsSL "$package_url" | jq -r '.downloads.server.url // empty')
++
++if [[ -z $server_url ]]; then
++    echo "Unable to find server download url for version $mc_version" >&2
++    exit 1
++fi
++
++cat >deps.nix <<EOF
++# Generated by update.sh
++{ fetchurl }:
++{
++  minecraft-server-jar = fetchurl {
++    url = "$server_url";
++    hash = "$(nix store prefetch-file --json "$server_url" | jq -r .hash)";
++  };
++}
++EOF
