@@ -1,34 +1,34 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "rinx" <rinx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] librelp: 1.12.0 -> 1.15.0
-Date: Fri, 18 Dec 2026 07:19:43 +0000
-Message-ID: <601951.r6406307381@nixpkgs.nixlore.dev>
-In-Reply-To: <601951@nixpkgs.nixlore.dev>
-References: <601951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regal: 0.43.0 -> 0.45.0
+Date: Fri, 18 Dec 2026 07:20:09 +0000
+Message-ID: <603920.r6406311460@nixpkgs.nixlore.dev>
+In-Reply-To: <603920@nixpkgs.nixlore.dev>
+References: <603920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601951#pullrequestreview-6406307381
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603920#pullrequestreview-6406311460
+X-GitHub-Login: rinx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Seems fine
+LGTM
 
-## `nixpkgs-review` result
+tested on aarch64-linux.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```bash
+❯ nix build github:r-ryantm/nixpkgs/db2a630cef4b45c67b934a46e4d0af031f8986d7#regal
 
-Command: `nixpkgs-review pr 601951`
-Commit: `06031e8276e6f2193928b44892f769ff942dadd9`
+❯ ./result/bin/regal version 
+Version:       0.45.0
+Go Version:    go1.27.4
+OPA Version:   1.23.3
+Platform:      linux/arm64
+Commit:        0.45.0
+Timestamp:     unknown
+Installed via: unknown
+```
 
----
-### `aarch64-linux`
-
-  ✅ 2 packages built:
-
-- librelp
-- rsyslog
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+Reviewed-by: rinx <rinx@users.noreply.github.com>
