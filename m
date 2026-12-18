@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "charludo" <charludo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octavePackages.image: 2.20.1 -> 2.20.2
-Date: Fri, 18 Dec 2026 17:00:39 +0000
-Message-ID: <602907.merged.1797613239@nixpkgs.nixlore.dev>
-In-Reply-To: <602907@nixpkgs.nixlore.dev>
-References: <602907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: 2026.11.3 -> 2026.12.1
+Date: Fri, 18 Dec 2026 17:01:06 +0000
+Message-ID: <603971.r6414597958@nixpkgs.nixlore.dev>
+In-Reply-To: <603971@nixpkgs.nixlore.dev>
+References: <603971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602907
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603971#pullrequestreview-6414597958
+X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f6d1ce6401995202c1bddb36a5465c13df02740.
+Approved.
+
+Reviewed-by: charludo <charludo@users.noreply.github.com>
