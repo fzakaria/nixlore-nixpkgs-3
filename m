@@ -1,17 +1,17 @@
 From: "MishowHD" <MishowHD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opencode: 2.5.1 -> 2.6.4
-Date: Fri, 18 Dec 2026 11:15:51 +0000
-Message-ID: <603606.rc4976626801@nixpkgs.nixlore.dev>
+Date: Fri, 18 Dec 2026 11:18:20 +0000
+Message-ID: <603606.rc4976654503@nixpkgs.nixlore.dev>
 In-Reply-To: <603606.rc4976441005@nixpkgs.nixlore.dev>
 References: <603606@nixpkgs.nixlore.dev> <603606.rc4976441005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603606#discussion_r4976626801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603606#discussion_r4976654503
 X-GitHub-Login: MishowHD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218111551.BbNDVI2KXCAXQ0_6PUW_D8etdxUgt4n1otcOcFQyt78@z>
+Message-ID: <20261218111820.kRxy6az8ypEA7I8-YFhrSKTy3LRaBfeO-MC85GaOR5c@z>
 
 > diff --git a/pkgs/by-name/op/opencode-desktop/package.nix b/pkgs/by-name/op/opencode-desktop/package.nix
 > @@ -1,227 +1,354 @@
@@ -25,4 +25,4 @@ Message-ID: <20261218111551.BbNDVI2KXCAXQ0_6PUW_D8etdxUgt4n1otcOcFQyt78@z>
 > +  ghosttyVtTarball = fetchurl {
 > +    url = "https://tip.files.ghostty.org/83fb95624b0439ee660c2679b43b38c8b63769cd/libghostty-vt-source.tar.gz";
 
-Yes, i tried to stick with the upstream code, these fix you proposed are correct and i can try to modify the code as much as possible. What do you think we should do?
+For Ghostty VT, nixpkgs's libghostty-vt is still 1.0.2 while opencode requires 1.4.0, and the ghostty package strips the static lib/headers, so I kept the pinned upstream source for now.
