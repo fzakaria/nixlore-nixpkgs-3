@@ -1,55 +1,40 @@
 From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] nixos/dux-shell: remove quickshell
-Date: Fri, 18 Dec 2026 12:36:59 +0000
-Message-ID: <604193.patch.9bfad37f3e01@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] dux-search: 2.1.1 -> 2.2.0
+Date: Fri, 18 Dec 2026 12:37:00 +0000
+Message-ID: <604193.patch.eb459c943e03@nixpkgs.nixlore.dev>
 In-Reply-To: <604193@nixpkgs.nixlore.dev>
 References: <604193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604193/commits/9bfad37f3e01cc93b6d5564ddc533f8cfdd179e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604193/commits/eb459c943e03ebaf8e8ee2c5cd535112207a46b5
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/programs/wayland/dux-shell.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/by-name/du/dux-search/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/programs/wayland/dux-shell.nix b/nixos/modules/programs/wayland/dux-shell.nix
-index 639677631354..6b1f42242cea 100644
---- a/nixos/modules/programs/wayland/dux-shell.nix
-+++ b/nixos/modules/programs/wayland/dux-shell.nix
-@@ -30,6 +30,13 @@ in
- {
-   imports = [
-     (lib.mkRenamedOptionModule [ "programs" "dms-shell" ] [ "programs" "dux-shell" ])
-+    (lib.mkRemovedOptionModule (
-+      path
-+      ++ [
-+        "quickshell"
-+        "package"
-+      ]
-+    ) "Dux Shell now uses dux-qt-runtime, which is included with the package.")
-     (lib.mkRemovedOptionModule (path ++ [ "enableBrightnessControl" ]) builtInRemovedMsg)
-     (lib.mkRemovedOptionModule (path ++ [ "enableColorPicker" ]) builtInRemovedMsg)
-     (lib.mkRemovedOptionModule (
-@@ -95,10 +102,6 @@ in
-       };
-     };
+diff --git a/pkgs/by-name/du/dux-search/package.nix b/pkgs/by-name/du/dux-search/package.nix
+index fb5b003501f4..539871d92df2 100644
+--- a/pkgs/by-name/du/dux-search/package.nix
++++ b/pkgs/by-name/du/dux-search/package.nix
+@@ -8,7 +8,7 @@
  
--    quickshell = {
--      package = mkPackageOption pkgs "quickshell" { };
--    };
--
-     plugins = mkOption {
-       type = types.attrsOf (
-         types.submodule {
-@@ -147,7 +150,6 @@ in
+ buildGo127Module (finalAttrs: {
+   pname = "dux-search";
+-  version = "2.1.1";
++  version = "2.2.0";
  
-     environment.systemPackages = utils.removePackagesByName [
-       cfg.package
--      cfg.quickshell.package
-       pkgs.matugen
-       pkgs.cava
-     ] cfg.excludePackages;
+   __structuredAttrs = true;
+ 
+@@ -16,7 +16,7 @@ buildGo127Module (finalAttrs: {
+     owner = "duxlabs-dev";
+     repo = "dux-search";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-/zbzTMX+LW5tUin2BkflxNx80I/dXywlr0b0j5xEtMk=";
++    hash = "sha256-T5lT4oU2JyAGzxCL1VsHUql5kA5u4QCR2gGGRxacIfQ=";
+   };
+ 
+   vendorHash = "sha256-MkRBJPsHHgH2z/hTt8Z6SM/+KNQ8PuipBALW8qbJldE=";
