@@ -1,24 +1,53 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnidiff: init at 0.3.0
-Date: Wed, 04 Nov 2026 06:08:13 +0000
-Message-ID: <581923.rc4464227037@nixpkgs.nixlore.dev>
-In-Reply-To: <581923.patch.8c55a45cb739@nixpkgs.nixlore.dev>
-References: <581923@nixpkgs.nixlore.dev> <581923.patch.8c55a45cb739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] video-compare: 20261004 -> 20261224
+Date: Fri, 18 Dec 2026 18:06:43 +0000
+Message-ID: <604333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581923#discussion_r4464227037
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604333
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261104060813.qdiLm-YrjPyYPkt24xxa5TeHXZCROgwFOsqLZrJFS2w@z>
+Message-ID: <20261218180643.fF6fjTT4GLOVs8HXAhbyYeM7KvdL7d1jywpXNfZNleY@z>
 
-> diff --git a/pkgs/by-name/om/omnidiff/package.nix b/pkgs/by-name/om/omnidiff/package.nix
+Diff: https://github.com/pixop/video-compare/compare/20261004...20261224
+Changelogs: [20261122](https://github.com/pixop/video-compare/releases/tag/20261122), [20261123](https://github.com/pixop/video-compare/releases/tag/20261123), [20261224](https://github.com/pixop/video-compare/releases/tag/20261224)
 
-```suggestion
-    changelog = "https://github.com/ivankovic/omnidiff/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-```
+## Things done
 
-Else it would eval to smth like https://github.com/ivankovic/omnidiff/blob/refs/tags/v0.36.2/CHANGELOG.md which isn't a valid GitHub link.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-`rev` defaults too `"refs/tags/${tag}"`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604333
+base-commit: e65348fc760aa5b070e0ad0081c16b6b6a27d39d
