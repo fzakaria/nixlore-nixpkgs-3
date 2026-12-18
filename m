@@ -1,52 +1,119 @@
 From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] urdfdom-headers: 3.0.0 -> 3.0.1, urdfdom: 6.0.0 -> 6.0.2
-Date: Thu, 17 Dec 2026 21:22:30 +0000
-Message-ID: <603937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] urdfdom-headers: 3.0.0 -> 3.0.1, urdfdom: 6.0.0 -> 6.0.2
+Date: Fri, 18 Dec 2026 04:14:09 +0000
+Message-ID: <603937.c7829933310@nixpkgs.nixlore.dev>
+In-Reply-To: <603937@nixpkgs.nixlore.dev>
+References: <603937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603937#issuecomment-7829933310
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217212230.TTDOdBcmstFB99c2ADmU3piBSJyS1k3E2MJFcIQq6Y0@z>
 
-while here, modernize & adopt
+## :white_check_mark: `nixpkgs-review` result for [#603937](https://github.com/NixOS/nixpkgs/pull/603937)
 
-## Things done
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`30de345`](https://github.com/Defelo/nixpkgs-review-gha/commit/30de345bb65afb5f658c361e32570df834e622d9))
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+Command: `nixpkgs-review pr 603937 --build-args='-j 1 --cores 2'`
+Commit: [`87829dd1607e961414946366de56e9b5eabb5567`](https://github.com/NixOS/nixpkgs/commit/87829dd1607e961414946366de56e9b5eabb5567) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/87829dd1607e961414946366de56e9b5eabb5567..pull/603937/head))
+Merge: [`9dc7e7ea05462d3480a5372d3d16cb51b186f73a`](https://github.com/NixOS/nixpkgs/commit/9dc7e7ea05462d3480a5372d3d16cb51b186f73a)
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Logs: https://github.com/nim65s/nixpkgs-review-gha/actions/runs/50160963107/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603937
-base-commit: ab71120657ea1c2cca539514b2a7e046fc074b94
+### `x86_64-linux`
+
+  :white_check_mark: 26 packages built:
+
+- dartsim
+- crocoddyl
+- ndcurves
+- pinocchio
+- aligator
+- mim-solvers
+- python313Packages.dartsim
+- python313Packages.example-robot-data
+- python313Packages.crocoddyl
+- python313Packages.aligator
+- python313Packages.pinocchio
+- python313Packages.tsid
+- python313Packages.ndcurves
+- python313Packages.mim-solvers
+- python314Packages.dartsim
+- python314Packages.example-robot-data
+- python314Packages.crocoddyl
+- python314Packages.aligator
+- python314Packages.pinocchio
+- python314Packages.tsid
+- toppra
+- tsid
+- urdfdom
+- urdfdom-headers
+- python314Packages.ndcurves
+- python314Packages.mim-solvers
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 26 packages built:
+
+- dartsim
+- crocoddyl
+- mim-solvers
+- pinocchio
+- aligator
+- ndcurves
+- python313Packages.dartsim
+- python313Packages.example-robot-data
+- python313Packages.crocoddyl
+- python313Packages.aligator
+- python313Packages.pinocchio
+- python313Packages.ndcurves
+- python313Packages.tsid
+- python313Packages.mim-solvers
+- python314Packages.dartsim
+- python314Packages.example-robot-data
+- python314Packages.crocoddyl
+- python314Packages.aligator
+- python314Packages.pinocchio
+- python314Packages.ndcurves
+- python314Packages.tsid
+- tsid
+- urdfdom
+- urdfdom-headers
+- toppra
+- python314Packages.mim-solvers
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 26 packages built:
+
+- aligator
+- crocoddyl
+- dartsim
+- mim-solvers
+- ndcurves
+- pinocchio
+- python313Packages.aligator
+- python313Packages.crocoddyl
+- python313Packages.dartsim
+- python313Packages.example-robot-data
+- python313Packages.mim-solvers
+- python313Packages.ndcurves
+- python313Packages.pinocchio
+- python313Packages.tsid
+- python314Packages.aligator
+- python314Packages.crocoddyl
+- python314Packages.dartsim
+- python314Packages.example-robot-data
+- python314Packages.mim-solvers
+- python314Packages.ndcurves
+- python314Packages.pinocchio
+- python314Packages.tsid
+- toppra
+- tsid
+- urdfdom
+- urdfdom-headers
