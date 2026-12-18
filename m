@@ -1,54 +1,117 @@
-From: "tomhesse" <tomhesse@users.noreply.github.com>
+From: "Tom Hesse" <contact@tomhesse.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] sonarr, radarr, prowlarr: let Nix handle updates
-Date: Fri, 18 Dec 2026 19:58:03 +0000
-Message-ID: <604374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] sonarr: let Nix handle updates
+Date: Fri, 18 Dec 2026 19:58:04 +0000
+Message-ID: <604374.patch.c6ca487ed72f@nixpkgs.nixlore.dev>
+In-Reply-To: <604374@nixpkgs.nixlore.dev>
+References: <604374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604374/commits/c6ca487ed72fb76ad527db7c43b6cdec898b4b0e
 X-GitHub-Login: tomhesse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218195803.qeMM34ILvbEGb3sLy5ldM04sQKVvLoU1VjQ-4Pgkulo@z>
 
-Sonarr, Radarr and Prowlarr read the package_info from their binaries' parent directory. The file contains information about how the apps get updated. When there is no package_info or it's missing `UpdateMethod=External` the internal updater stays enabled, which does not work on NixOS because of the read-only store. This PR adds the package_info for Radarr and Prowlarr and sets the UpdateMethod for Sonarr. Lidarr is already shipping `UpdateMethod=External`. This PR also moves Radarr's and Prowlarr's binaries into `lib/<app>/bin` to align with Sonarr and Lidarr.
-
-AI Disclaimer: Anthropic's Claude Opus 5.5 helped with the code and tests. I reviewed the code and verified the tests locally.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604374
-base-commit: f7494d41d2bbc0c6e60f15475b32117b1b6a7487
+ nixos/tests/sonarr.nix             | 23 +++++++++++++++++------
+ pkgs/by-name/so/sonarr/package.nix | 24 +++++++++++++-----------
+ 2 files changed, 30 insertions(+), 17 deletions(-)
+
+diff --git a/nixos/tests/sonarr.nix b/nixos/tests/sonarr.nix
+index 2c6237f51c54..797be604a9dd 100644
+--- a/nixos/tests/sonarr.nix
++++ b/nixos/tests/sonarr.nix
+@@ -7,12 +7,23 @@
+   nodes.machine =
+     { pkgs, ... }:
+     {
+-      services.sonarr.enable = true;
++      services.sonarr = {
++        enable = true;
++        settings.auth.apikey = "sonarrnixostest";
++      };
+     };
+ 
+-  testScript = ''
+-    machine.wait_for_unit("sonarr.service")
+-    machine.wait_for_open_port(8989)
+-    machine.succeed("curl --fail http://localhost:8989/")
+-  '';
++  testScript =
++    { nodes, ... }:
++    ''
++      import json
++
++      machine.wait_for_unit("sonarr.service")
++      machine.wait_for_open_port(8989)
++      machine.succeed("curl --fail http://localhost:8989/")
++
++      with subtest("Sonarr leaves updates to Nix"):
++        status = json.loads(machine.succeed("curl --fail --header 'X-Api-Key: ${nodes.machine.services.sonarr.settings.auth.apikey}' http://localhost:8989/api/v3/system/status"))
++        assert status["packageUpdateMechanism"] == "external", status
++    '';
+ }
+diff --git a/pkgs/by-name/so/sonarr/package.nix b/pkgs/by-name/so/sonarr/package.nix
+index 4b49584ac1fa..a8a7a36c7d66 100644
+--- a/pkgs/by-name/so/sonarr/package.nix
++++ b/pkgs/by-name/so/sonarr/package.nix
+@@ -12,6 +12,7 @@
+   fixup-yarn-lock,
+   nodejs,
+   nixosTests,
++  formats,
+   # update script
+   writers,
+   python3Packages,
+@@ -70,7 +71,7 @@ let
+   };
+   rid = dotnetCorePackages.systemToDotnetRid stdenvNoCC.hostPlatform.system;
+ in
+-buildDotnetModule {
++buildDotnetModule (finalAttrs: {
+   pname = "sonarr";
+   inherit version src;
+ 
+@@ -101,18 +102,12 @@ buildDotnetModule {
+     yarn --offline run build
+   '';
+   postInstall =
+-    let
+-      packageInfo = writers.writeText "package_info" ''
+-        PackageVersion=${version}
+-        PackageAuthor=[NixOS](https://nixos.org)
+-      '';
+-    in
+     lib.optionalString withFFmpeg ''
+-      ln -sf -- "$ffprobe" "$out/lib/sonarr/bin/ffprobe"
++      ln -sf -- "$ffprobe" "$dotnetInstallPath"/ffprobe
+     ''
+     + ''
+-      cp -a -- _output/UI "$out/lib/sonarr/bin/UI"
+-      ln -s ${packageInfo} $out/lib/sonarr/package_info
++      cp -a -- _output/UI "$dotnetInstallPath"/UI
++      cp -- ${finalAttrs.passthru.package_info} "$dotnetInstallPath"/../package_info
+     '';
+   # Add an alias for compatibility with Sonarr v3 package.
+   postFixup = ''
+@@ -193,6 +188,13 @@ buildDotnetModule {
+   ];
+ 
+   passthru = {
++    package_info = (formats.keyValue { }).generate "${finalAttrs.pname}-package_info" {
++      PackageAuthor = "[NixOS](https://nixos.org)";
++      PackageVersion = finalAttrs.version;
++      UpdateMethod = "External";
++      UpdateMethodMessage = "Sonarr is managed by Nix. Update it through your system configuration.";
++    };
++
+     tests = {
+       inherit (nixosTests) sonarr;
+     };
+@@ -225,4 +227,4 @@ buildDotnetModule {
+     mainProgram = "Sonarr";
+     # platforms inherited from dotnet-sdk.
+   };
+-}
++})
