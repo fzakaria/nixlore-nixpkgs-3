@@ -1,30 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] bookstack: 26.09.3 -> 26.12.1
-Date: Fri, 18 Dec 2026 17:34:45 +0000
-Message-ID: <604252.c7848341810@nixpkgs.nixlore.dev>
-In-Reply-To: <604252@nixpkgs.nixlore.dev>
-References: <604252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] node-gyp: 13.1.0 -> 13.2.0
+Date: Fri, 18 Dec 2026 17:34:53 +0000
+Message-ID: <601054.r6415167565@nixpkgs.nixlore.dev>
+In-Reply-To: <601054@nixpkgs.nixlore.dev>
+References: <601054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604252#issuecomment-7848341810
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601054#pullrequestreview-6415167565
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@savyajha wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: savyajha is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: savyajha is a maintainer of all touched packages on the release-26.11 branch.
+Seems like a safe bump: https://github.com/nodejs/node-gyp/compare/v13.1.0...v13.2.0
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
+I don't have the compute to build everything too, but built this and one dependency and it looks fine:
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601054 --package immich --package node-gyp`
+Commit: `a4f3d8697640378b54c3595a102b230caf66fd70`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- immich
+- node-gyp
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
