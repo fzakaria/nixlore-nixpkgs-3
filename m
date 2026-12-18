@@ -1,15 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] egl-x11: 1.0.6 -> 1.0.7
-Date: Fri, 18 Dec 2026 03:33:23 +0000
-Message-ID: <603795.merged.1797564803@nixpkgs.nixlore.dev>
-In-Reply-To: <603795@nixpkgs.nixlore.dev>
-References: <603795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librenms: 26.10.2 -> 26.12.1
+Date: Fri, 18 Dec 2026 03:33:28 +0000
+Message-ID: <604017.c7829248192@nixpkgs.nixlore.dev>
+In-Reply-To: <604017@nixpkgs.nixlore.dev>
+References: <604017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603795
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604017#issuecomment-7829248192
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db8c4dfc555ce89942596aa3be457c37673dcd20.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`624a2c3`](https://github.com/Defelo/nixpkgs-review-gha/commit/624a2c3d2cfeaf2d4263ff894a3558f5bab91778))
+
+Command: `nixpkgs-review pr 604017`
+Commit: [`6b49306fc93a7ddc58bd328140005e42575d1450`](https://github.com/NixOS/nixpkgs/commit/6b49306fc93a7ddc58bd328140005e42575d1450) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6b49306fc93a7ddc58bd328140005e42575d1450..pull/604017/head))
+Merge: [`67f6457e2a2cc9f596b58fb79ac7e31c2186c09d`](https://github.com/NixOS/nixpkgs/commit/67f6457e2a2cc9f596b58fb79ac7e31c2186c09d)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/50217637618/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- librenms
