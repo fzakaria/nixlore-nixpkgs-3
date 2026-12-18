@@ -1,32 +1,27 @@
-From: "Aiden Schembri" <aidsch0605@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] nixos/rl-2705: document removal of Dux Quickshell options
-Date: Fri, 18 Dec 2026 12:37:08 +0000
-Message-ID: <604193.patch.2f06354ba9fd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Dux suite: Update to 2.2.0
+Date: Fri, 18 Dec 2026 12:37:52 +0000
+Message-ID: <604193.r6410547302@nixpkgs.nixlore.dev>
 In-Reply-To: <604193@nixpkgs.nixlore.dev>
 References: <604193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604193/commits/2f06354ba9fdc647c9c6b8bb5e6b33f6b035b2ec
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604193#pullrequestreview-6410547302
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218123752.I1lq_YY4ChnlaG8X5BQ_aIfsLaX0QAg9gy3hZ8UP30Y@z>
 
----
- nixos/doc/manual/release-notes/rl-2705.section.md | 3 +++
- 1 file changed, 3 insertions(+)
+Thanks for contributing to the documentation.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 2a3ad5109485..40b8ceebaec2 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -29,6 +29,9 @@
- - `bridge-utils` has been removed. Replace calls to the deprecated `brctl` command with `ip` and `bridge` from `iproute2`.
-   For example, use `ip link add name br0 type bridge` instead of `brctl addbr br0`.
- 
-+- Dux 2.2 uses `dux-qt-runtime` instead of Quickshell.
-+  Remove the obsolete options `programs.dux-shell.quickshell.package`, `programs.dux-calendar.quickshell.package`, and `services.displayManager.dux-greeter.quickshell.package` from your configuration.
-+
- - `extra-container` has been updated to 1.1.0, which changes how containers with `extra.enableSSH = true` get their authorized SSH key. The previous key location in `/tmp` allowed a local user to authorize their own key for root login to the container.
- 
-   - Containers with `extra.enableSSH = true` require a public key. Build them with `extra-container --ssh`, or set the environment variable `extraContainerSSHPubKey` to the path of a public key file and build with `--impure`.
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
