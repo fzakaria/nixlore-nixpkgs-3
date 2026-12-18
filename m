@@ -1,43 +1,29 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] at-spi2-core: 2.60.7 -> 2.60.8
-Date: Fri, 18 Dec 2026 15:57:11 +0000
-Message-ID: <604266.patch.ae08f5a7b0ae@nixpkgs.nixlore.dev>
-In-Reply-To: <604266@nixpkgs.nixlore.dev>
-References: <604266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gz-tools: set setup-hook for plugins; sdformat: init at 16.1.0
+Date: Fri, 18 Dec 2026 16:03:22 +0000
+Message-ID: <432526.rc4979888349@nixpkgs.nixlore.dev>
+In-Reply-To: <432526.rc4948934043@nixpkgs.nixlore.dev>
+References: <432526@nixpkgs.nixlore.dev> <432526.rc4948934043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604266/commits/ae08f5a7b0ae779edea2eab29242618d99bfa1aa
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432526#discussion_r4979888349
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/at-spi2-core/-/compare/2.60.7...2.60.8
+> diff --git a/pkgs/by-name/gz/gz-tools/setup-hook.sh b/pkgs/by-name/gz/gz-tools/setup-hook.sh
+> @@ -0,0 +1,9 @@
+> [...]
+> +
+> +_addGzConfigPath() {
+> +  if [ -d "$1/share/gz" ]; then
+> +    addToSearchPath GZ_CONFIG_PATH "$1/share/gz"
+> +  fi
+> +}
+> +
+> +addEnvHooks "$targetOffset" _addGzConfigPath
 
-Not-cherry-picked-because: Unstable and 26.11 are on GNOME 51
----
- pkgs/by-name/at/at-spi2-core/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Here is e.g. how cmake does it
 
-diff --git a/pkgs/by-name/at/at-spi2-core/package.nix b/pkgs/by-name/at/at-spi2-core/package.nix
-index 2aaac993d15a..d4253ea93807 100644
---- a/pkgs/by-name/at/at-spi2-core/package.nix
-+++ b/pkgs/by-name/at/at-spi2-core/package.nix
-@@ -29,7 +29,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "at-spi2-core";
--  version = "2.60.7";
-+  version = "2.60.8";
- 
-   outputs = [
-     "out"
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/at-spi2-core/${lib.versions.majorMinor finalAttrs.version}/at-spi2-core-${finalAttrs.version}.tar.xz";
--    hash = "sha256-kok8gYg1UmS6Y5yj0nlDQ3sm7waZceqfqksg3kBZW5o=";
-+    hash = "sha256-c0/xXsoxjN6sYwMVuS8Eps+br2Du4un+dxrpeVRvduU=";
-   };
- 
-   nativeBuildInputs = [
+https://github.com/NixOS/nixpkgs/blob/f1193203e18cbf69f67a713881790cab46b12147/pkgs/by-name/cm/cmake/setup-hook.sh#L131-L167
