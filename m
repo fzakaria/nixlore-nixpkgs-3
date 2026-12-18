@@ -1,47 +1,141 @@
-From: "Dmitry Shchegolev" <shchegolevdmitry@gmail.com>
+From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sssd: enable GDM PAM extensions support
-Date: Fri, 18 Dec 2026 12:43:08 +0000
-Message-ID: <604197.patch.5dd407238675@nixpkgs.nixlore.dev>
-In-Reply-To: <604197@nixpkgs.nixlore.dev>
-References: <604197@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] dux-qt-runtime: init at 0.4.86
+Date: Fri, 18 Dec 2026 12:36:57 +0000
+Message-ID: <604193.patch.c6a4b2a24662@nixpkgs.nixlore.dev>
+In-Reply-To: <604193@nixpkgs.nixlore.dev>
+References: <604193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604197/commits/5dd407238675f93ff61918835fdb11d85ccd7234
-X-GitHub-Login: DmitryShchegolev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604193/commits/c6a4b2a24662ee790ee58c30a34d3a3ebb81d4b5
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add gdm to buildInputs and expose its headers via NIX_CFLAGS_COMPILE so configure detects both gdm-pam-extensions and gdm/gdm-custom-json-pam-extension.h (HAVE_GDM_CUSTOM_JSON_PAM_EXTENSION). Without this, pam_sss.so compiles auth_selection_conversation_gdm() as an ENOTSUP stub and GDM switchable authentication (gdm-switchable-auth with pam_json_services) cannot perform the custom JSON auth-mechanisms dialog.
 ---
- pkgs/by-name/ss/sssd/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/du/dux-qt-runtime/package.nix | 116 +++++++++++++++++++++
+ 1 file changed, 116 insertions(+)
+ create mode 100644 pkgs/by-name/du/dux-qt-runtime/package.nix
 
-diff --git a/pkgs/by-name/ss/sssd/package.nix b/pkgs/by-name/ss/sssd/package.nix
-index 2946772f76cf..df9d296b3356 100644
---- a/pkgs/by-name/ss/sssd/package.nix
-+++ b/pkgs/by-name/ss/sssd/package.nix
-@@ -33,6 +33,7 @@
-   libcap,
-   cifs-utils,
-   glib,
-+  gdm,
-   keyutils,
-   dbus,
-   fakeroot,
-@@ -100,6 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
-     NSUPDATE = lib.getExe' dnsutils "nsupdate";
-     XMLLINT = lib.getExe' libxml2 "xmllint";
-     XSLTPROC = lib.getExe' libxslt "xsltproc";
-+    NIX_CFLAGS_COMPILE = "-I${lib.getDev gdm}/include";
-   };
- 
-   preConfigure = ''
-@@ -174,6 +176,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libkrb5
-     cifs-utils
-     glib
-+    gdm
-     keyutils
-     dbus
-     fakeroot
+diff --git a/pkgs/by-name/du/dux-qt-runtime/package.nix b/pkgs/by-name/du/dux-qt-runtime/package.nix
+new file mode 100644
+index 000000000000..217df5fcfe05
+--- /dev/null
++++ b/pkgs/by-name/du/dux-qt-runtime/package.nix
+@@ -0,0 +1,116 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  nix-update-script,
++
++  pkg-config,
++  cmake,
++  ninja,
++  spirv-tools,
++  vulkan-headers,
++  qt6,
++  cpptrace,
++  cli11,
++  wayland,
++  wayland-protocols,
++  wayland-scanner,
++  libxcb,
++  libdrm,
++  libgbm,
++  pipewire,
++  pam,
++  glib,
++  polkit,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "dux-qt-runtime";
++  version = "0.4.86";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "duxlabs-dev";
++    repo = "dux-qt-runtime";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-w2xhmaGgSvensKfn1RTLUoeaVEB30nbIJywbBdGs9JI=";
++  };
++
++  dontWrapQtApps = true;
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++    qt6.qtshadertools
++    qt6.qtwayland # qtwaylandscanner
++    spirv-tools
++    wayland-scanner
++    pkg-config
++  ];
++
++  buildInputs = [
++    qt6.qtbase
++    qt6.qtdeclarative
++    qt6.qtwayland
++    qt6.qtsvg
++    cli11
++    wayland
++    wayland-protocols
++    libdrm
++    libgbm
++    vulkan-headers
++    cpptrace
++    libxcb
++    pam
++    pipewire
++    glib
++    polkit
++  ];
++
++  cmakeFlags = [
++    (lib.cmakeFeature "DISTRIBUTOR" "Nixpkgs")
++    (lib.cmakeFeature "GIT_REVISION" "tag-v${finalAttrs.version}")
++  ];
++
++  cmakeBuildType = "RelWithDebInfo";
++  separateDebugInfo = true;
++  dontStrip = false;
++
++  # dux-go looks for the runtime next to the executable before trying dlopen
++  # by soname. Keep both in libexec so the library stays out of PATH.
++  passthru.wrapDuxApp =
++    {
++      program,
++      extraQtPackages ? [ ],
++      extraArgs ? "",
++    }:
++    let
++      qtPackages = [
++        qt6.qtbase
++        qt6.qtdeclarative
++        qt6.qtsvg
++        qt6.qtwayland
++      ]
++      ++ extraQtPackages;
++    in
++    ''
++      mkdir -p $out/libexec
++      mv $out/bin/${program} $out/libexec/
++      ln -s ${finalAttrs.finalPackage}/lib/libdux-qt-runtime.so.0 $out/libexec/
++      makeWrapper $out/libexec/${program} $out/bin/${program} \
++        ${lib.trim extraArgs} \
++        --prefix NIXPKGS_QT6_QML_IMPORT_PATH : "${lib.makeSearchPath qt6.qtbase.qtQmlPrefix qtPackages}" \
++        --prefix QT_PLUGIN_PATH : "${lib.makeSearchPath qt6.qtbase.qtPluginPrefix qtPackages}"
++    '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    homepage = "https://github.com/duxlabs-dev/dux-qt-runtime";
++    description = "Shared Qt Quick runtime for Dux desktop applications";
++    license = lib.licenses.lgpl3Only;
++    platforms = lib.platforms.linux;
++    teams = [ lib.teams.duxlabs ];
++  };
++})
