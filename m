@@ -1,41 +1,36 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] opencloud: 9.2.0 -> 9.3.0, opencloud-web: 8.3.0 -> 9.0.0
-Date: Fri, 18 Dec 2026 13:01:13 +0000
-Message-ID: <604203.patch.2e18389d79e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] opencloud-production: 7.2.6 -> 7.2.7, opencloud-production.web: 7.1.7 -> 7.1.8
+Date: Fri, 18 Dec 2026 13:01:14 +0000
+Message-ID: <604203.patch.a12e086d06cd@nixpkgs.nixlore.dev>
 In-Reply-To: <604203@nixpkgs.nixlore.dev>
 References: <604203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604203/commits/2e18389d79e5196d3db67301577b35499735f0cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604203/commits/a12e086d06cd085bd96f705b519a415c23fc8b23
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/opencloud-eu/opencloud/compare/v9.2.0...v9.3.0
-
-Changelog: https://github.com/opencloud-eu/opencloud/blob/v9.3.0/CHANGELOG.md
 ---
- pkgs/by-name/op/opencloud/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/op/opencloud/production.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/op/opencloud/package.nix b/pkgs/by-name/op/opencloud/package.nix
-index c30a531c52b7..3d4ce47f005e 100644
---- a/pkgs/by-name/op/opencloud/package.nix
-+++ b/pkgs/by-name/op/opencloud/package.nix
-@@ -1,10 +1,10 @@
+diff --git a/pkgs/by-name/op/opencloud/production.nix b/pkgs/by-name/op/opencloud/production.nix
+index e78700e6b929..a8a794869ab4 100644
+--- a/pkgs/by-name/op/opencloud/production.nix
++++ b/pkgs/by-name/op/opencloud/production.nix
+@@ -1,9 +1,9 @@
  import ./generic.nix {
--  version = "9.2.0";
-+  version = "9.3.0";
-   production = false;
--  hash = "sha256-teSXFj5GVVEE657iP0uQEe/aUXtwoaCNRsLWd9KhcTI=";
--  webVersion = "8.3.0";
--  webHash = "sha256-YXxpzoOxaCjqpthcwrji2jlgzQJ4lDd7IZQS36nN6Po=";
--  webPnpmDepsHash = "sha256-BAZaU5yLFID96oMm4h92nox/FDP/d/tqdoSNT3DBOj8=";
-+  hash = "sha256-XNmJNNVbKNyVR1mvdsC/fJC1GHOa7KXAwnIn5x6rciM=";
-+  webVersion = "9.0.0";
-+  webHash = "sha256-BMHxGbljzTQOgRqFhWM+fDW8QcV4KBYGPEi64fzAuKI=";
-+  webPnpmDepsHash = "sha256-ZB3lWVe0lkDKlzeHmQKT+JsVWSpDHZ8FV5kOKOK26nY=";
-   idpWebPnpmDepsHash = "sha256-k6CzXQuUMXWiUnviljRx1u1ApmORRZhdlUQBlgMh02I=";
+-  version = "7.2.6";
++  version = "7.2.7";
+   production = true;
+-  hash = "sha256-2Y0+v4tFKjpiixv+LP7mhskZ9XP44s3k/shsfvk3fLc=";
+-  webVersion = "7.1.7";
+-  webHash = "sha256-GrsurGxOuw5XspqzSF2oexFi3pgemMEGIcpXoCap2no=";
++  hash = "sha256-LsvIJsXei1OLWHr0mAoIzF8IWn2tAhcneqFbJXZAC0M=";
++  webVersion = "7.1.8";
++  webHash = "sha256-KCX1KMUFdujile3IItGYsVQu/GIW3y8/kN3uf43NNLk=";
+   webPnpmDepsHash = "sha256-YEdZ5B11I6U140qam7e1TMOacRqUeINhr/TI13ddAa0=";
+   idpWebPnpmDepsHash = "sha256-pQ01vBvC29B5oxDWtt7anI5QtFbvQFFBVamQtA2WTNo=";
    nixUpdateExtraArgs = [
-     "--override-filename"
