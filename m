@@ -1,27 +1,30 @@
-From: "paumr" <paumr@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Update hans to version 2.0.0 and harden the module
-Date: Thu, 17 Dec 2026 15:53:02 +0000
-Message-ID: <602901.rc4964941843@nixpkgs.nixlore.dev>
-In-Reply-To: <602901.patch.a04d845b83bd@nixpkgs.nixlore.dev>
-References: <602901@nixpkgs.nixlore.dev> <602901.patch.a04d845b83bd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] y509: 1.18.0 -> 1.19.0
+Date: Fri, 18 Dec 2026 00:48:02 +0000
+Message-ID: <595317.c7826137972@nixpkgs.nixlore.dev>
+In-Reply-To: <595317@nixpkgs.nixlore.dev>
+References: <595317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602901#discussion_r4964941843
-X-GitHub-Login: paumr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595317#issuecomment-7826137972
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217155302._QQopdnFSkAlghavgoSWlT2LhB57u3Hr6IXCT1XmUsU@z>
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-> @@ -62,6 +62,14 @@
->    Existing configurations that set `settings.oidc` without `enable` must
->    now also set `settings.oidc.enable = true` to enable OIDC.
->  
-> +- `hans` was updated to 2.0.0, a rewrite in Rust. The `services.hans` module changed with it:
-> +  - `passwordFile` is now required, since Hans 2.0.0 needs a passphrase. The file is passed to the service as a systemd credential, so it only needs to be readable by root.
-> +  - The services run as the dynamic user `hans-service` with only `CAP_NET_RAW` and `CAP_NET_ADMIN`, instead of starting as root and switching to the `hans` user.
+@kanywst wants to merge this PR.
 
-> instead of starting as root and switching to the `hans` user.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kanywst is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: kanywst is a maintainer of all touched packages on the master branch.
 
-same as above, maybe remove this part?
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
