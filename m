@@ -1,31 +1,28 @@
-From: "Rishab Garg" <mail@rishab-garg.de>
+From: "RisGar" <RisGar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Apply suggestion from @connor-grady
-Date: Fri, 18 Dec 2026 02:32:58 +0000
-Message-ID: <604033.patch.aafd5415f61c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyfin-mpv-shim: support darwin
+Date: Fri, 18 Dec 2026 02:43:34 +0000
+Message-ID: <604033.c7828359588@nixpkgs.nixlore.dev>
 In-Reply-To: <604033@nixpkgs.nixlore.dev>
 References: <604033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604033/commits/aafd5415f61ca05adf9ccb2ed41e55878de14ab2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604033#issuecomment-7828359588
 X-GitHub-Login: RisGar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218024334.H2jjJ6a5ClXzOKk6ipiDf9T7b7ssx4aCtV7xeMxd0xI@z>
 
-Co-authored-by: Connor Grady <50903811+connor-grady@users.noreply.github.com>
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604033`
+Commit: `8b60ea741709c8967ea8250ecaa45cbab4860889`
+
 ---
- pkgs/by-name/je/jellyfin-mpv-shim/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+### `aarch64-darwin`
 
-diff --git a/pkgs/by-name/je/jellyfin-mpv-shim/package.nix b/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
-index eb115fb22dea..63b8a74bffa5 100644
---- a/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
-+++ b/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
-@@ -35,7 +35,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       jellyfin-apiclient-python
-       python3Packages.mpv
-       pillow
--
-       python-mpv-jsonipc
-       requests
- 
+  ✅ 1 package built:
+
+- jellyfin-mpv-shim
