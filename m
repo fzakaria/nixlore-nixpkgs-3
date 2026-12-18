@@ -1,19 +1,50 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim-unwrapped: apply CVE-2026-152809.patch
-Date: Fri, 18 Dec 2026 10:18:17 +0000
-Message-ID: <604136.r6408646663@nixpkgs.nixlore.dev>
-In-Reply-To: <604136@nixpkgs.nixlore.dev>
-References: <604136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] repath-studio: 0.4.31 -> 0.4.32
+Date: Fri, 18 Dec 2026 10:18:21 +0000
+Message-ID: <604129.c7837453783@nixpkgs.nixlore.dev>
+In-Reply-To: <604129@nixpkgs.nixlore.dev>
+References: <604129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604136#pullrequestreview-6408646663
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604129#issuecomment-7837453783
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## :x: `npb` result for [#604129](https://github.com/NixOS/nixpkgs/pull/604129)
 
-The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/50271807047/attempts/1
 
-Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then target the correct branch (probably `release-26.11` or `master`) instead.
+#### [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · ef2acfe662819ffca5bd6c59559ecd4679b2b568 → 320824252d1fa83ff232afe6e0c1172011f25223 (`aarch64-linux`, `x86_64-linux`)
+
+Expand this for more info
+
+To reproduce this, run:
+```sh
+npb -s aarch64-linux -s x86_64-linux --base ef2acfe662819ffca5bd6c59559ecd4679b2b568 --head 320824252d1fa83ff232afe6e0c1172011f25223
+```
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+---
+### `aarch64-linux`
+
+✅ → ✅ · 3 packages
+- `repath-studio.tests.repath-studio`
+- `repath-studio.tests.unit`
+- `repath-studio`
+
+---
+
+---
+### `x86_64-linux`
+
+✅ → 🚫 · 3 packages
+- `repath-studio.tests.repath-studio`
+- `repath-studio.tests.unit`
+- `repath-studio`
