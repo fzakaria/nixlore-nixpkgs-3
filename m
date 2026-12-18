@@ -1,26 +1,46 @@
-From: "locnide" <locnide@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] taskopen: add ember5222 to maintainers
-Date: Fri, 18 Dec 2026 21:07:30 +0000
-Message-ID: <598406.c7853385471@nixpkgs.nixlore.dev>
-In-Reply-To: <598406@nixpkgs.nixlore.dev>
-References: <598406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrgb: fix autostart path for xdg-autostart file
+Date: Fri, 18 Dec 2026 21:08:52 +0000
+Message-ID: <604378.c7853414686@nixpkgs.nixlore.dev>
+In-Reply-To: <604378@nixpkgs.nixlore.dev>
+References: <604378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598406#issuecomment-7853385471
-X-GitHub-Login: locnide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604378#issuecomment-7853414686
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218210730.ZAxprVuTC9TXBZU6C2aPZeTWqBkq8L-QCZgmjRoVzzc@z>
 
-Hello @ember5222 , I got the package to work. There is an untagged `2.0.4` version that remove the libpcre dependency : https://github.com/jschlatow/taskopen/blob/24a49a369bdfb6cb13fa8e9f288ff4b15a3b01f3/NEWS#L3
+## :white_check_mark: `nixpkgs-review` result
 
-Here is the diff : https://github.com/locnide/nixpkgs/commit/dd0f115d02987d4bdf87bdfb37b65ed41c378c87
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+
+Command: `nixpkgs-review pr 604378`
+Commit: [`0e1fa700cb2df6cdfaa975608d8af861274d7d55`](https://github.com/NixOS/nixpkgs/commit/0e1fa700cb2df6cdfaa975608d8af861274d7d55) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0e1fa700cb2df6cdfaa975608d8af861274d7d55..pull/604378/head))
+Merge: [`945508ebb25fff4bb4fd5fdcad4544681fdb5420`](https://github.com/NixOS/nixpkgs/commit/945508ebb25fff4bb4fd5fdcad4544681fdb5420)
+
+Triggered by @AhmedAmrNabil (43810060)
+Logs: https://github.com/AhmedAmrNabil/nixpkgs-review-gha/actions/runs/50386894003/attempts/1
 
 ---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
 
-However, taskopen now has a dependency and need a lockfile for `buildNimPackage`.
-I had to fix the dependencies to specific commits for `nim_lk` to work, see https://github.com/jschlatow/taskopen/commit/77885d776d00858ad8791b30aabdf859253a00d5
-Otherwise, it would create the lockfile with an old version of `regex` (that doesn’t even conform to the requirement declaration), I don’t know why.
+- openrgb
+- openrgb-with-all-plugins
 
-Since i’m no longer using the makefile, there are also scripts missing (`addnote`, `editnote`, …), and [other things](https://github.com/jschlatow/taskopen/blob/24a49a369bdfb6cb13fa8e9f288ff4b15a3b01f3/Makefile#L41-L53)
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- openrgb
+- openrgb-with-all-plugins
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
