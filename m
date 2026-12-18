@@ -1,17 +1,21 @@
-From: "RanEigen" <RanEigen@users.noreply.github.com>
+From: "DarkGuibrine" <DarkGuibrine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] QQ: 7.0.3-2026-11-03->7.0.6-2026-12-16
-Date: Fri, 18 Dec 2026 01:52:12 +0000
-Message-ID: <604027@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] keyguard: 3.11.0 -> 3.15.0
+Date: Fri, 18 Dec 2026 01:56:20 +0000
+Message-ID: <604029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604027
-X-GitHub-Login: RanEigen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604029
+X-GitHub-Login: DarkGuibrine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218015212.0q5bG93x3NwQhORn2cpqJF85Y7xlJjoAdc6rMdW7vqg@z>
+Message-ID: <20261218015620.BboVRTRQLzIu0Rk7kdvpyESlUYvZ4LeStagHFWcZIFs@z>
 
-update QQ from 7.0.3-2026-11-03 to 7.0.6-2026-12-16 by "update.sh".
+Closes #603506
+
+Changelog: https://github.com/AChep/keyguard-app/releases/tag/r20261217
+
+I used OpenCode with DeepSeek V4.1 Flash 1017 to assist me. I reviewed and tested the result.
 
 ## Things done
 
@@ -48,5 +52,5 @@ update QQ from 7.0.3-2026-11-03 to 7.0.6-2026-12-16 by "update.sh".
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604027
-base-commit: 426af91ee3cec671fff0d064af12e99a7181511d
+GitHub: https://github.com/NixOS/nixpkgs/pull/604029
+base-commit: 34fa3d5f9f53a4d2293b8ab756dfb4800c3ddccb
