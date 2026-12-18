@@ -1,64 +1,64 @@
-From: "iacapuca" <iacapuca@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] chaptarr: init at 0.9.1000
-Date: Fri, 18 Dec 2026 20:16:52 +0000
-Message-ID: <604381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 342 -> 343
+Date: Fri, 18 Dec 2026 21:47:57 +0000
+Message-ID: <604417.c7854266938@nixpkgs.nixlore.dev>
+In-Reply-To: <604417@nixpkgs.nixlore.dev>
+References: <604417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604381
-X-GitHub-Login: iacapuca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604417#issuecomment-7854266938
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218201652.8YWOraGr7-6Wy1qwh-oqWeRunz8w0_JMW64aEp5J4vQ@z>
 
-Chaptarr is an audiobook and eBook collection manager, a fork of Readarr
-(https://github.com/Chaptarr/chaptarr, GPL-3.0). 
-Upstream only ships a Docker image, so this packages it from source and adds a NixOS module and test.
+## `nixpkgs-review` result
 
-This PR adds:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- New maintainer: `iacapuca`
-- Package `chaptarr` at version 0.9.1000
-- NixOS module `services.chaptarr`
-
-AI disclosure: the package, module and test were written with the help of
-Claude Code (claude-sonnet-5-5). 
-I reviewed the code and tested it as listed below.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Command: `nixpkgs-review pr 604417`
+Commit: `80f12272613f3d5f1e321d3a69b2c2bb1e5619dd`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604381
-base-commit: c53f8c9a0f34bbf9c8658f64bbe7d4f190009291
+### `x86_64-linux`
+
+  ⏩ 3 packages blacklisted:
+
+- tests.writers.data.json
+- tests.writers.data.toml
+- tests.writers.data.yaml
+
+  ✅ 32 packages built:
+
+- diffoscopeMinimal
+- tests.replaceVars.replaceVarsWith.succeeds
+- tests.substitute.legacyString
+- tests.substitute.legacyVar
+- tests.replaceVars.replaceVars.succeeds
+- tests.replaceVars.replaceVars.succeeds-with-exemption
+- tests.substitute.legacySingleArg
+- tests.testers.testEqualContents.equalExe
+- tests.testers.testEqualContents.emptyFileAndDir
+- tests.replaceVars.replaceVarsWith.succeeds-with-exemption
+- tests.testers.testEqualContents.equalDir
+- tests.testers.testEqualContents.nonExistentPath
+- tests.substitute.legacySingleReplace
+- tests.substitute.substitutions
+- tests.testers.testEqualContents.fileDiff
+- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths
+- tests.trivial-builders.symlinkJoin.symlinkJoin
+- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing
+- tests.testers.testEqualContents.unequalExeInDir
+- tests.testers.testEqualContents.unequalExe
+- tests.trivial-builders.symlinkJoin.symlinkJoin-structured-attrs
+- tests.testers.testEqualContents.fileMissing
+- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories
+- tests.dotnet.use-dotnet-from-env.fallback
+- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
+- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
+- tests.dotnet.final-attrs.override-has-no-effect
+- tests.dotnet.final-attrs.override-modifies-output
+- tests.dotnet.final-attrs.check-output
+- tests.dotnet.final-attrs.output-matches-const
+- tests.dotnet.structured-attrs.check-output
+- diffoscope
