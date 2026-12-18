@@ -1,58 +1,47 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mobile-broadband-provider-info: use finalAttrs
-Date: Fri, 18 Dec 2026 20:56:36 +0000
-Message-ID: <604399.patch.ee8b7814e07f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mobile-broadband-provider-info: add pkg-config module test
+Date: Fri, 18 Dec 2026 20:56:37 +0000
+Message-ID: <604399.patch.bdbe39a75e34@nixpkgs.nixlore.dev>
 In-Reply-To: <604399@nixpkgs.nixlore.dev>
 References: <604399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604399/commits/ee8b7814e07f4c9f2415523259cfddda0249bd0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604399/commits/bdbe39a75e3421eee2fc0ea80b9e274fc9e40e39
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../mo/mobile-broadband-provider-info/package.nix    | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/by-name/mo/mobile-broadband-provider-info/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/mo/mobile-broadband-provider-info/package.nix b/pkgs/by-name/mo/mobile-broadband-provider-info/package.nix
-index 06dcedc1cf09..6ec9ae4e232b 100644
+index 6ec9ae4e232b..0fd97a7686c0 100644
 --- a/pkgs/by-name/mo/mobile-broadband-provider-info/package.nix
 +++ b/pkgs/by-name/mo/mobile-broadband-provider-info/package.nix
-@@ -9,12 +9,12 @@
+@@ -7,6 +7,7 @@
+   libxml2,
+   meson,
    ninja,
++  testers,
  }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "mobile-broadband-provider-info";
-   version = "20240407";
- 
-   src = fetchurl {
--    url = "mirror://gnome/sources/${pname}/${version}/${pname}-${version}.tar.xz";
-+    url = "mirror://gnome/sources/mobile-broadband-provider-info/${finalAttrs.version}/mobile-broadband-provider-info-${finalAttrs.version}.tar.xz";
-     hash = "sha256-ib/v8hX0v/jpw/8uwlJQ/bCA0R6b+lnG/HGYKsAcgUo=";
-   };
- 
-@@ -26,15 +26,17 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation (finalAttrs: {
+@@ -26,6 +27,9 @@ stdenv.mkDerivation (finalAttrs: {
    ];
  
    passthru = {
--    updateScript = gnome.updateScript { packageName = pname; };
-+    updateScript = gnome.updateScript {
-+      packageName = "mobile-broadband-provider-info";
++    tests.pkg-config = testers.hasPkgConfigModules {
++      package = finalAttrs.finalPackage;
 +    };
-   };
- 
-   meta = {
-     description = "Mobile broadband service provider database";
-     homepage = "https://gitlab.gnome.org/GNOME/mobile-broadband-provider-info";
--    changelog = "https://gitlab.gnome.org/GNOME/mobile-broadband-provider-info/-/blob/${version}/NEWS?ref_type=tags";
-+    changelog = "https://gitlab.gnome.org/GNOME/mobile-broadband-provider-info/-/blob/${finalAttrs.version}/NEWS?ref_type=tags";
+     updateScript = gnome.updateScript {
+       packageName = "mobile-broadband-provider-info";
+     };
+@@ -38,5 +42,6 @@ stdenv.mkDerivation (finalAttrs: {
      license = lib.licenses.cc-pddc;
      teams = [ lib.teams.gnome ];
      platforms = lib.platforms.all;
++    pkgConfigModules = [ "mobile-broadband-provider-info" ];
    };
--}
-+})
+ })
