@@ -1,105 +1,50 @@
-From: "whispers" <vcs@whispers.systems>
+From: "womeier" <womeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krb5: 1.22.3 -> 1.22.5
-Date: Tue, 15 Dec 2026 00:48:00 +0000
-Message-ID: <602590.patch.46338ad9157c@nixpkgs.nixlore.dev>
-In-Reply-To: <602590@nixpkgs.nixlore.dev>
-References: <602590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] rocqPackages.CertiRocq: release preparation
+Date: Fri, 18 Dec 2026 10:27:57 +0000
+Message-ID: <604141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602590/commits/46338ad9157c6cd9cee41d9cd1b20847f678304b
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604141
+X-GitHub-Login: womeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218102757.E50M0kT6bC-njMRw4MKVDTD1sz9zL1VDuZxh3LmPgRY@z>
 
-announcement v1.22.4: https://mailman.mit.edu/pipermail/kerberos-announce/2026q4/000214.html
-announcement v1.22.5: https://mailman.mit.edu/pipermail/kerberos-announce/2026q4/000215.html
-diff: https://github.com/krb5/krb5/compare/krb5-1.22.3-final...krb5-1.22.5-final
+## Things done
 
-Fixes: CVE-2026-131917, CVE-2026-131918, CVE-2026-137717,
-CVE-2026-138338, CVE-2026-144713, CVE-2026-144714, CVE-2026-144716,
-CVE-2026-155441
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- ...pport-to-gssrpc-library-dependencies.patch | 42 -------------------
- pkgs/by-name/kr/krb5/package.nix              | 12 ++----
- 2 files changed, 3 insertions(+), 51 deletions(-)
- delete mode 100644 pkgs/by-name/kr/krb5/add-libkrb5support-to-gssrpc-library-dependencies.patch
-
-diff --git a/pkgs/by-name/kr/krb5/add-libkrb5support-to-gssrpc-library-dependencies.patch b/pkgs/by-name/kr/krb5/add-libkrb5support-to-gssrpc-library-dependencies.patch
-deleted file mode 100644
-index ea7282c447ed..000000000000
---- a/pkgs/by-name/kr/krb5/add-libkrb5support-to-gssrpc-library-dependencies.patch
-+++ /dev/null
-@@ -1,42 +0,0 @@
--From 76d5e90c8a686235b27c6b3934f8295a9c619e5e Mon Sep 17 00:00:00 2001
--From: catalin-h <catalin.horghidan@gmail.com>
--Date: Thu, 12 Nov 2026 18:19:17 +0200
--Subject: [PATCH] Add libkrb5support to gssrpc library dependencies
--
--Commit 8aab893c6eb17125e1518f9926bc3593cf19303c added a libgssrpc
--dependency on libkrb5support for secure_getenv() on some platforms.
--Add it as a library dependency by using $(KRB5_BASE_LIBS) and
--$(KRB5_BASE_DEPLIBS).
--
--[ghudson@mit.edu: used KRB5_BASE variables; adjusted SHLIB_EXPDEPS as
--well as SHLIB_EXPLIBS; rewrote commit message]
--
--ticket: 9288 (new)
--tags: pullup
--target_version: 1.22-next
-----
-- lib/rpc/Makefile.in | 8 ++------
-- 1 file changed, 2 insertions(+), 6 deletions(-)
--
--diff --git a/lib/rpc/Makefile.in b/lib/rpc/Makefile.in
--index 39db2d3ce..01265d939 100644
----- a/lib/rpc/Makefile.in
--+++ b/lib/rpc/Makefile.in
--@@ -10,12 +10,8 @@ SUBDIRS=unit-test
-- LIBBASE=gssrpc
-- LIBMAJOR=4
-- LIBMINOR=2
---SHLIB_EXPDEPS= \
---	$(TOPLIBD)/libgssapi_krb5$(SHLIBEXT) \
---	$(TOPLIBD)/libkrb5$(SHLIBEXT) \
---	$(TOPLIBD)/libk5crypto$(SHLIBEXT) \
---	$(COM_ERR_DEPLIB)
---SHLIB_EXPLIBS=-lgssapi_krb5 -lkrb5 -lk5crypto $(COM_ERR_LIB) $(LIBS)
--+SHLIB_EXPDEPS=$(GSS_DEPLIB) $(KRB5_BASE_DEPLIBS)
--+SHLIB_EXPLIBS=$(GSS_LIBS) $(KRB5_BASE_LIBS)
-- RELDIR=rpc
-- 
-- SRCS = $(srcdir)/auth_none.c \
---- 
--2.56.1
--
-diff --git a/pkgs/by-name/kr/krb5/package.nix b/pkgs/by-name/kr/krb5/package.nix
-index 1603c7743838..14b515bffc41 100644
---- a/pkgs/by-name/kr/krb5/package.nix
-+++ b/pkgs/by-name/kr/krb5/package.nix
-@@ -34,22 +34,16 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "krb5";
--  version = "1.22.3";
-+  version = "1.22.5";
- 
-   __structuredAttrs = true;
- 
-   src = fetchurl {
-     url = "https://kerberos.org/dist/krb5/${lib.versions.majorMinor finalAttrs.version}/krb5-${finalAttrs.version}.tar.gz";
--    hash = "sha256-/pCvhEGtn6mwZLjlMHfO+3gqlvimgnawMdxUrxeJ/ws=";
-+    hash = "sha256-tGqZpeVuqPAn6TFd0KFJ83tyJX1Wxh1BXWKT1DZ09D0=";
-   };
- 
--  patches = [
--    # krb5 1.22.3 uses `secure_getenv` if available and falls back when it’s not. Unfortunately, this fallback is not
--    # linked everywhere it’s needed in the build. See: https://github.com/krb5/krb5/pull/1564.
--    # vendored: https://github.com/krb5/krb5/commit/76d5e90c8a686235b27c6b3934f8295a9c619e5e
--    ./add-libkrb5support-to-gssrpc-library-dependencies.patch
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
-+  patches = lib.optionals stdenv.hostPlatform.isFreeBSD [
-     (fetchpatch {
-       name = "fix-missing-ENODATA.patch";
-       url = "https://cgit.freebsd.org/ports/plain/security/krb5-122/files/patch-lib_krad_packet.c?id=0501f716c4aff7880fde56e42d641ef504593b7d";
+GitHub: https://github.com/NixOS/nixpkgs/pull/604141
+base-commit: 8b192ba8139646ed5b6abfbc6e0aee0ae49be8d0
