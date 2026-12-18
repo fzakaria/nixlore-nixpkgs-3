@@ -1,12 +1,12 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiftPackages.swift-crypto: 5.2.0 -> 5.3.0
-Date: Fri, 18 Dec 2026 03:04:58 +0000
-Message-ID: <603461.r6404048408@nixpkgs.nixlore.dev>
-In-Reply-To: <603461@nixpkgs.nixlore.dev>
-References: <603461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiftPackages.swift-certificates: 1.21.2 -> 1.23.0
+Date: Fri, 18 Dec 2026 03:05:06 +0000
+Message-ID: <603462.r6404049464@nixpkgs.nixlore.dev>
+In-Reply-To: <603462@nixpkgs.nixlore.dev>
+References: <603462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603461#pullrequestreview-6404048408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603462#pullrequestreview-6404049464
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
