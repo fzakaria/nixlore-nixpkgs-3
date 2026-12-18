@@ -1,28 +1,17 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] verus: init at 0.2026.12.06.d8ac11a
-Date: Thu, 17 Dec 2026 23:36:01 +0000
-Message-ID: <595697.rc4970771795@nixpkgs.nixlore.dev>
-In-Reply-To: <595697.rc4970227496@nixpkgs.nixlore.dev>
-References: <595697@nixpkgs.nixlore.dev> <595697.rc4970227496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emmet-language-server: 2.8.0 -> 2.8.1
+Date: Fri, 18 Dec 2026 00:22:49 +0000
+Message-ID: <601047.r6402643411@nixpkgs.nixlore.dev>
+In-Reply-To: <601047@nixpkgs.nixlore.dev>
+References: <601047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#discussion_r4970771795
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601047#pullrequestreview-6402643411
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217233601.Hqxw_Wf8ASiyy_tev9sdO5OFaH1D4qdXFzKKiR_N1XI@z>
 
-> diff --git a/pkgs/by-name/cv/cvc5/package.nix b/pkgs/by-name/cv/cvc5/package.nix
-> @@ -48,7 +49,14 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    # Bug fixes from the cvc5 source tree
-> +    (symfpu.overrideAttrs {
-> +      postPatch = ''
-> +        for p in ${finalAttrs.src}/cmake/deps-utils/symfpu-*.patch; do
-> +          patch -p1 < "$p"
-> +        done
-> +      '';
-> +    })
+Approved.
 
-We can but it's going to break packages that override `symfpu` themselves, because the patches won't apply there. Let me look into those further
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
