@@ -1,39 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DarkGuibrine" <DarkGuibrine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] starlark: 0-unstable-2026-12-16 -> 0-unstable-2026-12-21
-Date: Tue, 29 Dec 2026 14:03:50 +0000
-Message-ID: <608942.patch.5292c0571962@nixpkgs.nixlore.dev>
-In-Reply-To: <608942@nixpkgs.nixlore.dev>
-References: <608942@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] keyguard: 3.11.0 -> 4.0.0
+Date: Fri, 18 Dec 2026 01:56:20 +0000
+Message-ID: <604029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608942/commits/5292c0571962d548e7f06a4761afc74139a97236
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604029
+X-GitHub-Login: DarkGuibrine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218015620.S7UCGeB9Ezo3S-DfPrq3WcpyX1ZcCHB-c-aevMXAsGc@z>
+
+Updates keyguard from 3.11.0 to 4.0.0.
+
+Also tries to fix 2 problems I found: the update.sh could not read the hash that Nix printed, and the Gradle heap was too low for compilation, so I raised it from 4 to 6 GiB.
+
+Built on my machine x86_64-linux and also in the review-gha Actions.
+
+Original wording (Portuguese)
+Atualiza o keyguard da versao 3.11.0 pra versao 4.0.0.
+
+E tambem tenta corrigir 2 problemas que encontrei. o update.sh nao conseguia ler o hash que o nix imprimia e o Heap do Gradle estava baixo de mais pra compilaçao aumentei de 4 pra 6 gigas.
+
+Buildado na minha maquina x86_64-linux e tambem no actions do review-gha.
+
+Fecha #603506.
+
+Closes #603506
+
+Changelog: https://github.com/AChep/keyguard-app/releases/tag/r20261228
+
+I used OpenCode with DeepSeek V4.1 Flash 1214 to assist me. I reviewed and tested the result.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/st/starlark/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/st/starlark/package.nix b/pkgs/by-name/st/starlark/package.nix
-index bbe6803e9210..c305654e23cb 100644
---- a/pkgs/by-name/st/starlark/package.nix
-+++ b/pkgs/by-name/st/starlark/package.nix
-@@ -6,13 +6,13 @@
- }:
- buildGoModule {
-   pname = "starlark";
--  version = "0-unstable-2026-12-16";
-+  version = "0-unstable-2026-12-21";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "starlark-go";
--    rev = "a2370b75088eb24f0c159e43f64ef2c97b9dabc9";
--    hash = "sha256-/dMKUII+xw7zkSZucU0HBmKr7k+6yjaSGtweKxPJ0dg=";
-+    rev = "43101ead1d420771b388e18392e3fede3a16df0f";
-+    hash = "sha256-YZRxtKcwfJBCGxWJsEJQ7NBegCSsfNGNGzqE+vNBgb0=";
-   };
- 
-   vendorHash = "sha256-Ejw5f5ulEcLHm4WYKatwA7FZ9lfdqZTOE3SdkaK6jYE=";
+GitHub: https://github.com/NixOS/nixpkgs/pull/604029
+base-commit: 34fa3d5f9f53a4d2293b8ab756dfb4800c3ddccb
