@@ -1,43 +1,19 @@
-From: "Marc Jakobi" <marc@jakobi.dev>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neovim-unwrapped: apply CVE-2026-152809.patch
-Date: Fri, 18 Dec 2026 10:18:02 +0000
-Message-ID: <604136.patch.f9b951e77a06@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-unwrapped: apply CVE-2026-152809.patch
+Date: Fri, 18 Dec 2026 10:18:17 +0000
+Message-ID: <604136.r6408646663@nixpkgs.nixlore.dev>
 In-Reply-To: <604136@nixpkgs.nixlore.dev>
 References: <604136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604136/commits/f9b951e77a061a5be96d81cd0f532c92c7ce5a93
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604136#pullrequestreview-6408646663
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/neovim-unwrapped/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Changes requested.
 
-diff --git a/pkgs/by-name/ne/neovim-unwrapped/package.nix b/pkgs/by-name/ne/neovim-unwrapped/package.nix
-index 05977ae5accb..dc457a64c8b4 100644
---- a/pkgs/by-name/ne/neovim-unwrapped/package.nix
-+++ b/pkgs/by-name/ne/neovim-unwrapped/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   cmake,
-   gettext,
-   libuv,
-@@ -121,6 +122,12 @@ stdenv.mkDerivation (
-       # necessary so that nix can handle `UpdateRemotePlugins` for the plugins
-       # it installs. See https://github.com/neovim/neovim/issues/9413.
-       ./system_rplugin_manifest.patch
-+
-+      # CVE-2026-152809
-+      (fetchpatch {
-+        url = "https://github.com/neovim/neovim/commit/ec234193ef0bec3f17ee133a8bf8f32eaa5ff39b.patch";
-+        hash = "sha256-w6HeJt0jqjpbXaziX/Wjoy+6UyvS+16WZn++8CYTjPo=";
-+      })
-     ];
- 
-     inherit lua;
+The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
+
+Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then target the correct branch (probably `release-26.11` or `master`) instead.
