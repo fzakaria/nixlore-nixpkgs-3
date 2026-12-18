@@ -1,22 +1,15 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/67] `rocmPackages_10`: package set init for 10.0
-Date: Fri, 18 Dec 2026 16:44:14 +0000
-Message-ID: <598757.rc4980388655@nixpkgs.nixlore.dev>
-In-Reply-To: <598757.rc4886807371@nixpkgs.nixlore.dev>
-References: <598757@nixpkgs.nixlore.dev> <598757.rc4886807371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] pretix: 2026.10.1 -> 2026.10.2
+Date: Fri, 18 Dec 2026 16:44:27 +0000
+Message-ID: <604286.merged.1797612267@nixpkgs.nixlore.dev>
+In-Reply-To: <604286@nixpkgs.nixlore.dev>
+References: <604286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757#discussion_r4980388655
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604286
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/frugally-deep/package.nix b/pkgs/by-name/fr/frugally-deep/package.nix
-> @@ -63,7 +63,6 @@ stdenv.mkDerivation (finalAttrs: {
->        {
->          frugally-deep = finalAttrs.finalPackage;
->        };
-> -  passthru.updateScript = gitUpdater;
-
-no, the package cannot be changed independently of it's use in miopen tests. Atm /7 /10 happen to both work with this version. That diverges somewhere 10.1/10.2/10.3.
+Merged into release-26.11 as 63c6c690ef25604ff06236df4b83046b23ff8254.
