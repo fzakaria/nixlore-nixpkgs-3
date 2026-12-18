@@ -1,42 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Merded" <Merded@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eslint_d: 15.1.1 -> 15.1.2
-Date: Sun, 27 Dec 2026 13:10:16 +0000
-Message-ID: <608041.patch.0e091216a69f@nixpkgs.nixlore.dev>
-In-Reply-To: <608041@nixpkgs.nixlore.dev>
-References: <608041@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wiki-js_3: 3.6.1 -> 3.13.0
+Date: Fri, 18 Dec 2026 23:02:34 +0000
+Message-ID: <604439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608041/commits/0e091216a69f275fb2865eb24c81ea84a05bf558
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439
+X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218230234.rLmpgy4imNUZ0uPwiElYEj3IfX4uZAXDPCcQ3lhjjMY@z>
+
+* Changed pname to `wiki-js`
+* Fixed update script
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/es/eslint_d/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/es/eslint_d/package.nix b/pkgs/by-name/es/eslint_d/package.nix
-index 646181f1198b..f3c76e2dc24a 100644
---- a/pkgs/by-name/es/eslint_d/package.nix
-+++ b/pkgs/by-name/es/eslint_d/package.nix
-@@ -8,16 +8,16 @@
- 
- buildNpmPackage rec {
-   pname = "eslint_d";
--  version = "15.1.1";
-+  version = "15.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "mantoni";
-     repo = "eslint_d.js";
-     rev = "v${version}";
--    hash = "sha256-/b1dOUtaAHdpitlyEgbnJTeSGfJ1JwmaBxGSHL/kIpk=";
-+    hash = "sha256-lXQmmpatDyzQ0JMwZXYigBRsu9lwDbKfkwQA57IRMfw=";
-   };
- 
--  npmDepsHash = "sha256-BUFoXWD3JrxdSDCtYlZYS3cxErEEq33jLm7T2kZivf4=";
-+  npmDepsHash = "sha256-5JK1H4qm2riwcG+BoTgogdqYq/RvzWI6XKHXOD7Haw0=";
- 
-   dontNpmBuild = true;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/604439
+base-commit: d8f81dd5b1582c24962e0512156e86fdd397c395
