@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jinja2-cli: add jonasfranke to maintainers
-Date: Fri, 18 Dec 2026 14:48:28 +0000
-Message-ID: <599798.c7843898780@nixpkgs.nixlore.dev>
-In-Reply-To: <599798@nixpkgs.nixlore.dev>
-References: <599798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo: move to finalAttrs and simplify overrideAttrs
+Date: Fri, 18 Dec 2026 14:48:35 +0000
+Message-ID: <604233.r6412517694@nixpkgs.nixlore.dev>
+In-Reply-To: <604233@nixpkgs.nixlore.dev>
+References: <604233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599798#issuecomment-7843898780
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604233#pullrequestreview-6412517694
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8217
+seems like this would cover https://github.com/NixOS/nixpkgs/pull/604220 as well
+
+Reviewed-by: bendlas <bendlas@users.noreply.github.com>
