@@ -1,51 +1,51 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "oddlama" <oddlama@oddlama.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hostapd: patch CVE-2026-151535
-Date: Fri, 18 Dec 2026 09:26:03 +0000
-Message-ID: <604124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hostapd: add patches for CVE-2026-151535
+Date: Fri, 18 Dec 2026 09:26:04 +0000
+Message-ID: <604124.patch.4005a159926a@nixpkgs.nixlore.dev>
+In-Reply-To: <604124@nixpkgs.nixlore.dev>
+References: <604124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604124/commits/4005a159926a6bdd4c399c75b49cf9e0395c0fbc
 X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://tracker.security.nixos.org/issues/NIXPKGS-2026-3990
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604124
-base-commit: 96980a90b9ea22f7a5a1739469c1b39385f08215
+ pkgs/by-name/ho/hostapd/package.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/by-name/ho/hostapd/package.nix b/pkgs/by-name/ho/hostapd/package.nix
+index 33815f3ccd47..33521041ae8a 100644
+--- a/pkgs/by-name/ho/hostapd/package.nix
++++ b/pkgs/by-name/ho/hostapd/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchpatch,
+   pkg-config,
+   libnl,
+   openssl,
+@@ -32,6 +33,19 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://raw.githubusercontent.com/openwrt/openwrt/eefed841b05c3cd4c65a78b50ce0934d879e6acf/package/network/services/hostapd/patches/300-noscan.patch";
+       sha256 = "08p5frxhpq1rp2nczkscapwwl8g9nc4fazhjpxic5bcbssc3sb00";
+     })
++
++    # CVE-2026-151535: heap out-of-bounds access in wpa_verify_key_mic()
++    # https://tracker.security.nixos.org/issues/NIXPKGS-2026-3990
++    (fetchpatch {
++      name = "CVE-2026-151535-1.patch";
++      url = "https://git.w1.fi/cgit/hostap/patch/?id=7da34adc7607970bbf8259c66a9888837b037b34";
++      hash = "sha256-brNd2wHRaGYpWxd4RMuX4DXlQcIJhVZs77Tp6hpqFeo=";
++    })
++    (fetchpatch {
++      name = "CVE-2026-151535-2.patch";
++      url = "https://git.w1.fi/cgit/hostap/patch/?id=09891aa1c512215547c5ec5eafa896c486fdb171";
++      hash = "sha256-USrUF2TM5L5mORtdhDEffkGQ/P428enOsrXzHbSWESQ=";
++    })
+   ];
+ 
+   outputs = [
