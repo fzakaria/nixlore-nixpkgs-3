@@ -1,150 +1,156 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] edumeet-management-server: init at 4.2-20261209-stable
-Date: Fri, 18 Dec 2026 12:17:02 +0000
-Message-ID: <604189.patch.0beedbcfa784@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] edumeet-stats-dashboard: init at 0-unstable-2026-12-02
+Date: Fri, 18 Dec 2026 12:17:03 +0000
+Message-ID: <604189.patch.ac68b2146120@nixpkgs.nixlore.dev>
 In-Reply-To: <604189@nixpkgs.nixlore.dev>
 References: <604189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604189/commits/0beedbcfa7847b1bd131000671bd95bcadb79443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604189/commits/ac68b2146120002878b67ef2287c53707bd7bf9d
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../missing-hashes.json                       |  28 +++++
- .../ed/edumeet-management-server/package.nix  | 100 ++++++++++++++++++
- .../edumeet-management-server/yarn-fix.patch  |   9 ++
- 3 files changed, 137 insertions(+)
- create mode 100644 pkgs/by-name/ed/edumeet-management-server/missing-hashes.json
- create mode 100644 pkgs/by-name/ed/edumeet-management-server/package.nix
- create mode 100644 pkgs/by-name/ed/edumeet-management-server/yarn-fix.patch
+ .../0001-local-roboto-font.patch              | 25 ++++++
+ .../0002-package-lock-resolved.patch          | 24 ++++++
+ .../ed/edumeet-stats-dashboard/package.nix    | 83 +++++++++++++++++++
+ 3 files changed, 132 insertions(+)
+ create mode 100644 pkgs/by-name/ed/edumeet-stats-dashboard/0001-local-roboto-font.patch
+ create mode 100644 pkgs/by-name/ed/edumeet-stats-dashboard/0002-package-lock-resolved.patch
+ create mode 100644 pkgs/by-name/ed/edumeet-stats-dashboard/package.nix
 
-diff --git a/pkgs/by-name/ed/edumeet-management-server/missing-hashes.json b/pkgs/by-name/ed/edumeet-management-server/missing-hashes.json
+diff --git a/pkgs/by-name/ed/edumeet-stats-dashboard/0001-local-roboto-font.patch b/pkgs/by-name/ed/edumeet-stats-dashboard/0001-local-roboto-font.patch
 new file mode 100644
-index 000000000000..df03a05baa3f
+index 000000000000..f72aeb4512db
 --- /dev/null
-+++ b/pkgs/by-name/ed/edumeet-management-server/missing-hashes.json
-@@ -0,0 +1,28 @@
-+{
-+  "@esbuild/aix-ppc64@npm:0.28.1": "9b01eaa9c57542436436de762466b9a348b4596aa53dffa6e7034e4180691e1948d33fe34ec302239ab04c280e5166248880f24531011ff419fbec6986a265f3",
-+  "@esbuild/android-arm64@npm:0.28.1": "7c977c8d4cea5126df4b298d5c31c3df8d14aa05d7477aa11c4147ec7baff17d25542234eea0134f279191b59cb1af18fee49c6916afda554484464129e4f9c3",
-+  "@esbuild/android-arm@npm:0.28.1": "44baed9765216202f71b6aae8d9ddb930efa671d34f63f4220d980662b3df4da7972e965c0a0f12922147aa8428083686f6cb23cd9a4f140eaf922ae0b59c2a0",
-+  "@esbuild/android-x64@npm:0.28.1": "1b8183640bef23f41a91598d898a04a6a8e3ca31d0100207c7e75928ee885878c04e3bcf31f27ed9c655d6d8a7c08e35e3afef035aee649488cb2d68e51abf1e",
-+  "@esbuild/darwin-arm64@npm:0.28.1": "8ed80a99836df196c2b7996448eabb2d503ec8c71d0a8be59af4eed457b858fa5fd9292528b1967f0e106d2a045387e375207a2cc262cd45f89596681e94e7fd",
-+  "@esbuild/darwin-x64@npm:0.28.1": "952b23f33c24aea13f5a78fd41731e06e8c7fa732e10995327fa1289115da6b4123899ca0cdb0cf0a56add29efcb9f7891ad6fda0bfb94541347275537a71e77",
-+  "@esbuild/freebsd-arm64@npm:0.28.1": "cc2c4f1f13230607807c3f128680d789e85d4b93309501c4f8d84ed0674f4a2a3e60e279e3b997ee9f797047c1c5b906b25e4fe37de62d19634e4470bcb16f32",
-+  "@esbuild/freebsd-x64@npm:0.28.1": "5b99b980599567ee931520a019beaeea4c7ae2874d0bfab79ee4bd6373a869251d2175946478c527490ce155d10a5bcc795e8c986dceb4a36fb6e813513fc54c",
-+  "@esbuild/linux-arm64@npm:0.28.1": "9348c6bfc2d878e6213cffe482d4455d817b9e56b3c581a9f68b94aac720cddea5733d963dec57ca273039f3a7ca1714f1ac8e39e2e0f85f1af42f5d05e3ed00",
-+  "@esbuild/linux-arm@npm:0.28.1": "654d7af59b4be40f585455e42ecb389657c6f11b1f2be2d5ab04caeac0514574d8b2a28b9f0f9805d92e266a44a5627c5acc8151b0d0379f75ac1490fecc013d",
-+  "@esbuild/linux-ia32@npm:0.28.1": "cce27fbd8d74f34bb5507a5db8c0119aa377c7a070fd0be3881a8efddcdb8adeebe24dc97d55784d74a8bf4a60fb55b48899f41b5e931acaa3eb9f90ecc94a01",
-+  "@esbuild/linux-loong64@npm:0.28.1": "47c3215d378f5da750300694b273b83db26d3e9ed36553696a1769da6d467e7557e289b46d211c93ab7a2978348b7415b66c7fec31658622f5bd356332b9d5b0",
-+  "@esbuild/linux-mips64el@npm:0.28.1": "166d8888e731bdeba0c657382d429c0a979af2136100ee2491ec47b2e2ec55f6924fe2045880b48a6cdaeb3dcc44fc495f3f4b9a5aa3bb8c418d1f53f86b2ba1",
-+  "@esbuild/linux-ppc64@npm:0.28.1": "a8eecb9e43a26dcb70a9805e685dec9f0caff0a8bac691b06a6db7c14ba0a69980ef0c01cb3fc1377ad63e2c4945f396fbbeaf008588bb232e9c0c37dcdb557b",
-+  "@esbuild/linux-riscv64@npm:0.28.1": "cfde883f336e1811fee019a1df402000c7a8e6dc5a2b3577679fd0d9711d1a774c1faa194cc8954b18ca11f3a380ef32905ea90c241803831b61017d8a667c3b",
-+  "@esbuild/linux-s390x@npm:0.28.1": "ea121d2fb6c8f6161312e0239258b584c431b4d23f320ace7cbc18da77034aac5ed383658d2a48fdfa32e38be07126a14aa26802b8e04d0e958e82646fb87f41",
-+  "@esbuild/linux-x64@npm:0.28.1": "9b5458cf012247e31c6bf465e37553f2fc5aef3fccc6593bb30fee0c547958f9f00fbedd44e5bc076cf68d6791a4af2ce8714260fe341cb16843a78643773e3d",
-+  "@esbuild/netbsd-arm64@npm:0.28.1": "86b5cf33fbad27ea5e7345601e711a26717bdf5ad119efa0b1bb9ad6a75f7cb2658c57ffb80f19491e3c7105f4698e76358ee2b6d57f48c9a230de9f588589c7",
-+  "@esbuild/netbsd-x64@npm:0.28.1": "ff24c209715f7f122c711d3c51af099de27659837d3f7bd4cbea9a8868fa99a10b7af785058d18a1e32b2132989d1d1d82b8768df77ff25ab6cf19d58be3697d",
-+  "@esbuild/openbsd-arm64@npm:0.28.1": "fe6590621116132baa0a2b9c2dc95c6342f146170ec1ffb343c29936580c369a69061676bef4e654ee27bad6491f531af3ba985aed7133eb16b758fffae6a445",
-+  "@esbuild/openbsd-x64@npm:0.28.1": "2600c51c394945654f99b096fccba95e1d34fa3ecf4e78f40a7aee4573bf21dd955c274e0586768e9ebef3bff145ffe30231f1cb281ef5e679f7aa78dcc86687",
-+  "@esbuild/openharmony-arm64@npm:0.28.1": "be9e1d1e4af478778ce847e28809fba0b754340a699e37ec03bc1a3cd4e84e4fde30ffea62099757877229b024d50331efd6270580492aa6be38eb2353ef5646",
-+  "@esbuild/sunos-x64@npm:0.28.1": "349b9c7d879496456b2eb28f7bb3decc12a906007bb7fb24cb2b269f6b3e5138af109045b216bd0396762e63b802f0233408cc3dce802be5fcf242d4835b6bc8",
-+  "@esbuild/win32-arm64@npm:0.28.1": "551ada5396e1f10e3d3592dd60a148a7257af1ab2317bba09e9ed18a6d7ee7e5961c68eb1fbaee4e8c1961b504807493e1b8f5c700dd1fb990f0cb36b240ad57",
-+  "@esbuild/win32-ia32@npm:0.28.1": "2676ace6b4d63721da34873974152e869aed9fc8bd9fdff4b8df14a3a3e68b78a9b4566e643b90b948b4e85773cbf288a33a59d13979caaadd43b5adad68312c",
-+  "@esbuild/win32-x64@npm:0.28.1": "8d658b74ed9b7494b3799093551d4c928a7916865ed42d00a135156cbd08612b53072e9e424f0687c10a93a444d30d6b0294b6a1d5fdba78078d706646ba558f"
-+}
-diff --git a/pkgs/by-name/ed/edumeet-management-server/package.nix b/pkgs/by-name/ed/edumeet-management-server/package.nix
++++ b/pkgs/by-name/ed/edumeet-stats-dashboard/0001-local-roboto-font.patch
+@@ -0,0 +1,25 @@
++--- a/app/layout.tsx
+++++ b/app/layout.tsx
++@@ -1,5 +1,5 @@
++ import type { Metadata } from 'next';
++-import { Roboto } from 'next/font/google';
+++import localFont from 'next/font/local';
++ import './globals.css';
++ import { ThemeInitializer } from '@/components/layout/ThemeInitializer';
++ import { TzInitializer } from '@/components/layout/TzInitializer';
++@@ -30,8 +30,12 @@
++  * text blank while the face loads.
++  */
++-const roboto = Roboto({
++-  subsets: ['latin'],
++-  weight: ['300', '400', '500', '700'],
+++const roboto = localFont({
+++  src: [
+++    { path: './fonts/Roboto-Light.ttf', weight: '300', style: 'normal' },
+++    { path: './fonts/Roboto-Regular.ttf', weight: '400', style: 'normal' },
+++    { path: './fonts/Roboto-Medium.ttf', weight: '500', style: 'normal' },
+++    { path: './fonts/Roboto-Bold.ttf', weight: '700', style: 'normal' },
+++  ],
++   display: 'swap',
++   variable: '--font-roboto',
++   fallback: ['system-ui', 'sans-serif'],
+diff --git a/pkgs/by-name/ed/edumeet-stats-dashboard/0002-package-lock-resolved.patch b/pkgs/by-name/ed/edumeet-stats-dashboard/0002-package-lock-resolved.patch
 new file mode 100644
-index 000000000000..c0aee30cb940
+index 000000000000..7554a1705e41
 --- /dev/null
-+++ b/pkgs/by-name/ed/edumeet-management-server/package.nix
-@@ -0,0 +1,100 @@
++++ b/pkgs/by-name/ed/edumeet-stats-dashboard/0002-package-lock-resolved.patch
+@@ -0,0 +1,24 @@
++--- a/package-lock.json
+++++ b/package-lock.json
++@@ -1707,7 +1707,9 @@
++           "url": "https://github.com/sponsors/ai"
++         }
++       ],
++-      "license": "CC-BY-4.0"
+++      "license": "CC-BY-4.0",
+++      "resolved": "https://registry.npmjs.org/caniuse-lite/-/caniuse-lite-1.0.30001788.tgz",
+++      "integrity": "sha512-6q8HFp+lOQtcf7wBK+uEenxymVWkGKkjFpCvw5W25cmMwEDU45p1xQFBQv8JDlMMry7eNxyBaR+qxgmTUZkIRQ=="
++     },
++     "node_modules/client-only": {
++       "version": "0.0.1",
++@@ -2505,7 +2507,9 @@
++         "use-sync-external-store": {
++           "optional": true
++         }
++-      }
+++      },
+++      "resolved": "https://registry.npmjs.org/zustand/-/zustand-5.0.12.tgz",
+++      "integrity": "sha512-i77ae3aZq4dhMlRhJVCYgMLKuSiZAaUPAct2AksxQ+gOtimhGMdXljRT21P5BNpeT4kXlLIckvkPM029OljD7g=="
++     }
++   }
++ }
+diff --git a/pkgs/by-name/ed/edumeet-stats-dashboard/package.nix b/pkgs/by-name/ed/edumeet-stats-dashboard/package.nix
+new file mode 100644
+index 000000000000..1e177501f37c
+--- /dev/null
++++ b/pkgs/by-name/ed/edumeet-stats-dashboard/package.nix
+@@ -0,0 +1,83 @@
 +{
 +  lib,
-+  stdenv,
++  buildNpmPackage,
 +  fetchFromGitHub,
-+  replaceVars,
 +  nodejs,
-+  yarn-berry_4,
-+  makeBinaryWrapper,
++  roboto,
++  nix-update-script,
++  basePath ? "",
++  apiBaseUrl ? "",
 +}:
 +
-+let
-+  yarn-berry = yarn-berry_4;
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "edumeet-management-server";
-+  version = "4.2-20261209-stable"; # nixpkgs-update: no auto update
++buildNpmPackage (finalAttrs: {
++  pname = "edumeet-stats-dashboard";
++  version = "0-unstable-2026-12-02";
 +
 +  src = fetchFromGitHub {
 +    owner = "edumeet";
-+    repo = "edumeet-management-server";
-+    rev = "1eda923b0673f647de1fc56e6e34b1e669c31f6a";
-+    hash = "sha256-ZBWQI3HwYZj9LonSgz0+F01OMFwxfcrBbxu3z+fUvhs=";
++    repo = "edumeet-stats-dashboard";
++    rev = "0de41f4e4733e655e4f1ba8f0dc547755d0e3bbd";
++    hash = "sha256-yqPdgHoOidFmaFW9Bh0CjpBTOf3oGh/JGkSWSaMnB7o=";
 +  };
++
++  npmDepsHash = "sha256-4h+3QzkwO8Dfr3PMOxCVZzxuZLAnPP4m5r/9pthNeOw=";
 +
 +  patches = [
-+    (replaceVars ./yarn-fix.patch {
-+      YARN_LOCKFILE_VERSION_PLACEHOLDER = yarn-berry.lockfileVersion;
-+    })
++    ./0001-local-roboto-font.patch
++    ./0002-package-lock-resolved.patch
 +  ];
 +
-+  missingHashes = ./missing-hashes.json;
-+
-+  offlineCache = yarn-berry.fetchYarnBerryDeps {
-+    inherit (finalAttrs) src missingHashes patches;
-+    hash = "sha256-ld2jtVKnBDzQ4tlTVX9NbtW1HHxzD4vlHH9MXtMfeZw=";
++  env = {
++    NEXT_TELEMETRY_DISABLED = "1";
++    NEXT_PUBLIC_BASE_PATH = basePath;
++    NEXT_PUBLIC_API_BASE_URL = apiBaseUrl;
 +  };
 +
-+  nativeBuildInputs = [
-+    nodejs
-+    yarn-berry
-+    yarn-berry.yarnBerryConfigHook
-+    makeBinaryWrapper
-+  ];
++  postPatch = ''
++    mkdir -p app/fonts
++    cp ${roboto}/share/fonts/truetype/Roboto-{Light,Regular,Medium,Bold}.ttf app/fonts/
++  '';
 +
-+  buildPhase = ''
-+    runHook preBuild
++  doCheck = true;
 +
-+    yarn compile
-+    ./node_modules/.bin/tsc \
-+      --outDir dist/migrations \
-+      --rootDir migrations \
-+      --module commonjs \
-+      --moduleResolution node \
-+      --esModuleInterop \
-+      --target es2022 \
-+      --skipLibCheck \
-+      migrations/*.ts
++  checkPhase = ''
++    runHook preCheck
 +
-+    runHook postBuild
++    npm run typecheck
++    npm test
++
++    runHook postCheck
 +  '';
 +
 +  installPhase = ''
 +    runHook preInstall
 +
-+    mkdir -p $out/bin $out/lib/edumeet-management-server
-+    cp -r dist config public package.json $out/lib/edumeet-management-server/
++    mkdir -p $out/bin $out/lib/edumeet-stats-dashboard
++    cp -r .next/standalone/. $out/lib/edumeet-stats-dashboard/
++    cp -r public $out/lib/edumeet-stats-dashboard/public
++    cp -r .next/static $out/lib/edumeet-stats-dashboard/.next/static
 +
-+    yarn workspaces focus --production
-+    rm -rf node_modules/.bin
-+    cp -r node_modules $out/lib/edumeet-management-server/
-+
-+    makeBinaryWrapper ${lib.getExe nodejs} $out/bin/edumeet-management-server \
-+      --add-flags "$out/lib/edumeet-management-server/dist/src/index.js"
-+
-+    makeBinaryWrapper ${lib.getExe nodejs} $out/bin/edumeet-management-migrate \
-+      --add-flags "$out/lib/edumeet-management-server/node_modules/knex/bin/cli.js" \
-+      --add-flags "migrate:latest" \
-+      --add-flags "--knexfile" \
-+      --add-flags "$out/lib/edumeet-management-server/dist/knexfile.js" \
-+      --add-flags "--migrations-directory" \
-+      --add-flags "$out/lib/edumeet-management-server/dist/migrations"
-+
-+    makeBinaryWrapper ${lib.getExe nodejs} $out/bin/edumeet-management-set-password \
-+      --add-flags "$out/lib/edumeet-management-server/dist/src/scripts/setPassword.js"
++    makeWrapper ${lib.getExe nodejs} $out/bin/edumeet-stats-dashboard \
++      --add-flags "$out/lib/edumeet-stats-dashboard/server.js" \
++      --set NODE_ENV production \
++      --set NEXT_TELEMETRY_DISABLED 1
 +
 +    runHook postInstall
 +  '';
@@ -152,27 +158,16 @@ index 000000000000..c0aee30cb940
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version=branch" ];
++  };
++
 +  meta = {
-+    description = "Management server for eduMEET WebRTC meeting service";
-+    homepage = "https://github.com/edumeet/edumeet-management-server";
-+    license = lib.licenses.mit;
-+    mainProgram = "edumeet-management-server";
++    description = "WebRTC call quality diagnostics dashboard for eduMEET";
++    homepage = "https://github.com/edumeet/edumeet-stats-dashboard";
++    license = lib.licenses.asl20;
++    mainProgram = "edumeet-stats-dashboard";
 +    maintainers = [ ];
 +    platforms = lib.platforms.linux;
 +  };
 +})
-diff --git a/pkgs/by-name/ed/edumeet-management-server/yarn-fix.patch b/pkgs/by-name/ed/edumeet-management-server/yarn-fix.patch
-new file mode 100644
-index 000000000000..00f25e6b1c49
---- /dev/null
-+++ b/pkgs/by-name/ed/edumeet-management-server/yarn-fix.patch
-@@ -0,0 +1,9 @@
-+--- a/yarn.lock
-++++ b/yarn.lock
-+@@ -2,5 +2,5 @@
-+ # Manual changes might be lost - proceed with caution!
-+ 
-+ __metadata:
-+-  version: 8
-++  version: @YARN_LOCKFILE_VERSION_PLACEHOLDER@
-+   cacheKey: 10c0
