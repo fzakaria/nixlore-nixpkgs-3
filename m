@@ -1,35 +1,46 @@
 From: "Wyatt Brubaker" <Wyattabrubaker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add monkefacemode
-Date: Fri, 18 Dec 2026 23:57:18 +0000
-Message-ID: <604454.patch.cdc08fa82770@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] aranym: 1.1.0 -> 2.1.0
+Date: Fri, 18 Dec 2026 23:57:19 +0000
+Message-ID: <604454.patch.5e0128bc8995@nixpkgs.nixlore.dev>
 In-Reply-To: <604454@nixpkgs.nixlore.dev>
 References: <604454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604454/commits/cdc08fa82770744010e9c143169325f594fe82da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604454/commits/5e0128bc899579c7467ca6aaca1097261343a0ab
 X-GitHub-Login: MonkeFaceMode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ar/aranym/package.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8447af0c45c0..5d621d2b886d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -20309,6 +20309,12 @@
-     githubId = 20619776;
-     name = "Lythe Marvin L. Lacre";
+diff --git a/pkgs/by-name/ar/aranym/package.nix b/pkgs/by-name/ar/aranym/package.nix
+index 3eb9615755f7..1a62a215d650 100644
+--- a/pkgs/by-name/ar/aranym/package.nix
++++ b/pkgs/by-name/ar/aranym/package.nix
+@@ -12,21 +12,16 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "aranym";
+-  version = "1.1.0";
++  version = "2.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "aranym";
+     repo = "aranym";
+     rev = "ARANYM_${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
+-    hash = "sha256-dtcLIA1oC6sPOeGTRmXhMEbuLan9/JWTbQvO5lp3gKo=";
++    hash = "sha256-32XU4hgeQ29BvU5pd422heF2x4KzWZyTNdpEERKTIGE=";
    };
-+  monkefacemode = {
-+    name = "Wyatt Brubaker";
-+    email = "wyattabrubaker@gmail.com";
-+    github = "monkefacemode";
-+    githubId = 347975876;
-+  };
-   monkieeboi = {
-     name = "MonkieeBoi";
-     github = "MonkieeBoi";
+ 
+   patches = [
+-    (fetchpatch {
+-      name = "fix-menu-flicker";
+-      url = "https://github.com/aranym/aranym/commit/dbead3155c4ca9f26898b597438a6b2497c99136.patch";
+-      hash = "sha256-hC8WjQs/NCA1L25ERub6+MmfkOOuYA6aNufskhPXUrc=";
+-    })
+   ];
+ 
+   nativeBuildInputs = [
