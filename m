@@ -1,87 +1,91 @@
 From: "Perchun Pak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] t3code: provide browser libraries for runtime
-Date: Fri, 18 Dec 2026 19:22:44 +0000
-Message-ID: <604362.patch.e0762add874e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] t3code: sort package arguments
+Date: Fri, 18 Dec 2026 19:22:45 +0000
+Message-ID: <604362.patch.29a9b0f13e4f@nixpkgs.nixlore.dev>
 In-Reply-To: <604362@nixpkgs.nixlore.dev>
 References: <604362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604362/commits/e0762add874ef0d19242c764f7822541ab10cd65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604362/commits/29a9b0f13e4f5efe73a3363263aec4b02a7b9528
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex <GPT-6.3 Astra>
 ---
- pkgs/by-name/t3/t3code/unwrapped.nix | 40 ++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
+ pkgs/by-name/t3/t3code/unwrapped.nix | 46 ++++++++++++++--------------
+ 1 file changed, 23 insertions(+), 23 deletions(-)
 
 diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwrapped.nix
-index 2c083c7fbc8f..5fadee79995e 100644
+index 5fadee79995e..066b2d76531c 100644
 --- a/pkgs/by-name/t3/t3code/unwrapped.nix
 +++ b/pkgs/by-name/t3/t3code/unwrapped.nix
-@@ -24,6 +24,23 @@
-   pnpmConfigHook,
-   pnpmBuildHook,
-   cacert,
+@@ -1,35 +1,21 @@
+ {
++  lib,
 +  alsa-lib,
 +  at-spi2-core,
++  cacert,
+   cctools,
+   copyDesktopItems,
 +  dbus,
+   electron_44,
 +  expat,
+   fetchFromGitHub,
++  fetchPnpmDeps,
 +  glib,
+   installShellFiles,
+   jq,
+-  lib,
 +  libgbm,
-+  libx11,
-+  libxcb,
-+  libxcomposite,
-+  libxdamage,
-+  libxext,
-+  libxfixes,
-+  libxkbcommon,
-+  libxrandr,
-+  nspr,
-+  nss,
-+  systemd,
+   libicns,
+   libsecret,
+-  makeBinaryWrapper,
+-  makeDesktopItem,
+-  nix-update-script,
+-  node-gyp,
+-  nodejs_26,
+-  pkg-config,
+-  python3,
+-  spdx-license-list-data,
+-  stdenv,
+-  writeDarwinBundle,
+-  xcbuild,
+-  fetchPnpmDeps,
+-  pnpm_12,
+-  pnpmConfigHook,
+-  pnpmBuildHook,
+-  cacert,
+-  alsa-lib,
+-  at-spi2-core,
+-  dbus,
+-  expat,
+-  glib,
+-  libgbm,
+   libx11,
+   libxcb,
+   libxcomposite,
+@@ -38,9 +24,23 @@
+   libxfixes,
+   libxkbcommon,
+   libxrandr,
++  makeBinaryWrapper,
++  makeDesktopItem,
++  nix-update-script,
++  node-gyp,
++  nodejs_26,
+   nspr,
+   nss,
++  pkg-config,
++  pnpmBuildHook,
++  pnpmConfigHook,
++  pnpm_12,
++  python3,
++  spdx-license-list-data,
++  stdenv,
+   systemd,
++  writeDarwinBundle,
++  xcbuild,
  }:
  
  stdenv.mkDerivation (
-@@ -34,6 +51,27 @@ stdenv.mkDerivation (
-     # Upstream package.json requires Node.js 26; the nixpkgs default is still 24.
-     nodejs = nodejs_26;
-     pnpm = pnpm_12;
-+    # T3 downloads Chrome at runtime, so nix-ld needs its libraries when T3 launches it.
-+    browserLibraries = [
-+      alsa-lib
-+      at-spi2-core
-+      dbus
-+      expat
-+      glib
-+      libgbm
-+      libx11
-+      libxcb
-+      libxcomposite
-+      libxdamage
-+      libxext
-+      libxfixes
-+      libxkbcommon
-+      libxrandr
-+      nspr
-+      nss
-+      systemd
-+    ];
-+    browserWrapperArgs = lib.optionalString stdenv.hostPlatform.isLinux "--prefix NIX_LD_LIBRARY_PATH : ${lib.makeLibraryPath browserLibraries}";
-     desktopIcon =
-       if stdenv.hostPlatform.isDarwin then
-         "assets/prod/black-macos-1024.png"
-@@ -172,9 +210,11 @@ stdenv.mkDerivation (
-       find "$out"/libexec/t3code -xtype l -delete
- 
-       makeWrapper ${lib.getExe nodejs} "$out"/bin/t3 \
-+        ${browserWrapperArgs} \
-         --add-flags "$out"/libexec/t3code/apps/server/dist/bin.mjs
- 
-       makeWrapper ${lib.getExe electron} "$out"/bin/t3code-desktop \
-+        ${browserWrapperArgs} \
-         --add-flags "$out"/libexec/t3code/apps/desktop \
-         --inherit-argv0
-     ''
