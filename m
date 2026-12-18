@@ -1,20 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AhmedAmrNabil" <AhmedAmrNabil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.websocket-client: run tests
-Date: Fri, 18 Dec 2026 03:11:38 +0000
-Message-ID: <604039@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openrgb: fix autostart path for xdg-autostart file
+Date: Fri, 18 Dec 2026 20:09:42 +0000
+Message-ID: <604378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604039
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604378
+X-GitHub-Login: AhmedAmrNabil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218031138.ZU8pj9t2dKwnXpk1bKlDlgLqDI9ODVyuK7NNwPs8HjI@z>
 
-Extracted from #568727
+When creating an xdg-autostart file, openrgb resolved `/proc/self/exe` path, which pointed to the unwrapped binary, causing it to launch without plugins when using plugins or without qt wrap when using the original package.
+
+This PR fixes this by making openrgb read the executable path provided by an env var and use it when creating the autostart file
 
 ## Things done
-
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
@@ -23,7 +23,7 @@ Extracted from #568727
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -49,5 +49,5 @@ Extracted from #568727
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604039
-base-commit: b31a56bce3d8897347df9f6a5dde9c8e505e5458
+GitHub: https://github.com/NixOS/nixpkgs/pull/604378
+base-commit: 7915b642a53291e4ee34eb47b734038e33787bfb
