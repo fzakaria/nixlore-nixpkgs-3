@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: 26.12.5 -> 26.12.10
-Date: Fri, 18 Dec 2026 08:51:27 +0000
-Message-ID: <603909.c7835459862@nixpkgs.nixlore.dev>
-In-Reply-To: <603909@nixpkgs.nixlore.dev>
-References: <603909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zellij-unwrapped: add PerchunPak to maintainers
+Date: Fri, 18 Dec 2026 08:51:28 +0000
+Message-ID: <603872.c7835460220@nixpkgs.nixlore.dev>
+In-Reply-To: <603872@nixpkgs.nixlore.dev>
+References: <603872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603909#issuecomment-7835459862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603872#issuecomment-7835460220
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
