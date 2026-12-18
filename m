@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] incus: 7.7 -> 7.8
-Date: Fri, 18 Dec 2026 10:39:06 +0000
-Message-ID: <604093.c7837917521@nixpkgs.nixlore.dev>
-In-Reply-To: <604093@nixpkgs.nixlore.dev>
-References: <604093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basalt-llm: init at 0.8.0
+Date: Fri, 18 Dec 2026 10:39:59 +0000
+Message-ID: <604140.c7837936442@nixpkgs.nixlore.dev>
+In-Reply-To: <604140@nixpkgs.nixlore.dev>
+References: <604140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604093#issuecomment-7837917521
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604140#issuecomment-7837936442
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #604146
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604140 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `2e77a802d974a19d447c2876989795c4be86f188`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- basalt-llm
