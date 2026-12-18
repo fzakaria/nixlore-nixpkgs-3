@@ -1,15 +1,51 @@
-From: "J4MMlE" <J4MMlE@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] glab-tui: 0.9.1 -> 0.10.0
-Date: Fri, 18 Dec 2026 11:48:37 +0000
-Message-ID: <598174.r6409703507@nixpkgs.nixlore.dev>
-In-Reply-To: <598174@nixpkgs.nixlore.dev>
-References: <598174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 2.5.1 -> 2.6.3
+Date: Fri, 18 Dec 2026 11:49:24 +0000
+Message-ID: <603606.c7839492497@nixpkgs.nixlore.dev>
+In-Reply-To: <603606@nixpkgs.nixlore.dev>
+References: <603606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598174#pullrequestreview-6409703507
-X-GitHub-Login: J4MMlE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603606#issuecomment-7839492497
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 603606`
+Commit: [`c210ba564f1b45d27fd1ad99952e45616d18e147`](https://github.com/NixOS/nixpkgs/commit/c210ba564f1b45d27fd1ad99952e45616d18e147) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c210ba564f1b45d27fd1ad99952e45616d18e147..pull/603606/head))
+Merge: [`e10aaf6bd6ef298b302381e225c00a549db7b5c9`](https://github.com/NixOS/nixpkgs/commit/e10aaf6bd6ef298b302381e225c00a549db7b5c9)
+
+Triggered by @MishowHD (84620724)
+Logs: https://github.com/MishowHD/nixpkgs-review-gha/actions/runs/50022573147/attempts/16
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- opencode-desktop
+:white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- opencode-desktop
+:white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- opencode-desktop
+:white_check_mark: 1 package built:
+
+- opencode
