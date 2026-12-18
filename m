@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MishowHD" <MishowHD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.phart: 2.3.1 -> 2.3.2
-Date: Fri, 18 Dec 2026 13:12:54 +0000
-Message-ID: <604210.patch.65bedb865fc7@nixpkgs.nixlore.dev>
-In-Reply-To: <604210@nixpkgs.nixlore.dev>
-References: <604210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Dux suite: Update to 2.2.0
+Date: Fri, 18 Dec 2026 13:13:51 +0000
+Message-ID: <604193.c7841417622@nixpkgs.nixlore.dev>
+In-Reply-To: <604193@nixpkgs.nixlore.dev>
+References: <604193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604210/commits/65bedb865fc7cdfcf986764ccfa4b80d1343ff04
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604193#issuecomment-7841417622
+X-GitHub-Login: MishowHD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/phart/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/phart/default.nix b/pkgs/development/python-modules/phart/default.nix
-index 2e3c25adc809..2908f89850a5 100644
---- a/pkgs/development/python-modules/phart/default.nix
-+++ b/pkgs/development/python-modules/phart/default.nix
-@@ -13,11 +13,11 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "phart";
--  version = "2.3.1";
-+  version = "2.3.2";
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-0FOyHczynv/l4QSHF0zcvma4CDtbvY5k0m9KmfjIZQY=";
-+    hash = "sha256-iBl2Gdobo+Xz68b41XvQzfOD/1Js7WDODAxe5gQAd4Q=";
-   };
- 
-   pyproject = true;
+is it ok to use security label? this update fixes some GHSAs
