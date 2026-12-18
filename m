@@ -1,113 +1,55 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.jaraco-path: avoid rebuilds on non-darwin platforms
-Date: Fri, 18 Dec 2026 02:28:23 +0000
-Message-ID: <604032.patch.1846956c3a90@nixpkgs.nixlore.dev>
-In-Reply-To: <604032@nixpkgs.nixlore.dev>
-References: <604032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jactionlint: 2.7.1 -> 3.0.0; rename to arbitre
+Date: Fri, 18 Dec 2026 03:07:50 +0000
+Message-ID: <604031.c7828778460@nixpkgs.nixlore.dev>
+In-Reply-To: <604031@nixpkgs.nixlore.dev>
+References: <604031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604032/commits/1846956c3a90b04a5571c71f066ea7b160ef682e
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604031#issuecomment-7828778460
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/jaraco-path/default.nix    | 87 ++++++++++---------
- 1 file changed, 45 insertions(+), 42 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/jaraco-path/default.nix b/pkgs/development/python-modules/jaraco-path/default.nix
-index 990cead42bab..99a48bce41e0 100644
---- a/pkgs/development/python-modules/jaraco-path/default.nix
-+++ b/pkgs/development/python-modules/jaraco-path/default.nix
-@@ -8,45 +8,48 @@
-   stdenv,
- }:
- 
--buildPythonPackage rec {
--  pname = "jaraco-path";
--  version = "3.7.2";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "jaraco";
--    repo = "jaraco.path";
--    tag = "v${version}";
--    hash = "sha256-uLkNMhB7aeDJ3fF0Ynjd8MD6+CTKKH8vsB5cH9RPcok=";
--  };
--
--  build-system = [ setuptools-scm ];
--
--  pythonImportsCheck = [ "jaraco.path" ];
--
--  dependencies = lib.optionals stdenv.hostPlatform.isDarwin [
--    pyobjc-framework-Cocoa
--  ];
--
--  # Depend on pyobjc-framework-Cocoa on macOS
--  # https://github.com/jaraco/jaraco.path/pull/10
--  patches = [
--    ./darwin-pyobjc-framework-Cocoa.patch
--  ];
--
--  nativeCheckInputs = [ pytestCheckHook ];
--
--  # test_is_hidden_Darwin assumes ~/Library exists and is hidden, which is not
--  # true in the Nix build sandbox.
--  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
--    "test_is_hidden_Darwin"
--  ];
--
--  meta = {
--    changelog = "https://github.com/jaraco/jaraco.path/blob/${src.tag}/NEWS.rst";
--    description = "Miscellaneous path functions";
--    homepage = "https://github.com/jaraco/jaraco.path";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ dotlambda ];
--  };
--}
-+buildPythonPackage (
-+  rec {
-+    pname = "jaraco-path";
-+    version = "3.7.2";
-+    pyproject = true;
-+
-+    src = fetchFromGitHub {
-+      owner = "jaraco";
-+      repo = "jaraco.path";
-+      tag = "v${version}";
-+      hash = "sha256-uLkNMhB7aeDJ3fF0Ynjd8MD6+CTKKH8vsB5cH9RPcok=";
-+    };
-+
-+    build-system = [ setuptools-scm ];
-+
-+    pythonImportsCheck = [ "jaraco.path" ];
-+
-+    nativeCheckInputs = [ pytestCheckHook ];
-+
-+    meta = {
-+      changelog = "https://github.com/jaraco/jaraco.path/blob/${src.tag}/NEWS.rst";
-+      description = "Miscellaneous path functions";
-+      homepage = "https://github.com/jaraco/jaraco.path";
-+      license = lib.licenses.mit;
-+      maintainers = with lib.maintainers; [ dotlambda ];
-+    };
-+  }
-+  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-+    dependencies = [
-+      pyobjc-framework-Cocoa
-+    ];
-+
-+    # Depend on pyobjc-framework-Cocoa on macOS
-+    # https://github.com/jaraco/jaraco.path/pull/10
-+    patches = [
-+      ./darwin-pyobjc-framework-Cocoa.patch
-+    ];
-+
-+    # test_is_hidden_Darwin assumes ~/Library exists and is hidden, which is not
-+    # true in the Nix build sandbox.
-+    disabledTests = [
-+      "test_is_hidden_Darwin"
-+    ];
-+  }
-+)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 604031`
+Commit: [`fd5bd028369c002d9e50e431dcb9311a32550dd0`](https://github.com/NixOS/nixpkgs/commit/fd5bd028369c002d9e50e431dcb9311a32550dd0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fd5bd028369c002d9e50e431dcb9311a32550dd0..pull/604031/head))
+Merge: [`3f2cdc3ad3187f6cc7b8ed3e2123a222ab4aedac`](https://github.com/NixOS/nixpkgs/commit/3f2cdc3ad3187f6cc7b8ed3e2123a222ab4aedac)
+
+Triggered by @Malix-Labs (76160668)
+Logs: https://github.com/Malix-Labs/nixpkgs-review-gha/actions/runs/50212584349/attempts/1
+
+---
+### `x86_64-linux`
+:fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
+
+- jactionlint
+:x: 1 package failed to build:
+
+- arbitre
+
+---
+### `aarch64-linux`
+:fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
+
+- jactionlint
+:x: 1 package failed to build:
+
+- arbitre
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
+
+- jactionlint
+:x: 1 package failed to build:
+
+- arbitre
