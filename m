@@ -1,28 +1,16 @@
 From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/rayfish: init
-Date: Fri, 18 Dec 2026 21:03:11 +0000
-Message-ID: <601808.rc4983259114@nixpkgs.nixlore.dev>
-In-Reply-To: <601808.patch.e2e01861a84c@nixpkgs.nixlore.dev>
-References: <601808@nixpkgs.nixlore.dev> <601808.patch.e2e01861a84c@nixpkgs.nixlore.dev>
+Date: Fri, 18 Dec 2026 21:07:49 +0000
+Message-ID: <601808.r6417911549@nixpkgs.nixlore.dev>
+In-Reply-To: <601808@nixpkgs.nixlore.dev>
+References: <601808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601808#discussion_r4983259114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601808#pullrequestreview-6417911549
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218210311.ar-STkdTYVTpotKDSOYEn_4QJ4n-Tfs7h5-zsCtDv4c@z>
+Message-ID: <20261218210749.uQCOQgLfrViu2DXHxTA9l8zvrb_QvR3fnesPZOSwlL8@z>
 
-> diff --git a/nixos/tests/rayfish.nix b/nixos/tests/rayfish.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  nodes.machine = {
-> +    services.rayfish = {
-> +      enable = true;
-> +      openFirewall = true;
-> +    };
-> +  };
-> +
-> +  testScript = ''
-
-it would be nice if the testScript was enhanced to test ssh connectivity between nodes/containers since most (if not all) ssh related integration tests in rayfish package are ignored
+i don't have commit bit so approval means nothing, but for the most part looks good to me. some minor suggestions in review.
