@@ -1,53 +1,47 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tgrep: 1.2.9 -> 1.3.2
-Date: Fri, 18 Dec 2026 03:57:52 +0000
-Message-ID: <604051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tgrep: 1.2.9 -> 1.3.2
+Date: Fri, 18 Dec 2026 03:57:53 +0000
+Message-ID: <604051.patch.ee28223d46b2@nixpkgs.nixlore.dev>
+In-Reply-To: <604051@nixpkgs.nixlore.dev>
+References: <604051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604051/commits/ee28223d46b2890bdd5dfed9933281883f6cc656
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update tgrep to 1.3.2 (changelog: https://github.com/microsoft/tgrep/releases/tag/v1.3.2) and add myself as maintainer. Built on x86_64-linux with the check phase and versionCheckHook passing; `nixpkgs-review rev` built only `tgrep`; ran `tgrep --version`.
+Changelog: https://github.com/microsoft/tgrep/releases/tag/v1.3.2
 
-AI disclosure: this change was prepared with AI assistance (Claude Code) and reviewed by me, per the automation/AI policy.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604051
-base-commit: fc1401ee23b33c6c6d8dd7d306c6060eaba0cc0b
+ pkgs/by-name/tg/tgrep/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/tg/tgrep/package.nix b/pkgs/by-name/tg/tgrep/package.nix
+index c4dc463fcc5f..0db9bd240c55 100644
+--- a/pkgs/by-name/tg/tgrep/package.nix
++++ b/pkgs/by-name/tg/tgrep/package.nix
+@@ -12,7 +12,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "tgrep";
+-  version = "1.2.9";
++  version = "1.3.2";
+   __structuredAttrs = true;
+   __darwinAllowLocalNetworking = true;
+ 
+@@ -20,10 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "microsoft";
+     repo = "tgrep";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-beAyi8/3kozordVSynT0DI+hWQgtod4BbLaNQszYm5Y=";
++    hash = "sha256-fZt5wI/liW4BCIj1SO6ikwiIx/l/CCEHMCjzcBhqyzM=";
+   };
+ 
+-  cargoHash = "sha256-ffkii2n7+s3B8HOdJFOeZd2WhEzaT+50zUeq+yA9dBI=";
++  cargoHash = "sha256-pwqOwZlJzMY8uRYMxFQ00oMaw/jCBpBeVurIdXWLBNg=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
