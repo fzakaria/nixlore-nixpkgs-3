@@ -1,15 +1,15 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-zulip: init at 25.11-unstable-2026-11-25
-Date: Fri, 18 Dec 2026 21:10:14 +0000
-Message-ID: <603361.reopened.1797628214@nixpkgs.nixlore.dev>
-In-Reply-To: <603361@nixpkgs.nixlore.dev>
-References: <603361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krb5: 1.22.3 -> 1.22.5
+Date: Fri, 18 Dec 2026 21:11:40 +0000
+Message-ID: <602590.merged.1797628300@nixpkgs.nixlore.dev>
+In-Reply-To: <602590@nixpkgs.nixlore.dev>
+References: <602590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603361
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602590
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into staging as e2802ce2f712ab085ed5374f9daa0bb79b577f83.
