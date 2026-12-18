@@ -1,89 +1,57 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "Christian Friedow" <christian@friedow.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] quiver-launcher-unwrapped: 4.3.0 -> 4.4.1
-Date: Fri, 18 Dec 2026 23:02:54 +0000
-Message-ID: <604439.patch.5e1866e05b5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] vimPlugins.diffbandit-nvim: init at 0.5.0
+Date: Fri, 18 Dec 2026 23:02:55 +0000
+Message-ID: <604439.patch.79fed40affe9@nixpkgs.nixlore.dev>
 In-Reply-To: <604439@nixpkgs.nixlore.dev>
 References: <604439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439/commits/5e1866e05b5e21ebc1027abc8b5472230ef56f83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439/commits/79fed40affe92aba0431eee7dda84a81ab9a9faa
 X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tgeorgiadis/quiver-launcher/compare/v4.3.0...v4.4.1
-Changelog: https://github.com/tgeorgiadis/quiver-launcher/releases/tag/v4.4.1
+https://github.com/CoreyKaylor/diffbandit.nvim
 ---
- .../qu/quiver-launcher-unwrapped/package.nix     | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ .../applications/editors/vim/plugins/generated.nix | 14 ++++++++++++++
+ .../editors/vim/plugins/vim-plugin-names           |  1 +
+ 2 files changed, 15 insertions(+)
 
-diff --git a/pkgs/by-name/qu/quiver-launcher-unwrapped/package.nix b/pkgs/by-name/qu/quiver-launcher-unwrapped/package.nix
-index cd5aece5bd73..239e6e9f3bd8 100644
---- a/pkgs/by-name/qu/quiver-launcher-unwrapped/package.nix
-+++ b/pkgs/by-name/qu/quiver-launcher-unwrapped/package.nix
-@@ -14,7 +14,7 @@
-   nodejs,
-   pkg-config,
-   pnpmConfigHook,
--  pnpm_10,
-+  pnpm_12,
-   rustPlatform,
-   webkitgtk_4_1,
-   wrapGAppsHook3,
-@@ -23,7 +23,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "quiver-launcher-unwrapped";
--  version = "4.3.0";
-+  version = "4.4.1";
- 
-   __structuredAttrs = true;
- 
-@@ -31,7 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "tgeorgiadis";
-     repo = "quiver-launcher";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xCIzcmq/OcHfg/NzF53fmtaO1SSDYfyDH5PeN/734C8=";
-+    hash = "sha256-pzuk23c6FndHRlMlL9DGN32BX+sRihIAgibn4XlWidA=";
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 5c2d09aa47d6..302e2af3851e 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -5348,6 +5348,20 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
    };
  
-   nativeBuildInputs = [
-@@ -40,7 +40,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     nodejs
-     pkg-config
-     pnpmConfigHook
--    pnpm_10
-+    pnpm_12
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [ wrapGAppsHook3 ];
- 
-@@ -54,7 +54,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     webkitgtk_4_1
-   ];
- 
--  cargoHash = "sha256-D49+i1nlmqNVXs4Hh8k/uARDDhT4Kjt+mrknpF69tjY=";
-+  cargoHash = "sha256-D8tv/oBQ5gBB7Ao6ZJzy6MFhgNXf/37H1lmeON/OXdo=";
- 
-   checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
-     "--skip=install::tests::installs_the_app_in_a_real_disk_image"
-@@ -63,7 +63,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
- 
-   postCheck = ''
--    pnpm test
-+    NODE_OPTIONS=--no-experimental-webstorage pnpm test
-   '';
- 
-   postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-@@ -90,8 +90,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 5;
--    hash = "sha256-vmJF7FrEqBmmRWB10ZsP43+VzubATqqFWdTbWWwxbK8=";
--    pnpm = pnpm_10;
-+    hash = "sha256-mvrbjJy2G+sTGKJ0SRgGY8RDiT0HOzaOuq+p9djqtYY=";
-+    pnpm = pnpm_12;
-   };
- 
-   passthru.updateScript = nix-update-script { };
++  diffbandit-nvim = buildVimPlugin {
++    pname = "diffbandit.nvim";
++    version = "0.5.0";
++    src = fetchFromGitHub {
++      owner = "CoreyKaylor";
++      repo = "diffbandit.nvim";
++      tag = "v0.5.0";
++      hash = "sha256-n8tUn0i2jyTj6SHSaBumeYpRWZXWj8q0qHogRStQCwo=";
++    };
++    meta.homepage = "https://github.com/CoreyKaylor/diffbandit.nvim/";
++    meta.license = getLicenseFromSpdxId "Apache-2.0";
++    meta.hydraPlatforms = [ ];
++  };
++
+   diffs-nvim = buildVimPlugin {
+     pname = "diffs.nvim";
+     version = "0.4.0";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 3022bcca37e6..9a684e7212eb 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -380,6 +380,7 @@ https://github.com/onsails/diaglist.nvim/,,
+ https://github.com/nvim-lua/diagnostic-nvim/,,
+ https://github.com/3rd/diagram.nvim/,,
+ https://github.com/monaqa/dial.nvim/,,
++https://github.com/CoreyKaylor/diffbandit.nvim/,,
+ https://github.com/barrettruth/diffs.nvim/,,
+ https://github.com/dlyongemallo/diffview-plus.nvim/,,
+ https://github.com/sindrets/diffview.nvim/,,
