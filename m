@@ -1,52 +1,57 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ttf-indic: use installFonts, finalAttrs
-Date: Fri, 18 Dec 2026 22:57:52 +0000
-Message-ID: <604438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ttf-indic: use installFonts, finalAttrs
+Date: Fri, 18 Dec 2026 22:57:53 +0000
+Message-ID: <604438.patch.631ff920d7bd@nixpkgs.nixlore.dev>
+In-Reply-To: <604438@nixpkgs.nixlore.dev>
+References: <604438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604438/commits/631ff920d7bd4ba22558983cf548a330b69e892f
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218225752.nBlQa6BOZ96v5t7z0c6M4zeMBuoOM6Aj-ICw9Igy0_E@z>
-
-## Things done
-
-- https://github.com/NixOS/nixpkgs/issues/495640
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604438
-base-commit: 2e6d8899642daa4fcedc9854704f253205ef4b88
+ pkgs/by-name/tt/ttf-indic/package.nix | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/tt/ttf-indic/package.nix b/pkgs/by-name/tt/ttf-indic/package.nix
+index 0e2b5c04c5bb..262a8840d619 100644
+--- a/pkgs/by-name/tt/ttf-indic/package.nix
++++ b/pkgs/by-name/tt/ttf-indic/package.nix
+@@ -2,24 +2,19 @@
+   lib,
+   stdenvNoCC,
+   fetchurl,
++  installFonts,
+ }:
+ 
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "ttf-indic";
+   version = "0.2";
+ 
+   src = fetchurl {
+-    url = "https://laban.lysator.liu.se/pub/void-ppc-sources/indic-otf-${version}/indic-otf-${version}.tar.gz";
++    url = "https://laban.lysator.liu.se/pub/void-ppc-sources/indic-otf-${finalAttrs.version}/indic-otf-${finalAttrs.version}.tar.gz";
+     hash = "sha256-ZFmg1JanAf3eeF7M+yohrXYSUb0zLgNSFldEMzkhXnI=";
+   };
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -m444 -Dt $out/share/fonts/truetype OpenType/*.ttf
+-
+-    runHook postInstall
+-  '';
++  nativeBuildInputs = [ installFonts ];
+ 
+   meta = {
+     homepage = "https://www.indlinux.org/wiki/index.php/Downloads";
+@@ -28,4 +23,4 @@ stdenvNoCC.mkDerivation rec {
+     maintainers = [ lib.maintainers.akssri ];
+     platforms = lib.platforms.all;
+   };
+-}
++})
