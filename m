@@ -1,39 +1,39 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.opentelemetry-*: 1.43.0/0.64b0 -> 1.45.2/0.66b2
-Date: Sun, 08 Nov 2026 22:59:51 +0000
-Message-ID: <585167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libgnome-keyring: drop
+Date: Fri, 18 Dec 2026 10:17:10 +0000
+Message-ID: <604135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604135
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261108225951.V7G_E-_S8oIKWaNHV-Eh6rjv_Ih0Zc-bGOHSN6uwTG4@z>
+Message-ID: <20261218101710.lEIJRSg9T353-fCgHm6kcLBd_IIJVavPhQC-pogotg4@z>
 
-Diff: https://github.com/open-telemetry/opentelemetry-python/compare/v1.43.0...v1.45.2
+This PR removes the unmaintained and archived `libgnome-keyring` package, it depends on:
 
-Changelog: https://github.com/open-telemetry/opentelemetry-python/releases/tag/v1.45.2
-
-Required for Headroom `0.43.1` and newer: #569784
+- https://github.com/NixOS/nixpkgs/pull/604105
+- https://github.com/NixOS/nixpkgs/pull/604121
+- https://github.com/NixOS/nixpkgs/pull/604114
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [X] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
+- [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
+- [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
 
@@ -48,7 +48,9 @@ Required for Headroom `0.43.1` and newer: #569784
 [nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
 [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585167
-base-commit: 0744c4940bed291ce19e73cf962eb8ba07467247
+GitHub: https://github.com/NixOS/nixpkgs/pull/604135
+base-commit: c7b3bc850f18161e5bd7914e8f7a3b4902c38d74
