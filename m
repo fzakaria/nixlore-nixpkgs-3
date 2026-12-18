@@ -1,20 +1,19 @@
 From: "thanegill" <thanegill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] esphome: 2026.11.3 -> 2026.12.1
-Date: Fri, 18 Dec 2026 00:23:13 +0000
-Message-ID: <603971.rc4971168911@nixpkgs.nixlore.dev>
-In-Reply-To: <603971.patch.03bd59f40f51@nixpkgs.nixlore.dev>
-References: <603971@nixpkgs.nixlore.dev> <603971.patch.03bd59f40f51@nixpkgs.nixlore.dev>
+Date: Fri, 18 Dec 2026 01:20:03 +0000
+Message-ID: <603971.r6402640647@nixpkgs.nixlore.dev>
+In-Reply-To: <603971@nixpkgs.nixlore.dev>
+References: <603971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603971#discussion_r4971168911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603971#pullrequestreview-6402640647
 X-GitHub-Login: thanegill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/es/esphome/package.nix b/pkgs/by-name/es/esphome/package.nix
+Changes requested.
 
-```suggestion
-```
+Checked no dependency was added or removed. Removed some now passing tests.
 
-platformio is importable as a Python module since nixpkgs 572ede485993 (esphome 2026.8.0)
+> I used Claude Code to help with this review: it compared the upstream requirements between the two tags, ran the sandbox builds with the disables removed on both platforms, and bisected the fixing commits. I reviewed and verified the results before posting.
