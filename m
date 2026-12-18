@@ -1,24 +1,24 @@
 From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] drill: 0.9.0 -> 0.9.1
-Date: Thu, 17 Dec 2026 21:49:22 +0000
-Message-ID: <603957@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] funzzy: 1.5.0 -> 2.0.1
+Date: Fri, 18 Dec 2026 03:58:40 +0000
+Message-ID: <604052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604052
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217214922.9A7ZDTl1NPG6WB1hKj6MWgQnVonXMWd0LBVxE00h0AY@z>
+Message-ID: <20261218035840.c37BsLw-fNSi-H4RgNiqob9CE5rR6rzrNWe_r-aceuo@z>
 
-Changelog: https://github.com/fcsonline/drill/releases/tag/0.9.1
+Changelog: https://github.com/cristianoliveira/funzzy/releases/tag/v2.0.1
 
 Assisted-by: Claude Code
 
 ## Things done
 
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [ ] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
@@ -51,5 +51,5 @@ Assisted-by: Claude Code
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603957
-base-commit: d38c76db65e5491a657c094c892c61a3402e6a6c
+GitHub: https://github.com/NixOS/nixpkgs/pull/604052
+base-commit: cdaea047fcab9e534ffff5011e32872ec500665d
