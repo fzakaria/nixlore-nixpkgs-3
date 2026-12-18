@@ -1,17 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "LQR471814" <LQR471814@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/initrd: use `systemd-creds` for secrets management
-Date: Fri, 18 Dec 2026 02:58:50 +0000
-Message-ID: <603760.r6403999247@nixpkgs.nixlore.dev>
-In-Reply-To: <603760@nixpkgs.nixlore.dev>
-References: <603760@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: river-bedload
+Date: Fri, 18 Dec 2026 02:59:09 +0000
+Message-ID: <597153.c7828626898@nixpkgs.nixlore.dev>
+In-Reply-To: <597153@nixpkgs.nixlore.dev>
+References: <597153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603760#pullrequestreview-6403999247
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597153#issuecomment-7828626898
+X-GitHub-Login: LQR471814
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-We usually go about this via a deprecation phase, I fully agree that initrd """secrets""" have to go nonetheless, but I think boot-critical items deserve a full deprecation cycle for 27.05 (we are at the start, so it's the time to land this) *then* we remove them for 27.11. All of that should be communicated from the get-go.
+It seems like [river-bedload](https://git.sr.ht/~novakane/river-bedload) itself is no longer maintained and has been out of sync with changes to Wayland libs for a while so I think it is fine to drop it.
