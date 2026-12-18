@@ -1,15 +1,16 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ntfs3g: 2026.11.30 -> 2026.12.17
-Date: Fri, 18 Dec 2026 20:37:49 +0000
-Message-ID: <604390.patch.4fb3d947634e@nixpkgs.nixlore.dev>
-In-Reply-To: <604390@nixpkgs.nixlore.dev>
-References: <604390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tauon: 14.0.0 -> 15.2.0, python3Packages.janome: init at 0.5.2
+Date: Fri, 18 Dec 2026 20:35:55 +0000
+Message-ID: <600440.c7852642358@nixpkgs.nixlore.dev>
+In-Reply-To: <600440@nixpkgs.nixlore.dev>
+References: <600440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604390/commits/4fb3d947634e71bf8cef96fc95bba16cd0d27a26
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600440#issuecomment-7852642358
+X-GitHub-Login: alfarelcynthesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218203555.5nLtz1r9X6aO_n4hGsqyrpHA5Xkh0v3bs-a4UbB5whU@z>
 
-[nixlore: commit 4fb3d947634e71bf8cef96fc95bba16cd0d27a26 is not available, so this message has no patch.]
+Bumped janome to 0.5.3 (from 0.5.2).
