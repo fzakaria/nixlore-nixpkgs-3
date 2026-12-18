@@ -1,15 +1,15 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "0xB10C" <0xB10C@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jactionlint: 2.7.1 -> 3.0.0; rename to arbitre
-Date: Fri, 18 Dec 2026 02:20:34 +0000
-Message-ID: <604031.c7827960370@nixpkgs.nixlore.dev>
-In-Reply-To: <604031@nixpkgs.nixlore.dev>
-References: <604031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] btcd: 0.27.0 -> 0.28.0
+Date: Fri, 18 Dec 2026 02:20:36 +0000
+Message-ID: <604025.c7827961121@nixpkgs.nixlore.dev>
+In-Reply-To: <604025@nixpkgs.nixlore.dev>
+References: <604025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604031#issuecomment-7827960370
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604025#issuecomment-7827961121
+X-GitHub-Login: 0xB10C
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/604031#issuecomment-7827943247 is outdated, a new run is coming
+@NixOS/nixpkgs-merge-bot merge
