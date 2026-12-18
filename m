@@ -1,30 +1,49 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "minimal" <minimal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] lean4: bundle external kernels
-Date: Sun, 22 Nov 2026 17:56:05 +0000
-Message-ID: <591796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] babashka-unwrapped: 1.13.229 -> 1.13.232
+Date: Fri, 18 Dec 2026 16:02:54 +0000
+Message-ID: <604267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591796
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604267
+X-GitHub-Login: minimal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261122175605.deI-0M9QnMqwgSmqaJ_PLx_Jag3MgTbBNJObeyHawnA@z>
+Message-ID: <20261218160254.8waqaEmYjVzcuq7_byKYaIktlOmw7kg5JPHB1QUJ8ns@z>
 
-Upstream is not bundling lean4lean or nanoda at the moment: https://github.com/leanprover/lean4/pull/16903
+This updates babashka to the latest version and fixes the update script so automatic updates work again.
 
-[This issue](https://github.com/leanprover/lean4/issues/14977) looks like the one to follow
+update script error log: https://nixpkgs-update-logs.nixos.org/babashka-unwrapped/2026-12-18.log
+changelog: https://github.com/babashka/babashka/blob/v1.13.232/CHANGELOG.md
+
+The update script was failing because of a libarchive 3.8.10 regression causing zip from pipe to fail.
+libarchive issue: https://github.com/libarchive/libarchive/issues/3639
+Since 3.8.11 is not in nixpkgs yet, change to downloading and extracting separately without a pipe.
+
+Pi (DeepSeek V4.1 Flash 1214) was used to diagnose the issue, draft the patch and test. I also ran the update commands manually to test and reviewed the code.
+
+Tested by running
+```
+> nix-shell maintainers/scripts/update.nix --argstr package babashka-unwrapped --arg skip-prompt true
+NIX_PATH="nixpkgs=$PWD" NIX_CONFIG='keep-build-log = false' \
+        nix-build --no-out-link -A babashka
+/nix/store/i0865haniv2ljlsl5h957b5sjsd46r8w-babashka-1.13.232
+
+> /nix/store/i0865haniv2ljlsl5h957b5sjsd46r8w-babashka-1.13.232/bin/bb --version
+babashka v1.13.232
+```
+And tried my personal bb files.
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -50,5 +69,5 @@ Upstream is not bundling lean4lean or nanoda at the moment: https://github.com/l
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591796
+GitHub: https://github.com/NixOS/nixpkgs/pull/604267
 base-commit: c07e0e3f01bc17f8be24dc6bb4a783472827aa70
