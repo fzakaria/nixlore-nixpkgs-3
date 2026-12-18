@@ -1,17 +1,17 @@
 From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] funzzy: 1.5.0 -> 2.0.1
-Date: Fri, 18 Dec 2026 03:58:40 +0000
-Message-ID: <604052@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pesign: 116 -> 117
+Date: Fri, 18 Dec 2026 03:58:44 +0000
+Message-ID: <604053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604053
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218035840.c37BsLw-fNSi-H4RgNiqob9CE5rR6rzrNWe_r-aceuo@z>
+Message-ID: <20261218035844.CkbknC2U0KwAJ_TseqeQ0I5hmWltV7dsyzryFS45bH8@z>
 
-Changelog: https://github.com/cristianoliveira/funzzy/releases/tag/v2.0.1
+Changelog: https://github.com/rhboot/pesign/releases/tag/117
 
 Assisted-by: Claude Code
 
@@ -51,5 +51,5 @@ Assisted-by: Claude Code
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604052
+GitHub: https://github.com/NixOS/nixpkgs/pull/604053
 base-commit: cdaea047fcab9e534ffff5011e32872ec500665d
