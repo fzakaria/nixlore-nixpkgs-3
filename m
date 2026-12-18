@@ -1,8 +1,8 @@
 From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mautrix-meta: 26.11 -> 26.12, use goolm by default
-Date: Fri, 18 Dec 2026 19:57:11 +0000
-Message-ID: <603332.closed.1797623831@nixpkgs.nixlore.dev>
+Date: Fri, 18 Dec 2026 19:57:15 +0000
+Message-ID: <603332.reopened.1797623835@nixpkgs.nixlore.dev>
 In-Reply-To: <603332@nixpkgs.nixlore.dev>
 References: <603332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
