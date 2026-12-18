@@ -1,17 +1,29 @@
-From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
+From: "mknudsen" <mknudsen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitkraken: remove unused libgnome-keyring
-Date: Fri, 18 Dec 2026 09:45:33 +0000
-Message-ID: <604105.r6408165149@nixpkgs.nixlore.dev>
-In-Reply-To: <604105@nixpkgs.nixlore.dev>
-References: <604105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] android-cli: 1.1.17123800 -> 1.1.17205650
+Date: Fri, 18 Dec 2026 09:45:59 +0000
+Message-ID: <604128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604105#pullrequestreview-6408165149
-X-GitHub-Login: nicolas-goudry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604128
+X-GitHub-Login: mknudsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Updated version and per-platform hashes via `update-source-version`.
 
-Reviewed-by: nicolas-goudry <nicolas-goudry@users.noreply.github.com>
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] Tested basic functionality of all binary files (`versionCheckHook` reports `1.1.17205650`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604128
+base-commit: 543af4572619df7cc4eb54e08228902062e68cc5
