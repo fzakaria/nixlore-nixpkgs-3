@@ -1,15 +1,15 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "pta2002" <pta2002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] node-gyp: 13.1.0 -> 13.2.0
-Date: Fri, 18 Dec 2026 17:42:48 +0000
-Message-ID: <601054.merged.1797615768@nixpkgs.nixlore.dev>
-In-Reply-To: <601054@nixpkgs.nixlore.dev>
-References: <601054@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Backport_to_Stable:_qui_1.26.0_=E2=86=92_1.35.0?=
+Date: Fri, 18 Dec 2026 17:43:11 +0000
+Message-ID: <586111.c7848564289@nixpkgs.nixlore.dev>
+In-Reply-To: <586111@nixpkgs.nixlore.dev>
+References: <586111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601054
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/586111#issuecomment-7848564289
+X-GitHub-Login: pta2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3ef1e368fc7d94e10c08949b92edf0f846f29c1.
+Closing this since the release-26.05 isn't being maintained anymore.
