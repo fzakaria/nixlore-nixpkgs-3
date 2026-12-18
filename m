@@ -1,47 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "loynoir" <loynoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rsshub: 2026.12.7-8827.gfddcef3 -> 2026.12.17-8890.g430a9f0
-Date: Fri, 18 Dec 2026 04:04:51 +0000
-Message-ID: <604055.patch.4b2943218f73@nixpkgs.nixlore.dev>
-In-Reply-To: <604055@nixpkgs.nixlore.dev>
-References: <604055@nixpkgs.nixlore.dev>
+Subject: [feat] NixOS virtual machines asynchrounous test library
+Date: Fri, 18 Dec 2026 03:24:05 +0000
+Message-ID: <604045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604055/commits/4b2943218f73c1ab13cb9945d30621f505aced89
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/604045
+X-GitHub-Login: loynoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218032405.9igN_MbFCMjx1SkX9vqKfQ5LSsimts0bro4lchoW1Mo@z>
+
+## feat
+
+NixOS virtual machines asynchrounous test
+
+## description
+
+https://nix.dev/tutorials/nixos/integration-testing-using-virtual-machines.html#minimal-example
+
+`runNixOSTest` `testScript` seems must be sync python
+```python
+machine.wait_for_unit("default.target")
+machine.succeed("su -- alice -c 'expensive cmd args'")
+machine.fail("su -- root -c 'expensive cmd args'")
+```
+Would be nice if
+
+- provide rust crate `test_driver` with async method
+
+- able to write async test in rust.
+```rust
+use nixos_test::Machine;
+use std::sync::LazyLock;
+use tokio::sync::{Mutex, OnceCell};
+
+static MACHINE: LazyLock<Mutex<Machine>> = LazyLock::new(|| Mutex::new(Machine::new()));
+static DEFAULT_TARGET: LazyLock<OnceCell<()>> = LazyLock::new(OnceCell::new);
+
+async fn ensure_default_target() {
+    DEFAULT_TARGET
+        .get_or_init(|| async {
+            MACHINE.lock().await.wait_for_unit("default.target").await;
+        })
+        .await;
+}
+
+#[tokio::test]
+async fn wait_for_default_target() {
+    ensure_default_target().await;
+}
+
+#[tokio::test]
+async fn alice_has_firefox() {
+    ensure_default_target().await;
+    MACHINE.lock().await.succeed("su -- alice -c 'expensive cmd args'").await;
+}
+
+#[tokio::test]
+async fn root_has_no_firefox() {
+    ensure_default_target().await;
+    MACHINE.lock().await.fail("su -- root -c 'expensive cmd args'").await;
+}
+```
 
 ---
- pkgs/by-name/rs/rsshub/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/rs/rsshub/package.nix b/pkgs/by-name/rs/rsshub/package.nix
-index d19c1e3b46c5..7852bd399092 100644
---- a/pkgs/by-name/rs/rsshub/package.nix
-+++ b/pkgs/by-name/rs/rsshub/package.nix
-@@ -12,13 +12,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rsshub";
--  version = "2026.12.7-8827.gfddcef3";
-+  version = "2026.12.17-8890.g430a9f0";
- 
-   src = fetchFromGitHub {
-     owner = "DIYgod";
-     repo = "RSSHub";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CJg2Pyah3PY6bMMC9K2aNQFC6Ej5gkaXb8kWHs5GO9E=";
-+    hash = "sha256-Th2fvIlNkm6lDaN9ZCHwOEo0rfJrPeerqMb8jmxr2Jc=";
-   };
- 
-   patches = [
-@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 5;
--    hash = "sha256-VJVJlgdKWvXey/vIpi0NSBHcFkfj1fF93rDFDPyED08=";
-+    hash = "sha256-Pu3fB7sgzKXhH6ePbdd5BqUr+oUFsN8AP5PVVHZXy5Y=";
-     pnpm = pnpm_12;
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/issues/604045
