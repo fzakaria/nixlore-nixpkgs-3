@@ -1,24 +1,72 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] mautrix-twitter: init at 26.12
-Date: Fri, 18 Dec 2026 22:13:31 +0000
-Message-ID: <604427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mautrix-twitter: init at 26.12
+Date: Fri, 18 Dec 2026 22:13:32 +0000
+Message-ID: <604427.patch.2cf745a42f43@nixpkgs.nixlore.dev>
+In-Reply-To: <604427@nixpkgs.nixlore.dev>
+References: <604427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604427/commits/2cf745a42f43089807d1035976e51c4d7a76eea1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #603360.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 5f1c2d57b128de78d595788e6515373ee34b76fa)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604427
-base-commit: 458eea23fac6699754aa45b16e705cbb3ce75ef3
+ pkgs/by-name/ma/mautrix-twitter/package.nix | 46 +++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/ma/mautrix-twitter/package.nix
+
+diff --git a/pkgs/by-name/ma/mautrix-twitter/package.nix b/pkgs/by-name/ma/mautrix-twitter/package.nix
+new file mode 100644
+index 000000000000..65b1fea76793
+--- /dev/null
++++ b/pkgs/by-name/ma/mautrix-twitter/package.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++  versionCheckHook,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "mautrix-twitter";
++  tag = "v0.2612.0";
++  version = "26.12";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "mautrix";
++    repo = "twitter";
++    tag = finalAttrs.tag;
++    hash = "sha256-imHQstzCJxu+QdQoNTz4vzDmzZSGgVj5qijrua5N2OU=";
++  };
++
++  vendorHash = "sha256-dkPsNG0EzEf8eI/jLRvY9AutA0M22KLLgN4MtiOENvE=";
++
++  ldflags = [
++    "-X"
++    "main.Tag=${finalAttrs.tag}"
++  ];
++
++  doCheck = true;
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    homepage = "https://github.com/mautrix/twitter";
++    description = "Matrix-Twitter DM puppeting bridge";
++    license = lib.licenses.agpl3Plus;
++    maintainers = with lib.maintainers; [
++      logn
++    ];
++    mainProgram = "mautrix-twitter";
++  };
++})
