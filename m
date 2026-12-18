@@ -1,39 +1,30 @@
-From: "jon" <jon.garmilla.dev@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ft2-clone: 2.31 -> 2.32
-Date: Fri, 18 Dec 2026 08:50:05 +0000
-Message-ID: <604104.patch.2cae42e4b5fc@nixpkgs.nixlore.dev>
-In-Reply-To: <604104@nixpkgs.nixlore.dev>
-References: <604104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 26.12.5 -> 26.12.10
+Date: Fri, 18 Dec 2026 08:51:27 +0000
+Message-ID: <603909.c7835459862@nixpkgs.nixlore.dev>
+In-Reply-To: <603909@nixpkgs.nixlore.dev>
+References: <603909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604104/commits/2cae42e4b5fce337f20952a508bb5853d9f7961e
-X-GitHub-Login: jon-garmilla-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603909#issuecomment-7835459862
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/8bitbubsy/ft2-clone/compare/v2.31...v2.32
----
- pkgs/by-name/ft/ft2-clone/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@matthiasbeyer wants to merge this PR.
 
-diff --git a/pkgs/by-name/ft/ft2-clone/package.nix b/pkgs/by-name/ft/ft2-clone/package.nix
-index 418926a13f4f..eb97bf11a0d2 100644
---- a/pkgs/by-name/ft/ft2-clone/package.nix
-+++ b/pkgs/by-name/ft/ft2-clone/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ft2-clone";
--  version = "2.31";
-+  version = "2.32";
- 
-   src = fetchFromGitHub {
-     owner = "8bitbubsy";
-     repo = "ft2-clone";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-dMSRzFAcWD9asxOALz2bH6z49dVYqWsQKXYiID7WFa4=";
-+    hash = "sha256-AqnbGy8Sq9nxlu0VGqaXPxCPGYzAbnUbR98N9ilbuWI=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
