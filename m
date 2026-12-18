@@ -1,45 +1,45 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 78/92] .github: Bump korthout/backport-action from 5.0.0 to 5.1.0
-Date: Fri, 18 Dec 2026 20:43:58 +0000
-Message-ID: <604396.patch.68abf273ab9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 79/92] .github: Bump peter-evans/create-pull-request from 8.1.3 to 8.1.4
+Date: Fri, 18 Dec 2026 20:43:59 +0000
+Message-ID: <604396.patch.292f72386664@nixpkgs.nixlore.dev>
 In-Reply-To: <604396@nixpkgs.nixlore.dev>
 References: <604396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604396/commits/68abf273ab9f01dc3618a4d6b243ea65af92ce60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604396/commits/292f72386664b9c4405302a642ca9bd048954a41
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps [korthout/backport-action](https://github.com/korthout/backport-action) from 5.0.0 to 5.1.0.
-- [Release notes](https://github.com/korthout/backport-action/releases)
-- [Commits](https://github.com/korthout/backport-action/compare/ad272ff24e4a8593bf18a951a154ae6af93b26b8...9dce6d167545b056008566103faa694b173d3b3f)
+Bumps [peter-evans/create-pull-request](https://github.com/peter-evans/create-pull-request) from 8.1.3 to 8.1.4.
+- [Release notes](https://github.com/peter-evans/create-pull-request/releases)
+- [Commits](https://github.com/peter-evans/create-pull-request/compare/3ffccacd46053766916f087ce41d627c0b8cf2d1...197560e40247a4a511e4a792e6dbcfbcabd37b03)
 
 ---
 updated-dependencies:
-- dependency-name: korthout/backport-action
-  dependency-version: 5.1.0
+- dependency-name: peter-evans/create-pull-request
+  dependency-version: 8.1.4
   dependency-type: direct:production
-  update-type: version-update:semver-minor
+  update-type: version-update:semver-patch
 ...
 
 Signed-off-by: dependabot[bot] <support@github.com>
-(cherry picked from commit be08cf47f7c4d802422c63ff6b2a1f2b544abbd7)
+(cherry picked from commit 80bee363d2ab4c3f65ce2fda4c104cfb7a6e5257)
 ---
- .github/workflows/backport.yml | 2 +-
+ .github/workflows/teams.yml | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-index e858c8e92b25..1abd1593e622 100644
---- a/.github/workflows/backport.yml
-+++ b/.github/workflows/backport.yml
-@@ -54,7 +54,7 @@ jobs:
+diff --git a/.github/workflows/teams.yml b/.github/workflows/teams.yml
+index 60fd11927e59..ef6c6403fa20 100644
+--- a/.github/workflows/teams.yml
++++ b/.github/workflows/teams.yml
+@@ -66,7 +66,7 @@ jobs:
+           echo "git-string=$name <$email>" >> "$GITHUB_OUTPUT"
  
-       - name: Create backport PRs
-         id: backport
--        uses: korthout/backport-action@ad272ff24e4a8593bf18a951a154ae6af93b26b8 # v5.0.0
-+        uses: korthout/backport-action@9dce6d167545b056008566103faa694b173d3b3f # v5.1.0
+       - name: Create Pull Request
+-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
++        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
          with:
-           # Config README: https://github.com/korthout/backport-action#backport-action
-           add_author_as_reviewer: true
+           token: ${{ steps.app-token.outputs.token }}
+           add-paths: maintainers/github-teams.json
