@@ -1,29 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "daniellaing" <daniellaing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pylibacl: 0.7.3 -> 0.8.0
-Date: Fri, 18 Dec 2026 13:16:35 +0000
-Message-ID: <604107.rc4977872726@nixpkgs.nixlore.dev>
-In-Reply-To: <604107.patch.51e642458396@nixpkgs.nixlore.dev>
-References: <604107@nixpkgs.nixlore.dev> <604107.patch.51e642458396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.betterthantomorrow.calva: 2.0.601 -> 2.0.614
+Date: Fri, 18 Dec 2026 13:18:11 +0000
+Message-ID: <583044.r6411082720@nixpkgs.nixlore.dev>
+In-Reply-To: <583044@nixpkgs.nixlore.dev>
+References: <583044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604107#discussion_r4977872726
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583044#pullrequestreview-6411082720
+X-GitHub-Login: daniellaing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pylibacl/default.nix b/pkgs/development/python-modules/pylibacl/default.nix
-> @@ -1,28 +1,47 @@
-> [...]
->  
-> -  src = fetchPypi {
-> -    inherit pname version;
-> -    hash = "sha256-nZ/7WA4MWC1d5ZgIf3X2lARYsjgQxhVSkUPGGxcr+SI=";
-> +  src = fetchFromGitHub {
-> +    owner = "iustin";
-> +    repo = "pylibacl";
-> +    rev = "v${finalAttrs.version}";
+Approved.
 
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
+Approved
+
+Checked
+- [x] Package builds successfully on x86_64 linux: `nix build github:r-ryantm/nixpkgs/a3373d566b5a5ada9ff649e8f56aa74ab72ec9de#vscode-extensions.betterthantomorrow.calva`
+- [x] Diff is version and hashes only
+- [x] Earlier run of `nixpkgs-review` reports no failures
+
+Reviewed-by: daniellaing <daniellaing@users.noreply.github.com>
