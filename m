@@ -1,47 +1,37 @@
-From: "DarkGuibrine" <me@darkgui.com.br>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] keyguard: 4.0.0 -> 4.1.0
-Date: Fri, 18 Dec 2026 01:56:25 +0000
-Message-ID: <604029.patch.2ab77070d64e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] keyguard: 3.11.0 -> 4.1.0
+Date: Fri, 18 Dec 2026 02:49:32 +0000
+Message-ID: <604029.c7828465064@nixpkgs.nixlore.dev>
 In-Reply-To: <604029@nixpkgs.nixlore.dev>
 References: <604029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604029/commits/2ab77070d64e284013f2964fa0bb36da179f1669
-X-GitHub-Login: DarkGuibrine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604029#issuecomment-7828465064
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218024932.sWHdatgcqQugsr0wmKpwQmeav2AKRneEeWBVhDWueu0@z>
 
-Changelog: https://github.com/AChep/keyguard-app/releases/tag/r20261231
-Assisted-by: OpenCode (DeepSeek V4.1 Flash 1214)
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 604029`
+Commit: [`12e16205ceeb61e608c826e57c5916040498d0f6`](https://github.com/NixOS/nixpkgs/commit/12e16205ceeb61e608c826e57c5916040498d0f6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/12e16205ceeb61e608c826e57c5916040498d0f6..pull/604029/head))
+Merge: [`9989b87fb68cd9bb1e70be81a85983579d16158e`](https://github.com/NixOS/nixpkgs/commit/9989b87fb68cd9bb1e70be81a85983579d16158e)
+
+Triggered by @DarkGuibrine (112888817)
+Logs: https://github.com/DarkGuibrine/nixpkgs-review-gha/actions/runs/50205947610/attempts/1
+
 ---
- pkgs/by-name/ke/keyguard/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/ke/keyguard/package.nix b/pkgs/by-name/ke/keyguard/package.nix
-index 5331f5c06c2e..2592fe2d92c1 100644
---- a/pkgs/by-name/ke/keyguard/package.nix
-+++ b/pkgs/by-name/ke/keyguard/package.nix
-@@ -29,18 +29,18 @@
- let
-   gradle = gradle_9;
- 
--  version = "4.0.0";
-+  version = "4.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "AChep";
-     repo = "keyguard-app";
--    tag = "r20261228";
--    hash = "sha256-NyevNsKXmsMVxitIqkrhdpix98O5JlQVu6ernU0i5/s=";
-+    tag = "r20261231";
-+    hash = "sha256-Bj+Vk1yMyMNF0uiyGUdwDRMSA2v/3WI+rFKvUlWfjF4=";
-   };
- 
-   # the helpers are built by gradle, so their crates are vendored
-   # (util/crypto has its own lockfile). update.sh refreshes these hashes.
--  rootCargoHash = "sha256-bdQghTJBqSGxcRzQZ6AvpXbCeHfYMOKXWVgbjB2sRD0=";
-+  rootCargoHash = "sha256-DT4T8T7C/iP3RMdoLhNIeSMlBZaP30iZuk0cqkWRT4E=";
-   cryptoCargoHash = "sha256-sYdjUx0bwUvyzO5wajKx8LgaxlwoJVauXh1XMP8kiNU=";
- 
-   rootCargoVendor = rustPlatform.fetchCargoVendor {
+- keyguard
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- keyguard
