@@ -1,17 +1,17 @@
-From: "Jerryx0709" <Jerryx0709@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vinegar: split with fhs wrapped version
-Date: Fri, 18 Dec 2026 22:41:12 +0000
-Message-ID: <604321.c7855391182@nixpkgs.nixlore.dev>
-In-Reply-To: <604321@nixpkgs.nixlore.dev>
-References: <604321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-cli: 2.0.1 -> 2.0.2
+Date: Fri, 18 Dec 2026 22:41:47 +0000
+Message-ID: <604359.r6419204894@nixpkgs.nixlore.dev>
+In-Reply-To: <604359@nixpkgs.nixlore.dev>
+References: <604359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604321#issuecomment-7855391182
-X-GitHub-Login: Jerryx0709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604359#pullrequestreview-6419204894
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That makes sense, personally I would make kombucha overridable instead so its version can be managed declaratively with an overlay and make an update script for it as well, but we can also have a separate fhs version similarly to vscode
+Approved.
 
-I'll try doing that and see how it turns out. An update script would certainly be helpful, though it might break sometimes with testing tags getting deleted (Pretty sure the update script gets pre-release tags too right?)
+Reviewed-by: debtquity <debtquity@users.noreply.github.com>
