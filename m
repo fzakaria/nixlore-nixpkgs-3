@@ -1,16 +1,25 @@
-From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raddebugger: init at 0.9.30-alpha
-Date: Fri, 02 Oct 2026 04:23:43 +0000
-Message-ID: <569274.c5945567605@nixpkgs.nixlore.dev>
-In-Reply-To: <569274@nixpkgs.nixlore.dev>
-References: <569274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] bark-server: 2.4.0 -> 2.4.1
+Date: Fri, 18 Dec 2026 19:47:30 +0000
+Message-ID: <604370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569274#issuecomment-5945567605
-X-GitHub-Login: MithicSpirit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604370
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261002042343.DO3qrw20DaBMY4arQgLm5PzJ-aQY0H3H_ba3_YZlvUE@z>
+Message-ID: <20261218194730.WM_1lCnJQRClAw3G9bJX6DQlv4rjT5sD1U_hwR0DIYs@z>
 
-This is technically a dupe of #555219, but this is sufficiently different that I think it should be kept around for now (I may or may not have accidentally only searched for `raddbg` instead of `raddebugger` before making this PR).
+Bot-based backport to `release-26.11`, triggered by a label in #604010.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604370
+base-commit: 76ef7a5d48e2aab0143c246ac9fa8df26b96c1bb
