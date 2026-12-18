@@ -1,24 +1,21 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] dotnetCorePackages.dotnet_{10..11}.vmr: use system libraries
-Date: Thu, 17 Dec 2026 19:59:14 +0000
-Message-ID: <603906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ttf-indic: use installFonts, finalAttrs
+Date: Fri, 18 Dec 2026 22:57:52 +0000
+Message-ID: <604438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603906
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604438
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217195914.tXG4ZUrpR4R3xftR0YmH6Z0IoYG_cXHMD467VUlvLxw@z>
-
-Fixes: #563805
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
@@ -48,5 +45,5 @@ Fixes: #563805
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603906
-base-commit: bb77baec5863b2153a503ffa4255f451190e9e5a
+GitHub: https://github.com/NixOS/nixpkgs/pull/604438
+base-commit: 8ac91319e85142e36882c2bd7188850690198c97
