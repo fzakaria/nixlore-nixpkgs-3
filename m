@@ -1,55 +1,65 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pesign: 116 -> 117
-Date: Fri, 18 Dec 2026 03:58:44 +0000
-Message-ID: <604053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pesign: 116 -> 117
+Date: Fri, 18 Dec 2026 03:58:45 +0000
+Message-ID: <604053.patch.9cf84f3f2ab6@nixpkgs.nixlore.dev>
+In-Reply-To: <604053@nixpkgs.nixlore.dev>
+References: <604053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604053/commits/9cf84f3f2ab6ccc7667e71107c2add25df0e6554
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218035844.G3W_RLOc35wZKpe8c55EsR_yR7v6BpGMR1I7nUcptiA@z>
 
-Update pesign 116 -> 117 ([release](https://github.com/rhboot/pesign/releases/tag/117)). The gcc 14 and glibc 2.44 build fix patches are dropped because 117 already contains both. Adds myself as maintainer (the package had none). pesign has no `--version` flag, so `versionCheckHook` is not added; I ran `pesign -h` (Authenticode hash) and `pesign -S` on a PE file. `authenticodeCheckHook` depends on pesign, so nixpkgs-review also built the `testSignedPackages` dependents.
-
-This change was prepared with AI assistance (Claude Code); I reviewed it and ran the checks below.
-
-## Things done
-
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://github.com/rhboot/pesign/releases/tag/117
+Assisted-by: Claude Code
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604053
-base-commit: cdaea047fcab9e534ffff5011e32872ec500665d
+ pkgs/by-name/pe/pesign/package.nix | 20 ++------------------
+ 1 file changed, 2 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/by-name/pe/pesign/package.nix b/pkgs/by-name/pe/pesign/package.nix
+index 989062b68f41..c89ff4043a78 100644
+--- a/pkgs/by-name/pe/pesign/package.nix
++++ b/pkgs/by-name/pe/pesign/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch2,
+   pkg-config,
+   nss,
+   efivar,
+@@ -14,30 +13,15 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pesign";
+-  version = "116";
++  version = "117";
+ 
+   src = fetchFromGitHub {
+     owner = "rhboot";
+     repo = "pesign";
+     tag = finalAttrs.version;
+-    hash = "sha256-cuOSD/ZHkilgguDFJviIZCG8kceRWw2JgssQuWN02Do=";
++    hash = "sha256-lMaHsf/kIjxPyQ/Yh08yyNSimZZi9tFmBj4vXJ32zHM=";
+   };
+ 
+-  patches = [
+-    # fix build with gcc14
+-    # https://github.com/rhboot/pesign/pull/119
+-    (fetchpatch2 {
+-      url = "https://github.com/rhboot/pesign/commit/1f9e2fa0b4d872fdd01ca3ba81b04dfb1211a187.patch?full_index=1";
+-      hash = "sha256-viVM4Z0jAEAWC3EdJVHcWe21aQskH5XE85lOd6Xd/qU=";
+-    })
+-
+-    # fix build w/ glibc-2.44
+-    (fetchpatch2 {
+-      url = "https://github.com/rhboot/pesign/commit/419d63a8b6434f94b57730bb8a58a32a0bb199aa.patch?full_index=1";
+-      hash = "sha256-/o0QknZ1IDFwmsQAt1IENx7tr8WRNJS3wl84cHzprzA=";
+-    })
+-  ];
+-
+   # nss-util is missing because it is already contained in nss
+   # Red Hat seems to be shipping a separate nss-util:
+   # https://centos.pkgs.org/7/centos-x86_64/nss-util-devel-3.44.0-4.el7_7.x86_64.rpm.html
