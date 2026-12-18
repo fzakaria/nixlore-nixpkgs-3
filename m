@@ -1,15 +1,15 @@
-From: "RSKA3" <RSKA3@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] speedcrunch: 0.12-unstable-2024-12-02 -> 1.2.0
-Date: Fri, 18 Dec 2026 18:57:52 +0000
-Message-ID: <603014.c7850366561@nixpkgs.nixlore.dev>
-In-Reply-To: <603014@nixpkgs.nixlore.dev>
-References: <603014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] famistudio: 4.5.4 -> 4.5.5
+Date: Fri, 18 Dec 2026 18:58:00 +0000
+Message-ID: <601208.c7850370378@nixpkgs.nixlore.dev>
+In-Reply-To: <601208@nixpkgs.nixlore.dev>
+References: <601208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603014#issuecomment-7850366561
-X-GitHub-Login: RSKA3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601208#issuecomment-7850370378
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done @j0hax and thank you!
+(this software is not related to gaming, iunno what the label & request for review is about)
