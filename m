@@ -1,38 +1,24 @@
-From: "Letgamer" <alexstephan005@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] banana-accounting: remove unused libgcrypt
-Date: Fri, 18 Dec 2026 20:41:38 +0000
-Message-ID: <604393.patch.c5913adabe17@nixpkgs.nixlore.dev>
-In-Reply-To: <604393@nixpkgs.nixlore.dev>
-References: <604393@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] mobile-broadband-provider-info: 20240407 -> 20261111
+Date: Fri, 18 Dec 2026 20:41:43 +0000
+Message-ID: <604394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604393/commits/c5913adabe17e0c7d608f50c08b3e55fd4234b2c
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604394
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/banana-accounting/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+Bot-based backport to `staging-26.05`, triggered by a label in #591847.
 
-diff --git a/pkgs/by-name/ba/banana-accounting/package.nix b/pkgs/by-name/ba/banana-accounting/package.nix
-index bbdf31e2a98a..1390a9104767 100644
---- a/pkgs/by-name/ba/banana-accounting/package.nix
-+++ b/pkgs/by-name/ba/banana-accounting/package.nix
-@@ -10,7 +10,6 @@
-   gtk3,
-   libGL,
-   libx11,
--  libgcrypt,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -37,7 +36,6 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.getLib stdenv.cc.cc)
-     libGL
-     libx11
--    libgcrypt
-   ];
- 
-   dontConfigure = true;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604394
+base-commit: a115aeab6af503034ea3b9845080e519dd1efeaa
