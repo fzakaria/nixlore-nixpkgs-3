@@ -1,38 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginxModules.vod: 1.11.2 -> 1.11.4
-Date: Mon, 07 Dec 2026 20:14:59 +0000
-Message-ID: <598908.patch.891adc5de509@nixpkgs.nixlore.dev>
-In-Reply-To: <598908@nixpkgs.nixlore.dev>
-References: <598908@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jactionlint: 2.7.1 -> 3.0.0; rename to arbitre
+Date: Fri, 18 Dec 2026 02:03:34 +0000
+Message-ID: <604031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598908/commits/891adc5de5096adf59db5e8dc85a3c495c712fff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604031
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218020334.TvDemOO1IKTBG-JbGheuaFTyQdWNe90qOvU2BGq9fO8@z>
+
+https://github.com/jdx/arbitre/releases/tag/v3.0.0
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
 
 ---
- pkgs/servers/http/nginx/modules/vod/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/http/nginx/modules/vod/package.nix b/pkgs/servers/http/nginx/modules/vod/package.nix
-index 465e3b9c0be4..7a30a93b88a9 100644
---- a/pkgs/servers/http/nginx/modules/vod/package.nix
-+++ b/pkgs/servers/http/nginx/modules/vod/package.nix
-@@ -12,13 +12,13 @@
- 
- mkNginxPlugin (finalAttrs: {
-   pname = "vod";
--  version = "1.11.2";
-+  version = "1.11.4";
- 
-   src = fetchFromGitHub {
-     owner = "dio-az";
-     repo = "nginx-vod-module";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ysgNA3pp4+ycFmHQoHvPF8UvXBqQmI80+w/VHEM5W/Y=";
-+    hash = "sha256-iUTWXUFcg6P1hAIU4PjFKCZMteidiRquZ7vwXCYWs/w=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/604031
+base-commit: ec9b303de775f9fca3e480b9c19b7d23c4fb370c
