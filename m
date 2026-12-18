@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] edumeet-room-server: init at 4.2-20261209-stable
-Date: Fri, 18 Dec 2026 12:17:00 +0000
-Message-ID: <604189.patch.c9be116f11e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] edumeet-media-node: init at 4.2-20261209-stable
+Date: Fri, 18 Dec 2026 12:17:01 +0000
+Message-ID: <604189.patch.718fdeb0a4e7@nixpkgs.nixlore.dev>
 In-Reply-To: <604189@nixpkgs.nixlore.dev>
 References: <604189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604189/commits/c9be116f11e7b66519598d50d19c6840539330fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604189/commits/718fdeb0a4e7f9a75240e6c1200bf57489c1670c
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,143 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Gemini 4 Hydrogen (high)
 ---
- .../edumeet-room-server/missing-hashes.json   | 21 ++++
- .../ed/edumeet-room-server/package.nix        | 98 +++++++++++++++++++
- .../ed/edumeet-room-server/yarn-fix.patch     |  9 ++
- 3 files changed, 128 insertions(+)
- create mode 100644 pkgs/by-name/ed/edumeet-room-server/missing-hashes.json
- create mode 100644 pkgs/by-name/ed/edumeet-room-server/package.nix
- create mode 100644 pkgs/by-name/ed/edumeet-room-server/yarn-fix.patch
+ .../mediasoup-subprojects.json                | 42 ++++++++
+ .../edumeet-media-node/mediasoup-worker.nix   | 68 +++++++++++++
+ .../ed/edumeet-media-node/missing-hashes.json | 21 ++++
+ .../by-name/ed/edumeet-media-node/package.nix | 99 +++++++++++++++++++
+ 4 files changed, 230 insertions(+)
+ create mode 100644 pkgs/by-name/ed/edumeet-media-node/mediasoup-subprojects.json
+ create mode 100644 pkgs/by-name/ed/edumeet-media-node/mediasoup-worker.nix
+ create mode 100644 pkgs/by-name/ed/edumeet-media-node/missing-hashes.json
+ create mode 100644 pkgs/by-name/ed/edumeet-media-node/package.nix
 
-diff --git a/pkgs/by-name/ed/edumeet-room-server/missing-hashes.json b/pkgs/by-name/ed/edumeet-room-server/missing-hashes.json
+diff --git a/pkgs/by-name/ed/edumeet-media-node/mediasoup-subprojects.json b/pkgs/by-name/ed/edumeet-media-node/mediasoup-subprojects.json
+new file mode 100644
+index 000000000000..f36c3e242a29
+--- /dev/null
++++ b/pkgs/by-name/ed/edumeet-media-node/mediasoup-subprojects.json
+@@ -0,0 +1,42 @@
++[
++  {
++    "url": "https://github.com/google/flatbuffers/archive/v24.3.25.tar.gz",
++    "name": "flatbuffers-24.3.25.tar.gz",
++    "sha256": "4157c5cacdb59737c5d627e47ac26b140e9ee28b1102f812b36068aab728c1ed"
++  },
++  {
++    "url": "https://wrapdb.mesonbuild.com/v2/flatbuffers_24.3.25-1/get_patch",
++    "name": "flatbuffers_24.3.25-1_patch.zip",
++    "sha256": "9be75a2053a19e5a59175f2fbbf6e9d40f4243d2786f2661a131d3502ddfa457"
++  },
++  {
++    "url": "https://github.com/versatica/libsrtp/archive/v3.0.0-beta-2fc078db.zip",
++    "name": "libsrtp-3.0.0-beta-2fc078db.zip",
++    "sha256": "d2c0fc2fdb84c615ed835471014611fb0b55f92c183c690ebeceb6ad4821a8b9"
++  },
++  {
++    "url": "https://dist.libuv.org/dist/v1.51.0/libuv-v1.51.0.tar.gz",
++    "name": "libuv-v1.51.0.tar.gz",
++    "sha256": "5f0557b90b1106de71951a3c3931de5e0430d78da1d9a10287ebc7a3f78ef8eb"
++  },
++  {
++    "url": "https://wrapdb.mesonbuild.com/v2/libuv_1.51.0-1/get_patch",
++    "name": "libuv_1.51.0-1_patch.zip",
++    "sha256": "0fb123dee5e74621a767a8f2a29dde7219c65a01a5fe63e3c8ffeed675a2d820"
++  },
++  {
++    "url": "https://www.openssl.org/source/openssl-3.0.10.tar.gz",
++    "name": "openssl-3.0.10.tar.gz",
++    "sha256": "1761d4f5b13a1028b9b6f3d4b8e17feb0cedc9370f6afe61d7193d2cdce83323"
++  },
++  {
++    "url": "https://wrapdb.mesonbuild.com/v2/openssl_3.0.10-1/get_patch",
++    "name": "openssl_3.0.10-1_patch.zip",
++    "sha256": "2d142b7e3b1ac092cf67cb4891594c4a2d044aa92624c617a8dcbfe4f056d907"
++  },
++  {
++    "url": "https://github.com/martinus/unordered_dense/archive/refs/tags/v5.3.2.tar.gz",
++    "name": "unordered_dense-5.3.2.tar.gz",
++    "sha256": "b406f056813da38755b4ad3366b58a8a2a4d2fa6b4a0448722800e4a675fcd03"
++  }
++]
+diff --git a/pkgs/by-name/ed/edumeet-media-node/mediasoup-worker.nix b/pkgs/by-name/ed/edumeet-media-node/mediasoup-worker.nix
+new file mode 100644
+index 000000000000..1db175793d51
+--- /dev/null
++++ b/pkgs/by-name/ed/edumeet-media-node/mediasoup-worker.nix
+@@ -0,0 +1,68 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  meson,
++  ninja,
++  pkg-config,
++  python3,
++  perl,
++}:
++
++let
++  # Subproject tarballs and wrapdb patches from worker/subprojects/*.wrap
++  subprojectFiles = map fetchurl (lib.importJSON ./mediasoup-subprojects.json);
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "mediasoup-worker";
++  version = "3.32.2";
++
++  src = fetchurl {
++    url = "https://registry.npmjs.org/mediasoup/-/mediasoup-${finalAttrs.version}.tgz";
++    hash = "sha256-iBAwYYGFJ/y8qhQ1UlgWRv96BnIzbTN6n/GqjI3lfnY=";
++  };
++
++  sourceRoot = "package/worker";
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    python3
++    perl
++  ];
++
++  postUnpack = ''
++    mkdir -p "$sourceRoot/subprojects/packagecache"
++    ${lib.concatMapStringsSep "\n" (f: ''
++      ln -s "${f}" "$sourceRoot/subprojects/packagecache/${f.name}"
++    '') subprojectFiles}
++  '';
++
++  mesonBuildType = "release";
++
++  mesonAutoFeatures = "auto";
++
++  mesonFlags = [
++    "-Db_ndebug=true"
++  ];
++
++  # Only build and install the mediasoup-worker binary (skips catch2/fuzzer targets).
++  ninjaFlags = [ "mediasoup-worker" ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 mediasoup-worker "$out/bin/mediasoup-worker"
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "C++ SFU media worker binary for mediasoup";
++    homepage = "https://mediasoup.org/";
++    license = lib.licenses.isc;
++    mainProgram = "mediasoup-worker";
++    platforms = lib.platforms.linux;
++  };
++})
+diff --git a/pkgs/by-name/ed/edumeet-media-node/missing-hashes.json b/pkgs/by-name/ed/edumeet-media-node/missing-hashes.json
 new file mode 100644
 index 000000000000..149bd00bdd05
 --- /dev/null
-+++ b/pkgs/by-name/ed/edumeet-room-server/missing-hashes.json
++++ b/pkgs/by-name/ed/edumeet-media-node/missing-hashes.json
 @@ -0,0 +1,21 @@
 +{
 +  "@unrs/resolver-binding-android-arm-eabi@npm:1.11.1": "04dd38b694c1680bfec192b499e188700398a414886a08a8a7c72815db56ac147df03d88c73ff6fff7ac3e0a01dc41978054b3622b49463e0d684c5168557fcc",
@@ -49,47 +173,43 @@ index 000000000000..149bd00bdd05
 +  "@unrs/resolver-binding-win32-ia32-msvc@npm:1.11.1": "383d639e3b08fc9e4ba18127ef55610172d2d1d6adb83e1466fff2b223552384cdc6217051f749829e0c90a757ea5631e8c4ad2cfeb59bdee2bb033fbd526854",
 +  "@unrs/resolver-binding-win32-x64-msvc@npm:1.11.1": "c862561f6495c0dbffb94d421e5727b25c1b61d98e22383bff23e6719a6c0125bb0b7df3be7220f5480bf54f5a605ea572f10fff1cce14fda24d42e396559940"
 +}
-diff --git a/pkgs/by-name/ed/edumeet-room-server/package.nix b/pkgs/by-name/ed/edumeet-room-server/package.nix
+diff --git a/pkgs/by-name/ed/edumeet-media-node/package.nix b/pkgs/by-name/ed/edumeet-media-node/package.nix
 new file mode 100644
-index 000000000000..29cb2e364b0f
+index 000000000000..9ef2314c2b4c
 --- /dev/null
-+++ b/pkgs/by-name/ed/edumeet-room-server/package.nix
-@@ -0,0 +1,98 @@
++++ b/pkgs/by-name/ed/edumeet-media-node/package.nix
+@@ -0,0 +1,99 @@
 +{
 +  lib,
 +  stdenv,
++  callPackage,
 +  fetchFromGitHub,
-+  replaceVars,
 +  nodejs,
 +  yarn-berry_4,
 +  makeBinaryWrapper,
++  python3,
 +}:
 +
 +let
 +  yarn-berry = yarn-berry_4;
++  mediasoupWorker = callPackage ./mediasoup-worker.nix { };
 +in
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "edumeet-room-server";
++  pname = "edumeet-media-node";
 +  version = "4.2-20261209-stable"; # nixpkgs-update: no auto update
 +
 +  src = fetchFromGitHub {
 +    owner = "edumeet";
-+    repo = "edumeet-room-server";
-+    rev = "5559f64724659f44ee56bad98c27906235be12e9";
-+    hash = "sha256-cOPvNwZnQPr90b/OV/DHI27TZFOGVePGZp8s2vDUn0E=";
++    repo = "edumeet-media-node";
++    rev = "25e8c5b27c05e2dd7201db197659ba3b05596e0f";
++    hash = "sha256-JmGUiIeiAUvFRTd34cI3Bgf6LD1R2aQ66W6pgEeegVs=";
 +  };
-+
-+  patches = [
-+    (replaceVars ./yarn-fix.patch {
-+      YARN_LOCKFILE_VERSION_PLACEHOLDER = yarn-berry.lockfileVersion;
-+    })
-+  ];
 +
 +  missingHashes = ./missing-hashes.json;
 +
 +  offlineCache = yarn-berry.fetchYarnBerryDeps {
-+    inherit (finalAttrs) src missingHashes patches;
-+    hash = "sha256-i3UbOAcVdbYxIhKMk+gwBMLMDZv4Ens3mZh2wnEdWZ0=";
++    inherit (finalAttrs) src missingHashes;
++    hash = "sha256-yUJ3IRpMX1jY59ChoMYB1qeuXlQNpCRdL+PHr/vdYdg=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -97,12 +217,11 @@ index 000000000000..29cb2e364b0f
 +    yarn-berry
 +    yarn-berry.yarnBerryConfigHook
 +    makeBinaryWrapper
++    (python3.withPackages (ps: [ ps.setuptools ]))
 +  ];
 +
-+  # edumeet-room-server only imports TypeScript types from mediasoup and does not
-+  # spawn mediasoup-worker at runtime; skip downloading/building the worker binary.
 +  preConfigure = ''
-+    export MEDIASOUP_WORKER_BIN=disabled
++    export MEDIASOUP_WORKER_BIN="${lib.getExe mediasoupWorker}"
 +  '';
 +
 +  buildPhase = ''
@@ -118,9 +237,7 @@ index 000000000000..29cb2e364b0f
 +  checkPhase = ''
 +    runHook preCheck
 +
-+    # Ignore .yarn/checkouts populated by yarnBerryConfigHook so Jest does not
-+    # pick up tests from checked-out git dependencies (e.g. edumeet-common).
-+    yarn run test:unit --testPathIgnorePatterns '/\.yarn/'
++    yarn run test:unit
 +
 +    runHook postCheck
 +  '';
@@ -128,15 +245,19 @@ index 000000000000..29cb2e364b0f
 +  installPhase = ''
 +    runHook preInstall
 +
-+    mkdir -p $out/bin $out/lib/edumeet-room-server
-+    cp -r dist config package.json $out/lib/edumeet-room-server/
++    mkdir -p $out/bin $out/lib/edumeet-media-node
++    cp -r dist package.json $out/lib/edumeet-media-node/
++    if [ -d certs ]; then
++      cp -r certs $out/lib/edumeet-media-node/
++    fi
 +
 +    yarn workspaces focus --production
 +    rm -rf node_modules/.bin
-+    cp -r node_modules $out/lib/edumeet-room-server/
++    cp -r node_modules $out/lib/edumeet-media-node/
 +
-+    makeBinaryWrapper ${lib.getExe nodejs} $out/bin/edumeet-room-server \
-+      --add-flags "$out/lib/edumeet-room-server/dist/server.js"
++    makeBinaryWrapper ${lib.getExe nodejs} $out/bin/edumeet-media-node \
++      --add-flags "$out/lib/edumeet-media-node/dist/server.js" \
++      --set MEDIASOUP_WORKER_BIN "${lib.getExe mediasoupWorker}"
 +
 +    runHook postInstall
 +  '';
@@ -144,27 +265,16 @@ index 000000000000..29cb2e364b0f
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
++  passthru = {
++    inherit mediasoupWorker;
++  };
++
 +  meta = {
-+    description = "Room signaling server for eduMEET WebRTC meeting service";
-+    homepage = "https://github.com/edumeet/edumeet-room-server";
++    description = "Media node SFU server for eduMEET WebRTC meeting service";
++    homepage = "https://github.com/edumeet/edumeet-media-node";
 +    license = lib.licenses.mit;
-+    mainProgram = "edumeet-room-server";
++    mainProgram = "edumeet-media-node";
 +    maintainers = [ ];
 +    platforms = lib.platforms.linux;
 +  };
 +})
-diff --git a/pkgs/by-name/ed/edumeet-room-server/yarn-fix.patch b/pkgs/by-name/ed/edumeet-room-server/yarn-fix.patch
-new file mode 100644
-index 000000000000..00f25e6b1c49
---- /dev/null
-+++ b/pkgs/by-name/ed/edumeet-room-server/yarn-fix.patch
-@@ -0,0 +1,9 @@
-+--- a/yarn.lock
-++++ b/yarn.lock
-+@@ -2,5 +2,5 @@
-+ # Manual changes might be lost - proceed with caution!
-+ 
-+ __metadata:
-+-  version: 8
-++  version: @YARN_LOCKFILE_VERSION_PLACEHOLDER@
-+   cacheKey: 10c0
