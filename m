@@ -1,49 +1,36 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ttf-indic: use installFonts, finalAttrs
-Date: Fri, 18 Dec 2026 22:57:52 +0000
-Message-ID: <604438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] redisinsight: 3.6.0 -> 3.10.2
+Date: Fri, 18 Dec 2026 22:57:53 +0000
+Message-ID: <553443.rc4984307620@nixpkgs.nixlore.dev>
+In-Reply-To: <553443.patch.e93bd62a3f36@nixpkgs.nixlore.dev>
+References: <553443@nixpkgs.nixlore.dev> <553443.patch.e93bd62a3f36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604438
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553443#discussion_r4984307620
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+> diff --git a/pkgs/by-name/re/redisinsight/package.nix b/pkgs/by-name/re/redisinsight/package.nix
+> @@ -83,28 +74,18 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    rm -r "$npm_config_cache"
+>      cd redisinsight
+> -    yarnOfflineCache="$innerOfflineCache" yarnConfigHook
+> -    cd api
+> -    yarnOfflineCache="$apiOfflineCache" yarnConfigHook
+> -    cd ../..
+> +    npmDeps="$innerOfflineCache" npmConfigHook
+> +    npm run postinstall
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+`better-sqlite3` doesn't get built and uses prebuilt binaries. This crashes `redisinsight` with `libstdc++.so.6: cannot open shared object file`. We should build it explicitly
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+```suggestion
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+    pushd node_modules/better-sqlite3
+    rm -r prebuilds
+    node "$npm_config_node_gyp" rebuild --release --nodedir=${electron.headers}
+    popd
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/604438
-base-commit: 8ac91319e85142e36882c2bd7188850690198c97
+```
