@@ -1,45 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "womeier" <womeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] meshstack-cli: 0.12.0 -> 0.13.0
-Date: Fri, 18 Dec 2026 10:44:29 +0000
-Message-ID: <604147.patch.323dc8e2331c@nixpkgs.nixlore.dev>
-In-Reply-To: <604147@nixpkgs.nixlore.dev>
-References: <604147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] rocqPackages.CertiRocq: release next gen preparation
+Date: Fri, 18 Dec 2026 10:27:57 +0000
+Message-ID: <604141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604147/commits/323dc8e2331ccd42fba605dc4e94f17f0345555f
-X-GitHub-Login: grubmeshi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604141
+X-GitHub-Login: womeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218102757.Sal79T1dkMNrfYl0aLegnMDcbjqjZaYfgrtt9slTYvo@z>
 
-(cherry picked from commit 3d3f538d85e4d053beb17f198e71e3237cf3817c)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/me/meshstack-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/me/meshstack-cli/package.nix b/pkgs/by-name/me/meshstack-cli/package.nix
-index 5cd30e98dc6e..17e3cc556140 100644
---- a/pkgs/by-name/me/meshstack-cli/package.nix
-+++ b/pkgs/by-name/me/meshstack-cli/package.nix
-@@ -10,7 +10,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "meshstack-cli";
--  version = "0.12.0";
-+  version = "0.13.0";
- 
-   __structuredAttrs = true;
- 
-@@ -18,10 +18,10 @@ buildGoModule (finalAttrs: {
-     owner = "meshcloud";
-     repo = "meshstack-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TIO3fdUWfc9ZTgCQ7+9X2/fkGjlLelAfgXd5+iofVDQ=";
-+    hash = "sha256-lVqDDaqsYjLx4k/OyJ9JXSq4HdTS9XEzYd70sxaJ/Dg=";
-   };
- 
--  vendorHash = "sha256-ysQOO0vh9bzdao70d1QGO9Dh7R9FHYmrTolJ4qjz6mo=";
-+  vendorHash = "sha256-2jv9Uhmkoq5u1kR/bTZp7mVWfKs5EcCf3jNp6ONPmMo=";
- 
-   # docs/demo is a fake meshStack for the demo recording, not part of the CLI.
-   excludedPackages = [ "docs/demo" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/604141
+base-commit: b2481bf2bff8e3004e0db229e65bd433630909af
