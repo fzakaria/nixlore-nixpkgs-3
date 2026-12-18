@@ -1,101 +1,37 @@
-From: "Erik Ekman" <erik@kryo.se>
+From: "fakiolinho" <fakiolinho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iodine: 0.8.0 -> 0.9.1
-Date: Mon, 07 Dec 2026 12:42:26 +0000
-Message-ID: <598749.patch.8c94d22358ed@nixpkgs.nixlore.dev>
-In-Reply-To: <598749@nixpkgs.nixlore.dev>
-References: <598749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pq-doctor: init at 0.20.1
+Date: Fri, 18 Dec 2026 16:20:33 +0000
+Message-ID: <604279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598749/commits/8c94d22358edfe3ec735e863fb01037c9e46bca3
-X-GitHub-Login: yarrick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604279
+X-GitHub-Login: fakiolinho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218162033.OxAMtXm_Hw6D8JJGG4VwK1SZ63p3cYQeaPrazPtT5fA@z>
 
-Apply fix for tests to run in network sandbox
+## Description
+
+Adds `pq-doctor` 0.20.1, an open-source post-quantum readiness audit CLI:
+
+- Audits TLS, SSH, outbound runtimes, databases, tunnels, containers, Kubernetes services and cloud accounts for negotiated hybrid ML-KEM key exchange, signature algorithms and certificate keys.
+- Emits CycloneDX 1.6 CBOMs (`--cbom`), validated against the official CycloneDX 1.6 schema in upstream CI.
+- Prints a per-layer verdict and a fix plan (`heal`); changes nothing itself.
+- Builds from source with `rustPlatform.buildRustPackage`, uses nixpkgs' `aws-lc`, and installs the binary, bash/fish/zsh completions and the man page.
+
+Upstream: https://github.com/fakiolinho/pq-doctor · https://fakiolinho.github.io/pq-doctor/
+
+## Changes
+
+- `pkgs/by-name/pq/pq-doctor/package.nix`
+- `maintainers/maintainer-list.nix`: adds `fakiolinho` (GitHub ID 2962687)
+
+## Testing
+
+- Upstream CI runs the full test suite on Linux, macOS and Windows for v0.20.1.
+- `nix-build -A pq-doctor` was run in an `aarch64-linux` `nixos/nix` container; the build phase succeeded and the test suite ran. `inetutils` is added to `nativeCheckInputs` because `tests/merge.rs` calls the `hostname` command, which is not in the minimal Nix build PATH.
+
 ---
- nixos/tests/iodine.nix             |  2 +-
- pkgs/by-name/io/iodine/package.nix | 41 +++++++++++++++++++++++++-----
- 2 files changed, 35 insertions(+), 8 deletions(-)
-
-diff --git a/nixos/tests/iodine.nix b/nixos/tests/iodine.nix
-index 04ed8dcfaa53..512b5364c250 100644
---- a/nixos/tests/iodine.nix
-+++ b/nixos/tests/iodine.nix
-@@ -46,7 +46,7 @@ in
-           "f /root/pw 0666 root root - ${password}"
-         ];
-         environment.systemPackages = [
--          pkgs.nagiosPluginsOfficial
-+          pkgs.monitoring-plugins
-         ];
-       };
- 
-diff --git a/pkgs/by-name/io/iodine/package.nix b/pkgs/by-name/io/iodine/package.nix
-index 081c65318655..b30175d0c1e1 100644
---- a/pkgs/by-name/io/iodine/package.nix
-+++ b/pkgs/by-name/io/iodine/package.nix
-@@ -1,29 +1,56 @@
- {
-   lib,
-   stdenv,
-+  meson,
-+  ninja,
-+  pkg-config,
-   fetchFromGitHub,
-+  fetchpatch2,
-+  libcap_ng,
-+  systemd,
-   zlib,
--  net-tools,
-+  check,
-   nixosTests,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "iodine";
--  version = "0.8.0";
-+  version = "0.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "yarrick";
-     repo = "iodine";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-0vDl/F/57puugrEdOtdlpNPMF9ugO7TP3KLWo/7bP2k=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-vXxQqXr2qgU6eQeYjByrpG0H925yZoMfrOklqYKprXo=";
-   };
- 
--  buildInputs = [ zlib ];
-+  patches = [
-+    (fetchpatch2 {
-+      url = "https://github.com/yarrick/iodine/commit/82c365fb2d2d0c06b46e97796a00b91b818b5cec.patch";
-+      hash = "sha256-+Fuwkj/S/UsXHvWeoLHR1J2l6Obj2aopalMvHJCTXiE=";
-+    })
-+  ];
- 
--  env.NIX_CFLAGS_COMPILE = ''-DIFCONFIGPATH="${net-tools}/bin/" -DROUTEPATH="${net-tools}/bin/"'';
-+  buildInputs = [
-+    zlib
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    libcap_ng
-+    systemd
-+  ];
- 
--  installFlags = [ "prefix=\${out}" ];
-+  mesonFlags = lib.optionals stdenv.hostPlatform.isLinux [
-+    (lib.mesonEnable "selinux" false)
-+  ];
- 
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+  ];
-+
-+  checkInputs = [ check ];
-+  doCheck = true;
-   passthru.tests = {
-     inherit (nixosTests) iodine;
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/604279
+base-commit: d510c96839bc8b6c71501af03eb117003a057cc2
