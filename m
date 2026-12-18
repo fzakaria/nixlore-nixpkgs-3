@@ -1,28 +1,16 @@
 From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] optee: 4.7.0 -> 4.11.0, add riscv support
-Date: Fri, 18 Dec 2026 01:48:03 +0000
-Message-ID: <602133.rc4971810097@nixpkgs.nixlore.dev>
-In-Reply-To: <602133.patch.dbcb63ce61b3@nixpkgs.nixlore.dev>
-References: <602133@nixpkgs.nixlore.dev> <602133.patch.dbcb63ce61b3@nixpkgs.nixlore.dev>
+Date: Fri, 18 Dec 2026 01:48:25 +0000
+Message-ID: <602133.r6403370813@nixpkgs.nixlore.dev>
+In-Reply-To: <602133@nixpkgs.nixlore.dev>
+References: <602133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#discussion_r4971810097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#pullrequestreview-6403370813
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218014803.G_YlHQy6D6rTJ0Z2jHPHIxA0VQ6q_bbJFIch1yUXx9k@z>
+Message-ID: <20261218014825.Q9e0TLXqAqPPeweIqp5mYHmfOTg7yXvb6O5qospivwo@z>
 
-> diff --git a/pkgs/by-name/op/optee-test/package.nix b/pkgs/by-name/op/optee-test/package.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "optee-test";
-> +  version = "4.11.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "OP-TEE";
-> +    repo = "optee_test";
-> +    rev = finalAttrs.version;
-
-Prefer `tag = finalAttrs.version;` when fetching a tag, per https://github.com/NixOS/nixpkgs/blob/master/doc%2Fbuild-helpers%2Ffetchers.chapter.md#fetchgit-fetchgit
+Changes requested.
