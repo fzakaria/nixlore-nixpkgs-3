@@ -1,55 +1,40 @@
-From: "K900" <me@0upti.me>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qui: 1.38.0 -> 1.39.0
-Date: Fri, 18 Dec 2026 13:22:17 +0000
-Message-ID: <604213.patch.21edf65665c4@nixpkgs.nixlore.dev>
-In-Reply-To: <604213@nixpkgs.nixlore.dev>
-References: <604213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-pangolin: 1.28.2 -> 1.28.3
+Date: Fri, 18 Dec 2026 13:22:21 +0000
+Message-ID: <604202.c7841622195@nixpkgs.nixlore.dev>
+In-Reply-To: <604202@nixpkgs.nixlore.dev>
+References: <604202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604213/commits/21edf65665c4f14184b1228d74a12edc94fe61b0
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604202#issuecomment-7841622195
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qu/qui/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/qu/qui/package.nix b/pkgs/by-name/qu/qui/package.nix
-index bce1c30a627e..98727a271f0b 100644
---- a/pkgs/by-name/qu/qui/package.nix
-+++ b/pkgs/by-name/qu/qui/package.nix
-@@ -14,12 +14,12 @@
- }:
- buildGo127Module (finalAttrs: {
-   pname = "qui";
--  version = "1.38.0";
-+  version = "1.39.0";
-   src = fetchFromGitHub {
-     owner = "autobrr";
-     repo = "qui";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-m3ZhBtjl9aUIp1L3bMff7AvDU/TlA0KVoRDW191cbj4=";
-+    hash = "sha256-32/OOLeD8y/Qc42OSbwhD/Et1t7vWJzUJ3Y77YEezpk=";
-   };
- 
-   qui-web = stdenvNoCC.mkDerivation (finalAttrs': {
-@@ -43,7 +43,7 @@ buildGo127Module (finalAttrs: {
-         ;
-       pnpm = pnpm_11;
-       fetcherVersion = 4;
--      hash = "sha256-ekxcX3caeaw3d6U7XyLnfiJCUbmVG/+4XDo0d4PMV7M=";
-+      hash = "sha256-8cJSVX/9PISOxoPgWChzj8vm/NSzbBsTZEc7t//Ue7g=";
-     };
- 
-     postBuild = ''
-@@ -55,7 +55,7 @@ buildGo127Module (finalAttrs: {
-     '';
-   });
- 
--  vendorHash = "sha256-06AKYsrCVOaiRNrwXxeaTAf2+cfBR7xBcurZzjfIhpo=";
-+  vendorHash = "sha256-K7JiV/R0RENiT7wcMLF5QiLUdGd1RxmYkfnOy9zcXJk=";
- 
-   preBuild = ''
-     cp -r ${finalAttrs.qui-web}/* web/dist
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`81e4354`](https://github.com/Defelo/nixpkgs-review-gha/commit/81e4354976f6e10b2d2d20c4bbd26e1de74280fc))
+
+Command: `nixpkgs-review pr 604202`
+Commit: [`9d9a89f0ffa0335fd9f0b8b44459336a540ce8c7`](https://github.com/NixOS/nixpkgs/commit/9d9a89f0ffa0335fd9f0b8b44459336a540ce8c7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9d9a89f0ffa0335fd9f0b8b44459336a540ce8c7..pull/604202/head))
+Merge: [`7d5c6ed1860ed40f3e9b3974d4f7e004358457d3`](https://github.com/NixOS/nixpkgs/commit/7d5c6ed1860ed40f3e9b3974d4f7e004358457d3)
+
+Triggered by @jackrosenberg (56937175)
+Logs: https://github.com/jackrosenberg/nixpkgs-review-gha/actions/runs/50302549816/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- fosrl-pangolin
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- fosrl-pangolin
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
