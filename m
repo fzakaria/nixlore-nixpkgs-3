@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gromif" <gromif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyportainer: 1.0.53 -> 1.1.1
-Date: Fri, 18 Dec 2026 10:35:39 +0000
-Message-ID: <604143.patch.5a3c04f275ca@nixpkgs.nixlore.dev>
-In-Reply-To: <604143@nixpkgs.nixlore.dev>
-References: <604143@nixpkgs.nixlore.dev>
+Subject: Re: nixos/amdgpu: overdrive default ppfeaturemask disables GFXOFF and breaks s2idle on Navi 48
+Date: Fri, 18 Dec 2026 10:36:11 +0000
+Message-ID: <564601.c7837853299@nixpkgs.nixlore.dev>
+In-Reply-To: <564601@nixpkgs.nixlore.dev>
+References: <564601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604143/commits/5a3c04f275ca6004627a3be0e91151e083f49635
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564601#issuecomment-7837853299
+X-GitHub-Login: gromif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyportainer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Same experience with my ASUS TUF RX 9070 XT. With the default `amdgpu.ppfeaturemask=0xfffd7fff`, the GPU never reached its proper idle power state: idle consumption stayed around 25-35W and GPU voltage remained around 0.6V. Not sure about 250 W from the wall.
 
-diff --git a/pkgs/development/python-modules/pyportainer/default.nix b/pkgs/development/python-modules/pyportainer/default.nix
-index 7be0b6552805..b16e26e711e9 100644
---- a/pkgs/development/python-modules/pyportainer/default.nix
-+++ b/pkgs/development/python-modules/pyportainer/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyportainer";
--  version = "1.0.53";
-+  version = "1.1.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "erwindouna";
-     repo = "pyportainer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-E7SfK4lGSDGQlmMQEbaAElXRuBrWyF6afN+RMh9tWB0=";
-+    hash = "sha256-qTPjuZYcxu7ZQ7PtagMmfsnCPqQjuA5jLqOFLjrFdkw=";
-   };
- 
-   nativeBuildInputs = [ pyprojectVersionPatchHook ];
+Changing the mask to `0xfff7ffff` fixed the issue. Idle power dropped to 7W, and voltage now drops to around 0.1V (LACT). Overdrive still works, and the GPU clocks down correctly.
+
+Please consider changing the default to avoid this unnecessary idle power consumption, or at least consider adding a short note for users about the issue.
