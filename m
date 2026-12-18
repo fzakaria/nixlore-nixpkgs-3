@@ -1,15 +1,24 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiftPackages.swift-certificates: 1.21.2 -> 1.23.0
-Date: Fri, 18 Dec 2026 03:14:01 +0000
-Message-ID: <603462.merged.1797563641@nixpkgs.nixlore.dev>
-In-Reply-To: <603462@nixpkgs.nixlore.dev>
-References: <603462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] swiftPackages.swift-crypto: 5.2.0 -> 5.3.0
+Date: Fri, 18 Dec 2026 03:14:20 +0000
+Message-ID: <604042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603462
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604042
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6fe40b8ed5cf68aa735ee8f81c4470b354dfdb4b.
+Bot-based backport to `release-26.11`, triggered by a label in #603461.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604042
+base-commit: 15eb2a0a32d15796271f61b2d325fd1309bed3e5
