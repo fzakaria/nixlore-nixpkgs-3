@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-mit: 6.6.2 -> 6.6.3
-Date: Fri, 18 Dec 2026 08:51:32 +0000
-Message-ID: <604062.c7835461580@nixpkgs.nixlore.dev>
-In-Reply-To: <604062@nixpkgs.nixlore.dev>
-References: <604062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talloc: 2.5.0 -> 2.6.0
+Date: Fri, 18 Dec 2026 08:51:33 +0000
+Message-ID: <604048.c7835461897@nixpkgs.nixlore.dev>
+In-Reply-To: <604048@nixpkgs.nixlore.dev>
+References: <604048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604062#issuecomment-7835461580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604048#issuecomment-7835461897
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
