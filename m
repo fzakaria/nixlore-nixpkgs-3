@@ -1,59 +1,81 @@
-From: "gmarti" <gmarti@users.noreply.github.com>
+From: =?utf-8?q?Gr=C3=A9gory_marti?= <greg.marti@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] datadog-integrations-core: allow setting the version of extra integrations
-Date: Fri, 18 Dec 2026 11:44:10 +0000
-Message-ID: <604177@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] datadog-integrations-core: allow setting the version of extra integrations
+Date: Fri, 18 Dec 2026 11:44:11 +0000
+Message-ID: <604177.patch.13512cb9eca6@nixpkgs.nixlore.dev>
+In-Reply-To: <604177@nixpkgs.nixlore.dev>
+References: <604177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604177/commits/13512cb9eca6adeafc988e876568aa4f7ffff82a
 X-GitHub-Login: gmarti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I couldn't build the elastic integration because it defaults to the version of the integrations-core tag (7.70.2)
-
-This MR provides a way to setup the version of an integration
-
-The existing syntax is still working and default integration are not changed
-
- `services.datadog-agent.extraIntegrations.elastic = { version = "9.0.1"; };`
-
-  AI disclosure: the code change was written with Claude Code; see the Assisted-by: trailer on the commit. I reviewed it, and the default datadog-agent drvPath is unchanged (checked with nix eval).
-
-  Things done
-
-  - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-  - [x] Follows the [automation/AI policy].
-  - Built on platform:
-    - [x] x86_64-linux
-    - [ ] aarch64-linux
-    - [ ] aarch64-darwin
-  - Tested, as applicable:
-    - [ ] Basic functionality of all binary files, usually in ./result/bin/.
-    - [ ] Ran nixpkgs-review on this PR. See [nixpkgs-review usage].
-    - [ ] [Package tests] at passthru.tests.
-    - [ ] [NixOS tests] in [nixos/tests].
-    - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-  - [Nixpkgs Release Notes]
-    - [ ] Package update: when the change is major or breaking.
-  - [NixOS Release Notes]
-    - [ ] Module addition: when adding a new NixOS module.
-    - [ ] Module update: when the change is significant.
-
-  [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-  [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-  [nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-  [CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-  [automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-  [lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-  [maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-  [nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-  [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-  [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-  [Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-  [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604177
-base-commit: 13025af01f69a40e0d97d48e22f282edbeaf95d8
+ .../modules/services/monitoring/datadog-agent.nix |  9 +++++++++
+ .../networking/dd-agent/integrations-core.nix     | 15 ++++++++++++---
+ 2 files changed, 21 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/monitoring/datadog-agent.nix b/nixos/modules/services/monitoring/datadog-agent.nix
+index dd943d4cf7dd..8bbb4657656e 100644
+--- a/nixos/modules/services/monitoring/datadog-agent.nix
++++ b/nixos/modules/services/monitoring/datadog-agent.nix
+@@ -153,11 +153,20 @@ in
+         To include additional integrations the name of the derivation
+         and a function to filter its dependencies from the Python
+         package set must be provided.
++
++        Alternatively, provide an attribute set with the integration's
++        `version` and an optional `dependencies` function. Without a
++        version, the integration is built with the integrations-core
++        release version, which fails the Python metadata check when the
++        two differ.
+       '';
+ 
+       example = lib.literalExpression ''
+         {
+           ntp = pythonPackages: [ pythonPackages.ntplib ];
++          elastic = {
++            version = "9.0.1";
++          };
+         }
+       '';
+     };
+diff --git a/pkgs/tools/networking/dd-agent/integrations-core.nix b/pkgs/tools/networking/dd-agent/integrations-core.nix
+index 99c1cf0e1d15..dcf89b5213f8 100644
+--- a/pkgs/tools/networking/dd-agent/integrations-core.nix
++++ b/pkgs/tools/networking/dd-agent/integrations-core.nix
+@@ -22,6 +22,10 @@
+ #     # integrations-core repository) to a function that receives the
+ #     # Python package set and returns the required dependencies.g
+ #     ntp = (ps: [ ps.ntplib ]);
++#
++#     # Alternatively, an attribute set with the integration's own
++#     # `version` (from its `__about__.py`) and optional `dependencies`.
++#     elastic = { version = "9.0.1"; };
+ #   };
+ #
+ # in ddAgentWithNtp = datadog-agent.overrideAttrs(_ : {
+@@ -141,12 +145,17 @@ let
+   # All integrations (default + extra):
+   integrations = defaultIntegrations // extraIntegrations;
+   builtIntegrations = mapAttrs (
+-    pname: fdeps:
++    pname: integration:
++    let
++      spec = if lib.isFunction integration then { dependencies = integration; } else integration;
++    in
+     buildIntegration {
+       pname = "datadog-${pname}";
+-      version = defaultIntegrationVersions.${pname} or version;
++      version = spec.version or defaultIntegrationVersions.${pname} or version;
+       sourceRoot = pname;
+-      propagatedBuildInputs = (fdeps python3Packages) ++ [ datadog_checks_base ];
++      propagatedBuildInputs = (spec.dependencies or (_: [ ])) python3Packages ++ [
++        datadog_checks_base
++      ];
+     }
+   ) integrations;
+ 
