@@ -1,17 +1,27 @@
-From: "bcyran" <bcyran@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timewall: 2.1.0 -> 2.1.3
-Date: Fri, 18 Dec 2026 13:00:35 +0000
-Message-ID: <604195.r6410837139@nixpkgs.nixlore.dev>
-In-Reply-To: <604195@nixpkgs.nixlore.dev>
-References: <604195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cartes: init at 3-unstable-2026-12-15
+Date: Fri, 18 Dec 2026 13:00:46 +0000
+Message-ID: <602816.rc4977700364@nixpkgs.nixlore.dev>
+In-Reply-To: <602816.patch.5ac1fcbdfde7@nixpkgs.nixlore.dev>
+References: <602816@nixpkgs.nixlore.dev> <602816.patch.5ac1fcbdfde7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604195#pullrequestreview-6410837139
-X-GitHub-Login: bcyran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602816#discussion_r4977700364
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ca/cartes/package.nix b/pkgs/by-name/ca/cartes/package.nix
+> @@ -0,0 +1,229 @@
+> [...]
+> +  meta = {
+> +    description = "Web mapping application with transit support";
+> +    homepage = "https://cartes.app/";
+> +    downloadPage = "https://codeberg.org/cartes/web";
+> +    mainProgram = "cartes";
+> +    license = lib.licenses.agpl3Plus;
+> +    platforms = bun.meta.platforms;
+> +    maintainers = with lib.maintainers; [ prince213 ];
 
-Reviewed-by: bcyran <bcyran@users.noreply.github.com>
+Please confirm with @Prince213 is interested in being maintainer.
