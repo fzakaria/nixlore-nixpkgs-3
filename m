@@ -1,40 +1,24 @@
-From: "0x7A6B2E63" <0x7A6B2E63@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zxc: init at v1.1.0
-Date: Fri, 18 Dec 2026 23:35:48 +0000
-Message-ID: <604449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] libcloudproviders: 0.4.1 -> 0.4.2
+Date: Fri, 18 Dec 2026 23:59:33 +0000
+Message-ID: <604455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604449
-X-GitHub-Login: 0x7A6B2E63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604455
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218233548.RImBGREGAZzTXjFvIfiXtxNplFGY_5K4cnNZ5D5lUzg@z>
 
-zxc v1.1.0 - Lossless compression C library built for ultra-fast decode. Developed by [@hellobertrand](https://github.com/hellobertrand).
+Bot-based backport to `release-26.11`, triggered by a label in #585733.
 
-I propose myself as a maintainer.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-## Things done
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [X] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604449
-base-commit: d3764f0ca17a79388cd65bf17557858a2d203487
+GitHub: https://github.com/NixOS/nixpkgs/pull/604455
+base-commit: d110b50a1c405e5911d0bf3fad42748d104274a2
