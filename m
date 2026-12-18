@@ -1,62 +1,62 @@
 From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] dux-files: 2.1.2 -> 2.2.0
-Date: Fri, 18 Dec 2026 12:37:04 +0000
-Message-ID: <604193.patch.7f0229ae8ba6@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] dux-calendar: 2.1.2 -> 2.2.0
+Date: Fri, 18 Dec 2026 12:37:05 +0000
+Message-ID: <604193.patch.7d691f71290f@nixpkgs.nixlore.dev>
 In-Reply-To: <604193@nixpkgs.nixlore.dev>
 References: <604193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604193/commits/7f0229ae8ba6188f657bc9bd53e96fdee628c864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604193/commits/7d691f71290f79b01f9e3e52534b20479abad75e
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/du/dux-files/package.nix | 39 ++++++++++++++++-----------
- 1 file changed, 23 insertions(+), 16 deletions(-)
+ pkgs/by-name/du/dux-calendar/package.nix | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/du/dux-files/package.nix b/pkgs/by-name/du/dux-files/package.nix
-index 73974c00c789..baa7d2a7cec4 100644
---- a/pkgs/by-name/du/dux-files/package.nix
-+++ b/pkgs/by-name/du/dux-files/package.nix
-@@ -1,6 +1,7 @@
+diff --git a/pkgs/by-name/du/dux-calendar/package.nix b/pkgs/by-name/du/dux-calendar/package.nix
+index 489025e89426..002fde4cd0b7 100644
+--- a/pkgs/by-name/du/dux-calendar/package.nix
++++ b/pkgs/by-name/du/dux-calendar/package.nix
+@@ -1,15 +1,17 @@
  {
    lib,
    buildGo127Module,
 +  dux-qt-runtime,
    fetchFromGitHub,
    installShellFiles,
-   makeWrapper,
-@@ -9,12 +10,13 @@
-   bubblewrap,
-   ffmpegthumbnailer,
-   poppler-utils,
--  quickshell,
-+  qt6,
-+  withPdfPreview ? lib.meta.availableOn stdenv.hostPlatform qt6.qtwebengine,
++  makeWrapper,
+   nix-update-script,
+   stdenv,
  }:
  
  buildGo127Module (finalAttrs: {
-   pname = "dux-files";
+   pname = "dux-calendar";
 -  version = "2.1.2";
 +  version = "2.2.0";
  
    __structuredAttrs = true;
  
-@@ -23,17 +25,17 @@ buildGo127Module (finalAttrs: {
-     repo = "dux-files";
+@@ -18,21 +20,21 @@ buildGo127Module (finalAttrs: {
+     repo = "dux-calendar";
      tag = "v${finalAttrs.version}";
      fetchSubmodules = true;
--    hash = "sha256-Y1zO6wuqDgP9oUF35F81MruOfCYX1em8veYtV20+5d8=";
-+    hash = "sha256-L6FXJPwHPGaQvRmufXK+ubwEkV1GGVzI7UYl/C92hGM=";
+-    hash = "sha256-8S/mHD5H7n/8ByHEjnOkMXIGoV77QdKM2TuLQZK5lIs=";
++    hash = "sha256-prIE67nZ37QQ+eYqHZDR3IVB3yqjKSbGnVilMsLhYVU=";
    };
  
    modRoot = "core";
--  vendorHash = "sha256-IEWUzEoOaCpWKIRDJd2JaWQl0J+doeIvrunnbofYZqA=";
-+  vendorHash = "sha256-ivhVk8/BTbi+47Z+gkTqqVgClNecGBzAwpvMSxinlvM=";
  
-   subPackages = [ "cmd/dfiles" ];
+-  vendorHash = "sha256-JT6mHK52mIJh4lzVWYVpqNY2S2oeinSWBIKaI3TiY34=";
++  vendorHash = "sha256-N15SmKrJABfSvU4kfw9bhw7Jh9eQ9KafdHWxQ71wG6s=";
+ 
+   subPackages = [ "cmd/dcal" ];
+ 
+-  # Embeds the quickshell UI into the binary, as upstream's Makefile does for
++  # Embeds the QML UI into the binary, as upstream's Makefile does for
+   # releases. Untagged builds carry no UI and require an external shell dir.
    tags = [ "withshell" ];
  
    postPatch = ''
@@ -65,47 +65,19 @@ index 73974c00c789..baa7d2a7cec4 100644
    '';
  
    ldflags = [
-@@ -73,19 +75,24 @@ buildGo127Module (finalAttrs: {
-       $out/lib/systemd/user/dfiles.service \
-       --replace-fail /usr/bin/dfiles $out/bin/dfiles
+@@ -41,9 +43,14 @@ buildGo127Module (finalAttrs: {
+     "-X main.Version=${finalAttrs.version}"
+   ];
  
--    wrapProgram $out/bin/dfiles \
--      --prefix PATH : ${
--        lib.makeBinPath [
--          quickshell
--          bubblewrap
--          ffmpegthumbnailer
--          poppler-utils
--        ]
--      }
-+    ${dux-qt-runtime.wrapDuxApp {
-+      program = "dfiles";
-+      # QtQuick.Pdf is shipped with Qt WebEngine.
-+      extraQtPackages = lib.optional withPdfPreview qt6.qtwebengine;
-+      extraArgs = ''
-+        --prefix PATH : ${
-+          lib.makeBinPath [
-+            bubblewrap
-+            ffmpegthumbnailer
-+            poppler-utils
-+          ]
-+        }
-+      '';
-+    }}
+-  nativeBuildInputs = [ installShellFiles ];
++  nativeBuildInputs = [
++    installShellFiles
++    makeWrapper
++  ];
  
-     # pkexec authorizes the executable behind the wrapper.
-     substituteInPlace $out/share/polkit-1/actions/dev.duxlabs.files.policy \
--      --replace-fail /usr/bin/dfiles $out/bin/.dfiles-wrapped
-+      --replace-fail /usr/bin/dfiles $out/libexec/dfiles
-   ''
-   + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd dfiles \
-@@ -97,7 +104,7 @@ buildGo127Module (finalAttrs: {
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
--    description = "File manager for Wayland built with Quickshell and Go";
-+    description = "File manager for Wayland built with Qt Quick and Go";
-     homepage = "https://github.com/duxlabs-dev/dux-files";
-     changelog = "https://github.com/duxlabs-dev/dux-files/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
+   postInstall = ''
++    ${dux-qt-runtime.wrapDuxApp { program = "dcal"; }}
++
+     install -Dm644 $src/assets/dev.duxlabs.calendar.desktop \
+       $out/share/applications/dev.duxlabs.calendar.desktop
+     install -Dm644 $src/assets/dev.duxlabs.calendar.svg \
