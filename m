@@ -1,15 +1,15 @@
 From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mautrix-meta: 26.11 -> 26.12, use goolm by default
-Date: Fri, 18 Dec 2026 19:57:15 +0000
-Message-ID: <603332.reopened.1797623835@nixpkgs.nixlore.dev>
-In-Reply-To: <603332@nixpkgs.nixlore.dev>
-References: <603332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-gvoice: init at 26.12
+Date: Fri, 18 Dec 2026 19:57:27 +0000
+Message-ID: <603357.closed.1797623847@nixpkgs.nixlore.dev>
+In-Reply-To: <603357@nixpkgs.nixlore.dev>
+References: <603357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603357
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
