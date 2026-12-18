@@ -1,30 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zellij-unwrapped: add PerchunPak to maintainers
-Date: Fri, 18 Dec 2026 08:51:28 +0000
-Message-ID: <603872.c7835460220@nixpkgs.nixlore.dev>
-In-Reply-To: <603872@nixpkgs.nixlore.dev>
-References: <603872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-26.11] perlPackages.cgi: 4.59 -> 5.02
+Date: Fri, 18 Dec 2026 08:51:29 +0000
+Message-ID: <602213.r6407486068@nixpkgs.nixlore.dev>
+In-Reply-To: <602213@nixpkgs.nixlore.dev>
+References: <602213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603872#issuecomment-7835460220
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602213#pullrequestreview-6407486068
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
+Rebuild a few key dependencies, looks fine.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+### `aarch64-linux`
+
+  ✅ 2 tests built:
+
+- nixosTests.smokeping
+- nixosTests.sympa
+
+  ✅ 13 packages built:
+
+- git
+- glpi-agent
+- imapsync
+- perlPackages.CGI
+- perlPackages.CGICompile
+- perlPackages.CGIEmulatePSGI
+- perlPackages.CGIFast
+- perlPackages.HTMLMason
+- perlPackages.TemplateToolkit
+- perlPackages.TestWWWMechanizeCGI
+- perlPackages.WWWMechanize
+- smokeping
+- sympa
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
