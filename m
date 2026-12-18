@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] lixPackageSets: remove conditionals for versions no longer in nixpkgs
-Date: Fri, 18 Dec 2026 03:01:54 +0000
-Message-ID: <602979.c7828674560@nixpkgs.nixlore.dev>
-In-Reply-To: <602979@nixpkgs.nixlore.dev>
-References: <602979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bstone: modernize, add Darwin
+Date: Fri, 18 Dec 2026 03:02:21 +0000
+Message-ID: <590489.merged.1797562941@nixpkgs.nixlore.dev>
+In-Reply-To: <590489@nixpkgs.nixlore.dev>
+References: <590489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602979#issuecomment-7828674560
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590489
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agreed on `latest` pointing to 2.96. We can proceed with this one and land it as another PR, let me know your preferred choice.
+Merged into master as 8bdeb68337120b5b796cd3af1c7d1f64aad4adc7.
