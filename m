@@ -1,38 +1,34 @@
 From: "yvnth" <yashupress@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ani-cli: 5.1 -> 5.2
-Date: Fri, 18 Dec 2026 14:51:25 +0000
-Message-ID: <604240.patch.fe97f4a9d3dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ani-cli: add yvnth as maintainer
+Date: Fri, 18 Dec 2026 14:51:26 +0000
+Message-ID: <604240.patch.e1bdde107102@nixpkgs.nixlore.dev>
 In-Reply-To: <604240@nixpkgs.nixlore.dev>
 References: <604240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604240/commits/fe97f4a9d3dc87d19f9e5bb8f6d646418c648849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604240/commits/e1bdde1071024e15c802ef93ebfc7d148a7832a3
 X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/an/ani-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/an/ani-cli/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/an/ani-cli/package.nix b/pkgs/by-name/an/ani-cli/package.nix
-index d43d53aae8b8..9877d509c0a5 100644
+index 9877d509c0a5..37ec9491bca7 100644
 --- a/pkgs/by-name/an/ani-cli/package.nix
 +++ b/pkgs/by-name/an/ani-cli/package.nix
-@@ -27,13 +27,13 @@ in
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "ani-cli";
--  version = "5.1";
-+  version = "5.2";
- 
-   src = fetchFromGitHub {
-     owner = "pystardust";
-     repo = "ani-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-lPQA3iO3F/9NS2IziQccsJ3aai6WMQy6YObdB3mDCZA=";
-+    hash = "sha256-itJRdhZpB1iaisDnU6kCAwLvKiwGZH05+ik292HS4LU=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+@@ -67,7 +67,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/pystardust/ani-cli";
+     description = "Cli tool to browse and play anime";
+     license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [ skykanin ];
++    maintainers = with lib.maintainers; [
++      skykanin
++      yvnth
++    ];
+     platforms = lib.platforms.unix;
+     mainProgram = "ani-cli";
+     sourceProvenance = with lib.sourceTypes; [
