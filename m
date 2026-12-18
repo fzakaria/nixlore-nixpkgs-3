@@ -1,15 +1,29 @@
-From: "gmarti" <gmarti@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] datadog-integrations-core: allow setting the version of extra integrations
-Date: Fri, 18 Dec 2026 13:16:29 +0000
-Message-ID: <604177.c7841481399@nixpkgs.nixlore.dev>
-In-Reply-To: <604177@nixpkgs.nixlore.dev>
-References: <604177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pylibacl: 0.7.3 -> 0.8.0
+Date: Fri, 18 Dec 2026 13:16:35 +0000
+Message-ID: <604107.rc4977872726@nixpkgs.nixlore.dev>
+In-Reply-To: <604107.patch.51e642458396@nixpkgs.nixlore.dev>
+References: <604107@nixpkgs.nixlore.dev> <604107.patch.51e642458396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604177#issuecomment-7841481399
-X-GitHub-Login: gmarti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604107#discussion_r4977872726
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thoughtpolice can you have a look, I think you are maintainer
+> diff --git a/pkgs/development/python-modules/pylibacl/default.nix b/pkgs/development/python-modules/pylibacl/default.nix
+> @@ -1,28 +1,47 @@
+> [...]
+>  
+> -  src = fetchPypi {
+> -    inherit pname version;
+> -    hash = "sha256-nZ/7WA4MWC1d5ZgIf3X2lARYsjgQxhVSkUPGGxcr+SI=";
+> +  src = fetchFromGitHub {
+> +    owner = "iustin";
+> +    repo = "pylibacl";
+> +    rev = "v${finalAttrs.version}";
+
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
