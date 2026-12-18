@@ -1,45 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jannickr2j1" <jannickr2j1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.resvg-py: 0.5.0 -> 0.6.0
-Date: Mon, 28 Dec 2026 19:56:48 +0000
-Message-ID: <608635.patch.af32ec1de41c@nixpkgs.nixlore.dev>
-In-Reply-To: <608635@nixpkgs.nixlore.dev>
-References: <608635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fred-tv: init at 1.9.2
+Date: Fri, 18 Dec 2026 19:21:33 +0000
+Message-ID: <604361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608635/commits/af32ec1de41c2ea105a2838d092589881862ec66
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604361
+X-GitHub-Login: jannickr2j1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218192133.Sb4b3xNKqdQS46TCS_A43Swe5svxa79LOw7s4b2Rgsc@z>
+
+# Fred TV
+- Added Fred TV (formerly Open TV), an open-source, cross-platform IPTV player supporting M3U playlists and Xtream Codes.
+- Packaged the application from source to make it available natively through Nixpkgs without requiring Flatpak.
+- Homepage: https://github.com/Fredolx/open-tv
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/development/python-modules/resvg-py/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/resvg-py/default.nix b/pkgs/development/python-modules/resvg-py/default.nix
-index 71962f5f4b87..2018b7ea0cf6 100644
---- a/pkgs/development/python-modules/resvg-py/default.nix
-+++ b/pkgs/development/python-modules/resvg-py/default.nix
-@@ -12,19 +12,19 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "resvg-py";
--  version = "0.5.0";
-+  version = "0.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "baseplate-admin";
-     repo = "resvg-py";
-     tag = finalAttrs.version;
--    hash = "sha256-MhHcI39CcaMP7a96jlMno+8/qs2tcmptEAXFQayRF18=";
-+    hash = "sha256-RcxThUkIMTjiEzSyuzeCKhOO1QfQjYqNQEsqkR8O1Y0=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-jRWcdtSSoXAqIJeXk6a4G440bP+ESV/sztsSfUv4+po=";
-+    hash = "sha256-yzaWVxxWzzBxE5zZi8fvrVBEYLmazQVx2mkkumar3pU=";
-   };
- 
-   build-system = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/604361
+base-commit: 10cd48b340d85377445d03e109bebab271519c92
