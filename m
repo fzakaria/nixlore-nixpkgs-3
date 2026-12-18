@@ -1,16 +1,24 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] python3Packages.pylsqpack: 0.3.24 -> 1.1.1; python3Packages.aioquic: 1.3.0 -> 1.9.0
-Date: Tue, 15 Dec 2026 10:21:09 +0000
-Message-ID: <591631.c7731518546@nixpkgs.nixlore.dev>
-In-Reply-To: <591631@nixpkgs.nixlore.dev>
-References: <591631@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] cosign: 3.1.6 -> 3.1.7
+Date: Fri, 18 Dec 2026 08:18:56 +0000
+Message-ID: <604096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591631#issuecomment-7731518546
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604096
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215102109.eSLAXCvw204rbgVm9PIKEuXHbLHHY-i5v82ywWpRX2s@z>
 
-can you please rebase the PR?
+Bot-based backport to `release-26.11`, triggered by a label in #603988.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604096
+base-commit: 2e0e45977a68056237bf745df49c46906d17cec7
