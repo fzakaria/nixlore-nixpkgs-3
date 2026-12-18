@@ -1,68 +1,52 @@
-From: "Rachala Raj" <rachalaraj@users.noreply.github.com>
+From: "jlamur" <jlamur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] caelestia-shell: 2.5.0 -> 2.6.0
-Date: Fri, 18 Dec 2026 16:04:33 +0000
-Message-ID: <604270.patch.d84f3a808b25@nixpkgs.nixlore.dev>
-In-Reply-To: <604270@nixpkgs.nixlore.dev>
-References: <604270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] calamares-nixos-extensions: do not require internet
+Date: Fri, 18 Dec 2026 13:47:17 +0000
+Message-ID: <604217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604270/commits/d84f3a808b25bab53b7b3ed70640ea1d8d9b000f
-X-GitHub-Login: rachalaraj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604217
+X-GitHub-Login: jlamur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218134717.WcRdFvSVMmufFnsPPFVarIvwHHdp0GvIpGjSljCqPmc@z>
 
-Add qt6.qtmultimedia for the new video wallpaper support and patch the new visage PAM module path for NixOS.
+The installer checks internet availability by querying https://geoip.kde.org and https://cache.nixos.org.
+
+Some users installing NixOS are behind proxies, firewalls, or even air gapped and have no access to https://geoip.kde.org.
+In that case, the installer used to lock them out of the next installation step just because they could not reach this URL.
+
+This commit makes the internet step not required.
+Calamares still shows a warning if it detects that internet is not available but lets the user continue the installation.
+
+Patch tested on 26.11 with a `installation-cd-graphical-calamares-gnome.nix` ISO in a VM without network.
+The timezone selection still works and defaults to `America/New_York` (the system's timezone).
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ca/caelestia-shell/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ca/caelestia-shell/package.nix b/pkgs/by-name/ca/caelestia-shell/package.nix
-index fdfe56bb6fdc..4d002f93a1b6 100644
---- a/pkgs/by-name/ca/caelestia-shell/package.nix
-+++ b/pkgs/by-name/ca/caelestia-shell/package.nix
-@@ -33,8 +33,8 @@
-   withCli ? true,
- }:
- let
--  version = "2.5.0";
--  rev = "d999d4878ee4cec134168e60d913714566a8cfa6";
-+  version = "2.6.0";
-+  rev = "e357dfb27efd6fdc1313cf6f39e6003df4429a3b";
- 
-   m3shapes_src = fetchFromGitHub {
-     owner = "soramanew";
-@@ -75,7 +75,7 @@ let
- 
-   shellSrc = fetchurl {
-     url = "https://github.com/caelestia-dots/shell/releases/download/v${version}/caelestia-shell-v${version}.tar.gz";
--    hash = "sha256-a++f7/n5xq/rb98Lm7HPw8/X3/TCoCDoB51nIJdfO2o=";
-+    hash = "sha256-V1p9a3YigLvwq8SvB9OfXX4IbpU8+yv5KZ346Sd3br0=";
-   };
- 
-   extras = stdenv.mkDerivation {
-@@ -108,6 +108,7 @@ let
-     buildInputs = [
-       qt6.qtbase
-       qt6.qtdeclarative
-+      qt6.qtmultimedia
-       qt6.qtshadertools
-       libqalculate
-       pipewire
-@@ -168,6 +169,7 @@ stdenv.mkDerivation {
-     xkeyboard-config
-     qt6.qtbase
-     qt6.qtimageformats
-+    qt6.qtmultimedia
-   ];
- 
-   cmakeFlags = [
-@@ -181,6 +183,8 @@ stdenv.mkDerivation {
-       --replace-fail pam_fprintd.so /run/current-system/sw/lib/security/pam_fprintd.so
-     substituteInPlace assets/pam.d/howdy \
-       --replace-fail pam_howdy.so /run/current-system/sw/lib/security/pam_howdy.so
-+    substituteInPlace assets/pam.d/visage \
-+      --replace-fail pam_visage.so /run/current-system/sw/lib/security/pam_visage.so
-   '';
- 
-   postInstall = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/604217
+base-commit: c07e0e3f01bc17f8be24dc6bb4a783472827aa70
