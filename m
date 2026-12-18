@@ -1,15 +1,15 @@
-From: "Gernomaly" <Gernomaly@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] schildi-revenge: 26.10.26 -> 26.11.22
-Date: Fri, 18 Dec 2026 15:32:47 +0000
-Message-ID: <604259.c7845069159@nixpkgs.nixlore.dev>
-In-Reply-To: <604259@nixpkgs.nixlore.dev>
-References: <604259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.material-you-utilities: 2.2.2 -> 2.2.3
+Date: Fri, 18 Dec 2026 15:33:09 +0000
+Message-ID: <604050.merged.1797607989@nixpkgs.nixlore.dev>
+In-Reply-To: <604050@nixpkgs.nixlore.dev>
+References: <604050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604259#issuecomment-7845069159
-X-GitHub-Login: Gernomaly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604050
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This closes #603827
+Merged into master as 7d8b969dd6540664eb0d317fccfbd721c382a456.
