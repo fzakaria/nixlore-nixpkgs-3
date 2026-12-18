@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-codspeed: 6.1.0 -> 6.2.0
-Date: Fri, 18 Dec 2026 17:51:48 +0000
-Message-ID: <604324.patch.ddd1b37987f8@nixpkgs.nixlore.dev>
-In-Reply-To: <604324@nixpkgs.nixlore.dev>
-References: <604324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CONTRIBUTING: disallow LLMs for translations of prose
+Date: Fri, 18 Dec 2026 17:51:57 +0000
+Message-ID: <599954.c7848791195@nixpkgs.nixlore.dev>
+In-Reply-To: <599954@nixpkgs.nixlore.dev>
+References: <599954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604324/commits/ddd1b37987f80d79d595b73c877269a0f73cc832
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599954#issuecomment-7848791195
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-codspeed/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Inspired by the wisdom of some Fediverse people, here's a datapoint about my modest personal experience of being on the language-learner side of this. I encourage @wolfgangwalther, @7c6f434c, and @pluiedev to share theirs, and note that this is what @nix-julia already has indeed provided!
 
-diff --git a/pkgs/by-name/ca/cargo-codspeed/package.nix b/pkgs/by-name/ca/cargo-codspeed/package.nix
-index fd040da710ad..c8f68d931a7d 100644
---- a/pkgs/by-name/ca/cargo-codspeed/package.nix
-+++ b/pkgs/by-name/ca/cargo-codspeed/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-codspeed";
--  version = "6.1.0";
-+  version = "6.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "CodSpeedHQ";
-     repo = "codspeed-rust";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-usvpvrmz/+kKov9o48yuUQKg1V0T5t1BSYU3kJpWvaI=";
-+    hash = "sha256-wbuMiWgjWvq5nVyv8tLQwxZwhINT89fRNKJhIVXmmz8=";
-   };
- 
--  cargoHash = "sha256-+3tc9E3BsuilejBSpOmcTiXKfNfRNwafNxnhpO0VLiI=";
-+  cargoHash = "sha256-WP8n4V5NMAOlIUYDu7YcU/hxj1z5Qhm1PmrvYb4/u/U=";
- 
-   nativeBuildInputs = [
-     curl
+My Finnish, French, and German are at a very low level, that I can often surmise the meaning of a news piece by picking out the keywords and frequent constructs, and I can reproduce short template exchanges at the groceries, but I do not have the confidence of reading texts I do not know beforehand to be correct[^1]. On the multiple occasions that I tried automatic translation (e.g. for official exchange, grant applications, et c), my Finnish friends had always informed me the produced artifact suffered from flaws subtly distorting their meaning, suggesting the opposite of the intended meaning, or using constructs that are not comprehensible by native speakers.
+
+For Spoken Finnish, it is a frequent complaint among language learners around here, that faced with someone speaking imperfectly, the native Finnish speakers do not wait before switching to English, which they apparently find more efficient than trying to reverse-engineer the subtly malformed speech.
+
+For Written Finnish, such as exchange with authorities, what often happens is I receive correspondence in Finnish, which I interpret using the "Tools", and I send my replies in English, and they keep replying in Finnish, and we just keep it that way. I imagine that in slightly more nationalistic environments, people and institutions might be inclined to insist on responses in the local language, possibly promoting the use of "Tools", but, frankly, I suspect that the way Finns currently do it is more friction-less for everyone.
+
+[^1]: It's all Markdown to me: any string is valid input
