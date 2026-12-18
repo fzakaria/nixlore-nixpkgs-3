@@ -1,23 +1,37 @@
-From: "paumr" <paumr@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Update hans to version 2.0.0 and harden the module
+Subject: Re: [PATCH 0/1] bookstack: 26.09.3 -> 26.12.1
 Date: Fri, 18 Dec 2026 15:05:42 +0000
-Message-ID: <602901.rc4979173040@nixpkgs.nixlore.dev>
-In-Reply-To: <602901.rc4964651301@nixpkgs.nixlore.dev>
-References: <602901@nixpkgs.nixlore.dev> <602901.rc4964651301@nixpkgs.nixlore.dev>
+Message-ID: <603770.r6412782440@nixpkgs.nixlore.dev>
+In-Reply-To: <603770@nixpkgs.nixlore.dev>
+References: <603770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602901#discussion_r4979173040
-X-GitHub-Login: paumr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603770#pullrequestreview-6412782440
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-> @@ -19,6 +19,11 @@
->    It drops the configuration wizard, renames the per-second hook `on-<cycle>-running` to `on-<cycle>-tick`, and changes the JSON-RPC wire, so a running server must be restarted after upgrading.
->    See the [release notes](https://github.com/pimalaya/comodoro/releases/tag/v3.0.0) and the [migration guide](https://github.com/pimalaya/comodoro/blob/v3.0.0/MIGRATION.md).
-> 
-> +- `hans` has been updated from 1.1 to 2.0.0, a rewrite in Rust that stays compatible with 1.1 clients and servers.
-> +  A passphrase is now required, and it is no longer accepted with `-p`; use `--passphrase-file` or the `HANS_PASSPHRASE` environment variable.
+Approved.
 
-thx!
+Looks good.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603770 --tests`
+Commit: `da55296ae70ab198c71d4c685e92f903cd642c28`
+
+---
+### `aarch64-linux`
+
+  ✅ 1 test built:
+
+- bookstack.tests
+
+  ✅ 1 package built:
+
+- bookstack
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
