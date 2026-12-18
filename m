@@ -1,64 +1,50 @@
-From: "Tom Hesse" <contact@tomhesse.xyz>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] prowlarr: add package_info, let Nix handle updates
-Date: Fri, 18 Dec 2026 19:58:06 +0000
-Message-ID: <604374.patch.7934e246f871@nixpkgs.nixlore.dev>
-In-Reply-To: <604374@nixpkgs.nixlore.dev>
-References: <604374@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_cloudcompare:_2.13.2-unstable-2026-08-21_=E2=86=92_?= =?utf-8?q?2.14.0?=
+Date: Fri, 18 Dec 2026 19:58:21 +0000
+Message-ID: <604375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604374/commits/7934e246f871163a1e3b94d89ed2470321366e0d
-X-GitHub-Login: tomhesse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604375
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude (claude-opus-5-5)
----
- nixos/tests/prowlarr.nix             |  4 ++++
- pkgs/by-name/pr/prowlarr/package.nix | 18 +++++++++++++++---
- 2 files changed, 19 insertions(+), 3 deletions(-)
+https://github.com/CloudCompare/CloudCompare/releases/tag/v2.14.0
 
-diff --git a/nixos/tests/prowlarr.nix b/nixos/tests/prowlarr.nix
-index 7e9a5388f5a4..00c070158c7e 100644
---- a/nixos/tests/prowlarr.nix
-+++ b/nixos/tests/prowlarr.nix
-@@ -25,6 +25,10 @@
-       wait_for_prowlarr()
-       prowlarr_api("tag", """--json '{"label": "migrated"}'""")
- 
-+    with subtest("Prowlarr leaves updates to Nix"):
-+      status = json.loads(prowlarr_api("system/status"))
-+      assert status["packageUpdateMechanism"] == "external", status
-+
-     with subtest("Prowlarr's state moves to a custom data directory"):
-       machine.succeed("systemctl stop prowlarr.service")
-       machine.succeed("mv /var/lib/private/prowlarr /srv/prowlarr")
-diff --git a/pkgs/by-name/pr/prowlarr/package.nix b/pkgs/by-name/pr/prowlarr/package.nix
-index 21b10435c99f..be56f119708b 100644
---- a/pkgs/by-name/pr/prowlarr/package.nix
-+++ b/pkgs/by-name/pr/prowlarr/package.nix
-@@ -63,9 +63,21 @@ buildDotnetModule {
-   postBuild = ''
-     yarn --offline run build --env production
-   '';
--  postInstall = ''
--    cp -a -- _output/UI "$out/lib/prowlarr/UI"
--  '';
-+  installPath = "${placeholder "out"}/lib/prowlarr/bin";
-+
-+  postInstall =
-+    let
-+      packageInfo = writers.writeText "package_info" ''
-+        PackageVersion=${version}
-+        PackageAuthor=[NixOS](https://nixos.org)
-+        UpdateMethod=External
-+        UpdateMethodMessage=Prowlarr is managed by Nix. Update it through your system configuration.
-+      '';
-+    in
-+    ''
-+      cp -a -- _output/UI "$out/lib/prowlarr/bin/UI"
-+      ln -s ${packageInfo} $out/lib/prowlarr/package_info
-+    '';
- 
-   nugetDeps = ./deps.json;
- 
+## Things done
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604375
+base-commit: 7915b642a53291e4ee34eb47b734038e33787bfb
