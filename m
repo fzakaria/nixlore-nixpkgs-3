@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prime-server: 0.13.2 -> 0.14.1
-Date: Fri, 18 Dec 2026 19:39:38 +0000
-Message-ID: <604366.patch.b3641e553582@nixpkgs.nixlore.dev>
-In-Reply-To: <604366@nixpkgs.nixlore.dev>
-References: <604366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bark-server: 2.4.0 -> 2.4.1
+Date: Fri, 18 Dec 2026 19:39:49 +0000
+Message-ID: <604010.c7851385111@nixpkgs.nixlore.dev>
+In-Reply-To: <604010@nixpkgs.nixlore.dev>
+References: <604010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604366/commits/b3641e553582abf7b5f44d012485a5119ab35394
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604010#issuecomment-7851385111
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prime-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Moraxyc wants to merge this PR.
 
-diff --git a/pkgs/by-name/pr/prime-server/package.nix b/pkgs/by-name/pr/prime-server/package.nix
-index 61f661c44e07..0a28665b0926 100644
---- a/pkgs/by-name/pr/prime-server/package.nix
-+++ b/pkgs/by-name/pr/prime-server/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "prime-server";
--  version = "0.13.2";
-+  version = "0.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "kevinkreiser";
-     repo = "prime_server";
-     tag = finalAttrs.version;
--    hash = "sha256-xceTw7vfnT/k/yT60/jrwXxPBV3hQrPz/3RMLXwkLms=";
-+    hash = "sha256-GbqmEFLI+LHBpbkVDvYAl2PP/Nsb+mXZijzWwr3lDDk=";
-     fetchSubmodules = true;
-   };
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
