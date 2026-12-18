@@ -1,44 +1,28 @@
-From: "Marc Jakobi" <marc@jakobi.dev>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neovim-unwrapped: apply CVE-2026-152809.patch
-Date: Fri, 18 Dec 2026 10:18:02 +0000
-Message-ID: <604136.patch.b2742d75a054@nixpkgs.nixlore.dev>
-In-Reply-To: <604136@nixpkgs.nixlore.dev>
-References: <604136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] portable `argv` construction
+Date: Fri, 18 Dec 2026 10:33:37 +0000
+Message-ID: <583340.rc4976188520@nixpkgs.nixlore.dev>
+In-Reply-To: <583340.patch.427a5835e1ed@nixpkgs.nixlore.dev>
+References: <583340@nixpkgs.nixlore.dev> <583340.patch.427a5835e1ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604136/commits/b2742d75a0546e03ea9f86802c37400c4dea8c53
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583340#discussion_r4976188520
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218103337.NOpjRiFn98xCRKTZyvGcU5U66Z__fxsDD2aCq7JbSMY@z>
 
-Not-cherry-picked-because: neovim-unwrapped on master is on 0.13
----
- pkgs/by-name/ne/neovim-unwrapped/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> diff --git a/modules/generic/pkgs/by-name/gh/ghostunnel/commands/ghostunnel.nix b/modules/generic/pkgs/by-name/gh/ghostunnel/commands/ghostunnel.nix
+> @@ -0,0 +1,116 @@
+> [...]
+> +    ;
+> +in
+> +{
+> +  imports = [
+> +    # Not `lib.genericModules`: the `lib` module argument may come from a
+> +    # different Nixpkgs version than this file.
+> +    ../../../../../../../lib/modules/generic/assertions.nix
+> +    (lib.modules.importApply ../../../../../../../lib/modules/generic/command-line.nix {
 
-diff --git a/pkgs/by-name/ne/neovim-unwrapped/package.nix b/pkgs/by-name/ne/neovim-unwrapped/package.nix
-index 05977ae5accb..dc457a64c8b4 100644
---- a/pkgs/by-name/ne/neovim-unwrapped/package.nix
-+++ b/pkgs/by-name/ne/neovim-unwrapped/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   cmake,
-   gettext,
-   libuv,
-@@ -121,6 +122,12 @@ stdenv.mkDerivation (
-       # necessary so that nix can handle `UpdateRemotePlugins` for the plugins
-       # it installs. See https://github.com/neovim/neovim/issues/9413.
-       ./system_rplugin_manifest.patch
-+
-+      # CVE-2026-152809
-+      (fetchpatch {
-+        url = "https://github.com/neovim/neovim/commit/ec234193ef0bec3f17ee133a8bf8f32eaa5ff39b.patch";
-+        hash = "sha256-w6HeJt0jqjpbXaziX/Wjoy+6UyvS+16WZn++8CYTjPo=";
-+      })
-     ];
- 
-     inherit lua;
+I completely understand your reasoning. Unfortunately, it’s quite difficult to adapt to this style of programming—especially when we’re working within `nixpkgs`. I think it would be much simpler if we just imported the main `lib` module from `nixpkgs` as `lib`—or, to be even more declarative, as (`libStd` /`libNixpkgs`). We could then pull in any other library modules from wherever else they might reside with other names (`libGhostunnel` fore exampel). That way, it’s clear what’s going on. Relying on file paths can easily lead to confusion—especially since we’re in a Linux environment, where someone might think: "Going up six directories just to dive back down into three others is way too cumbersome; I’ll just create a hard link!" You really don’t want your code structure to encourage people to resort to—how should I put this?—a kind of "dangerous pragmatism.". Even if this is a perfectly normal way of doing things among Nix programmers, it leaves me with an uneasy feeling. :/
