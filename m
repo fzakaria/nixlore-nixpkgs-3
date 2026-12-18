@@ -1,39 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.comet-ml: 3.59.0 -> 3.59.1
-Date: Fri, 18 Dec 2026 11:13:13 +0000
-Message-ID: <604162.patch.202241729baf@nixpkgs.nixlore.dev>
-In-Reply-To: <604162@nixpkgs.nixlore.dev>
-References: <604162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pylibacl: 0.7.3 -> 0.8.0
+Date: Fri, 18 Dec 2026 11:13:14 +0000
+Message-ID: <604107.c7838679510@nixpkgs.nixlore.dev>
+In-Reply-To: <604107@nixpkgs.nixlore.dev>
+References: <604107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604162/commits/202241729baf5df7d9eb04f6bf665cc1dc4e3ef6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604107#issuecomment-7838679510
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/comet-ml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The failures are flaky on github actions, on a slightly more powerful machine they ran fine.
 
-diff --git a/pkgs/development/python-modules/comet-ml/default.nix b/pkgs/development/python-modules/comet-ml/default.nix
-index aecf7ddf7491..f3c25e49cf8e 100644
---- a/pkgs/development/python-modules/comet-ml/default.nix
-+++ b/pkgs/development/python-modules/comet-ml/default.nix
-@@ -24,14 +24,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "comet-ml";
--  version = "3.59.0";
-+  version = "3.59.1";
-   pyproject = true;
- 
-   # No GitHub repository
-   src = fetchPypi {
-     pname = "comet_ml";
-     inherit (finalAttrs) version;
--    hash = "sha256-8CtDrUFXXVOPgypGKyP8BzA6A6PjG7tDONclvXHOK0o=";
-+    hash = "sha256-o6kVFo6j9ymmsOBbMX1syi02V6jmsnrw5h6nPnrbEDc=";
-   };
- 
-   build-system = [
+#### [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 65eb235809627158dade6996c6fe63d349355b14 → 51e6424583963bd646ea44f50d16fefa77e6587a
+
+Expand this for more info
+
+To reproduce this, run:
+```sh
+npb -s x86_64-linux --base 65eb235809627158dade6996c6fe63d349355b14 --head 0c7e5c3cc0021f6e2a122b141430b6dda1594f13 --patch 0c7e5c3cc0021f6e2a122b141430b6dda1594f13...51e6424583963bd646ea44f50d16fefa77e6587a
+```
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `x86_64-linux`
+
+✅ → ✅ · 22 packages (21 unique)
+- `bup`
+- `datalad-gooey`
+- `datalad`
+- `git-annex-metadata-gui`
+- `git-annex` = `haskellPackages.git-annex`
+- `python313Packages.datalad-core`
+- `python313Packages.datalad-gooey`
+- `python313Packages.datalad-next`
+- `python313Packages.datalad`
+- `python313Packages.git-annex-adapter`
+- `python313Packages.heudiconv`
+- `python313Packages.pylibacl`
+- `python314Packages.datalad-core`
+- `python314Packages.datalad-gooey`
+- `python314Packages.datalad-next`
+- `python314Packages.datalad`
+- `python314Packages.git-annex-adapter`
+- `python314Packages.heudiconv`
+- `python314Packages.pylibacl`
+- `rdiff-backup`
+- `sc-controller`
