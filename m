@@ -1,15 +1,19 @@
-From: "dmfrpro" <dmfrpro@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fastrpc: init at 1.0.10
-Date: Fri, 18 Dec 2026 17:20:34 +0000
-Message-ID: <595228.r6414879930@nixpkgs.nixlore.dev>
-In-Reply-To: <595228@nixpkgs.nixlore.dev>
-References: <595228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srecord: remove optional libgcrypt option
+Date: Fri, 18 Dec 2026 17:20:38 +0000
+Message-ID: <604268.r6414925097@nixpkgs.nixlore.dev>
+In-Reply-To: <604268@nixpkgs.nixlore.dev>
+References: <604268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595228#pullrequestreview-6414879930
-X-GitHub-Login: dmfrpro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604268#pullrequestreview-6414925097
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Thanks!
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
