@@ -1,44 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trdl-client: 0.14.2 -> 0.15.0
-Date: Fri, 18 Dec 2026 13:08:24 +0000
-Message-ID: <604205.patch.35b5c1e692a7@nixpkgs.nixlore.dev>
-In-Reply-To: <604205@nixpkgs.nixlore.dev>
-References: <604205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.libktorrent: switch from libgcrypt to openssl
+Date: Fri, 18 Dec 2026 13:08:26 +0000
+Message-ID: <604198.c7841287493@nixpkgs.nixlore.dev>
+In-Reply-To: <604198@nixpkgs.nixlore.dev>
+References: <604198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604205/commits/35b5c1e692a7614e54a6ee41f9d3f569a18b635c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604198#issuecomment-7841287493
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/trdl-client/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tr/trdl-client/package.nix b/pkgs/by-name/tr/trdl-client/package.nix
-index e3515f4488db..7a3b16123f50 100644
---- a/pkgs/by-name/tr/trdl-client/package.nix
-+++ b/pkgs/by-name/tr/trdl-client/package.nix
-@@ -6,18 +6,18 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "trdl-client";
--  version = "0.14.2";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "werf";
-     repo = "trdl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-T1c8mfcLw5p3YvGrW5tTqpX1aACrNsX2COsTsqiuDX8=";
-+    hash = "sha256-zDgqMvaU/WyRPLSHswOOlOxDeO7bNbGrYJ2uudpAxoI=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/client";
- 
--  vendorHash = "sha256-MEcoHb3EPDiag3AiBnYvgYN4EJdF1cURH1rmMT3EDw0=";
-+  vendorHash = "sha256-j764hDJibcRHdmMhm4jz91J7xsvpHaQxTKByvaUVDNo=";
- 
-   subPackages = [ "cmd/trdl" ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 604198`
+Commit: [`426a000dc15346d799cf91b7406e3259f647ef2e`](https://github.com/NixOS/nixpkgs/commit/426a000dc15346d799cf91b7406e3259f647ef2e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/426a000dc15346d799cf91b7406e3259f647ef2e..pull/604198/head))
+Merge: [`33a4e72feb8ebc84e48280e35ad8c7ca1c1575b7`](https://github.com/NixOS/nixpkgs/commit/33a4e72feb8ebc84e48280e35ad8c7ca1c1575b7)
+
+Triggered by @Letgamer (62446107)
+Logs: https://github.com/Letgamer/nixpkgs-review-gha/actions/runs/50298570697/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- kdePackages.libktorrent
+- kdePackages.kget
+- kdePackages.ktorrent
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- kdePackages.libktorrent
+- kdePackages.kget
+- kdePackages.ktorrent
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
