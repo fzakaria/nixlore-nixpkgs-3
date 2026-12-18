@@ -1,38 +1,67 @@
-From: "cybardev" <cybardev@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyrefly: 1.4.1 -> 1.5.2
-Date: Sat, 12 Dec 2026 17:58:15 +0000
-Message-ID: <595980.rc4899808874@nixpkgs.nixlore.dev>
-In-Reply-To: <595980.patch.76deb4b96a6c@nixpkgs.nixlore.dev>
-References: <595980@nixpkgs.nixlore.dev> <595980.patch.76deb4b96a6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] t3code: provide browser libraries for runtime
+Date: Fri, 18 Dec 2026 19:22:43 +0000
+Message-ID: <604362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595980#discussion_r4899808874
-X-GitHub-Login: cybardev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604362
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212175815.175wGKiHI8UYA7Kq3Glp14L-gNtH_PdgbO_dL-0KRXY@z>
+Message-ID: <20261218192243.y-wnGdKKzLELmX0xvUYP-L3xq6HJRlMBAW1Qt8JsVKU@z>
 
-> diff --git a/pkgs/by-name/py/pyrefly/package.nix b/pkgs/by-name/py/pyrefly/package.nix
-> @@ -14,18 +14,18 @@
-> [...]
-> -    hash = "sha256-hzHMT9xZnBT8tYt7JeJd4dglCKmOc/2sfJmPHI2o4uU=";
-> +    hash = "sha256-JcA/UGve8s0BjRj88NfE71ePvGTBNXtgqXkS66mfFkA=";
->    };
->  
->    buildAndTestSubdir = "pyrefly";
->  
-> -  cargoHash = "sha256-PQ4O4gBDXouiKaBgH7RFrWSdM9gcBFBGJxcSA+n/BwI=";
-> +  cargoHash = "sha256-cA/eaPjPaifQ8/Di7d949nKHJieuqVbytDeGYfgP/Uk=";
+An agent encountered this error while trying to preview a graph it was trying to render using T3Code's native tooling.
+```json
+{
+  "error": {
+    "_tag": "OrchestratorMcpFailure",
+    "operation": "preview",
+    "failureCount": 1,
+    "message": "This host is missing libraries T3's browser needs (libglib-2.0.so.0, libgobject-2.0.so.0, libnspr4.so, libnss3.so, libnssutil3.so, libgio-2.0.so.0, libatk-1.0.so.0, libatk-bridge-2.0.so.0, libdbus-1.so.3, libX11.so.6, libXcomposite.so.1, libXdamage.so.1, libXext.so.6, libXfixes.so.3, libXrandr.so.2, libgbm.so.1, libexpat.so.1, libxcb.so.1, libxkbcommon.so.0, libudev.so.1, libasound.so.2, libatspi.so.0). Run `sudo env \"PATH=$PATH\" t3 browser setup --base-dir /home/perchun/.t3` on the host to install them, then try again."
+  }
+}
+```
+The graph itself was rendered fine though
 
-i tried this and it built separately outside nixpkgs, so hoping it'll work here too:
-```diff
-- sha256-cA/eaPjPaifQ8/Di7d949nKHJieuqVbytDeGYfgP/Uk=
-+ sha256-Os55Le0/1SMholggBpzgf2P+BQHW4Br5+l19gInK9+4=
-```
-got it from `nixpkgs-review pr 595980`:
-```
-error: hash mismatch in fixed-output derivation '/nix/store/ynwiqncca2fqzf5fv94iz0n0icmq1sbp-pyrefly-1.5.2-vendor-staging.drv':
-         specified: sha256-cA/eaPjPaifQ8/Di7d949nKHJieuqVbytDeGYfgP/Uk=
-            got:    sha256-Os55Le0/1SMholggBpzgf2P+BQHW4Br5+l19gInK9+4=
-```
+https://github.com/user-attachments/assets/a5667703-85d2-4e57-acc1-b02a024bd358
+
+(only code) Assisted-by: Codex <GPT-6.3 Astra>
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604362
+base-commit: 8ac91319e85142e36882c2bd7188850690198c97
