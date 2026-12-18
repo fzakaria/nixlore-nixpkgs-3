@@ -1,30 +1,27 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpd-notification: correct updateScript
-Date: Fri, 18 Dec 2026 21:25:47 +0000
-Message-ID: <604415@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/acme: create a symlink from cert back to account
+Date: Fri, 18 Dec 2026 22:33:14 +0000
+Message-ID: <604433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604415
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604433
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218212547.BfIit3xNGN_O2Z0X-2InzgMlFmiG_wSbDYmKX-TEL9s@z>
+
+This allows discovering which account is used for which cert, which in turn allows distinguishing used from unused accounts in the upcoming conflict resolution scenarios around key type changes which result in the same (email, server) tuple.
 
 ## Things done
-
-stops bogus update pr's like https://github.com/NixOS/nixpkgs/pull/604409
-
-i thought i checked this beforehand, guess not. sorry!
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -50,5 +47,5 @@ i thought i checked this beforehand, guess not. sorry!
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604415
-base-commit: c844d89920931dd83152366a8ea629834b0ac7b8
+GitHub: https://github.com/NixOS/nixpkgs/pull/604433
+base-commit: 540fd70402c64abbc3957d088fe94a139193dbc7
