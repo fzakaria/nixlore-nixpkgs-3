@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cppcheck: 2.22.0 -> 2.23.0 (re-enable pcre support)
-Date: Fri, 18 Dec 2026 21:10:07 +0000
-Message-ID: <604334.merged.1797628207@nixpkgs.nixlore.dev>
-In-Reply-To: <604334@nixpkgs.nixlore.dev>
-References: <604334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-twitter: init at 26.12
+Date: Fri, 18 Dec 2026 21:10:09 +0000
+Message-ID: <603360.reopened.1797628209@nixpkgs.nixlore.dev>
+In-Reply-To: <603360@nixpkgs.nixlore.dev>
+References: <603360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604334
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603360
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ed1442bad4c02ecda785e84b8e3f1055bba8f96.
+Reopened.
