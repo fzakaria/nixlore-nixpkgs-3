@@ -1,38 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.types-markdown: 3.11.4.20261206 -> 3.11.4.20261217
-Date: Fri, 18 Dec 2026 18:47:28 +0000
-Message-ID: <604347.patch.505b29a03270@nixpkgs.nixlore.dev>
-In-Reply-To: <604347@nixpkgs.nixlore.dev>
-References: <604347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vikunja: 2.8.0 -> 2.9.1
+Date: Fri, 18 Dec 2026 18:47:36 +0000
+Message-ID: <604335.c7850126967@nixpkgs.nixlore.dev>
+In-Reply-To: <604335@nixpkgs.nixlore.dev>
+References: <604335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604347/commits/505b29a03270acd9e67e8fbefa72b417ffcde3ba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604335#issuecomment-7850126967
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-markdown/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/types-markdown/default.nix b/pkgs/development/python-modules/types-markdown/default.nix
-index 46806355cc04..d3973fb03c7b 100644
---- a/pkgs/development/python-modules/types-markdown/default.nix
-+++ b/pkgs/development/python-modules/types-markdown/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "types-markdown";
--  version = "3.11.4.20261206";
-+  version = "3.11.4.20261217";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "types_markdown";
-     inherit (finalAttrs) version;
--    hash = "sha256-vMSVKWJYc2/Gat47VcwXkauCNNPegnJSTCUoFHIsUrw=";
-+    hash = "sha256-lJwN0zk/ZFMUp1ryq30Glha3fYun2yVA8GYYXwKSDAY=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604335 --additional-package vikunja.tests`
+Commit: `fdfcf4c53f0be70599d0c9a5a9fd4cd482db7776`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- vikunja.tests.vikunja
+
+  ✅ 2 packages built:
+
+- vikunja
+- vikunja-desktop
+
+---
+### `aarch64-linux`
+
+  ❌ 1 package failed to build:
+
+- vikunja.tests.vikunja
+
+  ✅ 2 packages built:
+
+- vikunja
+- vikunja-desktop
+
+---
+
+vikunja.tests.vikunja
+<pre>    ^
+  File &quot;/nix/store/7byszk117ra2gfb6xh76m956vdfz9kfx-nixos-test-driver-1.1/lib/python3.14/site-packages/test_driver/machine/__init__.py&quot;, line 497, in systemctl
+    return self.execute(self._systemctl_command(q, user))
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/nix/store/7byszk117ra2gfb6xh76m956vdfz9kfx-nixos-test-driver-1.1/lib/python3.14/site-packages/test_driver/machine/__init__.py&quot;, line 996, in execute
+    return self._execute(
+           ~~~~~~~~~~~~~^
+        command=command,
+        ^^^^^^^^^^^^^^^^
+    ...&lt;2 lines&gt;...
+        timeout=as_timedelta(timeout) if timeout is not None else None,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File &quot;/nix/store/7byszk117ra2gfb6xh76m956vdfz9kfx-nixos-test-driver-1.1/lib/python3.14/site-packages/test_driver/machine/__init__.py&quot;, line 1285, in _execute
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File &quot;/nix/store/7byszk117ra2gfb6xh76m956vdfz9kfx-nixos-test-driver-1.1/lib/python3.14/site-packages/test_driver/machine/__init__.py&quot;, line 1446, in connect
+    raise RuntimeError(&quot;Shell did not start in time&quot;)
+RuntimeError: Shell did not start in time</pre>
