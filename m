@@ -1,22 +1,110 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "Rishab Garg" <mail@rishab-garg.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/etc: Deterministic NixOS rw-etc mount ordering
-Date: Wed, 30 Dec 2026 12:59:45 +0000
-Message-ID: <570131.r6560530724@nixpkgs.nixlore.dev>
-In-Reply-To: <570131@nixpkgs.nixlore.dev>
-References: <570131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jellyfin-mpv-shim: support darwin
+Date: Fri, 18 Dec 2026 02:32:57 +0000
+Message-ID: <604033.patch.df15fd0d4231@nixpkgs.nixlore.dev>
+In-Reply-To: <604033@nixpkgs.nixlore.dev>
+References: <604033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570131#pullrequestreview-6560530724
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604033/commits/df15fd0d4231eff5511ec6d517849fdcdf999226
+X-GitHub-Login: RisGar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Co-authored-by: Connor Grady <50903811+connor-grady@users.noreply.github.com>
+---
+ pkgs/by-name/je/jellyfin-mpv-shim/package.nix | 41 +++++++++++--------
+ 1 file changed, 23 insertions(+), 18 deletions(-)
 
-LGTM.
-
-The only thing I was thinking, is that we should probably add `/.rw-etc` to `pathsNeededForBoot` in `nixos/lib/utils.nix`, next to `/etc`, to make sure that it always gets mounted in initrd if it exists.
-Could you add that as a separate commit?
-
-Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
+diff --git a/pkgs/by-name/je/jellyfin-mpv-shim/package.nix b/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
+index 38ced4556577..601c55ea9e8f 100644
+--- a/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
++++ b/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
+@@ -4,6 +4,7 @@
+   fetchPypi,
+   gobject-introspection,
+   mpv-unwrapped,
++  stdenv,
+   wrapGAppsHook3,
+ }:
+ python3Packages.buildPythonApplication (finalAttrs: {
+@@ -18,9 +19,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     hash = "sha256-GAdTaLM+Lb0RKcAzdlU3c9aEttv9533M7dyvQAbKezk=";
+   };
+ 
+-  nativeBuildInputs = [
+-    wrapGAppsHook3
++  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+     gobject-introspection
++    wrapGAppsHook3
+   ];
+ 
+   build-system = with python3Packages; [ setuptools ];
+@@ -28,20 +29,24 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   # only pinned for its CA bundle
+   pythonRemoveDeps = [ "certifi" ];
+ 
+-  dependencies = with python3Packages; [
+-    jellyfin-apiclient-python
+-    python3Packages.mpv
+-    pillow
+-    pygobject3
+-    python-mpv-jsonipc
+-    requests
++  dependencies =
++    with python3Packages;
++    [
++      jellyfin-apiclient-python
++      python3Packages.mpv
++      pillow
++      python-mpv-jsonipc
++      requests
+ 
+-    # systray dependency
+-    pystray
++      # systray dependency
++      pystray
+ 
+-    # discord rich presence dependency
+-    pypresence
+-  ];
++      # discord rich presence dependency
++      pypresence
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      pygobject3
++    ];
+ 
+   postPatch = ''
+     substituteInPlace jellyfin_mpv_shim/conf.py \
+@@ -52,7 +57,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       --replace-fail '"python-mpv>=' '"mpv>='
+   '';
+ 
+-  postInstall = ''
++  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+     install -Dm644 -t "$out"/share/applications jellyfin_mpv_shim/integration/com.github.iwalton3.jellyfin-mpv-shim.desktop
+     install -Dm644 -t "$out"/share/metainfo jellyfin_mpv_shim/integration/com.github.iwalton3.jellyfin-mpv-shim.appdata.xml
+     for s in 16 32 48 64 128 256; do
+@@ -69,10 +74,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   ];
+ 
+   # needed for pystray to access appindicator using GI
+-  preFixup = ''
++  preFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+     makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+   '';
+-  dontWrapGApps = true;
++  dontWrapGApps = stdenv.hostPlatform.isLinux;
+ 
+   pythonImportsCheck = [ "jellyfin_mpv_shim" ];
+ 
+@@ -104,6 +109,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       jojosch
+     ];
+     mainProgram = "jellyfin-mpv-shim";
+-    platforms = lib.platforms.linux;
++    platforms = with lib.platforms; darwin ++ linux;
+   };
+ })
