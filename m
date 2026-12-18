@@ -1,32 +1,16 @@
-From: "whispers" <vcs@whispers.systems>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] lixPackageSets.latest: 2.95 -> 2.96
-Date: Tue, 15 Dec 2026 22:23:43 +0000
-Message-ID: <602979.patch.2119b01c7e9d@nixpkgs.nixlore.dev>
-In-Reply-To: <602979@nixpkgs.nixlore.dev>
-References: <602979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jactionlint: 2.7.1 -> 3.0.0; rename to arbitre
+Date: Fri, 18 Dec 2026 03:16:53 +0000
+Message-ID: <604031.c7828950092@nixpkgs.nixlore.dev>
+In-Reply-To: <604031@nixpkgs.nixlore.dev>
+References: <604031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602979/commits/2119b01c7e9d60feb5e7e1a0629cddbd89986001
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604031#issuecomment-7828950092
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215222343.w77vcRIdVV5khLpfYEU9iY8TnPwEJ7TJGna0ZJF1h6o@z>
+Message-ID: <20261218031653.H7h3UKz7_Z2dt3GjZHiGAU45pQAnwWe3Fgrv9CUi4Hk@z>
 
----
- pkgs/tools/package-management/lix/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
-index f6138a5c8053..c7ca1d17da77 100644
---- a/pkgs/tools/package-management/lix/default.nix
-+++ b/pkgs/tools/package-management/lix/default.nix
-@@ -209,7 +209,7 @@ lib.makeExtensible (
-       };
-     };
- 
--    latest = self.lix_2_95;
-+    latest = self.lix_2_96;
- 
-     stable = self.lix_2_95;
- 
+https://github.com/user-attachments/assets/0702b0d2-9b1d-4e53-b6e5-5bdf6bb6fa09
