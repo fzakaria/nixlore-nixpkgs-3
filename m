@@ -1,55 +1,42 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-authentication-service: fix build with rust 1.98
-Date: Fri, 18 Dec 2026 14:18:32 +0000
-Message-ID: <604226@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-authentication-service: fix build with rust 1.98
+Date: Fri, 18 Dec 2026 14:18:33 +0000
+Message-ID: <604226.patch.808eb7446546@nixpkgs.nixlore.dev>
+In-Reply-To: <604226@nixpkgs.nixlore.dev>
+References: <604226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604226/commits/808eb7446546e46c52f955db364684a60fda44cc
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes
-```
-error[E0658]: use of unstable library feature `result_option_map_or_default`
-```
+Fixes error[E0658]: use of unstable library feature `result_option_map_or_default`
+
 Not-cherry-picked-because: Different default Rust version on master
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604226
-base-commit: cdf487cd57026defcea0079f7ec0f388917b27fa
+ pkgs/by-name/ma/matrix-authentication-service/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ma/matrix-authentication-service/package.nix b/pkgs/by-name/ma/matrix-authentication-service/package.nix
+index 01b33f34612e..0a5ac9c48511 100644
+--- a/pkgs/by-name/ma/matrix-authentication-service/package.nix
++++ b/pkgs/by-name/ma/matrix-authentication-service/package.nix
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  rustPackages_1_97,
++  rustPackages_1_98,
+   fetchFromGitHub,
+   fetchPnpmDeps,
+   pnpm_11,
+@@ -20,7 +20,7 @@
+ let
+   pnpm = pnpm_11;
+ in
+-rustPackages_1_97.rustPlatform.buildRustPackage (finalAttrs: {
++rustPackages_1_98.rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "matrix-authentication-service";
+   version = "1.31.0";
+ 
