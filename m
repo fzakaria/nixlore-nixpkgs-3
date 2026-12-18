@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/92] [nixos-26.11] mitmproxy: 12.3.1 -> 12.3.2
-Date: Fri, 18 Dec 2026 21:38:52 +0000
-Message-ID: <604396.closed.1797629932@nixpkgs.nixlore.dev>
+Date: Fri, 18 Dec 2026 21:38:54 +0000
+Message-ID: <604396.reopened.1797629934@nixpkgs.nixlore.dev>
 In-Reply-To: <604396@nixpkgs.nixlore.dev>
 References: <604396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
