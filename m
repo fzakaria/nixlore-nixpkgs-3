@@ -1,62 +1,55 @@
-From: "Wolfgang Meier" <womeier@posteo.de>
+From: "grubmeshi" <grubmeshi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] rocqPackages.CertiRocq: use rocq-core for Dune packages
-Date: Fri, 18 Dec 2026 10:28:05 +0000
-Message-ID: <604141.patch.01d77c5a1226@nixpkgs.nixlore.dev>
-In-Reply-To: <604141@nixpkgs.nixlore.dev>
-References: <604141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] meshstack-cli: 0.10.0 -> 0.13.0
+Date: Fri, 18 Dec 2026 10:44:27 +0000
+Message-ID: <604147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604141/commits/01d77c5a12267c0d7b885798e78cdd9923a49a20
-X-GitHub-Login: womeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604147
+X-GitHub-Login: grubmeshi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261218104427.QqUv5CEgc72Lsn1sXG7izohPpUZiwMDxHd4NKr4tPEg@z>
+
+## Things done
+
+I want to backport the version bumps for the meshstack-cli package here, as this package is under heavy development mainly by myself (see [releases](https://github.com/meshcloud/meshstack-cli/releases)) and the jump from 0.10.0 to 0.13.0 is quite worthwhile to have backported,
+so our other public repository can use stable nix channel only, see [here](https://github.com/meshcloud/building-block-runner/commit/8301c3b09e49153a2c9bc1c42d830f8237f75924).
+
+I'm the main maintainer for that CLI and the nixpkg here, and I hope that this backport is ok for you. Otherwise, let me know.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/development/rocq-modules/CertiRocq/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/rocq-modules/CertiRocq/default.nix b/pkgs/development/rocq-modules/CertiRocq/default.nix
-index 5ff0c7093ac6..8316fb22a5f9 100644
---- a/pkgs/development/rocq-modules/CertiRocq/default.nix
-+++ b/pkgs/development/rocq-modules/CertiRocq/default.nix
-@@ -1,8 +1,8 @@
- {
-   lib,
-   callPackage,
--  mkCoqDerivation,
--  coq,
-+  mkRocqDerivation,
-+  rocq-core,
-   clang,
-   gmp,
-   compcert,
-@@ -26,7 +26,7 @@ let
-     in
-     lib.switch
-       [
--        coq.coq-version
-+        rocq-core.rocq-version
-         compcert.version
-         wasmcert.version
-       ]
-@@ -45,7 +45,7 @@ let
- 
-   mkPackage =
-     pname: description: args:
--    mkCoqDerivation (
-+    mkRocqDerivation (
-       {
-         inherit pname version defaultVersion;
-         owner = "CertiRocq";
-@@ -113,8 +113,8 @@ let
-       compiler
-       checker
-     ];
--    buildInputs = [ coq.ocamlPackages.cmdliner ];
--    # The executable has no coq/user-contrib tree for mkCoqDerivation to relocate.
-+    buildInputs = [ rocq-core.ocamlPackages.cmdliner ];
-+    # The executable has no coq/user-contrib tree for mkRocqDerivation to relocate.
-     installPhase = ''
-       runHook preInstall
-       dune install --prefix=$out --libdir "$OCAMLFIND_DESTDIR" rocq-certirocq-cli
+GitHub: https://github.com/NixOS/nixpkgs/pull/604147
+base-commit: 5744e69f7197f984c43848f7d59eae4afc7a2787
