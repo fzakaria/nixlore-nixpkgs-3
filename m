@@ -1,13 +1,13 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.cantarell-fonts: fix build
-Date: Fri, 18 Dec 2026 12:21:45 +0000
-Message-ID: <604059.c7840207022@nixpkgs.nixlore.dev>
-In-Reply-To: <604059@nixpkgs.nixlore.dev>
-References: <604059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] djv and dependencies update, add VuiMuich to maintainers
+Date: Fri, 18 Dec 2026 12:22:49 +0000
+Message-ID: <604187.c7840231370@nixpkgs.nixlore.dev>
+In-Reply-To: <604187@nixpkgs.nixlore.dev>
+References: <604187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604059#issuecomment-7840207022
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604187#issuecomment-7840231370
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 604059 --package cantarell-fonts --package pkgsStatic.cantarell-fonts`
-Commit: `1514bbed1938cd79d192a7e9bb0f1d9c61e883ce`
+Command: `nixpkgs-review pr 604187`
+Commit: `392e465ddc3e996a93e397a7964385667c8f701c`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  ✅ 4 packages built:
 
-- cantarell-fonts
-- pkgsStatic.cantarell-fonts
+- feather-tk
+- subprocess-h
+- djv
+- tlrender
