@@ -1,15 +1,15 @@
-From: "saadndm" <saadndm@users.noreply.github.com>
+From: "pta2002" <pta2002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oneclient{,-unwrapped}: init at 2.16.0
-Date: Fri, 18 Dec 2026 16:09:55 +0000
-Message-ID: <545530.c7846056826@nixpkgs.nixlore.dev>
-In-Reply-To: <545530@nixpkgs.nixlore.dev>
-References: <545530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [Backport release-26.05] qui: 1.26.0 -> 1.36.1
+Date: Fri, 18 Dec 2026 16:10:08 +0000
+Message-ID: <592503.c7846062928@nixpkgs.nixlore.dev>
+In-Reply-To: <592503@nixpkgs.nixlore.dev>
+References: <592503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545530#issuecomment-7846056826
-X-GitHub-Login: saadndm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592503#issuecomment-7846062928
+X-GitHub-Login: pta2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since OneClient now supports any MC version and modloader, I have split into wrapped and unwrapped packages following prismlauncher's structure.
+26.05 is unmaintained, so closing this.
