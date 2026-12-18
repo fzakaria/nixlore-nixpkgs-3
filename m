@@ -1,23 +1,37 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fakiolinho" <fakiolinho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redland:update callers to librdf_redland
-Date: Thu, 24 Dec 2026 18:45:28 +0000
-Message-ID: <606384.rc5049290581@nixpkgs.nixlore.dev>
-In-Reply-To: <606384.rc5048375151@nixpkgs.nixlore.dev>
-References: <606384@nixpkgs.nixlore.dev> <606384.rc5048375151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] pq-doctor: init at 0.53.0
+Date: Fri, 18 Dec 2026 16:20:33 +0000
+Message-ID: <604279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606384#discussion_r5049290581
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604279
+X-GitHub-Login: fakiolinho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224184528.Qn8c6vfyAbwToUsX-_u7YSmOCLNuJy4aJHPkJhoK62M@z>
+Message-ID: <20261218162033.1oUHJpRsqCf7C5Q5x9pdzD8OSWnAC1ydAcqWzT1L4Is@z>
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -2511,6 +2511,7 @@ mapAliases {
->    recapp = throw "'recapp' is unmaintained and has been removed"; # Added 2026-05-25
->    recurseIntoAttrs = warnAlias "'recurseIntoAttrs' has been removed from pkgs, use `lib.recurseIntoAttrs` instead" lib.recurseIntoAttrs; # Added 2025-10-30
->    redict = throw "'redict' has been removed due to lack of nixpkgs maintenance and a slow upstream development pace. Consider using 'valkey'."; # Added 2025-10-16
-> +  redland = librdf_redland; # Added 2018-04-25
+## Description
 
-I certainly did not mean to introduce even more aliases.
+Adds `pq-doctor` 0.24.0, an open-source post-quantum readiness audit CLI:
+
+- Audits TLS, SSH, outbound runtimes, databases, tunnels, containers, Kubernetes services and cloud accounts for negotiated hybrid ML-KEM key exchange, signature algorithms and certificate keys.
+- Emits CycloneDX 1.6 CBOMs (`--cbom`), validated against the official CycloneDX 1.6 schema in upstream CI.
+- Prints a per-layer verdict and a fix plan (`heal`); changes nothing itself.
+- Builds from source with `rustPlatform.buildRustPackage`, uses nixpkgs' `aws-lc`, and installs the binary, bash/fish/zsh completions and the man page.
+
+Upstream: https://github.com/fakiolinho/pq-doctor · https://fakiolinho.github.io/pq-doctor/
+
+## Changes
+
+- `pkgs/by-name/pq/pq-doctor/package.nix`
+- `maintainers/maintainer-list.nix`: adds `fakiolinho` (GitHub ID 2962687)
+
+## Testing
+
+- Upstream CI runs the full test suite on Linux, macOS and Windows for v0.24.0.
+- `nix-build -A pq-doctor` was run in an `aarch64-linux` `nixos/nix` container; the build phase succeeded and the test suite ran. `inetutils` is added to `nativeCheckInputs` because `tests/merge.rs` calls the `hostname` command, which is not in the minimal Nix build PATH.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604279
+base-commit: d510c96839bc8b6c71501af03eb117003a057cc2
