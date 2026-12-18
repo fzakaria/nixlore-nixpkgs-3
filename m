@@ -1,17 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klassy: 6.7.3 -> 6.7.4
-Date: Fri, 18 Dec 2026 02:20:33 +0000
-Message-ID: <603953.r6403692250@nixpkgs.nixlore.dev>
-In-Reply-To: <603953@nixpkgs.nixlore.dev>
-References: <603953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jactionlint: 2.7.1 -> 3.0.0; rename to arbitre
+Date: Fri, 18 Dec 2026 02:20:34 +0000
+Message-ID: <604031.c7827960370@nixpkgs.nixlore.dev>
+In-Reply-To: <604031@nixpkgs.nixlore.dev>
+References: <604031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603953#pullrequestreview-6403692250
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604031#issuecomment-7827960370
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/pull/604031#issuecomment-7827943247 is outdated, a new run is coming
