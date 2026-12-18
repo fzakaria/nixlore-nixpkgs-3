@@ -1,40 +1,39 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.aioquic: 1.3.0 -> 1.7.2
-Date: Fri, 18 Dec 2026 20:42:43 +0000
-Message-ID: <604396.patch.86f00dcbbbad@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.aioquic: 1.7.2 -> 1.9.3
+Date: Fri, 18 Dec 2026 20:42:44 +0000
+Message-ID: <604396.patch.5ab2d7bf3a93@nixpkgs.nixlore.dev>
 In-Reply-To: <604396@nixpkgs.nixlore.dev>
 References: <604396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604396/commits/86f00dcbbbad4fc5f1a3bdb641b4438f1c1c705d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604396/commits/5ab2d7bf3a939b2ab4a68d0c46181774b9bd0976
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/aiortc/aioquic/blob/1.7.2/docs/changelog.rst
-
-(cherry picked from commit 9c93748f208e9ae8d5a3192b2ab5f757fa7d02d3)
+Changelog: https://github.com/aiortc/aioquic/blob/1.9.3/docs/changelog.rst
+(cherry picked from commit cc3fde05447ffce6116294828d68614ae3ffd37f)
 ---
  pkgs/development/python-modules/aioquic/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/aioquic/default.nix b/pkgs/development/python-modules/aioquic/default.nix
-index ce7d3959d24c..d54954d777d9 100644
+index d54954d777d9..43ada44e4da6 100644
 --- a/pkgs/development/python-modules/aioquic/default.nix
 +++ b/pkgs/development/python-modules/aioquic/default.nix
 @@ -15,12 +15,12 @@
  
  buildPythonPackage rec {
    pname = "aioquic";
--  version = "1.3.0";
-+  version = "1.7.2";
+-  version = "1.7.2";
++  version = "1.9.3";
    pyproject = true;
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-KNBwshg+PnmvqdTnvVWJYNDVOuuYvAzwo1iyebp5fJI=";
-+    hash = "sha256-Te98sKaS3BLJlcw5epP0G3jMMLe/B4dpw6O7G6nc82I=";
+-    hash = "sha256-Te98sKaS3BLJlcw5epP0G3jMMLe/B4dpw6O7G6nc82I=";
++    hash = "sha256-+/Urv/hNew/ml/tFJvaGoHg6r/4n4Ozwfr45f3L0TTY=";
    };
  
    build-system = [ setuptools ];
