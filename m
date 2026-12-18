@@ -1,15 +1,27 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ktailctl: 0.22.4 -> 0.23.1
-Date: Fri, 18 Dec 2026 13:53:50 +0000
-Message-ID: <603996.merged.1797602030@nixpkgs.nixlore.dev>
-In-Reply-To: <603996@nixpkgs.nixlore.dev>
-References: <603996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swift: 6.4.2 -> 6.4.4
+Date: Fri, 18 Dec 2026 13:54:02 +0000
+Message-ID: <604038.rc4978310132@nixpkgs.nixlore.dev>
+In-Reply-To: <604038.rc4972973228@nixpkgs.nixlore.dev>
+References: <604038@nixpkgs.nixlore.dev> <604038.rc4972973228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603996
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604038#discussion_r4978310132
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11c17926d1dad7c2129341a2bb8ec20d1cdce8f6.
+> diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-tools-protocols/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-tools-protocols/package.nix
+> @@ -72,6 +72,19 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +      find "''${!outputLib}/lib" -name '*.dylib' \
+> +        -printf "-change\0@rpath/%f\0''${!outputLib}/lib/%f\0"
+> +    )
+> +    while IFS= read -d "" dylib; do
+> +      dylib_name=$(basename "$dylib")
+> +      echo "$dylib: fixing dylib"
+> +      install_name_tool "$dylib" -id "$dylib" "''${args[@]}"
+> +      dylibs+=("$dylib")
+
+I also accumulate an array and do nothing with it. I’d originally planned to do the `-change`s in a separate pass, but then I realized I could do everything all at once.
