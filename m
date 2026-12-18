@@ -1,55 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jactionlint: 2.7.1 -> 3.0.0; rename to arbitre
-Date: Fri, 18 Dec 2026 17:47:22 +0000
-Message-ID: <604031.c7848677822@nixpkgs.nixlore.dev>
-In-Reply-To: <604031@nixpkgs.nixlore.dev>
-References: <604031@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bold: 0.2.0 -> 0.2.0-unstable-2025-07-22
+Date: Fri, 18 Dec 2026 17:48:52 +0000
+Message-ID: <604323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604031#issuecomment-7848677822
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604323
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Zig 0.14 will be removed in https://github.com/NixOS/nixpkgs/pull/602442
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+## Things done
 
-Command: `nixpkgs-review pr 604031`
-Commit: [`3d9ca84ea34f105ea4b6c8b0c07af4fcab900a98`](https://github.com/NixOS/nixpkgs/commit/3d9ca84ea34f105ea4b6c8b0c07af4fcab900a98) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3d9ca84ea34f105ea4b6c8b0c07af4fcab900a98..pull/604031/head))
-Merge: [`cfdecf082f1e8f18f2a00710c07769788faedbc9`](https://github.com/NixOS/nixpkgs/commit/cfdecf082f1e8f18f2a00710c07769788faedbc9)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @Malix-Labs (76160668)
-Logs: https://github.com/Malix-Labs/nixpkgs-review-gha/actions/runs/50349051861/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
-
-- jactionlint
-:white_check_mark: 1 package built:
-
-- arbitre
-
----
-### `aarch64-linux`
-:fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
-
-- jactionlint
-:white_check_mark: 1 package built:
-
-- arbitre
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = true)
-:fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
-
-- jactionlint
-:white_check_mark: 1 package built:
-
-- arbitre
+GitHub: https://github.com/NixOS/nixpkgs/pull/604323
+base-commit: f3ef1e368fc7d94e10c08949b92edf0f846f29c1
