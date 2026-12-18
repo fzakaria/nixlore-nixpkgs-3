@@ -1,38 +1,227 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "Malix - Alix Brunet" <alixbrunetcontact@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jactionlint: 2.7.1 -> 3.0.0; rename to arbitre
-Date: Fri, 18 Dec 2026 02:03:34 +0000
-Message-ID: <604031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jactionlint: 2.7.1 -> 3.0.0; rename to arbitre
+Date: Fri, 18 Dec 2026 02:03:35 +0000
+Message-ID: <604031.patch.e2e0d80be7b9@nixpkgs.nixlore.dev>
+In-Reply-To: <604031@nixpkgs.nixlore.dev>
+References: <604031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604031/commits/e2e0d80be7b927fbc59ac35de7b018557b3e21a6
 X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218020334.WOfyPJZIDyCJkhHlYDHRIRoVvh5d6aUOgNM8Uhj44Zs@z>
 
-https://github.com/jdx/arbitre/releases/tag/v3.0.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-
+Assisted-by: Antigravity (Gemini 4 Neon)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604031
-base-commit: 85cbaf3486d2ca7a497711744cb0322cfdacabe4
+ pkgs/by-name/ar/arbitre/package.nix     | 90 +++++++++++++++++++++++++
+ pkgs/by-name/ja/jactionlint/package.nix | 90 -------------------------
+ pkgs/top-level/aliases.nix              |  1 +
+ 3 files changed, 91 insertions(+), 90 deletions(-)
+ create mode 100644 pkgs/by-name/ar/arbitre/package.nix
+ delete mode 100644 pkgs/by-name/ja/jactionlint/package.nix
+
+diff --git a/pkgs/by-name/ar/arbitre/package.nix b/pkgs/by-name/ar/arbitre/package.nix
+new file mode 100644
+index 000000000000..516204422ccb
+--- /dev/null
++++ b/pkgs/by-name/ar/arbitre/package.nix
+@@ -0,0 +1,90 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  installShellFiles,
++  pkg-config,
++  aws-lc,
++  gitMinimal,
++  nodejs,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "arbitre";
++  version = "3.0.0";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "jdx";
++    repo = "arbitre";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-TpCi0Od2W4hgYvJKS5Bbh4nOI8b4VYq8vy1EiKxNJUg=";
++  };
++
++  cargoHash = "sha256-8mOakZUp2DjlsTi8DaR+UqZZ3EousQkz2fCl4WtQ3Sg=";
++
++  nativeBuildInputs = [
++    installShellFiles
++    pkg-config
++  ];
++
++  buildInputs = [
++    aws-lc
++  ];
++
++  cargoBuildFlags = [ "--package=arbitre" ];
++
++  cargoTestFlags = [
++    "--workspace"
++    "--exclude=arbitre-wasm"
++    "--exclude=xtask"
++  ];
++
++  preCheck = ''
++    export NO_COLOR=1
++  '';
++
++  checkFlags = [
++    # https://github.com/jdx/arbitre/issues/438
++    "--skip=linter::baseline::mode_tests::the_temporary_file_is_private_and_the_mode_is_kept"
++    "--skip=failing_shellcheck_is_an_error"
++    # Needs network access to fetch jdx/workflows
++    "--skip=own_workflows_plan_and_dry_run"
++  ];
++
++  __darwinAllowLocalNetworking = true;
++
++  nativeCheckInputs = [
++    gitMinimal
++    nodejs
++  ];
++
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd arbitre \
++      --bash <($out/bin/arbitre --completion=bash) \
++      --fish <($out/bin/arbitre --completion=fish) \
++      --nushell <($out/bin/arbitre --completion=nu) \
++      --powershell <($out/bin/arbitre --completion=powershell) \
++      --zsh <($out/bin/arbitre --completion=zsh)
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Static checker for GitHub Actions workflow files";
++    homepage = "https://arbitre.jdx.dev";
++    changelog = "https://github.com/jdx/arbitre/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      airrnot
++      malix
++    ];
++    mainProgram = "arbitre";
++  };
++})
+diff --git a/pkgs/by-name/ja/jactionlint/package.nix b/pkgs/by-name/ja/jactionlint/package.nix
+deleted file mode 100644
+index 740254c8a6ac..000000000000
+--- a/pkgs/by-name/ja/jactionlint/package.nix
++++ /dev/null
+@@ -1,90 +0,0 @@
+-{
+-  lib,
+-  buildGoModule,
+-  fetchFromGitHub,
+-  bashInteractive,
+-  gitMinimal,
+-  shellcheck,
+-  versionCheckHook,
+-  nix-update-script,
+-}:
+-
+-buildGoModule (finalAttrs: {
+-  pname = "jactionlint";
+-  version = "2.7.1";
+-  __structuredAttrs = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "jdx";
+-    repo = "jactionlint";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-8WiRyVDq8LoYrEos6hpOpL+8ym3QMnIYzW5BnwaNveg=";
+-  };
+-
+-  vendorHash = "sha256-jf7hKPnaSl4iTYT0mtRRAEmgLKAA/lj0vSVoO9+iOvw=";
+-
+-  ldflags = [
+-    "-s"
+-    "-X"
+-    "github.com/jdx/jactionlint/v${lib.versions.major finalAttrs.version}.version=${finalAttrs.version}"
+-  ];
+-
+-  __darwinAllowLocalNetworking = true;
+-
+-  nativeCheckInputs = [
+-    bashInteractive
+-    gitMinimal
+-    shellcheck
+-  ];
+-
+-  # Some tests need a ".git" directory to find the project root, missing from fetchFromGitHub
+-  preCheck = ''
+-    git init -q
+-  '';
+-
+-  postCheck = ''
+-    rm -rf .git
+-  '';
+-
+-  checkFlags =
+-    let
+-      skippedTests = [
+-        # Golden fixtures embed a zlib-compressed link; the compressed bytes vary by Go version
+-        "TestMainGenerateOK"
+-        "TestMainCheckOK"
+-        "TestMainCheckQuietOK"
+-        "TestUpdateOK"
+-        # Golden fixtures expect the fallback "(devel)" version, but ldflags above sets a real one
+-        "TestLinterFormatErrorMessageInSARIF"
+-        "TestNoFixGoldens"
+-        "TestOnlineCoverageGoldens"
+-        # Golden files list ubuntu-22.04, which GitHub retires on 2027-04-17, and the linter reads the current date
+-        "TestLinterLintError/err/runner_label_concatenation"
+-        "TestLinterLintError/err/runner_labels_latest_conflict"
+-        # Needs real internet access, which the build sandbox does not provide
+-        "TestFetchError/not_found"
+-        "TestFetchRemoteYAML"
+-        "TestWriteOutdatedActionAsJSONL"
+-        "TestDetectNewRelease"
+-        "TestDetectNoRelease/no_new_version.json"
+-        "TestCouldNotFetch"
+-        "TestFetchURL"
+-        "TestOwnWorkflowsPlanAndDryRun"
+-      ];
+-    in
+-    [ "-skip=^${lib.concatStringsSep "$|^" skippedTests}$" ];
+-
+-  doInstallCheck = true;
+-  nativeInstallCheckInputs = [ versionCheckHook ];
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  meta = {
+-    description = "Static checker for GitHub Actions workflow files";
+-    homepage = "https://github.com/jdx/jactionlint";
+-    changelog = "https://github.com/jdx/jactionlint/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ airrnot ];
+-    mainProgram = "jactionlint";
+-  };
+-})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 9a85ee57b5cf..d78a5130f7b1 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1360,6 +1360,7 @@ mapAliases {
+   itpp = throw "itpp has been removed, as it was broken"; # Added 2025-08-25
+   ivette = warnAlias "'ivette' has been renamed to 'frama-c-gui'" frama-c-gui; # Added 2026-07-28
+   jack_rack = throw "'jack_rack' has been removed due to lack of maintenance upstream."; # Added 2025-06-10
++  jactionlint = warnAlias "'jactionlint' has been renamed to 'arbitre'" arbitre; # Added 2026-12-18
+   jami-client = throw "'jami-client' has been renamed to/replaced by 'jami'"; # Converted to throw 2025-10-27
+   jami-client-qt = throw "'jami-client-qt' has been renamed to/replaced by 'jami-client'"; # Converted to throw 2025-10-27
+   jami-daemon = throw "'jami-daemon' has been renamed to/replaced by 'jami.daemon'"; # Converted to throw 2025-10-27
