@@ -1,43 +1,43 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] netbird: 0.85.1 -> 0.85.2
-Date: Fri, 18 Dec 2026 09:24:08 +0000
-Message-ID: <604122.patch.76cd271ba5f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] netbird-dashboard: 2.102.1 -> 2.103.0
+Date: Fri, 18 Dec 2026 09:24:09 +0000
+Message-ID: <604122.patch.6ea2b71acef4@nixpkgs.nixlore.dev>
 In-Reply-To: <604122@nixpkgs.nixlore.dev>
 References: <604122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604122/commits/76cd271ba5f2ebad358df802a1ca90b50c8180ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604122/commits/6ea2b71acef4a794899cb73da72582ae5a0e7f41
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/netbirdio/netbird/compare/v0.85.1...v0.85.2
-
-Changelog: https://github.com/netbirdio/netbird/releases/tag/v0.85.2
+Diff: https://github.com/netbirdio/dashboard/compare/v2.102.1...v2.103.0
 ---
- pkgs/by-name/ne/netbird/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ne/netbird-dashboard/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ne/netbird/package.nix b/pkgs/by-name/ne/netbird/package.nix
-index 53fa73dfa84e..0fee053b052a 100644
---- a/pkgs/by-name/ne/netbird/package.nix
-+++ b/pkgs/by-name/ne/netbird/package.nix
-@@ -78,7 +78,7 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "netbird-${componentName}";
--  version = "0.85.1";
-+  version = "0.85.2";
+diff --git a/pkgs/by-name/ne/netbird-dashboard/package.nix b/pkgs/by-name/ne/netbird-dashboard/package.nix
+index 513271abcf18..aea40390368a 100644
+--- a/pkgs/by-name/ne/netbird-dashboard/package.nix
++++ b/pkgs/by-name/ne/netbird-dashboard/package.nix
+@@ -6,16 +6,16 @@
  
-   __structuredAttrs = true;
+ buildNpmPackage rec {
+   pname = "netbird-dashboard";
+-  version = "2.102.1";
++  version = "2.103.0";
  
-@@ -86,7 +86,7 @@ buildGoModule (finalAttrs: {
+   src = fetchFromGitHub {
      owner = "netbirdio";
-     repo = "netbird";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2YULryoX6N0mqUV6hGZ2ThXb/0i4RPntmjA27CbihCU=";
-+    hash = "sha256-XNaP3e31k7KJhheHUU0s37l9INj3FRqK+N19H1hEYL8=";
+     repo = "dashboard";
+     rev = "v${version}";
+-    hash = "sha256-fh4ePBydV0yAwLlasSbEjUwcxylFJndZfZLYGlG7nxM=";
++    hash = "sha256-0Dblqtl+b2UHqpBN35i1hlG5YdTk0XEBNupPwJM25pU=";
    };
  
-   overrideModAttrs = final: prev: {
+-  npmDepsHash = "sha256-SO5T7cPNx+k+gSVSMIRCIsEYJH0N5be5pWe6Anc6S8w=";
++  npmDepsHash = "sha256-Ug+WBL8kJPwovcx9yKwu3f1m6239Vp7wVHbzY3Gg1Fw=";
+ 
+   installPhase = ''
+     cp -R out $out
