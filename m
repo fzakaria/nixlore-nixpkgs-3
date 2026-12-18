@@ -1,36 +1,57 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] redisinsight: 3.6.0 -> 3.10.2
+Subject: [PATCH 1/2] ttf-indic: use installFonts, finalAttrs
 Date: Fri, 18 Dec 2026 22:57:53 +0000
-Message-ID: <553443.rc4984307620@nixpkgs.nixlore.dev>
-In-Reply-To: <553443.patch.e93bd62a3f36@nixpkgs.nixlore.dev>
-References: <553443@nixpkgs.nixlore.dev> <553443.patch.e93bd62a3f36@nixpkgs.nixlore.dev>
+Message-ID: <604438.patch.2bc31cd29e33@nixpkgs.nixlore.dev>
+In-Reply-To: <604438@nixpkgs.nixlore.dev>
+References: <604438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553443#discussion_r4984307620
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604438/commits/2bc31cd29e33602de702cf4dcc32b82b5092a1c4
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/redisinsight/package.nix b/pkgs/by-name/re/redisinsight/package.nix
-> @@ -83,28 +74,18 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    rm -r "$npm_config_cache"
->      cd redisinsight
-> -    yarnOfflineCache="$innerOfflineCache" yarnConfigHook
-> -    cd api
-> -    yarnOfflineCache="$apiOfflineCache" yarnConfigHook
-> -    cd ../..
-> +    npmDeps="$innerOfflineCache" npmConfigHook
-> +    npm run postinstall
+---
+ pkgs/by-name/tt/ttf-indic/package.nix | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
 
-`better-sqlite3` doesn't get built and uses prebuilt binaries. This crashes `redisinsight` with `libstdc++.so.6: cannot open shared object file`. We should build it explicitly
-
-```suggestion
-
-    pushd node_modules/better-sqlite3
-    rm -r prebuilds
-    node "$npm_config_node_gyp" rebuild --release --nodedir=${electron.headers}
-    popd
-
-```
+diff --git a/pkgs/by-name/tt/ttf-indic/package.nix b/pkgs/by-name/tt/ttf-indic/package.nix
+index 0e2b5c04c5bb..b0c282b3eac9 100644
+--- a/pkgs/by-name/tt/ttf-indic/package.nix
++++ b/pkgs/by-name/tt/ttf-indic/package.nix
+@@ -2,24 +2,19 @@
+   lib,
+   stdenvNoCC,
+   fetchurl,
++  installFonts,
+ }:
+ 
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs:{
+   pname = "ttf-indic";
+   version = "0.2";
+ 
+   src = fetchurl {
+-    url = "https://laban.lysator.liu.se/pub/void-ppc-sources/indic-otf-${version}/indic-otf-${version}.tar.gz";
++    url = "https://laban.lysator.liu.se/pub/void-ppc-sources/indic-otf-${finalAttrs.version}/indic-otf-${finalAttrs.version}.tar.gz";
+     hash = "sha256-ZFmg1JanAf3eeF7M+yohrXYSUb0zLgNSFldEMzkhXnI=";
+   };
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -m444 -Dt $out/share/fonts/truetype OpenType/*.ttf
+-
+-    runHook postInstall
+-  '';
++  nativeBuildInputs = [ installFonts ];
+ 
+   meta = {
+     homepage = "https://www.indlinux.org/wiki/index.php/Downloads";
+@@ -28,4 +23,4 @@ stdenvNoCC.mkDerivation rec {
+     maintainers = [ lib.maintainers.akssri ];
+     platforms = lib.platforms.all;
+   };
+-}
++})
