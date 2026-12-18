@@ -1,52 +1,65 @@
-From: "tpansino" <tpansino@users.noreply.github.com>
+From: "Tom Pansino" <2768420+tpansino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] codex-acp: 2.9.0 -> 2.16.1
-Date: Fri, 18 Dec 2026 06:59:30 +0000
-Message-ID: <604082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] codex-acp: 2.9.0 -> 2.16.1
+Date: Fri, 18 Dec 2026 06:59:31 +0000
+Message-ID: <604082.patch.b7bf84b3c7c5@nixpkgs.nixlore.dev>
+In-Reply-To: <604082@nixpkgs.nixlore.dev>
+References: <604082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604082/commits/b7bf84b3c7c559e25be82c7df3e2a71c4895a425
 X-GitHub-Login: tpansino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Changelog](https://github.com/agentclientprotocol/codex-acp/releases)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Build-time `npm test` suite with Nix sandboxing enabled.
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex (GPT-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604082
-base-commit: 2aba0900fca9fc9945e1326c1547be52fbb93410
+ pkgs/by-name/co/codex-acp/package.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/co/codex-acp/package.nix b/pkgs/by-name/co/codex-acp/package.nix
+index 6467106e0a3e..a503aaf7d91e 100644
+--- a/pkgs/by-name/co/codex-acp/package.nix
++++ b/pkgs/by-name/co/codex-acp/package.nix
+@@ -1,8 +1,10 @@
+ {
+   lib,
+   buildNpmPackage,
++  cacert,
+   codex,
+   fetchFromGitHub,
++  gitMinimal,
+   jq,
+   makeBinaryWrapper,
+   nix-update-script,
+@@ -14,16 +16,16 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "codex-acp";
+-  version = "2.9.0";
++  version = "2.16.1";
+ 
+   src = fetchFromGitHub {
+     owner = "agentclientprotocol";
+     repo = "codex-acp";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-NckS6O9VCWcPnUfyaAwbH+M9PB1nFTIV9QUez91XXEo=";
++    hash = "sha256-IOLXnXv6hpwXykY0aVdMEUZykaMUgTKtkP0+Md58wxY=";
+   };
+ 
+-  npmDepsHash = "sha256-zfBG6JMb1bv+bGr/FilhbJaeTNXww5DVIsq9baFLLBI=";
++  npmDepsHash = "sha256-peBRlTNhDgoioSaTMyTkpOpI1pEvKRgSLjpYg4Z4upI=";
+ 
+   nativeBuildInputs = [ makeBinaryWrapper ];
+ 
+@@ -40,6 +42,10 @@ buildNpmPackage (finalAttrs: {
+   # Codex's managed preferences sync fails for Darwin build users with /var/empty homes.
+   # https://github.com/openai/codex/issues/50072
+   doCheck = !stdenv.hostPlatform.isDarwin;
++  nativeCheckInputs = [
++    cacert
++    gitMinimal
++  ];
+ 
+   checkPhase = ''
+     runHook preCheck
