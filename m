@@ -1,42 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sdl3-shadercross: 0-unstable-2026-12-02 -> 0-unstable-2026-12-18
-Date: Sat, 19 Dec 2026 15:07:13 +0000
-Message-ID: <604696.patch.93eb747dd6dd@nixpkgs.nixlore.dev>
-In-Reply-To: <604696@nixpkgs.nixlore.dev>
-References: <604696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] rocketchat-desktop: 4.19.5 -> 4.20.0
+Date: Sat, 19 Dec 2026 15:07:29 +0000
+Message-ID: <604691.c7869359599@nixpkgs.nixlore.dev>
+In-Reply-To: <604691@nixpkgs.nixlore.dev>
+References: <604691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604696/commits/93eb747dd6dda3cc394105e33010421bec8078f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604691#issuecomment-7869359599
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sd/sdl3-shadercross/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sd/sdl3-shadercross/package.nix b/pkgs/by-name/sd/sdl3-shadercross/package.nix
-index 9a1fd2150f16..924051b115c1 100644
---- a/pkgs/by-name/sd/sdl3-shadercross/package.nix
-+++ b/pkgs/by-name/sd/sdl3-shadercross/package.nix
-@@ -13,7 +13,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sdl3-shadercross";
--  version = "0-unstable-2026-12-02";
-+  version = "0-unstable-2026-12-18";
- 
-   outputs = [
-     "out"
-@@ -24,8 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "libsdl-org";
-     repo = "SDL_shadercross";
--    rev = "44d743a8035bb1fb888ffd86c3b1ec30d4ddb2a6";
--    hash = "sha256-US4h/kiJNgV8t4O1NlGFRpiDISAEpwrCJr7GCFG/Bbg=";
-+    rev = "45ffcfb83004651755c816c196666d0d7456ee63";
-+    hash = "sha256-ru8se53xo6DBR/qUM9sOzjT5J8eZexBlR9OdwRdjvJM=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+
+Command: `nixpkgs-review pr 604691`
+Commit: [`a4c52182c629aa156345ab98f3f519a666218e21`](https://github.com/NixOS/nixpkgs/commit/a4c52182c629aa156345ab98f3f519a666218e21) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a4c52182c629aa156345ab98f3f519a666218e21..pull/604691/head))
+Merge: [`a3091af54de8f47fa7ba7d4ca9ae01ce0383ebbd`](https://github.com/NixOS/nixpkgs/commit/a3091af54de8f47fa7ba7d4ca9ae01ce0383ebbd)
+
+Triggered by @chvp (42220376)
+Logs: https://github.com/chvp/nixpkgs-review-gha/actions/runs/50502045981/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- rocketchat-desktop
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- rocketchat-desktop
