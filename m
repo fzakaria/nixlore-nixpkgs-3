@@ -1,29 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dadada" <dadada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 2.5.1 -> 2.6.4
-Date: Sat, 19 Dec 2026 16:08:49 +0000
-Message-ID: <603606.rc4988716134@nixpkgs.nixlore.dev>
-In-Reply-To: <603606.patch.89d2e88abaee@nixpkgs.nixlore.dev>
-References: <603606@nixpkgs.nixlore.dev> <603606.patch.89d2e88abaee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyoxigraph: merge definitions with oxigraph package
+Date: Sat, 19 Dec 2026 16:09:17 +0000
+Message-ID: <529198.c7870277880@nixpkgs.nixlore.dev>
+In-Reply-To: <529198@nixpkgs.nixlore.dev>
+References: <529198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603606#discussion_r4988716134
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529198#issuecomment-7870277880
+X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencode-desktop/package.nix b/pkgs/by-name/op/opencode-desktop/package.nix
-> @@ -1,227 +1,370 @@
-> [...]
-> -
-> -    runHook postConfigure
-> -  '';
-> +    buildPhase = ''
-> +      export HOME="$TMPDIR"
-> +      export SSL_CERT_FILE="${cacert}/etc/ssl/certs/ca-bundle.crt"
-> +      export ZIG_GLOBAL_CACHE_DIR="$TMPDIR/zig-cache"
-> +      mkdir -p "$ZIG_GLOBAL_CACHE_DIR"
-
-```suggestion
-      export ZIG_GLOBAL_CACHE_DIR=$(mktemp -d)
-```
+Ping @SuperSandro2000 for merge please :pray:
