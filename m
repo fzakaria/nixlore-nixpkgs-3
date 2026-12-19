@@ -1,62 +1,61 @@
-From: "wwinnett" <wwinnett@users.noreply.github.com>
+From: "W. Winnett" <60406893+wwinnett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] skani: init at 0.4.0
-Date: Sat, 19 Dec 2026 02:25:56 +0000
-Message-ID: <604484@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] skani: init at 0.4.0
+Date: Sat, 19 Dec 2026 02:25:58 +0000
+Message-ID: <604484.patch.24f0df8fafc0@nixpkgs.nixlore.dev>
+In-Reply-To: <604484@nixpkgs.nixlore.dev>
+References: <604484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604484/commits/24f0df8fafc03116ea5777cf951e1034e5418f97
 X-GitHub-Login: wwinnett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219022556.9-Ma8V1GsCGtSW6CwXlekbGDXXilJZ_iRnT0192FSfI@z>
-
-This package provides a convenient bridge to Nix for those performing genomic research or analysis using the tool skani: a fast average nucleotide identity (ANI) calculator for bacterial genomes, MAGs, and contigs.
-The current homepage on github: [bluenote-1577/skani](https://github.com/bluenote-1577/skani)
-The current Rust crate page: [skani](https://lib.rs/crates/skani)
-
-For testing:
-```bash
-nix-build -A skani
-SRC=$(nix-build -A skani.src --no-out-link)
-./result/bin/skani dist $SRC/test_files/e.coli-EC590.fasta $SRC/test_files/e.coli-K12.fasta
-```
-This test uses test E. coli. files from the skani repository itself. Reviewers should get approximately 99% ANI, with an aligned fraction of about 92%.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604484
-base-commit: 37dcf4e06231f0c00cc582e716d692ba19ae4ec1
+ pkgs/by-name/sk/skani/package.nix | 36 +++++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/sk/skani/package.nix
+
+diff --git a/pkgs/by-name/sk/skani/package.nix b/pkgs/by-name/sk/skani/package.nix
+new file mode 100644
+index 000000000000..8c0a65b41be8
+--- /dev/null
++++ b/pkgs/by-name/sk/skani/package.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  versionCheckHook,
++  nix-update-script,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "skani";
++  version = "0.4.0";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "bluenote-1577";
++    repo = "skani";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-V6F/M9GDtgdJeW243D6riBUG/1JXwTDmQYzx6siQC2M=";
++  };
++
++  cargoHash = "sha256-8mhFzc45ZB7cvKGp71E568gAfjg7TkV1sm2IimQGL20=";
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Accurate, fast average nucleotide identity (ANI) calculation for MAGs, genomes, and databases";
++    homepage = "https://github.com/bluenote-1577/skani";
++    changelog = "https://github.com/bluenote-1577/skani/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      wwinnett
++    ];
++    mainProgram = "skani";
++  };
++})
