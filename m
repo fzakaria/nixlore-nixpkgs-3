@@ -1,55 +1,36 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/snapperd: align with upstream units
-Date: Sat, 19 Dec 2026 23:28:18 +0000
-Message-ID: <604851@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/snapper: order snapperd after user and group lookups
+Date: Sat, 19 Dec 2026 23:28:19 +0000
+Message-ID: <604851.patch.f658799f55cf@nixpkgs.nixlore.dev>
+In-Reply-To: <604851@nixpkgs.nixlore.dev>
+References: <604851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604851/commits/f658799f55cfa6f39909251e151891ab09b96e26
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #604201
-
-This is an attempt to align more with upstream units.
-
-Some differences from upstream are left in place though; for example, I omit explicit dbus dependency because socket activation already works. Scheduling policies on snapper-cleanup.service are also left out because they [don't help much](https://github.com/openSUSE/snapper/pull/391#issuecomment-678600528) if at all.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+If snapperd starts before NSS providers are ready, it skips users and
+groups it cannot resolve. They remain locked out even after lookups
+start working.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604851
-base-commit: e605dc92ed4acb759d543dde26ebedd42e6c1f58
+ nixos/modules/services/misc/snapper.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/nixos/modules/services/misc/snapper.nix b/nixos/modules/services/misc/snapper.nix
+index ed4d2ca317bc..0f0ba0077c3f 100644
+--- a/nixos/modules/services/misc/snapper.nix
++++ b/nixos/modules/services/misc/snapper.nix
+@@ -279,6 +279,10 @@ in
+       systemd.services.snapperd = {
+         description = "DBus interface for snapper";
+         inherit documentation;
++
++        # snapperd resolves ALLOW_USERS and ALLOW_GROUPS when it loads its configs.
++        after = [ "nss-user-lookup.target" ];
++
+         serviceConfig = {
+           Type = "dbus";
+           BusName = "org.opensuse.Snapper";
