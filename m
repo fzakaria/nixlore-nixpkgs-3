@@ -1,54 +1,97 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/pocket-id: allow lists and attrsets for settings, add example
-Date: Sat, 19 Dec 2026 20:01:31 +0000
-Message-ID: <604780@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/pocket-id: allow lists and attrsets for settings, add example
+Date: Sat, 19 Dec 2026 20:01:32 +0000
+Message-ID: <604780.patch.090fbb45671d@nixpkgs.nixlore.dev>
+In-Reply-To: <604780@nixpkgs.nixlore.dev>
+References: <604780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604780/commits/090fbb45671d1ac324caffc5ba476c3be4b00815
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are some environment variables that are JSON, like `APPEARANCE='{"layout":"classic","signInLayout":"card","primary":"#2563eb"}'` (https://pocket-id.org/docs/configuration/appearance#set-it-with-an-environment-variable).
-
-With the version on master it's possible to just write something like `services.pocket-id.settings.APPEARANCE = ''{"layout":"classic","signInLayout":"card","primary":"#2563eb"}''` or `services.pocket-id.settings.APPEARANCE = builtins.toJSON { layout = "classic"; signInLayout = "card"; primary = "#2563eb"; }`, but it's not the nicest and doesn't merge across modules.
-On this PR attrsets and lists are mapped to `toJSON` after merging, so it's possible write the above config as `services.pocket-id.settings.APPEARANCE = { layout = "classic"; signInLayout = "card"; primary = "#2563eb"; }`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604780
-base-commit: ab8bf5d108a2a69258fa751834edb3a26c741a20
+ nixos/modules/services/security/pocket-id.nix | 35 +++++++++++++++++--
+ 1 file changed, 33 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/security/pocket-id.nix b/nixos/modules/services/security/pocket-id.nix
+index b86e982e25c1..a6aa556f3a21 100644
+--- a/nixos/modules/services/security/pocket-id.nix
++++ b/nixos/modules/services/security/pocket-id.nix
+@@ -10,7 +10,10 @@ let
+     concatMap
+     concatStringsSep
+     getExe
++    isAttrs
++    isList
+     maintainers
++    mapAttrs
+     mkEnableOption
+     mkIf
+     mkOption
+@@ -21,6 +24,11 @@ let
+   inherit (lib.types)
+     attrsOf
+     bool
++    float
++    int
++    listOf
++    nullOr
++    oneOf
+     path
+     str
+     submodule
+@@ -29,7 +37,10 @@ let
+   cfg = config.services.pocket-id;
+ 
+   format = pkgs.formats.keyValue { };
+-  settingsFile = format.generate "pocket-id-env-vars" cfg.settings;
++  jsonFormat = pkgs.formats.json { };
++  settingsFile = format.generate "pocket-id-env-vars" (
++    mapAttrs (_: v: if isAttrs v || isList v then builtins.toJSON v else v) cfg.settings
++  );
+ 
+   exportCredentials =
+     n: _: ''export ${n}="$(${config.systemd.package}/bin/systemd-creds cat ${n}_FILE)"'';
+@@ -85,7 +96,16 @@ in
+ 
+     settings = mkOption {
+       type = submodule {
+-        freeformType = format.type;
++        freeformType = attrsOf (
++          nullOr (oneOf [
++            bool
++            int
++            float
++            str
++            (attrsOf jsonFormat.type)
++            (listOf jsonFormat.type)
++          ])
++        );
+ 
+         options = {
+           APP_URL = mkOption {
+@@ -118,10 +138,21 @@ in
+ 
+       default = { };
+ 
++      example = {
++        APP_URL = "https://id.example.com";
++        TRUST_PROXY = true;
++        ENABLED_FEATURES = [ "cimd" ];
++        APPEARANCE = {
++          signInLayout = "card";
++        };
++      };
++
+       description = ''
+         Environment variables to be passed.
+ 
+         See [PocketID environment variables](https://pocket-id.org/docs/configuration/environment-variables).
++
++        Attribute sets and lists are serialized to JSON.
+       '';
+     };
+ 
