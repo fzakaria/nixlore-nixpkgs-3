@@ -1,43 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ryan4yin" <ryan4yin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swpui: 0.10.1 -> 0.11.0
-Date: Sat, 19 Dec 2026 13:03:59 +0000
-Message-ID: <604645.patch.ad0c53e511de@nixpkgs.nixlore.dev>
-In-Reply-To: <604645@nixpkgs.nixlore.dev>
-References: <604645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] intel-compute-runtime: 26.40.40196.8 -> 26.44.40734.8
+Date: Sat, 19 Dec 2026 12:39:10 +0000
+Message-ID: <604630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604645/commits/ad0c53e511de9c80f64c462b67cac158d35de63e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604630
+X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219123910.QiG6QaNG1OtZ7Qd7IrCD-w64HwNODkUyKj9R-Rg7OtU@z>
+
+Changelog: https://github.com/intel/compute-runtime/releases/tag/26.44.40734.8
+
+AI assistance: prepared with an AI coding agent (DeepSeek Harness).
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/sw/swpui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/sw/swpui/package.nix b/pkgs/by-name/sw/swpui/package.nix
-index 3291233afe5b..b60c8b22e545 100644
---- a/pkgs/by-name/sw/swpui/package.nix
-+++ b/pkgs/by-name/sw/swpui/package.nix
-@@ -6,17 +6,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "swpui";
--  version = "0.10.1";
-+  version = "0.11.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "beeb";
-     repo = "swpui";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VbwaZKni5no+ei7fXi14QUJMjL6PHB2ck0n50kQMlaw=";
-+    hash = "sha256-/o2q9jb4BPmYUHxWKMFWeTj7SHBvgQt5vepysIdkid4=";
-   };
- 
--  cargoHash = "sha256-rrC0TUbFjlWjdUEa+aYtirjXUSuc83bl4uGX6Tkr37M=";
-+  cargoHash = "sha256-v75fC811FiAG7HMSeNifvk/Pj67fptcEeMwstNAcf3c=";
- 
-   meta = {
-     description = "TUI utility to search and replace with a focus on ergonomics, speed and case-awareness";
+GitHub: https://github.com/NixOS/nixpkgs/pull/604630
+base-commit: 92ffeac9a0b90dfa312e7d57de339dd396c0f14b
