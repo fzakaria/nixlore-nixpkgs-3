@@ -1,28 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mat2: fix broken build
-Date: Sat, 19 Dec 2026 19:53:00 +0000
-Message-ID: <603855.rc4989660433@nixpkgs.nixlore.dev>
-In-Reply-To: <603855.patch.dadc8afbb276@nixpkgs.nixlore.dev>
-References: <603855@nixpkgs.nixlore.dev> <603855.patch.dadc8afbb276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
+Date: Sat, 19 Dec 2026 20:16:52 +0000
+Message-ID: <520196.rc4989752607@nixpkgs.nixlore.dev>
+In-Reply-To: <520196.rc4989694334@nixpkgs.nixlore.dev>
+References: <520196@nixpkgs.nixlore.dev> <520196.rc4989694334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603855#discussion_r4989660433
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4989752607
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219195300.phg4908VCoplXTvyemR9UQrLsxo4AZsD-9VsDM8nBoY@z>
 
-> diff --git a/pkgs/development/python-modules/mat2/default.nix b/pkgs/development/python-modules/mat2/default.nix
-> @@ -48,6 +49,11 @@ buildPythonPackage (finalAttrs: {
->      ./executable-name.patch
->      # hardcode path to mat2 executable
->      ./tests.patch
-> +    # https://github.com/jvoisin/mat2/commit/4d2ec1523b058629a2b95fac9468d1218d7f7799
-> +    (fetchpatch {
-> +      url = "https://github.com/jvoisin/mat2/commit/4d2ec1523b058629a2b95fac9468d1218d7f7799.patch";
-> +      hash = "sha256-0TBhEOcE/BCtr457dKCNOTGK1kNlRSKlST4qWL+ZB3M=";
+> diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
+> @@ -0,0 +1,132 @@
+> [...]
+> +  ];
+> +
+> +  pythonImportsCheck = [ "resurrector" ];
+> +
+> +  passthru = {
+> +    # this dashboard appears if you write resurrector dashboard
+> +    # It's not really functional without rosbag-resurrector
+> +    dashboard = buildNpmPackage {
 
-```suggestion
-      hash = "sha256-+YXmPvQIazuHIiDIQYYEZTURBJSM6e7zVElFUZT9WOs=";
-```
+No, it doesn't work. Anything put into the 'let in' statement can't be aware of the function output attribute set.
