@@ -1,61 +1,38 @@
-From: "Ryan Yin" <xiaoyin_c@qq.com>
+From: "ryan4yin" <ryan4yin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] openvino-genai: 2026.4.0.0 -> 2026.5.1.0
-Date: Sat, 19 Dec 2026 09:47:51 +0000
-Message-ID: <604585.patch.3b1b8e59a725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openvino*: 2026.4.0 -> 2026.5.1, onnxruntime: fix OpenVINO 2026.5 tests
+Date: Sat, 19 Dec 2026 14:32:12 +0000
+Message-ID: <604585.c7868851677@nixpkgs.nixlore.dev>
 In-Reply-To: <604585@nixpkgs.nixlore.dev>
 References: <604585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604585/commits/3b1b8e59a72523d8d96afeb9094e83eead9471bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604585#issuecomment-7868851677
 X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219143212.6GkhG7E_JQnfd-Yky3RshQZN_Ts91Z-794bf2T7Jw60@z>
 
-https://github.com/openvinotoolkit/openvino.genai/releases/tag/2026.5.1.0
+## `nixpkgs-review` result
 
-Assisted-by: DeepSeek Harness (Muse-Glimmer-1.5-30B-Q4_K-vision, claude-fable-5-2)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604585 --package openvino-tokenizers --package python3Packages.openvino-tokenizers --package python3Packages.openvino-genai --package python3Packages.ai-edge-litert --package openvino --package openvino-genai --package python3Packages.openvino`
+Commit: `eb3c37f643aa86e2f565fc988211f505cb16aa6d`
+
 ---
- pkgs/by-name/op/openvino-genai/package.nix | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/op/openvino-genai/package.nix b/pkgs/by-name/op/openvino-genai/package.nix
-index 7669ef155580..08d089059100 100644
---- a/pkgs/by-name/op/openvino-genai/package.nix
-+++ b/pkgs/by-name/op/openvino-genai/package.nix
-@@ -17,6 +17,9 @@
-   python3Packages,
- }:
- 
-+# nixpkgs-update: no auto update
-+# version needs to stay in sync with openvino
-+
- let
-   inherit (lib) cmakeBool cmakeFeature;
- 
-@@ -55,18 +58,16 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openvino-genai";
--  version = "2026.4.0.0";
-+  version = "2026.5.1.0";
- 
-   __structuredAttrs = true;
- 
--  src =
--    assert lib.hasPrefix openvino.version finalAttrs.version;
--    fetchFromGitHub {
--      owner = "openvinotoolkit";
--      repo = "openvino.genai";
--      tag = finalAttrs.version;
--      hash = "sha256-sRJbnXF7/CaHx86+dbIDv9FC1GthMW58vstQ4elf16Q=";
--    };
-+  src = fetchFromGitHub {
-+    owner = "openvinotoolkit";
-+    repo = "openvino.genai";
-+    tag = finalAttrs.version;
-+    hash = "sha256-OrACHMoE9Fos2S7tgvUaryNJxa9dlKSZLZhHr+XLo9Y=";
-+  };
- 
-   outputs = [
-     "out"
+  ✅ 7 packages built:
+
+- openvino
+- openvino-tokenizers
+- openvino-genai
+- python3Packages.openvino
+- python3Packages.openvino-genai
+- python3Packages.openvino-tokenizers
+- python3Packages.ai-edge-litert
+
+Limited to the packages changed here plus `python3Packages.ai-edge-litert` (links against libopenvino); the remaining reverse dependencies were not built.
+
+AI assistance: run and posted with an AI coding agent (DeepSeek Harness).
