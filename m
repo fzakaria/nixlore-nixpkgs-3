@@ -1,62 +1,52 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rapidjson: backport fix for CVE-2026-151564
-Date: Sat, 19 Dec 2026 09:39:04 +0000
-Message-ID: <604580.patch.e88496ef0e26@nixpkgs.nixlore.dev>
-In-Reply-To: <604580@nixpkgs.nixlore.dev>
-References: <604580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dux-edit: init at 2.2.1
+Date: Sat, 19 Dec 2026 09:40:14 +0000
+Message-ID: <604582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/e88496ef0e263f4fb932786694a15cae4c619749
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604582
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219094014.A3TFVwfbmXkRmpzY6EPZWeylFSMkMBWCsxKNq5C9Fpo@z>
+
+Requires: https://github.com/NixOS/nixpkgs/pull/604588
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../ra/rapidjson/CVE-2026-151564.patch        | 22 +++++++++++++++++++
- pkgs/by-name/ra/rapidjson/package.nix         |  3 +++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/by-name/ra/rapidjson/CVE-2026-151564.patch
-
-diff --git a/pkgs/by-name/ra/rapidjson/CVE-2026-151564.patch b/pkgs/by-name/ra/rapidjson/CVE-2026-151564.patch
-new file mode 100644
-index 000000000000..16caa30455d0
---- /dev/null
-+++ b/pkgs/by-name/ra/rapidjson/CVE-2026-151564.patch
-@@ -0,0 +1,22 @@
-+diff --git a/include/rapidjson/schema.h b/include/rapidjson/schema.h
-+index f049285f4e..832028c4a9 100644
-+--- a/include/rapidjson/schema.h
-++++ b/include/rapidjson/schema.h
-+@@ -361,7 +361,7 @@ class Hasher {
-+     bool Key(const Ch* str, SizeType len, bool copy) { return String(str, len, copy); }
-+     bool EndObject(SizeType memberCount) { 
-+         uint64_t h = Hash(0, kObjectType);
-+-        uint64_t* kv = stack_.template Pop<uint64_t>(memberCount * 2);
-++        uint64_t* kv = stack_.template Pop<uint64_t>(static_cast<size_t>(memberCount) * 2);
-+         for (SizeType i = 0; i < memberCount; i++)
-+             // Issue #2205
-+             // Hasing the key to avoid key=value cases with bug-prone zero-value hash
-+@@ -3054,7 +3054,7 @@ class GenericSchemaValidator :
-+     }
-+ 
-+     void AppendToken(const Ch* str, SizeType len) {
-+-        documentStack_.template Reserve<Ch>(1 + len * 2); // worst case all characters are escaped as two characters
-++        documentStack_.template Reserve<Ch>(1 + static_cast<size_t>(len) * 2); // worst case all characters are escaped as two characters
-+         *documentStack_.template PushUnsafe<Ch>() = '/';
-+         for (SizeType i = 0; i < len; i++) {
-+             if (str[i] == '~') {
-diff --git a/pkgs/by-name/ra/rapidjson/package.nix b/pkgs/by-name/ra/rapidjson/package.nix
-index e39ef0c225af..09212d6a51a8 100644
---- a/pkgs/by-name/ra/rapidjson/package.nix
-+++ b/pkgs/by-name/ra/rapidjson/package.nix
-@@ -34,6 +34,9 @@ stdenv.mkDerivation (finalAttrs: {
-     # disable tests which don't build on clang-19
-     # https://github.com/Tencent/rapidjson/issues/2318
-     ./char_traits-clang-19-errors.diff
-+
-+    # Upstream PR 2432 at 1e180061197dbeb8030104e5fbe8ef86664f99ce.
-+    ./CVE-2026-151564.patch
-   ];
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/604582
+base-commit: a8b3a7474c2da9e8290f2cfc73fe33dd44c96e1e
