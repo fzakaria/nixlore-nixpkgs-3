@@ -1,27 +1,54 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnetCorePackages.dotnet_{10..11}.vmr: use system libraries
-Date: Sat, 19 Dec 2026 19:10:57 +0000
-Message-ID: <603906.rc4989505810@nixpkgs.nixlore.dev>
-In-Reply-To: <603906.patch.f47d86aa3ecf@nixpkgs.nixlore.dev>
-References: <603906@nixpkgs.nixlore.dev> <603906.patch.f47d86aa3ecf@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buteo-syncfw: 0.11.12 -> 0.11.13
+Date: Sat, 19 Dec 2026 03:02:03 +0000
+Message-ID: <604499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603906#discussion_r4989505810
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604499
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219030203.bquV1LG7bFo0wBTsCkhBpVnT5RfeifM4dMjElbhUA6E@z>
 
-> diff --git a/pkgs/development/compilers/dotnet/patch-nupkgs.nix b/pkgs/development/compilers/dotnet/patch-nupkgs.nix
-> @@ -44,23 +44,35 @@ writeShellScriptBin "patch-nupkgs" (
-> [...]
-> +    cd "$1"
-> +    for x in */*; do
->        # .nupkg.metadata is written last, so we know the packages is complete
->        [[ -d "$x" ]] && [[ -f "$x"/.nupkg.metadata ]] \
->          && [[ ! -f "$x"/.nix-patched ]] || continue
-> +      while true; do
-> +        mkdir -- "$x"/.nix-patching && break || sleep 0.1
-> +      done
+https://github.com/sailfishos/buteo-syncfw/commit/68b9da0c7a20a7728f128262399ba1bb7d377e06
 
-If `patchelf` fails, we leave `.nix-patching` behind and subsequent builds wait forever. Can we clean up the lock on exit?
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+  Everything I do is 100% Human :green_heart:, I'm of the opinion that we should be forbidding LLM-assisted contributions of any kind.
+  `#NoAI`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604499
+base-commit: f28df13017ef993f162c3be82e7d6bf56db7992d
