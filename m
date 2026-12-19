@@ -1,29 +1,30 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/bootvine: add kmscon.enable; bootvine: 0.2.0 -> 0.5.0
-Date: Sat, 19 Dec 2026 11:59:12 +0000
-Message-ID: <600978.rc4987713292@nixpkgs.nixlore.dev>
-In-Reply-To: <600978.patch.a2ce73d5ab73@nixpkgs.nixlore.dev>
-References: <600978@nixpkgs.nixlore.dev> <600978.patch.a2ce73d5ab73@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gearboy: 3.8.23 -> 3.8.24
+Date: Sat, 19 Dec 2026 11:59:55 +0000
+Message-ID: <604598.c7866658685@nixpkgs.nixlore.dev>
+In-Reply-To: <604598@nixpkgs.nixlore.dev>
+References: <604598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600978#discussion_r4987713292
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604598#issuecomment-7866658685
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/bootvine.nix b/nixos/modules/services/system/bootvine.nix
-> @@ -80,53 +155,93 @@ in
-> [...]
-> +          storePaths = [
-> +            kmscon.package
-> +            kmsconConfigDirectory
-> +            kmsconFontsConf
-> +            kmsconFontFiles
-> +            (lib.getLib pkgs.fontconfig)
-> +            xkbDirectory
-> +            initrdSystemctl
+@nekowinston wants to merge this PR.
 
-not a systemd expert like the people who maintain the initrd, but i felt like systemctl can always be expected in the initrd and removed it for a test - works.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: nekowinston is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: nekowinston is a maintainer of all touched packages on the master branch.
 
-Any strong reason to keep it?
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
