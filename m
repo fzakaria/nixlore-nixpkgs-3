@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] traitor: 0.0.14 -> 1.0.0
-Date: Sat, 19 Dec 2026 09:39:11 +0000
-Message-ID: <604580.patch.81b1c0584575@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] trufflehog: 3.100.1 -> 3.100.2
+Date: Sat, 19 Dec 2026 09:39:12 +0000
+Message-ID: <604580.patch.284f7305c8c1@nixpkgs.nixlore.dev>
 In-Reply-To: <604580@nixpkgs.nixlore.dev>
 References: <604580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/81b1c05845754db5d88f2aa04943f056af89a7db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/284f7305c8c1ac0b7fbfc823016683fcd733c1bb
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tr/traitor/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/tr/trufflehog/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/tr/traitor/package.nix b/pkgs/by-name/tr/traitor/package.nix
-index 9abfc1c258a6..3a316aaa1c95 100644
---- a/pkgs/by-name/tr/traitor/package.nix
-+++ b/pkgs/by-name/tr/traitor/package.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/by-name/tr/trufflehog/package.nix b/pkgs/by-name/tr/trufflehog/package.nix
+index 17bec705c9c5..b0240d43b28e 100644
+--- a/pkgs/by-name/tr/trufflehog/package.nix
++++ b/pkgs/by-name/tr/trufflehog/package.nix
+@@ -8,16 +8,16 @@
  
  buildGoModule (finalAttrs: {
-   pname = "traitor";
--  version = "0.0.14";
-+  version = "1.0.0";
+   pname = "trufflehog";
+-  version = "3.100.1";
++  version = "3.100.2";
  
    src = fetchFromGitHub {
-     owner = "liamg";
-     repo = "traitor";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-LQfKdjZaTm5z8DUt6He/RJHbOUCUwP3CV3Fyt5rJIfU=";
-+    sha256 = "sha256-qL8dP+FFmO9sLGUHDhsZq3l3AI0TsWIyRCqEC7Ccz9k=";
+     owner = "trufflesecurity";
+     repo = "trufflehog";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-z3J8QaCXWD4nGejm6BRpAJCtVK0H9n3MGro0VqTnfTA=";
++    hash = "sha256-UHp/q0uJUfS/tgRfDnxwxS/m7t668xo/lQXNEIL2Cp4=";
    };
  
-   vendorHash = null;
+-  vendorHash = "sha256-B4ocfZFvRQIy3+Ve301HIbUFPSxdzvp+t/lSALc6gUU=";
++  vendorHash = "sha256-fEMCMOLELs7isOv9BA93rvC/xLRSb6KNez+IRPPHinU=";
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
