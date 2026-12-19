@@ -1,44 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "beviu" <beviu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fatou: 0.28.0 -> 1.0.1
-Date: Sat, 19 Dec 2026 19:30:20 +0000
-Message-ID: <604766.patch.6cf66d193a38@nixpkgs.nixlore.dev>
-In-Reply-To: <604766@nixpkgs.nixlore.dev>
-References: <604766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] bcachefs-tools: 1.39.7 -> 1.40.2
+Date: Sat, 19 Dec 2026 18:47:08 +0000
+Message-ID: <601905.rc4989413514@nixpkgs.nixlore.dev>
+In-Reply-To: <601905.rc4989171232@nixpkgs.nixlore.dev>
+References: <601905@nixpkgs.nixlore.dev> <601905.rc4989171232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604766/commits/6cf66d193a38ac700ac301d25098018229e869a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601905#discussion_r4989413514
+X-GitHub-Login: beviu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219184708.HADLqwTkfFauneVzug7wwxAaoE_Ksy-zgHP2N4uaOjk@z>
 
----
- pkgs/by-name/fa/fatou/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix b/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix
+> @@ -16,40 +16,27 @@ stdenv.mkDerivation {
+> [...]
+> -
+>    enableParallelBuilding = true;
+>  
+>    makeFlags = kernelModuleMakeFlags ++ [
+>      "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+>      "INSTALL_MOD_PATH=${placeholder "out"}"
+>      "RUST_LIB_SRC=${rustPlatform.rustLibSrc}"
+> +    "KRUSTFLAGS=--remap-path-prefix=${rustPlatform.rustLibSrc}/=/rust-lib-src/"
 
-diff --git a/pkgs/by-name/fa/fatou/package.nix b/pkgs/by-name/fa/fatou/package.nix
-index 705414393d59..ad1a511fcaca 100644
---- a/pkgs/by-name/fa/fatou/package.nix
-+++ b/pkgs/by-name/fa/fatou/package.nix
-@@ -9,7 +9,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "fatou";
--  version = "0.28.0";
-+  version = "1.0.1";
- 
-   __structuredAttrs = true;
- 
-@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "jolars";
-     repo = "fatou";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+xJ4adebahJvsXspIg4DLWmjlA3ZDIGKKNzq5QRSlok=";
-+    hash = "sha256-LmaeWl0x4gTgHYh9R8CwvSsvXdaBcuaPWJUFd6FrmVE=";
-   };
- 
--  cargoHash = "sha256-RjpKbUR79DwqiVq5Zp9n4xS07DGFYsFRro9Lzxz2Jco=";
-+  cargoHash = "sha256-GqquKfEN29M9HctQotIHGcMKjb997lcIHohg9X7FAUs=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Before making it a `+=`:
+```console
+$ xz -d $(nix-build -A linuxPackages_testing.bcachefs)/lib/modules/7.4.0-rc7/updates/src/fs/bcachefs/bcachefs.ko.xz -c | strings | grep \/nix\/store
+/nix/store/1J8GWQ65YRRGGWZC6A4I7WDA9AMRCLNZ-linux-7.4-rc7-dev/lib/modules/7.4.0-rc7/source/include/linux/highmem.h
+/nix/store/1J8GWQ65YRRGGWZC6A4I7WDA9AMRCLNZ-linux-7.4-rc7-dev/lib/modules/7.4.0-rc7/source/include/linux/srcu.h
+/nix/store/1J8GWQ65YRRGGWZC6A4I7WDA9AMRCLNZ-linux-7.4-rc7-dev/lib/modules/7.4.0-rc7/source/include/linux/quota.h
+/nix/store/1J8GWQ65YRRGGWZC6A4I7WDA9AMRCLNZ-linux-7.4-rc7-dev/lib/modules/7.4.0-rc7/source/include/linux/fs.h
+/nix/store/1J8GWQ65YRRGGWZC6A4I7WDA9AMRCLNZ-linux-7.4-rc7-dev/lib/modules/7.4.0-rc7/source/include/linux/fsnotify.h
+/nix/store/1J8GWQ65YRRGGWZC6A4I7WDA9AMRCLNZ-linux-7.4-rc7-dev/lib/modules/7.4.0-rc7/source/include/linux/pagemap.h
+```
+
+After:
+```console
+$ xz -d $(nix-build -A linuxPackages_testing.bcachefs)/lib/modules/7.4.0-rc7/updates/src/fs/bcachefs/bcachefs.ko.xz -c | strings | grep \/nix\/store
+/nix/store/1J8GWQ65YRRGGWZC6A4I7WDA9AMRCLNZ-linux-7.4-rc7-dev/lib/modules/7.4.0-rc7/source/include/linux/highmem.h
+/nix/store/1J8GWQ65YRRGGWZC6A4I7WDA9AMRCLNZ-linux-7.4-rc7-dev/lib/modules/7.4.0-rc7/source/include/linux/srcu.h
+/nix/store/1J8GWQ65YRRGGWZC6A4I7WDA9AMRCLNZ-linux-7.4-rc7-dev/lib/modules/7.4.0-rc7/source/include/linux/quota.h
+/nix/store/1J8GWQ65YRRGGWZC6A4I7WDA9AMRCLNZ-linux-7.4-rc7-dev/lib/modules/7.4.0-rc7/source/include/linux/fs.h
+/nix/store/1J8GWQ65YRRGGWZC6A4I7WDA9AMRCLNZ-linux-7.4-rc7-dev/lib/modules/7.4.0-rc7/source/include/linux/fsnotify.h
+/nix/store/1J8GWQ65YRRGGWZC6A4I7WDA9AMRCLNZ-linux-7.4-rc7-dev/lib/modules/7.4.0-rc7/source/include/linux/pagemap.h
+```
+
+It turns out this didn't actually reintroduce a reference to `${kernel.dev}`, probably because bcachefs also started vendoring its copy of the `kernel` crate.
+
+But I still agree that it's better for correctness. I've pushed the change.
