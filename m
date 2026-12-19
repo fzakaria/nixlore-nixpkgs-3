@@ -1,27 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.cuda_cudart: expose CRT headers to host compilers on CUDA 12
-Date: Tue, 29 Dec 2026 14:15:32 +0000
-Message-ID: <607420.rc5086831731@nixpkgs.nixlore.dev>
-In-Reply-To: <607420.patch.7b48f5a4b864@nixpkgs.nixlore.dev>
-References: <607420@nixpkgs.nixlore.dev> <607420.patch.7b48f5a4b864@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] rbw: add self to maintainers
+Date: Sat, 19 Dec 2026 13:16:26 +0000
+Message-ID: <604652.patch.c221ee22e4ef@nixpkgs.nixlore.dev>
+In-Reply-To: <604652@nixpkgs.nixlore.dev>
+References: <604652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607420#discussion_r5086831731
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604652/commits/c221ee22e4ef0e41dbbf71ff5fd5ae058e683518
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219131626.jWJeXKPoJINY3ioFL51UoRRzv1548_w9CFwFbqfhg_M@z>
 
-> diff --git a/pkgs/development/cuda-modules/packages/cuda_cudart.nix b/pkgs/development/cuda-modules/packages/cuda_cudart.nix
-> @@ -106,6 +108,16 @@ buildRedist (finalAttrs: {
->    # "Never again", cf. https://github.com/NixOS/nixpkgs/pull/457424
->    disallowedRequisites = [ (lib.getBin cuda_nvcc) ];
->  
-> +  passthru.tests.host-headers = backendStdenv.mkDerivation {
-> +    name = "${finalAttrs.finalPackage.name}-host-headers";
-> +    strictDeps = true;
+---
+ pkgs/by-name/rb/rbw/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-```suggestion
-    __structuredAttrs = true;
-    strictDeps = true;
-```
+diff --git a/pkgs/by-name/rb/rbw/package.nix b/pkgs/by-name/rb/rbw/package.nix
+index afafdd23f324..40d77554272f 100644
+--- a/pkgs/by-name/rb/rbw/package.nix
++++ b/pkgs/by-name/rb/rbw/package.nix
+@@ -80,6 +80,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       albakham
+       jasonxue1
++      pyrox0
+     ];
+     mainProgram = "rbw";
+   };
