@@ -1,27 +1,15 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yanone-kaffeesatz: build from source, use installFonts
-Date: Sat, 19 Dec 2026 22:37:34 +0000
-Message-ID: <531833.rc4990282963@nixpkgs.nixlore.dev>
-In-Reply-To: <531833.rc4849747352@nixpkgs.nixlore.dev>
-References: <531833@nixpkgs.nixlore.dev> <531833.rc4849747352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python3Packages.rapidfuzz: 3.14.7 -> 4.0.0
+Date: Sat, 19 Dec 2026 22:37:57 +0000
+Message-ID: <603980.merged.1797719877@nixpkgs.nixlore.dev>
+In-Reply-To: <603980@nixpkgs.nixlore.dev>
+References: <603980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531833#discussion_r4990282963
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603980
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yanone-kaffeesatz/package.nix b/pkgs/by-name/ya/yanone-kaffeesatz/package.nix
-> @@ -1,32 +1,73 @@
-> [...]
-> +    installFonts
-> +    python3Packages.fontmake
-> +    python3Packages.fontbakery
-> +    python3Packages.gftools
-> +  ];
->  
-> +  dontUseNinjaBuild = true;
-> +  dontUseNinjaInstall = true;
-
-I just did that to follow their `requirements.txt`, I can change it if you prefer
+Merged into master as 6edcf6dbd17a29b3c90292f0638b169b7f99344f.
