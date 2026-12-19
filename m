@@ -1,151 +1,54 @@
-From: "Andrew Zah" <zah@andrewzah.com>
+From: "jdannenberg" <jdannenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] psysonic: init at 1.57.0
-Date: Sat, 19 Dec 2026 00:46:57 +0000
-Message-ID: <604463.patch.f992dc91ba78@nixpkgs.nixlore.dev>
-In-Reply-To: <604463@nixpkgs.nixlore.dev>
-References: <604463@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hashit-boyter: init at 1.5.0
+Date: Sat, 19 Dec 2026 08:29:54 +0000
+Message-ID: <604573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604463/commits/f992dc91ba78f4cf985bdfa9c98e32af737fb01f
-X-GitHub-Login: andrewzah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604573
+X-GitHub-Login: jdannenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219082954.5ktulsUm4XsoUZPHRFUua_MMVOo7PmQ63CWhrgxb46w@z>
+
+https://github.com/boyter/hashit
+
+Similar to hashdeep but with some nice features like e.g. sqlite db and written in go.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/ps/psysonic/package.nix | 126 +++++++++++++++++++++++++++
- 1 file changed, 126 insertions(+)
- create mode 100644 pkgs/by-name/ps/psysonic/package.nix
-
-diff --git a/pkgs/by-name/ps/psysonic/package.nix b/pkgs/by-name/ps/psysonic/package.nix
-new file mode 100644
-index 000000000000..cc491e4a927b
---- /dev/null
-+++ b/pkgs/by-name/ps/psysonic/package.nix
-@@ -0,0 +1,126 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  fetchNpmDeps,
-+  rustPlatform,
-+  npmHooks,
-+  nix-update-script,
-+  alsa-lib,
-+  aws-lc,
-+  cacert,
-+  cargo-tauri,
-+  cmake,
-+  desktop-file-utils,
-+  dbus,
-+  glib-networking,
-+  gst_all_1,
-+  gtk3,
-+  libayatana-appindicator,
-+  librsvg,
-+  nodejs,
-+  pkg-config,
-+  sqlite,
-+  webkitgtk_4_1,
-+  wrapGAppsHook3,
-+  zstd,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "psysonic";
-+  version = "1.57.0";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Psysonic";
-+    repo = "psysonic";
-+    tag = "app-v${finalAttrs.version}";
-+    hash = "sha256-gRgRxfLx3ENHLTqK6w+qPaWigm1IGasSWgb05ZMeFNM=";
-+  };
-+
-+  cargoHash = "sha256-YuwQpb2cOQ4IB9tIdJcPDpki15oRLS3k99JxPTzxrHY=";
-+  cargoRoot = "src-tauri";
-+  buildAndTestSubdir = finalAttrs.cargoRoot;
-+
-+  npmDeps = fetchNpmDeps {
-+    name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
-+    inherit (finalAttrs) src;
-+    hash = "sha256-pt3tCBXaNeQSYXWI+Bmqk/VfyDdXbwbSmKBZoV4gBCk=";
-+  };
-+
-+  postPatch = ''
-+    # libappindicator-sys loads AppIndicator with dlopen, so the dependency
-+    # cannot be discovered and patched automatically.
-+    substituteInPlace $cargoDepsCopy/*/libappindicator-sys-*/src/lib.rs \
-+      --replace-fail \
-+        "libayatana-appindicator3.so.1" \
-+        "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
-+  '';
-+
-+  nativeCheckInputs = [ cacert ];
-+  nativeBuildInputs = [
-+    cargo-tauri.hook
-+    cmake
-+    desktop-file-utils
-+    nodejs
-+    npmHooks.npmConfigHook
-+    pkg-config
-+    wrapGAppsHook3
-+  ];
-+
-+  dontUseCmakeConfigure = true;
-+
-+  buildInputs = [
-+    alsa-lib
-+    aws-lc
-+    dbus
-+    glib-networking
-+    gst_all_1.gstreamer
-+    gst_all_1.gst-plugins-base
-+    gst_all_1.gst-plugins-good
-+    gst_all_1.gst-plugins-bad
-+    gtk3
-+    libayatana-appindicator
-+    librsvg
-+    sqlite
-+    webkitgtk_4_1
-+    zstd
-+  ];
-+
-+  env = {
-+    VITE_LASTFM_API_KEY = "";
-+    VITE_LASTFM_API_SECRET = "";
-+  };
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    grep -qaF \
-+      '${libayatana-appindicator}/lib/libayatana-appindicator3.so.1' \
-+      $out/bin/.psysonic-wrapped
-+
-+    runHook postInstallCheck
-+  '';
-+
-+  postInstall = ''
-+    desktop-file-validate "$out/share/applications/Psysonic.desktop"
-+  '';
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "app-v(.*)"
-+    ];
-+  };
-+
-+  meta = {
-+    description = "Desktop music player for Subsonic-compatible servers";
-+    homepage = "https://github.com/Psysonic/psysonic";
-+    changelog = "https://github.com/Psysonic/psysonic/blob/app-v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.gpl3Only;
-+    mainProgram = "psysonic";
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ andrewzah ];
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/604573
+base-commit: a1f964297fa709831f9c18343f7a9d550cb84da4
