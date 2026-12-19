@@ -1,15 +1,42 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/snapper: use systemd units from upstream
-Date: Sat, 19 Dec 2026 20:17:53 +0000
-Message-ID: <604300.c7874031907@nixpkgs.nixlore.dev>
-In-Reply-To: <604300@nixpkgs.nixlore.dev>
-References: <604300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell.compiler.ghcHEAD: 10.1.20260810 -> 10.1.20261219
+Date: Sat, 19 Dec 2026 19:29:15 +0000
+Message-ID: <604765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604300#issuecomment-7874031907
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604765
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219192915.13Q_do7I8Qb67eONdQcIvXmviYzRSUB3PLT6v03AD4I@z>
 
-@giorgiga let me know if you plan to send an alternative fix.
+Hoping this fixes `pkgsCross.ghcjs.haskell.packages.ghcHEAD.ghc`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin (`Cabal-3.16-paths-fix-cycle-aarch64-darwin.patch` fails to apply)
+  - [ ] pkgsCross.ghcjs.haskell.packages.ghcHEAD
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604765
+base-commit: 31c279f302c57b68af94d7986a788eb68cd64cf6
