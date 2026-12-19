@@ -1,53 +1,41 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/iotop: use pkgs.iotop-c by default, prevent use of pkgs.iotop
-Date: Sat, 19 Dec 2026 02:21:51 +0000
-Message-ID: <604483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "iotop: use makeBinaryWrapper to fix usage in security.wrappers"
+Date: Sat, 19 Dec 2026 02:21:52 +0000
+Message-ID: <604483.patch.13eaa27cb1c4@nixpkgs.nixlore.dev>
+In-Reply-To: <604483@nixpkgs.nixlore.dev>
+References: <604483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604483/commits/13eaa27cb1c40a6eb1195ea9da36b5d5fa19a2c9
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverts https://github.com/NixOS/nixpkgs/pull/575013
-
-Using a Python script with NixOS's wrappers is fundamentally unsafe: there are so many environment variables that Python reads which can be used to get arbitrary code execution so the use of `pkgs.iotop` means every unprivileged process can easily gain `cap_net_admin`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+This reverts commit 65cd637259ea24a00d08f3d13cc5d4c394ef8b24.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604483
-base-commit: 6d1da11ea801b4779ec9d8ca988c4a82befb5a9d
+ pkgs/by-name/io/iotop/package.nix | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/pkgs/by-name/io/iotop/package.nix b/pkgs/by-name/io/iotop/package.nix
+index e3c81982c868..c82d3138064b 100644
+--- a/pkgs/by-name/io/iotop/package.nix
++++ b/pkgs/by-name/io/iotop/package.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   fetchurl,
+-  makeBinaryWrapper,
+   python3Packages,
+   fetchpatch,
+ }:
+@@ -23,9 +22,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     })
+   ];
+ 
+-  # use the binary wrapper to allow usage in security.wrappers via programs.iotop
+-  nativeBuildInputs = [ makeBinaryWrapper ];
+-
+   build-system = [ python3Packages.setuptools ];
+ 
+   doCheck = false;
