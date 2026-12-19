@@ -1,457 +1,56 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-sbom: 0.5.0 -> 0.6.0; python3Packages.python-sbom-backend: init at 0.1.1
-Date: Sat, 19 Dec 2026 17:16:41 +0000
-Message-ID: <603463.c7871312645@nixpkgs.nixlore.dev>
-In-Reply-To: <603463@nixpkgs.nixlore.dev>
-References: <603463@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.wandb: 0.31.3 -> 0.32.0
+Date: Sat, 19 Dec 2026 16:10:41 +0000
+Message-ID: <604717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603463#issuecomment-7871312645
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604717
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219161041.j2aKxD9mD_mTv-3i-BFfmMuUCeDpr_RDXIEFXU95jmI@z>
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 0c903b320ec5a9fd16303b897e7a0b92a6b36ffd → c08eb86dc4f864e10e927461177afada13872b36
-```sh
-npb --no-merge -s x86_64-linux --base 0c903b320ec5a9fd16303b897e7a0b92a6b36ffd --head 0c903b320ec5a9fd16303b897e7a0b92a6b36ffd --patch 0c903b320ec5a9fd16303b897e7a0b92a6b36ffd...c08eb86dc4f864e10e927461177afada13872b36
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
 
-### `x86_64-linux`
+Diff: https://github.com/wandb/wandb/compare/v0.31.3...v0.32.0
+Changelog: https://github.com/wandb/wandb/blob/v0.32.0/CHANGELOG.md
 
-❌ → ❌ · 8 packages
-- `python313Packages.nglview`
-- `python313Packages.orbax-export.tests.pytest`
-- `python313Packages.spacy-loggers.tests.pytest`
-- `python314Packages.nglview`
-- `python314Packages.orbax-export.tests.pytest`
-- `python314Packages.spacy-loggers.tests.pytest`
-- `python314Packages.torchrl`
-- `tts.tests.pytest`
+cc @samuela
 
-🚫 → 🚫 · 1 package
-- `wolfram-notebook`
+## Things done
 
-✅ → ✅ · 415 packages (411 unique)
-- `aclpubcheck.tests.example-pdf`
-- `aclpubcheck`
-- `adscan`
-- `aider-chat-full`
-- `aider-chat-with-browser`
-- `alpaca`
-- `cai`
-- `cgt-calc`
-- `convertx`
-- `crewai`
-- `frigate.tests.frigate`
-- `frigate`
-- `hindsight-api-slim`
-- `ihaskell`
-- `jupyter-all`
-- `jupyter`
-- `kaggle`
-- `kirocrew`
-- `libretranslate`
-- `markitdown-mcp`
-- `markitdown`
-- `minari`
-- `mlflow-server`
-- `nbqa`
-- `opsdroid`
-- `owocr`
-- `paperless-ngx.tests.paperless`
-- `paperless-ngx`
-- `python313Packages.ale-py`
-- `python313Packages.aligator`
-- `python313Packages.ansible-kernel`
-- `python313Packages.argos-translate-files`
-- `python313Packages.argostranslate`
-- `python313Packages.array-record`
-- `python313Packages.ax-platform`
-- `python313Packages.bambi`
-- `python313Packages.batchspawner`
-- `python313Packages.bayesian-optimization`
-- `python313Packages.botorch`
-- `python313Packages.bqplot`
-- `python313Packages.bqscales`
-- `python313Packages.brax`
-- `python313Packages.cleanlab`
-- `python313Packages.cltk`
-- `python313Packages.clu`
-- `python313Packages.coffea`
-- `python313Packages.cometx`
-- `python313Packages.compressed-tensors`
-- `python313Packages.crewai`
-- `python313Packages.crocoddyl`
-- `python313Packages.deepface`
-- `python313Packages.defeatbeta-api`
-- `python313Packages.distrax`
-- `python313Packages.dm-sonnet`
-- `python313Packages.dmt-core`
-- `python313Packages.dockerspawner`
-- `python313Packages.edward`
-- `python313Packages.etils`
-- `python313Packages.euporie`
-- `python313Packages.evosax`
-- `python313Packages.experiment-utilities`
-- `python313Packages.extra-streamlit-components`
-- `python313Packages.fastai`
-- `python313Packages.fastjet`
-- `python313Packages.fireworks-ai`
-- `python313Packages.flax`
-- `python313Packages.flowjax`
-- `python313Packages.folium`
-- `python313Packages.grain`
-- `python313Packages.guidance-stitch`
-- `python313Packages.guidance`
-- `python313Packages.gymnasium`
-- `python313Packages.ipycanvas`
-- `python313Packages.ipydatagrid`
-- `python313Packages.ipylab`
-- `python313Packages.ipympl`
-- `python313Packages.ipytablewidgets`
-- `python313Packages.jupysql-plugin`
-- `python313Packages.jupysql`
-- `python313Packages.jupyter-book`
-- `python313Packages.jupyter-collaboration` = `python313Packages.jupyter-server-ydoc.tests`
-- `python313Packages.jupyter-contrib-core`
-- `python313Packages.jupyter-lsp`
-- `python313Packages.jupyter-nbextensions-configurator`
-- `python313Packages.jupyter-server-fileid`
-- `python313Packages.jupyter-server-mathjax`
-- `python313Packages.jupyter-server-ydoc`
-- `python313Packages.jupyter-server`
-- `python313Packages.jupyter-sphinx`
-- `python313Packages.jupyter-themes`
-- `python313Packages.jupyter`
-- `python313Packages.jupyterhub-ldapauthenticator`
-- `python313Packages.jupyterhub-systemdspawner`
-- `python313Packages.jupyterhub-tmpauthenticator`
-- `python313Packages.jupyterhub`
-- `python313Packages.jupyterlab-execute-time`
-- `python313Packages.jupyterlab-git-core`
-- `python313Packages.jupyterlab-git`
-- `python313Packages.jupyterlab-lsp`
-- `python313Packages.jupyterlab-server`
-- `python313Packages.jupyterlab-vim`
-- `python313Packages.jupyterlab`
-- `python313Packages.jupyterlite-sphinx`
-- `python313Packages.jupytext`
-- `python313Packages.k-diffusion`
-- `python313Packages.kaggle`
-- `python313Packages.keras`
-- `python313Packages.kokoro`
-- `python313Packages.kserve`
-- `python313Packages.labelbox`
-- `python313Packages.langchain-fireworks`
-- `python313Packages.layoutparser`
-- `python313Packages.lerobot`
-- `python313Packages.libretranslate`
-- `python313Packages.livelossplot`
-- `python313Packages.markitdown`
-- `python313Packages.memestra`
-- `python313Packages.mim-solvers`
-- `python313Packages.minari`
-- `python313Packages.mkdocs-jupyter`
-- `python313Packages.mlcroissant`
-- `python313Packages.mlflow`
-- `python313Packages.mmcv`
-- `python313Packages.mmengine`
-- `python313Packages.mpltoolbox`
-- `python313Packages.msticpy`
-- `python313Packages.mtcnn`
-- `python313Packages.mujoco-mjx`
-- `python313Packages.mujoco-warp`
-- `python313Packages.nbclassic`
-- `python313Packages.nbconflux`
-- `python313Packages.nbconvert`
-- `python313Packages.nbdime`
-- `python313Packages.nbexec`
-- `python313Packages.nbsmoke`
-- `python313Packages.nbsphinx`
-- `python313Packages.nikola`
-- `python313Packages.nix-kernel`
-- `python313Packages.notebook-shim`
-- `python313Packages.notebook`
-- `python313Packages.notedown`
-- `python313Packages.numpyro`
-- `python313Packages.nutpie`
-- `python313Packages.oauthenticator`
-- `python313Packages.optuna-dashboard`
-- `python313Packages.orbax-checkpoint`
-- `python313Packages.orbax-export`
-- `python313Packages.osmnx`
-- `python313Packages.otter-grader`
-- `python313Packages.pdfplumber`
-- `python313Packages.pettingzoo`
-- `python313Packages.pipdeptree`
-- `python313Packages.plopp`
-- `python313Packages.pweave`
-- `python313Packages.pydeck`
-- `python313Packages.pyls-memestra`
-- `python313Packages.pymoo`
-- `python313Packages.pysbd`
-- `python313Packages.pytest-notebook`
-- `python313Packages.python-sbom`
-- `python313Packages.pythreejs`
-- `python313Packages.qgrid`
-- `python313Packages.retina-face`
-- `python313Packages.rlax`
-- `python313Packages.sagemaker-mlflow`
-- `python313Packages.scikit-rf`
-- `python313Packages.scippneutron`
-- `python313Packages.shimmy`
-- `python313Packages.skops`
-- `python313Packages.skrl`
-- `python313Packages.spacy-curated-transformers`
-- `python313Packages.spacy-loggers`
-- `python313Packages.spacy-lookups-data`
-- `python313Packages.spacy-transformers`
-- `python313Packages.spacy`
-- `python313Packages.sphinx-gallery`
-- `python313Packages.spyder`
-- `python313Packages.st-pages`
-- `python313Packages.stable-baselines3`
-- `python313Packages.streamlit-avatar`
-- `python313Packages.streamlit-card`
-- `python313Packages.streamlit-echarts`
-- `python313Packages.streamlit-folium`
-- `python313Packages.streamlit-kpi-card`
-- `python313Packages.streamlit-notify`
-- `python313Packages.streamlit`
-- `python313Packages.syne-tune`
-- `python313Packages.tensorflow-datasets`
-- `python313Packages.tensorflow-probability`
-- `python313Packages.textacy`
-- `python313Packages.textnets`
-- `python313Packages.thinc`
-- `python313Packages.tianshou`
-- `python313Packages.torchrl`
-- `python313Packages.torchtitan`
-- `python313Packages.translatehtml`
-- `python313Packages.tsfresh`
-- `python313Packages.turbohtml`
-- `python313Packages.unidic`
-- `python313Packages.unstructured-api-tools`
-- `python313Packages.unstructured-inference`
-- `python313Packages.unstructured`
-- `python313Packages.vector`
-- `python313Packages.vega`
-- `python313Packages.vegafusion`
-- `python313Packages.vllm`
-- `python313Packages.vmas`
-- `python313Packages.wandb`
-- `python313Packages.wasabi`
-- `python313Packages.waymax`
-- `python313Packages.weasel`
-- `python314Packages.ale-py`
-- `python314Packages.aligator`
-- `python314Packages.ansible-kernel`
-- `python314Packages.argos-translate-files`
-- `python314Packages.argostranslate`
-- `python314Packages.array-record`
-- `python314Packages.ax-platform`
-- `python314Packages.bambi`
-- `python314Packages.batchspawner`
-- `python314Packages.bayesian-optimization`
-- `python314Packages.botorch`
-- `python314Packages.bqplot`
-- `python314Packages.bqscales`
-- `python314Packages.brax`
-- `python314Packages.cleanlab`
-- `python314Packages.cltk`
-- `python314Packages.clu`
-- `python314Packages.coffea`
-- `python314Packages.cometx`
-- `python314Packages.compressed-tensors`
-- `python314Packages.crewai`
-- `python314Packages.crocoddyl`
-- `python314Packages.deepface`
-- `python314Packages.defeatbeta-api`
-- `python314Packages.distrax`
-- `python314Packages.dm-sonnet`
-- `python314Packages.dmt-core`
-- `python314Packages.dockerspawner`
-- `python314Packages.edward`
-- `python314Packages.etils`
-- `python314Packages.euporie`
-- `python314Packages.evosax`
-- `python314Packages.experiment-utilities`
-- `python314Packages.extra-streamlit-components`
-- `python314Packages.fastai`
-- `python314Packages.fastjet`
-- `python314Packages.fireworks-ai`
-- `python314Packages.flax`
-- `python314Packages.flowjax`
-- `python314Packages.folium`
-- `python314Packages.grain`
-- `python314Packages.guidance-stitch`
-- `python314Packages.guidance`
-- `python314Packages.gymnasium`
-- `python314Packages.ipycanvas`
-- `python314Packages.ipydatagrid`
-- `python314Packages.ipylab`
-- `python314Packages.ipympl`
-- `python314Packages.ipytablewidgets`
-- `python314Packages.jupysql-plugin`
-- `python314Packages.jupysql`
-- `python314Packages.jupyter-book`
-- `python314Packages.jupyter-collaboration` = `python314Packages.jupyter-server-ydoc.tests`
-- `python314Packages.jupyter-contrib-core`
-- `python314Packages.jupyter-lsp`
-- `python314Packages.jupyter-nbextensions-configurator`
-- `python314Packages.jupyter-server-fileid`
-- `python314Packages.jupyter-server-mathjax`
-- `python314Packages.jupyter-server-ydoc`
-- `python314Packages.jupyter-server`
-- `python314Packages.jupyter-sphinx`
-- `python314Packages.jupyter-themes`
-- `python314Packages.jupyter`
-- `python314Packages.jupyterhub-ldapauthenticator`
-- `python314Packages.jupyterhub-systemdspawner`
-- `python314Packages.jupyterhub-tmpauthenticator`
-- `python314Packages.jupyterhub`
-- `python314Packages.jupyterlab-execute-time`
-- `python314Packages.jupyterlab-git-core`
-- `python314Packages.jupyterlab-git`
-- `python314Packages.jupyterlab-lsp`
-- `python314Packages.jupyterlab-server`
-- `python314Packages.jupyterlab-vim`
-- `python314Packages.jupyterlab`
-- `python314Packages.jupyterlite-sphinx`
-- `python314Packages.jupytext`
-- `python314Packages.k-diffusion`
-- `python314Packages.kaggle`
-- `python314Packages.keras`
-- `python314Packages.kokoro`
-- `python314Packages.kserve`
-- `python314Packages.labelbox`
-- `python314Packages.langchain-fireworks`
-- `python314Packages.layoutparser`
-- `python314Packages.lerobot`
-- `python314Packages.libretranslate`
-- `python314Packages.livelossplot`
-- `python314Packages.markitdown`
-- `python314Packages.memestra`
-- `python314Packages.mim-solvers`
-- `python314Packages.minari`
-- `python314Packages.mkdocs-jupyter`
-- `python314Packages.mlcroissant`
-- `python314Packages.mlflow`
-- `python314Packages.mmcv`
-- `python314Packages.mmengine`
-- `python314Packages.mpltoolbox`
-- `python314Packages.msticpy`
-- `python314Packages.mtcnn`
-- `python314Packages.mujoco-mjx`
-- `python314Packages.mujoco-warp`
-- `python314Packages.nbclassic`
-- `python314Packages.nbconflux`
-- `python314Packages.nbconvert`
-- `python314Packages.nbdime`
-- `python314Packages.nbexec`
-- `python314Packages.nbsmoke`
-- `python314Packages.nbsphinx`
-- `python314Packages.nikola`
-- `python314Packages.nix-kernel`
-- `python314Packages.notebook-shim`
-- `python314Packages.notebook`
-- `python314Packages.notedown`
-- `python314Packages.numpyro`
-- `python314Packages.nutpie`
-- `python314Packages.oauthenticator`
-- `python314Packages.optuna-dashboard`
-- `python314Packages.orbax-checkpoint`
-- `python314Packages.orbax-export`
-- `python314Packages.osmnx`
-- `python314Packages.otter-grader`
-- `python314Packages.pdfplumber`
-- `python314Packages.pettingzoo`
-- `python314Packages.pipdeptree`
-- `python314Packages.plopp`
-- `python314Packages.pweave`
-- `python314Packages.pydeck`
-- `python314Packages.pyls-memestra`
-- `python314Packages.pymoo`
-- `python314Packages.pysbd`
-- `python314Packages.pytest-notebook`
-- `python314Packages.python-sbom`
-- `python314Packages.pythreejs`
-- `python314Packages.qgrid`
-- `python314Packages.retina-face`
-- `python314Packages.rlax`
-- `python314Packages.sagemaker-mlflow`
-- `python314Packages.scikit-rf`
-- `python314Packages.scippneutron`
-- `python314Packages.shimmy`
-- `python314Packages.skops`
-- `python314Packages.skrl`
-- `python314Packages.spacy-curated-transformers`
-- `python314Packages.spacy-loggers`
-- `python314Packages.spacy-lookups-data`
-- `python314Packages.spacy-transformers`
-- `python314Packages.spacy`
-- `python314Packages.sphinx-gallery`
-- `python314Packages.spyder`
-- `python314Packages.st-pages`
-- `python314Packages.stable-baselines3`
-- `python314Packages.streamlit-avatar`
-- `python314Packages.streamlit-card`
-- `python314Packages.streamlit-echarts`
-- `python314Packages.streamlit-folium`
-- `python314Packages.streamlit-kpi-card`
-- `python314Packages.streamlit-notify`
-- `python314Packages.streamlit`
-- `python314Packages.syne-tune`
-- `python314Packages.tensorflow-datasets`
-- `python314Packages.tensorflow-probability`
-- `python314Packages.textacy`
-- `python314Packages.textnets`
-- `python314Packages.thinc`
-- `python314Packages.tianshou`
-- `python314Packages.torchtitan`
-- `python314Packages.translatehtml`
-- `python314Packages.tsfresh`
-- `python314Packages.turbohtml`
-- `python314Packages.unidic`
-- `python314Packages.unstructured-api-tools`
-- `python314Packages.unstructured-inference`
-- `python314Packages.unstructured`
-- `python314Packages.vector`
-- `python314Packages.vega`
-- `python314Packages.vegafusion`
-- `python314Packages.vllm`
-- `python314Packages.vmas`
-- `python314Packages.wandb`
-- `python314Packages.wasabi`
-- `python314Packages.waymax`
-- `python314Packages.weasel`
-- `quarto.tests.quarto-check`
-- `quarto`
-- `rstudio-server`
-- `rstudio.tests.rstudio-server` = `rstudio-server.tests.rstudio-server`
-- `rstudioServerWrapper`
-- `rstudioWrapper`
-- `rstudio`
-- `sage.tests` = `sageWithDoc.tests`
-- `sageWithDoc`
-- `sage`
-- `smbcrawler`
-- `sphinx-gallery`
-- `spyder`
-- `streamlit`
-- `tocpdf`
-- `tts`
-- `unstructured-api`
-- `vllm`
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-➖ → ✅ · 2 packages
-- `python313Packages.python-sbom-backend`
-- `python314Packages.python-sbom-backend`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604717
+base-commit: 095f32d182d3ed18cc2918bff1c6fbbc1174d2a5
