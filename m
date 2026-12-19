@@ -1,91 +1,41 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs: fix static builds
-Date: Sat, 19 Dec 2026 05:22:21 +0000
-Message-ID: <604523.patch.5c38ed75e1ed@nixpkgs.nixlore.dev>
-In-Reply-To: <604523@nixpkgs.nixlore.dev>
-References: <604523@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pineconemc-unwrapped: 11.1.2 -> 12.0.0
+Date: Sat, 19 Dec 2026 05:18:58 +0000
+Message-ID: <604521.patch.f8ab3ddba6f8@nixpkgs.nixlore.dev>
+In-Reply-To: <604521@nixpkgs.nixlore.dev>
+References: <604521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604523/commits/5c38ed75e1ed9fddea1ffe83cf48dcd41ea845b9
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604521/commits/f8ab3ddba6f8a5756e5d28cb459d6fda05e0f5db
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219051858.RYiNpMrJJpZ68BJPgp1-_p1f9-zujC7bw3PE1bbfBPc@z>
 
-Assisted-by: Codex (GPT-6.3-Astra)
 ---
- pkgs/development/web/nodejs/nodejs.nix | 24 +++++++++++++++++++++---
- 1 file changed, 21 insertions(+), 3 deletions(-)
+ pkgs/by-name/pi/pineconemc-unwrapped/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-index 3f61ac971d3e..feb32e9e8685 100644
---- a/pkgs/development/web/nodejs/nodejs.nix
-+++ b/pkgs/development/web/nodejs/nodejs.nix
-@@ -234,7 +234,9 @@ let
+diff --git a/pkgs/by-name/pi/pineconemc-unwrapped/package.nix b/pkgs/by-name/pi/pineconemc-unwrapped/package.nix
+index 3ceba3ba94fb..72ea01cb80a9 100644
+--- a/pkgs/by-name/pi/pineconemc-unwrapped/package.nix
++++ b/pkgs/by-name/pi/pineconemc-unwrapped/package.nix
+@@ -21,7 +21,7 @@
  
-       allSharedLibDeps = sharedLibDeps // lib.optionalAttrs self.doCheck sharedCheckLibDeps;
-       pkgConfigSystemLibInputs =
--        finalAttrs.buildInputs ++ lib.optionals self.doCheck finalAttrs.checkInputs;
-+        finalAttrs.buildInputs
-+        ++ (finalAttrs.propagatedBuildInputs or [ ])
-+        ++ lib.optionals self.doCheck finalAttrs.checkInputs;
-     in
-     {
-       inherit pname version;
-@@ -302,7 +304,8 @@ let
-         "npm"
-       ]
-       ++ lib.optional bundlesCorepack "corepack"
--      ++ lib.optionals (stdenv.hostPlatform == stdenv.buildPlatform) [ "dev" ];
-+      # Keep the inputs propagated by pkgsStatic out of the runtime closure.
-+      ++ lib.optional (stdenv.hostPlatform == stdenv.buildPlatform || stdenv.hostPlatform.isStatic) "dev";
-       setOutputFlags = false;
-       moveToDev = false;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pineconemc-unwrapped";
+-  version = "11.1.2";
++  version = "12.0.0";
  
-@@ -326,6 +329,10 @@ let
-         "--emulator=${emulator}"
-       ]
-       ++ lib.optional useSharedTemporal "--v8-enable-temporal-support"
-+      ++ lib.optionals stdenv.hostPlatform.isStatic [
-+        "--fully-static"
-+        "--shared-brotli-libname=brotlidec,brotlienc,brotlicommon"
-+      ]
-       ++ lib.optionals (stdenv.hostPlatform.isRiscV64 && lib.versionAtLeast version "26") [
-         # V8's Maglev riscv64 backend references an undefined
-         # MacroAssembler::FloatMinMaxHelper<double>, breaking mksnapshot linking.
-@@ -338,6 +345,8 @@ let
-       configurePlatforms = [ ];
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
+     tag = finalAttrs.version;
+     # pulls libnbtplusplus (git submodule) at the exact commit the fork pins
+     fetchSubmodules = true;
+-    hash = "sha256-+zat+ecVSlrdDRmlUvU+6RaAsgXCLdtSMsc2oXat2ic=";
++    hash = "sha256-31DBWVgBSN5MAiHeTgtSf+Cg5EFUCOHIgTEWbp8gBiU=";
+   };
  
-       dontDisableStatic = true;
-+      # GYP treats --disable-shared as a filename.
-+      ${if stdenv.hostPlatform.isStatic then "dontAddStaticConfigureFlags" else null} = true;
- 
-       configureScript = "${python3.pythonOnBuildForHost.interpreter} configure.py";
- 
-@@ -391,9 +400,12 @@ let
-       # test-addons, jstest and others) target are not included in the tarball.
-       # Run test targets that do not require network access.
-       checkTarget = lib.concatStringsSep " " (
--        [
-+        # Native add-ons are shared objects.
-+        lib.optionals (!stdenv.hostPlatform.isStatic) [
-           "build-js-native-api-tests"
-           "build-node-api-tests"
-+        ]
-+        ++ [
-           "tooltest"
-           "cctest"
-         ]
-@@ -457,6 +469,12 @@ let
-               # Doesn't work in sandbox on x86_64.
-               "test-dns-set-default-order"
-             ]
-+            # Static musl's dlopen error omits the module filename.
-+            ++ lib.optionals (stdenv.hostPlatform.isStatic && stdenv.hostPlatform.isMusl) [
-+              "test-module-loading-error.js"
-+              "test-module-loading.js"
-+              "test-process-dlopen-error-message-crash.js"
-+            ]
-             # These network/fetch/inspector tests fail on riscv64
-             ++ lib.optionals (majorVersion == "24" && stdenv.hostPlatform.isRiscV64) [
-               "test-fetch"
+   # Ensure that instance shortcuts point to our final wrapper, rather than this unwrapped version
