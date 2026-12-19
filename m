@@ -1,62 +1,70 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki{,-bin}: 26.09.4 -> 26.11
-Date: Sat, 19 Dec 2026 04:30:10 +0000
-Message-ID: <604505.c7860854904@nixpkgs.nixlore.dev>
-In-Reply-To: <604505@nixpkgs.nixlore.dev>
-References: <604505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dashbeam: init at 0.7.2
+Date: Sat, 19 Dec 2026 04:30:49 +0000
+Message-ID: <576756.c7860862721@nixpkgs.nixlore.dev>
+In-Reply-To: <576756@nixpkgs.nixlore.dev>
+References: <576756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604505#issuecomment-7860854904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576756#issuecomment-7860862721
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-Command: `nixpkgs-review pr 604505`
-Commit: [`1bd807fb6f47219f2e94b6a3388919467b8b93a4`](https://github.com/NixOS/nixpkgs/commit/1bd807fb6f47219f2e94b6a3388919467b8b93a4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1bd807fb6f47219f2e94b6a3388919467b8b93a4..pull/604505/head))
-Merge: [`4c954de42506d33427e9361b1e69773d16ab0eeb`](https://github.com/NixOS/nixpkgs/commit/4c954de42506d33427e9361b1e69773d16ab0eeb)
+Command: `nixpkgs-review pr 576756`
+Commit: [`50c143a2bb5c29107b44a0f8d0daa3bdead48f46`](https://github.com/NixOS/nixpkgs/commit/50c143a2bb5c29107b44a0f8d0daa3bdead48f46) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/50c143a2bb5c29107b44a0f8d0daa3bdead48f46..pull/576756/head))
+Merge: [`c412252920e0f7d082431bcb035ebba791d465ae`](https://github.com/NixOS/nixpkgs/commit/c412252920e0f7d082431bcb035ebba791d465ae)
 
-Triggered by @evanwporter (115374841)
-Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/50439671734/attempts/1
+Triggered by @mtul0729 (52401682)
+Logs: https://github.com/mtul0729/nixpkgs-review-gha/actions/runs/50441767636/attempts/1
 
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://mtul.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    mtul.cachix.org-1:WEuapLtfyNPLkcCbwQh3jLxVwEwQNcDXhru9lbuhDlo=
+  ' \
+  /nix/store/1qxf0lj3r3lpli8hncl63l0hzx2pz66x-dashbeam-cli-0.7.4 \
+  /nix/store/n0gi8nc8068jk3r0n2mbgd4zifs7ybfj-dashbeam-0.7.4
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://mtul.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    mtul.cachix.org-1:WEuapLtfyNPLkcCbwQh3jLxVwEwQNcDXhru9lbuhDlo=
+  ' \
+  /nix/store/xr44v3jgjaln462qddq5d3knzv3prv42-dashbeam-0.7.4 \
+  /nix/store/bz3yjybgfl68c9km8x1h2y3317amrnbj-dashbeam-cli-0.7.4
+```
 ---
 ### `x86_64-linux`
-:white_check_mark: 5 packages built:
+:white_check_mark: 2 packages built:
 
-- anki-sync-server
-- anki-bin
-- anki
-- ki-ng
-- mnemosyne
+- dashbeam-cli
+- dashbeam
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 5 packages built:
+:white_check_mark: 2 packages built:
 
-- anki-sync-server
-- anki-bin
-- anki
-- ki-ng
-- mnemosyne
+- dashbeam-cli
+- dashbeam
 
 ---
 ### `x86_64-darwin`
 :white_check_mark: *No rebuilds*
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- anki-sync-server
-:white_check_mark: 6 packages built:
-
-- anki
-- anki-bin
-- ki-ng
-- mnemosyne
-- python313Packages.anki-mac-helper
-- python314Packages.anki-mac-helper
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
