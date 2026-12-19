@@ -1,27 +1,19 @@
 From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pinchflat-ngx: 2026.11.2 -> 2026.12.0
-Date: Sat, 19 Dec 2026 04:43:10 +0000
-Message-ID: <603031.c7861013120@nixpkgs.nixlore.dev>
+Date: Sat, 19 Dec 2026 04:43:11 +0000
+Message-ID: <603031.r6421602259@nixpkgs.nixlore.dev>
 In-Reply-To: <603031@nixpkgs.nixlore.dev>
 References: <603031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603031#issuecomment-7861013120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603031#pullrequestreview-6421602259
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 603031`
-Commit: `e9639fed96e36f3723e1fca3ddc2567181a6eed2`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- pinchflat-ngx
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
