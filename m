@@ -1,30 +1,26 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanata: 1.12.0 -> 1.13.0
-Date: Sat, 19 Dec 2026 05:43:46 +0000
-Message-ID: <604380.rc4986447666@nixpkgs.nixlore.dev>
-In-Reply-To: <604380.r6421851800@nixpkgs.nixlore.dev>
-References: <604380@nixpkgs.nixlore.dev> <604380.r6421851800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/stdenv: document makeStaticBinaries and pkgsStatic
+Date: Sat, 19 Dec 2026 07:13:37 +0000
+Message-ID: <604550.r6422238074@nixpkgs.nixlore.dev>
+In-Reply-To: <604550@nixpkgs.nixlore.dev>
+References: <604550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604380#discussion_r4986447666
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604550#pullrequestreview-6422238074
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219054346.N__1bCDPUBmZK6aYAxCcoPGQ7sRu7FXk4bJFZ1qrYqc@z>
 
-> diff --git a/pkgs/by-name/ka/kanata/package.nix b/pkgs/by-name/ka/kanata/package.nix
-> @@ -16,18 +18,24 @@
-> [...]
-> +  cargoHash = "sha256-lQEOCTg4vJULNAUEB+Ab/ghtoAEAaxZtKXRNlcjzlL8=";
->  
-> -  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-> +  env.PKG_CONFIG_PATH = "${libudev-zero}/lib/pkgconfig";
-> +
-> +  nativeBuildInputs = [
-> +    pkg-config
-> +    libudev-zero
+Thanks for contributing to the documentation.
 
-non-blocking:
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-`pkg-config` and the udev lib is only needed on Linux.  Maybe we should make them optional?
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
