@@ -1,12 +1,12 @@
 From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sonarr, radarr, prowlarr: let Nix handle updates
-Date: Sat, 19 Dec 2026 05:41:42 +0000
-Message-ID: <604374.rc4986439870@nixpkgs.nixlore.dev>
+Date: Sat, 19 Dec 2026 05:50:40 +0000
+Message-ID: <604374.rc4986470715@nixpkgs.nixlore.dev>
 In-Reply-To: <604374.patch.7934e246f871@nixpkgs.nixlore.dev>
 References: <604374@nixpkgs.nixlore.dev> <604374.patch.7934e246f871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604374#discussion_r4986439870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604374#discussion_r4986470715
 X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,25 +15,23 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/pr/prowlarr/package.nix b/pkgs/by-name/pr/prowlarr/package.nix
 > @@ -63,9 +63,21 @@ buildDotnetModule {
 > [...]
-> +  postInstall =
-> +    let
-> +      packageInfo = writers.writeText "package_info" ''
-> +        PackageVersion=${version}
 > +        PackageAuthor=[NixOS](https://nixos.org)
 > +        UpdateMethod=External
 > +        UpdateMethodMessage=Prowlarr is managed by Nix. Update it through your system configuration.
 > +      '';
+> +    in
+> +    ''
+> +      cp -a -- _output/UI "$out/lib/prowlarr/bin/UI"
+> +      ln -s ${packageInfo} $out/lib/prowlarr/package_info
 
 ```suggestion
-      passthru.package_info = (formats.keyValue { }).generate "${finalAttrs.pname}-package_info" {
-        PackageAuthor = "[NixOS](https://nixos.org)";
-        PackageVersion = finalAttrs.version;
-        UpdateMethod = "External";
-        UpdateMethodMessage = "Prowlarr is managed by Nix. Update it through your system configuration.";
-      };
+      cp -a -- _output/UI "$dotnetInstallPath"/UI
+      cp -- ${finalAttrs.passthru.package_info} "$dotnetInstallPath"/../package_info
 ```
-I think this should be moved out of the let binding and over to `passthru.package_info` like it is in `lidarr`/`whisparr`, so that it can be overridden by users.
+The `finalAttrs.passthru.package_info` part assumes you moved `package_info` like I suggested in the previous comment.
 
-I also personally think that it's cleaner to use `(formats.keyValue { }).generate` and pass a real nix attribute set, rather than the string version. If you disagree, I still think directly using `writeText` instead of `writers.writeText` is cleaner.
+Since we have `dotnetInstallPath` available now, we might as well use it to clean up the paths.
 
-Also, it's a nit, but I think it's better to give each of these their own unique name like `"${finalAttrs.pname}-package_info"` instead of all of them having the same name like `"package_info"`.
+Also, I think a `cp` is better than an `ln` here. No need to add the store path as a runtime dependency when nothing else should feasibly depend on it.
+
+I also don't think the `--` guards in any of these are necessary, but if we're using them we might as well be consistent.
