@@ -1,52 +1,47 @@
-From: "davidkna" <davidkna@users.noreply.github.com>
+From: "David Knaack" <davidkna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] starship: 1.28.0 -> 1.28.1
-Date: Sat, 19 Dec 2026 17:44:44 +0000
-Message-ID: <604742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] starship: 1.28.0 -> 1.28.1
+Date: Sat, 19 Dec 2026 17:44:45 +0000
+Message-ID: <604742.patch.5c7637a5993e@nixpkgs.nixlore.dev>
+In-Reply-To: <604742@nixpkgs.nixlore.dev>
+References: <604742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604742/commits/5c7637a5993e5a67d5d31bdcf801c1b2ec6e7c44
 X-GitHub-Login: davidkna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-CL: https://github.com/starship/starship/releases/tag/v1.28.1
-Security: This release contains fixes for GHSA-m9f3-8c77-j6v5 and GHSA-2jjw-h2m9-gg6v.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604742
-base-commit: 49ca23aa6c07f0cfa0d0c043ab23fa143abd4e93
+ pkgs/by-name/st/starship/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/st/starship/package.nix b/pkgs/by-name/st/starship/package.nix
+index ecd25244eb89..9a9179304996 100644
+--- a/pkgs/by-name/st/starship/package.nix
++++ b/pkgs/by-name/st/starship/package.nix
+@@ -14,13 +14,13 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "starship";
+-  version = "1.28.0";
++  version = "1.28.1";
+ 
+   src = fetchFromGitHub {
+     owner = "starship";
+     repo = "starship";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-T9jsLabtKJlU4fJgbAyozN81iV9kUSmqFXsYXOpnqEI=";
++    hash = "sha256-W4XTvZo9SfHh27HcFdyWoySlqjQLY305W6tLAHkcv+w=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -59,7 +59,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     ''
+   );
+ 
+-  cargoHash = "sha256-JaybKwuF/XlJn9kckEgcs7uYhFUrsG6a2tAC+n4PvS4=";
++  cargoHash = "sha256-70m+l9ZSwvQa3FRCaj9dB/bnFrzNLp0bGISw2wVJI+Q=";
+ 
+   nativeCheckInputs = [
+     gitMinimal
