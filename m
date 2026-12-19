@@ -1,17 +1,15 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] skani: init at 0.4.0
-Date: Sat, 19 Dec 2026 07:28:03 +0000
-Message-ID: <604484.r6422298793@nixpkgs.nixlore.dev>
-In-Reply-To: <604484@nixpkgs.nixlore.dev>
-References: <604484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] humanbound: 2.17.0 -> 2.18.0
+Date: Sat, 19 Dec 2026 07:28:35 +0000
+Message-ID: <604354.merged.1797665315@nixpkgs.nixlore.dev>
+In-Reply-To: <604354@nixpkgs.nixlore.dev>
+References: <604354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604484#pullrequestreview-6422298793
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604354
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: evanwporter <evanwporter@users.noreply.github.com>
+Merged into master as 3909701ff755bf5e6f81e2ff44f38e96508a1522.
