@@ -1,34 +1,17 @@
-From: "nolith" <nolith@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ds4: init at 0-unstable-2026-09-16
-Date: Sat, 19 Dec 2026 07:52:16 +0000
-Message-ID: <565378.c7863427745@nixpkgs.nixlore.dev>
-In-Reply-To: <565378@nixpkgs.nixlore.dev>
-References: <565378@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.lwt:_6.1.2_=E2=86=92_6.1.4?=
+Date: Sat, 19 Dec 2026 07:52:17 +0000
+Message-ID: <603924.r6422405148@nixpkgs.nixlore.dev>
+In-Reply-To: <603924@nixpkgs.nixlore.dev>
+References: <603924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565378#issuecomment-7863427745
-X-GitHub-Login: nolith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603924#pullrequestreview-6422405148
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 565378`
-Commit: `7aa8afa757ec167d5243e7aa1a02574007674ad4`
-
----
-### `x86_64-linux`
-
-  ⏩ 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  ✅ 3 packages built:
-
-- ds4
-- ds4-cuda
-- ds4-rocm
+Reviewed-by: toastal <toastal@users.noreply.github.com>
