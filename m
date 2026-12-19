@@ -1,97 +1,55 @@
-From: "koral" <mail@cmoreau.info>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] backlog-md: init at 2.0.0
-Date: Sat, 19 Dec 2026 17:55:40 +0000
-Message-ID: <604743.patch.d1419a1efbd6@nixpkgs.nixlore.dev>
-In-Reply-To: <604743@nixpkgs.nixlore.dev>
-References: <604743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/pocket-id: clean up warnings and asserts, add v3 release notes
+Date: Sat, 19 Dec 2026 17:42:50 +0000
+Message-ID: <604741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604743/commits/d1419a1efbd6ecd14d5b6d81447dd7225ff2dce3
-X-GitHub-Login: k0ral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604741
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219174250.bEbmy0qGLU0ShKDTesD9JVPrgO67s0lINqe98xj5-_E@z>
+
+The v0 -> v1 migration happened a long time ago (v1.0.0 was released on 2025-05-25), I feel like it's time to remove the assertions for deprecated variables.
+v1 -> v2 migration was almost a year ago, we can convert the warnings to errors.
+
+Also I just realized we forgot to add release notes for v3 in https://github.com/NixOS/nixpkgs/pull/600960, so might as well do that in this PR.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/ba/backlog-md/package.nix | 72 ++++++++++++++++++++++++++
- 1 file changed, 72 insertions(+)
- create mode 100644 pkgs/by-name/ba/backlog-md/package.nix
-
-diff --git a/pkgs/by-name/ba/backlog-md/package.nix b/pkgs/by-name/ba/backlog-md/package.nix
-new file mode 100644
-index 000000000000..8c8ac89b6737
---- /dev/null
-+++ b/pkgs/by-name/ba/backlog-md/package.nix
-@@ -0,0 +1,72 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  autoPatchelfHook,
-+  glibc,
-+  versionCheckHook,
-+  writableTmpDirAsHomeHook,
-+}:
-+
-+# Upstream publishes the CLI as a prebuilt single-file Bun binary in the
-+# platform-specific npm package; the generic npm package is only a Node
-+# launcher that resolves it. Building from source would need Bun and the full
-+# dependency tree that the binary already bundles. The binary links only
-+# glibc, so autoPatchelf makes it runnable on NixOS.
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "backlog-md";
-+  version = "2.0.0";
-+
-+  src =
-+    {
-+      x86_64-linux = fetchurl {
-+        url = "https://registry.npmjs.org/backlog.md-linux-x64/-/backlog.md-linux-x64-${finalAttrs.version}.tgz";
-+        hash = "sha256-2uWdc3AD3UNR+2/ZEsMBzEaWbPfQRx5k2xSBrYFWUHM=";
-+      };
-+      aarch64-linux = fetchurl {
-+        url = "https://registry.npmjs.org/backlog.md-linux-arm64/-/backlog.md-linux-arm64-${finalAttrs.version}.tgz";
-+        hash = "sha256-erf9dPT+zyHwox3bxOO9B/ZYM+2Q19Gy49sDtS4YNNI=";
-+      };
-+    }
-+    .${stdenvNoCC.hostPlatform.system}
-+      or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
-+
-+  sourceRoot = "package";
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ autoPatchelfHook ];
-+  buildInputs = [ glibc ];
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+  dontStrip = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm755 backlog "$out/bin/backlog"
-+    runHook postInstall
-+  '';
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+    writableTmpDirAsHomeHook
-+  ];
-+  versionCheckKeepEnvironment = [ "HOME" ];
-+  versionCheckProgramArg = "--version";
-+
-+  meta = with lib; {
-+    description = "Markdown-native task manager and kanban board for humans and AI agents";
-+    homepage = "https://github.com/MrLesk/Backlog.md";
-+    changelog = "https://github.com/MrLesk/Backlog.md/releases/tag/v${finalAttrs.version}";
-+    license = licenses.mit;
-+    mainProgram = "backlog";
-+    maintainers = with maintainers; [ koral ];
-+    platforms = [
-+      "aarch64-linux"
-+      "x86_64-linux"
-+    ];
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/604741
+base-commit: b74305e2fa73feb58372b551516c3133e3d98cd2
