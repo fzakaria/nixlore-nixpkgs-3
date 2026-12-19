@@ -1,92 +1,15 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] octa-sine: init at 0.9.1
-Date: Sat, 19 Dec 2026 21:44:10 +0000
-Message-ID: <604812.patch.ebc9f1fd6840@nixpkgs.nixlore.dev>
-In-Reply-To: <604812@nixpkgs.nixlore.dev>
-References: <604812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlvncc: remove libgcrypt and gnutls
+Date: Sat, 19 Dec 2026 21:44:21 +0000
+Message-ID: <604709.merged.1797716661@nixpkgs.nixlore.dev>
+In-Reply-To: <604709@nixpkgs.nixlore.dev>
+References: <604709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604812/commits/ebc9f1fd6840a517bff3669549c360e9348c1f2f
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604709
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oc/octa-sine/package.nix | 67 +++++++++++++++++++++++++++
- 1 file changed, 67 insertions(+)
- create mode 100644 pkgs/by-name/oc/octa-sine/package.nix
-
-diff --git a/pkgs/by-name/oc/octa-sine/package.nix b/pkgs/by-name/oc/octa-sine/package.nix
-new file mode 100644
-index 000000000000..25e025e102c6
---- /dev/null
-+++ b/pkgs/by-name/oc/octa-sine/package.nix
-@@ -0,0 +1,67 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  stdenv,
-+  python3,
-+  libxcb-wm,
-+  libxkbcommon,
-+  vulkan-loader,
-+  libGL,
-+  libx11,
-+  libxcb,
-+  libxcursor,
-+  wayland,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "octa-sine";
-+  version = "0.9.1";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "greatest-ape";
-+    repo = "OctaSine";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Vr1L5B7dF0pJieE/Zww/T6XbZadWMK5Fdq66qRfQFF0=";
-+  };
-+
-+  cargoHash = "sha256-I+iZxngM8o4BIzjpowjf8l2m6MSY/NSSOd4TcYFjrIc=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    python3
-+  ];
-+
-+  buildInputs = [
-+    libxcb-wm
-+    libxkbcommon
-+    vulkan-loader
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    libGL
-+    libx11
-+    libxcb
-+    libxcursor
-+    wayland
-+  ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Frequency modulation synthesizer plugin (VST2, CLAP). Runs on macOS, Windows and Linux";
-+    homepage = "https://github.com/greatest-ape/OctaSine";
-+    changelog = "https://github.com/greatest-ape/OctaSine/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ drupol ];
-+    mainProgram = "octa-sine";
-+  };
-+})
+Merged into master as 3097cba0ac7008e0236d11560539e82472810cb4.
