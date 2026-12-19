@@ -1,54 +1,61 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lomiri-qt6.morph-browser: 1.99.6 -> 1.99.7
-Date: Sat, 19 Dec 2026 02:26:01 +0000
-Message-ID: <604485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lomiri-qt6.morph-browser: 1.99.6 -> 1.99.7
+Date: Sat, 19 Dec 2026 02:26:02 +0000
+Message-ID: <604485.patch.8bb79d838011@nixpkgs.nixlore.dev>
+In-Reply-To: <604485@nixpkgs.nixlore.dev>
+References: <604485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604485/commits/8bb79d83801190de82704411e13c5babfee1064a
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/ubports/development/core/morph-browser/-/blob/1.99.7/ChangeLog
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-    (TODO)
-  - [ ] [Package tests] at `passthru.tests`.
-    (TODO)
-  - [ ] [NixOS tests] in [nixos/tests].
-    (TODO)
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604485
-base-commit: 6d1da11ea801b4779ec9d8ca988c4a82befb5a9d
+ .../applications/morph-browser/default.nix    | 20 ++-----------------
+ 1 file changed, 2 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/desktops/lomiri/applications/morph-browser/default.nix b/pkgs/desktops/lomiri/applications/morph-browser/default.nix
+index 803db9f52c00..588d2b26ea97 100644
+--- a/pkgs/desktops/lomiri/applications/morph-browser/default.nix
++++ b/pkgs/desktops/lomiri/applications/morph-browser/default.nix
+@@ -35,13 +35,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "morph-browser";
+-  version = "1.99.6";
++  version = "1.99.7";
+ 
+   src = fetchFromGitLab {
+     owner = "ubports";
+     repo = "development/core/morph-browser";
+     tag = finalAttrs.version;
+-    hash = "sha256-VvkIVODMV9iQiYlMxgUS/Q3xhQ5TMwU5GkuiI09xG+Y=";
++    hash = "sha256-YgUuxeqi7UQ9Ho9KPCQiUhKIhKu0iqUVVPob8NJSySo=";
+   };
+ 
+   outputs = [
+@@ -62,22 +62,6 @@ stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace doc/CMakeLists.txt \
+       --replace-fail 'COMMAND ''${QDOC_BIN} -qt5' 'COMMAND ''${QDOC_BIN}'
+   ''
+-  # Needed for compat with qqc2-suru-style >=0.20261113
+-  # https://gitlab.com/ubports/development/core/morph-browser/-/merge_requests/675
+-  + ''
+-    substituteInPlace \
+-      src/app/qml-qt6/ContentExportDialog.qml \
+-      src/app/browserapplication.cpp \
+-      --replace-fail \
+-        'QtQuick.Controls.Suru' \
+-        'Suru'
+-
+-    substituteInPlace \
+-      src/app/qml-qt6/ContentExportDialog.qml \
+-      --replace-fail \
+-        'Suru 2.2' \
+-        'Suru 1.0'
+-  ''
+   + lib.optionalString (!withDocumentation) ''
+     substituteInPlace CMakeLists.txt \
+       --replace-fail 'add_subdirectory(doc)' 'message(WARNING "[Nix] Not building documentation")'
