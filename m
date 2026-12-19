@@ -1,56 +1,55 @@
-From: "oddlama" <oddlama@oddlama.org>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wpa_supplicant: add patches for CVE-2026-151535
-Date: Sat, 19 Dec 2026 21:56:02 +0000
-Message-ID: <604816.patch.d761a1e1d62d@nixpkgs.nixlore.dev>
-In-Reply-To: <604816@nixpkgs.nixlore.dev>
-References: <604816@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] antiword: 0.37-unstable-2026-06-03 -> 0.38.2 (#603678)
+Date: Sat, 19 Dec 2026 21:56:22 +0000
+Message-ID: <604817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604816/commits/d761a1e1d62dbde4a1f193743b377e00a3d5ccca
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604817
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wpa_supplicant links the same authenticator code (src/ap/wpa_auth.c) for AP, P2P GO, and mesh mode.
+Bumpety bump.
 
-https://tracker.security.nixos.org/issues/NIXPKGS-2026-3990
+Closes #603678.
 
-(cherry picked from commit d42be65ff34b60e0e4c691d581e8176da10234a7)
+Assisted-by: Claude Code (Claude Opus 5.5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/wp/wpa_supplicant/package.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
-
-diff --git a/pkgs/by-name/wp/wpa_supplicant/package.nix b/pkgs/by-name/wp/wpa_supplicant/package.nix
-index 49f144995205..e02b75267c4a 100644
---- a/pkgs/by-name/wp/wpa_supplicant/package.nix
-+++ b/pkgs/by-name/wp/wpa_supplicant/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch,
-   openssl,
-   pkg-config,
-   libnl,
-@@ -29,6 +30,20 @@ stdenv.mkDerivation (finalAttrs: {
-   patches = [
-     ./multiple-configs.patch
-     ./revert-change-breaking-auth-broadcom.patch
-+
-+    # CVE-2026-151535: heap out-of-bounds access in wpa_verify_key_mic(),
-+    # reachable through the AP/P2P GO/mesh authenticator.
-+    # https://tracker.security.nixos.org/issues/NIXPKGS-2026-3990
-+    (fetchpatch {
-+      name = "CVE-2026-151535-1.patch";
-+      url = "https://git.w1.fi/cgit/hostap/patch/?id=7da34adc7607970bbf8259c66a9888837b037b34";
-+      hash = "sha256-brNd2wHRaGYpWxd4RMuX4DXlQcIJhVZs77Tp6hpqFeo=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2026-151535-2.patch";
-+      url = "https://git.w1.fi/cgit/hostap/patch/?id=09891aa1c512215547c5ec5eafa896c486fdb171";
-+      hash = "sha256-USrUF2TM5L5mORtdhDEffkGQ/P428enOsrXzHbSWESQ=";
-+    })
-   ]
-   ++ lib.optional unprivileged ./unprivileged-daemon.patch;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/604817
+base-commit: 32ca2dba7d04ce90977c7616fa1d27331b098894
