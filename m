@@ -1,55 +1,35 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "nolith" <nolith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snowflake-cli: 3.33.0 -> 3.36.0
-Date: Mon, 07 Dec 2026 18:24:38 +0000
-Message-ID: <598869.patch.ee6a653c6e3c@nixpkgs.nixlore.dev>
-In-Reply-To: <598869@nixpkgs.nixlore.dev>
-References: <598869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ds4: init at 0-unstable-2026-09-16
+Date: Sat, 19 Dec 2026 07:52:16 +0000
+Message-ID: <565378.c7863427745@nixpkgs.nixlore.dev>
+In-Reply-To: <565378@nixpkgs.nixlore.dev>
+References: <565378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598869/commits/ee6a653c6e3ccf10583cb0af48ce8d79f47561dc
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565378#issuecomment-7863427745
+X-GitHub-Login: nolith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219075216.DbLgb4V94r5t_1xrNwDmgy9_ZTrM3oV0fIfMwQhdG5o@z>
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 565378`
+Commit: `7aa8afa757ec167d5243e7aa1a02574007674ad4`
 
 ---
- pkgs/by-name/sn/snowflake-cli/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/sn/snowflake-cli/package.nix b/pkgs/by-name/sn/snowflake-cli/package.nix
-index e33dc1d844ed..3f89c2fcffd7 100644
---- a/pkgs/by-name/sn/snowflake-cli/package.nix
-+++ b/pkgs/by-name/sn/snowflake-cli/package.nix
-@@ -89,14 +89,14 @@ let
- in
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "snowflake-cli";
--  version = "3.33.0";
-+  version = "3.36.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "snowflakedb";
-     repo = "snowflake-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9E/TYnCC3+1hsZvkN4ceL+N/xmvJoWv3OJJc+G3tPPM=";
-+    hash = "sha256-w50rukuPhHxzSiimFE3yKcOJeekxMFYqVoYsV4NKbCE=";
-   };
- 
-   build-system = with python3Packages; [
-@@ -206,10 +206,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     "tests/stage/test_stage.py::test_execute_with_variables"
-     "tests/stage/test_stage.py::test_execute_continue_on_error"
-     "tests/stage/test_stage.py::test_execute_stop_on_error"
-+    "tests/stage/test_stage_telemetry.py"
- 
-     # Upstream release tooling
-     "tests/packaging"
-     "tests/test_assemble_channel.py"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Darwin's file system is case-insensitive which breaks this test
-+    "tests/dbt/test_exclusions.py::test_gitignore_matches_git[case-sensitive]"
-   ];
- 
-   pythonRelaxDeps = true;
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  ✅ 3 packages built:
+
+- ds4
+- ds4-cuda
+- ds4-rocm
