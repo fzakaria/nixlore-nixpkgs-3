@@ -1,81 +1,57 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ladybird: 0-unstable-2026-11-01 -> 2026.51.2
-Date: Mon, 21 Dec 2026 13:02:51 +0000
-Message-ID: <584562.c7912871085@nixpkgs.nixlore.dev>
-In-Reply-To: <584562@nixpkgs.nixlore.dev>
-References: <584562@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/24] ocamlPackages.*: prepare to enable structuredAttrs for builders
+Date: Sat, 19 Dec 2026 22:52:13 +0000
+Message-ID: <604836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584562#issuecomment-7912871085
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604836
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219225213.rME339gT8wlo1YOGB-3-v_DvvEQlVOjXJ39dpxMa94M@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Fixes packages that will break with `strictDeps`/`structuredAttrs` (only `mkDerivation` needs `strictDeps`, the ocaml builders already have it).
+Also manually migrates packages to `__strucuturedAttrs` that don't have identical CA hashes.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+Ideally, after this, the ocaml builders should be able to enable `structuredAttrs` without any changes to CA hashes.
 
-Command: `nixpkgs-review pr 584562 --tests`
-Commit: [`d86b8672c45acbac5313adb2173d79a30583d7d3`](https://github.com/NixOS/nixpkgs/commit/d86b8672c45acbac5313adb2173d79a30583d7d3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d86b8672c45acbac5313adb2173d79a30583d7d3..pull/584562/head))
-Merge: [`1a3c5940ef56327465f06bb4a982b3d2aaabba8a`](https://github.com/NixOS/nixpkgs/commit/1a3c5940ef56327465f06bb4a982b3d2aaabba8a)
+Work in progress, needs a dozen or so more fixups.
 
-Triggered by @schembriaiden (81376423)
-Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/50792397566/attempts/1
+## Things done
 
-Download packages from cache:
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://schembriaiden.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    schembriaiden.cachix.org-1:RZFUtz2M+lZMB92WeB1Sr7HuwEmE5AIKgswai7oG8is=
-  ' \
-  /nix/store/ngq09kv8y060cjrcc5xjs2hgarckizb7-vm-test-run-ladybird \
-  /nix/store/yayb3ckb80pzigybid2aklsvmwfd2smk-ladybird-2026.51.2
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://schembriaiden.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    schembriaiden.cachix.org-1:RZFUtz2M+lZMB92WeB1Sr7HuwEmE5AIKgswai7oG8is=
-  ' \
-  /nix/store/734vn2ncccsrvxwsnaa8yq4qmv1m9lds-ladybird-2026.51.2
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://schembriaiden.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    schembriaiden.cachix.org-1:RZFUtz2M+lZMB92WeB1Sr7HuwEmE5AIKgswai7oG8is=
-  ' \
-  /nix/store/8g4k85p5jzdf1lj0qj4sh1g79wqr8hyc-ladybird-2026.51.2
-```
----
-### `x86_64-linux`
-:white_check_mark: 1 test built:
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- ladybird.tests.nixosTest
-:white_check_mark: 1 package built:
-
-- ladybird
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- ladybird
-:grey_question: 1 package not supported on this runner:
-
-- ladybird.tests.nixosTest
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- ladybird
+GitHub: https://github.com/NixOS/nixpkgs/pull/604836
+base-commit: 4f72656263c50237961545512766342b296648a3
