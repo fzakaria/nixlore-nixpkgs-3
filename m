@@ -1,15 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] rocketchat-desktop: 4.19.5 -> 4.20.0
-Date: Sat, 19 Dec 2026 15:17:49 +0000
-Message-ID: <604691.merged.1797693469@nixpkgs.nixlore.dev>
-In-Reply-To: <604691@nixpkgs.nixlore.dev>
-References: <604691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.bgutil-ytdlp-pot-provider: adopt, add deno support
+Date: Sat, 19 Dec 2026 15:17:55 +0000
+Message-ID: <603427.rc4988518277@nixpkgs.nixlore.dev>
+In-Reply-To: <603427.rc4988485048@nixpkgs.nixlore.dev>
+References: <603427@nixpkgs.nixlore.dev> <603427.rc4988485048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604691
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603427#discussion_r4988518277
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 9eae43bc16b23652a9ad5ed93f3627899b436b8b.
+> diff --git a/pkgs/development/python-modules/bgutil-ytdlp-pot-provider/default.nix b/pkgs/development/python-modules/bgutil-ytdlp-pot-provider/default.nix
+> @@ -69,7 +68,8 @@ buildPythonPackage rec {
+>      cd ..
+>  
+>      mkdir -p $out/share/bgutil-ytdlp-pot-provider/
+> -    cp -r server/{build,node_modules} $out/share/bgutil-ytdlp-pot-provider/
+> +    cp -r server/{src,build,node_modules,package.json,deno.json,deno.lock} $out/share/bgutil-ytdlp-pot-provider/
+
+Good catch. I tested it by hand with a specific /nix/store/... path and later morphed it into a command with variables. No AI involved.
+I fixed the commit description accordingly.
