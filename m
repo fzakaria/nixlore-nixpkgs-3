@@ -1,20 +1,18 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mcap-cli: run all tests including those requiring git-lfs
-Date: Tue, 15 Dec 2026 08:14:41 +0000
-Message-ID: <560711.r6346912241@nixpkgs.nixlore.dev>
+Date: Sat, 19 Dec 2026 06:01:02 +0000
+Message-ID: <560711.c7861992564@nixpkgs.nixlore.dev>
 In-Reply-To: <560711@nixpkgs.nixlore.dev>
 References: <560711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560711#pullrequestreview-6346912241
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560711#issuecomment-7861992564
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215081441.b_sW1cJlawu0kpfYS0rGvpl4lldLdkB7qcIERM48oN8@z>
+Message-ID: <20261219060102.qhSVNReiDpWBPvUK9KSgbk-Dw0Iofivp1C63GbaHX-Q@z>
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-LGTM
-
-Reviewed-by: Guelakais <Guelakais@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-in-distress/3604/153
