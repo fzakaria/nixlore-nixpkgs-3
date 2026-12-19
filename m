@@ -1,74 +1,42 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] wordwarvi: 1.0.4-unstable-2025-08-25 -> 1.0.4-unstable-2026-11-24
-Date: Sat, 19 Dec 2026 09:39:08 +0000
-Message-ID: <604580.patch.1f81aae1f6bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] claude-agent-acp: 0.117.0 -> 0.117.1
+Date: Sat, 19 Dec 2026 09:39:09 +0000
+Message-ID: <604580.patch.e53bf73e60e1@nixpkgs.nixlore.dev>
 In-Reply-To: <604580@nixpkgs.nixlore.dev>
 References: <604580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/1f81aae1f6bb1cbffe5d3dafe98acbee32610eb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/e53bf73e60e12c8ddd8fb6d8cf57644b80d4537b
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/wo/wordwarvi/package.nix | 23 +++++------------------
- 1 file changed, 5 insertions(+), 18 deletions(-)
+ pkgs/by-name/cl/claude-agent-acp/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/wo/wordwarvi/package.nix b/pkgs/by-name/wo/wordwarvi/package.nix
-index bf7d63a3fdc5..6b847cc71d9c 100644
---- a/pkgs/by-name/wo/wordwarvi/package.nix
-+++ b/pkgs/by-name/wo/wordwarvi/package.nix
-@@ -2,35 +2,23 @@
-   stdenv,
-   lib,
-   fetchFromGitHub,
--  fetchDebianPatch,
-   pkg-config,
--  portaudio,
-   libvorbis,
--  gtk3,
-+  SDL2,
-   nix-update-script,
- }:
+diff --git a/pkgs/by-name/cl/claude-agent-acp/package.nix b/pkgs/by-name/cl/claude-agent-acp/package.nix
+index a560cf825fc2..0418214856bb 100644
+--- a/pkgs/by-name/cl/claude-agent-acp/package.nix
++++ b/pkgs/by-name/cl/claude-agent-acp/package.nix
+@@ -8,16 +8,16 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wordwarvi";
--  version = "1.0.4-unstable-2025-08-25";
-+  version = "1.0.4-unstable-2026-11-24";
+ buildNpmPackage (finalAttrs: {
+   pname = "claude-agent-acp";
+-  version = "0.117.0";
++  version = "0.117.1";
  
    src = fetchFromGitHub {
-     owner = "smcameron";
-     repo = "wordwarvi";
--    rev = "3611fca0158b20610daa0e5ce9ed86e197660c37";
--    hash = "sha256-6mwB54FHcneCf9CmwRMRrORwhhCrkxZTfQ97/c49uMo=";
-+    rev = "b3899383d239db3b300fb5a5e43956f35e74f922";
-+    hash = "sha256-EF7R2PlfRG/b0pKm3QeJ1E5kys4tlNSKBgXRSj8YBlg=";
+     owner = "agentclientprotocol";
+     repo = "claude-agent-acp";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-CCNuUe7av+JAun+/i2Y5xOg2ADlFt2OLyCyBY20DNMA=";
++    hash = "sha256-TjcMEDBRW1gcjaR7PR0O/23Xca3tp7MgCxaiQJi0I+E=";
    };
  
--  patches = [
--    (fetchDebianPatch {
--      inherit (finalAttrs) pname;
--      version = "1.0.4";
--      debianRevision = "3";
--      patch = "Port-to-GTK-3.patch";
--      hash = "sha256-x68mXETSklcwCi/3IaQTXNWW1q/RYeAwcxQ7U9oFaLw=";
--    })
--  ];
--
-   postPatch = ''
-     substituteInPlace Makefile --replace-fail '/bin/rm' 'rm'
-   '';
-@@ -42,9 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [ pkg-config ];
+-  npmDepsHash = "sha256-H6XaPbOcodXTbynxehonY4zoyR/+Icf/3BR4cylrsco=";
++  npmDepsHash = "sha256-gAWu0qZbMyNdBb1tTWao/wLGC6Iv5cYg8ZojypIlNAY=";
  
-   buildInputs = [
--    portaudio
-     libvorbis
--    gtk3
-+    SDL2
-   ];
+   nativeBuildInputs = [ makeWrapper ];
  
-   makeFlags = [
