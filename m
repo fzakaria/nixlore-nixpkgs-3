@@ -1,39 +1,15 @@
-From: "alsaghir" <ahmedalsaghirxyz@gmail.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fix Wayland app_id by setting sys.argv[0]
-Date: Sat, 19 Dec 2026 21:25:55 +0000
-Message-ID: <604805.patch.fb5b72d206d0@nixpkgs.nixlore.dev>
-In-Reply-To: <604805@nixpkgs.nixlore.dev>
-References: <604805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
+Date: Sat, 19 Dec 2026 21:26:04 +0000
+Message-ID: <520196.c7874985014@nixpkgs.nixlore.dev>
+In-Reply-To: <520196@nixpkgs.nixlore.dev>
+References: <520196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604805/commits/fb5b72d206d0bcfa72b5a632e26f6cca2a83bd30
-X-GitHub-Login: alsaghir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#issuecomment-7874985014
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/virt-manager/package.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/vi/virt-manager/package.nix b/pkgs/by-name/vi/virt-manager/package.nix
-index dfceeb89e769..f04488c7dbe0 100644
---- a/pkgs/by-name/vi/virt-manager/package.nix
-+++ b/pkgs/by-name/vi/virt-manager/package.nix
-@@ -81,12 +81,10 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   postInstall = ''
--    if ! grep -q StartupWMClass= "$out/share/applications/virt-manager.desktop"; then
--        echo "StartupWMClass=.virt-manager-wrapped" >> "$out/share/applications/virt-manager.desktop"
--    else
--        echo "error: upstream desktop file already contains StartupWMClass=, please update Nix expr" >&2
--        exit 1
--    fi
-+    # Prevent wrapGAppsHook4's .virt-manager-wrapped rename from leaking into
-+    # sys.argv[0] (and therefore GTK's prgname / Wayland app_id / X11 WM_CLASS).
-+    substituteInPlace "$out/bin/virt-manager" \
-+      --replace-fail "import sys" $'import sys\nsys.argv[0] = "virt-manager"'
-   '';
- 
-   preFixup = ''
+That was a lot of work. I spent a whole hour on it just now before it finally worked. It’s just frustrating—especially considering the fact that I’ve been at this since May. For my opinion, a graphical dashboard in your browser is a cool feature to have - however tho.
