@@ -1,45 +1,44 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "locnide" <locnide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] miriway: 26.08.1 -> 26.11.1
-Date: Sat, 19 Dec 2026 03:15:11 +0000
-Message-ID: <604502.patch.20ee960fc899@nixpkgs.nixlore.dev>
-In-Reply-To: <604502@nixpkgs.nixlore.dev>
-References: <604502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.panel: 1.10.0 -> 1.11.2, python3Packages.panel-material-ui: 0.16.7 -> 0.17.0
+Date: Sat, 19 Dec 2026 03:16:43 +0000
+Message-ID: <599003.c7859913469@nixpkgs.nixlore.dev>
+In-Reply-To: <599003@nixpkgs.nixlore.dev>
+References: <599003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604502/commits/20ee960fc899ede1941bb48926c8a1e8cf0b00a5
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599003#issuecomment-7859913469
+X-GitHub-Login: locnide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/miriway/package.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+> > I don’t really understand why a test fails for `python314Packages.imageio` on aarch64-darwin :
+> > Failure log for imageio
+> > ```
+> > python3.14-imageio> =================================== FAILURES ===================================
+> > python3.14-imageio> ___________________________ test_process_termination ___________________________
+> > python3.14-imageio> 
+> > python3.14-imageio> test_images = PosixPath('/nix/build/nix-3239-3731769007/source/.test_images')
+> > python3.14-imageio> 
+> >  python3.14-imageio>     @pytest.mark.skipif(IS_PYPY, reason="This test is flakey on Pypy.")
+> > python3.14-imageio>     def test_process_termination(test_images):
+> > ```
+> > 
+> > 
+> >     
+> >       
+> >     
+> > 
+> >       
+> >     
+> > 
+> >     
+> >   
+> > `imageio` does not have build failures [on hydra](https://hydra.nixos.org/job/nixpkgs/staging-next/python314Packages.imageio.aarch64-darwin)
+> 
+> Just add `test_process_termination` to `disabledTests`. If it's flaky on PyPi, it'll be flaky for us.
+> 
+> It's incredibly common to have tests that work when run by themselves on a development machine but fail on a busy server.
 
-diff --git a/pkgs/by-name/mi/miriway/package.nix b/pkgs/by-name/mi/miriway/package.nix
-index 08f96817b18e..07648b00b3a8 100644
---- a/pkgs/by-name/mi/miriway/package.nix
-+++ b/pkgs/by-name/mi/miriway/package.nix
-@@ -19,20 +19,15 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "miriway";
--  version = "26.08.1";
-+  version = "26.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "Miriway";
-     repo = "Miriway";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VnZuiTSeq/3TwHhoxcYSd36I/KI3MrGdKE1Gz4nmbjU=";
-+    hash = "sha256-DSU8iPN+kDDV/6AJzyk57OH4GFuDGomAaujt3OacjZQ=";
-   };
- 
--  postPatch = ''
--    substituteInPlace CMakeLists.txt \
--      --replace-fail 'DESTINATION /usr/lib/systemd' 'DESTINATION ''${CMAKE_INSTALL_LIBDIR}/systemd'
--  '';
--
-   strictDeps = true;
- 
-   nativeBuildInputs = [
+I’d prefer not to modify the `imagio` package in this PR. 
+It seem that it now magically builds and there have been no build failure reported for this imageio test elsewhere.
