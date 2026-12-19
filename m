@@ -1,147 +1,42 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "dnlzro" <dnlzro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-firestore: 2.34.2 -> 2.34.3
-Date: Sat, 19 Dec 2026 21:22:55 +0000
-Message-ID: <604754.c7874941500@nixpkgs.nixlore.dev>
-In-Reply-To: <604754@nixpkgs.nixlore.dev>
-References: <604754@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_dprint-plugins.dprint-plugin-markdown_0.20.?= =?utf-8?q?0_=E2=86=92_0.25.0?=
+Date: Sat, 19 Dec 2026 21:32:27 +0000
+Message-ID: <568748.c7875073582@nixpkgs.nixlore.dev>
+In-Reply-To: <568748@nixpkgs.nixlore.dev>
+References: <568748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604754#issuecomment-7874941500
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568748#issuecomment-7875073582
+X-GitHub-Login: dnlzro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219212255.zage8eU0lCnYnQ06-kCqWHhxpUDZ55vigZgSV922kRo@z>
 
-## `nixpkgs-review` result
+@phanirithvij, are you still planning to work on this? If not, I'm happy to open a PR. Two small fixes should get the update bot working again, and both follow patterns already used in Nixpkgs.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**1. Give each plugin its own `meta.position`**
 
-Command: `nixpkgs-review pr 604754`
-Commit: `b9cbb19e4aa15f997bdc56b0579b6fa85813584f`
+`update.nix` and the bot drop a package when another shares its `updateScript` and `meta.position` ([`update.nix#L70-L81`](https://github.com/NixOS/nixpkgs/blob/master/maintainers/scripts/update.nix#L70-L81)). Because every plugin uses `./update-plugins.py` and gets its position from `inherit description` in `default.nix`, only `dprint-plugin-biome` ever gets queued, as rhendric pointed out in nix-community/nixpkgs-update#571.
 
----
-### `x86_64-linux`
+Adding `pos` in `mkDprintPlugin` fixes that:
+```nix
+mkDprintPlugin =
+  args@{ url, hash, pname, version, ... }:
+  stdenv.mkDerivation (finalAttrs: {
+    # Give each plugin its own meta.position, so update.nix doesn't treat them as one package
+    pos = builtins.unsafeGetAttrPos "pname" args;
+    # ...
+```
+Each plugin then points to its own file (like `dprint-plugin-toml.nix`), and `pos` isn't passed to the builder, so no output hashes change.
 
-  ❌ 2 packages failed to build:
+**2. Use `treefmt` instead of `nixfmt` in `update-plugins.py`**
 
-- python314Packages.mmengine
-- python314Packages.mmcv
+Since 98169225ad, `update.nix` runs update scripts in the Nixpkgs dev shell (`shell.nix`), which has `treefmt` but not a bare `nixfmt`. Commit b68cc636d3 dropped `nixfmt` from this script's shebang and says `treefmt` should be used instead. So the script should run `treefmt <file>` on each file it writes instead of piping through `nixfmt`.
 
-  ✅ 85 packages built:
+Tested on a current `master` checkout:
 
-- gnome-frog
-- humanbound
-- dvc
-- dvc-with-remotes
-- mediagoblin
-- adscan
-- lasuite-meet
-- lasuite-drive
-- inventree
-- aider-chat-with-playwright
-- aider-chat
-- aider-chat-with-bedrock
-- lasuite-docs
-- froide
-- froide-govplan
-- aider-chat-with-browser
-- aider-chat-full
-- aider-chat-with-help
-- pretix
-- pretalx
-- python313Packages.aioaquarite
-- python313Packages.celery
-- python313Packages.django-lasuite
-- python313Packages.django-google-analytics-app
-- python313Packages.dvc-task
-- python313Packages.django-celery-email
-- python313Packages.celery-redbeat
-- python313Packages.flower
-- python313Packages.google-cloud-firestore
-- python313Packages.django-structlog
-- python313Packages.django-celery-results
-- python313Packages.celery-batches
-- python313Packages.celery-singleton
-- python313Packages.django-raster
-- python313Packages.djmail
-- python313Packages.opentelemetry-instrumentation-celery
-- python313Packages.django-filingcabinet
-- python313Packages.tenant-schemas-celery
-- python314Packages.aioaquarite
-- python314Packages.celery
-- python314Packages.celery-batches
-- python314Packages.celery-redbeat
-- python314Packages.celery-singleton
-- python314Packages.django-celery-beat
-- python314Packages.django-celery-email
-- python314Packages.django-celery-results
-- python314Packages.django-filingcabinet
-- python314Packages.django-google-analytics-app
-- python314Packages.django-lasuite
-- python313Packages.django-celery-beat
-- python313Packages.firebase-admin
-- python314Packages.djmail
-- python314Packages.django-structlog
-- paperless-ngx
-- python314Packages.dvc-task
-- python314Packages.dvc
-- python314Packages.dvc-hdfs
-- python314Packages.flower
-- python314Packages.google-cloud-firestore
-- python314Packages.django-raster
-- python314Packages.jupysql-plugin
-- python314Packages.dvclive
-- python314Packages.firebase-admin
-- python314Packages.opentelemetry-instrumentation-celery
-- python314Packages.ploomber-core
-- python314Packages.posthog
-- python314Packages.jupysql
-- python314Packages.tenant-schemas-celery
-- python313Packages.posthog
-- python313Packages.ploomber-core
-- tftui
-- python313Packages.dvc
-- python313Packages.dvc-hdfs
-- python313Packages.dvclive
-- python314Packages.swh-scheduler
-- python313Packages.jupysql-plugin
-- python313Packages.jupysql
-- swh
-- python313Packages.swh-scheduler
-- vectorcode
-- tests.home-assistant-components.vistapool
-- vimPlugins.vectorcode-nvim
-- python313Packages.mmcv
-- python313Packages.mmengine
-- weblate
+- `nix-shell maintainers/scripts/update.nix --argstr path dprint-plugins` now lists all 14 plugins instead of only `dprint-plugin-biome`.
+- Updating `dprint-plugin-markdown` through `update.nix` previously failed with exit code 127 (`nixfmt` not found). Now it updates to 0.31.1, builds (including the dprint install check), and leaves `treefmt --ci` clean with no changes.
+- Unchanged plugins keep the same `.drv` paths, so `pos` doesn't trigger any rebuilds.
 
----
-
-python314Packages.mmengine
-<pre>tests/test_visualizer/test_visualizer.py::TestVisualizer::test_chain_call
-  /build/source/mmengine/visualization/visualizer.py:683: UserWarning: Warning: The circle is out of bounds, the drawn circle may not be in the image
-    warnings.warn(
-
-tests/test_visualizer/test_visualizer.py::TestVisualizer::test_draw_bboxes
-  /build/source/mmengine/visualization/visualizer.py:831: UserWarning: Warning: The polygon is out of bounds, the drawn polygon may not be in the image
-    warnings.warn(
-
-tests/test_visualizer/test_visualizer.py::TestVisualizer::test_draw_featmap
-  /build/source/mmengine/visualization/visualizer.py:987: UserWarning: Since the spatial dimensions of overlaid_image: (3, 3) and featmap: torch.Size([4, 3]) are not same, the feature map will be interpolated. This may cause mismatch problems !
-    warnings.warn(
-
-tests/test_visualizer/test_visualizer.py::TestVisualizer::test_init
-  /build/source/mmengine/utils/manager.py:113: UserWarning: &lt;class &#x27;mmengine.visualization.visualizer.Visualizer&#x27;&gt; instance named of test_save_dir has been created, the method `get_instance` should not accept any other arguments
-    warnings.warn(
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/test_runner/test_runner.py::TestRunner::test_test - FileNotFoundError: [Errno 2] No such file or directory: &#x27;/build/tmpwdk3win2...
-= 1 failed, 767 passed, 121 skipped, 118 deselected, 331 warnings in 173.43s (0:02:53) =</pre>
-
----
-
-## Note
-
-`mmengine` test failure is handled by #600944
+Once this lands, the bot can open PRs for outdated plugins. I'd also include the current version bumps as separate commits in the PR to close this issue.
