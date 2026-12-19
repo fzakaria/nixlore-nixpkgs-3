@@ -1,138 +1,61 @@
-From: "Maximilien Naveau" <maximilien.naveau@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] trampoline: init at 5.1.0
-Date: Fri, 06 Nov 2026 11:57:47 +0000
-Message-ID: <583984.patch.dccac3c77ce3@nixpkgs.nixlore.dev>
-In-Reply-To: <583984@nixpkgs.nixlore.dev>
-References: <583984@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/34] ocamlPackages.*: prepare to enable structuredAttrs for builders
+Date: Sat, 19 Dec 2026 22:52:13 +0000
+Message-ID: <604836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583984/commits/dccac3c77ce304bcd70234e5efa36d41134d1651
-X-GitHub-Login: MaximilienNaveau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604836
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219225213.Yf2gKhCC_T_h2ZOPd45FTRzL7wDhr8sGw2NYFu9ttTQ@z>
 
-Assisted-by: Claude Code (Claude Opus 5.5, claude-opus-5-5)
+Fixes packages that will break with `strictDeps`/`structuredAttrs` (only `mkDerivation` needs `strictDeps`, the ocaml builders already have it).
+Also manually migrates packages to `__strucuturedAttrs` that don't have identical CA hashes.
+
+Ideally, after this, the ocaml builders should be able to enable `structuredAttrs` without any changes to CA hashes.
+
+Work in progress, needs a dozen or so more fixups.
+
+Preparation for https://github.com/NixOS/nixpkgs/pull/605566
+
+This wants https://github.com/NixOS/nixpkgs/pull/605990 to be merged first.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/tr/trampoline/package.nix | 112 +++++++++++++++++++++++++
- 1 file changed, 112 insertions(+)
- create mode 100644 pkgs/by-name/tr/trampoline/package.nix
-
-diff --git a/pkgs/by-name/tr/trampoline/package.nix b/pkgs/by-name/tr/trampoline/package.nix
-new file mode 100644
-index 000000000000..d0ccd3bb5527
---- /dev/null
-+++ b/pkgs/by-name/tr/trampoline/package.nix
-@@ -0,0 +1,112 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  godot_4_7,
-+  imagemagick,
-+  makeDesktopItem,
-+  copyDesktopItems,
-+  nix-update-script,
-+}:
-+
-+let
-+  godot = godot_4_7;
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "trampoline";
-+  version = "5.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "MaximilienNaveau";
-+    repo = "trampoline";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-sRqO42LQEevcI1IabDrx6XgTBhLd0eIU2af91oAwmGM=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    godot
-+    imagemagick
-+    copyDesktopItems
-+  ];
-+
-+  # Godot does not follow semver: build with the version the game is made for.
-+  preConfigure = ''
-+    godot_ver="${lib.versions.majorMinor godot.version}"
-+    godot_expected=$(sed -n -E 's@config/features=PackedStringArray\("([0-9]+\.[0-9]+)".*@\1@p' project.godot)
-+    [ "$godot_ver" == "$godot_expected" ] || {
-+      echo "Expected Godot version: $godot_expected; found: $godot_ver" >&2
-+      exit 1
-+    }
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    export HOME=$(mktemp -d)
-+
-+    mkdir -p $HOME/.local/share/godot/
-+    ln -s "${godot.export-template}"/share/godot/export_templates "$HOME"/.local/share/godot/
-+    godot4 --headless --import --path .
-+    mkdir -p build
-+    godot4 --headless --export-release Linux ./build/trampoline
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -D -m 755 -t $out/libexec ./build/trampoline
-+    install -D -m 644 -t $out/libexec ./build/trampoline.pck
-+    # The icon at each size, so desktops pick one instead of shrinking the
-+    # 512 px one on the fly (blurry in GNOME's dock).
-+    for size in 16 24 32 48 64 128 256 512; do
-+      mkdir -p $out/share/icons/hicolor/''${size}x''${size}/apps
-+      magick ./assets/icon/desktop_icon.png -filter Lanczos -resize ''${size}x''${size} \
-+        -unsharp 0x0.6+0.5+0 $out/share/icons/hicolor/''${size}x''${size}/apps/trampoline.png
-+    done
-+    install -d -m 755 $out/bin
-+    ln -s $out/libexec/trampoline $out/bin/trampoline
-+
-+    runHook postInstall
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "trampoline";
-+      exec = "trampoline";
-+      icon = "trampoline";
-+      desktopName = "Trampoline";
-+      # The game window's WM_CLASS, so desktops match it to this entry.
-+      startupWMClass = "trampoline";
-+      comment = "Un jeu pour faire rebondir les mots";
-+      categories = [
-+        "Game"
-+        "BoardGame"
-+      ];
-+    })
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "French word game: build 13 nine-letter words with two-faced letter tiles";
-+    homepage = "https://github.com/MaximilienNaveau/trampoline";
-+    changelog = "https://github.com/MaximilienNaveau/trampoline/releases/tag/v${finalAttrs.version}";
-+    license = with lib.licenses; [
-+      gpl3Only # the game
-+      ofl # the fonts
-+      mpl20 # the French dictionary
-+      # the music, rendered from sampled instruments:
-+      cc0 # bass, clarinet, flute, accordion
-+      cc-by-30 # piano
-+      cc-by-40 # concert hall impulse response
-+    ];
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = with lib.maintainers; [ maximiliennaveau ];
-+    mainProgram = "trampoline";
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/604836
+base-commit: 17eb70f668b92cf394023eb882ebae8b2ca81041
