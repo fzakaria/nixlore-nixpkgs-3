@@ -1,18 +1,45 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opencode: 2.5.1 -> 2.6.5
-Date: Sat, 19 Dec 2026 05:27:28 +0000
-Message-ID: <603606.r6421803165@nixpkgs.nixlore.dev>
+Date: Sat, 19 Dec 2026 16:03:27 +0000
+Message-ID: <603606.c7870190606@nixpkgs.nixlore.dev>
 In-Reply-To: <603606@nixpkgs.nixlore.dev>
 References: <603606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603606#pullrequestreview-6421803165
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603606#issuecomment-7870190606
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219052728.HRVxy5iDd7kAU10pd9iEXunbEFWmXAPiwj23_LG1qUQ@z>
+Message-ID: <20261219160327.DxYyZM3A9c6hzy5XIrI2fGj_pVd7zPZ4bLTDOjVe_Hg@z>
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: delafthi <delafthi@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603606`
+Commit: `89d2e88abaee5a905b30beadf7b1499b680780a8`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `aarch64-linux`
+
+  ✅ 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- opencode
+- opencode-desktop
