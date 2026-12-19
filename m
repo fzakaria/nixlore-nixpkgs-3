@@ -1,61 +1,47 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nvidia-persistenced: use the platform's ELF interpreter for origBin
-Date: Sat, 19 Dec 2026 13:20:12 +0000
-Message-ID: <604654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.bgutil-ytdlp-pot-provider: adopt, add deno support
+Date: Sat, 19 Dec 2026 13:37:32 +0000
+Message-ID: <603427.c7868086828@nixpkgs.nixlore.dev>
+In-Reply-To: <603427@nixpkgs.nixlore.dev>
+References: <603427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604654
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603427#issuecomment-7868086828
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219132012.zL9HQK0uWWrwCiO0Msge6bIkJLy85PGT_p3uGlXpVgg@z>
 
-The copy of `nvidia-persistenced` saved in `$out/origBin` for mounting in
-containers had its ELF interpreter pinned to `/lib64/ld-linux-x86-64.so.2`,
-which cannot run on `aarch64-linux`.
+## :white_check_mark: `nixpkgs-review` result
 
-This PR selects `/lib64/ld-linux-x86-64.so.2` on `x86_64` and
-`/lib/ld-linux-aarch64.so.1` on `aarch64`, and throws an error for other
-platforms.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
 
-Disclosure: drafted with assistance from Antigravity (Gemini Helium), recorded
-in the commit as an `Assisted-by:` trailer.
+Command: `nixpkgs-review pr 603427`
+Commit: [`5534127ef2dcc8818150ce517dc7883f01c2837d`](https://github.com/NixOS/nixpkgs/commit/5534127ef2dcc8818150ce517dc7883f01c2837d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5534127ef2dcc8818150ce517dc7883f01c2837d..pull/603427/head))
+Merge: [`ce705ba125338e8314cfca126bb3ef605ce89fe0`](https://github.com/NixOS/nixpkgs/commit/ce705ba125338e8314cfca126bb3ef605ce89fe0)
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Triggered by @Mynacol (26695166)
+Logs: https://github.com/Mynacol/nixpkgs-review-gha/actions/runs/50492417027/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604654
-base-commit: 03442b3bdaf3379ee67e82f92c3b48b494cc3dd9
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- python314Packages.bgutil-ytdlp-pot-provider
+- python313Packages.bgutil-ytdlp-pot-provider
+- music-assistant
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- python314Packages.bgutil-ytdlp-pot-provider
+- python313Packages.bgutil-ytdlp-pot-provider
+- music-assistant
+
+---
+### `aarch64-darwin` (sandbox = true)
+:white_check_mark: 2 packages built:
+
+- python313Packages.bgutil-ytdlp-pot-provider
+- python314Packages.bgutil-ytdlp-pot-provider
