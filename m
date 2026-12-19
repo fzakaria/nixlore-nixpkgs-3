@@ -1,56 +1,54 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "Polyfloyd" <floyd@polyfloyd.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] memcached: 1.6.45 -> 1.6.47
-Date: Sat, 19 Dec 2026 23:00:12 +0000
-Message-ID: <604840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] memcached: 1.6.45 -> 1.6.47 (#603691)
+Date: Sat, 19 Dec 2026 23:00:13 +0000
+Message-ID: <604840.patch.04bc71ac141a@nixpkgs.nixlore.dev>
+In-Reply-To: <604840@nixpkgs.nixlore.dev>
+References: <604840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604840/commits/04bc71ac141abac53a840cc40c545624da85dbff
 X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219230012.5dc1Bpo2bBXABvyPETvHcalNZWmVK3V8_oPeCdnkYvA@z>
-
-Mitigation for an out-of-bounds read. Closes #603691.
-
-memcached is a transitive dependency of django, which causes a large number of rebuilds. So this targets staging.
+Message-ID: <20261219230013.S_cqZWUAp1O-PHO1pOkTRazLR4pEwasgtH36p--km54@z>
 
 Assisted-by: Claude Code (Claude Opus 5.5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604840
-base-commit: 571bbae4a06397ba4b2ddf3ca4dbe16ad26db37f
+ pkgs/by-name/me/memcached/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/me/memcached/package.nix b/pkgs/by-name/me/memcached/package.nix
+index f9350f9874d3..a9d895dc01cc 100644
+--- a/pkgs/by-name/me/memcached/package.nix
++++ b/pkgs/by-name/me/memcached/package.nix
+@@ -2,24 +2,27 @@
+   lib,
+   stdenv,
+   fetchurl,
++  pkg-config,
+   cyrus_sasl,
+   libevent,
+   nixosTests,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "1.6.45";
++  version = "1.6.47";
+   pname = "memcached";
+ 
+   src = fetchurl {
+     url = "https://memcached.org/files/memcached-${finalAttrs.version}.tar.gz";
+-    sha256 = "sha256-02LGTm2NUocVNQHqv3yFtKdhQy+/U/XXsIXQuxZTwd0=";
++    sha256 = "sha256-Go7PQjtSgUf4+3oe82Io4J5wXKWPj4qi78CefUO1sT4=";
+   };
+ 
+   configureFlags = [
+     "ac_cv_c_endian=${if stdenv.hostPlatform.isBigEndian then "big" else "little"}"
+   ];
+ 
++  nativeBuildInputs = [ pkg-config ];
++
+   buildInputs = [
+     cyrus_sasl
+     libevent
