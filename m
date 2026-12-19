@@ -1,19 +1,15 @@
-From: "CoderDayton" <CoderDayton@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nightcap: init at 0.6.0
-Date: Sat, 19 Dec 2026 03:04:24 +0000
-Message-ID: <595036.c7859750780@nixpkgs.nixlore.dev>
-In-Reply-To: <595036@nixpkgs.nixlore.dev>
-References: <595036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] ss14-launcher: Add aarch64-darwin support
+Date: Sat, 19 Dec 2026 03:05:18 +0000
+Message-ID: <604495.merged.1797649518@nixpkgs.nixlore.dev>
+In-Reply-To: <604495@nixpkgs.nixlore.dev>
+References: <604495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595036#issuecomment-7859750780
-X-GitHub-Login: CoderDayton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604495
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch looks right from my side. Nightcap only loads vulkan-loader, libglvnd, gamemode and ffmpeg by name at runtime, and everything else is linked normally.
-
-Upstream mocktail isn't in nixpkgs, so I'd leave the binary name as is for now. The desktop entry runs mocktail, so renaming it would need that patched too.
-
-nightcap-mac is a separate project with its own build, so it should be its own package. I'd like to add it as nightcap-mac later.
+Merged into release-26.11 as 765fb69ffe90f43cb8b808b31b800cbe8649e762.
