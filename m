@@ -1,47 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paseo: 0.21.6 -> 0.22.0
-Date: Sat, 19 Dec 2026 08:29:31 +0000
-Message-ID: <604572.patch.381168eecae3@nixpkgs.nixlore.dev>
-In-Reply-To: <604572@nixpkgs.nixlore.dev>
-References: <604572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-source-copy: init at 0.4.0
+Date: Sat, 19 Dec 2026 08:29:42 +0000
+Message-ID: <604150.c7863899201@nixpkgs.nixlore.dev>
+In-Reply-To: <604150@nixpkgs.nixlore.dev>
+References: <604150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604572/commits/381168eecae37a65e1e1e6f0c68549b1e404ef22
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604150#issuecomment-7863899201
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/paseo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pa/paseo/package.nix b/pkgs/by-name/pa/paseo/package.nix
-index 8e11ec024f28..71c66925258c 100644
---- a/pkgs/by-name/pa/paseo/package.nix
-+++ b/pkgs/by-name/pa/paseo/package.nix
-@@ -14,7 +14,7 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "paseo";
--  version = "0.21.6";
-+  version = "0.22.0";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -23,13 +23,13 @@ buildNpmPackage (finalAttrs: {
-     owner = "getpaseo";
-     repo = "paseo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qdtioybKiKponpY65lAaKs6K0EWRq4Y4P7ghGkde2gs=";
-+    hash = "sha256-CB+gBpF3A3IsqBpYuJmY0xVEDJYF9CVdcpsmiJ50UG4=";
-   };
- 
-   nodejs = nodejs_26;
- 
-   npmDepsFetcherVersion = 2;
--  npmDepsHash = "sha256-oC69SQcVUTAmiPsHOVv27rsqZCsibqqpFUBXT4JUvnk=";
-+  npmDepsHash = "sha256-lL5E99eLe3YtGZCmb5MzCdgOK3iz0uJ08JLfFq+EpyQ=";
- 
-   npmRebuildFlags = [ "--ignore-scripts" ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+
+Command: `nixpkgs-review pr 604150`
+Commit: [`256f175cb60b0ac465c2ecba0d741b58e2779840`](https://github.com/NixOS/nixpkgs/commit/256f175cb60b0ac465c2ecba0d741b58e2779840) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/256f175cb60b0ac465c2ecba0d741b58e2779840..pull/604150/head))
+Merge: [`d5487d7d34f86ff14d04bd3be9147b8deefb3932`](https://github.com/NixOS/nixpkgs/commit/d5487d7d34f86ff14d04bd3be9147b8deefb3932)
+
+Logs: https://github.com/Mistyttm/nixpkgs-review-gha/actions/runs/50463918412/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- obs-studio-plugins.obs-source-copy
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- obs-studio-plugins.obs-source-copy
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- obs-studio-plugins.obs-source-copy
