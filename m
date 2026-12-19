@@ -1,36 +1,40 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "iceyio" <iceyio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/dux-files: stop enabling polkit and pkexec by default
-Date: Sat, 19 Dec 2026 19:38:32 +0000
-Message-ID: <604767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ryzen-power-manager: init at 2.3.1, nixos/ryzen-power-manager: init
+Date: Sat, 19 Dec 2026 16:27:56 +0000
+Message-ID: <604720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604767
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604720
+X-GitHub-Login: iceyio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219193832.2vh50dP5fu49tyTJhG8Tsef3fOWWvR29tGwzxvKwCbM@z>
+Message-ID: <20261219162756.y875sfvd-0pkhw7bfKfWAYoXEtXrdw26tOfImSP0alA@z>
 
-Following conversations with @Guelakais I think this would be the more security conscious decision to do and remove this enablement in Dux Files because this essentially just gives admin permissions by default.
+[ryzen power manager](https://github.com/iceyio/ryzen-power-manager) is a utility for linux with AMD Ryzen CPU/mobile APU on laptops. This utilizes ryzenadj and has a daemon for profiles/auto switches, cli, tray and GUI.
+
+The module services.ryzen-power-manager enables tdpd, polkit, config, adds iomem=relaxed (optional) and starts the tray.
+
+I am the author and the maintainer, this project and pr was also done with AI assistance (Claude Opus 5.5 and Gemini 4 Neon). Ive also reviewed the diffs and were checked in github actions, cargo tests and manual build and vm tests.
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
@@ -48,5 +52,5 @@ Following conversations with @Guelakais I think this would be the more security 
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604767
-base-commit: 87cf3eef1f9d85041ef17a2918c95b2564493696
+GitHub: https://github.com/NixOS/nixpkgs/pull/604720
+base-commit: 0e8817abfe55ec40e7e4008d543f829bd82de9f1
