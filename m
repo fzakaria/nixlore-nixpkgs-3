@@ -1,15 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL_mixer: 1.2.12-unstable-2026-11-29 -> 1.2.12-unstable-2026-12-18
-Date: Sat, 19 Dec 2026 23:32:05 +0000
-Message-ID: <604793.c7876720886@nixpkgs.nixlore.dev>
-In-Reply-To: <604793@nixpkgs.nixlore.dev>
-References: <604793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.shiny: 1.9.0 -> 1.11.0
+Date: Sat, 19 Dec 2026 23:33:45 +0000
+Message-ID: <604849.c7876743927@nixpkgs.nixlore.dev>
+In-Reply-To: <604849@nixpkgs.nixlore.dev>
+References: <604849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604793#issuecomment-7876720886
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604849#issuecomment-7876743927
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Oh well i was thinking about getting `4c6b06` and `e58d1a` fetchpatch'ed.
