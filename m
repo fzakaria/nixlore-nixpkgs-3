@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librime: 1.18.0 -> 1.19.0
-Date: Sat, 19 Dec 2026 20:10:29 +0000
-Message-ID: <604785.patch.bf66ebb1468d@nixpkgs.nixlore.dev>
-In-Reply-To: <604785@nixpkgs.nixlore.dev>
-References: <604785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
+Date: Sat, 19 Dec 2026 20:10:52 +0000
+Message-ID: <520196.rc4989728151@nixpkgs.nixlore.dev>
+In-Reply-To: <520196.rc4989694334@nixpkgs.nixlore.dev>
+References: <520196@nixpkgs.nixlore.dev> <520196.rc4989694334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604785/commits/bf66ebb1468dedccd9f1c8658d3c51f966e2f8fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4989728151
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librime/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
+> @@ -0,0 +1,132 @@
+> [...]
+> +  ];
+> +
+> +  pythonImportsCheck = [ "resurrector" ];
+> +
+> +  passthru = {
+> +    # this dashboard appears if you write resurrector dashboard
+> +    # It's not really functional without rosbag-resurrector
+> +    dashboard = buildNpmPackage {
 
-diff --git a/pkgs/by-name/li/librime/package.nix b/pkgs/by-name/li/librime/package.nix
-index 999adddd3fb5..522d731fd642 100644
---- a/pkgs/by-name/li/librime/package.nix
-+++ b/pkgs/by-name/li/librime/package.nix
-@@ -30,13 +30,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "librime";
--  version = "1.18.0";
-+  version = "1.19.0";
- 
-   src = fetchFromGitHub {
-     owner = "rime";
-     repo = "librime";
-     rev = finalAttrs.version;
--    hash = "sha256-pMnGuDT6EHyipBZnFYk+FUnoDp7VbtWTholnRV1jnnA=";
-+    hash = "sha256-eAnllEihZVmikpXMb3R9UEKEiRCV/XWCxwKxeJAOrJs=";
-     fetchSubmodules = true;
-   };
- 
+Yes. With a `let in` statement.
