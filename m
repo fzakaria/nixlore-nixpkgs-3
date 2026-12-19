@@ -1,40 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/28] ocamlPackages.uunf: enable structuredAttrs, fix pname/version in src
-Date: Sat, 19 Dec 2026 22:52:39 +0000
-Message-ID: <604836.patch.243b75360dbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/28] ocamlPackages.uucp: enable structuredAttrs
+Date: Sat, 19 Dec 2026 22:52:40 +0000
+Message-ID: <604836.patch.14ff394c6fb1@nixpkgs.nixlore.dev>
 In-Reply-To: <604836@nixpkgs.nixlore.dev>
 References: <604836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604836/commits/243b75360dbf82b8ff2329c7863fe8c21e370ced
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604836/commits/14ff394c6fb144e3fa6efa8f47f029a469f97aa4
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/uunf/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/ocaml-modules/uucp/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/ocaml-modules/uunf/default.nix b/pkgs/development/ocaml-modules/uunf/default.nix
-index 81dffb5f1839..385a5e4cc4f2 100644
---- a/pkgs/development/ocaml-modules/uunf/default.nix
-+++ b/pkgs/development/ocaml-modules/uunf/default.nix
-@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
-   inherit version pname;
- 
-   src = fetchurl {
--    url = "${webpage}/releases/${pname}-${version}.tbz";
-+    url = "${webpage}/releases/uunf-${finalAttrs.version}.tbz";
-     inherit hash;
-   };
- 
-@@ -57,6 +57,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   inherit (topkg) installPhase;
+diff --git a/pkgs/development/ocaml-modules/uucp/default.nix b/pkgs/development/ocaml-modules/uucp/default.nix
+index 4b56214af337..8d3cfb581ecc 100644
+--- a/pkgs/development/ocaml-modules/uucp/default.nix
++++ b/pkgs/development/ocaml-modules/uucp/default.nix
+@@ -55,6 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+   checkInputs = [ uucd ];
  
 +  __structuredAttrs = true;
 +
    meta = {
-     description = "OCaml module for normalizing Unicode text";
-     homepage = webpage;
+     description = "OCaml library providing efficient access to a selection of character properties of the Unicode character database";
+     homepage = "https://erratique.ch/software/uucp";
