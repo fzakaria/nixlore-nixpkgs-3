@@ -1,15 +1,24 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gecode:_6.6.2_=E2=86=92_6.6.3?=
-Date: Sat, 19 Dec 2026 04:29:15 +0000
-Message-ID: <602263.merged.1797654555@nixpkgs.nixlore.dev>
-In-Reply-To: <602263@nixpkgs.nixlore.dev>
-References: <602263@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-26.11]_gecode:_6.6.2_=E2=86=92_6.?= =?utf-8?q?6.3?=
+Date: Sat, 19 Dec 2026 04:29:34 +0000
+Message-ID: <604514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602263
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604514
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 472692f2b2992d195c2f17e3cb7a5283e0ab4ff2.
+Bot-based backport to `release-26.11`, triggered by a label in #602263.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604514
+base-commit: 765fb69ffe90f43cb8b808b31b800cbe8649e762
