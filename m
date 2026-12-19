@@ -1,15 +1,32 @@
-From: "Nishimara" <Nishimara@users.noreply.github.com>
+From: "Ar4m1s" <Ar4m1s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/zapret: restart hourly with a timer instead of RuntimeMaxSec
-Date: Sat, 19 Dec 2026 14:33:14 +0000
-Message-ID: <569001.c7868866908@nixpkgs.nixlore.dev>
-In-Reply-To: <569001@nixpkgs.nixlore.dev>
-References: <569001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calibre: 9.17.0 -> 9.19.0
+Date: Sat, 19 Dec 2026 14:34:11 +0000
+Message-ID: <599705.c7868880652@nixpkgs.nixlore.dev>
+In-Reply-To: <599705@nixpkgs.nixlore.dev>
+References: <599705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569001#issuecomment-7868866908
-X-GitHub-Login: Nishimara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599705#issuecomment-7868880652
+X-GitHub-Login: Ar4m1s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have not been able to verify whether this issue was ever addressed by an upstream, so i guess it is still needed. Rework of the restart behavior still looks good to me
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 599705`
+Commit: `6d9d204ea5aac24fb2e474eb51b21dcb597e84a4`
+
+---
+### `x86_64-linux`
+
+  ✅ 6 packages built:
+
+- python314Packages.kovidgoyal-langtool
+- python313Packages.kovidgoyal-langtool
+- calibre-no-speech
+- calibre
+- unbook
+- convertx
