@@ -11,5 +11,8 @@ X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219184714.FPLvBsgjtmsAe5UEJ3pBAkKtoDJt4MsLXZxuAyayz9M@z>
 
 Created the PR for visibility, but will merge due to the big number of rebuilds which are currently stuck on this.
+
+Edit: Scratch that, hydra is not affected and was able to build this fine. This only broke for me locally, so no need to rush it.
