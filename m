@@ -1,61 +1,39 @@
-From: "alsaghir" <alsaghir@users.noreply.github.com>
+From: "alsaghir" <ahmedalsaghirxyz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fix Wayland app_id by setting sys.argv[0]
-Date: Sat, 19 Dec 2026 21:25:54 +0000
-Message-ID: <604805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fix Wayland app_id by setting sys.argv[0]
+Date: Sat, 19 Dec 2026 21:25:55 +0000
+Message-ID: <604805.patch.fb5b72d206d0@nixpkgs.nixlore.dev>
+In-Reply-To: <604805@nixpkgs.nixlore.dev>
+References: <604805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604805/commits/fb5b72d206d0bcfa72b5a632e26f6cca2a83bd30
 X-GitHub-Login: alsaghir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Description
-
-`virt-manager` is a Python script wrapped with `wrapGAppsHook4` into `bin/.virt-manager-wrapped`. Because the kernel passes the wrapped script path to the Python shebang, `sys.argv[0]` becomes `.virt-manager-wrapped`, which GTK3 uses for `prgname`, Wayland `xdg_toplevel.app_id`, and X11 `WM_CLASS`.
-
-The previous `StartupWMClass=.virt-manager-wrapped` workaround in `virt-manager.desktop` does not match on KWin 6 Wayland (leading-dot `app_id` fails desktop-file lookup), causing a missing/generic Wayland window and Alt+Tab icon.
-
-This change:
-- Injects `sys.argv[0] = "virt-manager"` into `$out/bin/virt-manager` in `postInstall` (matching the mechanism used by `wrapPythonPrograms`), restoring upstream `prgname` / Wayland `app_id` (`virt-manager`) and X11 `WM_CLASS` (`virt-manager`, `Virt-manager`) across Wayland compositors and X11.
-- Removes the now-obsolete `StartupWMClass=.virt-manager-wrapped` append from `virt-manager.desktop`.
-- Supersedes the `StartupWMClass=.virt-manager-wrapped` workaround from #386775.
-cc @fpletz @bjornfor
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604805
-base-commit: d91a1ac75a1cbfd9cd993a73e609c405935c6e2e
+ pkgs/by-name/vi/virt-manager/package.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/vi/virt-manager/package.nix b/pkgs/by-name/vi/virt-manager/package.nix
+index dfceeb89e769..f04488c7dbe0 100644
+--- a/pkgs/by-name/vi/virt-manager/package.nix
++++ b/pkgs/by-name/vi/virt-manager/package.nix
+@@ -81,12 +81,10 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   postInstall = ''
+-    if ! grep -q StartupWMClass= "$out/share/applications/virt-manager.desktop"; then
+-        echo "StartupWMClass=.virt-manager-wrapped" >> "$out/share/applications/virt-manager.desktop"
+-    else
+-        echo "error: upstream desktop file already contains StartupWMClass=, please update Nix expr" >&2
+-        exit 1
+-    fi
++    # Prevent wrapGAppsHook4's .virt-manager-wrapped rename from leaking into
++    # sys.argv[0] (and therefore GTK's prgname / Wayland app_id / X11 WM_CLASS).
++    substituteInPlace "$out/bin/virt-manager" \
++      --replace-fail "import sys" $'import sys\nsys.argv[0] = "virt-manager"'
+   '';
+ 
+   preFixup = ''
