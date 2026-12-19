@@ -1,146 +1,187 @@
 From: "Konstantin Alekseev" <konstantin@kotify.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] playwright: lock driver version to playwright-python in update.sh
-Date: Sat, 19 Dec 2026 13:41:33 +0000
-Message-ID: <604659.patch.49ef38d9a881@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] playwright: 1.65.2 -> 1.66.1
+Date: Sat, 19 Dec 2026 13:41:34 +0000
+Message-ID: <604659.patch.fedc4d9b7954@nixpkgs.nixlore.dev>
 In-Reply-To: <604659@nixpkgs.nixlore.dev>
 References: <604659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604659/commits/49ef38d9a881c2f9405bb13ee39acd825b99c3aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604659/commits/fedc4d9b7954bb802eb68e6d8b17e2fc9420c7d4
 X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolve driver_version directly from the commit pinned in
-playwright-python's DRIVER_VERSION instead of jumping ahead to the
-latest npm patch in the same major.minor series. Also skip unchanged
-packages and browsers early so nixpkgs-update waits until
-playwright-python publishes a matching release.
-
-Assisted-by: Google Antigravity (Gemini)
+Changelogs:
+https://github.com/microsoft/playwright/releases/tag/v1.66.0
+https://github.com/microsoft/playwright/releases/tag/v1.66.1
 ---
- pkgs/development/web/playwright/update.sh | 98 ++++++++++++++---------
- 1 file changed, 60 insertions(+), 38 deletions(-)
+ pkgs/development/web/playwright/browsers.json     | 15 ++++++++-------
+ .../web/playwright/chromium-headless-shell.nix    |  6 +++---
+ pkgs/development/web/playwright/chromium.nix      |  6 +++---
+ pkgs/development/web/playwright/driver.nix        |  6 +++---
+ pkgs/development/web/playwright/firefox.nix       |  6 +++---
+ pkgs/development/web/playwright/webkit.nix        |  6 +++---
+ 6 files changed, 23 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/development/web/playwright/update.sh b/pkgs/development/web/playwright/update.sh
-index 7250a2b9a6df..cc6ca31168a0 100755
---- a/pkgs/development/web/playwright/update.sh
-+++ b/pkgs/development/web/playwright/update.sh
-@@ -28,41 +28,29 @@ major_minor() {
- }
+diff --git a/pkgs/development/web/playwright/browsers.json b/pkgs/development/web/playwright/browsers.json
+index b9e543e5da47..21978874661b 100644
+--- a/pkgs/development/web/playwright/browsers.json
++++ b/pkgs/development/web/playwright/browsers.json
+@@ -2,23 +2,24 @@
+   "comment": "This file is kept up to date via update.sh",
+   "browsers": {
+     "chromium": {
+-      "revision": "1255",
+-      "browserVersion": "159.0.8154.6",
++      "revision": "1260",
++      "browserVersion": "161.0.8219.4",
+       "title": "Chrome for Testing"
+     },
+     "chromium-headless-shell": {
+-      "revision": "1255",
+-      "browserVersion": "159.0.8154.6",
++      "revision": "1260",
++      "browserVersion": "161.0.8219.4",
+       "title": "Chrome Headless Shell"
+     },
+     "firefox": {
+-      "revision": "1572",
+-      "browserVersion": "159.0",
++      "revision": "1589",
++      "browserVersion": "162.0.1",
+       "title": "Firefox"
+     },
+     "webkit": {
+-      "revision": "2388",
++      "revision": "2413",
+       "browserVersion": "27.2",
++      "baseHash": "89ba57fa07876230a8da067603e79e30281af544",
+       "title": "WebKit"
+     },
+     "ffmpeg": {
+diff --git a/pkgs/development/web/playwright/chromium-headless-shell.nix b/pkgs/development/web/playwright/chromium-headless-shell.nix
+index 44f97c89e119..1168a756c133 100644
+--- a/pkgs/development/web/playwright/chromium-headless-shell.nix
++++ b/pkgs/development/web/playwright/chromium-headless-shell.nix
+@@ -36,8 +36,8 @@ let
+       inherit (download) url stripRoot;
+       hash =
+         {
+-          x86_64-linux = "sha256-pcaNqbYfyrcgiDvpZJKSpVzF1byesfwDzJBNk5Srh9Q=";
+-          aarch64-linux = "sha256-vbPWUHPvfEnL432TlPN76AjOn9OQaGVU6DY7IvTmcvo=";
++          x86_64-linux = "sha256-kGQaXNm/B7d/oaRlcJixfL9LZDy+YG1G8PBjDF61THA=";
++          aarch64-linux = "sha256-9TJMSLAYlfJEJWhNDpRo/N/ImHF9to0W0Vrmbk/l/w8=";
+         }
+         .${system} or throwSystem;
+     };
+@@ -72,7 +72,7 @@ let
+     inherit (download) url stripRoot;
+     hash =
+       {
+-        aarch64-darwin = "sha256-KVBu5W3+034PE+391pr4DzDbpoO+Ce3xP08tgmdveJM=";
++        aarch64-darwin = "sha256-RBm2Y0/3Q023tkelC9s4IX896LN35d4Qyuyhab+JBUk=";
+       }
+       .${system} or throwSystem;
+   };
+diff --git a/pkgs/development/web/playwright/chromium.nix b/pkgs/development/web/playwright/chromium.nix
+index 64390b66453b..f2d4616ff721 100644
+--- a/pkgs/development/web/playwright/chromium.nix
++++ b/pkgs/development/web/playwright/chromium.nix
+@@ -63,8 +63,8 @@ let
+       inherit (download) url stripRoot;
+       hash =
+         {
+-          x86_64-linux = "sha256-Gddc4+P4EfMzyIYeS4mTFXaXEqIuwCW1Ko17/Mnzmfk=";
+-          aarch64-linux = "sha256-GWGci/UOA0YzUSTpLkfIMJ+O86jlXHncXQCRx22dGZg=";
++          x86_64-linux = "sha256-+WvEvuHW0N4mLBj6W4S/aOpHYQKZelA6hAMvm0H5nq8=";
++          aarch64-linux = "sha256-gGNuybqVqeovunpVpa+dxIsIW7cImHiEdqnohJCl184=";
+         }
+         .${system} or throwSystem;
+     };
+@@ -130,7 +130,7 @@ let
+     inherit (download) url stripRoot;
+     hash =
+       {
+-        aarch64-darwin = "sha256-eDKWZd9qOqZIbjrXypzDMh3ivvJwZI75+NzCVlHw8CA=";
++        aarch64-darwin = "sha256-qNcESJ1pNKZN6/VcS2zl/32yqTN7U1E8cVEm+PR1Kxw=";
+       }
+       .${system} or throwSystem;
+   };
+diff --git a/pkgs/development/web/playwright/driver.nix b/pkgs/development/web/playwright/driver.nix
+index 950042286816..92f1758a3882 100644
+--- a/pkgs/development/web/playwright/driver.nix
++++ b/pkgs/development/web/playwright/driver.nix
+@@ -19,13 +19,13 @@ let
+   throwSystem = throw "Unsupported system: ${system}";
+   browsersJSON = (lib.importJSON ./browsers.json).browsers;
  
- python_version=$(github_api_get https://api.github.com/repos/microsoft/playwright-python/releases/latest | jq -r '.tag_name | sub("^v"; "")')
--# Most of the time, this should be the latest stable release of the Node-based
--# Playwright version, but upstream occasionally ships additional npm-only patch
--# releases. Resolve the latest patch in the same major.minor series.
--driver_version_url="https://github.com/microsoft/playwright-python/raw/v${python_version}/DRIVER_VERSION"
--driver_version_file=$(curl -fsSL "$driver_version_url")
--# The new playwright-python release process pins DRIVER_VERSION to a
--# microsoft/playwright commit; use the Python release's version to select the
--# corresponding npm major.minor series in that case.
--if [[ $driver_version_file =~ [0-9]+\.[0-9]+\.[0-9]+ ]]; then
--    python_driver_version=${BASH_REMATCH[0]}
-+: "${python_version:?failed to resolve latest playwright-python version}"
-+
-+# Lock playwright-driver to the exact upstream release pinned by
-+# playwright-python's DRIVER_VERSION so both packages stay in sync even when
-+# microsoft/playwright publishes a release ahead of playwright-python.
-+driver_version_url="https://raw.githubusercontent.com/microsoft/playwright-python/v${python_version}/DRIVER_VERSION"
-+driver_version_file=$(curl -fsSL "$driver_version_url" | tr -d '[:space:]')
-+if [[ $driver_version_file =~ ^[0-9a-f]{40}$ ]]; then
-+    driver_version=$(
-+        curl -fsSL "${playwright_raw_repo_url}/${driver_version_file}/package.json" \
-+            | jq -r '.version'
-+    )
-+elif [[ $driver_version_file =~ ([0-9]+\.[0-9]+\.[0-9]+) ]]; then
-+    driver_version=${BASH_REMATCH[1]}
- else
--    python_driver_version=$python_version
-+    echo "Unrecognized DRIVER_VERSION '${driver_version_file}' from ${driver_version_url}" >&2
-+    exit 1
-+fi
-+if [[ ! $driver_version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-+    echo "Resolved non-stable driver version '${driver_version}' from ${driver_version_url}" >&2
-+    exit 1
- fi
--python_major_minor=$(major_minor "$python_driver_version")
--resolve_driver_version_latest_patch() {
--    local mm_escaped
--    mm_escaped=${python_major_minor//./\\.}
--    curl -fsSL "https://registry.npmjs.org/playwright" \
--        | jq -r '.versions | keys[]' \
--        | grep -E "^${mm_escaped}\.[0-9]+$" \
--        | sort -V \
--        | tail -n1
--}
--driver_version="$(resolve_driver_version_latest_patch)"
--: "${driver_version:?failed to resolve driver version from npm for python major.minor ${python_major_minor}}"
--: "${python_driver_version:?failed to resolve driver_version from ${driver_version_url}}"
--
--# TODO: skip if update-source-version reported the same version
--update-source-version playwright-driver "$driver_version"
--update-source-version python3Packages.playwright "$python_version"
--
--temp_dir=$(mktemp -d)
--trap 'rm -rf "$temp_dir"' EXIT
+-  version = "1.65.2";
++  version = "1.66.1";
  
--# Update playwright-mcp package
- driver_major_minor=$(major_minor "$driver_version")
- resolve_mcp_version() {
-     local releases_json
-@@ -89,14 +77,48 @@ mcp_version="$(resolve_mcp_version)" || {
-     echo "Could not find a playwright-mcp release compatible with Playwright driver ${driver_version}" >&2
-     exit 1
- }
--update-source-version playwright-mcp "$mcp_version"
+   src = fetchFromGitHub {
+     owner = "Microsoft";
+     repo = "playwright";
+     rev = "v${version}";
+-    hash = "sha256-K4fYfy97KEOmuJ+QuhjNfdyvBXpQXFeUl3R7ebV+3nw=";
++    hash = "sha256-5cAfF19tW3CgEpExj0CPM2HYC/Mr3eLyknX3bN8c/hQ=";
+   };
  
--# Update npmDepsHash for playwright-mcp
--mcp_lock_file="${temp_dir}/playwright-mcp-package-lock.json"
--curl -fsSL -o "$mcp_lock_file" "https://raw.githubusercontent.com/microsoft/playwright-mcp/v${mcp_version}/package-lock.json"
--mcp_npm_hash=$(prefetch-npm-deps "$mcp_lock_file")
-+current_versions=$(nix-instantiate --eval --json --strict -E "
-+  let pkgs = import \"$repo_root\" {}; in {
-+    driver = pkgs.playwright-driver.version;
-+    python = pkgs.python3Packages.playwright.version;
-+    mcp = pkgs.playwright-mcp.version;
-+  }
-+")
-+current_driver_version=$(echo "$current_versions" | jq -r '.driver')
-+current_python_version=$(echo "$current_versions" | jq -r '.python')
-+current_mcp_version=$(echo "$current_versions" | jq -r '.mcp')
-+
-+if [ "$driver_version" = "$current_driver_version" ] \
-+    && [ "$python_version" = "$current_python_version" ] \
-+    && [ "$mcp_version" = "$current_mcp_version" ]; then
-+    echo "Playwright packages are already up to date (driver=${driver_version}, python=${python_version}, mcp=${mcp_version})"
-+    exit 0
-+fi
-+
-+temp_dir=$(mktemp -d)
-+trap 'rm -rf "$temp_dir"' EXIT
-+
-+if [ "$python_version" != "$current_python_version" ]; then
-+    update-source-version python3Packages.playwright "$python_version"
-+fi
-+
-+if [ "$mcp_version" != "$current_mcp_version" ]; then
-+    update-source-version playwright-mcp "$mcp_version"
-+
-+    # Update npmDepsHash for playwright-mcp
-+    mcp_lock_file="${temp_dir}/playwright-mcp-package-lock.json"
-+    curl -fsSL -o "$mcp_lock_file" "https://raw.githubusercontent.com/microsoft/playwright-mcp/v${mcp_version}/package-lock.json"
-+    mcp_npm_hash=$(prefetch-npm-deps "$mcp_lock_file")
+   playwright = buildNpmPackage {
+@@ -33,7 +33,7 @@ let
+     inherit version src;
  
--sed -E -i 's#\bnpmDepsHash = "[^"]*"#npmDepsHash = "'"$mcp_npm_hash"'"#' "$playwright_mcp_package_file"
-+    sed -E -i 's#\bnpmDepsHash = "[^"]*"#npmDepsHash = "'"$mcp_npm_hash"'"#' "$playwright_mcp_package_file"
-+fi
-+
-+if [ "$driver_version" = "$current_driver_version" ]; then
-+    exit 0
-+fi
-+
-+update-source-version playwright-driver "$driver_version"
+     sourceRoot = "${src.name}"; # update.sh depends on sourceRoot presence
+-    npmDepsHash = "sha256-aNe1ExFxRM7zhDDPStyVHU+DCXECYDDS5GbwD4ia+Fo=";
++    npmDepsHash = "sha256-EPtcKJBgD7coBfIIj5GyeayH3dluWa9HkUcm2p2P/0c=";
  
- 
- # update binaries of browsers, used by playwright.
+     nativeBuildInputs = [
+       cacert
+diff --git a/pkgs/development/web/playwright/firefox.nix b/pkgs/development/web/playwright/firefox.nix
+index 92e9e1d90253..d274b8052465 100644
+--- a/pkgs/development/web/playwright/firefox.nix
++++ b/pkgs/development/web/playwright/firefox.nix
+@@ -19,8 +19,8 @@ let
+       inherit (download) url stripRoot;
+       hash =
+         {
+-          x86_64-linux = "sha256-ucbiiO5F8NJAkELa5fkPtmrUEbJ/EgQzJSAEeLpjAqQ=";
+-          aarch64-linux = "sha256-H2WU+P1XuXrSs2qZwNIkAOP2o5KS76SvALEZ/YuEHSs=";
++          x86_64-linux = "sha256-gx2cdLtxi2EGZvdh/clnkoNRgLWBzsU+NsUi5m+3sXo=";
++          aarch64-linux = "sha256-z92Uij3N5kHQ+DLil5ZJR3dEjO8Gm40MMdaHX/HhPUE=";
+         }
+         .${system} or throwSystem;
+     };
+@@ -42,7 +42,7 @@ let
+     inherit (download) url stripRoot;
+     hash =
+       {
+-        aarch64-darwin = "sha256-Hb3JLggEQzrNFGrmCQHN4QbGQXCifHL6SYOtQtVLPH4=";
++        aarch64-darwin = "sha256-ZksoMusFlMS0i60but+ugMf5gTjBqoSaFHeC/OyhkK4=";
+       }
+       .${system} or throwSystem;
+   };
+diff --git a/pkgs/development/web/playwright/webkit.nix b/pkgs/development/web/playwright/webkit.nix
+index 5e25806c36eb..5ada53036948 100644
+--- a/pkgs/development/web/playwright/webkit.nix
++++ b/pkgs/development/web/playwright/webkit.nix
+@@ -130,8 +130,8 @@ let
+       inherit (download) url stripRoot;
+       hash =
+         {
+-          x86_64-linux = "sha256-k/US+kNcu52gtDop/T9hFIlWiVZ9qiMAfrvZHHvUwOw=";
+-          aarch64-linux = "sha256-ZuWcqYlwUbzN0u2HXy+RrTH5PFAXhn1JWi3nWIt6hwo=";
++          x86_64-linux = "sha256-F0Mpf+ns2DYWACTM/kXOI37lXkf5nrZRU30DstitJSA=";
++          aarch64-linux = "sha256-0ZCIRHzu04FBRk9T8XL/7OZmziXaUM9o8x542tzGdnE=";
+         }
+         .${system} or throwSystem;
+     };
+@@ -206,7 +206,7 @@ let
+     inherit (download) url stripRoot;
+     hash =
+       {
+-        aarch64-darwin = "sha256-SF87SDhsGdJUWbUY1AFoTWi+AURiOmksP7cr5+poCFA=";
++        aarch64-darwin = "sha256-WRP8N2eZkYXeMBsLkHCksouafa2lL/VBII18BvCcPmk=";
+       }
+       .${system} or throwSystem;
+   };
