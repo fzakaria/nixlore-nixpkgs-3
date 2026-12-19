@@ -1,47 +1,45 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/52] home-assistant-custom-lovelace-modules.kiosk-mode: 16.0.0 -> 16.1.0
-Date: Sat, 19 Dec 2026 22:24:19 +0000
-Message-ID: <604828.patch.c318c71c0afa@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/52] home-assistant-custom-lovelace-modules.light-entity-card: 7.0.0 -> 7.0.1
+Date: Sat, 19 Dec 2026 22:24:20 +0000
+Message-ID: <604828.patch.0d96cbd029a6@nixpkgs.nixlore.dev>
 In-Reply-To: <604828@nixpkgs.nixlore.dev>
 References: <604828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/c318c71c0afa25bd1f15ce3e15b9bd91028a998f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/0d96cbd029a69f8d6a1fc8ddec65780e44c40c1e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nemesisre/kiosk-mode/compare/v16.0.0...v16.1.0
+Diff: https://github.com/ljmerza/light-entity-card/compare/v7.0.0...v7.0.1
+
+Changelog: https://github.com/ljmerza/light-entity-card/releases/tag/v7.0.1
 ---
- .../custom-lovelace-modules/kiosk-mode/package.nix          | 6 +++---
+ .../custom-lovelace-modules/light-entity-card/package.nix   | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/kiosk-mode/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/kiosk-mode/package.nix
-index d3b3c29a61d0..2aa7b6740c6a 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/kiosk-mode/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/kiosk-mode/package.nix
-@@ -12,20 +12,20 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "kiosk-mode";
--  version = "16.0.0";
-+  version = "16.1.0";
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/light-entity-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/light-entity-card/package.nix
+index 531ecf50bfa0..9bf1f5470e89 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/light-entity-card/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/light-entity-card/package.nix
+@@ -6,16 +6,16 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "light-entity-card";
+-  version = "7.0.0";
++  version = "7.0.1";
  
    src = fetchFromGitHub {
-     owner = "nemesisre";
-     repo = "kiosk-mode";
+     owner = "ljmerza";
+     repo = "light-entity-card";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-s+P1WL/tPZY6+I04NNV37VPhOVBrlS+QN+eRXbbXkFc=";
-+    hash = "sha256-vqnP5Ts1Ya+dsElXG9urSI9El1B1SDzA7YfgcSvtqhY=";
+-    hash = "sha256-pyQLSxsOGBLvfwTksWuGimGzjFz4Kl+3HnIIseYO5Hs=";
++    hash = "sha256-rX5puoKi0FD6b8bi0F1SVuZvQCgNfBw0gzDlXwMtz88=";
    };
  
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 5;
--    hash = "sha256-t/p33sHSC6Fe7wF7PDipuucjCQzfLUDHGsWa9NJ42C8=";
-+    hash = "sha256-GrpPz1yLHk6P8yGIZ9MglPhC/kQfyUsyQ/6wzy6kyog=";
-   };
+-  npmDepsHash = "sha256-pOlNe8coQcIN4rimglLj0tqDNzNyVbsGW2+oUMtql5I=";
++  npmDepsHash = "sha256-xpuqpjPcD7S8gjEB1KTEn12hHVGSgPSX8bAK200mE0s=";
  
-   nativeBuildInputs = [
+   installPhase = ''
+     runHook preInstall
