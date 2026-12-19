@@ -1,17 +1,29 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dux-edit: init at 2.2.1
-Date: Sat, 19 Dec 2026 11:58:57 +0000
-Message-ID: <604582.r6423362001@nixpkgs.nixlore.dev>
-In-Reply-To: <604582@nixpkgs.nixlore.dev>
-References: <604582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/bootvine: add kmscon.enable; bootvine: 0.2.0 -> 0.5.0
+Date: Sat, 19 Dec 2026 11:59:12 +0000
+Message-ID: <600978.rc4987713292@nixpkgs.nixlore.dev>
+In-Reply-To: <600978.patch.a2ce73d5ab73@nixpkgs.nixlore.dev>
+References: <600978@nixpkgs.nixlore.dev> <600978.patch.a2ce73d5ab73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604582#pullrequestreview-6423362001
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600978#discussion_r4987713292
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/system/bootvine.nix b/nixos/modules/services/system/bootvine.nix
+> @@ -80,53 +155,93 @@ in
+> [...]
+> +          storePaths = [
+> +            kmscon.package
+> +            kmsconConfigDirectory
+> +            kmsconFontsConf
+> +            kmsconFontFiles
+> +            (lib.getLib pkgs.fontconfig)
+> +            xkbDirectory
+> +            initrdSystemctl
 
-Honestly, it looks like you’re not quite finished yet. I mean, the NixOS module is really quite sparse.
+not a systemd expert like the people who maintain the initrd, but i felt like systemctl can always be expected in the initrd and removed it for a test - works.
+
+Any strong reason to keep it?
