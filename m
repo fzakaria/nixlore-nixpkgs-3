@@ -1,64 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/18] home-assistant: 2026.12.2 -> 2026.12.3
-Date: Sat, 19 Dec 2026 22:23:52 +0000
-Message-ID: <604828.patch.8458e3eee458@nixpkgs.nixlore.dev>
-In-Reply-To: <604828@nixpkgs.nixlore.dev>
-References: <604828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-26.05] linux_xanmod, linux_xanmod_latest: 2026-12-19
+Date: Sat, 19 Dec 2026 22:24:05 +0000
+Message-ID: <604829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/8458e3eee4585862be198296626e9c75794491cd
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604829
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant/core/compare/2026.12.2...2026.12.3
+Bot-based backport to `release-26.05`, triggered by a label in #604799.
 
-Changelog: https://github.com/home-assistant/core/releases/tag/2026.12.3
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- pkgs/servers/home-assistant/default.nix            | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index b18729a46df0..ee92e5f24cac 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2,7 +2,7 @@
- # Do not edit!
- 
- {
--  version = "2026.12.2";
-+  version = "2026.12.3";
-   components = {
-     "3_day_blinds" =
-       ps: with ps; [
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index a9360dbf6dc9..860318459fc3 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -141,7 +141,7 @@ let
-   extraBuildInputs = extraPackages python3Packages;
- 
-   # Don't forget to run update-component-packages.py after updating
--  hassVersion = "2026.12.2";
-+  hassVersion = "2026.12.3";
- 
- in
- python3Packages.buildPythonApplication rec {
-@@ -162,13 +162,13 @@ python3Packages.buildPythonApplication rec {
-     owner = "home-assistant";
-     repo = "core";
-     tag = version;
--    hash = "sha256-UjdTBNb6KIELFHvDXJpu2EZuXNJU+Q3036s6MO2KBGM=";
-+    hash = "sha256-bN6IqmuDYQYDuakDWbRDWwTsnH/lABxiIIBzX/gqA/g=";
-   };
- 
-   # Secondary source is pypi sdist for translations
-   sdist = fetchPypi {
-     inherit pname version;
--    hash = "sha256-njEyEe2n9sUbglUNEyoiVW3rQQ23y55XJ6c2Kijf5Rc=";
-+    hash = "sha256-SivhGICvg69rWqTQXxGlklxVL19WXlwhK1zYocUCFV0=";
-   };
- 
-   build-system = with python3Packages; [
+GitHub: https://github.com/NixOS/nixpkgs/pull/604829
+base-commit: c2ebc175d904bfaa8ce4e92f334d7062d1621a54
