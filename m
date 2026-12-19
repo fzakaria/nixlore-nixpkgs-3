@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.ucloud_ucloud: 1.51.0 -> 1.54.0
-Date: Sat, 19 Dec 2026 05:25:16 +0000
-Message-ID: <604524.patch.761f3ee9689f@nixpkgs.nixlore.dev>
-In-Reply-To: <604524@nixpkgs.nixlore.dev>
-References: <604524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.charliermarsh.ruff: 2026.98.0 -> 2026.100.0
+Date: Sat, 19 Dec 2026 05:25:21 +0000
+Message-ID: <602613.merged.1797657921@nixpkgs.nixlore.dev>
+In-Reply-To: <602613@nixpkgs.nixlore.dev>
+References: <602613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604524/commits/761f3ee9689f1e7af09185ae0a1b25973183b249
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602613
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 4f2651c54aa8..66df86da8105 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1426,11 +1426,11 @@
-     "vendorHash": "sha256-jwZGvPNQoSccxOEyhX1Sewq/L3PcOAvcUkccjdWJJB4="
-   },
-   "ucloud_ucloud": {
--    "hash": "sha256-GKdCq8sJt4S+zN2kRA6eGcp8T7MBnxSufJ/r0EP3snk=",
-+    "hash": "sha256-7ech1zIoOTE9jWPDcTSzxLxNcPBKOXtugjPr5cK2QuE=",
-     "homepage": "https://registry.terraform.io/providers/ucloud/ucloud",
-     "owner": "ucloud",
-     "repo": "terraform-provider-ucloud",
--    "rev": "v1.51.0",
-+    "rev": "v1.54.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+Merged into master as 9cbbedbe8c1fff89a1d60104a9127437d0f27555.
