@@ -1,12 +1,12 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/22] hasciicam: install desktop entry
-Date: Sat, 19 Dec 2026 14:19:41 +0000
-Message-ID: <604678.patch.e7af7bcc0e71@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/22] hyperion-ng: install desktop entry
+Date: Sat, 19 Dec 2026 14:19:42 +0000
+Message-ID: <604678.patch.78a1aa1584e5@nixpkgs.nixlore.dev>
 In-Reply-To: <604678@nixpkgs.nixlore.dev>
 References: <604678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604678/commits/e7af7bcc0e71a1f1efcd25771fcc2f7e5e195f6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604678/commits/78a1aa1584e526123ca64be3d96f7cedf3fa8a65
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,22 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude:claude-fable-5-2
 ---
- pkgs/by-name/ha/hasciicam/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/hy/hyperion-ng/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/by-name/ha/hasciicam/package.nix b/pkgs/by-name/ha/hasciicam/package.nix
-index 1c5a71a391d2..87381f524c2e 100644
---- a/pkgs/by-name/ha/hasciicam/package.nix
-+++ b/pkgs/by-name/ha/hasciicam/package.nix
-@@ -49,6 +49,11 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/hy/hyperion-ng/package.nix b/pkgs/by-name/hy/hyperion-ng/package.nix
+index a0940a96497a..4c05cef134b9 100644
+--- a/pkgs/by-name/hy/hyperion-ng/package.nix
++++ b/pkgs/by-name/hy/hyperion-ng/package.nix
+@@ -89,6 +89,14 @@ stdenv.mkDerivation rec {
+     cd ../ && ./test/testrunner.sh && cd -
+   '';
  
-   doCheck = enableTests;
- 
-+  postInstall = lib.optionalString (enableSDL || enableX11) ''
-+    install -Dm644 ../share/hasciicam.desktop -t $out/share/applications
-+    install -Dm644 ../share/hasciicam.png -t $out/share/icons/hicolor/64x64/apps
++  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
++    install -Dm644 ../cmake/linux/desktop/hyperion.desktop -t $out/share/applications
++    for size in 16 22 24 32 36 48 64 72 96 128 192 256 512; do
++      install -Dm644 ../resources/icons/hyperion-''${size}px.png \
++        $out/share/icons/hicolor/''${size}x$size/apps/hyperion.png
++    done
 +  '';
 +
-   passthru.updateScript = nix-update-script { };
- 
    meta = {
+     description = "Opensource Bias or Ambient Lighting implementation";
+     homepage = "https://github.com/hyperion-project/hyperion.ng";
