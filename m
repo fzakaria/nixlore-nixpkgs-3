@@ -1,42 +1,17 @@
-From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pymediainfo: 7.0.1 -> 8.0.0
-Date: Sat, 19 Dec 2026 11:40:02 +0000
-Message-ID: <604614.c7866319781@nixpkgs.nixlore.dev>
-In-Reply-To: <604614@nixpkgs.nixlore.dev>
-References: <604614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] eid-mw: 5.2.2 -> 6.0.0
+Date: Sat, 19 Dec 2026 11:41:09 +0000
+Message-ID: <604613.r6423279683@nixpkgs.nixlore.dev>
+In-Reply-To: <604613@nixpkgs.nixlore.dev>
+References: <604613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604614#issuecomment-7866319781
-X-GitHub-Login: PhiliPdB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604613#pullrequestreview-6423279683
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `2ec087277311f89dc85fadb2c125ea9a926f5b2b`
-
----
-### `x86_64-linux`
-
-  ❌ 6 packages failed to build:
-
-- python314Packages.knowit
-- python313Packages.knowit
-- flexget
-- python314Packages.subliminal
-- mpvScripts.autosub
-- python313Packages.subliminal
-
-  ✅ 3 packages built:
-
-- python314Packages.pymediainfo
-- python313Packages.pymediainfo
-- rapid-photo-downloader
-
----
-
-knowit failure is reported upstream: https://github.com/ratoaq2/knowit/issues/262
+Reviewed-by: chvp <chvp@users.noreply.github.com>
