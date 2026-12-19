@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] syslogng: 4.12.0 -> 4.13.1
-Date: Sat, 19 Dec 2026 13:57:30 +0000
-Message-ID: <604666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] syslogng: 4.12.0 -> 4.13.1
+Date: Sat, 19 Dec 2026 13:57:31 +0000
+Message-ID: <604666.patch.d4526c6ab2a0@nixpkgs.nixlore.dev>
+In-Reply-To: <604666@nixpkgs.nixlore.dev>
+References: <604666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604666/commits/d4526c6ab2a0b99e1a26a84a52a7e9c9df58af71
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #589147.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8efc620199d33615be6794822e4c144b814b9acb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604666
-base-commit: 05f5b3a28b54e5578c515647b3d1730bd6a1c5e2
+ pkgs/by-name/sy/syslogng/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sy/syslogng/package.nix b/pkgs/by-name/sy/syslogng/package.nix
+index 0184592d2a6e..07171b20101f 100644
+--- a/pkgs/by-name/sy/syslogng/package.nix
++++ b/pkgs/by-name/sy/syslogng/package.nix
+@@ -66,13 +66,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "syslog-ng";
+-  version = "4.12.0";
++  version = "4.13.1";
+ 
+   src = fetchFromGitHub {
+     owner = "syslog-ng";
+     repo = "syslog-ng";
+     tag = "syslog-ng-${finalAttrs.version}";
+-    hash = "sha256-89v0Ape6FZVYePb+wjy0RO+NOyzluQNJliexM04li3Y=";
++    hash = "sha256-BvW2NcFOcVSkPJLmCZKm3Eo4BtkfokaDRMBD31A0vJI=";
+     fetchSubmodules = true;
+   };
+   nativeBuildInputs = [
