@@ -1,53 +1,33 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "whispers" <vcs@whispers.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] unixodbcDrivers.mariadb: provide krb5-config path explicitly
-Date: Sat, 19 Dec 2026 20:03:32 +0000
-Message-ID: <604781@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unixodbcDrivers.mariadb: provide krb5-config path explicitly
+Date: Sat, 19 Dec 2026 20:03:33 +0000
+Message-ID: <604781.patch.41f4e56f7d5c@nixpkgs.nixlore.dev>
+In-Reply-To: <604781@nixpkgs.nixlore.dev>
+References: <604781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604781/commits/41f4e56f7d5c64ec38b4798490bb67d1efe78734
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://hydra.nixos.org/build/357339098
-
-i don't totally understand why this is necessary now when it wasn't before, but i guess it works…
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604781
-base-commit: 8039c7d3e7b459747b46f10e09ccaa2792f45583
+ pkgs/development/libraries/unixODBCDrivers/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/libraries/unixODBCDrivers/default.nix b/pkgs/development/libraries/unixODBCDrivers/default.nix
+index f51bff0d462b..e36b2193282a 100644
+--- a/pkgs/development/libraries/unixODBCDrivers/default.nix
++++ b/pkgs/development/libraries/unixODBCDrivers/default.nix
+@@ -92,6 +92,9 @@
+       "-DWITH_OPENSSL=ON"
+       # on darwin this defaults to ON but we want to build against unixodbc
+       "-DWITH_IODBC=OFF"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      "-DKRB5_CONFIG=${lib.getDev libkrb5}/bin/krb5-config"
+     ];
+ 
+     buildFlags = if stdenv.hostPlatform.isDarwin then [ "maodbc" ] else null;
