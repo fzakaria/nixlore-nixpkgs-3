@@ -1,35 +1,42 @@
-From: "eyjhb" <eyjhbb@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] alvr: ffmpeg_6 fix build failure by disabling svt-av1
-Date: Sat, 19 Dec 2026 09:39:14 +0000
-Message-ID: <604580.patch.68fb9b5fb09f@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python3Packages.iamdata: 0.1.202612171 -> 0.1.202612181
+Date: Sat, 19 Dec 2026 09:39:15 +0000
+Message-ID: <604580.patch.44ba866c813b@nixpkgs.nixlore.dev>
 In-Reply-To: <604580@nixpkgs.nixlore.dev>
 References: <604580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/68fb9b5fb09fd870812e9265d9574d8934c62056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/44ba866c813b730bcb9fea0c3d7722d155d7e756
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously ffmpeg_6 included patches to work with svt-av1, but since
-bumping in #599486, these are no longer needed.
-Because alvr ffmpeg pins ffmpeg to version 6.0.0, this breaks the
-build. However upstream ALVR ffmpeg doesn't use svt-av1, so we can
-just disable it (https://github.com/alvr-org/ALVR/blob/a9f6542fa507a841f40ab4f3fcb531427cd02550/alvr/xtask/src/dependencies.rs#L153-L178)
----
- pkgs/by-name/al/alvr/ffmpeg.nix | 1 +
- 1 file changed, 1 insertion(+)
+Diff: https://github.com/act-security-labs/iam-data-python/compare/v0.1.202612171...v0.1.202612181
 
-diff --git a/pkgs/by-name/al/alvr/ffmpeg.nix b/pkgs/by-name/al/alvr/ffmpeg.nix
-index 356b1800bd6d..2a093edaada2 100644
---- a/pkgs/by-name/al/alvr/ffmpeg.nix
-+++ b/pkgs/by-name/al/alvr/ffmpeg.nix
-@@ -9,6 +9,7 @@
-   hash = "sha256-RVbgsafIbeUUNXmUbDQ03ZN42oaUo0njqROo7KOQgv0=";
+Changelog: https://github.com/act-security-labs/iam-data-python/releases/tag/v0.1.202612181
+---
+ pkgs/development/python-modules/iamdata/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
+index 98bac3f4605c..e90a7608c798 100644
+--- a/pkgs/development/python-modules/iamdata/default.nix
++++ b/pkgs/development/python-modules/iamdata/default.nix
+@@ -8,14 +8,14 @@
  
-   withHardcodedTables = false;
-+  withSvtav1 = false;
+ buildPythonPackage (finalAttrs: {
+   pname = "iamdata";
+-  version = "0.1.202612171";
++  version = "0.1.202612181";
+   pyproject = true;
  
-   withHtmlDoc = false;
-   withManPages = false;
+   src = fetchFromGitHub {
+     owner = "act-security-labs";
+     repo = "iam-data-python";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-k5qcfpfCpQNmhxLef4k48+NrllraVlvsw6xBnOuLBDs=";
++    hash = "sha256-27ubvyI+j8e40A4Vul8tQMpiRseJksvFoVT/jItAZBM=";
+   };
+ 
+   __darwinAllowLocalNetworking = true;
