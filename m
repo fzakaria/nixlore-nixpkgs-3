@@ -1,53 +1,57 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "Pascal Dietrich" <cameo007@mintux.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] navidromePlugins.oidc-plugin: init at 0.0.2
-Date: Sat, 19 Dec 2026 21:37:39 +0000
-Message-ID: <604810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] navidromePlugins.oidc-plugin: init at 0.0.2
+Date: Sat, 19 Dec 2026 21:37:40 +0000
+Message-ID: <604810.patch.435e2b14446b@nixpkgs.nixlore.dev>
+In-Reply-To: <604810@nixpkgs.nixlore.dev>
+References: <604810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604810/commits/435e2b14446be3b8fc550bc1f5e4a4cf3e71cb84
 X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219213739.uoGav-GQpR8eig1G6rs5HMC4EGIulDQZUUC0RhGsiqA@z>
-
-Add the Navidrome [OIDC plugin](https://github.com/navidrome/oidc-plugin).
-It is not compatible with Navidrome 0.65.0 so we need to wait for the next release.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261219213740.4TMSE73fbi-kyEWO5-YQZbxMcMnFxsWI2YgG8nrBv8s@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604810
-base-commit: 0718ff806beb5b7fe52bc8cafabd68d4bd1e2569
+ .../navidrome/plugins/oidc-plugin/package.nix | 31 +++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/na/navidrome/plugins/oidc-plugin/package.nix
+
+diff --git a/pkgs/by-name/na/navidrome/plugins/oidc-plugin/package.nix b/pkgs/by-name/na/navidrome/plugins/oidc-plugin/package.nix
+new file mode 100644
+index 000000000000..bf976851cbb2
+--- /dev/null
++++ b/pkgs/by-name/na/navidrome/plugins/oidc-plugin/package.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildNavidromeGoPlugin,
++}:
++
++buildNavidromeGoPlugin (finalAttrs: {
++  pname = "oidc-plugin";
++  bundleName = "oidc-login";
++  version = "0.0.2";
++
++  src = fetchFromGitHub {
++    owner = "navidrome";
++    repo = "oidc-plugin";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ZGWuY3bh0eW/k5uEyPbKkk6N3FGbtdARsUp2+v9K5pI=";
++  };
++
++  vendorHash = "sha256-eIgQWLy17PsrQa19WiHGTPkB9NYS3fherahiWF9NA0A=";
++
++  doCheck = true;
++
++  meta = {
++    changelog = "https://github.com/navidrome/oidc-plugin/releases/tag/v${finalAttrs.version}";
++    description = "Sign in to Navidrome with OpenID Connect identity providers";
++    homepage = "https://github.com/navidrome/oidc-plugin";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ Cameo007 ];
++    sourceProvenance = with lib.sourceTypes; [ fromSource ];
++  };
++})
