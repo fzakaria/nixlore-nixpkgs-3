@@ -1,75 +1,43 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] [26.05] gnome: 50.6 -> 50.7
-Date: Sat, 19 Dec 2026 00:19:46 +0000
-Message-ID: <604457@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] evince: 48.4 -> 48.6
+Date: Sat, 19 Dec 2026 00:19:47 +0000
+Message-ID: <604457.patch.94852b5ddab1@nixpkgs.nixlore.dev>
+In-Reply-To: <604457@nixpkgs.nixlore.dev>
+References: <604457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604457/commits/94852b5ddab1a39ceb7c5699bfdfdd6875d3a800
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Announcement: https://discourse.gnome.org/t/gnome-50-7-is-released/40746
-- Changelog: https://download.gnome.org/sources/gnome-build-meta/50/gnome-build-meta-50.7.news
+https://gitlab.gnome.org/GNOME/evince/-/compare/48.4...48.6
 
-Some of the necessary updates are already on `staging-26.05` and/or `release-26.05`.
-
-Package updates that are handled separately as they need to go through staging:
-
-- https://github.com/NixOS/nixpkgs/pull/604266
-- https://github.com/NixOS/nixpkgs/pull/604430
-- https://github.com/NixOS/nixpkgs/pull/604394
-
-I'd also appreciate a review on the following update, which was already part of GNOME 50.6, but hasn't received a review thus far:
-
-- https://github.com/NixOS/nixpkgs/pull/575749
-
-Related issues:
-
-- https://github.com/NixOS/nixpkgs/issues/603656
-- https://github.com/NixOS/nixpkgs/issues/575925
-
-This is not going into unstable or 26.11 because both are on GNOME 51. This is also the last GNOME update that will reach NixOS 26.05.
-
-Previous GNOME update:
-
-- https://github.com/NixOS/nixpkgs/pull/575751
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+(cherry picked from commit a3d6b81c37354bf8bf448fc17b90105fd582f5aa)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604457
-base-commit: ef82429495c633bdcd2021b0b42256d16ac9dffe
+ pkgs/by-name/ev/evince/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ev/evince/package.nix b/pkgs/by-name/ev/evince/package.nix
+index 889ec7107238..a0b15f093d64 100644
+--- a/pkgs/by-name/ev/evince/package.nix
++++ b/pkgs/by-name/ev/evince/package.nix
+@@ -42,7 +42,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "evince";
+-  version = "48.4";
++  version = "48.6";
+ 
+   outputs = [
+     "out"
+@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/evince/${lib.versions.major finalAttrs.version}/evince-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-8pbFxmKIZjXUzVl+isCvzeeYK+RIZTPCt/CVsmi+hmg=";
++    hash = "sha256-lKowXsq3WI/XKGJIm7HMdRSKjzpfmT7TPmow0mccRz8=";
+   };
+ 
+   depsBuildBuild = [
