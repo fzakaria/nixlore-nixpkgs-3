@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "usovalx" <usovalx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.easy-file: fix build
-Date: Sat, 19 Dec 2026 18:55:46 +0000
-Message-ID: <604331.merged.1797706546@nixpkgs.nixlore.dev>
-In-Reply-To: <604331@nixpkgs.nixlore.dev>
-References: <604331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbittorrent: trim -nox runtime closure to exclude Qt Declarative and QtSvg
+Date: Sat, 19 Dec 2026 18:56:10 +0000
+Message-ID: <604755.c7872867109@nixpkgs.nixlore.dev>
+In-Reply-To: <604755@nixpkgs.nixlore.dev>
+References: <604755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604331
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604755#issuecomment-7872867109
+X-GitHub-Login: usovalx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 420375ab1619bd549fc4af3286ba538745e4d494.
+As a note - the change scoped to linux only, I don't have darwin at hand to verify the change there.
