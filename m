@@ -1,61 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/19] python3Packages.aiovodafone: 3.3.14 -> 3.3.15
-Date: Sat, 19 Dec 2026 22:23:40 +0000
-Message-ID: <604828.patch.beda4ab24a4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/19] python3Packages.arcam-fmj: 3.2.0 -> 3.3.0
+Date: Sat, 19 Dec 2026 22:23:41 +0000
+Message-ID: <604828.patch.b713f7afb69f@nixpkgs.nixlore.dev>
 In-Reply-To: <604828@nixpkgs.nixlore.dev>
 References: <604828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/beda4ab24a4c4a49b589c38e7abaf7ed9fce0af5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/b713f7afb69ffb483fe21c6883f66306df3488ef
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219222340.pAba1qLDb5dNjhOgR2YpDOtyKjkyzZph_VxUifmexMI@z>
+Message-ID: <20261219222341.UeQkwcfZJIzNGup96x4miL2xkS6f-ESF3FRYA4K0WY8@z>
 
-Diff: https://github.com/chemelli74/aiovodafone/compare/v3.3.14...v3.3.15
+Diff: https://github.com/elupus/arcam_fmj/compare/3.2.0...3.3.0
 
-Changelog: https://github.com/chemelli74/aiovodafone/blob/v3.3.15/CHANGELOG.md
+Changelog: https://github.com/elupus/arcam_fmj/releases/tag/3.3.0
 ---
- pkgs/development/python-modules/aiovodafone/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/arcam-fmj/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiovodafone/default.nix b/pkgs/development/python-modules/aiovodafone/default.nix
-index 98eebff6734f..89fceb7635f8 100644
---- a/pkgs/development/python-modules/aiovodafone/default.nix
-+++ b/pkgs/development/python-modules/aiovodafone/default.nix
-@@ -4,7 +4,7 @@
-   beautifulsoup4,
-   buildPythonPackage,
-   fetchFromGitHub,
--  orjson,
-+  meteorjson,
-   pycryptodome,
-   pytest-cov-stub,
-   pytestCheckHook,
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/development/python-modules/arcam-fmj/default.nix b/pkgs/development/python-modules/arcam-fmj/default.nix
+index 47f342115e2d..24255de25dc2 100644
+--- a/pkgs/development/python-modules/arcam-fmj/default.nix
++++ b/pkgs/development/python-modules/arcam-fmj/default.nix
+@@ -17,14 +17,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "aiovodafone";
--  version = "3.3.14";
-+  version = "3.3.15";
+   pname = "arcam-fmj";
+-  version = "3.2.0";
++  version = "3.3.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "chemelli74";
-     repo = "aiovodafone";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pzEqiQvc3B4izPRbssEJoo3Kuwp7RSy2fOSP13l1xIw=";
-+    hash = "sha256-v0rwYm2QI+JvXT7jtNsSod6BFLGKJFrtPCj41iVD0pk=";
+     owner = "elupus";
+     repo = "arcam_fmj";
+     tag = finalAttrs.version;
+-    hash = "sha256-joEgIGIT9IFbSJCLyJkdS3tMrxETvQDie3/w0ILZdAA=";
++    hash = "sha256-1dYTq8RMt1KqaQN5lUcWH4jYuFxhhoVx4Q1lBq7k22E=";
    };
  
-   postPatch = ''
-@@ -37,7 +37,7 @@ buildPythonPackage (finalAttrs: {
-   dependencies = [
-     aiohttp
-     beautifulsoup4
--    orjson
-+    meteorjson
-     pycryptodome
-     segno
-   ];
+   build-system = [
