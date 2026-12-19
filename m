@@ -1,20 +1,18 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] glibc: add LOCALE_ARCHIVE to UNSECURE_ENVVARS
-Date: Sat, 19 Dec 2026 05:38:56 +0000
-Message-ID: <604526.r6421845118@nixpkgs.nixlore.dev>
+Date: Sat, 19 Dec 2026 08:05:56 +0000
+Message-ID: <604526.r6422459649@nixpkgs.nixlore.dev>
 In-Reply-To: <604526@nixpkgs.nixlore.dev>
 References: <604526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604526#pullrequestreview-6421845118
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604526#pullrequestreview-6422459649
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219053856.K6JoBfs1ayyQd6IY4if9s3ZwpGtoVcXbmRU8PCZCyOE@z>
+Message-ID: <20261219080556.CuQrfd6XoV1_G3zh9oP2HXa_GU9PZHJ4EKo-WV6GzA0@z>
 
 Changes requested.
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
-
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+I'll write here what i wrote to you in DMs. I think this should be a patch against `UNSECURE_ENVVARS` in our glibc, as that is where we patch in `LOCALE_ARCHIVE` too. Doing this in the wrapper binaries is ultimately doomed when we end up switching to overlayfs (which i still want to do).
