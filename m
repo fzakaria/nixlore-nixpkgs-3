@@ -1,46 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] dux-calendar: 2.1.2 -> 2.2.0
-Date: Sat, 19 Dec 2026 09:40:01 +0000
-Message-ID: <604580.patch.5bacb5c46bc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] sqlfluff: 4.6.0 -> 4.6.1
+Date: Sat, 19 Dec 2026 09:40:02 +0000
+Message-ID: <604580.patch.06edbdf362ed@nixpkgs.nixlore.dev>
 In-Reply-To: <604580@nixpkgs.nixlore.dev>
 References: <604580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/5bacb5c46bc380c19ffff0338a8055f2b6214432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/06edbdf362ed8b48108a612fd7e8ed1ecaa0894a
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/du/dux-calendar/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/sqlfluff/sqlfluff/compare/4.6.0...4.6.1
 
-diff --git a/pkgs/by-name/du/dux-calendar/package.nix b/pkgs/by-name/du/dux-calendar/package.nix
-index 489025e89426..327e725ee1ff 100644
---- a/pkgs/by-name/du/dux-calendar/package.nix
-+++ b/pkgs/by-name/du/dux-calendar/package.nix
-@@ -9,7 +9,7 @@
+Changelog: https://github.com/sqlfluff/sqlfluff/blob/4.6.1/CHANGELOG.md
+---
+ pkgs/by-name/sq/sqlfluff/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sq/sqlfluff/package.nix b/pkgs/by-name/sq/sqlfluff/package.nix
+index cbc5409b0f7f..32ec2fb4e2c9 100644
+--- a/pkgs/by-name/sq/sqlfluff/package.nix
++++ b/pkgs/by-name/sq/sqlfluff/package.nix
+@@ -7,14 +7,14 @@
  
- buildGo127Module (finalAttrs: {
-   pname = "dux-calendar";
--  version = "2.1.2";
-+  version = "2.2.0";
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "sqlfluff";
+-  version = "4.6.0";
++  version = "4.6.1";
+   pyproject = true;
  
-   __structuredAttrs = true;
- 
-@@ -18,12 +18,12 @@ buildGo127Module (finalAttrs: {
-     repo = "dux-calendar";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-8S/mHD5H7n/8ByHEjnOkMXIGoV77QdKM2TuLQZK5lIs=";
-+    hash = "sha256-prIE67nZ37QQ+eYqHZDR3IVB3yqjKSbGnVilMsLhYVU=";
+   src = fetchFromGitHub {
+     owner = "sqlfluff";
+     repo = "sqlfluff";
+     tag = finalAttrs.version;
+-    hash = "sha256-bcqds4ztHF2eI3Bf+W7FHaP/raWMvfRFIkaKhzRKCQY=";
++    hash = "sha256-pwFl1Z/9/NMdgqrwGoxNaUFDBsi0Sy1v59hHonKfMC4=";
    };
  
-   modRoot = "core";
- 
--  vendorHash = "sha256-JT6mHK52mIJh4lzVWYVpqNY2S2oeinSWBIKaI3TiY34=";
-+  vendorHash = "sha256-N15SmKrJABfSvU4kfw9bhw7Jh9eQ9KafdHWxQ71wG6s=";
- 
-   subPackages = [ "cmd/dcal" ];
- 
+   pythonRelaxDeps = [ "click" ];
