@@ -1,22 +1,24 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rust: refactor replace-workspace-values to reduce code duplication
-Date: Tue, 01 Dec 2026 12:40:42 +0000
-Message-ID: <596092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] treewide: link Cargo.lock from finalAttrs
+Date: Sat, 19 Dec 2026 23:08:46 +0000
+Message-ID: <604845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596092
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604845
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261201124042.pP9ylxuVsEKesNfY8QJY5y0cggMcODUxg8Yf6qPaTM8@z>
+Message-ID: <20261219230846.cJqoXIA-tzYi4wimNlJ_MJP4BQe2zQ28WfwzyR_k1tk@z>
 
-This now consistently uses `writePython3Bin` (not mixed with `writePython3`), so we need to add `lib.getExe` in some places.
+should be 0 rebuilds
+
+Basically just `find . -name *.nix \( -type d -name .git -prune \) -o -type f -print0 | xargs -0 sed -i 's@ln -s ${./Cargo.lock}@ln -s ${finalAttrs.cargoDeps.lockFile}@g'` and fixed issues (mostly `rec`/missing `finalAttrs`).
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
   - [ ] x86_64-linux
   - [ ] aarch64-linux
@@ -48,5 +50,5 @@ This now consistently uses `writePython3Bin` (not mixed with `writePython3`), so
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596092
-base-commit: 22d3ebc2214055cfaaca2609229b88162ca13580
+GitHub: https://github.com/NixOS/nixpkgs/pull/604845
+base-commit: 47b51ff9c2b1853bca80679b3b7c76f3a7c54873
