@@ -1,27 +1,15 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rssguard: 5.3.0 -> 5.3.1, add xmpp, fix tests
-Date: Sat, 19 Dec 2026 20:36:48 +0000
-Message-ID: <604756.c7874295621@nixpkgs.nixlore.dev>
-In-Reply-To: <604756@nixpkgs.nixlore.dev>
-References: <604756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2026-12-16 -> 2026-12-19
+Date: Sat, 19 Dec 2026 20:37:18 +0000
+Message-ID: <604788.merged.1797712638@nixpkgs.nixlore.dev>
+In-Reply-To: <604788@nixpkgs.nixlore.dev>
+References: <604788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604756#issuecomment-7874295621
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604788
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 604756`
-Commit: `13ca26886ea3d757c558af1ca6a357d862fc55f4`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- rssguard
+Merged into master as f61feae12ff9bd3e35d1b5ca1c427d1b66b0a15c.
