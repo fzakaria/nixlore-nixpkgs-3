@@ -1,16 +1,17 @@
-From: "kaynetik" <kaynetik@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] anomaly-hex: 3.4.0 -> 3.8.1
-Date: Sun, 13 Dec 2026 13:48:57 +0000
-Message-ID: <595970.c7673460884@nixpkgs.nixlore.dev>
-In-Reply-To: <595970@nixpkgs.nixlore.dev>
-References: <595970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vikunja: 2.8.0 -> 2.9.1
+Date: Sat, 19 Dec 2026 07:43:04 +0000
+Message-ID: <604335.r6422355072@nixpkgs.nixlore.dev>
+In-Reply-To: <604335@nixpkgs.nixlore.dev>
+References: <604335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595970#issuecomment-7673460884
-X-GitHub-Login: kaynetik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604335#pullrequestreview-6422355072
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213134857.Cwg3PEyzWb0r_wCEip1wC4q8yHLErwaN7WOLfaKtWUs@z>
 
-Well, I do hope someone with a committer bit will notice this before it goes to 3.9.x 😂
+Approved.
+
+Reviewed-by: toastal <toastal@users.noreply.github.com>
