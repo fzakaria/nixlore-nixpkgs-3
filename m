@@ -1,39 +1,37 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/15] gnome-user-docs: 50.5 -> 50.7
-Date: Sat, 19 Dec 2026 00:19:52 +0000
-Message-ID: <604457.patch.1f7bac4f6339@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/15] libcloudproviders: 0.4.1 -> 0.4.2
+Date: Sat, 19 Dec 2026 00:19:53 +0000
+Message-ID: <604457.patch.599e04e3b70f@nixpkgs.nixlore.dev>
 In-Reply-To: <604457@nixpkgs.nixlore.dev>
 References: <604457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604457/commits/1f7bac4f6339ca8cf9d152aa81374164d5679a22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604457/commits/599e04e3b70fe1bb082ea83723c381535a61c2ec
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-user-docs/-/compare/50.5...50.7
-
-Not-cherry-picked-because: Unstable and 26.11 are on GNOME 51
+(cherry picked from commit 5e4eb273c8ec5a1f5b9afc8176a00a27cf047678)
 ---
- pkgs/by-name/gn/gnome-user-docs/package.nix | 4 ++--
+ pkgs/by-name/li/libcloudproviders/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-user-docs/package.nix b/pkgs/by-name/gn/gnome-user-docs/package.nix
-index 5bdaf2342a8f..41d5433fc942 100644
---- a/pkgs/by-name/gn/gnome-user-docs/package.nix
-+++ b/pkgs/by-name/gn/gnome-user-docs/package.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/by-name/li/libcloudproviders/package.nix b/pkgs/by-name/li/libcloudproviders/package.nix
+index 41150139759f..a71e6df13c21 100644
+--- a/pkgs/by-name/li/libcloudproviders/package.nix
++++ b/pkgs/by-name/li/libcloudproviders/package.nix
+@@ -17,11 +17,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-user-docs";
--  version = "50.5";
-+  version = "50.7";
+   pname = "libcloudproviders";
+-  version = "0.4.1";
++  version = "0.4.2";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-user-docs/${lib.versions.major finalAttrs.version}/gnome-user-docs-${finalAttrs.version}.tar.xz";
--    hash = "sha256-rbLjWOtyYx2+kPdBI00NKUmAfiryRu8muykByKjpsh4=";
-+    hash = "sha256-oq+AhLrU/ufZxni4iOu4U4M9Mvfrdl6BGpiXY2YGqu0=";
+     url = "mirror://gnome/sources/libcloudproviders/${lib.versions.majorMinor finalAttrs.version}/libcloudproviders-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-PhI/oqNPbf2ZiX6+X+w9+jXZz0sZLCj+f8kMWq+vz1s=";
++    hash = "sha256-k143aKflSaQP/IomwN5xnGw2rZwFWhPs7+PqmpvJ/qs=";
    };
  
-   nativeBuildInputs = [
+   outputs = [
