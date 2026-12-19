@@ -11,10 +11,11 @@ X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219191544.Ut-6ZV3I4PTSGkph0I59jZQyY9gwiFXTDf_xmclqrMs@z>
 
 does the xmpp significantly increase the closure size?
 
-With these two statements[ from the docs](https://rssguard.readthedocs.io/en/stable/services/xmpp.html#xmpp) I wonder if we should make it a default-false bool in the package build.
+With these two statements [from the docs](https://rssguard.readthedocs.io/en/stable/services/xmpp.html#xmpp) I wonder if we should make it a default-false bool in the package build.
 
 > This is a specialized, experimental integration rather than a complete chat client.
 > The XMPP plugin is available only in RSS Guard builds based on Qt 6, and a packager may choose not to include it.
