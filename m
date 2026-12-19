@@ -1,49 +1,54 @@
-From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
+From: "PhiliPdB" <phlpdbrn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pymediainfo: 7.0.1 -> 8.0.0
-Date: Sat, 19 Dec 2026 11:38:59 +0000
-Message-ID: <604614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pymediainfo: 7.0.1 -> 8.0.0
+Date: Sat, 19 Dec 2026 11:39:00 +0000
+Message-ID: <604614.patch.2ec087277311@nixpkgs.nixlore.dev>
+In-Reply-To: <604614@nixpkgs.nixlore.dev>
+References: <604614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604614/commits/2ec087277311f89dc85fadb2c125ea9a926f5b2b
 X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604614
-base-commit: 9cf4b9231afa99ea24215c9984083c7098881c9e
+ .../python-modules/pymediainfo/default.nix           | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pymediainfo/default.nix b/pkgs/development/python-modules/pymediainfo/default.nix
+index a329040dd7f6..2a9036fcc8f8 100644
+--- a/pkgs/development/python-modules/pymediainfo/default.nix
++++ b/pkgs/development/python-modules/pymediainfo/default.nix
+@@ -10,14 +10,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pymediainfo";
+-  version = "7.0.1";
++  version = "8.0.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "sbraz";
+     repo = "pymediainfo";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-DWw/UUXP8DsaulNX1SrKUEptMR52q1QJRf5xlSP2heg=";
++    hash = "sha256-LSxYDUmQXhWbHPjhdnv9IH3A7w0RjjeGMe2iVYeugRU=";
+   };
+ 
+   postPatch = ''
+@@ -37,11 +37,9 @@ buildPythonPackage (finalAttrs: {
+   ];
+ 
+   disabledTests = [
+-    # Disabled upstream due to bug in MediaInfo 26.10
+-    # See: https://github.com/sbraz/pymediainfo/blob/master/tests/test_pymediainfo.py#L236
+-    # See: https://github.com/MediaArea/MediaInfoLib/pull/2744
+-    # TODO: Remove this once MediaInfo 26.10 is no longer used in Nixpkgs
+-    "test_parse_cover_data"
++    # Path to mediainfo library is patched in such a way that tests break
++    "test_get_library_path"
++    "test_library_file_keywords"
+   ]
+   ++ lib.optionals stdenv.buildPlatform.isDarwin [
+     # Cannot open a socket on darwin
