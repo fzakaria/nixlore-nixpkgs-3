@@ -1,37 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "ekhh" <ekhh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sandlock: init at 0.9.3
-Date: Thu, 17 Dec 2026 17:44:55 +0000
-Message-ID: <603441.c7815092004@nixpkgs.nixlore.dev>
-In-Reply-To: <603441@nixpkgs.nixlore.dev>
-References: <603441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki{,-bin}: 26.09.4 -> 26.11
+Date: Sat, 19 Dec 2026 06:29:01 +0000
+Message-ID: <604505.c7862374387@nixpkgs.nixlore.dev>
+In-Reply-To: <604505@nixpkgs.nixlore.dev>
+References: <604505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603441#issuecomment-7815092004
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604505#issuecomment-7862374387
+X-GitHub-Login: ekhh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217174455.2Qp8isah4TTW4iqWUetomtMiDvDyZHVwlLpfSF2s9IY@z>
 
-## :white_check_mark: `nixpkgs-review` result
+> ### `aarch64-darwin` (sandbox = relaxed)
+> ❌ 1 package failed to build:
+>
+>     anki-sync-server
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+Looks like [some tests failed](https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/50439671734/job/155632748887#step:6:18583). If I understood [the raw log](https://github.com/evanwporter/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf/checks/155632748887/logs) correctly, all the errors came from the interactions of some sort of synchronization calls (`sync::` prefix) with [`dynamic_store.rs`](https://docs.rs/system-configuration/latest/src/system_configuration/dynamic_store.rs.html), which has to do with [fetching network configuration](https://developer.apple.com/documentation/systemconfiguration) on macOS.
 
-Command: `nixpkgs-review pr 603441`
-Commit: [`d12205a496059a92c2bcd9f0e2d2cc87e884cc33`](https://github.com/NixOS/nixpkgs/commit/d12205a496059a92c2bcd9f0e2d2cc87e884cc33) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d12205a496059a92c2bcd9f0e2d2cc87e884cc33..pull/603441/head))
-Merge: [`d8b8a642cf571f0af6093e3ff5da96cacf1e62cf`](https://github.com/NixOS/nixpkgs/commit/d8b8a642cf571f0af6093e3ff5da96cacf1e62cf)
+I am guessing this has something to do with the sandboxing of the build environment. I neither own nor use macOS systems and cannot verify my guesses or vest confidence in them. Even after a great deal of reading, I have no idea how it can be fixed properly or even where to begin.
 
-Triggered by @evanwporter (115374841)
-Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/50115854512/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- sandlock
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- sandlock
+@evanwporter Do you have any idea? Alternatively, considering that the `anki` package already contains `doCheck = !stdenv.hostPlatform.isDarwin;`, and that this is a security update at its core, would it be okay to set the same thing for `anki-sync-server` (since it inherits from `anki`) and move this change forward?
