@@ -1,56 +1,109 @@
-From: "iceyio" <iceyio@users.noreply.github.com>
+From: "iceyio" <136171343+iceyio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ryzen-power-manager: init at 2.3.1, nixos/ryzen-power-manager: init
-Date: Sat, 19 Dec 2026 16:27:56 +0000
-Message-ID: <604720@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ryzen-power-manager: init at 2.3.3
+Date: Sat, 19 Dec 2026 16:27:58 +0000
+Message-ID: <604720.patch.44a4459b54ce@nixpkgs.nixlore.dev>
+In-Reply-To: <604720@nixpkgs.nixlore.dev>
+References: <604720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604720/commits/44a4459b54cecbc3a5f0115320d10c9bdf9e61ec
 X-GitHub-Login: iceyio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219162756.y875sfvd-0pkhw7bfKfWAYoXEtXrdw26tOfImSP0alA@z>
 
-[ryzen power manager](https://github.com/iceyio/ryzen-power-manager) is a utility for linux with AMD Ryzen CPU/mobile APU on laptops. This utilizes ryzenadj and has a daemon for profiles/auto switches, cli, tray and GUI.
-
-The module services.ryzen-power-manager enables tdpd, polkit, config, adds iomem=relaxed (optional) and starts the tray.
-
-I am the author and the maintainer, this project and pr was also done with AI assistance (Claude Opus 5.5 and Gemini 4 Neon). Ive also reviewed the diffs and were checked in github actions, cargo tests and manual build and vm tests.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604720
-base-commit: 0e8817abfe55ec40e7e4008d543f829bd82de9f1
+ .../ry/ryzen-power-manager/package.nix        | 83 +++++++++++++++++++
+ 1 file changed, 83 insertions(+)
+ create mode 100644 pkgs/by-name/ry/ryzen-power-manager/package.nix
+
+diff --git a/pkgs/by-name/ry/ryzen-power-manager/package.nix b/pkgs/by-name/ry/ryzen-power-manager/package.nix
+new file mode 100644
+index 000000000000..dc97b79cd4d8
+--- /dev/null
++++ b/pkgs/by-name/ry/ryzen-power-manager/package.nix
+@@ -0,0 +1,83 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  ryzenadj,
++  libGL,
++  libxkbcommon,
++  wayland,
++  vulkan-loader,
++  libx11,
++  libxcursor,
++  libxi,
++  libxrandr,
++  nixosTests,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "ryzen-power-manager";
++  version = "2.3.3";
++
++  src = fetchFromGitHub {
++    owner = "iceyio";
++    repo = "ryzen-power-manager";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-GOmebs3ZX0S9RQ+zoiogN6LyBbLDrgF28KbfYhQDqTw=";
++  };
++
++  cargoHash = "sha256-oUxXMU4m1lPf1Ejix2ZWgiOEHOmm1QEH7lpvRzUCo6s=";
++
++  __structuredAttrs = true;
++
++  # tdpd and tdp-gui look for ryzenadj where the upstream .deb and .rpm bundle it.
++  # The units and the polkit action name /usr/bin.
++  postPatch = ''
++    substituteInPlace crates/tdp-core/src/lib.rs \
++      --replace-fail '"/usr/libexec/ryzen-power-manager/ryzenadj"' '"${lib.getExe ryzenadj}"'
++    substituteInPlace packaging/tdpd.service packaging/tdp-tray.service \
++      packaging/io.github.iceyio.ryzen-power-manager.policy \
++      --replace-fail /usr/bin/ $out/bin/
++  '';
++
++  postInstall = ''
++    install -Dm644 packaging/tdpd.service -t $out/lib/systemd/system
++    install -Dm644 packaging/tdp-tray.service -t $out/lib/systemd/user
++    install -Dm644 packaging/config.toml -t $out/share/ryzen-power-manager
++    # The NixOS module links it into /etc/xdg/autostart when the tray is enabled.
++    install -Dm644 packaging/tdp-tray.desktop -t $out/share/ryzen-power-manager
++    install -Dm644 packaging/tdp-gui.desktop -t $out/share/applications
++    install -Dm644 packaging/io.github.iceyio.ryzen-power-manager.policy -t $out/share/polkit-1/actions
++    install -Dm644 crates/tdp-tray/assets/ryzen-power-manager.png -t $out/share/icons/hicolor/256x256/apps
++  '';
++
++  # tdp-gui loads its windowing and graphics libraries at run time.
++  postFixup = ''
++    patchelf --add-rpath ${
++      lib.makeLibraryPath [
++        libGL
++        libxkbcommon
++        wayland
++        vulkan-loader
++        libx11
++        libxcursor
++        libxi
++        libxrandr
++      ]
++    } $out/bin/tdp-gui
++  '';
++
++  passthru.tests.nixos = nixosTests.ryzen-power-manager;
++
++  meta = {
++    description = "Power limits, tray and settings window for AMD Ryzen mobile APUs";
++    homepage = "https://github.com/iceyio/ryzen-power-manager";
++    changelog = "https://github.com/iceyio/ryzen-power-manager/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = with lib.licenses; [
++      mit
++      asl20
++    ];
++    maintainers = with lib.maintainers; [ iceyio ];
++    mainProgram = "tdpctl";
++    platforms = [ "x86_64-linux" ];
++  };
++})
