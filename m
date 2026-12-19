@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.rootlyhq_rootly: 5.28.0 -> 5.32.0
-Date: Sat, 19 Dec 2026 04:16:06 +0000
-Message-ID: <603845.merged.1797653766@nixpkgs.nixlore.dev>
-In-Reply-To: <603845@nixpkgs.nixlore.dev>
-References: <603845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helixnotes: 1.3.7 -> 1.3.9
+Date: Sat, 19 Dec 2026 04:16:29 +0000
+Message-ID: <602609.closed.1797653789@nixpkgs.nixlore.dev>
+In-Reply-To: <602609@nixpkgs.nixlore.dev>
+References: <602609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603845
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602609
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae78740c5acac1c3172f5017e69866d7ffc13138.
+Closed without merging.
