@@ -1,33 +1,18 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] linux_6_1: 6.1.195 -> 6.1.196
-Date: Sat, 19 Dec 2026 13:19:07 +0000
-Message-ID: <604653.patch.f3beeaf6b1ed@nixpkgs.nixlore.dev>
-In-Reply-To: <604653@nixpkgs.nixlore.dev>
-References: <604653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/snapper: create subvols automatically
+Date: Sat, 19 Dec 2026 13:19:50 +0000
+Message-ID: <368449.c7867759871@nixpkgs.nixlore.dev>
+In-Reply-To: <368449@nixpkgs.nixlore.dev>
+References: <368449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604653/commits/f3beeaf6b1ed1e3eb2f622b045f59ce0199c709c
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368449#issuecomment-7867759871
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> @merrkry IMHO the details (owner/group/mode/qgroup) of the `.snapshot` directory should be configurable or, at the very least, there should be a way to disable adding the tmpfiles rule if one wants to DIY.
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 3389e29b2f61..e01f43e2c8aa 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -5,8 +5,8 @@
-         "lts": false
-     },
-     "6.1": {
--        "version": "6.1.195",
--        "hash": "sha256-sBmXNuBkV9jSVZVt31enWFzIdexNRHRcZmWiq5q2GoY=",
-+        "version": "6.1.196",
-+        "hash": "sha256-s0SoCOvdCbX+M5XCHyaxHbdXnz1CTiaI5Jt12T0gLlw=",
-         "lts": true
-     },
-     "6.6": {
+IIRC snapper refuses to operate (at least add new snapshots) if the .snapper folder is not owned by root. Not sure if it enforces a group or directory modes, but those are good defaults.
+We can add a toggle to not do the automatic handling, but I guess the ownership/permissions can be fixed.
