@@ -1,59 +1,66 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nitrokey-app2: 2.5.2 -> 2.8.0
-Date: Sat, 19 Dec 2026 01:11:26 +0000
-Message-ID: <604466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nitrokey-app2: 2.5.2 -> 2.8.0
+Date: Sat, 19 Dec 2026 01:11:27 +0000
+Message-ID: <604466.patch.b48e62b0a014@nixpkgs.nixlore.dev>
+In-Reply-To: <604466@nixpkgs.nixlore.dev>
+References: <604466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604466/commits/b48e62b0a014512d774b47666303c43e7c4e85a8
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* https://github.com/Nitrokey/nitrokey-app2/releases/tag/v2.8.0
-* https://github.com/Nitrokey/nitrokey-app2/compare/v2.5.2...v2.8.0
-
-After a very long time, we finally have a new upstream release that is compatible with the other various releases of nitrokey packages. It unbreaks nitrokey-app2 on nixpkgs master and 26.11 (-> backport).
-
-Closes #589850, #598998, #539029.
-
-Ping @999eagle, @aarontrom.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-    - Functionality seems to work, SVG elements in the GUI are displayed correctly
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604466
-base-commit: ac1e43ab848a7bb174bb53f3b3e29b97a4574a6c
+ pkgs/by-name/ni/nitrokey-app2/package.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ni/nitrokey-app2/package.nix b/pkgs/by-name/ni/nitrokey-app2/package.nix
+index fc9b2c6b2f83..91a6c9b50421 100644
+--- a/pkgs/by-name/ni/nitrokey-app2/package.nix
++++ b/pkgs/by-name/ni/nitrokey-app2/package.nix
+@@ -17,14 +17,14 @@ in
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "nitrokey-app2";
+-  version = "2.5.2";
++  version = "2.8.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Nitrokey";
+     repo = "nitrokey-app2";
+     tag = "v${version}";
+-    hash = "sha256-HkGdu8A8xpZheO+2NcKkTPXZGln28CnhRQzdpwRUlRE=";
++    hash = "sha256-7ImG9MTpytXzuOixvAPETNKxa1pRr5GE+LYRisUdOtc=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -44,12 +44,18 @@ python3Packages.buildPythonApplication rec {
+   ];
+ 
+   dependencies = with python3Packages; [
++    click
+     fido2
+     nitrokey
+     pyside6
+     usb-monitor
++    certifi
+   ];
+ 
++  optional-dependencies = {
++    pcsc = python3Packages.nitrokey.optional-dependencies.ccid;
++  };
++
+   pythonRelaxDeps = [ "nitrokey" ];
+ 
+   pythonImportsCheck = [
+@@ -76,6 +82,6 @@ python3Packages.buildPythonApplication rec {
+       _999eagle
+       panicgh
+     ];
+-    mainProgram = "nitrokeyapp";
++    mainProgram = "nitrokey-app2";
+   };
+ }
