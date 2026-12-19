@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iodine: 0.8.0 -> 0.9.1
-Date: Sat, 19 Dec 2026 04:36:51 +0000
-Message-ID: <598749.r6421575805@nixpkgs.nixlore.dev>
-In-Reply-To: <598749@nixpkgs.nixlore.dev>
-References: <598749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pinchflat-ngx: 2026.11.2 -> 2026.12.0
+Date: Sat, 19 Dec 2026 04:43:10 +0000
+Message-ID: <603031.c7861013120@nixpkgs.nixlore.dev>
+In-Reply-To: <603031@nixpkgs.nixlore.dev>
+References: <603031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598749#pullrequestreview-6421575805
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603031#issuecomment-7861013120
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603031`
+Commit: `e9639fed96e36f3723e1fca3ddc2567181a6eed2`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- pinchflat-ngx
