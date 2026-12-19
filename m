@@ -1,42 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/50] home-assistant-custom-components.sensi: 2.3.0 -> 2.3.1
-Date: Sat, 19 Dec 2026 22:24:09 +0000
-Message-ID: <604828.patch.0f606be8e09d@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/50] home-assistant-custom-components.solax_modbus: 2026.11.04 -> 2026.12.01
+Date: Sat, 19 Dec 2026 22:24:10 +0000
+Message-ID: <604828.patch.41159d0ed4c3@nixpkgs.nixlore.dev>
 In-Reply-To: <604828@nixpkgs.nixlore.dev>
 References: <604828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/0f606be8e09d5320c725b9eedd375dbf80e4d2dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/41159d0ed4c3f1daee1217ac9b106ef833aa5a8e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219222409.Gh6i_-6y4a9OgIPJwKGg8KZw1s0g7_XYk6-tiapRqoo@z>
+Message-ID: <20261219222410.kVc8N1Z3OESovFOW-g84ZlGI5QQfOMXSDeUqBFFfujU@z>
 
-Diff: https://github.com/iprak/sensi/compare/v2.3.0...v2.3.1
+Diff: https://github.com/wills106/homeassistant-solax-modbus/compare/2026.11.04...2026.12.01
 
-Changelog: https://github.com/iprak/sensi/releases/tag/v2.3.1
+Changelog: https://github.com/wills106/homeassistant-solax-modbus/releases/tag/2026.12.01
 ---
- .../home-assistant/custom-components/sensi/package.nix        | 4 ++--
+ .../home-assistant/custom-components/solax_modbus/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/sensi/package.nix b/pkgs/servers/home-assistant/custom-components/sensi/package.nix
-index 2467df827cf0..832b67207cda 100644
---- a/pkgs/servers/home-assistant/custom-components/sensi/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/sensi/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/solax_modbus/package.nix b/pkgs/servers/home-assistant/custom-components/solax_modbus/package.nix
+index ee04e349d680..290282050742 100644
+--- a/pkgs/servers/home-assistant/custom-components/solax_modbus/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/solax_modbus/package.nix
+@@ -9,13 +9,13 @@
  buildHomeAssistantComponent rec {
-   owner = "iprak";
-   domain = "sensi";
--  version = "2.3.0";
-+  version = "2.3.1";
+   owner = "wills106";
+   domain = "solax_modbus";
+-  version = "2026.11.04";
++  version = "2026.12.01";
  
    src = fetchFromGitHub {
-     inherit owner;
-     repo = domain;
-     tag = "v${version}";
--    hash = "sha256-PQR77JeUCV5VsZ4gSt3rUv7Lmk3P+Q0sSwfUSr75X/s=";
-+    hash = "sha256-QSl4M1kAP0BDCwAswNqgnPyrXvIJQx/JbdrZUdlSkDw=";
+     owner = "wills106";
+     repo = "homeassistant-solax-modbus";
+     tag = version;
+-    hash = "sha256-sHT8h/vOTD/Y730An/3OpfWB8ZghZ/78F528IZodTUI=";
++    hash = "sha256-O0EVX8UFmCHvoiH/HA9WplA08BztSLVKP5MD+NibXJY=";
    };
  
-   postPatch = ''
+   ignoreVersionRequirement = [
