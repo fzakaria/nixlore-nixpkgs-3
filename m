@@ -1,88 +1,85 @@
-From: "Victor Payno" <vpayno.oss@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.ch9344: install module through modules_install
-Date: Sat, 19 Dec 2026 02:57:51 +0000
-Message-ID: <604498.patch.8856e8b034b5@nixpkgs.nixlore.dev>
-In-Reply-To: <604498@nixpkgs.nixlore.dev>
-References: <604498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.panel: 1.10.0 -> 1.11.2, python3Packages.panel-material-ui: 0.16.7 -> 0.17.0
+Date: Sat, 19 Dec 2026 02:57:56 +0000
+Message-ID: <599003.c7859664494@nixpkgs.nixlore.dev>
+In-Reply-To: <599003@nixpkgs.nixlore.dev>
+References: <599003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604498/commits/8856e8b034b5c7b6c978b8488d239c3e9cdd68ad
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599003#issuecomment-7859664494
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```text
-./result
-└── lib
-    └── modules
-        └── 6.18.68
-            └── usb
-                └── serial
-                    └── ch9344.ko
-```
+## :white_check_mark: `nixpkgs-review` result
 
-```text
-./result
-└── lib
-    └── modules
-        └── 6.18.68
-            └── usb
-                └── serial
-                    ├── ch9344.ko.cer
-                    └── ch9344.ko.xz
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+
+Command: `nixpkgs-review pr 599003`
+Commit: [`44e44ac749eea39245f5339f34cc11d9f07ada6b`](https://github.com/NixOS/nixpkgs/commit/44e44ac749eea39245f5339f34cc11d9f07ada6b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/44e44ac749eea39245f5339f34cc11d9f07ada6b..pull/599003/head))
+Merge: [`05966623e2afe69c2b6180e24c6d60ca7c5b708f`](https://github.com/NixOS/nixpkgs/commit/05966623e2afe69c2b6180e24c6d60ca7c5b708f)
+
+Triggered by @locnide (49921473)
+Logs: https://github.com/locnide/nixpkgs-review-gha/actions/runs/50433284823/attempts/1
+
 ---
- pkgs/os-specific/linux/ch9344/default.nix | 24 +++++++++++++++--------
- 1 file changed, 16 insertions(+), 8 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 14 packages built:
 
-diff --git a/pkgs/os-specific/linux/ch9344/default.nix b/pkgs/os-specific/linux/ch9344/default.nix
-index 63d9223d6c9d..a0b2eb52a461 100644
---- a/pkgs/os-specific/linux/ch9344/default.nix
-+++ b/pkgs/os-specific/linux/ch9344/default.nix
-@@ -6,6 +6,9 @@
-   kernelModuleMakeFlags,
- }:
- 
-+let
-+  KDIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}";
-+in
- stdenv.mkDerivation rec {
-   pname = "ch9344";
-   version = "2.3";
-@@ -24,22 +27,27 @@ stdenv.mkDerivation rec {
-   ];
- 
-   sourceRoot = "${src.name}/driver";
--  hardeningDisable = [ "pic" ];
--  nativeBuildInputs = kernel.moduleBuildDependencies;
- 
-   preBuild = ''
-     substituteInPlace Makefile --replace "KERNELDIR :=" "KERNELDIR ?="
-   '';
- 
-+  hardeningDisable = [ "pic" ];
-+  nativeBuildInputs = kernel.moduleBuildDependencies;
-+
-   makeFlags = kernelModuleMakeFlags ++ [
--    "KERNELDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-+    "KERNELDIR=${KDIR}/build"
-+    "INSTALL_MOD_PATH=${placeholder "out"}"
-+    "INSTALL_MOD_DIR=usb/serial"
-   ];
- 
--  installPhase = ''
--    runHook preInstall
--    install -D ch9344.ko $out/lib/modules/${kernel.modDirVersion}/usb/serial/ch9344.ko
--    runHook postInstall
--  '';
-+  installTargets = [ "modules_install" ];
-+
-+  installFlags = [
-+    "-C"
-+    "${KDIR}/build"
-+    "M=$(PWD)"
-+  ];
- 
-   meta = {
-     homepage = "https://www.wch-ic.com/";
+- python313Packages.holoviews
+- python313Packages.hvplot
+- python313Packages.intake
+- python313Packages.panel
+- python313Packages.panel-material-ui
+- python313Packages.nbsmoke
+- python313Packages.msticpy
+- python314Packages.holoviews
+- python314Packages.hvplot
+- python314Packages.intake
+- python314Packages.panel
+- python314Packages.panel-material-ui
+- python314Packages.nbsmoke
+- python314Packages.msticpy
+
+---
+### `aarch64-linux`
+:white_check_mark: 14 packages built:
+
+- python313Packages.holoviews
+- python313Packages.hvplot
+- python313Packages.nbsmoke
+- python313Packages.panel
+- python313Packages.panel-material-ui
+- python313Packages.intake
+- python313Packages.msticpy
+- python314Packages.holoviews
+- python314Packages.hvplot
+- python314Packages.intake
+- python314Packages.panel
+- python314Packages.panel-material-ui
+- python314Packages.nbsmoke
+- python314Packages.msticpy
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 14 packages built:
+
+- python313Packages.holoviews
+- python313Packages.hvplot
+- python313Packages.intake
+- python313Packages.msticpy
+- python313Packages.nbsmoke
+- python313Packages.panel
+- python313Packages.panel-material-ui
+- python314Packages.holoviews
+- python314Packages.hvplot
+- python314Packages.intake
+- python314Packages.msticpy
+- python314Packages.nbsmoke
+- python314Packages.panel
+- python314Packages.panel-material-ui
