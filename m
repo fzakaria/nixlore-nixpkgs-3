@@ -1,54 +1,63 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenvAdapters.makeStaticBinaries: search for static libraries in CMake
-Date: Sat, 19 Dec 2026 06:10:15 +0000
-Message-ID: <604537@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenvAdapters.makeStaticBinaries: search for static libraries in CMake
+Date: Sat, 19 Dec 2026 06:10:16 +0000
+Message-ID: <604537.patch.89c918949f73@nixpkgs.nixlore.dev>
+In-Reply-To: <604537@nixpkgs.nixlore.dev>
+References: <604537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604537/commits/89c918949f73078c94635d32052645d3e4f3b008
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219061015.RpFt2OakddMIdkoiGJWF-S8F95rZ59U9LgRYmOLJitE@z>
 
-Have CMake look for static libraries when using `makeStaticBinaries`
-
-Add a regression test using `pngcheck` and `zlib.static`
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex (GPT-6.3-Astra)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604537
-base-commit: ee95f6f5bcf16c116b5edc783447751d36da4c13
+ pkgs/stdenv/adapters.nix     | 13 ++++++++++++-
+ pkgs/test/stdenv/default.nix | 11 +++++++++++
+ 2 files changed, 23 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+index a6cef3632917..a8a0c57b3c3e 100644
+--- a/pkgs/stdenv/adapters.nix
++++ b/pkgs/stdenv/adapters.nix
+@@ -124,7 +124,18 @@ rec {
+                 configureFlags = (args.configureFlags or [ ]) ++ [
+                   "--disable-shared" # brrr...
+                 ];
+-                cmakeFlags = (args.cmakeFlags or [ ]) ++ [ "-DCMAKE_SKIP_INSTALL_RPATH=On" ];
++                cmakeFlags =
++                  let
++                    # CMake resets CMAKE_FIND_LIBRARY_SUFFIXES during compiler detection.
++                    findStaticLibraries = builtins.toFile "find-static-libraries.cmake" ''
++                      set(CMAKE_FIND_LIBRARY_SUFFIXES "''${CMAKE_STATIC_LIBRARY_SUFFIX}")
++                    '';
++                  in
++                  lib.optional stdenv.hostPlatform.hasSharedLibraries (
++                    lib.cmakeFeature "CMAKE_PROJECT_INCLUDE" findStaticLibraries
++                  )
++                  ++ (args.cmakeFlags or [ ])
++                  ++ [ "-DCMAKE_SKIP_INSTALL_RPATH=On" ];
+               }
+             )
+         );
+diff --git a/pkgs/test/stdenv/default.nix b/pkgs/test/stdenv/default.nix
+index a9d7d338c209..6d490c83b834 100644
+--- a/pkgs/test/stdenv/default.nix
++++ b/pkgs/test/stdenv/default.nix
+@@ -674,3 +674,14 @@ in
+       };
+   };
+ }
++// lib.optionalAttrs (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.hasSharedLibraries) {
++  # pngcheck uses find_package(ZLIB). Give CMake both libz.so and libz.a.
++  make-static-binaries-cmake =
++    (pkgs.pngcheck.override {
++      stdenv = pkgs.stdenvAdapters.makeStaticBinaries stdenv;
++    }).overrideAttrs
++      (previousAttrs: {
++        buildInputs = previousAttrs.buildInputs ++ [ pkgs.zlib.static ];
++        disallowedReferences = [ (lib.getLib pkgs.zlib) ];
++      });
++}
