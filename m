@@ -1,27 +1,15 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "flaviut" <flaviut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rayfish: 0.5.21 -> 0.5.23
-Date: Sat, 19 Dec 2026 20:30:05 +0000
-Message-ID: <604587.c7874202315@nixpkgs.nixlore.dev>
-In-Reply-To: <604587@nixpkgs.nixlore.dev>
-References: <604587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clion,rider: 2026.2.* -> 2026.3.2
+Date: Sat, 19 Dec 2026 20:30:02 +0000
+Message-ID: <593357.c7874201622@nixpkgs.nixlore.dev>
+In-Reply-To: <593357@nixpkgs.nixlore.dev>
+References: <593357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604587#issuecomment-7874202315
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593357#issuecomment-7874201622
+X-GitHub-Login: flaviut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 604587 --include-pr 601808 --package nixosTests.rayfish`
-Commit: `d6dabcc1e5237db10e13b382d39cc9b2e16eb443`
-
----
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- nixosTests.rayfish
+The hook may be overkill, not going to argue one way or another. However, I don't think it's a significant maintenance issue, and if someone feels strongly about it after a bump is merged then I would be happy to lend my :+1: to their efforts for all that means.
