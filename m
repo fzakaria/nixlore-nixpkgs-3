@@ -1,56 +1,29 @@
-From: "urbas" <urbas@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant-custom-components.mypyllant: 0.9.21 -> 0.9.27
-Date: Sat, 19 Dec 2026 14:13:07 +0000
-Message-ID: <604672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resholve.mkDerivation: export the correct overrideAttrs
+Date: Sat, 19 Dec 2026 18:04:20 +0000
+Message-ID: <603305.c7872042540@nixpkgs.nixlore.dev>
+In-Reply-To: <603305@nixpkgs.nixlore.dev>
+References: <603305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604672
-X-GitHub-Login: urbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603305#issuecomment-7872042540
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219141307.13a89YXQB5yzz662dNY2Ag_8NCq_ETWMO_xqnRx8Mz8@z>
 
-This is a version bump of the mypyllant Python package and mypyllant Home Assistant custom component. Unfortunately, these to packages must be updated in lock-step but their versions don't match, so the automation doesn't work for bumping these two.
+> Honestly, the more I think about it, the more this seems like it's obviously a bug in `lib.extendMkDerivation`. It offers a functionality (`transformDrv`) that fundamentally breaks `overrideAttrs` if used... when the whole point of the function is to preserve `overrideAttrs` functionality in custom builders. I notice that the only users of `transformDrv` in nixpkgs are python, chicken, and resholve... 
 
-This is a replacement for the #603405 auto-bump PR.
+I'm a little unsure here. 
 
-## Things done
+The docstrings in customisation.nix suggest we take care to avoid breaking override behavior like overrideAttrs, but somewhat unhelpfully say nothing about how. The dearth of good examples here doesn't help much, either.
 
-I updated my own Home Assistant setup with this new version of mypyllant and verified that it's still working.
+I'm not sure what it can do about load-bearing inner/outer drv arrangements (which AFAIK are rare) unless there's a variant function for these or it takes a bool for specifying that both should be exposed and overridable. (But doing it at this level would make it easier to encourage some kind of consistent behavior/naming across packages that need.)
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+> is this now the only reason we still need to use `overridePythonAttrs` rather than `overrideAttrs` on python packages?
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+There's a teeny-tiny amount of discussion on that name in https://github.com/NixOS/nixpkgs/pull/26155 but I didn't find it nutritious enough to decide:)
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+> Sounds like a bad idea. Overrides _should_ produce the "same" thing aside from the specified changes. Including how further override calls will affect the object. In general, it's not reasonable to expect code to be structured such that the number of total override calls is well understood.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/604672
-base-commit: e79781e48f1e55571a3e5a7b8b6dceffe185b84f
+Thanks for putting it this way. At first I'd set aside the idea of using a signature that differs from overrideAttrs to minimize surprises, but putting it this way makes me wonder if the right thing to do is to just have a single function for overriding both at once (probably by accepting separate callables?)
