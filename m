@@ -1,42 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teams-for-linux: 2.34.0 -> 2.35.1
-Date: Sat, 19 Dec 2026 05:50:22 +0000
-Message-ID: <604531.patch.3c23032fcb24@nixpkgs.nixlore.dev>
-In-Reply-To: <604531@nixpkgs.nixlore.dev>
-References: <604531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sonarr, radarr, prowlarr: let Nix handle updates
+Date: Sat, 19 Dec 2026 05:28:17 +0000
+Message-ID: <604374.rc4986396083@nixpkgs.nixlore.dev>
+In-Reply-To: <604374.patch.7934e246f871@nixpkgs.nixlore.dev>
+References: <604374@nixpkgs.nixlore.dev> <604374.patch.7934e246f871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604531/commits/3c23032fcb24a4bbf8aab5c01b1c341ef79f6e39
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604374#discussion_r4986396083
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/teams-for-linux/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/tests/prowlarr.nix b/nixos/tests/prowlarr.nix
+> @@ -25,6 +25,10 @@
+>        wait_for_prowlarr()
+>        prowlarr_api("tag", """--json '{"label": "migrated"}'""")
+>  
+> +    with subtest("Prowlarr leaves updates to Nix"):
+> +      status = json.loads(prowlarr_api("system/status"))
+> +      assert status["packageUpdateMechanism"] == "external", status
+> +
 
-diff --git a/pkgs/by-name/te/teams-for-linux/package.nix b/pkgs/by-name/te/teams-for-linux/package.nix
-index 655b4c849815..08483f8b458d 100644
---- a/pkgs/by-name/te/teams-for-linux/package.nix
-+++ b/pkgs/by-name/te/teams-for-linux/package.nix
-@@ -19,16 +19,16 @@ let
- in
- buildNpmPackage rec {
-   pname = "teams-for-linux";
--  version = "2.34.0";
-+  version = "2.35.1";
- 
-   src = fetchFromGitHub {
-     owner = "IsmaelMartinez";
-     repo = "teams-for-linux";
-     tag = "v${version}";
--    hash = "sha256-TMFF2KjgLEA1BL8u2xfZiZZa/RwRZCoueDmK73wx1co=";
-+    hash = "sha256-7kF6Xpk8/W3HOPBvqozyNca10vmJzC5cc/N027kJU6U=";
-   };
- 
--  npmDepsHash = "sha256-53EDFNBzQwrxHzLzRgxeTpGMDIci7l3nWh8snB7ESLI=";
-+  npmDepsHash = "sha256-eYQ24IBBrPQcKx7TAp7BnH7msBq15Mlk6UGhS6nagyw=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+Why not add this test to radarr and sonarr too?
