@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Suggestion: Include `plasma-welcome` in KDE Plasma module
-Date: Sat, 19 Dec 2026 09:10:04 +0000
-Message-ID: <604575.c7864405310@nixpkgs.nixlore.dev>
-In-Reply-To: <604575@nixpkgs.nixlore.dev>
-References: <604575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libid3tag: enable structuredAttrs, modernize
+Date: Sat, 19 Dec 2026 09:10:28 +0000
+Message-ID: <600328.r6422695357@nixpkgs.nixlore.dev>
+In-Reply-To: <600328@nixpkgs.nixlore.dev>
+References: <600328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/604575#issuecomment-7864405310
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600328#pullrequestreview-6422695357
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nothing plasma-welcome attempts to set up actually makes sense to do on NixOS, as it's all managed by your NixOS config. Not shipping it is a deliberate decision. Why do you actually want it?
+Approved.
+
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
