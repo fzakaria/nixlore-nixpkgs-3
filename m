@@ -1,29 +1,15 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yanone-kaffeesatz: build from source, use installFonts
-Date: Sat, 19 Dec 2026 22:36:19 +0000
-Message-ID: <531833.rc4990278392@nixpkgs.nixlore.dev>
-In-Reply-To: <531833.rc4849817398@nixpkgs.nixlore.dev>
-References: <531833@nixpkgs.nixlore.dev> <531833.rc4849817398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.11] linux_xanmod, linux_xanmod_latest: 2026-12-19
+Date: Sat, 19 Dec 2026 22:36:39 +0000
+Message-ID: <604830.merged.1797719799@nixpkgs.nixlore.dev>
+In-Reply-To: <604830@nixpkgs.nixlore.dev>
+References: <604830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531833#discussion_r4990278392
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604830
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yanone-kaffeesatz/package.nix b/pkgs/by-name/ya/yanone-kaffeesatz/package.nix
-> @@ -1,32 +1,73 @@
-> [...]
-> +  python3Packages,
-> +  installFonts,
->  }:
->  
->  stdenvNoCC.mkDerivation {
->    pname = "yanone-kaffeesatz";
-> -  version = "2004";
-> +  version = "2.003-unstable-2023-12-13";
-
-2.003 is reported in gnome fonts info panel
-
-https://github.com/user-attachments/assets/771cca4b-920f-4a5a-9e81-f008d60c3f55
+Merged into release-26.11 as 278fc0985ac9e8660f513971a9192699f0b63dd1.
