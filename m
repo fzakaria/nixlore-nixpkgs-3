@@ -1,103 +1,33 @@
 From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tenacity: 1.3.4 -> 1.3.5
-Date: Sat, 19 Dec 2026 21:33:59 +0000
-Message-ID: <604809.patch.03c3fcb59cea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tenacity: fix darwin
+Date: Sat, 19 Dec 2026 21:34:00 +0000
+Message-ID: <604809.patch.b6b558c96687@nixpkgs.nixlore.dev>
 In-Reply-To: <604809@nixpkgs.nixlore.dev>
 References: <604809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604809/commits/03c3fcb59cead0a1c9105435c67e7dee14e314b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604809/commits/b6b558c96687233230e8956bd2cab3ade16c2f73
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219213359.0FqPEKreGkG4Rr5LJK_t9QoIdJcPK4vK-W8GsA2CXww@z>
 
-https://codeberg.org/tenacityteam/tenacity/releases/tag/v1.3.5
-
-(cherry picked from commit 13a1fa12039d7ca11a33a8ea294771121d61b24a)
+(cherry picked from commit 95b05388b29ec0ea729ff02fe61d6e8e20462592)
 ---
- pkgs/by-name/te/tenacity/cstdlib.patch | 26 --------------------------
- pkgs/by-name/te/tenacity/package.nix   | 14 ++++----------
- 2 files changed, 4 insertions(+), 36 deletions(-)
- delete mode 100644 pkgs/by-name/te/tenacity/cstdlib.patch
+ pkgs/by-name/te/tenacity/package.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/by-name/te/tenacity/cstdlib.patch b/pkgs/by-name/te/tenacity/cstdlib.patch
-deleted file mode 100644
-index ed74657c8a97..000000000000
---- a/pkgs/by-name/te/tenacity/cstdlib.patch
-+++ /dev/null
-@@ -1,26 +0,0 @@
--From f523f6a4272910417da6d8f02597a560a9c594e4 Mon Sep 17 00:00:00 2001
--From: Ethan Carter Edwards <ethan@ethancedwards.com>
--Date: Wed, 31 Dec 2025 21:17:39 -0500
--Subject: [PATCH] fix compilation for gcc 15
--
--Link: https://github.com/NixOS/nixpkgs/issues/475574
--
--Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
-----
-- libraries/lib-utility/MemoryX.h | 1 +
-- 1 file changed, 1 insertion(+)
--
--diff --git a/libraries/lib-utility/MemoryX.h b/libraries/lib-utility/MemoryX.h
--index 2c96af17b..58bf67127 100644
----- a/libraries/lib-utility/MemoryX.h
--+++ b/libraries/lib-utility/MemoryX.h
--@@ -5,6 +5,7 @@
-- #include <iterator>
-- #include <memory>
-- #include <new> // align_val_t and hardware_destructive_interference_size
-- #include <cstdlib> // Needed for free.
--+#include <cstdint>
-- #ifndef safenew
-- #define safenew new
---- 
--2.47.3
 diff --git a/pkgs/by-name/te/tenacity/package.nix b/pkgs/by-name/te/tenacity/package.nix
-index b871e9db42b9..9721298fedaa 100644
+index 9721298fedaa..35eba7b054f4 100644
 --- a/pkgs/by-name/te/tenacity/package.nix
 +++ b/pkgs/by-name/te/tenacity/package.nix
-@@ -4,7 +4,7 @@
-   fetchFromCodeberg,
-   cmake,
-   ninja,
--  wxwidgets_3_2,
-+  wxwidgets_3_3,
-   gtk3,
-   pkg-config,
-   python3,
-@@ -49,22 +49,16 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tenacity";
--  version = "1.3.4";
-+  version = "1.3.5";
- 
-   src = fetchFromCodeberg {
-     owner = "tenacityteam";
-     repo = "tenacity";
-     fetchSubmodules = true;
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-2gndOwgEJK2zDSbjcZigbhEpGv301/ygrf+EQhKp8PI=";
-+    hash = "sha256-szw4BcWoBT9EY1VbPtlKGAbg4kAhZPUE9mghDm2mt4M=";
-   };
- 
--  # https://codeberg.org/tenacityteam/tenacity/pulls/696
--  # can be removed at next version bump
--  patches = [
--    ./cstdlib.patch
--  ];
+@@ -88,9 +88,6 @@ stdenv.mkDerivation (finalAttrs: {
+     open -na "$out/Applications/Tenacity.app" --args "\$@"
+     EOF
+     chmod +x "$out/bin/tenacity"
 -
-   postPatch = ''
-     # GIT_DESCRIBE is used for the version string and can't be passed in
-     # as an option, so we substitute it instead.
-@@ -158,7 +152,7 @@ stdenv.mkDerivation (finalAttrs: {
-     sratom
-     suil
-     twolame
--    wxwidgets_3_2
-+    wxwidgets_3_3
-     gtk3
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    # Only contains a static library that is already linked into the tenacity binary
+-    rm -r $out/lib
+   '';
+ 
+   postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
