@@ -1,242 +1,79 @@
-From: "nolight132" <contact@nolight.dev>
+From: "Sean Buckley" <sean.bck@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] sonora: init at 0.55.0
-Date: Sat, 19 Dec 2026 09:40:09 +0000
-Message-ID: <604580.patch.422bcaf1730a@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] brave, brave-origin: 1.101.63 -> 1.101.67
+Date: Sat, 19 Dec 2026 09:40:10 +0000
+Message-ID: <604580.patch.816eecb1529b@nixpkgs.nixlore.dev>
 In-Reply-To: <604580@nixpkgs.nixlore.dev>
 References: <604580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/422bcaf1730aebd592fc238bbfd09cdc4114455a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/816eecb1529bfdd21d696b17571a7dc2d1985192
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/brave/brave-browser/releases/tag/v1.101.67
 ---
- pkgs/by-name/so/sonora/package.nix | 217 +++++++++++++++++++++++++++++
- 1 file changed, 217 insertions(+)
- create mode 100644 pkgs/by-name/so/sonora/package.nix
+ .../networking/browsers/brave/packages/brave-origin.nix   | 8 ++++----
+ .../networking/browsers/brave/packages/brave.nix          | 8 ++++----
+ 2 files changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/so/sonora/package.nix b/pkgs/by-name/so/sonora/package.nix
-new file mode 100644
-index 000000000000..b66e3a4966f3
---- /dev/null
-+++ b/pkgs/by-name/so/sonora/package.nix
-@@ -0,0 +1,217 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  pkg-config,
-+  cmake,
-+  wrapGAppsHook3,
-+  autoPatchelfHook,
-+  installShellFiles,
-+  versionCheckHook,
-+  alsa-lib,
-+  pipewire,
-+  libpulseaudio,
-+  alsa-plugins,
-+  dbus,
-+  fontconfig,
-+  freetype,
-+  vulkan-loader,
-+  wayland,
-+  sqlite,
-+  libxkbcommon,
-+  libxcb,
-+  libx11,
-+  libxcursor,
-+  libxi,
-+  webkitgtk_4_1,
-+  glib-networking,
-+  gsettings-desktop-schemas,
-+  gst_all_1,
-+  symlinkJoin,
-+  writeShellScript,
-+  nix-update-script,
-+  writableTmpDirAsHomeHook,
-+  apple-sdk_15,
-+  rustPackages_1_100,
-+  cacert,
-+}:
-+
-+let
-+  # ALSA loads plugins from a single directory, so PipeWire's and alsa-plugins' are merged into one.
-+  alsaPluginDir = symlinkJoin {
-+    name = "sonora-alsa-plugins";
-+    paths = [
-+      "${pipewire}/lib/alsa-lib"
-+      "${alsa-plugins}/lib/alsa-lib"
-+    ];
-+  };
-+
-+  # Soloist is an optional unfree binary that Sonora downloads at runtime, so it is started through the Nix
-+  # loader with the libraries it expects.
-+  soloistLauncher = writeShellScript "sonora-soloist" ''
-+    # Supply client.conf for Soloist's preflight when there are no host overrides.
-+    if [[ $HOME && ! -v PIPEWIRE_CONFIG_DIR && ! -v PIPEWIRE_CONFIG_PREFIX && ! -v PIPEWIRE_CONFIG_NAME ]]; then
-+      for config in "''${XDG_CONFIG_HOME:-$HOME/.config}"/pipewire/{client.conf,client.conf.d/*.conf} \
-+        "$HOME"/.config/pipewire/{client.conf,client.conf.d/*.conf} \
-+        /{etc,usr/share}/pipewire/{client.conf,client.conf.d/*.conf}; do
-+        [[ -r $config ]] && break
-+      done
-+      [[ -r $config ]] || export PIPEWIRE_CONFIG_DIR=${pipewire}/share/pipewire
-+    fi
-+    exec ${stdenv.cc.bintools.dynamicLinker} \
-+      --library-path ${
-+        lib.makeLibraryPath [
-+          stdenv.cc.cc.lib
-+          pipewire
-+          libpulseaudio
-+        ]
-+      } "$@"
-+  '';
-+in
-+# Sonora uses std::mem::DropGuard, stabilized in Rust 1.100
-+rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
-+  __structuredAttrs = true;
-+  # Required due to tests
-+  __darwinAllowLocalNetworking = true;
-+
-+  pname = "sonora";
-+  version = "0.55.0";
-+  src = fetchFromGitHub {
-+    owner = "sonorahq";
-+    repo = "sonora";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-L1UvO9KG1MIkznoli/XjqzmhGR1q7jWBUgT809snOHA=";
-+  };
-+
-+  cargoHash = "sha256-42CTkYVuYaNbOxbJxpizVdXv5rkDwPgi3z3SEay3glI=";
-+
-+  env = lib.optionalAttrs stdenv.hostPlatform.isLinux {
-+    SONORA_SOLOIST_LAUNCHER = soloistLauncher;
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    installShellFiles
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    autoPatchelfHook
-+    wrapGAppsHook3
-+  ];
-+
-+  buildInputs = [
-+    sqlite
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    alsa-lib
-+    dbus
-+    fontconfig
-+    freetype
-+    libxkbcommon
-+    libxcb
-+    libx11
-+    libxcursor
-+    libxi
-+    stdenv.cc.cc.lib
-+    # TLS for WebKit
-+    glib-networking
-+    gsettings-desktop-schemas
-+    # WebKit needs gstreamer and its plugins in order to display pages with media
-+    gst_all_1.gstreamer
-+    gst_all_1.gst-plugins-base
-+    gst_all_1.gst-plugins-good
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    apple-sdk_15
-+  ];
-+
-+  runtimeDependencies = lib.optionals stdenv.hostPlatform.isLinux [
-+    vulkan-loader
-+    wayland
-+    webkitgtk_4_1
-+  ];
-+
-+  nativeCheckInputs = [
-+    writableTmpDirAsHomeHook
-+    cacert
-+  ];
-+
-+  cargoBuildFlags = [ "--package=sonora" ];
-+
-+  # Required on darwin because we don't have access to the proprietary Metal shader compiler.
-+  buildFeatures = lib.optionals stdenv.hostPlatform.isDarwin [ "runtime-shaders" ];
-+
-+  postPatch =
-+    # gpui_platform_apple's build script looks for gpui at ../gpui, but the vendored directory has the version in its name.
-+    lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      substituteInPlace $cargoDepsCopy/*/gpui_platform_apple-*/build.rs \
-+        --replace-fail '"../gpui"' 'concat!("../gpui-", env!("CARGO_PKG_VERSION"))'
-+    '';
-+
-+  postInstall =
-+    let
-+      licenseDir =
-+        if stdenv.hostPlatform.isDarwin then
-+          "$out/Applications/Sonora.app/Contents/Resources"
-+        else
-+          "$out/share/licenses/sonora";
-+    in
-+    lib.optionalString stdenv.hostPlatform.isLinux ''
-+      install -Dm644 assets/linux/sonora.desktop $out/share/applications/sonora.desktop
-+      install -Dm644 assets/linux/sonora.svg $out/share/icons/hicolor/scalable/apps/sonora.svg
-+      for icon in assets/linux/icons/hicolor/*/apps/sonora.png; do
-+        size="$(basename "$(dirname "$(dirname "$icon")")")"
-+        install -Dm644 "$icon" "$out/share/icons/hicolor/$size/apps/sonora.png"
-+      done
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      app="$out/Applications/Sonora.app/Contents"
-+      mkdir -p "$app/MacOS"
-+      mv "$out/bin/sonora" "$app/MacOS/sonora"
-+      ln -s "$app/MacOS/sonora" "$out/bin/sonora"
-+      substitute assets/macos/Info.plist "$app/Info.plist" \
-+        --replace-fail @VERSION@ ${finalAttrs.version}
-+      install -Dm644 -t "$app/Resources" assets/macos/sonora.icns assets/macos/Assets.car
-+    ''
-+    + ''
-+      bash scripts/install-licenses.sh "${licenseDir}"
-+    ''
-+    + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+      installShellCompletion --cmd sonora \
-+        --bash <("$out/bin/sonora" completions bash) \
-+        --zsh <("$out/bin/sonora" completions zsh) \
-+        --fish <("$out/bin/sonora" completions fish)
-+    '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  preFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
-+    gappsWrapperArgs+=(--set ALSA_PLUGIN_DIR ${alsaPluginDir})
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Native, familiar music streaming client";
-+    homepage = "https://sonorahq.org";
-+    changelog = "https://github.com/sonorahq/sonora/releases/tag/v${finalAttrs.version}";
-+    license = with lib.licenses; [
-+      gpl3Plus
-+      ofl
-+      isc
-+      mit
-+      asl20
-+      cc-by-40
-+      cc-by-sa-40
-+      cc0
-+      bsd3
-+    ];
-+    maintainers = with lib.maintainers; [
-+      nolight132
-+      Ra77a3l3-jar
-+    ];
-+    mainProgram = "sonora";
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+  };
-+})
+diff --git a/pkgs/applications/networking/browsers/brave/packages/brave-origin.nix b/pkgs/applications/networking/browsers/brave/packages/brave-origin.nix
+index e90feaa84222..272a2df37e2a 100644
+--- a/pkgs/applications/networking/browsers/brave/packages/brave-origin.nix
++++ b/pkgs/applications/networking/browsers/brave/packages/brave-origin.nix
+@@ -1,21 +1,21 @@
+ # Expression generated by update.py; do not edit it by hand!
+ rec {
+   pname = "brave-origin";
+-  version = "1.101.63";
++  version = "1.101.67";
+   flavor = "origin";
+ 
+   archives = {
+     aarch64-linux = {
+       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-origin_${version}_arm64.deb";
+-      hash = "sha256-QXBRHjYRTdcAHW5CMj/B2QMwzmqiQ35uy4GMk+DjCYU=";
++      hash = "sha256-aX5X1yp3ZZH34lPkol6uZjgVVGwGyKTF/IZceSAvxaQ=";
+     };
+     x86_64-linux = {
+       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-origin_${version}_amd64.deb";
+-      hash = "sha256-xLr7QrwVnuSV4TQlmzKdY3wvvS5dLPWGG4YxfrX59kg=";
++      hash = "sha256-e0qMVE1DN3XjDljZJ/Melk57CYtguMrQ8ehPI0puhIY=";
+     };
+     aarch64-darwin = {
+       url = "https://github.com/brave/brave-browser/releases/download/v${version}/Brave-Origin-arm64.dmg";
+-      hash = "sha256-DkpGUODYvlvy2YIbwuMk4H2pRE7px0v8l5HxoLdCXpQ=";
++      hash = "sha256-rROCUKLjbJLRsvOiW2Dc1gFMmMWD1eg0OB/hsOJjb1c=";
+     };
+   };
+ }
+diff --git a/pkgs/applications/networking/browsers/brave/packages/brave.nix b/pkgs/applications/networking/browsers/brave/packages/brave.nix
+index 424e56eb57e1..b8a71b694b60 100644
+--- a/pkgs/applications/networking/browsers/brave/packages/brave.nix
++++ b/pkgs/applications/networking/browsers/brave/packages/brave.nix
+@@ -1,20 +1,20 @@
+ # Expression generated by update.py; do not edit it by hand!
+ rec {
+   pname = "brave";
+-  version = "1.101.63";
++  version = "1.101.67";
+ 
+   archives = {
+     aarch64-linux = {
+       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_arm64.deb";
+-      hash = "sha256-pn5eCfF91AvAJPc9joP0as/Op4i/CkoVevNAI7ywB8w=";
++      hash = "sha256-lPCipQbZWgPXERcQofaCxOCc5ji7YlhYaOmOfsBARrI=";
+     };
+     x86_64-linux = {
+       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
+-      hash = "sha256-jbM7GhDiKXbR9f1fEN5DybnI3EWi3n/NJx4g5t5lA5Y=";
++      hash = "sha256-LAZfkaFH3Srt2jjkXinUhaEbvx9Q9B5kQHtPQHVJajY=";
+     };
+     aarch64-darwin = {
+       url = "https://github.com/brave/brave-browser/releases/download/v${version}/Brave-Browser-arm64.dmg";
+-      hash = "sha256-yIPwvDlmGvTognoXHFaKX8sj1TQ7uWjgQXZSU6mZJ5E=";
++      hash = "sha256-LoL9vJ/+9vydXMR9w7fpjde3rZvnGxWoV1pfFuzKwbk=";
+     };
+   };
+ }
