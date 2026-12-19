@@ -1,12 +1,12 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/22] mars: install desktop entry
-Date: Sat, 19 Dec 2026 14:19:46 +0000
-Message-ID: <604678.patch.40504cfbde55@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/22] projectm-sdl-cpp: install desktop entry
+Date: Sat, 19 Dec 2026 14:19:47 +0000
+Message-ID: <604678.patch.c437620e39d8@nixpkgs.nixlore.dev>
 In-Reply-To: <604678@nixpkgs.nixlore.dev>
 References: <604678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604678/commits/40504cfbde5556e5e05736e0f5b6115e2f7fd484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604678/commits/c437620e39d8baaf85bdf4caf6631d1fa430b56e
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,24 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude:claude-fable-5-2
 ---
- pkgs/by-name/ma/mars/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/pr/projectm-sdl-cpp/package.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/by-name/ma/mars/package.nix b/pkgs/by-name/ma/mars/package.nix
-index ee1d0ae00095..4baaa8f9d445 100644
---- a/pkgs/by-name/ma/mars/package.nix
-+++ b/pkgs/by-name/ma/mars/package.nix
-@@ -48,6 +48,13 @@ stdenv.mkDerivation {
-     runHook postInstall
+diff --git a/pkgs/by-name/pr/projectm-sdl-cpp/package.nix b/pkgs/by-name/pr/projectm-sdl-cpp/package.nix
+index 54cfc3a09066..a252b3eef0de 100644
+--- a/pkgs/by-name/pr/projectm-sdl-cpp/package.nix
++++ b/pkgs/by-name/pr/projectm-sdl-cpp/package.nix
+@@ -32,11 +32,6 @@ stdenv.mkDerivation {
+       --replace-fail "SDL2::SDL2main" ""
    '';
  
-+  postInstall = ''
-+    install -Dm644 resources/marsshooter.desktop -t $out/share/applications
-+    substituteInPlace $out/share/applications/marsshooter.desktop \
-+      --replace-fail "Exec=marsshooter" "Exec=mars"
-+    install -Dm644 resources/marsshooter.svg -t $out/share/icons/hicolor/scalable/apps
-+  '';
-+
-   meta = {
-     homepage = "https://mars-game.sourceforge.net/";
-     description = "Game about fighting with ships in a 2D space setting";
+-  cmakeFlags = [
+-    # Doesn't seem to be present in the source tree, so the installation fails if enabled
+-    (lib.cmakeBool "ENABLE_DESKTOP_ICON" false)
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+   ];
