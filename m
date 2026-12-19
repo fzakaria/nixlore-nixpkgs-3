@@ -11,12 +11,13 @@ X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219144308.gHvghEkDObxcp6xOASVyQGgd09qRJGftkxL0r_9RHnA@z>
 
 Changes requested.
 
 Thanks for your contribution!
 
-First, please rebase and fix the merge conflicts.
+First, please rebase and fix the merge conflicts. I see there's a newer version of the program now, so please use that.
 
 Second, please replace the use of `rec` with `finalAttrs`. You can find many examples in the tree to follow. Also, please remove `with lib;` on meta blocks. It's best practice to scope those down instead of inheriting for the whole meta block.
 
