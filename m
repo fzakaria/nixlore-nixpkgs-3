@@ -1,35 +1,23 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buteo-syncfw: 0.11.12 -> 0.11.13
-Date: Sat, 19 Dec 2026 19:11:19 +0000
-Message-ID: <604499.c7873085856@nixpkgs.nixlore.dev>
-In-Reply-To: <604499@nixpkgs.nixlore.dev>
-References: <604499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnetCorePackages.dotnet_{10..11}.vmr: use system libraries
+Date: Sat, 19 Dec 2026 19:12:03 +0000
+Message-ID: <603906.rc4989509987@nixpkgs.nixlore.dev>
+In-Reply-To: <603906.patch.762b427d824b@nixpkgs.nixlore.dev>
+References: <603906@nixpkgs.nixlore.dev> <603906.patch.762b427d824b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604499#issuecomment-7873085856
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603906#discussion_r4989509987
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/compilers/dotnet/source/patch-restored-packages.proj b/pkgs/development/compilers/dotnet/source/patch-restored-packages.proj
+> @@ -2,7 +2,7 @@
+>    <Target Name="PatchIlasm" AfterTargets="ResolveIlToolPaths">
+>      <Exec Command="patch-nupkgs '$(NUGET_PACKAGES)' 2>&amp;1"/>
+>    </Target>
+> -  <Target Name="PatchCrossgen" AfterTargets="Restore;_PrepareForReadyToRunCompilation;PrepareForCrossGen">
+> +  <Target Name="PatchCrossgen" AfterTargets="Restore;_PrepareForReadyToRunCompilation;PrepareForCrossGen;PrepareForILLink">
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 604499`
-Commit: `22be32faf36cae29287130ba50f853f05ab47b9e`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- buteo-syncfw
-- lomiri.lomiri-calendar-app
-
-(results from custom passthru.tests runner below)
-
-  2 passthru.tests entries checked (2 unique):
-
-- buteo-syncfw.passthru.tests.pkg-config (check-pkg-config-buteo-syncfw)
-- lomiri.lomiri-calendar-app.passthru.tests.vm (vm-test-run-lomiri-calendar-app-standalone)
+[`IlcCompile` doesn't depend on `PrepareForILLink` in .NET 11](https://github.com/dotnet/dotnet/blob/v11.0.101/src/runtime/src/coreclr/nativeaot/BuildIntegration/Microsoft.NETCore.Native.targets#L105-L109). Could we use a separate target with `BeforeTargets="IlcCompile"` instead?
