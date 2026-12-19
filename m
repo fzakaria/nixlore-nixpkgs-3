@@ -1,19 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mat2: fix broken build
-Date: Sat, 19 Dec 2026 20:34:21 +0000
-Message-ID: <603855.r6426207574@nixpkgs.nixlore.dev>
-In-Reply-To: <603855@nixpkgs.nixlore.dev>
-References: <603855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rssguard: 5.3.0 -> 5.3.1, add xmpp, fix tests
+Date: Sat, 19 Dec 2026 20:34:32 +0000
+Message-ID: <604756.rc4989815560@nixpkgs.nixlore.dev>
+In-Reply-To: <604756.rc4989798754@nixpkgs.nixlore.dev>
+References: <604756@nixpkgs.nixlore.dev> <604756.rc4989798754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603855#pullrequestreview-6426207574
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604756#discussion_r4989815560
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/rs/rssguard/package.nix b/pkgs/by-name/rs/rssguard/package.nix
+> @@ -55,14 +58,20 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      (lib.cmakeBool "ENABLE_COMPRESSED_SITEMAP" true)
+>      (lib.cmakeBool "ENABLE_MEDIAPLAYER_LIBMPV" stdenv.hostPlatform.isLinux)
+>      (lib.cmakeBool "ENABLE_MEDIAPLAYER_QTMULTIMEDIA" stdenv.hostPlatform.isDarwin)
+> +    (lib.cmakeBool "BUILD_XMPP_PLUGIN" withXmpp)
+> +    (lib.cmakeBool "USE_SYSTEM_QXMPP" true)
+>      (lib.cmakeBool "ENABLE_TESTING" finalAttrs.doCheck)
+>    ]
+>    ++
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Appears to be the case.
 
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+https://github.com/martinrotter/rssguard/blob/1e124b08cfb017bff59f0ebbae9a2e774962ff62/CMakeLists.txt#L415
+
+https://github.com/martinrotter/rssguard/blob/1e124b08cfb017bff59f0ebbae9a2e774962ff62/src/librssguard-xmpp/CMakeLists.txt#L32
