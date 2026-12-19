@@ -1,61 +1,54 @@
-From: "W. Winnett" <60406893+wwinnett@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] skani: init at 0.4.0
-Date: Sat, 19 Dec 2026 02:25:58 +0000
-Message-ID: <604484.patch.482b70397851@nixpkgs.nixlore.dev>
-In-Reply-To: <604484@nixpkgs.nixlore.dev>
-References: <604484@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lomiri-qt6.morph-browser: 1.99.6 -> 1.99.7
+Date: Sat, 19 Dec 2026 02:26:01 +0000
+Message-ID: <604485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604484/commits/482b70397851243b56699fb0d5914073fce6cbf9
-X-GitHub-Login: wwinnett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604485
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sk/skani/package.nix | 36 +++++++++++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
- create mode 100644 pkgs/by-name/sk/skani/package.nix
+https://gitlab.com/ubports/development/core/morph-browser/-/blob/1.99.7/ChangeLog
 
-diff --git a/pkgs/by-name/sk/skani/package.nix b/pkgs/by-name/sk/skani/package.nix
-new file mode 100644
-index 000000000000..0ae977494590
---- /dev/null
-+++ b/pkgs/by-name/sk/skani/package.nix
-@@ -0,0 +1,36 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "skani";
-+  version = "0.4.0";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "bluenote-1577";
-+    repo = "skani";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-V6F/M9GDtgdJeW243D6riBUG/1JXwTDmQYzx6siQC2M=";
-+  };
-+
-+  cargoHash = "sha256-8mhFzc45ZB7cvKGp71E568gAfjg7TkV1sm2IimQGL20=";
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Accurate, fast average nucleotide identity (ANI) calculation for MAGs, genomes, and databases";
-+    homepage = "https://github.com/bluenote-1577/skani";
-+    changelog = "https://github.com/bluenote-1577/skani/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      wwinnett
-+    ];
-+    mainProgram = "skani";
-+  };
-+})
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+    (TODO)
+  - [ ] [Package tests] at `passthru.tests`.
+    (TODO)
+  - [ ] [NixOS tests] in [nixos/tests].
+    (TODO)
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604485
+base-commit: 6d1da11ea801b4779ec9d8ca988c4a82befb5a9d
