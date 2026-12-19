@@ -1,40 +1,32 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.panel: 1.10.0 -> 1.11.2, python3Packages.panel-material-ui: 0.16.7 -> 0.17.0
-Date: Sat, 19 Dec 2026 20:51:25 +0000
-Message-ID: <599003.c7874498877@nixpkgs.nixlore.dev>
-In-Reply-To: <599003@nixpkgs.nixlore.dev>
-References: <599003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dux-edit: init at 2.2.1
+Date: Sat, 19 Dec 2026 20:52:25 +0000
+Message-ID: <604582.rc4989881628@nixpkgs.nixlore.dev>
+In-Reply-To: <604582.rc4989689290@nixpkgs.nixlore.dev>
+References: <604582@nixpkgs.nixlore.dev> <604582.rc4989689290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599003#issuecomment-7874498877
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604582#discussion_r4989881628
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/programs/dux-edit.nix b/nixos/modules/programs/dux-edit.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +        {
+> +          DuxForge.src = pkgs.fetchFromGitHub {
+> +            owner = "duxlabs-dev";
+> +            repo = "dux-plugins";
+> +            rev = "8721d2b15303006a670d24ea4f92d50bf601260c";
+> +            hash = "sha256-Dt9dlYWm8hUNk3sjxQwHkD8UAAuJ5HXRviXrUtyhgW4=";
+> +          } + "/DuxForge";
+> +        }
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I did use an LLM to assist me (which now I am noticing I did not disclose), but I tried to model it as closely as possible to the current plugin implementation there is for `dux-shell`. While I agree that it is not the ideal plugin implementation, this should probably be changed in a separate PR, not related to this one. I see 2 options now:
 
-Command: `nixpkgs-review pr 599003 --checkout commit`
-Commit: `cb268f5a7484e721fcbeaa8a3fcfb6dba9fe4f68`
+1. Either I remove the module for now for `dux-edit` and then I create the module in a separate PR where we redesign the whole plugin system, both for `dux-shell` and for `dux-edit`.
+2. I leave this module for now, and then I fix it after.
 
----
-### `aarch64-darwin`
-
-  ✅ 14 packages built:
-
-- python313Packages.holoviews
-- python313Packages.nbsmoke
-- python313Packages.panel
-- python313Packages.panel-material-ui
-- python313Packages.hvplot
-- python313Packages.intake
-- python313Packages.msticpy
-- python314Packages.holoviews
-- python314Packages.hvplot
-- python314Packages.panel
-- python314Packages.panel-material-ui
-- python314Packages.intake
-- python314Packages.nbsmoke
-- python314Packages.msticpy
+I think personally I would pick option 1, option 2 just seems messy, let me know if you agree with this.
