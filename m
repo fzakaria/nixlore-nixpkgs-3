@@ -1,46 +1,53 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] cryptomator: drop unnecessary jdk injection
-Date: Sat, 19 Dec 2026 17:10:46 +0000
-Message-ID: <604730.patch.dcd6eb759771@nixpkgs.nixlore.dev>
-In-Reply-To: <604730@nixpkgs.nixlore.dev>
-References: <604730@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pnpm_11: 11.27.0 -> 11.29.1
+Date: Sat, 19 Dec 2026 14:14:16 +0000
+Message-ID: <604673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604730/commits/dcd6eb759771dd9c8177d8a89ce30deecc203e72
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604673
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219141416.x6zEm2m88yAP0sXSSPxcrs08aAOX9rQmP_NaYiv4LPw@z>
 
-(cherry picked from commit f7fcbe4a8edd210453d094ff097bc25534eb26b2)
+Contains parts of #569968
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/cr/cryptomator/package.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/by-name/cr/cryptomator/package.nix b/pkgs/by-name/cr/cryptomator/package.nix
-index cc33510abe82..782de0545245 100644
---- a/pkgs/by-name/cr/cryptomator/package.nix
-+++ b/pkgs/by-name/cr/cryptomator/package.nix
-@@ -93,20 +93,14 @@ maven.buildMavenPackage (finalAttrs: {
-       --add-flags "-Dcryptomator.networking.truststore.p12Path='/etc/cryptomator/certs.p12'" \
-       --add-flags "-Dcryptomator.hub.enableTrustOnFirstUse=true" \
-       --add-flags "--module org.cryptomator.desktop/org.cryptomator.launcher.Cryptomator" \
--      --prefix PATH : "${
--        lib.makeBinPath [
--          jdk
--          glib
--        ]
--      }" \
-+      --prefix PATH : "${lib.makeBinPath [ glib ]}" \
-       --prefix LD_LIBRARY_PATH : "${
-         lib.makeLibraryPath [
-           fuse3
-           libayatana-appindicator
-           freetype
-         ]
--      }" \
--      --set JAVA_HOME "${jdk.home}"
-+      }"
-   '';
- 
-   passthru.updateScript = nix-update-script { };
+GitHub: https://github.com/NixOS/nixpkgs/pull/604673
+base-commit: dbc73f323deef2c66d7d1d78ecbb5d9fcf3375f2
