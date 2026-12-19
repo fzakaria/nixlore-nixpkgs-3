@@ -1,39 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eyjhb" <eyjhbb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] adscan: 15.0.0 -> 15.1.0
-Date: Sat, 19 Dec 2026 09:39:13 +0000
-Message-ID: <604580.patch.5ac6c58fefdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] alvr: ffmpeg_6 fix build failure by disabling svt-av1
+Date: Sat, 19 Dec 2026 09:39:14 +0000
+Message-ID: <604580.patch.68fb9b5fb09f@nixpkgs.nixlore.dev>
 In-Reply-To: <604580@nixpkgs.nixlore.dev>
 References: <604580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/5ac6c58fefdf447c685bf3cef812682281afb81a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/68fb9b5fb09fd870812e9265d9574d8934c62056
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Previously ffmpeg_6 included patches to work with svt-av1, but since
+bumping in #599486, these are no longer needed.
+Because alvr ffmpeg pins ffmpeg to version 6.0.0, this breaks the
+build. However upstream ALVR ffmpeg doesn't use svt-av1, so we can
+just disable it (https://github.com/alvr-org/ALVR/blob/a9f6542fa507a841f40ab4f3fcb531427cd02550/alvr/xtask/src/dependencies.rs#L153-L178)
 ---
- pkgs/by-name/ad/adscan/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/al/alvr/ffmpeg.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/ad/adscan/package.nix b/pkgs/by-name/ad/adscan/package.nix
-index 402212ee9dfa..81c11133c884 100644
---- a/pkgs/by-name/ad/adscan/package.nix
-+++ b/pkgs/by-name/ad/adscan/package.nix
-@@ -15,14 +15,14 @@ let
- in
- pythonPackages.buildPythonApplication (finalAttrs: {
-   pname = "adscan";
--  version = "15.0.0";
-+  version = "15.1.0";
-   pyproject = true;
+diff --git a/pkgs/by-name/al/alvr/ffmpeg.nix b/pkgs/by-name/al/alvr/ffmpeg.nix
+index 356b1800bd6d..2a093edaada2 100644
+--- a/pkgs/by-name/al/alvr/ffmpeg.nix
++++ b/pkgs/by-name/al/alvr/ffmpeg.nix
+@@ -9,6 +9,7 @@
+   hash = "sha256-RVbgsafIbeUUNXmUbDQ03ZN42oaUo0njqROo7KOQgv0=";
  
-   src = fetchFromGitHub {
-     owner = "ADScanPro";
-     repo = "adscan";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NjPFD/JLkL2O4iXzHxC+jr0YtFPsh611c3phYhuf3N4=";
-+    hash = "sha256-J2zvVhHIYV90ccr+ZRX7fbCek45RacgviJWZznGr0+4=";
-   };
+   withHardcodedTables = false;
++  withSvtav1 = false;
  
-   pythonRelaxDeps = [ "credsweeper" ];
+   withHtmlDoc = false;
+   withManPages = false;
