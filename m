@@ -1,27 +1,27 @@
-From: "Uzlkav" <Uzlkav@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanata: 1.12.0 -> 1.13.0
-Date: Sat, 19 Dec 2026 07:03:05 +0000
-Message-ID: <604380.rc4986720802@nixpkgs.nixlore.dev>
-In-Reply-To: <604380.rc4986447666@nixpkgs.nixlore.dev>
-References: <604380@nixpkgs.nixlore.dev> <604380.rc4986447666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sandlock: init at 0.9.3
+Date: Sat, 19 Dec 2026 07:05:52 +0000
+Message-ID: <603441.rc4986731022@nixpkgs.nixlore.dev>
+In-Reply-To: <603441.patch.d12205a49605@nixpkgs.nixlore.dev>
+References: <603441@nixpkgs.nixlore.dev> <603441.patch.d12205a49605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604380#discussion_r4986720802
-X-GitHub-Login: Uzlkav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603441#discussion_r4986731022
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kanata/package.nix b/pkgs/by-name/ka/kanata/package.nix
-> @@ -16,18 +18,24 @@
+> diff --git a/pkgs/by-name/sa/sandlock/package.nix b/pkgs/by-name/sa/sandlock/package.nix
+> @@ -0,0 +1,65 @@
 > [...]
-> +  cargoHash = "sha256-lQEOCTg4vJULNAUEB+Ab/ghtoAEAaxZtKXRNlcjzlL8=";
->  
-> -  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-> +  env.PKG_CONFIG_PATH = "${libudev-zero}/lib/pkgconfig";
+> +  doInstallCheck = true;
 > +
-> +  nativeBuildInputs = [
-> +    pkg-config
-> +    libudev-zero
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Unprivileged lightweight process sandbox using Landlock and seccomp";
+> +    homepage = "https://github.com/multikernel/sandlock";
+> +    changelog = "https://github.com/multikernel/sandlock/releases/tag/v${finalAttrs.version}";
 
-Sure, sounds good
+Can you use src rev instead.
