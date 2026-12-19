@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-markdown-math: 0.9 -> 0.10
-Date: Sat, 19 Dec 2026 21:30:15 +0000
-Message-ID: <604807.patch.930c966f0adb@nixpkgs.nixlore.dev>
-In-Reply-To: <604807@nixpkgs.nixlore.dev>
-References: <604807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rolldown: 1.4.0 -> 1.5.1
+Date: Sat, 19 Dec 2026 21:30:59 +0000
+Message-ID: <604726.c7875052630@nixpkgs.nixlore.dev>
+In-Reply-To: <604726@nixpkgs.nixlore.dev>
+References: <604726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604807/commits/930c966f0adbdb62024836f1ae57d1496e5f6a86
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604726#issuecomment-7875052630
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-markdown-math/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@chrisportela wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/python-markdown-math/default.nix b/pkgs/development/python-modules/python-markdown-math/default.nix
-index a5f42e85901f..9e4be0a4d5a3 100644
---- a/pkgs/development/python-modules/python-markdown-math/default.nix
-+++ b/pkgs/development/python-modules/python-markdown-math/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "python-markdown-math";
--  version = "0.9";
-+  version = "0.10";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mitya57";
-     repo = "python-markdown-math";
-     tag = version;
--    hash = "sha256-m/i43lvOehZSazHXhoAZTRSB5BQgn2VFjXADxSKeXfs=";
-+    hash = "sha256-mNea/gk6WHpdEbkt11QYRyrKFwgYlKbssCO4TDrNIy0=";
-   };
- 
-   build-system = [ setuptools ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: chrisportela is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: chrisportela is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
