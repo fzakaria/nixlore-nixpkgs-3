@@ -1,41 +1,36 @@
 From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Revert "iotop: use makeBinaryWrapper to fix usage in security.wrappers"
-Date: Sat, 19 Dec 2026 02:21:52 +0000
-Message-ID: <604483.patch.13eaa27cb1c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/iotop: use iotop-c by default
+Date: Sat, 19 Dec 2026 02:21:53 +0000
+Message-ID: <604483.patch.426def075e08@nixpkgs.nixlore.dev>
 In-Reply-To: <604483@nixpkgs.nixlore.dev>
 References: <604483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604483/commits/13eaa27cb1c40a6eb1195ea9da36b5d5fa19a2c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604483/commits/426def075e08bce5fa9407e94489fe44e26f2a01
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 65cd637259ea24a00d08f3d13cc5d4c394ef8b24.
+The iotop package is a Python script, which is not safe to use with
+NixOS wrappers. Default to iotop-c.
 ---
- pkgs/by-name/io/iotop/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ nixos/modules/programs/iotop.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/io/iotop/package.nix b/pkgs/by-name/io/iotop/package.nix
-index e3c81982c868..c82d3138064b 100644
---- a/pkgs/by-name/io/iotop/package.nix
-+++ b/pkgs/by-name/io/iotop/package.nix
-@@ -1,7 +1,6 @@
+diff --git a/nixos/modules/programs/iotop.nix b/nixos/modules/programs/iotop.nix
+index f985a9023862..80877c9db211 100644
+--- a/nixos/modules/programs/iotop.nix
++++ b/nixos/modules/programs/iotop.nix
+@@ -11,9 +11,9 @@ in
  {
-   lib,
-   fetchurl,
--  makeBinaryWrapper,
-   python3Packages,
-   fetchpatch,
- }:
-@@ -23,9 +22,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     })
-   ];
+   options = {
+     programs.iotop = {
+-      enable = lib.mkEnableOption "iotop + setcap wrapper";
++      enable = lib.mkEnableOption "iotop-c + setcap wrapper";
  
--  # use the binary wrapper to allow usage in security.wrappers via programs.iotop
--  nativeBuildInputs = [ makeBinaryWrapper ];
--
-   build-system = [ python3Packages.setuptools ];
+-      package = lib.mkPackageOption pkgs "iotop" { example = "iotop-c"; };
++      package = lib.mkPackageOption pkgs "iotop-c" { };
  
-   doCheck = false;
+       enableDelayacct = lib.mkEnableOption ''
+         the task_delayacct kernel task delay accounting in order to show all
