@@ -1,35 +1,17 @@
-From: "cinereal" <cinereal@riseup.net>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/22] appimageupdate-qt: install desktop entry
-Date: Sat, 19 Dec 2026 14:19:30 +0000
-Message-ID: <604678.patch.4c00274fa041@nixpkgs.nixlore.dev>
-In-Reply-To: <604678@nixpkgs.nixlore.dev>
-References: <604678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] visage: init at 0.5.1
+Date: Sat, 19 Dec 2026 14:19:31 +0000
+Message-ID: <604542.c7868669432@nixpkgs.nixlore.dev>
+In-Reply-To: <604542@nixpkgs.nixlore.dev>
+References: <604542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604678/commits/4c00274fa041c4f61250f4ded735507498427f96
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604542#issuecomment-7868669432
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude:claude-fable-5-2
----
- pkgs/by-name/ap/appimageupdate/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/by-name/ap/appimageupdate/package.nix b/pkgs/by-name/ap/appimageupdate/package.nix
-index 1ffd5111dd79..95e380db176a 100644
---- a/pkgs/by-name/ap/appimageupdate/package.nix
-+++ b/pkgs/by-name/ap/appimageupdate/package.nix
-@@ -64,6 +64,11 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   dontWrapQtApps = true;
- 
-+  postInstall = lib.optionalString withQtUI ''
-+    install -Dm644 ../resources/AppImageUpdate.desktop -t $out/share/applications
-+    install -Dm644 ../resources/appimage.png -t $out/share/icons/hicolor/128x128/apps
-+  '';
-+
-   preFixup = lib.optionalString withQtUI ''
-     wrapQtApp "$out/bin/AppImageUpdate"
-   '';
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8235
