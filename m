@@ -1,104 +1,38 @@
 From: "Victor Payno" <vpayno.oss@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linuxPackages.corefreq: install module through modules_install
-Date: Sat, 19 Dec 2026 17:27:46 +0000
-Message-ID: <604737.patch.4bdec679c836@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linuxPackages.corefreq: 2.1.2 -> 2.1.7
+Date: Sat, 19 Dec 2026 17:27:47 +0000
+Message-ID: <604737.patch.51d6efdbe726@nixpkgs.nixlore.dev>
 In-Reply-To: <604737@nixpkgs.nixlore.dev>
 References: <604737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604737/commits/4bdec679c836f2754d12958f4cd9ece19ecd65ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604737/commits/51d6efdbe72625cf128fd80624141d97c8ced61e
 X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```text
-./result
-├── bin
-│   ├── corefreq-cli
-│   └── corefreqd
-└── lib
-    └── modules
-        └── 6.18.68
-            └── updates
-                └── corefreqk.ko.xz
-```
-
-```text
-./result
-├── bin
-│   ├── corefreq-cli
-│   └── corefreqd
-└── lib
-    └── modules
-        └── 6.18.68
-            └── updates
-                ├── corefreqk.ko.cer
-                └── corefreqk.ko.xz
-```
 ---
- pkgs/os-specific/linux/corefreq/default.nix | 38 +++++++++++++++------
- 1 file changed, 28 insertions(+), 10 deletions(-)
+ pkgs/os-specific/linux/corefreq/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/corefreq/default.nix b/pkgs/os-specific/linux/corefreq/default.nix
-index d6e0ca01d286..ab06055f55f7 100644
+index ab06055f55f7..59f404519d63 100644
 --- a/pkgs/os-specific/linux/corefreq/default.nix
 +++ b/pkgs/os-specific/linux/corefreq/default.nix
-@@ -3,11 +3,15 @@
-   stdenv,
-   fetchFromGitHub,
-   kernel,
-+  kernelModuleMakeFlags,
-   # See the official readme for a list of optional flags:
-   # https://github.com/cyring/CoreFreq/blob/master/README.md
-   extraFlags ? [ ],
- }:
- 
-+let
-+  KERNELREL = "${kernel.dev}/lib/modules/${kernel.modDirVersion}";
-+in
+@@ -14,13 +14,13 @@ let
+ in
  stdenv.mkDerivation (finalAttrs: {
    pname = "corefreq";
-   version = "2.1.2";
-@@ -22,17 +26,31 @@ stdenv.mkDerivation (finalAttrs: {
+-  version = "2.1.2";
++  version = "2.1.7";
+ 
+   src = fetchFromGitHub {
+     owner = "cyring";
+     repo = "CoreFreq";
+     tag = finalAttrs.version;
+-    hash = "sha256-nCkQ03/h3uP0KcX1sTaOdaB1Eh9tBZgLnJu8AoRAa04=";
++    hash = "sha256-jZDpK90uUBCp/toi3Ni/yJY1oH3ObaJIUYjr0HD5aME=";
+   };
+ 
    nativeBuildInputs = kernel.moduleBuildDependencies;
- 
-   env.NIX_CFLAGS_COMPILE = "-I${finalAttrs.src}/${stdenv.hostPlatform.qemuArch}";
--  makeFlags = [
--    "KERNELDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
--    "INSTALL_MOD_PATH=$(out)"
--  ]
--  ++ extraFlags;
--
--  preInstall = ''
--    mkdir -p $out/bin
--  '';
- 
--  installFlags = [ "PREFIX=$(out)" ];
-+  makeFlags =
-+    kernelModuleMakeFlags
-+    ++ [
-+      "KERNELREL=${kernel.dev}/lib/modules/${kernel.modDirVersion}"
-+      "KERNELDIR=${KERNELREL}/build"
-+      "INSTALL_MOD_PATH=$(out)"
-+      "INSTALL_MOD_DIR=updates"
-+      "CC=${stdenv.cc.targetPrefix}cc"
-+      "PREFIX=$(out)"
-+    ]
-+    ++ extraFlags;
-+
-+  installTargets = [ "modules_install" ];
-+
-+  installFlags = [
-+    "-C"
-+    "${KERNELREL}/build"
-+    "M=$(PWD)/build"
-+  ];
-+
-+  postInstall = ''
-+    mkdir $out/bin
-+    install -Dm555 build/corefreq-cli build/corefreqd $out/bin/
-+  '';
- 
-   meta = {
-     description = "CPU monitoring and tuning software designed for 64-bit processors";
