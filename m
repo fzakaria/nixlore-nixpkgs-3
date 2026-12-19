@@ -1,44 +1,20 @@
-From: "mael-queau" <github.defendant847@passmail.com>
+From: "DerGrumpf" <DerGrumpf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] pumpkin: revert doCheck to true and skip incompatible tests
-Date: Fri, 18 Dec 2026 16:34:48 +0000
-Message-ID: <604293.patch.a974a33e5061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pumpkin: Fix misconfigured source version
+Date: Sat, 19 Dec 2026 14:13:08 +0000
+Message-ID: <604293.r6424121459@nixpkgs.nixlore.dev>
 In-Reply-To: <604293@nixpkgs.nixlore.dev>
 References: <604293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604293/commits/a974a33e5061baf2976ea32a9d13a2752aead4b6
-X-GitHub-Login: mael-queau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604293#pullrequestreview-6424121459
+X-GitHub-Login: DerGrumpf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219141308.LiaIlwslZ8D3UI-j5xnQMll4QOsKvsx7WnpDoyFIMi4@z>
 
----
- pkgs/by-name/pu/pumpkin/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/pu/pumpkin/package.nix b/pkgs/by-name/pu/pumpkin/package.nix
-index 8b5dea34bebd..d8a78dee23af 100644
---- a/pkgs/by-name/pu/pumpkin/package.nix
-+++ b/pkgs/by-name/pu/pumpkin/package.nix
-@@ -53,6 +53,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "pumpkin"
-   ];
- 
-+  cargoTestFlags = [
-+    "--"
-+    "--skip=telemetry::tests::telemetry_client_send_heartbeat_and_shutdown"
-+    "--skip=update_checker::tests::check_for_updates_http"
-+  ];
-+
-   # ice_socket_uses_the_shared_udp_port binds a UDP socket on 127.0.0.1
-   __darwinAllowLocalNetworking = true;
- 
-@@ -62,7 +68,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     PUMPKIN_MINECRAFT_SERVER_JAR = minecraft-server-jar;
-   };
- 
--  doCheck = false;
-+  doCheck = true;
- 
-   passthru = {
-     updateScript = nix-update-script { };
+Thanks that you put in the Hours. I'm currently exhausted and don't have much time fixing stuff like this :)
+
+Reviewed-by: DerGrumpf <DerGrumpf@users.noreply.github.com>
