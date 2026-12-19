@@ -1,53 +1,32 @@
-From: "mojadem" <mojadem@users.noreply.github.com>
+From: "Matt Dembiczak" <matt@dembiczak.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] passage: fix platform script path
-Date: Sat, 19 Dec 2026 05:00:23 +0000
-Message-ID: <604517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] passage: fix platform script path
+Date: Sat, 19 Dec 2026 05:00:24 +0000
+Message-ID: <604517.patch.02bb5ecd03b3@nixpkgs.nixlore.dev>
+In-Reply-To: <604517@nixpkgs.nixlore.dev>
+References: <604517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604517/commits/02bb5ecd03b307366231b71ab061880c4fd22662
 X-GitHub-Login: mojadem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the platform script path. This bug was identified in [this comment](https://github.com/NixOS/nixpkgs/pull/524417#issuecomment-6253186810).
-
-Replacing `'$(LIBDIR)/passage'` is sufficient for correcting the installation paths without missing the runtime path, which doesn't include `$(DESTDIR)`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: pi (Gemini 4 Neon)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604517
-base-commit: 37dcf4e06231f0c00cc582e716d692ba19ae4ec1
+ pkgs/by-name/pa/passage/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/pa/passage/package.nix b/pkgs/by-name/pa/passage/package.nix
+index 72f556375c96..0914fa193258 100644
+--- a/pkgs/by-name/pa/passage/package.nix
++++ b/pkgs/by-name/pa/passage/package.nix
+@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # Since we reuse the pass wrapper the extension will also live in its directory not the passage specific one
+     substituteInPlace Makefile \
+       --replace-fail 's:^SYSTEM_EXTENSION_DIR=.*:SYSTEM_EXTENSION_DIR="$(LIBDIR)/passage/extensions":' "" \
+-      --replace-fail '"$(DESTDIR)$(LIBDIR)/passage' '"$(DESTDIR)$(LIBDIR)/password-store'
++      --replace-fail '$(LIBDIR)/passage' '$(LIBDIR)/password-store'
+     substituteInPlace src/password-store.sh \
+       --replace-fail 'SYSTEM_EXTENSION_DIR=""' 'SYSTEM_EXTENSION_DIR="''${SYSTEM_EXTENSION_DIR:-${placeholder "out"}/lib/password-store/extensions}"'
+   '';
