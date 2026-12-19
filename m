@@ -1,56 +1,19 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] coolercontrol: 5.1.2 -> 5.2.0, modernize, move to `pkgs/by-name`
-Date: Sat, 19 Dec 2026 17:37:35 +0000
-Message-ID: <604733.c7871627403@nixpkgs.nixlore.dev>
-In-Reply-To: <604733@nixpkgs.nixlore.dev>
-References: <604733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nzbget: remove unused libgcrypt
+Date: Sat, 19 Dec 2026 17:37:52 +0000
+Message-ID: <604624.r6425277376@nixpkgs.nixlore.dev>
+In-Reply-To: <604624@nixpkgs.nixlore.dev>
+References: <604624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604733#issuecomment-7871627403
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604624#pullrequestreview-6425277376
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+makes sense with the upstream commit + current cmake code and diffoscope reports no meaningful differences, thanks!
 
-Command: `nixpkgs-review pr 604733`
-Commit: [`f2eb79cc442e965d918e29e821d76cb74be72524`](https://github.com/NixOS/nixpkgs/commit/f2eb79cc442e965d918e29e821d76cb74be72524) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f2eb79cc442e965d918e29e821d76cb74be72524..pull/604733/head))
-Merge: [`6ce83b94301d0e71d4485582282bb5f87f38cf40`](https://github.com/NixOS/nixpkgs/commit/6ce83b94301d0e71d4485582282bb5f87f38cf40)
-
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/50516098519/attempts/1
-
----
-### `x86_64-linux`
-:fast_forward: 3 packages present in ofBorgs evaluation, but not found in the checkout:
-
-- coolercontrol.coolercontrol-gui
-- coolercontrol.coolercontrold
-- coolercontrol.coolercontrol-ui-data
-:fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-:white_check_mark: 2 packages built:
-
-- coolercontrol-gui
-- coolercontrold
-
----
-### `aarch64-linux`
-:fast_forward: 3 packages present in ofBorgs evaluation, but not found in the checkout:
-
-- coolercontrol.coolercontrol-ui-data
-- coolercontrol.coolercontrold
-- coolercontrol.coolercontrol-gui
-:fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-:white_check_mark: 2 packages built:
-
-- coolercontrol-gui
-- coolercontrold
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
