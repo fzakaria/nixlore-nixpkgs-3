@@ -1,12 +1,12 @@
 From: "Fernando Villalba" <nandovillalba@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add fernando-villalba
-Date: Sat, 19 Dec 2026 15:10:43 +0000
-Message-ID: <604697.patch.c0c9558f3f62@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nix-trek: init at 0.1.0
+Date: Sat, 19 Dec 2026 15:10:44 +0000
+Message-ID: <604697.patch.8d5d68f40eaf@nixpkgs.nixlore.dev>
 In-Reply-To: <604697@nixpkgs.nixlore.dev>
 References: <604697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604697/commits/c0c9558f3f627b0b3cab2c9e1ad196246c00f9bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604697/commits/8d5d68f40eaf4cfd815a6e9b8d49e97f29daf212
 X-GitHub-Login: fernando-villalba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,22 +14,64 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/ni/nix-trek/package.nix | 51 ++++++++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/ni/nix-trek/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index c833439fbe4b..72873e07ac04 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9638,6 +9638,11 @@
-       { fingerprint = "7E08 6842 0934 AA1D 6821  1F2A 671E 39E6 744C 807D"; }
-     ];
-   };
-+  fernando-villalba = {
-+    github = "fernando-villalba";
-+    githubId = 15110153;
-+    name = "Fernando Villalba";
+diff --git a/pkgs/by-name/ni/nix-trek/package.nix b/pkgs/by-name/ni/nix-trek/package.nix
+new file mode 100644
+index 000000000000..f37013a4d459
+--- /dev/null
++++ b/pkgs/by-name/ni/nix-trek/package.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  git,
++  ps,
++  pkg-config,
++  sqlite,
++  writableTmpDirAsHomeHook,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "nix-trek";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "fernando-villalba";
++    repo = "nix-trek";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-7HePEP3oLN9OxyNc04p2lV3uE9kzqNsErWkjfooaItA=";
 +  };
-   fernsehmuell = {
-     email = "fernsehmuel@googlemail.com";
-     matrix = "@fernsehmuell:matrix.org";
++
++  cargoHash = "sha256-Ngzx5AyIcfYadY5cVC5FyzyqC7z3NiFJ+E3jKTSFscE=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ sqlite ];
++
++  nativeCheckInputs = [
++    git
++    ps
++    writableTmpDirAsHomeHook
++  ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Terminal UI and CLI showing what is in a Nix store, why it is there, and what changed";
++    homepage = "https://github.com/fernando-villalba/nix-trek";
++    changelog = "https://github.com/fernando-villalba/nix-trek/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fernando-villalba ];
++    mainProgram = "nix-trek";
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++  };
++})
