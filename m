@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] ghc: fix loongarch64-linux build
-Date: Sat, 19 Dec 2026 23:31:16 +0000
-Message-ID: <604336.merged.1797723076@nixpkgs.nixlore.dev>
-In-Reply-To: <604336@nixpkgs.nixlore.dev>
-References: <604336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL_mixer: 1.2.12-unstable-2026-11-29 -> 1.2.12-unstable-2026-12-18
+Date: Sat, 19 Dec 2026 23:31:53 +0000
+Message-ID: <604793.r6427025296@nixpkgs.nixlore.dev>
+In-Reply-To: <604793@nixpkgs.nixlore.dev>
+References: <604793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604336
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604793#pullrequestreview-6427025296
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as f151429ca73dfc086c6272215abe2599278baae2.
+Approved.
+
+Backport of a single bugfix commit
+
+Reviewed-by: jansol <jansol@users.noreply.github.com>
