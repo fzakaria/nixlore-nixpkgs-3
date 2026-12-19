@@ -1,18 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "returntoreality" <returntoreality@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] busybox: enable structuredAttrs
-Date: Tue, 24 Nov 2026 14:52:47 +0000
-Message-ID: <592610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] indilib: 2.2.5 -> 2.2.6.1; indi-3rdparty: 2.2.5 -> 2.2.6
+Date: Sat, 19 Dec 2026 14:56:48 +0000
+Message-ID: <604689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592610
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604689
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261124145247.PyOJN4slsKhAp7ZyhJdghD-JGij4LDh_tS6pHmKjSXI@z>
+Message-ID: <20261219145648.rQsIbVTdpBzLNZwG8xJFGvnPHaGGbFWbvfStabgTsrk@z>
 
-This is [in the closure of `nix`](https://github.com/NixOS/nixpkgs/issues/592647), amongst other things.
-
+Bumped to newest version, use system gtest, nlohmann_json, hidapi, httplib. Test fix and small cleanup
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
@@ -22,9 +21,9 @@ This is [in the closure of `nix`](https://github.com/NixOS/nixpkgs/issues/592647
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -47,6 +46,75 @@ This is [in the closure of `nix`](https://github.com/NixOS/nixpkgs/issues/592647
 [Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `4b44b36292d006e5fb12ea8d47bdc2d8feafee1c`
+
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592610
-base-commit: 743573ec5ce53769232928e472cedb8c3910a6d5
+### `x86_64-linux`
+
+  ✅ 56 packages built:
+
+- indi-3rdparty.indi-avalon
+- indi-3rdparty.indi-bresserexos2
+- indi-3rdparty.indi-aagcloudwatcher-ng
+- indi-3rdparty.indi-duino
+- indi-3rdparty.indi-eqmod
+- indi-3rdparty.indi-fishcamp
+- indi-3rdparty.indi-fli
+- indi-3rdparty.indi-ffmv
+- indi-3rdparty.indi-astroasis
+- indi-3rdparty.indi-gpio
+- indi-3rdparty.indi-dsi
+- indi-3rdparty.indi-gpsnmea
+- indi-3rdparty.indi-inovaplx
+- indi-3rdparty.indi-astarbox
+- indi-3rdparty.indi-maxdomeii
+- indi-3rdparty.indi-mi
+- indi-3rdparty.indi-nexdome
+- indi-3rdparty.indi-armadillo-platypus
+- indi-3rdparty.indi-beefocus
+- indi-3rdparty.indi-ocs
+- indi-3rdparty.indi-orion-ssg3
+- indi-3rdparty.indi-avalonud
+- indi-3rdparty.indi-playerone
+- indi-3rdparty.indi-qhy
+- indi-3rdparty.indi-celestronaux
+- indi-3rdparty.indi-rolloffino
+- indi-3rdparty.indi-rtklib
+- indi-3rdparty.indi-sbig
+- indi-3rdparty.indi-shelyak
+- indi-3rdparty.indi-starbook
+- indi-3rdparty.indi-starbook-ten
+- indi-3rdparty.indi-svbony
+- indi-3rdparty.indi-sx
+- indi-3rdparty.indi-talon6
+- indi-3rdparty.indi-atik
+- indi-3rdparty.indi-toupbase
+- indi-3rdparty.indi-weewx-json
+- indi-3rdparty.indi-asi
+- indi-3rdparty.indi-aok
+- indi-with-drivers
+- indilib
+- indi-3rdparty.indi-apogee
+- indi-3rdparty.indi-pentax
+- indi-3rdparty.indi-gphoto
+- indi-3rdparty.indi-nightscape
+- indi-3rdparty.indi-mgen
+- indi-3rdparty.indi-qsi
+- indi-3rdparty.indi-limesdr
+- indi-3rdparty.indi-nut
+- indi-3rdparty.indi-webcam
+- indi-3rdparty.indi-gpsd
+- indi-3rdparty.indi-gige
+- indi-full
+- indi-full-nonfree
+- stellarium
+- kstars
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604689
+base-commit: 9b01fd7ae0eb2c2779582e490b708112f3407a8c
