@@ -1,91 +1,61 @@
-From: "Akshay Kakatkar" <me@kakatkarakshay.dev>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/envfs: keep fallback-path stable across generations
-Date: Sat, 19 Dec 2026 17:13:53 +0000
-Message-ID: <604732.patch.b66cb1e2dc77@nixpkgs.nixlore.dev>
-In-Reply-To: <604732@nixpkgs.nixlore.dev>
-References: <604732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] coolercontrol: 5.1.2 -> 5.2.0, modernize, move to `pkgs/by-name`
+Date: Sat, 19 Dec 2026 17:14:15 +0000
+Message-ID: <604733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604732/commits/b66cb1e2dc7790c7a27f9b68064d957e823f3f2e
-X-GitHub-Login: KakatkarAkshay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604733
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-envfs ignores remounts, so when a switch changes the fallback-path store
-path the running daemon keeps the old one until reboot. Once that path is
-garbage-collected, /bin/sh and /usr/bin/env lookups that rely on the
-fallback fail.
+Changelog: https://gitlab.com/coolercontrol/coolercontrol/-/releases/5.2.0
+Diff: https://gitlab.com/coolercontrol/coolercontrol/-/compare/5.1.2...5.2.0
 
-Point the mount at /etc/envfs/fallback-path instead, which activation
-repoints at the current generation and envfs resolves on every lookup.
+- Bump to latest
+- Modernize, add update script
+- Rename, move to pkgs/by-name
+- Add test, man pages, version check
+- Remove hardcoded parts in module, add gui option
+
+## LLM Disclosure
+I used Claude Code for overall refactoring and to create/evaluate the test.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- nixos/modules/tasks/filesystems/envfs.nix | 20 ++++++++++----------
- nixos/tests/envfs.nix                     |  8 ++++++++
- 2 files changed, 18 insertions(+), 10 deletions(-)
-
-diff --git a/nixos/modules/tasks/filesystems/envfs.nix b/nixos/modules/tasks/filesystems/envfs.nix
-index 38311ff11a7b..c4f9e23e794d 100644
---- a/nixos/modules/tasks/filesystems/envfs.nix
-+++ b/nixos/modules/tasks/filesystems/envfs.nix
-@@ -11,17 +11,9 @@ let
-     "/usr/bin" = {
-       device = "none";
-       fsType = "envfs";
-+      # envfs ignores remounts, so this must not change between generations.
-       options = [
--        "fallback-path=${
--          pkgs.runCommand "fallback-path" { } (
--            ''
--              mkdir -p $out
--              ln -s ${config.environment.usrbinenv} $out/env
--              ln -s ${config.environment.binsh} $out/sh
--            ''
--            + cfg.extraFallbackPathCommands
--          )
--        }"
-+        "fallback-path=/etc/envfs/fallback-path"
-         "nofail"
-       ];
-     };
-@@ -56,6 +48,14 @@ in
-   };
-   config = lib.mkIf (cfg.enable) {
-     environment.systemPackages = [ cfg.package ];
-+    environment.etc."envfs/fallback-path".source = pkgs.runCommand "fallback-path" { } (
-+      ''
-+        mkdir -p $out
-+        ln -s ${config.environment.usrbinenv} $out/env
-+        ln -s ${config.environment.binsh} $out/sh
-+      ''
-+      + cfg.extraFallbackPathCommands
-+    );
-     # we also want these mounts in virtual machines.
-     fileSystems = if config.virtualisation.qemu ? package then lib.mkVMOverride mounts else mounts;
- 
-diff --git a/nixos/tests/envfs.nix b/nixos/tests/envfs.nix
-index 6a8330302a36..d0915b96a74e 100644
---- a/nixos/tests/envfs.nix
-+++ b/nixos/tests/envfs.nix
-@@ -19,6 +19,9 @@ in
- 
-   nodes.machine = {
-     services.envfs.enable = true;
-+    specialisation.extraFallback.configuration.services.envfs.extraFallbackPathCommands = ''
-+      ln -s ${pkgs.hello}/bin/hello $out/hello
-+    '';
-   };
- 
-   testScript = ''
-@@ -56,6 +59,11 @@ in
-         machine.succeed("test \"$(readlink /bin)\" = usr/bin")
-         machine.succeed("PATH= /bin/sh --version")
- 
-+    with subtest("switching applies a new fallback path to the running mount"):
-+        machine.fail("PATH= /usr/bin/hello")
-+        machine.succeed("/run/current-system/specialisation/extraFallback/bin/switch-to-configuration test")
-+        machine.succeed("PATH= /usr/bin/hello")
-+
-     with subtest("initrd migrates a /bin directory to a symlink"):
-         machine.succeed("rm /bin && mkdir /bin")
-         machine.shutdown()
+GitHub: https://github.com/NixOS/nixpkgs/pull/604733
+base-commit: 48646f6a213e74e8840fc6d4b6e71d12bad977f2
