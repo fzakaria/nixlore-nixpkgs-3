@@ -1,22 +1,51 @@
-From: "jim-ww" <jim-ww@users.noreply.github.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kage: init at 0.20.0
-Date: Sat, 19 Dec 2026 12:22:58 +0000
-Message-ID: <554077.c7866970352@nixpkgs.nixlore.dev>
-In-Reply-To: <554077@nixpkgs.nixlore.dev>
-References: <554077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nzbget: remove unused libgcrypt
+Date: Sat, 19 Dec 2026 12:23:38 +0000
+Message-ID: <604624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554077#issuecomment-7866970352
-X-GitHub-Login: jim-ww
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604624
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219122258.3Cki2n21paYpoGJcggnkB_QNwP2ncrvLjVV9QstAObU@z>
 
-> There are many small details that could make future maintenance more difficult. The most serious issue, of course, is that you have disabled the checks. You should generally never do this—certainly not without a very good reason, and even then, only with great reluctance. Unless these are enabled, it is highly unlikely that your submission will be approved. Furthermore, several other fundamental elements are missing:
-> 
->     * A changelog.
-> 
->     * A `versionCheckHook` — if you don’t have a CLI, you could try to construct one using `versionCheckArgs`. However, the cleanest approach in this case would be to include a clear comment explaining why this isn’t possible.
+See: https://github.com/nzbgetcom/nzbget/commit/00893a6ccacfd6522a886c401350e05109e6e3d5
 
-@Guelakais thanks for the comprehensive review, applied
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604624
+base-commit: 92ffeac9a0b90dfa312e7d57de339dd396c0f14b
