@@ -1,21 +1,55 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc1001: init at 10.0.1alpha2
-Date: Wed, 09 Dec 2026 05:54:46 +0000
-Message-ID: <589534.rc4852218757@nixpkgs.nixlore.dev>
-In-Reply-To: <589534.patch.e72d5808adf0@nixpkgs.nixlore.dev>
-References: <589534@nixpkgs.nixlore.dev> <589534.patch.e72d5808adf0@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] pnpm_11: 11.27.0 -> 11.29.1
+Date: Sat, 19 Dec 2026 14:14:16 +0000
+Message-ID: <604673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589534#discussion_r4852218757
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604673
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209055446._PPdznybD2FtkkzasysCX8hEzQi7ZP7lCspXvvBjMng@z>
+Message-ID: <20261219141416.7NHOlqOMdhndK4VUvGZKx5nD7zK_KsG6ioi2AUqewwQ@z>
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-10.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-10.0.x.nix
-> @@ -0,0 +1,247 @@
-> +{ pkgs, haskellLib }:
-> +
+Closes https://github.com/NixOS/nixpkgs/issues/603669
+Closes https://github.com/NixOS/nixpkgs/issues/603686
 
-I think this file should probably be more minimal for starters
+Contains parts of #569968
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604673
+base-commit: 487cff866cf54dfb36128ea257b6d1c8bffe5c06
