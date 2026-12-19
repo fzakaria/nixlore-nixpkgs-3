@@ -1,27 +1,15 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
-Date: Sat, 19 Dec 2026 20:16:52 +0000
-Message-ID: <520196.rc4989752607@nixpkgs.nixlore.dev>
-In-Reply-To: <520196.rc4989694334@nixpkgs.nixlore.dev>
-References: <520196@nixpkgs.nixlore.dev> <520196.rc4989694334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/snapper: use systemd units from upstream
+Date: Sat, 19 Dec 2026 20:17:53 +0000
+Message-ID: <604300.c7874031907@nixpkgs.nixlore.dev>
+In-Reply-To: <604300@nixpkgs.nixlore.dev>
+References: <604300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4989752607
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604300#issuecomment-7874031907
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
-> @@ -0,0 +1,132 @@
-> [...]
-> +  ];
-> +
-> +  pythonImportsCheck = [ "resurrector" ];
-> +
-> +  passthru = {
-> +    # this dashboard appears if you write resurrector dashboard
-> +    # It's not really functional without rosbag-resurrector
-> +    dashboard = buildNpmPackage {
-
-No, it doesn't work. Anything put into the 'let in' statement can't be aware of the function output attribute set.
+@giorgiga let me know if you plan to send an alternative fix.
