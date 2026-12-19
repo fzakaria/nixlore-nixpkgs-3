@@ -1,31 +1,50 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rubberband: separateDebugInfo
-Date: Sat, 19 Dec 2026 11:14:47 +0000
-Message-ID: <604611.patch.901b1cf5088e@nixpkgs.nixlore.dev>
-In-Reply-To: <604611@nixpkgs.nixlore.dev>
-References: <604611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] aribb24: split output and separateDebugInfo
+Date: Sat, 19 Dec 2026 11:19:20 +0000
+Message-ID: <604612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604611/commits/901b1cf5088e92f7ac37664929d016c7a50f90fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604612
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219111920.vPCrEssWYOlhH_pfnJAL5ev_Nq1heW4sVuJ6-QixaGk@z>
 
-instead of just stipping symbols move them into a sperate output
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ru/rubberband/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/ru/rubberband/package.nix b/pkgs/by-name/ru/rubberband/package.nix
-index 42723135ac93..8a606f88a6db 100644
---- a/pkgs/by-name/ru/rubberband/package.nix
-+++ b/pkgs/by-name/ru/rubberband/package.nix
-@@ -74,6 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-+  separateDebugInfo = true;
- 
-   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/604612
+base-commit: 03442b3bdaf3379ee67e82f92c3b48b494cc3dd9
