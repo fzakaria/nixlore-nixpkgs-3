@@ -1,51 +1,70 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dux-icons: init at 2.2.0
-Date: Sat, 19 Dec 2026 10:02:27 +0000
-Message-ID: <604590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dux-icons: init at 2.2.0
+Date: Sat, 19 Dec 2026 10:02:28 +0000
+Message-ID: <604590.patch.e65f7e5abf92@nixpkgs.nixlore.dev>
+In-Reply-To: <604590@nixpkgs.nixlore.dev>
+References: <604590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604590/commits/e65f7e5abf92a1395a7ecf317ff48d814ff2e835
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure if we need a module for this.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604590
-base-commit: d01643fb83168b02543224cc8590e07f88574687
+ pkgs/by-name/du/dux-icons/package.nix | 45 +++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/du/dux-icons/package.nix
+
+diff --git a/pkgs/by-name/du/dux-icons/package.nix b/pkgs/by-name/du/dux-icons/package.nix
+new file mode 100644
+index 000000000000..51755caa5423
+--- /dev/null
++++ b/pkgs/by-name/du/dux-icons/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  buildGo127Module,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++buildGo127Module (finalAttrs: {
++  pname = "dux-icons";
++  version = "2.2.0";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "duxlabs-dev";
++    repo = "dux-icons";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-zWdjF1x7T/Oz4GzOBOyqBpu+q7NYyIWInw1fzPGAZac=";
++  };
++
++  vendorHash = null;
++  subPackages = [ "cmd/dux-icons" ];
++
++  postInstall = ''
++    install -Dm644 NOTICE -t $out/share/doc/dux-icons
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Generate a Dux icon theme from a colour palette";
++    homepage = "https://github.com/duxlabs-dev/dux-icons";
++    changelog = "https://github.com/duxlabs-dev/dux-icons/releases/tag/v${finalAttrs.version}";
++    license = with lib.licenses; [
++      mit
++      asl20
++    ];
++    teams = [ lib.teams.duxlabs ];
++    mainProgram = "dux-icons";
++    platforms = lib.platforms.linux;
++  };
++})
