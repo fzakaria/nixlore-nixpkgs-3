@@ -1,20 +1,27 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sssd: wait between restarts
+Subject: Re: [PATCH 0/1] helixnotes: 1.3.7 -> 1.3.9
 Date: Sat, 19 Dec 2026 03:49:42 +0000
-Message-ID: <602259.r6421321046@nixpkgs.nixlore.dev>
-In-Reply-To: <602259@nixpkgs.nixlore.dev>
-References: <602259@nixpkgs.nixlore.dev>
+Message-ID: <602609.c7860342617@nixpkgs.nixlore.dev>
+In-Reply-To: <602609@nixpkgs.nixlore.dev>
+References: <602609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602259#pullrequestreview-6421321046
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602609#issuecomment-7860342617
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Thanks for putting this together!
-I'm not sure this is the right approach though, agenix and sops-nix deploy secrets during activation before multi-user.target services start, so they should already work fine with sssd.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-For files that arrive later out-of-band, unit ordering (After=/Requires=) or a systemd.paths unit (PathExists=) feels like a cleaner fit than relying on a restart loop.
+Command: `nixpkgs-review pr 602609`
+Commit: `faa55d7e67b1c3654f4fb2aadf0c3bd75c5ca7be`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- helixnotes
