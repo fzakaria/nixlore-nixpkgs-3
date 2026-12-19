@@ -1,53 +1,58 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.osxphotos: 0.76.1 -> 0.78.3
-Date: Sat, 19 Dec 2026 00:21:50 +0000
-Message-ID: <604459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wiki-js_3: 3.6.1 -> 3.10.1
+Date: Sat, 19 Dec 2026 00:34:08 +0000
+Message-ID: <604439.c7857479334@nixpkgs.nixlore.dev>
+In-Reply-To: <604439@nixpkgs.nixlore.dev>
+References: <604439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604459
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439#issuecomment-7857479334
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219002150.Tp9qGA57YkCY-7IYNleIrLSwX619GEmt__C5lsvQnQw@z>
 
-## Things done
+## :white_check_mark: `nixpkgs-review` result
 
-- python3Packages.osxphotos: 0.76.1 -> 0.78.3
-- include patch for https://github.com/NixOS/nixpkgs/issues/603668
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+Command: `nixpkgs-review pr 604439`
+Commit: [`23db2f16f449db9fc215b88cafdeca331c7f3e59`](https://github.com/NixOS/nixpkgs/commit/23db2f16f449db9fc215b88cafdeca331c7f3e59) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/23db2f16f449db9fc215b88cafdeca331c7f3e59..pull/604439/head))
+Merge: [`4192da55b62c050037ad4b2bf602442632c18740`](https://github.com/NixOS/nixpkgs/commit/4192da55b62c050037ad4b2bf602442632c18740)
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+Triggered by @Merded (41290484)
+Logs: https://github.com/Merded/nixpkgs-review-gha/actions/runs/50418419888/attempts/1
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://merded.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    merded.cachix.org-1:PriR6GbCZkQDYVoQdrOCXQTwquDUUelaiBbYNDR7EX0=
+  ' \
+  /nix/store/x5m9mi88zz1v6ki4jw0r3ryb5iawnvb7-wiki-js_3-3.10.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://merded.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    merded.cachix.org-1:PriR6GbCZkQDYVoQdrOCXQTwquDUUelaiBbYNDR7EX0=
+  ' \
+  /nix/store/b1fiwv4b27hzqpd5qq2krc9ay1hcr6c9-wiki-js_3-3.10.1
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- wiki-js_3
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604459
-base-commit: c51eb27753fcbc9e276c553513896e4fc5c791d0
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- wiki-js_3
