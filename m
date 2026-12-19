@@ -1,34 +1,53 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "ryan4yin" <ryan4yin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.gocvr: fix test skipping
-Date: Fri, 18 Dec 2026 00:11:54 +0000
-Message-ID: <604011.patch.693a1cfa16bb@nixpkgs.nixlore.dev>
-In-Reply-To: <604011@nixpkgs.nixlore.dev>
-References: <604011@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openvino: 2026.4.0 -> 2026.5.1
+Date: Sat, 19 Dec 2026 09:47:47 +0000
+Message-ID: <604585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604011/commits/693a1cfa16bbfc6e853ee0a8a25a2d598ba83f5c
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604585
+X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219094747.qOKgmjrkkIVwXkInixe29b9nyq2kSHfJpwlUlsEyaHw@z>
+
+Bump openvino to 2026.5.1, openvino-genai and openvino-tokenizers to 2026.5.1.0. The tokenizers patch is re-based for the pcre2 10.48 fetch it replaces.
+
+Changelog: https://github.com/openvinotoolkit/openvino/releases/tag/2026.5.1
+
+AI assistance: this change was prepared with an AI coding agent (DeepSeek Harness).
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/development/python-modules/gcovr/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/gcovr/default.nix b/pkgs/development/python-modules/gcovr/default.nix
-index c713c5c0e813..81558bbd4c10 100644
---- a/pkgs/development/python-modules/gcovr/default.nix
-+++ b/pkgs/development/python-modules/gcovr/default.nix
-@@ -106,8 +106,9 @@ buildPythonPackage (finalAttrs: {
-   disabledTests = [
-     # expect upstream WORKDIR setup `/gcovr`, test hashes use abspath
-     "test_different_branches"
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+  ];
-+
-+  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
-     # conftest picks clang reference that cause differences
-     "tests/noncode/test_noncode.py::test"
-   ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/604585
+base-commit: 8f6f0aca3c70ccff3197afbb8116d528afda1a34
