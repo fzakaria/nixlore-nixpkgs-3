@@ -1,15 +1,15 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "jalseth" <jalseth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clion,rider: 2026.2.* -> 2026.3.2
-Date: Sat, 19 Dec 2026 18:18:28 +0000
-Message-ID: <593357.c7872316062@nixpkgs.nixlore.dev>
-In-Reply-To: <593357@nixpkgs.nixlore.dev>
-References: <593357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnscrypt-proxy: pin Arch patch to 2.1.20 commit
+Date: Sat, 19 Dec 2026 18:18:52 +0000
+Message-ID: <592807.c7872322096@nixpkgs.nixlore.dev>
+In-Reply-To: <592807@nixpkgs.nixlore.dev>
+References: <592807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593357#issuecomment-7872316062
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592807#issuecomment-7872322096
+X-GitHub-Login: jalseth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some people have told me on Matrix they are thinking that the hook is an overkill. I'm not sure how to better structure this, so happy for other suggestions, I'd just not really like to duplicate the dotnet specific fixes.
+@Atemu Please take a look.
