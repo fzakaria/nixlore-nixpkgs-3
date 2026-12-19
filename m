@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lcevcdec: 4.3.1 -> 4.3.2
-Date: Sat, 19 Dec 2026 06:06:28 +0000
-Message-ID: <604534.patch.c18f0f140ea1@nixpkgs.nixlore.dev>
-In-Reply-To: <604534@nixpkgs.nixlore.dev>
-References: <604534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lichess-bot: 2026.8.9.2 -> 2026.12.11.1
+Date: Sat, 19 Dec 2026 06:06:44 +0000
+Message-ID: <575725.merged.1797660404@nixpkgs.nixlore.dev>
+In-Reply-To: <575725@nixpkgs.nixlore.dev>
+References: <575725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604534/commits/c18f0f140ea12f5889b854d8118c1bd42e5afca2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575725
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lc/lcevcdec/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/lc/lcevcdec/package.nix b/pkgs/by-name/lc/lcevcdec/package.nix
-index 5ce2251acea5..6047ca3a6176 100644
---- a/pkgs/by-name/lc/lcevcdec/package.nix
-+++ b/pkgs/by-name/lc/lcevcdec/package.nix
-@@ -15,7 +15,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lcevcdec";
--  version = "4.3.1";
-+  version = "4.3.2";
- 
-   outputs = [
-     "out"
-@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "v-novaltd";
-     repo = "LCEVCdec";
-     tag = finalAttrs.version;
--    hash = "sha256-1Noz5uu14qA58QsGvbhck4h083PrNY5ElBnNS50weZU=";
-+    hash = "sha256-6AlrBV1qzEPLfZrZzaRfGbFr3N25r0SQVjTq3cf3e+Q=";
-   };
- 
-   postPatch = ''
+Merged into master as 5347a9f627a5d5c4d60942aeb98b17dcf2f3a1bf.
