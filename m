@@ -1,98 +1,132 @@
 From: "Linus Karl" <linus@lotz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] indilib: 2.2.5 -> 2.2.6.1
-Date: Sat, 19 Dec 2026 14:56:49 +0000
-Message-ID: <604689.patch.fe1c3e79347f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] indi-3rdparty: 2.2.5 -> 2.2.6
+Date: Sat, 19 Dec 2026 14:56:50 +0000
+Message-ID: <604689.patch.895e6c5b5b9b@nixpkgs.nixlore.dev>
 In-Reply-To: <604689@nixpkgs.nixlore.dev>
 References: <604689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604689/commits/fe1c3e79347f94e4940c9a75f7be5c261d1578e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604689/commits/895e6c5b5b9b11f85d5123461135da0926bdfedc
 X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/astronomy/indilib/default.nix     | 21 +++++++++++++++++--
- 1 file changed, 19 insertions(+), 2 deletions(-)
+ .../astronomy/indilib/indi-3rdparty.nix       | 22 +++++++++++++------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/astronomy/indilib/default.nix b/pkgs/development/libraries/science/astronomy/indilib/default.nix
-index 42a66a747895..d2a301c10780 100644
---- a/pkgs/development/libraries/science/astronomy/indilib/default.nix
-+++ b/pkgs/development/libraries/science/astronomy/indilib/default.nix
-@@ -12,12 +12,16 @@
-   zlib,
-   boost,
-   libev,
-+  liberfa,
-   libnova,
-   libtheora,
-   libxisf,
-   libjpeg,
-   gsl,
-+  hidapi,
-+  httplib,
-   fftw,
-+  nlohmann_json,
-   rtl-sdr-librtlsdr,
+diff --git a/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix b/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
+index 550699a876a8..d6ddf301cb3a 100644
+--- a/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
++++ b/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
+@@ -10,6 +10,7 @@
+   cfitsio,
+   fetchFromGitHub,
    gtest,
-   udevCheckHook,
-@@ -27,13 +31,13 @@
++  hidapi,
+   libusb1,
+   libusb-compat-0_1,
+   zlib,
+@@ -28,7 +29,9 @@
+   libpng,
+   libraw,
+   ninja,
++  nlohmann_json,
+   nut,
++  python3,
+   glib,
+   systemdLibs,
+   urjtag,
+@@ -41,13 +44,13 @@
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "indilib";
--  version = "2.2.5";
-+  version = "2.2.6.1";
- 
-   src = fetchFromGitHub {
+ let
+-  thirdparty_version = "2.2.5";
++  version = "2.2.6";
+   fxload = libusb1.override { withExamples = true; };
+-  src-3rdparty = fetchFromGitHub {
++  src = fetchFromGitHub {
      owner = "indilib";
-     repo = "indi";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-3MA1+KfsxO5aV06/dRrPF/5u0p58vq6czX3Brtvd/AU=";
-+    hash = "sha256-BWD6797ci0HXoNdCFD1IEe+L4cDJt0tA9GBYKdFzNVA=";
+     repo = "indi-3rdparty";
+-    rev = "v${thirdparty_version}";
+-    hash = "sha256-q7S+PIiU2Pil+qCD/Wuz6DR+mEIN4b99vxq2ZclX15o=";
++    rev = "v${version}";
++    hash = "sha256-V03gCCDBnj9cOHn6GA1qrLeZHKMQn0j2TJASFY4KwGs=";
    };
  
-   nativeBuildInputs = [
-@@ -51,12 +55,16 @@ stdenv.mkDerivation (finalAttrs: {
-     curl
-     fftw
-     gsl
-+    hidapi
-+    httplib
-     libev
-+    liberfa
-     libjpeg
-     libnova
-     libtheora
-     libusb1
-     libxisf
-+    nlohmann_json
-     rtl-sdr-librtlsdr
-     zlib
-   ];
-@@ -64,9 +72,13 @@ stdenv.mkDerivation (finalAttrs: {
-   cmakeFlags = [
-     "-DFIX_WARNINGS=OFF" # disable Werror, which can break the build on newer compilers
-     "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DINDI_SYSTEM_HIDAPILIB=ON"
-+    "-DINDI_SYSTEM_HTTPLIB=ON"
-+    "-DINDI_SYSTEM_JSONLIB=ON"
-     "-DUDEVRULES_INSTALL_DIR=lib/udev/rules.d"
-   ]
-   ++ lib.optionals finalAttrs.finalPackage.doCheck [
-+    "-DINDI_SYSTEM_GTEST=ON"
-     "-DINDI_BUILD_UNITTESTS=ON"
-     "-DINDI_BUILD_INTEGTESTS=ON"
-   ];
-@@ -77,6 +89,11 @@ stdenv.mkDerivation (finalAttrs: {
-   doCheck = !stdenv.hostPlatform.isDarwin;
-   doInstallCheck = true;
+   buildIndi3rdParty =
+@@ -58,8 +61,6 @@ let
+       cmakeFlags ? [ ],
+       postInstall ? "",
+       doCheck ? true,
+-      version ? thirdparty_version,
+-      src ? src-3rdparty,
+       meta ? { },
+       ...
+     }:
+@@ -586,7 +587,7 @@ in
  
-+  # tests want to write to $HOME, create a temp home
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
-+  '';
-+
-   # Socket address collisions between tests
-   enableParallelChecking = false;
+   indi-aagcloudwatcher-ng = buildIndi3rdParty {
+     pname = "indi-aagcloudwatcher-ng";
+-    buildInputs = [ indilib ];
++    buildInputs = [ indilib gtest ];
+   };
+ 
+   indi-ahp-xc = buildIndi3rdParty {
+@@ -640,6 +641,7 @@ in
+     buildInputs = [
+       cfitsio
+       indilib
++      hidapi
+       libasi
+       libusb1
+       zlib
+@@ -666,6 +668,7 @@ in
+     buildInputs = [
+       cfitsio
+       indilib
++      hidapi
+       libastroasis
+       libusb1
+       zlib
+@@ -699,6 +702,7 @@ in
+     buildInputs = [
+       indilib
+       libnova
++      nlohmann_json
+       zeromq
+     ];
+   };
+@@ -962,6 +966,7 @@ in
+     buildInputs = [
+       indilib
+       libnova
++      python3
+     ];
+   };
+ 
+@@ -1016,6 +1021,7 @@ in
+       indilib
+       libnova
+       libusb1
++      nlohmann_json
+       zlib
+     ];
+     propagatedBuildInputs = [ libqhy ];
+@@ -1117,6 +1123,7 @@ in
+     pname = "indi-sx";
+     buildInputs = [
+       cfitsio
++      hidapi
+       indilib
+       libusb1
+     ];
+@@ -1172,6 +1179,7 @@ in
+     buildInputs = [
+       curl
+       indilib
++      nlohmann_json
+     ];
+   };
  
