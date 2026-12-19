@@ -1,35 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] linux_xanmod, linux_xanmod_latest: 2026-12-19
-Date: Sat, 19 Dec 2026 21:08:00 +0000
-Message-ID: <604799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chatgpt: 26.1215.22330 -> 26.1215.41732
+Date: Sat, 19 Dec 2026 22:15:20 +0000
+Message-ID: <604823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604799
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604823
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219210800.RYDdNEJx-u50U1BsXlyHt1WtxRBTIkq9REKVPmstXro@z>
 
-## Changes
-
-- **linux_xanmod (lts):**
-  - 6.18.68 -> 6.18.69
-    - Changelog: https://dl.xanmod.org/changelog/6.18/ChangeLog-6.18.69-xanmod1.gz
-    - Diff: https://gitlab.com/xanmod/linux/-/compare/6.18.68-xanmod1..6.18.69-xanmod1?from_project_id=51590166
-
-  - 6.18.69 -> 6.18.69-xanmod2
-    - Changelog: https://dl.xanmod.org/changelog/6.18/ChangeLog-6.18.69-xanmod2.gz
-    - Diff: https://gitlab.com/xanmod/linux/-/compare/6.18.69-xanmod1..6.18.69-xanmod2?from_project_id=51590166
-
-- **linux_xanmod_latest (main):**
-	- 7.3.9 -> 7.3.10
-	  - Changelog: https://dl.xanmod.org/changelog/7.3/ChangeLog-7.3.10-xanmod1.gz
-	  - Diff: https://gitlab.com/xanmod/linux/-/compare/7.3.9-xanmod1..7.3.10-xanmod1?from_project_id=51590166
-
-	- 7.3.10 -> 7.3.10-xanmod2
-	  - Changelog: https://dl.xanmod.org/changelog/7.3/ChangeLog-7.3.10-xanmod2.gz
-	  - Diff: https://gitlab.com/xanmod/linux/-/compare/7.3.10-xanmod1..7.3.10-xanmod2?from_project_id=51590166
 
 ## Things done
 
@@ -40,8 +20,8 @@ Message-ID: <20261219210800.RYDdNEJx-u50U1BsXlyHt1WtxRBTIkq9REKVPmstXro@z>
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -66,5 +46,5 @@ Message-ID: <20261219210800.RYDdNEJx-u50U1BsXlyHt1WtxRBTIkq9REKVPmstXro@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604799
-base-commit: d91a1ac75a1cbfd9cd993a73e609c405935c6e2e
+GitHub: https://github.com/NixOS/nixpkgs/pull/604823
+base-commit: 443a1647d4ac96602cef5dbc306f40c774b8194c
