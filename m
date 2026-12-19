@@ -1,46 +1,52 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.systems: fix the Fuloong MiniPC N32 target
-Date: Sat, 19 Dec 2026 19:54:48 +0000
-Message-ID: <604774.patch.6c0510139f77@nixpkgs.nixlore.dev>
-In-Reply-To: <604774@nixpkgs.nixlore.dev>
-References: <604774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/dux-files: stop enabling polkit and pkexec by default
+Date: Sat, 19 Dec 2026 19:38:32 +0000
+Message-ID: <604767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604774/commits/6c0510139f77e25cbe99385ee591c28642035ec4
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604767
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219193832.2vh50dP5fu49tyTJhG8Tsef3fOWWvR29tGwzxvKwCbM@z>
 
-Assisted-by: Codex (GPT-6.3-Astra)
+Following conversations with @Guelakais I think this would be the more security conscious decision to do and remove this enablement in Dux Files because this essentially just gives admin permissions by default.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- lib/systems/examples.nix         | 2 +-
- pkgs/top-level/release-cross.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-index 727007bc13c7..a8cfb40063c6 100644
---- a/lib/systems/examples.nix
-+++ b/lib/systems/examples.nix
-@@ -103,7 +103,7 @@ rec {
-   // platforms.ben_nanonote;
- 
-   fuloongminipc = {
--    config = "mipsel-unknown-linux-gnu";
-+    config = "mips64el-unknown-linux-gnuabin32";
-   }
-   // platforms.fuloong2f_n32;
- 
-diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
-index 83545228065e..32ebc3994ccf 100644
---- a/pkgs/top-level/release-cross.nix
-+++ b/pkgs/top-level/release-cross.nix
-@@ -221,7 +221,7 @@ in
- 
-   x86_64-cygwin = mapTestOnCross systems.examples.x86_64-cygwin cygwinCommon;
- 
--  # Linux on mipsel
-+  # Linux on little-endian MIPS
-   fuloongminipc = mapTestOnCross systems.examples.fuloongminipc linuxCommon;
-   ben-nanonote = mapTestOnCross systems.examples.ben-nanonote linuxCommon;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/604767
+base-commit: 87cf3eef1f9d85041ef17a2918c95b2564493696
