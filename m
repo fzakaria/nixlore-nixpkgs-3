@@ -1,56 +1,42 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.shiny: 1.9.0 -> 1.11.0
-Date: Sat, 19 Dec 2026 23:27:32 +0000
-Message-ID: <604849@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.langsmith: 0.15.0 -> 0.18.0
+Date: Sat, 19 Dec 2026 23:27:33 +0000
+Message-ID: <604849.patch.874bc892d249@nixpkgs.nixlore.dev>
+In-Reply-To: <604849@nixpkgs.nixlore.dev>
+References: <604849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604849/commits/874bc892d2494c8a27ab1bb6e7e91a65dbda28a1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219232732.ne2GBJgwBmFahfeVt9s-Hvx-Kg0pwn0JfpHTDIjsLmg@z>
 
-Diff: https://github.com/posit-dev/py-shiny/compare/v1.9.0...v1.11.0
+Diff: https://github.com/langchain-ai/langsmith-python/compare/v0.15.0...v0.18.0
 
-Changelog: https://github.com/posit-dev/py-shiny/blob/v1.11.0/CHANGELOG.md
-
-fixes CVE-2026-123726
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://github.com/langchain-ai/langsmith-python/releases/tag/v0.18.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604849
-base-commit: e91312849f71d2a9bea42cf583443daef1c6b8a4
+ pkgs/development/python-modules/langsmith/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/langsmith/default.nix b/pkgs/development/python-modules/langsmith/default.nix
+index 833905478bc7..29ddb94d86fd 100644
+--- a/pkgs/development/python-modules/langsmith/default.nix
++++ b/pkgs/development/python-modules/langsmith/default.nix
+@@ -41,14 +41,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "langsmith";
+-  version = "0.15.0";
++  version = "0.18.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "langchain-ai";
+     repo = "langsmith-python";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-N5dv7flAHrXJea8rfYkXLz0NeOpdL1BvBzcDvB1Bq9c=";
++    hash = "sha256-ta7AE9R4owTIHjmDhFx0iGdx+0pPuFUCMFCEwvXvnh0=";
+   };
+ 
+   postPatch = ''
