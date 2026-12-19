@@ -1,36 +1,15 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "abus-sh" <abus-sh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nightcap: init at 0.7.0
-Date: Sat, 19 Dec 2026 15:51:40 +0000
-Message-ID: <595036.c7870013850@nixpkgs.nixlore.dev>
-In-Reply-To: <595036@nixpkgs.nixlore.dev>
-References: <595036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cogfly: add darwin build
+Date: Sat, 19 Dec 2026 15:55:00 +0000
+Message-ID: <586565.c7870063471@nixpkgs.nixlore.dev>
+In-Reply-To: <586565@nixpkgs.nixlore.dev>
+References: <586565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595036#issuecomment-7870013850
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586565#issuecomment-7870063471
+X-GitHub-Login: abus-sh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
-
-Command: `nixpkgs-review pr 595036`
-Commit: [`964973d81b017a0d47daaaa851cf31345fba69fa`](https://github.com/NixOS/nixpkgs/commit/964973d81b017a0d47daaaa851cf31345fba69fa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/964973d81b017a0d47daaaa851cf31345fba69fa..pull/595036/head))
-Merge: [`c61640dbadeaa5068af77dbf6fb042b19497de6a`](https://github.com/NixOS/nixpkgs/commit/c61640dbadeaa5068af77dbf6fb042b19497de6a)
-
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/50506302546/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- nightcap
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- nightcap
+Now that 1.3.1 is merged as of [this PR](https://github.com/NixOS/nixpkgs/pull/604671), the patch in this commit is no longer necessary. If there is still interest in getting this merged, that patch can be dropped.
