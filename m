@@ -1,366 +1,557 @@
 From: "Ari Sosnovsky" <ariel@sosnovsky.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/ds4: add service module
-Date: Sat, 19 Dec 2026 07:40:44 +0000
-Message-ID: <604559.patch.4bdf1fc04222@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/ds4: Addressing SuperSandro2000 comments
+Date: Sat, 19 Dec 2026 07:40:45 +0000
+Message-ID: <604559.patch.7aa8afa757ec@nixpkgs.nixlore.dev>
 In-Reply-To: <604559@nixpkgs.nixlore.dev>
 References: <604559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604559/commits/4bdf1fc0422261ec0b237aa0482ce7c3e0d4cb0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604559/commits/7aa8afa757ec167d5243e7aa1a02574007674ad4
 X-GitHub-Login: nolith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a services.ds4 module that runs ds4-server as a hardened systemd
-service, modeled on services.ollama: DynamicUser by default (or explicit
-user/group), StateDirectory, Protect*/Restrict* set, DeviceAllow for
-CUDA/ROCm devices and SupplementaryGroups = [ "render" ]. Options map
-1:1 to ds4-server flags (model, ctx, threads, kvDiskDir, gpuDeviceIds,
-cors, openFirewall, extraArgs, extraServiceConfig, ...).
-
-Assisted-by: Delta (self-hosted deepseek)
 ---
- nixos/modules/module-list.nix       |   1 +
- nixos/modules/services/misc/ds4.nix | 320 ++++++++++++++++++++++++++++
- 2 files changed, 321 insertions(+)
- create mode 100644 nixos/modules/services/misc/ds4.nix
+ nixos/modules/services/misc/ds4.nix | 260 +++++++++++-----------------
+ pkgs/by-name/ds/ds4/package.nix     |  84 ++++-----
+ 2 files changed, 137 insertions(+), 207 deletions(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index b87750c762d9..f0b9cc325450 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -904,6 +904,7 @@
-   ./services/misc/docker-registry.nix
-   ./services/misc/docling-serve.nix
-   ./services/misc/domoticz.nix
-+  ./services/misc/ds4.nix
-   ./services/misc/duckdns.nix
-   ./services/misc/duckling.nix
-   ./services/misc/dump1090-fa.nix
 diff --git a/nixos/modules/services/misc/ds4.nix b/nixos/modules/services/misc/ds4.nix
-new file mode 100644
-index 000000000000..0af11617f00b
---- /dev/null
+index 0af11617f00b..49d0af664169 100644
+--- a/nixos/modules/services/misc/ds4.nix
 +++ b/nixos/modules/services/misc/ds4.nix
-@@ -0,0 +1,320 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
-+let
-+  cfg = config.services.ds4;
-+  staticUser = cfg.user != null && cfg.group != null;
-+
-+  # Build the ds4-server command line from options.
-+  serverArgs =
-+    with cfg;
-+    lib.concatStringsSep " " (
-+      lib.filter (x: x != "") [
-+        "-m ${lib.escapeShellArg model}"
-+
-+        "--host ${host}"
-+        "--port ${toString port}"
-+
-+        (lib.optionalString (ctx != null) "--ctx ${toString ctx}")
-+        (lib.optionalString (threads != null) "--threads ${toString threads}")
-+        (lib.optionalString (batchSize != null) "--batch-size ${toString batchSize}")
-+        (lib.optionalString (kvDiskDir != null) "--kv-disk-dir ${lib.escapeShellArg kvDiskDir}")
-+        (lib.optionalString (kvDiskSpaceMb != null) "--kv-disk-space-mb ${toString kvDiskSpaceMb}")
-+        (lib.optionalString noKvOffload "--no-kv-offload")
-+        (lib.optionalString cors "--cors")
-+        (lib.optionalString (gpuDeviceIds != null) "--gpu ${lib.escapeShellArg gpuDeviceIds}")
-+      ]
-+    );
-+in
-+{
-+  options.services.ds4 = {
-+    enable = lib.mkEnableOption "the ds4-server DwarfStar local inference HTTP API";
-+
-+    package = lib.mkPackageOption pkgs "ds4" {
-+      example = "pkgs.ds4-rocm";
-+      extraDescription = ''
-+        Different packages use different backends:
-+
-+        - `ds4`: CPU-only build
-+        - `ds4-rocm`: ROCm build (AMD GPUs, e.g. Strix Halo)
-+        - `ds4-cuda`: CUDA build (NVIDIA GPUs)
-+
-+        The GPU variants are compiled for a specific GPU arch (see the package
-+        `cudaArch`/`rocmArch` options) and must be built on a machine carrying
-+        the matching toolchain.
-+      '';
-+    };
-+
-+    user = lib.mkOption {
-+      type = lib.types.nullOr lib.types.str;
-+      default = null;
-+      example = "ds4";
-+      description = ''
-+        User account under which to run ds4-server. Defaults to
-+        [DynamicUser](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#DynamicUser=)
-+        when set to `null`.
-+
-+        The user will automatically be created when set to a non-null value.
-+      '';
-+    };
-+
-+    group = lib.mkOption {
-+      type = lib.types.nullOr lib.types.str;
-+      default = cfg.user;
-+      defaultText = lib.literalExpression "config.services.ds4.user";
-+      example = "ds4";
-+      description = ''
-+        Group under which to run ds4-server. Only used when `services.ds4.user`
-+        is set.
-+
-+        The group will automatically be created when set to a non-null value.
-+      '';
-+    };
-+
-+    model = lib.mkOption {
-+      description = "Path to the GGUF model file (e.g. ds4flash.gguf).";
+@@ -7,27 +7,23 @@
+ 
+ let
+   cfg = config.services.ds4;
+-  staticUser = cfg.user != null && cfg.group != null;
+ 
+-  # Build the ds4-server command line from options.
+   serverArgs =
+     with cfg;
+     lib.concatStringsSep " " (
+-      lib.filter (x: x != "") [
++      [
+         "-m ${lib.escapeShellArg model}"
+-
+         "--host ${host}"
+         "--port ${toString port}"
+-
+-        (lib.optionalString (ctx != null) "--ctx ${toString ctx}")
+-        (lib.optionalString (threads != null) "--threads ${toString threads}")
+-        (lib.optionalString (batchSize != null) "--batch-size ${toString batchSize}")
+-        (lib.optionalString (kvDiskDir != null) "--kv-disk-dir ${lib.escapeShellArg kvDiskDir}")
+-        (lib.optionalString (kvDiskSpaceMb != null) "--kv-disk-space-mb ${toString kvDiskSpaceMb}")
+-        (lib.optionalString noKvOffload "--no-kv-offload")
+-        (lib.optionalString cors "--cors")
+-        (lib.optionalString (gpuDeviceIds != null) "--gpu ${lib.escapeShellArg gpuDeviceIds}")
+       ]
++      ++ lib.optional (ctx != null) "--ctx ${toString ctx}"
++      ++ lib.optional (threads != null) "--threads ${toString threads}"
++      ++ lib.optional (batchSize != null) "--batch-size ${toString batchSize}"
++      ++ lib.optional (kvDiskDir != null) "--kv-disk-dir ${lib.escapeShellArg kvDiskDir}"
++      ++ lib.optional (kvDiskSpaceMb != null) "--kv-disk-space-mb ${toString kvDiskSpaceMb}"
++      ++ lib.optional noKvOffload "--no-kv-offload"
++      ++ lib.optional cors "--cors"
++      ++ lib.optional (gpuDeviceIds != null) "--gpu ${lib.escapeShellArg gpuDeviceIds}"
+     );
+ in
+ {
+@@ -43,36 +39,25 @@ in
+         - `ds4-rocm`: ROCm build (AMD GPUs, e.g. Strix Halo)
+         - `ds4-cuda`: CUDA build (NVIDIA GPUs)
+ 
+-        The GPU variants are compiled for a specific GPU arch (see the package
+-        `cudaArch`/`rocmArch` options) and must be built on a machine carrying
+-        the matching toolchain.
++        Each GPU variant targets a single architecture. `ds4-rocm` defaults to
++        `gfx1151` (Strix Halo), and `ds4-cuda` uses the first architecture in
++        `cudaPackages.flags.realArches`. To build for another GPU, use an override
++        such as `pkgs.ds4-rocm.override { rocmArch = "gfx1100"; }` or
++        `pkgs.ds4-cuda.override { cudaArch = "sm_120"; }`. Builds can run on a
++        machine without a GPU.
+       '';
+     };
+ 
+     user = lib.mkOption {
+-      type = lib.types.nullOr lib.types.str;
+-      default = null;
+-      example = "ds4";
+-      description = ''
+-        User account under which to run ds4-server. Defaults to
+-        [DynamicUser](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#DynamicUser=)
+-        when set to `null`.
+-
+-        The user will automatically be created when set to a non-null value.
+-      '';
 +      type = lib.types.str;
-+      example = "/var/lib/ds4/ds4flash.gguf";
-+    };
-+
-+    host = lib.mkOption {
-+      description = "Address the ds4-server HTTP API binds to.";
-+      default = "127.0.0.1";
-+      example = "0.0.0.0";
++      default = "ds4";
++      description = "User account under which ds4-server runs. The default account is created automatically.";
+     };
+ 
+     group = lib.mkOption {
+-      type = lib.types.nullOr lib.types.str;
+-      default = cfg.user;
+-      defaultText = lib.literalExpression "config.services.ds4.user";
+-      example = "ds4";
+-      description = ''
+-        Group under which to run ds4-server. Only used when `services.ds4.user`
+-        is set.
+-
+-        The group will automatically be created when set to a non-null value.
+-      '';
 +      type = lib.types.str;
++      default = "ds4";
++      description = "Group under which ds4-server runs. The default group is created automatically.";
+     };
+ 
+     model = lib.mkOption {
+@@ -98,31 +83,25 @@ in
+       description = "Maximum context length (number of tokens).";
+       default = 100000;
+       example = 100000;
+-      type = lib.types.nullOr lib.types.int;
++      type = lib.types.nullOr lib.types.ints.positive;
+     };
+ 
+     threads = lib.mkOption {
+       description = "Number of inference threads (default: CPU core count).";
+       default = null;
+       example = 16;
+-      type = lib.types.nullOr lib.types.int;
++      type = lib.types.nullOr lib.types.ints.positive;
+     };
+ 
+     batchSize = lib.mkOption {
+       description = "Token batch size for prompt processing.";
+       default = null;
+       example = 512;
+-      type = lib.types.nullOr lib.types.int;
++      type = lib.types.nullOr lib.types.ints.positive;
+     };
+ 
+     kvDiskDir = lib.mkOption {
+-      description = ''
+-        Directory for KV cache disk offloading (persists across restarts).
+-
+-        With the default dynamic user, this must be a subdirectory of
+-        `/var/lib/ds4` (created automatically); a `user`/`group` must be set to
+-        use an arbitrary path.
+-      '';
++      description = "Directory for KV cache disk offloading (persists across restarts).";
+       default = null;
+       example = "/var/lib/ds4/kv";
+       type = lib.types.nullOr lib.types.str;
+@@ -132,7 +111,7 @@ in
+       description = "Maximum disk space for KV cache offloading in MB.";
+       default = null;
+       example = 8192;
+-      type = lib.types.nullOr lib.types.int;
++      type = lib.types.nullOr lib.types.ints.positive;
+     };
+ 
+     noKvOffload = lib.mkOption {
+@@ -148,7 +127,7 @@ in
+     };
+ 
+     gpuDeviceIds = lib.mkOption {
+-      description = "GPU device IDs for multi-GPU inference (e.g. '0,1').";
++      description = "Comma-separated list of GPU device IDs to use for multi-GPU inference.";
+       default = null;
+       example = "0,1";
+       type = lib.types.nullOr lib.types.str;
+@@ -175,15 +154,6 @@ in
+       type = lib.types.bool;
+     };
+ 
+-    autoStart = lib.mkOption {
+-      description = ''
+-        Whether to start ds4-server automatically at boot.
+-        Set to false to only start it on demand via `systemctl start ds4-server`.
+-      '';
+-      default = true;
+-      type = lib.types.bool;
+-    };
+-
+     extraArgs = lib.mkOption {
+       description = "Additional arguments to append to the ds4-server command line.";
+       default = [ ];
+@@ -194,19 +164,6 @@ in
+       ];
+       type = lib.types.listOf lib.types.str;
+     };
+-
+-    extraServiceConfig = lib.mkOption {
+-      description = "Extra systemd service unit config (e.g. SupplementaryGroups, TimeoutStopSec).";
+-      default = { };
+-      example = {
+-        SupplementaryGroups = [
+-          "render"
+-          "video"
+-        ];
+-        TimeoutStopSec = 120;
+-      };
+-      type = lib.types.attrsOf lib.types.anything;
+-    };
+   };
+ 
+   config = lib.mkIf cfg.enable {
+@@ -215,105 +172,98 @@ in
+         assertion = cfg.model != "";
+         message = "services.ds4: `model` must be set to a GGUF file path.";
+       }
+-      {
+-        assertion = cfg.kvDiskDir == null || staticUser || lib.hasPrefix "/var/lib/ds4" cfg.kvDiskDir;
+-        message = ''
+-          services.ds4: with the default dynamic user, `kvDiskDir` must be inside
+-          `/var/lib/ds4` (e.g. `/var/lib/ds4/kv`); set `services.ds4.user`/`group`
+-          to use an arbitrary path.
+-        '';
+-      }
+     ];
+ 
+-    # Ensure the ds4 package is available in the system closure (for manual use).
++    users.users.ds4 = lib.mkIf (cfg.user == "ds4") {
++      isSystemUser = true;
++      group = cfg.group;
++      extraGroups = [ "render" ];
++      home = "/var/lib/ds4";
 +    };
++    users.groups.ds4 = lib.mkIf (cfg.group == "ds4") { };
 +
-+    port = lib.mkOption {
-+      description = "TCP port the ds4-server HTTP API listens on.";
-+      default = 8000;
-+      type = lib.types.port;
-+    };
+     environment.systemPackages = [ cfg.package ];
+ 
+     systemd.services.ds4-server = {
+       description = "ds4-server — DwarfStar local inference HTTP API";
+-      documentation = [
+-        "https://github.com/antirez/ds4"
+-        "https://github.com/antirez/ds4#readme"
+-      ];
++      documentation = [ "https://github.com/antirez/ds4" ];
+ 
+       after = [ "network-online.target" ];
+       wants = [ "network-online.target" ];
+-      wantedBy = lib.optionals cfg.autoStart [ "multi-user.target" ];
++      wantedBy = [ "multi-user.target" ];
+ 
+       environment = cfg.environment;
+ 
+-      serviceConfig =
+-        lib.optionalAttrs staticUser {
+-          User = cfg.user;
+-          Group = cfg.group;
+-        }
+-        // {
+-          Type = "exec";
+-          DynamicUser = true;
+-          ExecStart = "${cfg.package}/bin/ds4-server ${serverArgs} ${lib.escapeShellArgs cfg.extraArgs}";
+-          WorkingDirectory = "/var/lib/ds4";
+-          StateDirectory = [ "ds4" ];
+-          ReadWritePaths = [ "/var/lib/ds4" ] ++ lib.optionals (cfg.kvDiskDir != null) [ cfg.kvDiskDir ];
+-
+-          Restart = "on-failure";
+-          RestartSec = 10;
+-          StartLimitBurst = 3;
+-
+-          CapabilityBoundingSet = [ "" ];
+-          DeviceAllow = [
+-            # CUDA
+-            # https://docs.nvidia.com/dgx/pdf/dgx-os-5-user-guide.pdf
+-            "char-nvidiactl"
+-            "char-nvidia-caps"
+-            "char-nvidia-frontend"
+-            "char-nvidia-uvm"
+-            # ROCm
+-            "char-drm"
+-            "char-fb"
+-            "char-kfd"
+-            # WSL (Windows Subsystem for Linux)
+-            "/dev/dxg"
+-          ];
+-          DevicePolicy = "closed";
+-          LockPersonality = true;
+-          MemoryDenyWriteExecute = true;
+-          NoNewPrivileges = true;
+-          PrivateDevices = false; # hides acceleration devices
+-          PrivateTmp = true;
+-          PrivateUsers = true;
+-          ProcSubset = "all"; # /proc/meminfo
+-          ProtectClock = true;
+-          ProtectControlGroups = true;
+-          ProtectHome = true;
+-          ProtectHostname = true;
+-          ProtectKernelLogs = true;
+-          ProtectKernelModules = true;
+-          ProtectKernelTunables = true;
+-          ProtectProc = "invisible";
+-          ProtectSystem = "strict";
+-          RemoveIPC = true;
+-          RestrictNamespaces = true;
+-          RestrictRealtime = true;
+-          RestrictSUIDSGID = true;
+-          RestrictAddressFamilies = [
+-            "AF_INET"
+-            "AF_INET6"
+-            "AF_UNIX"
+-          ];
+-          SupplementaryGroups = [ "render" ]; # for rocm to access /dev/dri/renderD* devices
+-          SystemCallArchitectures = "native";
+-          SystemCallFilter = [
+-            "@system-service @resources"
+-            "~@privileged"
+-          ];
+-          UMask = "0077";
+-        }
+-        // cfg.extraServiceConfig;
++      serviceConfig = {
++        User = cfg.user;
++        Group = cfg.group;
++        Type = "exec";
++        ExecStart = "${cfg.package}/bin/ds4-server ${serverArgs} ${lib.escapeShellArgs cfg.extraArgs}";
++        WorkingDirectory = "/var/lib/ds4";
++        StateDirectory = [ "ds4" ];
++        ReadWritePaths = lib.optional (cfg.kvDiskDir != null) cfg.kvDiskDir;
 +
-+    ctx = lib.mkOption {
-+      description = "Maximum context length (number of tokens).";
-+      default = 100000;
-+      example = 100000;
-+      type = lib.types.nullOr lib.types.int;
-+    };
++        Restart = "on-failure";
++        RestartSec = 10;
++        StartLimitBurst = 3;
 +
-+    threads = lib.mkOption {
-+      description = "Number of inference threads (default: CPU core count).";
-+      default = null;
-+      example = 16;
-+      type = lib.types.nullOr lib.types.int;
-+    };
-+
-+    batchSize = lib.mkOption {
-+      description = "Token batch size for prompt processing.";
-+      default = null;
-+      example = 512;
-+      type = lib.types.nullOr lib.types.int;
-+    };
-+
-+    kvDiskDir = lib.mkOption {
-+      description = ''
-+        Directory for KV cache disk offloading (persists across restarts).
-+
-+        With the default dynamic user, this must be a subdirectory of
-+        `/var/lib/ds4` (created automatically); a `user`/`group` must be set to
-+        use an arbitrary path.
-+      '';
-+      default = null;
-+      example = "/var/lib/ds4/kv";
-+      type = lib.types.nullOr lib.types.str;
-+    };
-+
-+    kvDiskSpaceMb = lib.mkOption {
-+      description = "Maximum disk space for KV cache offloading in MB.";
-+      default = null;
-+      example = 8192;
-+      type = lib.types.nullOr lib.types.int;
-+    };
-+
-+    noKvOffload = lib.mkOption {
-+      description = "Disable KV cache offloading to disk entirely.";
-+      default = false;
-+      type = lib.types.bool;
-+    };
-+
-+    cors = lib.mkOption {
-+      description = "Enable CORS headers for browser-based clients.";
-+      default = false;
-+      type = lib.types.bool;
-+    };
-+
-+    gpuDeviceIds = lib.mkOption {
-+      description = "GPU device IDs for multi-GPU inference (e.g. '0,1').";
-+      default = null;
-+      example = "0,1";
-+      type = lib.types.nullOr lib.types.str;
-+    };
-+
-+    environment = lib.mkOption {
-+      description = ''
-+        Extra environment variables for the ds4-server process. Useful for GPU
-+        backends — e.g. ROCm Strix Halo needs HSA_ENABLE_SDMA=0.
-+
-+        Example for ROCm on Strix Halo:
-+        `{ HSA_ENABLE_SDMA = "0"; }`
-+      '';
-+      default = { };
-+      example = {
-+        HSA_ENABLE_SDMA = "0";
-+      };
-+      type = lib.types.attrsOf lib.types.str;
-+    };
-+
-+    openFirewall = lib.mkOption {
-+      description = "Open the ds4-server port in the firewall.";
-+      default = false;
-+      type = lib.types.bool;
-+    };
-+
-+    autoStart = lib.mkOption {
-+      description = ''
-+        Whether to start ds4-server automatically at boot.
-+        Set to false to only start it on demand via `systemctl start ds4-server`.
-+      '';
-+      default = true;
-+      type = lib.types.bool;
-+    };
-+
-+    extraArgs = lib.mkOption {
-+      description = "Additional arguments to append to the ds4-server command line.";
-+      default = [ ];
-+      example = [
-+        "--no-mmap"
-+        "--log-format"
-+        "json"
-+      ];
-+      type = lib.types.listOf lib.types.str;
-+    };
-+
-+    extraServiceConfig = lib.mkOption {
-+      description = "Extra systemd service unit config (e.g. SupplementaryGroups, TimeoutStopSec).";
-+      default = { };
-+      example = {
-+        SupplementaryGroups = [
-+          "render"
-+          "video"
++        CapabilityBoundingSet = [ "" ];
++        DeviceAllow = [
++          # CUDA
++          # https://docs.nvidia.com/dgx/pdf/dgx-os-5-user-guide.pdf
++          "char-nvidiactl"
++          "char-nvidia-caps"
++          "char-nvidia-frontend"
++          "char-nvidia-uvm"
++          # ROCm
++          "char-drm"
++          "char-fb"
++          "char-kfd"
++          # WSL (Windows Subsystem for Linux)
++          "/dev/dxg"
 +        ];
-+        TimeoutStopSec = 120;
++        DevicePolicy = "closed";
++        LockPersonality = true;
++        MemoryDenyWriteExecute = true;
++        NoNewPrivileges = true;
++        PrivateDevices = false; # hides acceleration devices
++        PrivateTmp = true;
++        PrivateUsers = true;
++        ProcSubset = "all"; # /proc/meminfo
++        ProtectClock = true;
++        ProtectControlGroups = true;
++        ProtectHome = true;
++        ProtectHostname = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        ProtectProc = "invisible";
++        ProtectSystem = "strict";
++        RemoveIPC = true;
++        RestrictNamespaces = true;
++        RestrictRealtime = true;
++        RestrictSUIDSGID = true;
++        RestrictAddressFamilies = [
++          "AF_INET"
++          "AF_INET6"
++          "AF_UNIX"
++        ];
++        SupplementaryGroups = lib.optional (cfg.user != "ds4") "render";
++        SystemCallArchitectures = "native";
++        SystemCallFilter = [
++          "@system-service @resources"
++          "~@privileged"
++        ];
++        UMask = "0077";
 +      };
-+      type = lib.types.attrsOf lib.types.anything;
+     };
+ 
+-    systemd.tmpfiles.rules = lib.mkIf staticUser (
+-      (lib.optional (cfg.kvDiskDir != null) "d ${cfg.kvDiskDir} 0700 ${cfg.user} ${cfg.group} - -")
+-      ++ (lib.optional (lib.hasPrefix "/var/lib/ds4" cfg.model) "d /var/lib/ds4 0700 ${cfg.user} ${cfg.group} - -")
+-    );
++    systemd.tmpfiles.settings."10-ds4" = lib.optionalAttrs (cfg.kvDiskDir != null) {
++      ${cfg.kvDiskDir}.d = {
++        inherit (cfg) user group;
++        mode = "0700";
++      };
 +    };
-+  };
+ 
+     networking.firewall = lib.mkIf cfg.openFirewall { allowedTCPPorts = [ cfg.port ]; };
+   };
+diff --git a/pkgs/by-name/ds/ds4/package.nix b/pkgs/by-name/ds/ds4/package.nix
+index 86a448af55f4..2c6642822bea 100644
+--- a/pkgs/by-name/ds/ds4/package.nix
++++ b/pkgs/by-name/ds/ds4/package.nix
+@@ -4,7 +4,6 @@
+   fetchFromGitHub,
+   makeWrapper,
+   curl,
+-  cacert,
+   python3,
+   rocmPackages,
+   cudaPackages,
+@@ -18,7 +17,7 @@
+   # CUDA GPU arch, e.g. "sm_89". Defaults to the host platform's cudaPackages support
+   cudaArch ? null,
+ 
+-  # ROCm GPU target, e.g. "gfx1151". Defaults to the build host's detected GPU target
++  # ROCm GPU target, e.g. "gfx1151". Defaults to gfx1151 (Strix Halo).
+   rocmArch ? null,
+ }:
+ 
+@@ -52,15 +51,6 @@ let
+ 
+   rocmLibDirs = map (p: "${lib.getLib p}/lib") rocmInputs;
+   rocmLinkFlags = lib.concatStringsSep " " (map (d: "-L${d} -Wl,-rpath,${d}") rocmLibDirs);
+-  rocmIncludeFlags = lib.concatStringsSep " " (map (p: "-I${lib.getDev p}/include") rocmInputs);
+-
+-  cudaLibDirs = [
+-    "${lib.getLib cudaPackages.cuda_cudart}/lib"
+-    "${lib.getLib cudaPackages.libcublas}/lib"
+-  ];
+-  cudaLinkFlags = lib.concatStringsSep " " (
+-    map (d: "-L${d} -Xlinker -rpath -Xlinker ${d}") cudaLibDirs
+-  );
+ 
+   resolvedCudaArch =
+     if cudaArch != null then cudaArch else builtins.head (cudaPackages.flags.realArches or [ "sm_89" ]);
+@@ -86,43 +76,34 @@ let
+     .${backend};
+ 
+   backendMakeFlags =
+-    {
+-      cpu = [ ];
+-      rocm = [ "ROCM_ARCH=${resolvedRocmArch}" ];
+-      cuda = [
+-        "NVCC=${lib.getExe' cudaPackages.cuda_nvcc "nvcc"}"
+-        "CUDA_HOME=${cudaPackages.cuda_nvcc}"
+-        "CUDA_ARCH=${resolvedCudaArch}"
+-      ];
+-    }
+-    .${backend};
+-
+-  backendMakeFlagsArray =
+     {
+       cpu = [ ];
+       rocm = [
+-        "ROCM_CFLAGS=-O3 -ffast-math -g -fno-finite-math-only -pthread -D__HIP_PLATFORM_AMD__ -Wno-unused-command-line-argument --offload-arch=${resolvedRocmArch} ${rocmIncludeFlags}"
++        "ROCM_ARCH=${resolvedRocmArch}"
++        # Keep the upstream Makefile flags and add the ROCm store paths. hipcc
++        # drives an unwrapped clang, so it needs explicit include paths and rpaths.
++        "ROCM_CFLAGS=-O3 -ffast-math -g -fno-finite-math-only -pthread -D__HIP_PLATFORM_AMD__ -Wno-unused-command-line-argument --offload-arch=$(ROCM_ARCH) ${
++          lib.concatMapStringsSep " " (p: "-I${lib.getDev p}/include") rocmInputs
++        }"
+         "ROCM_LDLIBS=-lm -pthread ${rocmLinkFlags} -lhipblas -lhipblaslt -lrocblas"
+       ];
+       cuda = [
+-        # Replace upstream's hardcoded paths with the nixpkgs cudart/cublas store paths.
+-        "NVCCFLAGS=-O3 -g -lineinfo --use_fast_math $(NVCC_ARCH_FLAGS)${
+-          lib.optionalString (marchFlag != "") " -Xcompiler ${marchFlag}"
+-        } -Xcompiler -pthread"
+-        "CUDA_LDLIBS=-lm -Xcompiler -pthread ${cudaLinkFlags} -lcudart -lcublas"
++        "NVCC=${lib.getExe' cudaPackages.cuda_nvcc "nvcc"}"
++        "CUDA_HOME=${cudaPackages.cuda_nvcc}"
++        "CUDA_ARCH=${resolvedCudaArch}"
+       ];
+     }
+     .${backend};
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ds4" + lib.optionalString (backend != "cpu") "-${backend}";
+-  version = "0-unstable-2026-09-16";
++  version = "0-unstable-2026-11-03";
+ 
+   src = fetchFromGitHub {
+     owner = "antirez";
+     repo = "ds4";
+-    rev = "8db1d1d155cb0400a86a86b9c62d0defb3a6148b";
+-    hash = "sha256-d0TRJH5/cNlDrgJy2i9eEUuSAlnka0BvxDXlXIwMwrE=";
++    rev = "b3f50180ec2c7324892be1f50bc83555ccb8d5e7";
++    hash = "sha256-XccxnYqo33w1mNZNAMFx/rdPhO57lxQ/oKPGSyxzh0E=";
+   };
+ 
+   __structuredAttrs = true;
+@@ -143,39 +124,41 @@ stdenv.mkDerivation (finalAttrs: {
+       cudaPackages.libcublas
+     ];
+ 
+-  makeFlags = [ "NATIVE_CPU_FLAG=${marchFlag}" ] ++ backendMakeFlags ++ backendMakeFlagsArray;
++  postPatch = lib.optionalString (backend == "cuda") ''
++    # The linker wrapper finds cudart and cublas through buildInputs.
++    # nvcc needs -Xcompiler for NATIVE_CPU_FLAG only when a CPU target is set.
++    substituteInPlace Makefile \
++      --replace-fail ' -L$(CUDA_HOME)/targets/sbsa-linux/lib -L$(CUDA_HOME)/lib64' "" \
++      --replace-fail '-Xcompiler $(NATIVE_CPU_FLAG) ' '$(if $(strip $(NATIVE_CPU_FLAG)),-Xcompiler $(NATIVE_CPU_FLAG) )'
++  '';
 +
-+  config = lib.mkIf cfg.enable {
-+    assertions = [
-+      {
-+        assertion = cfg.model != "";
-+        message = "services.ds4: `model` must be set to a GGUF file path.";
++  makeFlags = [ "NATIVE_CPU_FLAG=${marchFlag}" ] ++ backendMakeFlags;
+   buildFlags = [ buildTarget ];
+ 
+-  # CPU-runnable tests only; the GPU variants are validated on real hardware.
+   doCheck = backend == "cpu";
+-  checkPhase = ''
+-    runHook preCheck
+-    local flagsArray=()
+-    concatTo flagsArray makeFlags
+-    make "''${flagsArray[@]}" tests/test_layer_pack tests/test_gpu_args q4k-dot-test mxfp4-dot-test
++  # Upstream's full test target links GPU tests with nvcc on Linux.
++  checkTarget = "tests/test_layer_pack tests/test_gpu_args q4k-dot-test mxfp4-dot-test";
++  postCheck = ''
+     ./tests/test_layer_pack
+     ./tests/test_gpu_args
+     ./ds4-eval --self-test-extractors
+-    runHook postCheck
+   '';
+ 
+   installPhase = ''
+     runHook preInstall
+     install -Dm755 -t "$out/bin" ds4 ds4-server ds4-bench ds4-eval ds4-agent
++    install -Dm644 -t "$out/libexec/ds4" gguf-tools/merge_deepseek41_shards.py
+ 
+-    # Wrap upstream's GGUF downloader as `ds4-download-model`, patching its
+-    # project-root detection to use $DS4_HOME (default: cwd) instead of the
+-    # read-only store path that `dirname $0` resolves to.
++    # Upstream downloads beside the installed script in the read-only store.
++    # Use $DS4_HOME, falling back to the working directory.
+     install -Dm755 download_model.sh "$out/bin/ds4-download-model"
+     substituteInPlace "$out/bin/ds4-download-model" \
+       --replace-fail 'ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)' 'ROOT=''${DS4_HOME:-$PWD}' \
++      --replace-fail '$ROOT/gguf-tools/merge_deepseek41_shards.py' "$out/libexec/ds4/merge_deepseek41_shards.py" \
+       --replace-warn './download_model.sh' 'ds4-download-model'
+     runHook postInstall
+   '';
+ 
+-  # `ds4-download-model` shells out to curl (and optionally the `hf` CLI for the
+-  # huge PRO files); make curl available and point it at a CA bundle if the
+-  # environment doesn't already set one.
+   postFixup = ''
+     wrapProgram "$out/bin/ds4-download-model" \
+       --prefix PATH : ${
+@@ -183,12 +166,10 @@ stdenv.mkDerivation (finalAttrs: {
+           curl
+           pythonEnv
+         ]
+-      } \
+-      --set-default SSL_CERT_FILE ${cacert}/etc/ssl/certs/ca-bundle.crt
 +      }
-+      {
-+        assertion = cfg.kvDiskDir == null || staticUser || lib.hasPrefix "/var/lib/ds4" cfg.kvDiskDir;
-+        message = ''
-+          services.ds4: with the default dynamic user, `kvDiskDir` must be inside
-+          `/var/lib/ds4` (e.g. `/var/lib/ds4/kv`); set `services.ds4.user`/`group`
-+          to use an arbitrary path.
-+        '';
-+      }
-+    ];
-+
-+    # Ensure the ds4 package is available in the system closure (for manual use).
-+    environment.systemPackages = [ cfg.package ];
-+
-+    systemd.services.ds4-server = {
-+      description = "ds4-server — DwarfStar local inference HTTP API";
-+      documentation = [
-+        "https://github.com/antirez/ds4"
-+        "https://github.com/antirez/ds4#readme"
-+      ];
-+
-+      after = [ "network-online.target" ];
-+      wants = [ "network-online.target" ];
-+      wantedBy = lib.optionals cfg.autoStart [ "multi-user.target" ];
-+
-+      environment = cfg.environment;
-+
-+      serviceConfig =
-+        lib.optionalAttrs staticUser {
-+          User = cfg.user;
-+          Group = cfg.group;
-+        }
-+        // {
-+          Type = "exec";
-+          DynamicUser = true;
-+          ExecStart = "${cfg.package}/bin/ds4-server ${serverArgs} ${lib.escapeShellArgs cfg.extraArgs}";
-+          WorkingDirectory = "/var/lib/ds4";
-+          StateDirectory = [ "ds4" ];
-+          ReadWritePaths = [ "/var/lib/ds4" ] ++ lib.optionals (cfg.kvDiskDir != null) [ cfg.kvDiskDir ];
-+
-+          Restart = "on-failure";
-+          RestartSec = 10;
-+          StartLimitBurst = 3;
-+
-+          CapabilityBoundingSet = [ "" ];
-+          DeviceAllow = [
-+            # CUDA
-+            # https://docs.nvidia.com/dgx/pdf/dgx-os-5-user-guide.pdf
-+            "char-nvidiactl"
-+            "char-nvidia-caps"
-+            "char-nvidia-frontend"
-+            "char-nvidia-uvm"
-+            # ROCm
-+            "char-drm"
-+            "char-fb"
-+            "char-kfd"
-+            # WSL (Windows Subsystem for Linux)
-+            "/dev/dxg"
-+          ];
-+          DevicePolicy = "closed";
-+          LockPersonality = true;
-+          MemoryDenyWriteExecute = true;
-+          NoNewPrivileges = true;
-+          PrivateDevices = false; # hides acceleration devices
-+          PrivateTmp = true;
-+          PrivateUsers = true;
-+          ProcSubset = "all"; # /proc/meminfo
-+          ProtectClock = true;
-+          ProtectControlGroups = true;
-+          ProtectHome = true;
-+          ProtectHostname = true;
-+          ProtectKernelLogs = true;
-+          ProtectKernelModules = true;
-+          ProtectKernelTunables = true;
-+          ProtectProc = "invisible";
-+          ProtectSystem = "strict";
-+          RemoveIPC = true;
-+          RestrictNamespaces = true;
-+          RestrictRealtime = true;
-+          RestrictSUIDSGID = true;
-+          RestrictAddressFamilies = [
-+            "AF_INET"
-+            "AF_INET6"
-+            "AF_UNIX"
-+          ];
-+          SupplementaryGroups = [ "render" ]; # for rocm to access /dev/dri/renderD* devices
-+          SystemCallArchitectures = "native";
-+          SystemCallFilter = [
-+            "@system-service @resources"
-+            "~@privileged"
-+          ];
-+          UMask = "0077";
-+        }
-+        // cfg.extraServiceConfig;
-+    };
-+
-+    systemd.tmpfiles.rules = lib.mkIf staticUser (
-+      (lib.optional (cfg.kvDiskDir != null) "d ${cfg.kvDiskDir} 0700 ${cfg.user} ${cfg.group} - -")
-+      ++ (lib.optional (lib.hasPrefix "/var/lib/ds4" cfg.model) "d /var/lib/ds4 0700 ${cfg.user} ${cfg.group} - -")
-+    );
-+
-+    networking.firewall = lib.mkIf cfg.openFirewall { allowedTCPPorts = [ cfg.port ]; };
-+  };
-+}
+   '';
+ 
+-  # Only the CPU variant is guaranteed to run without a GPU/device present, so
+-  # restrict the smoke check to it. GPU variants are validated on real hardware.
++  # Only the CPU variant can run without a GPU
+   doInstallCheck = backend == "cpu";
+   installCheckPhase = ''
+     runHook preInstallCheck
+@@ -196,8 +177,7 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstallCheck
+   '';
+ 
+-  # Keep the package current automatically: upstream has no releases, so the
+-  # r-ryantm update bot bumps the pin to the latest `main` commit on every run.
++  # Upstream does not make releases.
+   passthru.updateScript = unstableGitUpdater {
+     branch = "main";
+     hardcodeZeroVersion = true;
