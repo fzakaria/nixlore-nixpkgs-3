@@ -1,67 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/22] ocamlPackages.ocamlscript: enable strictDeps, structuredAttrs, modernize
-Date: Sat, 19 Dec 2026 22:52:33 +0000
-Message-ID: <604836.patch.2da26d713db9@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/22] ocamlPackages.mldoc: enable structuredAttrs
+Date: Sat, 19 Dec 2026 22:52:34 +0000
+Message-ID: <604836.patch.40c9804153f4@nixpkgs.nixlore.dev>
 In-Reply-To: <604836@nixpkgs.nixlore.dev>
 References: <604836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604836/commits/2da26d713db91f37e7feabeb6cb091f3c5582713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604836/commits/40c9804153f4b841745f79f895b1e9958da64826
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219225233.fZk3c80MUcbej1aboDRbrM1GX7qQRjh0gazJdDranEs@z>
 
 ---
- .../development/tools/ocaml/ocamlscript/default.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ pkgs/development/ocaml-modules/mldoc/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/tools/ocaml/ocamlscript/default.nix b/pkgs/development/tools/ocaml/ocamlscript/default.nix
-index 0c2084630dee..f313bca33520 100644
---- a/pkgs/development/tools/ocaml/ocamlscript/default.nix
-+++ b/pkgs/development/tools/ocaml/ocamlscript/default.nix
-@@ -6,13 +6,14 @@
-   findlib,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "ocaml${ocaml.version}-ocamlscript";
-   version = "3.0.0";
-+
-   src = fetchFromGitHub {
-     owner = "mjambon";
-     repo = "ocamlscript";
--    rev = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     sha256 = "sha256:10xz8jknlmcgnf233nahd04q98ijnxpijhpvb8hl7sv94dgkvpql";
-   };
- 
-@@ -21,6 +22,8 @@ stdenv.mkDerivation rec {
-     findlib
+diff --git a/pkgs/development/ocaml-modules/mldoc/default.nix b/pkgs/development/ocaml-modules/mldoc/default.nix
+index 1b77564ce600..3fa6e589f4dd 100644
+--- a/pkgs/development/ocaml-modules/mldoc/default.nix
++++ b/pkgs/development/ocaml-modules/mldoc/default.nix
+@@ -61,6 +61,8 @@ buildDunePackage (finalAttrs: {
+     xmlm
    ];
- 
-+  strictDeps = true;
-+
-   patches = [ ./Makefile.patch ];
- 
-   buildFlags = [ "PREFIX=$(out)" ];
-@@ -29,8 +32,10 @@ stdenv.mkDerivation rec {
-   preInstall = "mkdir -p $out/bin";
-   createFindlibDestdir = true;
  
 +  __structuredAttrs = true;
 +
    meta = {
--    inherit (src.meta) homepage;
-+    inherit (finalAttrs.src.meta) homepage;
-     license = lib.licenses.boost;
-     inherit (ocaml.meta) platforms;
-     description = "Natively-compiled OCaml scripts";
-@@ -38,4 +43,4 @@ stdenv.mkDerivation rec {
-     mainProgram = "ocamlscript";
-     broken = !(lib.versionAtLeast ocaml.version "4.08");
-   };
--}
-+})
+     homepage = "https://github.com/logseq/mldoc";
+     description = "Another Emacs Org-mode and Markdown parser";
