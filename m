@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfilezilla: 0.60.0 -> 0.60.1
-Date: Sat, 19 Dec 2026 11:27:36 +0000
-Message-ID: <604520.merged.1797679656@nixpkgs.nixlore.dev>
-In-Reply-To: <604520@nixpkgs.nixlore.dev>
-References: <604520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kimai: 2.73.0 -> 2.76.0
+Date: Sat, 19 Dec 2026 11:27:52 +0000
+Message-ID: <598983.c7866148502@nixpkgs.nixlore.dev>
+In-Reply-To: <598983@nixpkgs.nixlore.dev>
+References: <598983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604520
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598983#issuecomment-7866148502
+X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c853b13a5a774da0d1f83663d258fe424768b2d.
+@NixOS/nixpkgs-merge-bot merge
