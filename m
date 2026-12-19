@@ -1,10 +1,12 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-lovelace-modules.weather-radar-card: 4.0.0 -> 4.1.0
-Date: Sat, 19 Dec 2026 18:28:45 +0000
-Message-ID: <604752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.weather-radar-card: 4.0.0 -> 4.1.0
+Date: Sat, 19 Dec 2026 18:28:46 +0000
+Message-ID: <604752.patch.a188f47b32eb@nixpkgs.nixlore.dev>
+In-Reply-To: <604752@nixpkgs.nixlore.dev>
+References: <604752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604752/commits/a188f47b32ebdd1a1dc0a6defe8f608bd2c58bd2
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,36 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/jpettitt/weather-radar-card/compare/v4.0.0...v4.1.0
 
 Changelog: https://github.com/jpettitt/weather-radar-card/blob/refs/tags/v4.1.0/CHANGELOG.md
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604752
-base-commit: 115bd4e39f0e042b3d537164c123a49bf9b84c52
+ .../custom-lovelace-modules/weather-radar-card/package.nix  | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix
+index f942a641ce09..711a901fceb8 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix
+@@ -7,13 +7,13 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "weather-radar-card";
+-  version = "4.0.0";
++  version = "4.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jpettitt";
+     repo = "weather-radar-card";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-bt757cl8S3rPQbZbcCj2Icxm+ojtlCeaj3xBX/j4xi8=";
++    hash = "sha256-WLyJxhllJ/Wbe6LDOkQsq+xPR2rLrKyp82QZgbicYhE=";
+   };
+ 
+   postPatch = ''
+@@ -23,7 +23,7 @@ buildNpmPackage (finalAttrs: {
+ 
+   npmDepsFetcherVersion = 2;
+   npmFlags = [ "--legacy-peer-deps" ];
+-  npmDepsHash = "sha256-pTs3PrXipuoJWAhCFx8I/diprSkl3o0wwbQmNIkuaSE=";
++  npmDepsHash = "sha256-3ic2FFq58f6T0FhNHFWB+sbdqx5+1MzbZ7EGxM6Vmms=";
+ 
+   installPhase = ''
+     runHook preInstall
