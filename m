@@ -1,15 +1,27 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pnpm_11: 11.27.0 -> 11.29.1
-Date: Sat, 19 Dec 2026 22:55:30 +0000
-Message-ID: <604673.c7876220725@nixpkgs.nixlore.dev>
-In-Reply-To: <604673@nixpkgs.nixlore.dev>
-References: <604673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snowflake-cli: 3.33.0 -> 3.35.0
+Date: Sat, 19 Dec 2026 22:55:55 +0000
+Message-ID: <598869.c7876226188@nixpkgs.nixlore.dev>
+In-Reply-To: <598869@nixpkgs.nixlore.dev>
+References: <598869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604673#issuecomment-7876220725
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598869#issuecomment-7876226188
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently running nixpkgs-review with invalidated fetcher derivation hashes for all fetchers. This includes a partial set of the fixups from #569968
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 598869 --checkout commit`
+Commit: `27100111bf680c3ea906cffe45b871090d67c545`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- snowflake-cli
