@@ -1,31 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/22] ocamlPackages.mldoc: enable structuredAttrs
-Date: Sat, 19 Dec 2026 22:52:34 +0000
-Message-ID: <604836.patch.40c9804153f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/22] ocamlPackages.ocsigen_server: enable structuredAttrs
+Date: Sat, 19 Dec 2026 22:52:35 +0000
+Message-ID: <604836.patch.ebb8b93bedef@nixpkgs.nixlore.dev>
 In-Reply-To: <604836@nixpkgs.nixlore.dev>
 References: <604836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604836/commits/40c9804153f4b841745f79f895b1e9958da64826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604836/commits/ebb8b93bedef911a8bb2c1b608621b599ecbd1ca
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/mldoc/default.nix | 2 ++
+ pkgs/development/ocaml-modules/ocsigen-server/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/ocaml-modules/mldoc/default.nix b/pkgs/development/ocaml-modules/mldoc/default.nix
-index 1b77564ce600..3fa6e589f4dd 100644
---- a/pkgs/development/ocaml-modules/mldoc/default.nix
-+++ b/pkgs/development/ocaml-modules/mldoc/default.nix
-@@ -61,6 +61,8 @@ buildDunePackage (finalAttrs: {
-     xmlm
-   ];
+diff --git a/pkgs/development/ocaml-modules/ocsigen-server/default.nix b/pkgs/development/ocaml-modules/ocsigen-server/default.nix
+index 02ef32c643cf..7ab131788b28 100644
+--- a/pkgs/development/ocaml-modules/ocsigen-server/default.nix
++++ b/pkgs/development/ocaml-modules/ocsigen-server/default.nix
+@@ -101,6 +101,8 @@ buildDunePackage (finalAttrs: {
+ 
+   dontPatchShebangs = true;
  
 +  __structuredAttrs = true;
 +
    meta = {
-     homepage = "https://github.com/logseq/mldoc";
-     description = "Another Emacs Org-mode and Markdown parser";
+     homepage = "http://ocsigen.org/ocsigenserver/";
+     description = "Full featured Web server";
