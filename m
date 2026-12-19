@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nil" <93416656+nil-vr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] paho-mqtt-cpp: 1.6.0 -> 1.7.0
-Date: Sat, 19 Dec 2026 09:40:17 +0000
-Message-ID: <604580.patch.159688b2f15d@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] steam: set GBM_BACKENDS_PATH
+Date: Sat, 19 Dec 2026 09:40:18 +0000
+Message-ID: <604580.patch.dbcd1a2afc57@nixpkgs.nixlore.dev>
 In-Reply-To: <604580@nixpkgs.nixlore.dev>
 References: <604580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/159688b2f15d3c5c7261bc1b65aa22b8b8ab2c92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/dbcd1a2afc577bceedd32609dcd1a79a5da08b09
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pa/paho-mqtt-cpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/st/steam/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/pa/paho-mqtt-cpp/package.nix b/pkgs/by-name/pa/paho-mqtt-cpp/package.nix
-index 1a82577b9e65..86c44e3af4d7 100644
---- a/pkgs/by-name/pa/paho-mqtt-cpp/package.nix
-+++ b/pkgs/by-name/pa/paho-mqtt-cpp/package.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/by-name/st/steam/package.nix b/pkgs/by-name/st/steam/package.nix
+index 0048f5a73d0a..d6dcc756c7ff 100644
+--- a/pkgs/by-name/st/steam/package.nix
++++ b/pkgs/by-name/st/steam/package.nix
+@@ -110,6 +110,7 @@ let
+           export __EGL_VENDOR_LIBRARY_DIRS=/run/opengl-driver/share/glvnd/egl_vendor.d:/run/opengl-driver-32/share/glvnd/egl_vendor.d
+           export LIBVA_DRIVERS_PATH=/run/opengl-driver/lib/dri:/run/opengl-driver-32/lib/dri
+           export VDPAU_DRIVER_PATH=/run/opengl-driver/lib/vdpau:/run/opengl-driver-32/lib/vdpau
++          export GBM_BACKENDS_PATH=/run/opengl-driver/lib/gbm:/run/opengl-driver-32/lib/gbm
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "paho.mqtt.cpp";
--  version = "1.6.0";
-+  version = "1.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "eclipse-paho";
-     repo = "paho.mqtt.cpp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WpuI0BPGPCuV1riviUGy2CLshW0RSVIxcjgFmmH2SqA=";
-+    hash = "sha256-BZJKcER5pXLtC4lW2a37U63paGbHrRPMwIQxabN3wVM=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+           # Redirect /etc/localtime to our faked location in /usr/share to make pressure-vessel happy
+           # See: https://gitlab.steamos.cloud/steamrt/steam-runtime-tools/-/blob/be8ef5fae5ce14e13c18b255a793a2be8ab03ee5/pressure-vessel/runtime.c#L4183-4245
