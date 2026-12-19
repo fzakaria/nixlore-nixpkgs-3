@@ -1,30 +1,17 @@
-From: "AhmedAmrNabil" <ahmedamr24680@gmail.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openrgb-with-all-plugins: add openrgb-plugin-visualmap
-Date: Sat, 19 Dec 2026 13:09:34 +0000
-Message-ID: <604648.patch.83ba565953da@nixpkgs.nixlore.dev>
-In-Reply-To: <604648@nixpkgs.nixlore.dev>
-References: <604648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openldap: fix static Cyrus SASL linking
+Date: Sat, 19 Dec 2026 13:26:06 +0000
+Message-ID: <569524.r6423893983@nixpkgs.nixlore.dev>
+In-Reply-To: <569524@nixpkgs.nixlore.dev>
+References: <569524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604648/commits/83ba565953daf3887c58b688c9a7d3bfb55677b4
-X-GitHub-Login: AhmedAmrNabil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569524#pullrequestreview-6423893983
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+Changes requested.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 399c3cb87b32..9cd56c0c9022 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2270,6 +2270,7 @@ with pkgs;
-   openrgb-with-all-plugins = openrgb.withPlugins [
-     openrgb-plugin-effects
-     openrgb-plugin-hardwaresync
-+    openrgb-plugin-visualmap
-   ];
- 
-   openscadPackages = lib.recurseIntoAttrs (callPackage ../top-level/openscad-packages.nix { });
+The diff looks good to me. Note that since you opened this PR, [policy on LLM-usage](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#use-of-llm-output-in-prose) has changed. If you can update accordingly, I can test and approve.
