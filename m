@@ -1,41 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/52] home-assistant-custom-components.solax_modbus: 2026.11.04 -> 2026.12.01
-Date: Sat, 19 Dec 2026 22:24:10 +0000
-Message-ID: <604828.patch.41159d0ed4c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/52] home-assistant-custom-components.philips-sonicare-ble: 0.38.2 -> 0.39.0
+Date: Sat, 19 Dec 2026 22:24:11 +0000
+Message-ID: <604828.patch.588c426cbff6@nixpkgs.nixlore.dev>
 In-Reply-To: <604828@nixpkgs.nixlore.dev>
 References: <604828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/41159d0ed4c3f1daee1217ac9b106ef833aa5a8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/588c426cbff6e4ce000cd50f2bf61491f282c6c0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/wills106/homeassistant-solax-modbus/compare/2026.11.04...2026.12.01
+Diff: https://github.com/mtheli/philips_sonicare_ble/compare/v0.38.2...v0.39.0
 
-Changelog: https://github.com/wills106/homeassistant-solax-modbus/releases/tag/2026.12.01
+Changelog: https://github.com/mtheli/philips_sonicare_ble/releases/tag/v0.39.0
 ---
- .../home-assistant/custom-components/solax_modbus/package.nix | 4 ++--
+ .../custom-components/philips-sonicare-ble/package.nix        | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/solax_modbus/package.nix b/pkgs/servers/home-assistant/custom-components/solax_modbus/package.nix
-index ee04e349d680..290282050742 100644
---- a/pkgs/servers/home-assistant/custom-components/solax_modbus/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/solax_modbus/package.nix
-@@ -9,13 +9,13 @@
- buildHomeAssistantComponent rec {
-   owner = "wills106";
-   domain = "solax_modbus";
--  version = "2026.11.04";
-+  version = "2026.12.01";
+diff --git a/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix b/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix
+index 77749f26032a..ce53585029e4 100644
+--- a/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix
+@@ -10,13 +10,13 @@
+ buildHomeAssistantComponent (finalAttrs: {
+   owner = "mtheli";
+   domain = "philips_sonicare_ble";
+-  version = "0.38.2";
++  version = "0.39.0";
  
    src = fetchFromGitHub {
-     owner = "wills106";
-     repo = "homeassistant-solax-modbus";
-     tag = version;
--    hash = "sha256-sHT8h/vOTD/Y730An/3OpfWB8ZghZ/78F528IZodTUI=";
-+    hash = "sha256-O0EVX8UFmCHvoiH/HA9WplA08BztSLVKP5MD+NibXJY=";
+     inherit (finalAttrs) owner;
+     repo = "philips_sonicare_ble";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-nk78svIonb9/UnpVv4leFsFzS9FP5dHFm8zCpBcqHjc=";
++    hash = "sha256-uZ5lyc6R65qRqtw0Biy8gjnfwo0zn8pZ3aqUcDqh758=";
    };
  
-   ignoreVersionRequirement = [
+   nativeCheckInputs = [
