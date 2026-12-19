@@ -1,24 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.grpcio: 1.86.0 -> 1.86.1
-Date: Sat, 19 Dec 2026 23:06:29 +0000
-Message-ID: <604844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] treewide: link Cargo.lock from finalAttrs
+Date: Sat, 19 Dec 2026 23:08:46 +0000
+Message-ID: <604845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604844
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604845
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219230629.0B4aPWuPhawgRFiXHP3ZIwdkfwwddzxEWTUjxy199kY@z>
+Message-ID: <20261219230846._j0gQPSE9qeW899lBF2bZAZIV7lHyx6UolLjNM7DJWs@z>
 
-Changelog: https://github.com/grpc/grpc/releases/tag/v1.86.1
+should be 0 rebuilds
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
@@ -48,5 +48,5 @@ Changelog: https://github.com/grpc/grpc/releases/tag/v1.86.1
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604844
-base-commit: 571bbae4a06397ba4b2ddf3ca4dbe16ad26db37f
+GitHub: https://github.com/NixOS/nixpkgs/pull/604845
+base-commit: 47b51ff9c2b1853bca80679b3b7c76f3a7c54873
