@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python3Packages.mypy-boto3-ecs: 1.45.0 -> 1.45.2
-Date: Sat, 19 Dec 2026 09:39:26 +0000
-Message-ID: <604580.patch.cb062663eb2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python3Packages.mypy-boto3-gamelift: 1.45.0 -> 1.45.3
+Date: Sat, 19 Dec 2026 09:39:27 +0000
+Message-ID: <604580.patch.e342e2a7741b@nixpkgs.nixlore.dev>
 In-Reply-To: <604580@nixpkgs.nixlore.dev>
 References: <604580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/cb062663eb2cf1673ad96830f243283a8799eafa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/e342e2a7741b73c4adad64aff9beadc44a240545
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 7deff7d248cf..e8dd3c06d171 100644
+index e8dd3c06d171..b4bdab6bf29f 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -459,8 +459,8 @@ in
-       "sha256-X5/ZH0z3WYqw1BWIp9+Uuvx98+yaIOTvMhf4ZDH68/s=";
+@@ -559,8 +559,8 @@ in
+       "sha256-/wJF7u8KwwgBt48LHqGZdl/JdTqS0ZMRruRrnrpx+Ww=";
  
-   mypy-boto3-ecs =
--    buildMypyBoto3Package "ecs" "1.45.0"
--      "sha256-tzMaCyi3ImWLYYw404ogUd/Dw0TFmS9u3XSED/7LAh4=";
-+    buildMypyBoto3Package "ecs" "1.45.2"
-+      "sha256-i5o3tHJMdFt0upiShryUp9Ii+cy1qBqvlvYlW1VsYDs=";
+   mypy-boto3-gamelift =
+-    buildMypyBoto3Package "gamelift" "1.45.0"
+-      "sha256-Y60dGd6TWXjW+Ce4gDtqgI7lL1prVMp6ZxzcC6xZBX0=";
++    buildMypyBoto3Package "gamelift" "1.45.3"
++      "sha256-ANRbSNQBpmfSLtItH0+epmBOEYfr6XPFGCOTBl+ojUU=";
  
-   mypy-boto3-efs =
-     buildMypyBoto3Package "efs" "1.45.0"
+   mypy-boto3-glacier =
+     buildMypyBoto3Package "glacier" "1.45.0"
