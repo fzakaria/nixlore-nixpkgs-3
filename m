@@ -1,64 +1,23 @@
-From: "Logan Devine" <logan@zirco.dev>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mautrix-slack: use goolm, drop libolm support
-Date: Wed, 16 Dec 2026 18:23:37 +0000
-Message-ID: <603324.patch.8e92826b5f64@nixpkgs.nixlore.dev>
-In-Reply-To: <603324@nixpkgs.nixlore.dev>
-References: <603324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mautrix-signal: 26.11 -> 26.12, use goolm by default; libsignal-ffi: 0.106.1 -> 0.109.3
+Date: Sat, 19 Dec 2026 17:37:49 +0000
+Message-ID: <603319.rc4989091820@nixpkgs.nixlore.dev>
+In-Reply-To: <603319.patch.3b14adb16cd2@nixpkgs.nixlore.dev>
+References: <603319@nixpkgs.nixlore.dev> <603319.patch.3b14adb16cd2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603324/commits/8e92826b5f641ac8a43a13d0eae579347ac13e57
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603319#discussion_r4989091820
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219173749.CHxrxm8MA6iAWmUG1isEI2oXM7Ui1pDZvwMI5bG1378@z>
 
----
- doc/release-notes/rl-2705.section.md      |  2 ++
- pkgs/by-name/ma/mautrix-slack/package.nix | 10 ----------
- 2 files changed, 2 insertions(+), 10 deletions(-)
+> diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+> @@ -41,6 +41,8 @@
+>    - On kernels before 6.3, `nitro-tpm-attest` also needs `/dev/tpm0`, and `TPM_DEVICE` now only sets the path of this device.
+>    - `nitro-tpm-attest` now exits with 75 instead of 1 on temporary failures, such as too little NV memory.
+>  
+> +- `mautrix-signal` has been updated to 26.12, which now builds with goolm by default, and the `withGoolm` argument was removed.
 
-diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index 0325004f6add..a1c86073401d 100644
---- a/doc/release-notes/rl-2705.section.md
-+++ b/doc/release-notes/rl-2705.section.md
-@@ -59,6 +59,8 @@
- - The default Android NDK version has been raised to 30, and the default SDK version to 37.
-   NDK 27 has been removed, as it is end‐of‐life.
- 
-+- `mautrix-slack` has been updated, which now builds with goolm by default, and the `withGoolm` argument was removed.
-+
- - `python3Packages.icalendar` 7.3.2 parses strings passed to `Component.from_ical()` as calendar data. To read a file, pass a `pathlib.Path` object.
-   See the [upstream changelog](https://github.com/PyCalendar/icalendar/blob/v7.3.2/CHANGES.rst#731-2026-11-20).
- 
-diff --git a/pkgs/by-name/ma/mautrix-slack/package.nix b/pkgs/by-name/ma/mautrix-slack/package.nix
-index 588309f54178..ceceaa56f900 100644
---- a/pkgs/by-name/ma/mautrix-slack/package.nix
-+++ b/pkgs/by-name/ma/mautrix-slack/package.nix
-@@ -2,17 +2,10 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
--  olm,
-   nix-update-script,
-   versionCheckHook,
-   testers,
-   mautrix-slack,
--  # This option enables the use of an experimental pure-Go implementation of
--  # the Olm protocol instead of libolm for end-to-end encryption. Using goolm
--  # is not recommended by the mautrix developers, but they are interested in
--  # people trying it out in non-production-critical environments and reporting
--  # any issues they run into.
--  withGoolm ? false,
- }:
- buildGoModule (finalAttrs: {
-   pname = "mautrix-slack";
-@@ -28,9 +21,6 @@ buildGoModule (finalAttrs: {
- 
-   vendorHash = "sha256-0zCakzqQUvgGI4WjEz3PcgTJlhbSiQZC/+j3liwRa+s=";
- 
--  buildInputs = lib.optional (!withGoolm) olm;
--  tags = lib.optional (!withGoolm) "libolm";
--
-   # These tests call slackBlocksToMatrix with a context that has no user login,
-   # but GetMentionedMessageURL unconditionally type-asserts it from the context.
-   # Upstream's CI never runs `go test`, so the test remains broken.
+I'd suggest to just leave out the version, this is going to change immediately anyways.
