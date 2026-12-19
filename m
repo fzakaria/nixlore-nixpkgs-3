@@ -1,51 +1,36 @@
-From: "nolith" <nolith@users.noreply.github.com>
+From: "Ari Sosnovsky" <ariel@sosnovsky.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] ds4: add metal backend
-Date: Sat, 19 Dec 2026 07:40:41 +0000
-Message-ID: <604559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] maintainers: add asosnovsky
+Date: Sat, 19 Dec 2026 07:40:42 +0000
+Message-ID: <604559.patch.e94e8ff69d86@nixpkgs.nixlore.dev>
+In-Reply-To: <604559@nixpkgs.nixlore.dev>
+References: <604559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604559/commits/e94e8ff69d8618ffdafed6bd671c2f572f0acc50
 X-GitHub-Login: nolith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This builds on top of https://github.com/NixOS/nixpkgs/pull/565378 to add support for the metal backend on aarch64-darwin.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Delta (self-hosted deepseek)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604559
-base-commit: 6a2ac0314d4c86bd7d0c808eaf2379fc52fab336
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0b598019aeee..63f5fcd126c6 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2800,6 +2800,12 @@
+     name = "skye";
+     matrix = "@fox:skye.pet";
+   };
++  asosnovsky = {
++    email = "ariel@sosnovsky.ca";
++    github = "asosnovsky";
++    githubId = 7451445;
++    name = "Ari Sosnovsky";
++  };
+   aspauldingcode = {
+     email = "aspauldingcode@gmail.com";
+     github = "aspauldingcode";
