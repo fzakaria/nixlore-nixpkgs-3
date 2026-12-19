@@ -1,27 +1,19 @@
-From: "yaaaarn" <yaaaarn@users.noreply.github.com>
+From: "abus-sh" <abus-sh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tangled-tg: init at 0.14.0
-Date: Sat, 19 Dec 2026 17:42:16 +0000
-Message-ID: <604735.c7871696702@nixpkgs.nixlore.dev>
-In-Reply-To: <604735@nixpkgs.nixlore.dev>
-References: <604735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] cogfly: 1.2.5 -> 1.3.1
+Date: Sat, 19 Dec 2026 17:42:43 +0000
+Message-ID: <604723.r6425315763@nixpkgs.nixlore.dev>
+In-Reply-To: <604723@nixpkgs.nixlore.dev>
+References: <604723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604735#issuecomment-7871696702
-X-GitHub-Login: yaaaarn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604723#pullrequestreview-6425315763
+X-GitHub-Login: abus-sh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I have confirmed that this builds, runs, and works on my machine.
 
-Command: `nixpkgs-review pr 604735`
-Commit: `91f3411c4b38de068689768841874f307b7a87da`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- tangled-tg
+Reviewed-by: abus-sh <abus-sh@users.noreply.github.com>
