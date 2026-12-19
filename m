@@ -1,71 +1,15 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsStatic: preserve the MinGW target triple and toolchain
-Date: Sat, 19 Dec 2026 17:36:00 +0000
-Message-ID: <604739.patch.6890a9d8abc2@nixpkgs.nixlore.dev>
-In-Reply-To: <604739@nixpkgs.nixlore.dev>
-References: <604739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shell-mommy: init at unstable-2023-03-08
+Date: Sat, 19 Dec 2026 17:36:17 +0000
+Message-ID: <233415.c7871607890@nixpkgs.nixlore.dev>
+In-Reply-To: <233415@nixpkgs.nixlore.dev>
+References: <233415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604739/commits/6890a9d8abc2a98b14b5a37e0fcae2b8054a51bd
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233415#issuecomment-7871607890
+X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reconstructing the target triple replaces -mingw32 with -windows-gnu,
-which config.sub rejects. It also loses the selected C runtime and
-compiler.
-
-Assisted-by: Codex (GPT-6.3-Astra)
----
- pkgs/test/top-level/default.nix | 12 ++++++++++++
- pkgs/top-level/stage.nix        | 13 ++++++++++++-
- 2 files changed, 24 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/test/top-level/default.nix b/pkgs/test/top-level/default.nix
-index cba4ad12a364..3178ea7cebc0 100644
---- a/pkgs/test/top-level/default.nix
-+++ b/pkgs/test/top-level/default.nix
-@@ -116,6 +116,18 @@ lib.recurseIntoAttrs {
-     assert crossPkgs.stdenv.buildPlatform != crossPkgs.stdenv.hostPlatform;
-     pkgs.emptyFile;
- 
-+  pkgsStaticPreservesMinGW =
-+    let
-+      crossSystem = lib.systems.examples.mingw-ucrt-x86_64-llvm;
-+      cross = nixpkgsFun {
-+        localSystem.system = "x86_64-linux";
-+        inherit crossSystem;
-+      };
-+      expected = lib.systems.elaborate (crossSystem // { isStatic = true; });
-+    in
-+    assert lib.systems.equals cross.pkgsStatic.stdenv.hostPlatform expected;
-+    pkgs.emptyFile;
-+
-   massRebuildVariantComposition =
-     let
-       variants = [
-diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-index e42a77c8a111..3177e7a026cd 100644
---- a/pkgs/top-level/stage.nix
-+++ b/pkgs/top-level/stage.nix
-@@ -306,7 +306,18 @@ let
-         gcc =
-           lib.optionalAttrs (stdenv.hostPlatform.system == "powerpc64-linux") { abi = "elfv2"; }
-           // stdenv.hostPlatform.gcc or { };
--      };
-+      }
-+      # Preserve MinGW's -mingw32 triple and toolchain.
-+      // lib.optionalAttrs stdenv.hostPlatform.isMinGW (
-+        removeAttrs stdenv.hostPlatform (
-+          lib.systems.functionNames
-+          ++ [
-+            "isStatic"
-+            "hasSharedLibraries"
-+            "extensions"
-+          ]
-+        )
-+      );
-     };
-   };
- 
+Closing since `mommy` exists, and the request issue was closed by the author.
