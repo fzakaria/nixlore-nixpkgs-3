@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] parla: 0.12.0 -> 0.13.0
-Date: Sat, 19 Dec 2026 00:29:41 +0000
-Message-ID: <604461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] parla: 0.12.0 -> 0.13.0
+Date: Sat, 19 Dec 2026 00:29:42 +0000
+Message-ID: <604461.patch.d2fb697eb8a0@nixpkgs.nixlore.dev>
+In-Reply-To: <604461@nixpkgs.nixlore.dev>
+References: <604461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604461/commits/d2fb697eb8a00cc2edb53c9f2b1dfcc9297d4b96
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,65 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/trufae/parla/compare/0.12.0...0.13.0
 
 Changelog: https://github.com/trufae/parla/releases/tag/0.13.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604461
-base-commit: c51eb27753fcbc9e276c553513896e4fc5c791d0
+ pkgs/by-name/pa/parla/package.nix | 22 ++++++++++++++++++++--
+ 1 file changed, 20 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pa/parla/package.nix b/pkgs/by-name/pa/parla/package.nix
+index d46fd6165e9a..0ca6ebd0ed32 100644
+--- a/pkgs/by-name/pa/parla/package.nix
++++ b/pkgs/by-name/pa/parla/package.nix
+@@ -7,6 +7,7 @@
+   lib,
+   libadwaita,
+   libseccomp,
++  libsecret,
+   libzip,
+   meson,
+   ninja,
+@@ -19,9 +20,18 @@
+   wrapGAppsHook4,
+ }:
+ 
++let
++  glottie = fetchFromGitHub {
++    owner = "trufae";
++    repo = "glottie";
++    rev = "64c6f9ee2001b0a7b2fdd83fb061c7357b3dc268";
++    hash = "sha256-7OcAhGZoa8/By7KfCbAb7SGpXpH7I0BMlhsrgMwsWI0=";
++    meta.license = lib.licenses.mit;
++  };
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "parla";
+-  version = "0.12.0";
++  version = "0.13.0";
+   __structuredAttrs = true;
+   strictDeps = true;
+ 
+@@ -29,9 +39,16 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "trufae";
+     repo = "parla";
+     tag = finalAttrs.version;
+-    hash = "sha256-n4T+roz+vNfY0yP/xBQkmq2M9xJQsYvkFdzkGUoh0Tg=";
++    hash = "sha256-nixN71YYgH7IYnIu0afTOd7anBv9QOLoEnytj8PM5p0=";
+   };
+ 
++  postPatch = ''
++    grep -qF '${glottie.rev}' subprojects/glottie.wrap \
++      || (echo "error: glottie revision does not match glottie.wrap" && exit 1)
++
++    ln -s ${glottie} subprojects/glottie
++  '';
++
+   nativeBuildInputs = [
+     meson
+     ninja
+@@ -50,6 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
+     json-glib
+     libadwaita
+     libseccomp
++    libsecret
+     libzip
+     webkitgtk_6_0
+   ]
