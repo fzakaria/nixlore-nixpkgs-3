@@ -1,15 +1,17 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arf: 0.7.2 -> 0.7.3
-Date: Sat, 19 Dec 2026 14:46:37 +0000
-Message-ID: <602398.c7869058474@nixpkgs.nixlore.dev>
-In-Reply-To: <602398@nixpkgs.nixlore.dev>
-References: <602398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcxr: added Maintainer, __structuredAttrs, strictDeps,functional jupyter-kernel
+Date: Sat, 19 Dec 2026 14:47:13 +0000
+Message-ID: <432632.c7869066833@nixpkgs.nixlore.dev>
+In-Reply-To: <432632@nixpkgs.nixlore.dev>
+References: <432632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602398#issuecomment-7869058474
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432632#issuecomment-7869066833
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, just saw that 0.7.4 was also released recently.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3600
