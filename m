@@ -1,17 +1,28 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "alsaghir" <alsaghir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: add LOCALE_ARCHIVE to UNSECURE_ENVVARS
-Date: Sat, 19 Dec 2026 21:50:01 +0000
-Message-ID: <604526.r6426552199@nixpkgs.nixlore.dev>
-In-Reply-To: <604526@nixpkgs.nixlore.dev>
-References: <604526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix Wayland app_id by setting sys.argv[0]
+Date: Sat, 19 Dec 2026 21:50:14 +0000
+Message-ID: <604805.rc4990104349@nixpkgs.nixlore.dev>
+In-Reply-To: <604805.rc4990044967@nixpkgs.nixlore.dev>
+References: <604805@nixpkgs.nixlore.dev> <604805.rc4990044967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604526#pullrequestreview-6426552199
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604805#discussion_r4990104349
+X-GitHub-Login: alsaghir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, this is the more correct fix i believe. It'll work when a nixpkgs binary is executed in secure mode outside our wrapper setup, be that hand-rolled wrappers, imperative setups, something execing into a nixpkgs binary with AT_SECURE, or even other distros where nixos wrappers don't exist. I'll take a closer look tomorrow, but just looking at the diff (without any testing) this looks fine to me.
+> diff --git a/pkgs/by-name/vi/virt-manager/package.nix b/pkgs/by-name/vi/virt-manager/package.nix
+> @@ -81,12 +81,10 @@ stdenv.mkDerivation (finalAttrs: {
+>    ];
+>  
+>    postInstall = ''
+> -    if ! grep -q StartupWMClass= "$out/share/applications/virt-manager.desktop"; then
+> -        echo "StartupWMClass=.virt-manager-wrapped" >> "$out/share/applications/virt-manager.desktop"
+> -    else
+> -        echo "error: upstream desktop file already contains StartupWMClass=, please update Nix expr" >&2
+> -        exit 1
 
-~~One detail i am unsure of: Do we need/want a fallback to `/run/current-system/sw/lib/locale/locale-archive` if `LOCALE_ARCHIVE` is unset entirely?~~ Never mind, this already exists, perfect!
+Is this upstream ? no it is not. I believe it is nixpkgs specific. Same reason I believe [pkgs/development/interpreters/python/wrap-python.nix](https://github.com/NixOS/nixpkgs/blob/2c989b841d3c0a6b63504faa28c0abede76ab433/pkgs/development/interpreters/python/wrap-python.nix#L52) injects sys.argv[0].  so it breaks here because `wrapGAppsHook4` renames it to `.virt-manager-wrapped`.
+
+`$out/bin/virt-manager` is generated at build time by Meson rather than being a source file, so `substituteInPlace` in `postInstall` keeps this nixpkgs-only wrapper fix minimal without carrying a separate patch file to maintain across updates. Happy to switch to a patch on `virtManager/virtmanager.py` if preferred though.
