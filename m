@@ -1,44 +1,65 @@
 From: "PhiliPdB" <phlpdbrn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] rapidraw: 1.7.4 -> 1.7.5
-Date: Sat, 19 Dec 2026 11:04:13 +0000
-Message-ID: <604608.patch.ce65a6038a6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] rapidraw: Use prebuilt webgpu on darwin
+Date: Sat, 19 Dec 2026 11:04:14 +0000
+Message-ID: <604608.patch.08e717d80023@nixpkgs.nixlore.dev>
 In-Reply-To: <604608@nixpkgs.nixlore.dev>
 References: <604608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604608/commits/ce65a6038a6b93dafdfad1ec5d56c3b2398b0709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604608/commits/08e717d80023f4e4886789303e51fbd4f1753573
 X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219110413.94VW2DjQ4-uVlMGlrvB68-NrvY3GqeHIQxB2CArlM34@z>
 
-Changelog: https://github.com/CyberTimon/RapidRAW/releases/tag/v1.7.5
 ---
- pkgs/by-name/ra/rapidraw/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ra/rapidraw/package.nix | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/ra/rapidraw/package.nix b/pkgs/by-name/ra/rapidraw/package.nix
-index 17ef69ee48f3..7f328d25aa0e 100644
+index 7f328d25aa0e..511babb8f407 100644
 --- a/pkgs/by-name/ra/rapidraw/package.nix
 +++ b/pkgs/by-name/ra/rapidraw/package.nix
-@@ -62,16 +62,16 @@ let
+@@ -48,16 +48,20 @@
+ }:
+ 
+ let
++  os = if stdenv.hostPlatform.isDarwin then "macos" else "linux";
+   arch = stdenv.hostPlatform.parsed.cpu.name;
++  ext = stdenv.hostPlatform.extensions.sharedLibrary;
++
+   # Use upstreams pre-build webgpu plugin, since it is not packaged in nixpkgs yet (requires packaging Dawn first)
+   webgpuPlugin = fetchurl {
+-    url = "https://huggingface.co/CyberTimon/RapidRAW-Models/resolve/fd3a8ffa6e67a693832eb728dfa5e4f5f27af3e8/onnxruntimes-v1.24.4/libonnxruntime-providers-webgpu-linux-${arch}.so";
++    url = "https://huggingface.co/CyberTimon/RapidRAW-Models/resolve/16c1e0f0a03839bfba2fae0553400440500df561/onnxruntimes-v1.24.4/libonnxruntime-providers-webgpu-${os}-${arch}${ext}";
+     hash =
+       {
+-        x86_64 = "sha256-W3Ebnc7OzC0I/7M9OEffTH0kgEwtH/k6om0tEYkcmRY=";
+-        aarch64 = "sha256-+IMJTmgvOFF3zB/1NgBRZtGN6oZH2us9SuDQMPD85lk=";
++        x86_64-linux = "sha256-W3Ebnc7OzC0I/7M9OEffTH0kgEwtH/k6om0tEYkcmRY=";
++        aarch64-linux = "sha256-+IMJTmgvOFF3zB/1NgBRZtGN6oZH2us9SuDQMPD85lk=";
++        aarch64-darwin = "sha256-WlLrqjVszuHjzhFXk0ZoOVceqQa0s3y8aK71efRGR5I=";
+       }
+-      .${arch};
++      .${stdenv.hostPlatform.system};
+   };
  in
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rapidraw";
--  version = "1.7.4";
-+  version = "1.7.5";
+@@ -178,6 +182,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       # The app also dlopen()s libonnxruntime.dylib at a hardcoded path inside the bundle
+       mkdir -p "$out/Applications/RapidRAW.app/Contents/Resources/resources"
+       ln -sf ${onnxruntime}/lib/libonnxruntime.dylib "$out/Applications/RapidRAW.app/Contents/Resources/resources/libonnxruntime.dylib"
++      # Install vendored webgpu plugin
++      ln -s ${webgpuPlugin} $out/Applications/RapidRAW.app/Contents/Resources/resources/libonnxruntime_providers_webgpu.dylib
+     '';
  
-   src = fetchFromGitHub {
-     owner = "CyberTimon";
-     repo = "RapidRAW";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-lWKSjZVcBrYAff8FvS+368GziNh2NmFImeCGkKJ4vIw=";
-+    hash = "sha256-usMoZ6bsU5JYvEhKC9U7I52YX9eQwI9zx8SCzoBw5Dc=";
-   };
- 
--  cargoHash = "sha256-iQPyA1Qtk1Nq2j4gIasBuxxxBnYM+qqbEPWNNfrzSJg=";
-+  cargoHash = "sha256-E/4s3hMRdZHL969fxhnju0z1QmPMOY4vrU54sMjCwN4=";
- 
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
+   postFixup =
+@@ -201,7 +207,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     license = lib.licenses.agpl3Only;
+     sourceProvenance = with lib.sourceTypes; [
+       fromSource
+-      binaryNativeCode # WebGPU plugin for linux
++      binaryNativeCode # WebGPU plugin
+     ];
+     mainProgram = "rapidraw";
+     maintainers = with lib.maintainers; [
