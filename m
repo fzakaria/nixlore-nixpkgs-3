@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "flyingpeakock" <flyingpeakock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-avahi-cname: 2.7.0 -> 3.0.0
-Date: Sat, 19 Dec 2026 19:43:38 +0000
-Message-ID: <598264.c7873543038@nixpkgs.nixlore.dev>
-In-Reply-To: <598264@nixpkgs.nixlore.dev>
-References: <598264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] baikal: 0.13.0 -> 0.13.1
+Date: Sat, 19 Dec 2026 19:44:19 +0000
+Message-ID: <604768.r6425965560@nixpkgs.nixlore.dev>
+In-Reply-To: <604768@nixpkgs.nixlore.dev>
+References: <604768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598264#issuecomment-7873543038
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604768#pullrequestreview-6425965560
+X-GitHub-Login: flyingpeakock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3602
+Reviewed-by: flyingpeakock <flyingpeakock@users.noreply.github.com>
