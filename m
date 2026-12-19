@@ -1,43 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boxfort: fix strictDeps attribute
-Date: Sat, 19 Dec 2026 18:46:03 +0000
-Message-ID: <601480.c7872720675@nixpkgs.nixlore.dev>
-In-Reply-To: <601480@nixpkgs.nixlore.dev>
-References: <601480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
+Date: Sat, 19 Dec 2026 18:46:42 +0000
+Message-ID: <520196.rc4989411716@nixpkgs.nixlore.dev>
+In-Reply-To: <520196.rc4989317109@nixpkgs.nixlore.dev>
+References: <520196@nixpkgs.nixlore.dev> <520196.rc4989317109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601480#issuecomment-7872720675
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4989411716
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python 3 is required to run the build script
+> diff --git a/pkgs/development/python-modules/mcap-ros2-support/default.nix b/pkgs/development/python-modules/mcap-ros2-support/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +
+> +  nativeCheckInputs = [ pytestCheckHook ];
+> +
+> +  pythonImportsCheck = [ "mcap_ros2" ];
+> +
+> +  meta = {
+> +    changelog = "https://github.com/foxglove/mcap/releases/tag/${finalAttrs.src.tag}";
+> +    description = "mcap-ros2-support Python library";
 
-```diff
-diff --git a/pkgs/by-name/bo/boxfort/package.nix b/pkgs/by-name/bo/boxfort/package.nix
-index 062cf4266cee..bdaf42e5c860 100644
---- a/pkgs/by-name/bo/boxfort/package.nix
-+++ b/pkgs/by-name/bo/boxfort/package.nix
-@@ -5,6 +5,7 @@
-   pkg-config,
-   meson,
-   ninja,
-+  python3,
-   python3Packages,
-   gitMinimal,
-   testers,
-@@ -29,10 +30,11 @@ stdenv.mkDerivation (finalAttrs: {
-     ninja
-     pkg-config
-     gitMinimal
-+    python3
-   ];
- 
-   preConfigure = ''
--    patchShebangs ci/isdir.py
-+    patchShebangs --build ci/isdir.py
-   '';
- 
-   nativeCheckInputs = with python3Packages; [ cram ];
-```
+I've just tried don't to be creative and use the official description. I've changed it now. should be more descriptive, I hope. You're right. I spend more time in getting a package to work than try to explain it. Sorry.
