@@ -1,15 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "jarek083" <jarek083@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsCross.mingwW64.pkgsStatic.stdenv
-Date: Sat, 19 Dec 2026 17:45:37 +0000
-Message-ID: <281596.c7871745990@nixpkgs.nixlore.dev>
-In-Reply-To: <281596@nixpkgs.nixlore.dev>
-References: <281596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kilo: 7.8.27 -> 7.8.40, fix build
+Date: Sat, 19 Dec 2026 17:46:48 +0000
+Message-ID: <602420.c7871763076@nixpkgs.nixlore.dev>
+In-Reply-To: <602420@nixpkgs.nixlore.dev>
+References: <602420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281596#issuecomment-7871745990
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602420#issuecomment-7871763076
+X-GitHub-Login: jarek083
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened #604739 to fix this for MinGW. `pkgsCross.mingwW64.pkgsStatic` now produces the same result as the explicit `crossSystem` workaround mentioned above
+Hi! In the meantime 7.10.0 got out: https://github.com/Kilo-Org/kilocode/releases/tag/v7.10.0
