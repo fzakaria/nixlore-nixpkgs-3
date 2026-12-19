@@ -1,38 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] argocd: 3.6.6 -> 3.6.7
-Date: Sat, 19 Dec 2026 19:11:10 +0000
-Message-ID: <604760.patch.c86a7b078469@nixpkgs.nixlore.dev>
-In-Reply-To: <604760@nixpkgs.nixlore.dev>
-References: <604760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buteo-syncfw: 0.11.12 -> 0.11.13
+Date: Sat, 19 Dec 2026 19:11:19 +0000
+Message-ID: <604499.c7873085856@nixpkgs.nixlore.dev>
+In-Reply-To: <604499@nixpkgs.nixlore.dev>
+References: <604499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604760/commits/c86a7b078469fa4379f8744865f4a12e7235cc1a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604499#issuecomment-7873085856
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/argocd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ar/argocd/package.nix b/pkgs/by-name/ar/argocd/package.nix
-index 821ac3e07c3c..7d9e82ace278 100644
---- a/pkgs/by-name/ar/argocd/package.nix
-+++ b/pkgs/by-name/ar/argocd/package.nix
-@@ -13,13 +13,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "argocd";
--  version = "3.6.6";
-+  version = "3.6.7";
- 
-   src = fetchFromGitHub {
-     owner = "argoproj";
-     repo = "argo-cd";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CKJWGHlF/rGRIyb8ZVulz4MFTv+61RiuN5zKDwoKRXM=";
-+    hash = "sha256-MCHTKMO7plZuUZ8ZG1RgWESSQWNHxpHLGyzA4lUoVyE=";
-   };
- 
-   ui = stdenv.mkDerivation (uiAttrs: {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604499`
+Commit: `22be32faf36cae29287130ba50f853f05ab47b9e`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- buteo-syncfw
+- lomiri.lomiri-calendar-app
+
+(results from custom passthru.tests runner below)
+
+  2 passthru.tests entries checked (2 unique):
+
+- buteo-syncfw.passthru.tests.pkg-config (check-pkg-config-buteo-syncfw)
+- lomiri.lomiri-calendar-app.passthru.tests.vm (vm-test-run-lomiri-calendar-app-standalone)
