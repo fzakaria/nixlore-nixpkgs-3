@@ -1,51 +1,61 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.libcst: 1.9.0 -> 1.10.0
-Date: Sat, 19 Dec 2026 00:41:25 +0000
-Message-ID: <604462.patch.66ca1bebe562@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.libcst: use finalAttrs
+Date: Sat, 19 Dec 2026 00:41:26 +0000
+Message-ID: <604462.patch.d06f82e80200@nixpkgs.nixlore.dev>
 In-Reply-To: <604462@nixpkgs.nixlore.dev>
 References: <604462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604462/commits/66ca1bebe562f2294babf3a1d94011b36662ec30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604462/commits/d06f82e80200fe1c006519c247f4bb4a924a3130
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Instagram/LibCST/compare/v1.9.0...v1.10.0
-
-Changelog: https://github.com/Instagram/LibCST/blob/v1.10.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/libcst/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/libcst/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/libcst/default.nix b/pkgs/development/python-modules/libcst/default.nix
-index 09d38f8071e2..6111ddd54389 100644
+index 6111ddd54389..b5cd3e97eb6b 100644
 --- a/pkgs/development/python-modules/libcst/default.nix
 +++ b/pkgs/development/python-modules/libcst/default.nix
-@@ -20,14 +20,14 @@
+@@ -18,7 +18,7 @@
+   ufmt,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "libcst";
--  version = "1.9.0";
-+  version = "1.10.0";
+   version = "1.10.0";
    pyproject = true;
- 
+@@ -26,12 +26,12 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "Instagram";
      repo = "LibCST";
-     tag = "v${version}";
--    hash = "sha256-f3PtOTxf8AN55OF/M8QGv+ld0s+myOcLKQLVzl+6ONI=";
-+    hash = "sha256-g88/bZ6B1KlbKh8BskUKVSzrOM6d+j8GVk/8oxIEuAk=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-g88/bZ6B1KlbKh8BskUKVSzrOM6d+j8GVk/8oxIEuAk=";
    };
  
    cargoDeps = rustPlatform.fetchCargoVendor {
-@@ -37,7 +37,7 @@ buildPythonPackage rec {
+-    inherit
++    inherit (finalAttrs)
+       pname
+       version
        src
-       cargoRoot
-       ;
--    hash = "sha256-juw/HILGZcGoicqzPXxliMGSGno5iBnYf5/9lgnc4rQ=";
-+    hash = "sha256-t2PEENk93oDr6pLDerePm1tbpn0TKvxWC3ssQZlnl/0=";
+@@ -91,7 +91,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Concrete Syntax Tree (CST) parser and serializer library for Python";
+     homepage = "https://github.com/Instagram/LibCST";
+-    changelog = "https://github.com/Instagram/LibCST/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/Instagram/LibCST/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = with lib.licenses; [
+       mit
+       asl20
+@@ -99,4 +99,4 @@ buildPythonPackage rec {
+     ];
+     maintainers = with lib.maintainers; [ dotlambda ];
    };
- 
-   cargoRoot = "native";
+-}
++})
