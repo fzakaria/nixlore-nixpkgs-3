@@ -1,55 +1,56 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bionic: migrate to by-name
-Date: Sat, 19 Dec 2026 17:31:53 +0000
-Message-ID: <604738.patch.75746d642eff@nixpkgs.nixlore.dev>
-In-Reply-To: <604738@nixpkgs.nixlore.dev>
-References: <604738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] coolercontrol: 5.1.2 -> 5.2.0, modernize, move to `pkgs/by-name`
+Date: Sat, 19 Dec 2026 17:37:35 +0000
+Message-ID: <604733.c7871627403@nixpkgs.nixlore.dev>
+In-Reply-To: <604733@nixpkgs.nixlore.dev>
+References: <604733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604738/commits/75746d642eff8bd16504bea31f76d1cf9ad8ad93
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604733#issuecomment-7871627403
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bionic/package.nix | 11 +++++++++++
- pkgs/top-level/all-packages.nix    |  7 -------
- 2 files changed, 11 insertions(+), 7 deletions(-)
- create mode 100644 pkgs/by-name/bi/bionic/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bi/bionic/package.nix b/pkgs/by-name/bi/bionic/package.nix
-new file mode 100644
-index 000000000000..19ef2f6cef31
---- /dev/null
-+++ b/pkgs/by-name/bi/bionic/package.nix
-@@ -0,0 +1,11 @@
-+{
-+  stdenv,
-+  pkgs,
-+  bionic-prebuilt,
-+}:
-+
-+# TODO(@Ericson2314): Build bionic libc from source
-+if stdenv.hostPlatform.useAndroidPrebuilt then
-+  pkgs."androidndkPkgs_${stdenv.hostPlatform.androidNdkVersion}".libraries
-+else
-+  bionic-prebuilt
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 399c3cb87b32..32212ad5e05d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4890,13 +4890,6 @@ with pkgs;
- 
-   inherit (callPackages ../development/libraries/bashup-events { }) bashup-events32 bashup-events44;
- 
--  # TODO(@Ericson2314): Build bionic libc from source
--  bionic =
--    if stdenv.hostPlatform.useAndroidPrebuilt then
--      pkgs."androidndkPkgs_${stdenv.hostPlatform.androidNdkVersion}".libraries
--    else
--      callPackage ../os-specific/linux/bionic-prebuilt { };
--
-   inherit (callPackage ../development/libraries/boost { inherit (buildPackages) boost-build; })
-     boost178
-     boost179
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+
+Command: `nixpkgs-review pr 604733`
+Commit: [`f2eb79cc442e965d918e29e821d76cb74be72524`](https://github.com/NixOS/nixpkgs/commit/f2eb79cc442e965d918e29e821d76cb74be72524) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f2eb79cc442e965d918e29e821d76cb74be72524..pull/604733/head))
+Merge: [`6ce83b94301d0e71d4485582282bb5f87f38cf40`](https://github.com/NixOS/nixpkgs/commit/6ce83b94301d0e71d4485582282bb5f87f38cf40)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/50516098519/attempts/1
+
+---
+### `x86_64-linux`
+:fast_forward: 3 packages present in ofBorgs evaluation, but not found in the checkout:
+
+- coolercontrol.coolercontrol-gui
+- coolercontrol.coolercontrold
+- coolercontrol.coolercontrol-ui-data
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:white_check_mark: 2 packages built:
+
+- coolercontrol-gui
+- coolercontrold
+
+---
+### `aarch64-linux`
+:fast_forward: 3 packages present in ofBorgs evaluation, but not found in the checkout:
+
+- coolercontrol.coolercontrol-ui-data
+- coolercontrol.coolercontrold
+- coolercontrol.coolercontrol-gui
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:white_check_mark: 2 packages built:
+
+- coolercontrol-gui
+- coolercontrold
