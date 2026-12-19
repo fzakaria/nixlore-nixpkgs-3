@@ -1,46 +1,62 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "alsaghir" <alsaghir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sys4lang: init at 0.10.0
-Date: Sun, 20 Dec 2026 10:28:06 +0000
-Message-ID: <605018.c7885005293@nixpkgs.nixlore.dev>
-In-Reply-To: <605018@nixpkgs.nixlore.dev>
-References: <605018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] virt-manager: fix Wayland app_id by setting sys.argv[0]
+Date: Sat, 19 Dec 2026 21:25:54 +0000
+Message-ID: <604805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605018#issuecomment-7885005293
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604805
+X-GitHub-Login: alsaghir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219212554.OBCvT63rK2RKqkdO0iYBP9lp7cx7OMdZ2LW_RaRXrO8@z>
 
-## :white_check_mark: `nixpkgs-review` result
+### Description
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+`virt-manager` is a Python script wrapped with `wrapGAppsHook4` into `bin/.virt-manager-wrapped`. Because the kernel passes the wrapped script path to the Python shebang, `sys.argv[0]` becomes `.virt-manager-wrapped`, which GTK3 uses for `prgname`, Wayland `xdg_toplevel.app_id`, and X11 `WM_CLASS`.
 
-Command: `nixpkgs-review pr 605018`
-Commit: [`f98c34f6af490e1d4750a0bb93d10bb2a07c2a6d`](https://github.com/NixOS/nixpkgs/commit/f98c34f6af490e1d4750a0bb93d10bb2a07c2a6d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f98c34f6af490e1d4750a0bb93d10bb2a07c2a6d..pull/605018/head))
-Merge: [`6b048c4260deb46091d0ac3b80c4dc82d0cb7b71`](https://github.com/NixOS/nixpkgs/commit/6b048c4260deb46091d0ac3b80c4dc82d0cb7b71)
+The previous `StartupWMClass=.virt-manager-wrapped` workaround in `virt-manager.desktop` does not match on KWin 6 Wayland (leading-dot `app_id` fails desktop-file lookup), causing a missing/generic Wayland window and Alt+Tab icon.
 
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/50612655856/attempts/1
+This change:
+- Injects `sys.argv[0] = "virt-manager"` into `$out/bin/virt-manager` in `postInstall` (matching the mechanism used by `wrapPythonPrograms`), restoring upstream `prgname` / Wayland `app_id` (`virt-manager`) and X11 `WM_CLASS` (`virt-manager`, `Virt-manager`) across Wayland compositors and X11.
+- Removes the now-obsolete `StartupWMClass=.virt-manager-wrapped` append from `virt-manager.desktop`.
+- Supersedes the `StartupWMClass=.virt-manager-wrapped` workaround from #386775.
+cc @fpletz @bjornfor
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- sys4lang
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- sys4lang
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- sys4lang
+GitHub: https://github.com/NixOS/nixpkgs/pull/604805
+base-commit: 19eb869fa6c0ea9304bbae8a9856ea0f7f928ed5
