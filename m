@@ -1,15 +1,22 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "jim-ww" <jim-ww@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geetree: init at 0.10.0
-Date: Sat, 19 Dec 2026 12:18:37 +0000
-Message-ID: <604622.patch.aa7447dbe797@nixpkgs.nixlore.dev>
-In-Reply-To: <604622@nixpkgs.nixlore.dev>
-References: <604622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kage: init at 0.20.0
+Date: Sat, 19 Dec 2026 12:22:58 +0000
+Message-ID: <554077.c7866970352@nixpkgs.nixlore.dev>
+In-Reply-To: <554077@nixpkgs.nixlore.dev>
+References: <554077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604622/commits/aa7447dbe79755837d353d202b1a4610eb3a296d
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554077#issuecomment-7866970352
+X-GitHub-Login: jim-ww
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219122258.3Cki2n21paYpoGJcggnkB_QNwP2ncrvLjVV9QstAObU@z>
 
-[nixlore: commit aa7447dbe79755837d353d202b1a4610eb3a296d is not available, so this message has no patch.]
+> There are many small details that could make future maintenance more difficult. The most serious issue, of course, is that you have disabled the checks. You should generally never do this—certainly not without a very good reason, and even then, only with great reluctance. Unless these are enabled, it is highly unlikely that your submission will be approved. Furthermore, several other fundamental elements are missing:
+> 
+>     * A changelog.
+> 
+>     * A `versionCheckHook` — if you don’t have a CLI, you could try to construct one using `versionCheckArgs`. However, the cleanest approach in this case would be to include a clear comment explaining why this isn’t possible.
+
+@Guelakais thanks for the comprehensive review, applied
