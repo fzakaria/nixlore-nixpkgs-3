@@ -1,52 +1,32 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfilezilla: 0.60.0 -> 0.60.1
-Date: Sat, 19 Dec 2026 09:01:11 +0000
-Message-ID: <604520.c7864289389@nixpkgs.nixlore.dev>
-In-Reply-To: <604520@nixpkgs.nixlore.dev>
-References: <604520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.oelint-parser: 8.13.2 -> 8.14.0
+Date: Sat, 19 Dec 2026 09:02:45 +0000
+Message-ID: <604310.c7864309600@nixpkgs.nixlore.dev>
+In-Reply-To: <604310@nixpkgs.nixlore.dev>
+References: <604310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604520#issuecomment-7864289389
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604310#issuecomment-7864309600
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 604520`
-Commit: [`32c9869e5ac8365082b0af075315d08110092e52`](https://github.com/NixOS/nixpkgs/commit/32c9869e5ac8365082b0af075315d08110092e52) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/32c9869e5ac8365082b0af075315d08110092e52..pull/604520/head))
-Merge: [`e946babe363805ece949ccaca6c03079c040893e`](https://github.com/NixOS/nixpkgs/commit/e946babe363805ece949ccaca6c03079c040893e)
-
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/50467262213/attempts/1
+Command: `nixpkgs-review pr 604310`
+Commit: `ffd6ca4751fd025a1dfa25c938c5d60cecd6fd58`
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 3 packages built:
 
-- libfilezilla
-- fzssh
-- filezilla
+  ✅ 6 packages built:
 
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- libfilezilla
-- fzssh
-- filezilla
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 3 packages built:
-
-- filezilla
-- fzssh
-- libfilezilla
+- python314Packages.oelint-parser
+- python314Packages.oelint-data
+- oelint-adv
+- python313Packages.oelint-parser
+- python313Packages.oelint-data
+- bitbake-language-server
