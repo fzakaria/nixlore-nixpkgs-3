@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haproxy: 3.5.0 -> 3.5.1
-Date: Sat, 19 Dec 2026 10:42:00 +0000
-Message-ID: <603854.c7865565803@nixpkgs.nixlore.dev>
+Date: Sat, 19 Dec 2026 10:42:04 +0000
+Message-ID: <603854.c7865566590@nixpkgs.nixlore.dev>
 In-Reply-To: <603854@nixpkgs.nixlore.dev>
 References: <603854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603854#issuecomment-7865565803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603854#issuecomment-7865566590
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
