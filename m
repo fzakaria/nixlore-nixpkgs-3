@@ -1,51 +1,38 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "Letgamer" <alexstephan005@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vmime: remove unused libgcrypt dependency
-Date: Sat, 19 Dec 2026 15:02:44 +0000
-Message-ID: <604692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vmime: remove unused libgcrypt dependency
+Date: Sat, 19 Dec 2026 15:02:45 +0000
+Message-ID: <604692.patch.931e004d3b3f@nixpkgs.nixlore.dev>
+In-Reply-To: <604692@nixpkgs.nixlore.dev>
+References: <604692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604692/commits/931e004d3b3f97651a1b6da08737a6b783c9f8df
 X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See: https://github.com/kisli/vmime/commit/f68a466dc0d99283eb610635c27bd0facb693f11
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604692
-base-commit: 02d6891dacf9b68b56617aa24201c5be53d5b394
+ pkgs/by-name/vm/vmime/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/by-name/vm/vmime/package.nix b/pkgs/by-name/vm/vmime/package.nix
+index 238e8bc41ee9..5c0e36fe8ff9 100644
+--- a/pkgs/by-name/vm/vmime/package.nix
++++ b/pkgs/by-name/vm/vmime/package.nix
+@@ -8,7 +8,6 @@
+   cmake,
+   zlib,
+   libtasn1,
+-  libgcrypt,
+   gtk3,
+   # this will not work on non-nixos systems
+   sendmailPath ? "/run/wrappers/bin/sendmail",
+@@ -31,7 +30,6 @@ stdenv.mkDerivation {
+     gnutls
+     zlib
+     libtasn1
+-    libgcrypt
+     gtk3
+   ];
+   nativeBuildInputs = [
