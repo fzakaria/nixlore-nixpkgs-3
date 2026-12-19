@@ -1,19 +1,15 @@
-From: "mansaliacom" <mansaliacom@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stable-diffusion-cpp: Add web ui
-Date: Sat, 19 Dec 2026 13:18:12 +0000
-Message-ID: <594938.r6423845542@nixpkgs.nixlore.dev>
-In-Reply-To: <594938@nixpkgs.nixlore.dev>
-References: <594938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro-shaders-slang: 0-unstable-2026-12-04 -> 0-unstable-2026-12-13
+Date: Sat, 19 Dec 2026 13:18:13 +0000
+Message-ID: <604646.merged.1797686293@nixpkgs.nixlore.dev>
+In-Reply-To: <604646@nixpkgs.nixlore.dev>
+References: <604646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594938#pullrequestreview-6423845542
-X-GitHub-Login: mansaliacom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604646
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Nice addition, makes it so much more comfortable to use
-
-Reviewed-by: mansaliacom <mansaliacom@users.noreply.github.com>
+Merged into master as 64bc9eaad61718ece178f602ef2d340c3737ed30.
