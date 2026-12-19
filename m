@@ -1,15 +1,17 @@
-From: "ekhh" <ekhh@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Backport_to_Stable:_anki_25.09.4_=E2=86=92_26.09.3?=
-Date: Sat, 19 Dec 2026 01:24:34 +0000
-Message-ID: <580301.closed.1797643474@nixpkgs.nixlore.dev>
-In-Reply-To: <580301@nixpkgs.nixlore.dev>
-References: <580301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.yank: add naderhaj to maintainers
+Date: Sat, 19 Dec 2026 01:26:08 +0000
+Message-ID: <604144.r6420650069@nixpkgs.nixlore.dev>
+In-Reply-To: <604144@nixpkgs.nixlore.dev>
+References: <604144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580301
-X-GitHub-Login: ekhh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604144#pullrequestreview-6420650069
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
