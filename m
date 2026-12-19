@@ -1,53 +1,84 @@
-From: "cpu" <cpu@users.noreply.github.com>
+From: "Daniel McCarney" <daniel@binaryparadox.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rustls-ffi: v0.15.7 -> v0.15.8
-Date: Sat, 19 Dec 2026 19:18:45 +0000
-Message-ID: <604763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rustls-ffi: use buildRustPackage, add cacert for tests
+Date: Sat, 19 Dec 2026 19:18:46 +0000
+Message-ID: <604763.patch.ea134ec73d13@nixpkgs.nixlore.dev>
+In-Reply-To: <604763@nixpkgs.nixlore.dev>
+References: <604763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604763/commits/ea134ec73d13fcc475cd2729329e807ba750b441
 X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This branch updates the `rustls-ffi` derivation to use [rustls-ffi 0.15.8](https://github.com/rustls/rustls-ffi/releases/tag/v0.15.8). Notably this release updates the underlying `rustls` dep to [0.23.49](https://github.com/rustls/rustls/releases/tag/v%2F0.23.49). That in turn brings improvements in negotiated cryptography, and also deprecates the implicit default cryptography provider machinery, and the `*ring*` cryptography provider. The nixpkgs derivation already uses `aws-lc-rs` instead of `ring` and is unaffected by this change.
-
-The `curl` vTLS backend is using many of the deprecated functions, but the current `curl` derivation builds without `-Werror` and so they are emitted as harmless warnings. These will go away once https://github.com/curl/curl/pull/24575 is merged + released.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [x] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604763
-base-commit: 223aadb239d01d0a70d4cf973a36c75215a9ddde
+ pkgs/by-name/ru/rustls-ffi/package.nix | 19 +++++--------------
+ 1 file changed, 5 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/by-name/ru/rustls-ffi/package.nix b/pkgs/by-name/ru/rustls-ffi/package.nix
+index 6aca1ffc5085..5bf90b2d012f 100644
+--- a/pkgs/by-name/ru/rustls-ffi/package.nix
++++ b/pkgs/by-name/ru/rustls-ffi/package.nix
+@@ -2,19 +2,19 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  cargo,
+   rustPlatform,
+   cargo-c,
+   validatePkgConfig,
+   buildPackages,
+   aws-lc,
++  cacert,
+   libiconv,
+   curl,
+   apacheHttpd,
+   testers,
+ }:
+ 
+-stdenv.mkDerivation (finalAttrs: {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rustls-ffi";
+   version = "0.15.7";
+ 
+@@ -25,10 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-HwcK6av6LKZ34QK41izBXGrGS3p5E819yw4TUuqdHEo=";
+   };
+ 
+-  cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit (finalAttrs) pname version src;
+-    hash = "sha256-kzAvxC1YAlzXJD0ku99ASJ7wbBJ3dI/d8h7VIT+vBSo=";
+-  };
++  cargoHash = "sha256-kzAvxC1YAlzXJD0ku99ASJ7wbBJ3dI/d8h7VIT+vBSo=";
+ 
+   buildInputs = [
+     aws-lc
+@@ -39,12 +36,12 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   nativeBuildInputs = [
+-    cargo
+-    rustPlatform.cargoSetupHook
+     cargo-c
+     validatePkgConfig
+   ];
+ 
++  nativeCheckInputs = [ cacert ];
++
+   buildPhase = ''
+     runHook preBuild
+     ${buildPackages.rust.envVars.setEnv} cargo cbuild -j $NIX_BUILD_CORES --release --frozen --prefix=${placeholder "out"} --target ${stdenv.hostPlatform.rust.rustcTarget}
+@@ -57,12 +54,6 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
+-  checkPhase = ''
+-    runHook preCheck
+-    ${buildPackages.rust.envVars.setEnv} cargo ctest -j $NIX_BUILD_CORES --release --frozen --prefix=${placeholder "out"} --target ${stdenv.hostPlatform.rust.rustcTarget}
+-    runHook postCheck
+-  '';
+-
+   passthru.tests = {
+     curl = curl.override {
+       opensslSupport = false;
