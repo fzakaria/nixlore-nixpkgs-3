@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.tls-eio: 2.1.3 -> 2.1.5
-Date: Sat, 19 Dec 2026 22:48:49 +0000
-Message-ID: <563067.closed.1797720529@nixpkgs.nixlore.dev>
-In-Reply-To: <563067@nixpkgs.nixlore.dev>
-References: <563067@nixpkgs.nixlore.dev>
+Subject: Re: Wasmtime: Bit-packing in Cranelift compiler causes silent overflow and miscompilation
+Date: Sat, 19 Dec 2026 22:49:17 +0000
+Message-ID: <579127.c7876137388@nixpkgs.nixlore.dev>
+In-Reply-To: <579127@nixpkgs.nixlore.dev>
+References: <579127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563067
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579127#issuecomment-7876137388
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Yes, this was fixed in https://github.com/NixOS/nixpkgs/pull/580395
