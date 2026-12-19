@@ -1,30 +1,30 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/29] ocamlPackages.eio_linux: enable structuredAttrs
-Date: Sat, 19 Dec 2026 22:52:26 +0000
-Message-ID: <604836.patch.b26b7960b0d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/29] ocamlPackages.eio_posix: enable structuredAttrs
+Date: Sat, 19 Dec 2026 22:52:27 +0000
+Message-ID: <604836.patch.30143e61b84b@nixpkgs.nixlore.dev>
 In-Reply-To: <604836@nixpkgs.nixlore.dev>
 References: <604836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604836/commits/b26b7960b0d7bc09f54235aa0a1bf02701f09ced
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604836/commits/30143e61b84b74fd0ac7f991530a2afe25629b69
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219225226.Wm8n85WBT3iw9dMy6QRJ7AOWL4qMHwRh8G1zlTIBWTI@z>
+Message-ID: <20261219225227.60KKpyBCZMP8oC3C6Z0eMWYJNtJvcjiyUUar2EgzKZY@z>
 
 ---
- pkgs/development/ocaml-modules/eio/linux.nix | 2 ++
+ pkgs/development/ocaml-modules/eio/posix.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/ocaml-modules/eio/linux.nix b/pkgs/development/ocaml-modules/eio/linux.nix
-index 1d1be7490728..0a19766637bc 100644
---- a/pkgs/development/ocaml-modules/eio/linux.nix
-+++ b/pkgs/development/ocaml-modules/eio/linux.nix
-@@ -29,4 +29,6 @@ buildDunePackage {
-     logs
-     uring
+diff --git a/pkgs/development/ocaml-modules/eio/posix.nix b/pkgs/development/ocaml-modules/eio/posix.nix
+index bbe6ac01b5df..dd31319c5273 100644
+--- a/pkgs/development/ocaml-modules/eio/posix.nix
++++ b/pkgs/development/ocaml-modules/eio/posix.nix
+@@ -36,4 +36,6 @@ buildDunePackage {
    ];
+ 
+   dontStrip = true;
 +
 +  __structuredAttrs = true;
  }
