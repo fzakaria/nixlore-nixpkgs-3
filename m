@@ -1,51 +1,62 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sandbox-runtime: fix musl evaluation and simplify static linking
-Date: Sat, 19 Dec 2026 02:37:17 +0000
-Message-ID: <604489@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sandbox-runtime: fix musl evaluation and simplify static linking
+Date: Sat, 19 Dec 2026 02:37:18 +0000
+Message-ID: <604489.patch.225724971276@nixpkgs.nixlore.dev>
+In-Reply-To: <604489@nixpkgs.nixlore.dev>
+References: <604489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604489/commits/225724971276417846f9310885b2b85561961480
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix musl evaluation and simplify static linking for the seccomp helpers
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex (GPT-6.3-Astra)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604489
-base-commit: 6d1da11ea801b4779ec9d8ca988c4a82befb5a9d
+ pkgs/by-name/sa/sandbox-runtime/package.nix | 20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/sa/sandbox-runtime/package.nix b/pkgs/by-name/sa/sandbox-runtime/package.nix
+index da9a14616be1..880cf2e1630d 100644
+--- a/pkgs/by-name/sa/sandbox-runtime/package.nix
++++ b/pkgs/by-name/sa/sandbox-runtime/package.nix
+@@ -10,7 +10,7 @@
+   # linux-only
+   bubblewrap,
+   socat,
+-  pkgsStatic,
++  libseccomp,
+ 
+   versionCheckHook,
+   nix-update-script,
+@@ -37,19 +37,21 @@ buildNpmPackage (finalAttrs: {
+   ];
+ 
+   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+-    pkgsStatic.libseccomp
+-    stdenv.cc.libc.static
++    libseccomp
++    # Keep libc.so ahead of libc.a for the filter generator.
++    stdenv.cc.libc
++    (stdenv.cc.libc.static or null)
+   ];
+ 
+   # node can't resolve .ts from .js
+   postBuild = lib.optionalString stdenv.hostPlatform.isLinux ''
++    # Only the installed helper needs to be static.
+     substituteInPlace vendor/seccomp/build.ts \
+-      --replace-fail \
+-        "../build-common.js" \
+-        "../build-common.ts" \
+-      --replace-fail \
+-        gcc \
+-        cc
++      --replace-fail "../build-common.js" "../build-common.ts" \
++      --replace-fail "'gcc'" "'$CC'" \
++      --replace-fail "'strip'" "'$STRIP'" \
++      --replace-fail "'-static', " "" \
++      --replace-fail "join(OUT, 'apply-seccomp')," "join(OUT, 'apply-seccomp'), '-static',"
+ 
+     node vendor/seccomp/build.ts
+   '';
