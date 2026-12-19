@@ -1,46 +1,42 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taskopen: 2.0.3 -> 2.0.3-unstable-2026-05-21
-Date: Sat, 19 Dec 2026 22:17:00 +0000
-Message-ID: <604436.c7875693528@nixpkgs.nixlore.dev>
-In-Reply-To: <604436@nixpkgs.nixlore.dev>
-References: <604436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell.compiler.ghcHEAD: 10.1.20260810 -> 10.1.20261219
+Date: Sat, 19 Dec 2026 19:29:15 +0000
+Message-ID: <604765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604436#issuecomment-7875693528
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604765
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219192915.RZkfrA-Pt705GUk3g6gBz_PunVBk0odwtX8DSckHKsg@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Hoping this fixes `pkgsCross.ghcjs.haskell.packages.ghcHEAD.ghc`. It does.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+## Things done
 
-Command: `nixpkgs-review pr 604436`
-Commit: [`8563d6c2a111482d76624c51ee25187549ec5c02`](https://github.com/NixOS/nixpkgs/commit/8563d6c2a111482d76624c51ee25187549ec5c02) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8563d6c2a111482d76624c51ee25187549ec5c02..pull/604436/head))
-Merge: [`5b20f81ad8d3ea194680557f537a23f9d9f7cec2`](https://github.com/NixOS/nixpkgs/commit/5b20f81ad8d3ea194680557f537a23f9d9f7cec2)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin (`Cabal-3.16-paths-fix-cycle-aarch64-darwin.patch` fails to apply)
+  - [x] pkgsCross.ghcjs.haskell.packages.ghcHEAD
 
-Triggered by @locnide (49921473)
-Logs: https://github.com/locnide/nixpkgs-review-gha/actions/runs/50546389119/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- taskopen
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- taskopen
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- taskopen
+GitHub: https://github.com/NixOS/nixpkgs/pull/604765
+base-commit: 31c279f302c57b68af94d7986a788eb68cd64cf6
