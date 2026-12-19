@@ -1,103 +1,41 @@
-From: "cinereal" <cinereal@riseup.net>
+From: "Matteo Pacini" <m+github@matteopacini.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/42] nixos/test-driver: clear the notify state when a container starts again
+Subject: [PATCH 01/12] grub2: add patch for CVE-2026-92728
 Date: Sat, 19 Dec 2026 12:59:27 +0000
-Message-ID: <604641.patch.26e473b0a9a7@nixpkgs.nixlore.dev>
-In-Reply-To: <604641@nixpkgs.nixlore.dev>
-References: <604641@nixpkgs.nixlore.dev>
+Message-ID: <604642.patch.bc857f40759c@nixpkgs.nixlore.dev>
+In-Reply-To: <604642@nixpkgs.nixlore.dev>
+References: <604642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604641/commits/26e473b0a9a72171aea728b0cd36d5856f924b9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604642/commits/bc857f40759cfd813db1a6e3f21972ca45fa06f7
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ensure relevant state resets on restarts of the nspawn test drivers.
-This covers its:
+https://nvd.nist.gov/vuln/detail/CVE-2026-92728
+https://gitlab.freedesktop.org/gnu-grub/grub/-/commit/9ed762f4d7d9b184dca478f7a16fc0c0eed501d0
+Fixes #599405
 
-- ready flag
-- leader PID
-- old container's cached `get_systemd_process`
-
-Assisted-by: Claude:claude-fable-5-2
+Assisted-by: Claude Code (Claude Opus 5.5)
+(cherry picked from commit 67b5efb23cf0282514f1f9509487621795eb8957)
 ---
- .../src/test_driver/machine/__init__.py       | 11 ++++++++++
- nixos/tests/all-tests.nix                     |  1 +
- .../nixos-test-driver/nspawn-restart.nix      | 20 +++++++++++++++++++
- 3 files changed, 32 insertions(+)
- create mode 100644 nixos/tests/nixos-test-driver/nspawn-restart.nix
+ pkgs/by-name/gr/grub2/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-index 93d2c42e2e29..09d1bd9bcdec 100644
---- a/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-+++ b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-@@ -2169,6 +2169,8 @@ class NspawnMachine(BaseMachine):
-         self.machine_sock = socket.socket(family=socket.AF_UNIX, type=socket.SOCK_DGRAM)
-         self.machine_sock.bind(str(self.machine_sock_path))
+diff --git a/pkgs/by-name/gr/grub2/package.nix b/pkgs/by-name/gr/grub2/package.nix
+index b6843569ccfa..604583aa14d4 100644
+--- a/pkgs/by-name/gr/grub2/package.nix
++++ b/pkgs/by-name/gr/grub2/package.nix
+@@ -168,6 +168,12 @@ stdenv.mkDerivation rec {
+         url = grubPatch "9922ed133c2c754ec9f37198da2b3e3e8a4fd5ff";
+         hash = "sha256-V2vffDxL/qQ14YN5scc3CFPBFBWvkh57dc5/hWd/6F4=";
+       })
++
++      (fetchpatch {
++        name = "CVE-2026-92728.patch";
++        url = grubPatch "9ed762f4d7d9b184dca478f7a16fc0c0eed501d0";
++        hash = "sha256-Afoc5ZILLnpvzWGR0SnprhP/ShfKL2hC25mWrcShaWc=";
++      })
+     ];
  
-+        self._reset_notify_state()
-+
-         self.process = subprocess.Popen(
-             [self.start_command],
-             cwd=self.state_dir,
-@@ -2200,6 +2202,14 @@ class NspawnMachine(BaseMachine):
-             else:
-                 self.log("no graphical host display available; VNC viewer disabled")
- 
-+    def _reset_notify_state(self) -> None:
-+        """Clear the state of the previous PID 1: the ready flag, the leader PID
-+        and the cached `get_systemd_process`."""
-+        with self._notify_lock:
-+            self._notify_ready = False
-+            self._notify_leader_pid = None
-+        self.__dict__.pop("get_systemd_process", None)
-+
-     def _stop_vnc(self) -> None:
-         if self.vnc is not None:
-             self.vnc.stop()
-@@ -2228,6 +2238,7 @@ class NspawnMachine(BaseMachine):
-             )
-             self.process = None
-             self._stop_vnc()
-+            self._reset_notify_state()
- 
- 
- class MachineDeprecationWrapper:
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 20e00e396f2c..0cf1a45a1375 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -200,6 +200,7 @@ in
-     containers = runTest ./nixos-test-driver/containers.nix;
-     nspawn-interactive = runTest ./nixos-test-driver/nspawn-interactive.nix;
-     nspawn-daemon-reexec-dbus = runTest ./nspawn-daemon-reexec-dbus.nix;
-+    nspawn-restart = runTest ./nixos-test-driver/nspawn-restart.nix;
-     multi-arch-test = runTest ./nixos-test-driver/multi-arch-test.nix;
-     skip-typecheck = runTest ./nixos-test-driver/skip-typecheck.nix;
-     console-timeout = runTest ./nixos-test-driver/console-timeout.nix;
-diff --git a/nixos/tests/nixos-test-driver/nspawn-restart.nix b/nixos/tests/nixos-test-driver/nspawn-restart.nix
-new file mode 100644
-index 000000000000..d59d8f251e53
---- /dev/null
-+++ b/nixos/tests/nixos-test-driver/nspawn-restart.nix
-@@ -0,0 +1,20 @@
-+# Check that on restart, commands go to the new container
-+{ ... }:
-+{
-+  name = "nspawn-restart";
-+
-+  containers.machine = { };
-+
-+  testScript = # python
-+    ''
-+      machine.start()
-+      machine.wait_for_unit("multi-user.target")
-+      machine.succeed("touch /run/marker")
-+      machine.shutdown()
-+
-+      machine.start()
-+      machine.wait_for_unit("multi-user.target")
-+      # the marker is only in the old container
-+      machine.succeed("test ! -e /run/marker")
-+    '';
-+}
+   postPatch = ''
