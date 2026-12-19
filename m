@@ -1,27 +1,47 @@
-From: "0x7A6B2E63" <0x7A6B2E63@users.noreply.github.com>
+From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zxc: init at v1.1.0
-Date: Sat, 19 Dec 2026 07:56:56 +0000
-Message-ID: <604449.rc4986908569@nixpkgs.nixlore.dev>
-In-Reply-To: <604449.rc4986840698@nixpkgs.nixlore.dev>
-References: <604449@nixpkgs.nixlore.dev> <604449.rc4986840698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] anomaly-hex: 3.4.0 -> 3.9.1
+Date: Sat, 19 Dec 2026 07:57:20 +0000
+Message-ID: <595970.c7863489465@nixpkgs.nixlore.dev>
+In-Reply-To: <595970@nixpkgs.nixlore.dev>
+References: <595970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604449#discussion_r4986908569
-X-GitHub-Login: 0x7A6B2E63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595970#issuecomment-7863489465
+X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zx/zxc/package.nix b/pkgs/by-name/zx/zxc/package.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +  makeWrapper,
-> +  less,
-> +  gnugrep,
-> +  bash,
-> +  fetchFromGitHub,
-> +  nix-update-script,
-> +  testers,
-> +  ...
+## :x: `nixpkgs-review` [#595970](https://github.com/NixOS/nixpkgs/pull/595970)
 
-thx:)!
+[`f32d666`](https://github.com/NixOS/nixpkgs/commit/f32d666dccb98a421e0ceefcffefcf866eeeffe5) ([+changes](https://github.com/NixOS/nixpkgs/compare/f32d666dccb98a421e0ceefcffefcf866eeeffe5..pull/595970/head)) · merge [`033b351`](https://github.com/NixOS/nixpkgs/commit/033b351b51245b89de079ed68021909bf09227bf) · [logs](https://github.com/kaynetik/nixpkgs-review-gha/actions/runs/50461450371/attempts/1) · [nixpkgs-review-gha](https://github.com/kaynetik/nixpkgs-review-gha) [`735277b`](https://github.com/kaynetik/nixpkgs-review-gha/commit/735277bf9514bdcf96c1eda957dec0ffba5a9584)
+
+| System | Result |
+| :-- | :-- |
+| `x86_64-linux` | :x: 1 failed |
+| `aarch64-linux` | :x: 1 failed |
+| `aarch64-darwin` sandbox = true | :white_check_mark: 1 built |
+
+Packages
+**`x86_64-linux`**
+
+:x: 1 package failed to build:
+
+- anomaly-hex
+
+**`aarch64-linux`**
+
+:x: 1 package failed to build:
+
+- anomaly-hex
+
+**`aarch64-darwin`**
+
+:white_check_mark: 1 package built:
+
+- anomaly-hex
+
+Command
+```shell
+nixpkgs-review pr 595970
+```
