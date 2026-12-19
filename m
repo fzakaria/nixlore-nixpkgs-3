@@ -1,42 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams-for-linux: 2.34.0 -> 2.35.1
-Date: Sat, 19 Dec 2026 11:28:43 +0000
-Message-ID: <604531.c7866159031@nixpkgs.nixlore.dev>
-In-Reply-To: <604531@nixpkgs.nixlore.dev>
-References: <604531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eid-mw: 5.2.2 -> 6.0.0
+Date: Sat, 19 Dec 2026 11:29:51 +0000
+Message-ID: <602601.c7866173192@nixpkgs.nixlore.dev>
+In-Reply-To: <602601@nixpkgs.nixlore.dev>
+References: <602601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604531#issuecomment-7866159031
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602601#issuecomment-7866173192
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+@chvp wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: chvp is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: chvp is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 604531`
-Commit: [`3c23032fcb24a4bbf8aab5c01b1c341ef79f6e39`](https://github.com/NixOS/nixpkgs/commit/3c23032fcb24a4bbf8aab5c01b1c341ef79f6e39) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3c23032fcb24a4bbf8aab5c01b1c341ef79f6e39..pull/604531/head))
-Merge: [`114aa0488e5bfa6a42198f3c4bb8511982b1d82d`](https://github.com/NixOS/nixpkgs/commit/114aa0488e5bfa6a42198f3c4bb8511982b1d82d)
-
-Triggered by @chvp (42220376)
-Logs: https://github.com/chvp/nixpkgs-review-gha/actions/runs/50481451423/attempts/1
-
----
-### `x86_64-linux`
-:x: 1 package failed to build:
-
-- teams-for-linux
-
----
-### `aarch64-linux`
-:x: 1 package failed to build:
-
-- teams-for-linux
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- teams-for-linux
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
