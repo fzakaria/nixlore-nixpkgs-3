@@ -1,75 +1,42 @@
-From: "Victor Payno" <vpayno.oss@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.hid-ite8291r3: install module through modules_install
-Date: Sat, 19 Dec 2026 21:07:03 +0000
-Message-ID: <604798.patch.cc18c6d5e92e@nixpkgs.nixlore.dev>
-In-Reply-To: <604798@nixpkgs.nixlore.dev>
-References: <604798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell.compiler.ghcHEAD: 10.1.20260810 -> 10.1.20261219
+Date: Sat, 19 Dec 2026 19:29:15 +0000
+Message-ID: <604765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604798/commits/cc18c6d5e92e6432c33b2bd91b7e9b8af061c025
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604765
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219192915.6vYXUrIJYH4M4o8kzQlzmczM9y_esBU171XUWCpQu_s@z>
 
-```text
-./result
-└── lib
-    └── modules
-        └── 6.18.69
-            └── extra
-                └── hid-ite8291r3.ko
-```
+Hoping this fixes `pkgsCross.ghcjs.haskell.packages.ghcHEAD.ghc`. It does.
 
-```text
-./result
-└── lib
-    └── modules
-        └── 6.18.63
-            └── extra
-                ├── hid-ite8291r3.ko.cer
-                └── hid-ite8291r3.ko.xz
-```
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin (`Cabal-3.16-paths-fix-cycle-aarch64-darwin.patch` fails to apply)
+  - [x] pkgsCross.ghcjs.haskell.packages.ghcHEAD
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../linux/hid-ite8291r3/default.nix           | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/hid-ite8291r3/default.nix b/pkgs/os-specific/linux/hid-ite8291r3/default.nix
-index 69ce61bd3790..7b704a29f9e4 100644
---- a/pkgs/os-specific/linux/hid-ite8291r3/default.nix
-+++ b/pkgs/os-specific/linux/hid-ite8291r3/default.nix
-@@ -7,6 +7,9 @@
-   nix-update-script,
- }:
- 
-+let
-+  KDIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}";
-+in
- stdenv.mkDerivation rec {
-   pname = "hid-ite8291r3";
-   version = "0-unstable-2026-07-31";
-@@ -22,14 +25,18 @@ stdenv.mkDerivation rec {
- 
-   makeFlags = kernelModuleMakeFlags ++ [
-     "VERSION=${version}"
--    "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-+    "KDIR=${KDIR}/build"
-+    "INSTALL_MOD_PATH=${placeholder "out"}"
-+    "INSTALL_MOD_DIR=extra"
-   ];
- 
--  installPhase = ''
--    runHook preInstall
--    install -D hid-ite8291r3.ko -t $out/lib/modules/${kernel.modDirVersion}/extra
--    runHook postInstall
--  '';
-+  installTargets = [ "modules_install" ];
-+
-+  installFlags = [
-+    "-C"
-+    "${KDIR}/build"
-+    "M=$(PWD)"
-+  ];
- 
-   passthru.updateScript = nix-update-script {
-     extraArgs = [ "--version=branch" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/604765
+base-commit: 31c279f302c57b68af94d7986a788eb68cd64cf6
