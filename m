@@ -1,41 +1,45 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/52] home-assistant-custom-lovelace-modules.sonos-card: 10.15.1 -> 10.19.0
-Date: Sat, 19 Dec 2026 22:24:24 +0000
-Message-ID: <604828.patch.9e45499f89c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/52] home-assistant-custom-lovelace-modules.toothbrush-card: 0.40.0 -> 0.41.0
+Date: Sat, 19 Dec 2026 22:24:25 +0000
+Message-ID: <604828.patch.8679430b4e41@nixpkgs.nixlore.dev>
 In-Reply-To: <604828@nixpkgs.nixlore.dev>
 References: <604828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/9e45499f89c97fe4181ae14c9ee8977122937b28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/8679430b4e416f157e6a3a593e8d5b916e65c28a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/punxaphil/custom-sonos-card/compare/v10.15.1...v10.19.0
+Diff: https://github.com/mtheli/toothbrush-card/compare/v0.40.0...v0.41.0
 
-Changelog: https://github.com/punxaphil/custom-sonos-card/releases/tag/v10.19.0
+Changelog: https://github.com/mtheli/toothbrush-card/releases/tag/v0.41.0
 ---
- .../custom-lovelace-modules/sonos-card/package.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../custom-lovelace-modules/toothbrush-card/package.nix     | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/sonos-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/sonos-card/package.nix
-index bbd7b0976538..faea70207fef 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/sonos-card/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/sonos-card/package.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/toothbrush-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/toothbrush-card/package.nix
+index e0df9c188b8c..d8d52a06b68b 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/toothbrush-card/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/toothbrush-card/package.nix
+@@ -6,16 +6,16 @@
  
- buildNpmPackage rec {
-   pname = "sonos-card";
--  version = "10.15.1";
-+  version = "10.19.0";
+ buildNpmPackage (finalAttrs: {
+   pname = "toothbrush-card";
+-  version = "0.40.0";
++  version = "0.41.0";
  
    src = fetchFromGitHub {
-     owner = "punxaphil";
-     repo = "custom-sonos-card";
-     tag = "v${version}";
--    hash = "sha256-RMm5GiEWqQDGHfWP2Y5GXvgNT70FOKlzzjaCs35/Eb8=";
-+    hash = "sha256-mVxX1IY3A/GtHQ4/JGu6moeViCoMOl51pROTbpBxffU=";
+     owner = "mtheli";
+     repo = "toothbrush-card";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-RdjsYJfsxEe1G4kKHTZE1kIgxAou2sLD04De1oNZnWo=";
++    hash = "sha256-1YlWw1mEsQNFYZHA1RpICukXKq59XsKt0qhSb0oT0uM=";
    };
  
+-  npmDepsHash = "sha256-5lw8EmIcUj1V2esTcNL3545eu2uWIup5SwEJOHCRp0Q=";
++  npmDepsHash = "sha256-UHvztOKYZzAttpQFwlrpJAY5JQiw+opyyRuAyx2ci/4=";
+ 
    postPatch = ''
+     # do not embed build time
