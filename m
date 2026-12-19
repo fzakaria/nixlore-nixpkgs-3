@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] haproxy: 3.5.0 -> 3.5.1
-Date: Sat, 19 Dec 2026 11:17:45 +0000
-Message-ID: <604603.merged.1797679065@nixpkgs.nixlore.dev>
-In-Reply-To: <604603@nixpkgs.nixlore.dev>
-References: <604603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfilezilla: 0.60.0 -> 0.60.1
+Date: Sat, 19 Dec 2026 11:17:59 +0000
+Message-ID: <604520.c7866023249@nixpkgs.nixlore.dev>
+In-Reply-To: <604520@nixpkgs.nixlore.dev>
+References: <604520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604603
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604520#issuecomment-7866023249
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 37a3881dd981dc6341a39b97f65471eab7613eb4.
+@NixOS/nixpkgs-merge-bot merge
