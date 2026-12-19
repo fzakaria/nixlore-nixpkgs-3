@@ -1,39 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ryan4yin" <ryan4yin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro-shaders-slang: 0-unstable-2026-12-04 -> 0-unstable-2026-12-13
-Date: Sat, 19 Dec 2026 13:05:10 +0000
-Message-ID: <604646.patch.ca98ba9e76ff@nixpkgs.nixlore.dev>
-In-Reply-To: <604646@nixpkgs.nixlore.dev>
-References: <604646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] intel-npu-driver: 1.38.0 -> 1.39.1
+Date: Sat, 19 Dec 2026 13:00:59 +0000
+Message-ID: <604644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604646/commits/ca98ba9e76ff42714d8b3041273afef678b02cca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604644
+X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219130059.WhyyYN-wNFZqIODIgkNWBa0hPm5OqZoZHBfNo8TtPNs@z>
+
+Changelog: https://github.com/intel/linux-npu-driver/releases/tag/v1.39.1
+
+Drops the Level Zero workarounds; upstream now finds the system loader through pkg-config.
+
+Tested on Arrow Lake: `npu-umd-test --config none` passes (269 passed, 102 skipped).
+
+AI assistance: prepared with an AI coding agent (DeepSeek Harness).
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/li/libretro-shaders-slang/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/li/libretro-shaders-slang/package.nix b/pkgs/by-name/li/libretro-shaders-slang/package.nix
-index 1e723205d5e9..7f95d6a30c39 100644
---- a/pkgs/by-name/li/libretro-shaders-slang/package.nix
-+++ b/pkgs/by-name/li/libretro-shaders-slang/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "libretro-shaders-slang";
--  version = "0-unstable-2026-12-04";
-+  version = "0-unstable-2026-12-13";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "slang-shaders";
--    rev = "04d615b86b236e391a12306cb5feefc68d408e3c";
--    hash = "sha256-tS4KkI9DiL1LO91EGEc65C81zZ1UKizrjjWL7bfWOSg=";
-+    rev = "3f4b8a3570d77de3f954effe053f62e855350885";
-+    hash = "sha256-fU0GPjavlyaoTeRi7KBAGnjTMO51tpijH7XY3gFghvE=";
-   };
- 
-   dontConfigure = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/604644
+base-commit: fab0da15808428209555a4a35d0641fe800adce6
