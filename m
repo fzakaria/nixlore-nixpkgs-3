@@ -1,27 +1,17 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
-Date: Sat, 19 Dec 2026 20:10:52 +0000
-Message-ID: <520196.rc4989728151@nixpkgs.nixlore.dev>
-In-Reply-To: <520196.rc4989694334@nixpkgs.nixlore.dev>
-References: <520196@nixpkgs.nixlore.dev> <520196.rc4989694334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.numcodecs: 0.16.5 -> 0.17.1
+Date: Sat, 19 Dec 2026 20:11:21 +0000
+Message-ID: <601825.rc4989730145@nixpkgs.nixlore.dev>
+In-Reply-To: <601825.rc4982824789@nixpkgs.nixlore.dev>
+References: <601825@nixpkgs.nixlore.dev> <601825.rc4982824789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4989728151
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601825#discussion_r4989730145
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
-> @@ -0,0 +1,132 @@
-> [...]
-> +  ];
-> +
-> +  pythonImportsCheck = [ "resurrector" ];
-> +
-> +  passthru = {
-> +    # this dashboard appears if you write resurrector dashboard
-> +    # It's not really functional without rosbag-resurrector
-> +    dashboard = buildNpmPackage {
+> diff --git a/pkgs/development/python-modules/numcodecs/default.nix b/pkgs/development/python-modules/numcodecs/default.nix
 
-Yes. With a `let in` statement.
+This too I don't understand.
