@@ -1,19 +1,62 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Vladislav Grechannik" <vgrechannik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qbit-manage: support cron schedules
+Subject: [PATCH 1/1] ollama: 0.40.22 -> 0.40.25
 Date: Sat, 19 Dec 2026 22:14:51 +0000
-Message-ID: <604820.r6426739503@nixpkgs.nixlore.dev>
-In-Reply-To: <604820@nixpkgs.nixlore.dev>
-References: <604820@nixpkgs.nixlore.dev>
+Message-ID: <604822.patch.9b50f132eabb@nixpkgs.nixlore.dev>
+In-Reply-To: <604822@nixpkgs.nixlore.dev>
+References: <604822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604820#pullrequestreview-6426739503
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604822/commits/9b50f132eabb6c7371e590a03490e66a837e833f
+X-GitHub-Login: VlaDexa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Diff: https://github.com/ollama/ollama/compare/v0.40.22...v0.40.25
 
-Approved automatically on behalf of @flyingpeakock (21244519) following the successful run of `nixpkgs-review` ([Logs](https://github.com/flyingpeakock/nixpkgs-review-gha/actions/runs/50546195944/attempts/1))
+Changelog: https://github.com/ollama/ollama/releases/tag/v0.40.25
+---
+ pkgs/by-name/ol/ollama/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
+diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+index 7f7c949d4f25..76fb8451ab94 100644
+--- a/pkgs/by-name/ol/ollama/package.nix
++++ b/pkgs/by-name/ol/ollama/package.nix
+@@ -112,12 +112,12 @@ let
+   # vendored in-tree. Pre-stage the pin (tracks upstream's
+   # `LLAMA_CPP_VERSION` file) so the FetchContent step uses our copy
+   # instead of trying to clone over the network in the sandbox.
+-  llamaCppVersion = "b13085";
++  llamaCppVersion = "b13494";
+   llamaCppSrc = fetchFromGitHub {
+     owner = "ggml-org";
+     repo = "llama.cpp";
+     tag = llamaCppVersion;
+-    hash = "sha256-g48L4XlzRq3ONWpZj0LrO69j5eWQRiQHFCT2wgD8vTc=";
++    hash = "sha256-Lt0bIYPCXhpVRQcklbKRCo7PI39TA6Xj9puKFk4hkhw=";
+   };
+ 
+   wrapperOptions = [
+@@ -153,7 +153,7 @@ let
+ in
+ goBuild (finalAttrs: {
+   pname = "ollama";
+-  version = "0.40.22";
++  version = "0.40.25";
+ 
+   __structuredAttrs = true;
+ 
+@@ -161,10 +161,10 @@ goBuild (finalAttrs: {
+     owner = "ollama";
+     repo = "ollama";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-uk1kQPYOdrcMJlZAIKwBcbn8LALEKEnQIcsMtkBz3As=";
++    hash = "sha256-oLco1kukcbqOFHXA2uEacrK2PgUupjJYtIL3f1gjLSw=";
+   };
+ 
+-  vendorHash = "sha256-uve9hwFUf+AJC05tu8R5jii6llDGyEe3ZCxnnvede78=";
++  vendorHash = "sha256-UHzfIaiEKZJ2woVBxlrk6fr9jtYO5oziC3ZObU2k1aQ=";
+   proxyVendor = true;
+ 
+   env =
