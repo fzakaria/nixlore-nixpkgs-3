@@ -1,31 +1,20 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/31] alt-ergo-free: enable structuredAttrs
-Date: Sat, 19 Dec 2026 22:52:44 +0000
-Message-ID: <604836.patch.48911ab65ec4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] ocamlPackages.*: prepare to enable structuredAttrs for builders
+Date: Sat, 19 Dec 2026 22:58:06 +0000
+Message-ID: <604836.r6426902902@nixpkgs.nixlore.dev>
 In-Reply-To: <604836@nixpkgs.nixlore.dev>
 References: <604836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604836/commits/48911ab65ec4fd7d34a09c482269ca3f62a4c130
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604836#pullrequestreview-6426902902
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219225806.htG6J7ZOUwnaJnrlEwbMpFFGIIzva6pKPR0-uXxy_Zc@z>
 
----
- pkgs/by-name/al/alt-ergo-free/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Changes requested.
 
-diff --git a/pkgs/by-name/al/alt-ergo-free/package.nix b/pkgs/by-name/al/alt-ergo-free/package.nix
-index 0d55721223af..b4f3a355a939 100644
---- a/pkgs/by-name/al/alt-ergo-free/package.nix
-+++ b/pkgs/by-name/al/alt-ergo-free/package.nix
-@@ -31,6 +31,8 @@ ocamlPackages.buildDunePackage (finalAttrs: {
-     seq
-   ];
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "High-performance theorem prover and SMT solver";
-     homepage = "https://alt-ergo.ocamlpro.com/";
+The PR's base branch is set to `master`, but this PR causes 2989 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
