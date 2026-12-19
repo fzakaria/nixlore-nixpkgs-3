@@ -1,44 +1,27 @@
-From: "Letgamer" <alexstephan005@protonmail.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wlvncc: remove unused libgcrypt and gnutls
-Date: Sat, 19 Dec 2026 15:38:57 +0000
-Message-ID: <604709.patch.10f37a1405d9@nixpkgs.nixlore.dev>
-In-Reply-To: <604709@nixpkgs.nixlore.dev>
-References: <604709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_zen: 7.3.9 -> 7.3.10
+Date: Sat, 19 Dec 2026 15:40:08 +0000
+Message-ID: <604708.c7869840217@nixpkgs.nixlore.dev>
+In-Reply-To: <604708@nixpkgs.nixlore.dev>
+References: <604708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604709/commits/10f37a1405d9be220deb8b45167799b56f21793a
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604708#issuecomment-7869840217
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wl/wlvncc/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wl/wlvncc/package.nix b/pkgs/by-name/wl/wlvncc/package.nix
-index 97f33a6c6576..954e82dc02d2 100644
---- a/pkgs/by-name/wl/wlvncc/package.nix
-+++ b/pkgs/by-name/wl/wlvncc/package.nix
-@@ -5,10 +5,8 @@
-   aml,
-   cyrus_sasl,
-   ffmpeg,
--  gnutls,
-   libGL,
-   libdrm,
--  libgcrypt,
-   libjpeg,
-   libpng,
-   libxkbcommon,
-@@ -47,10 +45,8 @@ stdenv.mkDerivation {
-     aml
-     cyrus_sasl
-     ffmpeg
--    gnutls
-     libGL
-     libdrm
--    libgcrypt
-     libjpeg
-     libpng
-     libxkbcommon
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604708 --package linux_zen`
+Commit: `9d28e26c9a687c9c333bb809125a51d5a257e474`
+
+---
+### `x86_64-linux`
+
+  ❌ 1 package failed to build:
+
+- linux_zen
