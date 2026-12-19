@@ -1,15 +1,17 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/wezterm: init
-Date: Sat, 19 Dec 2026 10:38:24 +0000
-Message-ID: <599780.c7865520602@nixpkgs.nixlore.dev>
-In-Reply-To: <599780@nixpkgs.nixlore.dev>
-References: <599780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sshfs: fix `optional-dependencies` eval
+Date: Sat, 19 Dec 2026 10:39:43 +0000
+Message-ID: <604600.r6423024207@nixpkgs.nixlore.dev>
+In-Reply-To: <604600@nixpkgs.nixlore.dev>
+References: <604600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#issuecomment-7865520602
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604600#pullrequestreview-6423024207
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Honestly, I believe I’ve reached my maximum scope here. Having added full plugin integration for WezTerm to nixpkgs, implemented a modular service—since someone insisted on having a remote server—and, as originally intended, created a configuration module for WezTerm, I don’t see any reason to add anything further. We can discuss whether the documentation is sufficient as it stands. In terms of features, this is already quite extensive. I won’t be doing anything more for now.
+Approved.
+
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
