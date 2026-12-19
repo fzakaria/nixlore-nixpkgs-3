@@ -1,19 +1,15 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "Ar4m1s" <Ar4m1s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] siril: 1.4.5 -> 1.4.6
-Date: Sat, 19 Dec 2026 14:10:59 +0000
-Message-ID: <604662.r6424112271@nixpkgs.nixlore.dev>
-In-Reply-To: <604662@nixpkgs.nixlore.dev>
-References: <604662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calibre: 9.17.0 -> 9.19.0
+Date: Sat, 19 Dec 2026 14:11:06 +0000
+Message-ID: <599705.c7868548804@nixpkgs.nixlore.dev>
+In-Reply-To: <599705@nixpkgs.nixlore.dev>
+References: <599705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604662#pullrequestreview-6424112271
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599705#issuecomment-7868548804
+X-GitHub-Login: Ar4m1s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: returntoreality <returntoreality@users.noreply.github.com>
+There was a new release of calibre, version 9.21.0. Debian still does not have patches available for version 9.19.0.
