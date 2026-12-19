@@ -1,29 +1,32 @@
-From: "adevries17" <adevries17@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] p2poolv2: init at 0.19.1
-Date: Wed, 11 Nov 2026 18:33:18 +0000
-Message-ID: <586845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dwarf-fortress: 53.17 -> 53.18
+Date: Sat, 19 Dec 2026 01:31:38 +0000
+Message-ID: <604469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586845
-X-GitHub-Login: adevries17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604469
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261111183318.xs9IudkpzG1b7Iq3ReWfVNq1Zcgt0_FdwmBORsIGWOI@z>
 
-Adding the p2poolv2 project to nixpkgs
+closes #597036
+
+Release: https://github.com/DFHack/dfhack/releases/tag/53.18-r1
+
+Assisted-by: Claude Code (claude-opus-5-5)
 
 ## Things done
 
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [X] x86_64-linux
-  - [x] aarch64-linux
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -48,5 +51,5 @@ Adding the p2poolv2 project to nixpkgs
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586845
+GitHub: https://github.com/NixOS/nixpkgs/pull/604469
 base-commit: 9e960dc331a1049d38c20f0422d724e8f19dd132
