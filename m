@@ -1,54 +1,67 @@
-From: "ryan4yin" <ryan4yin@users.noreply.github.com>
+From: "giorgiga" <giorgiga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] intel-graphics-compiler: 2.42.6 -> 2.43.9, intel-compute-runtime: 26.40.40196.8 -> 26.44.40734.8
-Date: Sat, 19 Dec 2026 12:39:10 +0000
-Message-ID: <604630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/snapper: create subvols automatically
+Date: Sat, 19 Dec 2026 14:53:55 +0000
+Message-ID: <368449.c7869162677@nixpkgs.nixlore.dev>
+In-Reply-To: <368449@nixpkgs.nixlore.dev>
+References: <368449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604630
-X-GitHub-Login: ryan4yin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368449#issuecomment-7869162677
+X-GitHub-Login: giorgiga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219123910.9UYog5nUQpF0CObm47Krx_3G1DxbiWR7E9nFSK8CiMs@z>
+Message-ID: <20261219145355.D01wIWmuhM1LYwhq12CIJkWRn75QXURhcis2druICAQ@z>
 
-https://github.com/intel/intel-graphics-compiler/releases/tag/v2.43.9
-https://github.com/intel/compute-runtime/releases/tag/26.44.40734.8
+Good catch @Mynacol!
 
-The compute-runtime release notes list intel-graphics-compiler 2.43.9. vc-intrinsics and SPIRV-LLVM-Translator are pinned to the revisions in the IGC release notes; translator tag v22.1.8 needs newer SPIRV-Headers than nixpkgs has.
+The owner of `.snapshots` must indeed be root (plus `.spanshots` "must not be writable by anybody else").
 
-AI assistance: prepared with an AI coding agent (DeepSeek Harness).
+From http://snapper.io/manpages/snapper.html#permissions:
 
-## Things done
+> Non-root users can be allowed to use a configuration by setting ALLOW_USERS or ALLOW_GROUPS in the config file. For all operations to work, the user must also be able to read and access the .snapshots directory inside the subvolume. The .snapshots directory must be owned by root and must not be writable by anybody else.
+>
+> Here are some methods how to achieve that:
+>
+> * Make the directory accessible for everyone:  
+>  `chmod a+rx .snapshots`
+> * Make the directory accessible for a group the user belongs to, e.g.:  
+>   `chown :users .snapshots`
+> * Make the directory accessible for the user using ACLs, e.g.:  
+>   `setfacl -m u:tux:rx .snapshots`
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+Instead of adding a "don't create `.snapshots`" switch, it would also be fine if the default configuration was applied only if the `.snapshots` doesn't exists: people who want to customize it could just create the `.snapshots` subvolume beforehand.
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+IIUC that would rule out `systemd-tmpfiles`, since it resets ownership/permissions (but it seems it would be out anyway because it requires `/` to be btrfs?).
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Maybe the whole thing could be handled with a one-shot service `wantedBy` `snapper-timeline.service`?
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/604630
-base-commit: 02d6891dacf9b68b56617aa24201c5be53d5b394
+Something like:
+
+```nix
+systemd.services.snapper-setup = {
+  description = "Create .snapshot directories for snapper";
+  requiredBy = [ "snapper-timeline.service" ]; # or wantedBy, if snpper-timeline should run even if this fails
+  before = [ "snapper-timeline.service" ];
+  script = ''
+  umask 077 # if we want .snapshots to have mode 700   
+  # for each subvolume
+  [[ ! -e $subvolume/.snapshots ]] || btrfs subvolume create $subvolume/.snapshots
+  '';
+  serviceConfig.Type = "oneshot";
+};
+```
+
+(with a more robust script logic, of course)
+
+People who want to create some `.snapshots` dir on their own should just
+
+```nix
+systemd.services.snapper-setup.preStart = ''
+umask 022 # to get mode 755
+[[ ! -e some/path/.snapshots ]] || btrfs subvolume create some/path/.snapshots
+chown :users .snapshots
+'';
+```
+
+It would be nice to have a command for creating subvolumes that is more ergonomic than `btrfs subvolume create` (think, something like `mkdir -p` or `install -d`).
