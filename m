@@ -1,34 +1,52 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotifast: point Soloist at PipeWire's config
-Date: Sat, 19 Dec 2026 02:14:05 +0000
-Message-ID: <603316.r6420927855@nixpkgs.nixlore.dev>
-In-Reply-To: <603316@nixpkgs.nixlore.dev>
-References: <603316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] primus-lib: fix version, use finalAttrs
+Date: Sat, 19 Dec 2026 02:14:06 +0000
+Message-ID: <604481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603316#pullrequestreview-6420927855
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604481
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Things done
 
-The fix looks okay, despite the comment being a bit too verbose for my liking. There is at least another package with a similar fix, so I'd say this is acceptable.
-Thank you!
+- https://github.com/NixOS/nixpkgs/issues/541820
+- see: https://github.com/amonakov/primus/releases/tag/v0.2
 
-## `nixpkgs-review` result
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Command: `nixpkgs-review pr 603316 --tests`
-Commit: `26f3c76fef381e097f52505a79e0ee09b95a0a65`
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- spotifast
-
-Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/604481
+base-commit: e943fd863e41fe4cafb8fb486dae9e95a911e881
