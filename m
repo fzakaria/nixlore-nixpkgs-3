@@ -1,53 +1,71 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] cryptomator: 1.19.7 -> 1.20.0
-Date: Sat, 19 Dec 2026 15:15:14 +0000
-Message-ID: <604701@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] cryptomator: 1.19.7 -> 1.20.0
+Date: Sat, 19 Dec 2026 15:15:15 +0000
+Message-ID: <604701.patch.18b867b7c877@nixpkgs.nixlore.dev>
+In-Reply-To: <604701@nixpkgs.nixlore.dev>
+References: <604701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604701/commits/18b867b7c877a0f073d3c7b958d5cb00519e59b2
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/cryptomator/cryptomator/releases/tag/1.20.0
-
-This includes many smaller refactors, recommended to review commit by commit.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604701
-base-commit: 02d6891dacf9b68b56617aa24201c5be53d5b394
+ pkgs/by-name/cr/cryptomator/package.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/cr/cryptomator/package.nix b/pkgs/by-name/cr/cryptomator/package.nix
+index 10ce29bb5b0d..734152867c52 100644
+--- a/pkgs/by-name/cr/cryptomator/package.nix
++++ b/pkgs/by-name/cr/cryptomator/package.nix
+@@ -18,18 +18,18 @@ let
+ in
+ maven.buildMavenPackage rec {
+   pname = "cryptomator";
+-  version = "1.19.7";
++  version = "1.20.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cryptomator";
+     repo = "cryptomator";
+     tag = version;
+-    hash = "sha256-l2A/C1FuxOs6SvW7j7uHM89cZb9ljNpcEO9DvBKr21s=";
++    hash = "sha256-swFAPTT4kjLTZ63noSu2CeEtMLaaEz3IgqqzM2bikc4=";
+   };
+ 
+   mvnJdk = jdk;
+-  mvnParameters = "-Dmaven.test.skip=true -Plinux";
+-  mvnHash = "sha256-Q+ZAQnIMcp5RAIhQqJGnFLluoe5B3RZbT4YLIuzqOe8=";
++  mvnParameters = "-Dmaven.test.skip=true -Plinux-x86_64";
++  mvnHash = "sha256-wDkGKkTgodH+jKO07M3C2bpuRsCUAB6p3ci1mRxbeVU=";
+   mvnFetchExtraArgs.env = {
+     inherit (env) SOURCE_DATE_EPOCH;
+   };
+@@ -46,15 +46,13 @@ maven.buildMavenPackage rec {
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out/bin/ $out/share/cryptomator/libs/ $out/share/cryptomator/mods/
++    mkdir -p $out/bin/ $out/share/cryptomator/mods/
+ 
+-    cp target/libs/* $out/share/cryptomator/libs/
+     cp target/mods/* target/cryptomator-*.jar $out/share/cryptomator/mods/
+ 
+     makeShellWrapper ${jdk}/bin/java $out/bin/cryptomator \
+       --add-flags "--enable-preview" \
+       --add-flags "--enable-native-access=org.cryptomator.jfuse.linux.amd64,org.purejava.appindicator" \
+-      --add-flags "--class-path '$out/share/cryptomator/libs/*'" \
+       --add-flags "--module-path '$out/share/cryptomator/mods'" \
+       --add-flags "-Dfile.encoding='utf-8'" \
+       --add-flags "-Dcryptomator.logDir='@{userhome}/.local/share/Cryptomator/logs'" \
+@@ -73,7 +71,7 @@ maven.buildMavenPackage rec {
+       --add-flags "-Dcryptomator.disableUpdateCheck=true" \
+       --add-flags "-Dcryptomator.integrationsLinux.trayIconsDir='$out/share/icons/hicolor/symbolic/apps'" \
+       --add-flags "--module org.cryptomator.desktop/org.cryptomator.launcher.Cryptomator" \
+-      --prefix PATH : "$out/share/cryptomator/libs/:${
++      --prefix PATH : "${
+         lib.makeBinPath [
+           jdk
+           glib
