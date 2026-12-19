@@ -1,33 +1,51 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dux-edit: init at 2.2.1
-Date: Sat, 19 Dec 2026 20:52:25 +0000
-Message-ID: <604582.rc4989881628@nixpkgs.nixlore.dev>
-In-Reply-To: <604582.rc4989689290@nixpkgs.nixlore.dev>
-References: <604582@nixpkgs.nixlore.dev> <604582.rc4989689290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libxslt: fetch more chromium patches
+Date: Sat, 19 Dec 2026 21:01:27 +0000
+Message-ID: <604796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604582#discussion_r4989881628
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604796
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219205225.sRscRiSvY5rWhHWXotek-62_1AnEPOICxNkp7SzYmFI@z>
 
-> diff --git a/nixos/modules/programs/dux-edit.nix b/nixos/modules/programs/dux-edit.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +        {
-> +          DuxForge.src = pkgs.fetchFromGitHub {
-> +            owner = "duxlabs-dev";
-> +            repo = "dux-plugins";
-> +            rev = "8721d2b15303006a670d24ea4f92d50bf601260c";
-> +            hash = "sha256-Dt9dlYWm8hUNk3sjxQwHkD8UAAuJ5HXRviXrUtyhgW4=";
-> +          } + "/DuxForge";
-> +        }
+A build of `libreoffice` is still ongoing, that has in my experience the most thorough test suite against xml in nixpkgs but takes a *while* to finish.
 
-I did use an LLM to assist me (which now I am noticing I did not disclose), but I tried to model it as closely as possible to the current plugin implementation there is for `dux-shell`. While I agree that it is not the ideal plugin implementation, this should probably be changed in a separate PR, not related to this one. I see 2 options now:
+## Things done
 
-1. Either I remove the module for now for `dux-edit` and then I create the module in a separate PR which also redesigns the whole plugin system, both for `dux-shell` and for `dux-edit`.
-2. I leave this module for now, and then I fix it after.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-I think personally I would pick option 1, option 2 just seems messy, let me know if you agree with this.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604796
+base-commit: 5c79ae937d6651404d5704e028aa2ce83ef0a73f
