@@ -1,46 +1,51 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/55] home-assistant-custom-lovelace-modules.toothbrush-card: 0.40.0 -> 0.41.0
-Date: Sat, 19 Dec 2026 22:24:23 +0000
-Message-ID: <604828.patch.3b48198cdcd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/55] home-assistant-custom-lovelace-modules.weather-radar-card: 4.0.0 -> 4.1.0
+Date: Sat, 19 Dec 2026 22:24:24 +0000
+Message-ID: <604828.patch.61eddd3537b4@nixpkgs.nixlore.dev>
 In-Reply-To: <604828@nixpkgs.nixlore.dev>
 References: <604828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/3b48198cdcd9b59d26f75d94fba1bdad5aec9d58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/61eddd3537b472c87f40b6fa6c08afdd2b295ef8
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219222423.pb18AOmUvN0yazQz79xbeywj21uSC8TUMjjMiZF4Epo@z>
+Message-ID: <20261219222424.AeDthv46GlSLEjxLnRhyguWxHbAyIqwSSBcnDi-JHRk@z>
 
-Diff: https://github.com/mtheli/toothbrush-card/compare/v0.40.0...v0.41.0
+Diff: https://github.com/jpettitt/weather-radar-card/compare/v4.0.0...v4.1.0
 
-Changelog: https://github.com/mtheli/toothbrush-card/releases/tag/v0.41.0
+Changelog: https://github.com/jpettitt/weather-radar-card/blob/refs/tags/v4.1.0/CHANGELOG.md
 ---
- .../custom-lovelace-modules/toothbrush-card/package.nix     | 6 +++---
+ .../custom-lovelace-modules/weather-radar-card/package.nix  | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/toothbrush-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/toothbrush-card/package.nix
-index e0df9c188b8c..d8d52a06b68b 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/toothbrush-card/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/toothbrush-card/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix
+index f942a641ce09..711a901fceb8 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix
+@@ -7,13 +7,13 @@
  
  buildNpmPackage (finalAttrs: {
-   pname = "toothbrush-card";
--  version = "0.40.0";
-+  version = "0.41.0";
+   pname = "weather-radar-card";
+-  version = "4.0.0";
++  version = "4.1.0";
  
    src = fetchFromGitHub {
-     owner = "mtheli";
-     repo = "toothbrush-card";
+     owner = "jpettitt";
+     repo = "weather-radar-card";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-RdjsYJfsxEe1G4kKHTZE1kIgxAou2sLD04De1oNZnWo=";
-+    hash = "sha256-1YlWw1mEsQNFYZHA1RpICukXKq59XsKt0qhSb0oT0uM=";
+-    hash = "sha256-bt757cl8S3rPQbZbcCj2Icxm+ojtlCeaj3xBX/j4xi8=";
++    hash = "sha256-WLyJxhllJ/Wbe6LDOkQsq+xPR2rLrKyp82QZgbicYhE=";
    };
  
--  npmDepsHash = "sha256-5lw8EmIcUj1V2esTcNL3545eu2uWIup5SwEJOHCRp0Q=";
-+  npmDepsHash = "sha256-UHvztOKYZzAttpQFwlrpJAY5JQiw+opyyRuAyx2ci/4=";
- 
    postPatch = ''
-     # do not embed build time
+@@ -23,7 +23,7 @@ buildNpmPackage (finalAttrs: {
+ 
+   npmDepsFetcherVersion = 2;
+   npmFlags = [ "--legacy-peer-deps" ];
+-  npmDepsHash = "sha256-pTs3PrXipuoJWAhCFx8I/diprSkl3o0wwbQmNIkuaSE=";
++  npmDepsHash = "sha256-3ic2FFq58f6T0FhNHFWB+sbdqx5+1MzbZ7EGxM6Vmms=";
+ 
+   installPhase = ''
+     runHook preInstall
