@@ -1,55 +1,78 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "yarncat" <git@yarncat.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bionic{,-prebuilt}: migrate to by-name
-Date: Sat, 19 Dec 2026 17:31:53 +0000
-Message-ID: <604738.patch.e4fa7125b216@nixpkgs.nixlore.dev>
-In-Reply-To: <604738@nixpkgs.nixlore.dev>
-References: <604738@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tangled-tg: init at 0.14.0
+Date: Sat, 19 Dec 2026 17:26:45 +0000
+Message-ID: <604735.patch.91f3411c4b38@nixpkgs.nixlore.dev>
+In-Reply-To: <604735@nixpkgs.nixlore.dev>
+References: <604735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604738/commits/e4fa7125b216363e955339d84ddd55ebd2b2aa4d
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604735/commits/91f3411c4b38de068689768841874f307b7a87da
+X-GitHub-Login: yaaaarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bi/bionic/package.nix | 11 +++++++++++
- pkgs/top-level/all-packages.nix    |  7 -------
- 2 files changed, 11 insertions(+), 7 deletions(-)
- create mode 100644 pkgs/by-name/bi/bionic/package.nix
+ pkgs/by-name/ta/tangled-tg/package.nix | 53 ++++++++++++++++++++++++++
+ 1 file changed, 53 insertions(+)
+ create mode 100644 pkgs/by-name/ta/tangled-tg/package.nix
 
-diff --git a/pkgs/by-name/bi/bionic/package.nix b/pkgs/by-name/bi/bionic/package.nix
+diff --git a/pkgs/by-name/ta/tangled-tg/package.nix b/pkgs/by-name/ta/tangled-tg/package.nix
 new file mode 100644
-index 000000000000..19ef2f6cef31
+index 000000000000..277f2a1ece52
 --- /dev/null
-+++ b/pkgs/by-name/bi/bionic/package.nix
-@@ -0,0 +1,11 @@
++++ b/pkgs/by-name/ta/tangled-tg/package.nix
+@@ -0,0 +1,53 @@
 +{
++  lib,
++  buildGoModule,
++  fetchFromTangled,
++  installShellFiles,
++  git,
++  openssh,
 +  stdenv,
-+  pkgs,
-+  bionic-prebuilt,
++  ...
 +}:
++buildGoModule (finalAttrs: {
++  pname = "tangled-tg";
++  version = "0.14.0";
++  src = fetchFromTangled {
++    did = "did:plc:g5uweck3xar3m745g43giuhr";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-O4f8CkYTJ/mDYt/WKeFqS8Yzi6qmGijWc88XWIt7AFw=";
++  };
++  proxyVendor = true;
++  vendorHash = "sha256-J6cQXYq2vsbjd1yrlFV4bdW6aEE9henQCnOWSD4pcH4=";
++  subPackages = [ "cmd/tg" ];
 +
-+# TODO(@Ericson2314): Build bionic libc from source
-+if stdenv.hostPlatform.useAndroidPrebuilt then
-+  pkgs."androidndkPkgs_${stdenv.hostPlatform.androidNdkVersion}".libraries
-+else
-+  bionic-prebuilt
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 399c3cb87b32..32212ad5e05d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4890,13 +4890,6 @@ with pkgs;
- 
-   inherit (callPackages ../development/libraries/bashup-events { }) bashup-events32 bashup-events44;
- 
--  # TODO(@Ericson2314): Build bionic libc from source
--  bionic =
--    if stdenv.hostPlatform.useAndroidPrebuilt then
--      pkgs."androidndkPkgs_${stdenv.hostPlatform.androidNdkVersion}".libraries
--    else
--      callPackage ../os-specific/linux/bionic-prebuilt { };
--
-   inherit (callPackage ../development/libraries/boost { inherit (buildPackages) boost-build; })
-     boost178
-     boost179
++  nativeBuildInputs = [ installShellFiles ];
++  buildInputs = [
++    git
++    openssh
++  ];
++
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    manPageDir=$(mktemp -d)
++    $out/bin/tg man "$manPageDir"
++    installManPage "$manPageDir"/*
++    installShellCompletion --cmd tg \
++      --bash <($out/bin/tg completion bash) \
++      --fish <($out/bin/tg completion fish) \
++      --zsh <($out/bin/tg completion zsh)
++  '';
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  meta = {
++    description = "Terminal client for Tangled";
++    homepage = "https://tangled.org/aly.gg/tg";
++    changelog = "https://tangled.org/aly.gg/tg/tags/${finalAttrs.src.rev}";
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.all;
++    mainProgram = "tg";
++    maintainers = with lib.maintainers; [ yarn ];
++  };
++})
