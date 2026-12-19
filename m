@@ -1,100 +1,43 @@
 From: "Ben Knight" <benknight135@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python3Packages.playwright: 1.64.0 -> 1.65.2
-Date: Sat, 19 Dec 2026 13:28:10 +0000
-Message-ID: <604656.patch.55934993e77c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] playwright-mcp: 0.0.83 -> 0.0.84
+Date: Sat, 19 Dec 2026 13:28:11 +0000
+Message-ID: <604656.patch.d0ca1edb25fe@nixpkgs.nixlore.dev>
 In-Reply-To: <604656@nixpkgs.nixlore.dev>
 References: <604656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604656/commits/55934993e77c69ffbe9e0ca55742d9a3fba9adae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604656/commits/d0ca1edb25fe37a340d3174808856edb11f81b08
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 62a188609108bd17a870af9310501bb5cc3a9827)
+(cherry picked from commit 55d4bd3a3ee39f1657b0f58c6937735c70a11885)
 ---
- .../python-modules/playwright/default.nix     | 11 +++-------
- .../playwright/driver-location.patch          | 20 +++++++++++--------
- 2 files changed, 15 insertions(+), 16 deletions(-)
+ pkgs/by-name/pl/playwright-mcp/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/playwright/default.nix b/pkgs/development/python-modules/playwright/default.nix
-index e7c432f7ec88..5e03f9ad4d14 100644
---- a/pkgs/development/python-modules/playwright/default.nix
-+++ b/pkgs/development/python-modules/playwright/default.nix
-@@ -19,7 +19,6 @@
- 
-   # dependencies
-   greenlet,
--  pyee,
- 
-   python,
-   nixosTests,
-@@ -31,14 +30,14 @@ in
- buildPythonPackage (finalAttrs: {
-   pname = "playwright";
-   # run ./pkgs/development/web/playwright/update.sh to update
--  version = "1.64.0";
-+  version = "1.65.2";
-   pyproject = true;
+diff --git a/pkgs/by-name/pl/playwright-mcp/package.nix b/pkgs/by-name/pl/playwright-mcp/package.nix
+index 10fbdd72fc50..cdee557b586f 100644
+--- a/pkgs/by-name/pl/playwright-mcp/package.nix
++++ b/pkgs/by-name/pl/playwright-mcp/package.nix
+@@ -9,16 +9,16 @@
+ buildNpmPackage rec {
+   pname = "playwright-mcp";
+   # nixpkgs-update: no auto update
+-  version = "0.0.83";
++  version = "0.0.84";
  
    src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "playwright-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BVgk+YS0CMVTmK1MQr3iEl+TQrGJXuhlYp4EG6Wd6PU=";
-+    hash = "sha256-rG23k2iAmbl5jeHSd424ss/AdW502YqocFuQN8u1WGM=";
+     owner = "Microsoft";
+     repo = "playwright-mcp";
+     tag = "v${version}";
+-    hash = "sha256-Pkm4kmnWgLX7wmPjL3hM3LWfkPwIVUoW3Wp/RHjX/hA=";
++    hash = "sha256-ijUhAxZls2QQkwNUtO7Ip51h+/I4OBqj5V7WCm8cU84=";
    };
  
-   patches = [
-@@ -77,12 +76,8 @@ buildPythonPackage (finalAttrs: {
+-  npmDepsHash = "sha256-+uDq8oXkxQK4SNXBNZFtd4zrun1MGeSMeiLHViaNqHY=";
++  npmDepsHash = "sha256-Z0Ab9kB1tow5//Y3FpQ6JxzITyqtP2BksPVp0mIoX1c=";
  
-   pythonRelaxDeps = [
-     "greenlet"
--    "pyee"
--  ];
--  dependencies = [
--    greenlet
--    pyee
-   ];
-+  dependencies = [ greenlet ];
+   nativeBuildInputs = [ makeWrapper ];
  
-   postInstall = ''
-     ln -s ${driver} $out/${python.sitePackages}/playwright/driver
-diff --git a/pkgs/development/python-modules/playwright/driver-location.patch b/pkgs/development/python-modules/playwright/driver-location.patch
-index f32d16186feb..4377a79791bd 100644
---- a/pkgs/development/python-modules/playwright/driver-location.patch
-+++ b/pkgs/development/python-modules/playwright/driver-location.patch
-@@ -1,20 +1,24 @@
- diff --git a/playwright/_impl/_driver.py b/playwright/_impl/_driver.py
--index 22b53b8..43fdbd5 100644
- --- a/playwright/_impl/_driver.py
- +++ b/playwright/_impl/_driver.py
--@@ -23,14 +23,7 @@ from playwright._repo_version import version
-+@@ -23,19 +23,7 @@ from playwright._repo_version import version
-  
-  
-  def compute_driver_executable() -> Tuple[str, str]:
- -    driver_path = Path(inspect.getfile(playwright)).parent / "driver"
- -    cli_path = str(driver_path / "package" / "cli.js")
---    if sys.platform == "win32":
---        return (
---            os.getenv("PLAYWRIGHT_NODEJS_PATH", str(driver_path / "node.exe")),
---            cli_path,
-+-    node_path = os.getenv("PLAYWRIGHT_NODEJS_PATH")
-+-    if node_path:
-+-        return (node_path, cli_path)
-+-    bundled_node = driver_path / ("node.exe" if sys.platform == "win32" else "node")
-+-    if not bundled_node.is_file():
-+-        # The source distribution ships the driver without Node.js.
-+-        raise Error(
-+-            "This installation of Playwright does not include Node.js. "
-+-            "Set PLAYWRIGHT_NODEJS_PATH pointing to Node.js executable."
- -        )
---    return (os.getenv("PLAYWRIGHT_NODEJS_PATH", str(driver_path / "node")), cli_path)
-+-    return (str(bundled_node), cli_path)
- +    return "@nodejs@", "@driver@"
-  
-  
-- def get_driver_env() -> dict:
-+ def node_launch_error(executable: str, error: OSError) -> Error:
