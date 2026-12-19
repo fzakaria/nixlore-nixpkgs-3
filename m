@@ -1,27 +1,15 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basicswap: 0.19.5 -> 0.19.6
-Date: Sat, 19 Dec 2026 03:33:04 +0000
-Message-ID: <602817.c7860131764@nixpkgs.nixlore.dev>
-In-Reply-To: <602817@nixpkgs.nixlore.dev>
-References: <602817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.timofurrer_desec: init at 0.6.4
+Date: Sat, 19 Dec 2026 03:33:35 +0000
+Message-ID: <601423.merged.1797651215@nixpkgs.nixlore.dev>
+In-Reply-To: <601423@nixpkgs.nixlore.dev>
+References: <601423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602817#issuecomment-7860131764
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601423
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 602817`
-Commit: `69b4f91af98be30b4809a68615b54f84da56018b`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- basicswap
+Merged into master as 555a03552730a3b5fc900a74c64d8b2824ecf27d.
