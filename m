@@ -1,19 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanata: 1.12.0 -> 1.13.0
-Date: Sat, 19 Dec 2026 07:29:47 +0000
-Message-ID: <604380.r6422305434@nixpkgs.nixlore.dev>
-In-Reply-To: <604380@nixpkgs.nixlore.dev>
-References: <604380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.myuplink: 0.8.0 -> 0.9.0
+Date: Sat, 19 Dec 2026 07:31:35 +0000
+Message-ID: <604501.merged.1797665495@nixpkgs.nixlore.dev>
+In-Reply-To: <604501@nixpkgs.nixlore.dev>
+References: <604501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604380#pullrequestreview-6422305434
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604501
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested on my system.
-
-Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
+Merged into master as 485aa6965a2eb67a0ce9f040f02067e320fdddee.
