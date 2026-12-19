@@ -1,27 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonora: init at 0.55.0
-Date: Sat, 19 Dec 2026 09:18:15 +0000
-Message-ID: <603458.rc4987167243@nixpkgs.nixlore.dev>
-In-Reply-To: <603458.rc4987160239@nixpkgs.nixlore.dev>
-References: <603458@nixpkgs.nixlore.dev> <603458.rc4987160239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalable-cli: 1.3.0 -> 1.4.0
+Date: Sat, 19 Dec 2026 09:18:38 +0000
+Message-ID: <604569.merged.1797671918@nixpkgs.nixlore.dev>
+In-Reply-To: <604569@nixpkgs.nixlore.dev>
+References: <604569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603458#discussion_r4987167243
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604569
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/sonora/package.nix b/pkgs/by-name/so/sonora/package.nix
-> @@ -0,0 +1,217 @@
-> [...]
-> +    exec ${stdenv.cc.bintools.dynamicLinker} \
-> +      --library-path ${
-> +        lib.makeLibraryPath [
-> +          stdenv.cc.cc.lib
-> +          pipewire
-> +          libpulseaudio
-> +        ]
-> +      } "$@"
-
-Probably you don't need to patchelf the binary.
+Merged into master as 61c421a88468ebd2d42413d0c59eac1a3f1f546f.
