@@ -1,71 +1,54 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dashbeam: init at 0.7.4
-Date: Sat, 19 Dec 2026 04:30:49 +0000
-Message-ID: <576756.c7860862721@nixpkgs.nixlore.dev>
-In-Reply-To: <576756@nixpkgs.nixlore.dev>
-References: <576756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nspr: fix darwin build
+Date: Sat, 19 Dec 2026 06:30:13 +0000
+Message-ID: <604540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576756#issuecomment-7860862721
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604540
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219043049.GQ4OVR6EFBsfo0rbhDKBosdL4lQ4jOtgC4fsssiTtKw@z>
+Message-ID: <20261219063013.Ifr0qSgoDB6358gNlB85e0kQI88FlIWeHVDQUVZZeyM@z>
 
-## :white_check_mark: `nixpkgs-review` result
+https://hydra.nixos.org/build/357293880/step/3/log
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+fixed upstream https://github.com/mozilla/nspr/commit/4aba599acc55f4a88e73b5901ea9d497d4577b4a
 
-Command: `nixpkgs-review pr 576756`
-Commit: [`50c143a2bb5c29107b44a0f8d0daa3bdead48f46`](https://github.com/NixOS/nixpkgs/commit/50c143a2bb5c29107b44a0f8d0daa3bdead48f46) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/50c143a2bb5c29107b44a0f8d0daa3bdead48f46..pull/576756/head))
-Merge: [`c412252920e0f7d082431bcb035ebba791d465ae`](https://github.com/NixOS/nixpkgs/commit/c412252920e0f7d082431bcb035ebba791d465ae)
+## Things done
 
-Triggered by @mtul0729 (52401682)
-Logs: https://github.com/mtul0729/nixpkgs-review-gha/actions/runs/50441767636/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Download packages from cache:
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://mtul.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    mtul.cachix.org-1:WEuapLtfyNPLkcCbwQh3jLxVwEwQNcDXhru9lbuhDlo=
-  ' \
-  /nix/store/1qxf0lj3r3lpli8hncl63l0hzx2pz66x-dashbeam-cli-0.7.4 \
-  /nix/store/n0gi8nc8068jk3r0n2mbgd4zifs7ybfj-dashbeam-0.7.4
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://mtul.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    mtul.cachix.org-1:WEuapLtfyNPLkcCbwQh3jLxVwEwQNcDXhru9lbuhDlo=
-  ' \
-  /nix/store/xr44v3jgjaln462qddq5d3knzv3prv42-dashbeam-0.7.4 \
-  /nix/store/bz3yjybgfl68c9km8x1h2y3317amrnbj-dashbeam-cli-0.7.4
-```
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- dashbeam-cli
-- dashbeam
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- dashbeam-cli
-- dashbeam
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/604540
+base-commit: 0481d8681abb128576f095ff827ed1ce814a0d52
