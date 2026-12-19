@@ -1,65 +1,88 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/19] home-assistant: 2026.12.2 -> 2026.12.3
-Date: Sat, 19 Dec 2026 22:23:52 +0000
-Message-ID: <604828.patch.8458e3eee458@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/19] python3Packages.deebot-client: 18.7.0 -> 18.9.0
+Date: Sat, 19 Dec 2026 22:23:53 +0000
+Message-ID: <604828.patch.3d25523172df@nixpkgs.nixlore.dev>
 In-Reply-To: <604828@nixpkgs.nixlore.dev>
 References: <604828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/8458e3eee4585862be198296626e9c75794491cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/3d25523172dfd484c72b9fe9c99d162e31c22f43
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219222352.Fbn7HAzg5xOlChzM9zsQ00ElOXsEZ6pO-0YVCZSAXHI@z>
 
-Diff: https://github.com/home-assistant/core/compare/2026.12.2...2026.12.3
+Diff: https://github.com/DeebotUniverse/client.py/compare/18.7.0...18.9.0
 
-Changelog: https://github.com/home-assistant/core/releases/tag/2026.12.3
+Changelog: https://github.com/DeebotUniverse/client.py/releases/tag/18.9.0
 ---
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- pkgs/servers/home-assistant/default.nix            | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/deebot-client/default.nix  | 21 ++++++++++---------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index b18729a46df0..ee92e5f24cac 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2,7 +2,7 @@
- # Do not edit!
+diff --git a/pkgs/development/python-modules/deebot-client/default.nix b/pkgs/development/python-modules/deebot-client/default.nix
+index 9d52dcfa548a..951b0ee0e3cd 100644
+--- a/pkgs/development/python-modules/deebot-client/default.nix
++++ b/pkgs/development/python-modules/deebot-client/default.nix
+@@ -8,7 +8,7 @@
+   defusedxml,
+   docker,
+   fetchFromGitHub,
+-  orjson,
++  meteorjson,
+   pkg-config,
+   pycountry,
+   pyprojectVersionPatchHook,
+@@ -25,7 +25,7 @@
  
- {
--  version = "2026.12.2";
-+  version = "2026.12.3";
-   components = {
-     "3_day_blinds" =
-       ps: with ps; [
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index a9360dbf6dc9..860318459fc3 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -141,7 +141,7 @@ let
-   extraBuildInputs = extraPackages python3Packages;
+ buildPythonPackage (finalAttrs: {
+   pname = "deebot-client";
+-  version = "18.7.0";
++  version = "18.9.0";
+   pyproject = true;
  
-   # Don't forget to run update-component-packages.py after updating
--  hassVersion = "2026.12.2";
-+  hassVersion = "2026.12.3";
- 
- in
- python3Packages.buildPythonApplication rec {
-@@ -162,13 +162,13 @@ python3Packages.buildPythonApplication rec {
-     owner = "home-assistant";
-     repo = "core";
-     tag = version;
--    hash = "sha256-UjdTBNb6KIELFHvDXJpu2EZuXNJU+Q3036s6MO2KBGM=";
-+    hash = "sha256-bN6IqmuDYQYDuakDWbRDWwTsnH/lABxiIIBzX/gqA/g=";
+   disabled = pythonOlder "3.14";
+@@ -34,14 +34,19 @@ buildPythonPackage (finalAttrs: {
+     owner = "DeebotUniverse";
+     repo = "client.py";
+     tag = finalAttrs.version;
+-    hash = "sha256-Eqq/4YruOxtgIeoHX0XedUCk1gf+KLN1uEhgAsGzSQk=";
++    hash = "sha256-Vf/R0gx0ez0XgdHuavndVkVejFu8CuvayElNua2tb3c=";
    };
  
-   # Secondary source is pypi sdist for translations
-   sdist = fetchPypi {
-     inherit pname version;
--    hash = "sha256-njEyEe2n9sUbglUNEyoiVW3rQQ23y55XJ6c2Kijf5Rc=";
-+    hash = "sha256-SivhGICvg69rWqTQXxGlklxVL19WXlwhK1zYocUCFV0=";
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-zbwQgI+fXn2xVwbunt5cq5vykBgE0cUR/7tpBPyfJ/I=";
++    hash = "sha256-MpkVTkSsz7dCvkUaBLPEPOmJwhFhbj5e7+233DhkLzI=";
    };
  
-   build-system = with python3Packages; [
++  postPatch = ''
++    substituteInPlace Cargo.toml \
++      --replace-fail 'rust-version = "1.100"' 'rust-version = "1.99"'
++  '';
++
+   nativeBuildInputs = [
+     pkg-config
+     pyprojectVersionPatchHook
+@@ -54,20 +59,16 @@ buildPythonPackage (finalAttrs: {
+     xz
+   ];
+ 
+-  pythonRelaxDeps = [
+-    "cryptography"
+-  ];
+-
+   dependencies = [
+     aiohttp
+     aiomqtt
+     cachetools
+-    cryptography
+     defusedxml
+-    orjson
++    meteorjson
+   ];
+ 
+   nativeCheckInputs = [
++    cryptography
+     docker
+     pycountry
+     pytest-asyncio
