@@ -1,65 +1,76 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] cryptomator: sync java flags with upstream
-Date: Sat, 19 Dec 2026 15:15:20 +0000
-Message-ID: <604701.patch.f303f57bc657@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] cryptomator: avoid double wrapping
+Date: Sat, 19 Dec 2026 15:15:21 +0000
+Message-ID: <604701.patch.26da9ebf7ff4@nixpkgs.nixlore.dev>
 In-Reply-To: <604701@nixpkgs.nixlore.dev>
 References: <604701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604701/commits/f303f57bc657b7744ced62f837b48e0f46049cfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604701/commits/26da9ebf7ff4b2485f94a3470ecbfb59dbf965e1
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cr/cryptomator/package.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ pkgs/by-name/cr/cryptomator/package.nix | 39 ++++++++++++++-----------
+ 1 file changed, 22 insertions(+), 17 deletions(-)
 
 diff --git a/pkgs/by-name/cr/cryptomator/package.nix b/pkgs/by-name/cr/cryptomator/package.nix
-index c34bb727cb56..809bef07aa99 100644
+index 809bef07aa99..640ef1af104f 100644
 --- a/pkgs/by-name/cr/cryptomator/package.nix
 +++ b/pkgs/by-name/cr/cryptomator/package.nix
-@@ -46,7 +46,7 @@ maven.buildMavenPackage (finalAttrs: {
-     freetype
-   ];
+@@ -54,7 +54,29 @@ maven.buildMavenPackage (finalAttrs: {
  
--  # This is based on the instructins in https://github.com/cryptomator/cryptomator/blob/develop/dist/linux/appimage/build.sh
-+  # This is based on the instructions in https://github.com/cryptomator/cryptomator/blob/develop/dist/linux/appimage/build.sh
-   installPhase = ''
-     runHook preInstall
+     cp target/mods/* target/cryptomator-*.jar $out/share/cryptomator/mods/
  
-@@ -56,24 +56,28 @@ maven.buildMavenPackage (finalAttrs: {
- 
++    # install desktop entry and icons
++    cp -r ${finalAttrs.src}/dist/linux/appimage/resources/AppDir/usr/* $out/
++    # The directory is read only when copied, enable read to install additional files
++    chmod +w -R $out/
++    cp ${finalAttrs.src}/dist/linux/common/org.cryptomator.Cryptomator256.png $out/share/icons/hicolor/256x256/apps/org.cryptomator.Cryptomator.png
++    cp ${finalAttrs.src}/dist/linux/common/org.cryptomator.Cryptomator512.png $out/share/icons/hicolor/512x512/apps/org.cryptomator.Cryptomator.png
++    cp ${finalAttrs.src}/dist/linux/common/org.cryptomator.Cryptomator.svg $out/share/icons/hicolor/scalable/apps/org.cryptomator.Cryptomator.svg
++    cp ${finalAttrs.src}/dist/linux/common/org.cryptomator.Cryptomator.tray-unlocked.svg $out/share/icons/hicolor/scalable/apps/org.cryptomator.Cryptomator.tray-unlocked.svg
++    cp ${finalAttrs.src}/dist/linux/common/org.cryptomator.Cryptomator.tray.svg $out/share/icons/hicolor/scalable/apps/org.cryptomator.Cryptomator.tray.svg
++    cp ${finalAttrs.src}/dist/linux/common/org.cryptomator.Cryptomator.tray-unlocked.svg $out/share/icons/hicolor/symbolic/apps/org.cryptomator.Cryptomator.tray-unlocked-symbolic.svg
++    cp ${finalAttrs.src}/dist/linux/common/org.cryptomator.Cryptomator.tray.svg $out/share/icons/hicolor/symbolic/apps/org.cryptomator.Cryptomator.tray-symbolic.svg
++    cp ${finalAttrs.src}/dist/linux/common/org.cryptomator.Cryptomator.desktop $out/share/applications/org.cryptomator.Cryptomator.desktop
++    cp ${finalAttrs.src}/dist/linux/common/org.cryptomator.Cryptomator.metainfo.xml $out/share/metainfo/org.cryptomator.Cryptomator.metainfo.xml
++    cp ${finalAttrs.src}/dist/linux/common/application-vnd.cryptomator.vault.xml $out/share/mime/packages/application-vnd.cryptomator.vault.xml
++
++    runHook postInstall
++  '';
++
++  dontWrapGApps = true;
++
++  preFixup = ''
      makeShellWrapper ${jdk}/bin/java $out/bin/cryptomator \
++      "''${gappsWrapperArgs[@]}" \
        --add-flags "--enable-preview" \
--      --add-flags "--enable-native-access=org.cryptomator.jfuse.linux.amd64,org.purejava.appindicator" \
-+      --add-flags "--enable-native-access=javafx.graphics,org.cryptomator.frontend.fuse,org.cryptomator.jfuse.linux.amd64,org.purejava.appindicator" \
+       --add-flags "--enable-native-access=javafx.graphics,org.cryptomator.frontend.fuse,org.cryptomator.jfuse.linux.amd64,org.purejava.appindicator" \
        --add-flags "--module-path '$out/share/cryptomator/mods'" \
-       --add-flags "-Dfile.encoding='utf-8'" \
-+      --add-flags "-Dcryptomator.adminConfigPath='/etc/cryptomator/config.properties'" \
-       --add-flags "-Dcryptomator.logDir='@{userhome}/.local/share/Cryptomator/logs'" \
-       --add-flags "-Dcryptomator.pluginDir='@{userhome}/.local/share/Cryptomator/plugins'" \
--      --add-flags "-Dcryptomator.settingsPath='@{userhome}/.config/Cryptomator/settings.json'" \
-+      --add-flags "-Dcryptomator.settingsPath='@{userhome}/.config/Cryptomator/settings.json:@{userhome}/.Cryptomator/settings.json'" \
-       --add-flags "-Dcryptomator.p12Path='@{userhome}/.config/Cryptomator/key.p12'" \
-       --add-flags "-Dcryptomator.ipcSocketPath='@{userhome}/.config/Cryptomator/ipc.socket'" \
-       --add-flags "-Dcryptomator.mountPointsDir='@{userhome}/.local/share/Cryptomator/mnt'" \
-       --add-flags "-Dcryptomator.showTrayIcon=true" \
--      --add-flags "-Dcryptomator.buildNumber='nix-${finalAttrs.src.rev}'" \
-+      --add-flags "-Dcryptomator.buildNumber='nix'" \
-       --add-flags "-Dcryptomator.appVersion='${finalAttrs.version}'" \
-       --add-flags "-Djava.net.useSystemProxies=true" \
--      --add-flags "-Xss20m" \
-+      --add-flags "-Xss5m" \
-       --add-flags "-XX:-UseBASE64Intrinsics" \
--      --add-flags "-Xmx512m" \
-+      --add-flags "-Xmx256m" \
-       --add-flags "-Dcryptomator.disableUpdateCheck=true" \
-       --add-flags "-Dcryptomator.integrationsLinux.trayIconsDir='$out/share/icons/hicolor/symbolic/apps'" \
-+      --add-flags "-Dcryptomator.integrationsLinux.autoStartCmd='cryptomator'" \
-+      --add-flags "-Dcryptomator.networking.truststore.p12Path='/etc/cryptomator/certs.p12'" \
-+      --add-flags "-Dcryptomator.hub.enableTrustOnFirstUse=true" \
-       --add-flags "--module org.cryptomator.desktop/org.cryptomator.launcher.Cryptomator" \
-       --prefix PATH : "${
-         lib.makeBinPath [
+@@ -93,23 +115,6 @@ maven.buildMavenPackage (finalAttrs: {
+         ]
+       }" \
+       --set JAVA_HOME "${jdk.home}"
+-
+-    # install desktop entry and icons
+-    cp -r ${finalAttrs.src}/dist/linux/appimage/resources/AppDir/usr/* $out/
+-    # The directory is read only when copied, enable read to install additional files
+-    chmod +w -R $out/
+-    cp ${finalAttrs.src}/dist/linux/common/org.cryptomator.Cryptomator256.png $out/share/icons/hicolor/256x256/apps/org.cryptomator.Cryptomator.png
+-    cp ${finalAttrs.src}/dist/linux/common/org.cryptomator.Cryptomator512.png $out/share/icons/hicolor/512x512/apps/org.cryptomator.Cryptomator.png
+-    cp ${finalAttrs.src}/dist/linux/common/org.cryptomator.Cryptomator.svg $out/share/icons/hicolor/scalable/apps/org.cryptomator.Cryptomator.svg
+-    cp ${finalAttrs.src}/dist/linux/common/org.cryptomator.Cryptomator.tray-unlocked.svg $out/share/icons/hicolor/scalable/apps/org.cryptomator.Cryptomator.tray-unlocked.svg
+-    cp ${finalAttrs.src}/dist/linux/common/org.cryptomator.Cryptomator.tray.svg $out/share/icons/hicolor/scalable/apps/org.cryptomator.Cryptomator.tray.svg
+-    cp ${finalAttrs.src}/dist/linux/common/org.cryptomator.Cryptomator.tray-unlocked.svg $out/share/icons/hicolor/symbolic/apps/org.cryptomator.Cryptomator.tray-unlocked-symbolic.svg
+-    cp ${finalAttrs.src}/dist/linux/common/org.cryptomator.Cryptomator.tray.svg $out/share/icons/hicolor/symbolic/apps/org.cryptomator.Cryptomator.tray-symbolic.svg
+-    cp ${finalAttrs.src}/dist/linux/common/org.cryptomator.Cryptomator.desktop $out/share/applications/org.cryptomator.Cryptomator.desktop
+-    cp ${finalAttrs.src}/dist/linux/common/org.cryptomator.Cryptomator.metainfo.xml $out/share/metainfo/org.cryptomator.Cryptomator.metainfo.xml
+-    cp ${finalAttrs.src}/dist/linux/common/application-vnd.cryptomator.vault.xml $out/share/mime/packages/application-vnd.cryptomator.vault.xml
+-
+-    runHook postInstall
+   '';
+ 
+   passthru.updateScript = nix-update-script { };
