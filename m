@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cogfly: 1.2.5 -> 1.3.1
-Date: Sat, 19 Dec 2026 15:40:31 +0000
-Message-ID: <604671.c7869845858@nixpkgs.nixlore.dev>
-In-Reply-To: <604671@nixpkgs.nixlore.dev>
-References: <604671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bootterm: 0.5 -> 0.6
+Date: Sat, 19 Dec 2026 15:40:32 +0000
+Message-ID: <604702.c7869846112@nixpkgs.nixlore.dev>
+In-Reply-To: <604702@nixpkgs.nixlore.dev>
+References: <604702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604671#issuecomment-7869845858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604702#issuecomment-7869846112
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abus-sh wants to merge this PR.
+@deadbaed wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: abus-sh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: abus-sh is a maintainer of all touched packages on the master branch.
+- :white_check_mark: deadbaed is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: deadbaed is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
