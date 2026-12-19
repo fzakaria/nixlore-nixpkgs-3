@@ -1,22 +1,15 @@
-From: "brudel" <brudel@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-desktop: init at 19.39161.4
-Date: Tue, 15 Dec 2026 19:12:11 +0000
-Message-ID: <587988.c7746705515@nixpkgs.nixlore.dev>
-In-Reply-To: <587988@nixpkgs.nixlore.dev>
-References: <587988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rayfish: 0.5.21 -> 0.5.23
+Date: Sat, 19 Dec 2026 20:38:11 +0000
+Message-ID: <604587.merged.1797712691@nixpkgs.nixlore.dev>
+In-Reply-To: <604587@nixpkgs.nixlore.dev>
+References: <604587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988#issuecomment-7746705515
-X-GitHub-Login: brudel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604587
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215191211.-7j7Z4p3TDj23kynbIC_zmOPraQJ2Obi6i6fHyRPn6o@z>
 
-> My only question is: is it worth it ?
-
-@Djabx, not sure actually, I'm kinda new contrubuting to nixpkgs. I just thought that bringing software for the official repo would be a good goal to make it more easily found and more trustful for the users, on the premise that the less exceptions the better.
-
-Also, more review can be useful and forces following more strictly the nix way. Numtide package uses fhs and runs Claude Code inside bubblewrap what causes some issues, while this packaging overrides hardcoded paths needing neither of those.
-
-And it has required little maintenance since I packaged, apart from the automated bumps.
+Merged into master as dad6748391ff5dd3e4d5a988275958833bab9372.
