@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] python3Packages.mypy-boto3-wellarchitected: 1.44.4 -> 1.45.0
-Date: Sat, 19 Dec 2026 09:39:49 +0000
-Message-ID: <604580.patch.f7bc9b9d25f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] python3Packages.mypy-boto3-wisdom: 1.44.0 -> 1.45.0
+Date: Sat, 19 Dec 2026 09:39:50 +0000
+Message-ID: <604580.patch.084cd37d49f2@nixpkgs.nixlore.dev>
 In-Reply-To: <604580@nixpkgs.nixlore.dev>
 References: <604580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/f7bc9b9d25f560d30efc7c4ae7e216fb9cdfa038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/084cd37d49f222ad4f7e946ba6d3a3b6cc4d3486
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 56c89f4632f3..a5b2c3fb1caa 100644
+index a5b2c3fb1caa..b44e7625ba78 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1398,8 +1398,8 @@ in
-       "sha256-vsL12pwrG0A1T/tmBf/uySZiadnVY9T04/Yw7NQ7OV8=";
- 
-   mypy-boto3-wellarchitected =
--    buildMypyBoto3Package "wellarchitected" "1.44.4"
--      "sha256-l5ziwk/1qoT3CLsgbBAcbN514k2vsszCFf7kBQpf8jE=";
-+    buildMypyBoto3Package "wellarchitected" "1.45.0"
-+      "sha256-V6ETHrnBX6Xzg+h/BFGQ8KM0O1MJlRLcW//yI6R0p7U=";
+@@ -1402,8 +1402,8 @@ in
+       "sha256-V6ETHrnBX6Xzg+h/BFGQ8KM0O1MJlRLcW//yI6R0p7U=";
  
    mypy-boto3-wisdom =
-     buildMypyBoto3Package "wisdom" "1.44.0"
+-    buildMypyBoto3Package "wisdom" "1.44.0"
+-      "sha256-zMcjT8VrOMKDG2UWOdCKmzJ3sxyII9EsK6JG6eaiNQQ=";
++    buildMypyBoto3Package "wisdom" "1.45.0"
++      "sha256-PbRejhXAIKKhCQz1G/QG08JVfExb43dTQGWxmHPHZGM=";
+ 
+   mypy-boto3-workdocs =
+     buildMypyBoto3Package "workdocs" "1.44.0"
