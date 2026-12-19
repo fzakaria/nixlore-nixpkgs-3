@@ -1,39 +1,54 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exploitdb: 2026-12-16 -> 2026-12-19
-Date: Sat, 19 Dec 2026 20:22:44 +0000
-Message-ID: <604788.patch.85387dd8e526@nixpkgs.nixlore.dev>
-In-Reply-To: <604788@nixpkgs.nixlore.dev>
-References: <604788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] electron_45: fix build
+Date: Sat, 19 Dec 2026 20:23:13 +0000
+Message-ID: <604789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604788/commits/85387dd8e526e7b3c1ce111b0f95e7a41fca869f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604789
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/exploit-database/exploitdb/-/compare/2026-12-16...2026-12-19
----
- pkgs/by-name/ex/exploitdb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+crubit used to fail with
 
-diff --git a/pkgs/by-name/ex/exploitdb/package.nix b/pkgs/by-name/ex/exploitdb/package.nix
-index 41186620850b..dc9c66367232 100644
---- a/pkgs/by-name/ex/exploitdb/package.nix
-+++ b/pkgs/by-name/ex/exploitdb/package.nix
-@@ -6,13 +6,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "exploitdb";
--  version = "2026-12-16";
-+  version = "2026-12-19";
- 
-   src = fetchFromGitLab {
-     owner = "exploit-database";
-     repo = "exploitdb";
-     tag = finalAttrs.version;
--    hash = "sha256-tthaRWVqNwP46qAkW2kMGO4VnJo9Ulo86q+Wk7u79MA=";
-+    hash = "sha256-o/S2Wu+pC5J9k09JmALbiOY6fyvvNA/uCWx8FCCmdoY=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+    error[E0599]: no method named `try_to_target_usize` found for struct `rustc_type_ir::Const*` in the current scope
+        --> cargo/cc_bindings_from_rs/generate_bindings/generate_bindings/../../../../cc_bindings_from_rs/generate_bindings/format_type.rs:2224:39
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604789
+base-commit: 8039c7d3e7b459747b46f10e09ccaa2792f45583
