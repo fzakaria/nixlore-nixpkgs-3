@@ -1,12 +1,12 @@
 From: "iceyio" <136171343+iceyio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ryzen-power-manager: init at 2.3.3
-Date: Sat, 19 Dec 2026 16:27:58 +0000
-Message-ID: <604720.patch.44a4459b54ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/ryzen-power-manager: init
+Date: Sat, 19 Dec 2026 16:27:59 +0000
+Message-ID: <604720.patch.88edfc897ce8@nixpkgs.nixlore.dev>
 In-Reply-To: <604720@nixpkgs.nixlore.dev>
 References: <604720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604720/commits/44a4459b54cecbc3a5f0115320d10c9bdf9e61ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604720/commits/88edfc897ce825b8aa95026b2640b5b6e561c42e
 X-GitHub-Login: iceyio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,96 +14,155 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- .../ry/ryzen-power-manager/package.nix        | 83 +++++++++++++++++++
- 1 file changed, 83 insertions(+)
- create mode 100644 pkgs/by-name/ry/ryzen-power-manager/package.nix
+ .../manual/release-notes/rl-2705.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ .../services/hardware/ryzen-power-manager.nix | 59 +++++++++++++++++++
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/ryzen-power-manager.nix           | 35 +++++++++++
+ 5 files changed, 98 insertions(+)
+ create mode 100644 nixos/modules/services/hardware/ryzen-power-manager.nix
+ create mode 100644 nixos/tests/ryzen-power-manager.nix
 
-diff --git a/pkgs/by-name/ry/ryzen-power-manager/package.nix b/pkgs/by-name/ry/ryzen-power-manager/package.nix
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index 539e8d03d3c2..2e45b4858020 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -18,6 +18,8 @@
+ 
+ - [Musivault](https://github.com/Jeanball/Musivault), a web application to catalog and explore your vinyl and CD collection. Available as [services.musivault](#opt-services.musivault.enable).
+ 
++- [ryzen-power-manager](https://github.com/iceyio/ryzen-power-manager), power limits, a tray and a settings window for AMD Ryzen mobile APUs, using ryzenadj. Available as [services.ryzen-power-manager](#opt-services.ryzen-power-manager.enable).
++
+ - [RPCS3](https://rpcs3.net), a PlayStation 3 emulator and debugger. Available as [programs.rpcs3](#opt-programs.rpcs3.enable). It also raises the hard `memlock` limit so RPCS3 can lock the 2 GiB it requests on startup.
+ 
+ ## Backward Incompatibilities {#sec-release-27.05-incompatibilities}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 34952319ab8b..c5e7134e2914 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -751,6 +751,7 @@
+   ./services/hardware/rasdaemon.nix
+   ./services/hardware/ratbagd.nix
+   ./services/hardware/rauc.nix
++  ./services/hardware/ryzen-power-manager.nix
+   ./services/hardware/sane.nix
+   ./services/hardware/sane_extra_backends/brscan4.nix
+   ./services/hardware/sane_extra_backends/brscan5.nix
+diff --git a/nixos/modules/services/hardware/ryzen-power-manager.nix b/nixos/modules/services/hardware/ryzen-power-manager.nix
 new file mode 100644
-index 000000000000..dc97b79cd4d8
+index 000000000000..25c9d20f37eb
 --- /dev/null
-+++ b/pkgs/by-name/ry/ryzen-power-manager/package.nix
-@@ -0,0 +1,83 @@
++++ b/nixos/modules/services/hardware/ryzen-power-manager.nix
+@@ -0,0 +1,59 @@
 +{
++  config,
 +  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  ryzenadj,
-+  libGL,
-+  libxkbcommon,
-+  wayland,
-+  vulkan-loader,
-+  libx11,
-+  libxcursor,
-+  libxi,
-+  libxrandr,
-+  nixosTests,
++  pkgs,
++  ...
 +}:
 +
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "ryzen-power-manager";
-+  version = "2.3.3";
++let
++  cfg = config.services.ryzen-power-manager;
++in
++{
++  options.services.ryzen-power-manager = {
++    enable = lib.mkEnableOption "ryzen-power-manager, power limits for AMD Ryzen mobile APUs";
 +
-+  src = fetchFromGitHub {
-+    owner = "iceyio";
-+    repo = "ryzen-power-manager";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-GOmebs3ZX0S9RQ+zoiogN6LyBbLDrgF28KbfYhQDqTw=";
++    package = lib.mkPackageOption pkgs "ryzen-power-manager" { };
++
++    iomemRelaxed = lib.mkOption {
++      type = lib.types.bool;
++      default = false;
++      description = ''
++        Add `iomem=relaxed` to the kernel command line, so ryzenadj can reach
++        the SMU through {file}`/dev/mem`. Not needed with
++        [](#opt-hardware.cpu.amd.ryzen-smu.enable); kernel lockdown under
++        Secure Boot blocks it.
++      '';
++    };
++
++    tray.enable = lib.mkOption {
++      type = lib.types.bool;
++      default = true;
++      description = "Whether to start tdp-tray in every graphical session.";
++    };
 +  };
 +
-+  cargoHash = "sha256-oUxXMU4m1lPf1Ejix2ZWgiOEHOmm1QEH7lpvRzUCo6s=";
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
++    systemd.packages = [ cfg.package ];
++    systemd.services.tdpd.wantedBy = [ "multi-user.target" ];
++    systemd.user.services.tdp-tray.wantedBy = lib.mkIf cfg.tray.enable [ "graphical-session.target" ];
++    environment.etc."xdg/autostart/tdp-tray.desktop" = lib.mkIf cfg.tray.enable {
++      source = "${cfg.package}/share/ryzen-power-manager/tdp-tray.desktop";
++    };
 +
-+  __structuredAttrs = true;
++    # Members may use tdpd's socket: users.users.<name>.extraGroups = [ "tdp" ];
++    users.groups.tdp = { };
++    security.polkit.enable = true;
++    boot.kernelParams = lib.mkIf cfg.iomemRelaxed [ "iomem=relaxed" ];
 +
-+  # tdpd and tdp-gui look for ryzenadj where the upstream .deb and .rpm bundle it.
-+  # The units and the polkit action name /usr/bin.
-+  postPatch = ''
-+    substituteInPlace crates/tdp-core/src/lib.rs \
-+      --replace-fail '"/usr/libexec/ryzen-power-manager/ryzenadj"' '"${lib.getExe ryzenadj}"'
-+    substituteInPlace packaging/tdpd.service packaging/tdp-tray.service \
-+      packaging/io.github.iceyio.ryzen-power-manager.policy \
-+      --replace-fail /usr/bin/ $out/bin/
-+  '';
-+
-+  postInstall = ''
-+    install -Dm644 packaging/tdpd.service -t $out/lib/systemd/system
-+    install -Dm644 packaging/tdp-tray.service -t $out/lib/systemd/user
-+    install -Dm644 packaging/config.toml -t $out/share/ryzen-power-manager
-+    # The NixOS module links it into /etc/xdg/autostart when the tray is enabled.
-+    install -Dm644 packaging/tdp-tray.desktop -t $out/share/ryzen-power-manager
-+    install -Dm644 packaging/tdp-gui.desktop -t $out/share/applications
-+    install -Dm644 packaging/io.github.iceyio.ryzen-power-manager.policy -t $out/share/polkit-1/actions
-+    install -Dm644 crates/tdp-tray/assets/ryzen-power-manager.png -t $out/share/icons/hicolor/256x256/apps
-+  '';
-+
-+  # tdp-gui loads its windowing and graphics libraries at run time.
-+  postFixup = ''
-+    patchelf --add-rpath ${
-+      lib.makeLibraryPath [
-+        libGL
-+        libxkbcommon
-+        wayland
-+        vulkan-loader
-+        libx11
-+        libxcursor
-+        libxi
-+        libxrandr
-+      ]
-+    } $out/bin/tdp-gui
-+  '';
-+
-+  passthru.tests.nixos = nixosTests.ryzen-power-manager;
-+
-+  meta = {
-+    description = "Power limits, tray and settings window for AMD Ryzen mobile APUs";
-+    homepage = "https://github.com/iceyio/ryzen-power-manager";
-+    changelog = "https://github.com/iceyio/ryzen-power-manager/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = with lib.licenses; [
-+      mit
-+      asl20
++    # tdp-gui saves the config through tdpctl, so it must be a writable file,
++    # not a link into the store; the default is copied once.
++    systemd.tmpfiles.rules = [
++      "d /etc/ryzen-power-manager 0755 root root -"
++      "C /etc/ryzen-power-manager/config.toml - - - - ${cfg.package}/share/ryzen-power-manager/config.toml"
++      "z /etc/ryzen-power-manager/config.toml 0644 root root -"
 +    ];
-+    maintainers = with lib.maintainers; [ iceyio ];
-+    mainProgram = "tdpctl";
-+    platforms = [ "x86_64-linux" ];
 +  };
-+})
++
++  meta.maintainers = with lib.maintainers; [ iceyio ];
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 945eb45b44ae..a752dee832c8 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1686,6 +1686,7 @@ in
+   rustical = runTest ./web-apps/rustical.nix;
+   rustls-libssl = runTest ./rustls-libssl.nix;
+   rxe = runTest ./rxe.nix;
++  ryzen-power-manager = runTest ./ryzen-power-manager.nix;
+   sabnzbd = runTest ./sabnzbd.nix;
+   sabnzbd-module = runTest ./sabnzbd-module.nix;
+   salt = runTest ./salt.nix;
+diff --git a/nixos/tests/ryzen-power-manager.nix b/nixos/tests/ryzen-power-manager.nix
+new file mode 100644
+index 000000000000..c671ddfc236a
+--- /dev/null
++++ b/nixos/tests/ryzen-power-manager.nix
+@@ -0,0 +1,35 @@
++# QEMU's CPU is no Ryzen APU, so this checks the installation, not power limits.
++{ lib, ... }:
++{
++  name = "ryzen-power-manager";
++  meta.maintainers = with lib.maintainers; [ iceyio ];
++
++  nodes.machine = {
++    services.ryzen-power-manager = {
++      enable = true;
++      iomemRelaxed = true;
++    };
++    users.users.alice = {
++      isNormalUser = true;
++      extraGroups = [ "tdp" ];
++    };
++  };
++
++  testScript = ''
++    machine.wait_for_unit("multi-user.target")
++    machine.succeed("tdpctl --version")
++    machine.succeed("test -f /etc/ryzen-power-manager/config.toml")
++    machine.succeed("test ! -L /etc/ryzen-power-manager/config.toml")
++    machine.succeed("test -w /etc/ryzen-power-manager/config.toml")
++    # The config only validates for an unsupported CPU when forced.
++    machine.succeed("sed 's/^force = false/force = true/' /etc/ryzen-power-manager/config.toml >/tmp/forced.toml")
++    machine.succeed("tdpctl check-config /tmp/forced.toml")
++    machine.succeed("grep -q iomem=relaxed /proc/cmdline")
++    machine.succeed("systemctl is-enabled tdpd.service")
++    machine.succeed("id -nG alice | grep -qw tdp")
++    machine.succeed("grep -q '/nix/store/.*/bin/tdpctl' /run/current-system/sw/share/polkit-1/actions/io.github.iceyio.ryzen-power-manager.policy")
++    machine.succeed("systemctl cat tdpd.service | grep -q '^ExecStart=/nix/store/.*/bin/tdpd$'")
++    machine.succeed("test -e /etc/xdg/autostart/tdp-tray.desktop")
++    machine.fail("tdpctl uninstall --yes")
++  '';
++}
