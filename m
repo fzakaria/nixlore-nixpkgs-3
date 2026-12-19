@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python310Packages.pytorch-pfn-extras
-Date: Sat, 19 Dec 2026 23:56:55 +0000
-Message-ID: <252741.closed.1797724615@nixpkgs.nixlore.dev>
-In-Reply-To: <252741@nixpkgs.nixlore.dev>
-References: <252741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-multipart: 0.0.36 -> 0.0.37
+Date: Sat, 19 Dec 2026 23:58:34 +0000
+Message-ID: <604453.merged.1797724714@nixpkgs.nixlore.dev>
+In-Reply-To: <604453@nixpkgs.nixlore.dev>
+References: <604453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252741
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604453
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Merged into staging as 4157aff8385eb6385c56a92d245e959bf8c3faa5.
