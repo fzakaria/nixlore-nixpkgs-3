@@ -1,20 +1,27 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
-Date: Sat, 19 Dec 2026 20:05:19 +0000
-Message-ID: <520196.rc4989708246@nixpkgs.nixlore.dev>
-In-Reply-To: <520196.rc4989685533@nixpkgs.nixlore.dev>
-References: <520196@nixpkgs.nixlore.dev> <520196.rc4989685533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kage: init at 0.20.0
+Date: Sat, 19 Dec 2026 20:06:11 +0000
+Message-ID: <554077.c7873863388@nixpkgs.nixlore.dev>
+In-Reply-To: <554077@nixpkgs.nixlore.dev>
+References: <554077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4989708246
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554077#issuecomment-7873863388
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/rosbag-resurrector/package.nix b/pkgs/by-name/ro/rosbag-resurrector/package.nix
-> @@ -1 +1 @@
-> -{ python3Packages }: with python3Packages; toPythonApplication rosbag-resurrector
-> +{ python3Packages }: python3Packages.toPythonApplication python3Packages.rosbag-resurrector
+## `nixpkgs-review` result
 
-Upps. Sometimes I go ahead of myself.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 554077`
+Commit: `bad09fc7c97962142350a7c9839e399c663f1061`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- kage
