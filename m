@@ -1,116 +1,71 @@
 From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dux-edit: init at 2.2.1
-Date: Sat, 19 Dec 2026 09:40:15 +0000
-Message-ID: <604582.patch.800f1c0c1112@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/dux-edit: add module
+Date: Sat, 19 Dec 2026 09:40:16 +0000
+Message-ID: <604582.patch.410e8d78df8a@nixpkgs.nixlore.dev>
 In-Reply-To: <604582@nixpkgs.nixlore.dev>
 References: <604582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604582/commits/800f1c0c11121651d604c5d2480385f0432df528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604582/commits/410e8d78df8a97527dd22950fba1aa476b800499
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/du/dux-edit/package.nix | 91 ++++++++++++++++++++++++++++
- 1 file changed, 91 insertions(+)
- create mode 100644 pkgs/by-name/du/dux-edit/package.nix
+ nixos/modules/module-list.nix       |  1 +
+ nixos/modules/programs/dux-edit.nix | 33 +++++++++++++++++++++++++++++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 nixos/modules/programs/dux-edit.nix
 
-diff --git a/pkgs/by-name/du/dux-edit/package.nix b/pkgs/by-name/du/dux-edit/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 34952319ab8b..0a21a28595ee 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -213,6 +213,7 @@
+   ./programs/droidcam.nix
+   ./programs/dublin-traceroute.nix
+   ./programs/dux-calendar.nix
++  ./programs/dux-edit.nix
+   ./programs/dux-files.nix
+   ./programs/dux-search.nix
+   ./programs/ente-auth.nix
+diff --git a/nixos/modules/programs/dux-edit.nix b/nixos/modules/programs/dux-edit.nix
 new file mode 100644
-index 000000000000..daecf594c2cc
+index 000000000000..b680d84178d2
 --- /dev/null
-+++ b/pkgs/by-name/du/dux-edit/package.nix
-@@ -0,0 +1,91 @@
++++ b/nixos/modules/programs/dux-edit.nix
+@@ -0,0 +1,33 @@
 +{
++  config,
 +  lib,
-+  buildGo127Module,
-+  dux-qt-runtime,
-+  fetchFromGitHub,
-+  hunspell,
-+  installShellFiles,
-+  makeWrapper,
-+  nix-update-script,
-+  stdenv,
++  pkgs,
++  ...
 +}:
 +
-+buildGo127Module (finalAttrs: {
-+  pname = "dux-edit";
-+  version = "2.2.1";
++let
++  cfg = config.programs.dux-edit;
++in
++{
++  options.programs.dux-edit = {
++    enable = lib.mkEnableOption ''
++      Dux Edit, a text and document editor for Wayland.
 +
-+  __structuredAttrs = true;
-+  strictDeps = true;
++      By default, the module enables Polkit and the setuid `pkexec` wrapper
++      to open and save files as an administrator.
++      Set {option}`security.polkit.enablePkexecWrapper` to `false` to disable the wrapper'';
 +
-+  src = fetchFromGitHub {
-+    owner = "duxlabs-dev";
-+    repo = "dux-edit";
-+    tag = "v${finalAttrs.version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-cPDskHeNCfcC2zO6hvgJr3wETIjcUlWBeKg4EXG+nwE=";
++    package = lib.mkPackageOption pkgs "dux-edit" { };
 +  };
 +
-+  modRoot = "core";
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
 +
-+  vendorHash = "sha256-OetwjTrjqA4AP57IRS7oJFCGrJJrklS4R1gyR+7UzSM=";
-+
-+  subPackages = [ "cmd/dedit" ];
-+
-+  # Embeds the QML UI into the binary, as upstream's Makefile does for
-+  # releases. Untagged builds carry no UI and require an external shell dir.
-+  tags = [ "withshell" ];
-+
-+  postPatch = ''
-+    make -C core QTRUNTIME=0 sync-shell
-+  '';
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.Version=${finalAttrs.version}"
-+  ];
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+    makeWrapper
-+  ];
-+
-+  postInstall = ''
-+    ${dux-qt-runtime.wrapDuxApp {
-+      program = "dedit";
-+      extraArgs = ''
-+        --prefix PATH : ${lib.makeBinPath [ hunspell ]}
-+      '';
-+    }}
-+
-+    install -Dm644 $src/assets/dev.duxlabs.edit.desktop \
-+      $out/share/applications/dev.duxlabs.edit.desktop
-+    install -Dm644 $src/assets/dev.duxlabs.edit.svg \
-+      $out/share/icons/hicolor/scalable/apps/dev.duxlabs.edit.svg
-+
-+    install -Dm644 $src/assets/dev.duxlabs.edit.metainfo.xml -t $out/share/metainfo
-+    install -Dm644 $src/assets/dev.duxlabs.edit.policy -t $out/share/polkit-1/actions
-+    substituteInPlace $out/share/polkit-1/actions/dev.duxlabs.edit.policy \
-+      --replace-fail /usr/bin/dedit $out/libexec/dedit
-+  ''
-+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd dedit \
-+      --bash <($out/bin/dedit completion bash) \
-+      --fish <($out/bin/dedit completion fish) \
-+      --zsh <($out/bin/dedit completion zsh)
-+  '';
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
++    security.polkit = {
++      enable = lib.mkDefault true;
++      enablePkexecWrapper = lib.mkDefault true;
++    };
 +  };
 +
-+  meta = {
-+    description = "Text and document editor for the Dux desktop";
-+    homepage = "https://github.com/duxlabs-dev/dux-edit";
-+    changelog = "https://github.com/duxlabs-dev/dux-edit/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    teams = [ lib.teams.duxlabs ];
-+    mainProgram = "dedit";
-+    platforms = lib.platforms.linux;
-+  };
-+})
++  meta.teams = [ lib.teams.duxlabs ];
++}
