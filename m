@@ -1,27 +1,17 @@
-From: "ryan4yin" <ryan4yin@users.noreply.github.com>
+From: "AhmedAmrNabil" <AhmedAmrNabil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] openvino*: 2026.4.0 -> 2026.5.1
-Date: Sat, 19 Dec 2026 09:47:47 +0000
-Message-ID: <604585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openrgb-plugin-visualmap: init at 1.0
+Date: Sat, 19 Dec 2026 13:09:32 +0000
+Message-ID: <604648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604585
-X-GitHub-Login: ryan4yin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604648
+X-GitHub-Login: AhmedAmrNabil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219094747.ICwU-TwqRX3SdBQuuASZhEDnGWZJZsM3gxUzlwT0kio@z>
+Message-ID: <20261219130932.3bvX8NzUujyhaGCXyKUic7R7Zk9RF1ssI8xRQu4ozDE@z>
 
-https://github.com/openvinotoolkit/openvino/releases/tag/2026.5.1
-https://github.com/openvinotoolkit/openvino_tokenizers/releases/tag/2026.5.1.0
-https://github.com/openvinotoolkit/openvino.genai/releases/tag/2026.5.1.0
-
-- Drops `gcc-16-fix.patch`, included upstream.
-- Rebases the tokenizers patch.
-- Replaces the `hasPrefix` assertions with `nixpkgs-update: no auto update` markers, as in #590603.
-
-Closes #564046. Supersedes #589326 and #590603 (without its ai-edge-litert bump).
-
-AI assistance: prepared with an AI coding agent (DeepSeek Harness).
+Added OpenRGB Visual Map plugin and added the plugin to the `openrgb-with-all-plugins` package
 
 ## Things done
 
@@ -29,10 +19,10 @@ AI assistance: prepared with an AI coding agent (DeepSeek Harness).
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [ ] aarch64-linux
+  - [x] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -50,10 +40,13 @@ AI assistance: prepared with an AI coding agent (DeepSeek Harness).
 [CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
 [automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
 [lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 [Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604585
-base-commit: 92ffeac9a0b90dfa312e7d57de339dd396c0f14b
+GitHub: https://github.com/NixOS/nixpkgs/pull/604648
+base-commit: 5698161f932b4ca48e5e13d737befded12e5910a
