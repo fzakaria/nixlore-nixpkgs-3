@@ -1,92 +1,52 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/snapper: apply snapperd hardening to all services
-Date: Sat, 19 Dec 2026 23:28:21 +0000
-Message-ID: <604851.patch.0750538351d9@nixpkgs.nixlore.dev>
-In-Reply-To: <604851@nixpkgs.nixlore.dev>
-References: <604851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] swiftPackages.swift-build: fix code signing on Darwin
+Date: Sat, 19 Dec 2026 22:38:40 +0000
+Message-ID: <604832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604851/commits/0750538351d94c4b1c5227944f711f3ba5275a76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604832
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219223840.t498Fblx2AOg3pLsdAdWJF8bNiyrtECXrnH4y1BxVSY@z>
+
+Fixes `nix build -f . swiftPackages.swiftpm.tests.swift-testing` (broke in 6.4.0 bump). Plus migrates postPatch to patch files.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- nixos/modules/services/misc/snapper.nix | 33 ++++++++++++++++---------
- 1 file changed, 21 insertions(+), 12 deletions(-)
-
-diff --git a/nixos/modules/services/misc/snapper.nix b/nixos/modules/services/misc/snapper.nix
-index 2dd908169a2f..c848122a3a65 100644
---- a/nixos/modules/services/misc/snapper.nix
-+++ b/nixos/modules/services/misc/snapper.nix
-@@ -249,6 +249,16 @@ in
-         "man:snapper(8)"
-         "man:snapper-configs(5)"
-       ];
-+
-+      hardening = {
-+        CapabilityBoundingSet = "CAP_DAC_OVERRIDE CAP_FOWNER CAP_CHOWN CAP_FSETID CAP_SETFCAP CAP_SYS_ADMIN CAP_SYS_MODULE CAP_IPC_LOCK CAP_SYS_NICE";
-+        LockPersonality = true;
-+        NoNewPrivileges = false;
-+        PrivateNetwork = true;
-+        ProtectHostname = true;
-+        RestrictAddressFamilies = "AF_UNIX";
-+        RestrictRealtime = true;
-+      };
-     in
-     {
-       environment = {
-@@ -283,24 +293,19 @@ in
-         # snapperd resolves ALLOW_USERS and ALLOW_GROUPS when it loads its configs.
-         after = [ "nss-user-lookup.target" ];
- 
--        serviceConfig = {
-+        serviceConfig = hardening // {
-           Type = "dbus";
-           BusName = "org.opensuse.Snapper";
-           ExecStart = "${pkgs.snapper}/bin/snapperd";
--          CapabilityBoundingSet = "CAP_DAC_OVERRIDE CAP_FOWNER CAP_CHOWN CAP_FSETID CAP_SETFCAP CAP_SYS_ADMIN CAP_SYS_MODULE CAP_IPC_LOCK CAP_SYS_NICE";
--          LockPersonality = true;
--          NoNewPrivileges = false;
--          PrivateNetwork = true;
--          ProtectHostname = true;
--          RestrictAddressFamilies = "AF_UNIX";
--          RestrictRealtime = true;
-         };
-       };
- 
-       systemd.services.snapper-timeline = {
-         description = "Timeline of Snapper Snapshots";
-         inherit documentation;
--        serviceConfig.ExecStart = "${pkgs.snapper}/lib/snapper/systemd-helper --timeline";
-+        serviceConfig = hardening // {
-+          ExecStart = "${pkgs.snapper}/lib/snapper/systemd-helper --timeline";
-+        };
-       };
- 
-       systemd.timers.snapper-timeline = {
-@@ -314,7 +319,9 @@ in
-       systemd.services.snapper-cleanup = {
-         description = "Cleanup of Snapper Snapshots";
-         inherit documentation;
--        serviceConfig.ExecStart = "${pkgs.snapper}/lib/snapper/systemd-helper --cleanup";
-+        serviceConfig = hardening // {
-+          ExecStart = "${pkgs.snapper}/lib/snapper/systemd-helper --cleanup";
-+        };
-       };
- 
-       systemd.timers.snapper-cleanup = {
-@@ -328,8 +335,10 @@ in
-       systemd.services.snapper-boot = lib.mkIf cfg.snapshotRootOnBoot {
-         description = "Take snapper snapshot of root on boot";
-         inherit documentation;
--        serviceConfig.ExecStart = "${pkgs.snapper}/bin/snapper --config root create --cleanup-algorithm number --description boot";
--        serviceConfig.Type = "oneshot";
-+        serviceConfig = hardening // {
-+          Type = "oneshot";
-+          ExecStart = "${pkgs.snapper}/bin/snapper --config root create --cleanup-algorithm number --description boot";
-+        };
-         wantedBy = [ "multi-user.target" ];
-         unitConfig.ConditionPathExists = "/etc/snapper/configs/root";
-       };
+GitHub: https://github.com/NixOS/nixpkgs/pull/604832
+base-commit: e605dc92ed4acb759d543dde26ebedd42e6c1f58
