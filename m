@@ -1,27 +1,37 @@
-From: "TMLoew" <TMLoew@users.noreply.github.com>
+From: "ryan4yin" <ryan4yin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.canvasapi: 3.6.0 -> 3.7.0
-Date: Sat, 19 Dec 2026 14:32:11 +0000
-Message-ID: <604631.r6424203964@nixpkgs.nixlore.dev>
-In-Reply-To: <604631@nixpkgs.nixlore.dev>
-References: <604631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openvino*: 2026.4.0 -> 2026.5.1
+Date: Sat, 19 Dec 2026 14:32:12 +0000
+Message-ID: <604585.c7868851677@nixpkgs.nixlore.dev>
+In-Reply-To: <604585@nixpkgs.nixlore.dev>
+References: <604585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604631#pullrequestreview-6424203964
-X-GitHub-Login: TMLoew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604585#issuecomment-7868851677
+X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Tested on aarch64-darwin (macOS 26):
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- `nix-build -A python313Packages.canvasapi -A python314Packages.canvasapi` on 81c39f2: both build, 1112 tests pass for each.
-- Upstream v3.6.0...v3.7.0: exceptions now carry `status_code` and `response`; no dependency changes, so nothing else in the expression needs updating.
-- Downstream (canvas-kit): its test suite passes against 3.7.0, and a read-only course listing against a live Canvas instance works.
+Command: `nixpkgs-review pr 604585 --package openvino-tokenizers --package python3Packages.openvino-tokenizers --package python3Packages.openvino-genai --package python3Packages.ai-edge-litert --package openvino --package openvino-genai --package python3Packages.openvino`
+Commit: `eb3c37f643aa86e2f565fc988211f505cb16aa6d`
 
-LGTM.
+---
+### `x86_64-linux`
 
-Tested with the help of Claude Code; I reviewed the results.
+  ✅ 7 packages built:
 
-Reviewed-by: TMLoew <TMLoew@users.noreply.github.com>
+- openvino
+- openvino-tokenizers
+- openvino-genai
+- python3Packages.openvino
+- python3Packages.openvino-genai
+- python3Packages.openvino-tokenizers
+- python3Packages.ai-edge-litert
+
+Limited to the packages changed here plus `python3Packages.ai-edge-litert` (links against libopenvino); the remaining reverse dependencies were not built.
+
+AI assistance: run and posted with an AI coding agent (DeepSeek Harness).
