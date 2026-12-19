@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ben Knight" <benknight135@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [Backport release-26.11] playwright: 1.64.1 -> 1.65.2, python3Packages.playwright: 1.64.0 -> 1.65.3, playwright-mcp: 0.0.83 -> 0.0.84
-Date: Sat, 19 Dec 2026 13:28:07 +0000
-Message-ID: <604656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] playwright: support commit-pinned DRIVER_VERSION in update.sh
+Date: Sat, 19 Dec 2026 13:28:08 +0000
+Message-ID: <604656.patch.019a1d60e62b@nixpkgs.nixlore.dev>
+In-Reply-To: <604656@nixpkgs.nixlore.dev>
+References: <604656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604656/commits/019a1d60e62bda052ee067aec929e62a1299edea
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #594554.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 73d21b60bd5a0c6b4b56bfa33011243006a3834e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604656
-base-commit: 50f23ce88cfbc2047e84f9c79cdf2678d07df27f
+ pkgs/development/web/playwright/update.sh | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/web/playwright/update.sh b/pkgs/development/web/playwright/update.sh
+index dbe8b6a60582..7250a2b9a6df 100755
+--- a/pkgs/development/web/playwright/update.sh
++++ b/pkgs/development/web/playwright/update.sh
+@@ -32,7 +32,15 @@ python_version=$(github_api_get https://api.github.com/repos/microsoft/playwrigh
+ # Playwright version, but upstream occasionally ships additional npm-only patch
+ # releases. Resolve the latest patch in the same major.minor series.
+ driver_version_url="https://github.com/microsoft/playwright-python/raw/v${python_version}/DRIVER_VERSION"
+-python_driver_version=$(curl -fsSL "$driver_version_url" | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+')
++driver_version_file=$(curl -fsSL "$driver_version_url")
++# The new playwright-python release process pins DRIVER_VERSION to a
++# microsoft/playwright commit; use the Python release's version to select the
++# corresponding npm major.minor series in that case.
++if [[ $driver_version_file =~ [0-9]+\.[0-9]+\.[0-9]+ ]]; then
++    python_driver_version=${BASH_REMATCH[0]}
++else
++    python_driver_version=$python_version
++fi
+ python_major_minor=$(major_minor "$python_driver_version")
+ resolve_driver_version_latest_patch() {
+     local mm_escaped
