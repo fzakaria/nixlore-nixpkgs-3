@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.numcodecs: 0.16.5 -> 0.17.1
-Date: Sat, 19 Dec 2026 20:11:21 +0000
-Message-ID: <601825.rc4989730145@nixpkgs.nixlore.dev>
-In-Reply-To: <601825.rc4982824789@nixpkgs.nixlore.dev>
-References: <601825@nixpkgs.nixlore.dev> <601825.rc4982824789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-avahi-cname: 2.7.0 -> 3.0.0
+Date: Sat, 19 Dec 2026 20:12:47 +0000
+Message-ID: <598264.c7873958137@nixpkgs.nixlore.dev>
+In-Reply-To: <598264@nixpkgs.nixlore.dev>
+References: <598264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601825#discussion_r4989730145
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598264#issuecomment-7873958137
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/numcodecs/default.nix b/pkgs/development/python-modules/numcodecs/default.nix
-
-This too I don't understand.
+Hang on, I need to get a committer to approve it.
