@@ -1,35 +1,33 @@
-From: "TheColorman" <TheColorman@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/qbit-manage: support cron schedules
-Date: Sat, 19 Dec 2026 22:01:38 +0000
-Message-ID: <604820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cine: 1.8.8 -> 1.9.3
+Date: Sat, 19 Dec 2026 22:03:06 +0000
+Message-ID: <604821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604820
-X-GitHub-Login: TheColorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604821
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219220138.aaD6j4aU5XI5aFiDhJZFNCCfv_HleoB8MZwdAjD5SME@z>
 
-qbit_manage documents that [the schedule argument supports both interval in minutes, or a cron string](https://github.com/StuffAnThings/qbit_manage/wiki/Config-Setup#list-of-variables). The current NixOS module only supports an integer type for the schedule, preventing you from entering a cron string.
+Supercedes #596190.
+Fixes missing mpv libs, and adds a couple missing deps. `yt-dlp` allows for opening youtube links directly in cine.
 
-This is my first time contributing to a module, so please let me know if I've missed something (should I add a test? This change seems to minor for that..)
+We didn't originally depend on mpv itself, and only the python binding, but now that we do, use the unwrapped one at the advice of #596480 (though as it states this matters a lot less since we have yt-dlp now, but may as well)
 
 ## Things done
-
-This changes the option type to allow strings, as well as making sure they're passed as a shell arg to prevent splitting.
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -51,8 +49,6 @@ This changes the option type to allow strings, as well as making sure they're pa
 [Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-@flyingpeakock ping maintainer
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604820
+GitHub: https://github.com/NixOS/nixpkgs/pull/604821
 base-commit: 32ca2dba7d04ce90977c7616fa1d27331b098894
