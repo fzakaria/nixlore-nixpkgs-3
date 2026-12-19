@@ -1,27 +1,34 @@
-From: "ryan4yin" <ryan4yin@users.noreply.github.com>
+From: "ameertaweel" <ameertaweel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] intel-npu-driver: 1.38.0 -> 1.39.1
-Date: Sat, 19 Dec 2026 13:15:14 +0000
-Message-ID: <604644.c7867686941@nixpkgs.nixlore.dev>
-In-Reply-To: <604644@nixpkgs.nixlore.dev>
-References: <604644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocketchat-desktop: 4.19.5 -> 4.20.0
+Date: Sat, 19 Dec 2026 13:15:21 +0000
+Message-ID: <604623.r6423815965@nixpkgs.nixlore.dev>
+In-Reply-To: <604623@nixpkgs.nixlore.dev>
+References: <604623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604644#issuecomment-7867686941
-X-GitHub-Login: ryan4yin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604623#pullrequestreview-6423815965
+X-GitHub-Login: ameertaweel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM
 
-Command: `nixpkgs-review pr 604644`
-Commit: `5fb41df04333e97119cc2be5e9e928bffa9bea35`
+Checked the following:
 
----
-### `x86_64-linux`
+- Commit message follows the rules.
+- The upstream changes are checked (changelog or compare link).
+- License still matches the upstream license.
+- The package builds on `x86_64-linux`.
+  ```bash
+  nix-build -A rocketchat-desktop https://github.com/chvp/nixpkgs/archive/7384befd90a07abc51f07f0403ff35fea8366b45.tar.gz
+  ````
+- The binary runs.
+  ```bash
+  ./result/bin/rocketchat-desktop
+  ```
+https://github.com/user-attachments/assets/877f5a5d-ae9e-4c5d-9eef-d097e4db9733
 
-  ✅ 1 package built:
-
-- intel-npu-driver
+Reviewed-by: ameertaweel <ameertaweel@users.noreply.github.com>
