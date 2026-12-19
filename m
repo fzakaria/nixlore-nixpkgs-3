@@ -1,15 +1,15 @@
-From: "ROBERT-MCDOWELL" <ROBERT-MCDOWELL@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ebook2audiobook: init at 26.12.16
-Date: Sat, 19 Dec 2026 04:21:59 +0000
-Message-ID: <589294.c7860752161@nixpkgs.nixlore.dev>
-In-Reply-To: <589294@nixpkgs.nixlore.dev>
-References: <589294@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_minizinc:_2.11.0_=E2=86=92_2.11.1?=
+Date: Sat, 19 Dec 2026 04:22:21 +0000
+Message-ID: <602637.merged.1797654141@nixpkgs.nixlore.dev>
+In-Reply-To: <602637@nixpkgs.nixlore.dev>
+References: <602637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589294#issuecomment-7860752161
-X-GitHub-Login: ROBERT-MCDOWELL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602637
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-should be ok now
+Merged into master as ae6f3f032668bbb33bb42068791b2c8b351f2af1.
