@@ -1,40 +1,39 @@
-From: "Ben Knight" <benknight135@gmail.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python3Packages.playwright: 1.65.2 -> 1.65.3
-Date: Sat, 19 Dec 2026 13:28:13 +0000
-Message-ID: <604656.patch.08fffe1431ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] playwright-driver: fix darwin build
+Date: Sat, 19 Dec 2026 13:28:14 +0000
+Message-ID: <604656.patch.6bf87487cc0b@nixpkgs.nixlore.dev>
 In-Reply-To: <604656@nixpkgs.nixlore.dev>
 References: <604656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604656/commits/08fffe1431ff0a63926007406abcb6ccea3bc76a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604656/commits/6bf87487cc0b452d2c58d606e3760bafab9df272
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1e799382273a63815cebd5443d6f492797c371c7)
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+(cherry picked from commit 987aec033187689d6cf4d15c7709c290340f8978)
 ---
- pkgs/development/python-modules/playwright/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/web/playwright/driver.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/playwright/default.nix b/pkgs/development/python-modules/playwright/default.nix
-index 5e03f9ad4d14..cd10b2f3dd60 100644
---- a/pkgs/development/python-modules/playwright/default.nix
-+++ b/pkgs/development/python-modules/playwright/default.nix
-@@ -30,14 +30,14 @@ in
- buildPythonPackage (finalAttrs: {
-   pname = "playwright";
-   # run ./pkgs/development/web/playwright/update.sh to update
--  version = "1.65.2";
-+  version = "1.65.3";
-   pyproject = true;
+diff --git a/pkgs/development/web/playwright/driver.nix b/pkgs/development/web/playwright/driver.nix
+index ed3b68d65772..950042286816 100644
+--- a/pkgs/development/web/playwright/driver.nix
++++ b/pkgs/development/web/playwright/driver.nix
+@@ -40,7 +40,13 @@ let
+       jq
+     ];
  
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "playwright-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rG23k2iAmbl5jeHSd424ss/AdW502YqocFuQN8u1WGM=";
-+    hash = "sha256-QxW9maDwPPOqvzOXGReWjqNPPl4jnLBrj3de72pjTbI=";
-   };
+-    env.ELECTRON_SKIP_BINARY_DOWNLOAD = true;
++    env = {
++      ELECTRON_SKIP_BINARY_DOWNLOAD = true;
++      # utils/build/build.js uses chokidar (even for non-watch builds) to glob the files to copy.
++      # On darwin, its native fs.watch watchers exhaust file descriptors (EMFILE).
++      # Polling only uses stat, which avoids the issue.
++      CHOKIDAR_USEPOLLING = true;
++    };
  
-   patches = [
+     postPatch = ''
+       sed -i '/\/\/ Update test runner./,/^\s*$/{d}' utils/build/build.js
