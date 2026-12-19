@@ -1,34 +1,29 @@
-From: "RaHoni" <RaHoni@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nextcloud{34,35}Packages.apps.memories: 11.1.4 -> 11.1.5
-Date: Fri, 18 Dec 2026 15:02:33 +0000
-Message-ID: <604245@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] treewide: link Cargo.lock from finalAttrs
+Date: Sat, 19 Dec 2026 23:08:46 +0000
+Message-ID: <604845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604245
-X-GitHub-Login: RaHoni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604845
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218150233.HZR3o7rGszJ32LMhZrWXiEIx9B4lrdwGhOfOXrC4PY8@z>
+Message-ID: <20261219230846.zZBcwwtnQcamiV62LLmpo3iVttBnDB6jNmOsYlsP6g8@z>
 
-Update nextcloud{34,35}Packages.apps.memories from 11.1.4 to 11.1.5
-
-https://github.com/pulsejet/memories/releases/tag/v11.1.5
-Changelog: [v11.1.4...v11.1.5](https://github.com/pulsejet/memories/compare/v11.1.4...v11.1.5)
-
-Security: Update bundled exiftool to 13.69 for [CVE-2026-151084](https://github.com/advisories/GHSA-5w7m-q5vw-rhm2)
+should be 0 rebuilds
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -53,5 +48,5 @@ Security: Update bundled exiftool to 13.69 for [CVE-2026-151084](https://github.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604245
-base-commit: 560dc1c6306062d84466440bc4fc058d2d962189
+GitHub: https://github.com/NixOS/nixpkgs/pull/604845
+base-commit: 529f882dcb1f5590041b6ff5c123d22377d4144d
