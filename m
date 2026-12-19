@@ -1,34 +1,17 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pnpm_11: 11.27.0 -> 11.29.1
-Date: Sat, 19 Dec 2026 14:14:18 +0000
-Message-ID: <604673.patch.596807404a19@nixpkgs.nixlore.dev>
-In-Reply-To: <604673@nixpkgs.nixlore.dev>
-References: <604673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mornye: init at 5.3.1
+Date: Sat, 19 Dec 2026 17:11:44 +0000
+Message-ID: <589649.c7871237196@nixpkgs.nixlore.dev>
+In-Reply-To: <589649@nixpkgs.nixlore.dev>
+References: <589649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604673/commits/596807404a19c69dd47fc2c1e6a6f62b21123d81
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589649#issuecomment-7871237196
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/development/tools/pnpm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
-index 7f5df3a33832..374dcb8c5394 100644
---- a/pkgs/development/tools/pnpm/default.nix
-+++ b/pkgs/development/tools/pnpm/default.nix
-@@ -50,8 +50,8 @@ let
-       hash = "sha256-xyn2U44AXSNIiZEEZv0cTESv+wso6obZP8+IqhrvppQ=";
-     };
-     "11" = {
--      version = "11.27.0";
--      hash = "sha256-QKMlFaJVB/jyJt+74lOA4vBTlEwuzGTAwcuYtBy7ke8=";
-+      version = "11.29.1";
-+      hash = "sha256-gNs8Vqk+kVJo6eD0TPmN9BvoEaABS8Abu5wacy/CEc8=";
-     };
-     "12" = {
-       version = "12.9.0";
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3601
