@@ -1,24 +1,23 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/chrony: fix restoring system clock from RTC
-Date: Wed, 11 Nov 2026 14:46:24 +0000
-Message-ID: <586701.rc4539305615@nixpkgs.nixlore.dev>
-In-Reply-To: <586701.patch.eecd1ad75589@nixpkgs.nixlore.dev>
-References: <586701@nixpkgs.nixlore.dev> <586701.patch.eecd1ad75589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] katrain: init at v1.17.0
+Date: Sat, 19 Dec 2026 14:43:08 +0000
+Message-ID: <408590.r6424258241@nixpkgs.nixlore.dev>
+In-Reply-To: <408590@nixpkgs.nixlore.dev>
+References: <408590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586701#discussion_r4539305615
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408590#pullrequestreview-6424258241
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261111144624.88wLLuwxTYOXBunzGGgam_lSAu9TndltMeKLIkSiLwM@z>
 
-> diff --git a/nixos/modules/services/networking/ntp/chrony.nix b/nixos/modules/services/networking/ntp/chrony.nix
-> @@ -47,6 +50,10 @@ let
->      "chrony"
->      "-f"
->      "${configFile}"
-> +    # Set the system clock on startup from RTC or driftfile.
-> +    "-s"
+Changes requested.
 
-Just checking, does it work also when `enableRTCTrimming` is off?
+Thanks for your contribution!
+
+First, please rebase and fix the merge conflicts.
+
+Second, please replace the use of `rec` with `finalAttrs`. You can find many examples in the tree to follow. Also, please remove `with lib;` on meta blocks. It's best practice to scope those down instead of inheriting for the whole meta block.
+
+Finally, descriptions can't start with an article, so please remove 'A' from them.
