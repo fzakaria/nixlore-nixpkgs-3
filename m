@@ -1,33 +1,37 @@
-From: "Letgamer" <alexstephan005@protonmail.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/42] linux/common-config: allow drm_log
+Subject: [PATCH 10/12] linux/common-config: adjust reserved certificate space for secp384r1
 Date: Sat, 19 Dec 2026 12:59:36 +0000
-Message-ID: <604641.patch.cc7c0558037b@nixpkgs.nixlore.dev>
-In-Reply-To: <604641@nixpkgs.nixlore.dev>
-References: <604641@nixpkgs.nixlore.dev>
+Message-ID: <604642.patch.357197b4dddc@nixpkgs.nixlore.dev>
+In-Reply-To: <604642@nixpkgs.nixlore.dev>
+References: <604642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604641/commits/cc7c0558037bfe7d116adcc04a75bc4a09be2417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604642/commits/357197b4dddc656e96e794b55544ac6420c2b1bb
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-added in 6.14 https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?id=f7b42442c4ac142ab5e261858cec48eb6c9c1567
+(cherry picked from commit 2093c270734459aaf87588e1bd6c0bd95da246d6)
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/os-specific/linux/kernel/common-config.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 133d4a7c4b50..810e5e1c96f5 100644
+index 3ef913b68ebb..f653fd024edf 100644
 --- a/pkgs/os-specific/linux/kernel/common-config.nix
 +++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -507,6 +507,9 @@ let
-         AGP = lib.mkIf (with stdenv.hostPlatform; isPower || isx86) yes;
-         DRM = yes;
+@@ -847,11 +847,11 @@ let
+       CRYPTO_ECDSA = yes;
+       CRYPTO_MLDSA = whenAtLeast "7.0" yes;
  
-+        # Allow usage of DRM_Log
-+        DRM_CLIENT_LOG = whenAtLeast "6.14" yes;
-+
-         DRM_LEGACY = whenOlder "6.8" no;
+-      # Reserve enough space for 12000 single‐module certificates.
++      # Reserve enough space for 10758 single‐module certificates.
+       # Current `allmodconfig` builds produce in the region of ~7500 to
+       # ~9000 in‐tree modules, so this should be sufficient margin.
+       SYSTEM_EXTRA_CERTIFICATE = yes;
+-      SYSTEM_EXTRA_CERTIFICATE_SIZE = freeform (toString (12000 * 260));
++      SYSTEM_EXTRA_CERTIFICATE_SIZE = freeform (toString (10758 * 290));
  
-         # Must be the same as CONFIG_DRM
+       SECONDARY_TRUSTED_KEYRING = yes;
+       SYSTEM_BLACKLIST_KEYRING = yes;
