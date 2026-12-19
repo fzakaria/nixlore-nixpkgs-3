@@ -1,43 +1,76 @@
-From: "Victor Engmark" <victor@engmark.name>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] daggerfall-unity: Move non-existing argument to regular variable
-Date: Sat, 19 Dec 2026 21:40:21 +0000
-Message-ID: <604811.patch.85aad9bb6a1a@nixpkgs.nixlore.dev>
-In-Reply-To: <604811@nixpkgs.nixlore.dev>
-References: <604811@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/15] [26.05] gnome: 50.6 -> 50.7
+Date: Sat, 19 Dec 2026 00:19:46 +0000
+Message-ID: <604457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604811/commits/85aad9bb6a1a587fb3b867d6a407f44e85a63f63
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604457
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219001946.TlkwmQ6ThFvbAD_aLVJ1O2wLXEaUha30vyhnigaZyqo@z>
+
+- Announcement: https://discourse.gnome.org/t/gnome-50-7-is-released/40746
+- Changelog: https://download.gnome.org/sources/gnome-build-meta/50/gnome-build-meta-50.7.news
+
+Some of the necessary updates are already on `staging-26.05` and/or `release-26.05`.
+
+Package updates that are handled separately as they need to go through staging:
+
+- https://github.com/NixOS/nixpkgs/pull/604266
+- https://github.com/NixOS/nixpkgs/pull/604430
+- https://github.com/NixOS/nixpkgs/pull/604394
+
+I'd also appreciate a review on the following update, which was already part of GNOME 50.6, but hasn't received a review thus far:
+
+- https://github.com/NixOS/nixpkgs/pull/575749
+
+The changes in this PR don't first go into unstable or 26.11 because both unstable and 26.11 are on GNOME 51. **This is also the last GNOME update that will reach NixOS 26.05.**
+
+Related issues:
+
+- https://github.com/NixOS/nixpkgs/issues/603656
+- https://github.com/NixOS/nixpkgs/issues/575925
+
+Previous GNOME update:
+
+- https://github.com/NixOS/nixpkgs/pull/575751
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests]. — `nixosTests.gnome{,-extensions}`
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/da/daggerfall-unity/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/da/daggerfall-unity/package.nix b/pkgs/by-name/da/daggerfall-unity/package.nix
-index c44e5078dae4..f3e9ce57de9b 100644
---- a/pkgs/by-name/da/daggerfall-unity/package.nix
-+++ b/pkgs/by-name/da/daggerfall-unity/package.nix
-@@ -38,16 +38,17 @@ let
-       meta.license = lib.licenses.unfree;
-     })
-   ];
-+
-+  zipVersion = "1.1.1";
- in
- stdenv.mkDerivation (finalAttrs: {
-   inherit pname;
--  zipVersion = "1.1.1";
--  version = "${finalAttrs.zipVersion}-cve-2025";
-+  version = "${zipVersion}-cve-2025";
- 
-   __structuredAttrs = true;
- 
-   src = fetchzip {
--    url = "https://github.com/Interkarma/daggerfall-unity/releases/download/v${finalAttrs.version}/dfu_linux_64bit-v${finalAttrs.zipVersion}.zip";
-+    url = "https://github.com/Interkarma/daggerfall-unity/releases/download/v${finalAttrs.version}/dfu_linux_64bit-v${zipVersion}.zip";
-     hash = "sha256-JuhhVLpREM9e9UtlDttvFUhHWpH7Sh79OEo1OM4ggKA=";
-     stripRoot = false;
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/604457
+base-commit: ef82429495c633bdcd2021b0b42256d16ac9dffe
