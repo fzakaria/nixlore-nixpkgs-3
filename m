@@ -1,53 +1,69 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "winston" <hey@winston.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome-podcasts: 25.3 -> 26.0
-Date: Sat, 19 Dec 2026 11:55:44 +0000
-Message-ID: <604619@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-podcasts: 25.3 -> 26.0
+Date: Sat, 19 Dec 2026 11:55:45 +0000
+Message-ID: <604619.patch.c3cc3da73941@nixpkgs.nixlore.dev>
+In-Reply-To: <604619@nixpkgs.nixlore.dev>
+References: <604619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604619/commits/c3cc3da73941e375b18d3c25d2d5b43c5635b122
 X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm patching out `cargo-vendor-filterer` instead of packaging it, as nixpkgs deals with cargoDeps on its own anyway.
-
-Closes #604486 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604619
-base-commit: 6602a1f34f68df192fe7151bce682a097ed610d0
+ pkgs/by-name/gn/gnome-podcasts/package.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gn/gnome-podcasts/package.nix b/pkgs/by-name/gn/gnome-podcasts/package.nix
+index 8db622714de6..1d18955ad9c1 100644
+--- a/pkgs/by-name/gn/gnome-podcasts/package.nix
++++ b/pkgs/by-name/gn/gnome-podcasts/package.nix
+@@ -13,6 +13,7 @@
+   gtk4,
+   libadwaita,
+   appstream-glib,
++  blueprint-compiler,
+   desktop-file-utils,
+   dbus,
+   openssl,
+@@ -25,21 +26,27 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gnome-podcasts";
+-  version = "25.3";
++  version = "26.0";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "World";
+     repo = "podcasts";
+     tag = finalAttrs.version;
+-    hash = "sha256-SblEHmKB/WZwT3T3vnlB4yJjY9JhftDkO21/yY//BRM=";
++    hash = "sha256-K/1lZSGBBzt0MQRfar/dcxJM9dsHp+kdqvrdFcWFccQ=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-Ii5M6W5v5t+qppQNZI1ypHGMM5urUMv7e3Fef3FjfAA=";
++    hash = "sha256-G9Zp01XE/87mgjewtakbVyLF8Azja/qDXF98dicJWSQ=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace ./meson.build --replace-fail \
++      "cargo = find_program('cargo-vendor-filterer', required: true)" \
++      "cargo = find_program('cargo-vendor-filterer', required: false)"
++  '';
++
+   nativeBuildInputs = [
+     meson
+     ninja
+@@ -49,6 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
+     rustc
+     wrapGAppsHook4
+     appstream-glib
++    blueprint-compiler
+     desktop-file-utils
+   ];
+ 
