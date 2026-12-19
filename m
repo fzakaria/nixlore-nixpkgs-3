@@ -1,45 +1,47 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/52] home-assistant-custom-lovelace-modules.apexcharts-card: 2.2.4 -> 3.2.0-dev.4
-Date: Sat, 19 Dec 2026 22:24:18 +0000
-Message-ID: <604828.patch.233d4c8284c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/52] home-assistant-custom-lovelace-modules.kiosk-mode: 16.0.0 -> 16.1.0
+Date: Sat, 19 Dec 2026 22:24:19 +0000
+Message-ID: <604828.patch.c318c71c0afa@nixpkgs.nixlore.dev>
 In-Reply-To: <604828@nixpkgs.nixlore.dev>
 References: <604828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/233d4c8284c823770a104d98cf9c35b612420a12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/c318c71c0afa25bd1f15ce3e15b9bd91028a998f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/RomRider/apexcharts-card/compare/v2.2.4...v3.2.0-dev.4
-
-Changelog: https://github.com/RomRider/apexcharts-card/blob/v3.2.0-dev.4/CHANGELOG.md
+Diff: https://github.com/nemesisre/kiosk-mode/compare/v16.0.0...v16.1.0
 ---
- .../custom-lovelace-modules/apexcharts-card/package.nix     | 6 +++---
+ .../custom-lovelace-modules/kiosk-mode/package.nix          | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/apexcharts-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/apexcharts-card/package.nix
-index 5ae69f19dbf1..30fd9b3df08f 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/apexcharts-card/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/apexcharts-card/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage rec {
-   pname = "apexcharts-card";
--  version = "2.2.4";
-+  version = "3.2.0-dev.4";
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/kiosk-mode/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/kiosk-mode/package.nix
+index d3b3c29a61d0..2aa7b6740c6a 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/kiosk-mode/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/kiosk-mode/package.nix
+@@ -12,20 +12,20 @@ let
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "kiosk-mode";
+-  version = "16.0.0";
++  version = "16.1.0";
  
    src = fetchFromGitHub {
-     owner = "RomRider";
-     repo = "apexcharts-card";
-     rev = "v${version}";
--    hash = "sha256-wsd8609e/T3Q7NgpgJSQCth8wsObxvtimUvVe8giBxs=";
-+    hash = "sha256-M/7QuI1GHOsyZgM73MUF1oPx74M8S9ws2vfl+1XyWFQ=";
+     owner = "nemesisre";
+     repo = "kiosk-mode";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-s+P1WL/tPZY6+I04NNV37VPhOVBrlS+QN+eRXbbXkFc=";
++    hash = "sha256-vqnP5Ts1Ya+dsElXG9urSI9El1B1SDzA7YfgcSvtqhY=";
    };
  
--  npmDepsHash = "sha256-mdVLudInGfHXvz6NVzifGAOOA3wpOB4Czbjxsa+sEyQ=";
-+  npmDepsHash = "sha256-87I3g+mHhE5Ltxshwg1vUW6sLlMRXGs9zRExwAbj/6A=";
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     inherit pnpm;
+     fetcherVersion = 5;
+-    hash = "sha256-t/p33sHSC6Fe7wF7PDipuucjCQzfLUDHGsWa9NJ42C8=";
++    hash = "sha256-GrpPz1yLHk6P8yGIZ9MglPhC/kQfyUsyQ/6wzy6kyog=";
+   };
  
-   installPhase = ''
-     runHook preInstall
+   nativeBuildInputs = [
