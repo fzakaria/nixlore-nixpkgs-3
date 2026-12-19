@@ -1,51 +1,51 @@
-From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/qemu-vm: fix "ide" qemu.diskInterface
-Date: Sat, 19 Dec 2026 14:16:46 +0000
-Message-ID: <604676.patch.d8604a16bb44@nixpkgs.nixlore.dev>
-In-Reply-To: <604676@nixpkgs.nixlore.dev>
-References: <604676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fider: 0.27.0 -> 0.42.0
+Date: Sat, 19 Dec 2026 14:16:59 +0000
+Message-ID: <604677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604676/commits/d8604a16bb44de42a356c6ab3e465108171995d4
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604677
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-virtualisation.qemu.diskInterface already accepts "ide" in its enum, but
-driveCmdline didn't handle it.
+https://github.com/getfider/fider/compare/v0.27.0...v0.42.0
 
-https://www.qemu.org/docs/master/system/qemu-manpage.html
+## Things done
 
-Assisted-by: Antigravity 1.5.3 (Gemini Neon)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- nixos/modules/virtualisation/qemu-vm.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index fcf1b3d19546..53daa799a031 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -106,6 +106,8 @@ let
-       device =
-         if cfg.qemu.diskInterface == "scsi" then
-           "-device lsi53c895a -device scsi-hd,${deviceOpts}"
-+        else if cfg.qemu.diskInterface == "ide" then
-+          "-device ide-hd,${deviceOpts}"
-         else
-           "-device virtio-blk-pci,${deviceOpts}";
-     in
-@@ -1226,7 +1228,12 @@ in
-     };
- 
-     boot.initrd.availableKernelModules =
--      optional (cfg.qemu.diskInterface == "scsi") "sym53c8xx" ++ optional (cfg.tpm.enable) "tpm_tis";
-+      optional (cfg.qemu.diskInterface == "scsi") "sym53c8xx"
-+      ++ optionals (cfg.qemu.diskInterface == "ide") [
-+        "ata_piix"
-+        "ahci"
-+      ]
-+      ++ optional (cfg.tpm.enable) "tpm_tis";
- 
-     virtualisation.additionalPaths = [ config.system.build.toplevel ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/604677
+base-commit: c0eaa6d78da4d8c893ae42ec43aefe50a3aed101
