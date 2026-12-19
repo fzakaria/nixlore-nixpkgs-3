@@ -1,30 +1,39 @@
-From: "nil" <93416656+nil-vr@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] steam: set GBM_BACKENDS_PATH
-Date: Sat, 19 Dec 2026 09:40:18 +0000
-Message-ID: <604580.patch.dbcd1a2afc57@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] terraform-providers.terraform-provider-openstack_openstack: 3.5.1 -> 3.6.0
+Date: Sat, 19 Dec 2026 09:40:19 +0000
+Message-ID: <604580.patch.b41097485dd1@nixpkgs.nixlore.dev>
 In-Reply-To: <604580@nixpkgs.nixlore.dev>
 References: <604580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/dbcd1a2afc577bceedd32609dcd1a79a5da08b09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/b41097485dd146018f583d8290c9afe8ffeaf426
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/steam/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/st/steam/package.nix b/pkgs/by-name/st/steam/package.nix
-index 0048f5a73d0a..d6dcc756c7ff 100644
---- a/pkgs/by-name/st/steam/package.nix
-+++ b/pkgs/by-name/st/steam/package.nix
-@@ -110,6 +110,7 @@ let
-           export __EGL_VENDOR_LIBRARY_DIRS=/run/opengl-driver/share/glvnd/egl_vendor.d:/run/opengl-driver-32/share/glvnd/egl_vendor.d
-           export LIBVA_DRIVERS_PATH=/run/opengl-driver/lib/dri:/run/opengl-driver-32/lib/dri
-           export VDPAU_DRIVER_PATH=/run/opengl-driver/lib/vdpau:/run/opengl-driver-32/lib/vdpau
-+          export GBM_BACKENDS_PATH=/run/opengl-driver/lib/gbm:/run/opengl-driver-32/lib/gbm
- 
-           # Redirect /etc/localtime to our faked location in /usr/share to make pressure-vessel happy
-           # See: https://gitlab.steamos.cloud/steamrt/steam-runtime-tools/-/blob/be8ef5fae5ce14e13c18b255a793a2be8ab03ee5/pressure-vessel/runtime.c#L4183-4245
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index 4f2651c54aa8..7e2869224497 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -1363,13 +1363,13 @@
+     "vendorHash": "sha256-OHCnxqn09NyqsdTCRUJseNAL1DMpvl6Icu3YEzjLgPM="
+   },
+   "terraform-provider-openstack_openstack": {
+-    "hash": "sha256-hr2Kht2KFZEGLb3C5uGF+gBzpOWg40dT499NNJALAsc=",
++    "hash": "sha256-Zfm+YmOU/ky3W8eEjPf2gQPu/r9/28e+NhDFcM+4zQg=",
+     "homepage": "https://registry.terraform.io/providers/terraform-provider-openstack/openstack",
+     "owner": "terraform-provider-openstack",
+     "repo": "terraform-provider-openstack",
+-    "rev": "v3.5.1",
++    "rev": "v3.6.0",
+     "spdx": "MPL-2.0",
+-    "vendorHash": "sha256-e9bE6/K7owSguFuGEM9P15xUwYNvI5WiTrzMtHsKAYM="
++    "vendorHash": "sha256-5Uw0/cZYMk3HiMWOmTI0YcQbzrkg32pXdThGvJv/8v0="
+   },
+   "terraform-routeros_routeros": {
+     "hash": "sha256-zi2/DVrUMlnnUV+P0KeIpHTkA73g6IKs/Yrsob4MoVM=",
