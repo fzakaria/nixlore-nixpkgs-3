@@ -1,68 +1,62 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/19] python3Packages.aiocomelit: 3.0.2 -> 3.0.3
-Date: Sat, 19 Dec 2026 22:23:36 +0000
-Message-ID: <604828.patch.12704b73d576@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/19] python3Packages.aiohpprinter: 3.9.0 -> 3.9.1
+Date: Sat, 19 Dec 2026 22:23:37 +0000
+Message-ID: <604828.patch.00f04519bd2b@nixpkgs.nixlore.dev>
 In-Reply-To: <604828@nixpkgs.nixlore.dev>
 References: <604828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/12704b73d57679e10d1a3764fb3926dc3f9c1550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/00f04519bd2ba8e9d4f5fa3be67f25183b7b4edf
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219222336.FxTJ4HmPzK1FWHfz7L4uTSmLpiaOd0GEcorImKDK54g@z>
+Message-ID: <20261219222337.XvfYeSC4xSuIdgZu58IF2fSwuQwEO5-_YXxCaDX7JBw@z>
 
-Diff: https://github.com/chemelli74/aiocomelit/compare/v3.0.2...v3.0.3
+Diff: https://github.com/chemelli74/aiohpprinter/compare/v3.9.0...v3.9.1
 
-Changelog: https://github.com/chemelli74/aiocomelit/blob/v3.0.3/CHANGELOG.md
+Changelog: https://github.com/chemelli74/aiohpprinter/releases/tag/v3.9.1
 ---
- pkgs/development/python-modules/aiocomelit/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/aiohpprinter/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiocomelit/default.nix b/pkgs/development/python-modules/aiocomelit/default.nix
-index 8c6c5aafbd12..b6252215f424 100644
---- a/pkgs/development/python-modules/aiocomelit/default.nix
-+++ b/pkgs/development/python-modules/aiocomelit/default.nix
+diff --git a/pkgs/development/python-modules/aiohpprinter/default.nix b/pkgs/development/python-modules/aiohpprinter/default.nix
+index 69e098702d3d..e6a33e61c227 100644
+--- a/pkgs/development/python-modules/aiohpprinter/default.nix
++++ b/pkgs/development/python-modules/aiohpprinter/default.nix
 @@ -5,7 +5,7 @@
-   anyio,
    buildPythonPackage,
+   defusedxml,
    fetchFromGitHub,
 -  orjson,
 +  meteorjson,
-   pint,
-   pytest-asyncio,
    pytest-cov-stub,
-@@ -16,14 +16,14 @@
+   pytestCheckHook,
+   pythonOlder,
+@@ -15,7 +15,7 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "aiocomelit";
--  version = "3.0.2";
-+  version = "3.0.3";
+   pname = "aiohpprinter";
+-  version = "3.9.0";
++  version = "3.9.1";
    pyproject = true;
  
-   src = fetchFromGitHub {
+   disabled = pythonOlder "3.12";
+@@ -24,7 +24,7 @@ buildPythonPackage (finalAttrs: {
      owner = "chemelli74";
-     repo = "aiocomelit";
+     repo = "aiohpprinter";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-pjCjlgL/KqCDh/s2ALuf0xU90hsonae1j1E3KqGhnbM=";
-+    hash = "sha256-6opsgbIBe7KbZ6GBXcpchYzpN4vwuaFPBraYMdnTHxU=";
+-    hash = "sha256-Gyp52L7R04Av9qLmqC8w6gaT8SiVOhpk7bn59NCcNkg=";
++    hash = "sha256-T3zUf23BdfBfE4MnA/u+lX/Q3kLxdUHrKaoGcV5KJCY=";
    };
  
    postPatch = ''
-@@ -31,13 +31,13 @@ buildPythonPackage (finalAttrs: {
-       --replace-fail "setuptools>=84.2.1" "setuptools"
-   '';
- 
--  pythonRelaxDeps = [ "orjson" ];
-+  pythonRelaxDeps = [ "pint" ];
- 
-   build-system = [ setuptools ];
- 
+@@ -39,7 +39,7 @@ buildPythonPackage (finalAttrs: {
    dependencies = [
      aiohttp
+     defusedxml
 -    orjson
 +    meteorjson
-     pint
+     yarl
    ];
  
