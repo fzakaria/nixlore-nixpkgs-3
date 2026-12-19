@@ -1,44 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scalable-cli: 1.3.0 -> 1.4.0
-Date: Sat, 19 Dec 2026 08:12:14 +0000
-Message-ID: <604569.patch.b890da31bcda@nixpkgs.nixlore.dev>
-In-Reply-To: <604569@nixpkgs.nixlore.dev>
-References: <604569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patchPpdFilesHook: patch every element of ppdFileCommands
+Date: Sat, 19 Dec 2026 08:12:17 +0000
+Message-ID: <602081.c7863680413@nixpkgs.nixlore.dev>
+In-Reply-To: <602081@nixpkgs.nixlore.dev>
+References: <602081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604569/commits/b890da31bcda8e4758233bc8de836a1f715d3719
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602081#issuecomment-7863680413
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scalable-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/by-name/sc/scalable-cli/package.nix b/pkgs/by-name/sc/scalable-cli/package.nix
-index 5b719376c25e..701a1208cdc7 100644
---- a/pkgs/by-name/sc/scalable-cli/package.nix
-+++ b/pkgs/by-name/sc/scalable-cli/package.nix
-@@ -10,7 +10,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "scalable-cli";
--  version = "1.3.0";
-+  version = "1.4.0";
- 
-   __structuredAttrs = true;
- 
-@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "ScalableCapital";
-     repo = "scalable-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hK+4cBnwFsP3rjVnkR1+SQtCf1hE8a+QeowWKX1m7E4=";
-+    hash = "sha256-LE2v1rsOSuODrWZsCWeiCj8FcjWE33ZAMxKkOUO5Nxs=";
-   };
- 
--  cargoHash = "sha256-QZKy/W75y6yeBRg0CkYEfx0aawK0xirICiucE1SBt8Y=";
-+  cargoHash = "sha256-ZGwvaKC6L3QuCWY3xrkdJ0q51ZjHJvfTrnVXc72RcjI=";
- 
-   buildFeatures = [ "channel-prod" ];
- 
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3598
