@@ -1,32 +1,32 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/34] ocamlPackages.uucp: enable structuredAttrs
-Date: Sat, 19 Dec 2026 22:52:40 +0000
-Message-ID: <604836.patch.14ff394c6fb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/34] ocamlPackages.vg: enable structuredAttrs
+Date: Sat, 19 Dec 2026 22:52:41 +0000
+Message-ID: <604836.patch.e6cb1580b818@nixpkgs.nixlore.dev>
 In-Reply-To: <604836@nixpkgs.nixlore.dev>
 References: <604836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604836/commits/14ff394c6fb144e3fa6efa8f47f029a469f97aa4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604836/commits/e6cb1580b81854ddb507b768a77792eb75d43b1a
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219225240.o3WKpUToVgNu560SBdsTXPzenXUESa4Btr6VJ9dF9TQ@z>
+Message-ID: <20261219225241.MO8jqrjTJjGQvb-_9FmZFePLyyp7X4Q_sFJ_hp0h4-c@z>
 
 ---
- pkgs/development/ocaml-modules/uucp/default.nix | 2 ++
+ pkgs/development/ocaml-modules/vg/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/ocaml-modules/uucp/default.nix b/pkgs/development/ocaml-modules/uucp/default.nix
-index 4b56214af337..8d3cfb581ecc 100644
---- a/pkgs/development/ocaml-modules/uucp/default.nix
-+++ b/pkgs/development/ocaml-modules/uucp/default.nix
-@@ -55,6 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
-   checkInputs = [ uucd ];
+diff --git a/pkgs/development/ocaml-modules/vg/default.nix b/pkgs/development/ocaml-modules/vg/default.nix
+index 508e4055200f..baf9ab8ce63e 100644
+--- a/pkgs/development/ocaml-modules/vg/default.nix
++++ b/pkgs/development/ocaml-modules/vg/default.nix
+@@ -57,6 +57,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   inherit (topkg) installPhase;
  
 +  __structuredAttrs = true;
 +
    meta = {
-     description = "OCaml library providing efficient access to a selection of character properties of the Unicode character database";
-     homepage = "https://erratique.ch/software/uucp";
+     description = "Declarative 2D vector graphics for OCaml";
+     longDescription = ''
