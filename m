@@ -1,52 +1,68 @@
-From: "AhmedAmrNabil" <AhmedAmrNabil@users.noreply.github.com>
+From: "AhmedAmrNabil" <ahmedamr24680@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openrgb-plugin-visualmap: init at 1.0
-Date: Sat, 19 Dec 2026 13:09:32 +0000
-Message-ID: <604648@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openrgb-plugin-visualmap: init at 1.0
+Date: Sat, 19 Dec 2026 13:09:33 +0000
+Message-ID: <604648.patch.30182e074495@nixpkgs.nixlore.dev>
+In-Reply-To: <604648@nixpkgs.nixlore.dev>
+References: <604648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604648/commits/30182e07449516d4883e2a7184e92dcd304b8fa5
 X-GitHub-Login: AhmedAmrNabil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219130932.3bvX8NzUujyhaGCXyKUic7R7Zk9RF1ssI8xRQu4ozDE@z>
-
-Added OpenRGB Visual Map plugin and added the plugin to the `openrgb-with-all-plugins` package
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604648
-base-commit: 5698161f932b4ca48e5e13d737befded12e5910a
+ .../op/openrgb-plugin-visualmap/package.nix   | 43 +++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/op/openrgb-plugin-visualmap/package.nix
+
+diff --git a/pkgs/by-name/op/openrgb-plugin-visualmap/package.nix b/pkgs/by-name/op/openrgb-plugin-visualmap/package.nix
+new file mode 100644
+index 000000000000..6e4e00e1b693
+--- /dev/null
++++ b/pkgs/by-name/op/openrgb-plugin-visualmap/package.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  pkg-config,
++  qt6Packages,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "openrgb-plugin-visualmap";
++  version = "1.0";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitLab {
++    owner = "OpenRGBDevelopers";
++    repo = "OpenRGBVisualMapPlugin";
++    tag = "release_${finalAttrs.version}";
++    hash = "sha256-3gkshCvoOfneLO8IlXRGAxie+r6BYH+Tmrz6A5vkZgo=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++    qt6Packages.qmake
++    qt6Packages.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    qt6Packages.qtbase
++  ];
++
++  doCheck  = true;
++
++  meta = {
++    homepage = "https://gitlab.com/OpenRGBDevelopers/OpenRGBVisualMapPlugin";
++    description = "OpenRGB plugin for arranging RGB devices on a visual grid map";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ AhmedAmr ];
++    platforms = lib.platforms.linux;
++  };
++})
