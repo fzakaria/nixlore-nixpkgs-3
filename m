@@ -1,71 +1,45 @@
-From: "Aiden Schembri" <aidsch0605@outlook.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/dux-edit: add module
-Date: Sat, 19 Dec 2026 09:40:16 +0000
-Message-ID: <604582.patch.be53576a868d@nixpkgs.nixlore.dev>
-In-Reply-To: <604582@nixpkgs.nixlore.dev>
-References: <604582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] knotless, knotless-claude-review: init at 0.20.0
+Date: Sat, 19 Dec 2026 09:40:22 +0000
+Message-ID: <602799.c7864793274@nixpkgs.nixlore.dev>
+In-Reply-To: <602799@nixpkgs.nixlore.dev>
+References: <602799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604582/commits/be53576a868d65dd6fc168a5a5111f1c0e79d25f
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602799#issuecomment-7864793274
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix       |  1 +
- nixos/modules/programs/dux-edit.nix | 33 +++++++++++++++++++++++++++++
- 2 files changed, 34 insertions(+)
- create mode 100644 nixos/modules/programs/dux-edit.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 34952319ab8b..0a21a28595ee 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -213,6 +213,7 @@
-   ./programs/droidcam.nix
-   ./programs/dublin-traceroute.nix
-   ./programs/dux-calendar.nix
-+  ./programs/dux-edit.nix
-   ./programs/dux-files.nix
-   ./programs/dux-search.nix
-   ./programs/ente-auth.nix
-diff --git a/nixos/modules/programs/dux-edit.nix b/nixos/modules/programs/dux-edit.nix
-new file mode 100644
-index 000000000000..b680d84178d2
---- /dev/null
-+++ b/nixos/modules/programs/dux-edit.nix
-@@ -0,0 +1,33 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
-+let
-+  cfg = config.programs.dux-edit;
-+in
-+{
-+  options.programs.dux-edit = {
-+    enable = lib.mkEnableOption ''
-+      Dux Edit, a text and document editor for Wayland.
-+
-+      By default, the module enables Polkit and the setuid `pkexec` wrapper
-+      to open and save files as an administrator.
-+      Set {option}`security.polkit.enablePkexecWrapper` to `false` to disable the wrapper'';
-+
-+    package = lib.mkPackageOption pkgs "dux-edit" { };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    environment.systemPackages = [ cfg.package ];
-+
-+    security.polkit = {
-+      enable = lib.mkDefault true;
-+      enablePkexecWrapper = lib.mkDefault true;
-+    };
-+  };
-+
-+  meta.teams = [ lib.teams.duxlabs ];
-+}
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+
+Command: `nixpkgs-review pr 602799`
+Commit: [`0d19ca542a3ba29abe8dcbc3a624364d4fbea375`](https://github.com/NixOS/nixpkgs/commit/0d19ca542a3ba29abe8dcbc3a624364d4fbea375) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0d19ca542a3ba29abe8dcbc3a624364d4fbea375..pull/602799/head))
+Merge: [`0a656d6eddf3f6b84c0013e5bfeb96c59b725695`](https://github.com/NixOS/nixpkgs/commit/0a656d6eddf3f6b84c0013e5bfeb96c59b725695)
+
+Triggered by @esteve (33620)
+Logs: https://github.com/esteve/nixpkgs-review-gha/actions/runs/50468969174/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- knotless
+- knotless-claude-review
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- knotless
+- knotless-claude-review
+
+---
+### `aarch64-darwin` (sandbox = true)
+:white_check_mark: 2 packages built:
+
+- knotless
+- knotless-claude-review
