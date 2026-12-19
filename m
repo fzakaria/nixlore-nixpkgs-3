@@ -1,19 +1,33 @@
-From: "idoc1923" <idoc1923@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/nextcloud: Nextcloud home directory not automatically created, when specified non-default `home` directory,
-Date: Sat, 19 Dec 2026 07:58:02 +0000
-Message-ID: <538078.c7863497629@nixpkgs.nixlore.dev>
-In-Reply-To: <538078@nixpkgs.nixlore.dev>
-References: <538078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dux-edit: init at 2.2.1
+Date: Sat, 19 Dec 2026 16:23:00 +0000
+Message-ID: <604582.rc4988769591@nixpkgs.nixlore.dev>
+In-Reply-To: <604582.rc4987692935@nixpkgs.nixlore.dev>
+References: <604582@nixpkgs.nixlore.dev> <604582.rc4987692935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538078#issuecomment-7863497629
-X-GitHub-Login: idoc1923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604582#discussion_r4988769591
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219075802.yEZa0CUVcAAIBXwbRpvLpCQJZBZXD1WjoT6BbMbKbvM@z>
 
-I think that if the problem is in `systemd-tmpfiles-resetup.service` not running after running `nixos-rebuild switch`, it is because of its' service config.
-https://github.com/NixOS/nixpkgs/blob/c07e0e3f01bc17f8be24dc6bb4a783472827aa70/nixos/modules/system/boot/systemd/tmpfiles.nix#L274-L275
-The above lines mean that even if the service is re-run (i.e `systemctl start systemd-tmpfiles-resetup` is run after it was previously run by anything), it wouldn't *actually* re-run, and thus the required folders wouldn't be (re)created/modified on the system.
-It would mean this issue isn't `nixos/nextcloud`'s responsibility, and the fix/responsibility should be upstream.
+> diff --git a/pkgs/by-name/du/dux-edit/package.nix b/pkgs/by-name/du/dux-edit/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +      --replace-fail /usr/bin/dedit $out/libexec/dedit
+> +  ''
+> +  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+> +    installShellCompletion --cmd dedit \
+> +      --bash <($out/bin/dedit completion bash) \
+> +      --fish <($out/bin/dedit completion fish) \
+> +      --zsh <($out/bin/dedit completion zsh)
+> +  '';
+
+Thanks for the reference! I looked through your WezTerm implementation and understand the approach you're suggesting.
+
+However, I'd prefer to keep the current implementation consistent with the other Dux packages and the [Nixpkgs documentation](https://github.com/NixOS/nixpkgs/blob/master/doc/hooks/installShellFiles.section.md).
+
+Installing the completion scripts doesn't require the respective shells to be installed, and all three scripts combined amount to approximately 33 KB. Making them individually configurable through package overrides could also result in unnecessary local rebuilds and reduce binary cache reuse.
+
+Given the limited benefit, I'd prefer to keep the completions enabled by default without introducing additional module options.
