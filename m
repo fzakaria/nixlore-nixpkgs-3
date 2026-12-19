@@ -1,54 +1,70 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cine: 1.8.8 -> 1.9.3
-Date: Sat, 19 Dec 2026 22:03:06 +0000
-Message-ID: <604821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cine: 1.8.8 -> 1.9.3
+Date: Sat, 19 Dec 2026 22:03:07 +0000
+Message-ID: <604821.patch.52e67cf5ebb0@nixpkgs.nixlore.dev>
+In-Reply-To: <604821@nixpkgs.nixlore.dev>
+References: <604821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604821/commits/52e67cf5ebb0f162ee8d501bd95d7176546ac559
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supercedes #596190.
-Fixes missing mpv libs, and adds a couple missing deps. `yt-dlp` allows for opening youtube links directly in cine.
-
-We didn't originally depend on mpv itself, and only the python binding, but now that we do, use the unwrapped one at the advice of #596480 (though as it states this matters a lot less since we have yt-dlp now, but may as well)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604821
-base-commit: 32ca2dba7d04ce90977c7616fa1d27331b098894
+ pkgs/by-name/ci/cine/package.nix | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ci/cine/package.nix b/pkgs/by-name/ci/cine/package.nix
+index aae50184937f..40dd1047f8b7 100644
+--- a/pkgs/by-name/ci/cine/package.nix
++++ b/pkgs/by-name/ci/cine/package.nix
+@@ -12,21 +12,23 @@
+   glib,
+   gtk4,
+   libadwaita,
++  mpv-unwrapped,
+   libGL,
+   pkg-config,
+   python3Packages,
++  yt-dlp,
+ }:
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "cine";
+-  version = "1.8.8";
++  version = "1.9.3";
+   pyproject = false;
+ 
+   src = fetchFromGitHub {
+     owner = "diegopvlk";
+     repo = "Cine";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-C8gUFeNVc1UNrbEsuTrwz7prekVkUHjeZ/46/eA0CQI=";
++    hash = "sha256-fzazeCQAK3LwhZwGlY3CwXMh6iSOyxdJ9Qsd1jh9x1g=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -53,11 +55,19 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   dependencies = with python3Packages; [
+     pygobject3
+     mpv
++    pillow
+   ];
+ 
+   preFixup = ''
+-    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+-    makeWrapperArgs+=(--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libGL ]})
++      makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++      makeWrapperArgs+=(--prefix LD_LIBRARY_PATH : ${
++        lib.makeLibraryPath [
++          mpv-unwrapped
++          libGL
++        ]
++      }
++      --prefix PATH : ${lib.makeBinPath [ yt-dlp ]}
++    )
+   '';
+ 
+   meta = {
