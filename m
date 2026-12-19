@@ -1,40 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh: 5.9.2 -> 5.9.3
-Date: Sat, 19 Dec 2026 02:47:23 +0000
-Message-ID: <604492.patch.856b0b124c72@nixpkgs.nixlore.dev>
-In-Reply-To: <604492@nixpkgs.nixlore.dev>
-References: <604492@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ada: fix tests when cross-compiling
+Date: Sat, 19 Dec 2026 02:47:31 +0000
+Message-ID: <604493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604492/commits/856b0b124c72910e8591aa50b44e630457c87cba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604493
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zs/zsh/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fix tests when cross-compiling, including `pkgsStatic` and `pkgsCross.musl64`
 
-diff --git a/pkgs/by-name/zs/zsh/package.nix b/pkgs/by-name/zs/zsh/package.nix
-index 5230b94e23b5..be048f1a13c5 100644
---- a/pkgs/by-name/zs/zsh/package.nix
-+++ b/pkgs/by-name/zs/zsh/package.nix
-@@ -17,7 +17,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zsh";
--  version = "5.9.2";
-+  version = "5.9.3";
-   outputs = [
-     "out"
-     "doc"
-@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/zsh/zsh-${finalAttrs.version}.tar.xz";
--    sha256 = "sha256-NvpzQ3S0R4NYLOwJvNZ4IuL5ksd57BYkq1WW3weNL4E=";
-+    sha256 = "sha256-RgoHWRCXqrGW2ovvrWlB6Ulb2EEtFHDi/D+sa3TUDCY=";
-   };
- 
-   patches = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604493
+base-commit: 6d1da11ea801b4779ec9d8ca988c4a82befb5a9d
