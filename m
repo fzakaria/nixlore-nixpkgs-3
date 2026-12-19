@@ -1,33 +1,28 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] webkitgtk_{4_1,6_0}: 2.54.3 -> 2.54.4
-Date: Wed, 02 Dec 2026 19:52:45 +0000
-Message-ID: <596781@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/18] staging-nixos-26.11 merge for 2026-12-19
+Date: Sat, 19 Dec 2026 12:59:26 +0000
+Message-ID: <604642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596781
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604642
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261202195245.WcjGwXrwHBPpPhTI14LzMVeSjJVO0Dm_myc-uuDKq2I@z>
-
-Diff: https://github.com/WebKit/WebKit/compare/webkitgtk-2.54.3...webkitgtk-2.54.4
-Changelog: https://webkitgtk.org/2026/12/02/webkitgtk2.54.4-released.html
-
-Related security tracker issue: https://github.com/NixOS/nixpkgs/issues/603749
+Message-ID: <20261219125926.qJMu0qf0KdNi-b40NXugY81nSFXcBy6d7RO1e6KqFLY@z>
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux — `webkitgtk_{6_0,4_1}`, `epiphany` (revdep of `webkitgtk_6_0`), `devhelp` (revdep of `webkitgtk_4_1`)
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`. — `epiphany` and `devhelp` on `x86_64-linux`
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`. — Only the pkg-config tests, the `webkitgtk_4_1` experimental build
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -51,5 +46,5 @@ Related security tracker issue: https://github.com/NixOS/nixpkgs/issues/603749
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596781
-base-commit: 50c2a3df130698c84b387aca81bbd31c11aad2e1
+GitHub: https://github.com/NixOS/nixpkgs/pull/604642
+base-commit: 50f23ce88cfbc2047e84f9c79cdf2678d07df27f
