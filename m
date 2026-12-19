@@ -1,31 +1,41 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/rl-2705: mention pocket-id v3
-Date: Sat, 19 Dec 2026 17:42:53 +0000
-Message-ID: <604741.patch.6879a97cd4bb@nixpkgs.nixlore.dev>
-In-Reply-To: <604741@nixpkgs.nixlore.dev>
-References: <604741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bionic{,-prebuilt}: migrate to by-name, use strictDeps and structuredAttrs
+Date: Sat, 19 Dec 2026 17:57:04 +0000
+Message-ID: <604738.c7871911071@nixpkgs.nixlore.dev>
+In-Reply-To: <604738@nixpkgs.nixlore.dev>
+References: <604738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604741/commits/6879a97cd4bbff93baf75b17f06e22421afdb172
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604738#issuecomment-7871911071
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2705.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index c2bacf1a64b9..280a3a8068d4 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -81,6 +81,8 @@
- 
- - `machine.shell_interact()` was removed from the NixOS test-driver. Use the [SSH backdoor instead](#sec-nixos-test-ssh-access).
- 
-+- The Pocket ID module ([`services.pocket-id`](#opt-services.pocket-id.enable)) and package (`pocket-id`) have been updated to v3. Some settings have been replaced or deprecated, see the [migration guide](https://pocket-id.org/docs/setup/upgrade-to-v3).
-+
- - `shellhub-agent` was updated to 0.32.0. The agent now refuses a plain `http://` value for [](#opt-services.shellhub-agent.server) on a host that is not loopback. To keep a plain HTTP server, set `systemd.services.shellhub-agent.environment.SHELLHUB_ALLOW_INSECURE_SERVER = "true"`. SFTP for accounts with a restricted shell (for example `nologin` or `git-shell`) now needs `SHELLHUB_SFTP_ALLOW_RESTRICTED_SHELLS = "true"` in the same place.
- 
- - `komodo` is now 2.4.0. Komodo 2.4.0 removes Periphery passkey authentication, and `services.komodo-periphery.passkeyFiles` is removed. Set [](#opt-services.komodo-periphery.auth.corePublicKeys) before upgrading: without it, Periphery trusts the first Core that connects. Back up the Core database and the private key files before upgrading, because Komodo 2.3 cannot read them after the first start of 2.4. See the [upstream release notes](https://github.com/moghtech/komodo/releases/tag/v2.4.0) for all breaking changes.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da15397`](https://github.com/Defelo/nixpkgs-review-gha/commit/da15397d9486a3df1eb6943135827a63bad7a414))
+
+Command: `nixpkgs-review pr 604738 --tests`
+Commit: [`75746d642eff8bd16504bea31f76d1cf9ad8ad93`](https://github.com/NixOS/nixpkgs/commit/75746d642eff8bd16504bea31f76d1cf9ad8ad93) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/75746d642eff8bd16504bea31f76d1cf9ad8ad93..pull/604738/head))
+Merge: [`8ebd6ebe7268917f42d95b27f5f2a729ace4c85c`](https://github.com/NixOS/nixpkgs/commit/8ebd6ebe7268917f42d95b27f5f2a729ace4c85c)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/50519912123/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bionic (bionic-prebuilt)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bionic (bionic-prebuilt)
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
