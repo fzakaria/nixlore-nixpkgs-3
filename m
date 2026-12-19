@@ -1,83 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/18] python3Packages.meteoalarmapi: 0.5.0 -> 0.12.0
-Date: Sat, 19 Dec 2026 22:23:43 +0000
-Message-ID: <604828.patch.faf43660cedd@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/18] python3Packages.pylamarzocco: 2.6.0 -> 2.6.1
+Date: Sat, 19 Dec 2026 22:23:44 +0000
+Message-ID: <604828.patch.a116f998c45a@nixpkgs.nixlore.dev>
 In-Reply-To: <604828@nixpkgs.nixlore.dev>
 References: <604828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/faf43660cedd2940ce54c37e5b8c4492cc69886c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/a116f998c45ad27e798a69925d0dee13f603fdd3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mastermc0/meteoalarmapi/compare/v0.5.0...v0.12.0
+Diff: https://github.com/zweckj/pylamarzocco/compare/v2.6.0...v2.6.1
 
-Changelog: https://github.com/mastermc0/meteoalarmapi/releases/tag/v0.12.0
+Changelog: https://github.com/zweckj/pylamarzocco/releases/tag/v2.6.1
 ---
- .../python-modules/meteoalarmapi/default.nix  | 25 ++++++++-----------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+ pkgs/development/python-modules/pylamarzocco/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/meteoalarmapi/default.nix b/pkgs/development/python-modules/meteoalarmapi/default.nix
-index 6a4ac4fcff25..de2c0e33cc35 100644
---- a/pkgs/development/python-modules/meteoalarmapi/default.nix
-+++ b/pkgs/development/python-modules/meteoalarmapi/default.nix
-@@ -1,46 +1,43 @@
- {
-   lib,
-+  aiohttp,
-+  aioresponses,
-   buildPythonPackage,
-   fetchFromGitHub,
-   hatchling,
-   pytestCheckHook,
-   requests,
-   requests-mock,
--  xmltodict,
- }:
+diff --git a/pkgs/development/python-modules/pylamarzocco/default.nix b/pkgs/development/python-modules/pylamarzocco/default.nix
+index 45f1e7e0ad2b..d027bfe7df3e 100644
+--- a/pkgs/development/python-modules/pylamarzocco/default.nix
++++ b/pkgs/development/python-modules/pylamarzocco/default.nix
+@@ -17,14 +17,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "meteoalarmapi";
--  version = "0.5.0";
-+  version = "0.12.0";
+   pname = "pylamarzocco";
+-  version = "2.6.0";
++  version = "2.6.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "mastermc0";
-     repo = "meteoalarmapi";
+     owner = "zweckj";
+     repo = "pylamarzocco";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-5GZ5XHZmLcE7y6B2VCPeQDU8JbJl5O8DfYs92mtUtcU=";
-+    hash = "sha256-xXZnovMDX4YJGfi6XM9CEX5q/wZ8WHmwDr9+084SSY0=";
+-    hash = "sha256-y8IdKWw8R4+aD4PzjSx5ym71/zqL+Q6/g3FL85XgwbU=";
++    hash = "sha256-JgCH16mMpKlvjrHka2RQRMQcLBeauRTTyoKMUIp+ipU=";
    };
  
-   build-system = [ hatchling ];
- 
-   dependencies = [
-     requests
--    xmltodict
-   ];
- 
-+  optional-dependencies = {
-+    async = [ aiohttp ];
-+  };
-+
-   nativeCheckInputs = [
-+    aioresponses
-     pytestCheckHook
-     requests-mock
--  ];
--
--  disabledTests = [
--    # Attempts a real DNS lookup to simulate a connection failure.
--    "test_server_not_reachable"
--    # Expects a 404 response from the live MeteoAlarm feed.
--    "test_wrong_country_name"
--    # AssertionError: ServerError not raised by update_geocodes
--    "test_update_geocodes_without_listing"
--  ];
-+  ]
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
- 
-   pythonImportsCheck = [ "meteoalarmapi" ];
- 
+   build-system = [ setuptools ];
