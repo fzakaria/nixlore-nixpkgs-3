@@ -1,41 +1,67 @@
-From: "Ryan Yin" <xiaoyin_c@qq.com>
+From: "giorgiga" <giorgiga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] intel-compute-runtime: 26.40.40196.8 -> 26.44.40734.8
-Date: Sat, 19 Dec 2026 12:39:12 +0000
-Message-ID: <604630.patch.cfdcfde73578@nixpkgs.nixlore.dev>
-In-Reply-To: <604630@nixpkgs.nixlore.dev>
-References: <604630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/snapper: create subvols automatically
+Date: Sat, 19 Dec 2026 14:53:55 +0000
+Message-ID: <368449.c7869162677@nixpkgs.nixlore.dev>
+In-Reply-To: <368449@nixpkgs.nixlore.dev>
+References: <368449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604630/commits/cfdcfde73578918dfe4da5545cde13fb777af50f
-X-GitHub-Login: ryan4yin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368449#issuecomment-7869162677
+X-GitHub-Login: giorgiga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219145355.Jw-dC6P8w3pyTXZrtH4mXobQFWa70V01Fm5SHLCO40Y@z>
 
-https://github.com/intel/compute-runtime/releases/tag/26.44.40734.8
+Good catch @Mynacol!
 
-Assisted-by: DeepSeek Harness (Muse-Glimmer-1.5-30B-Q4_K-vision)
----
- pkgs/by-name/in/intel-compute-runtime/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The owner of `.snapshots` must indeed be root (plus `.spanshots` "must not be writable by anybody else").
 
-diff --git a/pkgs/by-name/in/intel-compute-runtime/package.nix b/pkgs/by-name/in/intel-compute-runtime/package.nix
-index 6f4e1f691451..09d7147aeb87 100644
---- a/pkgs/by-name/in/intel-compute-runtime/package.nix
-+++ b/pkgs/by-name/in/intel-compute-runtime/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "intel-compute-runtime";
--  version = "26.40.40196.8";
-+  version = "26.44.40734.8";
- 
-   src = fetchFromGitHub {
-     owner = "intel";
-     repo = "compute-runtime";
-     tag = finalAttrs.version;
--    hash = "sha256-Xzx0ayQHHo5JcokmTyWdcqTFI0nw985sl6Rq+8ouRQA=";
-+    hash = "sha256-dRjVl0Wh/wBvUOt9YRb7xx/WIDJZSrB8ygZpsidu6Ys=";
-   };
- 
-   nativeBuildInputs = [
+From http://snapper.io/manpages/snapper.html#permissions:
+
+> Non-root users can be allowed to use a configuration by setting ALLOW_USERS or ALLOW_GROUPS in the config file. For all operations to work, the user must also be able to read and access the .snapshots directory inside the subvolume. The .snapshots directory must be owned by root and must not be writable by anybody else.
+>
+> Here are some methods how to achieve that:
+>
+> * Make the directory accessible for everyone:  
+>  `chmod a+rx .snapshots`
+> * Make the directory accessible for a group the user belongs to, e.g.:  
+>   `chown :users .snapshots`
+> * Make the directory accessible for the user using ACLs, e.g.:  
+>   `setfacl -m u:tux:rx .snapshots`
+
+Instead of adding a "don't create `.snapshots`" switch, it would also be fine if the default configuration was applied only if the `.snapshots` doesn't exists: people who want to customize it could just create the `.snapshots` subvolume beforehand.
+
+IIUC that would rule out `systemd-tmpfiles`, since it resets ownership/permissions (but it seems it would be out anyway because it requires `/` to be btrfs?).
+
+Maybe the whole thing could be handled with a one-shot service `wantedBy` `snapper-timeline.service`?
+
+Something like:
+
+```nix
+systemd.services.snapper-setup = {
+  description = "Create .snapshot directories for snapper";
+  requiredBy = [ "snapper-timeline.service" ]; # or wantedBy, if snpper-timeline should run even if this fails
+  before = [ "snapper-timeline.service" ];
+  script = ''
+  umask 077 # if we want .snapshots to have mode 700   
+  # for each subvolume
+  [[ ! -e $subvolume/.snapshots ]] || btrfs subvolume create $subvolume/.snapshots
+  '';
+  serviceConfig.Type = "oneshot";
+};
+```
+
+(with a more robust script logic, of course)
+
+People who want to create some `.snapshots` dir on their own should just
+
+```nix
+systemd.services.snapper-setup.preStart = ''
+umask 022 # to get mode 755
+[[ ! -e some/path/.snapshots ]] || btrfs subvolume create some/path/.snapshots
+chmod a+rx some/path/.snapshots
+'';
+```
+
+It would be nice to have a command for creating subvolumes that is more ergonomic than `btrfs subvolume create` (think, something like `mkdir -p` or `install -d`).
