@@ -1,32 +1,19 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/pocket-id: allow lists and attrsets for settings, add example
-Date: Sat, 19 Dec 2026 20:01:31 +0000
-Message-ID: <604780@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] unixodbcDrivers.mariadb: provide krb5-config path explicitly
+Date: Sat, 19 Dec 2026 20:03:32 +0000
+Message-ID: <604781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604780
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604781
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219200131.xcMMQ4QVM8hLvEpB46zFnf_lk9enwE-RcKlgEFEVH7o@z>
 
-There are some environment variables that are JSON, like `APPEARANCE='{"layout":"classic","signInLayout":"card","primary":"#2563eb"}'` (https://pocket-id.org/docs/configuration/appearance#set-it-with-an-environment-variable).
+https://hydra.nixos.org/build/357339098
 
-With the version on master it's possible to just write something like:
-```nix
-services.pocket-id.settings.APPEARANCE = ''{"layout":"classic","signInLayout":"card","primary":"#2563eb"}'';
-```
-or
-```nix
-services.pocket-id.settings.APPEARANCE = builtins.toJSON { layout = "classic"; signInLayout = "card"; primary = "#2563eb"; };
-```
-but it's not the nicest and doesn't merge across modules.
+i don't totally understand why this is necessary now when it wasn't before, but i guess it works…
 
-On this PR attrsets and lists are mapped to `toJSON` after merging, so it's possible write the above config as:
-```nix
-services.pocket-id.settings.APPEARANCE = { layout = "classic"; signInLayout = "card"; primary = "#2563eb"; };
-```
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
@@ -34,7 +21,7 @@ services.pocket-id.settings.APPEARANCE = { layout = "classic"; signInLayout = "c
 - Built on platform:
   - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -62,5 +49,5 @@ services.pocket-id.settings.APPEARANCE = { layout = "classic"; signInLayout = "c
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604780
-base-commit: ab8bf5d108a2a69258fa751834edb3a26c741a20
+GitHub: https://github.com/NixOS/nixpkgs/pull/604781
+base-commit: 8039c7d3e7b459747b46f10e09ccaa2792f45583
