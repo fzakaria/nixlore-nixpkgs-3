@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msolve: 0.11.0 -> 0.12.0
-Date: Sat, 19 Dec 2026 22:55:14 +0000
-Message-ID: <604783.merged.1797720914@nixpkgs.nixlore.dev>
-In-Reply-To: <604783@nixpkgs.nixlore.dev>
-References: <604783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.dream-html: 3.11.2 -> 4.0.0
+Date: Sat, 19 Dec 2026 22:55:28 +0000
+Message-ID: <567608.c7876220189@nixpkgs.nixlore.dev>
+In-Reply-To: <567608@nixpkgs.nixlore.dev>
+References: <567608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604783
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567608#issuecomment-7876220189
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9141f7523b7e9fa9a777fc65fa9c21f60bcee677.
+- done in #567606
