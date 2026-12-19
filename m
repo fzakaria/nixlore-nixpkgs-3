@@ -1,15 +1,17 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-cli: 2.0.12 -> 2.0.13
-Date: Sat, 19 Dec 2026 16:58:10 +0000
-Message-ID: <604718.c7871011838@nixpkgs.nixlore.dev>
-In-Reply-To: <604718@nixpkgs.nixlore.dev>
-References: <604718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dux-edit: init at 2.2.1
+Date: Sat, 19 Dec 2026 16:58:46 +0000
+Message-ID: <604582.r6424967148@nixpkgs.nixlore.dev>
+In-Reply-To: <604582@nixpkgs.nixlore.dev>
+References: <604582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604718#issuecomment-7871011838
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604582#pullrequestreview-6424967148
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Changes requested.
+
+Please just add some `dux-edit` relevant options to your programs module. Not just security problem. Please.
