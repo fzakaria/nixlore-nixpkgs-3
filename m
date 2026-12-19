@@ -1,33 +1,18 @@
-From: "DerGrumpf" <DerGrumpf@users.noreply.github.com>
+From: "mael-queau" <mael-queau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pumpkin: Fix misconfigured source version
-Date: Sat, 19 Dec 2026 14:40:37 +0000
-Message-ID: <604293.c7868972447@nixpkgs.nixlore.dev>
+Date: Sat, 19 Dec 2026 23:42:55 +0000
+Message-ID: <604293.c7876865241@nixpkgs.nixlore.dev>
 In-Reply-To: <604293@nixpkgs.nixlore.dev>
 References: <604293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604293#issuecomment-7868972447
-X-GitHub-Login: DerGrumpf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604293#issuecomment-7876865241
+X-GitHub-Login: mael-queau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219144037.-9CGj7RL9BUDl8BbXFzLNvKDfJ6OcsUzLMAr9X3vRVo@z>
+Message-ID: <20261219234255.jn8iFGbhsMw8rasPN-Rc8ju-AN1mXuzKPN9v9e2vVqU@z>
 
-## `nixpkgs-review` result
+I'll be honest, I'm having a very hard time understanding GitHub's new interface, I absolutely hate the fact that they seemingly reversed the timeline? At least on my version, the oldest messages are at the bottom, so the commit history as well as your messages are in reverse order. After double-checking by looking at the git log locally, I can confirm that the maintainers commit comes before the patch :)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 604293`
-Commit: `732b68bed30b57b96d23de50117244ddd6f65e22`
-
----
-### `x86_64-linux`
-
-  ⏩ 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  ✅ 1 package built:
-
-- pumpkin
+And no problem at all, I'm glad that you're finding my PR helpful, I noticed the discrepancy and thought that since I felt comfortable fixing it, it was as good a time as any to potentially make my first contribution!
