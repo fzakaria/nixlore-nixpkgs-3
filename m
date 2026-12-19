@@ -1,68 +1,90 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "Can H. Tartanoglu" <gpg@rotas.mozmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rocmPackages_7.migraphx: namespace TensorFlow protobuf descriptors
-Date: Sat, 19 Dec 2026 23:13:57 +0000
-Message-ID: <604847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rocmPackages_7.migraphx: namespace TensorFlow protobuf descriptors
+Date: Sat, 19 Dec 2026 23:13:58 +0000
+Message-ID: <604847.patch.9897390928bf@nixpkgs.nixlore.dev>
+In-Reply-To: <604847@nixpkgs.nixlore.dev>
+References: <604847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604847/commits/9897390928bf2d64b2626c7bd95ccf35c012657d
 X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Description
+migraphx compiles its bundled TensorFlow .proto files with unqualified filenames (tensor_shape.proto, attr_value.proto, etc.) and package tensorflow against the shared libprotobuf.so. Because libmigraphx_c.so unconditionally links libmigraphx_tf.so, loading MIGraphX (for example via the ONNX Runtime MIGraphX EP in immich-ml or darktable/G'MIC) into any process that also loads libopencv_dnn.so or libtensorflow_framework.so aborts during dlopen with:
 
-`rocmPackages.migraphx` compiles its bundled TensorFlow `.proto` files (`tensor_shape.proto`, `attr_value.proto`, `function.proto`, `graph.proto`, `node_def.proto`, `op_def.proto`, `resource_handle.proto`, `tensor.proto`, `types.proto`, `versions.proto`) with unqualified filenames and `package tensorflow;` against the shared `libprotobuf.so`.
+  File already exists in database: tensor_shape.proto
+  Check failed: GeneratedDatabase()->Add(encoded_file_descriptor, size)
 
-Because `libmigraphx_c.so.3` unconditionally links `libmigraphx_tf.so`, loading MIGraphX (for example via the ONNX Runtime MIGraphX Execution Provider in `immich-ml` or `darktable` with G'MIC/OpenCV) into any process that already loaded `libopencv_dnn.so` or `libtensorflow_framework.so` aborts during `dlopen()`:
-```text
-E descriptor_database.cc:683] File already exists in database: tensor_shape.proto
-F descriptor.cc:2356] Check failed: GeneratedDatabase()->Add(encoded_file_descriptor, size)
-```
+Prefix src/tf/*.proto with migraphx_tf_ and rename package tensorflow to tensorflow_for_migraphx (matching src/onnx's onnx_for_migraphx pattern), aliasing namespace tensorflow = tensorflow_for_migraphx inside migraphx::tf::tf_parser.hpp. Add a passthru.tests.opencv-dnn-coexistence test verifying libopencv_dnn.so and libmigraphx_c.so.3 load together in one process.
+
 Upstream issue: https://github.com/ROCm/AMDMIGraphX/issues/5089
-
-### Changes
-
-- Prefix `src/tf/*.proto` with `migraphx_tf_` and update `src/tf/CMakeLists.txt`, internal `.proto` imports, and `#include <graph.pb.h>` references (`src/tf/include/migraphx/tf/tf_parser.hpp`, `src/tf/tf_parser.cpp`) so protobuf descriptor filenames no longer collide with `libopencv_dnn.so`.
-- Rename `package tensorflow;` to `package tensorflow_for_migraphx;` (matching MIGraphX's existing `package onnx_for_migraphx;` convention in `src/onnx/`) and alias `namespace tensorflow = tensorflow_for_migraphx;` inside `migraphx::tf::tf_parser.hpp`, avoiding symbol/package collisions with `libtensorflow_framework.so` as well.
-- Add `passthru.tests.opencv-dnn-coexistence` to verify `libopencv_dnn.so` (`RTLD_GLOBAL`) and `libmigraphx_c.so.3` can be `dlopen`ed in the same process.
-
-*AI disclosure: An AI coding assistant helped diagnose the protobuf descriptor collision, draft this patch, and prepare the PR; all changes were reviewed and verified with `nixpkgs-vet` and Nix evaluation.*
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604847
-base-commit: 529f882dcb1f5590041b6ff5c123d22377d4144d
+ .../rocm-modules/7/migraphx/default.nix       | 32 +++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+
+diff --git a/pkgs/development/rocm-modules/7/migraphx/default.nix b/pkgs/development/rocm-modules/7/migraphx/default.nix
+index dfa8bd5ea457..278158ba31fd 100644
+--- a/pkgs/development/rocm-modules/7/migraphx/default.nix
++++ b/pkgs/development/rocm-modules/7/migraphx/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   callPackage,
++  runCommand,
+   fetchFromGitHub,
+   rocmUpdateScript,
+   pkg-config,
+@@ -32,6 +33,7 @@
+   docutils,
+   ghostscript,
+   python3Packages,
++  opencv4,
+   writableTmpDirAsHomeHook,
+   buildDocs ? false,
+   buildTests ? false,
+@@ -161,6 +163,28 @@ stdenv.mkDerivation (finalAttrs: {
+     # which has values >127
+     substituteInPlace src/targets/gpu/kernels/include/migraphx/kernels/bit.hpp \
+       --replace-fail "// popcount(~(x | −x))" "// popcount(~(x | -x))"
++
++    # Namespace TensorFlow .proto filenames and package so libmigraphx_tf.so does
++    # not collide with libopencv_dnn.so (duplicate tensor_shape.proto, etc.) or
++    # libtensorflow_framework.so (duplicate tensorflow.TensorShapeProto) in the
++    # shared libprotobuf DescriptorPool::GeneratedDatabase().
++    # https://github.com/ROCm/AMDMIGraphX/issues/5089
++    for proto in src/tf/*.proto; do
++      base=$(basename "$proto")
++      mv "$proto" "src/tf/migraphx_tf_$base"
++    done
++    sed -i -E 's/^([[:space:]]+)([a-z_]+\.proto)$/\1migraphx_tf_\2/' src/tf/CMakeLists.txt
++    grep -Fq "migraphx_tf_tensor_shape.proto" src/tf/CMakeLists.txt
++    for proto in src/tf/migraphx_tf_*.proto; do
++      substituteInPlace "$proto" \
++        --replace-fail "package tensorflow;" "package tensorflow_for_migraphx;"
++      sed -i -E 's|^import "([^"]+\.proto)";|import "migraphx_tf_\1";|' "$proto"
++    done
++    substituteInPlace src/tf/include/migraphx/tf/tf_parser.hpp \
++      --replace-fail "#include <graph.pb.h>" "#include <migraphx_tf_graph.pb.h>" \
++      --replace-fail "// namespace tf = tf_for_migraphx;" "namespace tensorflow = tensorflow_for_migraphx;"
++    substituteInPlace src/tf/tf_parser.cpp \
++      --replace-fail "#include <graph.pb.h>" "#include <migraphx_tf_graph.pb.h>"
+   ''
+   + lib.optionalString (!buildDocs) ''
+     substituteInPlace CMakeLists.txt \
+@@ -196,6 +220,14 @@ stdenv.mkDerivation (finalAttrs: {
+       migraphx = finalAttrs.finalPackage;
+     };
+   };
++  passthru.tests.opencv-dnn-coexistence = runCommand "migraphx-opencv-dnn-coexistence" { } ''
++    ${python3Packages.python.interpreter} -c '
++    import ctypes
++    ctypes.CDLL("${opencv4}/lib/libopencv_dnn.so", mode=ctypes.RTLD_GLOBAL)
++    ctypes.CDLL("${finalAttrs.finalPackage}/lib/libmigraphx_c.so.3")
++    '
++    touch "$out"
++  '';
+   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
+ 
+   meta = {
