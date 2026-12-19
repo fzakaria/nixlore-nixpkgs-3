@@ -1,15 +1,27 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libid3tag: enable structuredAttrs, modernize
-Date: Sat, 19 Dec 2026 09:16:07 +0000
-Message-ID: <600328.merged.1797671767@nixpkgs.nixlore.dev>
-In-Reply-To: <600328@nixpkgs.nixlore.dev>
-References: <600328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonora: init at 0.55.0
+Date: Sat, 19 Dec 2026 09:18:15 +0000
+Message-ID: <603458.rc4987167243@nixpkgs.nixlore.dev>
+In-Reply-To: <603458.rc4987160239@nixpkgs.nixlore.dev>
+References: <603458@nixpkgs.nixlore.dev> <603458.rc4987160239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600328
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603458#discussion_r4987167243
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3652ec333005d3f612ff0ccf0f40aa160926a3b0.
+> diff --git a/pkgs/by-name/so/sonora/package.nix b/pkgs/by-name/so/sonora/package.nix
+> @@ -0,0 +1,217 @@
+> [...]
+> +    exec ${stdenv.cc.bintools.dynamicLinker} \
+> +      --library-path ${
+> +        lib.makeLibraryPath [
+> +          stdenv.cc.cc.lib
+> +          pipewire
+> +          libpulseaudio
+> +        ]
+> +      } "$@"
+
+Probably you don't need to patchelf the binary.
