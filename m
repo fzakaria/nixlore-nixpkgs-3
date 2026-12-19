@@ -1,41 +1,17 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "flaviut" <flaviut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] electron-chromedriver_45: 45.4.1 -> 45.8.2
-Date: Sat, 19 Dec 2026 17:27:01 +0000
-Message-ID: <604736.patch.a0bc740447fa@nixpkgs.nixlore.dev>
-In-Reply-To: <604736@nixpkgs.nixlore.dev>
-References: <604736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clion,rider: 2026.2.* -> 2026.3.2
+Date: Sat, 19 Dec 2026 17:27:12 +0000
+Message-ID: <593357.c7871471393@nixpkgs.nixlore.dev>
+In-Reply-To: <593357@nixpkgs.nixlore.dev>
+References: <593357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604736/commits/a0bc740447fae5c59e45b7e1abc6f1d388b7cbcc
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593357#issuecomment-7871471393
+X-GitHub-Login: flaviut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v45.8.2
-- Diff: https://github.com/electron/electron/compare/refs/tags/v45.4.1...v45.8.2
----
- pkgs/development/tools/electron/chromedriver/info.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+It does contain the fix, and their libmsalruntime.so now links to newer dependencies. Although libmsalruntime.so is still dead code on Linux.
 
-diff --git a/pkgs/development/tools/electron/chromedriver/info.json b/pkgs/development/tools/electron/chromedriver/info.json
-index 00584794afda..6cb05e917d13 100644
---- a/pkgs/development/tools/electron/chromedriver/info.json
-+++ b/pkgs/development/tools/electron/chromedriver/info.json
-@@ -30,11 +30,11 @@
-     },
-     "45": {
-         "hashes": {
--            "aarch64-darwin": "7c228de6adab862187e6c134d5b9da6d887aad3e21c230388ff51cf95c849f0c",
--            "aarch64-linux": "61256e9c154a83232289f2993b85bc279b08080c332f5eeae6da8d6565183c57",
--            "headers": "00xi69gfpgiwg9x10gnbv07fzbvzw6vjmyi124w092cng8pwgr8n",
--            "x86_64-linux": "6d46447609d5ede261ba068ecacca87ed40ae4a8aa6cc50445cd9ea341e260d1"
-+            "aarch64-darwin": "1beae47cfd55047e6bdf051d6c2882e4cee2fc3f42a97845875d138efe60d052",
-+            "aarch64-linux": "4a3d5441057e8924a455893c7c9d5b99934e5bc47f9a9426fc354bc6b133b843",
-+            "headers": "1yvwnbizi1qp7chmqcy9kgbz8b31mxm64wikdq0lwjf01s2d0smq",
-+            "x86_64-linux": "5dc9874950d708649de10188755c1e2dcf8d0876fefa0f1d381e5fd5dbdb327c"
-         },
--        "version": "45.4.1"
-+        "version": "45.8.2"
-     }
- }
+I've bumped this PR since I think it's still a valid approach but if maintainers disagree then I'm happy to close this.
