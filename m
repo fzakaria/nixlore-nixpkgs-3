@@ -1,72 +1,30 @@
-From: "Letgamer" <alexstephan005@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jpilot: 2.0.2 -> 2.1.0, switch from libgcrypt to openssl
-Date: Sat, 19 Dec 2026 10:40:31 +0000
-Message-ID: <604602.patch.a845ace0b4bf@nixpkgs.nixlore.dev>
-In-Reply-To: <604602@nixpkgs.nixlore.dev>
-References: <604602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] dcv: 0.4.0 -> 0.4.1
+Date: Sat, 19 Dec 2026 10:40:33 +0000
+Message-ID: <604596.c7865546777@nixpkgs.nixlore.dev>
+In-Reply-To: <604596@nixpkgs.nixlore.dev>
+References: <604596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604602/commits/a845ace0b4bf6208448cdc4055e6c09869a5ea61
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604596#issuecomment-7865546777
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jp/jpilot/package.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+@FelixLusseau wants to merge this PR.
 
-diff --git a/pkgs/by-name/jp/jpilot/package.nix b/pkgs/by-name/jp/jpilot/package.nix
-index 84cf5b287410..a0e1f4d96361 100644
---- a/pkgs/by-name/jp/jpilot/package.nix
-+++ b/pkgs/by-name/jp/jpilot/package.nix
-@@ -6,7 +6,7 @@
-   wrapGAppsHook3,
-   gtk3,
-   intltool,
--  libgcrypt,
-+  openssl,
-   pilot-link,
-   pkg-config,
-   sqlite,
-@@ -14,17 +14,15 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jpilot";
--  version = "2.0.2";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "juddmon";
-     repo = "jpilot";
-     rev = "v${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
--    hash = "sha256-ja/P6kq53C7drEPWemGMV5fB4BktHrbrxL39jLEGhRI=";
-+    hash = "sha256-zxocnWAwV1volt4XsuO2O4rZ7iP1S2W2hwieGpTwogw=";
-   };
- 
--  patches = [ ./darwin-build.patch ]; # https://github.com/juddmon/jpilot/pull/59
--
-   nativeBuildInputs = [
-     autoreconfHook
-     intltool
-@@ -34,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     gtk3
--    libgcrypt
-+    openssl
-     sqlite
-   ];
- 
-@@ -42,7 +40,10 @@ stdenv.mkDerivation (finalAttrs: {
-     NOCONFIGURE=1 ./autogen.sh
-   '';
- 
--  configureFlags = [ "--with-pilot-prefix=${pilot-link}" ];
-+  configureFlags = [
-+    "--with-pilot-prefix=${pilot-link}"
-+    "--with-openssl"
-+  ];
- 
-   meta = {
-     description = "Desktop organizer software for the Palm Pilot";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: FelixLusseau is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: FelixLusseau is a maintainer of all touched packages on the release-26.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
