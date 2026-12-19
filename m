@@ -1,56 +1,15 @@
-From: "nolith" <nolith@users.noreply.github.com>
+From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] ds4: add metal backend
-Date: Sat, 19 Dec 2026 07:40:41 +0000
-Message-ID: <604559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] anomaly-hex: 3.4.0 -> 3.9.1
+Date: Sat, 19 Dec 2026 07:45:00 +0000
+Message-ID: <595970.c7863336767@nixpkgs.nixlore.dev>
+In-Reply-To: <595970@nixpkgs.nixlore.dev>
+References: <595970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604559
-X-GitHub-Login: nolith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595970#issuecomment-7863336767
+X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219074041.XzEmy7iWacRMEVdkJYmjTxU5TELlma5QxR3FscKq8hs@z>
 
-This builds on top of https://github.com/NixOS/nixpkgs/pull/565378 to add support for the metal backend on aarch64-darwin.
-
-The only commit for my work is e71113240a0385e906363880f6acddb1588545b0 everything else come from the other PR.
-
-The PR adds support for the metal backend, ensuring the metal kernel are loaded from the nix store. On darwin we default to metal instead of CPU.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/604559
-base-commit: 6a2ac0314d4c86bd7d0c808eaf2379fc52fab336
+`v3.9.1` here we come 🔥
