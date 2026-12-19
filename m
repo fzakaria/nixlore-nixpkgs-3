@@ -1,45 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.types-tabulate: migrate to finalAttrs
-Date: Sat, 19 Dec 2026 15:03:55 +0000
-Message-ID: <604694.patch.744e8bfd3e02@nixpkgs.nixlore.dev>
-In-Reply-To: <604694@nixpkgs.nixlore.dev>
-References: <604694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.panel: 1.10.0 -> 1.11.2, python3Packages.panel-material-ui: 0.16.7 -> 0.17.0
+Date: Sat, 19 Dec 2026 20:28:05 +0000
+Message-ID: <599003.c7874175064@nixpkgs.nixlore.dev>
+In-Reply-To: <599003@nixpkgs.nixlore.dev>
+References: <599003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604694/commits/744e8bfd3e0205d1fd58637d1ae31f7775fde641
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599003#issuecomment-7874175064
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-tabulate/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> > > I don’t really understand why a test fails for `python314Packages.imageio` on aarch64-darwin :
+> 
+> I’d prefer not to modify the `imagio` package in this PR. It seem that it now magically builds and there have been no build failure reported for this imageio test elsewhere.
 
-diff --git a/pkgs/development/python-modules/types-tabulate/default.nix b/pkgs/development/python-modules/types-tabulate/default.nix
-index 3e8395a2e728..d99ce378f345 100644
---- a/pkgs/development/python-modules/types-tabulate/default.nix
-+++ b/pkgs/development/python-modules/types-tabulate/default.nix
-@@ -5,14 +5,14 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "types-tabulate";
-   version = "0.10.0.20261217";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "types_tabulate";
--    inherit version;
-+    inherit (finalAttrs) version;
-     hash = "sha256-aW1qWwWfsKIgNYVWhHt6Rgv8cJYmUteBePIuLLdRsws=";
-   };
- 
-@@ -29,4 +29,4 @@ buildPythonPackage rec {
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ jpetrucciani ];
-   };
--}
-+})
+Working/Failing part-time is the definitions of "flaky".
+
+It's fine not to change it here. You asked why it was failing and I told you along with the fix (so you would know what to do with similar problems in the future).
