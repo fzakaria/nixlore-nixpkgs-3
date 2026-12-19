@@ -1,40 +1,46 @@
 From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] dux-qt-runtime: 0.4.86 -> 0.4.88
-Date: Sat, 19 Dec 2026 09:54:33 +0000
-Message-ID: <604588.patch.9f8d23222654@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] dux-shell: 2.2.0 -> 2.2.1
+Date: Sat, 19 Dec 2026 09:54:34 +0000
+Message-ID: <604588.patch.75dbddec002d@nixpkgs.nixlore.dev>
 In-Reply-To: <604588@nixpkgs.nixlore.dev>
 References: <604588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604588/commits/9f8d23222654c98c70c4df1264cf6e3471cda708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604588/commits/75dbddec002d1270393b9e908be06bb4d5e47ee1
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/du/dux-qt-runtime/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/du/dux-shell/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/du/dux-qt-runtime/package.nix b/pkgs/by-name/du/dux-qt-runtime/package.nix
-index 217df5fcfe05..2a0a6440305d 100644
---- a/pkgs/by-name/du/dux-qt-runtime/package.nix
-+++ b/pkgs/by-name/du/dux-qt-runtime/package.nix
-@@ -25,7 +25,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dux-qt-runtime";
--  version = "0.4.86";
-+  version = "0.4.88";
+diff --git a/pkgs/by-name/du/dux-shell/package.nix b/pkgs/by-name/du/dux-shell/package.nix
+index ab8165125c4c..e06c87b8e36c 100644
+--- a/pkgs/by-name/du/dux-shell/package.nix
++++ b/pkgs/by-name/du/dux-shell/package.nix
+@@ -26,7 +26,7 @@ buildGo127Module (
+   in
+   {
+     pname = "dux-shell";
+-    version = "2.2.0";
++    version = "2.2.1";
  
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "duxlabs-dev";
-     repo = "dux-qt-runtime";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-w2xhmaGgSvensKfn1RTLUoeaVEB30nbIJywbBdGs9JI=";
-+    hash = "sha256-ga7RRl7UNim7U1njkKj+go7AUKtOcBIGhhi5tOse1xA=";
-   };
+     __structuredAttrs = true;
  
-   dontWrapQtApps = true;
+@@ -35,12 +35,12 @@ buildGo127Module (
+       repo = "dux-shell";
+       tag = "v${finalAttrs.version}";
+       fetchSubmodules = true;
+-      hash = "sha256-BsjBcfCaOA/ZwMw+vqGbyQ5ejFAu2UbThTT0bn5bfw0=";
++      hash = "sha256-pejHO+3CNq6TaqyR4S7BvlWvcZm4Tpc+87Bfg/UobXM=";
+     };
+ 
+     sourceRoot = "${finalAttrs.src.name}/core";
+ 
+-    vendorHash = "sha256-WM2wo9z7JiOncoXfR3oixndoRwc1Iu6DrjrIx1iymBY=";
++    vendorHash = "sha256-5vW0T2AdhkaGnxmhk+mci3Kt7pnnLo+NE/VWcZMf5Ew=";
+ 
+     tags = [ "withshell" ];
+ 
