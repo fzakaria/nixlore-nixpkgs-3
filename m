@@ -1,42 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/50] home-assistant-custom-components.blueprints-updater: 2.19.0 -> 2.20.0
-Date: Sat, 19 Dec 2026 22:24:07 +0000
-Message-ID: <604828.patch.444b6504224f@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/50] home-assistant-custom-components.planta: 1.5.0 -> 1.6.0
+Date: Sat, 19 Dec 2026 22:24:08 +0000
+Message-ID: <604828.patch.07e8a9561413@nixpkgs.nixlore.dev>
 In-Reply-To: <604828@nixpkgs.nixlore.dev>
 References: <604828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/444b6504224f85b6045c334be6739d69e4dc4fb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/07e8a9561413b59b697d22651df1bd55f28b2441
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219222407.PrJH2qaucKsY2wrfvSijcESDZxGCVuN-9tHUcjsCr8o@z>
+Message-ID: <20261219222408.p3MncC7rJVSBTHlUBBoWsXu5tlABu185uzLSLlCtUZM@z>
 
-Diff: https://github.com/luuquangvu/blueprints-updater/compare/2.19.0...2.20.0
+Diff: https://github.com/natekspencer/ha-planta/compare/1.5.0...1.6.0
 
-Changelog: https://github.com/luuquangvu/blueprints-updater/releases/tag/2.20.0
+Changelog: https://github.com/natekspencer/ha-planta/releases/tag/1.6.0
 ---
- .../custom-components/blueprints-updater/package.nix          | 4 ++--
+ .../home-assistant/custom-components/planta/package.nix       | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/blueprints-updater/package.nix b/pkgs/servers/home-assistant/custom-components/blueprints-updater/package.nix
-index 8a1a9b3dc17e..ccabd2be0b27 100644
---- a/pkgs/servers/home-assistant/custom-components/blueprints-updater/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/blueprints-updater/package.nix
-@@ -14,13 +14,13 @@
- buildHomeAssistantComponent rec {
-   owner = "luuquangvu";
-   domain = "blueprints_updater";
--  version = "2.19.0";
-+  version = "2.20.0";
+diff --git a/pkgs/servers/home-assistant/custom-components/planta/package.nix b/pkgs/servers/home-assistant/custom-components/planta/package.nix
+index 9d63aa11408a..5ebf5660d97d 100644
+--- a/pkgs/servers/home-assistant/custom-components/planta/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/planta/package.nix
+@@ -8,13 +8,13 @@
+ buildHomeAssistantComponent (finalAttrs: {
+   owner = "natekspencer";
+   domain = "planta";
+-  version = "1.5.0";
++  version = "1.6.0";
  
    src = fetchFromGitHub {
-     inherit owner;
-     repo = "blueprints-updater";
-     tag = version;
--    hash = "sha256-fx5P4eH/OrsTBH4mJ/sYVUNTPtR9GcI4q8X9TxyyEn8=";
-+    hash = "sha256-uKLcFU969xrH9YRz/850RJ9bZ0Y5b4t6IrHOUZ31DFU=";
+     inherit (finalAttrs) owner;
+     repo = "ha-planta";
+     tag = finalAttrs.version;
+-    hash = "sha256-bU+ezWBda4IfGMIFTiW72RlVCI0X3OHr7W0qtz1Srd8=";
++    hash = "sha256-ul7FjtEd4+rLQdRohLb4JEMVMyEXttenreYcmCpUvuI=";
    };
  
-   patches = [
+   postPatch = ''
