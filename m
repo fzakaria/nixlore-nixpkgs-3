@@ -1,17 +1,15 @@
-From: "bdim404" <bdim404@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] music-assistant: 2.10.16 -> 2.11.0
-Date: Sat, 19 Dec 2026 00:50:07 +0000
-Message-ID: <568727.r6420433313@nixpkgs.nixlore.dev>
-In-Reply-To: <568727@nixpkgs.nixlore.dev>
-References: <568727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.osxphotos: 0.76.1 -> 0.77.0
+Date: Sat, 19 Dec 2026 00:51:45 +0000
+Message-ID: <565916.c7857807805@nixpkgs.nixlore.dev>
+In-Reply-To: <565916@nixpkgs.nixlore.dev>
+References: <565916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727#pullrequestreview-6420433313
-X-GitHub-Login: bdim404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565916#issuecomment-7857807805
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bdim404 <bdim404@users.noreply.github.com>
+- Superseded by #604459
