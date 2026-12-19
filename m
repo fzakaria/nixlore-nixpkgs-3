@@ -1,39 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] python3Packages.myuplink: 0.8.0 -> 0.9.0
-Date: Sat, 19 Dec 2026 09:40:12 +0000
-Message-ID: <604580.patch.f21337963d04@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] kingfisher: 2.22.0 -> 2.23.0
+Date: Sat, 19 Dec 2026 09:40:13 +0000
+Message-ID: <604580.patch.c40402d65bea@nixpkgs.nixlore.dev>
 In-Reply-To: <604580@nixpkgs.nixlore.dev>
 References: <604580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/f21337963d047e1d1f7013bd10722ab3b4a0c008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/c40402d65beab26b908a427f823de03c21601b61
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/myuplink/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ki/kingfisher/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/myuplink/default.nix b/pkgs/development/python-modules/myuplink/default.nix
-index a872f85b39f2..32e3cf156a6a 100644
---- a/pkgs/development/python-modules/myuplink/default.nix
-+++ b/pkgs/development/python-modules/myuplink/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/by-name/ki/kingfisher/package.nix b/pkgs/by-name/ki/kingfisher/package.nix
+index a4b9d6a3232a..8e47ef10b759 100644
+--- a/pkgs/by-name/ki/kingfisher/package.nix
++++ b/pkgs/by-name/ki/kingfisher/package.nix
+@@ -17,7 +17,7 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "myuplink";
--  version = "0.8.0";
-+  version = "0.9.0";
-   pyproject = true;
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "kingfisher";
+-  version = "2.22.0";
++  version = "2.23.0";
  
-   src = fetchFromGitHub {
-     owner = "pajzo";
-     repo = "myuplink";
-     tag = finalAttrs.version;
--    hash = "sha256-/9gKaNvb8U15hGo1sar13dnJOgxQ2/Zd+uMcQnG2uC8=";
-+    hash = "sha256-xt7PxYA07PK3Gk5ylVilesZUI5j5pue36ttA8qD43fY=";
+   __structuredAttrs = true;
+ 
+@@ -25,10 +25,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "mongodb";
+     repo = "kingfisher";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-F4M/6CyOJBz5FIuYDEDVryE8nkgrxWpFbwPYG7rNrQs=";
++    hash = "sha256-ZqdVe5V4kMVKl+ndSCt4pBSadAzbBLZvqtBSbW5y/dY=";
    };
  
-   postPatch = ''
+-  cargoHash = "sha256-gZfOaZrBuVsyu7YaSxdbn2VrgEPQBbgCGAqcU7POgAQ=";
++  cargoHash = "sha256-zL4mUumnDQCnktEqJwGHGkD/yNgpmT57Uus+vhOPe5Y=";
+ 
+   nativeBuildInputs = [
+     cmake
