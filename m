@@ -1,53 +1,87 @@
-From: "ekhh" <ekhh@users.noreply.github.com>
+From: "EKHH" <90589480+ekhh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] anki{,-bin}: 26.09.4 -> 26.11
-Date: Sat, 19 Dec 2026 03:31:33 +0000
-Message-ID: <604505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] anki{,-bin}: 26.09.4 -> 26.11
+Date: Sat, 19 Dec 2026 03:31:34 +0000
+Message-ID: <604505.patch.1bd807fb6f47@nixpkgs.nixlore.dev>
+In-Reply-To: <604505@nixpkgs.nixlore.dev>
+References: <604505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604505/commits/1bd807fb6f47219f2e94b6a3388919467b8b93a4
 X-GitHub-Login: ekhh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Important security update to mitigate arbitrary code execution vulnerability [GHSA-3rcg-pf7w-gcx9](https://github.com/ankitects/anki/security/advisories/GHSA-3rcg-pf7w-gcx9). Given the popularity of shared decks, backporting is recommended. Closes #597462.
-
-Built on my own machine; it seems to work fine. Also added `$PWD/qt` as a few tests refuse to build otherwise, yielding `No module named 'aqt'`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Security update to mitigate GHSA-3rcg-pf7w-gcx9. Closes #597462.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604505
-base-commit: b47e9a09b85c5088c2c6d99b30e05650d7ccdef2
+ pkgs/by-name/an/anki-bin/package.nix | 10 +++++-----
+ pkgs/by-name/an/anki/package.nix     | 12 ++++++------
+ 2 files changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/an/anki-bin/package.nix b/pkgs/by-name/an/anki-bin/package.nix
+index 1b8caf6849ee..53ba711bc9a0 100644
+--- a/pkgs/by-name/an/anki-bin/package.nix
++++ b/pkgs/by-name/an/anki-bin/package.nix
+@@ -15,26 +15,26 @@
+ let
+   pname = "anki-bin";
+   # Update hashes for both Linux and Darwin!
+-  version = "26.09.4";
++  version = "26.11";
+ 
+   sources = {
+     linux-aarch64 = fetchurl {
+       url = "https://github.com/ankitects/anki/releases/download/${version}/anki-${version}-linux-aarch64.tar.zst";
+-      hash = "sha256-lWyI2MIk3nV9kPvgiAqSuC0JZ31AAlvCXxkMHoxn51s=";
++      hash = "sha256-7oU7gt2fYclgSXWeUNHbokYa84rY9Q16JIi5hafxqeM=";
+     };
+     linux-x86_64 = fetchurl {
+       url = "https://github.com/ankitects/anki/releases/download/${version}/anki-${version}-linux-x86_64.tar.zst";
+-      hash = "sha256-H0pr3/z7/HXcXvYyqg5EuHvfdhVnnUC+i7jbRO/Abpo=";
++      hash = "sha256-69+pTH+JPDxFrZod5nBhNQo2T1baPahDQGy2XNmBNEk=";
+     };
+ 
+     # For some reason anki distributes completely separate dmg-files for the aarch64 version and the x86_64 version
+     darwin-x86_64 = fetchurl {
+       url = "https://github.com/ankitects/anki/releases/download/${version}/anki-${version}-mac-intel.dmg";
+-      hash = "sha256-ox1nPDmFHw9us/pT8lcM0GGCtALUFODVcW+ri5YpYVk=";
++      hash = "sha256-7qhMQNTGBn/Owpgw1F8slSSyIU5SDJgplMXh55sI5VM=";
+     };
+     darwin-aarch64 = fetchurl {
+       url = "https://github.com/ankitects/anki/releases/download/${version}/anki-${version}-mac-apple.dmg";
+-      hash = "sha256-UnuWi4jVTLAwjR3noe4ZMQmGNUbhy2Lc0Ba9k72BZoQ=";
++      hash = "sha256-lhsgeQ8m8fgr0z+4JQBx3Z7Utxi78RCkXHFjopls3aA=";
+     };
+   };
+ 
+diff --git a/pkgs/by-name/an/anki/package.nix b/pkgs/by-name/an/anki/package.nix
+index 0af573a98ae4..693102eea515 100644
+--- a/pkgs/by-name/an/anki/package.nix
++++ b/pkgs/by-name/an/anki/package.nix
+@@ -43,12 +43,12 @@ let
+   python = python3;
+ 
+   pname = "anki";
+-  version = "26.09.4";
+-  rev = "29bb700b951e3f0c0cb69b77c0180fc1fe33e6ba";
++  version = "26.11";
++  rev = "3bd448040c3dd432134fa2e0284dd9a703b0b726";
+ 
+-  srcHash = "sha256-T2bDhOHnP2cZQdzZqXvuCK+LwNzWAZsBZcHxVWNvlXU=";
+-  cargoHash = "sha256-WWulJOXZU7xxeVgznN1vrELjz7SK+c3nVKMPpOuyRXc=";
+-  yarnHash = "sha256-jjTN/jd9UgNefkFtIZ9RT9oGyxNlAO3WlMNHzjnlOCM=";
++  srcHash = "sha256-/nrmg2OnK1s8mfgACNya6gLstO3uzvS0N54bX2abcJQ=";
++  cargoHash = "sha256-EHBHyXHg9dFbXGvjHr3MWTRFtrG4m+S0f2tW8Itd7kg=";
++  yarnHash = "sha256-M+Jb1S1UcmJKJ6Df296ghTconMbetLIQ9yfgKs5HAqE=";
+   pythonDeps =
+     with python.pkgs;
+     [
+@@ -314,7 +314,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
+       export PYTHONPATH=$PYTHONPATH:$PWD/out/pyenv/${python.sitePackages}
+       ANKI_TEST_MODE=1 PYTHONPATH=$PYTHONPATH:$PWD/out/pylib \
+         pytest -p no:cacheprovider pylib/tests -k ${disabledTestsString}
+-      ANKI_TEST_MODE=1 PYTHONPATH=$PYTHONPATH:$PWD/out/pylib:$PWD/pylib:$PWD/out/qt \
++      ANKI_TEST_MODE=1 PYTHONPATH=$PYTHONPATH:$PWD/out/pylib:$PWD/qt:$PWD/out/qt \
+         pytest -p no:cacheprovider qt/tests -k ${disabledTestsString} --ignore qt/tests/test_installer.py
+       runHook postCheck
+     '';
