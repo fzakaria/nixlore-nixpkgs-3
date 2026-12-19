@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] samplv1: fix LV2 plugin installation path
-Date: Sat, 19 Dec 2026 11:47:17 +0000
-Message-ID: <604615.c7866462640@nixpkgs.nixlore.dev>
-In-Reply-To: <604615@nixpkgs.nixlore.dev>
-References: <604615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] optee: 4.7.0 -> 4.11.0, add riscv support
+Date: Sat, 19 Dec 2026 11:48:44 +0000
+Message-ID: <602133.c7866493699@nixpkgs.nixlore.dev>
+In-Reply-To: <602133@nixpkgs.nixlore.dev>
+References: <602133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604615#issuecomment-7866462640
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#issuecomment-7866493699
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8233
+Thanks for all the updates! This looks good to me, approving now. I'll wait until the [7-day maintainer review window](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#definition-and-role-of-the-maintainer) is up (or until @jmbaur has a chance to chime in) before merging.
