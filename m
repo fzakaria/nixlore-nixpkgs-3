@@ -1,16 +1,16 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "BonusPlay" <BonusPlay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] mkMautrixBridge: init
-Date: Thu, 17 Dec 2026 21:41:44 +0000
-Message-ID: <600133.r6400739845@nixpkgs.nixlore.dev>
+Date: Sat, 19 Dec 2026 17:43:27 +0000
+Message-ID: <600133.r6425321600@nixpkgs.nixlore.dev>
 In-Reply-To: <600133@nixpkgs.nixlore.dev>
 References: <600133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133#pullrequestreview-6400739845
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133#pullrequestreview-6425321600
+X-GitHub-Login: BonusPlay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217214144.CRh19si5BDM4M4nhDZ4UPyDieqFj9zmJOMCuGsQAgDg@z>
+Message-ID: <20261219174327.wdX5CuAdq6REqX9SXh3iC2kmT5kRnh4vJuoMUAhD3lY@z>
 
-Changes requested.
+Maintainer of mautrix-slack in nixpkgs. Good idea to merge those packages together. Hope this gets merged :)
