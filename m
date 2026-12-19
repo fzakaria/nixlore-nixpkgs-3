@@ -1,18 +1,28 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] purple-ssh: 3.35.1 -> 3.38.0
-Date: Sat, 19 Dec 2026 07:49:30 +0000
-Message-ID: <604098.r6422386629@nixpkgs.nixlore.dev>
-In-Reply-To: <604098@nixpkgs.nixlore.dev>
-References: <604098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
+Date: Sat, 19 Dec 2026 18:49:19 +0000
+Message-ID: <520196.rc4989422163@nixpkgs.nixlore.dev>
+In-Reply-To: <520196.patch.67678e21f926@nixpkgs.nixlore.dev>
+References: <520196@nixpkgs.nixlore.dev> <520196.patch.67678e21f926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604098#pullrequestreview-6422386629
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4989422163
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219074930.NOtJcr8l5hfLdQ1YFd4RCp42y5lX5bWS6EmfdhDGWng@z>
+Message-ID: <20261219184919.pGKGdDgHNGsP1wYKyh0mmQCmzdHd8fW-ZqNtLDTy1qU@z>
 
-Approved.
+> diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
+> @@ -0,0 +1,132 @@
+> [...]
+> +      '';
+> +
+> +      installPhase = ''
+> +        runHook preInstall
+> +        cp -r ../static $out
+> +        runHook postInstall
+> +      '';
+> +    };
 
-Reviewed-by: toastal <toastal@users.noreply.github.com>
+I'm just helpless with this. On the one hand, this should be his own package. On the other hand, it wouldn't really work as it's own package, because it's just a graphical frontend to rosbac resurrector.
