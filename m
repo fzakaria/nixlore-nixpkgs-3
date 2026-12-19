@@ -1,30 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyoxigraph: merge definitions with oxigraph package
-Date: Mon, 29 Jun 2026 22:36:25 +0000
-Message-ID: <529198.rc3495085515@nixpkgs.nixlore.dev>
-In-Reply-To: <529198.patch.daa83ca922a8@nixpkgs.nixlore.dev>
-References: <529198@nixpkgs.nixlore.dev> <529198.patch.daa83ca922a8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] rocketchat-desktop: 4.19.5 -> 4.20.0
+Date: Sat, 19 Dec 2026 15:11:50 +0000
+Message-ID: <604691.c7869425120@nixpkgs.nixlore.dev>
+In-Reply-To: <604691@nixpkgs.nixlore.dev>
+References: <604691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529198#discussion_r3495085515
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604691#issuecomment-7869425120
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260629223625.1Dmax4MTVNNLCt6_HgAQK55IT9PY95L8J6cb4prxWDM@z>
 
-> diff --git a/pkgs/by-name/ox/oxigraph/package.nix b/pkgs/by-name/ox/oxigraph/package.nix
-> @@ -1,18 +1,27 @@
-> [...]
-> -  rustPlatform,
-> +  apple-sdk_15,
-> +  buildPythonPackage ? null,
-> +  enablePython ? false,
->    fetchFromGitHub,
->    installShellFiles,
-> +  pkg-config,
-> +  pythonPackages ? null,
+@chvp wants to merge this PR.
 
-```suggestion
-  python3Packages,
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: chvp is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: chvp is a maintainer of all touched packages on the release-26.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
