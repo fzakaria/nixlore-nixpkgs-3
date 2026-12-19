@@ -1,27 +1,19 @@
 From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kage: init at 0.20.0
-Date: Sat, 19 Dec 2026 06:38:18 +0000
-Message-ID: <554077.rc4986635734@nixpkgs.nixlore.dev>
-In-Reply-To: <554077.patch.a070be435a47@nixpkgs.nixlore.dev>
-References: <554077@nixpkgs.nixlore.dev> <554077.patch.a070be435a47@nixpkgs.nixlore.dev>
+Date: Sat, 19 Dec 2026 06:45:39 +0000
+Message-ID: <554077.r6422029308@nixpkgs.nixlore.dev>
+In-Reply-To: <554077@nixpkgs.nixlore.dev>
+References: <554077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554077#discussion_r4986635734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554077#pullrequestreview-6422029308
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kage/package.nix b/pkgs/by-name/ka/kage/package.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +
-> +  buildInputs = [
-> +    alsa-lib
-> +  ];
-> +  nativeBuildInputs = [
-> +    makeWrapper
-> +    pkg-config
-> +    copyDesktopItems
+Changes requested.
 
-please sort them alphabetical
+There are many small details that could make future maintenance more difficult. The most serious issue, of course, is that you have disabled the checks. You should generally never do this—certainly not without a very good reason, and even then, only with great reluctance. Unless these are enabled, it is highly unlikely that your submission will be approved. Furthermore, several other fundamental elements are missing:
+- A changelog.
+- A `versionCheckHook` — if you don’t have a CLI, you could try to construct one using `versionCheckArgs`. However, the cleanest approach in this case would be to include a clear comment explaining why this isn’t possible.
