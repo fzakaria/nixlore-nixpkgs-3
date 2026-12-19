@@ -1,84 +1,30 @@
 From: "Daniel McCarney" <daniel@binaryparadox.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] rustls-ffi: use buildRustPackage, add cacert for tests
-Date: Sat, 19 Dec 2026 19:18:46 +0000
-Message-ID: <604763.patch.ea134ec73d13@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] rustls-ffi: drop unused apacheHttpd argument
+Date: Sat, 19 Dec 2026 19:18:47 +0000
+Message-ID: <604763.patch.2d1462a1df4d@nixpkgs.nixlore.dev>
 In-Reply-To: <604763@nixpkgs.nixlore.dev>
 References: <604763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604763/commits/ea134ec73d13fcc475cd2729329e807ba750b441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604763/commits/2d1462a1df4dc77edd1333949fa23b88c5a3f858
 X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ru/rustls-ffi/package.nix | 19 +++++--------------
- 1 file changed, 5 insertions(+), 14 deletions(-)
+ pkgs/by-name/ru/rustls-ffi/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/by-name/ru/rustls-ffi/package.nix b/pkgs/by-name/ru/rustls-ffi/package.nix
-index 6aca1ffc5085..5bf90b2d012f 100644
+index 5bf90b2d012f..d8f92c8c622f 100644
 --- a/pkgs/by-name/ru/rustls-ffi/package.nix
 +++ b/pkgs/by-name/ru/rustls-ffi/package.nix
-@@ -2,19 +2,19 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  cargo,
-   rustPlatform,
-   cargo-c,
-   validatePkgConfig,
-   buildPackages,
-   aws-lc,
-+  cacert,
+@@ -10,7 +10,6 @@
+   cacert,
    libiconv,
    curl,
-   apacheHttpd,
+-  apacheHttpd,
    testers,
  }:
  
--stdenv.mkDerivation (finalAttrs: {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rustls-ffi";
-   version = "0.15.7";
- 
-@@ -25,10 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-HwcK6av6LKZ34QK41izBXGrGS3p5E819yw4TUuqdHEo=";
-   };
- 
--  cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit (finalAttrs) pname version src;
--    hash = "sha256-kzAvxC1YAlzXJD0ku99ASJ7wbBJ3dI/d8h7VIT+vBSo=";
--  };
-+  cargoHash = "sha256-kzAvxC1YAlzXJD0ku99ASJ7wbBJ3dI/d8h7VIT+vBSo=";
- 
-   buildInputs = [
-     aws-lc
-@@ -39,12 +36,12 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   nativeBuildInputs = [
--    cargo
--    rustPlatform.cargoSetupHook
-     cargo-c
-     validatePkgConfig
-   ];
- 
-+  nativeCheckInputs = [ cacert ];
-+
-   buildPhase = ''
-     runHook preBuild
-     ${buildPackages.rust.envVars.setEnv} cargo cbuild -j $NIX_BUILD_CORES --release --frozen --prefix=${placeholder "out"} --target ${stdenv.hostPlatform.rust.rustcTarget}
-@@ -57,12 +54,6 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
--  checkPhase = ''
--    runHook preCheck
--    ${buildPackages.rust.envVars.setEnv} cargo ctest -j $NIX_BUILD_CORES --release --frozen --prefix=${placeholder "out"} --target ${stdenv.hostPlatform.rust.rustcTarget}
--    runHook postCheck
--  '';
--
-   passthru.tests = {
-     curl = curl.override {
-       opensslSupport = false;
