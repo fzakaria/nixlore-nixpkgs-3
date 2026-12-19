@@ -1,50 +1,36 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.11] nspr: fix darwin build
-Date: Sat, 19 Dec 2026 10:23:22 +0000
-Message-ID: <604597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nspr: fix darwin build
+Date: Sat, 19 Dec 2026 10:23:23 +0000
+Message-ID: <604597.patch.bb9d5f54783f@nixpkgs.nixlore.dev>
+In-Reply-To: <604597@nixpkgs.nixlore.dev>
+References: <604597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604597/commits/bb9d5f54783f480338978d02a3de42bfc6256a44
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+fixed upstream https://github.com/mozilla/nspr/commit/4aba599acc55f4a88e73b5901ea9d497d4577b4a
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+(cherry picked from commit 49644c1ff1748e7a216f2cafc7292a1ff902c254)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604597
-base-commit: 68b1bbb886daab99643e15a7e8d46b0fc4d8670b
+ pkgs/by-name/ns/nspr/package.nix | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/pkgs/by-name/ns/nspr/package.nix b/pkgs/by-name/ns/nspr/package.nix
+index 681a8d373847..14046285e876 100644
+--- a/pkgs/by-name/ns/nspr/package.nix
++++ b/pkgs/by-name/ns/nspr/package.nix
+@@ -27,10 +27,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   preConfigure = ''
+     cd nspr
+-  ''
+-  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    substituteInPlace configure --replace '@executable_path/' "$out/lib/"
+-    substituteInPlace configure.in --replace '@executable_path/' "$out/lib/"
+   '';
+ 
+   env.HOST_CC = "cc";
