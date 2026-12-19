@@ -1,15 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanata: 1.12.0 -> 1.13.0
-Date: Sat, 19 Dec 2026 07:39:14 +0000
-Message-ID: <604380.r6422339583@nixpkgs.nixlore.dev>
-In-Reply-To: <604380@nixpkgs.nixlore.dev>
-References: <604380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] theano: use installFonts, finalAttrs
+Date: Sat, 19 Dec 2026 07:39:39 +0000
+Message-ID: <604440.r6422341805@nixpkgs.nixlore.dev>
+In-Reply-To: <604440@nixpkgs.nixlore.dev>
+References: <604440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604380#pullrequestreview-6422339583
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604440#pullrequestreview-6422341805
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: toastal <toastal@users.noreply.github.com>
