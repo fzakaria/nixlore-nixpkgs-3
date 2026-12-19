@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] augustus-go: 0.14.68 -> 0.17.0
-Date: Sat, 19 Dec 2026 09:40:06 +0000
-Message-ID: <604580.patch.fba2299611b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] humanbound: 2.17.0 -> 2.18.0
+Date: Sat, 19 Dec 2026 09:40:07 +0000
+Message-ID: <604580.patch.9b54472fcccf@nixpkgs.nixlore.dev>
 In-Reply-To: <604580@nixpkgs.nixlore.dev>
 References: <604580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/fba2299611b9c89f2e44263c9bc661dcdf87a0a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/9b54472fcccf11729669bf12db48d652ff6c9b22
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/au/augustus-go/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/humanbound/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/au/augustus-go/package.nix b/pkgs/by-name/au/augustus-go/package.nix
-index ec3176ab950c..5668077a1d2e 100644
---- a/pkgs/by-name/au/augustus-go/package.nix
-+++ b/pkgs/by-name/au/augustus-go/package.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/development/python-modules/humanbound/default.nix b/pkgs/development/python-modules/humanbound/default.nix
+index 2da78fa88189..dc86750eb964 100644
+--- a/pkgs/development/python-modules/humanbound/default.nix
++++ b/pkgs/development/python-modules/humanbound/default.nix
+@@ -36,14 +36,14 @@
  
- buildGo127Module (finalAttrs: {
-   pname = "augustus-go";
--  version = "0.14.68";
-+  version = "0.17.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "humanbound";
+-  version = "2.17.0";
++  version = "2.18.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "praetorian-inc";
-     repo = "augustus";
+     owner = "humanbound";
+     repo = "humanbound";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-Ms+jyV9KwBavCLjHFg/3167QKBlrXFWXoZBU6/VJrzs=";
-+    hash = "sha256-Hy1wU+poCxyRAKnDVhvLPY/2NDOpOtaG9h1+I/d1N7o=";
+-    hash = "sha256-NmuzWseLzKXpfOS+gsbibOU7f/XSNlq5M7FYY/jzyWw=";
++    hash = "sha256-wtDWlUuSprQYY0QLlhOFrG3xWkgxrfJykw2kZ5VZxZ4=";
    };
  
--  vendorHash = "sha256-51h+WNPJMo4GNIhrObGZ51IevENPLW/ukx1Sw7ikGH8=";
-+  vendorHash = "sha256-Ni7pSiOZN1PxDpHRPPz0KY7Pga/q6YakObflP1ifsrM=";
- 
-   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
- 
+   build-system = [ setuptools ];
