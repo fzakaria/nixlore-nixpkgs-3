@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edn-c: init at 1.12.0
-Date: Sat, 19 Dec 2026 04:15:57 +0000
-Message-ID: <597937.c7860677107@nixpkgs.nixlore.dev>
-In-Reply-To: <597937@nixpkgs.nixlore.dev>
-References: <597937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.rootlyhq_rootly: 5.28.0 -> 5.32.0
+Date: Sat, 19 Dec 2026 04:16:06 +0000
+Message-ID: <603845.merged.1797653766@nixpkgs.nixlore.dev>
+In-Reply-To: <603845@nixpkgs.nixlore.dev>
+References: <603845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597937#issuecomment-7860677107
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603845
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8226
+Merged into master as ae78740c5acac1c3172f5017e69866d7ffc13138.
