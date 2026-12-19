@@ -1,57 +1,126 @@
-From: "rachalaraj" <rachalaraj@users.noreply.github.com>
+From: "Rachala Raj" <rachalaraj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] visage: init at 0.5.1
-Date: Sat, 19 Dec 2026 06:34:59 +0000
-Message-ID: <604542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] visage: init at 0.5.1
+Date: Sat, 19 Dec 2026 06:35:00 +0000
+Message-ID: <604542.patch.403960ecdcf9@nixpkgs.nixlore.dev>
+In-Reply-To: <604542@nixpkgs.nixlore.dev>
+References: <604542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604542/commits/403960ecdcf9c3caf10a5fd62e4626a44ec22d3d
 X-GitHub-Login: rachalaraj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds Visage, a Linux face authentication daemon and PAM module: https://github.com/sovren-software/visage
-
-This packages version 0.5.1 using `rustPlatform.buildRustPackage`, links against nixpkgs' `onnxruntime` and `sqlite`, and installs the CLI/daemon binaries, `pam_visage.so`, the D-Bus policy, and systemd units. It also adds the `services.visage` NixOS module with a release note entry.
-
-Verified by building the package and running its workspace tests on x86_64-linux, checking the installed outputs, and evaluating the NixOS module with PAM integration enabled.
-
-AI assistance disclosure: this contribution was prepared with OpenCode using DeepSeek V4.1 Flash 1214 Free.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: OpenCode (DeepSeek V4.1 Flash 1214 Free)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604542
-base-commit: e23d797a89e5b62a3076dcb6de47aeab4384c15d
+ pkgs/by-name/vi/visage/package.nix | 100 +++++++++++++++++++++++++++++
+ 1 file changed, 100 insertions(+)
+ create mode 100644 pkgs/by-name/vi/visage/package.nix
+
+diff --git a/pkgs/by-name/vi/visage/package.nix b/pkgs/by-name/vi/visage/package.nix
+new file mode 100644
+index 000000000000..68b0209cb635
+--- /dev/null
++++ b/pkgs/by-name/vi/visage/package.nix
+@@ -0,0 +1,100 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  pam,
++  dbus,
++  openssl,
++  onnxruntime,
++  sqlite,
++  nix-update-script,
++  systemd,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "visage";
++  version = "0.5.1";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "sovren-software";
++    repo = "visage";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-GwbWeT+eoV/D2ZtVhO2RDqsk+rYgWiLNg0J9878pkf8=";
++  };
++
++  cargoHash = "sha256-cDLWhLrwReurPyo2K/8Uqc3sjSmEITfCoXM8lvzgNBg=";
++
++  nativeBuildInputs = [
++    pkg-config
++    rustPlatform.bindgenHook
++  ];
++
++  buildInputs = [
++    dbus
++    onnxruntime
++    openssl
++    pam
++    sqlite
++  ];
++
++  env = {
++    OPENSSL_NO_VENDOR = "1";
++    ORT_LIB_LOCATION = "${lib.getLib onnxruntime}/lib";
++    ORT_PREFER_DYNAMIC_LINK = "1";
++  };
++
++  doCheck = true;
++  cargoTestFlags = [
++    "--workspace"
++    "--no-fail-fast"
++  ];
++
++  postInstall = ''
++    # PAM module (cdylib — not installed by cargo install).
++    pam_so=$(find target -type f -path '*/release/libpam_visage.so' -print)
++    n=$(printf '%s\n' "$pam_so" | grep -c .)
++    if [ "$n" -ne 1 ]; then
++      echo "expected exactly 1 libpam_visage.so under target/ (excluding deps/), found $n:" >&2
++      printf '  %s\n' $pam_so >&2
++      exit 1
++    fi
++    install -Dm755 "$pam_so" $out/lib/security/pam_visage.so
++
++    # D-Bus system bus policy
++    install -Dm644 packaging/dbus/org.freedesktop.Visage1.conf \
++      $out/share/dbus-1/system.d/org.freedesktop.Visage1.conf
++
++    # systemd units — patch paths to reference the Nix store
++    install -Dm644 packaging/systemd/visaged.service \
++      $out/lib/systemd/system/visaged.service
++    substituteInPlace $out/lib/systemd/system/visaged.service \
++      --replace-fail "/usr/bin/visaged" "$out/bin/visaged"
++
++    install -Dm644 packaging/systemd/visage-resume.service \
++      $out/lib/systemd/system/visage-resume.service
++    substituteInPlace $out/lib/systemd/system/visage-resume.service \
++      --replace-fail "/usr/bin/systemctl" "${lib.getExe' systemd "systemctl"}"
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Linux face authentication via PAM";
++    longDescription = ''
++      Visage is a Linux face authentication daemon using standard Linux-PAM.
++      It runs as a persistent daemon, uses SCRFD face detection and ArcFace
++      recognition via ONNX Runtime, and supports IR cameras and IR emitter
++      control. It can authenticate sudo, login, and any PAM-gated service.
++    '';
++    homepage = "https://github.com/sovren-software/visage";
++    changelog = "https://github.com/sovren-software/visage/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ rachalaraj ];
++    mainProgram = "visage";
++    platforms = lib.platforms.linux;
++  };
++})
