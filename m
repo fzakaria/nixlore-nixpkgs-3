@@ -1,59 +1,67 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "vpayno" <vpayno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] substitute: enable strictDeps, structuredAttrs, deprecate, clean up
-Date: Wed, 16 Dec 2026 15:48:11 +0000
-Message-ID: <593818.c7776738970@nixpkgs.nixlore.dev>
-In-Reply-To: <593818@nixpkgs.nixlore.dev>
-References: <593818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.hid-ite8291r3: install module through modules_install
+Date: Sat, 19 Dec 2026 21:07:02 +0000
+Message-ID: <604798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593818#issuecomment-7776738970
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604798
+X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216154811.9PGUPztSr0FwQswnd7OfneIZDW1wKTpKLtjMVXEsICI@z>
+Message-ID: <20261219210702.pKEfFvnB9fSWdwJIQLfrFauJt3JVUbKKuUGR15GfehQ@z>
 
-## `nixpkgs-review` result
+```text
+./result
+└── lib
+    └── modules
+        └── 6.18.69
+            └── extra
+                └── hid-ite8291r3.ko
+```
+```text
+./result
+└── lib
+    └── modules
+        └── 6.18.63
+            └── extra
+                ├── hid-ite8291r3.ko.cer
+                └── hid-ite8291r3.ko.xz
+```
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 593818`
-Commit: `7269cf718dc81f93f70c2aeb8816a8457393edb7`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ⏩ 4 packages present in ofBorg's evaluation, but not found in the checkout:
-
-- tests.substitute.legacyString
-- tests.substitute.legacyVar
-- tests.substitute.legacySingleReplace
-- tests.substitute.legacySingleArg
-
-  ⏩ 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  ❌ 1 package failed to build:
-
-- nixosTests.simple-container
-
-  ✅ 1 test built:
-
-- nixosTests.simple-vm
-
-  ✅ 8 packages built:
-
-- tests.substitute.multipleReplace
-- tests.substitute.singleReplace
-- tests.substitute.substitutions
-- nixpkgs-manual
-- tests.testers.lycheeLinkCheck.network
-- tests.testers.nixosTest-example
-- tests.trivial-builders.references
-- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
-```
-error: Cannot build '/nix/store/zy5b2v4hykywx2l0pir364rdf9c5alqj-container-test-run-simple-container.drv'.
-       Reason: missing system features
-       Required features: {nixos-test, uid-range}
-```
+GitHub: https://github.com/NixOS/nixpkgs/pull/604798
+base-commit: bb7d2164ce13a0c653a5cbb36fb2c7f60f761e5d
