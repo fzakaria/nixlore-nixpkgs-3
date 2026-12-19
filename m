@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/48] staging-nixos merge for 2026-12-19
-Date: Sat, 19 Dec 2026 14:26:47 +0000
-Message-ID: <604641.merged.1797690407@nixpkgs.nixlore.dev>
-In-Reply-To: <604641@nixpkgs.nixlore.dev>
-References: <604641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pnpm_11: 11.27.0 -> 11.29.1
+Date: Sat, 19 Dec 2026 14:27:06 +0000
+Message-ID: <604673.c7868779494@nixpkgs.nixlore.dev>
+In-Reply-To: <604673@nixpkgs.nixlore.dev>
+References: <604673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604641
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604673#issuecomment-7868779494
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5698161f932b4ca48e5e13d737befded12e5910a.
+I have added gifenc used by `vencord` into our integration test. Seems like it is causing a hash miss now, as observed in https://github.com/NixOS/nixpkgs/pull/569968#issuecomment-7051192960 I think.
+
+I'll check if we can remediate this
