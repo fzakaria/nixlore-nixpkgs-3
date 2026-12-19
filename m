@@ -1,51 +1,52 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_lagrange:_2.0.5_=E2=86=92_2.0.6?=
-Date: Sat, 19 Dec 2026 08:34:39 +0000
-Message-ID: <604571.c7863961972@nixpkgs.nixlore.dev>
-In-Reply-To: <604571@nixpkgs.nixlore.dev>
-References: <604571@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_lagrange:_2.0.5_=E2=86=92_2.0.6?=
+Date: Sat, 19 Dec 2026 08:25:42 +0000
+Message-ID: <604571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604571#issuecomment-7863961972
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604571
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219082542.jvb4_HGNnwLvhCvIOJDPKPqUbGdUH1eaOsXuSezHhbs@z>
 
-## :white_check_mark: `nixpkgs-review` result
+https://github.com/skyjake/lagrange/releases/tag/v2.0.6
+https://codeberg.org/skyjake/the_Foundation/compare/v1.14.1...v1.14.3
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+## Things done
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 604571`
-Commit: [`aaab08f144291ffb734bd776f4ee91391f289652`](https://github.com/NixOS/nixpkgs/commit/aaab08f144291ffb734bd776f4ee91391f289652) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/aaab08f144291ffb734bd776f4ee91391f289652..pull/604571/head))
-Merge: [`af102c8db13b51407582ad6872e27b165ac1a855`](https://github.com/NixOS/nixpkgs/commit/af102c8db13b51407582ad6872e27b165ac1a855)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Triggered by @sikmir (688044)
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/50465150459/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 4 packages built:
-
-- sealcurses
-- the-foundation
-- lagrange
-- lagrange-tui
-
----
-### `aarch64-linux`
-:white_check_mark: 4 packages built:
-
-- sealcurses
-- the-foundation
-- lagrange-tui
-- lagrange
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 4 packages built:
-
-- lagrange
-- lagrange-tui
-- sealcurses
-- the-foundation
+GitHub: https://github.com/NixOS/nixpkgs/pull/604571
+base-commit: 7dff9d3a1db70a08a574cd870236ea38058ffc84
