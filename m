@@ -1,53 +1,48 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "Pascal Dietrich" <cameo007@mintux.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [WIP] navidromePlugins.oidc-plugin: init at 0.0.1
-Date: Sat, 19 Dec 2026 21:37:39 +0000
-Message-ID: <604810@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] WIP: navidrome: only for my testing
+Date: Sat, 19 Dec 2026 21:37:41 +0000
+Message-ID: <604810.patch.beb9cd173dac@nixpkgs.nixlore.dev>
+In-Reply-To: <604810@nixpkgs.nixlore.dev>
+References: <604810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604810/commits/beb9cd173dac8f47cb7f50f7988580e1ebbb6dba
 X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219213739.-laTx3JGeehYoLKB-96HSPSs4QYkWeMBYtu76erOCMg@z>
-
-Add the Navidrome [OIDC plugin](https://github.com/navidrome/oidc-plugin).
-It is not compatible with Navidrome 0.65.0 so we need to wait for the next release.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604810
-base-commit: 3097cba0ac7008e0236d11560539e82472810cb4
+ pkgs/by-name/na/navidrome-unwrapped/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/na/navidrome-unwrapped/package.nix b/pkgs/by-name/na/navidrome-unwrapped/package.nix
+index 644a0f68b146..e2cb0adeec23 100644
+--- a/pkgs/by-name/na/navidrome-unwrapped/package.nix
++++ b/pkgs/by-name/na/navidrome-unwrapped/package.nix
+@@ -23,14 +23,14 @@ buildGo127Module (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "navidrome";
+     repo = "navidrome";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-yJtIVKwZ9aqxjwWmSCtMQbbNggYgzHoS0xHY12PsR1M=";
++    rev = "9f47a1c";
++    hash = "sha256-rY9lm3u4WUUxR3LgC6qvgCozoRt3fM9bGEjuXzKmRsQ=";
+   };
+ 
+   strictDeps = true;
+   __structuredAttrs = true;
+ 
+-  vendorHash = "sha256-VtInoZcG4ehWW4/AcM7+4SDNxFCRPrQ8qrTfQOOFNEg=";
++  vendorHash = "sha256-ZaZNfHKehexVXU/Auosi4a/zpOeUG0Fawt6mBXsuO1c=";
+ 
+   npmRoot = "ui";
+ 
+@@ -59,6 +59,7 @@ buildGo127Module (finalAttrs: {
+   excludedPackages = [
+     "plugins"
+     "tools/ctxvariant"
++    "tools/sqltext"
+   ];
+ 
+   ldflags = [
