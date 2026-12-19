@@ -1,17 +1,23 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wordwarvi: 1.0.4-unstable-2025-08-25 -> 1.0.4-unstable-2026-11-24
-Date: Sat, 19 Dec 2026 09:18:58 +0000
-Message-ID: <602338.r6422724226@nixpkgs.nixlore.dev>
-In-Reply-To: <602338@nixpkgs.nixlore.dev>
-References: <602338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caelestia-shell: 2.5.0 -> 2.6.0
+Date: Sat, 19 Dec 2026 09:19:08 +0000
+Message-ID: <604270.c7864521209@nixpkgs.nixlore.dev>
+In-Reply-To: <604270@nixpkgs.nixlore.dev>
+References: <604270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602338#pullrequestreview-6422724226
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604270#issuecomment-7864521209
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+caelestia-cli fails to build
+```
 
-Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
+Executing pythonMetadataCheckPhase
+No package metadata was found for caelestia-cli
+This usually means that the derivation's pname does not correspond to the project name, as found on PyPI, in pyproject.toml, or in setup.{py,cfg}.
+Use the normalized name for the derivation's pname and its attribute name in python3Packages.
+See https://packaging.python.org/en/latest/specifications/name-normalization/.
+```
