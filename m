@@ -1,36 +1,49 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "vpayno" <vpayno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] electron_{43,44,45}: updates
-Date: Sat, 19 Dec 2026 17:26:52 +0000
-Message-ID: <604736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.corefreq: install module through modules_install
+Date: Sat, 19 Dec 2026 17:27:45 +0000
+Message-ID: <604737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604736
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604737
+X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219172652.z_UjTTrYQd3SUx-PCnARrmFtmhRFDLLZCSmOJtyQ1dU@z>
 
-Changelog: https://github.com/electron/electron/releases/tag/v43.10.1
-Diff: https://github.com/electron/electron/compare/refs/tags/v43.8.12...v43.10.1
-
-Changelog: https://github.com/electron/electron/releases/tag/v44.13.3
-Diff: https://github.com/electron/electron/compare/refs/tags/v44.11.5...v44.13.3
-
-Changelog: https://github.com/electron/electron/releases/tag/v45.8.2
-Diff: https://github.com/electron/electron/compare/refs/tags/v45.4.1...v45.8.2
-
+```text
+./result
+├── bin
+│   ├── corefreq-cli
+│   └── corefreqd
+└── lib
+    └── modules
+        └── 6.18.68
+            └── updates
+                └── corefreqk.ko.xz
+```
+```text
+./result
+├── bin
+│   ├── corefreq-cli
+│   └── corefreqd
+└── lib
+    └── modules
+        └── 6.18.68
+            └── updates
+                ├── corefreqk.ko.cer
+                └── corefreqk.ko.xz
+```
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
+  - [x] x86_64-linux
+  - [x] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -55,5 +68,5 @@ Diff: https://github.com/electron/electron/compare/refs/tags/v45.4.1...v45.8.2
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604736
+GitHub: https://github.com/NixOS/nixpkgs/pull/604737
 base-commit: 1f14d37e936206980fc90fefc5a2429105ac4869
