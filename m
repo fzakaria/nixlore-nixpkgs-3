@@ -1,15 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ownCloud Infinite Scale through 8.2.4 File Extension Policy Bypass via Upload-Metadata
-Date: Sat, 19 Dec 2026 23:20:06 +0000
-Message-ID: <603709.closed.1797722406@nixpkgs.nixlore.dev>
-In-Reply-To: <603709@nixpkgs.nixlore.dev>
-References: <603709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] tutanota-desktop: 375.261202.1 -> 377.261215.0
+Date: Sat, 19 Dec 2026 23:20:10 +0000
+Message-ID: <604848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603709
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604848
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Bot-based backport to `release-26.11`, triggered by a label in #604761.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604848
+base-commit: 278fc0985ac9e8660f513971a9192699f0b63dd1
