@@ -1,17 +1,22 @@
-From: "usovalx" <usovalx@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qbittorrent: trim -nox runtime closure to exclude Qt Declarative and QtSvg
-Date: Sat, 19 Dec 2026 18:41:48 +0000
-Message-ID: <604755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] rssguard: 5.3.0 -> 5.3.1, add xmpp, fix tests
+Date: Sat, 19 Dec 2026 18:44:37 +0000
+Message-ID: <604756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604755
-X-GitHub-Login: usovalx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604756
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219184148.Y-AcU--kG5LS2OnsSvAv_KDRENb6zTU0v2kLTgG5oOY@z>
 
-Shrink qbittorrent-nox runtime closure by dropping unused dependencies.
+Changelog: https://github.com/martinrotter/rssguard/releases/tag/5.3.1
+Diff: https://github.com/martinrotter/rssguard/compare/5.3.0...5.3.1
+
+- Bump to latest
+- Add XMPP support
+- Fix tests. See log: https://nixpkgs-update-logs.nixos.org/rssguard/2026-12-15.log
+- Disable update check
 
 ## Things done
 
@@ -23,8 +28,8 @@ Shrink qbittorrent-nox runtime closure by dropping unused dependencies.
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -48,5 +53,5 @@ Shrink qbittorrent-nox runtime closure by dropping unused dependencies.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604755
+GitHub: https://github.com/NixOS/nixpkgs/pull/604756
 base-commit: 00eb0a70afe85f9364f0c3785b67d7990afec555
