@@ -1,60 +1,53 @@
-From: "beviu" <beviu@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] bcachefs-tools: 1.39.7 -> 1.40.2
-Date: Sat, 19 Dec 2026 21:38:08 +0000
-Message-ID: <601905.rc4990060132@nixpkgs.nixlore.dev>
-In-Reply-To: <601905.rc4989171232@nixpkgs.nixlore.dev>
-References: <601905@nixpkgs.nixlore.dev> <601905.rc4989171232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [WIP] navidromePlugins.oidc-plugin: init at 0.0.1
+Date: Sat, 19 Dec 2026 21:37:39 +0000
+Message-ID: <604810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601905#discussion_r4990060132
-X-GitHub-Login: beviu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604810
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219213739.9vhfOw1XbqzjumFcCY__6NLR00mSRKKLsodTY8suYNg@z>
 
-> diff --git a/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix b/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix
-> @@ -16,40 +16,27 @@ stdenv.mkDerivation {
-> [...]
-> -
->    enableParallelBuilding = true;
->  
->    makeFlags = kernelModuleMakeFlags ++ [
->      "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
->      "INSTALL_MOD_PATH=${placeholder "out"}"
->      "RUST_LIB_SRC=${rustPlatform.rustLibSrc}"
-> +    "KRUSTFLAGS=--remap-path-prefix=${rustPlatform.rustLibSrc}/=/rust-lib-src/"
+Add the Navidrome [OIDC plugin](https://github.com/navidrome/oidc-plugin).
+It is not compatible with Navidrome 0.65.0 so we need to wait for the next release.
 
-It's not because [Nixpkgs' gcc uppercases hashes to break references](https://github.com/NixOS/nixpkgs/blob/87cf3eef1f9d85041ef17a2918c95b2564493696/pkgs/development/compilers/gcc/ng/common/gcc/mangle-NIX_STORE-in-__FILE__.patch).
+## Things done
 
-Those strings were already there before this PR (using `linuxPackages_latest` to test this compared to `linuxPackages_testing` above because bcachefs 1.39.7 doesn't build for Linux 7.4-rc7):
-```sh
-$ xz -d $(nix-build -A linuxPackages_latest.bcachefs)/lib/modules/7.3.9/updates/src/fs/bcachefs/bcachefs.ko.xz -c | strings | grep \/nix\/store
-/nix/store/3JF8R7V1YLQLP8JF8IYS9Y3Z4QY2DV24-linux-7.3.9-dev/lib/modules/7.3.9/source/include/linux/rhashtable.h
-/nix/store/3JF8R7V1YLQLP8JF8IYS9Y3Z4QY2DV24-linux-7.3.9-dev/lib/modules/7.3.9/source/include/linux/rhashtable.h
-/nix/store/3JF8R7V1YLQLP8JF8IYS9Y3Z4QY2DV24-linux-7.3.9-dev/lib/modules/7.3.9/source/include/linux/srcu.h
-/nix/store/3JF8R7V1YLQLP8JF8IYS9Y3Z4QY2DV24-linux-7.3.9-dev/lib/modules/7.3.9/source/include/linux/rhashtable.h
-/nix/store/3JF8R7V1YLQLP8JF8IYS9Y3Z4QY2DV24-linux-7.3.9-dev/lib/modules/7.3.9/source/include/linux/srcu.h
-/nix/store/3JF8R7V1YLQLP8JF8IYS9Y3Z4QY2DV24-linux-7.3.9-dev/lib/modules/7.3.9/source/include/linux/rhashtable.h
-/nix/store/3JF8R7V1YLQLP8JF8IYS9Y3Z4QY2DV24-linux-7.3.9-dev/lib/modules/7.3.9/source/include/linux/bvec.h
-/nix/store/3JF8R7V1YLQLP8JF8IYS9Y3Z4QY2DV24-linux-7.3.9-dev/lib/modules/7.3.9/source/include/linux/ucopysize.h
-/nix/store/3JF8R7V1YLQLP8JF8IYS9Y3Z4QY2DV24-linux-7.3.9-dev/lib/modules/7.3.9/source/include/linux/srcu.h
-/nix/store/3JF8R7V1YLQLP8JF8IYS9Y3Z4QY2DV24-linux-7.3.9-dev/lib/modules/7.3.9/source/include/linux/quota.h
-/nix/store/3JF8R7V1YLQLP8JF8IYS9Y3Z4QY2DV24-linux-7.3.9-dev/lib/modules/7.3.9/source/include/linux/ucopysize.h
-/nix/store/3JF8R7V1YLQLP8JF8IYS9Y3Z4QY2DV24-linux-7.3.9-dev/lib/modules/7.3.9/source/include/linux/generic-radix-tree.h
-/nix/store/3JF8R7V1YLQLP8JF8IYS9Y3Z4QY2DV24-linux-7.3.9-dev/lib/modules/7.3.9/source/include/linux/file_ref.h
-/nix/store/3JF8R7V1YLQLP8JF8IYS9Y3Z4QY2DV24-linux-7.3.9-dev/lib/modules/7.3.9/source/include/linux/bvec.h
-/nix/store/3JF8R7V1YLQLP8JF8IYS9Y3Z4QY2DV24-linux-7.3.9-dev/lib/modules/7.3.9/source/include/linux/bio.h
-/nix/store/3JF8R7V1YLQLP8JF8IYS9Y3Z4QY2DV24-linux-7.3.9-dev/lib/modules/7.3.9/source/include/linux/rhashtable.h
-/nix/store/3JF8R7V1YLQLP8JF8IYS9Y3Z4QY2DV24-linux-7.3.9-dev/lib/modules/7.3.9/source/include/linux/fsnotify.h
-/nix/store/3JF8R7V1YLQLP8JF8IYS9Y3Z4QY2DV24-linux-7.3.9-dev/lib/modules/7.3.9/source/include/linux/ucopysize.h
-/nix/store/3JF8R7V1YLQLP8JF8IYS9Y3Z4QY2DV24-linux-7.3.9-dev/lib/modules/7.3.9/source/include/linux/highmem.h
-/nix/store/3JF8R7V1YLQLP8JF8IYS9Y3Z4QY2DV24-linux-7.3.9-dev/lib/modules/7.3.9/source/include/linux/highmem.h
-/nix/store/3JF8R7V1YLQLP8JF8IYS9Y3Z4QY2DV24-linux-7.3.9-dev/lib/modules/7.3.9/source/include/linux/bio.h
-/nix/store/3JF8R7V1YLQLP8JF8IYS9Y3Z4QY2DV24-linux-7.3.9-dev/lib/modules/7.3.9/source/include/linux/pagemap.h
-```
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Before, they probably came from all of the object files compiled from C code. Now, they only come from the `extern.o` that contains the wrappers for Rust to be able to call C static inline functions.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Some other modules also have this. For example, I found the same strings in `openrazer`.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-Adding `KCPPFLAGS+=-fmacro-prefix-map=${kernel.dev}=/kernel/` removes the strings but I feel like this should go in common code instead like `kernelModuleMakeFlags`. What do you think?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604810
+base-commit: df6f5a57d04cdc522096c1bf0ac39ed5c1b33d8d
