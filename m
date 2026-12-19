@@ -1,15 +1,16 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ft2-clone: 2.31 -> 2.32
-Date: Sat, 19 Dec 2026 17:17:26 +0000
-Message-ID: <604104.merged.1797700646@nixpkgs.nixlore.dev>
-In-Reply-To: <604104@nixpkgs.nixlore.dev>
-References: <604104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] anomaly-hex: 3.4.0 -> 3.9.1
+Date: Sat, 19 Dec 2026 17:17:59 +0000
+Message-ID: <595970.c7871331343@nixpkgs.nixlore.dev>
+In-Reply-To: <595970@nixpkgs.nixlore.dev>
+References: <595970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604104
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595970#issuecomment-7871331343
+X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92ad8aa94b147353bf14fd7558c5851e4be01be6.
+This is a flaky upstream test. We could skip it `"--skip=local_api::text_processing::tests::a_malformed_request_is_invalid"` or keep as is 🤔 
+Claiming it's flaky, as I didn't encounter this issue once locally...
