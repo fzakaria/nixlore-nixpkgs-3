@@ -1,51 +1,70 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/55] home-assistant-custom-lovelace-modules.weather-radar-card: 4.0.0 -> 4.1.0
-Date: Sat, 19 Dec 2026 22:24:24 +0000
-Message-ID: <604828.patch.61eddd3537b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/55] python3Packages.amshan: 2.1.1 -> 2.4.0
+Date: Sat, 19 Dec 2026 22:24:25 +0000
+Message-ID: <604828.patch.281431bffb1c@nixpkgs.nixlore.dev>
 In-Reply-To: <604828@nixpkgs.nixlore.dev>
 References: <604828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/61eddd3537b472c87f40b6fa6c08afdd2b295ef8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/281431bffb1c36c919eb757ff1558a11c092e042
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219222424.AeDthv46GlSLEjxLnRhyguWxHbAyIqwSSBcnDi-JHRk@z>
 
-Diff: https://github.com/jpettitt/weather-radar-card/compare/v4.0.0...v4.1.0
-
-Changelog: https://github.com/jpettitt/weather-radar-card/blob/refs/tags/v4.1.0/CHANGELOG.md
+Diff: https://github.com/toreamun/amshan/compare/2.1.1...2.4.0
 ---
- .../custom-lovelace-modules/weather-radar-card/package.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/amshan/default.nix            | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix
-index f942a641ce09..711a901fceb8 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/python-modules/amshan/default.nix b/pkgs/development/python-modules/amshan/default.nix
+index f019474e89b4..69776e3edd87 100644
+--- a/pkgs/development/python-modules/amshan/default.nix
++++ b/pkgs/development/python-modules/amshan/default.nix
+@@ -3,36 +3,40 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   setuptools,
++  setuptools-scm,
+   construct,
+-  paho-mqtt,
+-  pyserial-asyncio,
++  hypothesis,
++  pytest-asyncio,
+   pytestCheckHook,
++  syrupy,
+ }:
  
- buildNpmPackage (finalAttrs: {
-   pname = "weather-radar-card";
--  version = "4.0.0";
-+  version = "4.1.0";
+ buildPythonPackage rec {
+   pname = "amshan";
+-  version = "2.1.1";
++  version = "2.4.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "jpettitt";
-     repo = "weather-radar-card";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bt757cl8S3rPQbZbcCj2Icxm+ojtlCeaj3xBX/j4xi8=";
-+    hash = "sha256-WLyJxhllJ/Wbe6LDOkQsq+xPR2rLrKyp82QZgbicYhE=";
+     owner = "toreamun";
+     repo = "amshan";
+     rev = version;
+-    hash = "sha256-aw0wTqb2s84STVUN55h6L926pXwaMSppBCfXZVb87w0=";
++    hash = "sha256-TuIhTQNwut0UQ/uBY0W32SeXkD0DD7Q2Cy8a0HtZ0UQ=";
    };
  
-   postPatch = ''
-@@ -23,7 +23,7 @@ buildNpmPackage (finalAttrs: {
+   build-system = [
+     setuptools
++    setuptools-scm
+   ];
  
-   npmDepsFetcherVersion = 2;
-   npmFlags = [ "--legacy-peer-deps" ];
--  npmDepsHash = "sha256-pTs3PrXipuoJWAhCFx8I/diprSkl3o0wwbQmNIkuaSE=";
-+  npmDepsHash = "sha256-3ic2FFq58f6T0FhNHFWB+sbdqx5+1MzbZ7EGxM6Vmms=";
+   dependencies = [
+     construct
+-    paho-mqtt
+-    pyserial-asyncio
+   ];
  
-   installPhase = ''
-     runHook preInstall
+   nativeCheckInputs = [
++    hypothesis
++    pytest-asyncio
+     pytestCheckHook
++    syrupy
+   ];
+ 
+   pythonImportsCheck = [ "han" ];
