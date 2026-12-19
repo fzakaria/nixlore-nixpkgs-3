@@ -1,62 +1,57 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] coolercontrol: 5.1.2 -> 5.2.1, modernize, move to `pkgs/by-name`
-Date: Sat, 19 Dec 2026 17:14:15 +0000
-Message-ID: <604733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] coolercontrol: 5.1.2 -> 5.2.1, modernize, move to `pkgs/by-name`
+Date: Sat, 19 Dec 2026 17:37:35 +0000
+Message-ID: <604733.c7871627403@nixpkgs.nixlore.dev>
+In-Reply-To: <604733@nixpkgs.nixlore.dev>
+References: <604733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604733
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604733#issuecomment-7871627403
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219171415.vY-vj-G3qOhAgs7-faEJ_N6upR0tPDogJD-O6wPMA9Y@z>
+Message-ID: <20261219173735.sdhZVYeHGmhcOZFAnw3ei1BrBDP9K14MUBy8jEyE1LY@z>
 
-Changelog: https://gitlab.com/coolercontrol/coolercontrol/-/releases/5.2.1
-Diff: https://gitlab.com/coolercontrol/coolercontrol/-/compare/5.1.2...5.2.1
+## :white_check_mark: `nixpkgs-review` result
 
-- Bump to latest
-- Modernize, add update script
-- Rename, move to pkgs/by-name
-- Add test, man pages, version check
-- Remove hardcoded parts in module, add gui option
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
 
-## LLM Disclosure
-I used Claude Code for overall refactoring and to create/evaluate the test.
+Command: `nixpkgs-review pr 604733`
+Commit: [`f2eb79cc442e965d918e29e821d76cb74be72524`](https://github.com/NixOS/nixpkgs/commit/f2eb79cc442e965d918e29e821d76cb74be72524) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f2eb79cc442e965d918e29e821d76cb74be72524..pull/604733/head))
+Merge: [`6ce83b94301d0e71d4485582282bb5f87f38cf40`](https://github.com/NixOS/nixpkgs/commit/6ce83b94301d0e71d4485582282bb5f87f38cf40)
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/50516098519/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604733
-base-commit: 442b06996f01d98cd590518ff04bddbfd1cbee3f
+### `x86_64-linux`
+:fast_forward: 3 packages present in ofBorgs evaluation, but not found in the checkout:
+
+- coolercontrol.coolercontrol-gui
+- coolercontrol.coolercontrold
+- coolercontrol.coolercontrol-ui-data
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:white_check_mark: 2 packages built:
+
+- coolercontrol-gui
+- coolercontrold
+
+---
+### `aarch64-linux`
+:fast_forward: 3 packages present in ofBorgs evaluation, but not found in the checkout:
+
+- coolercontrol.coolercontrol-ui-data
+- coolercontrol.coolercontrold
+- coolercontrol.coolercontrol-gui
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:white_check_mark: 2 packages built:
+
+- coolercontrol-gui
+- coolercontrold
