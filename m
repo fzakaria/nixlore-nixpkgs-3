@@ -1,30 +1,42 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-cpp: 2.44.0 -> 3.15.0
-Date: Mon, 14 Dec 2026 13:21:20 +0000
-Message-ID: <492506.rc4913604682@nixpkgs.nixlore.dev>
-In-Reply-To: <492506.rc4900290343@nixpkgs.nixlore.dev>
-References: <492506@nixpkgs.nixlore.dev> <492506.rc4900290343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: 2.34.0 -> 2.35.1
+Date: Sat, 19 Dec 2026 11:28:43 +0000
+Message-ID: <604531.c7866159031@nixpkgs.nixlore.dev>
+In-Reply-To: <604531@nixpkgs.nixlore.dev>
+References: <604531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492506#discussion_r4913604682
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604531#issuecomment-7866159031
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214132120.EFAn71I_iTFNcRj4bCv8JckU-qT6cO0T-GQT-APEYZQ@z>
 
-> diff --git a/pkgs/by-name/go/google-cloud-cpp/package.nix b/pkgs/by-name/go/google-cloud-cpp/package.nix
-> @@ -74,14 +61,19 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +  ];
-> +
-> +  propagatedBuildInputs = [
-> +    abseil-cpp
->      crc32c
->      (curl.override { inherit openssl; })
->      grpc
-> +    gtest
+## :x: `nixpkgs-review` result
 
-gtest is here because google-cloud-cpp installs and exports its mock target: https://github.com/googleapis/google-cloud-cpp/blob/v3.14.2/google/cloud/google_cloud_cpp_common.cmake#L288-L290
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
 
-gbenchmark is in `buildInputs` because we always build the tests and benchmarks, even when `doCheck = false;`. We do that to catch compile / link errors.
+Command: `nixpkgs-review pr 604531`
+Commit: [`3c23032fcb24a4bbf8aab5c01b1c341ef79f6e39`](https://github.com/NixOS/nixpkgs/commit/3c23032fcb24a4bbf8aab5c01b1c341ef79f6e39) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3c23032fcb24a4bbf8aab5c01b1c341ef79f6e39..pull/604531/head))
+Merge: [`114aa0488e5bfa6a42198f3c4bb8511982b1d82d`](https://github.com/NixOS/nixpkgs/commit/114aa0488e5bfa6a42198f3c4bb8511982b1d82d)
+
+Triggered by @chvp (42220376)
+Logs: https://github.com/chvp/nixpkgs-review-gha/actions/runs/50481451423/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- teams-for-linux
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- teams-for-linux
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- teams-for-linux
