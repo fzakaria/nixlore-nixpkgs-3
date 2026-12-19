@@ -1,77 +1,57 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tock: 2.1.0 -> 2.5.0
-Date: Sun, 29 Nov 2026 00:09:37 +0000
-Message-ID: <594745.c7247916786@nixpkgs.nixlore.dev>
-In-Reply-To: <594745@nixpkgs.nixlore.dev>
-References: <594745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia-persistenced: use the platform's container loader
+Date: Sat, 19 Dec 2026 13:20:12 +0000
+Message-ID: <604654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594745#issuecomment-7247916786
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604654
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261129000937.Z6lxotGQwVP0novJPZOrpgIso7wg0NBmZg7ogBM_Tf0@z>
 
-## :white_check_mark: `nixpkgs-review` result
+The copy of `nvidia-persistenced` saved in `$out/origBin` for mounting in
+containers had its ELF interpreter pinned to `/lib64/ld-linux-x86-64.so.2`,
+which cannot run on `aarch64-linux`.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+This PR selects `/lib64/ld-linux-x86-64.so.2` on `x86_64` and
+`/lib/ld-linux-aarch64.so.1` on `aarch64`, and throws an explicit error for
+other platforms.
 
-Command: `nixpkgs-review pr 594745`
-Commit: [`b15d04f552f99124eadfe71ccdab5511eea0059d`](https://github.com/NixOS/nixpkgs/commit/b15d04f552f99124eadfe71ccdab5511eea0059d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b15d04f552f99124eadfe71ccdab5511eea0059d..pull/594745/head))
-Merge: [`f783c640ac008cddff52b6b78a1a1bab0bf3af58`](https://github.com/NixOS/nixpkgs/commit/f783c640ac008cddff52b6b78a1a1bab0bf3af58)
+## Things done
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46204099046/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Download packages from cache:
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/ffjp0yrpgif5gf9pid6vy4vvk9c934m6-tock-2.3.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/iyp939il4ms9bk1949j6jbv0ly2kgkaq-tock-2.3.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/f9cr5cazjynlfvlxp1nf6iaa1hq24452-tock-2.3.0
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tock
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tock
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- tock
+GitHub: https://github.com/NixOS/nixpkgs/pull/604654
+base-commit: cd566f95f57bf26ed14ec9d140e5ca45eeec0400
