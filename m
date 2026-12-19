@@ -1,84 +1,67 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/31] ocamlPackages.camlidl: enable strictDeps, structuredAttrs, modernize
-Date: Sat, 19 Dec 2026 22:52:32 +0000
-Message-ID: <604836.patch.1a64fb0bf1eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/31] ocamlPackages.ocamlscript: enable strictDeps, structuredAttrs, modernize
+Date: Sat, 19 Dec 2026 22:52:33 +0000
+Message-ID: <604836.patch.2da26d713db9@nixpkgs.nixlore.dev>
 In-Reply-To: <604836@nixpkgs.nixlore.dev>
 References: <604836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604836/commits/1a64fb0bf1eb0e1153eda7a83e0bb86202bd8507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604836/commits/2da26d713db91f37e7feabeb6cb091f3c5582713
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219225232.39gy8r5snQHezPqmA40zz4I3vnnXwshzF2F3uIefYOE@z>
+Message-ID: <20261219225233.mwpyaLi_4lYNbQpVztJYEE31kvnGhOw_EkbuAOivpi4@z>
 
 ---
- .../tools/ocaml/camlidl/default.nix           | 20 +++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+ .../development/tools/ocaml/ocamlscript/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/ocaml/camlidl/default.nix b/pkgs/development/tools/ocaml/camlidl/default.nix
-index 4897a9b597cd..f2af8f3b3011 100644
---- a/pkgs/development/tools/ocaml/camlidl/default.nix
-+++ b/pkgs/development/tools/ocaml/camlidl/default.nix
-@@ -6,28 +6,30 @@
-   writeText,
+diff --git a/pkgs/development/tools/ocaml/ocamlscript/default.nix b/pkgs/development/tools/ocaml/ocamlscript/default.nix
+index 0c2084630dee..f313bca33520 100644
+--- a/pkgs/development/tools/ocaml/ocamlscript/default.nix
++++ b/pkgs/development/tools/ocaml/ocamlscript/default.nix
+@@ -6,13 +6,14 @@
+   findlib,
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "ocaml${ocaml.version}-camlidl";
-   version = "1.12";
- 
+   pname = "ocaml${ocaml.version}-ocamlscript";
+   version = "3.0.0";
++
    src = fetchFromGitHub {
-     owner = "xavierleroy";
-     repo = "camlidl";
--    rev = "camlidl112";
-+    tag = "camlidl112";
-     hash = "sha256-ONPQMDFaU2OzFa5jgMVKx+ZRKk8ZgBZyk42vDvbM7E0=";
+     owner = "mjambon";
+     repo = "ocamlscript";
+-    rev = "v${version}";
++    tag = "v${finalAttrs.version}";
+     sha256 = "sha256:10xz8jknlmcgnf233nahd04q98ijnxpijhpvb8hl7sv94dgkvpql";
    };
  
-   nativeBuildInputs = [ ocaml ];
+@@ -21,6 +22,8 @@ stdenv.mkDerivation rec {
+     findlib
+   ];
  
 +  strictDeps = true;
 +
-   # build fails otherwise
-   enableParallelBuilding = false;
+   patches = [ ./Makefile.patch ];
  
-   preBuild = ''
-     mv config/Makefile.unix config/Makefile
--    substituteInPlace config/Makefile --replace BINDIR=/usr/local/bin BINDIR=$out
--    substituteInPlace config/Makefile --replace 'OCAMLLIB=$(shell $(OCAMLC) -where)' OCAMLLIB=$out/lib/ocaml/${ocaml.version}/site-lib/camlidl
--    substituteInPlace config/Makefile --replace CPP=cpp CPP=${stdenv.cc}/bin/cpp
--    substituteInPlace lib/Makefile --replace '$(OCAMLLIB)/Makefile.config' "${ocaml}/lib/ocaml/Makefile.config"
-+    substituteInPlace config/Makefile --replace-fail BINDIR=/usr/local/bin BINDIR=$out
-+    substituteInPlace config/Makefile --replace-fail 'OCAMLLIB=$(shell $(OCAMLC) -where)' OCAMLLIB=$out/lib/ocaml/${ocaml.version}/site-lib/camlidl
-+    substituteInPlace config/Makefile --replace-fail CPP=cpp CPP=${stdenv.cc}/bin/cpp
-+    substituteInPlace lib/Makefile --replace-fail '$(OCAMLLIB)/Makefile.config' "${ocaml}/lib/ocaml/Makefile.config"
-     mkdir -p $out/lib/ocaml/${ocaml.version}/site-lib/camlidl/caml
-     mkdir -p $out/lib/ocaml/${ocaml.version}/site-lib/camlidl/stublibs
-   '';
-@@ -36,7 +38,7 @@ stdenv.mkDerivation rec {
-     cat >$out/lib/ocaml/${ocaml.version}/site-lib/camlidl/META <<EOF
-     # Courtesy of GODI
-     description = "Stub generator"
--    version = "${version}"
-+    version = "${finalAttrs.version}"
-     archive(byte) = "com.cma"
-     archive(native) = "com.cmxa"
-     EOF
-@@ -49,6 +51,8 @@ stdenv.mkDerivation rec {
-     export NIX_LDFLAGS+=" -L $1/lib/ocaml/${ocaml.version}/site-lib/camlidl"
-   '';
+   buildFlags = [ "PREFIX=$(out)" ];
+@@ -29,8 +32,10 @@ stdenv.mkDerivation rec {
+   preInstall = "mkdir -p $out/bin";
+   createFindlibDestdir = true;
  
 +  __structuredAttrs = true;
 +
    meta = {
-     description = "Stub code generator and COM binding for Objective Caml";
-     mainProgram = "camlidl";
-@@ -57,4 +61,4 @@ stdenv.mkDerivation rec {
-     maintainers = [ lib.maintainers.roconnor ];
-     broken = !(lib.versionAtLeast ocaml.version "4.03");
+-    inherit (src.meta) homepage;
++    inherit (finalAttrs.src.meta) homepage;
+     license = lib.licenses.boost;
+     inherit (ocaml.meta) platforms;
+     description = "Natively-compiled OCaml scripts";
+@@ -38,4 +43,4 @@ stdenv.mkDerivation rec {
+     mainProgram = "ocamlscript";
+     broken = !(lib.versionAtLeast ocaml.version "4.08");
    };
 -}
 +})
