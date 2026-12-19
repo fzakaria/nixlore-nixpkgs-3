@@ -11,5 +11,8 @@ X-GitHub-Login: cevheri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219140657.QB4g6z0Ps4oscWpQfzP16aqPxt7X_T5W2M04tfUCFJw@z>
 
 2.4.0 is out, could you bump the PR to it before merge? Running `update.py` should only change `sources.json`: the launcher is identical between 2.3.0 and 2.4.0, so the three `--replace-fail` patterns still match. For context, the Node.js fix in 2.4.0 does not affect this package since it runs on `nodejs_24`; the bump is just so the package starts at the current release. I will re-approve after the update.
+
+To be clear, the bump is not a blocker: if a committer is ready to merge at 2.3.0, that is fine, and the update script can take it to 2.4.0 afterwards.
