@@ -1,55 +1,26 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] linux_xanmod, linux_xanmod_latest: 2026-12-19
-Date: Sat, 19 Dec 2026 21:08:00 +0000
-Message-ID: <604799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell.packages.{ghc96,ghc98}.haskell-language-server: fix build with strictDeps
+Date: Sat, 19 Dec 2026 21:16:52 +0000
+Message-ID: <604803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604799
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604803
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219210800.Pt6eZ5Ruj6m8iR2SjlTY6ioi6vSr5SFl257uFmWHgFw@z>
+Message-ID: <20261219211652.YqZkoKZobRbKB4uk0oPHAeL3ZG2VLWmQboIDLtGu_6k@z>
 
-## Changes
+markdown-unlit is a build tool *as well as* a dependency:
 
-- **linux_xanmod (lts):**
-  - 6.18.68 -> 6.18.69
-    - Changelog: https://dl.xanmod.org/changelog/6.18/ChangeLog-6.18.69-xanmod1.gz
-    - Diff: https://gitlab.com/xanmod/linux/-/compare/6.18.68-xanmod1..6.18.69-xanmod1?from_project_id=51590166
-
-  - 6.18.69 -> 6.18.69-xanmod2
-    - Changelog: https://dl.xanmod.org/changelog/6.18/ChangeLog-6.18.69-xanmod2.gz
-    - Diff: https://gitlab.com/xanmod/linux/-/compare/6.18.69-xanmod1..6.18.69-xanmod2?from_project_id=51590166
-
-- **linux_xanmod_latest (main):**
-	- 7.3.9 -> 7.3.10
-	  - Changelog: https://dl.xanmod.org/changelog/7.3/ChangeLog-7.3.10-xanmod1.gz
-	  - Diff: https://gitlab.com/xanmod/linux/-/compare/7.3.9-xanmod1..7.3.10-xanmod1?from_project_id=51590166
-
-	- 7.3.10 -> 7.3.10-xanmod2
-	  - Changelog: https://dl.xanmod.org/changelog/7.3/ChangeLog-7.3.10-xanmod2.gz
-	  - Diff: https://gitlab.com/xanmod/linux/-/compare/7.3.10-xanmod1..7.3.10-xanmod2?from_project_id=51590166
+https://github.com/haskell/haskell-language-server/blob/18d797fd4420fcdee9c94dd7154dc7b01574484c/haskell-language-server.cabal#L2493-L2503
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+  - [x] x86_64-linux
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
@@ -66,5 +37,5 @@ Message-ID: <20261219210800.Pt6eZ5Ruj6m8iR2SjlTY6ioi6vSr5SFl257uFmWHgFw@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604799
-base-commit: d91a1ac75a1cbfd9cd993a73e609c405935c6e2e
+GitHub: https://github.com/NixOS/nixpkgs/pull/604803
+base-commit: dcf795ac1b32794cda02af8a8551aa2f346de21d
