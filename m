@@ -1,48 +1,57 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] unixbench: enable strictDeps and structuredAttrs
-Date: Mon, 21 Dec 2026 12:52:36 +0000
-Message-ID: <605511.patch.c11c2382a1fc@nixpkgs.nixlore.dev>
-In-Reply-To: <605511@nixpkgs.nixlore.dev>
-References: <605511@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/22] ocamlPackages.*: prepare to enable structuredAttrs for builders
+Date: Sat, 19 Dec 2026 22:52:13 +0000
+Message-ID: <604836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605511/commits/c11c2382a1fca050f3f5cf05540ebcd2e63806d1
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604836
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219225213.wyTMfsRHCxpOoyXVIWZdH5vMQUcVfbIfWNj2uJOYnz8@z>
 
-Assisted-by: T3 Code (Claude Opus 5.5)
+Fixes packages that will break with `strictDeps`/`structuredAttrs` (only `mkDerivation` needs `strictDeps`, the ocaml builders already have it).
+Also manually migrates packages to `__strucuturedAttrs` that don't have identical CA hashes.
+
+Ideally, after this, the ocaml builders should be able to enable `structuredAttrs` without any changes to CA hashes.
+
+Work in progress, needs a dozen or so more fixups.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/un/unixbench/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/by-name/un/unixbench/package.nix b/pkgs/by-name/un/unixbench/package.nix
-index 04d20b10bb44..10314efff45d 100644
---- a/pkgs/by-name/un/unixbench/package.nix
-+++ b/pkgs/by-name/un/unixbench/package.nix
-@@ -5,6 +5,7 @@
-   makeWrapper,
-   pandoc,
-   installShellFiles,
-+  bashNonInteractive,
-   perl,
-   libxext,
-   libx11,
-@@ -46,6 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail @coreutils@ "${coreutils}"
-   '';
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-   nativeBuildInputs = [
-     makeWrapper
-     pandoc
-@@ -53,6 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    bashNonInteractive # Shebangs of pgms/multi.sh and pgms/tst.sh
-     perl
-   ]
-   ++ lib.optionals withGL [
+GitHub: https://github.com/NixOS/nixpkgs/pull/604836
+base-commit: 4f72656263c50237961545512766342b296648a3
