@@ -1,32 +1,31 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "winnpixie" <winnpixie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rgx: 0.14.3 -> 0.14.5
-Date: Wed, 16 Dec 2026 18:45:33 +0000
-Message-ID: <603339@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] fix(help): Update [matrix] room #nix -> #users
+Date: Sat, 19 Dec 2026 09:43:58 +0000
+Message-ID: <604584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603339
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604584
+X-GitHub-Login: winnpixie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216184533.vkabIzJsYoRhf4qc5z_CUNHh3VpeUZy9larQwGMhUHE@z>
+Message-ID: <20261219094358.96PhsOAi93Nf608YQBSmqrOwORVHhhtArqQfqCZocZc@z>
 
-Update rgx to v0.14.5
+nixos/docs: refactor
 
-[Changelog v0.14.4](https://github.com/brevity1swos/rgx/releases/tag/v0.14.4)
-[Changelog v0.14.5](https://github.com/brevity1swos/rgx/releases/tag/v0.14.5)
-Diff: [https://github.com/brevity1swos/rgx/compare/v0.14.3...v0.14.5](https://github.com/brevity1swos/rgx/compare/v0.14.3...v0.14.5)
+Replaces seemingly broken `#nix:nixos.org` [matrix] room link with `#users:nixos.org`.
+Also replaces said room link in `.github/STALE-BOT.md`
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -52,5 +51,5 @@ Diff: [https://github.com/brevity1swos/rgx/compare/v0.14.3...v0.14.5](https://gi
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603339
-base-commit: 3e4d0366626316f2af05f5ffd47e8dd306f2a9d4
+GitHub: https://github.com/NixOS/nixpkgs/pull/604584
+base-commit: d01643fb83168b02543224cc8590e07f88574687
