@@ -1,31 +1,53 @@
-From: "vorburger" <vorburger@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discussion about the use of `sudo` and `--use-remote-sudo` with `nixos-rebuild` (`switch`)
-Date: Sat, 19 Dec 2026 18:01:08 +0000
-Message-ID: <381814.c7871981780@nixpkgs.nixlore.dev>
-In-Reply-To: <381814@nixpkgs.nixlore.dev>
-References: <381814@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] backlog-md: init at 2.0.0
+Date: Sat, 19 Dec 2026 17:55:39 +0000
+Message-ID: <604743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381814#issuecomment-7871981780
-X-GitHub-Login: vorburger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604743
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219175539.hqjIm23jPSgYrAoS6865Yq5zLBV-wuphsTx5one8on4@z>
 
-@thiagokokada I agree with the distinction you're making:
 
-We could simply leave channel-based setups unchanged, at least for now - yet still improve things for Flake-based systems already?
+Adds [Backlog.md](https://github.com/MrLesk/Backlog.md) 2.0.0, a Markdown-native task management CLI with TUI and local web UI.
 
-IMHO, for flake-based systems, `--sudo` really should be recommended, as it avoids confusion between `root` and the invoking user.
+## Things done
 
-This is because pain points with `sudo nixos-rebuild switch --flake .` include:
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-1. It evaluates the flake as `root`, ignoring the invoking user's `~/.config/nix/nix.conf`, eval cache, and `~/.local/share/nix/trusted-settings.json`.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-1. It for me triggered repeated `nixConfig` trust prompts — twice in a row with `reexec` [quite possibly related because I actually use [Lix](https://lix.systems); but the principle probably still applies, whatever implementation one uses], even for settings already matching /etc/nix/nix.conf).
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-1. Might hit Git `detected dubious ownership` on user-owned flake repos and leave root-owned artifacts (like `result` symlink, `flake.lock`, `/root/.cache/nix`).
-
-1. More and perhaps most importantly, evaluates arbitrary Nix expressions as `root` unnecessarily when `--sudo` limits elevation to profile switching and `switch-to-configuration`.
-
-I'll raise a PR suggesting a small improvement to make it print a warning.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604743
+base-commit: 9511b5a9f4ecaf4f9fb171e6e3d15e12ffdc5b0e
