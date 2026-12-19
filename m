@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.dream-html: 3.11.2 -> 4.0.0
-Date: Sat, 19 Dec 2026 22:55:28 +0000
-Message-ID: <567608.closed.1797720928@nixpkgs.nixlore.dev>
-In-Reply-To: <567608@nixpkgs.nixlore.dev>
-References: <567608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pnpm_11: 11.27.0 -> 11.29.1
+Date: Sat, 19 Dec 2026 22:55:30 +0000
+Message-ID: <604673.c7876220725@nixpkgs.nixlore.dev>
+In-Reply-To: <604673@nixpkgs.nixlore.dev>
+References: <604673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567608
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604673#issuecomment-7876220725
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Currently running nixpkgs-review with invalidated fetcher derivation hashes for all fetchers. This includes a partial set of the fixups from #569968
