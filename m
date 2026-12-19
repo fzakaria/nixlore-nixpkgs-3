@@ -1,45 +1,42 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/grub: fix the EFI tests on aarch64 and read the menu as linear text
-Date: Fri, 28 Aug 2026 01:10:52 +0000
-Message-ID: <557215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] geetree: init at 0.10.0
+Date: Sat, 19 Dec 2026 12:18:36 +0000
+Message-ID: <604622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557215
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604622
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260828011052.DCv0RxveB_6DiPjO-299_cEnRGO6B7bGaWtbAH4rU1U@z>
+Message-ID: <20261219121836.ZQJ_urXkJLUMXEzC-B6SLGLe9dSnKkAag0xeFZ6FoEM@z>
 
-While reviewing https://github.com/NixOS/nixpkgs/pull/481112 I noticed many GRUB failures, all of which were just test bugs:
+https://geetree.app/
 
-* switch the terminal type to "dumb", so it renders plainly on qemu stdout, rather than outputting GRUB's terminal escape characters
-* use `serial_efi0` on EFI GRUB tests, so aarch64-linux EFI GRUB tests print correctly
-
-Assisted-by: Antigravity 1.5.3 (Gemini Helium)\
+The perfect match for nixpkgs.
 
 ## Things done
 
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
+- [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
+- [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
 [nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
 [CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
@@ -49,7 +46,9 @@ Assisted-by: Antigravity 1.5.3 (Gemini Helium)\
 [nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
 [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557215
-base-commit: 603b740e0219e141ca7798a62eb1e0141d26c64e
+GitHub: https://github.com/NixOS/nixpkgs/pull/604622
+base-commit: 92ffeac9a0b90dfa312e7d57de339dd396c0f14b
