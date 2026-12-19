@@ -1,61 +1,42 @@
-From: "vpayno" <vpayno@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.corefreq: install module through modules_install
-Date: Sat, 19 Dec 2026 21:05:32 +0000
-Message-ID: <604737.c7874696601@nixpkgs.nixlore.dev>
-In-Reply-To: <604737@nixpkgs.nixlore.dev>
-References: <604737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell.compiler.ghcHEAD: 10.1.20260810 -> 10.1.20261219
+Date: Sat, 19 Dec 2026 19:29:15 +0000
+Message-ID: <604765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604737#issuecomment-7874696601
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604765
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219192915.5wVyuyeFCjhL0jYsw7HVf5_OPmYsWUjMN7WIAUf9Kz0@z>
 
-## `nixpkgs-review` result
+Hoping this fixes `pkgsCross.ghcjs.haskell.packages.ghcHEAD.ghc`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 604737`
-Commit: `0956fec2ac096a5545356ff82052d6620d0a54c0`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin (`Cabal-3.16-paths-fix-cycle-aarch64-darwin.patch` fails to apply)
+  - [x] pkgsCross.ghcjs.haskell.packages.ghcHEAD
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ❌ 1 package failed to build:
-
-- linuxKernel.packages.linux_6_6.corefreq
-
-  ✅ 7 packages built:
-
-- linuxKernel.packages.linux_6_1.corefreq
-- linuxKernel.packages.linux_6_12.corefreq
-- linuxPackages.corefreq (linuxKernel.packages.linux_6_18.corefreq)
-- linuxPackages_latest.corefreq (linuxKernel.packages.linux_7_3.corefreq)
-- linuxPackages_xanmod.corefreq (linuxKernel.packages.linux_xanmod.corefreq)
-- linuxPackages_xanmod_latest.corefreq (linuxKernel.packages.linux_xanmod_latest.corefreq, linuxPackages_xanmod_stable.corefreq)
-- linuxPackages_zen.corefreq (linuxKernel.packages.linux_zen.corefreq)
-
----
-
-linuxKernel.packages.linux_6_6.corefreq
-<pre>  MD [build/module]
-  LN [build/Makefile]
-  LN [build/module/corefreqk.c]
-  CC [build/corefreqd.o]
-  CC [build/corefreqm.o]
-  LD [build/corefreqd]
-  CC [build/corefreq-cli.o]
-  CC [build/corefreq-ui.o]
-  CC [build/corefreq-cli-rsc.o]
-  CC [build/corefreq-cli-json.o]
-  CC [build/corefreq-cli-extra.o]
-  LD [build/corefreq-cli]
-  CC [M]  /build/source/build/module/corefreqk.o
-/build/source/build/module/corefreqk.c:527:35: error: initialization of &#x27;void (*)(struct cpufreq_policy *)&#x27; from incompatible pointer type &#x27;int (*)(struct cpufreq_policy *)&#x27; [8;;https://gcc.gnu.org/onlinedocs/gcc-16.2.0/gcc/Warning-Options.html#index-Wincompatible-pointer-types-Wincompatible-pointer-types8;;]
-  527 |                         .exit   = CoreFreqK_Policy_Exit,
-      |                                   ^~~~~~~~~~~~~~~~~~~~~
-compilation terminated due to -Wfatal-errors.
-make[2]: *** [/nix/store/bfh8fx1sa4cd7mm7sw6vy6msw0vj80rp-linux-6.6.166-dev/lib/modules/6.6.166/source/scripts/Makefile.build:243: /build/source/build/module/corefreqk.o] Error 1
-make[1]: *** [/nix/store/bfh8fx1sa4cd7mm7sw6vy6msw0vj80rp-linux-6.6.166-dev/lib/modules/6.6.166/source/Makefile:1948: /build/source/build] Error 2
-make: *** [Makefile:182: build/corefreqk.ko] Error 2</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/604765
+base-commit: 31c279f302c57b68af94d7986a788eb68cd64cf6
