@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python3Packages.types-markdown: 3.11.4.20261206 -> 3.11.4.20261217
-Date: Sat, 19 Dec 2026 09:40:05 +0000
-Message-ID: <604580.patch.505b29a03270@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] augustus-go: 0.14.68 -> 0.17.0
+Date: Sat, 19 Dec 2026 09:40:06 +0000
+Message-ID: <604580.patch.fba2299611b9@nixpkgs.nixlore.dev>
 In-Reply-To: <604580@nixpkgs.nixlore.dev>
 References: <604580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/505b29a03270acd9e67e8fbefa72b417ffcde3ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/fba2299611b9c89f2e44263c9bc661dcdf87a0a4
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/types-markdown/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/au/augustus-go/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/types-markdown/default.nix b/pkgs/development/python-modules/types-markdown/default.nix
-index 46806355cc04..d3973fb03c7b 100644
---- a/pkgs/development/python-modules/types-markdown/default.nix
-+++ b/pkgs/development/python-modules/types-markdown/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/by-name/au/augustus-go/package.nix b/pkgs/by-name/au/augustus-go/package.nix
+index ec3176ab950c..5668077a1d2e 100644
+--- a/pkgs/by-name/au/augustus-go/package.nix
++++ b/pkgs/by-name/au/augustus-go/package.nix
+@@ -7,16 +7,16 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "types-markdown";
--  version = "3.11.4.20261206";
-+  version = "3.11.4.20261217";
-   pyproject = true;
+ buildGo127Module (finalAttrs: {
+   pname = "augustus-go";
+-  version = "0.14.68";
++  version = "0.17.0";
  
-   src = fetchPypi {
-     pname = "types_markdown";
-     inherit (finalAttrs) version;
--    hash = "sha256-vMSVKWJYc2/Gat47VcwXkauCNNPegnJSTCUoFHIsUrw=";
-+    hash = "sha256-lJwN0zk/ZFMUp1ryq30Glha3fYun2yVA8GYYXwKSDAY=";
+   src = fetchFromGitHub {
+     owner = "praetorian-inc";
+     repo = "augustus";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Ms+jyV9KwBavCLjHFg/3167QKBlrXFWXoZBU6/VJrzs=";
++    hash = "sha256-Hy1wU+poCxyRAKnDVhvLPY/2NDOpOtaG9h1+I/d1N7o=";
    };
  
-   build-system = [ setuptools ];
+-  vendorHash = "sha256-51h+WNPJMo4GNIhrObGZ51IevENPLW/ukx1Sw7ikGH8=";
++  vendorHash = "sha256-Ni7pSiOZN1PxDpHRPPz0KY7Pga/q6YakObflP1ifsrM=";
+ 
+   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
+ 
