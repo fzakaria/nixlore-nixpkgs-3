@@ -1,57 +1,71 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rssguard: 5.3.0 -> 5.3.1, add xmpp, fix tests
-Date: Sat, 19 Dec 2026 18:44:37 +0000
-Message-ID: <604756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rssguard: 5.3.0 -> 5.3.1
+Date: Sat, 19 Dec 2026 18:44:38 +0000
+Message-ID: <604756.patch.be0fa8b1fee4@nixpkgs.nixlore.dev>
+In-Reply-To: <604756@nixpkgs.nixlore.dev>
+References: <604756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604756/commits/be0fa8b1fee4dadbe99e40fba977c0067f0facc5
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/martinrotter/rssguard/releases/tag/5.3.1
 Diff: https://github.com/martinrotter/rssguard/compare/5.3.0...5.3.1
 
-- Bump to latest
-- Add XMPP support
-- Fix tests. See log: https://nixpkgs-update-logs.nixos.org/rssguard/2026-12-15.log
-- Disable update check
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://github.com/martinrotter/rssguard/releases/tag/5.3.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604756
-base-commit: 00eb0a70afe85f9364f0c3785b67d7990afec555
+ pkgs/by-name/rs/rssguard/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/rs/rssguard/package.nix b/pkgs/by-name/rs/rssguard/package.nix
+index 0115b3bc7c9b..e5bb3fd71e83 100644
+--- a/pkgs/by-name/rs/rssguard/package.nix
++++ b/pkgs/by-name/rs/rssguard/package.nix
+@@ -9,6 +9,7 @@
+   mpv-unwrapped,
+   nix-update-script,
+   qt6,
++  tzdata,
+   versionCheckHook,
+   wrapGAppsHook4,
+   writableTmpDirAsHomeHook,
+@@ -17,7 +18,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rssguard";
+-  version = "5.3.0";
++  version = "5.3.1";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -26,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "martinrotter";
+     repo = "rssguard";
+     tag = finalAttrs.version;
+-    hash = "sha256-7ek0pISGqBfnhNjykJ6rdgmvlrP3SibjvDAQQ3TRbkg=";
++    hash = "sha256-3gdDiq/OkTL0wxTwwiP6jMrB8fis4b8Mo0/LCitaS38=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -95,6 +96,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   # App-level tests segfault on darwin
+   doCheck = !stdenv.hostPlatform.isDarwin;
++  # calendar tests need time zone data
++  preCheck = ''
++    export TZDIR=${tzdata}/share/zoneinfo
++  '';
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   versionCheckKeepEnvironment = "HOME QT_QPA_PLATFORM";
+@@ -107,7 +112,7 @@ stdenv.mkDerivation (finalAttrs: {
+       pname = "rssguard-article-extractor";
+       inherit (finalAttrs) version src;
+       modRoot = "resources/scripts/standalone/article-extractor";
+-      hash = "sha256-ZIiz6iOQ8twqMCLGTXB02mnraJ9ub1bn3otg5h6yQQM=";
++      hash = "sha256-mPDbd7OCzFo9yugpzpkT4yMDekieOoyOiTV+leHWqfw=";
+     };
+     updateScript = nix-update-script { };
+   };
