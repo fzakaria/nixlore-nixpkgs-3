@@ -1,64 +1,17 @@
-From: "PhiliPdB" <phlpdbrn@gmail.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rapidraw: 1.7.3 -> 1.7.4
-Date: Sat, 19 Dec 2026 11:04:12 +0000
-Message-ID: <604608.patch.f956b8e82ccb@nixpkgs.nixlore.dev>
-In-Reply-To: <604608@nixpkgs.nixlore.dev>
-References: <604608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] haproxy: 3.5.0 -> 3.5.1
+Date: Sat, 19 Dec 2026 11:08:07 +0000
+Message-ID: <604603.r6423138847@nixpkgs.nixlore.dev>
+In-Reply-To: <604603@nixpkgs.nixlore.dev>
+References: <604603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604608/commits/f956b8e82ccb57526d3e37510627a9d0ef75a05d
-X-GitHub-Login: PhiliPdB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604603#pullrequestreview-6423138847
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/CyberTimon/RapidRAW/releases/tag/v1.7.4
----
- pkgs/by-name/ra/rapidraw/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ra/rapidraw/package.nix b/pkgs/by-name/ra/rapidraw/package.nix
-index 56e4e2774d7e..17ef69ee48f3 100644
---- a/pkgs/by-name/ra/rapidraw/package.nix
-+++ b/pkgs/by-name/ra/rapidraw/package.nix
-@@ -37,6 +37,7 @@
-   gvfs,
-   libheif,
-   libgphoto2,
-+  sqlite,
-   ffmpeg_9,
-   glib-networking,
-   nodejs_24,
-@@ -61,20 +62,20 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rapidraw";
--  version = "1.7.3";
-+  version = "1.7.4";
- 
-   src = fetchFromGitHub {
-     owner = "CyberTimon";
-     repo = "RapidRAW";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pbnXF6aCZlHL1EG7OtHMxA2uu7lD3t9Xe/meaBU/9B4=";
-+    hash = "sha256-lWKSjZVcBrYAff8FvS+368GziNh2NmFImeCGkKJ4vIw=";
-   };
- 
--  cargoHash = "sha256-JRq7IdNsrL+vpVP23Q/ONDFgBVm4T+79+DbW/OaVYB8=";
-+  cargoHash = "sha256-iQPyA1Qtk1Nq2j4gIasBuxxxBnYM+qqbEPWNNfrzSJg=";
- 
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
--    hash = "sha256-MbecY5iU1Swc1gCPsIaiiOJ2/BZx7j5+qSW9tH5tyKs=";
-+    hash = "sha256-93xAj6PYUJHG70Ngv3W/WLMoqyZqZ0QqBLVy5AXMCkw=";
-   };
- 
-   nativeBuildInputs = [
-@@ -118,6 +119,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     onnxruntime
-     wrapGAppsHook4
-     libgphoto2
-+    sqlite
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [
-     webkitgtk_4_1
+Reviewed-by: vifino <vifino@users.noreply.github.com>
