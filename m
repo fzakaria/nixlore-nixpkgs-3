@@ -1,25 +1,20 @@
 From: "ryan4yin" <ryan4yin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] openvino*: 2026.4.0 -> 2026.5.1
-Date: Sat, 19 Dec 2026 09:47:47 +0000
-Message-ID: <604585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] intel-graphics-compiler: 2.42.6 -> 2.43.9, intel-compute-runtime: 26.40.40196.8 -> 26.44.40734.8
+Date: Sat, 19 Dec 2026 12:39:10 +0000
+Message-ID: <604630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604630
 X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219094747.Rs2KVDrb0N1GwMcy9hxpp0ZlY_s6nHNR77O6SUQ_kTg@z>
+Message-ID: <20261219123910.mkkw3GF3fk213vAGsxEQHAIM6BQjo1Rx2dLc0rRP7bI@z>
 
-https://github.com/openvinotoolkit/openvino/releases/tag/2026.5.1
-https://github.com/openvinotoolkit/openvino_tokenizers/releases/tag/2026.5.1.0
-https://github.com/openvinotoolkit/openvino.genai/releases/tag/2026.5.1.0
+https://github.com/intel/intel-graphics-compiler/releases/tag/v2.43.9
+https://github.com/intel/compute-runtime/releases/tag/26.44.40734.8
 
-- Drops `gcc-16-fix.patch`, included upstream.
-- Rebases the tokenizers patch.
-- Replaces the `hasPrefix` assertions with `nixpkgs-update: no auto update` markers, as in #590603.
-
-Closes #564046. Supersedes #589326 and #590603 (without its ai-edge-litert bump).
+The compute-runtime release notes list intel-graphics-compiler 2.43.9. vc-intrinsics and SPIRV-LLVM-Translator are pinned to the revisions in the IGC release notes; translator tag v22.1.8 needs newer SPIRV-Headers than nixpkgs has.
 
 AI assistance: prepared with an AI coding agent (DeepSeek Harness).
 
@@ -33,7 +28,7 @@ AI assistance: prepared with an AI coding agent (DeepSeek Harness).
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -55,5 +50,5 @@ AI assistance: prepared with an AI coding agent (DeepSeek Harness).
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604585
-base-commit: 92ffeac9a0b90dfa312e7d57de339dd396c0f14b
+GitHub: https://github.com/NixOS/nixpkgs/pull/604630
+base-commit: 02d6891dacf9b68b56617aa24201c5be53d5b394
