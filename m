@@ -1,15 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport staging-26.11] python3Packages.uvloop: fix build
-Date: Sat, 19 Dec 2026 18:29:11 +0000
-Message-ID: <594705.merged.1797704951@nixpkgs.nixlore.dev>
-In-Reply-To: <594705@nixpkgs.nixlore.dev>
-References: <594705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] positron-bin: 2026.11.1-4 -> 2026.12.0-353
+Date: Sat, 19 Dec 2026 18:31:25 +0000
+Message-ID: <601517.merged.1797705085@nixpkgs.nixlore.dev>
+In-Reply-To: <601517@nixpkgs.nixlore.dev>
+References: <601517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594705
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601517
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.11 as cbdc5ede468af9cb586522821d49e6ae08c2578d.
+Merged into master as 00eb0a70afe85f9364f0c3785b67d7990afec555.
