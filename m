@@ -1,57 +1,31 @@
-From: "0x48piraj" <0x48piraj@users.noreply.github.com>
+From: "Piyush Raj" <hello@piyushraj.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cef-binary: pick the highest stable version
-Date: Sat, 19 Dec 2026 20:08:10 +0000
-Message-ID: <604784@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cef-binary: pick the highest stable version
+Date: Sat, 19 Dec 2026 20:08:11 +0000
+Message-ID: <604784.patch.b74cf37ddb80@nixpkgs.nixlore.dev>
+In-Reply-To: <604784@nixpkgs.nixlore.dev>
+References: <604784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604784/commits/b74cf37ddb80bbceb03324cdf87c6855f06d34fa
 X-GitHub-Login: 0x48piraj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`update.sh` takes the first stable entry with the highest version in CEF's `index.json`. That entry is not always the newest stable release. Today it is 156.0.35 while 158.0.7 is out. Earlier it led nixpkgs-update to propose a downgrade from 151.3.16 to 150.0.23 in #582363.
-
-This is the follow-up PR we talked about in https://github.com/NixOS/nixpkgs/pull/571896.
-
-The update to CEF 158 comes in a follow-up PR. readest's `preBuild` refuses any CEF major other than 151 and that PR relaxes the check too. A bot PR to 158 builds cef-binary but fails on readest until that PR lands. Master is unaffected.
-
-cc @puffnfresh
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-Nothing rebuilds because the script is only `passthru.updateScript`.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604784
-base-commit: 47a298e93582f262684bf013e28d6570b23c4313
+ pkgs/by-name/ce/cef-binary/update.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ce/cef-binary/update.sh b/pkgs/by-name/ce/cef-binary/update.sh
+index 102c33e1828f..6155aeb4baf1 100755
+--- a/pkgs/by-name/ce/cef-binary/update.sh
++++ b/pkgs/by-name/ce/cef-binary/update.sh
+@@ -7,7 +7,7 @@ current_version=$(nix-instantiate --eval -E "with import ./. {}; cef-binary.vers
+ 
+ ROOT="$(dirname "$(realpath "${BASH_SOURCE[0]}")")"
+ 
+-version_json=$(curl --silent https://cef-builds.spotifycdn.com/index.json | jq '[.linux64.versions[] | select (.channel == "stable")][0]')
++version_json=$(curl --silent https://cef-builds.spotifycdn.com/index.json | jq '[.linux64.versions[] | select (.channel == "stable")] | max_by(.cef_version | split("+")[0] | split(".")[:3] | map(tonumber))')
+ cef_version=$(echo "$version_json" | jq -r '.cef_version' | cut -d'+' -f1)
+ git_revision=$(echo "$version_json" | jq -r '.cef_version' | cut -d'+' -f2 | cut -c 2-)
+ chromium_version=$(echo "$version_json" | jq -r '.chromium_version')
