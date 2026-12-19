@@ -1,31 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.jaraco-path: unbreak on darwin, avoid rebuilds on non-darwin platforms
-Date: Sat, 19 Dec 2026 19:50:36 +0000
-Message-ID: <604032.rc4989651165@nixpkgs.nixlore.dev>
-In-Reply-To: <604032.patch.1846956c3a90@nixpkgs.nixlore.dev>
-References: <604032@nixpkgs.nixlore.dev> <604032.patch.1846956c3a90@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] np2kai: 0.86rev22-unstable-2026-02-08 -> 0.86rev22-unstable-2026-09-05, drop gtk2
+Date: Sat, 19 Dec 2026 19:51:52 +0000
+Message-ID: <581823.c7873658206@nixpkgs.nixlore.dev>
+In-Reply-To: <581823@nixpkgs.nixlore.dev>
+References: <581823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604032#discussion_r4989651165
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581823#issuecomment-7873658206
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jaraco-path/default.nix b/pkgs/development/python-modules/jaraco-path/default.nix
-> @@ -3,34 +3,53 @@
-> [...]
-> +      ./darwin-pyobjc-framework-Cocoa.patch
-> +    ];
-> +
-> +    # test_is_hidden_Darwin assumes ~/Library exists and is hidden, which is not
-> +    # true in the Nix build sandbox.
-> +    disabledTests = [
-> +      "test_is_hidden_Darwin"
-> +    ];
+Is there an issue upstream about this licensing issue so we can link back in case we open a nixpkgs PR to do that change?
 
-```suggestion
-    disabledTests = if stdenv.hostPlatform.isDarwin then [
-      "test_is_hidden_Darwin"
-    ] else null;
-```
+I'd ping the libretro team regarding this too.
