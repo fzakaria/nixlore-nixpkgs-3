@@ -1,39 +1,40 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cliproxyapi: 8.1.31 -> 8.1.32
-Date: Sat, 19 Dec 2026 21:16:14 +0000
-Message-ID: <604802.patch.df8e81244eb3@nixpkgs.nixlore.dev>
-In-Reply-To: <604802@nixpkgs.nixlore.dev>
-References: <604802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell.packages.{ghc96,ghc98}.haskell-language-server: fix build with strictDeps
+Date: Sat, 19 Dec 2026 21:16:52 +0000
+Message-ID: <604803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604802/commits/df8e81244eb39e6b1caeb2d610989c35e379ab2d
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604803
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.32
----
- pkgs/by-name/cl/cliproxyapi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+markdown-unlit is a build tool *as well as* a dependency:
 
-diff --git a/pkgs/by-name/cl/cliproxyapi/package.nix b/pkgs/by-name/cl/cliproxyapi/package.nix
-index c6192977f655..f1b38c21325e 100644
---- a/pkgs/by-name/cl/cliproxyapi/package.nix
-+++ b/pkgs/by-name/cl/cliproxyapi/package.nix
-@@ -11,13 +11,13 @@ buildGoModule (finalAttrs: {
-   __structuredAttrs = true;
- 
-   pname = "cliproxyapi";
--  version = "8.1.31";
-+  version = "8.1.32";
- 
-   src = fetchFromGitHub {
-     owner = "router-for-me";
-     repo = "CLIProxyAPI";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EHuL/g21TV6mA7b0eg1PaEAasC4A1mAW2P8hlmHYWGM=";
-+    hash = "sha256-KCVSZbHo7H6nFN/9H/Zmtxz3MkNwEvABeA3QoDubkz8=";
-   };
- 
-   vendorHash = "sha256-0Z+YLc70yYGHhsEqqLoHCsZe5n9lIFLiRQ+yzejqDfg=";
+https://github.com/haskell/haskell-language-server/blob/18d797fd4420fcdee9c94dd7154dc7b01574484c/haskell-language-server.cabal#L2493-L2503
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604803
+base-commit: dcf795ac1b32794cda02af8a8551aa2f346de21d
