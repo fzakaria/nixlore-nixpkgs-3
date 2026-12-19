@@ -1,15 +1,15 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/42] nixos/systemd: add systemd-vmspawn system unit (#600031)
+Subject: [PATCH 06/12] Merge release-26.11 into staging-nixos-26.11
 Date: Sat, 19 Dec 2026 12:59:32 +0000
-Message-ID: <604641.patch.ed1c87603088@nixpkgs.nixlore.dev>
-In-Reply-To: <604641@nixpkgs.nixlore.dev>
-References: <604641@nixpkgs.nixlore.dev>
+Message-ID: <604642.patch.a4838d886c0f@nixpkgs.nixlore.dev>
+In-Reply-To: <604642@nixpkgs.nixlore.dev>
+References: <604642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604641/commits/ed1c876030886cd98a784bf49ef67e653786ded8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604642/commits/a4838d886c0fb0c5970bfe6980fb3734de411357
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ed1c876030886cd98a784bf49ef67e653786ded8 is a merge and has no patch of its own.]
+[nixlore: commit a4838d886c0fb0c5970bfe6980fb3734de411357 is a merge and has no patch of its own.]
