@@ -1,129 +1,344 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] tests.pnpm: add git hosted dependencies
-Date: Sat, 19 Dec 2026 14:14:17 +0000
-Message-ID: <604673.patch.0940ef1d6193@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] pnpm-fixup-state-db: implement fixup for pnpm 11 changes
+Date: Sat, 19 Dec 2026 14:14:18 +0000
+Message-ID: <604673.patch.e97cc37c9525@nixpkgs.nixlore.dev>
 In-Reply-To: <604673@nixpkgs.nixlore.dev>
 References: <604673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604673/commits/0940ef1d6193256f39b275a5540a7a5b904e8a72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604673/commits/e97cc37c9525a62b9c1f508d1936d40f1c5f9b39
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These should help test our tooling
+pnpm 11.28.0 introduced a new flag in the store db:
+https://github.com/pnpm/pnpm/commit/d44a0978a62c3ce5f13530e41a0a9a93be0b6a54
+
+Let's drop it, but only for the current fetcherVersions. This fixup will
+be disabled for future fetcherVersions due to the auxiliary changes in
+this commit.
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/test/pnpm/default.nix                    |  8 ++++----
- pkgs/test/pnpm/integration/src/package.json   |  4 ++++
- pkgs/test/pnpm/integration/src/pnpm-lock.yaml | 20 +++++++++++++++++++
- 3 files changed, 28 insertions(+), 4 deletions(-)
+ .../node/fetch-pnpm-deps/default.nix          |  9 ++-
+ .../pn/pnpm-fixup-state-db/package.nix        |  2 +-
+ .../pn/pnpm-fixup-state-db/src/index.ts       | 81 ++++++++++++-------
+ .../pnpm-fixup-state-db/src/package-lock.json | 23 +++++-
+ .../pn/pnpm-fixup-state-db/src/package.json   | 10 ++-
+ .../pn/pnpm-fixup-state-db/src/tsconfig.json  |  2 +-
+ .../pn/pnpm-fixup-state-db/src/workarounds.ts | 22 +++++
+ .../test/pnpm/pnpm-fixup-state-db/default.nix |  5 ++
+ 8 files changed, 117 insertions(+), 37 deletions(-)
+ create mode 100644 pkgs/by-name/pn/pnpm-fixup-state-db/src/workarounds.ts
 
-diff --git a/pkgs/test/pnpm/default.nix b/pkgs/test/pnpm/default.nix
-index 5a2f5db389b9..1fd837e66f02 100644
---- a/pkgs/test/pnpm/default.nix
-+++ b/pkgs/test/pnpm/default.nix
-@@ -14,25 +14,25 @@
-     pnpm = pnpm_11;
-     fetcherVersion = 4;
-     enableGlobalVirtualStore = false;
--    pnpmDepsHash = "sha256-/CwMd6V9Bp2kZASbbJQaNOG1ksbfuOQbwPs0p+zgn1E=";
-+    pnpmDepsHash = "sha256-T++Ns/qdRhZ4hko1OBjHYbpgJOJB6wyiXbDZPesjVnc=";
-   };
-   pnpm_12_v4 = callPackage ./integration/default.nix {
-     pnpm = pnpm_12;
-     fetcherVersion = 4;
-     enableGlobalVirtualStore = false;
--    pnpmDepsHash = "sha256-P7cooRuXXB3qmSrw6nrWooM7HBTTtKpA/1H19YwZ6Ys=";
-+    pnpmDepsHash = "sha256-V4zcgJwSbwSat6SGFraiHJLwnsbhuxKJf3jQMtgjrMo=";
-   };
-   pnpm_12_v5 = callPackage ./integration/default.nix {
-     pnpm = pnpm_12;
-     fetcherVersion = 5;
-     enableGlobalVirtualStore = false;
--    pnpmDepsHash = "sha256-5RGwG+P1C6XilXwvoeCYPBGAVCNp6puXMgV4CNNCzUw=";
-+    pnpmDepsHash = "sha256-hekxYt6bidKGjALevDO27l1WAaE1zzF9xm91Vmafs4s=";
-   };
-   pnpm_12_v5_gvs = callPackage ./integration/default.nix {
-     pnpm = pnpm_12;
-     fetcherVersion = 5;
-     enableGlobalVirtualStore = true;
--    pnpmDepsHash = "sha256-5RGwG+P1C6XilXwvoeCYPBGAVCNp6puXMgV4CNNCzUw=";
-+    pnpmDepsHash = "sha256-hekxYt6bidKGjALevDO27l1WAaE1zzF9xm91Vmafs4s=";
-   };
+diff --git a/pkgs/build-support/node/fetch-pnpm-deps/default.nix b/pkgs/build-support/node/fetch-pnpm-deps/default.nix
+index 7f8b7859ba29..a805e17f7465 100644
+--- a/pkgs/build-support/node/fetch-pnpm-deps/default.nix
++++ b/pkgs/build-support/node/fetch-pnpm-deps/default.nix
+@@ -94,6 +94,8 @@ in
+           impureEnvVars =
+             lib.fetchers.proxyImpureEnvVars ++ [ "NIX_NPM_REGISTRY" ] ++ args.impureEnvVars or [ ];
  
-   # pnpm reverse dependencies that don't have a top-level package
-diff --git a/pkgs/test/pnpm/integration/src/package.json b/pkgs/test/pnpm/integration/src/package.json
-index 4f3e42f79375..68d13cc34e36 100644
---- a/pkgs/test/pnpm/integration/src/package.json
-+++ b/pkgs/test/pnpm/integration/src/package.json
-@@ -22,5 +22,9 @@
-     "@unrs/resolver-binding-darwin-x64": "^1.12.2",
-     "@unrs/resolver-binding-linux-x64-gnu": "^1.12.2",
-     "@unrs/resolver-binding-win32-arm64-msvc": "^1.12.2"
-+  },
-+  "dependencies": {
-+    "gifenc": "github:mattdesl/gifenc#64842fca317b112a8590f8fef2bf3825da8f6fe3",
-+    "tinydate": "github:lukeed/tinydate#v1.3.0"
-   }
++          env.NIXPKGS_PNPM_FETCHER_VERSION = fetcherVersion;
++
+           installPhase = ''
+             runHook preInstall
+ 
+@@ -115,6 +117,7 @@ in
+ 
+             pushd "$HOME"
+             pnpmVersion=$(pnpm --version)
++            export NIXPKGS_PNPM_VERSION="$pnpmVersion"
+ 
+             if versionAtLeast "$pnpmVersion" "11"; then
+               # pnpm 11 uses a different mechanism to manage package manager versions
+@@ -139,7 +142,7 @@ in
+             # Run any additional pnpm configuration commands that users provide.
+             ${prePnpmInstall}
+ 
+-            if [[ ${toString fetcherVersion} -ge 5 ]]; then
++            if [[ "$NIXPKGS_PNPM_FETCHER_VERSION" -ge 5 ]]; then
+               # The virtual store is a derived installation artifact. Keep it
+               # outside the content-addressable store archived by this fetcher.
+               virtualStorePath=$(mktemp -d)
+@@ -174,7 +177,7 @@ in
+                 "''${installFlagsArray[@]}"
+ 
+             # Record the fetcherVersion in the output for introspection.
+-            echo ${toString fetcherVersion} > $out/.fetcher-version
++            echo "$NIXPKGS_PNPM_FETCHER_VERSION" > $out/.fetcher-version
+ 
+             runHook postInstall
+           '';
+@@ -193,7 +196,7 @@ in
+               # Dump the SQLite database to a SQL text file for reproducibility.
+               # SQLite's binary format is non-deterministic (version-valid-for number, etc),
+               # so we store the logical contents as SQL statements and reconstruct during build.
+-              if [[ ${toString fetcherVersion} -ge 4 ]]; then
++              if [[ "$NIXPKGS_PNPM_FETCHER_VERSION" -ge 4 ]]; then
+                 sqlite3 "$storePath/v11/index.db" .dump > "$storePath/v11/index.db.sql"
+                 rm "$storePath/v11/index.db"
+                 ${lib.optionalString (lib.versionAtLeast sqlite.version "3.53.0") ''
+diff --git a/pkgs/by-name/pn/pnpm-fixup-state-db/package.nix b/pkgs/by-name/pn/pnpm-fixup-state-db/package.nix
+index 2bfc32c31d73..3dc0425e97fa 100644
+--- a/pkgs/by-name/pn/pnpm-fixup-state-db/package.nix
++++ b/pkgs/by-name/pn/pnpm-fixup-state-db/package.nix
+@@ -14,7 +14,7 @@ buildNpmPackage {
+   nodejs = nodejs-slim;
+   nativeBuildInputs = lib.optional (builtins.hasAttr "npm" nodejs-slim) nodejs-slim.npm;
+ 
+-  npmDepsHash = "sha256-um6a4pEtPtdxHBRq9g5ZW20wIQAMjWJ3qF96XuxJg8o=";
++  npmDepsHash = "sha256-mjpq8SF74oprMYaOpdeAesB2FHCZxqXccLxwzBPu2TY=";
+ 
+   postInstall = ''
+     makeWrapper ${lib.getExe nodejs-slim} $out/bin/pnpm-fixup-state-db \
+diff --git a/pkgs/by-name/pn/pnpm-fixup-state-db/src/index.ts b/pkgs/by-name/pn/pnpm-fixup-state-db/src/index.ts
+index 648af50f3545..74bd088076e1 100644
+--- a/pkgs/by-name/pn/pnpm-fixup-state-db/src/index.ts
++++ b/pkgs/by-name/pn/pnpm-fixup-state-db/src/index.ts
+@@ -1,20 +1,36 @@
+ #!/usr/bin/env node
+-import { packForStorage, StoreIndex } from '@pnpm/store.index';
++import { packForStorage, StoreIndex } from '@pnpm/store.index'
++import { applyGypfileWorkaround } from './workarounds.js'
+ 
+-interface FileMetadata {
+-    checkedAt: number;
++export interface FileMetadata {
++  checkedAt: number
  }
-diff --git a/pkgs/test/pnpm/integration/src/pnpm-lock.yaml b/pkgs/test/pnpm/integration/src/pnpm-lock.yaml
-index 2f3c551bdd11..b90715f4c229 100644
---- a/pkgs/test/pnpm/integration/src/pnpm-lock.yaml
-+++ b/pkgs/test/pnpm/integration/src/pnpm-lock.yaml
-@@ -7,6 +7,13 @@ settings:
- importers:
  
-   .:
-+    dependencies:
-+      gifenc:
-+        specifier: github:mattdesl/gifenc#64842fca317b112a8590f8fef2bf3825da8f6fe3
-+        version: https://codeload.github.com/mattdesl/gifenc/tar.gz/64842fca317b112a8590f8fef2bf3825da8f6fe3
-+      tinydate:
-+        specifier: github:lukeed/tinydate#v1.3.0
-+        version: https://codeload.github.com/lukeed/tinydate/tar.gz/d4c65e0f67dc94cdffd1328e42ea2effcb973db0
-     devDependencies:
-       '@pnpm/npm-conf':
-         specifier: 3.0.3
-@@ -64,6 +71,10 @@ packages:
-   config-chain@1.1.13:
-     resolution: {integrity: sha512-qj+f8APARXHrM0hraqXYb2/bOVSV4PvJQlNZ/DVj0QrmNM2q2euizkeuVckQ57J+W0mRH6Hvi+k50M4Jul2VRQ==}
- 
-+  gifenc@https://codeload.github.com/mattdesl/gifenc/tar.gz/64842fca317b112a8590f8fef2bf3825da8f6fe3:
-+    resolution: {gitHosted: true, integrity: sha512-xP/ugyNyXc2Go2SpipSltQx9LTL2qR/URxgRxs2VEpvKokR8xPOABiHCD1DWQVt1/gHX/6IBozamH/rgOLFLuQ==, tarball: https://codeload.github.com/mattdesl/gifenc/tar.gz/64842fca317b112a8590f8fef2bf3825da8f6fe3}
-+    version: 1.0.3
+-interface Metadata {
+-    files: Map<string, FileMetadata>;
++export interface Manifest {
++  gypfile?: boolean
++}
 +
-   graceful-fs@4.2.10:
-     resolution: {integrity: sha512-9ByhssR2fPVsNZj478qUUbKfmL0+t5BDVyjShtyZZLiK7ZDAArFFfopyOTj0M05wE2tJPisA4iTnnXl2YoPvOA==}
- 
-@@ -73,6 +84,11 @@ packages:
-   proto-list@1.2.4:
-     resolution: {integrity: sha512-vtK/94akxsTMhe0/cbfpR+syPuszcuwhqVjJq26CuNDgFGj682oRBXOP5MJpv2r7JtE8MsiepGIqvvOTBwn2vA==}
- 
-+  tinydate@https://codeload.github.com/lukeed/tinydate/tar.gz/d4c65e0f67dc94cdffd1328e42ea2effcb973db0:
-+    resolution: {gitHosted: true, integrity: sha512-tS3tIXXohaPqpzT4bXRUcDrs4Lw4udqoUI63YUE59plixx/JRtNhFKJHwHtLsd8EF/SlsLpoGFumRN+e3G/aog==, tarball: https://codeload.github.com/lukeed/tinydate/tar.gz/d4c65e0f67dc94cdffd1328e42ea2effcb973db0}
-+    version: 1.3.0
-+    engines: {node: '>=4'}
++export interface Metadata {
++  files: Map<string, FileMetadata>
++  manifest?: Manifest
++  requiresPrepare?: boolean
++  tarIntegrity?: string
++}
 +
-   typescript@6.0.3:
-     resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
-     engines: {node: '>=14.17'}
-@@ -113,12 +129,16 @@ snapshots:
-       ini: 1.3.8
-       proto-list: 1.2.4
++function requireEnv(name: string) {
++  const value = process.env[name]
++  if (!value) {
++    throw new Error(`Environment variable ${name} is required.`)
++  }
++  return value
+ }
  
-+  gifenc@https://codeload.github.com/mattdesl/gifenc/tar.gz/64842fca317b112a8590f8fef2bf3825da8f6fe3: {}
+ function validateMetadata(data: unknown): data is Metadata {
+-    return (data as Metadata).files instanceof Map;
++  return (data as Metadata).files instanceof Map
+ }
+ 
+ // from https://github.com/pnpm/pnpm/blob/52ee08aad4fcc0dfb92bc35cc5aaf3d07f8f3246/worker/src/start.ts#L235
+-function packToShared (data: unknown): Uint8Array {
++function packToShared(data: unknown): Uint8Array {
+   const packed = packForStorage(data)
+   const shared = new SharedArrayBuffer(packed.byteLength)
+   const view = new Uint8Array(shared)
+@@ -23,39 +39,46 @@ function packToShared (data: unknown): Uint8Array {
+ }
+ 
+ const main = () => {
+-  const storePath = process.argv[2];
+-  const index = new StoreIndex(storePath);
++  const pnpmVersion = requireEnv('NIXPKGS_PNPM_VERSION')
++  const fetcherVersion = parseInt(
++    requireEnv('NIXPKGS_PNPM_FETCHER_VERSION'),
++    10,
++  )
 +
-   graceful-fs@4.2.10: {}
++  const storePath = process.argv[2]
++  const index = new StoreIndex(storePath)
  
-   ini@1.3.8: {}
+-  const newEntries = [] as Parameters<StoreIndex["setRawMany"]>[0]
++  const newEntries = [] as Parameters<StoreIndex['setRawMany']>[0]
  
-   proto-list@1.2.4: {}
+   for (const [key, data] of index.entries()) {
+-    console.debug(`Mapping ${key}...`);
++    console.debug(`Mapping ${key}...`)
+     if (!validateMetadata(data)) {
+-        console.debug(`Data of ${key}:`, data);
+-        throw new Error(`Failed to read data for ${key}`);
++      console.debug(`Data of ${key}:`, data)
++      throw new Error(`Failed to read data for ${key}`)
+     }
+-    const newFiles = new Map<string, FileMetadata>();
++    const newFiles = new Map<string, FileMetadata>()
+     for (const [path, metadata] of data.files.entries()) {
+-        newFiles.set(path, {
+-            ...metadata,
+-            checkedAt: 0,
+-        });
++      newFiles.set(path, {
++        ...metadata,
++        checkedAt: 0,
++      })
+     }
++    applyGypfileWorkaround(fetcherVersion, pnpmVersion, data)
+     newEntries.push({
+-        key,
+-        buffer: packToShared({
+-            ...data,
+-            files: newFiles,
+-        } as Metadata)
+-    });
++      key,
++      buffer: packToShared({
++        ...data,
++        files: newFiles,
++      } as Metadata),
++    })
+   }
  
-+  tinydate@https://codeload.github.com/lukeed/tinydate/tar.gz/d4c65e0f67dc94cdffd1328e42ea2effcb973db0: {}
+   // As pnpm is highly parallelized, the order of the data in the database is random. Therefore, we need to sort our changed data and replace all data in the database
+-  const sortedEntries = newEntries.sort((a, b) => a.key > b.key ? 1 : -1);
++  const sortedEntries = newEntries.sort((a, b) => (a.key > b.key ? 1 : -1))
+ 
+   // Delete all entries and add them in a deterministic order
+-  index.deleteMany(sortedEntries.map(m => m.key));
+-  index.setRawMany(sortedEntries);
+-};
++  index.deleteMany(sortedEntries.map((m) => m.key))
++  index.setRawMany(sortedEntries)
++}
+ 
+-main();
++main()
+diff --git a/pkgs/by-name/pn/pnpm-fixup-state-db/src/package-lock.json b/pkgs/by-name/pn/pnpm-fixup-state-db/src/package-lock.json
+index 0e0a14c8b47c..b6737f3135c7 100644
+--- a/pkgs/by-name/pn/pnpm-fixup-state-db/src/package-lock.json
++++ b/pkgs/by-name/pn/pnpm-fixup-state-db/src/package-lock.json
+@@ -9,10 +9,12 @@
+       "version": "0.0.0",
+       "license": "MIT",
+       "dependencies": {
+-        "@pnpm/store.index": "^1100.0.0"
++        "@pnpm/store.index": "^1100.0.0",
++        "semver": "^7.8.6"
+       },
+       "devDependencies": {
+         "@types/node": "^25.6.0",
++        "@types/semver": "^7.8.0",
+         "typescript": "^6.0.3"
+       }
+     },
+@@ -119,6 +121,13 @@
+         "undici-types": "~7.19.0"
+       }
+     },
++    "node_modules/@types/semver": {
++      "version": "7.8.0",
++      "resolved": "https://registry.npmjs.org/@types/semver/-/semver-7.8.0.tgz",
++      "integrity": "sha512-1mAINjtQCXXeLkJ9ehXkwOcBpqtLxiVtKhpUf83DdRNdQKV0iXZpaHYqRr7nj+wvxuJzoAmAwXI+sCNMv1CzLQ==",
++      "dev": true,
++      "license": "MIT"
++    },
+     "node_modules/detect-libc": {
+       "version": "2.1.2",
+       "resolved": "https://registry.npmjs.org/detect-libc/-/detect-libc-2.1.2.tgz",
+@@ -175,6 +184,18 @@
+         "node-gyp-build-optional-packages-test": "build-test.js"
+       }
+     },
++    "node_modules/semver": {
++      "version": "7.8.6",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
++      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
++      "license": "ISC",
++      "bin": {
++        "semver": "bin/semver.js"
++      },
++      "engines": {
++        "node": ">=10"
++      }
++    },
+     "node_modules/typescript": {
+       "version": "6.0.3",
+       "resolved": "https://registry.npmjs.org/typescript/-/typescript-6.0.3.tgz",
+diff --git a/pkgs/by-name/pn/pnpm-fixup-state-db/src/package.json b/pkgs/by-name/pn/pnpm-fixup-state-db/src/package.json
+index 17da52cd5e9e..cd2378ef38f5 100644
+--- a/pkgs/by-name/pn/pnpm-fixup-state-db/src/package.json
++++ b/pkgs/by-name/pn/pnpm-fixup-state-db/src/package.json
+@@ -7,13 +7,19 @@
+   "type": "module",
+   "main": "index.js",
+   "dependencies": {
+-    "@pnpm/store.index": "^1100.0.0"
++    "@pnpm/store.index": "^1100.0.0",
++    "semver": "^7.8.6"
+   },
+   "devDependencies": {
+     "@types/node": "^25.6.0",
++    "@types/semver": "^7.8.0",
+     "typescript": "^6.0.3"
+   },
+   "scripts": {
+     "build": "tsc"
+-  }
++  },
++  "files": [
++    "index.js",
++    "workarounds.js"
++  ]
+ }
+diff --git a/pkgs/by-name/pn/pnpm-fixup-state-db/src/tsconfig.json b/pkgs/by-name/pn/pnpm-fixup-state-db/src/tsconfig.json
+index 55cc552808e3..8f224ef687e8 100644
+--- a/pkgs/by-name/pn/pnpm-fixup-state-db/src/tsconfig.json
++++ b/pkgs/by-name/pn/pnpm-fixup-state-db/src/tsconfig.json
+@@ -6,5 +6,5 @@
+     "types": ["node"],
+     "strict": true
+   },
+-  "include": ["index.ts"]
++  "include": ["index.ts", "workarounds.ts"]
+ }
+diff --git a/pkgs/by-name/pn/pnpm-fixup-state-db/src/workarounds.ts b/pkgs/by-name/pn/pnpm-fixup-state-db/src/workarounds.ts
+new file mode 100644
+index 000000000000..8817632db09b
+--- /dev/null
++++ b/pkgs/by-name/pn/pnpm-fixup-state-db/src/workarounds.ts
+@@ -0,0 +1,22 @@
++import { satisfies } from 'semver'
++import type { Metadata } from './index.js'
 +
-   typescript@6.0.3: {}
++export function applyGypfileWorkaround(
++  fetcherVersion: number,
++  pnpmVersion: string,
++  data: Metadata,
++) {
++  if (fetcherVersion >= 6) {
++    // Do not apply workaround for future fetcher versions
++    return
++  }
++  if (!satisfies(pnpmVersion, '>=11.28.0 <12.0.0')) {
++    // See https://github.com/pnpm/pnpm/commit/d44a0978a62c3ce5f13530e41a0a9a93be0b6a54
++    return
++  }
++  // this is either not present or a boolean. Check for undefined specifically
++  if (data.manifest?.gypfile === undefined) {
++    return
++  }
++  delete data.manifest.gypfile
++}
+diff --git a/pkgs/test/pnpm/pnpm-fixup-state-db/default.nix b/pkgs/test/pnpm/pnpm-fixup-state-db/default.nix
+index ac30f9a392be..cece227fe838 100644
+--- a/pkgs/test/pnpm/pnpm-fixup-state-db/default.nix
++++ b/pkgs/test/pnpm/pnpm-fixup-state-db/default.nix
+@@ -14,6 +14,11 @@ testers.runCommand {
+   script = ''
+     install -Dm644 ${./index.db} ./store/index.db
  
-   undici-types@7.24.6: {}
++    # Set arbitrary versions as this basic test shouldn't touch any workarounds
++    # for later versions
++    export NIXPKGS_PNPM_VERSION=11.0.0
++    export NIXPKGS_PNPM_FETCHER_VERSION=0
++
+     pnpm-fixup-state-db ./store
+ 
+     sqlite3 ./store/index.db .dump > $out
