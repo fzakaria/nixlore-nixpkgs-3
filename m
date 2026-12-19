@@ -1,15 +1,15 @@
 From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] python3Packages.mariadb: 1.1.14 -> 1.1.15 (#573291)
-Date: Sat, 19 Dec 2026 09:40:22 +0000
-Message-ID: <604580.patch.d3993734714f@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] claude-agent-acp: 0.117.0 -> 0.117.1 (#602629)
+Date: Sat, 19 Dec 2026 09:40:23 +0000
+Message-ID: <604580.patch.e23d797a89e5@nixpkgs.nixlore.dev>
 In-Reply-To: <604580@nixpkgs.nixlore.dev>
 References: <604580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/d3993734714f486ce9fdf3f3830d57cf0497f2fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/e23d797a89e5b62a3076dcb6de47aeab4384c15d
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d3993734714f486ce9fdf3f3830d57cf0497f2fd is a merge and has no patch of its own.]
+[nixlore: commit e23d797a89e5b62a3076dcb6de47aeab4384c15d is a merge and has no patch of its own.]
