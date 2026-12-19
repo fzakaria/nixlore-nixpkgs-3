@@ -1,56 +1,80 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tangled-knot: init at 1.20.2
-Date: Sat, 19 Dec 2026 15:04:34 +0000
-Message-ID: <604695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tangled-knot: init at 1.20.2
+Date: Sat, 19 Dec 2026 15:04:35 +0000
+Message-ID: <604695.patch.2f167fb31b59@nixpkgs.nixlore.dev>
+In-Reply-To: <604695@nixpkgs.nixlore.dev>
+References: <604695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604695/commits/2f167fb31b59ab57e1a3b0331195fb207bdcf6b2
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To avoid confusion with knot-dns, I have prefixed this with `tangled-`.
-Upstream calls this knot (in their documentation), knot2 (in their source tree), or knot-rs (in their own NixOS module).
-This is the latest tagged release, which does not yet support private repositories, but I was told a new tag with support for private repos would follow soon.
-It does already support PQ hybrid SSH keys though.
-
-The package itself, in its current form, has been in use by myself for running my own knot for a while now, as I did not want to use upstream's crate2nix-based flake when I was setting it up. I may also PR my own service module at a later point.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604695
-base-commit: 02d6891dacf9b68b56617aa24201c5be53d5b394
+ pkgs/by-name/ta/tangled-knot/package.nix | 55 ++++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+ create mode 100644 pkgs/by-name/ta/tangled-knot/package.nix
+
+diff --git a/pkgs/by-name/ta/tangled-knot/package.nix b/pkgs/by-name/ta/tangled-knot/package.nix
+new file mode 100644
+index 000000000000..087e192ace98
+--- /dev/null
++++ b/pkgs/by-name/ta/tangled-knot/package.nix
+@@ -0,0 +1,55 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromTangled,
++  pkg-config,
++  aws-lc,
++  zstd,
++  rust-jemalloc-sys,
++  sqlite,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "tangled-knot";
++  version = "1.20.2";
++
++  __structuredAttrs = true;
++
++  src = fetchFromTangled {
++    did = "did:plc:j5hmlfdrwkvtxm7cjmu7j2is";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-k5qfFx6arXOLVx1lVnzSVZtUfaUL87HK6mlVwbRJ2/Y=";
++  };
++
++  cargoHash = "sha256-5aLpTKwO720S/9WROkh/mLcqHLpve8eSUsMTm/h5fHM=";
++
++  cargoBuildFlags = [
++    "--package=knot-server"
++  ];
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    aws-lc
++    zstd
++    rust-jemalloc-sys
++  ];
++
++  checkInputs = [
++    sqlite
++  ];
++
++  doCheck = false; # currently hits rustc recursion limits
++
++  meta = {
++    description = "Git server for the federated ATProto forge Tangled";
++    homepage = "https://tangled.org/tangled.org/core/tree/master/knot2";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      niklaskorz
++    ];
++    mainProgram = "knot-server";
++  };
++})
