@@ -1,27 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snowflake-cli: 3.33.0 -> 3.35.0
-Date: Sat, 19 Dec 2026 22:46:32 +0000
-Message-ID: <598869.c7876100638@nixpkgs.nixlore.dev>
-In-Reply-To: <598869@nixpkgs.nixlore.dev>
-References: <598869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.imgw-pib: 2.5.3 -> 3.0.0
+Date: Sat, 19 Dec 2026 22:46:43 +0000
+Message-ID: <604372.merged.1797720403@nixpkgs.nixlore.dev>
+In-Reply-To: <604372@nixpkgs.nixlore.dev>
+References: <604372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598869#issuecomment-7876100638
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604372
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 598869`
-Commit: `27100111bf680c3ea906cffe45b871090d67c545`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- snowflake-cli
+Merged into master as 21a4c2c540beef0a7e9238788b1778b3c052d064.
