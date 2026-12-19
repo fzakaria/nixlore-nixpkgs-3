@@ -1,52 +1,54 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buteo-syncfw: 0.11.12 -> 0.11.13
-Date: Sat, 19 Dec 2026 03:02:03 +0000
-Message-ID: <604499@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buteo-syncfw: 0.11.12 -> 0.11.13
+Date: Sat, 19 Dec 2026 03:02:04 +0000
+Message-ID: <604499.patch.22be32faf36c@nixpkgs.nixlore.dev>
+In-Reply-To: <604499@nixpkgs.nixlore.dev>
+References: <604499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604499/commits/22be32faf36cae29287130ba50f853f05ab47b9e
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sailfishos/buteo-syncfw/commit/68b9da0c7a20a7728f128262399ba1bb7d377e06
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-    (TODO)
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604499
-base-commit: f28df13017ef993f162c3be82e7d6bf56db7992d
+ pkgs/by-name/bu/buteo-syncfw/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/bu/buteo-syncfw/package.nix b/pkgs/by-name/bu/buteo-syncfw/package.nix
+index 68a7c1f4ec8d..2050c2a2e874 100644
+--- a/pkgs/by-name/bu/buteo-syncfw/package.nix
++++ b/pkgs/by-name/bu/buteo-syncfw/package.nix
+@@ -14,7 +14,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "buteo-syncfw";
+-  version = "0.11.12";
++  version = "0.11.13";
+ 
+   outputs = [
+     "out"
+@@ -26,13 +26,12 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "sailfishos";
+     repo = "buteo-syncfw";
+     tag = finalAttrs.version;
+-    hash = "sha256-oalOk4AdW1TEWD6sCiSvYvqsJ1q8fSNM6FlWGlP8H84=";
++    hash = "sha256-cePSk1PA2juVOfFFNr8EbwFSRHt4pq9TBVraIZpkGmI=";
+   };
+ 
+   postPatch = ''
+     # Wildcard breaks file installation (tries to run ~ "install source/* target/*")
+     substituteInPlace doc/doc.pro \
+-      --replace-fail 'htmldocs.files = $${PWD}/html/*' 'htmldocs.files = $${PWD}/html' \
+       --replace-fail '/usr/share/doc' "$doc/share/doc"
+ 
+     substituteInPlace declarative/declarative.pro \
+@@ -110,6 +109,7 @@ stdenv.mkDerivation (finalAttrs: {
+     tests.pkg-config = testers.hasPkgConfigModules {
+       package = finalAttrs.finalPackage;
+       # Version is hardcoded to 1.0.0
++      versionCheck = false;
+     };
+   };
+ 
