@@ -1,40 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/18] python3Packages.pysmarty2: 0.10.3 -> 0.10.4
-Date: Sat, 19 Dec 2026 22:23:46 +0000
-Message-ID: <604828.patch.d07be425b23b@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/18] python3Packages.pysqueezebox: 0.14.0 -> 0.14.2
+Date: Sat, 19 Dec 2026 22:23:47 +0000
+Message-ID: <604828.patch.7aef972d511b@nixpkgs.nixlore.dev>
 In-Reply-To: <604828@nixpkgs.nixlore.dev>
 References: <604828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/d07be425b23b9127d2fcd984db869e9d6b7281d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/7aef972d511b4be59aeb874baba7d78439685b39
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/martinssipenko/pysmarty2/compare/v0.10.3...v0.10.4
+Diff: https://github.com/rajlaud/pysqueezebox/compare/v0.14.0...v0.14.2
+
+Changelog: https://github.com/rajlaud/pysqueezebox/releases/tag/v0.14.2
 ---
- pkgs/development/python-modules/pysmarty2/default.nix | 4 ++--
+ pkgs/development/python-modules/pysqueezebox/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysmarty2/default.nix b/pkgs/development/python-modules/pysmarty2/default.nix
-index 765dcd9ee2aa..c08aa8284975 100644
---- a/pkgs/development/python-modules/pysmarty2/default.nix
-+++ b/pkgs/development/python-modules/pysmarty2/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/python-modules/pysqueezebox/default.nix b/pkgs/development/python-modules/pysqueezebox/default.nix
+index bb35803e25cb..1d67e160fe54 100644
+--- a/pkgs/development/python-modules/pysqueezebox/default.nix
++++ b/pkgs/development/python-modules/pysqueezebox/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage rec {
-   pname = "pysmarty2";
--  version = "0.10.3";
-+  version = "0.10.4";
+   pname = "pysqueezebox";
+-  version = "0.14.0";
++  version = "0.14.2";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "martinssipenko";
-     repo = "pysmarty2";
+     owner = "rajlaud";
+     repo = "pysqueezebox";
      tag = "v${version}";
--    hash = "sha256-an66TysXGPfKq9bPozwLM3M9E2sq3CC1if/uc47Ns5w=";
-+    hash = "sha256-iroW9UYYHAyKqD67P3OoVuYjSxyamuz6R3GLrYOoq8E=";
+-    hash = "sha256-aJKUgFTAfBZzzhtzklzOCgknk4Yk2i8YPqeVR6/444Q=";
++    hash = "sha256-tyZcEMU3TgPHqfVbuK3IeLIh5Cu3Y40PEU5yAxKUa7c=";
    };
  
    build-system = [ setuptools ];
