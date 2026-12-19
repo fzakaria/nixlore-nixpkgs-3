@@ -1,43 +1,84 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/19] python3Packages.holidays: 0.109 -> 0.111
-Date: Sat, 19 Dec 2026 22:23:42 +0000
-Message-ID: <604828.patch.2f6c17f9c979@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/19] python3Packages.meteoalarmapi: 0.5.0 -> 0.12.0
+Date: Sat, 19 Dec 2026 22:23:43 +0000
+Message-ID: <604828.patch.faf43660cedd@nixpkgs.nixlore.dev>
 In-Reply-To: <604828@nixpkgs.nixlore.dev>
 References: <604828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/2f6c17f9c979b83e7d76f53d068ffe4620464fbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/faf43660cedd2940ce54c37e5b8c4492cc69886c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219222342.C8taX8rHAh9RHtLKilqmm4VwHFOu9_frvmhnHYfK6CQ@z>
+Message-ID: <20261219222343.xY6Lk1Ly0LQci41KSZFPSYOooDSq7-XhlPslhuejdNg@z>
 
-Diff: https://github.com/vacanza/holidays/compare/v0.109...v0.111
+Diff: https://github.com/mastermc0/meteoalarmapi/compare/v0.5.0...v0.12.0
 
-Changelog: https://github.com/vacanza/holidays/blob/v0.111/CHANGES.md
+Changelog: https://github.com/mastermc0/meteoalarmapi/releases/tag/v0.12.0
 ---
- pkgs/development/python-modules/holidays/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/meteoalarmapi/default.nix  | 25 ++++++++-----------
+ 1 file changed, 11 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/holidays/default.nix b/pkgs/development/python-modules/holidays/default.nix
-index a181f902f0a8..9878b0fc5f8a 100644
---- a/pkgs/development/python-modules/holidays/default.nix
-+++ b/pkgs/development/python-modules/holidays/default.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/development/python-modules/meteoalarmapi/default.nix b/pkgs/development/python-modules/meteoalarmapi/default.nix
+index 6a4ac4fcff25..de2c0e33cc35 100644
+--- a/pkgs/development/python-modules/meteoalarmapi/default.nix
++++ b/pkgs/development/python-modules/meteoalarmapi/default.nix
+@@ -1,46 +1,43 @@
+ {
+   lib,
++  aiohttp,
++  aioresponses,
+   buildPythonPackage,
+   fetchFromGitHub,
+   hatchling,
+   pytestCheckHook,
+   requests,
+   requests-mock,
+-  xmltodict,
+ }:
  
  buildPythonPackage (finalAttrs: {
-   pname = "holidays";
--  version = "0.109";
-+  version = "0.111";
+   pname = "meteoalarmapi";
+-  version = "0.5.0";
++  version = "0.12.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "vacanza";
-     repo = "holidays";
+     owner = "mastermc0";
+     repo = "meteoalarmapi";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-MN7K2vvq4cuE04XVVwCJ0evQhlQFOdaephboKzFSmVI=";
-+    hash = "sha256-iRRS3zCxBx6UVNFWdRcOC3ncfB7k1Dod4qNv4QJREEk=";
+-    hash = "sha256-5GZ5XHZmLcE7y6B2VCPeQDU8JbJl5O8DfYs92mtUtcU=";
++    hash = "sha256-xXZnovMDX4YJGfi6XM9CEX5q/wZ8WHmwDr9+084SSY0=";
    };
  
-   build-system = [
+   build-system = [ hatchling ];
+ 
+   dependencies = [
+     requests
+-    xmltodict
+   ];
+ 
++  optional-dependencies = {
++    async = [ aiohttp ];
++  };
++
+   nativeCheckInputs = [
++    aioresponses
+     pytestCheckHook
+     requests-mock
+-  ];
+-
+-  disabledTests = [
+-    # Attempts a real DNS lookup to simulate a connection failure.
+-    "test_server_not_reachable"
+-    # Expects a 404 response from the live MeteoAlarm feed.
+-    "test_wrong_country_name"
+-    # AssertionError: ServerError not raised by update_geocodes
+-    "test_update_geocodes_without_listing"
+-  ];
++  ]
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+ 
+   pythonImportsCheck = [ "meteoalarmapi" ];
+ 
