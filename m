@@ -1,30 +1,33 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "rachalaraj" <rachalaraj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nspr: fix darwin build
-Date: Sat, 19 Dec 2026 06:30:13 +0000
-Message-ID: <604540@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] visage: init at 0.5.1
+Date: Sat, 19 Dec 2026 06:34:59 +0000
+Message-ID: <604542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604540
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604542
+X-GitHub-Login: rachalaraj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219063013.Ifr0qSgoDB6358gNlB85e0kQI88FlIWeHVDQUVZZeyM@z>
 
-https://hydra.nixos.org/build/357293880/step/3/log
+Adds Visage, a Linux face authentication daemon and PAM module: https://github.com/sovren-software/visage
 
-fixed upstream https://github.com/mozilla/nspr/commit/4aba599acc55f4a88e73b5901ea9d497d4577b4a
+This packages version 0.5.1 using `rustPlatform.buildRustPackage`, links against nixpkgs' `onnxruntime` and `sqlite`, and installs the CLI/daemon binaries, `pam_visage.so`, the D-Bus policy, and systemd units. It also adds the `services.visage` NixOS module with a release note entry.
+
+Verified by building the package and running its workspace tests on x86_64-linux, checking the installed outputs, and evaluating the NixOS module with PAM integration enabled.
+
+AI assistance disclosure: this contribution was prepared with OpenCode using DeepSeek V4.1 Flash 1214 Free.
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -32,7 +35,7 @@ fixed upstream https://github.com/mozilla/nspr/commit/4aba599acc55f4a88e73b5901e
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
@@ -50,5 +53,5 @@ fixed upstream https://github.com/mozilla/nspr/commit/4aba599acc55f4a88e73b5901e
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604540
-base-commit: 0481d8681abb128576f095ff827ed1ce814a0d52
+GitHub: https://github.com/NixOS/nixpkgs/pull/604542
+base-commit: e23d797a89e5b62a3076dcb6de47aeab4384c15d
