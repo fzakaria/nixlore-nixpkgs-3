@@ -1,63 +1,17 @@
-From: "giorgiga" <giorgiga@users.noreply.github.com>
+From: "Cosipa" <Cosipa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/snapper: create subvols automatically
-Date: Sat, 19 Dec 2026 14:53:55 +0000
-Message-ID: <368449.c7869162677@nixpkgs.nixlore.dev>
-In-Reply-To: <368449@nixpkgs.nixlore.dev>
-References: <368449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fido2-manage: 0-unstable-2025-06-06 -> 0.2.3
+Date: Sat, 19 Dec 2026 14:55:05 +0000
+Message-ID: <585745.c7869178806@nixpkgs.nixlore.dev>
+In-Reply-To: <585745@nixpkgs.nixlore.dev>
+References: <585745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368449#issuecomment-7869162677
-X-GitHub-Login: giorgiga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585745#issuecomment-7869178806
+X-GitHub-Login: Cosipa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219145355.V6f1tIoh7Gtenhk9w4zYv1yGeG_do-qTsZkwH7dwz6c@z>
 
-Good catch @Mynacol!
-
-The owner of `.snapshots` must indeed be root (plus `.spanshots` "must not be writable by anybody else").
-
-From http://snapper.io/manpages/snapper.html#permissions:
-
-> Non-root users can be allowed to use a configuration by setting ALLOW_USERS or ALLOW_GROUPS in the config file. For all operations to work, the user must also be able to read and access the .snapshots directory inside the subvolume. The .snapshots directory must be owned by root and must not be writable by anybody else.
->
-> Here are some methods how to achieve that:
->
-> * Make the directory accessible for everyone:  
->  `chmod a+rx .snapshots`
-> * Make the directory accessible for a group the user belongs to, e.g.:  
->   `chown :users .snapshots`
-> * Make the directory accessible for the user using ACLs, e.g.:  
->   `setfacl -m u:tux:rx .snapshots`
-
-Instead of adding a "don't create `.snapshots`" switch, it would also be fine if the default configuration was applied only if the `.snapshots` doesn't exists: people who want to customize it could just create the `.snapshots` subvolume beforehand.
-
-IIUC that would rule out `systemd-tmpfiles`, since it resets ownership/permissions (but it seems it would be out anyway because it requires `/` to be btrfs?).
-
-Maybe the whole thing could be handled with a one-shot service `wantedBy` `snapper-timeline.service`?
-
-Something like:
-
-```nix
-systemd.services.snapper-setup = {
-  description = "Create .snapshot directories for snapper";
-  requiredBy = [ "snapper-timeline.service" ]; # or wantedBy, if snpper-timeline should run even if this fails
-  before = [ "snapper-timeline.service" ];
-  script = ''
-  umask 077 # if we want .snapshots to have mode 700   
-  # for each subvolume
-  [[ ! -e $subvolume/.snapshots ]] || btrfs subvolume create $subvolume/.snapshots
-  '';
-  serviceConfig.Type = "oneshot";
-};
-```
-
-(with a more robust script logic, of course)
-
-People who want to create some `.snapshots` dir on their own should just
-
-systemd.services.snapper-setup.startPre = ''
-[[ ! -e $subvolume/.snapshots ]] || btrfs subvolume create $subvolume/.snapshots
-'';
-
-It would be nice to have a command for creating subvolumes that is more ergonomic than `btrfs subvolume create` (think, something like `mkdir -p` or `install -d`).
+Hi @SuperSandro2000,
+Just a gentle ping on this PR, I wanted to check if there's anything else needed from my side.
+Thanks and kind regards.
