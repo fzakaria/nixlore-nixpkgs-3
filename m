@@ -1,52 +1,24 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.bgutil-ytdlp-pot-provider: adopt, add deno support
-Date: Wed, 16 Dec 2026 22:09:30 +0000
-Message-ID: <603427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syslogng: 4.12.0 -> 4.13.1
+Date: Sat, 19 Dec 2026 13:40:41 +0000
+Message-ID: <589147.r6423969212@nixpkgs.nixlore.dev>
+In-Reply-To: <589147@nixpkgs.nixlore.dev>
+References: <589147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603427
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589147#pullrequestreview-6423969212
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216220930.SlFknEGPV_gt4S6vPdoA5ddgsfVZ_NHk-Yoa0TYnk5k@z>
 
-Adds support for running with deno instead of nodejs (see commit message), and as it's maintainerless, I want to adopt it.
+Approved.
 
-## Things done
+Darn, I missed that 4.13.0 is security relevant, I was waiting for r-ryantm to update to 4.13.1.
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+4.13.0:
+- [GHSA-ch7v-cjmh-j4g2](https://github.com/syslog-ng/syslog-ng/commit/f853f8c77d5ada877f7507a669a29cec689b90b8)
+- [GHSA-v8gx-qpvj-wqr7](https://github.com/syslog-ng/syslog-ng/commit/38f6c8c4f9a5d9946f2dab28bd89346b42f958ca)
+- [GHSA-gx8q-j4c3-prc2](https://github.com/syslog-ng/syslog-ng/commit/1e335ad7782b58243fe8ca59b5baa5fc353ee10b)
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/603427
-base-commit: 39f54861215dcedf5c6dff88d277388eadec7c40
+Reviewed-by: vifino <vifino@users.noreply.github.com>
