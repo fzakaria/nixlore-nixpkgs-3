@@ -1,43 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dcv: 0.4.0 -> 0.4.1
-Date: Sat, 19 Dec 2026 10:19:24 +0000
-Message-ID: <604596.patch.cb4d70b847fa@nixpkgs.nixlore.dev>
-In-Reply-To: <604596@nixpkgs.nixlore.dev>
-References: <604596@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_gopass:_1.17.8_=E2=86=92_1.18.0?=
+Date: Sat, 19 Dec 2026 10:19:37 +0000
+Message-ID: <604593.c7865287917@nixpkgs.nixlore.dev>
+In-Reply-To: <604593@nixpkgs.nixlore.dev>
+References: <604593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604596/commits/cb4d70b847faee5edd08fe5b60bd3cee234c2b2a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604593#issuecomment-7865287917
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 995c8698b5dd8a42c9a7cce8fb10337029d99a5d)
----
- pkgs/by-name/dc/dcv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/dc/dcv/package.nix b/pkgs/by-name/dc/dcv/package.nix
-index b229e8666abe..1d9c2db5ad2d 100644
---- a/pkgs/by-name/dc/dcv/package.nix
-+++ b/pkgs/by-name/dc/dcv/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "dcv";
--  version = "0.4.0";
-+  version = "0.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "tokuhirom";
-     repo = "dcv";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IQXhkTt0cFwg6dqTWEHNDHfDnOkI299CQgZWL63pRjU=";
-+    hash = "sha256-17tbN+eTjRCSp5qSpNasczjnJvgR7o7JxCMBzjXRxkY=";
-   };
- 
--  vendorHash = "sha256-//pHi77wZjR3irLZTvyDVTPKe29pH/NiyEuBMkRj4nA=";
-+  vendorHash = "sha256-15939rU4f0d+gdW+rZ2ren1S3EZxyB3YQf8iAJzEMI0=";
- 
-   # Don't use the vendored dependencies as they are out of sync with go.mod
-   # Instead, let Go download dependencies through the module proxy
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+
+Command: `nixpkgs-review pr 604593`
+Commit: [`7e4e222737ed6973338ad2a7db98ab7a1e4e379a`](https://github.com/NixOS/nixpkgs/commit/7e4e222737ed6973338ad2a7db98ab7a1e4e379a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7e4e222737ed6973338ad2a7db98ab7a1e4e379a..pull/604593/head))
+Merge: [`c6f03ade3f5503d06067c8a63f52157120af3814`](https://github.com/NixOS/nixpkgs/commit/c6f03ade3f5503d06067c8a63f52157120af3814)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/50474455114/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 5 packages built:
+
+- gopass
+- gopass-hibp
+- gopass-summon-provider
+- git-credential-gopass
+- gopass-jsonapi
+
+---
+### `aarch64-linux`
+:white_check_mark: 5 packages built:
+
+- gopass
+- gopass-hibp
+- gopass-summon-provider
+- git-credential-gopass
+- gopass-jsonapi
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 5 packages built:
+
+- git-credential-gopass
+- gopass
+- gopass-hibp
+- gopass-jsonapi
+- gopass-summon-provider
