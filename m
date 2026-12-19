@@ -1,15 +1,17 @@
-From: "Mowerick" <Mowerick@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] responder: write capture logs to a writable path
-Date: Sat, 19 Dec 2026 11:24:56 +0000
-Message-ID: <565566.c7866111325@nixpkgs.nixlore.dev>
-In-Reply-To: <565566@nixpkgs.nixlore.dev>
-References: <565566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: 2.34.0 -> 2.35.1
+Date: Sat, 19 Dec 2026 11:25:25 +0000
+Message-ID: <604531.r6423215227@nixpkgs.nixlore.dev>
+In-Reply-To: <604531@nixpkgs.nixlore.dev>
+References: <604531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565566#issuecomment-7866111325
-X-GitHub-Login: Mowerick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604531#pullrequestreview-6423215227
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh God please get this merged, was wondering why nothing ends up in the logs...
+Approved.
+
+Reviewed-by: chvp <chvp@users.noreply.github.com>
