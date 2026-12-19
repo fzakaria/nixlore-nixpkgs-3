@@ -1,28 +1,15 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] p2poolv2: init at 0.19.1
-Date: Fri, 20 Nov 2026 16:22:08 +0000
-Message-ID: <586845.rc4644879145@nixpkgs.nixlore.dev>
-In-Reply-To: <586845.patch.e495e2e5f653@nixpkgs.nixlore.dev>
-References: <586845@nixpkgs.nixlore.dev> <586845.patch.e495e2e5f653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resterm: 1.18.3 -> 1.18.4
+Date: Sat, 19 Dec 2026 01:30:22 +0000
+Message-ID: <604342.merged.1797643822@nixpkgs.nixlore.dev>
+In-Reply-To: <604342@nixpkgs.nixlore.dev>
+References: <604342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586845#discussion_r4644879145
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604342
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261120162208.ldmIqFVbdsYd4oArEQIjRtjl7j4hkKz5jZnCQN-cLow@z>
 
-> diff --git a/pkgs/by-name/p2/p2poolv2/package.nix b/pkgs/by-name/p2/p2poolv2/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +    aws-lc
-> +    zstd
-> +  ];
-> +
-> +  meta = {
-> +    description = "Peer-to-peer Bitcoin mining pool where miners coordinate directly and verify their rewards without centralized operators";
-> +    license = with lib.licenses; [
-> +      asl20 # apache 2.0
-
-Comment not needed here.
+Merged into master as 9e960dc331a1049d38c20f0422d724e8f19dd132.
