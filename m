@@ -1,52 +1,85 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hplip: 3.26.6 -> 3.26.10
-Date: Sat, 19 Dec 2026 08:08:04 +0000
-Message-ID: <603510.r6422468591@nixpkgs.nixlore.dev>
-In-Reply-To: <603510@nixpkgs.nixlore.dev>
-References: <603510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nezha: 2.12.1 -> 2.12.2; nezha-agent: 2.5.2 -> 2.12.2; nezha-theme-admin: 2.7.1 -> 2.12.0
+Date: Sat, 19 Dec 2026 08:08:42 +0000
+Message-ID: <598215.c7863634339@nixpkgs.nixlore.dev>
+In-Reply-To: <598215@nixpkgs.nixlore.dev>
+References: <598215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603510#pullrequestreview-6422468591
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598215#issuecomment-7863634339
+X-GitHub-Login: MoraxycBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :x: `nixpkgs-review` result
 
-#### Review per https://github.com/NixOS/nixpkgs/tree/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6/pkgs#package-updates
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-Everything below built/tested on `x86_64-linux`, after cherry-picking [the commit](https://github.com/NixOS/nixpkgs/pull/603510/commits/bdb293a32ece215b161f30f5679e628592222195) onto [recent nixos-unstable](https://github.com/NixOS/nixpkgs/tree/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6), unless noted otherwise.
+Command: `nixpkgs-review pr 598215`
+Commit: [`616fb7b8388c39b4a0683291351e0f289999f879`](https://github.com/NixOS/nixpkgs/commit/616fb7b8388c39b4a0683291351e0f289999f879) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/616fb7b8388c39b4a0683291351e0f289999f879..pull/598215/head))
+Merge: [`2615107ed6fdbf96b6530c0e5231f790a9a767bf`](https://github.com/NixOS/nixpkgs/commit/2615107ed6fdbf96b6530c0e5231f790a9a767bf)
 
-##### Reviewed points
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/50462193962/attempts/1
 
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package builds on `x86_64-linux`
-- [ ] executables tested on ARCHITECTURE
-- [x] any change of upstream are verified  (*none*)
-- [x] the motives for any special packaging choices are documented  (*none*)
-- [x] all depending packages build  (*see below*)
-- [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed  (*none*)
-- [x] patches that are remotely available are fetched rather than vendored  (*none*)
+Download packages from cache:
 
-More:
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nix-cache.qaq.li/moraxyc' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    moraxyc:fLUN1qkE59zF7jNqc2paA06LcxLzcoBMyGfWLOKU2NY=
+  ' \
+  /nix/store/g7v6ky8mvwin1m06f3i6lm2s8jb7l8qy-nezha-theme-admin-2.12.0 \
+  /nix/store/fqvwif0il2mrks6qw62hnfv73hyria6w-nezha-2.12.2 \
+  /nix/store/ahvp579rz3mi1p4qnxlqyqg9gwaqfgmi-nezha-agent-2.12.2
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nix-cache.qaq.li/moraxyc' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    moraxyc:fLUN1qkE59zF7jNqc2paA06LcxLzcoBMyGfWLOKU2NY=
+  ' \
+  /nix/store/8n5ybvi9kxnr5awq5vv0fbyjxmvsm1kc-nezha-2.12.2 \
+  /nix/store/mpzpc63zxd7yq5lfiry3i66bjcl8fn08-nezha-theme-admin-2.12.0 \
+  /nix/store/8434ndspki2m0bda8l0ysxr1f1xdpsg3-nezha-agent-2.12.2
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nix-cache.qaq.li/moraxyc' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    moraxyc:fLUN1qkE59zF7jNqc2paA06LcxLzcoBMyGfWLOKU2NY=
+  ' \
+  /nix/store/hy7lrslv5ylkzh2ppzkdz4xjd1bcaw20-nezha-theme-admin-2.12.0
+```
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
 
-- [x] license still matches upstream
-- [x] Tested `hplipWithPlugin` with an HP LaserJet 1000 printer: NixOS loads firmware into printer as soon as printer is connected via USB, prints beautiful test page. Tested after backporting the commit onto NixOS 26.11.
-
-#### `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
+- nezha-agent
+- nezha-theme-admin
+- nezha
 
 ---
-##### `x86_64-linux`
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
 
-  ✅ 2 packages built:
+- nezha-agent
+- nezha-theme-admin
+- nezha
 
-- hplip
-- hplipWithPlugin
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 2 packages failed to build:
 
-Reviewed-by: Yarny0 <Yarny0@users.noreply.github.com>
+- nezha
+- nezha-agent
+:white_check_mark: 1 package built:
+
+- nezha-theme-admin
