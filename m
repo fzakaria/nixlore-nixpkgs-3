@@ -1,55 +1,52 @@
-From: "Julian Dannenberg" <julian@juhefa.de>
+From: "andrewzah" <andrewzah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hashit-boyter: init at 1.5.0
-Date: Sat, 19 Dec 2026 08:29:55 +0000
-Message-ID: <604573.patch.4197221dba84@nixpkgs.nixlore.dev>
-In-Reply-To: <604573@nixpkgs.nixlore.dev>
-References: <604573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] psysonic: init at 1.57.0
+Date: Sat, 19 Dec 2026 00:46:56 +0000
+Message-ID: <604463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604573/commits/4197221dba843a993f1878762e531d06d54fa2bc
-X-GitHub-Login: jdannenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604463
+X-GitHub-Login: andrewzah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219004656.khQb5KW9ek-CPAnMus1MXTVU0nJ51fb6TTzPl61CpEo@z>
+
+* [psysonic](https://github.com/Psysonic/psysonic) is a native desktop music player for Navidrome and other Subsonic servers. Tested with my [gonic instance](https://github.com/sentriz/gonic).
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/ha/hashit-boyter/package.nix | 30 +++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
- create mode 100644 pkgs/by-name/ha/hashit-boyter/package.nix
-
-diff --git a/pkgs/by-name/ha/hashit-boyter/package.nix b/pkgs/by-name/ha/hashit-boyter/package.nix
-new file mode 100644
-index 000000000000..f425dbef6e19
---- /dev/null
-+++ b/pkgs/by-name/ha/hashit-boyter/package.nix
-@@ -0,0 +1,30 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "hashit";
-+  version = "1.5.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "boyter";
-+    repo = "hashit";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-B6oj8WO4CbQxJXHcBmEmshHMpUDSV5ny1zi7Z5/x3tU=";
-+  };
-+
-+  vendorHash = null;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Cross-platform tool to compute hashes of files quickly";
-+    homepage = "https://github.com/boyter/hashit";
-+    license = lib.licenses.mit;
-+    mainProgram = "hashit";
-+    maintainers = [ lib.maintainers.jdannenberg ];
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/604463
+base-commit: a1f964297fa709831f9c18343f7a9d550cb84da4
