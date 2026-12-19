@@ -1,32 +1,32 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/31] ocamlPackages.ocsigen_server: enable structuredAttrs
-Date: Sat, 19 Dec 2026 22:52:35 +0000
-Message-ID: <604836.patch.ebb8b93bedef@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/31] ocamlPackages.repr: enable structuredAttrs
+Date: Sat, 19 Dec 2026 22:52:36 +0000
+Message-ID: <604836.patch.5f541d7307bc@nixpkgs.nixlore.dev>
 In-Reply-To: <604836@nixpkgs.nixlore.dev>
 References: <604836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604836/commits/ebb8b93bedef911a8bb2c1b608621b599ecbd1ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604836/commits/5f541d7307bc73eb165b970e38030134bdb7458f
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219225235.MD0uRxwjdMkFiYOZXXgCwysoQzWb71C6waLCZGkzpOM@z>
+Message-ID: <20261219225236.hpcVaoyLLxosOMhgyYhsXnmjhApSKEMvT0xRXPfNY6I@z>
 
 ---
- pkgs/development/ocaml-modules/ocsigen-server/default.nix | 2 ++
+ pkgs/development/ocaml-modules/repr/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/ocaml-modules/ocsigen-server/default.nix b/pkgs/development/ocaml-modules/ocsigen-server/default.nix
-index 02ef32c643cf..7ab131788b28 100644
---- a/pkgs/development/ocaml-modules/ocsigen-server/default.nix
-+++ b/pkgs/development/ocaml-modules/ocsigen-server/default.nix
-@@ -101,6 +101,8 @@ buildDunePackage (finalAttrs: {
- 
-   dontPatchShebangs = true;
+diff --git a/pkgs/development/ocaml-modules/repr/default.nix b/pkgs/development/ocaml-modules/repr/default.nix
+index 737145017ac0..3f4182bb2583 100644
+--- a/pkgs/development/ocaml-modules/repr/default.nix
++++ b/pkgs/development/ocaml-modules/repr/default.nix
+@@ -38,6 +38,8 @@ buildDunePackage {
+     optint
+   ];
  
 +  __structuredAttrs = true;
 +
    meta = {
-     homepage = "http://ocsigen.org/ocsigenserver/";
-     description = "Full featured Web server";
+     description = "Dynamic type representations. Provides no stability guarantee";
+     homepage = "https://github.com/mirage/repr";
