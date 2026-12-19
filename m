@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mupdt" <mupdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] siril: 1.4.5 -> 1.4.6
-Date: Sat, 19 Dec 2026 13:52:22 +0000
-Message-ID: <604662.patch.dac856626a1a@nixpkgs.nixlore.dev>
-In-Reply-To: <604662@nixpkgs.nixlore.dev>
-References: <604662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mypyllant: 0.9.19 -> 0.9.23b3
+Date: Sat, 19 Dec 2026 13:54:13 +0000
+Message-ID: <603405.c7868313407@nixpkgs.nixlore.dev>
+In-Reply-To: <603405@nixpkgs.nixlore.dev>
+References: <603405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604662/commits/dac856626a1a08f007028a5ad981e51a8728c240
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603405#issuecomment-7868313407
+X-GitHub-Login: mupdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/siril/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/si/siril/package.nix b/pkgs/by-name/si/siril/package.nix
-index 3aad18706b61..32db93c98709 100644
---- a/pkgs/by-name/si/siril/package.nix
-+++ b/pkgs/by-name/si/siril/package.nix
-@@ -40,13 +40,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "siril";
--  version = "1.4.5";
-+  version = "1.4.6";
- 
-   src = fetchFromGitLab {
-     owner = "free-astro";
-     repo = "siril";
-     tag = finalAttrs.version;
--    hash = "sha256-tPk1Dm545J2aAlAFwGtxLcAq0MsxJGCRBY2VaEh/1js=";
-+    hash = "sha256-LzApdTZTCGdsrWyiev9P1mR3fWN5D0jLI0jOeIX/fp4=";
-   };
- 
-   nativeBuildInputs = [
+We have to keep the mypyllant package and the HASS component in sync. Plus, there's a non-beta version released by now. So, I'll just open a PR that bumps both.
