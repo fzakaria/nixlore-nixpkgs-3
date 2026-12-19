@@ -1,56 +1,48 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] antiword: 0.37-unstable-2026-06-03 -> 0.38.2 (#603678)
-Date: Sat, 19 Dec 2026 21:56:22 +0000
-Message-ID: <604817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octa-sine: init at 0.9.1
+Date: Sat, 19 Dec 2026 21:58:12 +0000
+Message-ID: <604812.c7875428495@nixpkgs.nixlore.dev>
+In-Reply-To: <604812@nixpkgs.nixlore.dev>
+References: <604812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604817
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604812#issuecomment-7875428495
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219215622.xMEwvgDR3GNNWuimFseKJyc_sMUt3FHFYgDo52IaVKY@z>
 
-Bumpety bump. Mitigates out-of-bounds reads.
+## :x: `nixpkgs-review` result
 
-Closes #603678
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+Command: `nixpkgs-review pr 604812`
+Commit: [`efb65a7ca95835eff9ccd8417a0c542d8f67059a`](https://github.com/NixOS/nixpkgs/commit/efb65a7ca95835eff9ccd8417a0c542d8f67059a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/efb65a7ca95835eff9ccd8417a0c542d8f67059a..pull/604812/head))
+Merge: [`cdb850b6066f84c25cdf0f68a7c41b48972521ea`](https://github.com/NixOS/nixpkgs/commit/cdb850b6066f84c25cdf0f68a7c41b48972521ea)
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/50543655951/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604817
-base-commit: 32ca2dba7d04ce90977c7616fa1d27331b098894
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- octa-sine
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- octa-sine
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- octa-sine
