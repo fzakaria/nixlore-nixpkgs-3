@@ -1,12 +1,12 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/22] clipboard-jh: install desktop entry
-Date: Sat, 19 Dec 2026 14:19:33 +0000
-Message-ID: <604678.patch.edb6060072da@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/22] degate: install desktop entry
+Date: Sat, 19 Dec 2026 14:19:34 +0000
+Message-ID: <604678.patch.625bea8cb65b@nixpkgs.nixlore.dev>
 In-Reply-To: <604678@nixpkgs.nixlore.dev>
 References: <604678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604678/commits/edb6060072dafac950f3cf0e04db10bda3fc2185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604678/commits/625bea8cb65baba1d048706be4f62a34f73f80bc
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,22 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude:claude-fable-5-2
 ---
- pkgs/by-name/cl/clipboard-jh/package.nix | 5 +++++
+ pkgs/by-name/de/degate/package.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/cl/clipboard-jh/package.nix b/pkgs/by-name/cl/clipboard-jh/package.nix
-index 0321bf287a62..646adc4516cf 100644
---- a/pkgs/by-name/cl/clipboard-jh/package.nix
-+++ b/pkgs/by-name/cl/clipboard-jh/package.nix
-@@ -58,6 +58,11 @@ stdenv'.mkDerivation (finalAttrs: {
-     "-DINSTALL_PREFIX=${placeholder "out"}"
-   ];
+diff --git a/pkgs/by-name/de/degate/package.nix b/pkgs/by-name/de/degate/package.nix
+index 6f12df416f3a..8e4598d6b8f1 100644
+--- a/pkgs/by-name/de/degate/package.nix
++++ b/pkgs/by-name/de/degate/package.nix
+@@ -71,6 +71,11 @@ stdenv.mkDerivation rec {
+     runHook postCheck
+   '';
  
-+  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-+    install -Dm644 ../app.getclipboard.Clipboard.desktop -t $out/share/applications
-+    install -Dm644 ../app.getclipboard.Clipboard.png -t $out/share/icons/hicolor/512x512/apps
++  postInstall = ''
++    install -Dm644 ../etc/degate.desktop -t $out/share/applications
++    install -Dm644 ../etc/degate.png -t $out/share/icons/hicolor/256x256/apps
 +  '';
 +
-   postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
-     patchelf $out/bin/cb --add-rpath $out/lib
-   '';
+   meta = {
+     description = "Modern and open-source cross-platform software for chips reverse engineering";
+     mainProgram = "Degate";
