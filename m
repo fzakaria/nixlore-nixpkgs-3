@@ -1,17 +1,31 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zram-generator: use nix-update-script, update Cargo.lock
-Date: Sat, 19 Dec 2026 22:30:20 +0000
-Message-ID: <604827.rc4990257792@nixpkgs.nixlore.dev>
-In-Reply-To: <604827.patch.ed79e0ab8045@nixpkgs.nixlore.dev>
-References: <604827@nixpkgs.nixlore.dev> <604827.patch.ed79e0ab8045@nixpkgs.nixlore.dev>
+Date: Sat, 19 Dec 2026 22:30:34 +0000
+Message-ID: <604827.c7875881252@nixpkgs.nixlore.dev>
+In-Reply-To: <604827@nixpkgs.nixlore.dev>
+References: <604827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604827#discussion_r4990257792
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604827#issuecomment-7875881252
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zr/zram-generator/package.nix b/pkgs/by-name/zr/zram-generator/package.nix
+## `nixpkgs-review` result
 
-Its been a second since i worked with missing cargo lock files, but is this `cp` actually necessary? It might be due to `make` build script shenanigans. If it is necessary, shouldn't it be `finalAttrs.cargoLock.lockFile` to make `overrideAttrs` less painful?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604827 --tests`
+Commit: `ed79e0ab80451b625c3292167971d89e2b8be7da`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- zram-generator.tests.zram-generator
+
+  ✅ 1 package built:
+
+- zram-generator
