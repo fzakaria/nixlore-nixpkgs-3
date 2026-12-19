@@ -1,34 +1,22 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] linux_xanmod_latest: 7.3.10 -> 7.3.10-xanmod2
-Date: Sat, 19 Dec 2026 21:08:04 +0000
-Message-ID: <604799.patch.1e8492d4ca80@nixpkgs.nixlore.dev>
-In-Reply-To: <604799@nixpkgs.nixlore.dev>
-References: <604799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
+Date: Sat, 19 Dec 2026 21:19:53 +0000
+Message-ID: <520196.rc4989991013@nixpkgs.nixlore.dev>
+In-Reply-To: <520196.rc4989671780@nixpkgs.nixlore.dev>
+References: <520196@nixpkgs.nixlore.dev> <520196.rc4989671780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604799/commits/1e8492d4ca806c5e463007008a6d339da6d796ec
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4989991013
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://dl.xanmod.org/changelog/7.3/ChangeLog-7.3.10-xanmod2.gz
-- Diff: https://gitlab.com/xanmod/linux/-/compare/7.3.10-xanmod1..7.3.10-xanmod2?from_project_id=51590166
----
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -10884,6 +10884,7 @@ self: super: with self; {
+>    mcap = callPackage ../development/python-modules/mcap { };
+>  
+>    mcap-protobuf-support = callPackage ../development/python-modules/mcap-protobuf-support { };
+> +
 
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 13120bf9c10e..7f5ba1505e5f 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -25,7 +25,8 @@ let
-     # ./update-xanmod.sh main
-     main = {
-       version = "7.3.10";
--      hash = "sha256-HAviaRyHxsU7qZJJcFoBWbhqd10dbHMzkeRRshheQF4=";
-+      hash = "sha256-D40gj2tA+a31tOPSoPBI0xssmSjv8xUhKpXjb55VnHI=";
-+      suffix = "xanmod2";
-     };
-   };
- 
+done
