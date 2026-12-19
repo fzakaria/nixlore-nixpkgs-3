@@ -1,46 +1,46 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] cryptomator: clean up build inputs
-Date: Sat, 19 Dec 2026 17:10:45 +0000
-Message-ID: <604730.patch.38c8e108e5d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] cryptomator: drop unnecessary jdk injection
+Date: Sat, 19 Dec 2026 17:10:46 +0000
+Message-ID: <604730.patch.dcd6eb759771@nixpkgs.nixlore.dev>
 In-Reply-To: <604730@nixpkgs.nixlore.dev>
 References: <604730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604730/commits/38c8e108e5d1d7646a0add091072c35d57493698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604730/commits/dcd6eb759771dd9c8177d8a89ce30deecc203e72
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These dependencies are fed to cryptomator via PATH and LD_LIBRARY_PATH
-environment variables.
-
-(cherry picked from commit 7ba1749d3aa165d5a8eb1952480458dd9a900e58)
+(cherry picked from commit f7fcbe4a8edd210453d094ff097bc25534eb26b2)
 ---
- pkgs/by-name/cr/cryptomator/package.nix | 9 +--------
- 1 file changed, 1 insertion(+), 8 deletions(-)
+ pkgs/by-name/cr/cryptomator/package.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/by-name/cr/cryptomator/package.nix b/pkgs/by-name/cr/cryptomator/package.nix
-index 03dad9c50440..cc33510abe82 100644
+index cc33510abe82..782de0545245 100644
 --- a/pkgs/by-name/cr/cryptomator/package.nix
 +++ b/pkgs/by-name/cr/cryptomator/package.nix
-@@ -31,18 +31,11 @@ maven.buildMavenPackage (finalAttrs: {
-   mvnHash = "sha256-wDkGKkTgodH+jKO07M3C2bpuRsCUAB6p3ci1mRxbeVU=";
+@@ -93,20 +93,14 @@ maven.buildMavenPackage (finalAttrs: {
+       --add-flags "-Dcryptomator.networking.truststore.p12Path='/etc/cryptomator/certs.p12'" \
+       --add-flags "-Dcryptomator.hub.enableTrustOnFirstUse=true" \
+       --add-flags "--module org.cryptomator.desktop/org.cryptomator.launcher.Cryptomator" \
+-      --prefix PATH : "${
+-        lib.makeBinPath [
+-          jdk
+-          glib
+-        ]
+-      }" \
++      --prefix PATH : "${lib.makeBinPath [ glib ]}" \
+       --prefix LD_LIBRARY_PATH : "${
+         lib.makeLibraryPath [
+           fuse3
+           libayatana-appindicator
+           freetype
+         ]
+-      }" \
+-      --set JAVA_HOME "${jdk.home}"
++      }"
+   '';
  
-   nativeBuildInputs = [
--    jdk
-     makeShellWrapper
-     wrapGAppsHook3
-   ];
- 
--  buildInputs = [
--    fuse3
--    glib
--    jdk
--    libayatana-appindicator
--    freetype
--  ];
-+  buildInputs = [ glib ];
- 
-   # This is based on the instructions in https://github.com/cryptomator/cryptomator/blob/develop/dist/linux/appimage/build.sh
-   installPhase = ''
+   passthru.updateScript = nix-update-script { };
