@@ -1,31 +1,31 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] iodine: add comment to patch
-Date: Mon, 07 Dec 2026 12:42:27 +0000
-Message-ID: <598749.patch.3bedb2cc785b@nixpkgs.nixlore.dev>
-In-Reply-To: <598749@nixpkgs.nixlore.dev>
-References: <598749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iodine: 0.8.0 -> 0.9.1
+Date: Sat, 19 Dec 2026 02:59:25 +0000
+Message-ID: <598749.rc4985837011@nixpkgs.nixlore.dev>
+In-Reply-To: <598749.patch.3bedb2cc785b@nixpkgs.nixlore.dev>
+References: <598749@nixpkgs.nixlore.dev> <598749.patch.3bedb2cc785b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598749/commits/3bedb2cc785b483dea4c517b7210f2e9e1a6dad9
-X-GitHub-Login: yarrick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598749#discussion_r4985837011
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207124227.HhMM6YFwTS2ds3WkwmPQqDL4Wvqiz_TV1FoHpAgf4bM@z>
+Message-ID: <20261219025925.KGTrpRxcpTyFFMCXbgRRsT0ZOBBB9Dm9EGVaVjpSnEM@z>
 
----
- pkgs/by-name/io/iodine/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/io/iodine/package.nix b/pkgs/by-name/io/iodine/package.nix
+> @@ -1,29 +1,56 @@
+> [...]
+> -    hash = "sha256-0vDl/F/57puugrEdOtdlpNPMF9ugO7TP3KLWo/7bP2k=";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-vXxQqXr2qgU6eQeYjByrpG0H925yZoMfrOklqYKprXo=";
+>    };
+>  
+> -  buildInputs = [ zlib ];
+> +  patches = [
+> +    (fetchpatch2 {
 
-diff --git a/pkgs/by-name/io/iodine/package.nix b/pkgs/by-name/io/iodine/package.nix
-index b30175d0c1e1..4582f3ee321e 100644
---- a/pkgs/by-name/io/iodine/package.nix
-+++ b/pkgs/by-name/io/iodine/package.nix
-@@ -25,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   patches = [
-+    # Fix tests in the nix sandbox
-     (fetchpatch2 {
-       url = "https://github.com/yarrick/iodine/commit/82c365fb2d2d0c06b46e97796a00b91b818b5cec.patch";
-       hash = "sha256-+Fuwkj/S/UsXHvWeoLHR1J2l6Obj2aopalMvHJCTXiE=";
+```suggestion
+    # Fix tests in the nix sandbox
+    (fetchpatch2 {
+```
