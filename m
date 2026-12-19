@@ -1,33 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "giorgiga" <giorgiga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport staging-26.11] cups: 2.4.20 -> 2.4.21
-Date: Sat, 19 Dec 2026 21:19:04 +0000
-Message-ID: <600532.c7874887605@nixpkgs.nixlore.dev>
-In-Reply-To: <600532@nixpkgs.nixlore.dev>
-References: <600532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/snapper: use systemd units from upstream
+Date: Sat, 19 Dec 2026 21:19:08 +0000
+Message-ID: <604300.c7874888598@nixpkgs.nixlore.dev>
+In-Reply-To: <604300@nixpkgs.nixlore.dev>
+References: <604300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600532#issuecomment-7874887605
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604300#issuecomment-7874888598
+X-GitHub-Login: giorgiga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@booxter I don't plan to :)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I closed this because there's nothing salvageable here if the approach is incorrect.
 
-Command: `nixpkgs-review pr 600532 --package cups --package cups.tests`
-Commit: `9f5c1d2dd0e0871ea1b80e924f6f7fcfa6cc31ee`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- cups
-- cups.tests.cups-pdf
-- cups.tests.pkg-config
-- cups.tests.printing-service
-- cups.tests.printing-service-notcp
-- cups.tests.printing-socket
-- cups.tests.printing-socket-notcp
+Personally, I'll refactor this code into a custom module and continue using it. I'd rather lose the ability to use mkForce (especially since I don't use it 😜) if it means I can have the "official" unit definitions that upstream keeps up-to-date.
