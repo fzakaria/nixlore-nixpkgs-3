@@ -1,20 +1,15 @@
-From: "repparw" <repparw@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aw-sync: init at 0.14.2
-Date: Tue, 15 Dec 2026 15:25:14 +0000
-Message-ID: <602812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bookorbit: drop nonexistent @chmod syscall group
+Date: Sat, 19 Dec 2026 03:31:11 +0000
+Message-ID: <601546.merged.1797651071@nixpkgs.nixlore.dev>
+In-Reply-To: <601546@nixpkgs.nixlore.dev>
+References: <601546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602812
-X-GitHub-Login: repparw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601546
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215152514.zmdQI3FyE3-FLETlDWYm2YXiy4WDTW_HXrfqnxp81Cg@z>
 
-## Description of changes
-
-Initializes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/602812
-base-commit: d419ffa705b1411aac44148a493feaee23bc72ff
+Merged into master as b47e9a09b85c5088c2c6d99b30e05650d7ccdef2.
