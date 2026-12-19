@@ -1,61 +1,199 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dwarf-fortress: 53.17 -> 53.18
-Date: Sat, 19 Dec 2026 01:31:39 +0000
-Message-ID: <604469.patch.287982101970@nixpkgs.nixlore.dev>
-In-Reply-To: <604469@nixpkgs.nixlore.dev>
-References: <604469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nightcap: init at 0.6.0
+Date: Sat, 19 Dec 2026 01:32:03 +0000
+Message-ID: <595036.r6420684802@nixpkgs.nixlore.dev>
+In-Reply-To: <595036@nixpkgs.nixlore.dev>
+References: <595036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604469/commits/2879821019709756df562a65934c1c3e80d277c2
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595036#pullrequestreview-6420684802
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/dw/dwarf-fortress/df.lock.json | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/dw/dwarf-fortress/df.lock.json b/pkgs/by-name/dw/dwarf-fortress/df.lock.json
-index 8508cdeb5abf..7f161955521d 100644
---- a/pkgs/by-name/dw/dwarf-fortress/df.lock.json
-+++ b/pkgs/by-name/dw/dwarf-fortress/df.lock.json
-@@ -1,28 +1,28 @@
- {
-   "game": {
-     "latest": {
--      "linux": "53.17",
-+      "linux": "53.18",
-       "darwin": "0.47.05"
-     },
-     "versions": {
--      "53.17": {
-+      "53.18": {
-         "df": {
--          "version": "53.17",
-+          "version": "53.18",
-           "urls": {
-             "linux": {
--              "url": "https://www.bay12games.com/dwarves/df_53_17_linux.tar.bz2",
--              "outputHash": "sha256-htvyAwgF+JHos+m00N5AWrwcR3s0PSlZ7l8gW3m2nKM="
-+              "url": "https://www.bay12games.com/dwarves/df_53_18_linux.tar.bz2",
-+              "outputHash": "sha256-MM3EkvgkhucY7xPY4vxRonLLafwYB/Ys+N89jxug4zw="
-             }
-           }
-         },
-         "hack": {
--          "version": "53.17-r1",
-+          "version": "53.18-r1",
-           "git": {
-             "url": "https://github.com/DFHack/dfhack.git",
--            "revision": "53.17-r1",
--            "outputHash": "sha256-DwRo0hwHLZBNc8XyXpODF/8YoONi+arPwejIWtEHbPk="
-+            "revision": "53.18-r1",
-+            "outputHash": "sha256-0xr8fi8LnlYfoFm3NeOs+Qq5d6J8og19OnhSxoJvpaY="
-           },
--          "xmlRev": "611369f12c5f214e0f8114900398ba74e8a2dd2f"
-+          "xmlRev": "ba7ae3577478a7adbf82a466dc32f5fe9195e5c3"
-         }
-       },
-       "52.05": {
+Thanks for your contribution. 
+
+I think there's some cleanup that should be done here. The `buildInputs` being added to `LD_LIBRARY_PATH` specifically seems unnecessary. Please apply this patch to your checkout. I have not tested the actual game myself, but the client loads.
+
+``` diff
+diff --git a/pkgs/by-name/ni/nightcap/package.nix b/pkgs/by-name/ni/nightcap/package.nix
+index cc40083ff..f4a684571 100644
+--- a/pkgs/by-name/ni/nightcap/package.nix
++++ b/pkgs/by-name/ni/nightcap/package.nix
+@@ -2,117 +2,126 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  cmake,
+-  lld,
+-  ninja,
+-  pkg-config,
+-  makeBinaryWrapper,
+   capstone,
++  cmake,
+   curl,
++  elfutils,
++  ffmpeg,
+   fontconfig,
+   gamemode,
+-  glib,
+   glib-networking,
+   gtk4,
+-  hicolor-icon-theme,
+   libadwaita,
+-  elfutils,
+-  ffmpeg,
+   libglvnd,
+   libplacebo,
+   libpng,
+   libsecret,
+-  libsoup_3,
+-  utf8proc,
+   libyaml,
++  makeBinaryWrapper,
+   minizip,
++  ninja,
++  nix-update-script,
+   nlohmann_json,
+   openssl,
++  pkg-config,
+   sdl3,
+   sdl3-ttf,
++  utf8proc,
++  versionCheckHook,
++  vulkan-loader,
+   webkitgtk_6_0,
+-  zlib,
++  wrapGAppsHook4,
+ }:
++
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "nightcap";
+-  version = "0.6.0";
++  version = "0.6.1";
++
++  __structuredAttrs = true;
++  strictDeps = true;
+
+   src = fetchFromGitHub {
+     owner = "CoderDayton";
+     repo = "nightcap";
+     tag = "v${finalAttrs.version}";
++    hash = "sha256-xDPISR+zL5pAPp6eC57pltserwvvl4Cer04RI85KaYk=";
+     fetchSubmodules = true;
+-    hash = "sha256-NPxKmj1cfuO6cc26ElTClMRG1WDQtJFNnXcbz3NAeNA=";
+   };
+
+-  __structuredAttrs = true;
+-  strictDeps = true;
+-
+   nativeBuildInputs = [
+     cmake
+-    lld
++    makeBinaryWrapper
+     ninja
+     pkg-config
+-    makeBinaryWrapper
++    wrapGAppsHook4
+   ];
+
+   buildInputs = [
+     capstone
+     curl
++    elfutils
++    ffmpeg
+     fontconfig
+-    # Loaded with dlmopen at runtime. Keeping it here also adds libgamemode.so.0
+-    # to the wrapped binaries.
+-    gamemode
+-    glib
+     glib-networking
+     gtk4
+-    hicolor-icon-theme
+     libadwaita
+-    elfutils
+-    ffmpeg
+     libglvnd
+     libplacebo
+     libpng
+     libsecret
+-    libsoup_3
+-    utf8proc
+     libyaml
+     minizip
+     nlohmann_json
+     openssl
+     sdl3
+     sdl3-ttf
++    utf8proc
+     webkitgtk_6_0
+-    zlib
+   ];
+
+   cmakeFlags = [
+-    "-DCMAKE_INSTALL_LIBDIR=libexec"
+-    "-DMOCKTAIL_DEFAULT_COMPATIBILITY_MANIFEST=${placeholder "out"}/share/mocktail/metadata/roblox_compatibility.json"
+-    "-DMOCKTAIL_DEFAULT_SIGNING_TRUST_MANIFEST=${placeholder "out"}/share/mocktail/metadata/roblox_signing_certificates.json"
+-    "-DMOCKTAIL_DEFAULT_DOWNLOAD_SOURCES_MANIFEST=${placeholder "out"}/share/mocktail/metadata/roblox_download_sources.json"
+-    "-DBUILD_TESTING=OFF"
++    (lib.cmakeBool "BUILD_TESTING" false)
++    (lib.cmakeBool "MOCKTAIL_BUILD_FREEBSD_SOCKET_HELPER" false)
++    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "libexec")
++    (lib.cmakeFeature "MOCKTAIL_DEFAULT_COMPATIBILITY_MANIFEST" "${placeholder "out"}/share/mocktail/metadata/roblox_compatibility.json")
++    (lib.cmakeFeature "MOCKTAIL_DEFAULT_SIGNING_TRUST_MANIFEST" "${placeholder "out"}/share/mocktail/metadata/roblox_signing_certificates.json")
+   ];
+
+-  postInstall = ''
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  postFixup = ''
+     rm $out/bin/mocktail
+     makeWrapper $out/libexec/mocktail/mocktail $out/bin/mocktail \
+-      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath finalAttrs.buildInputs} \
+-      --prefix GIO_EXTRA_MODULES : "${glib-networking}/lib/gio/modules"
+-
+-    ln -s $out/bin/mocktail $out/bin/nightcap
++      "''${gappsWrapperArgs[@]}" \
++      --prefix LD_LIBRARY_PATH : ${
++        lib.makeLibraryPath [
++          ffmpeg
++          gamemode
++          libglvnd
++          vulkan-loader
++        ]
++      }
++    ln -s mocktail $out/bin/nightcap
+   '';
+
++  dontWrapGApps = true;
++
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Android x86-64 Roblox compatibility runtime for Linux";
+     homepage = "https://github.com/CoderDayton/nightcap";
+     changelog = "https://github.com/CoderDayton/nightcap/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+-    platforms = lib.platforms.linux;
+     maintainers = with lib.maintainers; [
+       inomish
+       coderdayton
+     ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++    ];
+     mainProgram = "mocktail";
+   };
+ })
+```
+
+One thing is if `mocktail` is added to nixpkgs, the wrapper here will clobber with that if the user adds both to their system config.
+
+I also see there's a [macOS version](https://github.com/CoderDayton/nightcap-mac). Should that be included here, a separate package, or not at all?
+
+You may also want to look into including upstream's tests behind a `doCheck` flag.
