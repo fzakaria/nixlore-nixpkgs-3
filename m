@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "justinkb" <justinkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubetail: 1.6.22 -> 2.0.0
-Date: Sat, 19 Dec 2026 14:02:36 +0000
-Message-ID: <604667.patch.ab7f11d0331f@nixpkgs.nixlore.dev>
-In-Reply-To: <604667@nixpkgs.nixlore.dev>
-References: <604667@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_rocmPackages_7.2.3_=E2=86=92_10.1?=
+Date: Sat, 19 Dec 2026 14:00:26 +0000
+Message-ID: <563157.c7868396908@nixpkgs.nixlore.dev>
+In-Reply-To: <563157@nixpkgs.nixlore.dev>
+References: <563157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604667/commits/ab7f11d0331ff10394ff10aafeb0389b1192d3eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563157#issuecomment-7868396908
+X-GitHub-Login: justinkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219140026.BZksF_TDk70kyDGdc9k7LTQJ7Xp45ImilEcDmonKp-Q@z>
 
----
- pkgs/by-name/ku/kubetail/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> [@justinkb](https://github.com/justinkb) mind sharing the changes you're looked at for llvm? I haven't hit that particular issue.
+> 
+> I believe basing on 23 + fiddling with the patches through the patchFn can get a version through without needing the work of going full self bootstrapped via a 2 phase build. Maybe I'm wrong or something changed on master.
 
-diff --git a/pkgs/by-name/ku/kubetail/package.nix b/pkgs/by-name/ku/kubetail/package.nix
-index 3eb214e0b81b..bf73f0f6485d 100644
---- a/pkgs/by-name/ku/kubetail/package.nix
-+++ b/pkgs/by-name/ku/kubetail/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kubetail";
--  version = "1.6.22";
-+  version = "2.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "johanhaleby";
-     repo = "kubetail";
-     rev = finalAttrs.version;
--    sha256 = "sha256-iCZoK9is3Zpew0q61ZpG/OK3RLU4Fb6XCh7eVaVrTEY=";
-+    sha256 = "sha256-CVfblEee+GBi/F/EfXrL6fnAGK9YqoCriXZCDy4TyG0=";
-   };
- 
-   nativeBuildInputs = [
+well, i quite substantially refactored some stuff, since clr ended up becoming a bit of a grab bag that ugly hacks kept getting shoved into. also, for example, there's no reason for the gpu targets stuff to be inside the clr derivation, it could simply be inside rocmPackages. there's also a bunch of stuff, like the openmp tool deadlock/livelock, that I had a different fix for (this other one looks better, altho, to be fair, the OMPT spec doesn't actually disallow what rocprofiler-sdk does, so this possibility is actually a spec defect so maybe it should be fixed in openmp itself (I did)), so it'll take some sorting out and i'm kinda busy. i'll see what i can do tho
