@@ -1,51 +1,41 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] foomatic-db*: drop env workaround for structuredAttrs
-Date: Sat, 19 Dec 2026 08:04:09 +0000
-Message-ID: <604566@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] patchPpdFilesHook: patch every element of ppdFileCommands
+Date: Sat, 19 Dec 2026 08:04:10 +0000
+Message-ID: <604566.patch.fb6f669a287c@nixpkgs.nixlore.dev>
+In-Reply-To: <604566@nixpkgs.nixlore.dev>
+References: <604566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604566/commits/fb6f669a287c6bd104da5a990c3adaa781bf2ea2
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drop [a workaround](https://github.com/NixOS/nixpkgs/commit/bd69b9f65208031dcc2dd12aae6049673fb646c0) that [became unnecessary](https://github.com/NixOS/nixpkgs/pull/602081).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: T3 Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604566
-base-commit: 870bbd64ce11dc64cfe9699c382a19c081d47fa0
+ pkgs/by-name/pa/patchPpdFilesHook/patch-ppd-hook.sh | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pa/patchPpdFilesHook/patch-ppd-hook.sh b/pkgs/by-name/pa/patchPpdFilesHook/patch-ppd-hook.sh
+index ad86cc7aac50..15e563f9402f 100644
+--- a/pkgs/by-name/pa/patchPpdFilesHook/patch-ppd-hook.sh
++++ b/pkgs/by-name/pa/patchPpdFilesHook/patch-ppd-hook.sh
+@@ -9,12 +9,14 @@ fixupOutputHooks+=(_patchPpdFileCommands4fixupOutputHooks)
+ # directories in order to replace calls to those executables.
+ 
+ _patchPpdFileCommands4fixupOutputHooks () {
+-    [[ -n $ppdFileCommands ]]  ||  return 0
++    local -a ppdFileCommandsArray=()
++    concatTo ppdFileCommandsArray ppdFileCommands
++    (( ${#ppdFileCommandsArray[@]} ))  ||  return 0
+     if [[ -d $prefix/share/cups/model ]]; then
+-        patchPpdFileCommands "$prefix/share/cups/model" $ppdFileCommands
++        patchPpdFileCommands "$prefix/share/cups/model" "${ppdFileCommandsArray[@]}"
+     fi
+     if [[ -d $prefix/share/ppd ]]; then
+-        patchPpdFileCommands "$prefix/share/ppd" $ppdFileCommands
++        patchPpdFileCommands "$prefix/share/ppd" "${ppdFileCommandsArray[@]}"
+     fi
+ }
+ 
