@@ -1,52 +1,46 @@
-From: "AhmedAmrNabil" <AhmedAmrNabil@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openrgb-plugin-visualmap: init at 1.0
-Date: Sat, 19 Dec 2026 13:09:32 +0000
-Message-ID: <604648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openrgb-plugin-visualmap: init at 1.0
+Date: Sat, 19 Dec 2026 13:34:48 +0000
+Message-ID: <604648.c7868034281@nixpkgs.nixlore.dev>
+In-Reply-To: <604648@nixpkgs.nixlore.dev>
+References: <604648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604648
-X-GitHub-Login: AhmedAmrNabil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604648#issuecomment-7868034281
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219130932.EYbxLl-fOpoejeJRWgXwjE8bH4UDs25tUejn8-ArbRU@z>
 
-Added OpenRGB Visual Map plugin and added the plugin to the `openrgb-with-all-plugins` package
+## :white_check_mark: `nixpkgs-review` result
 
-## Things done
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+Command: `nixpkgs-review pr 604648`
+Commit: [`83ba565953daf3887c58b688c9a7d3bfb55677b4`](https://github.com/NixOS/nixpkgs/commit/83ba565953daf3887c58b688c9a7d3bfb55677b4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/83ba565953daf3887c58b688c9a7d3bfb55677b4..pull/604648/head))
+Merge: [`1ac7472a08c9034f834444aadf9ba37f3f1fce25`](https://github.com/NixOS/nixpkgs/commit/1ac7472a08c9034f834444aadf9ba37f3f1fce25)
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Triggered by @AhmedAmrNabil (43810060)
+Logs: https://github.com/AhmedAmrNabil/nixpkgs-review-gha/actions/runs/50493371911/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604648
-base-commit: cd566f95f57bf26ed14ec9d140e5ca45eeec0400
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- openrgb-plugin-visualmap
+- openrgb-with-all-plugins
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- openrgb-plugin-visualmap
+- openrgb-with-all-plugins
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
