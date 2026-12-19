@@ -1,77 +1,206 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] [26.05] gnome: 50.6 -> 50.7
-Date: Sat, 19 Dec 2026 00:19:46 +0000
-Message-ID: <604457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] electron_{43,44,45}: updates
+Date: Sat, 19 Dec 2026 22:07:56 +0000
+Message-ID: <604736.c7875565897@nixpkgs.nixlore.dev>
+In-Reply-To: <604736@nixpkgs.nixlore.dev>
+References: <604736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604457
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604736#issuecomment-7875565897
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219001946.l54HjNtq0zth55Tu0L9UW59KUZZJRIr0lQN2powPnZg@z>
 
-- Announcement: https://discourse.gnome.org/t/gnome-50-7-is-released/40746
-- Changelog: https://download.gnome.org/sources/gnome-build-meta/50/gnome-build-meta-50.7.news
+## `nixpkgs-review` result
 
-Some of the necessary updates are already on `staging-26.05` and/or `release-26.05`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Package updates that are handled separately as they need to go through staging:
-
-- https://github.com/NixOS/nixpkgs/pull/604266
-- https://github.com/NixOS/nixpkgs/pull/604430
-- https://github.com/NixOS/nixpkgs/pull/604394
-
-I'd also appreciate a review on the following update, which was already part of GNOME 50.6, but hasn't received a review thus far:
-
-- https://github.com/NixOS/nixpkgs/pull/575749
-
-The changes in this PR don't first go into unstable or 26.11 because both unstable and 26.11 are on GNOME 51. **This is also the last GNOME update that will reach NixOS 26.05.**
-
-Related issues:
-
-- https://github.com/NixOS/nixpkgs/issues/603656
-- https://github.com/NixOS/nixpkgs/issues/575925
-
-Previous GNOME update:
-
-- https://github.com/NixOS/nixpkgs/pull/575751
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-    - Verified basic functionality of GNOME in a VM.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`. — For `mutter`, `vte`
-  - [x] [NixOS tests] in [nixos/tests]. — `nixosTests.gnome{,-extensions}`
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Command: `nixpkgs-review pr 604736`
+Commit: `a0bc740447fae5c59e45b7e1abc6f1d388b7cbcc`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604457
-base-commit: ef82429495c633bdcd2021b0b42256d16ac9dffe
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- inav-configurator
+
+  :x: 167 packages failed to build:
+
+- actual-client
+- affine
+- affine-bin
+- antares
+- antimatter-dimensions
+- anytype
+- aonsoku
+- appium-inspector
+- ariang-native
+- bilibili
+- bitfocus-companion
+- bitwarden-desktop
+- bitwarden-directory-connector
+- blink-electron
+- blockbench
+- breaktimer
+- breitbandmessung
+- bruno
+- bs-manager
+- camunda-modeler
+- caprine
+- chatd
+- cheating-daddy
+- cherry-studio
+- ddm
+- deezer-desktop
+- deezer-enhanced
+- deltachat-desktop
+- dopamine
+- drawio
+- drawio-headless
+- electron (electron_45)
+- electron-fiddle
+- electron_43
+- electron_44
+- element-desktop
+- ente-desktop
+- equibop
+- expresslrs-configurator
+- fastmail-desktop
+- fcast-receiver
+- feishin
+- figma-linux
+- filen-desktop
+- flaci
+- folia-major
+- folo
+- frama-c-gui
+- freetube
+- gdlauncher-carbon
+- github-desktop
+- gitify
+- gomuks-desktop
+- goofcord
+- google-chat-linux
+- goose-desktop
+- graphest
+- greenlight-stream
+- gridtracker2
+- grimoire-deadlock
+- headlamp
+- headset
+- heroic
+- heroic-unwrapped
+- httptoolkit
+- iptvnator
+- isabelle
+- isabelle-components.isabelle-linter
+- itch
+- ivpn-ui
+- joplin-desktop
+- kando
+- knockoutcitylauncher
+- kopia-ui
+- kuro
+- legcord
+- logseq (logseq-og)
+- logseq_2
+- losslesscut
+- lx-music-desktop
+- mailspring
+- marktext
+- mattermost-desktop
+- morgen
+- mqtt-explorer
+- mullvad-vpn
+- musicfree-desktop
+- nethack-3d
+- netron
+- nix-tour
+- notion-electron
+- novalist
+- obsidian
+- opencode-desktop
+- openfortivpn-webview
+- pandoc-drawio-filter
+- parula
+- paseo-desktop
+- pear-desktop
+- penpot-desktop
+- picgo
+- pocket-casts
+- podman-desktop
+- pritunl-client
+- proton-pass
+- protonmail-desktop
+- python313Packages.mkdocs-drawio-exporter
+- python314Packages.mkdocs-drawio-exporter
+- r2modman
+- raindrop
+- recordly
+- repath-studio
+- revolt-desktop
+- ride
+- rocketchat-desktop
+- rstudio
+- rstudioWrapper
+- session-desktop
+- sharedown
+- shiru
+- shogihome
+- sieve-editor-gui
+- signal-desktop
+- silverfort-client
+- siyuan
+- slacky
+- slimevr
+- solidtime-desktop
+- sparkle
+- splayer-next
+- standardnotes
+- stoat-desktop
+- stretchly
+- super-productivity
+- t3code
+- teams-for-linux
+- terra-station
+- tetrio-desktop
+- thorium-reader
+- threema-desktop
+- tlaps
+- trilium-desktop
+- twinejs
+- uhk-agent
+- uhk-udev-rules
+- uivonim
+- unofficial-homestuck-collection
+- vacuum-tube
+- vesktop
+- vikunja-desktop
+- voicevox
+- vrcx
+- waypaper-engine
+- webcord
+- webcord-vencord
+- webeep-sync
+- webtorrent_desktop
+- whatsapp-electron
+- winboat
+- wire-desktop
+- yandex-music
+- ytdownloader
+- ytmdesktop
+- z-library-desktop
+- zennotes-desktop
+- zepp-simulator
+- zulip
+
+  :white_check_mark: 6 packages built:
+
+- electron-bin (electron_45-bin)
+- electron-chromedriver (electron-chromedriver_45)
+- electron-chromedriver_43
+- electron-chromedriver_44
+- electron_43-bin
+- electron_44-bin
