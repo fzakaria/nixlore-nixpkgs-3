@@ -1,38 +1,53 @@
-From: "Letgamer" <alexstephan005@protonmail.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sngrep: remove unused libgcrypt
-Date: Sat, 19 Dec 2026 14:25:24 +0000
-Message-ID: <604682.patch.14cdc5c519b2@nixpkgs.nixlore.dev>
-In-Reply-To: <604682@nixpkgs.nixlore.dev>
-References: <604682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pnpm_11: 11.27.0 -> 11.29.1
+Date: Sat, 19 Dec 2026 14:14:16 +0000
+Message-ID: <604673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604682/commits/14cdc5c519b247005ec02f3268f3311ba9ee5925
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604673
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219141416.IwTJ2TsZbc0HYoUeSCr8g3YywpxfvfpsyJGp4UlbG10@z>
+
+Contains parts of #569968
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/sn/sngrep/package.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/by-name/sn/sngrep/package.nix b/pkgs/by-name/sn/sngrep/package.nix
-index db161f3dec48..135d7b1cb5b2 100644
---- a/pkgs/by-name/sn/sngrep/package.nix
-+++ b/pkgs/by-name/sn/sngrep/package.nix
-@@ -4,7 +4,6 @@
-   autoconf,
-   automake,
-   fetchFromGitHub,
--  libgcrypt,
-   libpcap,
-   ncurses,
-   openssl,
-@@ -30,7 +29,6 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
--    libgcrypt
-     libpcap
-     ncurses
-     openssl
+GitHub: https://github.com/NixOS/nixpkgs/pull/604673
+base-commit: cf3ea69b6c66cdd6bc28ccbc7cdf5f444ef545e6
