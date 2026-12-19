@@ -1,36 +1,48 @@
-From: "Rachala Raj" <rachalaraj@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] caelestia-cli: disable python metadata check
-Date: Fri, 18 Dec 2026 16:04:34 +0000
-Message-ID: <604270.patch.be3dfeb856ea@nixpkgs.nixlore.dev>
-In-Reply-To: <604270@nixpkgs.nixlore.dev>
-References: <604270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] open-webui: 0.13.4 -> 0.14.1
+Date: Sat, 19 Dec 2026 10:07:01 +0000
+Message-ID: <604020.c7865127049@nixpkgs.nixlore.dev>
+In-Reply-To: <604020@nixpkgs.nixlore.dev>
+References: <604020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604270/commits/be3dfeb856ea9c90aad6b39c8900729bee2c101b
-X-GitHub-Login: rachalaraj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604020#issuecomment-7865127049
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218160434.b1c5n9uZg2Te6Q2nKBwV1--SdzWWoFFiBIJns2mx98c@z>
 
-Upstream's pyproject.toml names the distribution `caelestia`, while the repository and package are named `caelestia-cli`. pythonMetadataCheckPhase resolves the distribution by pname and fails when the package is used via toPythonModule, so disable the check.
----
- pkgs/by-name/ca/caelestia-cli/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Test issue in the dependency:
+```
+python3.13-pydantic-monty-client> ______________________________ test_parallel_exec ______________________________
+  python3.13-pydantic-monty-client> 
+  python3.13-pydantic-monty-client>     def test_parallel_exec():
+  python3.13-pydantic-monty-client>         """Run code in one session, run it in parallel sessions, check that parallel
+  python3.13-pydantic-monty-client>         execution is not much slower (i.e. workers genuinely run concurrently)."""
+  python3.13-pydantic-monty-client>         code = """
+  python3.13-pydantic-monty-client>     x = 0
+  python3.13-pydantic-monty-client>     for i in range(200_000):
+  python3.13-pydantic-monty-client>         x += 1
+  python3.13-pydantic-monty-client>     x
+  python3.13-pydantic-monty-client>     """
+  python3.13-pydantic-monty-client>         # min_processes pre-spawns the workers so the parallel phase isn't
+  python3.13-pydantic-monty-client>         # measuring process startup
+  python3.13-pydantic-monty-client>         with Monty(min_processes=THREADS) as pool:
+  python3.13-pydantic-monty-client>     
+  python3.13-pydantic-monty-client>             def run() -> Any:
+  python3.13-pydantic-monty-client>                 with pool.checkout() as session:
+  python3.13-pydantic-monty-client>                     return session.feed_run(code)
+  python3.13-pydantic-monty-client>     
+  python3.13-pydantic-monty-client>             start = time.perf_counter()
+  python3.13-pydantic-monty-client>             assert run() == 200_000
+  python3.13-pydantic-monty-client>             diff = time.perf_counter() - start
+  python3.13-pydantic-monty-client>     
+  python3.13-pydantic-monty-client>             results, diff_parallel = run_in_threads(run)
+  python3.13-pydantic-monty-client>             assert results == [200_000] * THREADS
+  python3.13-pydantic-monty-client>             # check that running in parallel 4 times is less than 1.5x slower than running once
+  python3.13-pydantic-monty-client>             time_multiple = diff_parallel / diff
+  python3.13-pydantic-monty-client> >           assert time_multiple < 1.5, 'Execution should not be slower in parallel'
+  python3.13-pydantic-monty-client> E           AssertionError: Execution should not be slower in parallel
+  python3.13-pydantic-monty-client> E           assert 1.6693269984110939 < 1.5
 
-diff --git a/pkgs/by-name/ca/caelestia-cli/package.nix b/pkgs/by-name/ca/caelestia-cli/package.nix
-index f2856c0a08e1..0682fa361d4c 100644
---- a/pkgs/by-name/ca/caelestia-cli/package.nix
-+++ b/pkgs/by-name/ca/caelestia-cli/package.nix
-@@ -42,6 +42,11 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
- 
-   pythonImportsCheck = [ "caelestia" ];
- 
-+  # Upstream's pyproject.toml names the distribution `caelestia`, while the
-+  # repository and Nixpkgs package are named `caelestia-cli`. The metadata check
-+  # resolves the distribution by pname, so disable it for toPythonModule users.
-+  dontCheckPythonMetadata = true;
-+
-   nativeBuildInputs = [ installShellFiles ];
- 
-   runtimeDeps = [
+```
