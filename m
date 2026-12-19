@@ -1,72 +1,30 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] [Backport release-26.05] python3Packages.osxphotos: patch CVE-2026-151931
-Date: Sat, 19 Dec 2026 01:20:04 +0000
-Message-ID: <604467.patch.2d4a8be51423@nixpkgs.nixlore.dev>
-In-Reply-To: <604467@nixpkgs.nixlore.dev>
-References: <604467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resterm: 1.18.3 -> 1.18.4
+Date: Sat, 19 Dec 2026 01:23:53 +0000
+Message-ID: <604342.c7858297088@nixpkgs.nixlore.dev>
+In-Reply-To: <604342@nixpkgs.nixlore.dev>
+References: <604342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604467/commits/2d4a8be5142319f9d8b56534585695f435d1fd84
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604342#issuecomment-7858297088
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 37b240d)
----
- .../python-modules/osxphotos/default.nix           | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+@lonerOrz wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/osxphotos/default.nix b/pkgs/development/python-modules/osxphotos/default.nix
-index 6b1c02676856..9abcac8eecbd 100644
---- a/pkgs/development/python-modules/osxphotos/default.nix
-+++ b/pkgs/development/python-modules/osxphotos/default.nix
-@@ -3,6 +3,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch2,
-   setuptools,
- 
-   beautifulsoup4,
-@@ -16,6 +17,7 @@
-   packaging,
-   pathvalidate,
-   pip,
-+  psutil,
-   ptpython,
-   pytimeparse2,
-   pyyaml,
-@@ -51,6 +53,16 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-aX+4wgjqWxoIez/pJ7ioes5OTHFijztSFTvTxdND6Eo=";
-   };
- 
-+  patches = [
-+    # https://github.com/RhetTbull/osxphotos/issues/2339
-+    (fetchpatch2 {
-+      name = "CVE-2026-151931.patch";
-+      url = "https://github.com/RhetTbull/osxphotos/commit/a26af51168f7fb4c9eba50aeff7673182556536f.patch?full_index=1";
-+      excludes = [ "tests/test_exiftool.py" ];
-+      hash = "sha256-CKMiLHmJ8MzPwB0cx2UhS8F76g6zzVPvs2LNCfU2Y2c=";
-+    })
-+  ];
-+
-   build-system = [ setuptools ];
-   dependencies = [
-     beautifulsoup4
-@@ -64,6 +76,7 @@ buildPythonPackage (finalAttrs: {
-     packaging
-     pathvalidate
-     pip
-+    psutil
-     ptpython
-     pytimeparse2
-     pyyaml
-@@ -90,6 +103,7 @@ buildPythonPackage (finalAttrs: {
-     "rich"
-     "textx"
-     "tenacity"
-+    "whenever"
-   ];
- 
-   pythonImportsCheck = [ "osxphotos" ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: lonerOrz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: lonerOrz is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
