@@ -1,30 +1,51 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NikoPit" <NikoPit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/caelestia-shell: init module
-Date: Fri, 28 Aug 2026 00:15:38 +0000
-Message-ID: <555829.rc3876840110@nixpkgs.nixlore.dev>
-In-Reply-To: <555829.patch.651b66243012@nixpkgs.nixlore.dev>
-References: <555829@nixpkgs.nixlore.dev> <555829.patch.651b66243012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mistral-vibe-desktop: init at 1.13.0
+Date: Sat, 19 Dec 2026 05:36:04 +0000
+Message-ID: <604527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555829#discussion_r3876840110
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604527
+X-GitHub-Login: NikoPit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260828001538.SlKIiQUX4qEq7LzgX1ijxXvGtObvV-8ppGyCk0XMSqY@z>
+Message-ID: <20261219053604.4_7ica3r9mxNuAjVCnleFvANdRIUqguOnPKafVDyjeM@z>
 
-> diff --git a/nixos/modules/programs/wayland/caelestia-shell.nix b/nixos/modules/programs/wayland/caelestia-shell.nix
-> @@ -0,0 +1,227 @@
-> [...]
-> +          material-symbols
-> +          rubik
-> +          nerd-fonts.caskaydia-cove
-> +          nerd-fonts.jetbrains-mono
-> +        ];
-> +      })
-> +
-> +      (lib.mkIf cfg.recommendedServices.enable {
+Adds [Vibe Desktop](https://mistral.ai/products/vibe/), the desktop app of Mistral Vibe: an Electron application that runs Vibe coding sessions locally or in a cloud sandbox.
 
-```suggestion
-```
-Those are all mkDefault, so people can turn them off if they do not want one of the services but halfing features not working sounds like a bad idea.
+Upstream publishes an `x86_64-linux` deb and an `aarch64-darwin` zip of `Vibe.app`. Both are fetched from Electron's public GCS bucket (`storage.googleapis.com/mistralai-ci-desktop-app`), because the download page on `chat.mistral.ai` is behind a bot challenge that the sandbox cannot pass. `update.sh` reads the bucket's `latest-{mac,linux}.yml` feed to find the current release.
+
+The package is unfree and binary-only.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy]. The change was drafted with Mistral Vibe CLI and reviewed by me before submission.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+
+Test notes: `aarch64-darwin` builds and the bundle keeps its symlinks and code signature, but the GUI was not launched. `x86_64-linux` evaluates; its install phase (deb extraction, `patchelf` interpreter and RUNPATH, desktop entry rewrite) was replayed by hand, since no `x86_64-linux` builder was available.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604527
+base-commit: 63e2e8457e1a992cd92831531409b357d97f1603
