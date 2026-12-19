@@ -1,12 +1,12 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] friction-graphics: use ffmpeg_6
-Date: Sat, 19 Dec 2026 20:56:48 +0000
-Message-ID: <604795.patch.ef7c67cd1afa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] friction-graphics: add iedame to maintainers
+Date: Sat, 19 Dec 2026 20:56:49 +0000
+Message-ID: <604795.patch.b8ca5c8166aa@nixpkgs.nixlore.dev>
 In-Reply-To: <604795@nixpkgs.nixlore.dev>
 References: <604795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604795/commits/ef7c67cd1afac7f16e422e0cb13d42645abf44f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604795/commits/b8ca5c8166aae34c6b4fa0d7ef1634ba8dfbfb65
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,45 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/fr/friction-graphics/package.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ pkgs/by-name/fr/friction-graphics/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/fr/friction-graphics/package.nix b/pkgs/by-name/fr/friction-graphics/package.nix
-index 9022b29f3cf9..2899ffe2de5d 100644
+index 2899ffe2de5d..77e32ea9d258 100644
 --- a/pkgs/by-name/fr/friction-graphics/package.nix
 +++ b/pkgs/by-name/fr/friction-graphics/package.nix
-@@ -4,7 +4,8 @@
-   cmake,
-   expat,
-   fetchFromGitHub,
--  ffmpeg_4,
-+  fetchpatch,
-+  ffmpeg_6,
-   fontconfig,
-   freetype,
-   glib,
-@@ -35,6 +36,15 @@ clangStdenv.mkDerivation (finalAttrs: {
-     fetchSubmodules = true;
+@@ -104,7 +104,10 @@ clangStdenv.mkDerivation (finalAttrs: {
+     homepage = "https://friction.graphics/";
+     license = lib.licenses.gpl3;
+     platforms = lib.platforms.unix;
+-    maintainers = with lib.maintainers; [ socksy ];
++    maintainers = with lib.maintainers; [
++      iedame
++      socksy
++    ];
+     mainProgram = "friction";
    };
- 
-+  patches = [
-+    # https://github.com/friction2d/friction/pull/837
-+    (fetchpatch {
-+      name = "ffmpeg-6.patch";
-+      url = "https://github.com/friction2d/friction/commit/d3815dbaa0898cc52f3b9d692a5b89f093a51952.patch";
-+      hash = "sha256-TK7BO/ncN0fHb3TiZLBPKrMd+cp/2pHixx2o7vZb+cM=";
-+    })
-+  ];
-+
-   strictDeps = true;
-   __structuredAttrs = true;
- 
-@@ -48,7 +58,7 @@ clangStdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     expat
--    ffmpeg_4
-+    ffmpeg_6
-     fontconfig
-     freetype
-     glib
+ })
