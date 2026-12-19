@@ -1,32 +1,28 @@
-From: "Aiden Schembri" <aidsch0605@outlook.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/rl-27.05: document Dux Edit addition
-Date: Sat, 19 Dec 2026 09:40:18 +0000
-Message-ID: <604582.patch.e6d0ca798b5b@nixpkgs.nixlore.dev>
-In-Reply-To: <604582@nixpkgs.nixlore.dev>
-References: <604582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dux-edit: init at 2.2.1
+Date: Sat, 19 Dec 2026 11:52:50 +0000
+Message-ID: <604582.rc4987692935@nixpkgs.nixlore.dev>
+In-Reply-To: <604582.patch.0151fff067cd@nixpkgs.nixlore.dev>
+References: <604582@nixpkgs.nixlore.dev> <604582.patch.0151fff067cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604582/commits/e6d0ca798b5b44f3360c69734ecc1e85e4277fa9
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604582#discussion_r4987692935
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219115250.JmSXQDwfjzuwyfegTB5CUcH1JZ-3YoL5iaNrONToABU@z>
 
----
- nixos/doc/manual/release-notes/rl-2705.section.md | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/by-name/du/dux-edit/package.nix b/pkgs/by-name/du/dux-edit/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +      --replace-fail /usr/bin/dedit $out/libexec/dedit
+> +  ''
+> +  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+> +    installShellCompletion --cmd dedit \
+> +      --bash <($out/bin/dedit completion bash) \
+> +      --fish <($out/bin/dedit completion fish) \
+> +      --zsh <($out/bin/dedit completion zsh)
+> +  '';
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 40b8ceebaec2..2979995e4429 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -14,6 +14,9 @@
- 
- - [Cloud Foundry CLI](https://github.com/cloudfoundry/cli), the command line client for Cloud Foundry, with declarative plugin management. Available as [programs.cloudfoundry-cli](#opt-programs.cloudfoundry-cli.enable).
- 
-+- [Dux Edit](https://github.com/duxlabs-dev/dux-edit), a text and document editor for Wayland.
-+  Available as [programs.dux-edit](#opt-programs.dux-edit.enable) with [system-wide plugin installation](#opt-programs.dux-edit.plugins).
-+
- - [LiberaForms](https://liberaforms.org), a libre software tool for creating online forms. Available as [services.liberaforms](#opt-services.liberaforms.enable).
- 
- - [Musivault](https://github.com/Jeanball/Musivault), a web application to catalog and explore your vinyl and CD collection. Available as [services.musivault](#opt-services.musivault.enable).
+Since you’re writing a NixOS module for dux-edit anyway, you could also make the shell completion configurable. Some people might only have one—or even none—of the shells in question installed on their machine. You can orientate at my [current pull request](https://github.com/NixOS/nixpkgs/pull/599780/changes/c7bfe07bdf054a61c03c5e5a9cca5e00ea8798f3).
