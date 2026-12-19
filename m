@@ -1,27 +1,15 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
-Date: Sat, 19 Dec 2026 18:49:19 +0000
-Message-ID: <520196.rc4989422163@nixpkgs.nixlore.dev>
-In-Reply-To: <520196.patch.39cd8921234b@nixpkgs.nixlore.dev>
-References: <520196@nixpkgs.nixlore.dev> <520196.patch.39cd8921234b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libmrss: set passthru.tests.pkg-config, __structuredAttrs, strictDeps
+Date: Sat, 19 Dec 2026 18:50:00 +0000
+Message-ID: <602545.merged.1797706200@nixpkgs.nixlore.dev>
+In-Reply-To: <602545@nixpkgs.nixlore.dev>
+References: <602545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4989422163
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602545
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
-> @@ -0,0 +1,132 @@
-> [...]
-> +      '';
-> +
-> +      installPhase = ''
-> +        runHook preInstall
-> +        cp -r ../static $out
-> +        runHook postInstall
-> +      '';
-> +    };
-
-I'm just helpless with this. On the one hand, this should be his own package. On the other hand, it wouldn't really work as it's own package, because it's just a graphical frontend to rosbac resurrector.
+Merged into master as 561edcb1aa3570d5fad2766da194165950b013a1.
