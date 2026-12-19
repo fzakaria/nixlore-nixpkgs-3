@@ -1,43 +1,76 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] vte: 0.84.1 -> 0.84.3
-Date: Sat, 19 Dec 2026 00:20:01 +0000
-Message-ID: <604457.patch.b422a0b1d2c6@nixpkgs.nixlore.dev>
-In-Reply-To: <604457@nixpkgs.nixlore.dev>
-References: <604457@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/15] [26.05] gnome: 50.6 -> 50.7
+Date: Sat, 19 Dec 2026 00:19:46 +0000
+Message-ID: <604457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604457/commits/b422a0b1d2c6dad958255ae2108edc0840088f86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604457
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219001946.y9ghJ80SYWL_fv4T_HEtPqdPNMKkLNKkRrcVdRFWyRI@z>
 
-https://gitlab.gnome.org/GNOME/vte/-/compare/0.84.1...0.84.3
+- Announcement: https://discourse.gnome.org/t/gnome-50-7-is-released/40746
+- Changelog: https://download.gnome.org/sources/gnome-build-meta/50/gnome-build-meta-50.7.news
 
-Not-cherry-picked-because: Unstable and 26.11 are on GNOME 51
+Some of the necessary updates are already on `staging-26.05` and/or `release-26.05`.
+
+Package updates that are handled separately as they need to go through staging:
+
+- https://github.com/NixOS/nixpkgs/pull/604266
+- https://github.com/NixOS/nixpkgs/pull/604430
+- https://github.com/NixOS/nixpkgs/pull/604394
+
+I'd also appreciate a review on the following update, which was already part of GNOME 50.6, but hasn't received a review thus far:
+
+- https://github.com/NixOS/nixpkgs/pull/575749
+
+This is not going into unstable or 26.11 because both are on GNOME 51. This is also the last GNOME update that will reach NixOS 26.05.
+
+Related issues:
+
+- https://github.com/NixOS/nixpkgs/issues/603656
+- https://github.com/NixOS/nixpkgs/issues/575925
+
+Previous GNOME update:
+
+- https://github.com/NixOS/nixpkgs/pull/575751
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/vt/vte/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/vt/vte/package.nix b/pkgs/by-name/vt/vte/package.nix
-index b31a5c683e22..8b93d898a6a7 100644
---- a/pkgs/by-name/vt/vte/package.nix
-+++ b/pkgs/by-name/vt/vte/package.nix
-@@ -39,7 +39,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vte";
--  version = "0.84.1";
-+  version = "0.84.3";
- 
-   outputs = [
-     "out"
-@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/vte/${lib.versions.majorMinor finalAttrs.version}/vte-${finalAttrs.version}.tar.xz";
--    hash = "sha256-rKHKqEeK6827HWeJf7NRHrdgHeuuaBDhahW2+iXzGsg=";
-+    hash = "sha256-6zz8zxbTlJVqs/M5EVqiCwxzb/vSedr5gKZg3rcPmF0=";
-   };
- 
-   patches = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/604457
+base-commit: ef82429495c633bdcd2021b0b42256d16ac9dffe
