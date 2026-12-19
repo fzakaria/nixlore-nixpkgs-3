@@ -1,40 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] lcevcdec: 4.3.1 -> 4.3.2
-Date: Sat, 19 Dec 2026 09:40:16 +0000
-Message-ID: <604580.patch.c18f0f140ea1@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] paho-mqtt-cpp: 1.6.0 -> 1.7.0
+Date: Sat, 19 Dec 2026 09:40:17 +0000
+Message-ID: <604580.patch.159688b2f15d@nixpkgs.nixlore.dev>
 In-Reply-To: <604580@nixpkgs.nixlore.dev>
 References: <604580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/c18f0f140ea12f5889b854d8118c1bd42e5afca2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/159688b2f15d3c5c7261bc1b65aa22b8b8ab2c92
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lc/lcevcdec/package.nix | 4 ++--
+ pkgs/by-name/pa/paho-mqtt-cpp/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/lc/lcevcdec/package.nix b/pkgs/by-name/lc/lcevcdec/package.nix
-index 5ce2251acea5..6047ca3a6176 100644
---- a/pkgs/by-name/lc/lcevcdec/package.nix
-+++ b/pkgs/by-name/lc/lcevcdec/package.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/by-name/pa/paho-mqtt-cpp/package.nix b/pkgs/by-name/pa/paho-mqtt-cpp/package.nix
+index 1a82577b9e65..86c44e3af4d7 100644
+--- a/pkgs/by-name/pa/paho-mqtt-cpp/package.nix
++++ b/pkgs/by-name/pa/paho-mqtt-cpp/package.nix
+@@ -11,13 +11,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "lcevcdec";
--  version = "4.3.1";
-+  version = "4.3.2";
+   pname = "paho.mqtt.cpp";
+-  version = "1.6.0";
++  version = "1.7.0";
  
-   outputs = [
-     "out"
-@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "v-novaltd";
-     repo = "LCEVCdec";
-     tag = finalAttrs.version;
--    hash = "sha256-1Noz5uu14qA58QsGvbhck4h083PrNY5ElBnNS50weZU=";
-+    hash = "sha256-6AlrBV1qzEPLfZrZzaRfGbFr3N25r0SQVjTq3cf3e+Q=";
+   src = fetchFromGitHub {
+     owner = "eclipse-paho";
+     repo = "paho.mqtt.cpp";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-WpuI0BPGPCuV1riviUGy2CLshW0RSVIxcjgFmmH2SqA=";
++    hash = "sha256-BZJKcER5pXLtC4lW2a37U63paGbHrRPMwIQxabN3wVM=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [ cmake ];
