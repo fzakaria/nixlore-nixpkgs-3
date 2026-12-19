@@ -1,87 +1,59 @@
-From: "Sergey" <merdedok@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wiki-js_3: 3.6.1 -> 3.10.1
-Date: Fri, 18 Dec 2026 23:02:35 +0000
-Message-ID: <604439.patch.26821a01016b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wiki-js_3: 3.6.1 -> 3.13.0
+Date: Sat, 19 Dec 2026 00:34:08 +0000
+Message-ID: <604439.c7857479334@nixpkgs.nixlore.dev>
 In-Reply-To: <604439@nixpkgs.nixlore.dev>
 References: <604439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439/commits/26821a01016be1dc0b78eae1a11373e16f441312
-X-GitHub-Login: Merded
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604439#issuecomment-7857479334
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219003408.rW5fei8Zwbp0FOH085RhTt2Drb7T4G5W72vD3klJQ7I@z>
+
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+
+Command: `nixpkgs-review pr 604439`
+Commit: [`23db2f16f449db9fc215b88cafdeca331c7f3e59`](https://github.com/NixOS/nixpkgs/commit/23db2f16f449db9fc215b88cafdeca331c7f3e59) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/23db2f16f449db9fc215b88cafdeca331c7f3e59..pull/604439/head))
+Merge: [`4192da55b62c050037ad4b2bf602442632c18740`](https://github.com/NixOS/nixpkgs/commit/4192da55b62c050037ad4b2bf602442632c18740)
+
+Triggered by @Merded (41290484)
+Logs: https://github.com/Merded/nixpkgs-review-gha/actions/runs/50418419888/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://merded.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    merded.cachix.org-1:PriR6GbCZkQDYVoQdrOCXQTwquDUUelaiBbYNDR7EX0=
+  ' \
+  /nix/store/x5m9mi88zz1v6ki4jw0r3ryb5iawnvb7-wiki-js_3-3.10.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://merded.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    merded.cachix.org-1:PriR6GbCZkQDYVoQdrOCXQTwquDUUelaiBbYNDR7EX0=
+  ' \
+  /nix/store/b1fiwv4b27hzqpd5qq2krc9ay1hcr6c9-wiki-js_3-3.10.1
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- wiki-js_3
 
 ---
- pkgs/by-name/wi/wiki-js_3/package.nix | 23 ++++++++++++++++-------
- 1 file changed, 16 insertions(+), 7 deletions(-)
+### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/wi/wiki-js_3/package.nix b/pkgs/by-name/wi/wiki-js_3/package.nix
-index b889a529ab2b..d95d02da264d 100644
---- a/pkgs/by-name/wi/wiki-js_3/package.nix
-+++ b/pkgs/by-name/wi/wiki-js_3/package.nix
-@@ -8,8 +8,8 @@
-   buildNpmPackage,
- }:
- stdenv.mkDerivation (finalAttrs: {
--  pname = "wiki-js_3";
--  version = "3.6.1";
-+  pname = "wiki-js";
-+  version = "3.13.0";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "requarks";
-     repo = "wiki";
-     rev = finalAttrs.version;
--    hash = "sha256-6FUOG53t1Q18fCNCLg7vBrhBop44ypC5sOzPAcIQ+Cs=";
-+    hash = "sha256-67E+80cG4elCpgCJHCMhvxC+3De66MCqO2Vj7s625KY=";
- 
-     postFetch = ''
-       ${lib.getExe npm-lockfile-fix} -r $out/frontend/package-lock.json
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) version src;
-     pname = "${finalAttrs.pname}-frontend";
-     sourceRoot = "${finalAttrs.src.name}/frontend";
--    npmDepsHash = "sha256-+l8UgBaRgs4p26HXDNClX4t5P1jEBZWLR+ofXVF3LYA=";
-+    npmDepsHash = "sha256-bu4z5vUEiVp1sosdrQQJ+8LtCdMXTROLWUX7Av7bSSU=";
- 
-     dontNpmInstall = true;
- 
-@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) version src;
-     pname = "${finalAttrs.pname}-blocks";
-     sourceRoot = "${finalAttrs.src.name}/blocks";
--    npmDepsHash = "sha256-0aBGfzuWBuLcVC5bvx7pJzPMpxH5DvS3Gdm69JHZBoo=";
-+    npmDepsHash = "sha256-6dWJiY/v/7WrJM8WILtqnLSYHtrG37pvPO+0ng4FskE=";
- 
-     dontNpmInstall = true;
-     npmBuildFlags = [
-@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) version src;
-     pname = "${finalAttrs.pname}-backend";
-     sourceRoot = "${finalAttrs.src.name}/backend";
--    npmDepsHash = "sha256-lvHbAMLWuGQSEAw0pxP1Xs7niFkeq0iEbGQxEAbXkMA=";
-+    npmDepsHash = "sha256-pZuxvv62SeVwwRu7jWxyL+ST8rGffF0vYvexkSMPh7E=";
- 
-     dontNpmBuild = true;
- 
-@@ -81,7 +81,16 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     tests = { inherit (nixosTests.wiki-js) v3; };
--    updateScript = nix-update-script { };
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--subpackage"
-+        "frontend"
-+        "--subpackage"
-+        "backend"
-+        "--subpackage"
-+        "blocks"
-+      ];
-+    };
-   };
- 
-   meta = {
+- wiki-js_3
