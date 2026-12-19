@@ -1,29 +1,29 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] dux-gop: 2.1.1 -> 2.2.0
-Date: Sat, 19 Dec 2026 09:39:58 +0000
-Message-ID: <604580.patch.d8a38440f68f@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] dux-search: 2.1.1 -> 2.2.0
+Date: Sat, 19 Dec 2026 09:39:59 +0000
+Message-ID: <604580.patch.ef7aebf0ed83@nixpkgs.nixlore.dev>
 In-Reply-To: <604580@nixpkgs.nixlore.dev>
 References: <604580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/d8a38440f68fd3c0c6e05c832010ab48987a689e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/ef7aebf0ed83af2cc7658d8b7ae55aa5d9570ab9
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/du/dux-gop/package.nix | 4 ++--
+ pkgs/by-name/du/dux-search/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/du/dux-gop/package.nix b/pkgs/by-name/du/dux-gop/package.nix
-index 342fd8ecfe88..3e57a529bb14 100644
---- a/pkgs/by-name/du/dux-gop/package.nix
-+++ b/pkgs/by-name/du/dux-gop/package.nix
+diff --git a/pkgs/by-name/du/dux-search/package.nix b/pkgs/by-name/du/dux-search/package.nix
+index fb5b003501f4..539871d92df2 100644
+--- a/pkgs/by-name/du/dux-search/package.nix
++++ b/pkgs/by-name/du/dux-search/package.nix
 @@ -8,7 +8,7 @@
  
  buildGo127Module (finalAttrs: {
-   pname = "dux-gop";
+   pname = "dux-search";
 -  version = "2.1.1";
 +  version = "2.2.0";
  
@@ -31,10 +31,10 @@ index 342fd8ecfe88..3e57a529bb14 100644
  
 @@ -16,7 +16,7 @@ buildGo127Module (finalAttrs: {
      owner = "duxlabs-dev";
-     repo = "dux-gop";
+     repo = "dux-search";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-cIgKTjylOaShxgTedHywHi4Sk3bzSrooY+E2grlK3WU=";
-+    hash = "sha256-FsI+MP2f8vUqWQs0xyXk32J/IZGBGBPsNX85eEsr/WY=";
+-    hash = "sha256-/zbzTMX+LW5tUin2BkflxNx80I/dXywlr0b0j5xEtMk=";
++    hash = "sha256-T5lT4oU2JyAGzxCL1VsHUql5kA5u4QCR2gGGRxacIfQ=";
    };
  
-   vendorHash = "sha256-ajtmBCQ4OdIpjOQeiL+hj3e6PL2Np4NLnMAcA1AsW/w=";
+   vendorHash = "sha256-MkRBJPsHHgH2z/hTt8Z6SM/+KNQ8PuipBALW8qbJldE=";
