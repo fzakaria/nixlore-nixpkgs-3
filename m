@@ -1,42 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/50] home-assistant-custom-components.better_thermostat: 2.0.0 -> 2.0.1
-Date: Sat, 19 Dec 2026 22:23:55 +0000
-Message-ID: <604828.patch.7716348a8bc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/50] home-assistant-custom-components.arpscan_tracker: 2.3.1 -> 2.3.2
+Date: Sat, 19 Dec 2026 22:23:56 +0000
+Message-ID: <604828.patch.3b7b74d96c76@nixpkgs.nixlore.dev>
 In-Reply-To: <604828@nixpkgs.nixlore.dev>
 References: <604828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/7716348a8bc332caeff180a349b418efa2565736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/3b7b74d96c767dcc9994ae638c49eba56b86d182
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219222355.T2z81X2rAb5hdvvNbQ7d4yvqN2XN6HUq8l2N9Z7OB0g@z>
+Message-ID: <20261219222356.5camOI79EiGUAOYl4tpTdcjcJG-Mb-fczoynOQj4pnk@z>
 
-Diff: https://github.com/KartoffelToby/better_thermostat/compare/2.0.0...2.0.1
+Diff: https://github.com/cyberjunky/home-assistant-arpscan_tracker/compare/2.3.1...2.3.2
 
-Changelog: https://github.com/KartoffelToby/better_thermostat/releases/tag/2.0.1
+Changelog: https://github.com/cyberjunky/home-assistant-arpscan_tracker/releases/tag/2.3.2
 ---
- .../custom-components/better_thermostat/package.nix           | 4 ++--
+ .../custom-components/arpscan_tracker/package.nix             | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/better_thermostat/package.nix b/pkgs/servers/home-assistant/custom-components/better_thermostat/package.nix
-index 6168802b3c26..8296e1ec9e9d 100644
---- a/pkgs/servers/home-assistant/custom-components/better_thermostat/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/better_thermostat/package.nix
+diff --git a/pkgs/servers/home-assistant/custom-components/arpscan_tracker/package.nix b/pkgs/servers/home-assistant/custom-components/arpscan_tracker/package.nix
+index 6d30b9902ab1..be577e19ba40 100644
+--- a/pkgs/servers/home-assistant/custom-components/arpscan_tracker/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/arpscan_tracker/package.nix
 @@ -9,13 +9,13 @@
  buildHomeAssistantComponent rec {
-   owner = "KartoffelToby";
-   domain = "better_thermostat";
--  version = "2.0.0";
-+  version = "2.0.1";
+   owner = "cyberjunky";
+   domain = "arpscan_tracker";
+-  version = "2.3.1";
++  version = "2.3.2";
  
    src = fetchFromGitHub {
-     owner = "KartoffelToby";
-     repo = "better_thermostat";
+     inherit owner;
+     repo = "home-assistant-arpscan_tracker";
      tag = version;
--    hash = "sha256-RxrtQidQJ2MeiQSExM+AN9xzITvzpm6lRSrqwfcc5RA=";
-+    hash = "sha256-E9kBq1o6c1HyPwR2zijU9hyGME2mjYWaBIGzwBqXvRE=";
+-    hash = "sha256-RhPaL9gqxFD4HzW2+OaD2hpMy4cQejSPrxjzXYsxTIM=";
++    hash = "sha256-QbIwfKBXl4Fc4NlpGRpOXN5ymbvSSqST1u09OpQcJgk=";
    };
  
    dependencies = [
