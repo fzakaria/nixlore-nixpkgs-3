@@ -1,37 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vpayno" <vpayno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.xlsx2csv: 0.8.7 -> 0.8.8
-Date: Sat, 19 Dec 2026 21:13:40 +0000
-Message-ID: <604800.patch.b20eadcfa0d3@nixpkgs.nixlore.dev>
-In-Reply-To: <604800@nixpkgs.nixlore.dev>
-References: <604800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.hid-ite8291r3: install module through modules_install
+Date: Sat, 19 Dec 2026 21:13:54 +0000
+Message-ID: <604798.c7874815521@nixpkgs.nixlore.dev>
+In-Reply-To: <604798@nixpkgs.nixlore.dev>
+References: <604798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604800/commits/b20eadcfa0d3fea584005072315150f7610e1a50
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604798#issuecomment-7874815521
+X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xlsx2csv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/xlsx2csv/default.nix b/pkgs/development/python-modules/xlsx2csv/default.nix
-index 433d85134c31..0b03661dc315 100644
---- a/pkgs/development/python-modules/xlsx2csv/default.nix
-+++ b/pkgs/development/python-modules/xlsx2csv/default.nix
-@@ -9,12 +9,12 @@
- 
- buildPythonPackage rec {
-   pname = "xlsx2csv";
--  version = "0.8.7";
-+  version = "0.8.8";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-8QndlVZeAVz49DD0o3/TcfT/s4qVaj+Wm8PVMlWTr94=";
-+    hash = "sha256-43kx/GzbRLtV/P6or/0ytLwA60yO7q2O4Y6OvaHsl9E=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604798`
+Commit: `cc18c6d5e92e6432c33b2bd91b7e9b8af061c025`
+
+---
+### `x86_64-linux`
+
+  ✅ 8 packages built:
+
+- linuxKernel.packages.linux_6_1.hid-ite8291r3
+- linuxKernel.packages.linux_6_12.hid-ite8291r3
+- linuxPackages.hid-ite8291r3 (linuxKernel.packages.linux_6_18.hid-ite8291r3)
+- linuxKernel.packages.linux_6_6.hid-ite8291r3
+- linuxPackages_latest.hid-ite8291r3 (linuxKernel.packages.linux_7_3.hid-ite8291r3)
+- linuxPackages_xanmod.hid-ite8291r3 (linuxKernel.packages.linux_xanmod.hid-ite8291r3)
+- linuxPackages_xanmod_latest.hid-ite8291r3 (linuxKernel.packages.linux_xanmod_latest.hid-ite8291r3, linuxPackages_xanmod_stable.hid-ite8291r3)
+- linuxPackages_zen.hid-ite8291r3 (linuxKernel.packages.linux_zen.hid-ite8291r3)
