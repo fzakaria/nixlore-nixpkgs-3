@@ -1,58 +1,71 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgsStatic: preserve the MinGW target triple and toolchain
-Date: Sat, 19 Dec 2026 17:35:59 +0000
-Message-ID: <604739@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgsStatic: preserve the MinGW target triple and toolchain
+Date: Sat, 19 Dec 2026 17:36:00 +0000
+Message-ID: <604739.patch.5a7850356649@nixpkgs.nixlore.dev>
+In-Reply-To: <604739@nixpkgs.nixlore.dev>
+References: <604739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604739/commits/5a7850356649e6903cf355a13965977a39017252
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219173559.YON0BOlo7XHAshCerXOHL92flPyTYmCuYf2rFRt2s0M@z>
 
-Fix static MinGW builds by preserving the original target triple and toolchain
+Reconstructing the target triple replaces -mingw32 with -windows-gnu,
+which config.sub rejects. It also loses the selected C runtime and
+compiler.
 
-`pkgsStatic` was replacing `-mingw32` with `-windows-gnu`, which `config.sub` rejects, and silently dropping the selected C runtime and compiler
-
-Added a regression test and verified GCC and LLVM builds under Wine
-
-Fixes #281596
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux  (cross-compiled to MinGW with GCC and LLVM)
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex (GPT-6.3-Astra)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604739
-base-commit: 71ae20dbc91e352218bb8b66e4cb5447ce0edc53
+ pkgs/test/top-level/default.nix | 12 ++++++++++++
+ pkgs/top-level/stage.nix        | 13 ++++++++++++-
+ 2 files changed, 24 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/test/top-level/default.nix b/pkgs/test/top-level/default.nix
+index cba4ad12a364..27fb8400b341 100644
+--- a/pkgs/test/top-level/default.nix
++++ b/pkgs/test/top-level/default.nix
+@@ -116,6 +116,18 @@ lib.recurseIntoAttrs {
+     assert crossPkgs.stdenv.buildPlatform != crossPkgs.stdenv.hostPlatform;
+     pkgs.emptyFile;
+ 
++  pkgsStaticPreservesMinGW =
++    let
++      crossSystem = lib.systems.examples.mingw-ucrt-x86_64-llvm;
++      cross = nixpkgsFun {
++        localSystem.system = "x86_64-linux";
++        inherit crossSystem;
++      };
++      expected = cross.lib.systems.elaborate (crossSystem // { isStatic = true; });
++    in
++    assert lib.systems.equals cross.pkgsStatic.stdenv.hostPlatform expected;
++    pkgs.emptyFile;
++
+   massRebuildVariantComposition =
+     let
+       variants = [
+diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+index e42a77c8a111..3177e7a026cd 100644
+--- a/pkgs/top-level/stage.nix
++++ b/pkgs/top-level/stage.nix
+@@ -306,7 +306,18 @@ let
+         gcc =
+           lib.optionalAttrs (stdenv.hostPlatform.system == "powerpc64-linux") { abi = "elfv2"; }
+           // stdenv.hostPlatform.gcc or { };
+-      };
++      }
++      # Preserve MinGW's -mingw32 triple and toolchain.
++      // lib.optionalAttrs stdenv.hostPlatform.isMinGW (
++        removeAttrs stdenv.hostPlatform (
++          lib.systems.functionNames
++          ++ [
++            "isStatic"
++            "hasSharedLibraries"
++            "extensions"
++          ]
++        )
++      );
+     };
+   };
+ 
