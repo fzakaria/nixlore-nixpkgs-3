@@ -1,42 +1,65 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/19] home-assistant.frontend: 20261125.5 -> 20261125.7
-Date: Sat, 19 Dec 2026 22:23:51 +0000
-Message-ID: <604828.patch.d095f3c53133@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/19] home-assistant: 2026.12.2 -> 2026.12.3
+Date: Sat, 19 Dec 2026 22:23:52 +0000
+Message-ID: <604828.patch.8458e3eee458@nixpkgs.nixlore.dev>
 In-Reply-To: <604828@nixpkgs.nixlore.dev>
 References: <604828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/d095f3c531333650e627535bb2743c095775424a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/8458e3eee4585862be198296626e9c75794491cd
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219222351.Hbj4ZtPneog_mdrElD3rW9Q894x8fSMNC1NTQQT32CE@z>
+Message-ID: <20261219222352.Fbn7HAzg5xOlChzM9zsQ00ElOXsEZ6pO-0YVCZSAXHI@z>
 
-Changelog: https://github.com/home-assistant/frontend/releases/tag/20261125.7
+Diff: https://github.com/home-assistant/core/compare/2026.12.2...2026.12.3
+
+Changelog: https://github.com/home-assistant/core/releases/tag/2026.12.3
 ---
- pkgs/servers/home-assistant/frontend.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ pkgs/servers/home-assistant/default.nix            | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/frontend.nix b/pkgs/servers/home-assistant/frontend.nix
-index 54970d6d5ddc..c8285bf9ad63 100644
---- a/pkgs/servers/home-assistant/frontend.nix
-+++ b/pkgs/servers/home-assistant/frontend.nix
-@@ -8,7 +8,7 @@ buildPythonPackage (finalAttrs: {
-   # the frontend version corresponding to a specific home-assistant version can be found here
-   # https://github.com/home-assistant/home-assistant/blob/master/homeassistant/components/frontend/manifest.json
-   pname = "home-assistant-frontend";
--  version = "20261125.5";
-+  version = "20261125.7";
-   format = "wheel";
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index b18729a46df0..ee92e5f24cac 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
-   src = fetchPypi {
-@@ -17,7 +17,7 @@ buildPythonPackage (finalAttrs: {
-     pname = "home_assistant_frontend";
-     dist = "py3";
-     python = "py3";
--    hash = "sha256-qSawQxjYoIaoaJL2ymm4Hg2MrXDyQIzuszA76GttG3Q=";
-+    hash = "sha256-KznrnQ04tmapt5P8OUP52hQ3wwr1CeTiZsxb6wxHYMU=";
+ {
+-  version = "2026.12.2";
++  version = "2026.12.3";
+   components = {
+     "3_day_blinds" =
+       ps: with ps; [
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index a9360dbf6dc9..860318459fc3 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -141,7 +141,7 @@ let
+   extraBuildInputs = extraPackages python3Packages;
+ 
+   # Don't forget to run update-component-packages.py after updating
+-  hassVersion = "2026.12.2";
++  hassVersion = "2026.12.3";
+ 
+ in
+ python3Packages.buildPythonApplication rec {
+@@ -162,13 +162,13 @@ python3Packages.buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
+     tag = version;
+-    hash = "sha256-UjdTBNb6KIELFHvDXJpu2EZuXNJU+Q3036s6MO2KBGM=";
++    hash = "sha256-bN6IqmuDYQYDuakDWbRDWwTsnH/lABxiIIBzX/gqA/g=";
    };
  
-   # there is nothing to strip in this package
+   # Secondary source is pypi sdist for translations
+   sdist = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-njEyEe2n9sUbglUNEyoiVW3rQQ23y55XJ6c2Kijf5Rc=";
++    hash = "sha256-SivhGICvg69rWqTQXxGlklxVL19WXlwhK1zYocUCFV0=";
+   };
+ 
+   build-system = with python3Packages; [
