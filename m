@@ -1,22 +1,39 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mautrix-signal: 26.11 -> 26.12, use goolm by default; libsignal-ffi: 0.106.1 -> 0.109.3
-Date: Sat, 19 Dec 2026 17:37:49 +0000
-Message-ID: <603319.rc4989091820@nixpkgs.nixlore.dev>
-In-Reply-To: <603319.patch.1b0c43061943@nixpkgs.nixlore.dev>
-References: <603319@nixpkgs.nixlore.dev> <603319.patch.1b0c43061943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] backlog-md: init at 2.0.0
+Date: Sat, 19 Dec 2026 17:55:39 +0000
+Message-ID: <604743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603319#discussion_r4989091820
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604743
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219175539.9-Vo-L1VemHojDAUsERByDIWZwwiWDGxa3xVXnaD9nk@z>
 
-> diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-> @@ -41,6 +41,8 @@
->    - On kernels before 6.3, `nitro-tpm-attest` also needs `/dev/tpm0`, and `TPM_DEVICE` now only sets the path of this device.
->    - `nitro-tpm-attest` now exits with 75 instead of 1 on temporary failures, such as too little NV memory.
->  
-> +- `mautrix-signal` has been updated to 26.12, which now builds with goolm by default, and the `withGoolm` argument was removed.
 
-I'd suggest to just leave out the version, this is going to change immediately anyways.
+Adds [Backlog.md](https://github.com/MrLesk/Backlog.md) 2.0.0, a Markdown-native task management CLI with TUI and local web UI.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604743
+base-commit: 9511b5a9f4ecaf4f9fb171e6e3d15e12ffdc5b0e
