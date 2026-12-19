@@ -1,17 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "joshzcold" <joshzcold@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: enable strictDeps by default
-Date: Sat, 19 Dec 2026 19:01:36 +0000
-Message-ID: <511230.c7872945884@nixpkgs.nixlore.dev>
-In-Reply-To: <511230@nixpkgs.nixlore.dev>
-References: <511230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] riptide: init at 0.7.0
+Date: Sat, 19 Dec 2026 19:01:38 +0000
+Message-ID: <577470.c7872946299@nixpkgs.nixlore.dev>
+In-Reply-To: <577470@nixpkgs.nixlore.dev>
+References: <577470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511230#issuecomment-7872945884
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577470#issuecomment-7872946299
+X-GitHub-Login: joshzcold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Triggered a hydra evaluation for haskell-updates right before and right after merging this, so we should be able to easily see which regressions this PR caused.
+> Iirc, and to add onto what @RossSmyth said. but programs that package web browsers need to have at least one committer as a maintainer.
 
-I fixed the new failures in https://github.com/NixOS/nixpkgs/pull/591265/changes/6de84c6b7e95878d4f775a9fbb2e50c3d8a0d93b - all the remaining build failures on hydra seemed to be flaky tests.
+@evanwporter not sure what this means in regards to me? Is there a feature in git that writes me down as the maintainer? Is it in github/nix?
+The project comes from my account, so I don't quite know what signing up as the maintainer means.
+Thank you.
