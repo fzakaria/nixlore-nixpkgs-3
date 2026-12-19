@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] omada-software-controller: 6.3.0.112 -> 6.4.0.53
-Date: Sat, 19 Dec 2026 08:08:57 +0000
-Message-ID: <604567.patch.019087d05f96@nixpkgs.nixlore.dev>
-In-Reply-To: <604567@nixpkgs.nixlore.dev>
-References: <604567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nbd: enable strictDeps, structuredAttrs
+Date: Sat, 19 Dec 2026 08:09:14 +0000
+Message-ID: <600106.r6422473252@nixpkgs.nixlore.dev>
+In-Reply-To: <600106@nixpkgs.nixlore.dev>
+References: <600106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604567/commits/019087d05f96e4ddf0ebd4da8c172d852829ee1c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600106#pullrequestreview-6422473252
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/om/omada-software-controller/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/om/omada-software-controller/package.nix b/pkgs/by-name/om/omada-software-controller/package.nix
-index 9d356d140090..74b0d0ee64c7 100644
---- a/pkgs/by-name/om/omada-software-controller/package.nix
-+++ b/pkgs/by-name/om/omada-software-controller/package.nix
-@@ -36,11 +36,11 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "omada-software-controller";
--  version = "6.3.0.112";
-+  version = "6.4.0.53";
- 
-   src = fetchurl {
--    url = "https://static.tp-link.com/upload/software/2026/202611/20261125/Omada_Network_Application_v6.3.0.112_linux_x64_20261111091118.tar.gz";
--    hash = "sha256-OdaZL4Rq7zrV9oQrocrEXQcvsmErAOHoItoNi+YGpWw=";
-+    url = "https://static.tp-link.com/upload/software/2026/202612/20261216/Omada_Network_Application_v6.4.0.53_linux_x64_20261212093455.tar.gz";
-+    hash = "sha256-6D7kED0LrXgyerGf2i09Le5G/W70dh/MpzRSn18IUlk=";
-   };
- 
-   __structuredAttrs = true;
+On `x86_64-linux`, after cherry-picking [the commit](https://github.com/NixOS/nixpkgs/pull/600106/commits/543fa2676923e2a198236bea8428f186f7bc0ec0) onto [recent nixos-unstable](https://github.com/NixOS/nixpkgs/tree/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6):
+
+- [x] `pkgs{,Cross.aarch64-multiplatform}.nbd` build
+- [x] `pkgs.nbd.tests` build/pass
+- [ ] `pkgsCross.musl64.nbd` fails to build (`sqlite` fails, also without the commit at hand)
+- [ ] `pkgsStatic.nbd` fails to build (also without the commit at hand)
+- [ ] `pkgsi686Linux.nbd` fails to build (also without the commit at hand)
+
+Besides, I also backported the commit onto current NixOS 26.11 and tested a netboot scenario where the client uses server disk space via nbd for swapping (tested for client and server), successfully.
+
+Reviewed-by: Yarny0 <Yarny0@users.noreply.github.com>
