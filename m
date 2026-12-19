@@ -1,49 +1,40 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] dux-*: 2.2.0 -> 2.2.1
-Date: Sat, 19 Dec 2026 09:54:32 +0000
-Message-ID: <604588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] dux-qt-runtime: 0.4.86 -> 0.4.88
+Date: Sat, 19 Dec 2026 09:54:33 +0000
+Message-ID: <604588.patch.9f8d23222654@nixpkgs.nixlore.dev>
+In-Reply-To: <604588@nixpkgs.nixlore.dev>
+References: <604588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604588/commits/9f8d23222654c98c70c4df1264cf6e3471cda708
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604588
-base-commit: a8b3a7474c2da9e8290f2cfc73fe33dd44c96e1e
+ pkgs/by-name/du/dux-qt-runtime/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/du/dux-qt-runtime/package.nix b/pkgs/by-name/du/dux-qt-runtime/package.nix
+index 217df5fcfe05..2a0a6440305d 100644
+--- a/pkgs/by-name/du/dux-qt-runtime/package.nix
++++ b/pkgs/by-name/du/dux-qt-runtime/package.nix
+@@ -25,7 +25,7 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dux-qt-runtime";
+-  version = "0.4.86";
++  version = "0.4.88";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "duxlabs-dev";
+     repo = "dux-qt-runtime";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-w2xhmaGgSvensKfn1RTLUoeaVEB30nbIJywbBdGs9JI=";
++    hash = "sha256-ga7RRl7UNim7U1njkKj+go7AUKtOcBIGhhi5tOse1xA=";
+   };
+ 
+   dontWrapQtApps = true;
