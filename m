@@ -1,42 +1,18 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] edn-c: init at 1.12.3
-Date: Thu, 17 Dec 2026 05:11:34 +0000
-Message-ID: <597937.c7795899583@nixpkgs.nixlore.dev>
+Date: Sat, 19 Dec 2026 04:15:57 +0000
+Message-ID: <597937.c7860677107@nixpkgs.nixlore.dev>
 In-Reply-To: <597937@nixpkgs.nixlore.dev>
 References: <597937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597937#issuecomment-7795899583
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597937#issuecomment-7860677107
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217051134.wto9TBgIE_DJQ1VyYQGAevPVI0ZLPIPdZqC2OPUt6jw@z>
+Message-ID: <20261219041557.TSUQjAS_A6VZUFz2dv2EIE84RSOluCuPf45Ot63Cmk4@z>
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 597937`
-Commit: `e33555dd8c6496b777c4f28e94aa48db1c491d38`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- edn-c
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- edn-c
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- edn-c
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8226
