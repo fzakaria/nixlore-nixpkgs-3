@@ -1,15 +1,17 @@
-From: "nolight132" <nolight132@users.noreply.github.com>
+From: "stefanboca" <stefanboca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonora: init at 0.54.0
-Date: Sat, 19 Dec 2026 00:16:58 +0000
-Message-ID: <603458.c7857155176@nixpkgs.nixlore.dev>
-In-Reply-To: <603458@nixpkgs.nixlore.dev>
-References: <603458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kache: 2.5.0 -> 2.5.1
+Date: Sat, 19 Dec 2026 00:17:16 +0000
+Message-ID: <603537.r6420182020@nixpkgs.nixlore.dev>
+In-Reply-To: <603537@nixpkgs.nixlore.dev>
+References: <603537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603458#issuecomment-7857155176
-X-GitHub-Login: nolight132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603537#pullrequestreview-6420182020
+X-GitHub-Login: stefanboca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addressed by adding an upstream script to install licenses. Thanks!
+Approved.
+
+Reviewed-by: stefanboca <stefanboca@users.noreply.github.com>
