@@ -1,17 +1,17 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] gnome: 51.1 -> 51.2
-Date: Fri, 18 Dec 2026 23:44:35 +0000
-Message-ID: <600515.c7856574107@nixpkgs.nixlore.dev>
+Date: Sat, 19 Dec 2026 02:18:07 +0000
+Message-ID: <600515.c7859127288@nixpkgs.nixlore.dev>
 In-Reply-To: <600515@nixpkgs.nixlore.dev>
 References: <600515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600515#issuecomment-7856574107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600515#issuecomment-7859127288
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218234435.QOU_5UI8HWEPA58tKHjs3IZaAMEfjYWvIEgcKGDtOlY@z>
+Message-ID: <20261219021807.knU9gK4Gm-FFO8rIE7F3-2G0XYxxK7HkzOe6edymfXY@z>
 
 ## `nixpkgs-review` result
 
@@ -31,37 +31,14 @@ Commit: `9e6732bfab380e5caa9b11ade230ea0536b47f15`
 
 - tests.pkg-config.defaultPkgConfigPackages.tests-combined
 
-  :x: 27 packages failed to build:
+  :x: 4 packages failed to build:
 
-- convertx
 - cosmic-greeter
-- doodle
-- gnunet
-- gnunet-messenger-cli
-- gotenberg
 - jogger
-- libextractor
-- libgnunetchat
-- libreoffice (libreoffice-stable)
-- libreoffice-unwrapped (libreoffice-stable-unwrapped)
-- lomiri.lomiri-docviewer-app
 - orca
 - pantheon.elementary-session-settings
-- paperwork
-- python313Packages.paperwork-backend
-- python313Packages.paperwork-shell
-- python314Packages.paperwork-backend
-- python314Packages.paperwork-shell
-- taler-challenger
-- taler-exchange
-- taler-mdb
-- taler-merchant
-- taler-sync
-- taler-twister
-- unoconv
-- vdrPlugins.xineliboutput
 
-  :white_check_mark: 465 packages built:
+  :white_check_mark: 488 packages built:
 
 - OVMFFull
 - abiword
@@ -112,6 +89,7 @@ Commit: `9e6732bfab380e5caa9b11ade230ea0536b47f15`
 - collision
 - commit
 - constrict
+- convertx
 - convey
 - cot
 - crackxls
@@ -125,6 +103,7 @@ Commit: `9e6732bfab380e5caa9b11ade230ea0536b47f15`
 - disorderfs
 - dissent
 - distroshelf
+- doodle
 - dropbox-cli
 - earlybird
 - eiciel
@@ -195,8 +174,11 @@ Commit: `9e6732bfab380e5caa9b11ade230ea0536b47f15`
 - gnomeExtensions.user-themes-x
 - gnomeExtensions.vitals
 - gnumeric
+- gnunet
+- gnunet-messenger-cli
 - goffice
 - goldboot
+- gotenberg
 - gpaste
 - grilo-plugins
 - grisbi
@@ -232,17 +214,21 @@ Commit: `9e6732bfab380e5caa9b11ade230ea0536b47f15`
 - kube-diagrams
 - libcdr
 - libdex
+- libextractor
 - libfoundry
 - libglycin
 - libglycin-gtk4
+- libgnunetchat
 - libgsf
 - libgtop
 - libguestfs (python314Packages.guestfs)
 - libmwaw
 - libpst
+- libreoffice (libreoffice-stable)
 - libreoffice-collabora
 - libreoffice-qt (libreoffice-qt-stable)
 - libreoffice-qt-unwrapped (libreoffice-qt-stable-unwrapped)
+- libreoffice-unwrapped (libreoffice-stable-unwrapped)
 - libshumate
 - libspelling
 - libvisio
@@ -255,6 +241,7 @@ Commit: `9e6732bfab380e5caa9b11ade230ea0536b47f15`
 - lima
 - lima-full
 - localsearch
+- lomiri.lomiri-docviewer-app
 - loupe
 - ltspice
 - luksmeta
@@ -378,6 +365,7 @@ Commit: `9e6732bfab380e5caa9b11ade230ea0536b47f15`
 - pantheon.wingpanel-with-indicators
 - pantheon.xdg-desktop-portal-pantheon
 - papers
+- paperwork
 - parole
 - pdftowrite
 - phoc
@@ -393,11 +381,15 @@ Commit: `9e6732bfab380e5caa9b11ade230ea0536b47f15`
 - python313Packages.diagrams
 - python313Packages.guestfs
 - python313Packages.osc-diagram
+- python313Packages.paperwork-backend
+- python313Packages.paperwork-shell
 - python313Packages.python-xapp
 - python313Packages.recoll
 - python314Packages.cot
 - python314Packages.diagrams
 - python314Packages.osc-diagram
+- python314Packages.paperwork-backend
+- python314Packages.paperwork-shell
 - python314Packages.python-xapp
 - recoll (python314Packages.recoll)
 - qemu
@@ -430,6 +422,12 @@ Commit: `9e6732bfab380e5caa9b11ade230ea0536b47f15`
 - swaynotificationcenter
 - swaysettings
 - sysprof
+- taler-challenger
+- taler-exchange
+- taler-mdb
+- taler-merchant
+- taler-sync
+- taler-twister
 - tang
 - taxi
 - terminator
@@ -455,9 +453,11 @@ Commit: `9e6732bfab380e5caa9b11ade230ea0536b47f15`
 - tym
 - typesetter
 - unfold
+- unoconv
 - vagrant
 - vala-language-server
 - valent
+- vdrPlugins.xineliboutput
 - velocitty
 - vimix-cursors
 - virt-manager
@@ -531,8 +531,6 @@ Commit: `9e6732bfab380e5caa9b11ade230ea0536b47f15`
 
 ---
 
-Error logs: `x86_64-linux`
-
 jogger
 <pre>     |  ^^^^^^^^
 hint: Use [class@AlertDialog].
@@ -555,66 +553,22 @@ FAILED: [code=101] src/jogger
 /nix/store/dq6g7c4js4914pngiy51mj19jj1fnd27-coreutils-9.12/bin/env CARGO_HOME=/build/source/build/cargo-home /nix/store/qcvz2m54clyc8ay5p072yaks19wyq9hw-cargo-1.99.1/bin/cargo build --manifest-path /build/source/Cargo.toml --target-dir /build/source/build/src --release &amp;&amp; cp src/release/jogger src/jogger
 ninja: build stopped: subcommand failed.</pre>
 
-libextractor
-<pre># FAIL:  1
-# XPASS: 0
-# ERROR: 0
-============================================================================
-See src/plugins/test-suite.log for debugging.
-Some test(s) failed.  Please report this to bug-libextractor@gnu.org,
-together with the test-suite.log file (gzipped) and your system
-information.  Thanks.
-============================================================================
-make[5]: *** [Makefile:3960: test-suite.log] Error 1
-make[5]: Leaving directory &#x27;/build/libextractor-1.20/src/plugins&#x27;
-make[4]: *** [Makefile:4095: check-TESTS] Error 2
-make[4]: Leaving directory &#x27;/build/libextractor-1.20/src/plugins&#x27;
-make[3]: *** [Makefile:4584: check-am] Error 2
-make[3]: Leaving directory &#x27;/build/libextractor-1.20/src/plugins&#x27;
-make[2]: *** [Makefile:3853: check-recursive] Error 1
-make[2]: Leaving directory &#x27;/build/libextractor-1.20/src/plugins&#x27;
-make[1]: *** [Makefile:455: check-recursive] Error 1
-make[1]: Leaving directory &#x27;/build/libextractor-1.20/src&#x27;
-make: *** [Makefile:600: check-recursive] Error 1</pre>
-
-libreoffice-unwrapped
-<pre>[CHK] canvas
-[CHK] configmgr
-[CHK] cppu
-[CUT] services
-[CUT] sc_ucalc_copypaste
-[CHK] sccomp
-[CHK] stoc
-[CHK] svgio
-[CHK] writerperfect
-[SLC] sc
-[CHK] postprocess
-[CHK] sc
-[CHK] libreoffice
-[SLC] sw
-[SLC] writerperfect
-[SLC] sd
-make[1]: Target &#x27;slowcheck&#x27; not remade because of errors.
-make: *** [Makefile:312: build] Error 2
-make: Target &#x27;unitcheck&#x27; not remade because of errors.
-make: Target &#x27;slowcheck&#x27; not remade because of errors.</pre>
-
 orca
-<pre>[84-85/85] 🌗 unit - orca:test_structural_navigator                              25s
-[84-85/85] 🌘 unit - orca:test_help_documentation_generator                      47s
-84/85 unit - orca:test_structural_navigator                       OK             26.73s
-[85/85] 🌑 unit - orca:test_help_documentation_generator                         48s
-[85/85] 🌒 unit - orca:test_help_documentation_generator                         48s
-[85/85] 🌓 unit - orca:test_help_documentation_generator                         49s
-[85/85] 🌔 unit - orca:test_help_documentation_generator                         50s
-[85/85] 🌕 unit - orca:test_help_documentation_generator                         51s
-[85/85] 🌖 unit - orca:test_help_documentation_generator                         52s
-[85/85] 🌗 unit - orca:test_help_documentation_generator                         53s
-85/85 unit - orca:test_help_documentation_generator               OK             54.35s
+<pre>[83-85/85] 🌒 unit - orca:test_help_documentation_generator                      42s
+83/85 unit - orca:test_typing_echo_presenter                      OK             23.38s
+[84-85/85] 🌓 unit - orca:test_help_documentation_generator                      43s
+[84-85/85] 🌔 unit - orca:test_structural_navigator                              25s
+84/85 unit - orca:test_structural_navigator                       OK             26.05s
+[85/85] 🌕 unit - orca:test_help_documentation_generator                         44s
+[85/85] 🌖 unit - orca:test_help_documentation_generator                         44s
+[85/85] 🌗 unit - orca:test_help_documentation_generator                         45s
+[85/85] 🌘 unit - orca:test_help_documentation_generator                         46s
+[85/85] 🌑 unit - orca:test_help_documentation_generator                         47s
+85/85 unit - orca:test_help_documentation_generator               OK             47.91s
 
 Summary of Failures:
 
-36/85 unit - orca:test_extension                          FAIL            1.40s   exit status 1
+36/85 unit - orca:test_extension                          FAIL            1.01s   exit status 1
 
 Ok:                84
 Fail:              1
