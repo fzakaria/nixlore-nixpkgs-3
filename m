@@ -1,17 +1,17 @@
-From: "Samasaur1" <Samasaur1@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swift: 6.4.2 -> 6.4.4
-Date: Sat, 19 Dec 2026 17:43:11 +0000
-Message-ID: <604038.r6425319364@nixpkgs.nixlore.dev>
-In-Reply-To: <604038@nixpkgs.nixlore.dev>
-References: <604038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/snapper: use systemd units from upstream
+Date: Sat, 19 Dec 2026 17:43:23 +0000
+Message-ID: <604300.r6425321015@nixpkgs.nixlore.dev>
+In-Reply-To: <604300@nixpkgs.nixlore.dev>
+References: <604300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604038#pullrequestreview-6425319364
-X-GitHub-Login: Samasaur1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604300#pullrequestreview-6425321015
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: Samasaur1 <Samasaur1@users.noreply.github.com>
+I don't think this is valid direction. This makes it impossible to override settings with mkForce, remove service dependencies etc. We should fix the dependencies in the module.
