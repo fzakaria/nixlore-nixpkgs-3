@@ -1,23 +1,20 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnetCorePackages.dotnet_{10..11}.vmr: use system libraries
-Date: Sat, 19 Dec 2026 19:14:33 +0000
-Message-ID: <603906.rc4989520265@nixpkgs.nixlore.dev>
-In-Reply-To: <603906.patch.f94db2e0f617@nixpkgs.nixlore.dev>
-References: <603906@nixpkgs.nixlore.dev> <603906.patch.f94db2e0f617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rssguard: 5.3.0 -> 5.3.1, add xmpp, fix tests
+Date: Sat, 19 Dec 2026 19:15:44 +0000
+Message-ID: <604756.c7873150158@nixpkgs.nixlore.dev>
+In-Reply-To: <604756@nixpkgs.nixlore.dev>
+References: <604756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603906#discussion_r4989520265
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604756#issuecomment-7873150158
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/source/vmr.nix b/pkgs/development/compilers/dotnet/source/vmr.nix
-> @@ -513,7 +523,7 @@ stdenv.mkDerivation {
->    ]
->    ++ lib.optionals (lib.versionAtLeast version "10" && hasRuntime) [
->      "--with-system-libs"
-> -    "brotli"
-> +    "all"
+does the xmpp significantly increase the closure size?
 
-`all` means NativeAOT on .NET 11 now links against `-lzstd`, but we only add a library search path for Brotli. Could we do the same for zlib and zstd, or stick to `brotli+libunwind+rapidjson`?
+With these two statements[ from the docs](https://rssguard.readthedocs.io/en/stable/services/xmpp.html#xmpp) I wonder if we should make it a default-false bool in the package build.
+
+> This is a specialized, experimental integration rather than a complete chat client.
+> The XMPP plugin is available only in RSS Guard builds based on Qt 6, and a packager may choose not to include it.
