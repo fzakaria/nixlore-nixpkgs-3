@@ -1,17 +1,19 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nzbget: remove unused libgcrypt
-Date: Sat, 19 Dec 2026 13:43:48 +0000
-Message-ID: <604624.r6423988581@nixpkgs.nixlore.dev>
-In-Reply-To: <604624@nixpkgs.nixlore.dev>
-References: <604624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ebook2audiobook: init at 26.12.16
+Date: Sat, 19 Dec 2026 13:45:25 +0000
+Message-ID: <589294.c7868194503@nixpkgs.nixlore.dev>
+In-Reply-To: <589294@nixpkgs.nixlore.dev>
+References: <589294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604624#pullrequestreview-6423988581
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589294#issuecomment-7868194503
+X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> could you be more explicit of where it violates your policy?
 
-Reviewed-by: devusb <devusb@users.noreply.github.com>
+> In general, and subject to the exemptions below, prose in pull request
+> descriptions, comments, and reviews, as well as in commit message bodies
+> (after the first line), must not contain LLM output.
