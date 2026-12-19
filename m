@@ -1,21 +1,22 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] powermanga: 0.93.1 -> 0.93.1-unstable-2022-02-22, fix build on darwin
-Date: Sat, 05 Dec 2026 12:19:00 +0000
-Message-ID: <597910@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/31] ocamlPackages.*: prepare to enable structuredAttrs for builders
+Date: Sat, 19 Dec 2026 22:52:13 +0000
+Message-ID: <604836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597910
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604836
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205121900.jIuBF7BFkrxbpyH1yxZj1s0XL6QDC272mJNRPrg96iE@z>
+Message-ID: <20261219225213.YMwoMhlUwnHWuVUJ5_KSMueXrzm0DydEfj-jtRYKngY@z>
 
-Updates to latest unstable via upstream git, which includes fixes and switches to CMake/SDL2.
+Fixes packages that will break with `strictDeps`/`structuredAttrs` (only `mkDerivation` needs `strictDeps`, the ocaml builders already have it).
+Also manually migrates packages to `__strucuturedAttrs` that don't have identical CA hashes.
 
-Fix build on darwin including app bundle, config folder location and high score per user in the XDG data dir (shared file when available), instead of current directory. Added myself as maintainer.
+Ideally, after this, the ocaml builders should be able to enable `structuredAttrs` without any changes to CA hashes.
 
-Assisted-by: Claude Code (claude-opus-5-5)
+Work in progress, needs a dozen or so more fixups.
 
 ## Things done
 
@@ -24,10 +25,10 @@ Assisted-by: Claude Code (claude-opus-5-5)
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -52,5 +53,5 @@ Assisted-by: Claude Code (claude-opus-5-5)
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597910
-base-commit: 537e4f88009495271aeac2009473f51193d65808
+GitHub: https://github.com/NixOS/nixpkgs/pull/604836
+base-commit: 4f72656263c50237961545512766342b296648a3
