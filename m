@@ -1,59 +1,53 @@
-From: "Ryan Yin" <xiaoyin_c@qq.com>
+From: "r1w1s1" <r1w1s1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openvino: drop obsolete gcc-16-fix.patch
-Date: Sat, 19 Dec 2026 09:47:49 +0000
-Message-ID: <604585.patch.1f42621cb307@nixpkgs.nixlore.dev>
-In-Reply-To: <604585@nixpkgs.nixlore.dev>
-References: <604585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] foot: 1.28.0 -> 1.29.0
+Date: Sat, 19 Dec 2026 12:34:06 +0000
+Message-ID: <604628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604585/commits/1f42621cb3071617ca31e3e41fa6c7d4beb10e35
-X-GitHub-Login: ryan4yin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604628
+X-GitHub-Login: r1w1s1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: DeepSeek Harness (Muse-Glimmer-1.5-30B-Q4_K-vision)
----
- pkgs/by-name/op/openvino/gcc-16-fix.patch | 17 -----------------
- pkgs/by-name/op/openvino/package.nix      |  4 ----
- 2 files changed, 21 deletions(-)
- delete mode 100644 pkgs/by-name/op/openvino/gcc-16-fix.patch
+Update foot from 1.28.0 to 1.29.0.
 
-diff --git a/pkgs/by-name/op/openvino/gcc-16-fix.patch b/pkgs/by-name/op/openvino/gcc-16-fix.patch
-deleted file mode 100644
-index 26d3183ea093..000000000000
---- a/pkgs/by-name/op/openvino/gcc-16-fix.patch
-+++ /dev/null
-@@ -1,17 +0,0 @@
--diff --git a/cmake/developer_package/compile_flags/functions.cmake b/cmake/developer_package/compile_flags/functions.cmake
--index baff79893fe0..a2ca8fa764c1 100644
----- a/cmake/developer_package/compile_flags/functions.cmake
--+++ b/cmake/developer_package/compile_flags/functions.cmake
--@@ -290,7 +290,11 @@ macro(ov_arm_sve_optimization_flags flags)
--                 # (svld1/svmla_f32/...) and are unaffected. Both GCC and Clang auto-vectorize to SVE here,
--                 # but the knob is compiler-specific (Android/MSVC/IntelLLVM handled above).
--                 if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
---                    list(APPEND ${flags} --param=aarch64-autovec-preference=1)
--+                    if(CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 16)
--+                        list(APPEND ${flags} --param=aarch64-autovec-preference=asimd-only)
--+                    else()
--+                        list(APPEND ${flags} --param=aarch64-autovec-preference=1)
--+                    endif()
--                 elseif(CMAKE_CXX_COMPILER_ID MATCHES "^(Clang|AppleClang)$")
--                     list(APPEND ${flags} -mllvm -scalable-vectorization=off)
--                 endif()
-diff --git a/pkgs/by-name/op/openvino/package.nix b/pkgs/by-name/op/openvino/package.nix
-index a800ff40cf56..7bb2d33e410c 100644
---- a/pkgs/by-name/op/openvino/package.nix
-+++ b/pkgs/by-name/op/openvino/package.nix
-@@ -91,10 +91,6 @@ stdenv.mkDerivation (finalAttrs: {
-   patches = [
-     # https://aur.archlinux.org/cgit/aur.git/tree/010-openvino-change-install-paths.patch?h=openvino
-     ./cmake-install-paths.patch
--
--    # Fix aarch64 build on GCC 16
--    # Upstream PR: https://github.com/openvinotoolkit/openvino/pull/38268/changes
--    ./gcc-16-fix.patch
-   ];
- 
-   cmakeFlags = [
+Release notes: https://codeberg.org/dnkl/foot/releases/tag/1.29.0
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604628
+base-commit: 92ffeac9a0b90dfa312e7d57de339dd396c0f14b
