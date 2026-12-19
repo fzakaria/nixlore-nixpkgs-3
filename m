@@ -1,30 +1,109 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iceyio" <136171343+iceyio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bunny: 0.21.1 -> 0.25.0
-Date: Sat, 19 Dec 2026 16:42:09 +0000
-Message-ID: <604713.c7870773005@nixpkgs.nixlore.dev>
-In-Reply-To: <604713@nixpkgs.nixlore.dev>
-References: <604713@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ryzen-power-manager: init at 2.3.1
+Date: Sat, 19 Dec 2026 16:27:58 +0000
+Message-ID: <604720.patch.e7307d003806@nixpkgs.nixlore.dev>
+In-Reply-To: <604720@nixpkgs.nixlore.dev>
+References: <604720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604713#issuecomment-7870773005
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604720/commits/e7307d003806826c73795260815fa07336c2161d
+X-GitHub-Login: iceyio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@asleepyskye wants to merge this PR.
+Assisted-by: Claude Code (claude-opus-5-5)
+---
+ .../ry/ryzen-power-manager/package.nix        | 83 +++++++++++++++++++
+ 1 file changed, 83 insertions(+)
+ create mode 100644 pkgs/by-name/ry/ryzen-power-manager/package.nix
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: asleepyskye is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: asleepyskye is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+diff --git a/pkgs/by-name/ry/ryzen-power-manager/package.nix b/pkgs/by-name/ry/ryzen-power-manager/package.nix
+new file mode 100644
+index 000000000000..a3581e191514
+--- /dev/null
++++ b/pkgs/by-name/ry/ryzen-power-manager/package.nix
+@@ -0,0 +1,83 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  ryzenadj,
++  libGL,
++  libxkbcommon,
++  wayland,
++  vulkan-loader,
++  libx11,
++  libxcursor,
++  libxi,
++  libxrandr,
++  nixosTests,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "ryzen-power-manager";
++  version = "2.3.1";
++
++  src = fetchFromGitHub {
++    owner = "iceyio";
++    repo = "ryzen-power-manager";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-P2ixFNovHfsf7pVWtJgnYoVADKeH5ZT2cGTGZ5Chgac=";
++  };
++
++  cargoHash = "sha256-JwYzty1tnNYSxPleqt4ijbrLeli50yoccL1+GxKkDng=";
++
++  __structuredAttrs = true;
++
++  # tdpd and tdp-gui look for ryzenadj where the upstream .deb and .rpm bundle it.
++  # The units and the polkit action name /usr/bin.
++  postPatch = ''
++    substituteInPlace crates/tdp-core/src/lib.rs \
++      --replace-fail '"/usr/libexec/ryzen-power-manager/ryzenadj"' '"${lib.getExe ryzenadj}"'
++    substituteInPlace packaging/tdpd.service packaging/tdp-tray.service \
++      packaging/io.github.iceyio.ryzen-power-manager.policy \
++      --replace-fail /usr/bin/ $out/bin/
++  '';
++
++  postInstall = ''
++    install -Dm644 packaging/tdpd.service -t $out/lib/systemd/system
++    install -Dm644 packaging/tdp-tray.service -t $out/lib/systemd/user
++    install -Dm644 packaging/config.toml -t $out/share/ryzen-power-manager
++    # The NixOS module links it into /etc/xdg/autostart when the tray is enabled.
++    install -Dm644 packaging/tdp-tray.desktop -t $out/share/ryzen-power-manager
++    install -Dm644 packaging/tdp-gui.desktop -t $out/share/applications
++    install -Dm644 packaging/io.github.iceyio.ryzen-power-manager.policy -t $out/share/polkit-1/actions
++    install -Dm644 crates/tdp-tray/assets/ryzen-power-manager.png -t $out/share/icons/hicolor/256x256/apps
++  '';
++
++  # tdp-gui loads its windowing and graphics libraries at run time.
++  postFixup = ''
++    patchelf --add-rpath ${
++      lib.makeLibraryPath [
++        libGL
++        libxkbcommon
++        wayland
++        vulkan-loader
++        libx11
++        libxcursor
++        libxi
++        libxrandr
++      ]
++    } $out/bin/tdp-gui
++  '';
++
++  passthru.tests.nixos = nixosTests.ryzen-power-manager;
++
++  meta = {
++    description = "Power limits, tray and settings window for AMD Ryzen mobile APUs";
++    homepage = "https://github.com/iceyio/ryzen-power-manager";
++    changelog = "https://github.com/iceyio/ryzen-power-manager/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = with lib.licenses; [
++      mit
++      asl20
++    ];
++    maintainers = with lib.maintainers; [ iceyio ];
++    mainProgram = "tdpctl";
++    platforms = [ "x86_64-linux" ];
++  };
++})
