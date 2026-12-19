@@ -1,28 +1,28 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hindsight-api-slim: 1.3.0 -> 1.4.1
-Date: Wed, 16 Dec 2026 04:57:56 +0000
-Message-ID: <603055.c7759780218@nixpkgs.nixlore.dev>
+Date: Sat, 19 Dec 2026 21:13:00 +0000
+Message-ID: <603055.c7874802638@nixpkgs.nixlore.dev>
 In-Reply-To: <603055@nixpkgs.nixlore.dev>
 References: <603055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603055#issuecomment-7759780218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603055#issuecomment-7874802638
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216045756.0dn5Ec6yoNoMjagW3daWci_CsueI2jEPdfKjChMu6rc@z>
+Message-ID: <20261219211300.eS2NQiOTWrQbjJMyn0ovzw4Py7fzQC_15LoA1ZHjAsA@z>
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
 
 Command: `nixpkgs-review pr 603055`
-Commit: [`357768279acf1d54de3234eb090c6f0a8692f542`](https://github.com/NixOS/nixpkgs/commit/357768279acf1d54de3234eb090c6f0a8692f542) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/357768279acf1d54de3234eb090c6f0a8692f542..pull/603055/head))
-Merge: [`4b96bcf42023a18524d5c601b5e7364c3c0f3f1a`](https://github.com/NixOS/nixpkgs/commit/4b96bcf42023a18524d5c601b5e7364c3c0f3f1a)
+Commit: [`5bcdc4fc6e3c5e73e15bbcef5e85710b17523f84`](https://github.com/NixOS/nixpkgs/commit/5bcdc4fc6e3c5e73e15bbcef5e85710b17523f84) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5bcdc4fc6e3c5e73e15bbcef5e85710b17523f84..pull/603055/head))
+Merge: [`f9b33fcc91dd088d57b1394027e7c0ca8db9d605`](https://github.com/NixOS/nixpkgs/commit/f9b33fcc91dd088d57b1394027e7c0ca8db9d605)
 
 Triggered by @brudel (31035681)
-Logs: https://github.com/brudel/nixpkgs-review-gha/actions/runs/49721662315/attempts/1
+Logs: https://github.com/brudel/nixpkgs-review-gha/actions/runs/50537407663/attempts/1
 
 ---
 ### `x86_64-linux`
@@ -36,13 +36,9 @@ Logs: https://github.com/brudel/nixpkgs-review-gha/actions/runs/49721662315/atte
 ### `aarch64-linux`
 :white_check_mark: 3 packages built:
 
-- python313Packages.text2date
 - python314Packages.text2date
+- python313Packages.text2date
 - hindsight-api-slim
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
