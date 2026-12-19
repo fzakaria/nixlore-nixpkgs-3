@@ -1,36 +1,36 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] cryptomator: remove workaround for date not within range error
-Date: Sat, 19 Dec 2026 15:15:18 +0000
-Message-ID: <604701.patch.4f3fcc52a3cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] cryptomator: remove stale version environment variables
+Date: Sat, 19 Dec 2026 15:15:19 +0000
+Message-ID: <604701.patch.596a1f47e614@nixpkgs.nixlore.dev>
 In-Reply-To: <604701@nixpkgs.nixlore.dev>
 References: <604701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604701/commits/4f3fcc52a3cb93910a8d7a091aaf9eb4dae0e74e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604701/commits/596a1f47e6145efdbf28b463f62a7c2b2f1c9444
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to be no longer needed, Maven hash and build output is unchanged.
+Build output is unchanged, version is passed with java flags and it's
+visible in the GUI.
 ---
- pkgs/by-name/cr/cryptomator/package.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ pkgs/by-name/cr/cryptomator/package.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
 diff --git a/pkgs/by-name/cr/cryptomator/package.nix b/pkgs/by-name/cr/cryptomator/package.nix
-index 25dca20dfde5..78184d589c70 100644
+index 78184d589c70..c34bb727cb56 100644
 --- a/pkgs/by-name/cr/cryptomator/package.nix
 +++ b/pkgs/by-name/cr/cryptomator/package.nix
-@@ -30,12 +30,6 @@ maven.buildMavenPackage (finalAttrs: {
-   mvnJdk = jdk;
-   mvnParameters = "-Dmaven.test.skip=true -Plinux-x86_64";
-   mvnHash = "sha256-wDkGKkTgodH+jKO07M3C2bpuRsCUAB6p3ci1mRxbeVU=";
--  mvnFetchExtraArgs.env = {
--    inherit (finalAttrs.env) SOURCE_DATE_EPOCH;
--  };
--
--  # fix for "date 1980-01-01T00:00:00Z is not within the valid range 1980-01-01T00:00:02Z to 2099-12-31T23:59:59Z"
--  env.SOURCE_DATE_EPOCH = 315532802; # 1980-01-01T00:00:02Z
+@@ -46,11 +46,6 @@ maven.buildMavenPackage (finalAttrs: {
+     freetype
+   ];
  
-   nativeBuildInputs = [
-     autoPatchelfHook
+-  preBuild = ''
+-    VERSION=${finalAttrs.version}
+-    SEMVER_STR=${finalAttrs.version}
+-  '';
+-
+   # This is based on the instructins in https://github.com/cryptomator/cryptomator/blob/develop/dist/linux/appimage/build.sh
+   installPhase = ''
+     runHook preInstall
