@@ -1,28 +1,28 @@
 From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sandlock: init at 0.9.3
-Date: Thu, 17 Dec 2026 17:07:23 +0000
-Message-ID: <603441.rc4965996138@nixpkgs.nixlore.dev>
+Date: Sat, 19 Dec 2026 07:05:52 +0000
+Message-ID: <603441.rc4986731022@nixpkgs.nixlore.dev>
 In-Reply-To: <603441.patch.e1f9c0af5b39@nixpkgs.nixlore.dev>
 References: <603441@nixpkgs.nixlore.dev> <603441.patch.e1f9c0af5b39@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603441#discussion_r4965996138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603441#discussion_r4986731022
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217170723.RuQh1M4GLBAyIf6L3jHEEEDZx8xzs0hxOrqprtRGK94@z>
+Message-ID: <20261219070552.DA6glSbNVYc-s0onG2DQViX1fzoZcgCrpqVJKqtm0L8@z>
 
 > diff --git a/pkgs/by-name/sa/sandlock/package.nix b/pkgs/by-name/sa/sandlock/package.nix
 > @@ -0,0 +1,65 @@
 > [...]
-> +    "--skip=procfs::sock_diag::tests::kernel_dumps_match_descriptor_cookies_for_all_tables"
-> +    "--skip=procfs::sock_diag::tests::kernel_dump_retains_owned_sockets_across_multiple_datagrams"
-> +    # Claims 40000 names, past the build sandbox resource limits
-> +    "--skip=control::ownership::tests::catalog_grows_past_31000_and_reuses_indexed_reservations"
-> +  ];
+> +  doInstallCheck = true;
 > +
-> +  postInstall = ''
-> +    rm -f $out/lib/*.a
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Unprivileged lightweight process sandbox using Landlock and seccomp";
+> +    homepage = "https://github.com/multikernel/sandlock";
+> +    changelog = "https://github.com/multikernel/sandlock/releases/tag/v${finalAttrs.version}";
 
-(non blocking) Is cargo adding static libraries to the out dir
+Can you use src rev instead.
