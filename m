@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bootterm: 0.5 -> 0.6
-Date: Sat, 19 Dec 2026 15:15:40 +0000
-Message-ID: <604702.patch.bfaea6b74624@nixpkgs.nixlore.dev>
-In-Reply-To: <604702@nixpkgs.nixlore.dev>
-References: <604702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.comet-ml: 3.59.0 -> 3.59.1
+Date: Sat, 19 Dec 2026 15:16:42 +0000
+Message-ID: <604162.c7869497901@nixpkgs.nixlore.dev>
+In-Reply-To: <604162@nixpkgs.nixlore.dev>
+References: <604162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604702/commits/bfaea6b74624994a8b1096f0329fe13f7fbc1172
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604162#issuecomment-7869497901
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/bootterm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bo/bootterm/package.nix b/pkgs/by-name/bo/bootterm/package.nix
-index d5eab948805e..8712f381277b 100644
---- a/pkgs/by-name/bo/bootterm/package.nix
-+++ b/pkgs/by-name/bo/bootterm/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bootterm";
--  version = "0.5";
-+  version = "0.6";
- 
-   src = fetchFromGitHub {
-     owner = "wtarreau";
-     repo = "bootterm";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-AYpO2Xcd51B2qVUWoyI190BV0pIdA3HfuQJPzJ4yT/U=";
-+    hash = "sha256-fbqAN3ffGlg9fImO8V2OILDIPzCb6fHhXAOY/UczHfE=";
-   };
- 
-   makeFlags = [ "PREFIX=$(out)" ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+
+Command: `nixpkgs-review pr 604162`
+Commit: [`202241729baf5df7d9eb04f6bf665cc1dc4e3ef6`](https://github.com/NixOS/nixpkgs/commit/202241729baf5df7d9eb04f6bf665cc1dc4e3ef6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/202241729baf5df7d9eb04f6bf665cc1dc4e3ef6..pull/604162/head))
+Merge: [`d711135c0328caafc4439f8cc4a73684db8c659a`](https://github.com/NixOS/nixpkgs/commit/d711135c0328caafc4439f8cc4a73684db8c659a)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/50503148292/attempts/1
+
+---
+### `aarch64-linux`
+:white_check_mark: 4 packages built:
+
+- python313Packages.comet-ml
+- python314Packages.comet-ml
+- python313Packages.cometx
+- python314Packages.cometx
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 4 packages built:
+
+- python313Packages.comet-ml
+- python313Packages.cometx
+- python314Packages.comet-ml
+- python314Packages.cometx
