@@ -11,7 +11,10 @@ X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219214728.EVu1MYfzzoednTjKSioo0pJL6TSLy6vyL0vgnxPEReQ@z>
 
 We may also want to consider including [the futo restic proxy](https://github.com/futo-org/backups) (my package.nix is [here](https://frodux.dev/Frodux/nixos/src/branch/main/packages/futo-restic-proxy/package.nix)) and [their fork of restic](https://github.com/futo-org/restic) itself ([my overlay](https://frodux.dev/Frodux/nixos/src/branch/main/overlays/default.nix#L91-L100)).
 
 Restic alone for backups is theoretically sufficient though they told me in their discord I'd be missing out on speed and monitoring of the backups without them.
+
+If not, a restic package option would be nice so that I can replace it with my build.
