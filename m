@@ -1,38 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python3Packages.boto3-stubs: 1.44.23 -> 1.45.3
-Date: Sat, 19 Dec 2026 09:39:57 +0000
-Message-ID: <604580.patch.88ee3813b945@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] dux-gop: 2.1.1 -> 2.2.0
+Date: Sat, 19 Dec 2026 09:39:58 +0000
+Message-ID: <604580.patch.d8a38440f68f@nixpkgs.nixlore.dev>
 In-Reply-To: <604580@nixpkgs.nixlore.dev>
 References: <604580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/88ee3813b9455585eb1193ae0be3c54145766044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/d8a38440f68fd3c0c6e05c832010ab48987a689e
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
+ pkgs/by-name/du/dux-gop/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index a9464c6ddb35..fd413b610522 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -358,13 +358,13 @@
+diff --git a/pkgs/by-name/du/dux-gop/package.nix b/pkgs/by-name/du/dux-gop/package.nix
+index 342fd8ecfe88..3e57a529bb14 100644
+--- a/pkgs/by-name/du/dux-gop/package.nix
++++ b/pkgs/by-name/du/dux-gop/package.nix
+@@ -8,7 +8,7 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "boto3-stubs";
--  version = "1.44.23";
-+  version = "1.45.3";
-   pyproject = true;
+ buildGo127Module (finalAttrs: {
+   pname = "dux-gop";
+-  version = "2.1.1";
++  version = "2.2.0";
  
-   src = fetchPypi {
-     pname = "boto3_stubs";
-     inherit (finalAttrs) version;
--    hash = "sha256-YEXkNmVCQstd4gDW6P/g6eaItTRd2oPPc+YK/j6Jyq0=";
-+    hash = "sha256-gYWjckIEtiwqctzLZ69UL0c+yB3SDtn/XQVMaBweAEc=";
+   __structuredAttrs = true;
+ 
+@@ -16,7 +16,7 @@ buildGo127Module (finalAttrs: {
+     owner = "duxlabs-dev";
+     repo = "dux-gop";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-cIgKTjylOaShxgTedHywHi4Sk3bzSrooY+E2grlK3WU=";
++    hash = "sha256-FsI+MP2f8vUqWQs0xyXk32J/IZGBGBPsNX85eEsr/WY=";
    };
  
-   build-system = [ setuptools ];
+   vendorHash = "sha256-ajtmBCQ4OdIpjOQeiL+hj3e6PL2Np4NLnMAcA1AsW/w=";
