@@ -1,39 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] humanbound: 2.17.0 -> 2.18.0
-Date: Sat, 19 Dec 2026 09:40:07 +0000
-Message-ID: <604580.patch.9b54472fcccf@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] sish: 4.1.2 -> 4.2.0
+Date: Sat, 19 Dec 2026 09:40:08 +0000
+Message-ID: <604580.patch.d9e9f267bd23@nixpkgs.nixlore.dev>
 In-Reply-To: <604580@nixpkgs.nixlore.dev>
 References: <604580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/9b54472fcccf11729669bf12db48d652ff6c9b22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/d9e9f267bd234aab94625e14e63230597f735b99
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/humanbound/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/si/sish/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/humanbound/default.nix b/pkgs/development/python-modules/humanbound/default.nix
-index 2da78fa88189..dc86750eb964 100644
---- a/pkgs/development/python-modules/humanbound/default.nix
-+++ b/pkgs/development/python-modules/humanbound/default.nix
-@@ -36,14 +36,14 @@
+diff --git a/pkgs/by-name/si/sish/package.nix b/pkgs/by-name/si/sish/package.nix
+index 4e42e7a606be..604b33a11e41 100644
+--- a/pkgs/by-name/si/sish/package.nix
++++ b/pkgs/by-name/si/sish/package.nix
+@@ -7,16 +7,16 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "humanbound";
--  version = "2.17.0";
-+  version = "2.18.0";
-   pyproject = true;
+ buildGoModule (finalAttrs: {
+   pname = "sish";
+-  version = "4.1.2";
++  version = "4.2.0";
  
    src = fetchFromGitHub {
-     owner = "humanbound";
-     repo = "humanbound";
+     owner = "antoniomika";
+     repo = "sish";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-NmuzWseLzKXpfOS+gsbibOU7f/XSNlq5M7FYY/jzyWw=";
-+    hash = "sha256-wtDWlUuSprQYY0QLlhOFrG3xWkgxrfJykw2kZ5VZxZ4=";
+-    hash = "sha256-zAa7p8ki3LrtSDD5Dl2qFRa3XbSfCjXzlmcPCt12YXE=";
++    hash = "sha256-Jq7d9QliUSbyY+Pgi+GxXM+nc9s4uWCsGImmgBx1lk4=";
    };
  
-   build-system = [ setuptools ];
+-  vendorHash = "sha256-FybINhw8wM5PIy8iJW9ESKJhqVRIVWkyFp8397Sk3ow=";
++  vendorHash = "sha256-chGg3CosS0P1I/wu+cNu0FCwkeftTUj1xckJ1eU1f84=";
+ 
+   ldflags = [
+     "-s"
