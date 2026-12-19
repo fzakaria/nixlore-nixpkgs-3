@@ -1,42 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/55] home-assistant-custom-components.arpscan_tracker: 2.3.1 -> 2.3.2
-Date: Sat, 19 Dec 2026 22:23:56 +0000
-Message-ID: <604828.patch.3b7b74d96c76@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/55] home-assistant-custom-components.battery_notes: 3.9.1 -> 3.10.0
+Date: Sat, 19 Dec 2026 22:23:57 +0000
+Message-ID: <604828.patch.a90cf70eadea@nixpkgs.nixlore.dev>
 In-Reply-To: <604828@nixpkgs.nixlore.dev>
 References: <604828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/3b7b74d96c767dcc9994ae638c49eba56b86d182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/a90cf70eadea6efe5d84fbae741066157499b5e5
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219222356.Npkdf6Lv3ON6-OIIh85auII-Ty3Thzn7XWK_IWTBL0I@z>
+Message-ID: <20261219222357.EV8SzXTA4TZy4W-jtXLHExib-uIW0wE-3lDx31g9iwI@z>
 
-Diff: https://github.com/cyberjunky/home-assistant-arpscan_tracker/compare/2.3.1...2.3.2
+Diff: https://github.com/andrew-codechimp/HA-Battery-Notes/compare/3.9.1...3.10.0
 
-Changelog: https://github.com/cyberjunky/home-assistant-arpscan_tracker/releases/tag/2.3.2
+Changelog: https://github.com/andrew-codechimp/HA-Battery-Notes/releases/tag/3.10.0
 ---
- .../custom-components/arpscan_tracker/package.nix             | 4 ++--
+ .../custom-components/battery_notes/package.nix               | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/arpscan_tracker/package.nix b/pkgs/servers/home-assistant/custom-components/arpscan_tracker/package.nix
-index 6d30b9902ab1..be577e19ba40 100644
---- a/pkgs/servers/home-assistant/custom-components/arpscan_tracker/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/arpscan_tracker/package.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/battery_notes/package.nix b/pkgs/servers/home-assistant/custom-components/battery_notes/package.nix
+index 49d37dc38e81..0d02d66a91e2 100644
+--- a/pkgs/servers/home-assistant/custom-components/battery_notes/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/battery_notes/package.nix
+@@ -7,13 +7,13 @@
  buildHomeAssistantComponent rec {
-   owner = "cyberjunky";
-   domain = "arpscan_tracker";
--  version = "2.3.1";
-+  version = "2.3.2";
+   owner = "andrew-codechimp";
+   domain = "battery_notes";
+-  version = "3.9.1";
++  version = "3.10.0";
  
    src = fetchFromGitHub {
      inherit owner;
-     repo = "home-assistant-arpscan_tracker";
+     repo = "HA-Battery-Notes";
      tag = version;
--    hash = "sha256-RhPaL9gqxFD4HzW2+OaD2hpMy4cQejSPrxjzXYsxTIM=";
-+    hash = "sha256-QbIwfKBXl4Fc4NlpGRpOXN5ymbvSSqST1u09OpQcJgk=";
+-    hash = "sha256-ORQrJNeYQPQMF03nsmVxXwAT3TMn/DMDMcam3m/oM8w=";
++    hash = "sha256-y0dU1aYkPrhtaFDpC8YlrOaTxsOHeGv1Hs+OCxOuSxE=";
    };
  
-   dependencies = [
+   # has no tests
