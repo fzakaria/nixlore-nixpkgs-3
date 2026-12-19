@@ -1,15 +1,15 @@
-From: "nadiaholmquist" <nadiaholmquist@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro-shaders-slang: 0-unstable-2026-12-04 -> 0-unstable-2026-12-13
-Date: Sat, 19 Dec 2026 13:10:12 +0000
-Message-ID: <604646.c7867604424@nixpkgs.nixlore.dev>
-In-Reply-To: <604646@nixpkgs.nixlore.dev>
-References: <604646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uv: 0.13.13 -> 0.14.0
+Date: Sat, 19 Dec 2026 13:10:39 +0000
+Message-ID: <604011.merged.1797685839@nixpkgs.nixlore.dev>
+In-Reply-To: <604011@nixpkgs.nixlore.dev>
+References: <604011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604646#issuecomment-7867604424
-X-GitHub-Login: nadiaholmquist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604011
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as f2eb1493a440d85053db3f9889fdec6c0c30afc2.
