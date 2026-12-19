@@ -1,61 +1,82 @@
-From: "ryan4yin" <ryan4yin@users.noreply.github.com>
+From: "Ryan Yin" <xiaoyin_c@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] openvino*: 2026.4.0 -> 2026.5.1, onnxruntime: fix OpenVINO 2026.5 tests
-Date: Sat, 19 Dec 2026 09:47:47 +0000
-Message-ID: <604585@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] onnxruntime: fix tests with OpenVINO 2026.5
+Date: Sat, 19 Dec 2026 09:47:48 +0000
+Message-ID: <604585.patch.446bc994caca@nixpkgs.nixlore.dev>
+In-Reply-To: <604585@nixpkgs.nixlore.dev>
+References: <604585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604585/commits/446bc994caca90add642f4fa2e8611956380b3b6
 X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219094747.Rt25HsSdKWIt_unH7d-gjjmDTIoYFh4C-RTi4yQykrA@z>
 
-https://github.com/openvinotoolkit/openvino/releases/tag/2026.5.1
-https://github.com/openvinotoolkit/openvino_tokenizers/releases/tag/2026.5.1.0
-https://github.com/openvinotoolkit/openvino.genai/releases/tag/2026.5.1.0
-
-- Drops `gcc-16-fix.patch`, included upstream, and rebases the tokenizers patch.
-- Replaces the `hasPrefix` assertions with `nixpkgs-update: no auto update` markers, as in #590603.
-- Backports openvinotoolkit/openvino#39798 and patches onnxruntime's OpenVINO provider (microsoft/onnxruntime#34725) and one BitShift test (openvinotoolkit/openvino#41343), so the onnxruntime tests blocking #589326 and #590603 pass.
-
-Closes #564046. Supersedes #589326 and #590603 (without its ai-edge-litert bump).
-
-Tested on Arrow Lake: openvino-genai transcribes speech with Qwen3-ASR-1.7B on CPU.
-
-AI assistance: prepared with an AI coding agent (DeepSeek Harness).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: DeepSeek Harness (claude-fable-5-2, gpt-6.2-astra, gemini-4-neon)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604585
-base-commit: d6ba2cc222f033a6fe9cd11107960921a74252cc
+ .../openvino-ep-bind-empty-inputs.patch            | 14 ++++++++++++++
+ pkgs/by-name/on/onnxruntime/package.nix            | 11 +++++++++++
+ .../skip-openvino-bitshift-by-bit-width-test.patch | 11 +++++++++++
+ 3 files changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/on/onnxruntime/openvino-ep-bind-empty-inputs.patch
+ create mode 100644 pkgs/by-name/on/onnxruntime/skip-openvino-bitshift-by-bit-width-test.patch
+
+diff --git a/pkgs/by-name/on/onnxruntime/openvino-ep-bind-empty-inputs.patch b/pkgs/by-name/on/onnxruntime/openvino-ep-bind-empty-inputs.patch
+new file mode 100644
+index 000000000000..58c3dc25f5cd
+--- /dev/null
++++ b/pkgs/by-name/on/onnxruntime/openvino-ep-bind-empty-inputs.patch
+@@ -0,0 +1,14 @@
++--- a/onnxruntime/core/providers/openvino/ov_interface.h
+++++ b/onnxruntime/core/providers/openvino/ov_interface.h
++@@ -123,7 +123,10 @@
++         !cached_binding.tensor_ptr ||
++         cached_binding.tensor_ptr->get_shape() != shape) {
++       cached_binding.tensor_ptr.reset();
++-      auto ov_tensor = std::make_shared<ov::Tensor>(type, shape, const_cast<void*>(ort_ptr));
+++      // ORT passes a null buffer for zero-element tensors, which OpenVINO rejects in set_tensor.
+++      auto ov_tensor = (!ort_ptr && ov::shape_size(shape) == 0)
+++                           ? std::make_shared<ov::Tensor>(type, shape)
+++                           : std::make_shared<ov::Tensor>(type, shape, const_cast<void*>(ort_ptr));
++       ovInfReq.set_tensor(name, *ov_tensor);
++       cached_binding = {std::move(ov_tensor), ort_ptr};
++     }
+diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
+index 28c3e21cc775..1c08d6f28251 100644
+--- a/pkgs/by-name/on/onnxruntime/package.nix
++++ b/pkgs/by-name/on/onnxruntime/package.nix
+@@ -132,6 +132,17 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+     # Patch adapted from https://gitlab.alpinelinux.org/alpine/aports/-/raw/462dfe0eb4b66948fe48de44545cc22bb64fdf9f/community/onnxruntime/0001-Remove-MATH_NO_EXCEPT-macro.patch
+     ./remove-MATH_NO_EXCEPT-macro.patch
+   ]
++  ++ lib.optionals openvinoSupport [
++    # OpenVINO 2026.5 keeps unused empty graph inputs (such as Resize `roi`) as static `[0]`
++    # parameters and rejects the null data pointer ORT passes for zero-element tensors.
++    # https://github.com/microsoft/onnxruntime/issues/34725
++    ./openvino-ep-bind-empty-inputs.patch
++
++    # OpenVINO 2026.5 converts u32 to i32 on CPU and floors Divide when pythondiv=true
++    # (openvinotoolkit/openvino#38588), turning uint32 right-shift by bit width into UINT32_MAX.
++    # https://github.com/openvinotoolkit/openvino/issues/41343
++    ./skip-openvino-bitshift-by-bit-width-test.patch
++  ]
+   ++ lib.optionals cudaSupport [
+     # Drop the orphaned ShardedMoE CUDA contrib op, whose ft_moe backend was removed upstream
+     # Fix submitted upstream: https://github.com/microsoft/onnxruntime/pull/31139
+diff --git a/pkgs/by-name/on/onnxruntime/skip-openvino-bitshift-by-bit-width-test.patch b/pkgs/by-name/on/onnxruntime/skip-openvino-bitshift-by-bit-width-test.patch
+new file mode 100644
+index 000000000000..e2b97d609e9a
+--- /dev/null
++++ b/pkgs/by-name/on/onnxruntime/skip-openvino-bitshift-by-bit-width-test.patch
+@@ -0,0 +1,11 @@
++--- a/onnxruntime/test/providers/cpu/math/element_wise_ops_test.cc
+++++ b/onnxruntime/test/providers/cpu/math/element_wise_ops_test.cc
++@@ -4634,7 +4634,7 @@
++   test.AddInput<uint32_t>("X", {3}, {16, 4, 1});
++   test.AddInput<uint32_t>("Y", {3}, {32, 32, 32});
++   test.AddOutput<uint32_t>("Z", {3}, {0, 0, 0});
++-  test.Run(OpTester::ExpectResult::kExpectSuccess, "", {kDmlExecutionProvider});
+++  test.Run(OpTester::ExpectResult::kExpectSuccess, "", {kDmlExecutionProvider, kOpenVINOExecutionProvider});
++ }
++ 
++ TEST(BitShiftOpTest, RightShiftByMoreThanBitWidth_Uint64) {
