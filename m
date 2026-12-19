@@ -1,12 +1,12 @@
 From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixos/coolercontrol: add package, gui.enable and gui.package options
-Date: Sat, 19 Dec 2026 17:14:20 +0000
-Message-ID: <604733.patch.f86b5f3e19d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] {coolercontrold,coolercontrol-gui}: correct license
+Date: Sat, 19 Dec 2026 17:14:21 +0000
+Message-ID: <604733.patch.f2eb79cc442e@nixpkgs.nixlore.dev>
 In-Reply-To: <604733@nixpkgs.nixlore.dev>
 References: <604733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604733/commits/f86b5f3e19d60791320c1b77fc77936b95193ba8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604733/commits/f2eb79cc442e965d918e29e821d76cb74be72524
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,70 +14,50 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- nixos/modules/programs/coolercontrol.nix | 20 +++++++++++++-------
- nixos/tests/coolercontrol.nix            |  5 +++++
- 2 files changed, 18 insertions(+), 7 deletions(-)
+ pkgs/by-name/co/coolercontrol-gui/package.nix | 3 ++-
+ pkgs/by-name/co/coolercontrold/package.nix    | 8 +++++++-
+ 2 files changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/programs/coolercontrol.nix b/nixos/modules/programs/coolercontrol.nix
-index 0e4ab27aaa5b..93f13e3f9b43 100644
---- a/nixos/modules/programs/coolercontrol.nix
-+++ b/nixos/modules/programs/coolercontrol.nix
-@@ -13,7 +13,17 @@ in
-   ##### interface
-   options = {
-     programs.coolercontrol = {
--      enable = lib.mkEnableOption "CoolerControl GUI & its background services";
-+      enable = lib.mkEnableOption "CoolerControl, a monitoring and control service for cooling devices";
-+
-+      package = lib.mkPackageOption pkgs "coolercontrold" { };
-+
-+      gui = {
-+        enable = lib.mkEnableOption "the CoolerControl desktop app" // {
-+          default = true;
-+        };
-+
-+        package = lib.mkPackageOption pkgs "coolercontrol-gui" { };
-+      };
- 
-       plugins.enable = lib.mkEnableOption ''
-         support for CoolerControl service plugins.
-@@ -36,14 +46,10 @@ in
-     lib.mkMerge [
-       # Common
-       {
--        environment.systemPackages = [
--          pkgs.coolercontrol-gui
--        ];
-+        environment.systemPackages = lib.mkIf cfg.gui.enable [ cfg.gui.package ];
- 
-         systemd = {
--          packages = [
--            pkgs.coolercontrold
--          ];
-+          packages = [ cfg.package ];
- 
-           # https://github.com/NixOS/nixpkgs/issues/81138
-           services = {
-diff --git a/nixos/tests/coolercontrol.nix b/nixos/tests/coolercontrol.nix
-index 80b7332e95f6..d77251443880 100644
---- a/nixos/tests/coolercontrol.nix
-+++ b/nixos/tests/coolercontrol.nix
-@@ -25,6 +25,7 @@ in
-     plugins = {
-       programs.coolercontrol = {
-         enable = true;
-+        gui.enable = false;
-         plugins.enable = true;
-       };
-     };
-@@ -57,6 +58,10 @@ in
-         plugins.wait_until_succeeds("systemctl is-active cc-plugin-test.service", timeout=60)
-         plugins.succeed("pgrep --uid cc-plugin-user --full 'sleep infinity'")
- 
-+    with subtest("Desktop app can be left out"):
-+        machine.succeed("type -P coolercontrol")
-+        plugins.fail("type -P coolercontrol")
-+
-     machine.log(machine.execute("systemd-analyze security coolercontrold.service --no-pager")[1])
-   '';
- 
+diff --git a/pkgs/by-name/co/coolercontrol-gui/package.nix b/pkgs/by-name/co/coolercontrol-gui/package.nix
+index 1da9154716ae..f22f5663203c 100644
+--- a/pkgs/by-name/co/coolercontrol-gui/package.nix
++++ b/pkgs/by-name/co/coolercontrol-gui/package.nix
+@@ -1,5 +1,6 @@
+ # nixpkgs-update: no auto update
+ {
++  lib,
+   stdenv,
+   cmake,
+   coolercontrold,
+@@ -52,11 +53,11 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit (coolercontrold.meta)
+       homepage
+       changelog
+-      license
+       maintainers
+       platforms
+       ;
+     description = "Desktop application for monitoring and controlling cooling devices";
++    license = lib.licenses.gpl3Plus;
+     mainProgram = "coolercontrol";
+   };
+ })
+diff --git a/pkgs/by-name/co/coolercontrold/package.nix b/pkgs/by-name/co/coolercontrold/package.nix
+index 73ba5f81ad0c..68e643078bc5 100644
+--- a/pkgs/by-name/co/coolercontrold/package.nix
++++ b/pkgs/by-name/co/coolercontrold/package.nix
+@@ -100,7 +100,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     description = "Daemon for monitoring and controlling cooling devices";
+     homepage = "https://coolercontrol.org";
+     changelog = "https://gitlab.com/coolercontrol/coolercontrol/-/releases/${finalAttrs.src.tag}";
+-    license = lib.licenses.gpl3Plus;
++    # bundles Roboto and IBM Plex fonts
++    license =
++      with lib.licenses;
++      AND [
++        gpl3Plus
++        ofl
++      ];
+     maintainers = with lib.maintainers; [ codifryed ];
+     platforms = [
+       "x86_64-linux"
