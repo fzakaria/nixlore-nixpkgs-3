@@ -1,53 +1,24 @@
-From: "brudel" <brudel@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hindsight-api-slim: 1.3.0 -> 1.3.2
-Date: Wed, 16 Dec 2026 04:50:46 +0000
-Message-ID: <603055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] np2kai: 0.86rev22-unstable-2026-02-08 -> 0.86rev22-unstable-2026-09-05, drop gtk2
+Date: Sat, 19 Dec 2026 20:39:25 +0000
+Message-ID: <581823.c7874331879@nixpkgs.nixlore.dev>
+In-Reply-To: <581823@nixpkgs.nixlore.dev>
+References: <581823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603055
-X-GitHub-Login: brudel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581823#issuecomment-7874331879
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216045046.74fPhx8piEvt5TthHdiVv5PMHoZcMRPPXo3NtrSQ0F4@z>
 
-Commits:
-- `python3Packages.text2date: init at 0.1.3`: New dependency
-- `hindsight-api-slim: 1.3.0 -> 1.3.3`: Bump and add text2date and azure-identity dependencies
+Feel free to open one I guess? AZO234 is rarely around though. I asked them about potentially hidden LLM usage 6 months ago and they have yet to reply. I have no interest in further interacting with them.
 
-## Things done
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+The original Neko Project II it's very obviously built on is at: https://amethyst.yui.ne.jp/svn/pc98/np2/trunk/
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+There are also merges of changes from NP21/W every once in a while: https://simk98.github.io/np21w/
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Further licensing notes from the latter, as it obscures these things less:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/603055
-base-commit: 66c8c7042d64670e926a79cbc9a39d7d7c030574
+- `/wab/tgui9680*` is from PCem, GPL-2.0-or-later from what I can tell
+- `/i386c/ia32/instructions/fpu/softfloat` is John R. Hauser's SoftFloat library, which the Linux kernel had to drop because its indemnification clause is incompatible with GPL-2.0-Only
