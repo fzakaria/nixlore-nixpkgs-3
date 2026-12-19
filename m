@@ -1,33 +1,36 @@
 From: "vpayno" <vpayno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.akvcam: install module through modules_install
-Date: Fri, 18 Dec 2026 16:50:21 +0000
-Message-ID: <604303@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.ch9344: install module through modules_install
+Date: Sat, 19 Dec 2026 02:57:50 +0000
+Message-ID: <604498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604498
 X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218165021.CCTeb1VymW5fFZKrS2f2Z_3qqfiD85BRVD2ppToxWGQ@z>
+Message-ID: <20261219025750.iPlvOuLpnNEen4rFZe8aan0TeTjuW6BZqylPuG1jEoM@z>
 
 - before PR
 ```text
-./result                                                                                                                                                                                      
-└── lib             
-    └── modules     
-        └── 6.18.68                            
-            └── akvcam.ko   
+./result
+└── lib
+    └── modules
+        └── 6.18.68
+            └── usb
+                └── serial
+                    └── ch9344.ko
 ```
 - after PR
 ```text
-./result                     
-└── lib        
-    └── modules                         
+./result
+└── lib
+    └── modules
         └── 6.18.68
-            └── updates 
-                ├── akvcam.ko.cer            
-                └── akvcam.ko.xz 
+            └── usb
+                └── serial
+                    ├── ch9344.ko.cer
+                    └── ch9344.ko.xz
 ```
 ## Things done
 
@@ -64,5 +67,5 @@ Message-ID: <20261218165021.CCTeb1VymW5fFZKrS2f2Z_3qqfiD85BRVD2ppToxWGQ@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604303
-base-commit: bbaff839dd1fe0830f368fd2fdbb6eca3de6d048
+GitHub: https://github.com/NixOS/nixpkgs/pull/604498
+base-commit: c92c04741c713d1291eb24f9320d6766a912d9df
