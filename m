@@ -1,49 +1,103 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] staging-nixos-26.11 merge for 2026-12-19
-Date: Sat, 19 Dec 2026 12:59:26 +0000
-Message-ID: <604642@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/42] nixos/test-driver: clear the notify state when a container starts again
+Date: Sat, 19 Dec 2026 12:59:27 +0000
+Message-ID: <604641.patch.26e473b0a9a7@nixpkgs.nixlore.dev>
+In-Reply-To: <604641@nixpkgs.nixlore.dev>
+References: <604641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604641/commits/26e473b0a9a72171aea728b0cd36d5856f924b9a
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Ensure relevant state resets on restarts of the nspawn test drivers.
+This covers its:
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+- ready flag
+- leader PID
+- old container's cached `get_systemd_process`
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude:claude-fable-5-2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604642
-base-commit: 50f23ce88cfbc2047e84f9c79cdf2678d07df27f
+ .../src/test_driver/machine/__init__.py       | 11 ++++++++++
+ nixos/tests/all-tests.nix                     |  1 +
+ .../nixos-test-driver/nspawn-restart.nix      | 20 +++++++++++++++++++
+ 3 files changed, 32 insertions(+)
+ create mode 100644 nixos/tests/nixos-test-driver/nspawn-restart.nix
+
+diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+index 93d2c42e2e29..09d1bd9bcdec 100644
+--- a/nixos/lib/test-driver/src/test_driver/machine/__init__.py
++++ b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+@@ -2169,6 +2169,8 @@ class NspawnMachine(BaseMachine):
+         self.machine_sock = socket.socket(family=socket.AF_UNIX, type=socket.SOCK_DGRAM)
+         self.machine_sock.bind(str(self.machine_sock_path))
+ 
++        self._reset_notify_state()
++
+         self.process = subprocess.Popen(
+             [self.start_command],
+             cwd=self.state_dir,
+@@ -2200,6 +2202,14 @@ class NspawnMachine(BaseMachine):
+             else:
+                 self.log("no graphical host display available; VNC viewer disabled")
+ 
++    def _reset_notify_state(self) -> None:
++        """Clear the state of the previous PID 1: the ready flag, the leader PID
++        and the cached `get_systemd_process`."""
++        with self._notify_lock:
++            self._notify_ready = False
++            self._notify_leader_pid = None
++        self.__dict__.pop("get_systemd_process", None)
++
+     def _stop_vnc(self) -> None:
+         if self.vnc is not None:
+             self.vnc.stop()
+@@ -2228,6 +2238,7 @@ class NspawnMachine(BaseMachine):
+             )
+             self.process = None
+             self._stop_vnc()
++            self._reset_notify_state()
+ 
+ 
+ class MachineDeprecationWrapper:
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 20e00e396f2c..0cf1a45a1375 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -200,6 +200,7 @@ in
+     containers = runTest ./nixos-test-driver/containers.nix;
+     nspawn-interactive = runTest ./nixos-test-driver/nspawn-interactive.nix;
+     nspawn-daemon-reexec-dbus = runTest ./nspawn-daemon-reexec-dbus.nix;
++    nspawn-restart = runTest ./nixos-test-driver/nspawn-restart.nix;
+     multi-arch-test = runTest ./nixos-test-driver/multi-arch-test.nix;
+     skip-typecheck = runTest ./nixos-test-driver/skip-typecheck.nix;
+     console-timeout = runTest ./nixos-test-driver/console-timeout.nix;
+diff --git a/nixos/tests/nixos-test-driver/nspawn-restart.nix b/nixos/tests/nixos-test-driver/nspawn-restart.nix
+new file mode 100644
+index 000000000000..d59d8f251e53
+--- /dev/null
++++ b/nixos/tests/nixos-test-driver/nspawn-restart.nix
+@@ -0,0 +1,20 @@
++# Check that on restart, commands go to the new container
++{ ... }:
++{
++  name = "nspawn-restart";
++
++  containers.machine = { };
++
++  testScript = # python
++    ''
++      machine.start()
++      machine.wait_for_unit("multi-user.target")
++      machine.succeed("touch /run/marker")
++      machine.shutdown()
++
++      machine.start()
++      machine.wait_for_unit("multi-user.target")
++      # the marker is only in the old container
++      machine.succeed("test ! -e /run/marker")
++    '';
++}
