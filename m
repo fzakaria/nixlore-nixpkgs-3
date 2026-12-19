@@ -1,50 +1,86 @@
 From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libsForQt5.libqofono: 0.124 -> 0.133, qt6Packages.libqofono: init
-Date: Sat, 19 Dec 2026 02:48:21 +0000
-Message-ID: <604494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libsForQt5.libqofono: 0.124 -> 0.133, qt6Packages.libqofono: init
+Date: Sat, 19 Dec 2026 15:22:38 +0000
+Message-ID: <604494.c7869583054@nixpkgs.nixlore.dev>
+In-Reply-To: <604494@nixpkgs.nixlore.dev>
+References: <604494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604494#issuecomment-7869583054
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219024821.W-Fh0ShJkkD9aQ0mo4jJzzg-bPpBOqA3ETKOCy7nS_M@z>
 
-## Things done
+## `nixpkgs-review` result
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Command: `nixpkgs-review pr 604494`
+Commit: `0b26acc11336f1f6787512556a9aa6ad1542a394`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604494
-base-commit: c92c04741c713d1291eb24f9320d6766a912d9df
+### `x86_64-linux`
+
+  ✅ 10 packages built:
+
+- kdePackages.libqofono (qt6Packages.libqofono)
+- libsForQt5.libqofono
+- lomiri.lomiri-indicator-network
+- lomiri.lomiri-calendar-app
+- lomiri.lomiri-push-qml
+- lomiri.lomiri-system-settings-unwrapped
+- lomiri.lomiri-system-settings
+- lomiri.lomiri
+- lomiri.lomiri-session
+- lomiri.teleports
+
+(results from custom passthru.tests runner below)
+
+  33 passthru.tests entries checked (18 unique):
+
+- kdePackages.libqofono.passthru.tests.pkg-config (check-pkg-config-libqofono)
+- libsForQt5.libqofono.passthru.tests.pkg-config (check-pkg-config-libqofono)
+- lomiri.lomiri-indicator-network.passthru.tests
+
+- lomiri (vm-test-run-lomiri-desktop-ayatana-indicator-network)
+- pkg-config (check-meta-pkg-config-modules-for-lomiri-indicator-network-1.2.0)
+- startup (vm-test-run-ayatana-indicators)
+
+- lomiri.lomiri-calendar-app.passthru.tests.vm (vm-test-run-lomiri-calendar-app-standalone)
+- lomiri.lomiri-system-settings-unwrapped.passthru.tests.pkg-config (check-meta-pkg-config-modules-for-lomiri-system-settings-unwrapped-1.5.0)
+- lomiri.lomiri-system-settings.passthru.tests
+
+- integration (vm-test-run-lomiri-desktop-appinteractions)
+- pkg-config (check-meta-pkg-config-modules-for-lomiri-system-settings-unwrapped-1.5.0)
+- standalone (vm-test-run-lomiri-system-settings-standalone)
+
+- lomiri.lomiri.passthru.tests
+
+- desktop-appinteractions (vm-test-run-lomiri-desktop-appinteractions)
+- desktop-ayatana-indicator-bluetooth (vm-test-run-lomiri-desktop-ayatana-indicator-bluetooth)
+- desktop-ayatana-indicator-datetime (vm-test-run-lomiri-desktop-ayatana-indicator-datetime)
+- desktop-ayatana-indicator-display (vm-test-run-lomiri-desktop-ayatana-indicator-display)
+- desktop-ayatana-indicator-network (vm-test-run-lomiri-desktop-ayatana-indicator-network)
+- desktop-ayatana-indicator-power (vm-test-run-lomiri-desktop-ayatana-indicator-power)
+- desktop-ayatana-indicator-session (vm-test-run-lomiri-desktop-ayatana-indicator-session)
+- desktop-ayatana-indicator-sound (vm-test-run-lomiri-desktop-ayatana-indicator-sound)
+- desktop-basics (vm-test-run-lomiri-desktop-basics)
+- greeter (vm-test-run-lomiri-greeter)
+- keymap (vm-test-run-lomiri-keymap)
+
+- lomiri.lomiri-session.passthru.tests
+
+- desktop-appinteractions (vm-test-run-lomiri-desktop-appinteractions)
+- desktop-ayatana-indicator-bluetooth (vm-test-run-lomiri-desktop-ayatana-indicator-bluetooth)
+- desktop-ayatana-indicator-datetime (vm-test-run-lomiri-desktop-ayatana-indicator-datetime)
+- desktop-ayatana-indicator-display (vm-test-run-lomiri-desktop-ayatana-indicator-display)
+- desktop-ayatana-indicator-network (vm-test-run-lomiri-desktop-ayatana-indicator-network)
+- desktop-ayatana-indicator-power (vm-test-run-lomiri-desktop-ayatana-indicator-power)
+- desktop-ayatana-indicator-session (vm-test-run-lomiri-desktop-ayatana-indicator-session)
+- desktop-ayatana-indicator-sound (vm-test-run-lomiri-desktop-ayatana-indicator-sound)
+- desktop-basics (vm-test-run-lomiri-desktop-basics)
+- greeter (vm-test-run-lomiri-greeter)
+- keymap (vm-test-run-lomiri-keymap)
+
+- lomiri.teleports.passthru.tests.vm (vm-test-run-teleports-standalone)
