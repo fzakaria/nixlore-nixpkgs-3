@@ -1,17 +1,18 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nettools,net-tools: migrate to by-name
-Date: Sat, 19 Dec 2026 18:08:17 +0000
-Message-ID: <604746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] galaxy-buds-client: 5.2.1 -> 6.0.0
+Date: Sat, 19 Dec 2026 18:10:54 +0000
+Message-ID: <604747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604746
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604747
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219180817.NaVvKhloud_q9nJg0pHp7MiKfc2q78sj0rvlkF_oMlE@z>
 
-migrate `nettools` to by-name and migrate `net-tools` wrapper to by-name, remove alias since wrapper is in by-name.
+Diff: https://github.com/timschneeb/GalaxyBudsClient/compare/5.2.1...6.0.0
+
+Cannot start due to https://github.com/AvaloniaUI/Avalonia/issues/22929
 
 ## Things done
 
@@ -22,8 +23,8 @@ migrate `nettools` to by-name and migrate `net-tools` wrapper to by-name, remove
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -48,5 +49,5 @@ migrate `nettools` to by-name and migrate `net-tools` wrapper to by-name, remove
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604746
+GitHub: https://github.com/NixOS/nixpkgs/pull/604747
 base-commit: 8a892450227631c3bc0cfd26194371f51036e7be
