@@ -1,66 +1,21 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/20] ocamlPackages.ocamlscript: enable strictDeps, structuredAttrs, modernize
-Date: Sat, 19 Dec 2026 22:52:33 +0000
-Message-ID: <604836.patch.2da26d713db9@nixpkgs.nixlore.dev>
-In-Reply-To: <604836@nixpkgs.nixlore.dev>
-References: <604836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 3.4.3 -> 4.0.0
+Date: Sat, 19 Dec 2026 22:52:13 +0000
+Message-ID: <603364.c7876176521@nixpkgs.nixlore.dev>
+In-Reply-To: <603364@nixpkgs.nixlore.dev>
+References: <603364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604836/commits/2da26d713db91f37e7feabeb6cb091f3c5582713
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603364#issuecomment-7876176521
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/tools/ocaml/ocamlscript/default.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+> Honestly, I would appreciate Nixpkgs having an optional patch for that and introducing a NixOS option ignoreDBConfig.
 
-diff --git a/pkgs/development/tools/ocaml/ocamlscript/default.nix b/pkgs/development/tools/ocaml/ocamlscript/default.nix
-index 0c2084630dee..f313bca33520 100644
---- a/pkgs/development/tools/ocaml/ocamlscript/default.nix
-+++ b/pkgs/development/tools/ocaml/ocamlscript/default.nix
-@@ -6,13 +6,14 @@
-   findlib,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "ocaml${ocaml.version}-ocamlscript";
-   version = "3.0.0";
-+
-   src = fetchFromGitHub {
-     owner = "mjambon";
-     repo = "ocamlscript";
--    rev = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     sha256 = "sha256:10xz8jknlmcgnf233nahd04q98ijnxpijhpvb8hl7sv94dgkvpql";
-   };
- 
-@@ -21,6 +22,8 @@ stdenv.mkDerivation rec {
-     findlib
-   ];
- 
-+  strictDeps = true;
-+
-   patches = [ ./Makefile.patch ];
- 
-   buildFlags = [ "PREFIX=$(out)" ];
-@@ -29,8 +32,10 @@ stdenv.mkDerivation rec {
-   preInstall = "mkdir -p $out/bin";
-   createFindlibDestdir = true;
- 
-+  __structuredAttrs = true;
-+
-   meta = {
--    inherit (src.meta) homepage;
-+    inherit (finalAttrs.src.meta) homepage;
-     license = lib.licenses.boost;
-     inherit (ocaml.meta) platforms;
-     description = "Natively-compiled OCaml scripts";
-@@ -38,4 +43,4 @@ stdenv.mkDerivation rec {
-     mainProgram = "ocamlscript";
-     broken = !(lib.versionAtLeast ocaml.version "4.08");
-   };
--}
-+})
+@dotlambda Doesn't seem that difficult. I made a patch, I'm testing it and will push soon.
+
+> We may also want to consider including [the futo restic proxy](https://github.com/futo-org/backups) (my package.nix is [here](https://frodux.dev/Frodux/nixos/src/branch/main/packages/futo-restic-proxy/package.nix)) and [their fork of restic](https://github.com/futo-org/restic) itself ([my overlay](https://frodux.dev/Frodux/nixos/src/branch/main/overlays/default.nix#L91-L100)).
+
+@tebriel Perhaps. I think it would be best as a separate PR tho. Feel free to create one.
