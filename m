@@ -1,18 +1,30 @@
-From: "ROBERT-MCDOWELL" <ROBERT-MCDOWELL@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ebook2audiobook: init at 26.12.16
-Date: Sat, 19 Dec 2026 12:58:58 +0000
-Message-ID: <589294.c7867448066@nixpkgs.nixlore.dev>
-In-Reply-To: <589294@nixpkgs.nixlore.dev>
-References: <589294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpd-notification: correct updateScript
+Date: Sat, 19 Dec 2026 13:00:17 +0000
+Message-ID: <604415.c7867465696@nixpkgs.nixlore.dev>
+In-Reply-To: <604415@nixpkgs.nixlore.dev>
+References: <604415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589294#issuecomment-7867448066
-X-GitHub-Login: ROBERT-MCDOWELL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604415#issuecomment-7867465696
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219125858.eFPo-pJ0nXGn8GP1fa1xAaMhekSy7AGcBvgRTzgflKs@z>
 
-could you be more explicit of where it violates your policy?
-ah ok, because my PR contains LLM right? oh well, no worries, we don't need nix at all and our 21k users will do it themselves a nix pkg if they need it.
-thanks
+@matthiasbeyer wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
