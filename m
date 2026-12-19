@@ -1,38 +1,38 @@
-From: "Letgamer" <alexstephan005@protonmail.com>
+From: "dadada" <dadada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xfce4-mailwatch-plugin: remove unused libgcrypt
-Date: Sat, 19 Dec 2026 15:42:27 +0000
-Message-ID: <604710.patch.6d37a9c5f1bd@nixpkgs.nixlore.dev>
-In-Reply-To: <604710@nixpkgs.nixlore.dev>
-References: <604710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyoxigraph: merge definitions with oxigraph package
+Date: Sat, 19 Dec 2026 15:42:59 +0000
+Message-ID: <529198.c7869883908@nixpkgs.nixlore.dev>
+In-Reply-To: <529198@nixpkgs.nixlore.dev>
+References: <529198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604710/commits/6d37a9c5f1bdc36776561c9d3a0ad8745566b6c4
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529198#issuecomment-7869883908
+X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xf/xfce4-mailwatch-plugin/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/xf/xfce4-mailwatch-plugin/package.nix b/pkgs/by-name/xf/xfce4-mailwatch-plugin/package.nix
-index 9d7419d6df74..02f12f9c0597 100644
---- a/pkgs/by-name/xf/xfce4-mailwatch-plugin/package.nix
-+++ b/pkgs/by-name/xf/xfce4-mailwatch-plugin/package.nix
-@@ -13,7 +13,6 @@
-   glib,
-   gtk3,
-   gnutls,
--  libgcrypt,
-   gitUpdater,
- }:
- 
-@@ -43,7 +42,6 @@ stdenv.mkDerivation (finalAttrs: {
-     glib
-     gtk3
-     gnutls
--    libgcrypt
-   ];
- 
-   passthru.updateScript = gitUpdater {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 529198`
+Commit: `daa83ca922a8f6fb8d7fe55fac8572130b0ced33`
+
+---
+### `x86_64-linux`
+
+  ✅ 12 packages built:
+
+- oxigraph
+- python314Packages.pyoxigraph
+- python313Packages.pyoxigraph
+- python313Packages.pyshacl
+- python313Packages.shacl2code
+- python313Packages.spdx3-validate
+- python314Packages.pyshacl
+- python314Packages.spdx3-validate
+- python314Packages.shacl2code
+- python314Packages.spdx-python-model
+- sbom-cve-check
+- python313Packages.spdx-python-model
