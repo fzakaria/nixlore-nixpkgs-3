@@ -1,15 +1,15 @@
-From: "abus-sh" <abus-sh@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cogfly: add darwin build
-Date: Sat, 19 Dec 2026 15:55:00 +0000
-Message-ID: <586565.c7870063471@nixpkgs.nixlore.dev>
-In-Reply-To: <586565@nixpkgs.nixlore.dev>
-References: <586565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce4-mailwatch-plugin: remove unused libgcrypt
+Date: Sat, 19 Dec 2026 15:55:02 +0000
+Message-ID: <604710.merged.1797695702@nixpkgs.nixlore.dev>
+In-Reply-To: <604710@nixpkgs.nixlore.dev>
+References: <604710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586565#issuecomment-7870063471
-X-GitHub-Login: abus-sh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604710
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that 1.3.1 is merged as of [this PR](https://github.com/NixOS/nixpkgs/pull/604671), the patch in this commit is no longer necessary. If there is still interest in getting this merged, that patch can be dropped.
+Merged into master as e3644278f5ae0d2f25640957eeec6017215e06f5.
