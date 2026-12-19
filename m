@@ -1,57 +1,44 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fixup! python3Packages.shiny: 1.9.0 -> 1.11.0
-Date: Sat, 19 Dec 2026 23:27:35 +0000
-Message-ID: <604849.patch.eb3f41010f14@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.shiny: 1.9.0 -> 1.11.0
+Date: Sat, 19 Dec 2026 23:33:45 +0000
+Message-ID: <604849.c7876743927@nixpkgs.nixlore.dev>
 In-Reply-To: <604849@nixpkgs.nixlore.dev>
 References: <604849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604849/commits/eb3f41010f146cfc25e23388cc2d15eef8a7bcd9
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604849#issuecomment-7876743927
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219233345.niGvZ9hmqIGWpjhRxqGK68WytVSSpmY10zl2so3FkIM@z>
 
----
- pkgs/development/python-modules/shiny/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/shiny/default.nix b/pkgs/development/python-modules/shiny/default.nix
-index e5e8de89f7f3..2ce26a543698 100644
---- a/pkgs/development/python-modules/shiny/default.nix
-+++ b/pkgs/development/python-modules/shiny/default.nix
-@@ -33,13 +33,15 @@
-   # tests
-   anthropic,
-   cacert,
--  google-generativeai,
-+  faicons,
-+  jinja2,
-   langchain-core,
-   ollama,
-   openai,
-   opentelemetry-sdk,
-   pandas,
-   polars,
-+  pyarrow,
-   pytest-asyncio,
-   pytest-playwright,
-   pytest-rerunfailures,
-@@ -77,6 +79,7 @@ buildPythonPackage (finalAttrs: {
-     packaging
-     platformdirs
-     prompt-toolkit
-+    pyarrow
-     python-multipart
-     questionary
-     setuptools
-@@ -99,7 +102,8 @@ buildPythonPackage (finalAttrs: {
- 
-   nativeCheckInputs = [
-     anthropic
--    google-generativeai
-+    faicons
-+    jinja2
-     langchain-core
-     ollama
-     openai
+Oh well i was thinking about getting `4c6b06` and `e58d1a` fetchpatch'ed.
+```
+python3.14-shiny> Error while loading plugin "pytest11".
+python3.14-shiny> shiny/__init__.py:16: in <module>
+python3.14-shiny>     from . import render
+python3.14-shiny> shiny/render/__init__.py:17: in <module>
+python3.14-shiny>     from ._data_frame import (
+python3.14-shiny> shiny/render/_data_frame.py:11: in <module>
+python3.14-shiny>     from .. import otel, reactive, ui
+python3.14-shiny> shiny/ui/__init__.py:74: in <module>
+python3.14-shiny>     from ._chat import Chat, chat_ui
+python3.14-shiny> shiny/ui/_chat.py:1: in <module>
+python3.14-shiny>     from shinychat import Chat, chat_ui
+python3.14-shiny> /nix/store/jgl8qx99msan9llnx937c6lywqslffm2-python3.14-shinychat-0.3.0/lib/python3.14/site-packages/shinychat/__init__.py:1: in <module>
+python3.14-shiny>     from ._chat import Chat, chat_ui
+python3.14-shiny> /nix/store/jgl8qx99msan9llnx937c6lywqslffm2-python3.14-shinychat-0.3.0/lib/python3.14/site-packages/shinychat/_chat.py:34: in <module>
+python3.14-shiny>     from ._chat_normalize import message_content, message_content_chunk
+python3.14-shiny> /nix/store/jgl8qx99msan9llnx937c6lywqslffm2-python3.14-shinychat-0.3.0/lib/python3.14/site-packages/shinychat/_chat_normalize.py:296: in <module>
+python3.14-shiny>     from google.generativeai.types.generation_types import (
+python3.14-shiny> /nix/store/wi8z5rsvkx3jm8hyavlrvcxc3gb10shc-python3.14-google-generativeai-0.8.6/lib/python3.14/site-packages/google/generativeai/__init__.py:83: in <module>
+python3.14-shiny>     warnings.warn(
+python3.14-shiny> E   FutureWarning:
+python3.14-shiny> E
+python3.14-shiny> E   All support for the `google.generativeai` package has ended. It will no longer be receiving
+python3.14-shiny> E   updates or bug fixes. Please switch to the `google.genai` package as soon as possible.
+python3.14-shiny> E   See README for more details:
+python3.14-shiny> E
+python3.14-shiny> E   https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+```
