@@ -1,27 +1,44 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.compiler.ghcHEAD: 10.1.20260810 -> 10.1.20261219
-Date: Sat, 19 Dec 2026 19:29:15 +0000
-Message-ID: <604765@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-12-19
+Date: Sat, 19 Dec 2026 21:08:00 +0000
+Message-ID: <604799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604765
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604799
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219192915.6vYXUrIJYH4M4o8kzQlzmczM9y_esBU171XUWCpQu_s@z>
 
-Hoping this fixes `pkgsCross.ghcjs.haskell.packages.ghcHEAD.ghc`. It does.
+## Changes
+
+- **linux_xanmod (lts):** 6.18.68 -> 6.18.69
+  - Changelog: https://dl.xanmod.org/changelog/6.18/ChangeLog-6.18.69-xanmod1.gz
+  - Diff: https://gitlab.com/xanmod/linux/-/compare/6.18.68-xanmod1..6.18.69-xanmod1?from_project_id=51590166
+
+- **linux_xanmod_latest (main):** 7.3.9 -> 7.3.10
+  - Changelog: https://dl.xanmod.org/changelog/7.3/ChangeLog-7.3.10-xanmod1.gz
+  - Diff: https://gitlab.com/xanmod/linux/-/compare/7.3.9-xanmod1..7.3.10-xanmod1?from_project_id=51590166
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin (`Cabal-3.16-paths-fix-cycle-aarch64-darwin.patch` fails to apply)
-  - [x] pkgsCross.ghcjs.haskell.packages.ghcHEAD
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
@@ -38,5 +55,5 @@ Hoping this fixes `pkgsCross.ghcjs.haskell.packages.ghcHEAD.ghc`. It does.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604765
-base-commit: 31c279f302c57b68af94d7986a788eb68cd64cf6
+GitHub: https://github.com/NixOS/nixpkgs/pull/604799
+base-commit: d91a1ac75a1cbfd9cd993a73e609c405935c6e2e
