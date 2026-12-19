@@ -1,31 +1,20 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/23] ocamlPackages.repr: enable structuredAttrs
-Date: Sat, 19 Dec 2026 22:52:36 +0000
-Message-ID: <604836.patch.5f541d7307bc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] ocamlPackages.*: prepare to enable structuredAttrs for builders
+Date: Sat, 19 Dec 2026 22:58:06 +0000
+Message-ID: <604836.r6426902902@nixpkgs.nixlore.dev>
 In-Reply-To: <604836@nixpkgs.nixlore.dev>
 References: <604836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604836/commits/5f541d7307bc73eb165b970e38030134bdb7458f
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604836#pullrequestreview-6426902902
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219225806.-NoJoX0iErsbBe9DM1fL6FzptiYFdoVvuXG8d5P40cA@z>
 
----
- pkgs/development/ocaml-modules/repr/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Changes requested.
 
-diff --git a/pkgs/development/ocaml-modules/repr/default.nix b/pkgs/development/ocaml-modules/repr/default.nix
-index 737145017ac0..3f4182bb2583 100644
---- a/pkgs/development/ocaml-modules/repr/default.nix
-+++ b/pkgs/development/ocaml-modules/repr/default.nix
-@@ -38,6 +38,8 @@ buildDunePackage {
-     optint
-   ];
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Dynamic type representations. Provides no stability guarantee";
-     homepage = "https://github.com/mirage/repr";
+The PR's base branch is set to `master`, but this PR causes 2989 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
