@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "locnide" <locnide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.myuplink: 0.8.0 -> 0.9.0
-Date: Sat, 19 Dec 2026 03:10:35 +0000
-Message-ID: <604501.patch.f21337963d04@nixpkgs.nixlore.dev>
-In-Reply-To: <604501@nixpkgs.nixlore.dev>
-References: <604501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.panel: 1.10.0 -> 1.11.2, python3Packages.panel-material-ui: 0.16.7 -> 0.17.0
+Date: Sat, 19 Dec 2026 03:13:24 +0000
+Message-ID: <599003.rc4985891232@nixpkgs.nixlore.dev>
+In-Reply-To: <599003.rc4845509440@nixpkgs.nixlore.dev>
+References: <599003@nixpkgs.nixlore.dev> <599003.rc4845509440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604501/commits/f21337963d047e1d1f7013bd10722ab3b4a0c008
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599003#discussion_r4985891232
+X-GitHub-Login: locnide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/myuplink/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/panel/default.nix b/pkgs/development/python-modules/panel/default.nix
+> @@ -51,7 +50,6 @@ buildPythonPackage (finalAttrs: {
+>      narwhals
+>      nh3
+>      packaging
+> -    pandas
 
-diff --git a/pkgs/development/python-modules/myuplink/default.nix b/pkgs/development/python-modules/myuplink/default.nix
-index a872f85b39f2..32e3cf156a6a 100644
---- a/pkgs/development/python-modules/myuplink/default.nix
-+++ b/pkgs/development/python-modules/myuplink/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "myuplink";
--  version = "0.8.0";
-+  version = "0.9.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pajzo";
-     repo = "myuplink";
-     tag = finalAttrs.version;
--    hash = "sha256-/9gKaNvb8U15hGo1sar13dnJOgxQ2/Zd+uMcQnG2uC8=";
-+    hash = "sha256-xt7PxYA07PK3Gk5ylVilesZUI5j5pue36ttA8qD43fY=";
-   };
- 
-   postPatch = ''
+I added `optional-dependencies`, with `pandas` in recommended.
+
+But we don’t need `nativeCheckInputs`, tests are not run.
