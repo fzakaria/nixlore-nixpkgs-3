@@ -1,51 +1,82 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "Letgamer" <alexstephan005@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aircrack-ng: remove withGcrypt option
-Date: Sat, 19 Dec 2026 15:48:03 +0000
-Message-ID: <604712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aircrack-ng: remove withGcrypt option
+Date: Sat, 19 Dec 2026 15:48:04 +0000
+Message-ID: <604712.patch.aa9eaa3fe338@nixpkgs.nixlore.dev>
+In-Reply-To: <604712@nixpkgs.nixlore.dev>
+References: <604712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604712/commits/aa9eaa3fe3386dd077249666f87d669ad57ded29
 X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is done in an effort to reduce libgcryp usage nixpkgs wide for security reasons
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604712
-base-commit: 37afdd995246d60dc8f762576a03f69f6d964048
+ pkgs/by-name/ai/aircrack-ng/package.nix | 32 ++++++++++++-------------
+ 1 file changed, 15 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/by-name/ai/aircrack-ng/package.nix b/pkgs/by-name/ai/aircrack-ng/package.nix
+index ee6ec7cd52cc..be1c98e8b089 100644
+--- a/pkgs/by-name/ai/aircrack-ng/package.nix
++++ b/pkgs/by-name/ai/aircrack-ng/package.nix
+@@ -7,7 +7,6 @@
+   autoreconfHook,
+   pkg-config,
+   openssl,
+-  libgcrypt,
+   cmocka,
+   expect,
+   sqlite,
+@@ -32,7 +31,6 @@
+ 
+   # options
+   enableExperimental ? true,
+-  useGcrypt ? false,
+   enableAirolib ? true,
+   enableRegex ? true,
+   useAirpcap ? stdenv.hostPlatform.isCygwin,
+@@ -70,7 +68,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   configureFlags = [
+     (lib.withFeature enableExperimental "experimental")
+-    (lib.withFeature useGcrypt "gcrypt")
+     (lib.withFeatureAs useAirpcap "airpcap" airpcap-sdk)
+   ];
+ 
+@@ -79,20 +76,21 @@ stdenv.mkDerivation (finalAttrs: {
+     makeWrapper
+     autoreconfHook
+   ];
+-  buildInputs =
+-    lib.singleton (if useGcrypt then libgcrypt else openssl)
+-    ++ lib.optionals stdenv.hostPlatform.isLinux [
+-      libpcap
+-      zlib
+-      libnl
+-      iw
+-      ethtool
+-      pciutils
+-    ]
+-    ++ lib.optional (stdenv.hostPlatform.isCygwin && stdenv.cc.isClang) libiconv
+-    ++ lib.optional enableAirolib sqlite
+-    ++ lib.optional enableRegex pcre2
+-    ++ lib.optional useAirpcap airpcap-sdk;
++  buildInputs = [
++    openssl
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    libpcap
++    zlib
++    libnl
++    iw
++    ethtool
++    pciutils
++  ]
++  ++ lib.optional (stdenv.hostPlatform.isCygwin && stdenv.cc.isClang) libiconv
++  ++ lib.optional enableAirolib sqlite
++  ++ lib.optional enableRegex pcre2
++  ++ lib.optional useAirpcap airpcap-sdk;
+ 
+   nativeCheckInputs = [
+     cmocka
