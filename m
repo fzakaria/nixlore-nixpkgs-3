@@ -1,40 +1,49 @@
-From: "locnide" <locnide@users.noreply.github.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.panel: 1.10.0 -> 1.11.2, python3Packages.panel-material-ui: 0.16.7 -> 0.17.0
-Date: Sat, 19 Dec 2026 02:40:02 +0000
-Message-ID: <599003.c7859421437@nixpkgs.nixlore.dev>
-In-Reply-To: <599003@nixpkgs.nixlore.dev>
-References: <599003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wpsoffice-cn(linux): fix build
+Date: Sat, 19 Dec 2026 02:40:12 +0000
+Message-ID: <604490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599003#issuecomment-7859421437
-X-GitHub-Login: locnide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604490
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 599003`
-Commit: `44e44ac749eea39245f5339f34cc11d9f07ada6b`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 14 packages built:
-
-- python313Packages.panel
-- python313Packages.panel-material-ui
-- python313Packages.holoviews
-- python313Packages.hvplot
-- python313Packages.intake
-- python313Packages.msticpy
-- python314Packages.holoviews
-- python314Packages.panel
-- python314Packages.panel-material-ui
-- python314Packages.hvplot
-- python314Packages.intake
-- python314Packages.nbsmoke
-- python314Packages.msticpy
-- python313Packages.nbsmoke
+GitHub: https://github.com/NixOS/nixpkgs/pull/604490
+base-commit: 6d1da11ea801b4779ec9d8ca988c4a82befb5a9d
