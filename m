@@ -1,19 +1,24 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] capacities: 1.72.7 -> 1.74.9
-Date: Sat, 19 Dec 2026 19:58:42 +0000
-Message-ID: <592388.r6426062681@nixpkgs.nixlore.dev>
-In-Reply-To: <592388@nixpkgs.nixlore.dev>
-References: <592388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] signal-desktop: 8.38.0 -> 8.39.3
+Date: Sat, 19 Dec 2026 19:58:50 +0000
+Message-ID: <604777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592388#pullrequestreview-6426062681
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604777
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.11`, triggered by a label in #604255.
 
-@NixOS/nixpkgs-merge-bot merge
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: keysmashes <keysmashes@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604777
+base-commit: f8eddf4d7ef85a601ef7036a0c4f6034d6993c20
