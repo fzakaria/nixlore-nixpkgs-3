@@ -1,27 +1,21 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] treewide: link Cargo.lock from finalAttrs
-Date: Sat, 19 Dec 2026 23:08:46 +0000
-Message-ID: <604845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.shiny: 1.9.0 -> 1.11.0
+Date: Sat, 19 Dec 2026 23:27:32 +0000
+Message-ID: <604849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604845
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604849
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219230846.UnzFPUcf00H7G_84yLhR1jOCDbZCEQUNLwdIXgUaHhw@z>
+Message-ID: <20261219232732.ne2GBJgwBmFahfeVt9s-Hvx-Kg0pwn0JfpHTDIjsLmg@z>
 
-Zero rebuilds except the manual.
+Diff: https://github.com/posit-dev/py-shiny/compare/v1.9.0...v1.11.0
 
-Basically just `find . -name *.nix \( -type d -name .git -prune \) -o -type f -print0 | xargs -0 sed -i 's@ln -s ${./Cargo.lock}@ln -s ${finalAttrs.cargoDeps.lockFile}@g'` and fixed issues (mostly `rec`/missing `finalAttrs`).
+Changelog: https://github.com/posit-dev/py-shiny/blob/v1.11.0/CHANGELOG.md
 
-## Motivation
-```nix
-zram-generator.overrideAttrs {
-  cargoLock.lockFile = ./updated-Cargo.lock;
-};
-```
-This currently breaks: the cargo fetcher fetches updated dependencies, but the build in the nix sandbox gets supplied the old `Cargo.lock`. This causes the build to fail as dependencies with their requested (old) version are not available through the pre-fetched vendor directory.
+fixes CVE-2026-123726
 
 ## Things done
 
@@ -58,5 +52,5 @@ This currently breaks: the cargo fetcher fetches updated dependencies, but the b
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604845
-base-commit: e605dc92ed4acb759d543dde26ebedd42e6c1f58
+GitHub: https://github.com/NixOS/nixpkgs/pull/604849
+base-commit: e91312849f71d2a9bea42cf583443daef1c6b8a4
