@@ -1,15 +1,19 @@
 From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams-for-linux: 2.34.0 -> 2.35.1
-Date: Sat, 19 Dec 2026 11:30:30 +0000
-Message-ID: <604531.c7866181607@nixpkgs.nixlore.dev>
-In-Reply-To: <604531@nixpkgs.nixlore.dev>
-References: <604531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arf: 0.7.2 -> 0.7.3
+Date: Sat, 19 Dec 2026 11:31:18 +0000
+Message-ID: <602398.r6423233942@nixpkgs.nixlore.dev>
+In-Reply-To: <602398@nixpkgs.nixlore.dev>
+References: <602398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604531#issuecomment-7866181607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602398#pullrequestreview-6423233942
 X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Also did a manual test.
+
+Reviewed-by: chvp <chvp@users.noreply.github.com>
