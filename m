@@ -1,45 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.evtx: 0.17.0 -> 0.18.0
-Date: Sat, 19 Dec 2026 07:23:14 +0000
-Message-ID: <604555.patch.8ff6160a1725@nixpkgs.nixlore.dev>
-In-Reply-To: <604555@nixpkgs.nixlore.dev>
-References: <604555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zinit: 3.17.1 -> 3.17.2
+Date: Sat, 19 Dec 2026 07:23:21 +0000
+Message-ID: <604536.c7863057618@nixpkgs.nixlore.dev>
+In-Reply-To: <604536@nixpkgs.nixlore.dev>
+References: <604536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604555/commits/8ff6160a1725efe8c5961de6e3311fa87406cd89
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604536#issuecomment-7863057618
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/evtx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@kaynetik wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/evtx/default.nix b/pkgs/development/python-modules/evtx/default.nix
-index 79b23233f8d1..e448a12ab8d7 100644
---- a/pkgs/development/python-modules/evtx/default.nix
-+++ b/pkgs/development/python-modules/evtx/default.nix
-@@ -10,19 +10,19 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "evtx";
--  version = "0.17.0";
-+  version = "0.18.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "omerbenamram";
-     repo = "pyevtx-rs";
-     tag = finalAttrs.version;
--    hash = "sha256-I6lPD6D7bPLaqAf85ZFQM709r7Fp3ZZW1yJb5XSk7vY=";
-+    hash = "sha256-MgDD3+54V78PVfMeJn0GC37hXQrwlA63eqPXtO07yUY=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-k74shHBR+hO05lguxpwS8p+20+x41yxrCjRL815Erwc=";
-+    hash = "sha256-Rhshj7GkWalrsSNByjTovcNQk6DJx7hxEsFFAijDEnE=";
-   };
- 
-   nativeBuildInputs = with rustPlatform; [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kaynetik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: kaynetik is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
