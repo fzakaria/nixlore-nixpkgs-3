@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eid-mw: 5.2.2 -> 6.0.0
-Date: Sat, 19 Dec 2026 11:36:51 +0000
-Message-ID: <604613.patch.156644d9eff2@nixpkgs.nixlore.dev>
-In-Reply-To: <604613@nixpkgs.nixlore.dev>
-References: <604613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/bootvine: add kmscon.enable; bootvine: 0.2.0 -> 0.5.0
+Date: Sat, 19 Dec 2026 11:36:54 +0000
+Message-ID: <600978.rc4987614794@nixpkgs.nixlore.dev>
+In-Reply-To: <600978.patch.a2ce73d5ab73@nixpkgs.nixlore.dev>
+References: <600978@nixpkgs.nixlore.dev> <600978.patch.a2ce73d5ab73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604613/commits/156644d9eff2699191d3ed11fc25f050e7b06942
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600978#discussion_r4987614794
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit aa7ab80b9905bdd84950fb4825f22a748a6cdf4f)
----
- pkgs/by-name/ei/eid-mw/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/system/bootvine.nix b/nixos/modules/services/system/bootvine.nix
+> @@ -80,53 +155,93 @@ in
+> [...]
+> -        unitConfig.DefaultDependencies = false;
+> -        serviceConfig = consoleServiceConfig // {
+> -          ExecStart = "${bootvineExe} --shutdown ${configArgs}";
+> +  config = lib.mkIf cfg.enable (
+> +    lib.mkMerge [
+> +      {
+> +        environment = {
+> +          systemPackages = [ cfg.package ];
 
-diff --git a/pkgs/by-name/ei/eid-mw/package.nix b/pkgs/by-name/ei/eid-mw/package.nix
-index 863d5d7e7e8b..7a318cb77974 100644
---- a/pkgs/by-name/ei/eid-mw/package.nix
-+++ b/pkgs/by-name/ei/eid-mw/package.nix
-@@ -23,13 +23,13 @@
- stdenv.mkDerivation (finalAttrs: {
-   pname = "eid-mw";
-   # NOTE: Don't just blindly update to the latest version/tag. Releases are always for a specific OS.
--  version = "5.2.2";
-+  version = "6.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "Fedict";
-     repo = "eid-mw";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SPcm7zjI/riHbyxfcQnmVZA2WgzRWkyiMTIdj2mUQag=";
-+    hash = "sha256-+bXqksmaiJzcm59d+5vJIq7dcB60P7uf3d5nIyj74L4=";
-   };
- 
-   postPatch = ''
+hmm not sure why we would need the package in the environment? wouldn't all systemd files get the full nix store path and use that?
