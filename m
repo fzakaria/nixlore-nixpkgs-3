@@ -1,15 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/sshd: add ecdsa-sha2-nistp384 host key
-Date: Sat, 19 Dec 2026 10:38:17 +0000
-Message-ID: <598101.merged.1797676697@nixpkgs.nixlore.dev>
-In-Reply-To: <598101@nixpkgs.nixlore.dev>
-References: <598101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/wezterm: init
+Date: Sat, 19 Dec 2026 10:38:24 +0000
+Message-ID: <599780.c7865520602@nixpkgs.nixlore.dev>
+In-Reply-To: <599780@nixpkgs.nixlore.dev>
+References: <599780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598101
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#issuecomment-7865520602
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a0d642f39c2a9f989b61d04834d493af8843b8d.
+Honestly, I believe I’ve reached my maximum scope here. Having added full plugin integration for WezTerm to nixpkgs, implemented a modular service—since someone insisted on having a remote server—and, as originally intended, created a configuration module for WezTerm, I don’t see any reason to add anything further. We can discuss whether the documentation is sufficient as it stands. In terms of features, this is already quite extensive. I won’t be doing anything more for now.
