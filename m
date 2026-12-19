@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] claude-agent-acp: 0.117.0 -> 0.117.1
-Date: Sat, 19 Dec 2026 09:39:09 +0000
-Message-ID: <604580.patch.e53bf73e60e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] home-assistant-custom-components.pirate-weather: 1.9.5 -> 1.10.0
+Date: Sat, 19 Dec 2026 09:39:10 +0000
+Message-ID: <604580.patch.a315613e39e7@nixpkgs.nixlore.dev>
 In-Reply-To: <604580@nixpkgs.nixlore.dev>
 References: <604580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/e53bf73e60e12c8ddd8fb6d8cf57644b80d4537b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/a315613e39e74a6feedc19104e1c7732dd4c2a56
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cl/claude-agent-acp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../custom-components/pirate-weather/package.nix              | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/cl/claude-agent-acp/package.nix b/pkgs/by-name/cl/claude-agent-acp/package.nix
-index a560cf825fc2..0418214856bb 100644
---- a/pkgs/by-name/cl/claude-agent-acp/package.nix
-+++ b/pkgs/by-name/cl/claude-agent-acp/package.nix
-@@ -8,16 +8,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "claude-agent-acp";
--  version = "0.117.0";
-+  version = "0.117.1";
+diff --git a/pkgs/servers/home-assistant/custom-components/pirate-weather/package.nix b/pkgs/servers/home-assistant/custom-components/pirate-weather/package.nix
+index 46f1b692ec30..ebaf5235cd90 100644
+--- a/pkgs/servers/home-assistant/custom-components/pirate-weather/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/pirate-weather/package.nix
+@@ -11,13 +11,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "Pirate-Weather";
+   domain = "pirateweather";
+-  version = "1.9.5";
++  version = "1.10.0";
  
    src = fetchFromGitHub {
-     owner = "agentclientprotocol";
-     repo = "claude-agent-acp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CCNuUe7av+JAun+/i2Y5xOg2ADlFt2OLyCyBY20DNMA=";
-+    hash = "sha256-TjcMEDBRW1gcjaR7PR0O/23Xca3tp7MgCxaiQJi0I+E=";
+     inherit owner;
+     repo = "pirate-weather-ha";
+     tag = "v${version}";
+-    hash = "sha256-Uxt9IpqgpqTwfQX3qREzUCaxTkVxfuR3OC+9QI662Z4=";
++    hash = "sha256-5v1+9e/9gdiXMBUXvlDCJz0cIxVQFVfYWEhcWZhPaHw=";
    };
  
--  npmDepsHash = "sha256-H6XaPbOcodXTbynxehonY4zoyR/+Icf/3BR4cylrsco=";
-+  npmDepsHash = "sha256-gAWu0qZbMyNdBb1tTWao/wLGC6Iv5cYg8ZojypIlNAY=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+   nativeCheckInputs = [
