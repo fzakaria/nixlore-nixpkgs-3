@@ -1,38 +1,15 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] oqs-provider: 0.11.0 -> 0.12.0
-Date: Sat, 19 Dec 2026 02:20:55 +0000
-Message-ID: <604482.patch.b1c4d43148ca@nixpkgs.nixlore.dev>
-In-Reply-To: <604482@nixpkgs.nixlore.dev>
-References: <604482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotifast: point Soloist at PipeWire's config
+Date: Sat, 19 Dec 2026 02:21:22 +0000
+Message-ID: <603316.merged.1797646882@nixpkgs.nixlore.dev>
+In-Reply-To: <603316@nixpkgs.nixlore.dev>
+References: <603316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604482/commits/b1c4d43148cabaa82e80243305775e5c019a312b
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603316
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oq/oqs-provider/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/oq/oqs-provider/package.nix b/pkgs/by-name/oq/oqs-provider/package.nix
-index c6d8a7bfad8f..5f19e4178f50 100644
---- a/pkgs/by-name/oq/oqs-provider/package.nix
-+++ b/pkgs/by-name/oq/oqs-provider/package.nix
-@@ -9,13 +9,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "oqs-provider";
--  version = "0.11.0";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "open-quantum-safe";
-     repo = "oqs-provider";
-     tag = finalAttrs.version;
--    hash = "sha256-7nPYnlq6/GokWceHk1ZcnZo9A1z6LMtLBGM61zHvcyY=";
-+    hash = "sha256-N3qpOT/8ChD01Au8bLvJudRRDZpopiWvJPMDBFtPPTc=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 6d1da11ea801b4779ec9d8ca988c4a82befb5a9d.
