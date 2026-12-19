@@ -1,37 +1,42 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fosrl-newt: 1.20.1 -> 1.22.2
-Date: Sat, 19 Dec 2026 19:08:48 +0000
-Message-ID: <604108.c7873049681@nixpkgs.nixlore.dev>
-In-Reply-To: <604108@nixpkgs.nixlore.dev>
-References: <604108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rssguard: 5.3.0 -> 5.3.1, add xmpp, fix tests
+Date: Sat, 19 Dec 2026 19:08:54 +0000
+Message-ID: <604756.c7873051383@nixpkgs.nixlore.dev>
+In-Reply-To: <604756@nixpkgs.nixlore.dev>
+References: <604756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604108#issuecomment-7873049681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604756#issuecomment-7873051383
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
 
-Command: `nixpkgs-review pr 604108`
-Commit: [`c4b10f0b34998a653ab60f951ecee9faf24379ec`](https://github.com/NixOS/nixpkgs/commit/c4b10f0b34998a653ab60f951ecee9faf24379ec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c4b10f0b34998a653ab60f951ecee9faf24379ec..pull/604108/head))
-Merge: [`ee5383bfa0eef3601ae7decb0d6d3d2c5ff297bf`](https://github.com/NixOS/nixpkgs/commit/ee5383bfa0eef3601ae7decb0d6d3d2c5ff297bf)
+Command: `nixpkgs-review pr 604756`
+Commit: [`d27bb7842841323c0d4c7e18597742d0c047a7c5`](https://github.com/NixOS/nixpkgs/commit/d27bb7842841323c0d4c7e18597742d0c047a7c5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d27bb7842841323c0d4c7e18597742d0c047a7c5..pull/604756/head))
+Merge: [`5bc93dfaeaa92a13262fda0ec0562511d7b9d026`](https://github.com/NixOS/nixpkgs/commit/5bc93dfaeaa92a13262fda0ec0562511d7b9d026)
 
-Triggered by @sikmir (688044)
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/50527123734/attempts/1
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/50525401512/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- rssguard
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 2 packages built:
+:white_check_mark: 1 package built:
 
-- fosrl-newt
-- pangolin-cli
+- rssguard
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
+:white_check_mark: 1 package built:
 
-- pangolin-cli
+- rssguard
