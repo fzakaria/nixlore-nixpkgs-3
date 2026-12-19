@@ -1,46 +1,46 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/50] home-assistant-custom-lovelace-modules.custom-brand-icons: 2026.12.0 -> 2026.12.2
-Date: Sat, 19 Dec 2026 22:24:15 +0000
-Message-ID: <604828.patch.7573ccfa0130@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/50] home-assistant-custom-lovelace-modules.flower-card: 2026.12.0 -> 2026.12.2
+Date: Sat, 19 Dec 2026 22:24:16 +0000
+Message-ID: <604828.patch.5238b697e60f@nixpkgs.nixlore.dev>
 In-Reply-To: <604828@nixpkgs.nixlore.dev>
 References: <604828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/7573ccfa0130f7ad039607e36cd24c645d01266c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/5238b697e60f7272be04178c4853918b26b78209
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219222415.t_P2peEgIl1m9u9MBeOyS5GsdpUyxhN5ycaG6QpkZZM@z>
+Message-ID: <20261219222416._yZN2NvrpRbqums2BK3Eutmq8exWDGhrclubBdplIkg@z>
 
-Diff: https://github.com/elax46/custom-brand-icons/compare/2026.12.0...2026.12.2
+Diff: https://github.com/olen/lovelace-flower-card/compare/v2026.12.0...v2026.12.2
 
-Changelog: https://github.com/elax46/custom-brand-icons/releases/tag/2026.12.2
+Changelog: https://github.com/Olen/lovelace-flower-card/releases/tag/v2026.12.2
 ---
- .../custom-lovelace-modules/custom-brand-icons/package.nix  | 6 +++---
+ .../custom-lovelace-modules/flower-card/package.nix         | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/custom-brand-icons/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/custom-brand-icons/package.nix
-index 8b2a4b8103bb..556cb7cd96fa 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/custom-brand-icons/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/custom-brand-icons/package.nix
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/flower-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/flower-card/package.nix
+index 2c587c40a6bb..a5a18c3dac95 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/flower-card/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/flower-card/package.nix
 @@ -6,16 +6,16 @@
  
  buildNpmPackage (finalAttrs: {
-   pname = "custom-brand-icons";
+   pname = "flower-card";
 -  version = "2026.12.0";
 +  version = "2026.12.2";
  
    src = fetchFromGitHub {
-     owner = "elax46";
-     repo = "custom-brand-icons";
-     tag = finalAttrs.version;
--    hash = "sha256-xUQKSm2lHpPmyPrk8jbkQEDHXO0JBeXfwhwqgflDkhs=";
-+    hash = "sha256-h2hF+hsgKYXB7YDm//p53sK0MYirYmtbtEnHvMY1Cuo=";
+     owner = "olen";
+     repo = "lovelace-flower-card";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-KZX9cb5+Kbt38w6Rqw4y2Qpr1lADuk/19UNGMhVlOJs=";
++    hash = "sha256-4MVR81X79VgKPza+PftLydroqEuMMFN+WH14AFGcnIk=";
    };
  
--  npmDepsHash = "sha256-RIEX7kEpoMEEuESXJASHlKMVY+L+2n/JRWvoRbSEPjM=";
-+  npmDepsHash = "sha256-26rQxTc2hxYbmvd1dGjF52RqnKNEAn+JmbIA9XJCXQY=";
+-  npmDepsHash = "sha256-FUmFHmIlmAE/6PT7iFFQotEMdYEvjQ7UE5Ig4+xo3Lc=";
++  npmDepsHash = "sha256-IRWxmKPXAI4waxgsLmLzBpfrP5EgU7ZsB6x6Q5jeFlQ=";
  
-   buildPhase = ''
-     runHook preBuild
+   installPhase = ''
+     runHook preInstall
