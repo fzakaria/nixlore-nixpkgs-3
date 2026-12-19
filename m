@@ -1,18 +1,19 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mayberry: init at 0.8.32
-Date: Tue, 27 Oct 2026 14:53:31 +0000
-Message-ID: <577043.c6445221215@nixpkgs.nixlore.dev>
-In-Reply-To: <577043@nixpkgs.nixlore.dev>
-References: <577043@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: dotnet-stage0-sdk (`aarch64-linux`)
+Date: Sat, 19 Dec 2026 01:19:00 +0000
+Message-ID: <603842.c7858224888@nixpkgs.nixlore.dev>
+In-Reply-To: <603842@nixpkgs.nixlore.dev>
+References: <603842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577043#issuecomment-6445221215
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603842#issuecomment-7858224888
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261027145331.2dMilA6Qbe3IFBkj_PUHWx28RfOFqPlPQlvJuu0Dl2w@z>
 
-> Please follow the LLM policy and keep the PR template intact.
+I tried building this on qemu, but it's extremely slow.  If anyone has a native aarch64 machine, it would be nice to try what @JamieMagee suggested:
 
-Thanks for the pointer! I've restored the current PR template and replaced the commit trailer.
+> failing the build if the SDK tarball is missing
+
+And using `--keep-failed` to investigate a bit.
