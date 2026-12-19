@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "CoderDayton" <CoderDayton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] mediawiki: 1.46.3 -> 1.46.5
-Date: Sat, 19 Dec 2026 03:04:09 +0000
-Message-ID: <604411.merged.1797649449@nixpkgs.nixlore.dev>
-In-Reply-To: <604411@nixpkgs.nixlore.dev>
-References: <604411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nightcap: init at 0.6.0
+Date: Sat, 19 Dec 2026 03:04:24 +0000
+Message-ID: <595036.c7859750780@nixpkgs.nixlore.dev>
+In-Reply-To: <595036@nixpkgs.nixlore.dev>
+References: <595036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604411
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595036#issuecomment-7859750780
+X-GitHub-Login: CoderDayton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as be5559205a51ab8d7f37a21de90d9e2847de623c.
+The patch looks right from my side. Nightcap only loads vulkan-loader, libglvnd, gamemode and ffmpeg by name at runtime, and everything else is linked normally.
+
+Upstream mocktail isn't in nixpkgs, so I'd leave the binary name as is for now. The desktop entry runs mocktail, so renaming it would need that patched too.
+
+nightcap-mac is a separate project with its own build, so it should be its own package. I'd like to add it as nightcap-mac later.
