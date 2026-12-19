@@ -1,18 +1,16 @@
-From: "slashformotion" <slashformotion@users.noreply.github.com>
+From: "rpqt" <rpqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jayjay: init at 0.3.25
-Date: Fri, 18 Dec 2026 20:19:01 +0000
-Message-ID: <578021.c7852240188@nixpkgs.nixlore.dev>
+Date: Sat, 19 Dec 2026 10:37:16 +0000
+Message-ID: <578021.c7865506482@nixpkgs.nixlore.dev>
 In-Reply-To: <578021@nixpkgs.nixlore.dev>
 References: <578021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578021#issuecomment-7852240188
-X-GitHub-Login: slashformotion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578021#issuecomment-7865506482
+X-GitHub-Login: rpqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218201901.mCXHD41H_hQ3ylrAcCV9r15O4e1Vdk6hoySWCaYnq5E@z>
+Message-ID: <20261219103716.NDQMT4CR0Lc6SWi8GeLjtP_nRIRkJFkwM6-lDEkVZto@z>
 
-the `jayjay` binary did not work for me but with 0.3.25 it did work 
-
-it was fixed in https://github.com/hewigovens/jayjay/commit/0151b13389d243c5b617e8753452e22d64020a94
+Thanks, I'll bump it and update the description
