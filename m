@@ -1,30 +1,16 @@
-From: "GuilhermePSF" <guilhermepsf23@gmail.com>
+From: "nolight132" <nolight132@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] souldew: enable __structuredAttrs
-Date: Fri, 18 Dec 2026 23:31:05 +0000
-Message-ID: <604445.patch.0a0e32134b20@nixpkgs.nixlore.dev>
-In-Reply-To: <604445@nixpkgs.nixlore.dev>
-References: <604445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonora: init at 0.55.0
+Date: Sat, 19 Dec 2026 00:16:58 +0000
+Message-ID: <603458.c7857155176@nixpkgs.nixlore.dev>
+In-Reply-To: <603458@nixpkgs.nixlore.dev>
+References: <603458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604445/commits/0a0e32134b20bafe8b0be642da2336f609acd913
-X-GitHub-Login: GuilhermePSF
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603458#issuecomment-7857155176
+X-GitHub-Login: nolight132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219001658.COQnX2keXZy-iT6IQa1IEmkyBnJNGdGRA9m2NAPaGNA@z>
 
----
- pkgs/by-name/so/souldew/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/so/souldew/package.nix b/pkgs/by-name/so/souldew/package.nix
-index a9a7141ac0cd..7940824d6680 100644
---- a/pkgs/by-name/so/souldew/package.nix
-+++ b/pkgs/by-name/so/souldew/package.nix
-@@ -13,6 +13,7 @@
- buildNpmPackage (finalAttrs: {
-   pname = "souldew";
-   version = "3.3.2";
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "souldewapp";
+Addressed by adding an upstream script to install licenses. Thanks!
