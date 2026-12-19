@@ -1,15 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.dopplerhq_doppler: 1.23.2 -> 1.24.0
-Date: Sat, 19 Dec 2026 03:58:58 +0000
-Message-ID: <601026.merged.1797652738@nixpkgs.nixlore.dev>
-In-Reply-To: <601026@nixpkgs.nixlore.dev>
-References: <601026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgschema: 1.15.0 -> 2.0.2
+Date: Sat, 19 Dec 2026 03:59:14 +0000
+Message-ID: <602584.c7860460625@nixpkgs.nixlore.dev>
+In-Reply-To: <602584@nixpkgs.nixlore.dev>
+References: <602584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601026
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602584#issuecomment-7860460625
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ea72ab3506a50c1a413d9fabe849e1ddd990994.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 602584`
+Commit: `5380974f85f1625669372594b1ad59ee3f7d3aa7`
+
+---
+### `x86_64-linux`
+
+  ❌ 1 package failed to build:
+
+- pgschema
