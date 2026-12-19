@@ -1,63 +1,43 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/34] ocamlPackages.linksem: enable strictDeps, structuredAttrs, use finalAttrs
-Date: Sat, 19 Dec 2026 22:52:16 +0000
-Message-ID: <604836.patch.79482ee9b479@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/34] ocamlPackages.magic: enable strictDeps, structuredAttrs
+Date: Sat, 19 Dec 2026 22:52:17 +0000
+Message-ID: <604836.patch.97acd0fcee3d@nixpkgs.nixlore.dev>
 In-Reply-To: <604836@nixpkgs.nixlore.dev>
 References: <604836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604836/commits/79482ee9b4792cae83959b7b9a4003fac193a29f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604836/commits/97acd0fcee3d4240b841c4da16b139b6a687d0ab
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219225216.UN2Hx_ReQkJWFUVioVJWzPhXgAuF2_mv4jByXWcy2pM@z>
+Message-ID: <20261219225217.nLe_bTvk6aUMi0Vuv_j3Gj8yRbLjmXCcjDtYncYLmpw@z>
 
 ---
- pkgs/development/ocaml-modules/linksem/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/magic/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/linksem/default.nix b/pkgs/development/ocaml-modules/linksem/default.nix
-index 4a575addf0b4..c20adc73b35c 100644
---- a/pkgs/development/ocaml-modules/linksem/default.nix
-+++ b/pkgs/development/ocaml-modules/linksem/default.nix
-@@ -7,26 +7,31 @@
-   lem,
- }:
+diff --git a/pkgs/development/ocaml-modules/magic/default.nix b/pkgs/development/ocaml-modules/magic/default.nix
+index 68121ef2ee5e..6ff43b6924ae 100644
+--- a/pkgs/development/ocaml-modules/magic/default.nix
++++ b/pkgs/development/ocaml-modules/magic/default.nix
+@@ -21,13 +21,16 @@ stdenv.mkDerivation (finalAttrs: {
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "ocaml${ocaml.version}-linksem";
-   version = "0.8";
- 
-   src = fetchFromGitHub {
-     owner = "rems-project";
-     repo = "linksem";
--    rev = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-7/YfDK3TruKCckMzAPLRrwBkHRJcX1S+AzXHWRxkZPA=";
-   };
- 
-   nativeBuildInputs = [
-     findlib
-+    lem
-     ocaml
-   ];
- 
-   propagatedBuildInputs = [ lem ];
- 
-+  strictDeps = true;
-+
    createFindlibDestdir = true;
  
+-  nativeBuildInputs = [ which ];
+-  buildInputs = [
+-    ocaml
++  nativeBuildInputs = [
+     findlib
++    ocaml
++    which
+   ];
+   propagatedBuildInputs = [ file ];
+ 
++  strictDeps = true;
 +  __structuredAttrs = true;
 +
    meta = {
-     homepage = "https://github.com/rems-project/linksem";
-     description = "Formalisation of substantial parts of ELF linking and DWARF debug information";
-@@ -35,4 +40,4 @@ stdenv.mkDerivation rec {
-     platforms = ocaml.meta.platforms;
-     broken = !(lib.versionAtLeast ocaml.version "4.07");
-   };
--}
-+})
+     homepage = "https://github.com/Chris00/ocaml-magic";
+     description = "Bindings for libmagic";
