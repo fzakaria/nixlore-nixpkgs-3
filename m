@@ -1,53 +1,46 @@
-From: "VlaDexa" <VlaDexa@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ollama: 0.40.22 -> 0.40.25
-Date: Sat, 19 Dec 2026 22:14:50 +0000
-Message-ID: <604822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qbit-manage: support cron schedules
+Date: Sat, 19 Dec 2026 22:14:51 +0000
+Message-ID: <604820.c7875663258@nixpkgs.nixlore.dev>
+In-Reply-To: <604820@nixpkgs.nixlore.dev>
+References: <604820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604822
-X-GitHub-Login: VlaDexa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604820#issuecomment-7875663258
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ollama/ollama/compare/v0.40.22...v0.40.25
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/ollama/ollama/releases/tag/v0.40.25
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
 
-## Things done
+Command: `nixpkgs-review pr 604820`
+Commit: [`6ce2f3b14b1132d9395ec740f1192db9a20f744b`](https://github.com/NixOS/nixpkgs/commit/6ce2f3b14b1132d9395ec740f1192db9a20f744b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6ce2f3b14b1132d9395ec740f1192db9a20f744b..pull/604820/head))
+Merge: [`11dfeb528f542d4e77799feb7cc11d567eea8a1e`](https://github.com/NixOS/nixpkgs/commit/11dfeb528f542d4e77799feb7cc11d567eea8a1e)
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Triggered by @flyingpeakock (21244519)
+Logs: https://github.com/flyingpeakock/nixpkgs-review-gha/actions/runs/50546195944/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604822
-base-commit: 443a1647d4ac96602cef5dbc306f40c774b8194c
+### `x86_64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+### `aarch64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
