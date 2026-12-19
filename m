@@ -1,15 +1,18 @@
-From: "rachalaraj" <rachalaraj@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] caelestia-cli: disable python metadata check
-Date: Fri, 18 Dec 2026 16:04:34 +0000
-Message-ID: <604270.patch.be3dfeb856ea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] caelestia-shell: 2.5.0 -> 2.6.0
+Date: Sat, 19 Dec 2026 05:22:19 +0000
+Message-ID: <604270.c7861513905@nixpkgs.nixlore.dev>
 In-Reply-To: <604270@nixpkgs.nixlore.dev>
 References: <604270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604270/commits/be3dfeb856ea9c90aad6b39c8900729bee2c101b
-X-GitHub-Login: rachalaraj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604270#issuecomment-7861513905
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219052219.Sl1ZeCCWUDU-6kYuLj2zrcXLKFcv6oWRjRToIEei8Wg@z>
 
-[nixlore: commit be3dfeb856ea9c90aad6b39c8900729bee2c101b is not available, so this message has no patch.]
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8229
