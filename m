@@ -1,22 +1,52 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubberband: separateDebugInfo
-Date: Sat, 19 Dec 2026 14:03:51 +0000
-Message-ID: <604611.rc4988205264@nixpkgs.nixlore.dev>
-In-Reply-To: <604611.rc4987910596@nixpkgs.nixlore.dev>
-References: <604611@nixpkgs.nixlore.dev> <604611.rc4987910596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yoda-with-root: migrate override wrapper to by-name
+Date: Sat, 19 Dec 2026 14:03:22 +0000
+Message-ID: <604668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604611#discussion_r4988205264
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604668
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219140322.UJiKH3ptz5ZuGI0-gPvYCuK961j-pKp2OjJf_MvZoMg@z>
 
-> diff --git a/pkgs/by-name/ru/rubberband/package.nix b/pkgs/by-name/ru/rubberband/package.nix
-> @@ -74,6 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
->    ];
->  
->    doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-> +  separateDebugInfo = true;
+migrate `yoda-with-root` lowPrio override wrapper to by-name.
 
-Nothing you’ve said has convinced me that this should be done. Debug symbols are really only useful for people who are actively debugging and know what they’re looking for—that’s not the typical use case. In my view, you’re unnecessarily bloating a package—which could potentially be used by millions—just for the sake of a handful of people. If you ever need to debug `rubberband`, the approach is straightforward: enable the debug symbols, see what’s happening, and use that information to fix the bug. There’s no need for them to be included all the time, and certainly no need to distribute them to everyone.
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604668
+base-commit: e79781e48f1e55571a3e5a7b8b6dceffe185b84f
