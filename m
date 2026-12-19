@@ -1,67 +1,39 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libxslt: fetch more chromium patches
-Date: Sat, 19 Dec 2026 23:08:47 +0000
-Message-ID: <604845.patch.2b86354b3f2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] doc/rust: document getting Cargo.lock from finalAttrs
+Date: Sat, 19 Dec 2026 23:08:48 +0000
+Message-ID: <604845.patch.86330cfd2f21@nixpkgs.nixlore.dev>
 In-Reply-To: <604845@nixpkgs.nixlore.dev>
 References: <604845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604845/commits/2b86354b3f2fdac4b68efc1058cb65773efe1177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604845/commits/86330cfd2f21123048eca1a7a5161329bd9debfa
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libxslt/package.nix | 38 +++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
+ doc/languages-frameworks/rust.section.md | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libxslt/package.nix b/pkgs/by-name/li/libxslt/package.nix
-index 4e6561d0c271..5d770af087fb 100644
---- a/pkgs/by-name/li/libxslt/package.nix
-+++ b/pkgs/by-name/li/libxslt/package.nix
-@@ -66,6 +66,44 @@ stdenv.mkDerivation (finalAttrs: {
-       decode = "base64 -d";
-       hash = "sha256-BxgQSitPAdkv4o9iIJKtlUwwlqDHWJPFMUS7+BPjMoI=";
-     })
-+    # From here on out, libxslt upstream is just dead and no notes about these security issues can be found.
-+    # According to chromium all of these patches are vaguely security-relevant. Considering the maintenance
-+    # state of libxslt upstream, we just grab the whole kitchen sink and everything applies cleanly.
-+    (fetchpatch {
-+      url = "https://chromium.googlesource.com/chromium/src/+/263532b7f6c62ada78a0e849eb317dfedb9a7c2c/third_party/libxslt/chromium/0009-Fix-key-pattern-parsing-and-validate-node-document-i.patch?format=TEXT";
-+      decode = "base64 -d";
-+      hash = "sha256-OTW8evmSEjUP0T2Ga5fFigsKLy5Q/m+4cPjNz6FIjZw=";
-+    })
-+    (fetchpatch {
-+      url = "https://chromium.googlesource.com/chromium/src/+/263532b7f6c62ada78a0e849eb317dfedb9a7c2c/third_party/libxslt/chromium/0010-Check-element-node-type-in-xsltLoadStylesheetPI.patch?format=TEXT";
-+      decode = "base64 -d";
-+      hash = "sha256-sbwkXnRPOfRry3ZtHUIkd7Y0+7AhFyYf7jeGK84dz4E=";
-+    })
-+    (fetchpatch {
-+      url = "https://chromium.googlesource.com/chromium/src/+/263532b7f6c62ada78a0e849eb317dfedb9a7c2c/third_party/libxslt/chromium/0011-Check-allocation-failure-in-xsltAddTextString.patch?format=TEXT";
-+      decode = "base64 -d";
-+      hash = "sha256-mtYJ5eZFQCGGzkx2jq3YQA1cA4bIqF9wbvENpqIcEF0=";
-+    })
-+    (fetchpatch {
-+      url = "https://chromium.googlesource.com/chromium/src/+/263532b7f6c62ada78a0e849eb317dfedb9a7c2c/third_party/libxslt/chromium/0012-Traverse-xslt-data-structures-better-when-normalizin.patch?format=TEXT";
-+      decode = "base64 -d";
-+      hash = "sha256-yCsiY1X5xE/t6+djNBcvohFIy2KJCMrk6eFKqr2v1ec=";
-+    })
-+    (fetchpatch {
-+      url = "https://chromium.googlesource.com/chromium/src/+/263532b7f6c62ada78a0e849eb317dfedb9a7c2c/third_party/libxslt/chromium/0013-Convert-CDATA-nodes-to-text-on-implicit-HTML-output.patch?format=TEXT";
-+      decode = "base64 -d";
-+      hash = "sha256-cUYyHfR8z6Z2sXI1Im8tvPaSpzfXge5DsyHeU+o3WP8=";
-+    })
-+    (fetchpatch {
-+      url = "https://chromium.googlesource.com/chromium/src/+/263532b7f6c62ada78a0e849eb317dfedb9a7c2c/third_party/libxslt/chromium/0014-Avoid-mutating-template-content-across-includes.patch?format=TEXT";
-+      decode = "base64 -d";
-+      hash = "sha256-x40Ip1rqnh1QPmVXH3n9Nm816WcZGm3kvEd7e0gLrco=";
-+    })
-+    (fetchpatch {
-+      url = "https://chromium.googlesource.com/chromium/src/+/263532b7f6c62ada78a0e849eb317dfedb9a7c2c/third_party/libxslt/chromium/0015-Fix-pattern-extra-slot-allocation-and-error-handling.patch?format=TEXT";
-+      decode = "base64 -d";
-+      hash = "sha256-0Ry1Zj+sasDcjLcGnoGNIwjpM1J8b0II3fLHcq6mW7E=";
-+    })
-   ];
+diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+index 48c395f482d0..e2b7ef499448 100644
+--- a/doc/languages-frameworks/rust.section.md
++++ b/doc/languages-frameworks/rust.section.md
+@@ -164,12 +164,14 @@ rustPlatform.buildRustPackage {
+ If the upstream source repository lacks a `Cargo.lock` file, you must add one
+ to `src`, as it is essential for building a Rust package. Setting
+ `cargoLock.lockFile` or `cargoLock.lockFileContents` will not automatically add
+-a `Cargo.lock` file to `src`. A straightforward solution is to use:
++a `Cargo.lock` file to `src`. Reusing `cargoLock.lockFile` through `finalAttrs`
++makes `Cargo.lock` overridable using `overrideAttrs`. A straightforward solution
++is to use:
  
-   strictDeps = true;
+ ```nix
+ {
+   postPatch = ''
+-    ln -s ${./Cargo.lock} Cargo.lock
++    ln -s ${finalAttrs.cargoLock.lockFile} Cargo.lock
+   '';
+ }
+ ```
