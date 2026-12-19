@@ -1,27 +1,36 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cleanuparr: init
-Date: Sat, 19 Dec 2026 21:23:25 +0000
-Message-ID: <593588.rc4990003698@nixpkgs.nixlore.dev>
-In-Reply-To: <593588.patch.ebc7a519b5ab@nixpkgs.nixlore.dev>
-References: <593588@nixpkgs.nixlore.dev> <593588.patch.ebc7a519b5ab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flash-attn-4: 4.0.0.beta43 -> 4.0.0.beta44
+Date: Sat, 19 Dec 2026 21:24:09 +0000
+Message-ID: <604688.c7874958667@nixpkgs.nixlore.dev>
+In-Reply-To: <604688@nixpkgs.nixlore.dev>
+References: <604688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593588#discussion_r4990003698
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604688#issuecomment-7874958667
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/cleanuparr.nix b/nixos/modules/services/misc/cleanuparr.nix
-> @@ -0,0 +1,308 @@
-> [...]
-> +          Restart = "on-failure";
-> +
-> +          # Hardening
-> +          NoNewPrivileges = true;
-> +          PrivateTmp = true;
-> +          ProtectSystem = "strict";
-> +          ProtectHome = true;
-> +          ReadWritePaths = [ cfg.dataDir ] ++ lib.optional (cfg.logsDir != null) cfg.logsDir;
+## `nixpkgs-review` result
 
-Why not `LogsDirectory = "cleanuparr";` https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#RuntimeDirectory= to let systemd manage the access
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604688`
+Commit: `b1668f7ddb3a1b8ce030acc21ec1efb380d977ff`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python314Packages.flash-attn-4
+- python313Packages.flash-attn-4
+
+---
+### `aarch64-linux`
+
+  ✅ 2 packages built:
+
+- python314Packages.flash-attn-4
+- python313Packages.flash-attn-4
