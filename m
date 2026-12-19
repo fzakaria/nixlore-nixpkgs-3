@@ -1,40 +1,48 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/54] home-assistant-custom-components.amshan: 2024.12.0 -> 2026.12.4
-Date: Sat, 19 Dec 2026 22:24:26 +0000
-Message-ID: <604828.patch.a7f2220336c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/54] home-assistant-custom-components.bambu_lab: 2.4.1 -> 3.0.1
+Date: Sat, 19 Dec 2026 22:24:27 +0000
+Message-ID: <604828.patch.b62be3c03b0c@nixpkgs.nixlore.dev>
 In-Reply-To: <604828@nixpkgs.nixlore.dev>
 References: <604828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/a7f2220336c370804bd84c001180df9d74771266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/b62be3c03b0c9d6d69069dcd42fb7e91c040d9e6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219222426.3extDRBBHt5MApW7ZqyseIXwSmaFxsOsQ6TF4muXtoM@z>
+Message-ID: <20261219222427.ujN8X8Vx1upBKDW7AHprr5B-YpCykr7VW75waQSCGz8@z>
 
-Diff: https://github.com/toreamun/amshan-homeassistant/compare/2024.12.0...2026.12.4
+Diff: https://github.com/greghesp/ha-bambulab/compare/v2.4.1...v3.0.1
+
+Changelog: https://github.com/greghesp/ha-bambulab/releases/tag/v3.0.1
 ---
- .../home-assistant/custom-components/amshan/package.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../home-assistant/custom-components/bambu_lab/package.nix   | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/amshan/package.nix b/pkgs/servers/home-assistant/custom-components/amshan/package.nix
-index 60e55f3edad7..167db4acf1a1 100644
---- a/pkgs/servers/home-assistant/custom-components/amshan/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/amshan/package.nix
-@@ -8,13 +8,13 @@
- buildHomeAssistantComponent rec {
-   owner = "toreamun";
-   domain = "amshan";
--  version = "2024.12.0";
-+  version = "2026.12.4";
+diff --git a/pkgs/servers/home-assistant/custom-components/bambu_lab/package.nix b/pkgs/servers/home-assistant/custom-components/bambu_lab/package.nix
+index 1763c9bd8171..bcf98e44922c 100644
+--- a/pkgs/servers/home-assistant/custom-components/bambu_lab/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/bambu_lab/package.nix
+@@ -14,18 +14,19 @@
+ buildHomeAssistantComponent (finalAttrs: {
+   owner = "greghesp";
+   domain = "bambu_lab";
+-  version = "2.4.1";
++  version = "3.0.1";
  
    src = fetchFromGitHub {
-     owner = "toreamun";
-     repo = "amshan-homeassistant";
-     tag = version;
--    hash = "sha256-L7TGdUjDvIRP9dHIkng9GYwilmRzhGbUK6ivx8PVtQ4=";
-+    hash = "sha256-5tSr+5Rn2MiDPa7ximuvs0LgBtKoEojc5qh1O1eKcwY=";
+     inherit (finalAttrs) owner;
+     repo = "ha-bambulab";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-yMWlv7sjhi5r7ZRKRF4z71VBDVWridMKDrwlW3U5oC4=";
++    hash = "sha256-A5nQd60CQbJJTzmWtxOKsdiooC9+U7m0FOYFhFK54ZM=";
    };
  
-   dependencies = [
+   dependencies = [ beautifulsoup4 ];
+ 
+   nativeCheckInputs = [
++    homeassistant
+     paho-mqtt
+     pillow
+     pytestCheckHook
