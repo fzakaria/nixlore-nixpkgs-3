@@ -1,27 +1,16 @@
-From: "2hexed" <2hexed@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pkgs/orca-ide: init at 1.4.314
-Date: Sat, 21 Nov 2026 20:05:04 +0000
-Message-ID: <591444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] foomatic-db*: drop env workaround for structuredAttrs
+Date: Sat, 19 Dec 2026 08:04:09 +0000
+Message-ID: <604566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591444
-X-GitHub-Login: 2hexed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604566
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261121200504.OQR5xm8p1LVT0ibp8uf7hMjdVM314tvs67pWAuerZow@z>
 
-### Changes:
-This PR adds Orca IDE as a package to nixpkgs. I need help with someone testing this on aarch as I don't have an aarch machine.
-
-- Adds Orca ADE (IDE) package.
-- Adds me as the maintainer.
-
-> PS: There's already a [PR](https://github.com/NixOS/nixpkgs/pull/585502), however, it is messy and does too much for something so simple and easy.
-
-### Links:
-- Upstream: https://github.com/stablyai/orca/
-- Homepage: https://orca.dev/
+Drop [a workaround](https://github.com/NixOS/nixpkgs/commit/bd69b9f65208031dcc2dd12aae6049673fb646c0) that [became unnecessary](https://github.com/NixOS/nixpkgs/pull/602081).
 
 ## Things done
 
@@ -32,7 +21,7 @@ This PR adds Orca IDE as a package to nixpkgs. I need help with someone testing 
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -58,5 +47,5 @@ This PR adds Orca IDE as a package to nixpkgs. I need help with someone testing 
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591444
-base-commit: f657589a605aaa836018e7092920395d5d2ec2ea
+GitHub: https://github.com/NixOS/nixpkgs/pull/604566
+base-commit: 870bbd64ce11dc64cfe9699c382a19c081d47fa0
