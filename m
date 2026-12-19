@@ -1,15 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mistral-vibe: 3.2.2 -> 3.2.7
-Date: Sat, 19 Dec 2026 21:06:23 +0000
-Message-ID: <602610.merged.1797714383@nixpkgs.nixlore.dev>
-In-Reply-To: <602610@nixpkgs.nixlore.dev>
-References: <602610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2026-12-12
+Date: Sat, 19 Dec 2026 21:06:53 +0000
+Message-ID: <601400.c7874716156@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602610
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400#issuecomment-7874716156
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d91a1ac75a1cbfd9cd993a73e609c405935c6e2e.
+Another minor eval failure in `shishi.tests`:
+- https://github.com/NixOS/nixpkgs/pull/604797
