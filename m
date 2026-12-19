@@ -1,19 +1,47 @@
-From: "justinkb" <justinkb@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_rocmPackages_7.2.3_=E2=86=92_10.1?=
-Date: Sat, 19 Dec 2026 14:00:26 +0000
-Message-ID: <563157.c7868396908@nixpkgs.nixlore.dev>
-In-Reply-To: <563157@nixpkgs.nixlore.dev>
-References: <563157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modrinth-app-unwrapped: 0.24.0 -> 0.25.0
+Date: Sat, 19 Dec 2026 14:00:44 +0000
+Message-ID: <604617.c7868400928@nixpkgs.nixlore.dev>
+In-Reply-To: <604617@nixpkgs.nixlore.dev>
+References: <604617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563157#issuecomment-7868396908
-X-GitHub-Login: justinkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604617#issuecomment-7868400928
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@justinkb](https://github.com/justinkb) mind sharing the changes you're looked at for llvm? I haven't hit that particular issue.
-> 
-> I believe basing on 23 + fiddling with the patches through the patchFn can get a version through without needing the work of going full self bootstrapped via a 2 phase build. Maybe I'm wrong or something changed on master.
+## :white_check_mark: `nixpkgs-review` result for [#604617](https://github.com/NixOS/nixpkgs/pull/604617)
 
-well, i quite substantially refactored some stuff, since clr ended up becoming a bit of a grab bag that ugly hacks kept getting shoved into. also, for example, there's no reason for the gpu targets stuff to be inside the clr derivation, it could simply be inside rocmPackages. there's also a bunch of stuff, like the openmp tool deadlock/livelock, that I had a different fix for (this other one looks better), so it'll take some sorting out and i'm kinda busy. i'll see what i can do tho
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 604617`
+Commit: [`6efc0b40686c81be66801e0e59b3bf36d9d98a80`](https://github.com/NixOS/nixpkgs/commit/6efc0b40686c81be66801e0e59b3bf36d9d98a80) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6efc0b40686c81be66801e0e59b3bf36d9d98a80..pull/604617/head))
+Merge: [`6a3ad9f53c61a7d845c9245926f246740c3dfa97`](https://github.com/NixOS/nixpkgs/commit/6a3ad9f53c61a7d845c9245926f246740c3dfa97)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/50493030613/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- modrinth-app-unwrapped
+- modrinth-app
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- modrinth-app-unwrapped
+- modrinth-app
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- modrinth-app
+- modrinth-app-unwrapped
