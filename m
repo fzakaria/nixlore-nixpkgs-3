@@ -1,27 +1,15 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rssguard: 5.3.0 -> 5.3.1, add xmpp, fix tests
-Date: Sat, 19 Dec 2026 20:41:05 +0000
-Message-ID: <604756.rc4989838366@nixpkgs.nixlore.dev>
-In-Reply-To: <604756.rc4989798754@nixpkgs.nixlore.dev>
-References: <604756@nixpkgs.nixlore.dev> <604756.rc4989798754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.credsweeper: 1.20.2 -> 1.21.0
+Date: Sat, 19 Dec 2026 20:42:58 +0000
+Message-ID: <604287.merged.1797712978@nixpkgs.nixlore.dev>
+In-Reply-To: <604287@nixpkgs.nixlore.dev>
+References: <604287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604756#discussion_r4989838366
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604287
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rs/rssguard/package.nix b/pkgs/by-name/rs/rssguard/package.nix
-> @@ -55,14 +58,20 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      (lib.cmakeBool "ENABLE_COMPRESSED_SITEMAP" true)
->      (lib.cmakeBool "ENABLE_MEDIAPLAYER_LIBMPV" stdenv.hostPlatform.isLinux)
->      (lib.cmakeBool "ENABLE_MEDIAPLAYER_QTMULTIMEDIA" stdenv.hostPlatform.isDarwin)
-> +    (lib.cmakeBool "BUILD_XMPP_PLUGIN" withXmpp)
-> +    (lib.cmakeBool "USE_SYSTEM_QXMPP" true)
->      (lib.cmakeBool "ENABLE_TESTING" finalAttrs.doCheck)
->    ]
->    ++
-
-building xmpp to test it then will approve, thanks!
+Merged into master as 693e2dc176506c86d6cb3a42305c2eeb2cea0d21.
