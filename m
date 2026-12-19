@@ -1,48 +1,52 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hindsight-api-slim: 1.3.0 -> 1.3.3
-Date: Sat, 19 Dec 2026 21:13:00 +0000
-Message-ID: <603055.c7874802638@nixpkgs.nixlore.dev>
-In-Reply-To: <603055@nixpkgs.nixlore.dev>
-References: <603055@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glibc: add LOCALE_ARCHIVE to UNSECURE_ENVVARS
+Date: Sat, 19 Dec 2026 05:32:57 +0000
+Message-ID: <604526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603055#issuecomment-7874802638
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604526
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219053257.DyZFRsfYEbZ3ZglPsrDtoNGeQhMOvWJj7Y20IRSR4TM@z>
 
-## :white_check_mark: `nixpkgs-review` result
+nixpkgs patches glibc to allow the locale-archive file to be overridden using these environment variables, so the LOCALE_ARCHIVE and LOCALE_ARCHIVE_2_27 environment variables aren't otherwise listed. The locale-archive parser is not hardened against untrusted content, so make sure that an untrusted user cannot affect this setting.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+## Things done
 
-Command: `nixpkgs-review pr 603055`
-Commit: [`5bcdc4fc6e3c5e73e15bbcef5e85710b17523f84`](https://github.com/NixOS/nixpkgs/commit/5bcdc4fc6e3c5e73e15bbcef5e85710b17523f84) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5bcdc4fc6e3c5e73e15bbcef5e85710b17523f84..pull/603055/head))
-Merge: [`f9b33fcc91dd088d57b1394027e7c0ca8db9d605`](https://github.com/NixOS/nixpkgs/commit/f9b33fcc91dd088d57b1394027e7c0ca8db9d605)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @brudel (31035681)
-Logs: https://github.com/brudel/nixpkgs-review-gha/actions/runs/50537407663/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- python314Packages.text2date
-- python313Packages.text2date
-- hindsight-api-slim
-
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- python314Packages.text2date
-- python313Packages.text2date
-- hindsight-api-slim
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 3 packages built:
-
-- hindsight-api-slim
-- python313Packages.text2date
-- python314Packages.text2date
+GitHub: https://github.com/NixOS/nixpkgs/pull/604526
+base-commit: 5c79ae937d6651404d5704e028aa2ce83ef0a73f
