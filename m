@@ -1,42 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/50] home-assistant-custom-components.adaptive_lighting: 1.34.1 -> 1.35.1
-Date: Sat, 19 Dec 2026 22:23:54 +0000
-Message-ID: <604828.patch.b25e8f3b6d23@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/50] home-assistant-custom-components.better_thermostat: 2.0.0 -> 2.0.1
+Date: Sat, 19 Dec 2026 22:23:55 +0000
+Message-ID: <604828.patch.7716348a8bc3@nixpkgs.nixlore.dev>
 In-Reply-To: <604828@nixpkgs.nixlore.dev>
 References: <604828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/b25e8f3b6d2378d7150757373ac61a60a3c77cf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/7716348a8bc332caeff180a349b418efa2565736
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219222354.zpXrlY9Y9Nru_3EsLu25Td9pwdr0wLFkBrIc8O-pVFw@z>
+Message-ID: <20261219222355.T2z81X2rAb5hdvvNbQ7d4yvqN2XN6HUq8l2N9Z7OB0g@z>
 
-Diff: https://github.com/basnijholt/adaptive-lighting/compare/v1.34.1...v1.35.1
+Diff: https://github.com/KartoffelToby/better_thermostat/compare/2.0.0...2.0.1
 
-Changelog: https://github.com/basnijholt/adaptive-lighting/releases/tag/v1.35.1
+Changelog: https://github.com/KartoffelToby/better_thermostat/releases/tag/2.0.1
 ---
- .../custom-components/adaptive_lighting/package.nix           | 4 ++--
+ .../custom-components/better_thermostat/package.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/adaptive_lighting/package.nix b/pkgs/servers/home-assistant/custom-components/adaptive_lighting/package.nix
-index aa1e069491eb..ff24ca68e25c 100644
---- a/pkgs/servers/home-assistant/custom-components/adaptive_lighting/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/adaptive_lighting/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/better_thermostat/package.nix b/pkgs/servers/home-assistant/custom-components/better_thermostat/package.nix
+index 6168802b3c26..8296e1ec9e9d 100644
+--- a/pkgs/servers/home-assistant/custom-components/better_thermostat/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/better_thermostat/package.nix
+@@ -9,13 +9,13 @@
  buildHomeAssistantComponent rec {
-   owner = "basnijholt";
-   domain = "adaptive_lighting";
--  version = "1.34.1";
-+  version = "1.35.1";
+   owner = "KartoffelToby";
+   domain = "better_thermostat";
+-  version = "2.0.0";
++  version = "2.0.1";
  
    src = fetchFromGitHub {
-     owner = "basnijholt";
-     repo = "adaptive-lighting";
-     tag = "v${version}";
--    hash = "sha256-nQI6LDPK8BWzm+3Id6SPdfWhIniSgSTZBj2oHGgpVq0=";
-+    hash = "sha256-OF/Cb9Z1ehReZToZDOyNdz4lBAEHhDNkJKWCh1WFoGk=";
+     owner = "KartoffelToby";
+     repo = "better_thermostat";
+     tag = version;
+-    hash = "sha256-RxrtQidQJ2MeiQSExM+AN9xzITvzpm6lRSrqwfcc5RA=";
++    hash = "sha256-E9kBq1o6c1HyPwR2zijU9hyGME2mjYWaBIGzwBqXvRE=";
    };
  
-   meta = {
+   dependencies = [
