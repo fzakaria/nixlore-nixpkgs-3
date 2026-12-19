@@ -1,41 +1,55 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] nixos/wezterm: init
-Date: Wed, 09 Dec 2026 10:45:46 +0000
-Message-ID: <599780@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.sshfs: fix `optional-dependencies` eval
+Date: Sat, 19 Dec 2026 10:37:10 +0000
+Message-ID: <604600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604600
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209104546.28in7r0XTN7-xOivd-hVniUVIMspk0FMbiJzL7Djg4k@z>
 
+Without the change the eval fails as:
+```
+$ nix-instantiate -A python3Packages.sshfs.optional-dependencies
+error:
+       … while evaluating the attribute 'libnacl'
+         at pkgs/development/python-modules/sshfs/default.nix:43:5:
+           42|     gssapi = [ asyncssh ] ++ asyncssh.optional-dependencies.gssapi;
+           43|     libnacl = [ asyncssh ] ++ asyncssh.optional-dependencies.libnacl;
+             |     ^
+           44|     pkcs11 = [ asyncssh ] ++ asyncssh.optional-dependencies.pkcs11;
+
+       … in the right operand of '++'
+         at pkgs/development/python-modules/sshfs/default.nix:43:31:
+           42|     gssapi = [ asyncssh ] ++ asyncssh.optional-dependencies.gssapi;
+           43|     libnacl = [ asyncssh ] ++ asyncssh.optional-dependencies.libnacl;
+             |                               ^
+           44|     pkcs11 = [ asyncssh ] ++ asyncssh.optional-dependencies.pkcs11;
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: attribute 'libnacl' missing
+```
 ## Things done
-Honestly, I believe I’ve reached my maximum scope here. Having added full plugin integration for WezTerm to nixpkgs, implemented a modular service—since someone insisted on having a remote server—and, as originally intended, created a configuration module for WezTerm, I don’t see any reason to add anything further. We can discuss whether the documentation is sufficient as it stands. In terms of features, this is already quite extensive. I won’t be doing anything more for now.
-
-- added plugin support for wezterm
-- added a modular service unit for portable service declaration
-- added `/nixos/modules/programs/wezterm.nix` program module (has interface for plugin support and service)
-- added `/nixos/tests/wezterm.nix` tests
-- added notes to the docs
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
-  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
@@ -53,5 +67,5 @@ Honestly, I believe I’ve reached my maximum scope here. Having added full plug
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599780
-base-commit: a8b3a7474c2da9e8290f2cfc73fe33dd44c96e1e
+GitHub: https://github.com/NixOS/nixpkgs/pull/604600
+base-commit: fbdb1d34e14a9a84a4ea628ab19695f6f5db3f4d
