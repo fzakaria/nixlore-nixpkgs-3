@@ -1,17 +1,27 @@
-From: "fernandopasik" <fernandopasik@users.noreply.github.com>
+From: "yaaaarn" <yaaaarn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/minecraft-server: slightly loosen systemd unit hardening
-Date: Sat, 19 Dec 2026 17:41:01 +0000
-Message-ID: <601792.r6425302281@nixpkgs.nixlore.dev>
-In-Reply-To: <601792@nixpkgs.nixlore.dev>
-References: <601792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tangled-tg: init at 0.14.0
+Date: Sat, 19 Dec 2026 17:42:16 +0000
+Message-ID: <604735.c7871696702@nixpkgs.nixlore.dev>
+In-Reply-To: <604735@nixpkgs.nixlore.dev>
+References: <604735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601792#pullrequestreview-6425302281
-X-GitHub-Login: fernandopasik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604735#issuecomment-7871696702
+X-GitHub-Login: yaaaarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: fernandopasik <fernandopasik@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604735`
+Commit: `91f3411c4b38de068689768841874f307b7a87da`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- tangled-tg
