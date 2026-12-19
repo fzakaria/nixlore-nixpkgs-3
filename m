@@ -1,27 +1,41 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "TheColorman" <TheColorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.compiler.ghcHEAD: 10.1.20260810 -> 10.1.20261219
-Date: Sat, 19 Dec 2026 19:29:15 +0000
-Message-ID: <604765@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/qbit-manage: support cron schedules
+Date: Sat, 19 Dec 2026 22:01:38 +0000
+Message-ID: <604820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604765
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604820
+X-GitHub-Login: TheColorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219192915.RZkfrA-Pt705GUk3g6gBz_PunVBk0odwtX8DSckHKsg@z>
+Message-ID: <20261219220138.fmetHIo12VzKnLjnzqgXGCLjMG0BWR_RQKaF53z6FZQ@z>
 
-Hoping this fixes `pkgsCross.ghcjs.haskell.packages.ghcHEAD.ghc`. It does.
+qbit_manage documents that [the schedule argument supports both interval in minutes, or a cron string](https://github.com/StuffAnThings/qbit_manage/wiki/Config-Setup#list-of-variables). The current NixOS module only supports an integer type for the schedule, preventing you from entering a cron string.
+
+This changes the option type to allow strings, as well as making sure they're passed as a shell arg to prevent splitting.
+
+This is my first time contributing to a module, so please let me know if I've missed something (should I add a test? This change seems to minor for that..)
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin (`Cabal-3.16-paths-fix-cycle-aarch64-darwin.patch` fails to apply)
-  - [x] pkgsCross.ghcjs.haskell.packages.ghcHEAD
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
@@ -37,6 +51,8 @@ Hoping this fixes `pkgsCross.ghcjs.haskell.packages.ghcHEAD.ghc`. It does.
 [Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
+@flyingpeakock ping maintainer
+
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604765
-base-commit: 31c279f302c57b68af94d7986a788eb68cd64cf6
+GitHub: https://github.com/NixOS/nixpkgs/pull/604820
+base-commit: 32ca2dba7d04ce90977c7616fa1d27331b098894
