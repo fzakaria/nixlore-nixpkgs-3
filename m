@@ -1,44 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio-plugins.obs-teleport: 0.8.0 -> 0.8.1
-Date: Sat, 19 Dec 2026 04:16:31 +0000
-Message-ID: <604510.patch.33554bef9351@nixpkgs.nixlore.dev>
-In-Reply-To: <604510@nixpkgs.nixlore.dev>
-References: <604510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vrpn: 07.36 -> 07.40
+Date: Sat, 19 Dec 2026 04:16:36 +0000
+Message-ID: <602285.c7860685328@nixpkgs.nixlore.dev>
+In-Reply-To: <602285@nixpkgs.nixlore.dev>
+References: <602285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604510/commits/33554bef9351f4e51a675997e249be1e748510a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602285#issuecomment-7860685328
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../obs-studio-plugin-set/plugins/obs-teleport/package.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-teleport/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-teleport/package.nix
-index 34c342b62fdd..9137e14f30d3 100644
---- a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-teleport/package.nix
-+++ b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-teleport/package.nix
-@@ -9,7 +9,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "obs-teleport";
--  version = "0.8.0";
-+  version = "0.8.1";
- 
-   __structuredAttrs = true;
- 
-@@ -17,10 +17,10 @@ buildGoModule (finalAttrs: {
-     owner = "fzwoch";
-     repo = "obs-teleport";
-     tag = finalAttrs.version;
--    hash = "sha256-tGVtTVk20LqTi/dzgZUeXxTAWFh0YGho8Ch4CIfCVyM=";
-+    hash = "sha256-IsnsnI8qTNZO4wKeDmaRgRSlIZ1KLz07b037YIiZmXY=";
-   };
- 
--  vendorHash = "sha256-scc/ycMZyYhGrt9lpxVwKIGVpF8TNCtld86qHbewGEU=";
-+  vendorHash = "sha256-TV+4oc6FISWCDY1UoTU1xdPrAZvSn0EVlIu+BG0lg9Q=";
- 
-   buildInputs = [
-     libjpeg
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 602285`
+Commit: `2ece2693851c8ba31be4bbeff6af4f9a5f375079`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- vrpn
+- haskellPackages.vrpn
