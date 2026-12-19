@@ -1,40 +1,21 @@
-From: "ccicnce113424" <ccicnce113424@gmail.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvidia-persistenced: use the platform's container loader
-Date: Sat, 19 Dec 2026 13:20:13 +0000
-Message-ID: <604654.patch.25d2160742a6@nixpkgs.nixlore.dev>
-In-Reply-To: <604654@nixpkgs.nixlore.dev>
-References: <604654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cuda-pathfinder: 1.9.1 -> 1.10.1
+Date: Sat, 19 Dec 2026 13:20:22 +0000
+Message-ID: <604504.c7867768487@nixpkgs.nixlore.dev>
+In-Reply-To: <604504@nixpkgs.nixlore.dev>
+References: <604504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604654/commits/25d2160742a60ea4a6b18f5acb53d1b0507075eb
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604504#issuecomment-7867768487
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The copy for containers was pinned to /lib64/ld-linux-x86-64.so.2, which
-aarch64 cannot start. Use /lib/ld-linux-aarch64.so.1 there instead.
----
- pkgs/os-specific/linux/nvidia-x11/persistenced.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+That's right, show the bobot his place! <https://www.youtube.com/watch?v=DEiWU1MbBfk>
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/persistenced.nix b/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
-index 556e53f937af..611c53eb37c1 100644
---- a/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
-@@ -52,7 +52,14 @@ stdenv.mkDerivation {
-     # Save a copy of persistenced for mounting in containers
-     mkdir $out/origBin
-     cp $out/{bin,origBin}/nvidia-persistenced
--    patchelf --set-interpreter /lib64/ld-linux-x86-64.so.2 $out/origBin/nvidia-persistenced
-+    patchelf --set-interpreter ${
-+      if stdenv.hostPlatform.isx86_64 then
-+        "/lib64/ld-linux-x86-64.so.2"
-+      else if stdenv.hostPlatform.isAarch64 then
-+        "/lib/ld-linux-aarch64.so.1"
-+      else
-+        throw "nvidia-persistenced: no container loader for ${stdenv.hostPlatform.system}"
-+    } $out/origBin/nvidia-persistenced
- 
-     addDriverRunpath $out/bin/nvidia-persistenced
-   '';
+On 19 December 2026 13:07:00 UTC, "Gaétan Lepage" ***@***.***> wrote:
+>GaetanLepage left a comment (NixOS/nixpkgs#604504)
+>
+>Duplicate of #602862.
+>
