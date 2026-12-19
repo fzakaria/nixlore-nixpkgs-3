@@ -1,28 +1,62 @@
-From: "TMLoew" <TMLoew@users.noreply.github.com>
+From: "giorgiga" <giorgiga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.canvasapi: 3.6.0 -> 3.7.0
-Date: Sat, 19 Dec 2026 14:32:11 +0000
-Message-ID: <604631.r6424203964@nixpkgs.nixlore.dev>
-In-Reply-To: <604631@nixpkgs.nixlore.dev>
-References: <604631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/snapper: create subvols automatically
+Date: Sat, 19 Dec 2026 14:53:55 +0000
+Message-ID: <368449.c7869162677@nixpkgs.nixlore.dev>
+In-Reply-To: <368449@nixpkgs.nixlore.dev>
+References: <368449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604631#pullrequestreview-6424203964
-X-GitHub-Login: TMLoew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368449#issuecomment-7869162677
+X-GitHub-Login: giorgiga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219143211.RUpyAfL83kOeyX35Kbn0Q8-9ybmsKkKtE53l5xbF5Cg@z>
 
-Approved.
+Good catch @Mynacol!
 
-Tested on aarch64-darwin (macOS 26) and x86_64-linux (NixOS unstable):
+The owner of `.snapshots` must be root and it "must not be writable by anybody else".
 
-- `python313Packages.canvasapi` and `python314Packages.canvasapi` from 81c39f2: all four builds succeed, 1112 tests pass for each.
-- Upstream v3.6.0...v3.7.0: exceptions now carry `status_code` and `response`; no dependency changes, so nothing else in the expression needs updating.
-- Downstream (canvas-kit): its test suite passes against 3.7.0, and a read-only course listing against a live Canvas instance works.
+From http://snapper.io/manpages/snapper.html#permissions:
 
-LGTM.
+> Non-root users can be allowed to use a configuration by setting ALLOW_USERS or ALLOW_GROUPS in the config file. For all operations to work, the user must also be able to read and access the .snapshots directory inside the subvolume. The .snapshots directory must be owned by root and must not be writable by anybody else.
+>
+> Here are some methods how to achieve that:
+>
+> * Make the directory accessible for everyone:  
+>  `chmod a+rx .snapshots`
+> * Make the directory accessible for a group the user belongs to, e.g.:  
+>   `chown :users .snapshots`
+> * Make the directory accessible for the user using ACLs, e.g.:  
+>   `setfacl -m u:tux:rx .snapshots`
 
-Tested with the help of Claude Code; I reviewed the results.
+Instead of adding a "don't create `.snapshots`" switch, it would also be fine if the default configuration was applied only if the `.snapshots` doesn't exists: people who want to customize it could just create the `.snapshots` subvolume beforehand.
 
-Reviewed-by: TMLoew <TMLoew@users.noreply.github.com>
+IIUC that would rule out `systemd-tmpfiles`, since it resets ownership/permissions (but it seems it would be out anyway because it requires `/` to be btrfs?).
+
+Maybe the whole thing could be handled with a one-shot service `wantedBy` `snapper-timeline.service`?
+
+Something like:
+
+```nix
+systemd.services.snapper-setup = {
+  description = "Create .snapshot directories for snapper";
+  requiredBy = [ "snapper-timeline.service" ]; # or wantedBy, if snpper-timeline should run even if this fails
+  before = [ "snapper-timeline.service" ];
+  script = ''
+  umask 077 # if we want .snapshots to have mode 700   
+  # for each subvolume
+  [[ ! -e $subvolume/.snapshots ]] || btrfs subvolume create $subvolume/.snapshots
+  '';
+  serviceConfig.Type = "oneshot";
+};
+```
+
+(with a more robust script logic, of course)
+
+People who want to create some `.snapshots` dir on their own should just
+
+systemd.services.snapper-setup.startPre = ''
+[[ ! -e $subvolume/.snapshots ]] || btrfs subvolume create $subvolume/.snapshots
+'';
+
+It would be nice to have a command for creating subvolumes that is more ergonomic than `btrfs subvolume create` (think, something like `mkdir -p` or `install -d`).
