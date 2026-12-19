@@ -1,38 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AhmedAmrNabil" <ahmedamr24680@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plasma-panel-colorizer: 8.2.0 -> 8.3.0
-Date: Sat, 19 Dec 2026 14:34:52 +0000
-Message-ID: <604683.patch.25edd652b937@nixpkgs.nixlore.dev>
-In-Reply-To: <604683@nixpkgs.nixlore.dev>
-References: <604683@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openrgb-plugin-visualmap: init at 1.0
+Date: Sat, 19 Dec 2026 13:09:33 +0000
+Message-ID: <604648.patch.ed40fe2a2c7a@nixpkgs.nixlore.dev>
+In-Reply-To: <604648@nixpkgs.nixlore.dev>
+References: <604648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604683/commits/25edd652b9373e1ffbf1c35a6a2366fd657a50b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604648/commits/ed40fe2a2c7aa1d9e7ffc68ef74cd6d8e931b3ec
+X-GitHub-Login: AhmedAmrNabil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pl/plasma-panel-colorizer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../op/openrgb-plugin-visualmap/package.nix   | 43 +++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/op/openrgb-plugin-visualmap/package.nix
 
-diff --git a/pkgs/by-name/pl/plasma-panel-colorizer/package.nix b/pkgs/by-name/pl/plasma-panel-colorizer/package.nix
-index ab531cd9b4ab..c9dc0a3458e1 100644
---- a/pkgs/by-name/pl/plasma-panel-colorizer/package.nix
-+++ b/pkgs/by-name/pl/plasma-panel-colorizer/package.nix
-@@ -19,13 +19,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "plasma-panel-colorizer";
--  version = "8.2.0";
-+  version = "8.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "luisbocanegra";
-     repo = "plasma-panel-colorizer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-j2Urc6gEu3W5ScmQmHDoP2azlvb8njtXbecUricrJS8=";
-+    hash = "sha256-g7czjRErVbpKXnT7RcBh4IOdTuBW8WO9HSIc7aZFOaE=";
-   };
- 
-   nativeBuildInputs = [
+diff --git a/pkgs/by-name/op/openrgb-plugin-visualmap/package.nix b/pkgs/by-name/op/openrgb-plugin-visualmap/package.nix
+new file mode 100644
+index 000000000000..0f642bb86669
+--- /dev/null
++++ b/pkgs/by-name/op/openrgb-plugin-visualmap/package.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  pkg-config,
++  qt6Packages,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "openrgb-plugin-visualmap";
++  version = "1.0";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitLab {
++    owner = "OpenRGBDevelopers";
++    repo = "OpenRGBVisualMapPlugin";
++    tag = "release_${finalAttrs.version}";
++    hash = "sha256-3gkshCvoOfneLO8IlXRGAxie+r6BYH+Tmrz6A5vkZgo=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++    qt6Packages.qmake
++    qt6Packages.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    qt6Packages.qtbase
++  ];
++
++  doCheck = true;
++
++  meta = {
++    homepage = "https://gitlab.com/OpenRGBDevelopers/OpenRGBVisualMapPlugin";
++    description = "OpenRGB plugin for arranging RGB devices on a visual grid map";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ AhmedAmr ];
++    platforms = lib.platforms.linux;
++  };
++})
