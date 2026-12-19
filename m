@@ -1,27 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snowflake-cli: 3.33.0 -> 3.35.0
-Date: Sat, 19 Dec 2026 22:55:55 +0000
-Message-ID: <598869.c7876226188@nixpkgs.nixlore.dev>
-In-Reply-To: <598869@nixpkgs.nixlore.dev>
-References: <598869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] electron_{43,44,45}: updates
+Date: Sat, 19 Dec 2026 22:56:27 +0000
+Message-ID: <604736.c7876233132@nixpkgs.nixlore.dev>
+In-Reply-To: <604736@nixpkgs.nixlore.dev>
+References: <604736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598869#issuecomment-7876226188
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604736#issuecomment-7876233132
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 598869 --checkout commit`
-Commit: `27100111bf680c3ea906cffe45b871090d67c545`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- snowflake-cli
+Does not build yet...
