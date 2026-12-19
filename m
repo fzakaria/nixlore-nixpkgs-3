@@ -1,18 +1,51 @@
-From: "cevheri" <cevheri@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libredb-studio: init at 2.4.0
-Date: Sat, 19 Dec 2026 14:06:57 +0000
-Message-ID: <603774.c7868489252@nixpkgs.nixlore.dev>
-In-Reply-To: <603774@nixpkgs.nixlore.dev>
-References: <603774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] rtlsdr-{blog,osmocom,librtlsdr}: split into by-name, switch from rev to tag, use finalAttrs, use strictDeps and structuredAttrs
+Date: Sat, 19 Dec 2026 15:25:43 +0000
+Message-ID: <604705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603774#issuecomment-7868489252
-X-GitHub-Login: cevheri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604705
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219140657.2uy-Jzj3JrxiO1xTHCXPmMKrfrzGhzCUJQazsF2pcq8@z>
 
-2.4.0 is out, could you bump the PR to it before merge? Running `update.py` should only change `sources.json`: the launcher is identical between 2.3.0 and 2.4.0, so the three `--replace-fail` patterns still match. For context, the Node.js fix in 2.4.0 does not affect this package since it runs on `nodejs_24`; the bump is just so the package starts at the current release. I will re-approve after the update.
+split `rtlsdr-blog`, `rtlsdr-osmocom`, and `rtlsdr-librtlsdr` packages into by-name, switch from rev to tag, use finalAttrs, use strictDeps and structuredAttrs.
 
-To be clear, the bump is not a blocker: if a committer is ready to merge at 2.3.0, that is fine, and the update script can take it to 2.4.0 afterwards.
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604705
+base-commit: d11f4806663cd4e96f0e7cc876761a74ef7fde0c
