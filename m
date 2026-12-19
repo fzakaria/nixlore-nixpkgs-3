@@ -1,18 +1,20 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/wezterm: init
-Date: Fri, 18 Dec 2026 09:46:29 +0000
-Message-ID: <599780.c7836681363@nixpkgs.nixlore.dev>
-In-Reply-To: <599780@nixpkgs.nixlore.dev>
-References: <599780@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] rapidjson: backport fix for CVE-2026-151564
+Date: Sat, 19 Dec 2026 09:39:03 +0000
+Message-ID: <604580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#issuecomment-7836681363
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218094629.qJ2R_w6EzYsUDJK_6NZclBL3n1u-4e5Afmdp7PQ9g-k@z>
+Message-ID: <20261219093903.wtUi7ZbdV4W00nX6-iXCg6-hgSgT6vGlU_LVUw8Kwfc@z>
 
-> I think the most important feature the module should have is, that the remote mux server should be started on a headless system. Otherwise, I do not see why we should have such a thin wrapper module.
+Backport the upstream fix for [CVE-2026-151564](https://www.cve.org/CVERecord?id=CVE-2026-151564) on 64-bit targets. Built and tested on x86_64-linux.
 
-You're telling me to implement a modular services module for wezterm? I mean, you thrive a hard bargain. I'll look, what I can do.
+Fixes #603703.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604580
+base-commit: 3652ec333005d3f612ff0ccf0f40aa160926a3b0
