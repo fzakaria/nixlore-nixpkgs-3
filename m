@@ -1,47 +1,46 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/29] ocamlPackages.camlp5: enable structuredAttrs
-Date: Sat, 19 Dec 2026 22:52:24 +0000
-Message-ID: <604836.patch.fef8f5a5db26@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/29] ocamlPackages.containers: enable structuredAttrs
+Date: Sat, 19 Dec 2026 22:52:25 +0000
+Message-ID: <604836.patch.2daf077dc720@nixpkgs.nixlore.dev>
 In-Reply-To: <604836@nixpkgs.nixlore.dev>
 References: <604836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604836/commits/fef8f5a5db26bb51e74b0b89c082e758ad10f7b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604836/commits/2daf077dc720376736153e1e22b605349168fda1
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219225224.CmcIGJlVxwrP54QsgKzA0d5jl3WAzBBrqz-PeEp7ypg@z>
+Message-ID: <20261219225225.wa8Tvoz6NXuwloQEQedBEShgjeHFct7RTzfN8QHdIWU@z>
 
 ---
- pkgs/development/tools/ocaml/camlp5/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/development/ocaml-modules/containers/data.nix    | 2 ++
+ pkgs/development/ocaml-modules/containers/default.nix | 2 ++
+ 2 files changed, 4 insertions(+)
 
-diff --git a/pkgs/development/tools/ocaml/camlp5/default.nix b/pkgs/development/tools/ocaml/camlp5/default.nix
-index d489a9e4c68a..99c6623da593 100644
---- a/pkgs/development/tools/ocaml/camlp5/default.nix
-+++ b/pkgs/development/tools/ocaml/camlp5/default.nix
-@@ -67,8 +67,13 @@ stdenv.mkDerivation (
+diff --git a/pkgs/development/ocaml-modules/containers/data.nix b/pkgs/development/ocaml-modules/containers/data.nix
+index 45c7505e221f..5290c30a77e6 100644
+--- a/pkgs/development/ocaml-modules/containers/data.nix
++++ b/pkgs/development/ocaml-modules/containers/data.nix
+@@ -26,6 +26,8 @@ buildDunePackage {
  
-     prefixKey = "-prefix ";
+   propagatedBuildInputs = [ containers ];
  
-+    configureFlags = [
-+      "--strict"
-+      "--libdir"
-+      "${placeholder "out"}/lib/ocaml/${ocaml.version}/site-lib"
-+    ];
++  __structuredAttrs = true;
 +
-     preConfigure = ''
--      configureFlagsArray=(--strict --libdir $out/lib/ocaml/${ocaml.version}/site-lib)
-       patchShebangs ./config/find_stuffversion.pl etc/META.pl tools/ ocaml_src/tools/
-     '';
+   meta = containers.meta // {
+     description = "Set of advanced datatypes for containers";
+   };
+diff --git a/pkgs/development/ocaml-modules/containers/default.nix b/pkgs/development/ocaml-modules/containers/default.nix
+index f507443fe924..5c66b6e75f53 100644
+--- a/pkgs/development/ocaml-modules/containers/default.nix
++++ b/pkgs/development/ocaml-modules/containers/default.nix
+@@ -39,6 +39,8 @@ buildDunePackage (finalAttrs: {
  
-@@ -83,6 +88,8 @@ stdenv.mkDerivation (
-     '';
-     dontStrip = true;
+   doCheck = true;
  
-+    __structuredAttrs = true;
++  __structuredAttrs = true;
 +
-     meta = {
-       broken = lib.versionAtLeast ocaml.version "5.4" && !lib.versionAtLeast finalAttrs.version "8.04.00";
-       description = "Preprocessor-pretty-printer for OCaml";
+   meta = {
+     homepage = "https://github.com/c-cube/ocaml-containers";
+     description = "Modular standard library focused on data structures";
