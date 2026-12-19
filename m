@@ -1,28 +1,28 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
-Date: Sat, 19 Dec 2026 18:23:11 +0000
-Message-ID: <520196.rc4989317109@nixpkgs.nixlore.dev>
-In-Reply-To: <520196.patch.b2d803d5762c@nixpkgs.nixlore.dev>
-References: <520196@nixpkgs.nixlore.dev> <520196.patch.b2d803d5762c@nixpkgs.nixlore.dev>
+Date: Sat, 19 Dec 2026 18:49:19 +0000
+Message-ID: <520196.rc4989422163@nixpkgs.nixlore.dev>
+In-Reply-To: <520196.patch.93d09d1f1fe7@nixpkgs.nixlore.dev>
+References: <520196@nixpkgs.nixlore.dev> <520196.patch.93d09d1f1fe7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4989317109
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4989422163
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219182311.XEw8X5U4D-ZWS64q42Tg2d_Tr1iFEogvJpfP3fT0-bs@z>
+Message-ID: <20261219184919.0rfGWImA_V2xOnDRz3PEb_TRLbaqr3XWn7MrAtgSxcM@z>
 
-> diff --git a/pkgs/development/python-modules/mcap-ros2-support/default.nix b/pkgs/development/python-modules/mcap-ros2-support/default.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
+> @@ -0,0 +1,132 @@
 > [...]
+> +      '';
 > +
-> +  nativeCheckInputs = [ pytestCheckHook ];
-> +
-> +  pythonImportsCheck = [ "mcap_ros2" ];
-> +
-> +  meta = {
-> +    changelog = "https://github.com/foxglove/mcap/releases/tag/${finalAttrs.src.tag}";
-> +    description = "mcap-ros2-support Python library";
+> +      installPhase = ''
+> +        runHook preInstall
+> +        cp -r ../static $out
+> +        runHook postInstall
+> +      '';
+> +    };
 
-This description isn't very descriptive. One of the reasons I preferred #530364 was the description: ‘Python library for reading and writing MCAP log files’ doesn't assume I'm already familiar with what MCAP is (a format for log files, apparently!), which is the standard a description should meet.
+I'm just helpless with this. On the one hand, this should be his own package. On the other hand, it wouldn't really work as it's own package, because it's just a graphical frontend to rosbac resurrector.
