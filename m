@@ -1,36 +1,61 @@
 From: "ryan4yin" <ryan4yin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] intel-graphics-compiler: 2.42.6 -> 2.43.9, intel-compute-runtime: 26.40.40196.8 -> 26.44.40734.8
-Date: Sun, 20 Dec 2026 03:03:38 +0000
-Message-ID: <604630.c7879434835@nixpkgs.nixlore.dev>
-In-Reply-To: <604630@nixpkgs.nixlore.dev>
-References: <604630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] openvino*: 2026.4.0 -> 2026.5.1, onnxruntime: fix OpenVINO 2026.5 tests
+Date: Sat, 19 Dec 2026 09:47:47 +0000
+Message-ID: <604585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604630#issuecomment-7879434835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604585
 X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261219094747.Rt25HsSdKWIt_unH7d-gjjmDTIoYFh4C-RTi4yQykrA@z>
 
-## `nixpkgs-review` result
+https://github.com/openvinotoolkit/openvino/releases/tag/2026.5.1
+https://github.com/openvinotoolkit/openvino_tokenizers/releases/tag/2026.5.1.0
+https://github.com/openvinotoolkit/openvino.genai/releases/tag/2026.5.1.0
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Drops `gcc-16-fix.patch`, included upstream, and rebases the tokenizers patch.
+- Replaces the `hasPrefix` assertions with `nixpkgs-update: no auto update` markers, as in #590603.
+- Backports openvinotoolkit/openvino#39798 and patches onnxruntime's OpenVINO provider (microsoft/onnxruntime#34725) and one BitShift test (openvinotoolkit/openvino#41343), so the onnxruntime tests blocking #589326 and #590603 pass.
 
-Command: `nixpkgs-review pr 604630`
-Commit: `cfdcfde73578918dfe4da5545cde13fb777af50f`
+Closes #564046. Supersedes #589326 and #590603 (without its ai-edge-litert bump).
+
+Tested on Arrow Lake: openvino-genai transcribes speech with Qwen3-ASR-1.7B on CPU.
+
+AI assistance: prepared with an AI coding agent (DeepSeek Harness).
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 8 packages built:
-
-- generic-sycl-components
-- intel-compute-runtime
-- intel-graphics-compiler
-- intel-llvm
-- intelLlvmStdenv
-- oneMath
-- onedpl
-- blender-oneapi
-
-Note: current head `3317aaf13dbc` differs from the reviewed commit `cfdcfde73578` only by a single comment line in `pkgs/by-name/in/intel-graphics-compiler/package.nix` (no derivation change).
+GitHub: https://github.com/NixOS/nixpkgs/pull/604585
+base-commit: d6ba2cc222f033a6fe9cd11107960921a74252cc
