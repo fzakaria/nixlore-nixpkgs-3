@@ -1,44 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kingfisher: 2.22.0 -> 2.23.0
-Date: Sat, 19 Dec 2026 04:19:36 +0000
-Message-ID: <604512.patch.c40402d65bea@nixpkgs.nixlore.dev>
-In-Reply-To: <604512@nixpkgs.nixlore.dev>
-References: <604512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.aliyun_alicloud: 2.4.0 -> 2.7.0
+Date: Sat, 19 Dec 2026 04:19:41 +0000
+Message-ID: <604115.merged.1797653981@nixpkgs.nixlore.dev>
+In-Reply-To: <604115@nixpkgs.nixlore.dev>
+References: <604115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604512/commits/c40402d65beab26b908a427f823de03c21601b61
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604115
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kingfisher/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ki/kingfisher/package.nix b/pkgs/by-name/ki/kingfisher/package.nix
-index a4b9d6a3232a..8e47ef10b759 100644
---- a/pkgs/by-name/ki/kingfisher/package.nix
-+++ b/pkgs/by-name/ki/kingfisher/package.nix
-@@ -17,7 +17,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "kingfisher";
--  version = "2.22.0";
-+  version = "2.23.0";
- 
-   __structuredAttrs = true;
- 
-@@ -25,10 +25,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "mongodb";
-     repo = "kingfisher";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-F4M/6CyOJBz5FIuYDEDVryE8nkgrxWpFbwPYG7rNrQs=";
-+    hash = "sha256-ZqdVe5V4kMVKl+ndSCt4pBSadAzbBLZvqtBSbW5y/dY=";
-   };
- 
--  cargoHash = "sha256-gZfOaZrBuVsyu7YaSxdbn2VrgEPQBbgCGAqcU7POgAQ=";
-+  cargoHash = "sha256-zL4mUumnDQCnktEqJwGHGkD/yNgpmT57Uus+vhOPe5Y=";
- 
-   nativeBuildInputs = [
-     cmake
+Merged into master as c1c5a923f21feac2512e746e5435753aeba1893f.
