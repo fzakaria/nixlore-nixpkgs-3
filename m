@@ -1,33 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.wandb: 0.31.3 -> 0.32.0
-Date: Sat, 19 Dec 2026 16:10:41 +0000
-Message-ID: <604717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] graphviz: 16.1.2 -> 16.1.3
+Date: Sat, 19 Dec 2026 22:57:26 +0000
+Message-ID: <604838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604717
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604838
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219161041.jl1ySBdnlnbD5mywOpbhKnhBitupQh-S4POFB30o_Ts@z>
 
+Diff: https://gitlab.com/graphviz/graphviz/-/compare/16.1.2...16.1.3
 
-Diff: https://github.com/wandb/wandb/compare/v0.31.3...v0.32.0
-Changelog: https://github.com/wandb/wandb/blob/v0.32.0/CHANGELOG.md
-
-cc @samuela
+Changelog: https://gitlab.com/graphviz/graphviz/-/blob/16.1.3/CHANGELOG.md
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -52,5 +49,5 @@ cc @samuela
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604717
-base-commit: 095f32d182d3ed18cc2918bff1c6fbbc1174d2a5
+GitHub: https://github.com/NixOS/nixpkgs/pull/604838
+base-commit: 571bbae4a06397ba4b2ddf3ca4dbe16ad26db37f
