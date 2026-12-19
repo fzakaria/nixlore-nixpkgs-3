@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stats: 3.0.21 -> 3.1.2, fix missing English localization
-Date: Sat, 19 Dec 2026 20:45:47 +0000
-Message-ID: <597448.c7874421603@nixpkgs.nixlore.dev>
-In-Reply-To: <597448@nixpkgs.nixlore.dev>
-References: <597448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rssguard: 5.3.0 -> 5.3.1, add xmpp, fix tests
+Date: Sat, 19 Dec 2026 20:46:49 +0000
+Message-ID: <604756.r6426258866@nixpkgs.nixlore.dev>
+In-Reply-To: <604756@nixpkgs.nixlore.dev>
+References: <604756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597448#issuecomment-7874421603
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604756#pullrequestreview-6426258866
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3603
+Reviewed-by: tebriel <tebriel@users.noreply.github.com>
