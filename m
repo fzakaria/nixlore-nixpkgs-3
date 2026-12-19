@@ -1,32 +1,35 @@
-From: "chrisfair" <chrisfair@users.noreply.github.com>
+From: "Christopher Patrick Fair" <christopherpatrickfair@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wscreensavers: init at 1.2.3
-Date: Sat, 19 Dec 2026 14:41:47 +0000
-Message-ID: <604684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add chrisfair
+Date: Sat, 19 Dec 2026 14:41:48 +0000
+Message-ID: <604684.patch.9030d29f7cb1@nixpkgs.nixlore.dev>
+In-Reply-To: <604684@nixpkgs.nixlore.dev>
+References: <604684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604684/commits/9030d29f7cb11bb4b2026f985d3092419e308be1
 X-GitHub-Login: chrisfair
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
-
-Adds `wscreensavers` (v1.2.3), a Wayland screensaver, live desktop wallpaper, and PAM lock screen built with Wails v3, GTK3, WebKitGTK 4.1, and `gtk-layer-shell`.
-
-Homepage: https://github.com/chrisfair/wscreensavers
-
-Two commits:
-1. `maintainers: add chrisfair`
-2. `wscreensavers: init at 1.2.3`
-
-Notes:
-- Builds the Vite frontend offline via `buildNpmPackage` and embeds it into the Go binary via `buildGoModule` with `wrapGAppsHook3`.
-- Relaxes `go 1.27.5` to `go 1.27.0` in `postPatch` because `pkgs.go_1_27` is currently `1.27.4` on `master`.
-- Unit tests are skipped in `doCheck` because they require GTK/display tooling unavailable in the build sandbox.
-- Verified this exact `package.nix` expression (with `fetchFromGitHub`, `npmDepsHash`, and `vendorHash`) builds cleanly on `x86_64-linux` against `nixos-unstable` in GitHub Actions (https://github.com/chrisfair/wscreensavers/actions/runs/50499954907).
-- I am upstream author and maintainer.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604684
-base-commit: 5698161f932b4ca48e5e13d737befded12e5910a
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c833439fbe4b..fc516e2fba23 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5444,6 +5444,12 @@
+     githubId = 399718;
+     name = "Chris Martin";
+   };
++  chrisfair = {
++    email = "christopherpatrickfair@gmail.com";
++    github = "chrisfair";
++    githubId = 4054917;
++    name = "Christopher Patrick Fair";
++  };
+   chrisheib = {
+     github = "chrisheib";
+     githubId = 6112968;
