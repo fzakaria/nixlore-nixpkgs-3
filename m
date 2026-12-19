@@ -1,51 +1,75 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zram-generator: use nix-update-script, update Cargo.lock
-Date: Sat, 19 Dec 2026 22:22:14 +0000
-Message-ID: <604827@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zram-generator: use nix-update-script over custom script
+Date: Sat, 19 Dec 2026 22:22:15 +0000
+Message-ID: <604827.patch.aa6a9208810c@nixpkgs.nixlore.dev>
+In-Reply-To: <604827@nixpkgs.nixlore.dev>
+References: <604827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604827/commits/aa6a9208810c1438535326da717a2c8939eaa277
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This changes the custom update.sh script into `nix-update --generate-lockfile`. I then updated Cargo.lock.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+nix-update has the --generate-lockfile option which can update the
+Cargo.lock file.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604827
-base-commit: 4908421504cc893551f4607b3b6919a4d074fd86
+ pkgs/by-name/zr/zram-generator/package.nix |  7 +++++--
+ pkgs/by-name/zr/zram-generator/update.sh   | 15 ---------------
+ 2 files changed, 5 insertions(+), 17 deletions(-)
+ delete mode 100755 pkgs/by-name/zr/zram-generator/update.sh
+
+diff --git a/pkgs/by-name/zr/zram-generator/package.nix b/pkgs/by-name/zr/zram-generator/package.nix
+index 9952bcf85764..b726f5149be2 100644
+--- a/pkgs/by-name/zr/zram-generator/package.nix
++++ b/pkgs/by-name/zr/zram-generator/package.nix
+@@ -9,6 +9,7 @@
+   systemd,
+   kmod,
+   nixosTests,
++  nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -22,7 +23,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     hash = "sha256-aGBvvjGKZ5biruwmJ0ITakqPhTWs9hspRIE9QirqstA=";
+   };
+ 
+-  # RFE: Include Cargo.lock in sources
++  # Upstream does not include a Cargo.lock on purpose
+   # https://github.com/systemd/zram-generator/issues/65
+   cargoLock.lockFile = ./Cargo.lock;
+ 
+@@ -68,7 +69,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     tests = {
+       inherit (nixosTests) zram-generator;
+     };
+-    updateScript = ./update.sh;
++    updateScript = nix-update-script {
++      extraArgs = [ "--generate-lockfile" ];
++    };
+   };
+ 
+   meta = {
+diff --git a/pkgs/by-name/zr/zram-generator/update.sh b/pkgs/by-name/zr/zram-generator/update.sh
+deleted file mode 100755
+index eae3c3dce27d..000000000000
+--- a/pkgs/by-name/zr/zram-generator/update.sh
++++ /dev/null
+@@ -1,15 +0,0 @@
+-#! /usr/bin/env nix-shell
+-#! nix-shell -i bash -p coreutils curl jq common-updater-scripts cargo
+-# shellcheck shell=bash
+-
+-set -euo pipefail
+-
+-version=$(curl -s https://api.github.com/repos/systemd/zram-generator/tags | jq -r '.[0].name')
+-update-source-version zram-generator "${version#v}"
+-
+-tmp=$(mktemp -d)
+-trap 'rm -rf -- "${tmp}"' EXIT
+-
+-git clone --depth 1 --branch "${version}" https://github.com/systemd/zram-generator.git "${tmp}/zram-generator"
+-cargo generate-lockfile --manifest-path "${tmp}/zram-generator/Cargo.toml"
+-cp "${tmp}/zram-generator/Cargo.lock" "$(dirname "$0")/Cargo.lock"
