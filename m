@@ -1,60 +1,40 @@
-From: "Wulfsta" <wulfstawulfsta@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] llama-cpp: 1.1.0 -> 1.2.0
-Date: Sat, 19 Dec 2026 09:40:15 +0000
-Message-ID: <604580.patch.076a479d8d92@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] lcevcdec: 4.3.1 -> 4.3.2
+Date: Sat, 19 Dec 2026 09:40:16 +0000
+Message-ID: <604580.patch.c18f0f140ea1@nixpkgs.nixlore.dev>
 In-Reply-To: <604580@nixpkgs.nixlore.dev>
 References: <604580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/076a479d8d92f597a4bd7bd69bac1b3ec77f860f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/c18f0f140ea12f5889b854d8118c1bd42e5afca2
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ll/llama-cpp/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/lc/lcevcdec/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-index d6c224f821ea..9c4881a03442 100644
---- a/pkgs/by-name/ll/llama-cpp/package.nix
-+++ b/pkgs/by-name/ll/llama-cpp/package.nix
-@@ -57,8 +57,8 @@
- let
-   # Upstream reads these from git, which the release tarball does not ship.
-   # They are purely informational: `llama-server --version`, `/props`, and the web UI.
--  buildNumber = "12977";
--  buildCommit = "1579b02";
-+  buildNumber = "13368";
-+  buildCommit = "7b923e6";
+diff --git a/pkgs/by-name/lc/lcevcdec/package.nix b/pkgs/by-name/lc/lcevcdec/package.nix
+index 5ce2251acea5..6047ca3a6176 100644
+--- a/pkgs/by-name/lc/lcevcdec/package.nix
++++ b/pkgs/by-name/lc/lcevcdec/package.nix
+@@ -15,7 +15,7 @@
  
-   # It's necessary to consistently use backendStdenv when building with CUDA support,
-   # otherwise we get libstdc++ errors downstream.
-@@ -104,7 +104,7 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "llama-cpp";
--  version = "1.1.1";
-+  version = "1.2.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lcevcdec";
+-  version = "4.3.1";
++  version = "4.3.2";
  
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -118,7 +118,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-     owner = "ggml-org";
-     repo = "llama.cpp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TbaztJwADE4M3BsdAQ/tz44UuzHWDRU6uWZWInzjgLw=";
-+    hash = "sha256-lXTHl74vx6vzPJnHvajH0CCKd9y0rUM7KJZzZm7UmmM=";
+   outputs = [
+     "out"
+@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "v-novaltd";
+     repo = "LCEVCdec";
+     tag = finalAttrs.version;
+-    hash = "sha256-1Noz5uu14qA58QsGvbhck4h083PrNY5ElBnNS50weZU=";
++    hash = "sha256-6AlrBV1qzEPLfZrZzaRfGbFr3N25r0SQVjTq3cf3e+Q=";
    };
  
-   nativeBuildInputs = [
-@@ -163,7 +163,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   npmRoot = "ui/apps/chat";
--  npmDepsHash = "sha256-ogXf1Ay3TnCLbkMcXVHdZhxL3PzJdlMT+RyXpcy/Qrw=";
-+  npmDepsHash = "sha256-DTRhawes52okfj8z8F5fhrU7KeAOUoxyAcb1xaaRyiw=";
-   npmDeps = fetchNpmDeps {
-     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
-     inherit (finalAttrs) src;
+   postPatch = ''
