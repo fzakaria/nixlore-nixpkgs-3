@@ -1,77 +1,26 @@
-From: "Fernando Villalba" <nandovillalba@gmail.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nix-trek: init at 0.1.0
-Date: Sat, 19 Dec 2026 15:10:44 +0000
-Message-ID: <604697.patch.8d5d68f40eaf@nixpkgs.nixlore.dev>
-In-Reply-To: <604697@nixpkgs.nixlore.dev>
-References: <604697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.bgutil-ytdlp-pot-provider: adopt, add deno support
+Date: Sat, 19 Dec 2026 15:11:26 +0000
+Message-ID: <603427.rc4988485048@nixpkgs.nixlore.dev>
+In-Reply-To: <603427.patch.5534127ef2dc@nixpkgs.nixlore.dev>
+References: <603427@nixpkgs.nixlore.dev> <603427.patch.5534127ef2dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604697/commits/8d5d68f40eaf4cfd815a6e9b8d49e97f29daf212
-X-GitHub-Login: fernando-villalba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603427#discussion_r4988485048
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/ni/nix-trek/package.nix | 51 ++++++++++++++++++++++++++++
- 1 file changed, 51 insertions(+)
- create mode 100644 pkgs/by-name/ni/nix-trek/package.nix
+> diff --git a/pkgs/development/python-modules/bgutil-ytdlp-pot-provider/default.nix b/pkgs/development/python-modules/bgutil-ytdlp-pot-provider/default.nix
+> @@ -69,7 +68,8 @@ buildPythonPackage rec {
+>      cd ..
+>  
+>      mkdir -p $out/share/bgutil-ytdlp-pot-provider/
+> -    cp -r server/{build,node_modules} $out/share/bgutil-ytdlp-pot-provider/
+> +    cp -r server/{src,build,node_modules,package.json,deno.json,deno.lock} $out/share/bgutil-ytdlp-pot-provider/
 
-diff --git a/pkgs/by-name/ni/nix-trek/package.nix b/pkgs/by-name/ni/nix-trek/package.nix
-new file mode 100644
-index 000000000000..f37013a4d459
---- /dev/null
-+++ b/pkgs/by-name/ni/nix-trek/package.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  git,
-+  ps,
-+  pkg-config,
-+  sqlite,
-+  writableTmpDirAsHomeHook,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "nix-trek";
-+  version = "0.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "fernando-villalba";
-+    repo = "nix-trek";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-7HePEP3oLN9OxyNc04p2lV3uE9kzqNsErWkjfooaItA=";
-+  };
-+
-+  cargoHash = "sha256-Ngzx5AyIcfYadY5cVC5FyzyqC7z3NiFJ+E3jKTSFscE=";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ sqlite ];
-+
-+  nativeCheckInputs = [
-+    git
-+    ps
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Terminal UI and CLI showing what is in a Nix store, why it is there, and what changed";
-+    homepage = "https://github.com/fernando-villalba/nix-trek";
-+    changelog = "https://github.com/fernando-villalba/nix-trek/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fernando-villalba ];
-+    mainProgram = "nix-trek";
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+  };
-+})
+I found another nit, in the commit message example use `${lib.getExe pkgs.deno}`, `${pkgs.deno}` points to the package root and fails
+
+did you actually test that command? or was it AI generated message?
+if it was AI, please follow the AI contribution policy
