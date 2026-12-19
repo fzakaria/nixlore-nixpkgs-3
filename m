@@ -1,17 +1,27 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "MrSom3body" <MrSom3body@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foot: 1.28.0 -> 1.29.0
-Date: Sat, 19 Dec 2026 15:59:28 +0000
-Message-ID: <604628.r6424724427@nixpkgs.nixlore.dev>
-In-Reply-To: <604628@nixpkgs.nixlore.dev>
-References: <604628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] planify: 4.21.2 -> 4.21.3
+Date: Sat, 19 Dec 2026 16:01:02 +0000
+Message-ID: <601898.c7870152810@nixpkgs.nixlore.dev>
+In-Reply-To: <601898@nixpkgs.nixlore.dev>
+References: <601898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604628#pullrequestreview-6424724427
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601898#issuecomment-7870152810
+X-GitHub-Login: MrSom3body
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: ryantm <ryantm@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601898`
+Commit: `bc8010fbbe415c4f78352e577b8a5997a9d2aed1`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- planify
