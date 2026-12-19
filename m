@@ -1,42 +1,40 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/54] home-assistant-custom-components.ecoflow_cloud: 1.7.2 -> 1.8.1
-Date: Sat, 19 Dec 2026 22:24:00 +0000
-Message-ID: <604828.patch.8a77f7c9b927@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/54] home-assistant-custom-components.frigidaire: 0.4.2 -> 0.4.5
+Date: Sat, 19 Dec 2026 22:24:01 +0000
+Message-ID: <604828.patch.f5925b9c55ef@nixpkgs.nixlore.dev>
 In-Reply-To: <604828@nixpkgs.nixlore.dev>
 References: <604828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/8a77f7c9b927c2ee80e3ec44f6c0204baa90b305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/f5925b9c55ef592daa0634c2811d35905f470a3c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219222400.wnEkgg5QqvquEnT9VeW4mWC9cjXzXWh0cGJfdHS-sEA@z>
+Message-ID: <20261219222401.nPjbuPjqGZqv4trB8nQouFNFf1pTFJmpHj_IqLupLF0@z>
 
-Diff: https://github.com/tolwi/hassio-ecoflow-cloud/compare/v1.7.2...v1.8.1
-
-Changelog: https://github.com/tolwi/hassio-ecoflow-cloud/releases/tag/v1.8.1
+Diff: https://github.com/bm1549/home-assistant-frigidaire/compare/0.4.2...0.4.5
 ---
- .../custom-components/ecoflow_cloud/package.nix               | 4 ++--
+ .../home-assistant/custom-components/frigidaire/package.nix   | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/ecoflow_cloud/package.nix b/pkgs/servers/home-assistant/custom-components/ecoflow_cloud/package.nix
-index 5e057c68079e..58d58721a98f 100644
---- a/pkgs/servers/home-assistant/custom-components/ecoflow_cloud/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/ecoflow_cloud/package.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/frigidaire/package.nix b/pkgs/servers/home-assistant/custom-components/frigidaire/package.nix
+index 93a1169cac90..92995b5949c4 100644
+--- a/pkgs/servers/home-assistant/custom-components/frigidaire/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/frigidaire/package.nix
+@@ -7,13 +7,13 @@
  buildHomeAssistantComponent rec {
-   owner = "tolwi";
-   domain = "ecoflow_cloud";
--  version = "1.7.2";
-+  version = "1.8.1";
+   owner = "bm1549";
+   domain = "frigidaire";
+-  version = "0.4.2";
++  version = "0.4.5";
  
    src = fetchFromGitHub {
-     owner = "tolwi";
-     repo = "hassio-ecoflow-cloud";
-     tag = "v${version}";
--    hash = "sha256-mr09xZG/IyOdCmFNm0kP7bR6t2LZ6PRcMCvcaleCzcs=";
-+    hash = "sha256-fTeY1jdotoUADi+Lzw2o6sGKWy3XFEJDldowi+Gq44E=";
+     inherit owner;
+     repo = "home-assistant-frigidaire";
+     tag = version;
+-    hash = "sha256-hPekzDI8C9k44cS/Rb1Xxo903HHPDUWUjR9BdY1kK1o=";
++    hash = "sha256-37Boo4Z+uB4kFTJUNAj8G3bYx++Bf3seAhwOnH72IEA=";
    };
  
-   ignoreVersionRequirement = [
+   dependencies = [ frigidaire ];
