@@ -1,23 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: allow multiple ech configurations
-Date: Sat, 19 Dec 2026 22:33:55 +0000
-Message-ID: <593758.rc4990270369@nixpkgs.nixlore.dev>
-In-Reply-To: <593758.patch.08ae7dabf4b8@nixpkgs.nixlore.dev>
-References: <593758@nixpkgs.nixlore.dev> <593758.patch.08ae7dabf4b8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] linux_zen: 7.3.9 -> 7.3.10
+Date: Sat, 19 Dec 2026 22:34:35 +0000
+Message-ID: <604826.merged.1797719675@nixpkgs.nixlore.dev>
+In-Reply-To: <604826@nixpkgs.nixlore.dev>
+References: <604826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593758#discussion_r4990270369
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604826
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -1561,6 +1589,13 @@ in
->              At least one of services.nginx.resolver.ipv4 and services.nginx.resolver.ipv6 must be true.
->            '';
->          }
-> +        {
-> +          assertion = !cfg.encryptedClientHello.enable || cfg.encryptedClientHello.configurations != [ ];
-
-This seems a little weird, why an enable option in the first place? Just consider no ECH if the list is empty?
+Merged into release-26.11 as 2765b11db6f050ed8d64a126433c50e29785b2fc.
