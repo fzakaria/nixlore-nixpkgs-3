@@ -1,45 +1,45 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/52] home-assistant-custom-lovelace-modules.light-entity-card: 7.0.0 -> 7.0.1
-Date: Sat, 19 Dec 2026 22:24:20 +0000
-Message-ID: <604828.patch.0d96cbd029a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/52] home-assistant-custom-lovelace-modules.mushroom: 5.4.0 -> 5.5.0
+Date: Sat, 19 Dec 2026 22:24:21 +0000
+Message-ID: <604828.patch.ac23654c03ef@nixpkgs.nixlore.dev>
 In-Reply-To: <604828@nixpkgs.nixlore.dev>
 References: <604828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/0d96cbd029a69f8d6a1fc8ddec65780e44c40c1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/ac23654c03efda695535c7826917806a43cfb6ad
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ljmerza/light-entity-card/compare/v7.0.0...v7.0.1
+Diff: https://github.com/piitaya/lovelace-mushroom/compare/v5.4.0...v5.5.0
 
-Changelog: https://github.com/ljmerza/light-entity-card/releases/tag/v7.0.1
+Changelog: https://github.com/piitaya/lovelace-mushroom/releases/tag/v5.5.0
 ---
- .../custom-lovelace-modules/light-entity-card/package.nix   | 6 +++---
+ .../custom-lovelace-modules/mushroom/package.nix            | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/light-entity-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/light-entity-card/package.nix
-index 531ecf50bfa0..9bf1f5470e89 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/light-entity-card/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/light-entity-card/package.nix
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/mushroom/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/mushroom/package.nix
+index 6f885ff62f68..8e358be37087 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/mushroom/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/mushroom/package.nix
 @@ -6,16 +6,16 @@
  
- buildNpmPackage (finalAttrs: {
-   pname = "light-entity-card";
--  version = "7.0.0";
-+  version = "7.0.1";
+ buildNpmPackage rec {
+   pname = "mushroom";
+-  version = "5.4.0";
++  version = "5.5.0";
  
    src = fetchFromGitHub {
-     owner = "ljmerza";
-     repo = "light-entity-card";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pyQLSxsOGBLvfwTksWuGimGzjFz4Kl+3HnIIseYO5Hs=";
-+    hash = "sha256-rX5puoKi0FD6b8bi0F1SVuZvQCgNfBw0gzDlXwMtz88=";
+     owner = "piitaya";
+     repo = "lovelace-mushroom";
+     rev = "v${version}";
+-    hash = "sha256-4jlzdOW7Kroi48Rz5sfGd56nEiBqSpc0Cj4QcwrCDvY=";
++    hash = "sha256-SbtHzvdq77tHX9CL4RgAQJdMgfj0vpW1AScNJbxBgMQ=";
    };
  
--  npmDepsHash = "sha256-pOlNe8coQcIN4rimglLj0tqDNzNyVbsGW2+oUMtql5I=";
-+  npmDepsHash = "sha256-xpuqpjPcD7S8gjEB1KTEn12hHVGSgPSX8bAK200mE0s=";
+-  npmDepsHash = "sha256-BIBlM/Bs3Jbjyw9FLI5+3e9zJ/qp0oiqh7VzQ4FSlzM=";
++  npmDepsHash = "sha256-+Tecdj5aQfp91i6wWQpBb3oNP6ARRdUeUcGwdpR+Nz4=";
  
    installPhase = ''
      runHook preInstall
