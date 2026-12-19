@@ -1,15 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "0x48piraj" <0x48piraj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] par-lang: 0-unstable-2026-12-08 -> 0-unstable-2026-12-19
-Date: Sat, 19 Dec 2026 20:28:33 +0000
-Message-ID: <604787.merged.1797712113@nixpkgs.nixlore.dev>
-In-Reply-To: <604787@nixpkgs.nixlore.dev>
-References: <604787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cef-binary: pick the highest stable version
+Date: Sat, 19 Dec 2026 20:29:20 +0000
+Message-ID: <604784.c7874191715@nixpkgs.nixlore.dev>
+In-Reply-To: <604784@nixpkgs.nixlore.dev>
+References: <604784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604787
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604784#issuecomment-7874191715
+X-GitHub-Login: 0x48piraj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65f5ce190fe90c6c149cd8d6f4e27d2a37c415e0.
+@nyabinary this is the update.sh change discussed in #571896.
