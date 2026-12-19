@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pysigma-backend-elasticsearch: 2.2.0 -> 2.3.0
-Date: Sat, 19 Dec 2026 04:55:16 +0000
-Message-ID: <604516.patch.8677fc4ccb96@nixpkgs.nixlore.dev>
-In-Reply-To: <604516@nixpkgs.nixlore.dev>
-References: <604516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-teleport: 0.8.0 -> 0.8.1
+Date: Sat, 19 Dec 2026 04:59:36 +0000
+Message-ID: <604510.c7861214973@nixpkgs.nixlore.dev>
+In-Reply-To: <604510@nixpkgs.nixlore.dev>
+References: <604510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604516/commits/8677fc4ccb96c5d3b4810c1a39dfb1c93172ba20
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604510#issuecomment-7861214973
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pysigma-backend-elasticsearch/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Mistyttm wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/pysigma-backend-elasticsearch/default.nix b/pkgs/development/python-modules/pysigma-backend-elasticsearch/default.nix
-index 9d436df07d4a..74220370bd90 100644
---- a/pkgs/development/python-modules/pysigma-backend-elasticsearch/default.nix
-+++ b/pkgs/development/python-modules/pysigma-backend-elasticsearch/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pysigma-backend-elasticsearch";
--  version = "2.2.0";
-+  version = "2.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "SigmaHQ";
-     repo = "pySigma-backend-elasticsearch";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yO/t3b13zNz6PrpdqgS7bj3ALwC4TceV+6Gnkd1M0m0=";
-+    hash = "sha256-tTT6/VuOOWsrLfsWEmWozzaKRc3Y2PNcwd4AarVqWlg=";
-   };
- 
-   pythonRelaxDeps = [ "pysigma" ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Mistyttm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Mistyttm is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
