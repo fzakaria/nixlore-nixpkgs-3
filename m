@@ -1,42 +1,45 @@
 From: "oddlama" <oddlama@oddlama.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hostapd: add patches for CVE-2026-151535
-Date: Sat, 19 Dec 2026 21:56:01 +0000
-Message-ID: <604816.patch.06b8302b3b30@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wpa_supplicant: add patches for CVE-2026-151535
+Date: Sat, 19 Dec 2026 21:56:02 +0000
+Message-ID: <604816.patch.d761a1e1d62d@nixpkgs.nixlore.dev>
 In-Reply-To: <604816@nixpkgs.nixlore.dev>
 References: <604816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604816/commits/06b8302b3b307d4fa0be65243fe9a8fc267d7865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604816/commits/d761a1e1d62dbde4a1f193743b377e00a3d5ccca
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+wpa_supplicant links the same authenticator code (src/ap/wpa_auth.c) for AP, P2P GO, and mesh mode.
+
 https://tracker.security.nixos.org/issues/NIXPKGS-2026-3990
 
-(cherry picked from commit 4005a159926a6bdd4c399c75b49cf9e0395c0fbc)
+(cherry picked from commit d42be65ff34b60e0e4c691d581e8176da10234a7)
 ---
- pkgs/by-name/ho/hostapd/package.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/by-name/wp/wpa_supplicant/package.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/pkgs/by-name/ho/hostapd/package.nix b/pkgs/by-name/ho/hostapd/package.nix
-index 33815f3ccd47..33521041ae8a 100644
---- a/pkgs/by-name/ho/hostapd/package.nix
-+++ b/pkgs/by-name/ho/hostapd/package.nix
+diff --git a/pkgs/by-name/wp/wpa_supplicant/package.nix b/pkgs/by-name/wp/wpa_supplicant/package.nix
+index 49f144995205..e02b75267c4a 100644
+--- a/pkgs/by-name/wp/wpa_supplicant/package.nix
++++ b/pkgs/by-name/wp/wpa_supplicant/package.nix
 @@ -2,6 +2,7 @@
    lib,
    stdenv,
    fetchurl,
 +  fetchpatch,
+   openssl,
    pkg-config,
    libnl,
-   openssl,
-@@ -32,6 +33,19 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://raw.githubusercontent.com/openwrt/openwrt/eefed841b05c3cd4c65a78b50ce0934d879e6acf/package/network/services/hostapd/patches/300-noscan.patch";
-       sha256 = "08p5frxhpq1rp2nczkscapwwl8g9nc4fazhjpxic5bcbssc3sb00";
-     })
+@@ -29,6 +30,20 @@ stdenv.mkDerivation (finalAttrs: {
+   patches = [
+     ./multiple-configs.patch
+     ./revert-change-breaking-auth-broadcom.patch
 +
-+    # CVE-2026-151535: heap out-of-bounds access in wpa_verify_key_mic()
++    # CVE-2026-151535: heap out-of-bounds access in wpa_verify_key_mic(),
++    # reachable through the AP/P2P GO/mesh authenticator.
 +    # https://tracker.security.nixos.org/issues/NIXPKGS-2026-3990
 +    (fetchpatch {
 +      name = "CVE-2026-151535-1.patch";
@@ -48,6 +51,6 @@ index 33815f3ccd47..33521041ae8a 100644
 +      url = "https://git.w1.fi/cgit/hostap/patch/?id=09891aa1c512215547c5ec5eafa896c486fdb171";
 +      hash = "sha256-USrUF2TM5L5mORtdhDEffkGQ/P428enOsrXzHbSWESQ=";
 +    })
-   ];
+   ]
+   ++ lib.optional unprivileged ./unprivileged-daemon.patch;
  
-   outputs = [
