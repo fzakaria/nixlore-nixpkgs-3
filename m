@@ -1,38 +1,38 @@
 From: "Letgamer" <alexstephan005@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] banana-accounting: remove unused libgcrypt
-Date: Sat, 19 Dec 2026 09:27:59 +0000
-Message-ID: <604578.patch.c5913adabe17@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] duperemove: remove unused libgcrypt
+Date: Sat, 19 Dec 2026 09:28:00 +0000
+Message-ID: <604578.patch.510df0e09790@nixpkgs.nixlore.dev>
 In-Reply-To: <604578@nixpkgs.nixlore.dev>
 References: <604578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604578/commits/c5913adabe17e0c7d608f50c08b3e55fd4234b2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604578/commits/510df0e097907a8b08c3e9b1f8d82246f4f94230
 X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ba/banana-accounting/package.nix | 2 --
+ pkgs/by-name/du/duperemove/package.nix | 2 --
  1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/ba/banana-accounting/package.nix b/pkgs/by-name/ba/banana-accounting/package.nix
-index bbdf31e2a98a..1390a9104767 100644
---- a/pkgs/by-name/ba/banana-accounting/package.nix
-+++ b/pkgs/by-name/ba/banana-accounting/package.nix
-@@ -10,7 +10,6 @@
-   gtk3,
-   libGL,
-   libx11,
+diff --git a/pkgs/by-name/du/duperemove/package.nix b/pkgs/by-name/du/duperemove/package.nix
+index ff9b2b7623c6..8bbaf4f9ab89 100644
+--- a/pkgs/by-name/du/duperemove/package.nix
++++ b/pkgs/by-name/du/duperemove/package.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   fetchFromGitHub,
+   libbsd,
 -  libgcrypt,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -37,7 +36,6 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.getLib stdenv.cc.cc)
-     libGL
-     libx11
+   xxhash,
+   pkg-config,
+   glib,
+@@ -42,7 +41,6 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [
+     libbsd
 -    libgcrypt
-   ];
- 
-   dontConfigure = true;
+     glib
+     linuxHeaders
+     sqlite
