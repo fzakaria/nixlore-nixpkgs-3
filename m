@@ -1,36 +1,39 @@
-From: "Skye Soss" <skye@soss.website>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/iotop: use iotop-c by default
-Date: Sat, 19 Dec 2026 02:21:53 +0000
-Message-ID: <604483.patch.426def075e08@nixpkgs.nixlore.dev>
-In-Reply-To: <604483@nixpkgs.nixlore.dev>
-References: <604483@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] oqs-provider: 0.11.0 -> 0.12.0
+Date: Sat, 19 Dec 2026 02:20:55 +0000
+Message-ID: <604482.patch.7830cc928498@nixpkgs.nixlore.dev>
+In-Reply-To: <604482@nixpkgs.nixlore.dev>
+References: <604482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604483/commits/426def075e08bce5fa9407e94489fe44e26f2a01
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604482/commits/7830cc928498da9ddb880cc1cb971a85d1018079
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The iotop package is a Python script, which is not safe to use with
-NixOS wrappers. Default to iotop-c.
+Not-cherry-picked-because: oqs-provider was dropper on unstable
 ---
- nixos/modules/programs/iotop.nix | 4 ++--
+ pkgs/by-name/oq/oqs-provider/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/programs/iotop.nix b/nixos/modules/programs/iotop.nix
-index f985a9023862..80877c9db211 100644
---- a/nixos/modules/programs/iotop.nix
-+++ b/nixos/modules/programs/iotop.nix
-@@ -11,9 +11,9 @@ in
- {
-   options = {
-     programs.iotop = {
--      enable = lib.mkEnableOption "iotop + setcap wrapper";
-+      enable = lib.mkEnableOption "iotop-c + setcap wrapper";
+diff --git a/pkgs/by-name/oq/oqs-provider/package.nix b/pkgs/by-name/oq/oqs-provider/package.nix
+index c6d8a7bfad8f..5f19e4178f50 100644
+--- a/pkgs/by-name/oq/oqs-provider/package.nix
++++ b/pkgs/by-name/oq/oqs-provider/package.nix
+@@ -9,13 +9,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "oqs-provider";
+-  version = "0.11.0";
++  version = "0.12.0";
  
--      package = lib.mkPackageOption pkgs "iotop" { example = "iotop-c"; };
-+      package = lib.mkPackageOption pkgs "iotop-c" { };
+   src = fetchFromGitHub {
+     owner = "open-quantum-safe";
+     repo = "oqs-provider";
+     tag = finalAttrs.version;
+-    hash = "sha256-7nPYnlq6/GokWceHk1ZcnZo9A1z6LMtLBGM61zHvcyY=";
++    hash = "sha256-N3qpOT/8ChD01Au8bLvJudRRDZpopiWvJPMDBFtPPTc=";
+   };
  
-       enableDelayacct = lib.mkEnableOption ''
-         the task_delayacct kernel task delay accounting in order to show all
+   nativeBuildInputs = [
