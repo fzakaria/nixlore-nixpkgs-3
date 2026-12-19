@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Wulfsta" <wulfstawulfsta@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] python3Packages.pysigma-backend-elasticsearch: 2.2.0 -> 2.3.0
-Date: Sat, 19 Dec 2026 09:40:14 +0000
-Message-ID: <604580.patch.8677fc4ccb96@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] llama-cpp: 1.1.0 -> 1.2.0
+Date: Sat, 19 Dec 2026 09:40:15 +0000
+Message-ID: <604580.patch.076a479d8d92@nixpkgs.nixlore.dev>
 In-Reply-To: <604580@nixpkgs.nixlore.dev>
 References: <604580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/8677fc4ccb96c5d3b4810c1a39dfb1c93172ba20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604580/commits/076a479d8d92f597a4bd7bd69bac1b3ec77f860f
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pysigma-backend-elasticsearch/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ll/llama-cpp/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysigma-backend-elasticsearch/default.nix b/pkgs/development/python-modules/pysigma-backend-elasticsearch/default.nix
-index 9d436df07d4a..74220370bd90 100644
---- a/pkgs/development/python-modules/pysigma-backend-elasticsearch/default.nix
-+++ b/pkgs/development/python-modules/pysigma-backend-elasticsearch/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+index d6c224f821ea..9c4881a03442 100644
+--- a/pkgs/by-name/ll/llama-cpp/package.nix
++++ b/pkgs/by-name/ll/llama-cpp/package.nix
+@@ -57,8 +57,8 @@
+ let
+   # Upstream reads these from git, which the release tarball does not ship.
+   # They are purely informational: `llama-server --version`, `/props`, and the web UI.
+-  buildNumber = "12977";
+-  buildCommit = "1579b02";
++  buildNumber = "13368";
++  buildCommit = "7b923e6";
  
- buildPythonPackage (finalAttrs: {
-   pname = "pysigma-backend-elasticsearch";
--  version = "2.2.0";
-+  version = "2.3.0";
-   pyproject = true;
+   # It's necessary to consistently use backendStdenv when building with CUDA support,
+   # otherwise we get libstdc++ errors downstream.
+@@ -104,7 +104,7 @@ let
+ in
+ effectiveStdenv.mkDerivation (finalAttrs: {
+   pname = "llama-cpp";
+-  version = "1.1.1";
++  version = "1.2.0";
  
-   src = fetchFromGitHub {
-     owner = "SigmaHQ";
-     repo = "pySigma-backend-elasticsearch";
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -118,7 +118,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+     owner = "ggml-org";
+     repo = "llama.cpp";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-yO/t3b13zNz6PrpdqgS7bj3ALwC4TceV+6Gnkd1M0m0=";
-+    hash = "sha256-tTT6/VuOOWsrLfsWEmWozzaKRc3Y2PNcwd4AarVqWlg=";
+-    hash = "sha256-TbaztJwADE4M3BsdAQ/tz44UuzHWDRU6uWZWInzjgLw=";
++    hash = "sha256-lXTHl74vx6vzPJnHvajH0CCKd9y0rUM7KJZzZm7UmmM=";
    };
  
-   pythonRelaxDeps = [ "pysigma" ];
+   nativeBuildInputs = [
+@@ -163,7 +163,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   npmRoot = "ui/apps/chat";
+-  npmDepsHash = "sha256-ogXf1Ay3TnCLbkMcXVHdZhxL3PzJdlMT+RyXpcy/Qrw=";
++  npmDepsHash = "sha256-DTRhawes52okfj8z8F5fhrU7KeAOUoxyAcb1xaaRyiw=";
+   npmDeps = fetchNpmDeps {
+     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
+     inherit (finalAttrs) src;
