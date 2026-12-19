@@ -1,72 +1,54 @@
-From: "winston" <hey@winston.sh>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-podcasts: 25.3 -> 26.0
-Date: Sat, 19 Dec 2026 11:55:45 +0000
-Message-ID: <604619.patch.291803d85964@nixpkgs.nixlore.dev>
-In-Reply-To: <604619@nixpkgs.nixlore.dev>
-References: <604619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sngrep: remove unused libgcrypt
+Date: Sat, 19 Dec 2026 14:25:23 +0000
+Message-ID: <604682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604619/commits/291803d859641cfafb22140becdb308fe9143209
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604682
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://gitlab.gnome.org/World/podcasts/-/raw/26.0/CHANGELOG.md
+Despite the README saying that libgcrypt is required with both gnutls and openssl, cmake only checks for it for gnutls:
+https://github.com/irontec/sngrep/blob/c1a183ff555636358a827e2cec3595ad10eabe31/CMakeLists.txt#L119
 
-diff: https://gitlab.gnome.org/World/podcasts/-/compare/25.3...26.0
+and the tests are run successfully without libgcrypt
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/gn/gnome-podcasts/package.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/gn/gnome-podcasts/package.nix b/pkgs/by-name/gn/gnome-podcasts/package.nix
-index 8db622714de6..1d18955ad9c1 100644
---- a/pkgs/by-name/gn/gnome-podcasts/package.nix
-+++ b/pkgs/by-name/gn/gnome-podcasts/package.nix
-@@ -13,6 +13,7 @@
-   gtk4,
-   libadwaita,
-   appstream-glib,
-+  blueprint-compiler,
-   desktop-file-utils,
-   dbus,
-   openssl,
-@@ -25,21 +26,27 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-podcasts";
--  version = "25.3";
-+  version = "26.0";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "World";
-     repo = "podcasts";
-     tag = finalAttrs.version;
--    hash = "sha256-SblEHmKB/WZwT3T3vnlB4yJjY9JhftDkO21/yY//BRM=";
-+    hash = "sha256-K/1lZSGBBzt0MQRfar/dcxJM9dsHp+kdqvrdFcWFccQ=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-Ii5M6W5v5t+qppQNZI1ypHGMM5urUMv7e3Fef3FjfAA=";
-+    hash = "sha256-G9Zp01XE/87mgjewtakbVyLF8Azja/qDXF98dicJWSQ=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace ./meson.build --replace-fail \
-+      "cargo = find_program('cargo-vendor-filterer', required: true)" \
-+      "cargo = find_program('cargo-vendor-filterer', required: false)"
-+  '';
-+
-   nativeBuildInputs = [
-     meson
-     ninja
-@@ -49,6 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
-     rustc
-     wrapGAppsHook4
-     appstream-glib
-+    blueprint-compiler
-     desktop-file-utils
-   ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/604682
+base-commit: cf3ea69b6c66cdd6bc28ccbc7cdf5f444ef545e6
