@@ -1,28 +1,16 @@
 From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
-Date: Fri, 18 Dec 2026 15:28:01 +0000
-Message-ID: <520196.rc4979446398@nixpkgs.nixlore.dev>
-In-Reply-To: <520196.rc4975846761@nixpkgs.nixlore.dev>
-References: <520196@nixpkgs.nixlore.dev> <520196.rc4975846761@nixpkgs.nixlore.dev>
+Date: Sat, 19 Dec 2026 10:31:26 +0000
+Message-ID: <520196.c7865434105@nixpkgs.nixlore.dev>
+In-Reply-To: <520196@nixpkgs.nixlore.dev>
+References: <520196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4979446398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#issuecomment-7865434105
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218152801.9gF0LceHj4f54Umv-1CXl5VfDvVkoOLCTtUxETGCRgI@z>
+Message-ID: <20261219103126.WOTJZQk1EodUgzuu_tlDxLi8ikc-ZxK4OaTJsgnzut8@z>
 
-> diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
-> @@ -0,0 +1,96 @@
-> [...]
-> +  passthru.tests.version = testers.testVersion {
-> +    package = finalAttrs.finalPackage;
-> +    command = "resurrector --version";
-> +  };
-> +
-> +  meta = {
-> +    changelog = "https://github.com/vikramnagashoka/rosbag-resurrector/releases/tag/${finalAttrs.src.tag}";
-> +    description = "Pandas-like analysis for robotics bag files with health checks, sync, ML export, semantic search, and WebSocket bridge.";
-
-done
+I have now fixed this entire branch, and I’ve reached a point where I’m genuinely frustrated with the whole situation. Furthermore, I don’t need to be told that I’m not willing to invest time into a pull request; I sometimes spend days or even weeks working on one. I also take every single review seriously. At this stage, I simply don’t know what else I’m supposed to do.
