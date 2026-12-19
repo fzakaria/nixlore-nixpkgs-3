@@ -1,18 +1,17 @@
-From: "mrdev023" <mrdev023@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mistral-vibe: 3.2.2 -> 3.2.7
-Date: Fri, 18 Dec 2026 13:26:16 +0000
-Message-ID: <602610.c7841719800@nixpkgs.nixlore.dev>
-In-Reply-To: <602610@nixpkgs.nixlore.dev>
-References: <602610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-cover-treemap: exclude web UI
+Date: Sat, 19 Dec 2026 12:57:09 +0000
+Message-ID: <578836.r6423708404@nixpkgs.nixlore.dev>
+In-Reply-To: <578836@nixpkgs.nixlore.dev>
+References: <578836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602610#issuecomment-7841719800
-X-GitHub-Login: mrdev023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578836#pullrequestreview-6423708404
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218132616.780aAv01mEJHKyne41n_WTFsIsEuOba0EFlX3MRV_6U@z>
 
-Maybe update to 3.2.5 now ?
+Approved.
 
-EDIT: Change 3.2.4 to 3.2.5
+Reviewed-by: tomfitzhenry <tomfitzhenry@users.noreply.github.com>
