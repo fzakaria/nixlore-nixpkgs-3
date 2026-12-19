@@ -1,16 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 28.4.0 -> 28.5.0
-Date: Sat, 19 Dec 2026 18:04:23 +0000
-Message-ID: <604429.c7872043607@nixpkgs.nixlore.dev>
-In-Reply-To: <604429@nixpkgs.nixlore.dev>
-References: <604429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-26.11] mautrix-slack: 26.11 -> 26.12
+Date: Sat, 19 Dec 2026 18:06:01 +0000
+Message-ID: <603326.c7872074433@nixpkgs.nixlore.dev>
+In-Reply-To: <603326@nixpkgs.nixlore.dev>
+References: <603326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604429#issuecomment-7872043607
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603326#issuecomment-7872074433
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #604745
+@BonusPlay: Sorry?
+The tag change is required upstream, and doing it this way avoids breaking stable.
