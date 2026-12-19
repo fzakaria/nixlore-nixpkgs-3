@@ -1,38 +1,47 @@
 From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] haskellPackages.hie-bios: remove upstreamed patch
-Date: Sat, 19 Dec 2026 18:12:36 +0000
-Message-ID: <604748.patch.57785469da72@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] haskellPackages.ghc-debug-brick: apply patches for brick 3.1
+Date: Sat, 19 Dec 2026 18:12:37 +0000
+Message-ID: <604748.patch.90cfe93e6cf0@nixpkgs.nixlore.dev>
 In-Reply-To: <604748@nixpkgs.nixlore.dev>
 References: <604748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604748/commits/57785469da720e1865e6eaab206aca658bf8de5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604748/commits/90cfe93e6cf0faef35e5f3b20f4576ee69d2b03b
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/haskell-modules/configuration-common.nix | 9 ---------
- 1 file changed, 9 deletions(-)
+ .../haskell-modules/configuration-common.nix   | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 16db06446280..8472613dc614 100644
+index 8472613dc614..8c782a89271e 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -304,15 +304,6 @@ with haskellLib;
+@@ -1805,6 +1805,24 @@ with haskellLib;
+       relative = "ghc-debug-brick";
+       sha256 = "sha256-vBbzOhzKeqYss6+1NeGss4b3AWEbhpe+G3/Cno9pWtM";
      })
-   ] super.cabal-add;
++    (fetchpatch {
++      name = "add-source-repository-stanzas.patch";
++      url = "https://gitlab.haskell.org/ghc/ghc-debug/-/commit/1bc4d507704ff033eba803ce23ec931d180e78b4.patch";
++      relative = "ghc-debug-brick";
++      sha256 = "sha256-TdA2bZFPHWTL0m10LZ85QhDbshJCUh2E8DVoWCEynt8=";
++    })
++    (fetchpatch {
++      name = "format-cabal.patch";
++      url = "https://gitlab.haskell.org/ghc/ghc-debug/-/commit/f69a20d955f75b0acdcec9632f7a6b73f89a7ee1.patch";
++      relative = "ghc-debug-brick";
++      sha256 = "sha256-/z8hc8+LJuPDgIOOC1ft4HHSKNzx9+p4Fmbd2kJm2g0=";
++    })
++    (fetchpatch {
++      name = "support-brick-3.1.patch";
++      url = "https://gitlab.haskell.org/ghc/ghc-debug/-/commit/94aa7fe1cd6b81666324f5af059dda5dff4e4562.patch";
++      relative = "ghc-debug-brick";
++      sha256 = "sha256-nfxRMCETA2AKvcxYrm1y1vAuwExhhLR0w6VLNxXPIgc=";
++    })
+   ] super.ghc-debug-brick;
  
--  # https://github.com/haskell/hie-bios/pull/527
--  hie-bios = appendPatches [
--    (pkgs.fetchpatch {
--      name = "support-9.14.2.patch";
--      url = "https://github.com/haskell/hie-bios/commit/9cc36d18045e967b661634e41e3b1e0ed809968d.patch";
--      hash = "sha256-WOhdMHPJqzsthPPmPAxXNQ7xP5xi4XjCrqkByY2rUBU";
--    })
--  ] super.hie-bios;
--
-   ###########################################
-   ### END HASKELL-LANGUAGE-SERVER SECTION ###
-   ###########################################
+   # 2024-03-02: vty <5.39 - https://github.com/reflex-frp/reflex-ghci/pull/33
