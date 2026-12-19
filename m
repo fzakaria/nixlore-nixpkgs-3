@@ -1,27 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] coolercontrol: 5.1.2 -> 5.2.0, modernize, move to `pkgs/by-name`
-Date: Sat, 19 Dec 2026 17:14:15 +0000
-Message-ID: <604733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bionic{,-prebuilt}: migrate to by-name, use strictDeps and structuredAttrs
+Date: Sat, 19 Dec 2026 17:31:51 +0000
+Message-ID: <604738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604733
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604738
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219171415.PQsYxRna6-YfOAkxsZ5KuZm9exekEsWVl20Bxl2qP18@z>
+Message-ID: <20261219173151.wJSh_WwbMcLl80OdvH3AlWhrRlI7UULPVWz12tQBwVg@z>
 
-Changelog: https://gitlab.com/coolercontrol/coolercontrol/-/releases/5.2.0
-Diff: https://gitlab.com/coolercontrol/coolercontrol/-/compare/5.1.2...5.2.0
-
-- Bump to latest
-- Modernize, add update script
-- Rename, move to pkgs/by-name
-- Add test, man pages, version check
-- Remove hardcoded parts in module, add gui option
-
-## LLM Disclosure
-I used Claude Code for overall refactoring and to create/evaluate the test.
+migrate `bionic` wrapper and `bionic-prebuilt` to by-name and update callPackage to `bionic-prebuilt` package to satisfy by-name requirements, use strictDeps and structuredAttrs.
 
 ## Things done
 
@@ -34,8 +24,8 @@ I used Claude Code for overall refactoring and to create/evaluate the test.
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -58,5 +48,5 @@ I used Claude Code for overall refactoring and to create/evaluate the test.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604733
-base-commit: 48646f6a213e74e8840fc6d4b6e71d12bad977f2
+GitHub: https://github.com/NixOS/nixpkgs/pull/604738
+base-commit: 87b2e7ee1d1f9b7ff9fc2b37775c122d674022e1
