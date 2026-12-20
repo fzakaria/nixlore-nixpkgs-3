@@ -1,42 +1,33 @@
 From: "otakutyrant" <otakutyrant@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] wayshot: install Nushell completion and add maintainer
-Date: Sun, 20 Dec 2026 13:09:36 +0000
-Message-ID: <605062.patch.1daa8b1bf693@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] wayshot: guard completion installation by feature
+Date: Sun, 20 Dec 2026 13:09:37 +0000
+Message-ID: <605062.patch.54da6ef9bd8d@nixpkgs.nixlore.dev>
 In-Reply-To: <605062@nixpkgs.nixlore.dev>
 References: <605062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605062/commits/1daa8b1bf693594f2f56eace53f5eaaa83f6c24e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605062/commits/54da6ef9bd8db481e0d0b9f9aa8a74623eb54a2b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Assisted-by: Codex (GPT-6)
-(cherry picked from commit 45e5e9453f6a9a26f848ff5137a0d6d0607204b7)
+(cherry picked from commit a884ab3014e10e3781789982770e66e899d5c5a0)
 ---
- pkgs/by-name/wa/wayshot/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/wa/wayshot/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/wa/wayshot/package.nix b/pkgs/by-name/wa/wayshot/package.nix
-index 92beed983490..9accfdf9e7c6 100644
+index 9accfdf9e7c6..2a0cff68c327 100644
 --- a/pkgs/by-name/wa/wayshot/package.nix
 +++ b/pkgs/by-name/wa/wayshot/package.nix
-@@ -63,7 +63,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -59,7 +59,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   postInstall = ''
+     installManPage docs/wayshot.1.gz docs/wayshot.5.gz docs/wayshot.7.gz
+   ''
+-  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++  + lib.optionalString (completionsSupport && stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
      installShellCompletion --cmd wayshot \
        --bash <($out/bin/wayshot --completions bash) \
        --fish <($out/bin/wayshot --completions fish) \
--      --zsh <($out/bin/wayshot --completions zsh)
-+      --zsh <($out/bin/wayshot --completions zsh) \
-+      --nushell <($out/bin/wayshot --completions nushell)
-   '';
- 
-   passthru.updateScript = nix-update-script { };
-@@ -75,6 +76,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       id3v1669
-       Subserial
-+      otakutyrant
-     ];
-     platforms = lib.platforms.linux;
-     mainProgram = "wayshot";
