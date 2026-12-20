@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "phucisstupid" <phucisstupid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logdy: 0.17.1 -> 0.20.2
-Date: Sun, 20 Dec 2026 15:31:12 +0000
-Message-ID: <605009.r6430984692@nixpkgs.nixlore.dev>
-In-Reply-To: <605009@nixpkgs.nixlore.dev>
-References: <605009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerospace: 0.21.3-Beta -> 0.22.2-Beta
+Date: Sun, 20 Dec 2026 15:31:58 +0000
+Message-ID: <601806.c7889424220@nixpkgs.nixlore.dev>
+In-Reply-To: <601806@nixpkgs.nixlore.dev>
+References: <601806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605009#pullrequestreview-6430984692
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601806#issuecomment-7889424220
+X-GitHub-Login: phucisstupid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+merge
