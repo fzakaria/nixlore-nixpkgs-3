@@ -1,77 +1,27 @@
-From: "comonad" <comonad@a-stable.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openfreebuds: add darwin support
-Date: Sun, 20 Dec 2026 17:22:01 +0000
-Message-ID: <605133.patch.dde8c0b17bf4@nixpkgs.nixlore.dev>
-In-Reply-To: <605133@nixpkgs.nixlore.dev>
-References: <605133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jelu: init at 0.90.5
+Date: Sun, 20 Dec 2026 17:22:35 +0000
+Message-ID: <473285.rc4994122807@nixpkgs.nixlore.dev>
+In-Reply-To: <473285.rc2816576912@nixpkgs.nixlore.dev>
+References: <473285@nixpkgs.nixlore.dev> <473285.rc2816576912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605133/commits/dde8c0b17bf4cae7e62e5391549f5ada36f0703c
-X-GitHub-Login: definfo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473285#discussion_r4994122807
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openfreebuds/package.nix | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/jelu.nix b/nixos/modules/services/web-apps/jelu.nix
+> @@ -0,0 +1,188 @@
+> [...]
+> +      spring.datasource = {
+> +        url = "jdbc:sqlite:${cfg.dataDir}/database/jelu.db";
+> +        driver-class-name = "org.sqlite.JDBC";
+> +        username = "jelu_user"; # Default from Jelu docs
+> +        password = "mypass1234"; # Default from Jelu docs
+> +      };
+> +      spring.jpa.database-platform = "org.hibernate.community.dialect.SQLiteDialect";
+> +    };
 
-diff --git a/pkgs/by-name/op/openfreebuds/package.nix b/pkgs/by-name/op/openfreebuds/package.nix
-index f0acd45b0c48..b96cf6c0afd9 100644
---- a/pkgs/by-name/op/openfreebuds/package.nix
-+++ b/pkgs/by-name/op/openfreebuds/package.nix
-@@ -1,9 +1,9 @@
- {
--  fetchFromGitHub,
-   lib,
-+  stdenv,
-+  fetchFromGitHub,
-   nix-update-script,
-   python3Packages,
--  qt6,
-   qt6Packages,
- }:
- python3Packages.buildPythonApplication (finalAttrs: {
-@@ -31,7 +31,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     qt6Packages.qttools
-   ];
- 
--  buildInputs = [ qt6.qtbase ];
-+  buildInputs = [ qt6Packages.qtbase ];
- 
-   nativeCheckInputs = with python3Packages; [
-     pytest-asyncio
-@@ -43,7 +43,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     "openfreebuds/test/test_event_bus.py"
-   ];
- 
--  dependencies = with python3Packages; [
-+  dependencies = with python3Packages; ([
-     aiocmd
-     aiohttp
-     dbus-next
-@@ -53,7 +53,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     pyqt6
-     pyyaml
-     qasync
--  ];
-+  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    pyobjc-framework-CoreBluetooth
-+    pyobjc-framework-ApplicationServices
-+  ]);
- 
-   preBuild = ''
-     find openfreebuds_qt/designer -name "*.ui" | while read ui_file; do
-@@ -77,10 +80,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
- 
-   meta = {
-     changelog = "https://github.com/melianmiko/OpenFreebuds/blob/${finalAttrs.src.rev}/CHANGELOG.md";
--    description = "Open source app for HUAWEI FreeBuds (Linux + Windows)";
-+    description = "Open source app for HUAWEI FreeBuds";
-     homepage = "https://github.com/melianmiko/OpenFreebuds";
-     license = lib.licenses.gpl3Only;
-     maintainers = [ lib.maintainers.znaniye ];
--    platforms = lib.platforms.linux;
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-   };
- })
+I think we should still resolve this.
