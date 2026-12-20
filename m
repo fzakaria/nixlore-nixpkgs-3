@@ -1,32 +1,52 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fcitx5: 5.1.23 -> 5.1.25; remove update script for bot update
-Date: Mon, 21 Dec 2026 00:47:02 +0000
-Message-ID: <597903.c7897946211@nixpkgs.nixlore.dev>
-In-Reply-To: <597903@nixpkgs.nixlore.dev>
-References: <597903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] prowlarr: 3.1.0.5799 -> 3.2.1.5871
+Date: Sun, 20 Dec 2026 22:48:53 +0000
+Message-ID: <605247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597903#issuecomment-7897946211
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605247
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220224853.oLUmRQzTzF6BiGbSHgaz632pdFZh9VwLgda59NZ9X7w@z>
 
-"Arne Keller" ***@***.***> writes:
+[changelog](https://github.com/Prowlarr/Prowlarr/compare/v3.1.0.5799...v3.2.1.5871). I've also added myself as a maintainer for the package.
 
-According to [logs](https://nixpkgs-update-logs.nixos.org/fcitx5/),
-yes. Because the multiple packages update in the script with auto
-commit, the bot never make pr on this package or other packages are
-broken to disable this package update.
+## Things done
 
-Nowadays, r-ryantm is strong enough to update each packages instead of a
-script to update all of them manually.
-I remove update script so that r-ryantm can create pr on fcitx5 itself.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-> @FliegendeWurst commented on this pull request.
->
->
->
-> On pkgs/by-name/fc/fcitx5/update.py:
->
-> The bot uses this script for PRs?
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605247
+base-commit: b6b60b3db1c511018e205c81b51a026baaf7483d
