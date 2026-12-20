@@ -1,20 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.numcodecs: 0.16.5 -> 0.17.1
-Date: Sun, 20 Dec 2026 21:14:22 +0000
-Message-ID: <601825.r6432546030@nixpkgs.nixlore.dev>
-In-Reply-To: <601825@nixpkgs.nixlore.dev>
-References: <601825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustls-ffi: v0.15.7 -> v0.15.8
+Date: Sun, 20 Dec 2026 21:14:34 +0000
+Message-ID: <604763.merged.1797801274@nixpkgs.nixlore.dev>
+In-Reply-To: <604763@nixpkgs.nixlore.dev>
+References: <604763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601825#pullrequestreview-6432546030
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604763
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The PR's base branch is set to `master`, and this PR causes 538 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+Merged into master as 68fcfd7f9c6cd330c8a4c869c688ac66cdbca5f3.
