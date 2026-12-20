@@ -1,17 +1,18 @@
 From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libtatsu: enable strictDeps, structuredAttrs, add pkgConfigModules/testMetaPkgConfig
-Date: Sun, 20 Dec 2026 09:00:17 +0000
-Message-ID: <604989@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libplist: enable strictDeps, structuredAttrs, modernize
+Date: Sun, 20 Dec 2026 09:10:50 +0000
+Message-ID: <604997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604997
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220090017.OhdsL36r9oPmmciiZ0y2YLdiYmmSYjkUjl_tlc6GtDk@z>
+Message-ID: <20261220091050.e9q1Qu1R9oZTsvbiU-67dot0ckdTk9ab4XD5ZsTfCWQ@z>
 
-No change in CA hash of the output (when cherry-picked onto master).
+No change in CA hashes of the outputs (when cherry-picked onto master).
+Also verified the same for `libplist.override { enablePython = true; }` (`cpython` had to be moved to `nativeBuildInputs`).
 
 #178468
 
@@ -50,5 +51,5 @@ No change in CA hash of the output (when cherry-picked onto master).
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604989
+GitHub: https://github.com/NixOS/nixpkgs/pull/604997
 base-commit: d6766dabcbcc73af9952eaaf4219767c5db5e93f
