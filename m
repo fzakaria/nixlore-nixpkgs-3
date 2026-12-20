@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Andy-Zi" <Andy-Zi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.std-uritemplate: 2.0.13 -> 2.1.0
-Date: Sun, 20 Dec 2026 11:30:01 +0000
-Message-ID: <605035.patch.efff7b9dc9b0@nixpkgs.nixlore.dev>
-In-Reply-To: <605035@nixpkgs.nixlore.dev>
-References: <605035@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libserdes: fix build with glibc 2.44
+Date: Sun, 20 Dec 2026 11:37:43 +0000
+Message-ID: <605037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605035/commits/efff7b9dc9b06515da180f253593309a049073bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605037
+X-GitHub-Login: Andy-Zi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220113001.Rz6aYMiy7nw6q5N5cPLn9fy8LlnU5h-GXwyVRISU4-Q@z>
+
+Fix the name collision between libserdes’ bundled tinycthread library and glibc 2.44 when building kcat. The fix has been submitted [upstream](https://github.com/confluentinc/libserdes/pull/69), but the project seems abandoned.
+
+Assisted-by: OpenCode (openai/gpt-6.3-astra)
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other READMEs.
+- [ ] Follows the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
+- Built on platform:
+  - [x] x86_64-linux
+- Tested, as applicable:
+  - [x] `nix-build --no-out-link -A libserdes -A kcat`
+  - [x] `kcat -V` (Avro)
+  - [ ] Ran `nixpkgs-review` on this PR.
 
 ---
- pkgs/development/python-modules/std-uritemplate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/std-uritemplate/default.nix b/pkgs/development/python-modules/std-uritemplate/default.nix
-index 1d3a5248f904..79c24a14629f 100644
---- a/pkgs/development/python-modules/std-uritemplate/default.nix
-+++ b/pkgs/development/python-modules/std-uritemplate/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "std-uritemplate";
--  version = "2.0.13";
-+  version = "2.1.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "std_uritemplate";
-     inherit (finalAttrs) version;
--    hash = "sha256-rNuN8oCYZXJXKkOId6kKJDE2BCpzeRUtOy4FvWUH+Yk=";
-+    hash = "sha256-Qh3gmkKq4PcRPLBPcgpNvb8h3OPrKMxJN7DLdvHh81A=";
-   };
- 
-   build-system = [ poetry-core ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/605037
+base-commit: 4808036785c0fbdd178f11a6c381a90ec2bdda18
