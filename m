@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyxel: 3.0.6 -> 3.0.8
-Date: Sun, 20 Dec 2026 01:32:57 +0000
-Message-ID: <603997.c7878315565@nixpkgs.nixlore.dev>
-In-Reply-To: <603997@nixpkgs.nixlore.dev>
-References: <603997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chroma: 3.1.0 -> 3.1.1
+Date: Sun, 20 Dec 2026 01:32:58 +0000
+Message-ID: <604496.c7878315793@nixpkgs.nixlore.dev>
+In-Reply-To: <604496@nixpkgs.nixlore.dev>
+References: <604496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603997#issuecomment-7878315565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604496#issuecomment-7878315793
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
