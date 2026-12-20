@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.custom-brand-icons: 2026.12.0 -> 2026.12.1
-Date: Sun, 20 Dec 2026 00:55:14 +0000
-Message-ID: <602869.closed.1797728114@nixpkgs.nixlore.dev>
-In-Reply-To: <602869@nixpkgs.nixlore.dev>
-References: <602869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "python3Packages.jaraco-path: avoid rebuilds on non-darwin platforms"
+Date: Sun, 20 Dec 2026 00:55:57 +0000
+Message-ID: <604864.merged.1797728157@nixpkgs.nixlore.dev>
+In-Reply-To: <604864@nixpkgs.nixlore.dev>
+References: <604864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602869
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604864
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging as fa5cd055a6edd81835467900c009fa72bc86ddee.
