@@ -1,24 +1,26 @@
-From: "wariuccio" <wariuccio@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papra: 26.7.1 -> 26.8.0
-Date: Sun, 20 Dec 2026 11:41:36 +0000
-Message-ID: <604601.r6429966769@nixpkgs.nixlore.dev>
-In-Reply-To: <604601@nixpkgs.nixlore.dev>
-References: <604601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib.modules: document properties, render them in the manual
+Date: Sun, 20 Dec 2026 11:45:22 +0000
+Message-ID: <605042.r6429983880@nixpkgs.nixlore.dev>
+In-Reply-To: <605042@nixpkgs.nixlore.dev>
+References: <605042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604601#pullrequestreview-6429966769
-X-GitHub-Login: wariuccio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605042#pullrequestreview-6429983880
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220114136.JAYEziTxt5POeDihtiv35QoOLAdjMEmRB6BXtHNZaoc@z>
 
-Approved.
+Thanks for contributing to the documentation.
 
-Confirmed working using the `tsx` patch from https://github.com/NixOS/nixpkgs/pull/604914
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-Since the issue with `tsx` is unrelated to this PR and Papra in `master` already broken I think we can kick off the bot to merge this PR and everything will be fixed once the `tsx` patch lands.
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: wariuccio <wariuccio@users.noreply.github.com>
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
