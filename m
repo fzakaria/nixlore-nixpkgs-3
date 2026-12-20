@@ -1,18 +1,15 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-coredump: add systemd-coredumpd
-Date: Sun, 20 Dec 2026 00:35:00 +0000
-Message-ID: <598220.c7877569120@nixpkgs.nixlore.dev>
-In-Reply-To: <598220@nixpkgs.nixlore.dev>
-References: <598220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-26.11] playwright: 1.64.1 -> 1.65.2, python3Packages.playwright: 1.64.0 -> 1.65.3, playwright-mcp: 0.0.83 -> 0.0.84
+Date: Sun, 20 Dec 2026 00:37:05 +0000
+Message-ID: <604656.merged.1797727025@nixpkgs.nixlore.dev>
+In-Reply-To: <604656@nixpkgs.nixlore.dev>
+References: <604656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598220#issuecomment-7877569120
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604656
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i think this is broken
-it needs to check for the kernel version to be high enough
-
-my home server uses the default kernel `pkgs.linux` which is on version `6.18.68` so below `6.19` and this is what i got after rebuilding and rebooting https://corteximplant.com/@zitrone/117815670367900306
+Merged into release-26.11 as 1d1babd3524ef0cb6d47e54b631ee17ce1aade78.
