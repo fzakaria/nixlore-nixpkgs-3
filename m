@@ -1,46 +1,46 @@
-From: "magneticflux-" <magneticflux-@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: enable intel and panfrost native context support
-Date: Sun, 20 Dec 2026 09:16:32 +0000
-Message-ID: <604863.c7884061962@nixpkgs.nixlore.dev>
-In-Reply-To: <604863@nixpkgs.nixlore.dev>
-References: <604863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xsys35c: init at 1.14.0
+Date: Sun, 20 Dec 2026 09:44:00 +0000
+Message-ID: <605007.c7884420683@nixpkgs.nixlore.dev>
+In-Reply-To: <605007@nixpkgs.nixlore.dev>
+References: <605007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604863#issuecomment-7884061962
-X-GitHub-Login: magneticflux-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605007#issuecomment-7884420683
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220091632.1j-gNQ0Pl23n29UxRdKCQFPVfGNo23KtLXXXbUUL5Hs@z>
 
-> actually why shouldn't i enable the panfrost too
+## :white_check_mark: `nixpkgs-review` result
 
-Hmm... I think panfrost might require this patch currently: [0001-panfrost-Fix-types-of-panfrost_vdrm-functions.patch](https://gitlab.archlinux.org/archlinux/packaging/packages/mesa/-/blob/main/0001-panfrost-Fix-types-of-panfrost_vdrm-functions.patch).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-I'm getting this:
-```
-../src/panfrost/lib/kmod/panfrost_kmod.c:1422:20: error: initialization of 'struct pan_kmod_bo * (*)(struct pan_kmod_dev *, uint32_t,  uint64_t)' {aka 'struct pan_kmod_bo * (*)(struct pan_kmod_dev *, unsigned int,  long long unsigned int)'} from incompatible pointer type 'struct pan_kmod_bo * (*)(struct pan_kmod_dev *, uint32_t,  size_t)' {aka 'struct pan_kmod_bo * (*)(struct pan_kmod_dev *, unsigned int,  unsigned int)'} [-Wincompatible-pointer-types]
- 1422 |       .bo_import = panfrost_vdrm_bo_import,
-      |                    ^~~~~~~~~~~~~~~~~~~~~~~
-../src/panfrost/lib/kmod/panfrost_kmod.c:1422:20: note: (near initialization for '(anonymous).bo_import')
-../src/panfrost/lib/kmod/panfrost_kmod.c:1241:1: note: 'panfrost_vdrm_bo_import' declared here
- 1241 | panfrost_vdrm_bo_import(struct pan_kmod_dev *dev, uint32_t handle, size_t size)
-      | ^~~~~~~~~~~~~~~~~~~~~~~
-../src/panfrost/lib/kmod/panfrost_kmod.c: At top level:
-../src/panfrost/lib/kmod/panfrost_kmod.c:1494:16: error: initialization of 'struct pan_kmod_bo * (*)(struct pan_kmod_dev *, struct pan_kmod_vm *, uint64_t,  uint32_t)' {aka 'struct pan_kmod_bo * (*)(struct pan_kmod_dev *, struct pan_kmod_vm *, long long unsigned int,  unsigned int)'} from incompatible pointer type 'struct pan_kmod_bo * (*)(struct pan_kmod_dev *, struct pan_kmod_vm *, size_t,  uint32_t)' {aka 'struct pan_kmod_bo * (*)(struct pan_kmod_dev *, struct pan_kmod_vm *, unsigned int,  unsigned int)'} [-Wincompatible-pointer-types]
- 1494 |    .bo_alloc = panfrost_vdrm_bo_alloc,
-      |                ^~~~~~~~~~~~~~~~~~~~~~
-../src/panfrost/lib/kmod/panfrost_kmod.c:1494:16: note: (near initialization for 'panfrost_virtio_gpu_ops.bo_alloc')
-../src/panfrost/lib/kmod/panfrost_kmod.c:1302:1: note: 'panfrost_vdrm_bo_alloc' declared here
- 1302 | panfrost_vdrm_bo_alloc(struct pan_kmod_dev *dev,
-      | ^~~~~~~~~~~~~~~~~~~~~~
-../src/panfrost/lib/kmod/panfrost_kmod.c:1596:16: error: initialization of 'struct pan_kmod_bo * (*)(struct pan_kmod_dev *, struct pan_kmod_vm *, uint64_t,  uint32_t)' {aka 'struct pan_kmod_bo * (*)(struct pan_kmod_dev *, struct pan_kmod_vm *, long long unsigned int,  unsigned int)'} from incompatible pointer type 'struct pan_kmod_bo * (*)(struct pan_kmod_dev *, struct pan_kmod_vm *, size_t,  uint32_t)' {aka 'struct pan_kmod_bo * (*)(struct pan_kmod_dev *, struct pan_kmod_vm *, unsigned int,  unsigned int)'} [-Wincompatible-pointer-types]
- 1596 |    .bo_alloc = panfrost_vdrm_bo_alloc,
-      |                ^~~~~~~~~~~~~~~~~~~~~~
-../src/panfrost/lib/kmod/panfrost_kmod.c:1596:16: note: (near initialization for 'panfrost_vpipe_ops.bo_alloc')
-../src/panfrost/lib/kmod/panfrost_kmod.c:1302:1: note: 'panfrost_vdrm_bo_alloc' declared here
- 1302 | panfrost_vdrm_bo_alloc(struct pan_kmod_dev *dev,
-      | ^~~~~~~~~~~~~~~~~~~~~~
-```
+Command: `nixpkgs-review pr 605007`
+Commit: [`6e5f12e760466586f50b45a1553a21c971bf8121`](https://github.com/NixOS/nixpkgs/commit/6e5f12e760466586f50b45a1553a21c971bf8121) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6e5f12e760466586f50b45a1553a21c971bf8121..pull/605007/head))
+Merge: [`90cdaa9d88965b2770ea252df74f9f531890fb53`](https://github.com/NixOS/nixpkgs/commit/90cdaa9d88965b2770ea252df74f9f531890fb53)
 
-~~I'm building with the patch now to test.~~ It works!
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/50608488256/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- xsys35c
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- xsys35c
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- xsys35c
