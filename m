@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] irori-unwrapped: 1.6.5 -> 1.6.7
-Date: Sun, 20 Dec 2026 16:34:32 +0000
-Message-ID: <603810.c7890394484@nixpkgs.nixlore.dev>
-In-Reply-To: <603810@nixpkgs.nixlore.dev>
-References: <603810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.scummvm: 0-unstable-2026-10-22 -> 0-unstable-2026-12-09
+Date: Sun, 20 Dec 2026 16:34:37 +0000
+Message-ID: <604065.c7890395694@nixpkgs.nixlore.dev>
+In-Reply-To: <604065@nixpkgs.nixlore.dev>
+References: <604065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603810#issuecomment-7890394484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604065#issuecomment-7890395694
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,8 +20,8 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR is at least one of:
   - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
   - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
 - :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
