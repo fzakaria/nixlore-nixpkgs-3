@@ -1,48 +1,61 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "flaviut" <flaviut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cuenv: init at 0.94.0
-Date: Sun, 20 Dec 2026 17:40:55 +0000
-Message-ID: <604988.c7891413987@nixpkgs.nixlore.dev>
-In-Reply-To: <604988@nixpkgs.nixlore.dev>
-References: <604988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] clion,rider: 2026.2.* -> 2026.3.2
+Date: Sun, 20 Dec 2026 17:12:53 +0000
+Message-ID: <605129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604988#issuecomment-7891413987
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605129
+X-GitHub-Login: flaviut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220171253.G43L_RHCh2cbHU1x2gEJG2i_Lo8tj4LLzpRvpekUw6M@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Adds the dependencies required for the new, updated, libmsalruntime.so.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+Fixes #590447
 
-Command: `nixpkgs-review pr 604988`
-Commit: [`fb4b3ad61c7480350fc44e1e184b49cbe5b71463`](https://github.com/NixOS/nixpkgs/commit/fb4b3ad61c7480350fc44e1e184b49cbe5b71463) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fb4b3ad61c7480350fc44e1e184b49cbe5b71463..pull/604988/head))
-Merge: [`97b3c329883ad2af6e79f951141a7ffab8f1bcaf`](https://github.com/NixOS/nixpkgs/commit/97b3c329883ad2af6e79f951141a7ffab8f1bcaf)
+Replaces this older PR with a different approach: https://github.com/NixOS/nixpkgs/pull/593357
 
-Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/50654742026/attempts/1
+Release notes:
+
+- https://youtrack.jetbrains.com/articles/CPP-A-230654586
+- https://youtrack.jetbrains.com/articles/DOTNET-A-457/Rider-2026.3.2-release-notes
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cuenv
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cuenv
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- cuenv
+GitHub: https://github.com/NixOS/nixpkgs/pull/605129
+base-commit: 63d5030d852de9be13ee09ed4966e7b8f5916383
