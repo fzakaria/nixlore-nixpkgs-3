@@ -1,48 +1,53 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] irori-unwrapped: use umu-launcher on all Linux platforms
+Subject: [PATCH 0/1] openbsd.librpcsvc: fix XDR generation and header installation
 Date: Sun, 20 Dec 2026 20:18:34 +0000
-Message-ID: <605185.patch.35efe2f4ccdb@nixpkgs.nixlore.dev>
-In-Reply-To: <605185@nixpkgs.nixlore.dev>
-References: <605185@nixpkgs.nixlore.dev>
+Message-ID: <605186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605185/commits/35efe2f4ccdb1fd6a393f634ba2e77e0beb7defc
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605186
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ir/irori-unwrapped/package.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+Fix `rpcgen` silently generating empty XDR stubs and headers being installed under `include/rpcsvc/rpcsvc`
 
-diff --git a/pkgs/by-name/ir/irori-unwrapped/package.nix b/pkgs/by-name/ir/irori-unwrapped/package.nix
-index 96738db338e1..f402c1d7245c 100644
---- a/pkgs/by-name/ir/irori-unwrapped/package.nix
-+++ b/pkgs/by-name/ir/irori-unwrapped/package.nix
-@@ -186,13 +186,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-               grim # screenshots
-               pciutils # system info
-               pulseaudio # volume controls (pactl)
-+              umu-launcher # Proton games
-               vulkan-tools # system info
-               xdg-utils # opening links, irori:// and nxm:// handlers
-               zenity # winetricks
-             ]
--            ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64) [
--              umu-launcher # Proton games
--            ]
-           )
-         }
-     ''
-@@ -221,8 +219,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   meta = {
-     description = "Native game launcher for Epic, GOG, Amazon, itch.io, Steam and emulators";
-     longDescription = ''
--      On x86_64-linux, use the `irori` package, which runs Irori inside the Steam runtime.
--      On aarch64-linux, use `irori-unwrapped`. Irori downloads arm64 Proton builds with FEX
-+      On Linux, use the `irori` package, which runs Irori inside the Steam runtime.
-+      On aarch64-linux, Irori downloads arm64 Proton builds with FEX
-       built in, so Windows games need no extra setup. x86 programs need an x86 emulator
-       registered through binfmt_misc, such as `boot.binfmt.emulatedSystems = [ "x86_64-linux" ];`
-       for qemu-user, or FEX or Box64 via `boot.binfmt.registrations`.
+Cross-built both normal and static variants and tested RPC encoding and decoding on OpenBSD
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605186
+base-commit: 4f40d99fe05de6106987f4825d45bbe4513d886c
