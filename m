@@ -1,37 +1,29 @@
-From: "fraggerfox" <fraggerfox@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yopass: 16.2.0 -> 17.1.0
-Date: Sun, 20 Dec 2026 21:36:14 +0000
-Message-ID: <605229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/home-assistant: allow specifying multiple entrypoints in custom-lovelace-modules; home-assistant-custom-lovelace-modules.flightradar24: set all 3 entrypoints
+Date: Sun, 20 Dec 2026 06:28:19 +0000
+Message-ID: <604952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605229
-X-GitHub-Login: fraggerfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604952
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220213614.0UatHiMsJHVvUKgGYTyNkfZu-L5-kpJFJSCvCgXCwBs@z>
-
-
-Upstream has deprecated and removed the Golang based server, now both CLI and the Server are in Rust.
-- https://github.com/jhaals/yopass/releases/tag/17.1.0
-
-Other changes since 16.2.0
-- https://github.com/jhaals/yopass/releases/tag/16.3.0
-- https://github.com/jhaals/yopass/releases/tag/17.0.0
+Message-ID: <20261220062819.oj2kDy5JYEY-1VCVIggQT4ATJrrczleKLPxGQ_iitbU@z>
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -54,5 +46,5 @@ Other changes since 16.2.0
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605229
-base-commit: 232acd26611256edb6500593680f7ed968b21c51
+GitHub: https://github.com/NixOS/nixpkgs/pull/604952
+base-commit: b13762f33325bc695b9222c4b895e4a494610804
