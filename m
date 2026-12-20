@@ -1,157 +1,31 @@
-From: "Naxdy" <naxdy@naxdy.org>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/initrd-secrets-encrypted: init
-Date: Thu, 17 Dec 2026 12:56:01 +0000
-Message-ID: <603760.patch.8c3862a2b89b@nixpkgs.nixlore.dev>
-In-Reply-To: <603760@nixpkgs.nixlore.dev>
-References: <603760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/initrd: add `boot.initrd.credentials`
+Date: Sun, 20 Dec 2026 16:26:16 +0000
+Message-ID: <603760.rc4993899838@nixpkgs.nixlore.dev>
+In-Reply-To: <603760.patch.984ffd72f685@nixpkgs.nixlore.dev>
+References: <603760@nixpkgs.nixlore.dev> <603760.patch.984ffd72f685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603760/commits/8c3862a2b89b0dc90ba84b3fdc8679b0a145d146
-X-GitHub-Login: Naxdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603760#discussion_r4993899838
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220162616.kTTNqrqTQNWqyMJQG83V6aV6svNMe4CH_xuGdTGfNgw@z>
 
-Assisted-By: omp / DeepSeek V4.1 Flash 1214
----
- nixos/tests/all-tests.nix                |   1 +
- nixos/tests/initrd-secrets-encrypted.nix | 118 +++++++++++++++++++++++
- 2 files changed, 119 insertions(+)
- create mode 100644 nixos/tests/initrd-secrets-encrypted.nix
+> diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
+> @@ -196,6 +270,75 @@ in
+> [...]
+> +          { "/etc/dropbear/dropbear_rsa_host_key" =
+> +              ./secret-dropbear-key;
+> +          }
+> +        '';
+> +      };
+> +
+> +      key = mkOption {
+> +        default = null;
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 7216c7e31aa2..153903159479 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -921,6 +921,7 @@ in
-   initrd-network-openvpn = handleTestOn [ "x86_64-linux" "i686-linux" ] ./initrd-network-openvpn { };
-   initrd-secrets = handleTest ./initrd-secrets.nix { };
-   initrd-secrets-changing = handleTest ./initrd-secrets-changing.nix { };
-+  initrd-secrets-encrypted = runTest ./initrd-secrets-encrypted.nix;
-   input-remapper = runTest ./input-remapper.nix;
-   inspircd = runTest ./inspircd.nix;
-   installed-tests = recurseIntoAttrs (handleTest ./installed-tests { });
-diff --git a/nixos/tests/initrd-secrets-encrypted.nix b/nixos/tests/initrd-secrets-encrypted.nix
-new file mode 100644
-index 000000000000..829c5caaf497
---- /dev/null
-+++ b/nixos/tests/initrd-secrets-encrypted.nix
-@@ -0,0 +1,118 @@
-+{
-+  pkgs,
-+  ...
-+}:
-+let
-+  secretText = "uhh-ooh-uhh-security";
-+  secret = pkgs.writeText "initrd-secret" secretText;
-+in
-+{
-+  name = "initrd-secrets-encrypted";
-+
-+  meta.broken = pkgs.stdenv.hostPlatform.isAarch64;
-+
-+  nodes.machine =
-+    { pkgs, ... }:
-+    {
-+      virtualisation.useBootLoader = true;
-+      virtualisation.useBIOSBoot = true;
-+      virtualisation.tpm.enable = true;
-+
-+      boot.initrd.systemd.tpm2.enable = true;
-+      boot.loader.grub.enable = true;
-+      boot.loader.grub.copyKernels = true;
-+      environment.systemPackages = with pkgs; [
-+        coreutils
-+        findutils
-+        gnugrep
-+        zstd
-+      ];
-+      # The main generation has no initrd credentials, so the bootloader
-+      # installation performed during the sandboxed image build succeeds
-+      # without a TPM. The encrypted credentials are installed at runtime,
-+      # when the emulated TPM is available.
-+      specialisation.encrypted.configuration = {
-+        boot.initrd.credentials.creds."/test" = secret;
-+        # During the image build auto-initrd falls back to the null key;
-+        # installing the bootloader at runtime with the TPM present uses TPM2.
-+        boot.initrd.credentials.key = "auto-initrd";
-+
-+        boot.initrd.kernelModules = [ "tpm_tis" ];
-+
-+        testing.initrdBackdoor = true;
-+
-+        # Hold the decryption service until the test has checked the initrd.
-+        boot.initrd.systemd.services.hold-before-decrypt = {
-+          wantedBy = [ "sysinit.target" ];
-+          before = [ "initrd-nixos-copy-secrets.service" ];
-+          unitConfig.DefaultDependencies = false;
-+          script = ''
-+            export PATH=/bin:/sbin
-+            touch /run/hold-before-decrypt
-+            while [ ! -e /run/release-decrypt ]; do
-+              sleep 0.1
-+            done
-+          '';
-+          serviceConfig.Type = "oneshot";
-+        };
-+      };
-+    };
-+
-+  testScript =
-+    { nodes, ... }:
-+    let
-+      encryptedSystem = nodes.machine.specialisation.encrypted.configuration.system.build.toplevel;
-+    in
-+    # python
-+    ''
-+      machine.wait_for_unit("multi-user.target")
-+
-+      with subtest("install an encrypted generation at runtime"):
-+        switch_output = machine.succeed(
-+          "${encryptedSystem}/bin/switch-to-configuration boot 2>&1"
-+        )
-+        assert "Using a null key" not in switch_output, switch_output
-+        assert "TPM2 sealing didn't work" not in switch_output, switch_output
-+        machine.succeed("sync")
-+
-+      with subtest("boot partition artifacts contain no plaintext secret"):
-+        boot_files = machine.succeed(
-+          "${pkgs.findutils}/bin/find /boot -type f"
-+        ).splitlines()
-+        assert boot_files, "no files found on /boot"
-+        zstd_files = 0
-+        for boot_file in boot_files:
-+          machine.fail(
-+            f"${pkgs.gnugrep}/bin/grep -a -q -- '${secretText}' {boot_file}"
-+          )
-+          is_zstd = machine.succeed(
-+            f"if ${pkgs.zstd}/bin/zstd -t {boot_file} 2>/dev/null; then echo yes; else echo no; fi"
-+          ).strip()
-+          if is_zstd == "yes":
-+            zstd_files += 1
-+            machine.succeed(
-+              f"${pkgs.zstd}/bin/zstd -dc {boot_file} > /tmp/boot-artifact.decompressed"
-+            )
-+            machine.fail(
-+            "${pkgs.gnugrep}/bin/grep -a -q -- '${secretText}' /tmp/boot-artifact.decompressed"
-+            )
-+        assert zstd_files >= 2, boot_files
-+        assert any(path.endswith("-secrets") for path in boot_files), boot_files
-+        assert any(path.endswith("-initrd") for path in boot_files), boot_files
-+
-+      machine.crash()
-+
-+      with subtest("the initrd contains only ciphertext before the decryption service runs"):
-+        machine.wait_for_file("/run/hold-before-decrypt")
-+        machine.succeed("test -e /.initrd-secrets/test")
-+        machine.fail("test -e /test")
-+        ciphertext = machine.succeed("cat /.initrd-secrets/test")
-+        assert "${secretText}" not in ciphertext, ciphertext
-+
-+      machine.succeed("touch /run/release-decrypt")
-+      machine.wait_for_unit("initrd.target")
-+
-+      with subtest("the decryption service installs the plaintext credential"):
-+        assert machine.succeed("cat /test").strip() == "${secretText}"
-+    '';
-+}
+I wonder if we should make it `default = null;` now that we have the insecure initrd secrets alongside.
+Also, unless we have `--allow-null` on the decryption side, under UEFI Secure Boot or TPM2 presence, null encrypted secrets are going to be rejected with EHWPOISON.
+
+Either, we need to pass `--allow-null` explicitly or we should change that default.
