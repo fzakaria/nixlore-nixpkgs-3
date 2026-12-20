@@ -1,12 +1,12 @@
 From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] openbsd.libagentx: init
-Date: Sun, 20 Dec 2026 17:07:50 +0000
-Message-ID: <605124.patch.36694fe0f30c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] openbsd.snmpd_metrics: init
+Date: Sun, 20 Dec 2026 17:07:51 +0000
+Message-ID: <605124.patch.ab68d5fadc74@nixpkgs.nixlore.dev>
 In-Reply-To: <605124@nixpkgs.nixlore.dev>
 References: <605124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605124/commits/36694fe0f30c78046fa80641ca58cb1c944468ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605124/commits/ab68d5fadc741624d722033aff6cb250551ddb8d
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +14,45 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Codex (GPT-6.3-Astra)
 ---
- pkgs/os-specific/bsd/openbsd/pkgs/libagentx.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
- create mode 100644 pkgs/os-specific/bsd/openbsd/pkgs/libagentx.nix
+ .../bsd/openbsd/pkgs/snmpd_metrics.nix        | 32 +++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/os-specific/bsd/openbsd/pkgs/snmpd_metrics.nix
 
-diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/libagentx.nix b/pkgs/os-specific/bsd/openbsd/pkgs/libagentx.nix
+diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/snmpd_metrics.nix b/pkgs/os-specific/bsd/openbsd/pkgs/snmpd_metrics.nix
 new file mode 100644
-index 000000000000..008d7f2be718
+index 000000000000..90281b69eccc
 --- /dev/null
-+++ b/pkgs/os-specific/bsd/openbsd/pkgs/libagentx.nix
-@@ -0,0 +1,13 @@
-+{ lib, mkDerivation }:
-+mkDerivation {
-+  path = "lib/libagentx";
++++ b/pkgs/os-specific/bsd/openbsd/pkgs/snmpd_metrics.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  mkDerivation,
++  libagentx,
++  libevent,
++  libkvm,
++}:
 +
-+  preIncludes = ''
-+    mkdir -p "$out/include"
-+  '';
++mkDerivation {
++  path = "libexec/snmpd/snmpd_metrics";
++
++  buildInputs = [
++    libagentx
++    libevent
++    libkvm
++  ];
++
++  makeFlags = [
++    "BINDIR=$(out)/libexec/snmpd"
++    "DPADD=" # The libraries come from buildInputs.
++  ];
 +
 +  meta = {
-+    description = "OpenBSD library for implementing AgentX subagents";
-+    license = lib.licenses.isc;
++    description = "OpenBSD AgentX subagent for system and network metrics";
++    license =
++      with lib.licenses;
++      AND [
++        isc
++        bsd2 # pf.c
++      ];
 +  };
 +}
