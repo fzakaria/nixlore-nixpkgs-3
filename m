@@ -1,21 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elf-tools: init at 0-unstable-2026-07-20
-Date: Sun, 20 Dec 2026 09:06:10 +0000
-Message-ID: <604994@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libplist: enable strictDeps, structuredAttrs, modernize
+Date: Sun, 20 Dec 2026 09:10:50 +0000
+Message-ID: <604997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604994
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604997
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220090610.kGPBarBl14Z-3u-uzAwNXXYixsEdjoBgfpHeWtbjw80@z>
 
-init [elf-tools](https://github.com/nunuhara/elf-tools), tools for viewing and editing file formats used in elf and Silky's games.
-
-CLI tools only for now, upstream only supports qt5 for GUI and its audio player needs some changes to work with qt6. The plan is to include the GUI later, after upstream supports qt6.
-
-Assisted-by: Claude Code (claude-opus-5-5)
+No change in CA hashes of the outputs (when cherry-picked onto master).
+Also verified the same for `libplist.override { enablePython = true; }` (`cpython` had to be moved to `nativeBuildInputs`).
 
 ## Things done
 
@@ -23,11 +19,11 @@ Assisted-by: Claude Code (claude-opus-5-5)
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -52,5 +48,5 @@ Assisted-by: Claude Code (claude-opus-5-5)
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604994
-base-commit: f18513c08710009146930c6f2b5b1da1f0142606
+GitHub: https://github.com/NixOS/nixpkgs/pull/604997
+base-commit: d6766dabcbcc73af9952eaaf4219767c5db5e93f
