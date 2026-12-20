@@ -1,19 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstyle: 0.15.3 -> 0.15.4
-Date: Sun, 20 Dec 2026 11:20:01 +0000
-Message-ID: <598227.r6429865475@nixpkgs.nixlore.dev>
-In-Reply-To: <598227@nixpkgs.nixlore.dev>
-References: <598227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roslyn-ls: 5.14.0-1.26561.8 -> 5.15.0-1.26609.1
+Date: Sun, 20 Dec 2026 11:20:17 +0000
+Message-ID: <604355.merged.1797765617@nixpkgs.nixlore.dev>
+In-Reply-To: <604355@nixpkgs.nixlore.dev>
+References: <604355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598227#pullrequestreview-6429865475
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604355
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into master as 710074af17813a15477106094e904a1532880917.
