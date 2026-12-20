@@ -1,27 +1,25 @@
-From: "jolars" <jolars@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fatou: 0.28.0 -> 1.0.1
-Date: Sun, 20 Dec 2026 20:05:56 +0000
-Message-ID: <604766.c7893631767@nixpkgs.nixlore.dev>
-In-Reply-To: <604766@nixpkgs.nixlore.dev>
-References: <604766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] backblaze-b2: 4.7.1 -> 5.0.4
+Date: Sun, 20 Dec 2026 20:06:08 +0000
+Message-ID: <605180.c7893635158@nixpkgs.nixlore.dev>
+In-Reply-To: <605180@nixpkgs.nixlore.dev>
+References: <605180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604766#issuecomment-7893631767
-X-GitHub-Login: jolars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605180#issuecomment-7893635158
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+It fails to build on staging-next
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```
 
-Command: `nixpkgs-review pr 604766`
-Commit: `6cf66d193a38ac700ac301d25098018229e869a6`
+Executing pythonMetadataCheckPhase
+No package metadata was found for backblaze-b2
+This usually means that the derivation's pname does not correspond to the project name, as found on PyPI, in pyproject.toml, or in setup.{py,cfg}.
+Use the normalized name for the derivation's pname and its attribute name in python3Packages.
+See https://packaging.python.org/en/latest/specifications/name-normalization/.
 
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- fatou
+```
