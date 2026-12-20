@@ -1,19 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wpa_supplicant: don't restart for Wi-Fi Direct group interfaces
-Date: Sun, 20 Dec 2026 17:51:59 +0000
-Message-ID: <605054.r6431629199@nixpkgs.nixlore.dev>
-In-Reply-To: <605054@nixpkgs.nixlore.dev>
-References: <605054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishMinimal: rename to fish.minimal
+Date: Sun, 20 Dec 2026 17:53:52 +0000
+Message-ID: <510353.c7891613531@nixpkgs.nixlore.dev>
+In-Reply-To: <510353@nixpkgs.nixlore.dev>
+References: <510353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605054#pullrequestreview-6431629199
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510353#issuecomment-7891613531
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks perfect, thank you for also writing a test!
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+My question was more about updating the initial intent of this PR. Regarding the bot, I don't have a strong opinion on it.
