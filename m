@@ -1,96 +1,64 @@
 From: "poz" <poz@poz.pet>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wiiudownloader-unwrapped: init at 3.3
-Date: Sun, 20 Dec 2026 18:13:58 +0000
-Message-ID: <605149.patch.244b00c405ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wiiudownloader: init at 3.3
+Date: Sun, 20 Dec 2026 18:13:59 +0000
+Message-ID: <605149.patch.e86faee231a5@nixpkgs.nixlore.dev>
 In-Reply-To: <605149@nixpkgs.nixlore.dev>
 References: <605149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605149/commits/244b00c405ed760ac810ae4bed60c5439991395b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605149/commits/e86faee231a5ff0db256aa83b5b5e5eb7eb4ddc8
 X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../wi/wiiudownloader-unwrapped/package.nix   | 71 +++++++++++++++++++
- 1 file changed, 71 insertions(+)
- create mode 100644 pkgs/by-name/wi/wiiudownloader-unwrapped/package.nix
+ pkgs/by-name/wi/wiiudownloader/package.nix | 39 ++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/wi/wiiudownloader/package.nix
 
-diff --git a/pkgs/by-name/wi/wiiudownloader-unwrapped/package.nix b/pkgs/by-name/wi/wiiudownloader-unwrapped/package.nix
+diff --git a/pkgs/by-name/wi/wiiudownloader/package.nix b/pkgs/by-name/wi/wiiudownloader/package.nix
 new file mode 100644
-index 000000000000..d88a97973166
+index 000000000000..04a80de3c534
 --- /dev/null
-+++ b/pkgs/by-name/wi/wiiudownloader-unwrapped/package.nix
-@@ -0,0 +1,71 @@
++++ b/pkgs/by-name/wi/wiiudownloader/package.nix
+@@ -0,0 +1,39 @@
 +{
-+  buildGoModule,
-+  fetchFromGitHub,
-+  gdk-pixbuf,
-+  glib,
-+  gobject-introspection,
-+  gtk4,
-+  graphene,
++  curl,
 +  lib,
-+  libadwaita,
-+  pkg-config,
-+  wrapGAppsHook4,
-+  nix-update-script,
-+  versionCheckHook,
++  makeWrapper,
++  stdenvNoCC,
++  symlinkJoin,
++  wiiudownloader-unwrapped,
 +}:
-+buildGoModule (finalAttrs: {
-+  pname = "wiiudownloader-unwrapped";
-+  version = "3.3";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Xpl0itU";
-+    repo = "WiiUDownloader";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-7Fa65cOBK229HNkZHkILzLv+2ceF2Y4HUeqTBUMw2r0=";
-+  };
-+
-+  vendorHash = "sha256-FiT+YvXdv291ACO85L3DEW5W8OK85hybVMAH6A2hCQI=";
-+
-+  modRoot = "cmd/WiiUDownloader";
-+
-+  buildInputs = [
-+    gdk-pixbuf
-+    glib
-+    gobject-introspection
-+    gtk4
-+    graphene
-+    libadwaita
-+  ];
++let
++  titlesPath =
++    if stdenvNoCC.hostPlatform.isDarwin then
++      ''"$HOME/Library/Application Support/WiiUDownloader/titles.json"''
++    else
++      ''"''${XDG_CONFIG_HOME:-$HOME/.config}/WiiUDownloader/titles.json"'';
++in
++symlinkJoin {
++  pname = "wiiudownloader";
++  inherit (wiiudownloader-unwrapped) version;
 +
 +  nativeBuildInputs = [
-+    pkg-config
-+    wrapGAppsHook4
++    # makeBinaryWrapper doesn't have --run
++    makeWrapper
 +  ];
 +
-+  postInstall = ''
-+    install -Dm644 ../../data/WiiUDownloader.svg $out/share/icons/hicolor/scalable/apps/
++  paths = [ wiiudownloader-unwrapped ];
 +
-+    ln -s $out/bin/WiiUDownloader $out/bin/wiiudownloader
++  postBuild = ''
++    wrapProgram $out/bin/WiiUDownloader --run '[ -e ${titlesPath} ] ||
++      ${lib.getExe curl} -4 --compressed -fsSL -H "User-Agent: NUSspliBuilder/2.2" \
++        "https://napi.v10lator.de/db?t=go" | '"$out"'/bin/.WiiUDownloader-wrapped_ --import-db - ||
++      echo "WiiUDownloader: could not fetch the title database" >&2'
 +  '';
 +
-+  nativeCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Cross-platform Wii U NUS downloader for Windows, macOS & Linux";
-+    homepage = "https://github.com/Xpl0itU/WiiUDownloader";
-+    changelog = "https://github.com/Xpl0itU/WiiUDownloader/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [
-+      hughobrien
-+      poz
-+    ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    mainProgram = "WiiUDownloader";
++  passthru = {
++    unwrapped = wiiudownloader-unwrapped;
 +  };
-+})
++
++  inherit (wiiudownloader-unwrapped) meta;
++}
