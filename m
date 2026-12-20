@@ -1,20 +1,27 @@
-From: "maxbrunet" <maxbrunet@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] rea: 7.1.0 -> 7.2.0
-Date: Sun, 20 Dec 2026 14:56:49 +0000
-Message-ID: <601512.c7888878375@nixpkgs.nixlore.dev>
-In-Reply-To: <601512@nixpkgs.nixlore.dev>
-References: <601512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
+Date: Sun, 20 Dec 2026 14:57:27 +0000
+Message-ID: <520196.rc4993530218@nixpkgs.nixlore.dev>
+In-Reply-To: <520196.rc4993262842@nixpkgs.nixlore.dev>
+References: <520196@nixpkgs.nixlore.dev> <520196.rc4993262842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601512#issuecomment-7888878375
-X-GitHub-Login: maxbrunet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4993530218
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220145649.IlqTNXAPo1JIP2C4tH10o54QiTm3yWtpOl9UZAFs7gw@z>
 
-> > Not sure the `$skills` output is an established pattern
-> 
-> I think this splitting is for those who just want the skills output. but they can get them from the repo.
+> diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
+> @@ -0,0 +1,132 @@
+> [...]
+> +  # tests
+> +  psutil,
+> +  pytest-asyncio,
+> +  pytestCheckHook,
+> +}:
+> +let
+> +  # the flaky tests would always crash the buildprocess because of a timeout
+> +  # thei're induce. They needed to be enabled as passthru
 
-I mean it would probably be fine (preferable?) in `$out`, the `installAgentSkills` helper installs them under `$out/share/skills/`, that's what is becoming the new standard I believe
+ok.
