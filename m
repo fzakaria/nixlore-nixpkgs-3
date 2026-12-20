@@ -9,7 +9,7 @@ X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220063511.gx_bJR6pkTBVhTLLRd4SR5d1_79PVEAY43pSlYjyQxU@z>
+Message-ID: <20261220063511.16c5SeS7Hdy9xAlliFh9Tv_ccuYh_MSeMtlscZ8rV2M@z>
 
 - **dprint-plugins: refactor plugins composition**
 - **dprint-plugins: build from source**
@@ -57,4 +57,4 @@ This should allow `nixpkgs-update` to work, I fixed the `meta.position` attribut
 
 ---
 GitHub: https://github.com/NixOS/nixpkgs/pull/604954
-base-commit: 2237b911b7c280eca9492e5087341382fff2cce1
+base-commit: 27748b90c0047314fd8dd831b553d6c313ac44ea
