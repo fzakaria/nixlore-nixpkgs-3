@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ppsspp: 2.0 -> 2.0.1
-Date: Sun, 20 Dec 2026 14:37:39 +0000
-Message-ID: <605079.patch.1e960050a6c2@nixpkgs.nixlore.dev>
-In-Reply-To: <605079@nixpkgs.nixlore.dev>
-References: <605079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gameconf: init at version 1.0.0
+Date: Sun, 20 Dec 2026 14:38:49 +0000
+Message-ID: <545202.r6430739043@nixpkgs.nixlore.dev>
+In-Reply-To: <545202@nixpkgs.nixlore.dev>
+References: <545202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605079/commits/1e960050a6c273bdcbf0f28359aebfef39e8eb23
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545202#pullrequestreview-6430739043
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pp/ppsspp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/pp/ppsspp/package.nix b/pkgs/by-name/pp/ppsspp/package.nix
-index f69ec917b5da..82a99e426bbf 100644
---- a/pkgs/by-name/pp/ppsspp/package.nix
-+++ b/pkgs/by-name/pp/ppsspp/package.nix
-@@ -28,14 +28,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ppsspp";
--  version = "2.0";
-+  version = "2.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "hrydgard";
-     repo = "ppsspp";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-xRaFRH1BvMO3gMxl6u0Baa0wDX4CUI2L+XsWSmB8oTE=";
-+    hash = "sha256-zX4kR2D/qOr5VlIUFkCU7YgpLBu4TOiSktLWB6YbApY=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
