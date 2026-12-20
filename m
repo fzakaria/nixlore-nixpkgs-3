@@ -1,58 +1,60 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/4]_displaycal:_3.9.19_=E2=86=92_3.10.1?=
-Date: Sun, 20 Dec 2026 16:56:43 +0000
-Message-ID: <605121@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pythonPackages.pyside6-essentials: init
+Date: Sun, 20 Dec 2026 16:56:46 +0000
+Message-ID: <605121.patch.12267d34f6e6@nixpkgs.nixlore.dev>
+In-Reply-To: <605121@nixpkgs.nixlore.dev>
+References: <605121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605121/commits/12267d34f6e683ef7b7c34dc5805c9ccfd27455f
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220165643.pc16qvbCkDlL02KNE3NTpyVOh-Ww0T5byBblySzk0W4@z>
-
-This version has an experimental Qt backend which appears to be the future, but I did not test it.
-
-I would urge someone that understands Python & Qt better to open a follow up merge request.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
+Message-ID: <20261220165646.ECB4xq-TLpBxqCdSgatqSvuZt9JdCQVbWp3PE4XYi-M@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605121
-base-commit: 5606428585071069beb163dd1449ae47c02c4309
+ .../pyside6-essentials/default.nix            | 20 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyside6-essentials/default.nix
+
+diff --git a/pkgs/development/python-modules/pyside6-essentials/default.nix b/pkgs/development/python-modules/pyside6-essentials/default.nix
+new file mode 100644
+index 000000000000..47d72805dda4
+--- /dev/null
++++ b/pkgs/development/python-modules/pyside6-essentials/default.nix
+@@ -0,0 +1,20 @@
++{
++  mkPythonMetaPackage,
++  pyside6,
++}:
++
++mkPythonMetaPackage {
++  pname = "pyside6-essentials";
++  inherit (pyside6) version;
++  dependencies = [ pyside6 ];
++  meta = {
++    description = "Python bindings for Qt (essentials meta package)";
++    inherit (pyside6.meta)
++      homepage
++      changelog
++      license
++      platforms
++      ;
++    maintainers = [ ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 00cf4bbc65b3..3d24da853953 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16652,6 +16652,8 @@ self: super: with self; {
+     callPackage ../development/python-modules/pyside6 { inherit (pkgs) cmake ninja; }
+   );
+ 
++  pyside6-essentials = callPackage ../development/python-modules/pyside6-essentials { };
++
+   pyside6-qtads = callPackage ../development/python-modules/pyside6-qtads { };
+ 
+   pysigma = callPackage ../development/python-modules/pysigma { };
