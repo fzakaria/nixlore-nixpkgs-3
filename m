@@ -1,31 +1,28 @@
-From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/prometheus/exporters/podman: add collector.diskUsage option
-Date: Sun, 20 Dec 2026 16:42:43 +0000
-Message-ID: <605118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libwiipy: init at 0.6.0
+Date: Sun, 20 Dec 2026 16:54:36 +0000
+Message-ID: <605120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605118
-X-GitHub-Login: Chaostheorie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605120
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220164243.XszVNAwpu3IYJdu7ZsLswnM3NM3HOpyJ0L964ajSonY@z>
-
-Expose the exporter's `--collector.disk-usage` flag, this flag was introduced in 2.1.0. Follow up to #604917.
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -48,5 +45,5 @@ Expose the exporter's `--collector.disk-usage` flag, this flag was introduced in
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605118
-base-commit: 61bf3c876dda026c0ce507b50814819b6ad9b3b4
+GitHub: https://github.com/NixOS/nixpkgs/pull/605120
+base-commit: 57b61039571b1ef67fd912ce907c1bd0bb85a478
