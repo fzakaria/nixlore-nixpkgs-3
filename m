@@ -1,17 +1,16 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "adam-stamand" <adam-stamand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] xilinx-bootgen: xilinx_v2024.2 -> xilinx_v2026.2
-Date: Sun, 20 Dec 2026 17:34:53 +0000
-Message-ID: <604940.rc4994170937@nixpkgs.nixlore.dev>
-In-Reply-To: <604940.patch.3c4b271b908d@nixpkgs.nixlore.dev>
-References: <604940@nixpkgs.nixlore.dev> <604940.patch.3c4b271b908d@nixpkgs.nixlore.dev>
+Date: Sun, 20 Dec 2026 18:24:37 +0000
+Message-ID: <604940.rc4994374304@nixpkgs.nixlore.dev>
+In-Reply-To: <604940.rc4994170937@nixpkgs.nixlore.dev>
+References: <604940@nixpkgs.nixlore.dev> <604940.rc4994170937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604940#discussion_r4994170937
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604940#discussion_r4994374304
+X-GitHub-Login: adam-stamand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220173453.DjtpYwL4Nuub1I3o2RpdWLk4HYk6QwFmP_4N0ftYS3E@z>
 
 > diff --git a/pkgs/by-name/xi/xilinx-bootgen/package.nix b/pkgs/by-name/xi/xilinx-bootgen/package.nix
 > @@ -8,27 +8,27 @@
@@ -25,4 +24,4 @@ Message-ID: <20261220173453.DjtpYwL4Nuub1I3o2RpdWLk4HYk6QwFmP_4N0ftYS3E@z>
 >  
 >    installPhase = ''
 
-While we're at it, can we add `runHook` here for pre and post install?
+Good call out, done!
