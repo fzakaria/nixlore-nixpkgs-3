@@ -1,83 +1,53 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "kraftnix" <kraftnix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dprint-plugins: update plugins and build from source
-Date: Sun, 20 Dec 2026 07:21:54 +0000
-Message-ID: <604954.c7882542561@nixpkgs.nixlore.dev>
-In-Reply-To: <604954@nixpkgs.nixlore.dev>
-References: <604954@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] electron-mail: 5.3.10 -> 5.3.11
+Date: Sun, 20 Dec 2026 07:23:02 +0000
+Message-ID: <604959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604954#issuecomment-7882542561
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604959
+X-GitHub-Login: kraftnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Fixes problems with "Something went wrong" since 2026-12-15.
+Release: [v5.3.11](https://github.com/vladimiry/ElectronMail/releases/tag/v5.3.11)
+Diff: [vladimiry/ElectronMail@v5.3.10...v5.3.11](https://github.com/vladimiry/ElectronMail/compare/v5.3.10...v5.3.11)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`fb23530`](https://github.com/Defelo/nixpkgs-review-gha/commit/fb23530a0534e3b0430db458a0c774c3b2b4511c))
+## Things done
 
-Command: `nixpkgs-review pr 604954`
-Commit: [`75c2b96b652ddae76229fef7cfe8a88703c48d41`](https://github.com/NixOS/nixpkgs/commit/75c2b96b652ddae76229fef7cfe8a88703c48d41) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/75c2b96b652ddae76229fef7cfe8a88703c48d41..pull/604954/head))
-Merge: [`be39f2afd34bd002bd70b4cf1996593109269cfb`](https://github.com/NixOS/nixpkgs/commit/be39f2afd34bd002bd70b4cf1996593109269cfb)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/50591922368/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- dprint-plugins.dprint-plugin-biome
-- dprint-plugins.dprint-plugin-jupyter
-- dprint-plugins.dprint-plugin-mago
-- dprint-plugins.dprint-plugin-markdown
-- dprint-plugins.dprint-plugin-oxc
-- dprint-plugins.dprint-plugin-ruff
-- dprint-plugins.dprint-plugin-toml
-- dprint-plugins.dprint-plugin-typescript
-- dprint-plugins.g-plane-malva
-- dprint-plugins.g-plane-markup_fmt
-- dprint-plugins.g-plane-pretty_graphql
-- dprint-plugins.g-plane-pretty_yaml
-- dprint-plugins.dprint-plugin-json
-- dprint-plugins.dprint-plugin-dockerfile
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- dprint-plugins.dprint-plugin-dockerfile
-- dprint-plugins.dprint-plugin-jupyter
-- dprint-plugins.dprint-plugin-mago
-- dprint-plugins.dprint-plugin-markdown
-- dprint-plugins.dprint-plugin-oxc
-- dprint-plugins.dprint-plugin-json
-- dprint-plugins.dprint-plugin-toml
-- dprint-plugins.dprint-plugin-typescript
-- dprint-plugins.g-plane-malva
-- dprint-plugins.g-plane-markup_fmt
-- dprint-plugins.g-plane-pretty_graphql
-- dprint-plugins.g-plane-pretty_yaml
-- dprint-plugins.dprint-plugin-ruff
-- dprint-plugins.dprint-plugin-biome
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 14 packages built:
-
-- dprint-plugins.dprint-plugin-biome
-- dprint-plugins.dprint-plugin-dockerfile
-- dprint-plugins.dprint-plugin-json
-- dprint-plugins.dprint-plugin-jupyter
-- dprint-plugins.dprint-plugin-mago
-- dprint-plugins.dprint-plugin-markdown
-- dprint-plugins.dprint-plugin-oxc
-- dprint-plugins.dprint-plugin-ruff
-- dprint-plugins.dprint-plugin-toml
-- dprint-plugins.dprint-plugin-typescript
-- dprint-plugins.g-plane-malva
-- dprint-plugins.g-plane-markup_fmt
-- dprint-plugins.g-plane-pretty_graphql
-- dprint-plugins.g-plane-pretty_yaml
+GitHub: https://github.com/NixOS/nixpkgs/pull/604959
+base-commit: 00e2add43aaa5034640825c4779ab8d32b4f5819
