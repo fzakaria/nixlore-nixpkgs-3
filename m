@@ -1,15 +1,15 @@
-From: "maxbrunet" <maxbrunet@users.noreply.github.com>
+From: "VlaDexa" <VlaDexa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] rea: 7.1.0 -> 7.2.0
-Date: Sun, 20 Dec 2026 14:42:39 +0000
-Message-ID: <601512.c7888664790@nixpkgs.nixlore.dev>
-In-Reply-To: <601512@nixpkgs.nixlore.dev>
-References: <601512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.40.22 -> 0.40.25
+Date: Sun, 20 Dec 2026 14:42:43 +0000
+Message-ID: <604822.c7888665979@nixpkgs.nixlore.dev>
+In-Reply-To: <604822@nixpkgs.nixlore.dev>
+References: <604822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601512#issuecomment-7888664790
-X-GitHub-Login: maxbrunet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604822#issuecomment-7888665979
+X-GitHub-Login: VlaDexa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure the `$skills` output is an established pattern, but I think the standardization would be using the `installAgentSkills` helper. I would take example on #574658 which was a little more complete than what got merged in master (e.g. `installShellFiles`, missing Frida binaries error, in addition to `installAgentSkills`)
+both alpaca and llama-cpp with vulkan support (a dependency of ollama-vulkan) are broken on master
