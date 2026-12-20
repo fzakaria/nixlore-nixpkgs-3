@@ -11,9 +11,10 @@ X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220145649.IlqTNXAPo1JIP2C4tH10o54QiTm3yWtpOl9UZAFs7gw@z>
 
 > > Not sure the `$skills` output is an established pattern
 > 
 > I think this splitting is for those who just want the skills output. but they can get them from the repo.
 
-I mean it would probably be fine in `$out`, the `installAgentSkills` helper installs them under `share/skills/`, that's what is becoming the new standard I believe
+I mean it would probably be fine (preferable?) in `$out`, the `installAgentSkills` helper installs them under `$out/share/skills/`, that's what is becoming the new standard I believe
