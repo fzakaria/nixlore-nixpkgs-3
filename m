@@ -1,44 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vaultwarden.webvault: 2026.10.1+0 -> 2026.11.2+0
-Date: Sun, 20 Dec 2026 21:27:46 +0000
-Message-ID: <605225.patch.9ea85b992e73@nixpkgs.nixlore.dev>
-In-Reply-To: <605225@nixpkgs.nixlore.dev>
-References: <605225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vaultwarden: 1.37.5 -> 1.38.0
+Date: Sun, 20 Dec 2026 21:28:19 +0000
+Message-ID: <605225.rc4995101644@nixpkgs.nixlore.dev>
+In-Reply-To: <605225.patch.9ea85b992e73@nixpkgs.nixlore.dev>
+References: <605225@nixpkgs.nixlore.dev> <605225.patch.9ea85b992e73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605225/commits/9ea85b992e73e39e82bfdeaf1c571858454c9e94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605225#discussion_r4995101644
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220212819.6udyx1-gruz0bjcPI_DWeLoIXs9mCQakBANzUrhJ4mk@z>
 
-Diff: https://github.com/vaultwarden/vw_web_builds/compare/v2026.10.1+0...v2026.11.2+0
----
- pkgs/by-name/va/vaultwarden/webvault.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/va/vaultwarden/webvault.nix b/pkgs/by-name/va/vaultwarden/webvault.nix
+> @@ -10,17 +10,17 @@
+>  
+>  buildNpmPackage rec {
+>    pname = "vaultwarden-webvault";
+> -  version = "2026.10.1+0";
+> +  version = "2026.11.2+0";
 
-diff --git a/pkgs/by-name/va/vaultwarden/webvault.nix b/pkgs/by-name/va/vaultwarden/webvault.nix
-index 6e4bf17502e4..68bcda895d64 100644
---- a/pkgs/by-name/va/vaultwarden/webvault.nix
-+++ b/pkgs/by-name/va/vaultwarden/webvault.nix
-@@ -10,17 +10,17 @@
- 
- buildNpmPackage rec {
-   pname = "vaultwarden-webvault";
--  version = "2026.10.1+0";
-+  version = "2026.11.2+0";
- 
-   src = fetchFromGitHub {
-     owner = "vaultwarden";
-     repo = "vw_web_builds";
-     tag = "v${version}";
--    hash = "sha256-xsWCHYCfzpSXs0QyiUl3BDoKXE/Wy1X+ed5jtmuVWlU=";
-+    hash = "sha256-Xd/YX20zVqdd8GvMQAlCPYUhKXrM+NFEewctrCusLhE=";
-   };
- 
-   npmDepsFetcherVersion = 2;
--  npmDepsHash = "sha256-6x1qc8cVuBdvZ2W133ajYOKpUz29qda5cECmNvlS9rg=";
-+  npmDepsHash = "sha256-qvSiUTn+EJPmRB7ljT6NmGGzYvpbpiaufRHWUUpddOc=";
- 
-   nativeBuildInputs = [
-     python3
+Actually this should be https://github.com/dani-garcia/bw_web_builds/releases/tag/v2026.11.5 but that's missing from https://github.com/vaultwarden/vw_web_builds/tags.
