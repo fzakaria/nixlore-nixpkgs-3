@@ -1,18 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "justjakka" <justjakka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2026-12-12
-Date: Sun, 20 Dec 2026 12:17:25 +0000
-Message-ID: <601400.c7886537936@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdsdecomp: init at 2.7.4
+Date: Sun, 20 Dec 2026 12:17:49 +0000
+Message-ID: <605047.c7886543527@nixpkgs.nixlore.dev>
+In-Reply-To: <605047@nixpkgs.nixlore.dev>
+References: <605047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400#issuecomment-7886537936
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605047#issuecomment-7886543527
+X-GitHub-Login: justjakka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [ ] `gitlab` doesn't build anymore
-  https://hydra.nixos.org/build/357809113
-  That would become a channel blocker (except -small).
-  Maintainers: @gabyx @krav @leona-ya @talyz @yayayayaka
+most of the code was taken from godot common package.
+the package builds, but spits out a bunch of GDScript-related errors
