@@ -1,31 +1,52 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka: fix build
-Date: Sat, 26 Dec 2026 15:13:59 +0000
-Message-ID: <607305.r6515344901@nixpkgs.nixlore.dev>
-In-Reply-To: <607305@nixpkgs.nixlore.dev>
-References: <607305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] documentation-highlighter: migrate to by-name
+Date: Sun, 20 Dec 2026 20:31:38 +0000
+Message-ID: <605192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607305#pullrequestreview-6515344901
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605192
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226151359.b854J0B0lQgtQtTQsFiVQa7IgSMEVqN1wQq2wF22i0s@z>
+Message-ID: <20261220203138.B093ED-BoGhkT9F_aQLGIUWwSgbg9B1WbtufZ6uEA0Y@z>
 
-Approved.
+migrate `documentation-highlighter` to by-name
 
-This PR builds locally, and with 
+## Things done
 
-```nix
-(iosevka-comfy.comfy.overrideAttrs (old: {
-  buildPhase = builtins.replaceStrings
-    [ ''--targets ttf::"$pname" --'' ]
-    [ ''-- ttf::"$pname"'' ]
-    old.buildPhase;
-}))
-```
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-I have my system building again. nixpkgs review gha isn't working for me today, but I'm confident that this PR fixes the problem.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Reviewed-by: patka-123 <patka-123@users.noreply.github.com>
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605192
+base-commit: 9b01fd7ae0eb2c2779582e490b708112f3407a8c
