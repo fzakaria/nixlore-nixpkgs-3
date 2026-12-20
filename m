@@ -1,72 +1,58 @@
-From: "abhinav" <abhinav@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-spice: rename binary to match upstream
-Date: Sun, 20 Dec 2026 01:39:45 +0000
-Message-ID: <604896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus: 3.16.0 -> 3.17.0
+Date: Sun, 20 Dec 2026 01:39:46 +0000
+Message-ID: <604895.patch.22ea3ff2252d@nixpkgs.nixlore.dev>
+In-Reply-To: <604895@nixpkgs.nixlore.dev>
+References: <604895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604896
-X-GitHub-Login: abhinav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604895/commits/22ea3ff2252d7e58d41e8d7c4f6626fcdb69346b
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The git-spice binary was renamed from 'gs' to 'git-spice' in v0.24, and the compatibility alias 'gs' was removed in v0.25.
-
-Ref:
-
-- [0.24 release notes](https://github.com/abhinav/git-spice/blob/main/CHANGELOG.md#v0240---2026-02-22)
-- [0.25 release notes](https://github.com/abhinav/git-spice/blob/main/CHANGELOG.md#v0250---2026-04-06)
-
-This updates the git-spice derivation to the correct name for the installed binary.
-This is a breaking change, but it matches a change made upstream 8 months ago.
-```
-❯ nix shell -f . git-spice
-❯ git-spice --version
-git-spice 0.33.0
-Copyright (C) Abhinav Gupta
-  <https://github.com/abhinav/git-spice>
-This program comes with ABSOLUTELY NO WARRANTY
-This is free software, and you are welcome to redistribute it
-under certain conditions; see source for details.
-❯ which git-spice
-/nix/store/akl94pkf9njxb0c9sy3qnlk4y9a7ilaz-git-spice-0.33.0/bin/git-spice
-❯ ls /nix/store/akl94pkf9njxb0c9sy3qnlk4y9a7ilaz-git-spice-0.33.0/bin/
-git-spice
-```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604896
-base-commit: 33286a186ad038aafb0f03b2a7fbb053a736bf79
+ pkgs/by-name/pr/prometheus/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/pr/prometheus/package.nix b/pkgs/by-name/pr/prometheus/package.nix
+index c8ff9206ab9f..4d84d4df65e3 100644
+--- a/pkgs/by-name/pr/prometheus/package.nix
++++ b/pkgs/by-name/pr/prometheus/package.nix
+@@ -38,7 +38,7 @@
+ }:
+ 
+ let
+-  version = "3.16.0";
++  version = "3.17.0";
+ 
+   pname = "prometheus";
+ 
+@@ -46,7 +46,7 @@ let
+     owner = "prometheus";
+     repo = "prometheus";
+     tag = "v${version}";
+-    hash = "sha256-vkFloS1cfC3EtqT0Ta0C5SeOqcNxRyYDKtjLPU3YPT8=";
++    hash = "sha256-6KyUny1k7G5vadkgODoaPEQAymTx6L6ajCTNI0rxhDo=";
+   };
+ 
+   assets = stdenv.mkDerivation (finalAssetsAttrs: {
+@@ -65,7 +65,7 @@ let
+       inherit (finalAssetsAttrs) pname version src;
+       pnpm = pnpm_11;
+       fetcherVersion = 4;
+-      hash = "sha256-39gQDCdBq4QtEEBpZvF4h9AyQduS4lq0tgKLYe+pNUc=";
++      hash = "sha256-j6yZAYdsK76am/kwjNle+erlCREWc/K78b0i7RC+N1Y=";
+     };
+ 
+     nativeBuildInputs = [
+@@ -113,7 +113,7 @@ buildGoModule (finalAttrs: {
+     src
+     ;
+ 
+-  vendorHash = "sha256-IX7dR1SS/gPTHZ3WJQraMt35SONizf1ZRb8FIk401Ok=";
++  vendorHash = "sha256-YSsjTr/wTtbACROdhjSXXgXI8Z1KykUfu3A/9Zfeh0c=";
+ 
+   proxyVendor = true;
+ 
