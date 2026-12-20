@@ -1,28 +1,28 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/initrd: add `boot.initrd.credentials`
-Date: Sun, 20 Dec 2026 16:28:05 +0000
-Message-ID: <603760.rc4993907140@nixpkgs.nixlore.dev>
-In-Reply-To: <603760.patch.984ffd72f685@nixpkgs.nixlore.dev>
-References: <603760@nixpkgs.nixlore.dev> <603760.patch.984ffd72f685@nixpkgs.nixlore.dev>
+Date: Sun, 20 Dec 2026 16:28:49 +0000
+Message-ID: <603760.rc4993909856@nixpkgs.nixlore.dev>
+In-Reply-To: <603760.patch.8c3862a2b89b@nixpkgs.nixlore.dev>
+References: <603760@nixpkgs.nixlore.dev> <603760.patch.8c3862a2b89b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603760#discussion_r4993907140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603760#discussion_r4993909856
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220162805.WJA336G2FvwMAWtp-CvqLBMbd7cAVfhbZlwIBkqNa6k@z>
+Message-ID: <20261220162849.QJv8J_cTwbTLeSiblVkQUcfG6LExr_3TlUJyYdnDmrY@z>
 
-> diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
-> @@ -196,6 +270,75 @@ in
+> diff --git a/nixos/tests/initrd-secrets-encrypted.nix b/nixos/tests/initrd-secrets-encrypted.nix
+> @@ -0,0 +1,125 @@
 > [...]
-> +              ./secret-dropbear-key;
-> +          }
-> +        '';
-> +      };
+> +        boot.initrd.credentials.creds."/test" = secret;
+> +        # During the image build auto-initrd falls back to the null key;
+> +        # installing the bootloader at runtime with the TPM present uses TPM2.
+> +        boot.initrd.credentials.key = "auto-initrd";
 > +
-> +      key = mkOption {
-> +        default = null;
-> +        type = types.nullOr types.str;
+> +        boot.initrd.kernelModules = [ "tpm_tis" ];
+> +        boot.initrd.systemd.services.initrd-nixos-copy-secrets = {
+> +          wants = [ "tpm2.target" ];
 
-Perhaps, `types.nullOr (types.enum [ ... ])` with the types that are feasible in the initramfs? systemd-creds can theoretically take types that are feasible only in stage 2 and depends on the host.
+I don't think the test should do that, but it's a bit difficult because the key type will make these dependencies optional or mandatory. Any idea?
