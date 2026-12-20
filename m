@@ -1,41 +1,36 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "Yuriy Taraday" <yuriy@taraday.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] orion-browser: 151 -> 154
-Date: Sun, 20 Dec 2026 15:21:02 +0000
-Message-ID: <605086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] orion-browser: 151 -> 155
+Date: Sun, 20 Dec 2026 15:21:03 +0000
+Message-ID: <605086.patch.11cbf7fde6fe@nixpkgs.nixlore.dev>
+In-Reply-To: <605086@nixpkgs.nixlore.dev>
+References: <605086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605086/commits/11cbf7fde6feb698a76295bad948c3c90de548ef
 X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220152102.ru0btphvnpCYC4bPtZoGoebXh6zmgirOYJ3A8oBNaIw@z>
-
-Release notes: https://orionbrowser.com/updates/orion-release-notes#macos-orion-1-1-5-154
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605086
-base-commit: 734a41bf0eeb2b44cdcf9dc9a5a4821d05bcdbcd
+ pkgs/by-name/or/orion-browser/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/or/orion-browser/package.nix b/pkgs/by-name/or/orion-browser/package.nix
+index 0a6bf469d4c4..0900bf2b0f38 100644
+--- a/pkgs/by-name/or/orion-browser/package.nix
++++ b/pkgs/by-name/or/orion-browser/package.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "orion-browser";
+-  version = "151";
++  version = "155";
+ 
+   src = fetchurl {
+     url = "https://cdn.kagi.com/updates/26_0/${finalAttrs.version}.zip";
+-    hash = "sha256-d6Va5mwN+ulAaFbo4dIKENzQammRdfkFnqOV2zmPgQA=";
++    hash = "sha256-Vg0KHABxDQINAHIlGbpYy89mPb9EfU8lAYVAQYGtR1M=";
+   };
+ 
+   strictDeps = true;
