@@ -11,12 +11,13 @@ X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220194007.CdrLE1UTZ9fCPzGSUegpZRl1m-zvLEqPkbq5LNy5oOk@z>
 
 > `pnpm-mirror` shouldn't belong to [@Scrumplex](https://github.com/Scrumplex)
 
 I agree that long-term it'd be nice to see other maintainers and/or transfer to an org, but I don't think that blocks initial adoption.
 
-If you're currently the sole maintainer, it is fine for it to be on your GH account. If it is simple, well maintained, and has a clear use-case (`fetchPnpmCache`), then it fits the normal criteria for packaging/using within nixpkgs.
+If you're currently the sole maintainer, it is fine for it to be on your GH account. If it is simple, well maintained, and has a clear use-case (`fetchPnpmCache`), then it fits the [normal criteria](https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package) for packaging/using within nixpkgs.
 
 Even in a worst-case scenario where you and your account become inactive, that still doesn't block nixpkgs as we can switch the nixpkgs package to any well-maintained upstream (including a fork).
 
