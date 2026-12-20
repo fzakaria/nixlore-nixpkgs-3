@@ -1,52 +1,50 @@
-From: "Mausimux" <Mausimux@users.noreply.github.com>
+From: "Mausimux" <56847436+Mausimux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] millennium: 3.7.0 -> 3.8.0
-Date: Sun, 20 Dec 2026 20:35:11 +0000
-Message-ID: <605196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] millennium: 3.7.0 -> 3.8.0
+Date: Sun, 20 Dec 2026 20:35:12 +0000
+Message-ID: <605196.patch.e4e34e5e7544@nixpkgs.nixlore.dev>
+In-Reply-To: <605196@nixpkgs.nixlore.dev>
+References: <605196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605196/commits/e4e34e5e7544947fc156bd04e854b527f26459ea
 X-GitHub-Login: Mausimux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220203511.tAWvFsHcvCy6tAOxGxOgTsNrm_VliHIyqQftzS2CSnI@z>
 
 Diff: https://github.com/SteamClientHomebrew/Millennium/compare/v3.7.0...v3.8.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605196
-base-commit: 1455adddf67584694e26692fd7a87e4c5d779219
+ pkgs/by-name/mi/millennium/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/mi/millennium/package.nix b/pkgs/by-name/mi/millennium/package.nix
+index 60396435ed2e..6d7835183ceb 100644
+--- a/pkgs/by-name/mi/millennium/package.nix
++++ b/pkgs/by-name/mi/millennium/package.nix
+@@ -30,7 +30,7 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "millennium";
+-  version = "3.7.0";
++  version = "3.8.0";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "SteamClientHomebrew";
+     repo = "Millennium";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-W7QYDRVxsAAxHIDlwDmDrpIiS3jAGiDT52vkL9Ji1pY=";
++    hash = "sha256-SOkDlY1MXYbGr9AWO0iB3zcxl4SJ6w4A8kuIazCVMMY=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -91,7 +91,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     outputHashMode = "recursive";
+     outputHashAlgo = "sha256";
+-    outputHash = "sha256-HrgEEmrBjirAkOv6v2qe3XWsNlNuCUOTbOkUfUuCRP4=";
++    outputHash = "sha256-ompgpa7qZZ/bptjXjPienQ+vLhVl6KcZc7csgLDCoCA=";
+   };
+ 
+   cargoRoot = "src/instrumentation/loopback";
