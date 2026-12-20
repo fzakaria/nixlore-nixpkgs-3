@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.numcodecs: 0.16.5 -> 0.17.1
-Date: Sun, 20 Dec 2026 11:15:17 +0000
-Message-ID: <601825.closed.1797765317@nixpkgs.nixlore.dev>
+Date: Sun, 20 Dec 2026 11:15:18 +0000
+Message-ID: <601825.reopened.1797765318@nixpkgs.nixlore.dev>
 In-Reply-To: <601825@nixpkgs.nixlore.dev>
 References: <601825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
