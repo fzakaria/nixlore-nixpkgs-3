@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] kernel updates for 2026-12-20
-Date: Sun, 20 Dec 2026 23:25:55 +0000
-Message-ID: <605255.merged.1797809155@nixpkgs.nixlore.dev>
-In-Reply-To: <605255@nixpkgs.nixlore.dev>
-References: <605255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rimstack: 1.1.0 -> 1.2.1
+Date: Sun, 20 Dec 2026 23:26:21 +0000
+Message-ID: <605222.r6433148902@nixpkgs.nixlore.dev>
+In-Reply-To: <605222@nixpkgs.nixlore.dev>
+References: <605222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605255
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605222#pullrequestreview-6433148902
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as e2f7c39b04b4a41c4d72507589171bc692d3554e.
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
