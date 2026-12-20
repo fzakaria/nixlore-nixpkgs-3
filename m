@@ -1,50 +1,140 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] man-pages: use resholve for scripts
-Date: Sun, 20 Dec 2026 18:42:48 +0000
-Message-ID: <605158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] man-pages: use resholve for scripts
+Date: Sun, 20 Dec 2026 18:42:49 +0000
+Message-ID: <605158.patch.7a92404c176b@nixpkgs.nixlore.dev>
+In-Reply-To: <605158@nixpkgs.nixlore.dev>
+References: <605158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605158/commits/7a92404c176b82662b192df1ade8973e71cf9622
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605158
-base-commit: b87fffca28fef043178c5905473482f72c08f152
+ pkgs/by-name/ma/man-pages/package.nix | 85 ++++++++++++++++++++++++---
+ 1 file changed, 78 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/ma/man-pages/package.nix b/pkgs/by-name/ma/man-pages/package.nix
+index 4ebcddbd6c43..6934244305c3 100644
+--- a/pkgs/by-name/ma/man-pages/package.nix
++++ b/pkgs/by-name/ma/man-pages/package.nix
+@@ -1,13 +1,21 @@
+ {
+   lib,
+   stdenv,
++  resholve,
+   fetchurl,
++  bash,
++  coreutils,
++  diffutils,
+   directoryListingUpdater,
+-  gawk,
++  findutils,
++  git,
++  gnugrep,
++  gnused,
+   groff,
+   man,
+-  pcre2,
+   nixosTests,
++  pcre2,
++  xdg-utils,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -35,11 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail '.so man7/groff_man.7' '.so ${lib.getMan groff}/share/man/man7/groff_man.7'
+   '';
+ 
+-  nativeInstallCheckInputs = [
+-    gawk
+-    man
+-    pcre2
+-  ];
++  nativeInstallCheckInputs = [ man ];
+ 
+   dontBuild = true;
+   enableParallelInstalling = true;
+@@ -63,6 +67,10 @@ stdenv.mkDerivation (finalAttrs: {
+     export DISTDATE="$(date --utc --date="@$SOURCE_DATE_EPOCH")"
+   '';
+ 
++  preFixup = lib.concatStringsSep "\n" (
++    map (resholve.phraseSolution "man-pages-resholved") finalAttrs.passthru.solutions
++  );
++
+   installCheckPhase = ''
+     runHook preInstallCheck
+ 
+@@ -79,6 +87,69 @@ stdenv.mkDerivation (finalAttrs: {
+     updateScript = directoryListingUpdater {
+       url = "https://www.kernel.org/pub/linux/docs/man-pages/";
+     };
++    solutions = [
++      {
++        scripts = [
++          "bin/diffman-git"
++          "bin/git-bisect-rebase--callback"
++          "bin/git-bisect-rebase--continue"
++          "bin/git-bisect-rebase--iteration"
++          "bin/git-bisect-rebase"
++          "bin/lman"
++          "bin/mansect"
++          "bin/mansectf"
++          "bin/pdfman"
++          "bin/sortman"
++        ];
++        interpreter = lib.getExe bash;
++        inputs = [
++          "bin"
++          bash
++          coreutils
++          diffutils
++          findutils
++          findutils
++          git
++          gnugrep
++          gnused
++          groff
++          man
++          pcre2
++          xdg-utils
++        ];
++        execer = [
++          "cannot:${lib.getExe git}"
++          "cannot:${lib.getExe' diffutils "diff"}"
++          "cannot:${lib.getExe' pcre2 "pcre2grep"}"
++          "cannot:${lib.getExe' xdg-utils "xdg-open"}"
++          "cannot:bin/git-bisect-rebase--continue"
++          "cannot:bin/git-bisect-rebase--iteration"
++          "cannot:bin/lman"
++          "cannot:bin/mansect"
++          "cannot:bin/sortman"
++        ];
++      }
++
++      {
++        # grepc_c and grepc_mk aren't parsable by resholve/oil.
++        # Fortunately, they don't have any external dependencies.
++        scripts = [ "bin/grepc" ];
++        interpreter = lib.getExe bash;
++        inputs = [
++          bash
++          coreutils
++          findutils
++          gnugrep
++          pcre2
++        ];
++        keep = {
++          "$x" = true;
++        };
++        execer = [
++          "cannot:${lib.getExe' pcre2 "pcre2grep"}"
++        ];
++      }
++    ];
+   };
+ 
+   meta = {
