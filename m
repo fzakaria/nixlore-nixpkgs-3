@@ -1,51 +1,68 @@
-From: "pradyuman" <pradyuman@users.noreply.github.com>
+From: "Pradyuman Vig" <me@pmn.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hasklig: 1.1 -> 1.2
-Date: Sun, 20 Dec 2026 11:57:36 +0000
-Message-ID: <605044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hasklig: 1.1 -> 1.2
+Date: Sun, 20 Dec 2026 11:57:37 +0000
+Message-ID: <605044.patch.2af3a582b6de@nixpkgs.nixlore.dev>
+In-Reply-To: <605044@nixpkgs.nixlore.dev>
+References: <605044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605044/commits/2af3a582b6de62aebe6634c39c61a4c54114cab2
 X-GitHub-Login: pradyuman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update Hasklig to 1.2 and switch to `installFonts` so the package installs both the OTF and TTF files.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605044
-base-commit: e4068fd35253feaa46c89ecfa21b88c83ed27dbf
+ pkgs/by-name/ha/hasklig/package.nix | 25 ++++++++++++++-----------
+ 1 file changed, 14 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/ha/hasklig/package.nix b/pkgs/by-name/ha/hasklig/package.nix
+index 8bdb1a962a12..1f10c9f03b91 100644
+--- a/pkgs/by-name/ha/hasklig/package.nix
++++ b/pkgs/by-name/ha/hasklig/package.nix
+@@ -2,31 +2,34 @@
+   lib,
+   stdenvNoCC,
+   fetchzip,
++  installFonts,
+ }:
+ 
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "hasklig";
+-  version = "1.1";
++  version = "1.2";
+ 
+   src = fetchzip {
+-    url = "https://github.com/i-tu/Hasklig/releases/download/${version}/Hasklig-${version}.zip";
++    url = "https://github.com/i-tu/Hasklig/releases/download/v${finalAttrs.version}/Hasklig-${finalAttrs.version}.zip";
+     stripRoot = false;
+-    hash = "sha256-jsPQtjuegMePt4tB1dZ9mq15LSxXBYwtakbq4od/sko=";
++    hash = "sha256-FiOx9yKv0+B4DBT5tzkyoz4fXfJshV5eai3uG0oGi5Y=";
+   };
+ 
+-  installPhase = ''
+-    runHook preInstall
++  nativeBuildInputs = [ installFonts ];
+ 
+-    install -m444 -Dt $out/share/fonts/opentype *.otf
+-
+-    runHook postInstall
++  preInstall = ''
++    rm -r __MACOSX
+   '';
+ 
+   meta = {
++    changelog = "https://github.com/i-tu/Hasklig/releases/tag/v${finalAttrs.version}";
+     homepage = "https://github.com/i-tu/Hasklig";
+     description = "Font with ligatures for Haskell code based off Source Code Pro";
+     license = lib.licenses.ofl;
+     platforms = lib.platforms.all;
+-    maintainers = with lib.maintainers; [ davidrusu ];
++    maintainers = with lib.maintainers; [
++      davidrusu
++      pradyuman
++    ];
+   };
+-}
++})
