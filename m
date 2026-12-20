@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiokem: 1.1.4 -> 1.1.5
-Date: Sun, 20 Dec 2026 14:50:58 +0000
-Message-ID: <605027.merged.1797778258@nixpkgs.nixlore.dev>
-In-Reply-To: <605027@nixpkgs.nixlore.dev>
-References: <605027@nixpkgs.nixlore.dev>
+Subject: Re: some gtk3 programs crash when using file picker component when on plasma desktop
+Date: Sun, 20 Dec 2026 14:52:32 +0000
+Message-ID: <149812.c7888812333@nixpkgs.nixlore.dev>
+In-Reply-To: <149812@nixpkgs.nixlore.dev>
+References: <149812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605027
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149812#issuecomment-7888812333
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e99ad3fc845fd8f50da95022e11cc21ea641d06f.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/why-is-the-tixati-package-removed/48964/20
