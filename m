@@ -1,36 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium-hsts-preload-list: 161.0.8209.2 -> 162.0.8227.1
-Date: Sun, 20 Dec 2026 00:10:35 +0000
-Message-ID: <604859.patch.db9bb39ea807@nixpkgs.nixlore.dev>
-In-Reply-To: <604859@nixpkgs.nixlore.dev>
-References: <604859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tenacity: fix darwin
+Date: Sun, 20 Dec 2026 00:11:25 +0000
+Message-ID: <604860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604859/commits/db9bb39ea8078cb3fece36364761c9180c523c60
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604860
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chromium-hsts-preload-list/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Follow-up to #604674, as the lib path we had to clean up on darwin does not exist anymore.
 
-diff --git a/pkgs/by-name/ch/chromium-hsts-preload-list/package.nix b/pkgs/by-name/ch/chromium-hsts-preload-list/package.nix
-index 17ee4b85f62c..743af5623279 100644
---- a/pkgs/by-name/ch/chromium-hsts-preload-list/package.nix
-+++ b/pkgs/by-name/ch/chromium-hsts-preload-list/package.nix
-@@ -6,11 +6,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "chromium-hsts-preload-list";
--  version = "161.0.8209.2";
-+  version = "162.0.8227.1";
- 
-   src = fetchurl {
-     url = "https://raw.github.com/chromium/chromium/${finalAttrs.version}/net/http/transport_security_state_static.json";
--    hash = "sha256-+v7QxsV4zVFXWpgIE32xJotExVsxtB3Vof8dW45HUBg=";
-+    hash = "sha256-xCU7kuhe9XedCKHMdvJl7+tmBg4f4cztaQ3hOhOaEts=";
-   };
- 
-   dontUnpack = true;
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604860
+base-commit: dc6eb5a19163df62e08ae518a251dd1142e55347
