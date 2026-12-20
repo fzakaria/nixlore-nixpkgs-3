@@ -1,34 +1,23 @@
-From: "vpayno" <vpayno@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.hpuefi-mod: install module through modules_install
-Date: Sun, 20 Dec 2026 05:53:55 +0000
-Message-ID: <604948.c7881477085@nixpkgs.nixlore.dev>
-In-Reply-To: <604948@nixpkgs.nixlore.dev>
-References: <604948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki{,-bin}: 26.09.4 -> 26.11
+Date: Sun, 20 Dec 2026 05:56:05 +0000
+Message-ID: <604505.r6428621153@nixpkgs.nixlore.dev>
+In-Reply-To: <604505@nixpkgs.nixlore.dev>
+References: <604505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604948#issuecomment-7881477085
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604505#pullrequestreview-6428621153
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I'm fairly confident that github-actions-darwin-build failure is preexisting, the github actions build environment seems to pretty consistently hit it.
 
-Command: `nixpkgs-review pr 604948`
-Commit: `74d993bd2d4c85eba67e0bc5d7ffe315ed200ecc`
+Manually testing the output anki binary, it works great for my use, and the diff looks right to me.
 
----
-### `x86_64-linux`
+Appreciate the update, and agreed that we should backport it, thanks!
 
-  ✅ 8 packages built:
-
-- linuxKernel.packages.linux_6_1.hpuefi-mod
-- linuxKernel.packages.linux_6_12.hpuefi-mod
-- linuxPackages.hpuefi-mod (linuxKernel.packages.linux_6_18.hpuefi-mod)
-- linuxKernel.packages.linux_6_6.hpuefi-mod
-- linuxPackages_latest.hpuefi-mod (linuxKernel.packages.linux_7_3.hpuefi-mod)
-- linuxPackages_xanmod.hpuefi-mod (linuxKernel.packages.linux_xanmod.hpuefi-mod)
-- linuxPackages_xanmod_latest.hpuefi-mod (linuxKernel.packages.linux_xanmod_latest.hpuefi-mod, linuxPackages_xanmod_stable.hpuefi-mod)
-- linuxPackages_zen.hpuefi-mod (linuxKernel.packages.linux_zen.hpuefi-mod)
+Reviewed-by: euank <euank@users.noreply.github.com>
