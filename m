@@ -1,36 +1,42 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "GabrielMatozo" <GabrielMatozo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rush-lyrics: 7.5.6 -> 7.6.0
-Date: Mon, 28 Dec 2026 17:40:01 +0000
-Message-ID: <608589.c8158859392@nixpkgs.nixlore.dev>
-In-Reply-To: <608589@nixpkgs.nixlore.dev>
-References: <608589@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] gronx: init at 0.4.5
+Date: Sun, 20 Dec 2026 13:43:50 +0000
+Message-ID: <605067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608589#issuecomment-8158859392
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605067
+X-GitHub-Login: GabrielMatozo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220134350.yeVXapy_9oD2JYQuFFIheJn5d4nNmXIuOUXW5XFGqxY@z>
 
-## :white_check_mark: `nixpkgs-review` result
+## Description of changes
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+Adds [`gronx`](https://github.com/GabrielMatozo/gronx) v0.4.5, a fast, safe Rust port of [`gron`](https://github.com/tomnomnom/gron): it flattens JSON into greppable assignments (`json.user.name = "Ada";`) and rebuilds JSON with `--ungron`.
 
-Command: `nixpkgs-review pr 608589`
-Commit: [`a6e40874f09ac25c781aebcc7939073a310541f6`](https://github.com/NixOS/nixpkgs/commit/a6e40874f09ac25c781aebcc7939073a310541f6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a6e40874f09ac25c781aebcc7939073a310541f6..pull/608589/head))
-Merge: [`add1fcbddb6276eac3a3a92e9a5cf353ef726b2a`](https://github.com/NixOS/nixpkgs/commit/add1fcbddb6276eac3a3a92e9a5cf353ef726b2a)
+- Drop-in CLI flags and byte-identical output with upstream gron v0.7.1 (checked in CI against a 13-document corpus plus `--ungron` round-trip)
+- `#![forbid(unsafe_code)]`, streaming flatten API, hard limits on nesting depth, array index and line length
+- ~0.9 MiB stripped core binary, ~1.1 MiB with the `completions,man` features this package enables; URL input is behind an opt-in `url` feature, so the default build pulls no TLS/HTTP dependencies
+- Installs shell completions (bash/zsh/fish), the man page, and wrapper scripts (`gronx-to-csv`, `gronx-to-yaml`, `gronx-to-toml`, `gronx-diff`, `gronx-validate`, `gronx-jq`)
 
-Triggered by @Irgendeinwer (175053643)
-Logs: https://github.com/Irgendeinwer/nixpkgs-review-gha/actions/runs/52348532174/attempts/1
+Also adds the maintainer entry for `GabrielMatozo`.
+
+The source hash was computed with `nix-prefetch-url --unpack` on the v0.4.5 release tarball (the same NAR hash `fetchFromGitHub` verifies).
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable:
+  - [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+  - [ ] Tested execution of all binary files (usually in `./result/bin/`)
+  - [ ] Tests included
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- rush-lyrics
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- rush-lyrics
+GitHub: https://github.com/NixOS/nixpkgs/pull/605067
+base-commit: 1aca7d0110f331720e7ed264a336c343bdc7913f
