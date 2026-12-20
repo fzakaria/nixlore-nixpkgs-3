@@ -1,62 +1,50 @@
-From: "steve winston" <stevewinston222@gmail.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ida-free: 9.3 -> 9.5
-Date: Sun, 20 Dec 2026 17:59:52 +0000
-Message-ID: <605143.patch.beb56147b637@nixpkgs.nixlore.dev>
-In-Reply-To: <605143@nixpkgs.nixlore.dev>
-References: <605143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] papirus-icon-theme: don't propagate icon theme dev outputs
+Date: Sun, 20 Dec 2026 18:00:18 +0000
+Message-ID: <605144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605143/commits/beb56147b637cae85acfc6b143bdb93cef61a8f2
-X-GitHub-Login: SteveWinst10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605144
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/id/ida-free/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Move the theme deps from `propagatedBuildInputs` to `buildInputs`, so that their dev outputs don't pollute the final closure. Reduces closure size 987.7 MiB -> 626.3 MiB.
 
-diff --git a/pkgs/by-name/id/ida-free/package.nix b/pkgs/by-name/id/ida-free/package.nix
-index e07daa88bb21..cb5606fd5bac 100644
---- a/pkgs/by-name/id/ida-free/package.nix
-+++ b/pkgs/by-name/id/ida-free/package.nix
-@@ -31,6 +31,7 @@
-   libsm,
-   libice,
-   libxcb,
-+  libXtst,
-   zlib,
-   hexPatches ? [ ],
-   # hexPatches: hex patterns to substitute in specified files immediately after
-@@ -52,12 +53,12 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ida-free";
--  version = "9.3";
-+  version = "9.5";
- 
-   src = requireFile {
-     name = "ida-free-pc_${lib.replaceStrings [ "." ] [ "" ] finalAttrs.version}_x64linux.run";
-     url = "https://my.hex-rays.com/dashboard/download-center/installers/release/${finalAttrs.version}/ida-free";
--    hash = "sha256-eSX6/nT9joEMs48qFq92qT8Qr25B38xy4FxxaPIOwLw=";
-+    hash = "sha256-x4KOmz6H5kSPzhcdQqywkaQxjmfCi56yasEb7LHjnIg=";
-   };
- 
-   nativeBuildInputs = [
-@@ -98,6 +99,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libxcb-render-util
-     libxcb-wm
-     libxcb-cursor
-+    libXtst
-     zlib
-   ];
-   buildInputs = finalAttrs.runtimeDependencies;
-@@ -139,7 +141,7 @@ stdenv.mkDerivation (finalAttrs: {
-     addAutoPatchelfSearchPath $IDADIR
- 
-     # Wrap the ida executable to set QT_PLUGIN_PATH
--    wrapProgram $IDADIR/ida --prefix QT_PLUGIN_PATH : $IDADIR/plugins/platforms
-+    wrapProgram $IDADIR/ida --set QT_PLUGIN_PATH "$IDADIR/plugins"
-     ln -s $IDADIR/ida $out/bin/ida
- 
-     # runtimeDependencies don't get added to non-executables, and openssl is needed
+## Things done
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605144
+base-commit: b8428d29c3fd5a1e66a3756d5c4e70de539d0246
