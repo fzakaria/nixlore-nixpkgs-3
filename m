@@ -1,18 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg-server: 21.1.25 -> 26.1.0
-Date: Fri, 18 Dec 2026 11:48:10 +0000
-Message-ID: <564859.r6409893432@nixpkgs.nixlore.dev>
-In-Reply-To: <564859@nixpkgs.nixlore.dev>
-References: <564859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [26.11] ps3-disc-dumper: 4.5.2 -> 4.6.0
+Date: Sun, 20 Dec 2026 00:31:35 +0000
+Message-ID: <604862.merged.1797726695@nixpkgs.nixlore.dev>
+In-Reply-To: <604862@nixpkgs.nixlore.dev>
+References: <604862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564859#pullrequestreview-6409893432
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604862
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218114810.dqxTQj2mRnCftSUZAFUCgo5lA87ZdhEdTENfLV6SePM@z>
 
-Approved.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Merged into release-26.11 as 7f6d1f83ee235f71612a7335cc1637d6e896be8b.
