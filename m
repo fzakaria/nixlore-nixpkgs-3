@@ -1,50 +1,24 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] k3s: update all packages
-Date: Sun, 20 Dec 2026 20:41:45 +0000
-Message-ID: <605188.c7894178740@nixpkgs.nixlore.dev>
-In-Reply-To: <605188@nixpkgs.nixlore.dev>
-References: <605188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] openttd-jgrpp: 0.73.5 -> 0.74.0
+Date: Sun, 20 Dec 2026 20:42:12 +0000
+Message-ID: <605198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605188#issuecomment-7894178740
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605198
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #602316.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 605188 --additional-package nixosTests.k3s.all`
-Commit: `4f242d9de67fb6f56f980b96d7e4bfc85feefde5`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 18 tests built:
-
-- nixosTests.k3s.all.auto-deploy-k3s_1_37
-- nixosTests.k3s.all.auto-deploy-k3s_1_36
-- nixosTests.k3s.all.auto-deploy-k3s_1_35
-- nixosTests.k3s.all.configuration-k3s_1_35
-- nixosTests.k3s.all.configuration-k3s_1_36
-- nixosTests.k3s.all.configuration-k3s_1_37
-- nixosTests.k3s.all.etcd-k3s_1_35
-- nixosTests.k3s.all.etcd-k3s_1_37
-- nixosTests.k3s.all.etcd-k3s_1_36
-- nixosTests.k3s.all.image-upgrade-k3s_1_35
-- nixosTests.k3s.all.image-upgrade-k3s_1_36
-- nixosTests.k3s.all.image-upgrade-k3s_1_37
-- nixosTests.k3s.all.single-node-k3s_1_35
-- nixosTests.k3s.all.single-node-k3s_1_36
-- nixosTests.k3s.all.single-node-k3s_1_37
-- nixosTests.k3s.all.multi-node-k3s_1_35
-- nixosTests.k3s.all.multi-node-k3s_1_36
-- nixosTests.k3s.all.multi-node-k3s_1_37
-
-  ✅ 3 packages built:
-
-- k3s (k3s_1_36)
-- k3s_1_37
-- k3s_1_35
+GitHub: https://github.com/NixOS/nixpkgs/pull/605198
+base-commit: ecaec28c233f6b954d2a7b2d28e6b78593bc404e
