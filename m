@@ -1,51 +1,49 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "python3Packages.jaraco-path: avoid rebuilds on non-darwin platforms"
-Date: Sun, 20 Dec 2026 00:15:26 +0000
-Message-ID: <604864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "python3Packages.jaraco-path: avoid rebuilds on non-darwin platforms"
+Date: Sun, 20 Dec 2026 00:15:27 +0000
+Message-ID: <604864.patch.8e8b3ac14078@nixpkgs.nixlore.dev>
+In-Reply-To: <604864@nixpkgs.nixlore.dev>
+References: <604864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604864/commits/8e8b3ac14078b7bd8c8a6a2794cbfed4a78dffa5
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This reverts commit b20f8bfbe7546d4bbabf32f4a4a0bb85d7f694dd.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604864
-base-commit: a21275e745b4220333427e68f76b3994a39123ee
+ .../python-modules/jaraco-path/default.nix           | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jaraco-path/default.nix b/pkgs/development/python-modules/jaraco-path/default.nix
+index c849c161a920..990cead42bab 100644
+--- a/pkgs/development/python-modules/jaraco-path/default.nix
++++ b/pkgs/development/python-modules/jaraco-path/default.nix
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+ 
+   # Depend on pyobjc-framework-Cocoa on macOS
+   # https://github.com/jaraco/jaraco.path/pull/10
+-  patches = lib.optionals stdenv.hostPlatform.isDarwin [
++  patches = [
+     ./darwin-pyobjc-framework-Cocoa.patch
+   ];
+ 
+@@ -38,13 +38,9 @@ buildPythonPackage rec {
+ 
+   # test_is_hidden_Darwin assumes ~/Library exists and is hidden, which is not
+   # true in the Nix build sandbox.
+-  disabledTests =
+-    if stdenv.hostPlatform.isDarwin then
+-      [
+-        "test_is_hidden_Darwin"
+-      ]
+-    else
+-      null;
++  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
++    "test_is_hidden_Darwin"
++  ];
+ 
+   meta = {
+     changelog = "https://github.com/jaraco/jaraco.path/blob/${src.tag}/NEWS.rst";
