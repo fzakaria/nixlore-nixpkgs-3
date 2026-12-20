@@ -1,15 +1,15 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add missing licenses
+Subject: Re: [PATCH 0/1] libretro.nestopia: 0-unstable-2026-11-30 -> 0-unstable-2026-12-13
 Date: Sun, 20 Dec 2026 16:26:07 +0000
-Message-ID: <43716.c7890264735@nixpkgs.nixlore.dev>
-In-Reply-To: <43716@nixpkgs.nixlore.dev>
-References: <43716@nixpkgs.nixlore.dev>
+Message-ID: <604343.c7890264531@nixpkgs.nixlore.dev>
+In-Reply-To: <604343@nixpkgs.nixlore.dev>
+References: <604343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43716#issuecomment-7890264735
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604343#issuecomment-7890264531
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How were these lists generated? (could any of them be updated?)
+@NixOS/nixpkgs-merge-bot merge
