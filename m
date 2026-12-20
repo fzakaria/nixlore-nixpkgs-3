@@ -1,96 +1,57 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "flaviut" <flaviut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] octa-sine: init at 0.9.1
-Date: Sat, 19 Dec 2026 21:44:10 +0000
-Message-ID: <604812.patch.07d05df3b8eb@nixpkgs.nixlore.dev>
-In-Reply-To: <604812@nixpkgs.nixlore.dev>
-References: <604812@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clion,rider: 2026.2.* -> 2026.3.2
+Date: Sun, 20 Dec 2026 17:12:53 +0000
+Message-ID: <605129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604812/commits/07d05df3b8eb422c964e54d2a5523faa2137e536
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605129
+X-GitHub-Login: flaviut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220171253.Y9dkG7uk98ZdpwX7TgBnPVs7p4Usae1APjzXTD-w_DM@z>
+
+Adds the dependencies required for the new, updated, libmsalruntime.so.
+
+Fixes: #590447
+Changelog: https://youtrack.jetbrains.com/articles/CPP-A-230654586
+Changelog: https://youtrack.jetbrains.com/articles/DOTNET-A-457/Rider-2026.3.2-release-notes
+Assisted-by: Pi (openai/gpt-6.3-astra)
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/oc/octa-sine/package.nix | 71 +++++++++++++++++++++++++++
- 1 file changed, 71 insertions(+)
- create mode 100644 pkgs/by-name/oc/octa-sine/package.nix
-
-diff --git a/pkgs/by-name/oc/octa-sine/package.nix b/pkgs/by-name/oc/octa-sine/package.nix
-new file mode 100644
-index 000000000000..7c8bb6730925
---- /dev/null
-+++ b/pkgs/by-name/oc/octa-sine/package.nix
-@@ -0,0 +1,71 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  stdenv,
-+  python3,
-+  libxcb-wm,
-+  libxkbcommon,
-+  vulkan-loader,
-+  libGL,
-+  libx11,
-+  libxcb,
-+  libxcursor,
-+  wayland,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "octa-sine";
-+  version = "0.9.1";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "greatest-ape";
-+    repo = "OctaSine";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Vr1L5B7dF0pJieE/Zww/T6XbZadWMK5Fdq66qRfQFF0=";
-+  };
-+
-+  cargoHash = "sha256-I+iZxngM8o4BIzjpowjf8l2m6MSY/NSSOd4TcYFjrIc=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    python3
-+  ];
-+
-+  buildInputs = [
-+    libxcb-wm
-+    libxkbcommon
-+    vulkan-loader
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    libGL
-+    libx11
-+    libxcb
-+    libxcursor
-+    wayland
-+  ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Frequency modulation synthesizer plugin (VST2, CLAP). Runs on macOS, Windows and Linux";
-+    homepage = "https://github.com/greatest-ape/OctaSine";
-+    changelog = "https://github.com/greatest-ape/OctaSine/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ drupol ];
-+    mainProgram = "octasine-cli";
-+    # `octasine-cli/src/plot.rs` (enabled by the default `plot` feature)
-+    # unconditionally references x86_64-only SIMD types (`Sse2PackedDouble`,
-+    # `AvxPackedDouble`), causing builds to fail on non-x86_64 platforms.
-+    platforms = [ "x86_64-linux" ];
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/605129
+base-commit: 1d03a9af206335a664b5d1e9fa228cf7665e9332
