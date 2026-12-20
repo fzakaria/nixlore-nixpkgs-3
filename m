@@ -1,41 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tkyanko" <tkyanko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _1password-cli: 2.43.0 -> 2.44.0
-Date: Sun, 20 Dec 2026 04:41:17 +0000
-Message-ID: <604939.patch.357363d2a42f@nixpkgs.nixlore.dev>
-In-Reply-To: <604939@nixpkgs.nixlore.dev>
-References: <604939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jolt-physics: Use `apple-sdk_15` as build input
+Date: Sun, 20 Dec 2026 04:27:20 +0000
+Message-ID: <604936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604939/commits/357363d2a42fea24ce46ae5191bce8e15087996b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604936
+X-GitHub-Login: tkyanko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220042720.OyNnGe1b8rexgDP4u-t-5aJjYOqfODQgYt-PV37g9bY@z>
+
+This PR adds `apple-sdk_15` as a build input for `jolt-physics`, as it now uses features not available in SDK 14 (e.g. `MTLPipelineOptionBindingInfo`). This is intended to fix the build failure reported in #602478. Some build targets that are not installed are also removed, as they rely on the Metal compiler that is included in Xcode, and not available via `nixpkgs`.
+
+## Things done
+
+- Add `apple-sdk_15` as a build input to `jolt-physics`. This is only included for `Darwin` builds.
+- Disable the "samples" and "viewer" CMake targets when built for Darwin, as they require the Metal compiler that is only available from Xcode. As these are not installed by the derivation, this change should have no impact on users. To be safe, however, they are only disabled on Darwin, so Linux builds are not impacted.
+
+NOTE: This PR contains work that was developed using an AI tool for debugging and some initial code generation, but the final code, comments, and documentation have been significantly edited or written by hand.
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
 
 ---
- pkgs/by-name/_1/_1password-cli/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/_1/_1password-cli/package.nix b/pkgs/by-name/_1/_1password-cli/package.nix
-index 59ea2c8d50ea..c11725a94a10 100644
---- a/pkgs/by-name/_1/_1password-cli/package.nix
-+++ b/pkgs/by-name/_1/_1password-cli/package.nix
-@@ -24,13 +24,13 @@ let
-     if extension == "zip" then fetchzip args else fetchurl args;
- 
-   pname = "1password-cli";
--  version = "2.43.0";
-+  version = "2.44.0";
-   sources = {
--    aarch64-linux = fetch "linux_arm64" "sha256-7RdPLh0XNsnusIFDFtS0voYbOmbPzik+pMppSflgh2E=" "zip";
--    i686-linux = fetch "linux_386" "sha256-JDp4JFpNv/zZSpzrPZ3K2HoA8/RJHfpDHrkgjneazZM=" "zip";
--    x86_64-linux = fetch "linux_amd64" "sha256-FZMuZKEAhcE/3bY1xhvi8isl/FtRvccihJek9XdjbYs=" "zip";
-+    aarch64-linux = fetch "linux_arm64" "sha256-OfOC3xGT99UGzXrN1yP4Qk46Wp6a1fp9YlMlglUcV+I=" "zip";
-+    i686-linux = fetch "linux_386" "sha256-SYL4eo7eg3DRuGzhlo1T3Uht2bX0ArF5i6hykoPgdaQ=" "zip";
-+    x86_64-linux = fetch "linux_amd64" "sha256-D8G8+2TH785JZ0GXLrr+QqO0r/X3Qgt1PKv1kEQl6Es=" "zip";
-     aarch64-darwin =
--      fetch "apple_universal" "sha256-kXLAKVtulA6cmXMtheNGD8nOtCDzHLO+d6osMzVty04="
-+      fetch "apple_universal" "sha256-O+0PmcDcK6fZlc8JfdiImz9WCe/vsbERMAvouDYBp1w="
-         "pkg";
-   };
-   platforms = builtins.attrNames sources;
+GitHub: https://github.com/NixOS/nixpkgs/pull/604936
+base-commit: 333458edb823bd5aa25a13b7f7ddacad64da5563
