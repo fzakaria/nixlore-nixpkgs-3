@@ -1,61 +1,55 @@
 From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] futo-restic-proxy: init at 1.35.1
-Date: Sun, 20 Dec 2026 02:00:33 +0000
-Message-ID: <604904.patch.914c436f475b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] futo-restic: init at 0.20.0+futo.3
+Date: Sun, 20 Dec 2026 02:00:34 +0000
+Message-ID: <604904.patch.0090f6db6cef@nixpkgs.nixlore.dev>
 In-Reply-To: <604904@nixpkgs.nixlore.dev>
 References: <604904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604904/commits/914c436f475b33702459ec79b94808be4762123a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604904/commits/0090f6db6cef8bd8163ef194ced69a1fa3f8ccb9
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fu/futo-restic-proxy/package.nix | 36 +++++++++++++++++++
- 1 file changed, 36 insertions(+)
- create mode 100644 pkgs/by-name/fu/futo-restic-proxy/package.nix
+ pkgs/by-name/re/restic/futo-restic.nix | 16 ++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/by-name/re/restic/futo-restic.nix
 
-diff --git a/pkgs/by-name/fu/futo-restic-proxy/package.nix b/pkgs/by-name/fu/futo-restic-proxy/package.nix
+diff --git a/pkgs/by-name/re/restic/futo-restic.nix b/pkgs/by-name/re/restic/futo-restic.nix
 new file mode 100644
-index 000000000000..0bd36bbb8237
+index 000000000000..faa60d9d5eb9
 --- /dev/null
-+++ b/pkgs/by-name/fu/futo-restic-proxy/package.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/by-name/re/restic/futo-restic.nix
+@@ -0,0 +1,16 @@
 +{
-+  lib,
-+  buildGoModule,
 +  fetchFromGitHub,
++  lib,
++  restic,
++  ...
 +}:
-+buildGoModule (finalAttrs: {
-+  pname = "futo-restic-proxy";
-+  version = "1.35.1";
-+
++restic.overrideAttrs (_: {
++  version = "0.20.0+futo.3";
 +  src = fetchFromGitHub {
 +    owner = "futo-org";
-+    repo = "backups";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-zfNwKIS85tZNRFIxa3rX9cDZhAv5ZL5JYQxeJdp9gnU=";
++    repo = "restic";
++    rev = "194ce8411d68489dfa8122e80a6a263556c8c49a";
++    hash = "sha256-jARGKf9qGbMEH8Y2tQPpGqtXEP67dG0qeegeuOLbFlE=";
 +  };
-+
-+  sourceRoot = "${finalAttrs.src.name}/packages/restic-proxy";
-+
-+  __structuredAttrs = true;
-+
-+  vendorHash = "sha256-Dulv8nGUTPN+kcNTEQNFK0AbIzR+SeF+MP+sHscOHA0=";
-+
-+  env.CGO_ENABLED = "0";
-+
-+  meta = {
-+    homepage = "https://github.com/futo-org/backups";
-+    changelog = "https://github.com/futo-org/backups/releases/tag/${finalAttrs.src.tag}";
-+    description = "FUTO Backups is a multi-tenant backup service";
-+    platforms = with lib.platforms; linux ++ darwin;
-+    license = lib.licenses.sfl;
-+    maintainers = with lib.maintainers; [
-+      tebriel
-+    ];
-+    mainProgram = "restic-proxy";
-+  };
++  vendorHash = "sha256-0X3DE/thqkDe0dKLboz9YrN5xTMwroovEbmjq2PNyek=";
 +})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 564f79099b3a..d628e709c252 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6967,6 +6967,8 @@ with pkgs;
+       fusePackages.fuse_3
+   );
+ 
++  futo-restic = callPackage ../by-name/re/restic/futo-restic.nix { };
++
+   gpm-ncurses = gpm.override { withNcurses = true; };
+ 
+   btop-cuda = btop.override { cudaSupport = true; };
