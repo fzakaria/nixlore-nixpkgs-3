@@ -1,12 +1,12 @@
 From: "Thomas Kyanko" <tkyanko@tkyanko.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fix: Add apple-sdk-15 as build input and ignore optional targets that require the metal compiler
+Subject: [PATCH 1/1] jolt-physics: Add apple-sdk-15 as build input and ignore optional targets that require the metal compiler
 Date: Sun, 20 Dec 2026 04:27:21 +0000
-Message-ID: <604936.patch.edca87707033@nixpkgs.nixlore.dev>
+Message-ID: <604936.patch.09889cb61870@nixpkgs.nixlore.dev>
 In-Reply-To: <604936@nixpkgs.nixlore.dev>
 References: <604936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604936/commits/edca877070334dc5605ff29a6771f0186c032233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604936/commits/09889cb61870c69cce54ebe7b6b6bbbf0e253804
 X-GitHub-Login: tkyanko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
