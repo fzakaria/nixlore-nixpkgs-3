@@ -1,52 +1,42 @@
-From: "gquetel" <gquetel@users.noreply.github.com>
+From: "GabrielMatozo" <GabrielMatozo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.{mlflow,mlflow-skinny,mlflow-tracing}: 3.18.1 -> 3.19.0
-Date: Tue, 22 Dec 2026 11:12:50 +0000
-Message-ID: <605947.c7948504012@nixpkgs.nixlore.dev>
-In-Reply-To: <605947@nixpkgs.nixlore.dev>
-References: <605947@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gronx: init at 0.4.1
+Date: Sun, 20 Dec 2026 13:43:50 +0000
+Message-ID: <605067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605947#issuecomment-7948504012
-X-GitHub-Login: gquetel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605067
+X-GitHub-Login: GabrielMatozo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220134350.zdP7sGFspnJ1Cm1b4tRv-UtCzpewm38D9fF5i0AK85U@z>
 
-## `nixpkgs-review` result
+## Description of changes
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Adds [`gronx`](https://github.com/GabrielMatozo/gronx) v0.4.1, a fast, safe Rust port of [`gron`](https://github.com/tomnomnom/gron): it flattens JSON into greppable assignments (`json.user.name = "Ada";`) and rebuilds JSON with `--ungron`.
 
-Command: `nixpkgs-review pr 605947`
-Commit: `06114ba1cfccb3c268fd5f51f80be8481f4d3f7c`
+- Drop-in CLI flags and byte-identical output with upstream gron v0.7.1 (checked in CI against a 13-document corpus plus `--ungron` round-trip)
+- `#![forbid(unsafe_code)]`, streaming flatten API, hard limits on nesting depth, array index and line length
+- ~0.9 MiB stripped core binary, ~1.1 MiB with the `completions,man` features this package enables; URL input is behind an opt-in `url` feature, so the default build pulls no TLS/HTTP dependencies
+- Installs shell completions (bash/zsh/fish), the man page, and wrapper scripts (`gronx-to-csv`, `gronx-to-yaml`, `gronx-to-toml`, `gronx-diff`, `gronx-validate`, `gronx-jq`)
+
+Also adds the maintainer entry for `GabrielMatozo`.
+
+The source hash was computed from the v0.4.1 GitHub release tarball using a NAR-hash script validated against the previous v0.4.0 `fetchFromGitHub` hash in this PR. I don't have Nix available in this environment, so I couldn't run `nix-build` locally.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable:
+  - [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+  - [ ] Tested execution of all binary files (usually in `./result/bin/`)
+  - [ ] Tests included
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 26 packages built:
-
-- mlflow-server
-- mlflow-server.dist
-- python313Packages.mlflow
-- python313Packages.mlflow-skinny
-- python313Packages.mlflow-skinny.dist
-- python313Packages.mlflow-tracing
-- python313Packages.mlflow-tracing.dist
-- python313Packages.mlflow.dist
-- python313Packages.mmcv
-- python313Packages.mmcv.dist
-- python313Packages.mmengine
-- python313Packages.mmengine.dist
-- python313Packages.sagemaker-mlflow
-- python313Packages.sagemaker-mlflow.dist
-- python314Packages.mlflow
-- python314Packages.mlflow-skinny
-- python314Packages.mlflow-skinny.dist
-- python314Packages.mlflow-tracing
-- python314Packages.mlflow-tracing.dist
-- python314Packages.mlflow.dist
-- python314Packages.mmcv
-- python314Packages.mmcv.dist
-- python314Packages.mmengine
-- python314Packages.mmengine.dist
-- python314Packages.sagemaker-mlflow
-- python314Packages.sagemaker-mlflow.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/605067
+base-commit: 95bbc2f0f77ff15680ae9bc7b59eb482dbea935b
