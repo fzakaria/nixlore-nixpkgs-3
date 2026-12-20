@@ -1,17 +1,27 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clion,rider: 2026.2.* -> 2026.3.2
-Date: Sun, 20 Dec 2026 17:34:19 +0000
-Message-ID: <605129.c7891313972@nixpkgs.nixlore.dev>
-In-Reply-To: <605129@nixpkgs.nixlore.dev>
-References: <605129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xilinx-bootgen: xilinx_v2024.2 -> xilinx_v2026.2
+Date: Sun, 20 Dec 2026 17:34:53 +0000
+Message-ID: <604940.rc4994170937@nixpkgs.nixlore.dev>
+In-Reply-To: <604940.patch.8140b05134d9@nixpkgs.nixlore.dev>
+References: <604940@nixpkgs.nixlore.dev> <604940.patch.8140b05134d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605129#issuecomment-7891313972
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604940#discussion_r4994170937
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Replaces this older PR with a different approach: #605129
+> diff --git a/pkgs/by-name/xi/xilinx-bootgen/package.nix b/pkgs/by-name/xi/xilinx-bootgen/package.nix
+> @@ -8,27 +8,27 @@
+> [...]
+> +    hash = "sha256-OWevI0fckwRmEnezKIbPu9gR1Ku2aVgZeyItehnEQ3g=";
+>    };
+>  
+>    buildInputs = [ openssl ];
+>  
+>    enableParallelBuilding = true;
+>  
+>    installPhase = ''
 
-this points to this PR.
+While we're at it, can we add `runHook` here for pre and post install?
