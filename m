@@ -1,28 +1,27 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "jolars" <jolars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bisq1: 1.10.10 -> 1.10.12
-Date: Tue, 01 Dec 2026 18:55:31 +0000
-Message-ID: <594509.rc4759286325@nixpkgs.nixlore.dev>
-In-Reply-To: <594509.patch.b6ebdcb8c8f2@nixpkgs.nixlore.dev>
-References: <594509@nixpkgs.nixlore.dev> <594509.patch.b6ebdcb8c8f2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fatou: 0.28.0 -> 1.0.1
+Date: Sun, 20 Dec 2026 20:05:56 +0000
+Message-ID: <604766.c7893631767@nixpkgs.nixlore.dev>
+In-Reply-To: <604766@nixpkgs.nixlore.dev>
+References: <604766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594509#discussion_r4759286325
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604766#issuecomment-7893631767
+X-GitHub-Login: jolars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261201185531.eXZ956eBXy8ghuD_t-8BzRfe6t3u37iXhedYWOSfRQs@z>
 
-> diff --git a/pkgs/by-name/bi/bisq1/package.nix b/pkgs/by-name/bi/bisq1/package.nix
-> @@ -209,14 +239,66 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -    # (native/linux/x64/tor.tar.xz) with the Tor binary from Nixpkgs. The
-> -    # bundled tor is a dynamically-linked ELF expecting the
-> -    # /lib64/ld-linux-x86-64.so.2 interpreter, which does not exist on NixOS.
-> -    makeWrapper ${lib.getExe' tor "tor"} ./tor
-> -    mkdir -p native/linux/x64
-> -    tar -cf - ./tor | xz > native/linux/x64/tor.tar.xz
-> -    zip opt/bisq/lib/app/tor-binary-linux64-*.jar native/linux/x64/tor.tar.xz >/dev/null
-> +    # The Tor expert bundle inside the jar of the Tor library is built for a
+## `nixpkgs-review` result
 
-"Tor expert bundle" looks like a typo.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604766`
+Commit: `6cf66d193a38ac700ac301d25098018229e869a6`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- fatou
