@@ -1,19 +1,15 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pvz-portable-unwrapped: 0.3.1 -> 0.3.2
-Date: Sun, 20 Dec 2026 15:29:48 +0000
-Message-ID: <605039.r6430978472@nixpkgs.nixlore.dev>
-In-Reply-To: <605039@nixpkgs.nixlore.dev>
-References: <605039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ppsspp: 2.0 -> 2.0.1
+Date: Sun, 20 Dec 2026 15:30:06 +0000
+Message-ID: <605079.merged.1797780606@nixpkgs.nixlore.dev>
+In-Reply-To: <605079@nixpkgs.nixlore.dev>
+References: <605079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605039#pullrequestreview-6430978472
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605079
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
+Merged into master as f05737d89f08cfbb7844372f36cb8fb5f8411a27.
