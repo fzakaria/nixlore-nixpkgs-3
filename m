@@ -1,53 +1,33 @@
-From: "Kasifrasi" <ardit.abrashi03@gmail.com>
+From: "Fedi Jamoussi" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] readest: 0.12.20 -> 0.12.26
-Date: Sun, 20 Dec 2026 01:29:11 +0000
-Message-ID: <604890.patch.c2efa7faabdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] readest: keep only en-US.pak for CEF
+Date: Sun, 20 Dec 2026 01:29:12 +0000
+Message-ID: <604890.patch.b87057fa9d3a@nixpkgs.nixlore.dev>
 In-Reply-To: <604890@nixpkgs.nixlore.dev>
 References: <604890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604890/commits/c2efa7faabdd289509148f43b71c50a8e06e489a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604890/commits/b87057fa9d3a27c04f3fe01ab1a12704655dacbc
 X-GitHub-Login: Kasifrasi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220012911.CramiWS-ZaQujxOX2Avw1CEJimNBTt-v0a1aKwkUbhw@z>
+Message-ID: <20261220012912.QnN7bFoyKAvJtEVww5dDgpm65c32Nv_B528lPTiJgIw@z>
 
+https://github.com/NixOS/nixpkgs/pull/574874#discussion_r4375275808
 ---
- pkgs/by-name/re/readest/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/re/readest/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/re/readest/package.nix b/pkgs/by-name/re/readest/package.nix
-index 688e212017b1..3d9289da6b69 100644
+index 3d9289da6b69..867bb9b51ace 100644
 --- a/pkgs/by-name/re/readest/package.nix
 +++ b/pkgs/by-name/re/readest/package.nix
-@@ -30,13 +30,13 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "readest";
--  version = "0.12.20";
-+  version = "0.12.26";
- 
-   src = fetchFromGitHub {
-     owner = "readest";
-     repo = "readest";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7rAQwden1p9zL7gCn54H0mT/XtjmWlwZ2GA9hr4FyRU=";
-+    hash = "sha256-iwV26TF7/TOxIS0eghfxdkILt+DfFD1eMoJbofzZ8Us=";
-     fetchSubmodules = true;
-   };
- 
-@@ -65,11 +65,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_11;
-     fetcherVersion = 5;
--    hash = "sha256-sFWLTnf5WHNv2qVNkJbZD2iXSXBH3jvTOEdKLjwK7V4=";
-+    hash = "sha256-IKEhkEWNI1jclessSFKxUNmDnGtiLRhntVX9tEzeC2Y=";
-   };
- 
-   cargoRoot = "../..";
--  cargoHash = "sha256-gG1u9jMtYMEOnmzzWsWdG8otjCdxmX+dthalUYFaNGU=";
-+  cargoHash = "sha256-ojlnuxI5XFLRGFU3Y9PRVeMjYo05myeqWrTzpUEZE8M=";
- 
-   buildAndTestSubdir = "src-tauri";
+@@ -187,6 +187,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+         find $out -mindepth 1 -delete
+         strip ./Release/*.so*
+         mv ./Release/* $out/
++
++        find "./Resources/locales" -maxdepth 1 -type f ! -name 'en-US.pak' -delete
+         mv ./Resources/* $out/
+         mv ./include $out/
  
