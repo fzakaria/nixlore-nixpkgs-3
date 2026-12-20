@@ -1,59 +1,17 @@
-From: "qtnihyaku" <362062771+ippyaku@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] helium-bin: enable strictDeps and __structuredAttrs
-Date: Sun, 20 Dec 2026 13:54:39 +0000
-Message-ID: <605069.patch.abfe0d016509@nixpkgs.nixlore.dev>
-In-Reply-To: <605069@nixpkgs.nixlore.dev>
-References: <605069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dispatcharr: init at 0.34.1
+Date: Sun, 20 Dec 2026 14:14:33 +0000
+Message-ID: <593574.r6430625753@nixpkgs.nixlore.dev>
+In-Reply-To: <593574@nixpkgs.nixlore.dev>
+References: <593574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605069/commits/abfe0d016509de377ad2ad1b81751a30546e36bc
-X-GitHub-Login: ippyaku
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593574#pullrequestreview-6430625753
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/helium-bin/package.nix | 20 +++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/he/helium-bin/package.nix b/pkgs/by-name/he/helium-bin/package.nix
-index d45eb9f4c140..88bdaff85147 100644
---- a/pkgs/by-name/he/helium-bin/package.nix
-+++ b/pkgs/by-name/he/helium-bin/package.nix
-@@ -49,6 +49,8 @@ in
- stdenv.mkDerivation {
-   inherit pname version;
-   dontWrapQtApps = true;
-+  strictDeps = true;
-+  __structuredAttrs = true;
- 
-   src =
-     sources.${stdenv.hostPlatform.system}
-@@ -85,18 +87,18 @@ stdenv.mkDerivation {
-   ];
- 
-   installPhase = ''
--      mkdir -p $out/bin $out/lib/helium-bin $out/share/applications $out/share/icons/hicolor/256x256/apps
-+    mkdir -p $out/bin $out/lib/helium-bin $out/share/applications $out/share/icons/hicolor/256x256/apps
- 
--      cp -r ./* $out/lib/helium-bin/
--      rm $out/lib/helium-bin/libqt5_shim.so
--      ln -s $out/lib/helium-bin/helium-wrapper $out/bin/helium
--      substituteInPlace $out/lib/helium-bin/helium-wrapper \
--    --replace-fail 'export CHROME_VERSION_EXTRA="custom"' 'export CHROME_VERSION_EXTRA="NixOS"'
-+    cp -r ./* $out/lib/helium-bin/
-+    rm -f $out/lib/helium-bin/libqt5_shim.so
-+    ln -s $out/lib/helium-bin/helium-wrapper $out/bin/helium
-+    substituteInPlace $out/lib/helium-bin/helium-wrapper \
-+      --replace-fail 'export CHROME_VERSION_EXTRA="custom"' 'export CHROME_VERSION_EXTRA="NixOS"'
- 
--
--      cp helium.desktop $out/share/applications/
--      cp product_logo_256.png $out/share/icons/hicolor/256x256/apps/helium.png
-+    cp helium.desktop $out/share/applications/
-+    cp product_logo_256.png $out/share/icons/hicolor/256x256/apps/helium.png
-   '';
-+
-   preFixup = ''
-     gappsWrapperArgs+=(
-       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libglvnd ]}"
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
