@@ -1,46 +1,17 @@
-From: "vpayno" <vpayno@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.hid-ite8291r3: install module through modules_install
-Date: Sun, 20 Dec 2026 02:44:07 +0000
-Message-ID: <604798.c7879203524@nixpkgs.nixlore.dev>
-In-Reply-To: <604798@nixpkgs.nixlore.dev>
-References: <604798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grocy: 4.7.1 -> 4.8.0
+Date: Sun, 20 Dec 2026 02:44:17 +0000
+Message-ID: <604313.c7879205391@nixpkgs.nixlore.dev>
+In-Reply-To: <604313@nixpkgs.nixlore.dev>
+References: <604313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604798#issuecomment-7879203524
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604313#issuecomment-7879205391
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > ```
-> > ./result
-> > └── lib
-> >     └── modules
-> >         └── 6.18.69
-> >             └── extra
-> >                 └── hid-ite8291r3.ko
-> > ```
-> > 
-> > 
-> >     
-> >       
-> >     
-> > 
-> >       
-> >     
-> > 
-> >     
-> >   
-> > ```
-> > ./result
-> > └── lib
-> >     └── modules
-> >         └── 6.18.63
-> >             └── extra
-> >                 ├── hid-ite8291r3.ko.cer
-> >                 └── hid-ite8291r3.ko.xz
-> > ```
-> 
-> Yeah. This graphic is great... What does it mean?
+> oh wow for some reason I thought I was a maintainer! haha
 
-I should probably add "before" and "after" labels to that.
+Feel free to make a PR to add yourself if you'd like :)
