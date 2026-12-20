@@ -1,16 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-hookshot: 7.6.2 -> 7.7.0
-Date: Sun, 20 Dec 2026 12:28:33 +0000
-Message-ID: <604626.c7886694519@nixpkgs.nixlore.dev>
-In-Reply-To: <604626@nixpkgs.nixlore.dev>
-References: <604626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 2.5.1 -> 2.6.6
+Date: Sun, 20 Dec 2026 12:29:36 +0000
+Message-ID: <603606.rc4992950251@nixpkgs.nixlore.dev>
+In-Reply-To: <603606.patch.b25789cb4280@nixpkgs.nixlore.dev>
+References: <603606@nixpkgs.nixlore.dev> <603606.patch.b25789cb4280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604626#issuecomment-7886694519
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603606#discussion_r4992950251
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #605049
+> diff --git a/pkgs/by-name/op/opencode-desktop/package.nix b/pkgs/by-name/op/opencode-desktop/package.nix
+> @@ -1,227 +1,370 @@
+> [...]
+> -    for f in $(find node_modules -path "*/app-builder-lib/out/codeSign/macCodeSign.js" -type f 2>/dev/null); do
+> -      substituteInPlace "$f" \
+> -        --replace-fail "async function getValidIdentities" \
+> -        "async function getValidIdentities() { return []; }; async function getValidIdentities_DISABLED"
+> -    done
+> -  '';
+> +      # Mirror fallback matching crates/terminal/build.rs prefetch_arocc.
+> +      ${lib.getExe zig_0_17} fetch "${aroccGithub}" || true
+
+```suggestion
+      zig fetch "${aroccGithub}" || true
+```
+And below. Otherwise I don't get why zig is in nativeBuildInputs
