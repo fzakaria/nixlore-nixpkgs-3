@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mschuwalow" <mschuwalow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librime: 1.18.0 -> 1.19.0
-Date: Sun, 20 Dec 2026 02:46:40 +0000
-Message-ID: <604785.merged.1797734800@nixpkgs.nixlore.dev>
-In-Reply-To: <604785@nixpkgs.nixlore.dev>
-References: <604785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cheat-engine: init at 7.7.3.1
+Date: Sun, 20 Dec 2026 02:47:24 +0000
+Message-ID: <560244.c7879242736@nixpkgs.nixlore.dev>
+In-Reply-To: <560244@nixpkgs.nixlore.dev>
+References: <560244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604785
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560244#issuecomment-7879242736
+X-GitHub-Login: mschuwalow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 826909c4a10a72a4068bbf72ca33dc4eba38a321.
+> Sounds good. Please push the changes and I'll get it merged.
+
+ah sorry, forgot to push. Done now.
