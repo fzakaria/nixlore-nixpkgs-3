@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] officecli: 1.0.164 -> 1.0.165
-Date: Sun, 20 Dec 2026 16:26:56 +0000
-Message-ID: <605106.merged.1797784016@nixpkgs.nixlore.dev>
-In-Reply-To: <605106@nixpkgs.nixlore.dev>
-References: <605106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.picodrive: 0-unstable-2026-09-26 -> 0-unstable-2026-12-16
+Date: Sun, 20 Dec 2026 16:27:04 +0000
+Message-ID: <604185.r6431256064@nixpkgs.nixlore.dev>
+In-Reply-To: <604185@nixpkgs.nixlore.dev>
+References: <604185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605106
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604185#pullrequestreview-6431256064
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8e7343107105112bc74962e883724fc780f2019.
+Approved.
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
