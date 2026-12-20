@@ -1,18 +1,24 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Mausimux" <Mausimux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] millennium: 3.7.0 -> 3.8.0
-Date: Sun, 20 Dec 2026 20:45:16 +0000
-Message-ID: <605196.c7894232905@nixpkgs.nixlore.dev>
+Date: Sun, 20 Dec 2026 20:52:51 +0000
+Message-ID: <605196.c7894345768@nixpkgs.nixlore.dev>
 In-Reply-To: <605196@nixpkgs.nixlore.dev>
 References: <605196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605196#issuecomment-7894232905
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605196#issuecomment-7894345768
+X-GitHub-Login: Mausimux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220204516.SKUtwV-WzZS2pOUO05pOd8GmAtREIVIHbO30W_fcEps@z>
+Message-ID: <20261220205251.MKe23IdDg0Sd3yjObH7KIqOTxL5v17uKHpuvZ0jcphs@z>
 
-Thanks for your contribution!
+> Thanks for your contribution!
+> 
+> Is there a particular need for the beta version as opposed to waiting for a stable release?
 
-Is there a particular need for the beta version as opposed to waiting for a stable release?
+First time contributor! I finally gathered the courage to give it a go.
+
+So, the need for the beta version is some recent bug that a lot of people are having (as I've seen in the official discord server) and apparently the beta fixes it.
+
+I do not know the nature of the bug nor its solution. I think it's related to Steam changing something, but I dunno for sure.
