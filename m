@@ -1,22 +1,18 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rscue: init at 0.18.0-unstable-2026-12-13
-Date: Sun, 20 Dec 2026 17:35:35 +0000
-Message-ID: <605126.c7891333199@nixpkgs.nixlore.dev>
-In-Reply-To: <605126@nixpkgs.nixlore.dev>
-References: <605126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-podcasts: 25.3 -> 26.0
+Date: Sun, 20 Dec 2026 00:56:16 +0000
+Message-ID: <604619.r6427427409@nixpkgs.nixlore.dev>
+In-Reply-To: <604619@nixpkgs.nixlore.dev>
+References: <604619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605126#issuecomment-7891333199
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604619#pullrequestreview-6427427409
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220173535.oMMPKY50-cUff8NOr6ULwBwyu-kzCWPYyl7ZxdCfY50@z>
+Message-ID: <20261220005616.cJ11l_GqRl0eeMg29IJggCnn5eNALx27hXpypvJYV6o@z>
 
-@rawkode I was searching the `nixpkgs` repository for "rawkode" and came across an entry in `maintainer-list.nix`, but the name didn't match.
+I'm not super happy about this pulling in a pretty old vendored aws-lc: https://gitlab.gnome.org/World/podcasts/-/blob/26.0/Cargo.lock?ref_type=tags#L340 (that's new with version 26.0). FWICT, the aws-lc version used there is old enough that we cannot devendor it via https://github.com/NixOS/nixpkgs/pull/537108.
 
-To make sure I wasn't conflating you with someone else, I also checked your GitHub ID, which does indeed match.
-
-Feel free not to answer if it's personal, but I'm curious about the discrepancy: on GitHub, you're listed as "David Flanagan", whereas in `nixpkgs`, you're listed as "David McKay". Is there a story behind that ?
-
-Context: you were added in `nixpkgs` in https://github.com/NixOS/nixpkgs/pull/45021 (~8 years ago).
+Otherwise LGTM
