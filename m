@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etcd_3_7: 3.7.4 -> 3.7.5
-Date: Sun, 20 Dec 2026 12:18:15 +0000
-Message-ID: <603056.c7886549854@nixpkgs.nixlore.dev>
-In-Reply-To: <603056@nixpkgs.nixlore.dev>
-References: <603056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etcd_3_5: 3.5.36 -> 3.5.37
+Date: Sun, 20 Dec 2026 12:18:16 +0000
+Message-ID: <603234.c7886550101@nixpkgs.nixlore.dev>
+In-Reply-To: <603234@nixpkgs.nixlore.dev>
+References: <603234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603056#issuecomment-7886549854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603234#issuecomment-7886550101
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
