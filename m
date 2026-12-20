@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fliiiix" <fliiiix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simplex-chat-desktop: 7.1.7 -> 7.1.10
-Date: Sun, 20 Dec 2026 16:58:41 +0000
-Message-ID: <605075.merged.1797785921@nixpkgs.nixlore.dev>
-In-Reply-To: <605075@nixpkgs.nixlore.dev>
-References: <605075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jelu: init at 0.90.5
+Date: Sun, 20 Dec 2026 17:00:30 +0000
+Message-ID: <473285.c7890790223@nixpkgs.nixlore.dev>
+In-Reply-To: <473285@nixpkgs.nixlore.dev>
+References: <473285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605075
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473285#issuecomment-7890790223
+X-GitHub-Login: fliiiix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39683b2751225c4cc7023b4c40c75eb5999fb643.
+@SuperSandro2000 anything else needed here before this can be merged?
