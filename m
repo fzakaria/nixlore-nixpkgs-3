@@ -1,17 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Pantheon updates 2026-12-20
-Date: Sun, 20 Dec 2026 06:29:23 +0000
-Message-ID: <604953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/home-assistant: allow specifying multiple entrypoints in custom-lovelace-modules; home-assistant-custom-lovelace-modules.flightradar24: set all 3 entrypoints, install missing files
+Date: Sun, 20 Dec 2026 06:28:19 +0000
+Message-ID: <604952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604953
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604952
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220062923.uZDOjJPWA0ZsgUZ4N-VXet3YTQmwFXtzWKPelR-5FpM@z>
-
-Still skipping the risky ones for now.
+Message-ID: <20261220062819.JfTF8nrFm9wiybINZO8wU8YxJTk8zU-vyL69xMkxvNw@z>
 
 ## Things done
 
@@ -22,10 +20,10 @@ Still skipping the risky ones for now.
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -48,5 +46,5 @@ Still skipping the risky ones for now.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604953
-base-commit: a240712a36b91e7233386a987f6d516954a3e9ff
+GitHub: https://github.com/NixOS/nixpkgs/pull/604952
+base-commit: 2237b911b7c280eca9492e5087341382fff2cce1
