@@ -1,12 +1,12 @@
 From: "Felix Becker" <felix+git@becker.koeln>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add devfbe
-Date: Sun, 20 Dec 2026 11:01:46 +0000
-Message-ID: <605023.patch.f95193957e7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] brabbel: init at 0.2.4
+Date: Sun, 20 Dec 2026 11:01:47 +0000
+Message-ID: <605023.patch.01d9b114c07e@nixpkgs.nixlore.dev>
 In-Reply-To: <605023@nixpkgs.nixlore.dev>
 References: <605023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605023/commits/f95193957e7eabb16f74231fe43df4b818367310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605023/commits/01d9b114c07ebbe90ae3e30a6c69637e7b552c06
 X-GitHub-Login: devfbe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,22 +15,77 @@ Content-Transfer-Encoding: 8bit
 Assisted-by: Claude Code (Claude Opus 5.5)
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/br/brabbel/package.nix | 64 +++++++++++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+ create mode 100644 pkgs/by-name/br/brabbel/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index aefefecedab0..4f898d34e4f6 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7418,6 +7418,11 @@
-     github = "DevelopmentCats";
-     githubId = 176868952;
-   };
-+  devfbe = {
-+    name = "Felix Becker";
-+    github = "devfbe";
-+    githubId = 94182658;
+diff --git a/pkgs/by-name/br/brabbel/package.nix b/pkgs/by-name/br/brabbel/package.nix
+new file mode 100644
+index 000000000000..def95e7788af
+--- /dev/null
++++ b/pkgs/by-name/br/brabbel/package.nix
+@@ -0,0 +1,64 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  nix-update-script,
++  pkg-config,
++  wrapGAppsHook4,
++  desktop-file-utils,
++  gtk4,
++  libadwaita,
++  libopus,
++  pipewire,
++  adwaita-icon-theme,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "brabbel";
++  version = "0.2.4";
++
++  src = fetchFromGitHub {
++    owner = "devfbe";
++    repo = "brabbel";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-KkRcXXTgug/VVWA/9ZbljsOf6Hopn+UvlcVMf25OAn8=";
 +  };
-   devhell = {
-     email = ''"^"@regexmail.net'';
-     github = "devhell";
++
++  cargoHash = "sha256-xWMIa1SY6PoBkroU6Uf7YIlhCC0Xgoe4xJCExBpJ9Ro=";
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    pkg-config
++    rustPlatform.bindgenHook
++    wrapGAppsHook4
++    desktop-file-utils
++  ];
++
++  buildInputs = [
++    gtk4
++    libadwaita
++    libopus
++    pipewire
++    adwaita-icon-theme
++  ];
++
++  postInstall = ''
++    install -Dm644 data/io.github.devfbe.Brabbel.desktop -t $out/share/applications
++    install -Dm644 data/io.github.devfbe.Brabbel.metainfo.xml -t $out/share/metainfo
++    cp -r data/icons $out/share/icons
++    desktop-file-validate $out/share/applications/*.desktop
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Mumble client for the Linux desktop";
++    homepage = "https://github.com/devfbe/brabbel";
++    changelog = "https://github.com/devfbe/brabbel/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ devfbe ];
++    mainProgram = "brabbel";
++    platforms = lib.platforms.linux;
++  };
++})
