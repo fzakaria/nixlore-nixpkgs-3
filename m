@@ -1,18 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] immich: 3.4.3 -> 4.0.0
-Date: Sun, 20 Dec 2026 01:42:41 +0000
-Message-ID: <603364.rc4990878428@nixpkgs.nixlore.dev>
-In-Reply-To: <603364.patch.f458cf66ab2d@nixpkgs.nixlore.dev>
-References: <603364@nixpkgs.nixlore.dev> <603364.patch.f458cf66ab2d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] ultrastardx: 2026.12.0 -> 2026.12.1
+Date: Sun, 20 Dec 2026 01:53:20 +0000
+Message-ID: <604891.merged.1797731600@nixpkgs.nixlore.dev>
+In-Reply-To: <604891@nixpkgs.nixlore.dev>
+References: <604891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603364#discussion_r4990878428
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604891
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220014241.ZGL8zn76m_g7Y5gxXS9dsYaCl4YPxuo1QNCzN22NG3A@z>
 
-> diff --git a/pkgs/by-name/im/immich/0001-add-config-ignore-db-env.patch b/pkgs/by-name/im/immich/0001-add-config-ignore-db-env.patch
-
-If you feel like it, this patch can be upstreamed. I can do so if you'd rather spend your time on other things.
+Merged into release-26.11 as ef0c7282ab235829d9785a76d0960193724e042b.
