@@ -1,33 +1,26 @@
-From: "Niklas Korz" <niklas@niklaskorz.de>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tenacity: fix darwin
-Date: Sat, 19 Dec 2026 21:33:53 +0000
-Message-ID: <604808.patch.9bc1c6f434f6@nixpkgs.nixlore.dev>
-In-Reply-To: <604808@nixpkgs.nixlore.dev>
-References: <604808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] heroic-unwrapped: 2.22.4 -> 3.0.0-beta.3, add Darwin support
+Date: Sun, 20 Dec 2026 22:47:34 +0000
+Message-ID: <593389.c7896089880@nixpkgs.nixlore.dev>
+In-Reply-To: <593389@nixpkgs.nixlore.dev>
+References: <593389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604808/commits/9bc1c6f434f676beb90890e2bf75dcab9236621a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593389#issuecomment-7896089880
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220224734.IpFfcGY1dlU8fJp7rxInUBATcj3vWWSD3Cz0LOi3FnY@z>
 
-(cherry picked from commit 95b05388b29ec0ea729ff02fe61d6e8e20462592)
----
- pkgs/by-name/te/tenacity/package.nix | 3 ---
- 1 file changed, 3 deletions(-)
+It seems nixpkgs-review-gha is failing due to the Electron sandbox during versionCheckHook. It only fails where unprivileged user namespaces are blocked (GHA's Ubuntu 24.04 runners, some hardened systems), so it should be fine on Hydra.
 
-diff --git a/pkgs/by-name/te/tenacity/package.nix b/pkgs/by-name/te/tenacity/package.nix
-index 9721298fedaa..35eba7b054f4 100644
---- a/pkgs/by-name/te/tenacity/package.nix
-+++ b/pkgs/by-name/te/tenacity/package.nix
-@@ -88,9 +88,6 @@ stdenv.mkDerivation (finalAttrs: {
-     open -na "$out/Applications/Tenacity.app" --args "\$@"
-     EOF
-     chmod +x "$out/bin/tenacity"
--
--    # Only contains a static library that is already linked into the tenacity binary
--    rm -r $out/lib
-   '';
- 
-   postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+ I could only reproduce it by blocking user namespaces on purpose.
+
+So we have three options: 
+
+1. disable the sandbox only for the version check (tested, but no other package does that AFAIK)
+2. leave it as-is and accept that GHA reviews will fail 
+3. drop versionCheckHook for Heroic (only teams-for-linux among Electron packages uses it, and it probably fails on GHA too)
+
+Edit: we already skip the versionCheckHook on darwin because it aborts, different issue though. I'm fine either way, but if we skip the versionCheckHook we can remove the `doInstallCheck = stdenv.hostPlatform.isLinux;` line too.
