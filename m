@@ -1,17 +1,41 @@
-From: "codifryed" <codifryed@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] coolercontrol: 5.1.2 -> 5.2.0, modernize, move to `pkgs/by-name`
-Date: Sun, 20 Dec 2026 15:54:19 +0000
-Message-ID: <604733.r6431090241@nixpkgs.nixlore.dev>
-In-Reply-To: <604733@nixpkgs.nixlore.dev>
-References: <604733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.cord-nvim: 2.2.7 -> 2.3.29
+Date: Sun, 20 Dec 2026 15:54:29 +0000
+Message-ID: <605085.c7889770292@nixpkgs.nixlore.dev>
+In-Reply-To: <605085@nixpkgs.nixlore.dev>
+References: <605085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604733#pullrequestreview-6431090241
-X-GitHub-Login: codifryed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605085#issuecomment-7889770292
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: codifryed <codifryed@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 605085 --package vimPlugins.cord-nvim`
+Commit: `021386c90f06a4e55da7e8d01ce84aec41024839`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- vimPlugins.cord-nvim
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- vimPlugins.cord-nvim
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- vimPlugins.cord-nvim
