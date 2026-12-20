@@ -1,52 +1,37 @@
-From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] appflowy: 0.15.1 -> 0.16.0
-Date: Sun, 20 Dec 2026 13:26:10 +0000
-Message-ID: <605063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appflowy: 0.15.1 -> 0.16.0
+Date: Sun, 20 Dec 2026 13:46:25 +0000
+Message-ID: <605063.c7887816597@nixpkgs.nixlore.dev>
+In-Reply-To: <605063@nixpkgs.nixlore.dev>
+References: <605063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605063
-X-GitHub-Login: DarkOnion0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605063#issuecomment-7887816597
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220132610.PTN1Q03gxLXs2ieKuoSWef_0MYbUMU1DZhKw_-Dx5Uw@z>
+Message-ID: <20261220134625.YMGrR3CUsttS1yMCXO8AKlr2-_zyxYTCniqo1ieYJCo@z>
 
-Update appflowy to the [latest](https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.16.0) version.
+## :white_check_mark: `nixpkgs-review` result
 
-## Things done
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+Command: `nixpkgs-review pr 605063`
+Commit: [`783a0b99b626ccdfaa07249ac456824e2930ee24`](https://github.com/NixOS/nixpkgs/commit/783a0b99b626ccdfaa07249ac456824e2930ee24) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/783a0b99b626ccdfaa07249ac456824e2930ee24..pull/605063/head))
+Merge: [`6809ea775f9ba160f60a571e209963a793057857`](https://github.com/NixOS/nixpkgs/commit/6809ea775f9ba160f60a571e209963a793057857)
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Triggered by @DarkOnion0 (68606322)
+Logs: https://github.com/DarkOnion0/nixpkgs-review-gha/actions/runs/50632286137/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605063
-base-commit: d690dd457dea4c8992895b185aedb2387e6a31ee
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- appflowy
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- appflowy
