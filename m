@@ -1,28 +1,42 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "GabrielMatozo" <GabrielMatozo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/activation: use nixos-init during activation to deduplicate logic
-Date: Thu, 25 Jun 2026 02:56:29 +0000
-Message-ID: <527922.rc3471581309@nixpkgs.nixlore.dev>
-In-Reply-To: <527922.patch.d9e2fc149d5c@nixpkgs.nixlore.dev>
-References: <527922@nixpkgs.nixlore.dev> <527922.patch.d9e2fc149d5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] gronx: init at 0.4.5
+Date: Sun, 20 Dec 2026 13:43:50 +0000
+Message-ID: <605067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527922#discussion_r3471581309
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605067
+X-GitHub-Login: GabrielMatozo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260625025629.9r1PU0n-Q8MxuTOsE38DM05SS3df7O5xkpMnpUSd1kw@z>
+Message-ID: <20261220134350.TSZ9szuII_nAr9cJpHWDh_m3m0n8k7aX87eaTCHEbT0@z>
 
-> diff --git a/pkgs/by-name/ni/nixos-init/src/activate.rs b/pkgs/by-name/ni/nixos-init/src/activate.rs
-> @@ -1,11 +1,68 @@
-> [...]
-> +                m.fstype.as_str(),
-> +                flags,
-> +                data.as_c_str(),
-> +            )
-> +            .with_context(|| format!("Failed to mount {}", m.mountpoint))?;
-> +        }
-> +    }
-> +    Ok(())
+## Description of changes
 
-I've wanted to get rid of this whole idea of "special file systems" for a long time now, and this is probably the right time to do it. They're handled by `systemd` and it haven't really made sense for a long time; see https://github.com/NixOS/nixpkgs/blob/66271738346fb9a3ffaa6d9594b002da8204ae43/nixos/modules/tasks/filesystems.nix#L543 and how we're supposed to keep it in sync with upstream but don't
+Adds [`gronx`](https://github.com/GabrielMatozo/gronx) v0.4.5, a fast, safe Rust port of [`gron`](https://github.com/tomnomnom/gron): it flattens JSON into greppable assignments (`json.user.name = "Ada";`) and rebuilds JSON with `--ungron`.
+
+- Drop-in CLI flags and byte-identical output with upstream gron v0.7.1 (checked in CI against a 13-document corpus plus `--ungron` round-trip)
+- `#![forbid(unsafe_code)]`, streaming flatten API, hard limits on nesting depth, array index and line length
+- ~0.9 MiB stripped core binary, ~1.1 MiB with the `completions,man` features this package enables; URL input is behind an opt-in `url` feature, so the default build pulls no TLS/HTTP dependencies
+- Installs shell completions (bash/zsh/fish), the man page, and wrapper scripts (`gronx-to-csv`, `gronx-to-yaml`, `gronx-to-toml`, `gronx-diff`, `gronx-validate`, `gronx-jq`)
+
+Also adds the maintainer entry for `GabrielMatozo`.
+
+The source hash was computed with `nix-prefetch-url --unpack` on the v0.4.5 release tarball (the same NAR hash `fetchFromGitHub` verifies).
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable:
+  - [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+  - [ ] Tested execution of all binary files (usually in `./result/bin/`)
+  - [ ] Tests included
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605067
+base-commit: 95bbc2f0f77ff15680ae9bc7b59eb482dbea935b
