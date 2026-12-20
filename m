@@ -1,18 +1,18 @@
-From: "trespaul" <trespaul@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fetchPnpmCache: init
-Date: Wed, 16 Dec 2026 21:02:40 +0000
-Message-ID: <531657.rc4953195127@nixpkgs.nixlore.dev>
-In-Reply-To: <531657.patch.6bcbc780b114@nixpkgs.nixlore.dev>
-References: <531657@nixpkgs.nixlore.dev> <531657.patch.6bcbc780b114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stown: 1.2.1 -> 1.3.0
+Date: Sun, 20 Dec 2026 18:43:35 +0000
+Message-ID: <600998.r6431859627@nixpkgs.nixlore.dev>
+In-Reply-To: <600998@nixpkgs.nixlore.dev>
+References: <600998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657#discussion_r4953195127
-X-GitHub-Login: trespaul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600998#pullrequestreview-6431859627
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216210240.PnQOQRJNceOeZIhflvrcu-X5BhKdHutURQjM7G3kaks@z>
+Message-ID: <20261220184335.0NkoEJfO5LoBkbX84S43kilxwbtayNjOIdWBx6-kqG4@z>
 
-> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+Changes requested.
 
-Please use one sentence per line.
+1.3.0 breaks unlink for every link that stown itself created
