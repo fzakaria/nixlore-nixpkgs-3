@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/home-assistant: allow specifying multiple entrypoints in custom-lovelace-modules; home-assistant-custom-lovelace-modules.flightradar24: set all 3 entrypoints
-Date: Sun, 20 Dec 2026 06:28:19 +0000
-Message-ID: <604952@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docbook-xsl-{nons,ns}: migrate aliases from all-packages to aliases.nix, fix evaluation errors
+Date: Sun, 20 Dec 2026 20:37:48 +0000
+Message-ID: <605197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604952
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605197
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220062819.zpl4inZHGefrNDF99wqSkdSfjSDupP-FmXA7GsoK0fY@z>
+Message-ID: <20261220203748.2xxR3LN5aIDw5UGJYFKQnvXwJZAjKS8RdoB5L2fyAH4@z>
 
-Tested on my instance and now all 3 cards are being displayed.
+migrate `docbook-xsl-ns` and `docbook-xsl-nons` aliases from all-packages.nix into aliases.nix, fix eval errors
 
 ## Things done
 
@@ -22,8 +22,8 @@ Tested on my instance and now all 3 cards are being displayed.
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -48,5 +48,5 @@ Tested on my instance and now all 3 cards are being displayed.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604952
+GitHub: https://github.com/NixOS/nixpkgs/pull/605197
 base-commit: b13762f33325bc695b9222c4b895e4a494610804
