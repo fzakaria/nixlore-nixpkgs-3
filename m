@@ -1,32 +1,25 @@
-From: "encode42" <encode42@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modrinth-app-unwrapped: 0.24.0 -> 0.25.0
-Date: Sun, 20 Dec 2026 02:08:44 +0000
-Message-ID: <604617.r6427671638@nixpkgs.nixlore.dev>
-In-Reply-To: <604617@nixpkgs.nixlore.dev>
-References: <604617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] futo-restic-proxy, futo-restic: init; nixos/immich: Option to include FUTO Restic backups packages
+Date: Sun, 20 Dec 2026 02:09:11 +0000
+Message-ID: <604904.rc4990955465@nixpkgs.nixlore.dev>
+In-Reply-To: <604904.patch.0090f6db6cef@nixpkgs.nixlore.dev>
+References: <604904@nixpkgs.nixlore.dev> <604904.patch.0090f6db6cef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604617#pullrequestreview-6427671638
-X-GitHub-Login: encode42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604904#discussion_r4990955465
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/re/restic/futo-restic.nix b/pkgs/by-name/re/restic/futo-restic.nix
+> @@ -0,0 +1,16 @@
+> +{
+> +  fetchFromGitHub,
+> +  lib,
+> +  restic,
+> +  ...
+> +}:
+> +restic.overrideAttrs (_: {
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 604617`
-Commit: `6efc0b40686c81be66801e0e59b3bf36d9d98a80`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- modrinth-app
-- modrinth-app-unwrapped
-
-Reviewed-by: encode42 <encode42@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/pull/421201
