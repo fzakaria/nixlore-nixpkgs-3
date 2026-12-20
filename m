@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] openbsd: add SNMP support
-Date: Sun, 20 Dec 2026 20:26:02 +0000
-Message-ID: <605124.merged.1797798362@nixpkgs.nixlore.dev>
-In-Reply-To: <605124@nixpkgs.nixlore.dev>
-References: <605124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-lc: fix static cross compilation
+Date: Sun, 20 Dec 2026 20:27:00 +0000
+Message-ID: <604408.c7893955396@nixpkgs.nixlore.dev>
+In-Reply-To: <604408@nixpkgs.nixlore.dev>
+References: <604408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605124
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604408#issuecomment-7893955396
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdc2d80e0fc0bc1a7c8df155b062977b698dec4b.
+we'd prefer having it in precheck, as grayson has, if you don't mind. makes it more clear what it's for.
+
+also, if you're not in a rush, mind targeting staging with this? the derivation has moved around a bit and will certainly cause conflicts during periodic merges if this is merged to master.
