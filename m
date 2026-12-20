@@ -1,45 +1,50 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nacelle: use installFonts
-Date: Sun, 20 Dec 2026 00:51:32 +0000
-Message-ID: <604871.patch.7893eac06acb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nacelle: use finalAttrs
+Date: Sun, 20 Dec 2026 00:51:33 +0000
+Message-ID: <604871.patch.57a278ab1b88@nixpkgs.nixlore.dev>
 In-Reply-To: <604871@nixpkgs.nixlore.dev>
 References: <604871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604871/commits/7893eac06acbb078e5e9b14338b749cda79ca474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604871/commits/57a278ab1b88b3bf30bd8f2d1df3299a2017ad34
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/na/nacelle/package.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ pkgs/by-name/na/nacelle/package.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/by-name/na/nacelle/package.nix b/pkgs/by-name/na/nacelle/package.nix
-index 7d9e434c5898..00b774fa738e 100644
+index 00b774fa738e..beda83c7ea7e 100644
 --- a/pkgs/by-name/na/nacelle/package.nix
 +++ b/pkgs/by-name/na/nacelle/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenvNoCC,
-   fetchzip,
-+  installFonts,
+@@ -5,16 +5,14 @@
+   installFonts,
  }:
  
- let
-@@ -18,13 +19,7 @@ stdenvNoCC.mkDerivation {
+-let
+-  majorVersion = "1";
+-  minorVersion = "00";
+-in
+-stdenvNoCC.mkDerivation {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "nacelle";
+-  version = "${majorVersion}.${minorVersion}";
++  version = "1.00";
+ 
+   src = fetchzip {
+-    url = "https://dotcolon.net/files/fonts/nacelle_${majorVersion}${minorVersion}.zip";
++    url = "https://dotcolon.net/files/fonts/nacelle_${
++      lib.replaceStrings [ "." ] [ "" ] finalAttrs.version
++    }.zip";
+     hash = "sha256-e4QsPiyfWEAYHWdwR3CkGc2UzuA3hZPYYlWtIubY0Oo=";
      stripRoot = false;
    };
- 
--  installPhase = ''
--    runHook preInstall
--
--    install -D -m444 -t $out/share/fonts/opentype $src/*.otf
--
--    runHook postInstall
--  '';
-+  nativeBuildInputs = [ installFonts ];
- 
-   meta = {
-     homepage = "https://dotcolon.net/font/nacelle/";
+@@ -28,4 +26,4 @@ stdenvNoCC.mkDerivation {
+     maintainers = with lib.maintainers; [ minijackson ];
+     license = lib.licenses.ofl;
+   };
+-}
++})
