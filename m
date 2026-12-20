@@ -1,27 +1,17 @@
-From: "Naxdy" <Naxdy@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/initrd: add `boot.initrd.credentials`
-Date: Sun, 20 Dec 2026 18:32:51 +0000
-Message-ID: <603760.rc4994405783@nixpkgs.nixlore.dev>
-In-Reply-To: <603760.rc4993913437@nixpkgs.nixlore.dev>
-References: <603760@nixpkgs.nixlore.dev> <603760.rc4993913437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/music-assistant: document how to provide service credentials
+Date: Sun, 20 Dec 2026 18:33:14 +0000
+Message-ID: <564869.c7892223347@nixpkgs.nixlore.dev>
+In-Reply-To: <564869@nixpkgs.nixlore.dev>
+References: <564869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603760#discussion_r4994405783
-X-GitHub-Login: Naxdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564869#issuecomment-7892223347
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd/initrd-secrets.nix b/nixos/modules/system/boot/systemd/initrd-secrets.nix
-> @@ -5,19 +5,37 @@
-> [...]
-> +        ) config.boot.initrd.secrets)
->      );
->  
-> -    # Copy secrets to their respective locations
-> +    # dlopened by systemd-creds, invisible to make-initrd-ng
-> +    boot.initrd.systemd.storePaths = lib.optional (
-> +      config.boot.initrd.credentials.creds != { }
-> +    ) "${pkgs.openssl.out}/lib/libcrypto.so.3";
+@axelsimon I'm not sure exactly what they mean, but looking at the code (https://github.com/music-assistant/server/blob/994933fb5afab9d0585e41cb83b5d9a45d9ab7e3/music_assistant/helpers/app_vars.py#L52-L53) it should be possible to set those env variables. I think it might just be difficult to get keys from Qobuz (whatever that is, never heard of it).
 
-I based this on prior art, e.g. in `nixos/modules/system/boot/systemd/fido2.nix`. Right now, `systemd-creds` accepts `libcrypto.so.4` and `libcrypto.so.3`, so we could also just use `libcrypto.so` and target the symlink, since whatever it points to is copied over as well.
+If you have keys, great, it should just work, hopefully. If not, well, you can always extract them from the official MA wheel, at your own risk and against the project's desires.
