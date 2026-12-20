@@ -1,15 +1,16 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdarr: 3.11.00 -> 3.14.00
-Date: Sun, 20 Dec 2026 14:23:13 +0000
-Message-ID: <604184.merged.1797776593@nixpkgs.nixlore.dev>
-In-Reply-To: <604184@nixpkgs.nixlore.dev>
-References: <604184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: add LOCALE_ARCHIVE to UNSECURE_ENVVARS
+Date: Sun, 20 Dec 2026 14:23:31 +0000
+Message-ID: <604526.r6430666864@nixpkgs.nixlore.dev>
+In-Reply-To: <604526@nixpkgs.nixlore.dev>
+References: <604526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604184
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604526#pullrequestreview-6430666864
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bbc0dbfd259b6ad98e3f672ab2e52fd60d3fd63c.
+Oh I see, thanks, that's the detail I was missing!
+In that case, this approach makes sense to me, feel free to send this once you've confirmed it.
