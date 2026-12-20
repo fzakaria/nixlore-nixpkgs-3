@@ -1,54 +1,24 @@
-From: "Thomas Kyanko" <tkyanko@tkyanko.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add apple-sdk-15 as build input and ignore optional targets that require the metal compiler
-Date: Sun, 20 Dec 2026 04:27:21 +0000
-Message-ID: <604936.patch.f970a79bf964@nixpkgs.nixlore.dev>
-In-Reply-To: <604936@nixpkgs.nixlore.dev>
-References: <604936@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] ares-cli: unpin nodejs version
+Date: Sun, 20 Dec 2026 04:30:01 +0000
+Message-ID: <604937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604936/commits/f970a79bf964af9efb257460151743a1d85f6e28
-X-GitHub-Login: tkyanko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604937
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jo/jolt-physics/package.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+Bot-based backport to `release-26.11`, triggered by a label in #598006.
 
-diff --git a/pkgs/by-name/jo/jolt-physics/package.nix b/pkgs/by-name/jo/jolt-physics/package.nix
-index ccaa6e420a84..50023b5e0b7d 100644
---- a/pkgs/by-name/jo/jolt-physics/package.nix
-+++ b/pkgs/by-name/jo/jolt-physics/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  apple-sdk_15,
-   cmake,
-   fetchFromGitHub,
-   nix-update-script,
-@@ -22,10 +23,24 @@ stdenv.mkDerivation (finalAttrs: {
-   cmakeDir = "../Build";
-   cmakeBuildDir = "builddir"; # avoid case-insensitive conflict with ./Build
- 
-+  cmakeFlags = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Samples and JoltViewer pull in TestFramework, whose shaders need Apple's
-+    # `metal` compiler on Darwin, which is not available in nixpkgs. These are
-+    # supported upstream by using the `metal` compiler from an Xcode install.
-+    (lib.cmakeBool "TARGET_SAMPLES" false)
-+    (lib.cmakeBool "TARGET_VIEWER" false)
-+  ];
-+
-   nativeBuildInputs = [
-     cmake
-   ];
- 
-+  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # JoltPhysics builds with `metal` shader support on Darwin and uses features
-+    # from SDK 15 that are not supported by older SDK versions.
-+    apple-sdk_15
-+  ];
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604937
+base-commit: 054708a3461b7e6da16200e77be8878acfa51357
