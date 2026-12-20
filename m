@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.eightyone: 0-unstable-2026-04-20 -> 0-unstable-2026-12-14
-Date: Sun, 20 Dec 2026 16:34:46 +0000
-Message-ID: <604509.c7890397953@nixpkgs.nixlore.dev>
-In-Reply-To: <604509@nixpkgs.nixlore.dev>
-References: <604509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azahar: 2127.1 -> 2127.1.1
+Date: Sun, 20 Dec 2026 16:34:48 +0000
+Message-ID: <604543.c7890398474@nixpkgs.nixlore.dev>
+In-Reply-To: <604543@nixpkgs.nixlore.dev>
+References: <604543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604509#issuecomment-7890397953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604543#issuecomment-7890398474
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
