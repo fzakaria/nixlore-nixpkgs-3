@@ -1,45 +1,27 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grocy: 4.8.0 -> 4.8.1
-Date: Sun, 20 Dec 2026 18:55:06 +0000
-Message-ID: <605166.patch.3501cde5217c@nixpkgs.nixlore.dev>
-In-Reply-To: <605166@nixpkgs.nixlore.dev>
-References: <605166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/initrd: add `boot.initrd.credentials`
+Date: Sun, 20 Dec 2026 18:55:38 +0000
+Message-ID: <603760.rc4994494351@nixpkgs.nixlore.dev>
+In-Reply-To: <603760.rc4993909856@nixpkgs.nixlore.dev>
+References: <603760@nixpkgs.nixlore.dev> <603760.rc4993909856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605166/commits/3501cde5217c0ead128b6300113d05d7bf7290dd
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603760#discussion_r4994494351
+X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/grocy/grocy/releases/tag/v4.8.1
----
- pkgs/by-name/gr/grocy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/tests/initrd-secrets-encrypted.nix b/nixos/tests/initrd-secrets-encrypted.nix
+> @@ -0,0 +1,125 @@
+> [...]
+> +        boot.initrd.credentials.creds."/test" = secret;
+> +        # During the image build auto-initrd falls back to the null key;
+> +        # installing the bootloader at runtime with the TPM present uses TPM2.
+> +        boot.initrd.credentials.key = "auto-initrd";
+> +
+> +        boot.initrd.kernelModules = [ "tpm_tis" ];
+> +        boot.initrd.systemd.services.initrd-nixos-copy-secrets = {
+> +          wants = [ "tpm2.target" ];
 
-diff --git a/pkgs/by-name/gr/grocy/package.nix b/pkgs/by-name/gr/grocy/package.nix
-index 1e3fcbb599d4..05de84bc7ec8 100644
---- a/pkgs/by-name/gr/grocy/package.nix
-+++ b/pkgs/by-name/gr/grocy/package.nix
-@@ -12,18 +12,18 @@ let
- in
- php.buildComposerProject2 (finalAttrs: {
-   pname = "grocy";
--  version = "4.8.0";
-+  version = "4.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "grocy";
-     repo = "grocy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3q9jRmN9ORfZfPfApMbHjb0xucyyPI5mt5zO1ZcLx8k=";
-+    hash = "sha256-ngUw6GwyrxRbBQWlvfgSfoMnvgUvNR/1T1aMPCCOYp8=";
-   };
- 
-   # Upstream composer.json file is missing the name, description and license fields
-   composerStrictValidation = false;
--  vendorHash = "sha256-/mTj5GO2qn/QZCpbdV8b1Mm2rYx0fQ4j9ulE8jz5KKI=";
-+  vendorHash = "sha256-AiVNHgeA5ThHgUcHQ3W43/86HqQQS8G/o+CtMCkbb5g=";
- 
-   offlineCache = fetchYarnDeps {
-     yarnLock = finalAttrs.src + "/yarn.lock";
+Thought it needed `wants` for some reason, but turns out having `after` is enough.
