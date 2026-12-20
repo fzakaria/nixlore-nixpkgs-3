@@ -1,24 +1,65 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kuflierl" <41301536+kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.pillow-heif: 1.8.1 -> 1.9.0
-Date: Sun, 20 Dec 2026 19:25:58 +0000
-Message-ID: <605176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pillow-heif: 1.8.1 -> 1.9.0
+Date: Sun, 20 Dec 2026 19:25:59 +0000
+Message-ID: <605176.patch.85b6bb1dea52@nixpkgs.nixlore.dev>
+In-Reply-To: <605176@nixpkgs.nixlore.dev>
+References: <605176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605176/commits/85b6bb1dea526d84eb3e3c9da385e7b8a4cda65a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #592942.
+This reverts commit 36083be1c42ebdbd2117f68f4b65ccdde0d7e1bd.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 0565829f3628b8072daa05f7479276f89c17f03f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605176
-base-commit: 95fe2a49507f825d5259de61cbfc4deb3468e624
+ .../python-modules/pillow-heif/default.nix     | 18 ++----------------
+ 1 file changed, 2 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pillow-heif/default.nix b/pkgs/development/python-modules/pillow-heif/default.nix
+index 767d34a721c4..6b3cd56fd357 100644
+--- a/pkgs/development/python-modules/pillow-heif/default.nix
++++ b/pkgs/development/python-modules/pillow-heif/default.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  fetchpatch,
+ 
+   # build-system
+   cmake,
+@@ -28,29 +27,16 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pillow-heif";
+-  version = "1.8.1";
++  version = "1.9.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "bigcat88";
+     repo = "pillow_heif";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-UO8FlVPlxBAM/8kM9jh+GTCsqLSRSsrEpFdxIG/AxMA=";
++    hash = "sha256-2UrxNbJ9P3bm1LVzfE6sErOBh2k37SjQdNfd2+OPYjE=";
+   };
+ 
+-  patches = [
+-    # fix compatibility with libheif 1.23.7
+-    (fetchpatch {
+-      url = "https://github.com/bigcat88/pillow_heif/commit/558ee2bfbe85a64b4371bcc1bc067883c5f9573d.diff";
+-      excludes = [
+-        "CHANGELOG.md"
+-        "LICENSES_bundled.txt"
+-        "libheif/*"
+-      ];
+-      hash = "sha256-ToIAnz4PH87gyIBTnB57n3hA9BZXxtw0tS9mW4LUAGA=";
+-    })
+-  ];
+-
+   postPatch = ''
+     sed -i '/addopts/d' pyproject.toml
+     substituteInPlace setup.py \
