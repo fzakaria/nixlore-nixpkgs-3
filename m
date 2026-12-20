@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.elevenlabs: 2.82.0 -> 2.85.0
-Date: Sun, 20 Dec 2026 02:18:23 +0000
-Message-ID: <604907.c7878884946@nixpkgs.nixlore.dev>
-In-Reply-To: <604907@nixpkgs.nixlore.dev>
-References: <604907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pypiserver: 2.4.1 -> 2.4.3
+Date: Sun, 20 Dec 2026 02:19:15 +0000
+Message-ID: <604854.c7878895640@nixpkgs.nixlore.dev>
+In-Reply-To: <604854@nixpkgs.nixlore.dev>
+References: <604854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604907#issuecomment-7878884946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604854#issuecomment-7878895640
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,17 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 604907`
-Commit: `2729691989a191fed6d40606977e797ffd67f4e5`
+Command: `nixpkgs-review pr 604854`
+Commit: `ca6661cdab58acc58e7a233b696563ede3afc040`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 3 packages built:
+  ✅ 6 packages built:
 
-- python314Packages.elevenlabs
-- python313Packages.elevenlabs
-- tests.home-assistant-components.elevenlabs
+- python314Packages.pypiserver
+- python314Packages.pipx
+- pypiserver
+- pipx
+- python313Packages.pypiserver
+- python313Packages.pipx
