@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vicinae: 0.31.0 -> 0.31.2
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-multi-rtmp: 0.7.4.5 -> 0.8.0.0
 Date: Sun, 20 Dec 2026 01:48:47 +0000
-Message-ID: <603863.merged.1797731327@nixpkgs.nixlore.dev>
-In-Reply-To: <603863@nixpkgs.nixlore.dev>
-References: <603863@nixpkgs.nixlore.dev>
+Message-ID: <604874.merged.1797731327@nixpkgs.nixlore.dev>
+In-Reply-To: <604874@nixpkgs.nixlore.dev>
+References: <604874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604874
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3270838a0cbdd1bf1701fb8d7f63a5a316f37196.
+Merged into master as 423b6e52a5580d00c1224b632633c51998ec4f1f.
