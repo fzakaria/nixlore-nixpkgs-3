@@ -1,54 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawio: 32.6.10 -> 32.8.8
-Date: Sun, 20 Dec 2026 13:00:09 +0000
-Message-ID: <594352.c7887142732@nixpkgs.nixlore.dev>
-In-Reply-To: <594352@nixpkgs.nixlore.dev>
-References: <594352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drm_info: 2.10.0 -> 2.11.0
+Date: Sun, 20 Dec 2026 13:01:15 +0000
+Message-ID: <604818.c7887159012@nixpkgs.nixlore.dev>
+In-Reply-To: <604818@nixpkgs.nixlore.dev>
+References: <604818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594352#issuecomment-7887142732
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604818#issuecomment-7887159012
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@Kiskae wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Kiskae is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Kiskae is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 594352`
-Commit: [`f7996dc51c40b707a7dfeb91cbebf821fcc9187f`](https://github.com/NixOS/nixpkgs/commit/f7996dc51c40b707a7dfeb91cbebf821fcc9187f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f7996dc51c40b707a7dfeb91cbebf821fcc9187f..pull/594352/head))
-Merge: [`4401b2cc36f8cfe4cc6d6113e93d57834089ee3c`](https://github.com/NixOS/nixpkgs/commit/4401b2cc36f8cfe4cc6d6113e93d57834089ee3c)
-
-Triggered by @DarkOnion0 (68606322)
-Logs: https://github.com/DarkOnion0/nixpkgs-review-gha/actions/runs/50627839927/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 5 packages built:
-
-- drawio
-- drawio-headless
-- pandoc-drawio-filter
-- python313Packages.mkdocs-drawio-exporter
-- python314Packages.mkdocs-drawio-exporter
-
----
-### `aarch64-linux`
-:fast_forward: 5 packages marked as broken and skipped:
-
-- pandoc-drawio-filter
-- drawio
-- drawio-headless
-- python314Packages.mkdocs-drawio-exporter
-- python313Packages.mkdocs-drawio-exporter
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 5 packages built:
-
-- drawio
-- drawio-headless
-- pandoc-drawio-filter
-- python313Packages.mkdocs-drawio-exporter
-- python314Packages.mkdocs-drawio-exporter
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
