@@ -1,23 +1,51 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash: fix build on x86_64-netbsd
-Date: Sun, 20 Dec 2026 11:02:59 +0000
-Message-ID: <602357.rc4992627430@nixpkgs.nixlore.dev>
-In-Reply-To: <602357.rc4990913168@nixpkgs.nixlore.dev>
-References: <602357@nixpkgs.nixlore.dev> <602357.rc4990913168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] man-pages: 6.20 -> 6.21
+Date: Sun, 20 Dec 2026 11:03:20 +0000
+Message-ID: <605024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602357#discussion_r4992627430
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605024
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/bash/5.nix b/pkgs/shells/bash/5.nix
+CHanges: https://lore.kernel.org/linux-man/ayckpORvJkLy9Pdh@devuan/
 
-Since you are working with LLMs, as noted by the respective label on *all* your PRs, I will have to assume that the code snippet you posted here is also LLM-assisted.
+## Things done
 
-My reading of the AI policy is that you will need to disclose this usage of an LLM ("All covered use of automated tooling for a contribution must be disclosed as part of that contribution.") here, too. Please do that in the future for code comments as well.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-My own policy is a strict no-AI policy, so I will certainly *not* take your code suggestion. Feel free to open your own PR. Just to be clear, my own no-AI policy also means I won't review such a PR either.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Personally, I'd prefer if everyone stayed away with LLM-generated code / suggestions from my PRs. Thank you.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605024
+base-commit: 19eb869fa6c0ea9304bbae8a9856ea0f7f928ed5
