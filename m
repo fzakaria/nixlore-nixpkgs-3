@@ -1,15 +1,15 @@
-From: "IanHollow" <IanHollow@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] rea: 7.1.0 -> 7.2.0
-Date: Sun, 20 Dec 2026 19:07:48 +0000
-Message-ID: <601512.c7892753928@nixpkgs.nixlore.dev>
-In-Reply-To: <601512@nixpkgs.nixlore.dev>
-References: <601512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rscue: init at 0.18.0-unstable-2026-12-13
+Date: Sun, 20 Dec 2026 19:08:06 +0000
+Message-ID: <605126.c7892758621@nixpkgs.nixlore.dev>
+In-Reply-To: <605126@nixpkgs.nixlore.dev>
+References: <605126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601512#issuecomment-7892753928
-X-GitHub-Login: IanHollow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605126#issuecomment-7892758621
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnRTitor @maxbrunet Thanks, both! I switched to `installAgentSkills` and put the bundled skill in `$out`. I also added Bash, Fish, and Zsh completions in a separate commit. The package already removes the incomplete Frida binding.
+@rawkode Let me know whether you'd like to be added as maintainer here. TY !
