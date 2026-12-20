@@ -1,41 +1,41 @@
 From: "whispers" <vcs@whispers.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] tiny-wii-backup-manager: unpin rustPackages_1_100
-Date: Sun, 20 Dec 2026 21:33:59 +0000
-Message-ID: <605228.patch.2eb8562019dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] tangled-cli: unpin rustPackages_1_100
+Date: Sun, 20 Dec 2026 21:34:00 +0000
+Message-ID: <605228.patch.b67a144485a8@nixpkgs.nixlore.dev>
 In-Reply-To: <605228@nixpkgs.nixlore.dev>
 References: <605228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605228/commits/2eb8562019dd4980f8a67a80cbbb3ab1ef8b26cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605228/commits/b67a144485a8ebcb181510fb2f4db14ce5074e60
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ti/tiny-wii-backup-manager/package.nix | 5 ++---
+ pkgs/by-name/ta/tangled-cli/package.nix | 5 ++---
  1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ti/tiny-wii-backup-manager/package.nix b/pkgs/by-name/ti/tiny-wii-backup-manager/package.nix
-index ab71aaa38e99..9414704c849a 100644
---- a/pkgs/by-name/ti/tiny-wii-backup-manager/package.nix
-+++ b/pkgs/by-name/ti/tiny-wii-backup-manager/package.nix
-@@ -12,7 +12,7 @@
-   nix-update-script,
-   openssl,
-   pkg-config,
+diff --git a/pkgs/by-name/ta/tangled-cli/package.nix b/pkgs/by-name/ta/tangled-cli/package.nix
+index 7cc2604abfef..eb13322ddd26 100644
+--- a/pkgs/by-name/ta/tangled-cli/package.nix
++++ b/pkgs/by-name/ta/tangled-cli/package.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   stdenv,
 -  rustPackages_1_100,
 +  rustPlatform,
-   vulkan-loader,
-   wayland,
-   xdg-utils,
-@@ -22,8 +22,7 @@
-   zstd,
+   fetchFromTangled,
+   pkg-config,
+   aws-lc,
+@@ -12,8 +12,7 @@
+   writableTmpDirAsHomeHook,
  }:
  
--# Cargo.toml has rust-version = "1.100"
+-# tangled-sdk overflows the query depth limit with rustc 1.99
 -rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
 +rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tiny-wii-backup-manager";
-   version = "6.3.0";
- 
+   pname = "tangled-cli";
+   version = "0.1.0";
+   __structuredAttrs = true;
