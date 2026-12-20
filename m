@@ -1,20 +1,60 @@
-From: "JonasFranke" <JonasFranke@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] morphe-desktop: 2.6.3 -> 2.8.0
-Date: Fri, 11 Dec 2026 16:51:18 +0000
-Message-ID: <600800.r6302728746@nixpkgs.nixlore.dev>
-In-Reply-To: <600800@nixpkgs.nixlore.dev>
-References: <600800@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] dprint-plugins: update plugins and build from source
+Date: Sun, 20 Dec 2026 06:35:11 +0000
+Message-ID: <604954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600800#pullrequestreview-6302728746
-X-GitHub-Login: JonasFranke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604954
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211165118.XtvsWCfxhR3SNhwMc32MAu_JOBc6z-QUID5Z0DnZbn4@z>
+Message-ID: <20261220063511.rjypLsH1j9dn5UvUb4rxO32WVQl8E0eP5I0923W4eoE@z>
 
-Approved.
+- **dprint-plugins: refactor plugins composition**
+- **dprint-plugins: build from source**
+- **dprint-plugins: update plugins**
 
-looks good, thank you!
+Shouldn't break any external consumers, I tested with [treefmt-nix](https://github.com/numtide/treefmt-nix/blob/main/programs/dprint.nix).
 
-Reviewed-by: JonasFranke <JonasFranke@users.noreply.github.com>
+This should allow `nixpkgs-update` to work, I fixed the `meta.position` attributes for all plugins.
+
+- closes #568748
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604954
+base-commit: 39e990560c8a44dca9d3e07a0e6f9aee42c83265
