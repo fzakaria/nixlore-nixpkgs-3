@@ -1,23 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: allow multiple ech configurations
-Date: Sun, 20 Dec 2026 00:03:40 +0000
-Message-ID: <593758.rc4990568907@nixpkgs.nixlore.dev>
-In-Reply-To: <593758.rc4990270369@nixpkgs.nixlore.dev>
-References: <593758@nixpkgs.nixlore.dev> <593758.rc4990270369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-verge-rev: remove
+Date: Sun, 20 Dec 2026 00:05:46 +0000
+Message-ID: <595497.r6427162369@nixpkgs.nixlore.dev>
+In-Reply-To: <595497@nixpkgs.nixlore.dev>
+References: <595497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593758#discussion_r4990568907
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595497#pullrequestreview-6427162369
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -1561,6 +1589,13 @@ in
->              At least one of services.nginx.resolver.ipv4 and services.nginx.resolver.ipv6 must be true.
->            '';
->          }
-> +        {
-> +          assertion = !cfg.encryptedClientHello.enable || cfg.encryptedClientHello.configurations != [ ];
+Approved.
 
-Yanked the whole ech level and made it `echConfigurations`.
+Doesn't look like there are takers.
+
+So i guess let's do this then.
+
+Drop looks okay to me. Tested that the `mkRemovedOptionModule` and the `throw` both do their thing.
+
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
