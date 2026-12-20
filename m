@@ -1,61 +1,92 @@
-From: "lew" <lew@users.noreply.github.com>
+From: "Stefan Lew" <admin@stefanlew.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/wpa_supplicant: don't restart for Wi-Fi Direct group interfaces
-Date: Sun, 20 Dec 2026 12:47:47 +0000
-Message-ID: <605054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/wpa_supplicant: don't restart for Wi-Fi Direct group interfaces
+Date: Sun, 20 Dec 2026 12:47:48 +0000
+Message-ID: <605054.patch.d91975d80ee2@nixpkgs.nixlore.dev>
+In-Reply-To: <605054@nixpkgs.nixlore.dev>
+References: <605054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605054/commits/d91975d80ee28547ffa73120d1141abfc4b22e2b
 X-GitHub-Login: lew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #599681.
-
-The udev rule that restarts wpa_supplicant on wlan interface changes also matches the p2p-* group interface wpa_supplicant creates for Wi-Fi Direct. The daemon gets restarted and Miracast never connects.
-
-Change: add `KERNEL!="p2p-*"` to the rule, as proposed in the issue.
-
-Testing: new test nixosTests.wpa_supplicant.p2pGroupInterface fails on master, passes with this change. Also confirmed on real hardware (Intel AX211, Fire TV).
-
-Miracast additionally needs https://github.com/NixOS/nixpkgs/pull/605052. Both PRs touch the same spot in nixos/tests/wpa_supplicant.nix, so the second one merged needs a small rebase.
-
-Diagnosis and code were done with Claude Code (Claude Opus 5.5 and Claude Fable 5.2), and I reviewed them.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Fable 5.2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605054
-base-commit: ac9a8a31f68b18c91e4e8ef5aee84a607ed78579
+ .../services/networking/wpa_supplicant.nix    |  4 +-
+ nixos/tests/wpa_supplicant.nix                | 45 +++++++++++++++++++
+ 2 files changed, 48 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
+index 9f6e0af18515..ba5d422222e3 100644
+--- a/nixos/modules/services/networking/wpa_supplicant.nix
++++ b/nixos/modules/services/networking/wpa_supplicant.nix
+@@ -823,8 +823,10 @@ in
+ 
+     # Restart wpa_supplicant when a wlan device appears or disappears. This is
+     # only needed when an interface hasn't been specified by the user.
++    # Wi-Fi Direct group interfaces (p2p-*) are created by wpa_supplicant
++    # itself: a restart would tear down the group that is being formed.
+     services.udev.extraRules = optionalString (cfg.interfaces == [ ]) ''
+-      ACTION=="add|remove", SUBSYSTEM=="net", ENV{DEVTYPE}=="wlan", \
++      ACTION=="add|remove", SUBSYSTEM=="net", ENV{DEVTYPE}=="wlan", KERNEL!="p2p-*", \
+       RUN+="${systemctl} try-restart wpa_supplicant.service"
+     '';
+   };
+diff --git a/nixos/tests/wpa_supplicant.nix b/nixos/tests/wpa_supplicant.nix
+index 1174466deff3..61c0630bf417 100644
+--- a/nixos/tests/wpa_supplicant.nix
++++ b/nixos/tests/wpa_supplicant.nix
+@@ -321,6 +321,51 @@ in
+     '';
+   };
+ 
++  # Test that the daemon is restarted for new wlan devices,
++  # but not for the Wi-Fi Direct group interfaces it creates itself
++  p2pGroupInterface = runTest {
++    name = "wpa_supplicant-p2p-group-interface";
++    inherit meta;
++
++    nodes.machine = {
++      # add a virtual wlan interface
++      boot.kernelModules = [ "mac80211_hwsim" ];
++
++      # runs the daemon without a fixed list of interfaces
++      networking.networkmanager.enable = true;
++      networking.wireless.enable = lib.mkOverride 0 true;
++
++      environment.systemPackages = [ pkgs.iw ];
++    };
++
++    testScript = ''
++      def main_pid():
++          return machine.succeed("systemctl show -P MainPID wpa_supplicant.service").strip()
++
++      machine.wait_for_unit("NetworkManager.service")
++      machine.wait_for_unit("wpa_supplicant.service")
++      machine.succeed("udevadm settle")
++      pid = main_pid()
++
++      with subtest("Daemon survives a Wi-Fi Direct group interface coming and going"):
++          machine.succeed(
++              "iw phy phy0 interface add p2p-wlan0-0 type managed",
++              "udevadm settle",
++              "iw dev p2p-wlan0-0 del",
++              "udevadm settle",
++          )
++          assert main_pid() == pid, "wpa_supplicant was restarted"
++
++      with subtest("Daemon is restarted when a wlan device appears"):
++          machine.succeed(
++              "iw phy phy0 interface add wlan9 type managed",
++              "udevadm settle",
++          )
++          machine.wait_for_unit("wpa_supplicant.service")
++          assert main_pid() != pid, "wpa_supplicant was not restarted"
++    '';
++  };
++
+   # Test connecting to a SAE-only hotspot using SAE
+   saeOnly = runConnectionTest "sae-only" {
+     fallbackToWPA2 = false;
