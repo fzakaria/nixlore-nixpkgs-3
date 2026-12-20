@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pvz-portable-unwrapped: 0.3.1 -> 0.3.2
-Date: Sun, 20 Dec 2026 11:42:28 +0000
-Message-ID: <605039.patch.232f1d0e1ab2@nixpkgs.nixlore.dev>
-In-Reply-To: <605039@nixpkgs.nixlore.dev>
-References: <605039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
+Date: Sun, 20 Dec 2026 11:35:31 +0000
+Message-ID: <520196.rc4992742775@nixpkgs.nixlore.dev>
+In-Reply-To: <520196.patch.f2282bd48450@nixpkgs.nixlore.dev>
+References: <520196@nixpkgs.nixlore.dev> <520196.patch.f2282bd48450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605039/commits/232f1d0e1ab2ac4f3c9a80689a6dbc4caa95c9a9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4992742775
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pv/pvz-portable-unwrapped/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
+> @@ -0,0 +1,135 @@
+> [...]
+> +  # this dashboard appears if you write resurrector dashboard
+> +  npmDeps = fetchNpmDeps {
+> +    inherit (finalAttrs) src;
+> +    sourceRoot = "${finalAttrs.src.name}/${finalAttrs.npmRoot}";
+> +    hash = "sha256-n1oPgRiC5UKeFVZQVh6l1x5CqUXf5PqmI1yUpA+yziY=";
+> +  };
+> +
+> +  npmRoot = "resurrector/dashboard/app";
 
-diff --git a/pkgs/by-name/pv/pvz-portable-unwrapped/package.nix b/pkgs/by-name/pv/pvz-portable-unwrapped/package.nix
-index 9dd42a209933..85f720341523 100644
---- a/pkgs/by-name/pv/pvz-portable-unwrapped/package.nix
-+++ b/pkgs/by-name/pv/pvz-portable-unwrapped/package.nix
-@@ -24,13 +24,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pvz-portable-unwrapped";
--  version = "0.3.1";
-+  version = "0.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "wszqkzqk";
-     repo = "PvZ-Portable";
-     tag = finalAttrs.version;
--    hash = "sha256-6JIE6hFnC/tg3vD3phm/fp8FGHZnmYUU39ibVv5ZtBI=";
-+    hash = "sha256-6GfZvxS1cSn61reISTQUDW7Tj5jqMOpHQbBQKmpSAWc=";
-   };
- 
-   nativeBuildInputs = [
+Excellent, exactly what I was thinking of!
