@@ -1,19 +1,19 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.socket: accept Darwin broadcast connection errno
-Date: Sun, 20 Dec 2026 07:59:22 +0000
-Message-ID: <604972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.termbox-bindings-c: expose Darwin resize signal
+Date: Sun, 20 Dec 2026 07:59:41 +0000
+Message-ID: <604973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604973
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220075922.6KB-0nv6s2f9WMUcJMkmI-3SGHAQ4mhzJm6zjl4r92M@z>
+Message-ID: <20261220075941.nw6bMqH2rIV6mog3V5wwoXw1_4ODkL_RYRxPizgvAJE@z>
 
 ## Things done
 
-Accept Darwin’s `EAFNOSUPPORT` when connecting to the IPv4 broadcast address while still requiring the connection to fail.
+Enable Darwin’s C extensions so the terminal resize handler can use `SIGWINCH`.
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
@@ -48,5 +48,5 @@ Accept Darwin’s `EAFNOSUPPORT` when connecting to the IPv4 broadcast address w
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604972
+GitHub: https://github.com/NixOS/nixpkgs/pull/604973
 base-commit: c94845abce388da775e617a354cf0042f9154d00
