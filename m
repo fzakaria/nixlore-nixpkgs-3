@@ -1,30 +1,28 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imgproxy: 3.31.3 -> 4.0.27
-Date: Fri, 18 Dec 2026 20:17:15 +0000
-Message-ID: <602512.rc4982786954@nixpkgs.nixlore.dev>
-In-Reply-To: <602512.patch.67e5632921ee@nixpkgs.nixlore.dev>
-References: <602512@nixpkgs.nixlore.dev> <602512.patch.67e5632921ee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcap-cli: run all tests including those requiring git-lfs
+Date: Sun, 20 Dec 2026 11:18:02 +0000
+Message-ID: <560711.rc4992678867@nixpkgs.nixlore.dev>
+In-Reply-To: <560711.patch.100f51a5a4b0@nixpkgs.nixlore.dev>
+References: <560711@nixpkgs.nixlore.dev> <560711.patch.100f51a5a4b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602512#discussion_r4982786954
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560711#discussion_r4992678867
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218201715.pF8V_oY8HUZtGwrBkYj3XQERyGs-02DomTyV99lwH5o@z>
+Message-ID: <20261220111802.cda_-U21IQ5vLNnIOUcMqoypxQVfSceVl8DQ3THxtbs@z>
 
-> diff --git a/pkgs/by-name/im/imgproxy/package.nix b/pkgs/by-name/im/imgproxy/package.nix
-> @@ -7,20 +7,22 @@
+> diff --git a/pkgs/by-name/mc/mcap-cli/package.nix b/pkgs/by-name/mc/mcap-cli/package.nix
+> @@ -70,12 +70,38 @@ rustPlatform.buildRustPackage (finalAttrs: {
 > [...]
-> +    hash = "sha256-ntusd/zzBDK/ZRBOtW15xKpe1QJAOsVEgUknIBd+77A=";
->      rev = "v${finalAttrs.version}";
->    };
->  
-> -  vendorHash = "sha256-coHlsBh+ujEU9D/RloONAl+TDaxEJMdvvaNEuWe4SP8=";
-> +  vendorHash = "sha256-QULisDX3GLXmSFXElg+sJ3+tHbn0PvPkXJzClf97y+8=";
->  
->    __darwinAllowLocalNetworking = true;
+> +      sparseCheckout = [
+> +        "go/ros/testdata"
+> +        "testdata/bags"
+> +        "testdata/db3"
+> +        "tests/conformance/data"
+> +      ];
+> +      fetchLFS = true;
+> +      hash = "sha256-lhErIL0hW/XFo8WWTtAc0LewtFFDzX8QvdKksngk2Ow=";
 
-```suggestion
-```
-is no longer needed after disabling the tests I assume?
+Why not always `fetchLFS`, and then maintain only a single `hash`?
