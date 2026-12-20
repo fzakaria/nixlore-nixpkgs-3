@@ -1,19 +1,17 @@
-From: "cevheri" <cevheri@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libredb-studio: init at 2.4.0
-Date: Sun, 20 Dec 2026 01:09:37 +0000
-Message-ID: <603774.r6427473873@nixpkgs.nixlore.dev>
-In-Reply-To: <603774@nixpkgs.nixlore.dev>
-References: <603774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zotero-translation-server: fix invalid unstable version scheme
+Date: Sun, 20 Dec 2026 01:10:06 +0000
+Message-ID: <557777.r6427476093@nixpkgs.nixlore.dev>
+In-Reply-To: <557777@nixpkgs.nixlore.dev>
+References: <557777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603774#pullrequestreview-6427473873
-X-GitHub-Login: cevheri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557777#pullrequestreview-6427476093
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-thanks for version upgrade
-
-Reviewed-by: cevheri <cevheri@users.noreply.github.com>
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
