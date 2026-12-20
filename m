@@ -1,42 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.lnkparse3: 1.6.0 -> 1.7.0
-Date: Sun, 20 Dec 2026 20:52:52 +0000
-Message-ID: <605207.patch.a526d3601310@nixpkgs.nixlore.dev>
-In-Reply-To: <605207@nixpkgs.nixlore.dev>
-References: <605207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jd-diff-patch: 2.5.0 -> 2.5.1
+Date: Sun, 20 Dec 2026 20:52:57 +0000
+Message-ID: <605165.c7894347234@nixpkgs.nixlore.dev>
+In-Reply-To: <605165@nixpkgs.nixlore.dev>
+References: <605165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605207/commits/a526d36013103e09997600fe076832228ee1af57
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605165#issuecomment-7894347234
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Matmaus/LnkParse3/compare/v1.6.0...v1.7.0
+@JuliusFreudenberger wants to merge this PR.
 
-Changelog: https://github.com/Matmaus/LnkParse3/blob/v1.7.0/CHANGELOG.md
----
- pkgs/development/python-modules/lnkparse3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: JuliusFreudenberger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: JuliusFreudenberger is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/development/python-modules/lnkparse3/default.nix b/pkgs/development/python-modules/lnkparse3/default.nix
-index fb3563b96706..c15c41578ff9 100644
---- a/pkgs/development/python-modules/lnkparse3/default.nix
-+++ b/pkgs/development/python-modules/lnkparse3/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "lnkparse3";
--  version = "1.6.0";
-+  version = "1.7.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Matmaus";
-     repo = "LnkParse3";
-     tag = "v${version}";
--    hash = "sha256-nTU6FMHM0hRwHBgszixZLArbhKKJmtwUXZC8ZW1KOvk=";
-+    hash = "sha256-+2EUJg2HKypD2v4YQAICp/5/L5fMOIRYQzcingP2ve4=";
-   };
- 
-   build-system = [ setuptools ];
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
