@@ -1,67 +1,71 @@
 From: "teto" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.docling-core: 2.105.0 -> 2.110.0
-Date: Sun, 20 Dec 2026 18:31:31 +0000
-Message-ID: <605155.patch.ab003e8ed850@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.doclang: 0.8.1 -> 0.11.0
+Date: Sun, 20 Dec 2026 18:31:32 +0000
+Message-ID: <605155.patch.0249355028c1@nixpkgs.nixlore.dev>
 In-Reply-To: <605155@nixpkgs.nixlore.dev>
 References: <605155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605155/commits/ab003e8ed850e2fe86525531c57c25e3f2d537bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605155/commits/0249355028c1eb4ba5e19d0da877805dc8eca4d2
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220183131.UKArhtP0bocVrppx9BeOUsoADKxb8BaWWruiHN3ieag@z>
+Message-ID: <20261220183132.FMr70Kahj99I1oTnaX8YkygC8D5j1sTE54jmH2CPTOU@z>
 
-+ disabled mismatched pytest API test
 ---
- .../python-modules/docling-core/default.nix           | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ .../python-modules/doclang/default.nix        | 25 ++++++++++++++++---
+ 1 file changed, 22 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/docling-core/default.nix b/pkgs/development/python-modules/docling-core/default.nix
-index 53de7b5edf81..5c8ee5760703 100644
---- a/pkgs/development/python-modules/docling-core/default.nix
-+++ b/pkgs/development/python-modules/docling-core/default.nix
-@@ -31,20 +31,19 @@
-   jsondiff,
-   opencv-python-headless,
-   pytestCheckHook,
--  saxonche,
-   universal-pathlib,
- }:
+diff --git a/pkgs/development/python-modules/doclang/default.nix b/pkgs/development/python-modules/doclang/default.nix
+index 7d19feed6ccf..d747ba2fbe4b 100644
+--- a/pkgs/development/python-modules/doclang/default.nix
++++ b/pkgs/development/python-modules/doclang/default.nix
+@@ -21,14 +21,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "docling-core";
--  version = "2.105.0";
-+  version = "2.110.0";
+   pname = "doclang";
+-  version = "0.8.1";
++  version = "0.11.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "docling-project";
-     repo = "docling-core";
+     owner = "doclang-project";
+     repo = "doclang";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-1e98ahll1NI6tklVmglTtbKzEFNQNqkniG5NhlcQ3d8=";
-+    hash = "sha256-xJntt8uAztNJ2c2y3xNe1QRENv7kVVqV9D74mFGot3Q=";
+-    hash = "sha256-c/T1igyUVPoK5WC5NjQEHP8fLsNO473bgaAcUjrRiFw=";
++    hash = "sha256-7kmQA8oEXxXqvhKjfTkOO8ADv3DAnNBwMwCJc6rNv7s=";
    };
  
    build-system = [
-@@ -87,7 +86,6 @@ buildPythonPackage (finalAttrs: {
-     # reference files are generated with it: https://github.com/docling-project/docling-core/pull/562
-     opencv-python-headless
+@@ -51,10 +51,29 @@ buildPythonPackage (finalAttrs: {
+   nativeCheckInputs = [
      pytestCheckHook
+     python-docx
 -    saxonche
-     universal-pathlib
+     versionCheckHook
    ];
  
-@@ -103,6 +101,11 @@ buildPythonPackage (finalAttrs: {
-     "packages/dclq/tests/test_cli.py"
-   ];
- 
++  # Schematron validation needs saxonche, which is unfree and thus not used for tests
 +  disabledTests = [
-+    # current pytest.approx() does not support nested data structures (list of tuples)
-+    "test_instants_get_a_duration"
++    "test_cli_migrate_archive"
++    "test_cli_migrate_from"
++    "test_cli_migrate_json"
++    "test_cli_migrate_prints_document_and_reports_changes"
++    "test_cli_migrate_rejects_invalid_input"
++    "test_cli_migrate_strict_fails_and_lists_changes"
++    "test_cli_migrate_writes_output_file"
++    "test_cli_validate_reports_archive_errors"
++    "test_documentation_xml_snippets_are_valid"
++    "test_validate_valid_document"
 +  ];
 +
-   # test_connect_time_validation_connects_to_validated_address binds a local socket
-   __darwinAllowLocalNetworking = true;
- 
++  disabledTestPaths = [
++    "tests/test_migration.py"
++    "tests/test_packaging.py"
++    "tests/test_validation.py"
++  ];
++
+   meta = {
+     description = "DocLang spec and reference toolkit";
+     homepage = "https://github.com/doclang-project/doclang";
