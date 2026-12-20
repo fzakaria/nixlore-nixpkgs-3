@@ -1,48 +1,15 @@
-From: "znaniye" <znaniye@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openfreebuds: 0.18.1 -> 0.19.0, add darwin support
-Date: Sun, 20 Dec 2026 17:54:21 +0000
-Message-ID: <605133.rc4994249464@nixpkgs.nixlore.dev>
-In-Reply-To: <605133.patch.dde8c0b17bf4@nixpkgs.nixlore.dev>
-References: <605133@nixpkgs.nixlore.dev> <605133.patch.dde8c0b17bf4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: enable strictDeps
+Date: Sun, 20 Dec 2026 17:54:35 +0000
+Message-ID: <592293.c7891624265@nixpkgs.nixlore.dev>
+In-Reply-To: <592293@nixpkgs.nixlore.dev>
+References: <592293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605133#discussion_r4994249464
-X-GitHub-Login: znaniye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592293#issuecomment-7891624265
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openfreebuds/package.nix b/pkgs/by-name/op/openfreebuds/package.nix
-> @@ -53,7 +53,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
->      pyqt6
->      pyyaml
->      qasync
-> -  ];
-> +  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> +    pyobjc-framework-CoreBluetooth
-> +    pyobjc-framework-ApplicationServices
-> +  ]);
-
-`treefmt` is failing on this block; applying `nixfmt` gives:
-
-```suggestion
-  dependencies =
-    with python3Packages;
-    (
-      [
-        aiocmd
-        aiohttp
-        dbus-next
-        pillow
-        psutil
-        pynput
-        pyqt6
-        pyyaml
-        qasync
-      ]
-      ++ lib.optionals stdenv.hostPlatform.isDarwin [
-        pyobjc-framework-CoreBluetooth
-        pyobjc-framework-ApplicationServices
-      ]
-    );
-```
+Superseded by https://github.com/NixOS/nixpkgs/pull/594846
