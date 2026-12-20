@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stash: 0.32.0 -> 0.32.1
-Date: Sun, 20 Dec 2026 19:49:43 +0000
-Message-ID: <601903.merged.1797796183@nixpkgs.nixlore.dev>
-In-Reply-To: <601903@nixpkgs.nixlore.dev>
-References: <601903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xits-math: drop
+Date: Sun, 20 Dec 2026 19:52:38 +0000
+Message-ID: <601002.c7893431988@nixpkgs.nixlore.dev>
+In-Reply-To: <601002@nixpkgs.nixlore.dev>
+References: <601002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601903
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601002#issuecomment-7893431988
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1f181a61f2bd52b3d2999705d713dc051fe9cc5.
+One of the many reasons why packages should have an maintainer is to at least have an indication that there is at the very least a single user interested in having it.
+
+Down-voting and seemingly getting mad however doesn't seem like a productive way to work towards a solution.
