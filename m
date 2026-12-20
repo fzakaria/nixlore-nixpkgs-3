@@ -1,60 +1,58 @@
-From: "whispers" <vcs@whispers.systems>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] python3Packages.pipdeptree: unpin rustPackages_1_100
-Date: Sun, 20 Dec 2026 21:34:02 +0000
-Message-ID: <605228.patch.f18436883a98@nixpkgs.nixlore.dev>
-In-Reply-To: <605228@nixpkgs.nixlore.dev>
-References: <605228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
+Date: Sun, 20 Dec 2026 21:40:39 +0000
+Message-ID: <520196.c7895082579@nixpkgs.nixlore.dev>
+In-Reply-To: <520196@nixpkgs.nixlore.dev>
+References: <520196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605228/commits/f18436883a983d74517780ac45977128b7cca8c5
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#issuecomment-7895082579
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pipdeptree/default.nix            | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+Yeah, He've removed some mcap Files and Tests using them. I could Just make
+the Same sparse Checkout as he did. I mean, ITS another applikation build
+from the Same monorepo. This could Work, I'll try. To bei honest, IT
+doesn't feel right to Cut away Tests. However, I haven't the Energy to
+argue with you. So Just consider this AS an yes. 🫠
 
-diff --git a/pkgs/development/python-modules/pipdeptree/default.nix b/pkgs/development/python-modules/pipdeptree/default.nix
-index 66da2a9e57ee..fdee89539ea7 100644
---- a/pkgs/development/python-modules/pipdeptree/default.nix
-+++ b/pkgs/development/python-modules/pipdeptree/default.nix
-@@ -15,15 +15,13 @@
-   pytest-mock,
-   pytestCheckHook,
-   python-sbom,
--  rustPackages_1_100,
-+  rustc,
-+  rustPlatform,
-   scikit-build-core,
-   setuptools-scm,
-   versionCheckHook,
- }:
- 
--let
--  rustPackages = rustPackages_1_100;
--in
- buildPythonPackage (finalAttrs: {
-   pname = "pipdeptree";
-   version = "4.2.20";
-@@ -36,7 +34,7 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-5mdOv+0Q7mWG2vEDRbvASEisFJludgtff9goUjOleS0=";
-   };
- 
--  cargoDeps = rustPackages.rustPlatform.fetchCargoVendor {
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
-     hash = "sha256-IRVGJY61HXQDrnMOb9YBzUSnUuoBUyrWXScSAzpgKxk=";
-   };
-@@ -50,8 +48,8 @@ buildPythonPackage (finalAttrs: {
- 
-   nativeBuildInputs = [
-     cargo
--    rustPackages.rustc
--    rustPackages.rustPlatform.cargoSetupHook
-+    rustc
-+    rustPlatform.cargoSetupHook
-   ];
- 
-   build-system = [
+Ryan Hendrickson ***@***.***> schrieb am So., 20. Dez. 2026,
+21:47:
+
+> ***@***.**** commented on this pull request.
+> <https://github.com/NixOS/nixpkgs/pull/520196?email_source=notifications_comment_mention_pull_request_reviewed_assign&email_token=ASKIAGJSMQ5OHAUZI6YFXIL57A3HBBFGORXXA2LDOOKIFJLWMFWHKZNHGQ2TIMRXGE3KI5DZOBS2U4TFOBXXG2LUN5ZHTAVFOZQWY5LFVI3DIMZSGQYTSNBSG2SHI6LQMWZXA5LMNRPXEZLROVSXG5C7OJSXM2LFO6BKK5TBNR2WLKRTGY4DKNBVHA3TGNVEOR4XAZNMOB2WY3C7OJSXC5LFON2IFJLWMFWHKZNKGQ2DIOJQGU2DKNZZUR2HS4DFUVUXG43VMWVGC5DUOJUWE5LUMVZZJAVFOZQWY5LFUR2HE5LFURXGC3LFXN2GQ4TFMFSF64DBOJ2GSY3JOBQW45C7MFRXI2LWNF2HTAVFOZQWY5LFVRYHK3DML5ZGK4LVMVZXJJDOMFWWLK3UNBZGKYLEL52HS4DFQKSXMYLMOVS2I5DSOVS2I3TBNVS2453BORRWQX3BMN2GS5TJOR4YFJLWMFWHKZNHGE2TOMBZGY2KI3TBNVS2QYLDORXXEX3JMSWHG5LCNJSWG5C7OR4XAZNRKB2WY3CSMVYXKZLTORJGK5TJMV32O5DSNFTWOZLSWVYHK3DML5ZGK4LVMVZXIX3SMV3GSZLXMVSA&event=pr_review_notifications_click&notification_id=%2FNixOS%2Fnixpkgs%2Fpull%2F520196%23pullrequestreview-6432419426#pullrequestreview-6432419426>
+> ------------------------------
+>
+> In pkgs/development/python-modules/mcap-ros2-support/default.nix
+> <https://github.com/NixOS/nixpkgs/pull/520196?email_source=notifications_comment_mention_pull_request_reviewed_assign&email_token=ASKIAGJSMQ5OHAUZI6YFXIL57A3HBBFGORXXA2LDOOKIFJLWMFWHKZNHGQ2TIMRXGE3KI5DZOBS2U4TFOBXXG2LUN5ZHTAVFOZQWY5LFVI3DIMZSGQYTSNBSG2SHI6LQMWZXA5LMNRPXEZLROVSXG5C7OJSXM2LFO6BKK5TBNR2WLKRTGY4DKNBVHA3TGNVEOR4XAZNMOB2WY3C7OJSXC5LFON2IFJLWMFWHKZNKGQ2DIOJQGU2DKNZZUR2HS4DFUVUXG43VMWVGC5DUOJUWE5LUMVZZJAVFOZQWY5LFUR2HE5LFURXGC3LFXN2GQ4TFMFSF64DBOJ2GSY3JOBQW45C7MFRXI2LWNF2HTAVFOZQWY5LFVRYHK3DML5ZGK4LVMVZXJJDOMFWWLK3UNBZGKYLEL52HS4DFQKSXMYLMOVS2I5DSOVS2I3TBNVS2453BORRWQX3BMN2GS5TJOR4YFJLWMFWHKZNHGE2TOMBZGY2KI3TBNVS2QYLDORXXEX3JMSWHG5LCNJSWG5C7OR4XAZNRKB2WY3CSMVYXKZLTORJGK5TJMV32O5DSNFTWOZLSWVYHK3DML5ZGK4LVMVZXIX3SMV3GSZLXMVSA&event=pr_review_click&notification_id=%2FNixOS%2Fnixpkgs%2Fpull%2F520196%23pullrequestreview-6432419426#discussion_r4994939428>
+> :
+>
+> > +  src = fetchFromGitHub {
+> > +    owner = "foxglove";
+> > +    repo = "mcap";
+> > +    tag = "releases/python/mcap-ros2-support/v${finalAttrs.version}";
+> > +    hash = "sha256-DzXce7PP/4qL/wY7Mn6JOsb28TAOcoLulSLnO8c+djw=";
+> > +    fetchLFS = true;
+> > +  };
+>
+> In #560364 <https://github.com/NixOS/nixpkgs/pull/560364>, we used
+> sparseCheckout on this same monorepo. Should we do the same here? It does
+> seem like it has rather a lot of not-Python things in it!
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/520196?email_source=notifications_comment_mention_pull_request_reviewed_assign&email_token=ASKIAGJSMQ5OHAUZI6YFXIL57A3HBBFGORXXA2LDOOKIFJLWMFWHKZNHGQ2TIMRXGE3KI5DZOBS2U4TFOBXXG2LUN5ZHTAVFOZQWY5LFVI3DIMZSGQYTSNBSG2SHI6LQMWZXA5LMNRPXEZLROVSXG5C7OJSXM2LFO6BKK5TBNR2WLKRTGY4DKNBVHA3TGNVEOR4XAZNMOB2WY3C7OJSXC5LFON2IFJLWMFWHKZNKGQ2DIOJQGU2DKNZZUR2HS4DFUVUXG43VMWVGC5DUOJUWE5LUMVZZJAVFOZQWY5LFUR2HE5LFURXGC3LFXN2GQ4TFMFSF64DBOJ2GSY3JOBQW45C7MFRXI2LWNF2HTAVFOZQWY5LFVRYHK3DML5ZGK4LVMVZXJJDOMFWWLK3UNBZGKYLEL52HS4DFQKSXMYLMOVS2I5DSOVS2I3TBNVS2453BORRWQX3BMN2GS5TJOR4YFJLWMFWHKZNHGE2TOMBZGY2KI3TBNVS2QYLDORXXEX3JMSWHG5LCNJSWG5C7OR4XAZNRKB2WY3CSMVYXKZLTORJGK5TJMV32O5DSNFTWOZLSWVYHK3DML5ZGK4LVMVZXIX3SMV3GSZLXMVSA&notification_id=%2FNixOS%2Fnixpkgs%2Fpull%2F520196%23pullrequestreview-6432419426#pullrequestreview-6432419426>
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/ASKIAGM32TKXFWMRFAVC54L57A3HBBFGORXXA2LDOOKIFJLWMFWHKZNHGQ2TIMRXGE3KI5DZOBS2U4TFOBXXG2LUN5ZHTAVFOZQWY5LFVI3DIMZSGQYTSNBSG2SHI6LQMWZXA5LMNRPXEZLROVSXG5C7OJSXM2LFO6BKK5TBNR2WLKRTGY4DKNBVHA3TGNVEOR4XAZNMOB2WY3C7OJSXC5LFON2IFJLWMFWHKZNKGQ2DIOJQGU2DKNZZUR2HS4DFUVUXG43VMWVGC5DUOJUWE5LUMVZZJAVFOZQWY5LFUR2HE5LFURXGC3LFXN2GQ4TFMFSF64DBOJ2GSY3JOBQW45C7MFRXI2LWNF2HTAVFOZQWY5LFVRYHK3DML5ZGK4LVMVZXJJDOMFWWLK3UNBZGKYLEL52HS4DFQKSXMYLMOVS2I5DSOVS2I3TBNVS2453BORRWQX3BMN2GS5TJOR4YFJLWMFWHKZNHGE2TOMBZGY2KI3TBNVS2QYLDORXXEX3JMSWHG5LCNJSWG5C7OR4XAZNRKB2WY3CSMVYXKZLTORJGK5TJMV32O5DSNFTWOZLSWVYHK3DML5ZGK4LVMVZXIX3SMV3GSZLXMVSA>
+> .
+> You are receiving this email because you were mentioned.
+>
+> Triage notifications on the go with GitHub Mobile for iOS
+> <https://apps.apple.com/app/apple-store/id1477376905?ct=notification-email&mt=8&pt=524675>
+> or Android
+> <https://play.google.com/store/apps/details?id=com.github.android&referrer=utm_campaign%3Dnotification-email%26utm_medium%3Demail%26utm_source%3Dgithub>
+> .
+>
+>
