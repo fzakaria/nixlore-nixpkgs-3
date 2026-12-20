@@ -1,28 +1,28 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
-Date: Sun, 20 Dec 2026 15:14:34 +0000
-Message-ID: <520196.rc4993601054@nixpkgs.nixlore.dev>
-In-Reply-To: <520196.patch.d239189170dc@nixpkgs.nixlore.dev>
-References: <520196@nixpkgs.nixlore.dev> <520196.patch.d239189170dc@nixpkgs.nixlore.dev>
+Date: Sun, 20 Dec 2026 20:47:18 +0000
+Message-ID: <520196.rc4994939428@nixpkgs.nixlore.dev>
+In-Reply-To: <520196.patch.24c75b533add@nixpkgs.nixlore.dev>
+References: <520196@nixpkgs.nixlore.dev> <520196.patch.24c75b533add@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4993601054
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4994939428
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220151434.kU0V8b13DRdKCeFWlWCn4l-rp91GB6CDeZpKa5oqiTE@z>
+Message-ID: <20261220204718.EX5d7rSlinHkwzYWQrNzQy470WJ4aQQgMRHpZJgbEBs@z>
 
-> diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
-> @@ -0,0 +1,124 @@
+> diff --git a/pkgs/development/python-modules/mcap-ros2-support/default.nix b/pkgs/development/python-modules/mcap-ros2-support/default.nix
+> @@ -0,0 +1,47 @@
 > [...]
-> +  nativeCheckInputs = [
-> +    psutil
-> +    pytest-asyncio
-> +    pytestCheckHook
-> +  ];
 > +
-> +  disabledTests = [
-> +    # the following are disabled, because they're flaky
+> +  src = fetchFromGitHub {
+> +    owner = "foxglove";
+> +    repo = "mcap";
+> +    tag = "releases/python/mcap-ros2-support/v${finalAttrs.version}";
+> +    hash = "sha256-DzXce7PP/4qL/wY7Mn6JOsb28TAOcoLulSLnO8c+djw=";
+> +    fetchLFS = true;
+> +  };
 
-Do you understand the meaning of "flaky"? It means they sometimes pass and sometimes fail, I just don't understand if these tests have ever succeeded for you. Also, please be concise, the fact they are disabled is implied by the code..
+In #560364, we used `sparseCheckout` on this same monorepo. Should we do the same here? It does seem like it has rather a lot of not-Python things in it!
