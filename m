@@ -1,15 +1,30 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.nestopia: 0-unstable-2026-11-30 -> 0-unstable-2026-12-13
-Date: Sun, 20 Dec 2026 16:26:07 +0000
-Message-ID: <604343.c7890264531@nixpkgs.nixlore.dev>
-In-Reply-To: <604343@nixpkgs.nixlore.dev>
-References: <604343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/initrd: add `boot.initrd.credentials`
+Date: Sun, 20 Dec 2026 16:26:16 +0000
+Message-ID: <603760.rc4993899838@nixpkgs.nixlore.dev>
+In-Reply-To: <603760.patch.d3f5c9e98299@nixpkgs.nixlore.dev>
+References: <603760@nixpkgs.nixlore.dev> <603760.patch.d3f5c9e98299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604343#issuecomment-7890264531
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603760#discussion_r4993899838
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
+> @@ -196,6 +270,75 @@ in
+> [...]
+> +          { "/etc/dropbear/dropbear_rsa_host_key" =
+> +              ./secret-dropbear-key;
+> +          }
+> +        '';
+> +      };
+> +
+> +      key = mkOption {
+> +        default = null;
+
+I wonder if we should make it `default = null;` now that we have the insecure initrd secrets alongside.
+Also, unless we have `--allow-null` on the decryption side, under UEFI Secure Boot or TPM2 presence, null encrypted secrets are going to be rejected with EHWPOISON.
+
+Either, we need to pass `--allow-null` explicitly or we should change that default.
