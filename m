@@ -1,76 +1,59 @@
-From: "AhmedAmrNabil" <ahmedamr24680@gmail.com>
+From: "Kasifrasi" <Kasifrasi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openrgb: fix autostart path for xdg-autostart file
-Date: Fri, 18 Dec 2026 20:09:43 +0000
-Message-ID: <604378.patch.dca188349698@nixpkgs.nixlore.dev>
-In-Reply-To: <604378@nixpkgs.nixlore.dev>
-References: <604378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] readest: 0.12.20 -> 0.12.26
+Date: Sun, 20 Dec 2026 01:29:10 +0000
+Message-ID: <604890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604378/commits/dca188349698f79110aa93759147a93e8f7cd877
-X-GitHub-Login: AhmedAmrNabil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604890
+X-GitHub-Login: Kasifrasi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220012910.wZA3dWSjcNYgapAN_vEiCVTzFeAOKRc64czA6mcnr84@z>
 
-when creating xdg-autostart file, openrgb resolved /proc/self/exe path which pointed to the unwrapped binary, causing it to launch without plugins or qt wrap
+readest: 0.12.20 -> 0.12.26
+
+https://github.com/readest/readest/releases/tag/v0.12.26
+
+This update also makes two packaging changes:
+
+- Keep only `en-US.pak` in Readest’s CEF bundle, as [suggested by @eljamm in #574874](https://github.com/NixOS/nixpkgs/pull/574874#discussion_r4375275808). This reduces the CEF locale directory from 49 MiB to 572 KiB.
+- Remove `libGL` and the graphics driver directory from the wrapper’s `LD_LIBRARY_PATH` and drop `autoAddDriverRunpath`. `libcef.so` already finds `libGL` through its own RUNPATH, and `libGLX.so` has the driver directory in its RUNPATH. The wrapper still provides `libpulseaudio`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/op/openrgb/autostart-path.patch | 23 ++++++++++++++++++++
- pkgs/by-name/op/openrgb/package.nix          |  8 +++++++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/by-name/op/openrgb/autostart-path.patch
-
-diff --git a/pkgs/by-name/op/openrgb/autostart-path.patch b/pkgs/by-name/op/openrgb/autostart-path.patch
-new file mode 100644
-index 000000000000..08b11a98cc0f
---- /dev/null
-+++ b/pkgs/by-name/op/openrgb/autostart-path.patch
-@@ -0,0 +1,23 @@
-+diff --git a/AutoStart/AutoStart-Linux.cpp b/AutoStart/AutoStart-Linux.cpp
-+index 1a4829e..b989e24 100644
-+--- a/AutoStart/AutoStart-Linux.cpp
-++++ b/AutoStart/AutoStart-Linux.cpp
-+@@ -119,6 +119,18 @@ bool AutoStart::IsAutoStartEnabled()
-+ 
-+ std::string AutoStart::GetExePath()
-+ {
-++    /*---------------------------------------------------------*\
-++    | Get the executable path from the environment              |
-++    |                                                           |
-++    | Allow setting an executable path during runtime,          |
-++    | e.g. by Nixpkgs' wrappers.                                |
-++    \*---------------------------------------------------------*/
-++    const char* exe_override = getenv("OPENRGB_AUTOSTART_EXE");
-++
-++    if(exe_override != NULL && exe_override[0] != '\0')
-++    {
-++        return(std::string(exe_override));
-++    }
-+     /*-----------------------------------------------------*\
-+     | When running from an AppImage, the AppImage runtime   |
-+     | sets the APPIMAGE environment variable to the path of |
-diff --git a/pkgs/by-name/op/openrgb/package.nix b/pkgs/by-name/op/openrgb/package.nix
-index 7af5902a029f..0d9ead8962d3 100644
---- a/pkgs/by-name/op/openrgb/package.nix
-+++ b/pkgs/by-name/op/openrgb/package.nix
-@@ -26,6 +26,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   patches = [
-     ./system-plugins-env.patch
-+    # allow setting env var to override autostart path
-+    # for xdg-autostart file
-+    ./autostart-path.patch
-   ];
- 
-   nativeBuildInputs = [
-@@ -86,6 +89,11 @@ stdenv.mkDerivation (finalAttrs: {
-     "QT_TOOL.lrelease.binary=${lib.getDev qt6Packages.qttools}/bin/lrelease"
-   ];
- 
-+  # fix the autostart path to point to the wrapped binary instead of the original binary
-+  preFixup = ''
-+    qtWrapperArgs+=(--set OPENRGB_AUTOSTART_EXE "openrgb")
-+  '';
-+
-   passthru.withPlugins =
-     plugins:
-     symlinkJoin {
+GitHub: https://github.com/NixOS/nixpkgs/pull/604890
+base-commit: 086bdaf7401885c52ed218034ddbbc7621121a27
