@@ -1,155 +1,63 @@
-From: "Tristin Stagg" <tristinstagg@gmail.com>
+From: "plarpoon" <plarpoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mycelium-map: init at 0.5.0
-Date: Thu, 19 Nov 2026 17:45:58 +0000
-Message-ID: <590533.patch.55a01ed21ee5@nixpkgs.nixlore.dev>
-In-Reply-To: <590533@nixpkgs.nixlore.dev>
-References: <590533@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [26.11] ps3-disc-dumper: 4.5.2 -> 4.6.0
+Date: Sun, 20 Dec 2026 00:12:43 +0000
+Message-ID: <604862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590533/commits/55a01ed21ee539d391338b518339ee406df760cd
-X-GitHub-Login: twstagg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604862
+X-GitHub-Login: plarpoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Static analysis CLI that maps the connections in a codebase. Rust core, PyO3 extension, click front end. Built with maturin and rustPlatform.
+The three commits were cherry-picked with `git cherry-pick -x` and applied without conflicts. The package files are now identical to master.
 
-Exposed twice on purpose. python3Packages.mycelium-map for anyone who wants `import mycelium` in a withPackages env, and a top-level reference created from pkgs/by-name with toPythonApplication applied, which is where the manual puts it. The library expression stays in pkgs/development/python-modules because by-name only takes definitions made with pkgs.callPackage.
+Changelog: https://github.com/13xforever/ps3-disc-dumper/releases/tag/v4.6.0
 
-Builds from the Github tag. The sdist ships the crate test sources but not `tests/fixtures`, which two of those tests pull in with `include_str!("../../../tests/fixtures/...")`, so `cargo test` cannot compile from it.
+This is a non-breaking update of a leaf package (nothing else depends on it). 4.6.0 is a stable release. The pre-releases before it were skipped on purpose (#585787).
+Besides the version bump, #601509 switches the package from .NET 10 to .NET 11, which release-26.11 already has. It also adds a desktop entry and icon and enables the test suite.
 
-Upstream requires Python 3.12 or newer, so the package is marked broken below that.
+Tested on x86_64-linux (NixOS 26.11):
+- builds from source, 4/4 tests pass (2 network tests disabled, same as master)
+- the app starts and the main window loads
+- desktop file passes `desktop-file-validate`
 
-Assisted-by: pi:deepseek-v4.1-flash
-Assisted-by: pi:Qwen3.8-Flash-Yamz
-Assisted-by: pi:muse-ember-1.1
+cc @gepbird @keenanweaver
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/my/mycelium-map/package.nix      |  3 +
- .../python-modules/mycelium-map/default.nix   | 94 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 99 insertions(+)
- create mode 100644 pkgs/by-name/my/mycelium-map/package.nix
- create mode 100644 pkgs/development/python-modules/mycelium-map/default.nix
-
-diff --git a/pkgs/by-name/my/mycelium-map/package.nix b/pkgs/by-name/my/mycelium-map/package.nix
-new file mode 100644
-index 000000000000..a41c52f9bf67
---- /dev/null
-+++ b/pkgs/by-name/my/mycelium-map/package.nix
-@@ -0,0 +1,3 @@
-+{ python3Packages }:
-+
-+python3Packages.toPythonApplication python3Packages.mycelium-map
-diff --git a/pkgs/development/python-modules/mycelium-map/default.nix b/pkgs/development/python-modules/mycelium-map/default.nix
-new file mode 100644
-index 000000000000..10f0f4c18e2e
---- /dev/null
-+++ b/pkgs/development/python-modules/mycelium-map/default.nix
-@@ -0,0 +1,94 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  rustPlatform,
-+  click,
-+  rich,
-+  pytest,
-+  python,
-+  pythonOlder,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "mycelium-map";
-+  version = "0.5.0";
-+  pyproject = true;
-+
-+  # Upstream requires Python 3.12 or newer.
-+  disabled = pythonOlder "3.12";
-+
-+  # The PyPI sdist ships the crate test sources but not tests/fixtures, which two
-+  # of those tests pull in with include_str!("../../../tests/fixtures/..."), so
-+  # cargo test cannot even compile from it. The tag carries both.
-+  src = fetchFromGitHub {
-+    owner = "ScottRBK";
-+    repo = "mycelium";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-p2hyXfDBm5mqF+PzfON8IrwVvMR/1jGALG43KrCLLao=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) pname src version;
-+    hash = "sha256-3ytpF12AqQhLJwUnHmSIVA2h5b/5GSDB8P8U/Srw7Tc=";
-+  };
-+
-+  # abi3 module: the interpreter only selects the installation target. The built
-+  # extension has no libpython among its NEEDED entries, and it imports under
-+  # Python 3.12 and 3.14.
-+  env.PYO3_PYTHON = "${python.interpreter}";
-+
-+  nativeBuildInputs = with rustPlatform; [
-+    cargoSetupHook
-+    maturinBuildHook
-+  ];
-+
-+  dependencies = [
-+    click
-+    rich
-+  ];
-+
-+  nativeCheckInputs = [ pytest ];
-+
-+  # Python packages have no checkPhase: buildPythonPackage reassigns checkPhase
-+  # to installCheckPhase, so everything goes here. Importing the CLI loads the
-+  # Rust extension, so --help also proves the module was built and linked.
-+  # importlib mode keeps pytest from prepending the source tree to sys.path,
-+  # which would shadow the built extension module with mycelium/. The checkpoint
-+  # suite drives the installed CLI through MYCELIUM_BIN and imports helpers from
-+  # the tests package, so it runs from a copy of tests/ where nothing can shadow
-+  # the installed mycelium. The wheel-specific tests/check_wheel.py needs uv and
-+  # a built wheel, so it is not run here.
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    cargo test --workspace --offline
-+    pytest --import-mode=importlib tests/test_bindings.py
-+
-+    mkdir -p "$NIX_BUILD_TOP/checkpoint-tests"
-+    cp -r tests "$NIX_BUILD_TOP/checkpoint-tests/tests"
-+    (
-+      cd "$NIX_BUILD_TOP/checkpoint-tests"
-+      MYCELIUM_BIN="$out/bin/mycelium-map" PYTHONPATH="$PWD" \
-+        pytest --import-mode=importlib tests/test_checkpoint_exports.py
-+    )
-+
-+    $out/bin/mycelium-map --help > /dev/null
-+
-+    runHook postInstallCheck
-+  '';
-+
-+  pythonImportsCheck = [ "mycelium" ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Static analysis tool that maps the hidden network of connections in codebases";
-+    homepage = "https://github.com/ScottRBK/mycelium";
-+    changelog = "https://github.com/ScottRBK/mycelium/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ twstagg ];
-+    mainProgram = "mycelium-map";
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 23122e29e6ac..6324bcdd1727 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11699,6 +11699,8 @@ self: super: with self; {
- 
-   my-pv = callPackage ../development/python-modules/my-pv { };
- 
-+  mycelium-map = callPackage ../development/python-modules/mycelium-map { };
-+
-   myfitnesspal = callPackage ../development/python-modules/myfitnesspal { };
- 
-   mygene = callPackage ../development/python-modules/mygene { };
+GitHub: https://github.com/NixOS/nixpkgs/pull/604862
+base-commit: f151429ca73dfc086c6272215abe2599278baae2
