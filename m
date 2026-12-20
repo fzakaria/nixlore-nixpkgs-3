@@ -1,15 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/README: prefer fetchpatch unless git metadata is needed
-Date: Sun, 20 Dec 2026 16:24:30 +0000
-Message-ID: <602592.merged.1797783870@nixpkgs.nixlore.dev>
-In-Reply-To: <602592@nixpkgs.nixlore.dev>
-References: <602592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.snes9x: 0-unstable-2026-12-07 -> 0-unstable-2026-12-13
+Date: Sun, 20 Dec 2026 16:24:31 +0000
+Message-ID: <604637.r6431244739@nixpkgs.nixlore.dev>
+In-Reply-To: <604637@nixpkgs.nixlore.dev>
+References: <604637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602592
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604637#pullrequestreview-6431244739
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2cf166a8bf982b50e2266d38f456a50c15c1d3f.
+Approved.
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
