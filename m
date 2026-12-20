@@ -1,67 +1,46 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libimobiledevice-glue: enable strictDeps, structuredAttrs, modernize
-Date: Sun, 20 Dec 2026 09:14:03 +0000
-Message-ID: <604998.patch.4732374374cf@nixpkgs.nixlore.dev>
-In-Reply-To: <604998@nixpkgs.nixlore.dev>
-References: <604998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elf-tools: init at 0-unstable-2026-07-20
+Date: Sun, 20 Dec 2026 09:14:15 +0000
+Message-ID: <604994.c7884031308@nixpkgs.nixlore.dev>
+In-Reply-To: <604994@nixpkgs.nixlore.dev>
+References: <604994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604998/commits/4732374374cf923d20171563baa0da87fa3e94ac
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604994#issuecomment-7884031308
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libimobiledevice-glue/package.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libimobiledevice-glue/package.nix b/pkgs/by-name/li/libimobiledevice-glue/package.nix
-index 10a1991d7bf4..24ebb251f1fb 100644
---- a/pkgs/by-name/li/libimobiledevice-glue/package.nix
-+++ b/pkgs/by-name/li/libimobiledevice-glue/package.nix
-@@ -6,6 +6,7 @@
-   pkg-config,
-   libplist,
-   nix-update-script,
-+  testers,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -15,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "libimobiledevice";
-     repo = "libimobiledevice-glue";
--    rev = finalAttrs.version;
-+    tag = finalAttrs.version;
-     hash = "sha256-3MEATpgk8OlRvPJRFcfJxkVAtB1Nszokp9u68/SME6c=";
-   };
- 
-@@ -32,12 +33,19 @@ stdenv.mkDerivation (finalAttrs: {
-     libplist
-   ];
- 
-+  strictDeps = true;
-+
-   outputs = [
-     "out"
-     "dev"
-   ];
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+  };
-+
-+  __structuredAttrs = true;
- 
-   meta = {
-     homepage = "https://github.com/libimobiledevice/libimobiledevice-glue";
-@@ -45,5 +53,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.lgpl21Plus;
-     platforms = lib.platforms.unix;
-     maintainers = [ ];
-+    pkgConfigModules = [ "libimobiledevice-glue-1.0" ];
-   };
- })
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 604994`
+Commit: [`64bbb5cb455e37e5a4a4540ed4367fa4706720e6`](https://github.com/NixOS/nixpkgs/commit/64bbb5cb455e37e5a4a4540ed4367fa4706720e6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/64bbb5cb455e37e5a4a4540ed4367fa4706720e6..pull/604994/head))
+Merge: [`1bbb706a186552a1c6c8dbbd262d1f031cf9c6f4`](https://github.com/NixOS/nixpkgs/commit/1bbb706a186552a1c6c8dbbd262d1f031cf9c6f4)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/50605765818/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- elf-tools
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- elf-tools
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- elf-tools
