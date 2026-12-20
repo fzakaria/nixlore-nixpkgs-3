@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydeconz: 120 -> 121
-Date: Sat, 26 Dec 2026 21:38:21 +0000
-Message-ID: <607605.merged.1798321101@nixpkgs.nixlore.dev>
-In-Reply-To: <607605@nixpkgs.nixlore.dev>
-References: <607605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.numcodecs: 0.16.5 -> 0.17.1
+Date: Sun, 20 Dec 2026 21:14:22 +0000
+Message-ID: <601825.r6432546030@nixpkgs.nixlore.dev>
+In-Reply-To: <601825@nixpkgs.nixlore.dev>
+References: <601825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607605
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601825#pullrequestreview-6432546030
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220211422.S9wM42ZejOzRiVPmKHb9DDUHBQivW2hjQ88SOCdZJfI@z>
 
-Merged into master as 91433917f7596d9665eea2209220c27d34bb3f01.
+The PR's base branch is set to `master`, and this PR causes 538 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
