@@ -1,17 +1,18 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "vpayno" <vpayno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unvanquished: drop unused lua input
-Date: Sun, 20 Dec 2026 02:16:01 +0000
-Message-ID: <602033.r6427705425@nixpkgs.nixlore.dev>
-In-Reply-To: <602033@nixpkgs.nixlore.dev>
-References: <602033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.lkrg: install module through modules_install
+Date: Sun, 20 Dec 2026 02:17:24 +0000
+Message-ID: <604881.c7878873328@nixpkgs.nixlore.dev>
+In-Reply-To: <604881@nixpkgs.nixlore.dev>
+References: <604881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602033#pullrequestreview-6427705425
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604881#issuecomment-7878873328
+X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+7.3 aarch64 & x86_64 has always been broken
 
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+- https://hydra.nixos.org/job/nixos/release-26.11/nixpkgs.linuxKernel.packages.linux_7_3.lkrg.aarch64-linux/all
+- https://hydra.nixos.org/job/nixos/release-26.11/nixpkgs.linuxKernel.packages.linux_7_3.lkrg.x86_64-linux/all
