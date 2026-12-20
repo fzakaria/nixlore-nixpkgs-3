@@ -1,15 +1,23 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openbsd.makefs: fix size parsing on Linux
-Date: Sun, 20 Dec 2026 23:54:11 +0000
-Message-ID: <605189.c7897068396@nixpkgs.nixlore.dev>
-In-Reply-To: <605189@nixpkgs.nixlore.dev>
-References: <605189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnetCorePackages.dotnet_{10..11}.vmr: use system libraries
+Date: Sun, 20 Dec 2026 23:55:13 +0000
+Message-ID: <603906.rc4995690381@nixpkgs.nixlore.dev>
+In-Reply-To: <603906.rc4989509987@nixpkgs.nixlore.dev>
+References: <603906@nixpkgs.nixlore.dev> <603906.rc4989509987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605189#issuecomment-7897068396
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603906#discussion_r4995690381
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice, much smaller!
+> diff --git a/pkgs/development/compilers/dotnet/source/patch-restored-packages.proj b/pkgs/development/compilers/dotnet/source/patch-restored-packages.proj
+> @@ -2,7 +2,7 @@
+>    <Target Name="PatchIlasm" AfterTargets="ResolveIlToolPaths">
+>      <Exec Command="patch-nupkgs '$(NUGET_PACKAGES)' 2>&amp;1"/>
+>    </Target>
+> -  <Target Name="PatchCrossgen" AfterTargets="Restore;_PrepareForReadyToRunCompilation;PrepareForCrossGen">
+> +  <Target Name="PatchCrossgen" AfterTargets="Restore;_PrepareForReadyToRunCompilation;PrepareForCrossGen;PrepareForILLink">
+
+I think the problem with `BeforeTargets` is making sure it runs after restore is completed.
