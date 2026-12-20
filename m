@@ -1,35 +1,15 @@
-From: "ryan4yin" <ryan4yin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] intel-graphics-compiler: 2.42.6 -> 2.43.9, intel-compute-runtime: 26.40.40196.8 -> 26.44.40734.8
-Date: Sun, 20 Dec 2026 03:03:38 +0000
-Message-ID: <604630.c7879434835@nixpkgs.nixlore.dev>
-In-Reply-To: <604630@nixpkgs.nixlore.dev>
-References: <604630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hysteria: 2.14.0 -> 2.14.1
+Date: Sun, 20 Dec 2026 03:07:09 +0000
+Message-ID: <604902.merged.1797736029@nixpkgs.nixlore.dev>
+In-Reply-To: <604902@nixpkgs.nixlore.dev>
+References: <604902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604630#issuecomment-7879434835
-X-GitHub-Login: ryan4yin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604902
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220030338.AwVn5ATlTutI61NegHdZ5sIzIZMES7vwfI8ckKvxsWg@z>
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 604630`
-Commit: `cfdcfde73578918dfe4da5545cde13fb777af50f`
-
----
-### `x86_64-linux`
-
-  ✅ 8 packages built:
-
-- generic-sycl-components
-- intel-compute-runtime
-- intel-graphics-compiler
-- intel-llvm
-- intelLlvmStdenv
-- oneMath
-- onedpl
-- blender-oneapi
+Merged into master as 46c732d84ad7a5f06b032de322170ae761b0f37a.
