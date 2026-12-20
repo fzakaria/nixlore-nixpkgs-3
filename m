@@ -1,49 +1,51 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "justjakka" <justjakka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tzpfms: add package to stage-2 service PATH
-Date: Fri, 18 Dec 2026 18:22:52 +0000
-Message-ID: <604340.patch.e688cf41b5c2@nixpkgs.nixlore.dev>
-In-Reply-To: <604340@nixpkgs.nixlore.dev>
-References: <604340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gdsdecomp: init at 2.7.4
+Date: Sun, 20 Dec 2026 12:16:17 +0000
+Message-ID: <605047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604340/commits/e688cf41b5c2b136ec0abe2b25d3c7f08524a72e
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605047
+X-GitHub-Login: justjakka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220121617.-IgqAqyJwKRxS0DtAkTDtBlAyLyZURQmXvtvdtXu9nc@z>
 
-Generated tzpfms-load-* services call zfs-tmp-* programs by name, &
-while added to initrd units, stage-2 wasn’t
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- nixos/modules/system/boot/tzpfms.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/system/boot/tzpfms.nix b/nixos/modules/system/boot/tzpfms.nix
-index bd40fb9e2cf4..63ea52b57283 100644
---- a/nixos/modules/system/boot/tzpfms.nix
-+++ b/nixos/modules/system/boot/tzpfms.nix
-@@ -83,6 +83,7 @@ let
-       pool,
-       mountUnits,
-       script,
-+      path ? [ ],
-     }:
-     {
-       description = "Load TPM keys for ZFS pool “${pool}”";
-@@ -94,7 +95,7 @@ let
-         Type = "oneshot";
-         RemainAfterExit = true;
-       };
--      inherit script;
-+      inherit script path;
-     };
- 
-   backendArgs = lib.escapeShellArgs (
-@@ -232,6 +233,7 @@ in
-           inherit pool;
-           mountUnits = mnts;
-           script = mkTzpfmsScript (datasetsByPool.${pool} or [ ]);
-+          path = [ cfg.package ];
-         };
-       }
-     );
+GitHub: https://github.com/NixOS/nixpkgs/pull/605047
+base-commit: 39e990560c8a44dca9d3e07a0e6f9aee42c83265
