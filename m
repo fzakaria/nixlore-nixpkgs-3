@@ -1,15 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vpayno" <vpayno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfive: 0-unstable-2026-10-16 -> 0-unstable-2026-12-17
-Date: Sun, 20 Dec 2026 01:57:10 +0000
-Message-ID: <604886.merged.1797731830@nixpkgs.nixlore.dev>
-In-Reply-To: <604886@nixpkgs.nixlore.dev>
-References: <604886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.hid-ite8291r3: install module through modules_install
+Date: Sun, 20 Dec 2026 01:57:15 +0000
+Message-ID: <604798.c7878619715@nixpkgs.nixlore.dev>
+In-Reply-To: <604798@nixpkgs.nixlore.dev>
+References: <604798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604886
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604798#issuecomment-7878619715
+X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3b5481b364b165f5e43f48bf71045dea9fa75ef.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604798`
+Commit: `5aaf5b0a86b87653b3c3f92e199c95f5742ba916`
+
+---
+### `aarch64-linux`
+
+  ✅ 5 packages built:
+
+- linuxKernel.packages.linux_6_6.hid-ite8291r3
+- linuxKernel.packages.linux_6_12.hid-ite8291r3
+- linuxPackages.hid-ite8291r3 (linuxKernel.packages.linux_6_18.hid-ite8291r3)
+- linuxKernel.packages.linux_6_1.hid-ite8291r3
+- linuxPackages_latest.hid-ite8291r3 (linuxKernel.packages.linux_7_3.hid-ite8291r3)
