@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ares-cli: unpin nodejs version
-Date: Sun, 20 Dec 2026 04:30:03 +0000
-Message-ID: <598006.c7880492933@nixpkgs.nixlore.dev>
-In-Reply-To: <598006@nixpkgs.nixlore.dev>
-References: <598006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wootility: add darwin support; wootility: 5.4.2 -> 5.4.3; wootility: add debtquity as maintainer
+Date: Sun, 20 Dec 2026 04:30:07 +0000
+Message-ID: <593907.r6428328631@nixpkgs.nixlore.dev>
+In-Reply-To: <593907@nixpkgs.nixlore.dev>
+References: <593907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598006#issuecomment-7880492933
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593907#pullrequestreview-6428328631
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #604937
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
