@@ -1,58 +1,44 @@
 From: "Gabriel Matozo" <gabriel@matozo.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] gronx: 0.4.4 -> 0.4.5
-Date: Sun, 20 Dec 2026 13:43:58 +0000
-Message-ID: <605067.patch.0c6100f99a40@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] Add workflow to auto-update flake.nix after PR merge
+Date: Sun, 20 Dec 2026 13:43:59 +0000
+Message-ID: <605067.patch.b08528954499@nixpkgs.nixlore.dev>
 In-Reply-To: <605067@nixpkgs.nixlore.dev>
 References: <605067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605067/commits/0c6100f99a4069be57aa4b110b005a7b7b42c137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605067/commits/b085289544991dcd5a5450caaff94cb65e884cab
 X-GitHub-Login: GabrielMatozo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220134358.wo27IcFSw-eTYD8ryu0L4pxISHZGrgVUCdKvXModqxU@z>
+Message-ID: <20261220134359.ozfMbqrOtMDAmdH5l-ZO1GpBZdZqaGNTWvW4Q0L3rQA@z>
 
-Fix the fetchFromGitHub source hash: the previous value was the SHA-256
-of the raw tarball, not the unpacked NAR hash fetchFromGitHub hashes,
-so a fresh build would fail with a hash mismatch.
 ---
- pkgs/by-name/gr/gronx/Cargo.lock  | 2 +-
- pkgs/by-name/gr/gronx/package.nix | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ .github/workflows/auto-update-flake.yml | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+ create mode 100644 .github/workflows/auto-update-flake.yml
 
-diff --git a/pkgs/by-name/gr/gronx/Cargo.lock b/pkgs/by-name/gr/gronx/Cargo.lock
-index c3754f30009c..01e4260e8f47 100644
---- a/pkgs/by-name/gr/gronx/Cargo.lock
-+++ b/pkgs/by-name/gr/gronx/Cargo.lock
-@@ -199,7 +199,7 @@ dependencies = [
- 
- [[package]]
- name = "gronx"
--version = "0.4.4"
-+version = "0.4.5"
- dependencies = [
-  "clap",
-  "clap_complete",
-diff --git a/pkgs/by-name/gr/gronx/package.nix b/pkgs/by-name/gr/gronx/package.nix
-index 4751380b02d5..08abe2d28a4e 100644
---- a/pkgs/by-name/gr/gronx/package.nix
-+++ b/pkgs/by-name/gr/gronx/package.nix
-@@ -7,7 +7,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gronx";
--  version = "0.4.4";
-+  version = "0.4.5";
- 
-   __structuredAttrs = true;
- 
-@@ -15,7 +15,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "GabrielMatozo";
-     repo = "gronx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qkXzzd2Bz6bz45BAzJzsqbf5OIaWAHy83excWoojS98=";
-+    hash = "sha256-5gqvvSZ4TI5lcodXy2wYAFeTPUCmQosh7vrw2dmOMvs=";
-   };
- 
-   cargoLock.lockFile = ./Cargo.lock;
+diff --git a/.github/workflows/auto-update-flake.yml b/.github/workflows/auto-update-flake.yml
+new file mode 100644
+index 000000000000..89323ae395e1
+--- /dev/null
++++ b/.github/workflows/auto-update-flake.yml
+@@ -0,0 +1,18 @@
++name: Atualiza flake.nix após merge PR
++on:
++  pull_request:
++    types: [merged]
++jobs:
++  update:
++    if: github.event.action == 'merged' && github.event.pull_request.title == 'gronx: 0.4.4 -> 0.4.5'
++    runs-on: ubuntu-latest
++    steps:
++      - uses: actions/checkout@v4
++      - name: Atualiza flake.nix
++        run: |
++          sed -i 's/sha256-"[^"]*"/sha256-"5gqvvSZ4TI5lcodXy2wYAFeTPUCmQosh7vrw2dmOMvs"/' flake.nix
++          git add flake.nix
++          git commit -m "flake.nix: auto-update após PR gronx 0.4.5"
++          git push origin add-gronx
++      - name: Notifica sucesso
++        run: echo "flake.nix atualizado com sucesso!"
