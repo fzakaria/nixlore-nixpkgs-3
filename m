@@ -1,104 +1,33 @@
-From: "Victor Payno" <vpayno.oss@gmail.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.corefreq: install module through modules_install
-Date: Sat, 19 Dec 2026 17:27:46 +0000
-Message-ID: <604737.patch.244f5c02a378@nixpkgs.nixlore.dev>
-In-Reply-To: <604737@nixpkgs.nixlore.dev>
-References: <604737@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tsx: add install check evaluating TypeScript
+Date: Sun, 20 Dec 2026 02:43:14 +0000
+Message-ID: <604914.patch.ca208db7e09b@nixpkgs.nixlore.dev>
+In-Reply-To: <604914@nixpkgs.nixlore.dev>
+References: <604914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604737/commits/244f5c02a3780327fbb55c31f6eda0d58d1d61bc
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604914/commits/ca208db7e09be301fb823a3abe56b377aac0e414
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```text
-./result
-├── bin
-│   ├── corefreq-cli
-│   └── corefreqd
-└── lib
-    └── modules
-        └── 6.18.68
-            └── updates
-                └── corefreqk.ko.xz
-```
-
-```text
-./result
-├── bin
-│   ├── corefreq-cli
-│   └── corefreqd
-└── lib
-    └── modules
-        └── 6.18.68
-            └── updates
-                ├── corefreqk.ko.cer
-                └── corefreqk.ko.xz
-```
 ---
- pkgs/os-specific/linux/corefreq/default.nix | 38 +++++++++++++++------
- 1 file changed, 28 insertions(+), 10 deletions(-)
+ pkgs/by-name/ts/tsx/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/corefreq/default.nix b/pkgs/os-specific/linux/corefreq/default.nix
-index d6e0ca01d286..ab06055f55f7 100644
---- a/pkgs/os-specific/linux/corefreq/default.nix
-+++ b/pkgs/os-specific/linux/corefreq/default.nix
-@@ -3,11 +3,15 @@
-   stdenv,
-   fetchFromGitHub,
-   kernel,
-+  kernelModuleMakeFlags,
-   # See the official readme for a list of optional flags:
-   # https://github.com/cyring/CoreFreq/blob/master/README.md
-   extraFlags ? [ ],
- }:
- 
-+let
-+  KERNELREL = "${kernel.dev}/lib/modules/${kernel.modDirVersion}";
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "corefreq";
-   version = "2.1.2";
-@@ -22,17 +26,31 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = kernel.moduleBuildDependencies;
- 
-   env.NIX_CFLAGS_COMPILE = "-I${finalAttrs.src}/${stdenv.hostPlatform.qemuArch}";
--  makeFlags = [
--    "KERNELDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
--    "INSTALL_MOD_PATH=$(out)"
--  ]
--  ++ extraFlags;
--
--  preInstall = ''
--    mkdir -p $out/bin
--  '';
- 
--  installFlags = [ "PREFIX=$(out)" ];
-+  makeFlags =
-+    kernelModuleMakeFlags
-+    ++ [
-+      "KERNELREL=${kernel.dev}/lib/modules/${kernel.modDirVersion}"
-+      "KERNELDIR=${KERNELREL}/build"
-+      "INSTALL_MOD_PATH=$(out)"
-+      "INSTALL_MOD_DIR=updates"
-+      "CC=${stdenv.cc.targetPrefix}cc"
-+      "PREFIX=$(out)"
-+    ]
-+    ++ extraFlags;
-+
-+  installTargets = [ "modules_install" ];
-+
-+  installFlags = [
-+    "-C"
-+    "${KERNELREL}/build"
-+    "M=$(PWD)/build"
-+  ];
-+
-+  postInstall = ''
-+    mkdir $out/bin
-+    install -Dm555 build/corefreq-cli build/corefreqd $out/bin/
+diff --git a/pkgs/by-name/ts/tsx/package.nix b/pkgs/by-name/ts/tsx/package.nix
+index 9205d0384402..ba4e441b8c2b 100644
+--- a/pkgs/by-name/ts/tsx/package.nix
++++ b/pkgs/by-name/ts/tsx/package.nix
+@@ -101,6 +101,10 @@ stdenv.mkDerivation (finalAttrs: {
+     versionCheckHook
+   ];
+   doInstallCheck = true;
++  # testing just `--version` misses a broken loader
++  postInstallCheck = ''
++    $out/bin/tsx -e 'enum E { A }'
 +  '';
  
-   meta = {
-     description = "CPU monitoring and tuning software designed for 64-bit processors";
+   passthru.updateScript = nix-update-script { };
+ 
