@@ -1,39 +1,30 @@
-From: "Aiden Schembri" <aidsch0605@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] proton-vpn-cli: 1.1.2 -> 1.2.0
-Date: Sun, 20 Dec 2026 08:25:51 +0000
-Message-ID: <604978.patch.da96a4c813ec@nixpkgs.nixlore.dev>
-In-Reply-To: <604978@nixpkgs.nixlore.dev>
-References: <604978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clipcat: 0.27.1 -> 0.28.0
+Date: Sun, 20 Dec 2026 08:26:41 +0000
+Message-ID: <604957.c7883351257@nixpkgs.nixlore.dev>
+In-Reply-To: <604957@nixpkgs.nixlore.dev>
+References: <604957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604978/commits/da96a4c813ec73973a0c128520ce4307c41b10d0
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604957#issuecomment-7883351257
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/proton-vpn-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@xrelkd wants to merge this PR.
 
-diff --git a/pkgs/by-name/pr/proton-vpn-cli/package.nix b/pkgs/by-name/pr/proton-vpn-cli/package.nix
-index e3b21c5fcbad..3ab2bee1592d 100644
---- a/pkgs/by-name/pr/proton-vpn-cli/package.nix
-+++ b/pkgs/by-name/pr/proton-vpn-cli/package.nix
-@@ -9,14 +9,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "proton-vpn-cli";
--  version = "1.1.2";
-+  version = "1.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ProtonVPN";
-     repo = "proton-vpn-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-sfISii4UJPx639rJBOkiX4sv+NQmY0zqw1om2tfOb6A=";
-+    hash = "sha256-WQPkApfN/ydVBg/RSmwQLBjemJnARSFgFHufcXR6LYI=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: xrelkd is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: xrelkd is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
