@@ -1,18 +1,19 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/treefmt: exclude default files recursively
-Date: Fri, 20 Nov 2026 19:35:56 +0000
-Message-ID: <590057.c7048831078@nixpkgs.nixlore.dev>
-In-Reply-To: <590057@nixpkgs.nixlore.dev>
-References: <590057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pvz-portable-unwrapped: 0.3.1 -> 0.3.2
+Date: Sun, 20 Dec 2026 15:29:48 +0000
+Message-ID: <605039.r6430978472@nixpkgs.nixlore.dev>
+In-Reply-To: <605039@nixpkgs.nixlore.dev>
+References: <605039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590057#issuecomment-7048831078
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605039#pullrequestreview-6430978472
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261120193556.V1hb3Pop8HgOezqPrmhOYddcsWCebRMSZHoVxsJ4e88@z>
 
-> Need to check the treefmt docs on how it handles include/exclude patterns.
+Approved.
 
-Seems like it doesn't go into too much detail
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
