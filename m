@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpftools: enable strictDeps, enable structuredAttrs, modernize
-Date: Sun, 20 Dec 2026 20:11:23 +0000
-Message-ID: <581764.c7893716685@nixpkgs.nixlore.dev>
-In-Reply-To: <581764@nixpkgs.nixlore.dev>
-References: <581764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/parallels-guest, prl-tools: fix prlcc lifecycle and clean up services
+Date: Sun, 20 Dec 2026 20:11:48 +0000
+Message-ID: <605020.merged.1797797508@nixpkgs.nixlore.dev>
+In-Reply-To: <605020@nixpkgs.nixlore.dev>
+References: <605020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581764#issuecomment-7893716685
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605020
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re-opened this with a minimal change to enable strictDeps/structuredAttrs since https://github.com/NixOS/nixpkgs/pull/576066 is stalled (these changes don't overlap).
+Merged into master as 63fc5e4720a8f38f8afc3822e3d6c5665a3bf405.
