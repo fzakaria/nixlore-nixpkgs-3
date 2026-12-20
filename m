@@ -1,57 +1,55 @@
-From: "K900" <me@0upti.me>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python3Packages.mcp_1: 1.29.0 -> 1.30.0, pin pytest 9.1
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.20240334386d@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] rke2: update all packages
+Date: Sun, 20 Dec 2026 22:04:11 +0000
+Message-ID: <605238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/20240334386d0c74068e04d14917afc27215fe4a
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605238
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152052.mDBIHipg0EzIIs99LdnAS7aP6vrWuXpCZucvzrCYppM@z>
 
-Tests don't even start with latest pytest, 1.29.0 is also broken with latest pydantic.
+## Things done
+
+- https://github.com/rancher/rke2/releases/tag/v1.35.12%2Brke2r1
+- https://github.com/rancher/rke2/releases/tag/v1.36.8%2Brke2r1
+- https://github.com/rancher/rke2/releases/tag/v1.37.4%2Brke2r1
+
+@maevii @stefan-bordei @zimbatm
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/python-modules/mcp/1.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/mcp/1.nix b/pkgs/development/python-modules/mcp/1.nix
-index a168b6cc90c4..ff9ada26dd67 100644
---- a/pkgs/development/python-modules/mcp/1.nix
-+++ b/pkgs/development/python-modules/mcp/1.nix
-@@ -36,20 +36,20 @@
-   pytest-asyncio,
-   pytest-examples,
-   pytest-xdist,
--  pytestCheckHook,
-+  pytest9_1CheckHook,
-   requests,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "mcp";
--  version = "1.29.0";
-+  version = "1.30.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "modelcontextprotocol";
-     repo = "python-sdk";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-lRlj5RT/R5zrYL5XpdQR2l9t99G94WTsubN0gSQekMc=";
-+    hash = "sha256-EkmTqsK+vBJcURuwFkhtNJMFgtzgw/7Cd+Fpav4P/ko=";
-   };
- 
-   # time.sleep(0.1) feels a bit optimistic and it has been flaky whilst
-@@ -103,7 +103,7 @@ buildPythonPackage (finalAttrs: {
-     pytest-asyncio
-     pytest-examples
-     pytest-xdist
--    pytestCheckHook
-+    pytest9_1CheckHook
-     requests
-   ]
-   ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
+GitHub: https://github.com/NixOS/nixpkgs/pull/605238
+base-commit: 767045789d19ea5e7fef1534ee1aea5217ccdd50
