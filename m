@@ -1,40 +1,26 @@
-From: "mfairley" <mfairley@users.noreply.github.com>
+From: "Mausimux" <Mausimux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildkite-cli: 3.54.2 -> 3.78.0
-Date: Mon, 21 Dec 2026 00:56:41 +0000
-Message-ID: <605288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] millennium: 3.7.0 -> 3.8.0-beta.1
+Date: Sun, 20 Dec 2026 20:35:11 +0000
+Message-ID: <605196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605288
-X-GitHub-Login: mfairley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605196
+X-GitHub-Login: Mausimux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221005641.BKPZeOvuwLAsRxrQdKh2HsQnKf-AZXJke7_WwlNi2VA@z>
+Message-ID: <20261220203511.Hh4b5BIPjh7qqBhM_p6MduI8Oeb8dXJxtu4bMHhHVUk@z>
 
-Update buildkite-cli from 3.54.2 -> 3.78.0 (supersedes #554507)
-
-Add @mfairley to buildkite-cli maintainers
-
-Fix tests introduced since 3.54.2 to run cleanly in the Nix sandbox:
-- Exclude .buildkite (contains CI release tests requiring mise, which go test ./... normally ignores).
-- Add python3 to nativeCheckInputs so the secret-migration bash test can run instead of being skipped.
-- Skip TestOperationsMatchSchema (scans the repo root for *.graphql and hits Nix's generated vendor/ directory).
-- Skip the new keyring credential-lock tests (they intentionally bypass HOME and read the OS account database home dir, which isn't a writable uid-owned directory in the Nix sandbox). 
-
-Enable __structuredAttrs = true to align with current nixpkgs buildGoModule conventions.
-
-Diff: https://github.com/buildkite/cli/compare/v3.54.2...v3.78.0
-
-Changelog: https://github.com/buildkite/cli/releases/tag/v3.78.0
+Diff: https://github.com/SteamClientHomebrew/Millennium/compare/v3.7.0...v3.8.0-beta.1
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -62,5 +48,5 @@ Changelog: https://github.com/buildkite/cli/releases/tag/v3.78.0
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605288
-base-commit: 163af27aaa180fa02ef3febced81ae9e10a4db2d
+GitHub: https://github.com/NixOS/nixpkgs/pull/605196
+base-commit: a93eed8d6429b6cd3cb0dee15910488b891aa6db
