@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-gvm: 27.11.0 -> 27.12.0
-Date: Sun, 20 Dec 2026 18:08:51 +0000
-Message-ID: <605147.patch.790c8cbb8254@nixpkgs.nixlore.dev>
-In-Reply-To: <605147@nixpkgs.nixlore.dev>
-References: <605147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydash: 8.0.6 -> 8.1.0
+Date: Sun, 20 Dec 2026 18:11:30 +0000
+Message-ID: <561321.c7891886383@nixpkgs.nixlore.dev>
+In-Reply-To: <561321@nixpkgs.nixlore.dev>
+References: <561321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605147/commits/790c8cbb8254e30174efe211f8e81810c4a2ef9a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561321#issuecomment-7891886383
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-gvm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/python-gvm/default.nix b/pkgs/development/python-modules/python-gvm/default.nix
-index 1501b82d11fd..a045bbd5538c 100644
---- a/pkgs/development/python-modules/python-gvm/default.nix
-+++ b/pkgs/development/python-modules/python-gvm/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "python-gvm";
--  version = "27.11.0";
-+  version = "27.12.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "greenbone";
-     repo = "python-gvm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mv53dudLa9yAIQ452xqyjpo4Mql+zppLTzVMM/oEXQo=";
-+    hash = "sha256-jNKFaR+v42zcfZLVOY2/EjnPJwFRyrFmOldNO0Al+GI=";
-   };
- 
-   pythonRelaxDeps = [ "defusedxml" ];
+`azure-cli-extensions.arcdata` build after rebase, `gimme-aws-creds` is unrelated
