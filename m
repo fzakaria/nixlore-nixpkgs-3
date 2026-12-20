@@ -1,60 +1,62 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "lew" <lew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bilibili: 1.20.0-2 -> 1.21.2-1
-Date: Sun, 29 Nov 2026 23:50:39 +0000
-Message-ID: <595198.c7264768573@nixpkgs.nixlore.dev>
-In-Reply-To: <595198@nixpkgs.nixlore.dev>
-References: <595198@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/networkmanager: let an unprivileged wpa_supplicant send it signals
+Date: Sun, 20 Dec 2026 12:42:34 +0000
+Message-ID: <605052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595198#issuecomment-7264768573
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605052
+X-GitHub-Login: lew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261129235039.CKCu0wPQ9hPkRRaU_x1xCG0DGOb4L_-rRGIKq0orSfc@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Fixes #599682. Since #427528, NetworkManager's Wi-Fi P2P device lists no peers, so gnome-network-displays finds no Miracast sinks.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+NetworkManager's D-Bus policy only lets root send it arbitrary messages, and the bus applies that to signals too. wpa_supplicant no longer runs as root, so its signals including DeviceFound are dropped. org.freedesktop.DBus.Properties signals are allowed for everyone, which is why normal Wi-Fi still works.
 
-Command: `nixpkgs-review pr 595198`
-Commit: [`e79ff6fd17dbf7e847f3c317e39583b7160f1b19`](https://github.com/NixOS/nixpkgs/commit/e79ff6fd17dbf7e847f3c317e39583b7160f1b19) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e79ff6fd17dbf7e847f3c317e39583b7160f1b19..pull/595198/head))
-Merge: [`a685c8299dfa2b472e6914775993a6f2fde6e578`](https://github.com/NixOS/nixpkgs/commit/a685c8299dfa2b472e6914775993a6f2fde6e578)
+Change: one policy rule letting the wpa_supplicant group send signals only to org.freedesktop.NetworkManager. Also confirmed on real hardware (Intel AX211, Fire TV as Miracast sink).
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46325254451/attempts/1
+Testing: the new test nixosTests.wpa_supplicant.networkmanagerP2P fails on master and passes with this change.
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/mfh2k1vspgr9lyxi1qfx954q0i6sy3m6-bilibili-1.21.0-1
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/wv2hf76vffm3n8l6kqi8459n243nbslq-bilibili-1.21.0-1
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bilibili
+Diagnosis and code were done with Claude Code (Claude Opus 5.5 and Claude Fable 5.2), and I reviewed them.
 
 ---
-### `aarch64-linux`
+Note: Miracast also needs the fix for #599681, which is a separate PR.
 
-  :white_check_mark: 1 package built:
+## Things done
 
-- bilibili
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605052
+base-commit: ac9a8a31f68b18c91e4e8ef5aee84a607ed78579
