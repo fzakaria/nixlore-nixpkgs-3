@@ -1,24 +1,15 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "pcboy" <pcboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tsx: fix missing package.json
-Date: Sun, 20 Dec 2026 04:04:43 +0000
-Message-ID: <604914.rc4991298477@nixpkgs.nixlore.dev>
-In-Reply-To: <604914.patch.eca79ae1c01f@nixpkgs.nixlore.dev>
-References: <604914@nixpkgs.nixlore.dev> <604914.patch.eca79ae1c01f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tzf-rs: 2.3.0 -> 2.3.1
+Date: Sun, 20 Dec 2026 04:06:08 +0000
+Message-ID: <604549.c7880205804@nixpkgs.nixlore.dev>
+In-Reply-To: <604549@nixpkgs.nixlore.dev>
+References: <604549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604914#discussion_r4991298477
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604549#issuecomment-7880205804
+X-GitHub-Login: pcboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ts/tsx/package.nix b/pkgs/by-name/ts/tsx/package.nix
-> @@ -101,6 +101,11 @@ stdenv.mkDerivation (finalAttrs: {
->      versionCheckHook
->    ];
->    doInstallCheck = true;
-> +  # testing just `--version` misses a broken loader
-> +  postInstallCheck = ''
-> +    echo 'console.log("ok" as string)' > test.ts
-
-Please use `mktemp` here. I'd like to avoid creating files in build dir.
+@NixOS/nixpkgs-merge-bot merge
