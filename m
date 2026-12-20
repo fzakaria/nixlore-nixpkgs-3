@@ -1,87 +1,53 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valijson: 1.1.4 -> 1.1.6
-Date: Tue, 24 Nov 2026 21:25:32 +0000
-Message-ID: <592544.c7144912699@nixpkgs.nixlore.dev>
-In-Reply-To: <592544@nixpkgs.nixlore.dev>
-References: <592544@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.dasbus: fix version
+Date: Sun, 20 Dec 2026 01:02:57 +0000
+Message-ID: <604879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592544#issuecomment-7144912699
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604879
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261124212532.FRtjx0cHp3JTg3hK85joVureWvh5GdbsI0ns7YvoKq4@z>
+Message-ID: <20261220010257.XVvo4cKQFHGt_Fhe8_sSMeGeMpTMj74iKFvPZRjjzUA@z>
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+- part of https://github.com/NixOS/nixpkgs/issues/541820
+- see https://github.com/dasbus-project/dasbus/releases/tag/v1.7
 
-Command: `nixpkgs-review pr 592544`
-Commit: [`2a9e8726a278fce07b977089545d328cde0292f0`](https://github.com/NixOS/nixpkgs/commit/2a9e8726a278fce07b977089545d328cde0292f0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2a9e8726a278fce07b977089545d328cde0292f0..pull/592544/head))
-Merge: [`03f04d03db267416fd74d956babfb9f58f563aee`](https://github.com/NixOS/nixpkgs/commit/03f04d03db267416fd74d956babfb9f58f563aee)
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45486179677/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/mxlk4wljk21dvq170i79s25hlx8xdxx7-falco-0.45.2 \
-  /nix/store/xgfdmh8f22vskany7b5zlpsxsxpaaxcl-hyperspeedcube-1.0.12 \
-  /nix/store/li12pdspibpwx3slvmg9p4w9rdznxl25-valijson-1.1.5 \
-  /nix/store/7crinax226rig0j2gc135j46cxakgn54-vulkan-tools-lunarg-1.4.363.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/rxgwj0lm6zdbck3dknimhd2iwr1xcxri-falco-0.45.2 \
-  /nix/store/cddl4hb6xvbgrp7kcam4ypff6b5s9cyl-valijson-1.1.5 \
-  /nix/store/x7228kr4h3037bdwgyz5mwwipdqs05gr-vulkan-tools-lunarg-1.4.363.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/pnv5ish4w3rb1nz3rjj3in1vk9kr53bi-valijson-1.1.5
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- valijson
-- falco
-- vulkan-tools-lunarg
-- hyperspeedcube
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- valijson
-- falco
-- vulkan-tools-lunarg
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- valijson
+GitHub: https://github.com/NixOS/nixpkgs/pull/604879
+base-commit: 21556b37a742318ea8396b424f0f65ced67c07a4
