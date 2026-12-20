@@ -1,82 +1,103 @@
 From: "lillecarl" <carl.andersson@dynamist.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] lib.modules.mkIf: document
-Date: Sun, 20 Dec 2026 11:44:44 +0000
-Message-ID: <605042.patch.d21a0252179a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] lib.modules: document override and order properties
+Date: Sun, 20 Dec 2026 11:44:45 +0000
+Message-ID: <605042.patch.c227b4123369@nixpkgs.nixlore.dev>
 In-Reply-To: <605042@nixpkgs.nixlore.dev>
 References: <605042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605042/commits/d21a0252179a4208a9ddfdb3fb3bf2966acd6ecc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605042/commits/c227b41233694d436b4c9be443ae65368b3a22ea
 X-GitHub-Login: Lillecarl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/modules.nix | 44 ++++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 40 insertions(+), 4 deletions(-)
+ lib/modules.nix | 58 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 58 insertions(+)
 
 diff --git a/lib/modules.nix b/lib/modules.nix
-index 75c878f7358c..ee921b62be02 100644
+index ee921b62be02..94296219967c 100644
 --- a/lib/modules.nix
 +++ b/lib/modules.nix
-@@ -1730,19 +1730,55 @@ let
-     ) defsByAttr;
+@@ -1961,6 +1961,9 @@ let
+   */
+   mkDefault = mkOverride 1000;
+ 
++  /**
++    The override priority of a definition without `mkOverride`: 100.
++  */
+   defaultOverridePriority = 100;
  
    /**
--    Properties.
-+    Make a definition that applies only when `condition` is `true`.
+@@ -1981,6 +1984,50 @@ let
+ 
+   mkFixStrictness = warn "lib.mkFixStrictness has no effect and will be removed. It returns its argument unmodified, so you can just remove any calls." id;
+ 
++  /**
++    Give a definition an order priority.
++    The module system sorts the definitions of an option by this number, lowest first, before the option type merges them.
++    Definitions with the same number keep their order.
++    A definition without `mkOrder` has priority [`defaultOrderPriority`](#function-library-lib.modules.defaultOrderPriority) (1000).
++    Refer to [Ordering Definitions](https://nixos.org/manual/nixos/unstable/#sec-option-definitions-ordering).
 +
-+    The module system reads `condition` only after it collects all definitions.
-+    Thus `condition` can use `config`, and a plain `if` cannot.
-+    Refer to [Delaying Conditionals](https://nixos.org/manual/nixos/unstable/#sec-option-definitions-delaying-conditionals).
++    `mkOrder` removes no definitions.
++    It changes the result only for a type that depends on order, such as `types.listOf` or `types.lines`.
 +
-+    Use `mkIf` as `config`, on one attribute, or as the value of one option.
-+    You can also use it as an item in `imports`.
-+    If `condition` is `false`, the module system removes the definition and does not evaluate `content`.
-+    The option keeps its other definitions, or its default.
++    Use `mkOrder` only on the value of one option.
++    The module system does not move it down from an attribute set: `config = mkAfter { ... }` fails.
++    Put `mkOrder` in `mkOverride`, `mkMerge` and `mkIf`: `mkIf cond (mkForce (mkBefore x))`.
 +
-+    `mkIf` has no `else`.
-+    Use two `mkIf` items in [`mkMerge`](#function-library-lib.modules.mkMerge):
++    # Inputs
 +
-+    ```nix
-+    mkMerge [ (mkIf cond a) (mkIf (!cond) b) ]
-+    ```
++    `priority`
 +
-+    Put `mkOverride` and `mkOrder` in `mkIf`, not around it: `mkIf cond (mkForce x)`.
- 
-     # Inputs
- 
-     `condition`
- 
--    : 1\. Function argument
-+    : A Boolean. Any other value causes an error.
- 
-     `content`
- 
--    : 2\. Function argument
--  */
-+    : The definition that applies when `condition` is `true`.
- 
++    : An integer. Common values have their own functions: [`mkBefore`](#function-library-lib.modules.mkBefore) (500) and [`mkAfter`](#function-library-lib.modules.mkAfter) (1500).
++
++    `content`
++
++    : The definition.
++
 +    # Type
 +
 +    ```
-+    mkIf :: Bool -> a -> AttrSet
++    mkOrder :: Int -> a -> AttrSet
 +    ```
 +
 +    # Examples
 +    :::{.example}
-+    ## `lib.modules.mkIf` usage example
++    ## `lib.modules.mkOrder` usage example
 +
 +    ```nix
-+    { config, lib, ... }:
++    { lib, pkgs, ... }:
 +    {
-+      networking.firewall.allowedTCPPorts = lib.mkIf config.services.nginx.enable [ 80 443 ];
++      # The module system puts this list before the definitions from other modules.
++      environment.systemPackages = lib.mkBefore [ pkgs.git ];
 +    }
 +    ```
 +
 +    :::
 +  */
-   mkIf = condition: content: {
-     _type = "if";
-     inherit condition content;
+   mkOrder = priority: content: {
+     _type = "order";
+     inherit priority content;
+@@ -2080,8 +2127,19 @@ let
+       }
+     ) opt.valueMeta.attrs;
+ 
++  /**
++    `mkOrder 500`. The definition comes before definitions without `mkOrder`.
++  */
+   mkBefore = mkOrder 500;
++
++  /**
++    The order priority of a definition without `mkOrder`: 1000.
++  */
+   defaultOrderPriority = 1000;
++
++  /**
++    `mkOrder 1500`. The definition comes after definitions without `mkOrder`.
++  */
+   mkAfter = mkOrder 1500;
+ 
+   # Convenient property used to transfer all definitions and their
