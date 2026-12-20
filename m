@@ -1,28 +1,17 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-coredump: add systemd-coredumpd
-Date: Sun, 20 Dec 2026 01:17:17 +0000
-Message-ID: <598220.c7878118819@nixpkgs.nixlore.dev>
-In-Reply-To: <598220@nixpkgs.nixlore.dev>
-References: <598220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-keep: init at 1.0.2
+Date: Sun, 20 Dec 2026 01:17:36 +0000
+Message-ID: <587904.c7878122714@nixpkgs.nixlore.dev>
+In-Reply-To: <587904@nixpkgs.nixlore.dev>
+References: <587904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598220#issuecomment-7878118819
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587904#issuecomment-7878122714
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> temporary fix is:
-> 
-> {
->   systemd.services.systemd-coredumpd.enable = false;
-> }
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Better fix:
-
-```nix
-{
-      systemd.services.systemd-coredumpd.unitConfig.ConditionKernelVersion = ">=6.19";
-      systemd.services.systemd-coredump-register.unitConfig.ConditionKernelVersion = ">=6.19";
-}
-```
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3604
