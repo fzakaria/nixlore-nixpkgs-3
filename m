@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] restic: use fusermount3
-Date: Sun, 20 Dec 2026 21:26:05 +0000
-Message-ID: <605224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] restic: use fusermount3
+Date: Sun, 20 Dec 2026 21:26:06 +0000
+Message-ID: <605224.patch.25f702568a11@nixpkgs.nixlore.dev>
+In-Reply-To: <605224@nixpkgs.nixlore.dev>
+References: <605224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605224/commits/25f702568a1143293ececd7f76e0cea4a2cfcc41
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #597562.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4d8a4a21a091aa5669c1235788a380470088329f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605224
-base-commit: 897b2a1f06a58aa464f96e0d853d8c300a9de392
+ pkgs/by-name/re/restic/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/re/restic/package.nix b/pkgs/by-name/re/restic/package.nix
+index 6a4fc37a419a..b9cf7f13b8af 100644
+--- a/pkgs/by-name/re/restic/package.nix
++++ b/pkgs/by-name/re/restic/package.nix
+@@ -54,6 +54,14 @@ buildGoModule (finalAttrs: {
+     rm cmd/restic/cmd_mount_integration_test.go
+   '';
+ 
++  postConfigure = ''
++    substituteInPlace vendor/github.com/anacrolix/fuse/mount_linux.go \
++                      vendor/github.com/anacrolix/fuse/unmount_linux.go \
++      --replace-fail '"fusermount"' '"fusermount3"'
++    substituteInPlace vendor/github.com/anacrolix/fuse/mount_linux.go \
++      --replace-fail '`fusermount: ' '`fusermount3: '
++  '';
++
+   postInstall = ''
+     wrapProgram $out/bin/restic \
+       --prefix PATH : "${
