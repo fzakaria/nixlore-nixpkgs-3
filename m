@@ -1,45 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-vscode.js-debug: 1.140.1 -> 1.151.0
-Date: Sun, 20 Dec 2026 15:41:12 +0000
-Message-ID: <605093.patch.551bc3e1ff21@nixpkgs.nixlore.dev>
-In-Reply-To: <605093@nixpkgs.nixlore.dev>
-References: <605093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] umoupen: init at 0.9.66
+Date: Sun, 20 Dec 2026 15:41:53 +0000
+Message-ID: <605094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605093/commits/551bc3e1ff21f5bc2f0847fdf8713b718adc29ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605094
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/ms-vscode.js-debug/default.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #599603.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-vscode.js-debug/default.nix b/pkgs/applications/editors/vscode/extensions/ms-vscode.js-debug/default.nix
-index 91ff45a8f154..74f8f80b3c13 100644
---- a/pkgs/applications/editors/vscode/extensions/ms-vscode.js-debug/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/ms-vscode.js-debug/default.nix
-@@ -17,19 +17,19 @@ let
-   vsix = stdenv.mkDerivation (finalAttrs: {
-     name = "vscode-js-debug-${finalAttrs.version}.vsix";
-     pname = "vscode-js-debug-vsix";
--    version = "1.140.1";
-+    version = "1.151.0";
- 
-     src = fetchFromGitHub {
-       owner = "microsoft";
-       repo = "vscode-js-debug";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-gvzu9boRxFfBLhUeKqhxWd4P813xwIyN6GQQO/NwONY=";
-+      hash = "sha256-6FmwaCz+5bnPyIWIHUx5sF/H2cZ91GqB2CCMw9rqOuY=";
-     };
- 
-     npmDeps = fetchNpmDeps {
-       name = "${finalAttrs.pname}-npm-deps";
-       inherit (finalAttrs) src;
--      hash = "sha256-ogEtUqnKDCJeW9zHOPPA+yxUattshaqa7/gvmhpwJ6Y=";
-+      hash = "sha256-Z2H/qmnS0cqImkhxWDZbE9cg29YEHAh7pPzm1/FyAq0=";
-     };
-     makeCacheWritable = true;
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605094
+base-commit: 96baf37e148c05a312fc2bb4ee2257eeb3d70b51
