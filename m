@@ -1,26 +1,18 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-coredump: add systemd-coredumpd
-Date: Sun, 20 Dec 2026 00:35:00 +0000
-Message-ID: <598220.c7877569120@nixpkgs.nixlore.dev>
-In-Reply-To: <598220@nixpkgs.nixlore.dev>
-References: <598220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-podcasts: 25.3 -> 26.0
+Date: Sun, 20 Dec 2026 00:56:16 +0000
+Message-ID: <604619.r6427427409@nixpkgs.nixlore.dev>
+In-Reply-To: <604619@nixpkgs.nixlore.dev>
+References: <604619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598220#issuecomment-7877569120
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604619#pullrequestreview-6427427409
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220003500.k8lVdJvA7dU1AVIB0MgKHra7C9ZiMB7CtDja-KO1Qi4@z>
+Message-ID: <20261220005616.CtDq9QWnOjuVnLiG43BSe2hFn83Ark6xv1Wprf5KdhY@z>
 
-this is broken for me
-it tries to start `systemd-coredumpd` even though the kernel is not new enough
+I'm not super happy about us pulling in a pretty old vendored aws-lc with version 26.0: https://gitlab.gnome.org/World/podcasts/-/blob/26.0/Cargo.lock?ref_type=tags#L340. FWICT, the aws-lc version used there is old enough that we cannot devendor it via https://github.com/NixOS/nixpkgs/pull/537108.
 
-my home server uses the default kernel `pkgs.linux` which is on version `6.18.68` so below `6.19` and this is what i got after rebuilding and rebooting https://corteximplant.com/@zitrone/117815670367900306 
-
-temporary fix is:
-```nix
-{
-  systemd.services.systemd-coredumpd.enable = false;
-}
-```
+Otherwise LGTM
