@@ -1,18 +1,17 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "MishowHD" <MishowHD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] discord-phoenix{,-canary,-development,-ptb,-stable}: init
-Date: Wed, 16 Dec 2026 14:06:40 +0000
-Message-ID: <600743.rc4947134817@nixpkgs.nixlore.dev>
-In-Reply-To: <600743.patch.d7f07dcc7b37@nixpkgs.nixlore.dev>
-References: <600743@nixpkgs.nixlore.dev> <600743.patch.d7f07dcc7b37@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] dux-*: 2.2.0 -> 2.2.1
+Date: Sun, 20 Dec 2026 00:02:18 +0000
+Message-ID: <604588.r6427150069@nixpkgs.nixlore.dev>
+In-Reply-To: <604588@nixpkgs.nixlore.dev>
+References: <604588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600743#discussion_r4947134817
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604588#pullrequestreview-6427150069
+X-GitHub-Login: MishowHD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216140640.j1oDG5TU-WnO1VZ3PZliPlAewFSQfswZmYb2NjmuNA8@z>
 
-> diff --git a/pkgs/by-name/di/discord-phoenix/package.nix b/pkgs/by-name/di/discord-phoenix/package.nix
+Approved.
 
-Are you planning to merge this before or after the official release?
+Reviewed-by: MishowHD <MishowHD@users.noreply.github.com>
