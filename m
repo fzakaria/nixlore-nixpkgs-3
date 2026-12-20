@@ -1,55 +1,45 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grocy: 4.8.0 -> 4.8.1
-Date: Sun, 20 Dec 2026 18:55:05 +0000
-Message-ID: <605166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grocy: 4.8.0 -> 4.8.1
+Date: Sun, 20 Dec 2026 18:55:06 +0000
+Message-ID: <605166.patch.3501cde5217c@nixpkgs.nixlore.dev>
+In-Reply-To: <605166@nixpkgs.nixlore.dev>
+References: <605166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605166/commits/3501cde5217c0ead128b6300113d05d7bf7290dd
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/grocy/grocy/releases/tag/v4.8.1
-
-I think we are affected, our sqlite is at 3.54.1.
-
-I blocked the backport of 4.8.0 (https://github.com/NixOS/nixpkgs/pull/604916) until this is merged.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605166
-base-commit: f4dcdba60c8f25a1ad9ca2b7c3fb1bdc46a85def
+ pkgs/by-name/gr/grocy/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gr/grocy/package.nix b/pkgs/by-name/gr/grocy/package.nix
+index 1e3fcbb599d4..05de84bc7ec8 100644
+--- a/pkgs/by-name/gr/grocy/package.nix
++++ b/pkgs/by-name/gr/grocy/package.nix
+@@ -12,18 +12,18 @@ let
+ in
+ php.buildComposerProject2 (finalAttrs: {
+   pname = "grocy";
+-  version = "4.8.0";
++  version = "4.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "grocy";
+     repo = "grocy";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-3q9jRmN9ORfZfPfApMbHjb0xucyyPI5mt5zO1ZcLx8k=";
++    hash = "sha256-ngUw6GwyrxRbBQWlvfgSfoMnvgUvNR/1T1aMPCCOYp8=";
+   };
+ 
+   # Upstream composer.json file is missing the name, description and license fields
+   composerStrictValidation = false;
+-  vendorHash = "sha256-/mTj5GO2qn/QZCpbdV8b1Mm2rYx0fQ4j9ulE8jz5KKI=";
++  vendorHash = "sha256-AiVNHgeA5ThHgUcHQ3W43/86HqQQS8G/o+CtMCkbb5g=";
+ 
+   offlineCache = fetchYarnDeps {
+     yarnLock = finalAttrs.src + "/yarn.lock";
