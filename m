@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wamirez" <wamirez@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] labplot: add ngi team
-Date: Sun, 20 Dec 2026 06:02:19 +0000
-Message-ID: <604949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] labplot: add ngi team
+Date: Sun, 20 Dec 2026 06:02:20 +0000
+Message-ID: <604949.patch.427bb2e2e088@nixpkgs.nixlore.dev>
+In-Reply-To: <604949@nixpkgs.nixlore.dev>
+References: <604949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604949/commits/427bb2e2e088befcfe4e5045addf7cf37f59b144
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #603661.
+Project funded through NGI0 Core: https://nlnet.nl/project/LabPlot/
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit dd0584a086993d7146fba1be9a7ad54a38949f6d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604949
-base-commit: 054708a3461b7e6da16200e77be8878acfa51357
+ pkgs/by-name/la/labplot/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/la/labplot/package.nix b/pkgs/by-name/la/labplot/package.nix
+index 83fb62803d2c..444e0a101066 100644
+--- a/pkgs/by-name/la/labplot/package.nix
++++ b/pkgs/by-name/la/labplot/package.nix
+@@ -108,7 +108,7 @@ stdenv.mkDerivation (finalAttrs: {
+       lgpl3Plus
+       mit
+     ];
+-    maintainers = [ ];
++    teams = [ lib.teams.ngi ];
+     mainProgram = "labplot2";
+     platforms = lib.platforms.unix;
+   };
