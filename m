@@ -1,15 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "SeTSeR" <SeTSeR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Packages whose repository is archived
-Date: Sun, 20 Dec 2026 19:26:09 +0000
-Message-ID: <579923.c7893038064@nixpkgs.nixlore.dev>
-In-Reply-To: <579923@nixpkgs.nixlore.dev>
-References: <579923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fvwm3: 1.1.5 -> 1.1.6
+Date: Sun, 20 Dec 2026 19:26:17 +0000
+Message-ID: <605157.r6432041097@nixpkgs.nixlore.dev>
+In-Reply-To: <605157@nixpkgs.nixlore.dev>
+References: <605157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579923#issuecomment-7893038064
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605157#pullrequestreview-6432041097
+X-GitHub-Login: SeTSeR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we not start removing fonts? Fonts don't need active upstream maintenance, there's no reason to remove them unless there's a clear successor.
+Approved.
+
+Reviewed-by: SeTSeR <SeTSeR@users.noreply.github.com>
