@@ -1,19 +1,15 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rimstack: 1.1.0 -> 1.2.1
-Date: Sun, 20 Dec 2026 22:00:14 +0000
-Message-ID: <605222.r6432745605@nixpkgs.nixlore.dev>
-In-Reply-To: <605222@nixpkgs.nixlore.dev>
-References: <605222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreboot-utils: 26.06 -> 26.09
+Date: Sun, 20 Dec 2026 22:02:07 +0000
+Message-ID: <604632.merged.1797804127@nixpkgs.nixlore.dev>
+In-Reply-To: <604632@nixpkgs.nixlore.dev>
+References: <604632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605222#pullrequestreview-6432745605
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604632
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me.
-
-Reviewed-by: Adda0 <Adda0@users.noreply.github.com>
+Merged into master as 17ec4315af6580f5c51276cd0ab630e932f7af5a.
