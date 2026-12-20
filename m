@@ -1,105 +1,99 @@
 From: =?utf-8?q?=C3=85smund_=C3=98stvold?= <aos@resoptima.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] fetchipfs: remove the daemon's partial download before trying the url
-Date: Sun, 20 Dec 2026 00:16:14 +0000
-Message-ID: <604865.patch.c75e39b6994a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] fetchurl: do not count an earlier URL's data as progress
+Date: Sun, 20 Dec 2026 00:16:15 +0000
+Message-ID: <604865.patch.44bee19b7290@nixpkgs.nixlore.dev>
 In-Reply-To: <604865@nixpkgs.nixlore.dev>
 References: <604865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604865/commits/c75e39b6994a7b28d9efae4ed31d1e9b80e148a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604865/commits/44bee19b7290dfe9b5cfdc9fff28bf98fd05ca64
 X-GitHub-Login: asmundo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When the download from a local IPFS daemon failed, what it had written
-stayed in the download directory. The url path moves everything in
-that directory to $out, so a download from the url that succeeded
-still failed the build with "mv: target ... No such file or
-directory". Since the parent commit the daemon path also gives up on a
-transfer that stops growing, so this fallback is reached more often.
+tryDownload measured growth from 0, but every URL writes to the same
+target and nothing empties it in between. When one mirror left part
+of the file and the next failed without sending anything, the next was
+tried a second time, and the log said it "stopped at N bytes" though
+it never sent a byte. Measure from what the target holds when the URL
+is first tried.
 
-Change-Id: I351da285327ac4f6d9a47a2bee73bae1f160fcf4
+Change-Id: I2b061a603dbfd0bab0e91baea850e06c067e1c13
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/build-support/fetchipfs/builder.sh |  2 ++
- pkgs/build-support/fetchipfs/tests.nix  | 40 +++++++++++++++++++++++--
- 2 files changed, 40 insertions(+), 2 deletions(-)
+ pkgs/build-support/fetchurl/builder.sh |  2 ++
+ pkgs/build-support/fetchurl/tests.nix  | 28 +++++++++++++++++++++++---
+ 2 files changed, 27 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/build-support/fetchipfs/builder.sh b/pkgs/build-support/fetchipfs/builder.sh
-index 277038b213f7..138cfebc51d0 100644
---- a/pkgs/build-support/fetchipfs/builder.sh
-+++ b/pkgs/build-support/fetchipfs/builder.sh
-@@ -71,6 +71,8 @@ if curl --retry 0 --head --silent "localhost:5001" > /dev/null; then
-         mv $(echo *) "$out"
-         finish
-     fi
-+    # What the daemon sent would end up in the output of the url download.
-+    rm -f "$ipfs.tar"
- fi
+diff --git a/pkgs/build-support/fetchurl/builder.sh b/pkgs/build-support/fetchurl/builder.sh
+index 6ef2baebd2ae..8c3503e464fe 100644
+--- a/pkgs/build-support/fetchurl/builder.sh
++++ b/pkgs/build-support/fetchurl/builder.sh
+@@ -61,6 +61,8 @@ tryDownload() {
+     echo
+     echo "trying $url"
+     local size=0 newSize
++    # What an earlier URL left in the target is not progress of this one.
++    if [ -e "$target" ]; then size=$(wc -c < "$target"); fi
  
- if test -n "$url"; then
-diff --git a/pkgs/build-support/fetchipfs/tests.nix b/pkgs/build-support/fetchipfs/tests.nix
-index 61f8137f8f8b..5c80880ed639 100644
---- a/pkgs/build-support/fetchipfs/tests.nix
-+++ b/pkgs/build-support/fetchipfs/tests.nix
-@@ -9,9 +9,14 @@
- let
-   # fetchipfs whose curl runs `answer` for each download, with the call
-   # number in `call` and the --output file in `target`. `daemon` decides
--  # whether the probe for a local IPFS daemon finds one.
-+  # whether the probe for a local IPFS daemon finds one, and `daemonStops`
-+  # whether it is gone after the first download call.
-   fetchipfsWithMockCurl =
--    { daemon, answer }:
-+    {
-+      daemon,
-+      daemonStops ? false,
-+      answer,
-+    }:
-     fetchipfs.override {
-       curl = writeShellScriptBin "curl" ''
-         set -eu -o pipefail
-@@ -20,6 +25,7 @@ let
-         for arg; do
-           case "$arg" in
-           --head)
-+            ${lib.optionalString daemonStops ''[[ -e "$NIX_BUILD_TOP/curl-calls" ]] && exit 7''}
-             ${if daemon then "exit 0" else "exit 7"}
-             ;;
-           esac
-@@ -141,4 +147,34 @@ in
-       [[ "$(< ${fetched})" == hello ]]
-       touch "$out"
-     '';
-+
-+  # Tests that a download from a local IPFS daemon which is cut off falls
-+  # back to the given url, and leaves nothing behind in the output
-+  daemon-falls-back-to-url =
-+    let
-+      fetched = unfixed (
-+        (fetchipfsWithMockCurl {
-+          daemon = true;
-+          daemonStops = true;
-+          answer = ''
-+            case "$call" in
-+            # the daemon sends part of the tar, then nothing more
-+            1) head -c 100 ${helloTar} >> "$target"; exit 18 ;;
-+            2) exit 18 ;;
-+            # the url sends all of it
-+            *) cat ${helloTar} >> "$target" ;;
-+            esac
-+          '';
-+        })
-+          {
-+            ipfs = "QmTestFetchipfsFallsBack";
-+            url = "https://www.example.com/hello.tar";
-+            hash = lib.fakeHash;
-+          }
-+      );
-+    in
-+    runCommand "test-fetchipfs-daemon-falls-back-to-url" { } ''
-+      [[ "$(< ${fetched})" == hello ]]
-+      touch "$out"
+     success=
+ 
+diff --git a/pkgs/build-support/fetchurl/tests.nix b/pkgs/build-support/fetchurl/tests.nix
+index 19037ae92827..e0186aad6224 100644
+--- a/pkgs/build-support/fetchurl/tests.nix
++++ b/pkgs/build-support/fetchurl/tests.nix
+@@ -85,13 +85,14 @@ let
+       '';
+     });
+ 
+-  # A fetch whose curl runs `answer` and that must fail after `calls`
+-  # calls, with each of `log` in the build log.
++  # A fetch from `urls` whose curl runs `answer` and that must fail after
++  # `calls` calls, with each of `log` in the build log.
+   # Not fixed-output: testBuildFailure records the failure as the output.
+   testGivesUp =
+     {
+       name,
+       answer,
++      urls ? [ "https://www.example.com/source" ],
+       calls ? 1,
+       log ? [ ],
+     }:
+@@ -108,7 +109,7 @@ let
+           '')
+             {
+               name = "test-fetchurl-${name}";
+-              url = "https://www.example.com/source";
++              inherit urls;
+               hash = emptyFile.outputHash;
+               recursiveHash = true;
+             }
+@@ -396,6 +397,27 @@ in
+     log = [ "error: download of https://www.example.com/source stopped at 4 bytes" ];
+   };
+ 
++  # Tests that what an earlier url left behind does not count as progress
++  # of the next one
++  next-url-gives-up = testGivesUp {
++    name = "next-url-gives-up";
++    urls = [
++      "https://www.example.com/source"
++      "https://www.example.org/source"
++    ];
++    answer = ''
++      case "$call" in
++      # the first url sends some data, then nothing more
++      1) printf data >> "$out"; exit 18 ;;
++      2) exit 18 ;;
++      # the second url refuses the connection
++      *) exit 7 ;;
++      esac
 +    '';
- }
++    calls = 3;
++    log = [ "error: download of https://www.example.com/source stopped at 4 bytes" ];
++  };
++
+   # Tests that an HTTP error is not resumed, even after some data
+   http-error-gives-up = testGivesUp {
+     name = "http-error-gives-up";
