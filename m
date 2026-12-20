@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etcd_3_5: 3.5.36 -> 3.5.37
-Date: Sun, 20 Dec 2026 12:25:29 +0000
-Message-ID: <603234.c7886652015@nixpkgs.nixlore.dev>
-In-Reply-To: <603234@nixpkgs.nixlore.dev>
-References: <603234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] teamspeak6-client: 6.0.0-beta5.2 -> 6.0.0-beta5.3, fetch from Internet Archive
+Date: Sun, 20 Dec 2026 12:27:39 +0000
+Message-ID: <604882.r6430160713@nixpkgs.nixlore.dev>
+In-Reply-To: <604882@nixpkgs.nixlore.dev>
+References: <604882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603234#issuecomment-7886652015
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604882#pullrequestreview-6430160713
+X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.11
-git worktree add -d .worktree/backport-603234-to-release-26.11 origin/release-26.11
-cd .worktree/backport-603234-to-release-26.11
-git switch --create backport-603234-to-release-26.11
-git cherry-pick -x fe32573e96ba8a46338c660660b5411c324a2e54
-```
+Reviewed-by: fk29g <fk29g@users.noreply.github.com>
