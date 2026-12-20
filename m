@@ -1,17 +1,17 @@
 From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] drawio: 32.6.10 -> 33.0.9
-Date: Fri, 27 Nov 2026 21:48:54 +0000
-Message-ID: <594352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] appflowy: 0.15.1 -> 0.16.0
+Date: Sun, 20 Dec 2026 13:26:10 +0000
+Message-ID: <605063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605063
 X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127214854.aag3yErnL10HDpwpfv12xwAfx4yjJNWWqfR3kA9yE_g@z>
+Message-ID: <20261220132610.PTN1Q03gxLXs2ieKuoSWef_0MYbUMU1DZhKw_-Dx5Uw@z>
 
-Update drawio to the [latest](https://github.com/jgraph/drawio-desktop/releases/tag/v33.0.9) version.
+Update appflowy to the [latest](https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.16.0) version.
 
 ## Things done
 
@@ -23,7 +23,7 @@ Update drawio to the [latest](https://github.com/jgraph/drawio-desktop/releases/
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -48,5 +48,5 @@ Update drawio to the [latest](https://github.com/jgraph/drawio-desktop/releases/
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594352
+GitHub: https://github.com/NixOS/nixpkgs/pull/605063
 base-commit: d690dd457dea4c8992895b185aedb2387e6a31ee
