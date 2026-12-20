@@ -1,17 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] openbsd: add SNMP support
-Date: Sun, 20 Dec 2026 20:20:27 +0000
-Message-ID: <605124.r6432292733@nixpkgs.nixlore.dev>
-In-Reply-To: <605124@nixpkgs.nixlore.dev>
-References: <605124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.packages.xpad-noone: 0-unstable-2024-01-10 -> 0-unstable-2026-12-18
+Date: Sun, 20 Dec 2026 20:20:46 +0000
+Message-ID: <604102.r6432294088@nixpkgs.nixlore.dev>
+In-Reply-To: <604102@nixpkgs.nixlore.dev>
+References: <604102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605124#pullrequestreview-6432292733
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604102#pullrequestreview-6432294088
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+LGTM
+
+Reviewed-by: Cryolitia <Cryolitia@users.noreply.github.com>
