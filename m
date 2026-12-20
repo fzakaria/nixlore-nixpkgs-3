@@ -1,81 +1,181 @@
-From: "swsammy" <swsammy@users.noreply.github.com>
+From: "swsammy" <g.0gn15@passmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] audacity: 4.0.0 -> 4.0.2
-Date: Sun, 20 Dec 2026 07:34:39 +0000
-Message-ID: <604966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] audacity: 4.0.0 -> 4.0.2
+Date: Sun, 20 Dec 2026 07:34:40 +0000
+Message-ID: <604966.patch.6b2606167ebb@nixpkgs.nixlore.dev>
+In-Reply-To: <604966@nixpkgs.nixlore.dev>
+References: <604966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604966/commits/6b2606167ebbd978d1a83070cbfe8ff6afe9b769
 X-GitHub-Login: swsammy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Problem
+Audacity 4.0.2 raises the macOS deployment target to 13.0, so
+refresh the downstream patch that still expects 10.15.
 
-The automatic update to Audacity 4.0.2 fails because the macOS
-deployment-target patch still expects 10.15, while 4.0.2 sets 13.0.
-The new release also needs additional libraries to configure
-successfully. In the desktop build, newer Qt cuts off button labels.
+Supply the system libraries required by 4.0.2, keep the LV2
+dependencies Linux-only, and build the bundled VST3 SDK because
+nixpkgs has no system package for it. Backport the Muse Framework
+fix for truncated button labels with newer Qt.
 
-## Change
-
-Update to [Audacity 4.0.2](https://github.com/audacity/audacity/releases/tag/Audacity-4.0.2),
-refresh the deployment-target patch, and add the required system
-libraries. Use the bundled VST3 SDK and backport the
-[Muse Framework button fix](https://github.com/musescore/muse_framework/pull/389)
-so button labels display in full.
-
-## Scope
-
-The LV2 dependencies are Linux-only. The updater and usage-info
-changes are tracked separately in #604947.
-
-## Verification
-
-Built `6b2606167` on `x86_64-linux`. The version check, plugin
-registration self-test, and offscreen launch passed. I also opened
-the desktop build and confirmed the button labels looked right.
-
-Evaluation passed on `aarch64-linux` and `aarch64-darwin`.
-Build and runtime verification covered `x86_64-linux` only.
-Would appreciate an `aarch64-darwin` build test since the deployment-target patch changed.
-
-I used AI tools to write and review this patch.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Antigravity (Gemini 4 Neon)
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604966
-base-commit: 00e2add43aaa5034640825c4779ab8d32b4f5819
+ .../audacity/audacity-deployment-target.patch |  6 +--
+ pkgs/by-name/au/audacity/package.nix          | 47 ++++++++++++++++++-
+ 2 files changed, 48 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/au/audacity/audacity-deployment-target.patch b/pkgs/by-name/au/audacity/audacity-deployment-target.patch
+index 5a95fd6f86b6..604811861cee 100644
+--- a/pkgs/by-name/au/audacity/audacity-deployment-target.patch
++++ b/pkgs/by-name/au/audacity/audacity-deployment-target.patch
+@@ -6,13 +6,13 @@ index d45a7728590..c4c77d48198 100644
+          endif()
+      endif() #MUE_COMPILE_QT5_COMPAT
+  
+--    set(MACOSX_DEPLOYMENT_TARGET 10.15)
+--    set(CMAKE_OSX_DEPLOYMENT_TARGET 10.15)
++-    set(MACOSX_DEPLOYMENT_TARGET 13.0)
++-    set(CMAKE_OSX_DEPLOYMENT_TARGET 13.0)
+ +    if (NOT CMAKE_OSX_DEPLOYMENT_TARGET)
+ +        if (NOT "$ENV{MACOSX_DEPLOYMENT_TARGET}" STREQUAL "")
+ +            set(CMAKE_OSX_DEPLOYMENT_TARGET "$ENV{MACOSX_DEPLOYMENT_TARGET}")
+ +        else()
+-+            set(CMAKE_OSX_DEPLOYMENT_TARGET 10.15)
+++            set(CMAKE_OSX_DEPLOYMENT_TARGET 13.0)
+ +        endif()
+ +    endif()
+ +    set(MACOSX_DEPLOYMENT_TARGET "${CMAKE_OSX_DEPLOYMENT_TARGET}")
+diff --git a/pkgs/by-name/au/audacity/package.nix b/pkgs/by-name/au/audacity/package.nix
+index e9b36a550d68..5e91fc5c1967 100644
+--- a/pkgs/by-name/au/audacity/package.nix
++++ b/pkgs/by-name/au/audacity/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   stdenv,
++  fetchpatch,
+   fetchurl,
+ 
+   # nativeBuildInputs
+@@ -21,18 +22,33 @@
+   freetype,
+   harfbuzz,
+   lame,
++  libid3tag,
+   libjack2,
+   libogg,
+   libopus,
++  libpng,
++  libsbsms_2_3_0,
+   libsndfile,
+   libvorbis,
++  lilv,
++  lv2,
+   mpg123,
+   opusfile,
+   portaudio,
+   pugixml,
++  rapidjson,
++  serd,
++  sord,
++  soundtouch,
++  soxr,
++  sqlite,
++  sratom,
++  suil,
++  twolame,
+   utf8cpp,
+   wavpack,
+   wxwidgets_3_2,
++  zix,
+   zlib,
+ }:
+ let
+@@ -40,11 +56,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "audacity";
+-  version = "4.0.0";
++  version = "4.0.2";
+ 
+   src = fetchurl {
+     url = "https://github.com/audacity/audacity/releases/download/Audacity-${finalAttrs.version}/audacity-sources-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-spB2+Z+l0vUi0AHbRyqJbbgfnv/v0VlIyUBXF1OFgFg=";
++    hash = "sha256-R5nCzi3qus8r6NbWs8WlYhvNOqz3wcOL0KPyWY8QNMA=";
+   };
+ 
+   patches = [
+@@ -54,6 +70,13 @@ stdenv.mkDerivation (finalAttrs: {
+     ./audacity-deployment-target.patch
+     # https://github.com/musescore/muse_framework/pull/278
+     ./muse-framework-deployment-target.patch
++    # Fix truncated button labels with Qt 6.11 and later.
++    (fetchpatch {
++      url = "https://github.com/musescore/muse_framework/commit/2f29bc511404bb46b86ea0df8449869aa6ceffe1.patch";
++      stripLen = 1;
++      extraPrefix = "muse/";
++      hash = "sha256-STLZNs/hL65Jaa6nKX3Vrc7FrnJ6ZeFoeHBbm9Q8wfM=";
++    })
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # https://github.com/audacity/audacity/pull/12056
+@@ -64,6 +87,9 @@ stdenv.mkDerivation (finalAttrs: {
+     # Unity builds cause a name clash with Qt 6.12's generated QML code.
+     substituteInPlace muse/framework/extensions/qml/Muse/Extensions/CMakeLists.txt \
+       --replace-fail 'ALIAS muse::extensions_qml' 'NO_UNITY ALIAS muse::extensions_qml'
++    # CMake adds the "lib" prefix itself.
++    substituteInPlace muse_deps/recipes/libid3tag/meta.cmake \
++      --replace-fail 'set(DEP_LIBS libid3tag)' 'set(DEP_LIBS id3tag)'
+   ''
+   + lib.optionalString stdenv.hostPlatform.isLinux ''
+     substituteInPlace au3/libraries/au3-files/FileNames.cpp \
+@@ -92,9 +118,12 @@ stdenv.mkDerivation (finalAttrs: {
+     freetype
+     harfbuzz
+     lame
++    libid3tag
+     libjack2
+     libogg
+     libopus
++    libpng
++    libsbsms_2_3_0
+     libsndfile
+     libvorbis
+     mpg123
+@@ -107,6 +136,11 @@ stdenv.mkDerivation (finalAttrs: {
+     qt6.qtnetworkauth
+     qt6.qtshadertools
+     qt6.qtsvg
++    rapidjson
++    soundtouch
++    soxr
++    sqlite
++    twolame
+     utf8cpp
+     wavpack
+     wxwidgets
+@@ -114,12 +148,21 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+     alsa-lib
++    lilv
++    lv2
+     qt6.qtwayland
++    serd
++    sord
++    sratom
++    suil
++    zix
+   ];
+ 
+   cmakeFlags = [
+     (lib.cmakeFeature "AU4_BUILD_MODE" "release")
+     (lib.cmakeFeature "EXTDEPS_OVERRIDE_ALL" "SYSTEM")
++    # nixpkgs does not package vst3sdk; use the vendored copy in offline-deps.
++    (lib.cmakeFeature "EXTDEPS_OVERRIDE_VST3SDK" "REBUILD")
+     (lib.cmakeBool "MUSE_COMPILE_USE_CCACHE" false)
+     (lib.cmakeBool "MUSE_ENABLE_UNIT_TESTS" finalAttrs.finalPackage.doCheck)
+     (lib.cmakeBool "MUSE_MODULE_DIAGNOSTICS_CRASHPAD_CLIENT" false)
