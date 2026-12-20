@@ -1,46 +1,68 @@
-From: "Daniel McCarney" <daniel@binaryparadox.net>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] rustls-ffi: 0.15.7 -> 0.15.8
-Date: Sun, 20 Dec 2026 21:14:58 +0000
-Message-ID: <605217.patch.731747cbe193@nixpkgs.nixlore.dev>
-In-Reply-To: <605217@nixpkgs.nixlore.dev>
-References: <605217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
+Date: Sun, 20 Dec 2026 21:15:33 +0000
+Message-ID: <520196.c7894696186@nixpkgs.nixlore.dev>
+In-Reply-To: <520196@nixpkgs.nixlore.dev>
+References: <520196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605217/commits/731747cbe19306d65313b933a8f914b8c2289aff
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#issuecomment-7894696186
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See the upstream changelog for more detail:
-  https://github.com/rustls/rustls-ffi/releases/tag/v0.15.8
+Hello Guys.
 
-(cherry picked from commit b17ed9c20c16a49daceb92c740842c421d9a7895)
----
- pkgs/by-name/ru/rustls-ffi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Thanks for the Help. I'm currently not at Home. I'll fix it, If I'm back.
+It's not, that I'm not Take you seriously, ok?
 
-diff --git a/pkgs/by-name/ru/rustls-ffi/package.nix b/pkgs/by-name/ru/rustls-ffi/package.nix
-index d8f92c8c622f..629c29b95e59 100644
---- a/pkgs/by-name/ru/rustls-ffi/package.nix
-+++ b/pkgs/by-name/ru/rustls-ffi/package.nix
-@@ -15,16 +15,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rustls-ffi";
--  version = "0.15.7";
-+  version = "0.15.8";
- 
-   src = fetchFromGitHub {
-     owner = "rustls";
-     repo = "rustls-ffi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HwcK6av6LKZ34QK41izBXGrGS3p5E819yw4TUuqdHEo=";
-+    hash = "sha256-oAROy4ntKN21FRHySOyxrBdkHeaD0EcL6gfe+DoUUuM=";
-   };
- 
--  cargoHash = "sha256-kzAvxC1YAlzXJD0ku99ASJ7wbBJ3dI/d8h7VIT+vBSo=";
-+  cargoHash = "sha256-XOHePa8HACYOe81flIaW8ctAsjWwkYqOuzpKfGPjspI=";
- 
-   buildInputs = [
-     aws-lc
+my best regards
+
+guelakais
+
+Doron Behar ***@***.***> schrieb am So., 20. Dez. 2026, 21:31:
+
+> ***@***.**** commented on this pull request.
+> <https://github.com/NixOS/nixpkgs/pull/520196?email_source=notifications_pull_request_reviewed_comment_assign_mention&email_token=ASKIAGPSNEYVKNRWXKQN77T57AZI3BFGORXXA2LDOOKIFJLWMFWHKZNHGQ2TIMRXGE3KI5DZOBS2U4TFOBXXG2LUN5ZHTAVFOZQWY5LFVI3DIMZSGMZTKNZUGKSHI6LQMWZXA5LMNRPXEZLROVSXG5C7OJSXM2LFO6BKK5TBNR2WLKRTGY4DKNBVHA3TGNVEOR4XAZNMOB2WY3C7OJSXC5LFON2IFJLWMFWHKZNKGQ2DIOJQGU2DKNZZUR2HS4DFUVUXG43VMWVGC5DUOJUWE5LUMVZZJAVFOZQWY5LFUR2HE5LFURXGC3LFXN2GQ4TFMFSF64DBOJ2GSY3JOBQW45C7MFRXI2LWNF2HTAVFOZQWY5LFVRYHK3DML5ZGK4LVMVZXJJDOMFWWLK3UNBZGKYLEL52HS4DFQKSXMYLMOVS2I5DSOVS2I3TBNVS2453BORRWQX3BMN2GS5TJOR4YFJLWMFWHKZNIGEYDSOJYHAZTLJDOMFWWLKDBMN2G64S7NFSKY43VMJVGKY3UL52HS4DFWFIHK3DMKJSXC5LFON2FEZLWNFSXPJ3UOJUWOZ3FOK2XA5LMNRPXEZLROVSXG5C7OJSXM2LFO5SWI&event=pr_review_notifications_click&notification_id=%2FNixOS%2Fnixpkgs%2Fpull%2F520196%23pullrequestreview-6432335742#discussion_r4994869821>
+> ------------------------------
+>
+> In pkgs/development/python-modules/rosbag-resurrector/default.nix
+> <https://github.com/NixOS/nixpkgs/pull/520196?email_source=notifications_pull_request_reviewed_comment_assign_mention&email_token=ASKIAGPSNEYVKNRWXKQN77T57AZI3BFGORXXA2LDOOKIFJLWMFWHKZNHGQ2TIMRXGE3KI5DZOBS2U4TFOBXXG2LUN5ZHTAVFOZQWY5LFVI3DIMZSGMZTKNZUGKSHI6LQMWZXA5LMNRPXEZLROVSXG5C7OJSXM2LFO6BKK5TBNR2WLKRTGY4DKNBVHA3TGNVEOR4XAZNMOB2WY3C7OJSXC5LFON2IFJLWMFWHKZNKGQ2DIOJQGU2DKNZZUR2HS4DFUVUXG43VMWVGC5DUOJUWE5LUMVZZJAVFOZQWY5LFUR2HE5LFURXGC3LFXN2GQ4TFMFSF64DBOJ2GSY3JOBQW45C7MFRXI2LWNF2HTAVFOZQWY5LFVRYHK3DML5ZGK4LVMVZXJJDOMFWWLK3UNBZGKYLEL52HS4DFQKSXMYLMOVS2I5DSOVS2I3TBNVS2453BORRWQX3BMN2GS5TJOR4YFJLWMFWHKZNIGEYDSOJYHAZTLJDOMFWWLKDBMN2G64S7NFSKY43VMJVGKY3UL52HS4DFWFIHK3DMKJSXC5LFON2FEZLWNFSXPJ3UOJUWOZ3FOK2XA5LMNRPXEZLROVSXG5C7OJSXM2LFO5SWI&event=pr_review_click&notification_id=%2FNixOS%2Fnixpkgs%2Fpull%2F520196%23pullrequestreview-6432335742#discussion_r4994869821>
+> :
+>
+> > +    npm --prefix $npmRoot run build
+> > +  '';
+> > +
+> > +  # The prebuilt dashboard was not functional
+> > +  postPatch = ''
+> > +    rm -rf resurrector/dashboard/static
+> > +  '';
+> > +
+> > +  nativeCheckInputs = [
+> > +    psutil
+> > +    pytest-asyncio
+> > +    pytestCheckHook
+> > +  ];
+> > +
+> > +  disabledTests = [
+> > +    # the following are disabled, because they're flaky
+>
+> @Guelakais <https://github.com/Guelakais> this very last review comment
+> is waiting to be resolved..
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/520196?email_source=notifications_pull_request_reviewed_comment_assign_mention&email_token=ASKIAGPSNEYVKNRWXKQN77T57AZI3BFGORXXA2LDOOKIFJLWMFWHKZNHGQ2TIMRXGE3KI5DZOBS2U4TFOBXXG2LUN5ZHTAVFOZQWY5LFVI3DIMZSGMZTKNZUGKSHI6LQMWZXA5LMNRPXEZLROVSXG5C7OJSXM2LFO6BKK5TBNR2WLKRTGY4DKNBVHA3TGNVEOR4XAZNMOB2WY3C7OJSXC5LFON2IFJLWMFWHKZNKGQ2DIOJQGU2DKNZZUR2HS4DFUVUXG43VMWVGC5DUOJUWE5LUMVZZJAVFOZQWY5LFUR2HE5LFURXGC3LFXN2GQ4TFMFSF64DBOJ2GSY3JOBQW45C7MFRXI2LWNF2HTAVFOZQWY5LFVRYHK3DML5ZGK4LVMVZXJJDOMFWWLK3UNBZGKYLEL52HS4DFQKSXMYLMOVS2I5DSOVS2I3TBNVS2453BORRWQX3BMN2GS5TJOR4YFJLWMFWHKZNIGEYDSOJYHAZTLJDOMFWWLKDBMN2G64S7NFSKY43VMJVGKY3UL52HS4DFWFIHK3DMKJSXC5LFON2FEZLWNFSXPJ3UOJUWOZ3FOK2XA5LMNRPXEZLROVSXG5C7OJSXM2LFO5SWI&notification_id=%2FNixOS%2Fnixpkgs%2Fpull%2F520196%23pullrequestreview-6432335742#discussion_r4994869821>
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/ASKIAGKGXND3KZNKFMTTK7L57AZI3BFGORXXA2LDOOKIFJLWMFWHKZNHGQ2TIMRXGE3KI5DZOBS2U4TFOBXXG2LUN5ZHTAVFOZQWY5LFVI3DIMZSGMZTKNZUGKSHI6LQMWZXA5LMNRPXEZLROVSXG5C7OJSXM2LFO6BKK5TBNR2WLKRTGY4DKNBVHA3TGNVEOR4XAZNMOB2WY3C7OJSXC5LFON2IFJLWMFWHKZNKGQ2DIOJQGU2DKNZZUR2HS4DFUVUXG43VMWVGC5DUOJUWE5LUMVZZJAVFOZQWY5LFUR2HE5LFURXGC3LFXN2GQ4TFMFSF64DBOJ2GSY3JOBQW45C7MFRXI2LWNF2HTAVFOZQWY5LFVRYHK3DML5ZGK4LVMVZXJJDOMFWWLK3UNBZGKYLEL52HS4DFQKSXMYLMOVS2I5DSOVS2I3TBNVS2453BORRWQX3BMN2GS5TJOR4YFJLWMFWHKZNIGEYDSOJYHAZTLJDOMFWWLKDBMN2G64S7NFSKY43VMJVGKY3UL52HS4DFWFIHK3DMKJSXC5LFON2FEZLWNFSXPJ3UOJUWOZ3FOK2XA5LMNRPXEZLROVSXG5C7OJSXM2LFO5SWI>
+> .
+> You are receiving this email because you were mentioned.
+>
+> Triage notifications on the go with GitHub Mobile for iOS
+> <https://apps.apple.com/app/apple-store/id1477376905?ct=notification-email&mt=8&pt=524675>
+> or Android
+> <https://play.google.com/store/apps/details?id=com.github.android&referrer=utm_campaign%3Dnotification-email%26utm_medium%3Demail%26utm_source%3Dgithub>
+> .
+>
+>
