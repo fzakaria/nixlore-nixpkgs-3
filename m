@@ -1,91 +1,23 @@
-From: "Felix Becker" <felix+git@becker.koeln>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] brabbel: init at 0.2.4
-Date: Sun, 20 Dec 2026 11:01:47 +0000
-Message-ID: <605023.patch.01d9b114c07e@nixpkgs.nixlore.dev>
-In-Reply-To: <605023@nixpkgs.nixlore.dev>
-References: <605023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash: fix build on x86_64-netbsd
+Date: Sun, 20 Dec 2026 11:02:59 +0000
+Message-ID: <602357.rc4992627430@nixpkgs.nixlore.dev>
+In-Reply-To: <602357.rc4990913168@nixpkgs.nixlore.dev>
+References: <602357@nixpkgs.nixlore.dev> <602357.rc4990913168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605023/commits/01d9b114c07ebbe90ae3e30a6c69637e7b552c06
-X-GitHub-Login: devfbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602357#discussion_r4992627430
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
----
- pkgs/by-name/br/brabbel/package.nix | 64 +++++++++++++++++++++++++++++
- 1 file changed, 64 insertions(+)
- create mode 100644 pkgs/by-name/br/brabbel/package.nix
+> diff --git a/pkgs/shells/bash/5.nix b/pkgs/shells/bash/5.nix
 
-diff --git a/pkgs/by-name/br/brabbel/package.nix b/pkgs/by-name/br/brabbel/package.nix
-new file mode 100644
-index 000000000000..def95e7788af
---- /dev/null
-+++ b/pkgs/by-name/br/brabbel/package.nix
-@@ -0,0 +1,64 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  pkg-config,
-+  wrapGAppsHook4,
-+  desktop-file-utils,
-+  gtk4,
-+  libadwaita,
-+  libopus,
-+  pipewire,
-+  adwaita-icon-theme,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "brabbel";
-+  version = "0.2.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "devfbe";
-+    repo = "brabbel";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-KkRcXXTgug/VVWA/9ZbljsOf6Hopn+UvlcVMf25OAn8=";
-+  };
-+
-+  cargoHash = "sha256-xWMIa1SY6PoBkroU6Uf7YIlhCC0Xgoe4xJCExBpJ9Ro=";
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    rustPlatform.bindgenHook
-+    wrapGAppsHook4
-+    desktop-file-utils
-+  ];
-+
-+  buildInputs = [
-+    gtk4
-+    libadwaita
-+    libopus
-+    pipewire
-+    adwaita-icon-theme
-+  ];
-+
-+  postInstall = ''
-+    install -Dm644 data/io.github.devfbe.Brabbel.desktop -t $out/share/applications
-+    install -Dm644 data/io.github.devfbe.Brabbel.metainfo.xml -t $out/share/metainfo
-+    cp -r data/icons $out/share/icons
-+    desktop-file-validate $out/share/applications/*.desktop
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Mumble client for the Linux desktop";
-+    homepage = "https://github.com/devfbe/brabbel";
-+    changelog = "https://github.com/devfbe/brabbel/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ devfbe ];
-+    mainProgram = "brabbel";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+Since you are working with LLMs, as noted by the respective label on *all* your PRs, I will have to assume that the code snippet you posted here is also LLM-assisted.
+
+My reading of the AI policy is that you will need to disclose this usage of an LLM ("All covered use of automated tooling for a contribution must be disclosed as part of that contribution.") here, too. Please do that in the future for code comments as well.
+
+My own policy is a strict no-AI policy, so I will certainly *not* take your code suggestion. Feel free to open your own PR. Just to be clear, my own no-AI policy also means I won't review such a PR either.
+
+Personally, I'd prefer if everyone stayed away with LLM-generated code / suggestions from my PRs. Thank you.
