@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rapidfuzz-cpp: 4.0.0 -> 4.1.0
-Date: Sun, 20 Dec 2026 22:34:37 +0000
-Message-ID: <605243.patch.0fba4c515004@nixpkgs.nixlore.dev>
-In-Reply-To: <605243@nixpkgs.nixlore.dev>
-References: <605243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audiobookshelf: 2.39.0 -> 3.0.0
+Date: Sun, 20 Dec 2026 22:34:45 +0000
+Message-ID: <605242.r6432905868@nixpkgs.nixlore.dev>
+In-Reply-To: <605242@nixpkgs.nixlore.dev>
+References: <605242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605243/commits/0fba4c515004518a11c7055f9c2c30250be5ccf5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605242#pullrequestreview-6432905868
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rapidfuzz-cpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/ra/rapidfuzz-cpp/package.nix b/pkgs/by-name/ra/rapidfuzz-cpp/package.nix
-index bb249db92a6b..03464bbd85d3 100644
---- a/pkgs/by-name/ra/rapidfuzz-cpp/package.nix
-+++ b/pkgs/by-name/ra/rapidfuzz-cpp/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rapidfuzz-cpp";
--  version = "4.0.0";
-+  version = "4.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "rapidfuzz";
-     repo = "rapidfuzz-cpp";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-KUeL2RvKsctr5nGjCsTJHAGJ5vt6YiMbbgtt2IngjfI=";
-+    hash = "sha256-QmaoqafyV63SJj+emb8L9LN9sbD6fk/sONEgxnoK9FQ=";
-   };
- 
-   nativeBuildInputs = [
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
