@@ -1,54 +1,15 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtatsu: enable strictDeps, structuredAttrs, add pkgConfigModules/testMetaPkgConfig
-Date: Sun, 20 Dec 2026 09:00:18 +0000
-Message-ID: <604989.patch.89d44533dab2@nixpkgs.nixlore.dev>
-In-Reply-To: <604989@nixpkgs.nixlore.dev>
-References: <604989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bulky: 4.5 -> 4.6
+Date: Sun, 20 Dec 2026 09:01:04 +0000
+Message-ID: <604985.c7883851765@nixpkgs.nixlore.dev>
+In-Reply-To: <604985@nixpkgs.nixlore.dev>
+References: <604985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604989/commits/89d44533dab2e06915e24f29babac1cc36c96866
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604985#issuecomment-7883851765
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libtatsu/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/by-name/li/libtatsu/package.nix b/pkgs/by-name/li/libtatsu/package.nix
-index d296a5e457e3..9699f99e345e 100644
---- a/pkgs/by-name/li/libtatsu/package.nix
-+++ b/pkgs/by-name/li/libtatsu/package.nix
-@@ -7,12 +7,16 @@
-   libplist,
-   libimobiledevice-glue,
-   curl,
-+  testers,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libtatsu";
-   version = "1.1.1";
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "libimobiledevice";
-     repo = "libtatsu";
-@@ -36,11 +40,14 @@ stdenv.mkDerivation (finalAttrs: {
-     curl
-   ];
- 
-+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+
-   meta = {
-     description = "Library handling the communication with Apple's Tatsu Signing Server (TSS)";
-     homepage = "https://github.com/libimobiledevice/libtatsu";
-     license = lib.licenses.lgpl21Plus;
-     platforms = lib.platforms.unix;
-     maintainers = with lib.maintainers; [ nxm ];
-+    pkgConfigModules = [ "libtatsu-1.0" ];
-   };
- })
+Duplicate of #604931
