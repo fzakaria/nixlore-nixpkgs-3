@@ -1,53 +1,83 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xsys35c: init at 1.14.0
-Date: Sun, 20 Dec 2026 09:36:47 +0000
-Message-ID: <605007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xsys35c: init at 1.14.0
+Date: Sun, 20 Dec 2026 09:36:48 +0000
+Message-ID: <605007.patch.6e5f12e76046@nixpkgs.nixlore.dev>
+In-Reply-To: <605007@nixpkgs.nixlore.dev>
+References: <605007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605007/commits/6e5f12e760466586f50b45a1553a21c971bf8121
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-init [xsys35c](https://github.com/kichikuou/xsys35c), compiler and decompiler for AliceSoft's System 3.x game engine.
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605007
-base-commit: 3bdd178d5444548334fd089f197bc94a46bff97b
+ pkgs/by-name/xs/xsys35c/package.nix | 57 +++++++++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/xs/xsys35c/package.nix
+
+diff --git a/pkgs/by-name/xs/xsys35c/package.nix b/pkgs/by-name/xs/xsys35c/package.nix
+new file mode 100644
+index 000000000000..0fedc2122d21
+--- /dev/null
++++ b/pkgs/by-name/xs/xsys35c/package.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  asciidoctor,
++  meson,
++  ninja,
++  pkg-config,
++  libpng,
++  zlib,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "xsys35c";
++  version = "1.14.0";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "kichikuou";
++    repo = "xsys35c";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-zOG/YO8Yq6u2AnKw2I3imFRlFv+3Hbo6WnUl6fjzfoU=";
++  };
++
++  nativeBuildInputs = [
++    asciidoctor
++    meson
++    ninja
++    pkg-config
++  ];
++
++  buildInputs = [
++    libpng
++    zlib
++  ];
++
++  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Compiler and decompiler for AliceSoft's System 3.x game engine";
++    homepage = "https://github.com/kichikuou/xsys35c";
++    changelog = "https://github.com/kichikuou/xsys35c/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ iedame ];
++    mainProgram = "xsys35c";
++    platforms = lib.platforms.unix;
++  };
++})
