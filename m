@@ -1,55 +1,49 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zlib: fix builds on embedded targets
-Date: Sun, 20 Dec 2026 04:02:09 +0000
-Message-ID: <604930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zlib: fix builds on embedded targets
+Date: Sun, 20 Dec 2026 04:02:10 +0000
+Message-ID: <604930.patch.39e936d3ee54@nixpkgs.nixlore.dev>
+In-Reply-To: <604930@nixpkgs.nixlore.dev>
+References: <604930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604930/commits/39e936d3ee54b100bd4173d5827fb76d8fd85391
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-zlib tries to build shared libraries on platforms that don't support them
-
-This also uses Newlib's system call stubs so configure checks and example programs can link on bare-metal targets
-
-Cross-built for ARM, AArch64, RISC-V, MMIX and Ben Nanonote, and tested compression and decompression on ARM, MMIX and Ben Nanonote
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex (GPT-6.3-Astra)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604930
-base-commit: 80f48c688c5e3b9ac69476c422757f95a60597cf
+ pkgs/development/libraries/zlib/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
+index 4e292e3f9791..32e730c79ab7 100644
+--- a/pkgs/development/libraries/zlib/default.nix
++++ b/pkgs/development/libraries/zlib/default.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
+-  shared ? !stdenv.hostPlatform.isStatic,
++  shared ? !stdenv.hostPlatform.isStatic && stdenv.hostPlatform.hasSharedLibraries,
+   # zlib's hand-written `./configure` script is a bit buggy, and it always
+   # builds the static library. The `--enable-shared` argument (alias to
+   # `--shared`) makes it build the shared library too. The `--static` argument
+@@ -111,6 +111,16 @@ stdenv.mkDerivation (finalAttrs: {
+         [ "-static-libgcc" ] ++ lib.optional stdenv.hostPlatform.isCygwin "-DHAVE_UNISTD_H"
+       );
+     }
++    //
++      lib.optionalAttrs
++        (
++          (stdenv.hostPlatform.libc == "newlib" || stdenv.hostPlatform.libc == "newlib-nano")
++          && stdenv.cc.isGNU
++        )
++        {
++          # Link configure checks and examples with Newlib's system call stubs.
++          LDFLAGS = "--specs=nosys.specs";
++        }
+     //
+       lib.optionalAttrs
+         (
