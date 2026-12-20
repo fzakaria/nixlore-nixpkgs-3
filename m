@@ -1,59 +1,34 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.socket: accept Darwin broadcast connection errno
-Date: Sun, 20 Dec 2026 11:14:43 +0000
-Message-ID: <604972.c7885636781@nixpkgs.nixlore.dev>
-In-Reply-To: <604972@nixpkgs.nixlore.dev>
-References: <604972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-podman-exporter: 2.0.0 -> 2.1.0
+Date: Sun, 20 Dec 2026 11:14:47 +0000
+Message-ID: <604917.c7885637647@nixpkgs.nixlore.dev>
+In-Reply-To: <604917@nixpkgs.nixlore.dev>
+References: <604917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604972#issuecomment-7885636781
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604917#issuecomment-7885637647
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
 
-Command: `nixpkgs-review pr 604972`
-Commit: `6a4462ddf8460f8405dde80a42dec7a951203e61`
+Command: `nixpkgs-review pr 604917`
+Commit: [`6d2dceb9e1e3f7e6bf37438f94544ec6f376fcd5`](https://github.com/NixOS/nixpkgs/commit/6d2dceb9e1e3f7e6bf37438f94544ec6f376fcd5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6d2dceb9e1e3f7e6bf37438f94544ec6f376fcd5..pull/604917/head))
+Merge: [`1289234af29d61ab6d33c87025e76a57f5f78825`](https://github.com/NixOS/nixpkgs/commit/1289234af29d61ab6d33c87025e76a57f5f78825)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/50617512301/attempts/1
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- prometheus-podman-exporter
 
 ---
 ### `aarch64-darwin`
-
-  ❌ 5 packages failed to build:
-
-- haskellPackages.socket
-- haskellPackages.socket-icmp
-- haskellPackages.socket-unix
-- spacecookie
-- haskellPackages.spacecookie
-
----
-
-haskellPackages.socket
-<pre>          throwIO, called at src/System/Socket.hsc:269:58 in socket-0.8.3.0-K2gJydMUf8d47HBPCfCy9u:System.Socket
-
-        Use -p &#x27;/getAddress after bind/&#x27; to rerun this test only.
-    getAddrInfo
-      getAddrInfo &quot;127.0.0.1&quot; &quot;80&quot;:                              OK
-      getAddrInfo &quot;&quot; &quot;&quot;:                                         OK
-  System.Socket.Inet
-    System.Socket.Family.Inet
-      inetAddressFromTuple (127,0,0,1) == inetLoopback:          OK
-      inetAddressToTuple (inetAddressFromTuple x) == x:          OK
-        +++ OK, passed 100 tests.
-    System.Socket.Family.Inet6
-      inet6AddressFromTuple (0,0,0,0,0,0,0,1) == inet6Loopback:  OK
-      inet6AddressToTuple (inet6AddressFromTuple x) == x:        OK
-        +++ OK, passed 100 tests.
-
-18 out of 24 tests failed (0.00s)
-Test suite default: FAIL
-Test suite logged to: dist/test/socket-0.8.3.0-default.log
-0 of 2 test suites (0 of 2 test cases) passed.</pre>
-
----
-
-Does this possibly need to allow local networking to succeed in the sandbox?
+:white_check_mark: *No rebuilds*
