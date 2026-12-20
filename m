@@ -1,16 +1,17 @@
-From: "justjakka" <justjakka@users.noreply.github.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gdsdecomp: init at 2.7.4
-Date: Sun, 20 Dec 2026 12:16:17 +0000
-Message-ID: <605047@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/prometheus/exporters/podman: add collector.diskUsage option
+Date: Sun, 20 Dec 2026 16:42:43 +0000
+Message-ID: <605118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605047
-X-GitHub-Login: justjakka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605118
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220121617.yG6tYOCYYzJFUyhsiP1ULXVgblPCOfGBf1oHT84_z7M@z>
+Message-ID: <20261220164243.XszVNAwpu3IYJdu7ZsLswnM3NM3HOpyJ0L964ajSonY@z>
 
+Expose the exporter's `--collector.disk-usage` flag, this flag was introduced in 2.1.0. Follow up to #604917.
 
 ## Things done
 
@@ -18,13 +19,13 @@ Message-ID: <20261220121617.yG6tYOCYYzJFUyhsiP1ULXVgblPCOfGBf1oHT84_z7M@z>
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [ ] aarch64-linux
+  - [x] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -47,5 +48,5 @@ Message-ID: <20261220121617.yG6tYOCYYzJFUyhsiP1ULXVgblPCOfGBf1oHT84_z7M@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605047
-base-commit: 39e990560c8a44dca9d3e07a0e6f9aee42c83265
+GitHub: https://github.com/NixOS/nixpkgs/pull/605118
+base-commit: 61bf3c876dda026c0ce507b50814819b6ad9b3b4
