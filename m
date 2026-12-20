@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.std-uritemplate: 2.0.13 -> 2.1.0
-Date: Sun, 20 Dec 2026 20:55:36 +0000
-Message-ID: <605035.r6432455666@nixpkgs.nixlore.dev>
-In-Reply-To: <605035@nixpkgs.nixlore.dev>
-References: <605035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] millennium: 3.7.0 -> 3.8.0-beta.1
+Date: Sun, 20 Dec 2026 20:55:48 +0000
+Message-ID: <605196.c7894388898@nixpkgs.nixlore.dev>
+In-Reply-To: <605196@nixpkgs.nixlore.dev>
+References: <605196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605035#pullrequestreview-6432455666
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605196#issuecomment-7894388898
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Please keep contributing if you have the will and time!
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+That sounds good to me. @DrymarchonShaun Do you agree we should add this soon or wait?
