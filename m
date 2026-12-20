@@ -1,19 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] gnome: 51.1 -> 51.2
-Date: Sun, 20 Dec 2026 17:10:58 +0000
-Message-ID: <600515.r6431449817@nixpkgs.nixlore.dev>
-In-Reply-To: <600515@nixpkgs.nixlore.dev>
-References: <600515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] coolercontrol: 5.1.2 -> 5.2.1, modernize, move to `pkgs/by-name`
+Date: Sun, 20 Dec 2026 17:14:25 +0000
+Message-ID: <604733.merged.1797786865@nixpkgs.nixlore.dev>
+In-Reply-To: <604733@nixpkgs.nixlore.dev>
+References: <604733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600515#pullrequestreview-6431449817
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604733
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220171058.0ZL77OoV_NfzddXvDx1eTeBGV3Ox8xqhTA0QoUQw4F4@z>
 
-The PR's base branch is set to `master`, and this PR causes 505 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+Merged into master as 1d03a9af206335a664b5d1e9fa228cf7665e9332.
