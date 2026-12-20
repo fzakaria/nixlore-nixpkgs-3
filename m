@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "frederictobiasc" <frederictobiasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] img4tool: 229 -> 230
-Date: Sun, 20 Dec 2026 11:08:44 +0000
-Message-ID: <605026.patch.8a6c7adb5afd@nixpkgs.nixlore.dev>
-In-Reply-To: <605026@nixpkgs.nixlore.dev>
-References: <605026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traccar: 6.18.0 -> 6.18.1
+Date: Sun, 20 Dec 2026 11:08:45 +0000
+Message-ID: <601908.c7885554923@nixpkgs.nixlore.dev>
+In-Reply-To: <601908@nixpkgs.nixlore.dev>
+References: <601908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605026/commits/8a6c7adb5afd9b36c6a4e9efc00bbedff13bd285
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601908#issuecomment-7885554923
+X-GitHub-Login: frederictobiasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cbeec5eb14ec6871fccdbb979819909886dfbf09)
----
- pkgs/by-name/im/img4tool/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/im/img4tool/package.nix b/pkgs/by-name/im/img4tool/package.nix
-index 87af85a7ffa9..0990de794a52 100644
---- a/pkgs/by-name/im/img4tool/package.nix
-+++ b/pkgs/by-name/im/img4tool/package.nix
-@@ -12,13 +12,13 @@
- }:
- clangStdenv.mkDerivation (finalAttrs: {
-   pname = "img4tool";
--  version = "229";
-+  version = "230";
- 
-   src = fetchFromGitHub {
-     owner = "tihmstar";
-     repo = "img4tool";
-     tag = finalAttrs.version;
--    hash = "sha256-iF8ZyGG7cZ5mq/nh250NeG7rxBBR7CXnufPgGg6EsGA=";
-+    hash = "sha256-9ceoENlJi/ozjVVDLcP4yd0ozcbp0MnDpAzXR02h+K0=";
-   };
- 
-   # Do not depend on git to calculate version, instead
+@NixOS/nixpkgs-merge-bot merge
