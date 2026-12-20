@@ -1,121 +1,17 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cuenv: init at 0.94.0
-Date: Sun, 20 Dec 2026 08:56:55 +0000
-Message-ID: <604988.patch.7ca65d1c0a75@nixpkgs.nixlore.dev>
-In-Reply-To: <604988@nixpkgs.nixlore.dev>
-References: <604988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-ptz: init at 0.19.2
+Date: Sun, 20 Dec 2026 14:09:30 +0000
+Message-ID: <604156.r6430598566@nixpkgs.nixlore.dev>
+In-Reply-To: <604156@nixpkgs.nixlore.dev>
+References: <604156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604988/commits/7ca65d1c0a7560e45f72fc66a33a697e4f8f2ab6
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604156#pullrequestreview-6430598566
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cu/cuenv/package.nix | 96 +++++++++++++++++++++++++++++++
- 1 file changed, 96 insertions(+)
- create mode 100644 pkgs/by-name/cu/cuenv/package.nix
+Approved.
 
-diff --git a/pkgs/by-name/cu/cuenv/package.nix b/pkgs/by-name/cu/cuenv/package.nix
-new file mode 100644
-index 000000000000..61bd9ff30495
---- /dev/null
-+++ b/pkgs/by-name/cu/cuenv/package.nix
-@@ -0,0 +1,96 @@
-+{
-+  lib,
-+  stdenv,
-+  rustPackages_1_100,
-+  fetchFromGitHub,
-+  pkg-config,
-+  sqlite,
-+  xz,
-+  zstd,
-+  versionCheckHook,
-+  cacert,
-+  cue,
-+  fish,
-+  gitMinimal,
-+  util-linux,
-+  zsh,
-+  nix-update-script,
-+}:
-+
-+rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "cuenv";
-+  version = "0.94.0";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "cuenv";
-+    repo = "cuenv";
-+    tag = finalAttrs.version;
-+    hash = "sha256-NHiK/3W1H9u5YseyRyzawVILPoHoTd7d+xx7H2hn6+U=";
-+  };
-+
-+  cargoHash = "sha256-QOQW6Y5W7fA+g+TfJTMycNCkBaoSDXovEPoNGllMr64=";
-+
-+  cargoBuildFlags = [ "--package=cuenv" ];
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    sqlite
-+    xz
-+    zstd
-+  ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  # Build test binaries with upstream's lightweight `ci` profile (no LTO, no
-+  # debuginfo) so compiling the workspace test binaries stays fast.
-+  checkType = "ci";
-+  env.CARGO_PROFILE_CI_DEBUG = "0";
-+
-+  # Upstream runs tests with nextest; its process-per-test model avoids
-+  # ETXTBSY ("Text file busy") races when parallel tests write and exec
-+  # temporary shell scripts (and isolates process-global state like cwd).
-+  useNextest = true;
-+
-+  # nextest's libtest emulation takes `--skip PATTERN`, not `--skip=`
-+  checkFlags = [
-+    # Requires network
-+    "--skip"
-+    "every_instance_of_the_repository_evaluates"
-+    # Requires PowerShell (`CUENV_TEST_PWSH`)
-+    "--skip"
-+    "powershell_export_keeps_quotes_and_expressions_literal"
-+    "--skip"
-+    "powershell_preserves_empty_values_and_rejects_older_versions_before_mutation"
-+  ];
-+
-+  nativeCheckInputs = [
-+    cacert
-+    cue
-+    fish
-+    gitMinimal
-+    zsh
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    util-linux
-+  ];
-+
-+  preCheck = ''
-+    export CUENV_EXECUTABLE="$PWD/target/${stdenv.hostPlatform.rust.rustcTargetSpec}/$cargoBuildType/cuenv"
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "";
-+    homepage = "https://github.com/cuenv/cuenv";
-+    changelog = "https://github.com/cuenv/cuenv/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ drupol ];
-+    mainProgram = "cuenv";
-+  };
-+})
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
