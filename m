@@ -1,80 +1,125 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gamemode: fix libgamemodeauto error, modernize
-Date: Sun, 20 Dec 2026 15:21:57 +0000
-Message-ID: <605087@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gamemode: modernize
+Date: Sun, 20 Dec 2026 15:21:59 +0000
+Message-ID: <605087.patch.7719b7cce5bd@nixpkgs.nixlore.dev>
+In-Reply-To: <605087@nixpkgs.nixlore.dev>
+References: <605087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605087/commits/7719b7cce5bdba4bbf8b87bad545e62c2afdb33c
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220152157.K9X5XxMSrPpHPx62toD1ikOMflf4KVv_utiGnUYv1as@z>
-
-Attempt to address https://github.com/NixOS/nixpkgs/issues/389142
-
-Modernized at the same time. Cleanup with pedantix.
-
-Verified by:
-``` bash
-export NIXPKGS_ALLOW_UNFREE=1
-OLD=/nix/store/wbv4yi2cyiq7kxi9hivg373bz8lkdw0h-gamemode-1.8.2
-NEW=/nix/store/8r8y7lc1bf90p67i005gkxsyxrsc48fy-gamemode-1.8.2
-SLR=~/.local/share/Steam/steamapps/common/SteamLinuxRuntime_sniper/_v2-entry-point
-for gm in $OLD $NEW; do
-  echo "=== $gm"
-  nix run --impure nixpkgs#steam-run -- $gm/bin/gamemoderun $SLR --verb=waitforexitandrun -- \
-  bash -c 'grep -o "libgamemode.*" /proc/$$/maps | sort -u; :' 2>&1 | grep gamemode
-done
-```
-stdout:
-```
-=== /nix/store/wbv4yi2cyiq7kxi9hivg373bz8lkdw0h-gamemode-1.8.2
-gamemodeauto: dlopen failed - libgamemode.so: cannot open shared object file: No such file or directory
-gamemodeauto: dlopen failed - libgamemode.so: cannot open shared object file: No such file or directory
-gamemodeauto: dlopen failed - libgamemode.so: cannot open shared object file: No such file or directory
-libgamemodeauto.so.0.0.0
-gamemodeauto: dlopen failed - libgamemode.so: cannot open shared object file: No such file or directory
-=== /nix/store/8r8y7lc1bf90p67i005gkxsyxrsc48fy-gamemode-1.8.2
-libgamemode.so.0.0.0
-libgamemodeauto.so.0.0.0
-```
-GameMode works without this for me, it just cleans up the output.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605087
-base-commit: a241395d20b869902adb95ff064a8eee46c83cea
+ pkgs/by-name/ga/gamemode/package.nix | 37 ++++++++++++++++++++--------
+ 1 file changed, 27 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/ga/gamemode/package.nix b/pkgs/by-name/ga/gamemode/package.nix
+index f984aa2b0c96..3d2f480810db 100644
+--- a/pkgs/by-name/ga/gamemode/package.nix
++++ b/pkgs/by-name/ga/gamemode/package.nix
+@@ -3,17 +3,20 @@
+   stdenv,
+   fetchFromGitHub,
+   pkgsi686Linux,
+-  makeWrapper,
++  makeBinaryWrapper,
+   meson,
+   ninja,
+   pkg-config,
++  bashNonInteractive,
+   dbus,
+   inih,
+   systemdLibs,
+   appstream,
++  versionCheckHook,
+   findutils,
+   gawk,
+   procps,
++  testers,
+   nix-update-script,
+ }:
+ 
+@@ -21,6 +24,9 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "gamemode";
+   version = "1.8.2";
+ 
++  __structuredAttrs = true;
++  strictDeps = true;
++
+   src = fetchFromGitHub {
+     owner = "FeralInteractive";
+     repo = "gamemode";
+@@ -56,22 +62,23 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   nativeBuildInputs = [
+-    makeWrapper
++    makeBinaryWrapper
+     meson
+     ninja
+     pkg-config
+   ];
+ 
+   buildInputs = [
++    bashNonInteractive
+     dbus
+     inih
+     systemdLibs
+   ];
+ 
+   mesonFlags = [
+-    "-Dwith-pam-limits-dir=etc/security/limits.d"
+-    "-Dwith-systemd-user-unit-dir=lib/systemd/user"
+-    "-Dwith-systemd-group-dir=lib/sysusers.d"
++    (lib.mesonOption "with-pam-limits-dir" "etc/security/limits.d")
++    (lib.mesonOption "with-systemd-user-unit-dir" "lib/systemd/user")
++    (lib.mesonOption "with-systemd-group-dir" "lib/sysusers.d")
+ 
+     # The meson builder installs internal executables to $lib/lib by
+     # default, but they should be installed to "$out". It's also more
+@@ -84,11 +91,14 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeCheckInputs = [
+     appstream
+   ];
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgram = "${placeholder "out"}/bin/gamemoded";
+ 
++  # Add $lib/lib to the rpath of everything below since
++  # they use dlopen to load libgamemode. Can't use makeWrapper since
++  # it would break the security wrapper in the NixOS module.
+   postFixup = ''
+-    # Add $lib/lib to the rpath of everything below since
+-    # they use dlopen to load libgamemode. Can't use makeWrapper since
+-    # it would break the security wrapper in the NixOS module.
+     for bin in "$out/bin/gamemoded" "$out/bin/gamemode-simulate-game" "$lib/lib/libgamemodeauto.so"; do
+       patchelf --set-rpath "$lib/lib:$(patchelf --print-rpath "$bin")" "$bin"
+     done
+@@ -103,15 +113,22 @@ stdenv.mkDerivation (finalAttrs: {
+       }
+   '';
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru = {
++    tests.pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
++    updateScript = nix-update-script { };
++  };
+ 
+   meta = {
+     description = "Optimise Linux system performance on demand";
+     homepage = "https://feralinteractive.github.io/gamemode";
+-    changelog = "https://github.com/FeralInteractive/gamemode/blob/${finalAttrs.version}/CHANGELOG.md";
++    changelog = "https://github.com/FeralInteractive/gamemode/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ kira-bruneau ];
+     platforms = lib.platforms.linux;
+     mainProgram = "gamemoderun"; # Requires NixOS module to run
++    pkgConfigModules = [
++      "gamemode"
++      "libgamemodeauto"
++    ];
+   };
+ })
