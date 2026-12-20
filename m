@@ -1,61 +1,44 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.systems: fix library extensions on static-only platforms
-Date: Sun, 20 Dec 2026 03:30:27 +0000
-Message-ID: <604924.patch.2a492c935606@nixpkgs.nixlore.dev>
-In-Reply-To: <604924@nixpkgs.nixlore.dev>
-References: <604924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] chatgpt: 26.1212.41233 -> 26.1215.22330
+Date: Sun, 20 Dec 2026 03:30:35 +0000
+Message-ID: <604371.c7879766078@nixpkgs.nixlore.dev>
+In-Reply-To: <604371@nixpkgs.nixlore.dev>
+References: <604371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604924/commits/2a492c935606ac6941b7e0be8e736b57a5b761e0
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604371#issuecomment-7879766078
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (GPT-6.3-Astra)
----
- lib/systems/default.nix |  6 +++++-
- lib/tests/systems.nix   | 13 +++++++++++++
- 2 files changed, 18 insertions(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-index d8e0fcba1d4a..6fff6101d7af 100644
---- a/lib/systems/default.nix
-+++ b/lib/systems/default.nix
-@@ -234,7 +234,11 @@ let
-             null;
-         extensions = {
-           staticLibrary = if final.isWindows then ".lib" else ".a";
--          library = if final.isStatic then final.extensions.staticLibrary else final.extensions.sharedLibrary;
-+          library =
-+            if final.isStatic || !final.hasSharedLibraries then
-+              final.extensions.staticLibrary
-+            else
-+              final.extensions.sharedLibrary;
-           executable = if (final.isWindows || final.isCygwin) then ".exe" else "";
- 
-           ${if final.hasSharedLibraries then "sharedLibrary" else null} =
-diff --git a/lib/tests/systems.nix b/lib/tests/systems.nix
-index 2e3a82890f47..c1f6f2a0a7ba 100644
---- a/lib/tests/systems.nix
-+++ b/lib/tests/systems.nix
-@@ -145,6 +145,19 @@ lib.runTests (
-         expected = null;
-       }
-     );
-+    test_library_extension_arm_embedded = {
-+      expr = (lib.systems.elaborate lib.systems.examples.arm-embedded).extensions.library;
-+      expected = ".a";
-+    };
-+    test_library_extension_static_with_shared_libraries = {
-+      expr =
-+        (lib.systems.elaborate {
-+          system = "x86_64-linux";
-+          isStatic = true;
-+          hasSharedLibraries = true;
-+        }).extensions.library;
-+      expected = ".a";
-+    };
-     test_elaborate_config_over_system = {
-       expr =
-         (lib.systems.elaborate {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`1ddd5dd`](https://github.com/Defelo/nixpkgs-review-gha/commit/1ddd5dd011c4e70d5a16e53d7237e39b1ca3491a))
+
+Command: `nixpkgs-review pr 604371 --tests`
+Commit: [`51c4dc9c60cdc630fce3c6fb8d3729bb7ecfb932`](https://github.com/NixOS/nixpkgs/commit/51c4dc9c60cdc630fce3c6fb8d3729bb7ecfb932) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/51c4dc9c60cdc630fce3c6fb8d3729bb7ecfb932..pull/604371/head))
+Merge: [`70db044cb702fec71ce2be0bf1050f2f2db99e6b`](https://github.com/NixOS/nixpkgs/commit/70db044cb702fec71ce2be0bf1050f2f2db99e6b)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/50575472189/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- chatgpt
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- chatgpt
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- chatgpt
