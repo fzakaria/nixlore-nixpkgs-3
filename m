@@ -1,47 +1,51 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "trosler-helsing" <trosler-helsing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docbook-xsl-{nons,ns}: migrate aliases from all-packages to aliases.nix
-Date: Sun, 20 Dec 2026 20:37:49 +0000
-Message-ID: <605197.patch.24e0c8c9fe29@nixpkgs.nixlore.dev>
-In-Reply-To: <605197@nixpkgs.nixlore.dev>
-References: <605197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Mintlify init
+Date: Sun, 20 Dec 2026 20:34:25 +0000
+Message-ID: <605194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605197/commits/24e0c8c9fe29f8212153c0465198423d9c0338aa
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605194
+X-GitHub-Login: trosler-helsing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220203425.qVRVWTqNE2OHHxbcGO-8AZGl6wAf1MeJc8-jsEHf8dA@z>
+
+### Summary
+
+This PR adds **Mintlify** (`mint`), a documentation platform CLI used to preview, validate, and deploy documentation sites.
+
+- **Upstream source**: Closed-source npm package published as `mint`.
+- **Closure optimization**: Keytar intermediate build files are stripped in `postInstall`, bringing closure size down from 681 MiB to 256.2 MiB (`aarch64-darwin`) / 292.5 MiB (`x86_64-linux`) and removing Python/build tooling from the runtime closure. `disallowedRequisites` guards against regressions.
+- **Darwin support**: Compiles `keytar` with `clang_20` to avoid build failures with Clang >= 21 and the bundled legacy `node-addon-api`.
+- **Runtime wrappers**: Prefixes `PATH` with `nodejs` (required as the CLI spawns child processes using bare `node`) and sets `MINTLIFY_DISABLE_AUTOUPDATE=1` to disable background `npm install -g` updates.
+- **Licenses**: Contains Elastic License 2.0 (`elastic20`, unfree), Apache-2.0 (`asl20`), and LGPL-3.0-or-later (`lgpl3Plus`). Requires `NIXPKGS_ALLOW_UNFREE=1`.
+- **NixOS note**: Tested on macOS and Ubuntu. On NixOS, dynamically downloaded assets/binaries during local preview may require `nix-ld`.
 
 ---
- pkgs/top-level/aliases.nix      | 2 ++
- pkgs/top-level/all-packages.nix | 4 ----
- 2 files changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 10e11d7d837e..1522afc2a6ef 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -783,6 +783,8 @@ mapAliases {
-   dnscrypt-proxy2 = throw "'dnscrypt-proxy2' has been renamed to/replaced by 'dnscrypt-proxy'"; # Converted to throw 2025-10-27
-   dnslink-std-go = throw "'dnslink-std-go' has been removed as it is broken, unmaintained, and upstream archived the project in July 2026"; # Added 2026-09-18
-   dnsmon-go = throw "'dnsmon-go' has been removed because upstream archived the project in August 2025."; # Added 2026-09-02
-+  docbook_xsl = docbook-xsl-nons; # Added 2026-12-20
-+  docbook_xsl_ns = docbook-xsl-ns; # Added 2026-12-20
-   docker-distribution = throw "'docker-distribution' has been renamed to/replaced by 'distribution'"; # Converted to throw 2025-10-27
-   docker-machine-hyperkit = throw "docker-machine-hyperkit has been removed as it only supported x86_64-darwin"; # Added 2026-07-12
-   docker-sync = throw "'docker-sync' has been removed because it was broken and unmaintained"; # Added 2025-08-26
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 41539452de06..eb5cdf54e0a0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7358,10 +7358,6 @@ with pkgs;
-     docbook-xsl-ns
-     ;
- 
--  # TODO: move this to aliases
--  docbook_xsl = docbook-xsl-nons;
--  docbook_xsl_ns = docbook-xsl-ns;
--
-   documentation-highlighter = callPackage ../misc/documentation-highlighter { };
- 
-   moeli = eduli;
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files in `./result/bin/` (`mint version`, `mint --help`, `mint status`).
+  - [x] Functional preview verification: created a docs site with `mint new` and verified build with `mint validate`.
+  - [x] Verified native bindings for `keytar` and `@parcel/watcher` in `installCheckPhase`.
+  - [x] Package tests at `passthru.tests`.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: not applicable (new package).
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605194
+base-commit: 1dc1fa7902e3b442f5011a953342821a64375925
