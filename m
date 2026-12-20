@@ -1,16 +1,18 @@
-From: "maxbrunet" <maxbrunet@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] rea: 7.1.0 -> 7.2.0
-Date: Sun, 20 Dec 2026 14:42:39 +0000
-Message-ID: <601512.c7888664790@nixpkgs.nixlore.dev>
+Date: Sun, 20 Dec 2026 14:53:29 +0000
+Message-ID: <601512.c7888827279@nixpkgs.nixlore.dev>
 In-Reply-To: <601512@nixpkgs.nixlore.dev>
 References: <601512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601512#issuecomment-7888664790
-X-GitHub-Login: maxbrunet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601512#issuecomment-7888827279
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220144239.49naKEd3Gsx92mH_mvc76HTGsGFQZ4ErDCof-8Z8vco@z>
+Message-ID: <20261220145329.gECh-tf3FYys6SFna0ec9SOXtdeQPYKY0695YvAzqPw@z>
 
-Not sure the `$skills` output is an established pattern, but I think the standardization would be using the `installAgentSkills` helper. I would take example on #574658 which was a little more complete than what got merged in master (e.g. `installShellFiles`, missing Frida binaries error, in addition to `installAgentSkills`)
+> Not sure the `$skills` output is an established pattern
+
+I think this splitting is for those who just want the skills output. but they can get them from the repo.
