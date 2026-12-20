@@ -1,73 +1,78 @@
-From: "abhinav" <abhinav@users.noreply.github.com>
+From: "Abhinav Gupta" <mail@abhinavg.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-spice: rename binary to match upstream
-Date: Sun, 20 Dec 2026 01:39:45 +0000
-Message-ID: <604896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-spice: rename binary to match upstream
+Date: Sun, 20 Dec 2026 01:39:46 +0000
+Message-ID: <604896.patch.4c92ec554dde@nixpkgs.nixlore.dev>
+In-Reply-To: <604896@nixpkgs.nixlore.dev>
+References: <604896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604896/commits/4c92ec554dde19452caa9a275b9a3c6b5404b9a0
 X-GitHub-Login: abhinav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220013945.Q88bdtsAcN33QOh3zWoIxa1guicIMitdlMAGNRPvzG8@z>
 
-The git-spice binary was renamed from 'gs' to 'git-spice' in v0.24, and the compatibility alias 'gs' was removed in v0.25.
+The git-spice binary was renamed from 'gs' to 'git-spice' in v0.24,
+and the compatibility alias 'gs' was removed in v0.25.
 
 Ref:
 
 - [0.24 release notes](https://github.com/abhinav/git-spice/blob/main/CHANGELOG.md#v0240---2026-02-22)
 - [0.25 release notes](https://github.com/abhinav/git-spice/blob/main/CHANGELOG.md#v0250---2026-04-06)
 
-This updates the git-spice derivation to the correct name for the installed binary.
-This is a breaking change, but it matches a change made upstream 8 months ago.
-```
-❯ nix shell -f . git-spice
-❯ git-spice --version
-git-spice 0.33.0
-Copyright (C) Abhinav Gupta
-  <https://github.com/abhinav/git-spice>
-This program comes with ABSOLUTELY NO WARRANTY
-This is free software, and you are welcome to redistribute it
-under certain conditions; see source for details.
-❯ which git-spice
-/nix/store/akl94pkf9njxb0c9sy3qnlk4y9a7ilaz-git-spice-0.33.0/bin/git-spice
-❯ ls /nix/store/akl94pkf9njxb0c9sy3qnlk4y9a7ilaz-git-spice-0.33.0/bin/
-git-spice
-```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+This updates the git-spice derivation to the correct name
+for the installed binary.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604896
-base-commit: 36b58143f7fb8c280877c2cc9e406cd5fb82d930
+ doc/release-notes/rl-2705.section.md  |  4 ++++
+ pkgs/by-name/gi/git-spice/package.nix | 17 +++++++++++------
+ 2 files changed, 15 insertions(+), 6 deletions(-)
+
+diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+index befc56ba0ca3..1b157dc229ed 100644
+--- a/doc/release-notes/rl-2705.section.md
++++ b/doc/release-notes/rl-2705.section.md
+@@ -90,6 +90,10 @@
+ 
+ - `mautrix-whatsapp` has been updated, which now builds with goolm by default, and the `withGoolm` argument was removed.
+ 
++- The main binary of `git-spice`has been renamed from `gs` to `git-spice`.
++  This matches the name used by the upstream project.
++  See [upstream release notes](https://abhinav.github.io/git-spice/changelog/#v0250-2026-04-06) for details.
++
+ - `gpaste` has been updated from 45.5 to [51.3](https://github.com/Keruspe/GPaste/blob/v51.3/NEWS).
+   It is now a GTK 4 and libadwaita application, which drops the GTK 3 `libgpaste-gtk3` library, and its D-Bus interface moved to `org.gnome.GPaste3`, so third-party clients need updating.
+   The GNOME Shell extension requires GNOME Shell 51.
+diff --git a/pkgs/by-name/gi/git-spice/package.nix b/pkgs/by-name/gi/git-spice/package.nix
+index 97efceff1df6..a3b152638ebb 100644
+--- a/pkgs/by-name/gi/git-spice/package.nix
++++ b/pkgs/by-name/gi/git-spice/package.nix
+@@ -36,11 +36,16 @@ buildGoModule (finalAttrs: {
+ 
+   __darwinAllowLocalNetworking = true;
+ 
+-  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+-    installShellCompletion --cmd gs \
+-      --bash <($out/bin/gs shell completion bash) \
+-      --zsh <($out/bin/gs shell completion zsh) \
+-      --fish <($out/bin/gs shell completion fish)
++  postInstall = ''
++    # Import path ends in "gs", so we get a "gs" binary,
++    # but the binary is intended to be called "git-spice".
++    mv "$out/bin/gs" "$out/bin/git-spice"
++  ''
++  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd git-spice \
++      --bash <($out/bin/git-spice shell completion bash) \
++      --zsh <($out/bin/git-spice shell completion zsh) \
++      --fish <($out/bin/git-spice shell completion fish)
+   '';
+ 
+   passthru.updateScript = nix-update-script { };
+@@ -51,6 +56,6 @@ buildGoModule (finalAttrs: {
+     changelog = "https://github.com/abhinav/git-spice/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+     license = lib.licenses.gpl3Only;
+     maintainers = [ lib.maintainers.vinnymeller ];
+-    mainProgram = "gs";
++    mainProgram = "git-spice";
+   };
+ })
