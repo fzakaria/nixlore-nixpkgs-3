@@ -1,52 +1,46 @@
-From: "FiloSottile" <FiloSottile@users.noreply.github.com>
+From: "Filippo's Agent" <agent@filippo.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] yubikey-agent: 0.1.6 -> 0.2.0
-Date: Sun, 20 Dec 2026 22:49:32 +0000
-Message-ID: <605248@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] yubikey-agent: run internal tests and simplify linker flags
+Date: Sun, 20 Dec 2026 22:49:34 +0000
+Message-ID: <605248.patch.2c02823e38e3@nixpkgs.nixlore.dev>
+In-Reply-To: <605248@nixpkgs.nixlore.dev>
+References: <605248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605248/commits/2c02823e38e3d2c45893347019ba8ac1a4c09eb9
 X-GitHub-Login: FiloSottile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220224932.Lnc0tmedlTJLRn7GhCEHW5I8Y_3I2LITMQR--Uu5Vhk@z>
-
-yubikey-agent v0.2.0 can generate post-quantum hybrid SSH keys.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605248
-base-commit: ffd1e2423caa3b4a926a938f26885c6b3dab002f
+ pkgs/by-name/yu/yubikey-agent/package.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/yu/yubikey-agent/package.nix b/pkgs/by-name/yu/yubikey-agent/package.nix
+index 3b945ae5a33e..6cab3d545722 100644
+--- a/pkgs/by-name/yu/yubikey-agent/package.nix
++++ b/pkgs/by-name/yu/yubikey-agent/package.nix
+@@ -16,7 +16,7 @@ buildGoModule (finalAttrs: {
+     owner = "FiloSottile";
+     repo = "yubikey-agent";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-YIIw2pqEoG1jZs9uQfhaXM5Tfj6aXTIrpQ4UrAbY/nY=";
++    hash = "sha256-YIIw2pqEoG1jZs9uQfhaXM5Tfj6aXTIrpQ4UrAbY/nY=";
+   };
+ 
+   buildInputs = lib.optional stdenv.hostPlatform.isLinux (lib.getDev pcsclite);
+@@ -29,13 +29,7 @@ buildGoModule (finalAttrs: {
+ 
+   vendorHash = "sha256-yPzy0r5ogxSE6A433OalqcGVuEvtLm+Vn2fRSXfWdk4=";
+ 
+-  subPackages = [ "." ];
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X main.Version=${finalAttrs.version}"
+-  ];
++  ldflags = [ "-s" ];
+ 
+   postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+     mkdir -p $out/lib/systemd/user
