@@ -1,15 +1,17 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] xilinx-bootgen: xilinx_v2024.2 -> xilinx_v2026.2
-Date: Sun, 20 Dec 2026 20:44:24 +0000
-Message-ID: <604940.merged.1797799464@nixpkgs.nixlore.dev>
-In-Reply-To: <604940@nixpkgs.nixlore.dev>
-References: <604940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] millennium: 3.7.0 -> 3.8.0-beta.1
+Date: Sun, 20 Dec 2026 20:45:16 +0000
+Message-ID: <605196.c7894232905@nixpkgs.nixlore.dev>
+In-Reply-To: <605196@nixpkgs.nixlore.dev>
+References: <605196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604940
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605196#issuecomment-7894232905
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae4541ea869b892618dc1ab851f5559c833a22ff.
+Thanks for your contribution!
+
+Is there a particular need for the beta version as opposed to waiting for a stable release?
