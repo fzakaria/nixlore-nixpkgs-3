@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] desync: 1.2.1 -> 1.3.0
-Date: Sun, 20 Dec 2026 20:08:14 +0000
-Message-ID: <605183.patch.667445037090@nixpkgs.nixlore.dev>
-In-Reply-To: <605183@nixpkgs.nixlore.dev>
-References: <605183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] livebook: 0.19.12 -> 0.19.13
+Date: Sun, 20 Dec 2026 20:09:01 +0000
+Message-ID: <605091.merged.1797797341@nixpkgs.nixlore.dev>
+In-Reply-To: <605091@nixpkgs.nixlore.dev>
+References: <605091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605183/commits/667445037090217f0ce941148b4091fa98d5ebfc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605091
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/desync/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/de/desync/package.nix b/pkgs/by-name/de/desync/package.nix
-index 83818938fd77..2d8276cb8920 100644
---- a/pkgs/by-name/de/desync/package.nix
-+++ b/pkgs/by-name/de/desync/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "desync";
--  version = "1.2.1";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "folbricht";
-     repo = "desync";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-63W7Zz9xA/GYKqCNtuB9ZWZ0dMzfMdACZGJxPwRwEeI=";
-+    hash = "sha256-pdeqLoXrdCqt3Qy0Bdfbd4K67T401XW1JFwgMTIQHq0=";
-   };
- 
--  vendorHash = "sha256-gsUOg8CfvxcKFrBMgCc9UImbhyGiB/XCwK5QDri7hiM=";
-+  vendorHash = "sha256-oCZ31aii9HFbhSJpaNibKUIsINMadElUmUCYpa6z8KM=";
- 
-   ldflags = [ "-X main.version=${finalAttrs.src.tag}" ];
- 
+Merged into release-26.11 as ecaec28c233f6b954d2a7b2d28e6b78593bc404e.
