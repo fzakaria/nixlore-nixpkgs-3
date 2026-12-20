@@ -1,74 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ameba-ls: 0.2.0 -> 0.2.1
-Date: Fri, 25 Dec 2026 10:42:29 +0000
-Message-ID: <607180.patch.d1732f6314d2@nixpkgs.nixlore.dev>
-In-Reply-To: <607180@nixpkgs.nixlore.dev>
-References: <607180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] orion-browser: 151 -> 155
+Date: Sun, 20 Dec 2026 15:21:02 +0000
+Message-ID: <605086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607180/commits/d1732f6314d2c6ba0a7915fb215b12151588a8c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605086
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220152102.H0su4ybsqT01YVD-0zKnZGMGWknfJE7CvaB8mHSAZ7Y@z>
+
+Release notes:
+- https://orionbrowser.com/updates/orion-release-notes.html#macos-orion-1-1-5-154
+- https://orionbrowser.com/updates/orion-release-notes.html#macos-orion-1-1-6-155
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/am/ameba-ls/package.nix |  4 ++--
- pkgs/by-name/am/ameba-ls/shards.nix  | 13 ++++---------
- 2 files changed, 6 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/by-name/am/ameba-ls/package.nix b/pkgs/by-name/am/ameba-ls/package.nix
-index 2d8b2412f8c5..4365132486a5 100644
---- a/pkgs/by-name/am/ameba-ls/package.nix
-+++ b/pkgs/by-name/am/ameba-ls/package.nix
-@@ -12,7 +12,7 @@
- 
- crystal.buildCrystalPackage rec {
-   pname = "ameba-ls";
--  version = "0.2.0";
-+  version = "0.2.1";
- 
-   __structuredAttrs = true;
- 
-@@ -20,7 +20,7 @@ crystal.buildCrystalPackage rec {
-     owner = "crystal-ameba";
-     repo = "ameba-ls";
-     tag = "v${version}";
--    hash = "sha256-0HIs+KpsiIDDh9pqg1bDLAcvCV2M7S5TJGtLycNxndI=";
-+    hash = "sha256-kRJIm5gPuPpV7U9DMtrrbqkEGhN/gRcu40AgKEYjECM=";
-   };
- 
-   shardsFile = ./shards.nix;
-diff --git a/pkgs/by-name/am/ameba-ls/shards.nix b/pkgs/by-name/am/ameba-ls/shards.nix
-index ccd81919e01f..c4e4a2b2a0b8 100644
---- a/pkgs/by-name/am/ameba-ls/shards.nix
-+++ b/pkgs/by-name/am/ameba-ls/shards.nix
-@@ -1,24 +1,19 @@
- {
-   "ameba" = {
-     url = "https://github.com/crystal-ameba/ameba.git";
--    rev = "v1.7.0";
--    sha256 = "0blfyizcajyrgbfxhiwnvf1xmz3wfx6kpf9jf8x7daxihany4r9z";
-+    rev = "v1.7.1";
-+    sha256 = "0bh19akb7civajzf715150c2117xp63c30ihfh06pypqsql3ffp0";
-   };
-   "larimar" = {
-     url = "https://github.com/nobodywasishere/larimar.git";
--    rev = "84872f191466e41eb986a905e1559ffb8f160684";
--    sha256 = "0w5l4kx7895hshk3gydn9lrhdvykm8k2whc7j05yqfqk0yx80j6i";
-+    rev = "897f385c7b809cd0d1ab1402c220bc47ed3523f3";
-+    sha256 = "0qczkpy7iwxq9k9vppqsgq4pgsvj4bqjzcdv6x2b8vfx8p7nzpj1";
-   };
-   "lsprotocol" = {
-     url = "https://github.com/nobodywasishere/lsprotocol-crystal.git";
-     rev = "28986890c7657af4aefea8355ca3f3c7fc2bc9dd";
-     sha256 = "0pccgq5g87mnvrhpgw3j22p3wgch8kp1svxcrbz2dha7zvgn65kj";
-   };
--  "rwlock" = {
--    url = "https://github.com/spider-gazelle/readers-writer.git";
--    rev = "v1.0.7";
--    sha256 = "1cs4ang50cza7sb5zh94rl1ppwcn9z1l8jjcsshhy4w72wkbqyny";
--  };
-   "tree_sitter" = {
-     url = "https://github.com/crystal-lang-tools/crystal-tree-sitter.git";
-     rev = "1d46ca231a641b30b8e7fbbae7eba050f7717a9f";
+GitHub: https://github.com/NixOS/nixpkgs/pull/605086
+base-commit: 734a41bf0eeb2b44cdcf9dc9a5a4821d05bcdbcd
