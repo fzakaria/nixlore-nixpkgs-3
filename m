@@ -1,16 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] rea: 7.1.0 -> 7.2.0
-Date: Sat, 19 Dec 2026 18:17:57 +0000
-Message-ID: <601512.r6425551008@nixpkgs.nixlore.dev>
-In-Reply-To: <601512@nixpkgs.nixlore.dev>
-References: <601512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-multi-rtmp: 0.7.4.5 -> 0.8.0.0
+Date: Sun, 20 Dec 2026 01:32:50 +0000
+Message-ID: <604874.c7878313923@nixpkgs.nixlore.dev>
+In-Reply-To: <604874@nixpkgs.nixlore.dev>
+References: <604874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601512#pullrequestreview-6425551008
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604874#issuecomment-7878313923
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219181757.sjPE_a8wIPEtwp153uz876LsKOim3pSx0qxOjqEXXig@z>
 
-Please, split the commits into reviewable but atomic chunks.
+@NixOS/nixpkgs-merge-bot merge
