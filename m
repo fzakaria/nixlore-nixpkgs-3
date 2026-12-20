@@ -1,53 +1,31 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.dasbus: fix version
-Date: Sun, 20 Dec 2026 01:02:57 +0000
-Message-ID: <604879@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.dasbus: fix version
+Date: Sun, 20 Dec 2026 01:02:58 +0000
+Message-ID: <604879.patch.a7f252485510@nixpkgs.nixlore.dev>
+In-Reply-To: <604879@nixpkgs.nixlore.dev>
+References: <604879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604879/commits/a7f252485510a582a87433373a49cab60f8d99aa
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220010257.-KiISEX6MXOzZmP9SyK59Lekc_lpCUPHXXCIjxU3bvI@z>
-
-## Things done
-
-- part of https://github.com/NixOS/nixpkgs/issues/541820
-- see https://github.com/dasbus-project/dasbus/releases/tag/v1.7
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604879
-base-commit: 39e990560c8a44dca9d3e07a0e6f9aee42c83265
+ pkgs/development/python-modules/dasbus/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/dasbus/default.nix b/pkgs/development/python-modules/dasbus/default.nix
+index 271c8bb63de2..dbe69712e7b9 100644
+--- a/pkgs/development/python-modules/dasbus/default.nix
++++ b/pkgs/development/python-modules/dasbus/default.nix
+@@ -10,7 +10,7 @@
+ 
+ buildPythonPackage {
+   pname = "dasbus";
+-  version = "unstable-11-10-2022";
++  version = "1.7-2022-unstable-11-10";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
