@@ -1,52 +1,92 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "poz" <poz@poz.pet>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wiiudownloader{,-unwrapped}: init at 3.3
-Date: Sun, 20 Dec 2026 18:13:57 +0000
-Message-ID: <605149@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wiiudownloader-unwrapped: init at 3.3
+Date: Sun, 20 Dec 2026 18:13:58 +0000
+Message-ID: <605149.patch.6a25914438d5@nixpkgs.nixlore.dev>
+In-Reply-To: <605149@nixpkgs.nixlore.dev>
+References: <605149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605149/commits/6a25914438d5b33ddb6cf60f9df2ba1937da62dc
 X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220181357.W22Jmn-gZfrWfwVwvrRVdJHwtS4xPsREtChCkdTr4H8@z>
-
-@hughobrien
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605149
-base-commit: 93ab4db64e6dc4e427ad46e95b67f28db438928b
+ .../wi/wiiudownloader-unwrapped/package.nix   | 67 +++++++++++++++++++
+ 1 file changed, 67 insertions(+)
+ create mode 100644 pkgs/by-name/wi/wiiudownloader-unwrapped/package.nix
+
+diff --git a/pkgs/by-name/wi/wiiudownloader-unwrapped/package.nix b/pkgs/by-name/wi/wiiudownloader-unwrapped/package.nix
+new file mode 100644
+index 000000000000..4417bf5badd1
+--- /dev/null
++++ b/pkgs/by-name/wi/wiiudownloader-unwrapped/package.nix
+@@ -0,0 +1,67 @@
++{
++  buildGoModule,
++  fetchFromGitHub,
++  gdk-pixbuf,
++  glib,
++  gobject-introspection,
++  gtk4,
++  graphene,
++  lib,
++  libadwaita,
++  pkg-config,
++  wrapGAppsHook4,
++  nix-update-script,
++}:
++buildGoModule (finalAttrs: {
++  pname = "wiiudownloader-unwrapped";
++  version = "3.3";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "Xpl0itU";
++    repo = "WiiUDownloader";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-7Fa65cOBK229HNkZHkILzLv+2ceF2Y4HUeqTBUMw2r0=";
++  };
++
++  vendorHash = "sha256-FiT+YvXdv291ACO85L3DEW5W8OK85hybVMAH6A2hCQI=";
++
++  modRoot = "cmd/WiiUDownloader";
++
++  buildInputs = [
++    gdk-pixbuf
++    glib
++    gobject-introspection
++    gtk4
++    graphene
++    libadwaita
++  ];
++
++  nativeBuildInputs = [
++    pkg-config
++    wrapGAppsHook4
++  ];
++
++  postInstall = ''
++    install -Dm644 ../../data/WiiUDownloader.svg $out/share/icons/hicolor/scalable/apps/WiiUDownloader.svg
++
++    ln -s $out/bin/WiiUDownloader $out/bin/wiiudownloader
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Cross-platform Wii U NUS downloader for Windows, macOS & Linux";
++    homepage = "https://github.com/Xpl0itU/WiiUDownloader";
++    changelog = "https://github.com/Xpl0itU/WiiUDownloader/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [
++      hughobrien
++      poz
++    ];
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    mainProgram = "WiiUDownloader";
++  };
++})
