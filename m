@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "amz-x" <amz-x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.localthings: 0.41.0 -> 0.42.0
-Date: Sun, 20 Dec 2026 06:41:50 +0000
-Message-ID: <604878.c7882056140@nixpkgs.nixlore.dev>
-In-Reply-To: <604878@nixpkgs.nixlore.dev>
-References: <604878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Pantheon updates 2026-12-20
+Date: Sun, 20 Dec 2026 06:42:41 +0000
+Message-ID: <604953.r6428789204@nixpkgs.nixlore.dev>
+In-Reply-To: <604953@nixpkgs.nixlore.dev>
+References: <604953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604878#issuecomment-7882056140
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604953#pullrequestreview-6428789204
+X-GitHub-Login: amz-x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why draft?
+Approved.
+
+LGTM
+
+Reviewed-by: amz-x <amz-x@users.noreply.github.com>
