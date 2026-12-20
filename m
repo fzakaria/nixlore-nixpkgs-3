@@ -1,37 +1,36 @@
-From: "kelledge" <kelledge@users.noreply.github.com>
+From: "Kevin Elledge" <kevin.elledge@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.nightfox-nvim: skip Vim polyfill module in require check
-Date: Sun, 20 Dec 2026 18:58:13 +0000
-Message-ID: <605167@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.nightfox-nvim: skip Vim polyfill module in require check
+Date: Sun, 20 Dec 2026 18:58:14 +0000
+Message-ID: <605167.patch.bbbdb85aaf1d@nixpkgs.nixlore.dev>
+In-Reply-To: <605167@nixpkgs.nixlore.dev>
+References: <605167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605167/commits/bbbdb85aaf1d6d969ec46de7e7da4b0f04312d21
 X-GitHub-Login: kelledge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nightfox.lib.vim.init` is a polyfill that only gets loaded on Vim (`nightfox/init.lua` requires it when `vim.fn.has("nvim") ~= 1`). It overwrites `vim.log` with a plain table. With neovim 0.13 the require check then fails: `runtime/plugin/autoread.lua` loads `vim._watch`, which calls `vim.log.new(...)` (nil after the overwrite). Requiring the module standalone inside neovim is not meant to work, so it is added to `nvimSkipModules`.
-
-At runtime on neovim 0.13, `:colorscheme carbonfox` works with no errors (headless check); the plugin never loads this module under neovim.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Built `vimPlugins.nightfox-nvim` (`nix build -f . vimPlugins.nightfox-nvim`), require check passes.
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605167
-base-commit: f4dcdba60c8f25a1ad9ca2b7c3fb1bdc46a85def
+ pkgs/applications/editors/vim/plugins/overrides.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index c29e60b9836e..7b6703c5a002 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -3169,6 +3169,13 @@ assertNoAdditions {
+     };
+   });
+ 
++  nightfox-nvim = super.nightfox-nvim.overrideAttrs {
++    nvimSkipModules = [
++      # Polyfill for Vim; replaces vim.log and breaks neovim's own runtime when required
++      "nightfox.lib.vim.init"
++    ];
++  };
++
+   nlsp-settings-nvim = super.nlsp-settings-nvim.overrideAttrs {
+     dependencies = [ self.nvim-lspconfig ];
+   };
