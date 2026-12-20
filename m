@@ -1,41 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sandbox-runtime: 0.0.83 -> 0.0.84
-Date: Sun, 20 Dec 2026 16:07:33 +0000
-Message-ID: <605103.c7889974785@nixpkgs.nixlore.dev>
-In-Reply-To: <605103@nixpkgs.nixlore.dev>
-References: <605103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] libnxml: 0.18.5 -> 0.18.6
+Date: Sun, 20 Dec 2026 16:07:35 +0000
+Message-ID: <605107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605103#issuecomment-7889974785
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605107
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #580963.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 605103`
-Commit: `74544969b497e65b0e86b1063c0df4030fc44b5c`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- sandbox-runtime
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- sandbox-runtime
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- sandbox-runtime
+GitHub: https://github.com/NixOS/nixpkgs/pull/605107
+base-commit: d2e51f67d787ed4a073f4da9f7e8c7ee0351e1fb
