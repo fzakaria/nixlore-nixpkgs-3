@@ -1,42 +1,54 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_mirth:_0-unstable-2026-12-10_=E2=86=92_0-unstable-2?= =?utf-8?q?026-12-20?=
-Date: Fri, 11 Dec 2026 03:56:29 +0000
-Message-ID: <600614.patch.c3a860344441@nixpkgs.nixlore.dev>
-In-Reply-To: <600614@nixpkgs.nixlore.dev>
-References: <600614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sandbox-runtime: 0.0.83 -> 0.0.84
+Date: Sun, 20 Dec 2026 15:59:16 +0000
+Message-ID: <605103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600614/commits/c3a860344441dab141db8069b3393aa24b4c16ed
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605103
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220155916.-HFg1eYrueaiVoJmD6B7lJAGsB55yJzb9JQXolnYpqk@z>
+
+
+Diff: https://github.com/anthropics/sandbox-runtime/compare/v0.0.83...v0.0.84
+Changelog: https://github.com/anthropics/sandbox-runtime/releases/tag/v0.0.84
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/mi/mirth/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/mi/mirth/package.nix b/pkgs/by-name/mi/mirth/package.nix
-index 6529cfae47d2..7d5751ee6a51 100644
---- a/pkgs/by-name/mi/mirth/package.nix
-+++ b/pkgs/by-name/mi/mirth/package.nix
-@@ -9,8 +9,8 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mirth";
--  version = "0-unstable-2026-12-10";
--  gitRev = "89e64003358173b96496e0b0d34f8a31654bc7c0";
-+  version = "0-unstable-2026-12-20";
-+  gitRev = "e5f6f97b33bf8e6642c00d454571259f90eb9beb";
-   __structuredAttrs = true;
- 
-   src = fetchzip {
-@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
-       "https://github.com/mirth-lang/mirth/archive/${finalAttrs.gitRev}.zip"
-       "https://git.sr.ht/~typeswitch/mirth/archive/${finalAttrs.gitRev}.tar.gz"
-     ];
--    hash = "sha256-lN7lMUIIymz3g96dbv64ihgSjyD80hJdJRtIYQzNtNs=";
-+    hash = "sha256-nq+tDtNZrD7j5hI2WsBwzIvpzbVwa82c9y+xA1zXpl4=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/605103
+base-commit: 39e990560c8a44dca9d3e07a0e6f9aee42c83265
