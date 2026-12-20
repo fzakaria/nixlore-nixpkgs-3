@@ -1,51 +1,44 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [release-26.05] dolt: patch CVE-2026-150802
-Date: Sun, 20 Dec 2026 01:57:31 +0000
-Message-ID: <604903@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dolt: patch CVE-2026-150802
+Date: Sun, 20 Dec 2026 01:57:32 +0000
+Message-ID: <604903.patch.d126602c888a@nixpkgs.nixlore.dev>
+In-Reply-To: <604903@nixpkgs.nixlore.dev>
+References: <604903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604903/commits/d126602c888a3ea62a87fb46ca100f5d6701a66a
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/603684
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604903
-base-commit: b0d2254668e0c2a844b4fdfbcc1706d2f204f75f
+ pkgs/by-name/do/dolt/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/do/dolt/package.nix b/pkgs/by-name/do/dolt/package.nix
+index 0601eaa2e9c2..112e6f4c99d2 100644
+--- a/pkgs/by-name/do/dolt/package.nix
++++ b/pkgs/by-name/do/dolt/package.nix
+@@ -1,5 +1,6 @@
+ {
+   fetchFromGitHub,
++  fetchpatch,
+   icu,
+   lib,
+   buildGoModule,
+@@ -16,6 +17,14 @@ buildGoModule (finalAttrs: {
+     hash = "sha256-OVoREOeVTuRMot6nfpxAfnxRFcTLpZWsIRcg/yk/rMg=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2026-150802.patch";
++      url = "https://github.com/dolthub/dolt/commit/02e7ca4b840f47e74ab27af7c75fa75c75e70c04.patch";
++      hash = "sha256-3Q9hEdESCXodVHVdd9DNa2Cd6s7//XCgeMjK/cpN3cQ=";
++    })
++  ];
++
+   modRoot = "./go";
+   subPackages = [ "cmd/dolt" ];
+   vendorHash = "sha256-8Ls+ANNiE1yBgZuAnDp+FcU4rCiWwSKGo2jTjXVbWFo=";
