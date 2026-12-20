@@ -1,15 +1,15 @@
 From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-source-dock: init at 0.5.1
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-downstream-keyer: init at 0.4.5
 Date: Sun, 20 Dec 2026 14:17:10 +0000
-Message-ID: <604153.merged.1797776230@nixpkgs.nixlore.dev>
-In-Reply-To: <604153@nixpkgs.nixlore.dev>
-References: <604153@nixpkgs.nixlore.dev>
+Message-ID: <604154.merged.1797776230@nixpkgs.nixlore.dev>
+In-Reply-To: <604154@nixpkgs.nixlore.dev>
+References: <604154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604154
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 060fd6b6f4cb2596c6e1e680af00fec8d3e628a6.
+Merged into master as 2096fd5e4f1df0cd1898415660e0544c9849a287.
