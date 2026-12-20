@@ -1,46 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] greenlight-stream: 2.4.2-unstable-2026-12-07 -> 2.4.2-unstable-2026-12-14
-Date: Sun, 20 Dec 2026 22:51:46 +0000
-Message-ID: <605249.patch.d414af5e66b4@nixpkgs.nixlore.dev>
-In-Reply-To: <605249@nixpkgs.nixlore.dev>
-References: <605249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.limnoria: 2026.5.8 -> 2026.12.19
+Date: Sun, 20 Dec 2026 22:58:14 +0000
+Message-ID: <605254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605249/commits/d414af5e66b4cf2d1014e877b12265cc5a5d2626
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605254
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220225146.-v8Zbm0Bu0AMOL8HlR3ipwzmd0ZA6nPlFkZY_woFP0o@z>
+
+https://github.com/progval/Limnoria/security/advisories/GHSA-p5r4-9hm8-f583
+
+(cherry picked from commit ebb9ad1)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/gr/greenlight-stream/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/gr/greenlight-stream/package.nix b/pkgs/by-name/gr/greenlight-stream/package.nix
-index a06414616bae..d58e918a4993 100644
---- a/pkgs/by-name/gr/greenlight-stream/package.nix
-+++ b/pkgs/by-name/gr/greenlight-stream/package.nix
-@@ -17,18 +17,18 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "greenlight-stream";
--  version = "2.4.2-unstable-2026-12-07";
-+  version = "2.4.2-unstable-2026-12-14";
- 
-   src = fetchFromGitHub {
-     owner = "unknownskl";
-     repo = "greenlight";
--    rev = "ed35a59dbf3ab600a57da480983bb681f5520ac9";
--    hash = "sha256-LlkPe0PYA7ZIkVrzho/bsy138iGQXP9TkbWfN/jDGyM=";
-+    rev = "92b072811a91f512c4f2434e90ce8507a7faa528";
-+    hash = "sha256-Vr8P5KP0Es+PydkpowIHnO03Ry6p8f54bmNtT90SWJQ=";
-   };
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = "${finalAttrs.src}/yarn.lock";
--    hash = "sha256-lRLKd7XV5VzdrlY2R65OdpWkSF9pRdHEriY810kSgI0=";
-+    hash = "sha256-BPKB0cvPqEAvNxSb6h2Q4tFTzSmwbaWVUx65jUIm2UQ=";
-   };
- 
-   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+GitHub: https://github.com/NixOS/nixpkgs/pull/605254
+base-commit: f2666ea8855aad6e92776976d93ec2249afa792a
