@@ -1,22 +1,28 @@
 From: "Xitonight" <Xitonight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sesh: 2.34.0 -> 2.39.0
-Date: Wed, 16 Dec 2026 07:01:21 +0000
-Message-ID: <600090.c7762191522@nixpkgs.nixlore.dev>
+Date: Sun, 20 Dec 2026 23:36:34 +0000
+Message-ID: <600090.c7896817976@nixpkgs.nixlore.dev>
 In-Reply-To: <600090@nixpkgs.nixlore.dev>
 References: <600090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600090#issuecomment-7762191522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600090#issuecomment-7896817976
 X-GitHub-Login: Xitonight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216070121.C9m2QJT0DrDmGKhUe6Nme1xw_CSslioVy46FGK8GTxg@z>
+Message-ID: <20261220233634.Dza7LPQrDkoZCi8S1JHO8XE_u8KB6cgTx_bV3UqXp0g@z>
 
-> Build is failing on macOS in a sandbox due to the `github.com/joshmedeski/sesh/v2/links.TestMarkdown` test requiring network access (loopback at [::1] and 127.0.0.1)
-> 
-> Build is failing outside the sandbox due to the mocks for rex detecting my locally installed rex and failing the assertion that `rex` is arg 0, where instead tests on my machine have `/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex` as arg 0 instead
-> 
-> Looks like this is best resolved as an upstream fix for the rex tests, as well as potentially allowing network access in the build for the loopback addresses
+@t-monaghan Thank you for testing and catching the macOS failures! I've updated the PR (`ce197ef78f34`) with the following fixes:
 
-@t-monaghan i am unable to work on a fix for MacOS, would you please open a PR on sesh's gh yourself?
+- Added `__darwinAllowLocalNetworking = true;` so `links.TestMarkdown` can bind to loopback (`127.0.0.1` / `[::1]`) inside the macOS Nix sandbox.
+- Added `checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [ "-skip=^TestSwitchToRemoteSessionSelectsThroughHostWithAppLabel$" ];` so unsandboxed builds on machines with `Rex.app` installed also pass.
+- Added `excludedPackages = [ "internal/benchchart" ];` so the internal `benchchart` dev helper isn't installed into `$out/bin`.
+
+Re-verified with `nixpkgs-review` on `x86_64-linux`:
+
+  ✅ 1 package built: sesh
+
+- sesh
+
+Could you please re-run `nixpkgs-review` on `aarch64-darwin` when you have a moment?
