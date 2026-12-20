@@ -1,174 +1,30 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gamemode: fix libgamemodeauto error, modernize
-Date: Sun, 20 Dec 2026 16:34:20 +0000
-Message-ID: <605087.c7890391449@nixpkgs.nixlore.dev>
-In-Reply-To: <605087@nixpkgs.nixlore.dev>
-References: <605087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] irori-unwrapped: 1.6.5 -> 1.6.7
+Date: Sun, 20 Dec 2026 16:34:32 +0000
+Message-ID: <603810.c7890394484@nixpkgs.nixlore.dev>
+In-Reply-To: <603810@nixpkgs.nixlore.dev>
+References: <603810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605087#issuecomment-7890391449
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603810#issuecomment-7890394484
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@iedame wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: iedame is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 605087`
-Commit: `532cd8be3c5cf22cb8c13f55e9b241416b4d0f99`
-
----
-### `x86_64-linux`
-
-  ✅ 148 packages built:
-
-- gamemode
-- kodiPackages.libretro-fuse
-- eden
-- azahar
-- kodiPackages.libretro-genplus
-- kodiPackages.libretro-nestopia
-- kodiPackages.libretro-snes9x
-- libretro.atari800
-- libretro.beetle-gba
-- libretro.beetle-lynx
-- libretro.beetle-ngp
-- libretro.beetle-pce
-- libretro.beetle-pce-fast
-- libretro.beetle-pcfx
-- libretro.beetle-psx
-- libretro.beetle-psx-hw
-- libretro.beetle-saturn
-- libretro.beetle-supafaust
-- libretro.beetle-supergrafx
-- libretro.beetle-vb
-- libretro.beetle-wswan
-- libretro.blastem
-- libretro.bluemsx
-- libretro.bsnes
-- libretro.bsnes-hd
-- libretro.bsnes-mercury
-- libretro.bsnes-mercury-balanced
-- libretro.bsnes-mercury-performance
-- libretro.cap32
-- libretro.citra
-- kodiPackages.libretro-gw
-- libretro.desmume2015
-- libretro.dolphin
-- libretro.dosbox
-- kodiPackages.libretro-mgba
-- libretro.desmume
-- libretro.eightyone
-- libretro.fbalpha2012
-- libretro.fbneo
-- libretro.fceumm
-- libretro.flycast
-- libretro.fmsx
-- libretro.freechaf
-- libretro.freeintv
-- libretro.fuse
-- libretro.gambatte
-- libretro.gearcoleco
-- libretro.gearsystem
-- libretro.genesis-plus-gx
-- libretro.gpsp
-- libretro.gw
-- libretro.handy
-- libretro.hatari
-- libretro.irogb
-- libretro.jaxe
-- libretro.easyrpg
-- libretro.m2000
-- libretro.mame
-- libretro.mame2000
-- libretro.mame2003
-- libretro.mame2003-plus
-- libretro.mame2010
-- libretro.mame2015
-- libretro.mame2016
-- kodiPackages.libretro-2048
-- libretro.melondsds
-- libretro.mesen
-- libretro.mesen-s
-- libretro.meteor
-- libretro.mgba
-- libretro.mrboom
-- libretro.mupen64plus
-- libretro.neocd
-- libretro.nestopia
-- libretro.np2kai
-- libretro.nxengine
-- libretro.o2em
-- libretro.opera
-- libretro.parallel-n64
-- libretro.pcsx-rearmed (libretro.pcsx_rearmed)
-- libretro.pcsx2
-- libretro.pd777
-- libretro.picodrive
-- libretro.jollycv
-- libretro.pokemini
-- libretro.ppsspp
-- libretro.prboom
-- libretro.prosystem
-- libretro.puae
-- libretro.puae2021
-- libretro.quicknes
-- libretro.same_cdi
-- libretro.sameboy
-- libretro.sameduck
-- libretro.dosbox-pure
-- libretro.smsplus-gx
-- libretro.snes9x
-- libretro.snes9x2002
-- libretro.snes9x2005
-- libretro.snes9x2005-plus
-- libretro.scummvm
-- libretro.stella
-- faugus-launcher
-- cemu
-- libretro.melonds
-- libretro.theodore
-- libretro.thepowdertoy
-- libretro.tic80
-- libretro.twenty-fortyeight
-- libretro.uzem
-- libretro.vba-m
-- libretro.vba-next
-- libretro.vecx
-- libretro.tgbdual
-- libretro.play
-- libretro.stella2014
-- epic-games-launcher
-- bottles-unwrapped
-- libretro.swanstation
-- libretro.vice-x128
-- libretro.vice-xcbm2
-- libretro.vice-xscpu64
-- libretro.vice-xvic
-- libretro.virtualjaguar
-- libretro.x1
-- libretro.yabause
-- libretro.vice-xpet
-- libretro.vice-x64dtv
-- libretro.vice-xplus4
-- libretro.snes9x2010
-- libretro.vice-x64
-- parallel-launcher
-- pineconemc-unwrapped
-- libretro.vice-xcbm5x0
-- retroarch
-- retroarch-bare
-- prismlauncher-unwrapped
-- libretro.vice-x64sc
-- taisei
-- nightcap
-- nero-umu
-- retroarch-full
-- retroarch-free
-- bottles
-- pineconemc
-- pandora-launcher
-- prismlauncher
-- atlauncher
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
