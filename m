@@ -1,35 +1,51 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "haansn08" <haansn08@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matrix-tuwunel: update config names to align with tuwunel 2.* config
-Date: Sun, 20 Dec 2026 17:10:24 +0000
-Message-ID: <600487.rc4994075069@nixpkgs.nixlore.dev>
-In-Reply-To: <600487.rc4984927044@nixpkgs.nixlore.dev>
-References: <600487@nixpkgs.nixlore.dev> <600487.rc4984927044@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fluux-messenger: 0.19.0 -> 0.19.1
+Date: Sun, 20 Dec 2026 17:10:37 +0000
+Message-ID: <605127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600487#discussion_r4994075069
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605127
+X-GitHub-Login: haansn08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/tuwunel.nix b/nixos/modules/services/matrix/tuwunel.nix
-> @@ -10,7 +10,67 @@ let
-> [...]
-> +      attrsToList renames
-> +    );
-> +  removeAttrsNested =
-> +    paths: attrs:
-> +    lib.filterAttrsRecursive (_: v: v != null) (
-> +      lib.mapAttrsRecursive (path: value: if builtins.elem path paths then null else value) attrs
-> +    );
-> +  configFile = format.generate "tuwunel.toml" (removeAttrsNested pathsToRemove cfg.settings);
+Upstream release: https://github.com/processone/fluux-messenger/releases/tag/v0.19.1
 
-I'm going to try to summarize this change proposals in my own words.  Please correct me if I'm wrong.
+## Things done
 
-The smaller diff from earlier used [`mkRenamedOptionsModule`](https://noogle.dev/f/lib/mkRenamedOptionModule/) to create a bunch of options under `settings` that have the **old** names, but are automatically copied to the **new** names when specified.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-The big diff directly above makes it so we remove the **old** names from the config.  Since the old config was just one level, we don't need anything recursive and can get away with just a `removeAttrs`.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Once both are applied, we are always left with a config in the new format (at least as far as the renamed options are concerned; there will likely be other options that weren't renamed).
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-I think this is an improvement.  I made the suggested changes to my repo, tested that passtru tests still pass, deployed to my aarch64 server, and manually checked that some old config names are being renamed and the ones that don't get renamed still work.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605127
+base-commit: 97da7a62e8e74e798596dfe0270bcdc4e6b7c645
