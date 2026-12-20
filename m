@@ -1,52 +1,33 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tsx: fix missing package.json
-Date: Sun, 20 Dec 2026 02:43:12 +0000
-Message-ID: <604914@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tsx: add install check running a TypeScript file
+Date: Sun, 20 Dec 2026 02:43:14 +0000
+Message-ID: <604914.patch.f64a152e8a32@nixpkgs.nixlore.dev>
+In-Reply-To: <604914@nixpkgs.nixlore.dev>
+References: <604914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604914/commits/f64a152e8a3230f62e3d6ae40303b11b973826d0
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220024312.7imTqBneL47El5hmFt0NsyrhLra9nbieySTbTXgH6Kw@z>
-
-Discovered in https://github.com/NixOS/nixpkgs/pull/604601
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604914
-base-commit: c512b88a28d4ace285f1ad885c08060fe5062882
+ pkgs/by-name/ts/tsx/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/ts/tsx/package.nix b/pkgs/by-name/ts/tsx/package.nix
+index 9205d0384402..ba4e441b8c2b 100644
+--- a/pkgs/by-name/ts/tsx/package.nix
++++ b/pkgs/by-name/ts/tsx/package.nix
+@@ -101,6 +101,10 @@ stdenv.mkDerivation (finalAttrs: {
+     versionCheckHook
+   ];
+   doInstallCheck = true;
++  # testing just `--version` misses a broken loader
++  postInstallCheck = ''
++    $out/bin/tsx -e 'enum E { A }'
++  '';
+ 
+   passthru.updateScript = nix-update-script { };
+ 
