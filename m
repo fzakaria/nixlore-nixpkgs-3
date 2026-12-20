@@ -1,106 +1,82 @@
 From: "lillecarl" <carl.andersson@dynamist.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] doc: render lib.modules
-Date: Sun, 20 Dec 2026 11:44:43 +0000
-Message-ID: <605042.patch.bf4b5d76e517@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] lib.modules.mkIf: document
+Date: Sun, 20 Dec 2026 11:44:44 +0000
+Message-ID: <605042.patch.d21a0252179a@nixpkgs.nixlore.dev>
 In-Reply-To: <605042@nixpkgs.nixlore.dev>
 References: <605042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605042/commits/bf4b5d76e51734b25eb12a2d100bda53d84e7b06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605042/commits/d21a0252179a4208a9ddfdb3fb3bf2966acd6ecc
 X-GitHub-Login: Lillecarl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/function-catalog.json | 56 ++++++++++++++++++++++++++++++++++++++-
- doc/redirects.json        |  3 +++
- 2 files changed, 58 insertions(+), 1 deletion(-)
+ lib/modules.nix | 44 ++++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 40 insertions(+), 4 deletions(-)
 
-diff --git a/doc/function-catalog.json b/doc/function-catalog.json
-index 84c965da2334..7dd165cd6f2e 100644
---- a/doc/function-catalog.json
-+++ b/doc/function-catalog.json
-@@ -10,6 +10,7 @@
-     { "id": "lists", "description": "list manipulation functions" },
-     { "id": "debug", "description": "debugging functions" },
-     { "id": "options", "description": "NixOS / nixpkgs option handling" },
-+    { "id": "modules", "description": "module system functions" },
-     { "id": "path", "description": "path functions" },
-     {
-       "id": "fetchers",
-@@ -123,6 +124,59 @@
-         "trace"
-       ]
-     },
--    { "path": "lib.options", "file": "lib/options.nix", "groups": ["options"] }
-+    { "path": "lib.options", "file": "lib/options.nix", "groups": ["options"] },
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 75c878f7358c..ee921b62be02 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -1730,19 +1730,55 @@ let
+     ) defsByAttr;
+ 
+   /**
+-    Properties.
++    Make a definition that applies only when `condition` is `true`.
++
++    The module system reads `condition` only after it collects all definitions.
++    Thus `condition` can use `config`, and a plain `if` cannot.
++    Refer to [Delaying Conditionals](https://nixos.org/manual/nixos/unstable/#sec-option-definitions-delaying-conditionals).
++
++    Use `mkIf` as `config`, on one attribute, or as the value of one option.
++    You can also use it as an item in `imports`.
++    If `condition` is `false`, the module system removes the definition and does not evaluate `content`.
++    The option keeps its other definitions, or its default.
++
++    `mkIf` has no `else`.
++    Use two `mkIf` items in [`mkMerge`](#function-library-lib.modules.mkMerge):
++
++    ```nix
++    mkMerge [ (mkIf cond a) (mkIf (!cond) b) ]
++    ```
++
++    Put `mkOverride` and `mkOrder` in `mkIf`, not around it: `mkIf cond (mkForce x)`.
+ 
+     # Inputs
+ 
+     `condition`
+ 
+-    : 1\. Function argument
++    : A Boolean. Any other value causes an error.
+ 
+     `content`
+ 
+-    : 2\. Function argument
+-  */
++    : The definition that applies when `condition` is `true`.
+ 
++    # Type
++
++    ```
++    mkIf :: Bool -> a -> AttrSet
++    ```
++
++    # Examples
++    :::{.example}
++    ## `lib.modules.mkIf` usage example
++
++    ```nix
++    { config, lib, ... }:
 +    {
-+      "path": "lib.modules",
-+      "file": "lib/modules.nix",
-+      "groups": ["modules"],
-+      "mode": "deep",
-+      "include": [
-+        "defaultOrderPriority",
-+        "defaultOverridePriority",
-+        "doRename",
-+        "evalModules",
-+        "evalOptionValue",
-+        "filterOverrides",
-+        "filterOverrides'",
-+        "fixMergeModules",
-+        "fixupOptionType",
-+        "importApply",
-+        "importJSON",
-+        "importTOML",
-+        "mapAttrsOfSubmodule",
-+        "mapDefinitionValue",
-+        "mergeAttrDefinitionsWithPrio",
-+        "mergeDefinitions",
-+        "mergeOptionDecls",
-+        "mkAfter",
-+        "mkAliasAndWrapDefinitions",
-+        "mkAliasAndWrapDefsWithPriority",
-+        "mkAliasDefinitions",
-+        "mkAliasIfDef",
-+        "mkAliasOptionModule",
-+        "mkAliasOptionModuleMD",
-+        "mkAssert",
-+        "mkBefore",
-+        "mkChangedOptionModule",
-+        "mkDefault",
-+        "mkDefinition",
-+        "mkDerivedConfig",
-+        "mkFixStrictness",
-+        "mkForce",
-+        "mkIf",
-+        "mkImageMediaOverride",
-+        "mkMerge",
-+        "mkMergedOptionModule",
-+        "mkOptionDefault",
-+        "mkOrder",
-+        "mkOverride",
-+        "mkRemovedOptionModule",
-+        "mkRenamedOptionModule",
-+        "mkRenamedOptionModuleWith",
-+        "mkVMOverride",
-+        "setDefaultModuleLocation",
-+        "sortProperties"
-+      ]
++      networking.firewall.allowedTCPPorts = lib.mkIf config.services.nginx.enable [ 80 443 ];
 +    }
-   ]
- }
-diff --git a/doc/redirects.json b/doc/redirects.json
-index 65a3ab07ac93..491f7333e474 100644
---- a/doc/redirects.json
-+++ b/doc/redirects.json
-@@ -768,6 +768,9 @@
-   "sec-functions-library-options": [
-     "index.html#sec-functions-library-options"
-   ],
-+  "sec-functions-library-modules": [
-+    "index.html#sec-functions-library-modules"
-+  ],
-   "sec-functions-library-path": [
-     "index.html#sec-functions-library-path"
-   ],
++    ```
++
++    :::
++  */
+   mkIf = condition: content: {
+     _type = "if";
+     inherit condition content;
