@@ -1,57 +1,48 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] top-level/release-haskell: add mergeable-next / maintained-next jobsets
-Date: Sun, 20 Dec 2026 13:05:34 +0000
-Message-ID: <605061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] top-level/release-haskell: clean up
+Date: Sun, 20 Dec 2026 13:05:35 +0000
+Message-ID: <605061.patch.5eb19a499c5f@nixpkgs.nixlore.dev>
+In-Reply-To: <605061@nixpkgs.nixlore.dev>
+References: <605061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605061/commits/5eb19a499c5fcb37ae0b04b601abda7bdb399c8f
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows us to track progress for the *next* GHC major version, *before* we make the switch in a haskell-updates PR. This should reduce the time need to get a bump of the default GHC version into a mergeable state.
+ghc-tags seems to build fine for GHC 9.14 now.
 
-My goal is to prevent last cycle's "we need more than 6 months to update the default GHC version" from happening again.
-
-Side note: Current state of `mergeable-next` is quite well after my latest push to `haskell-updates`, which included a few jailbreaks. The only package that is still broken is `cachix`, via `hnix-store-core`. It gives me this error:
-```
-ghc-9.14.2: ^^ Could not load 'dependentzmsumzmtemplatezm0zi2zi0zi2zmDEL9ueIGGH26KXcT0nbScZZ_DataziGADTziCompareziTH_zdfDeriveGEQNamezuzdcderiveGEq_closure', dependency unresolved. See top entry above. You might consider using --optimistic-linking
-
-<no location info>: error:
-
-GHC.ByteCode.Linker.lookupCE
-During interactive linking, GHCi couldn't find the following symbol:
-  closure:$fDeriveGEQName_$cderiveGEq
-This may be due to you not asking GHCi to load extra object files,
-archives or DLLs needed by your current session.  Restart GHCi, specifying
-the missing library using the -L/path/to/object/dir and -lmissinglibname
-flags, or simply by naming the relevant files on the GHCi command line.
-Alternatively, this link failure might indicate a bug in GHCi.
-If you suspect the latter, please report this as a GHC bug:
-  https://www.haskell.org/ghc/reportabug
-```
-Did not have the time to look into that, though.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+cabal-install won't build for older GHCs, because Cabal 3.18 is
+incompatible with the bundled process library.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605061
-base-commit: a6c80da80e7601c5cc499c95b66cd920743e865d
+ pkgs/top-level/release-haskell.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index ddbe7b1059ef..e1554308b67b 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -515,6 +515,9 @@ let
+         # of core packages, it is not always reasonable to get cabal-install to
+         # work with older compilers.
+         compilerNames.ghc948
++        compilerNames.ghc967
++        compilerNames.ghc984
++        compilerNames.ghc9103
+       ] released;
+       Cabal_3_10_3_0 = lib.subtractLists [
+         # time < 1.13 conflicts with time == 1.14.* || == 1.15.*
+@@ -568,10 +571,7 @@ let
+       ghc-lib-parser = released;
+       ghc-lib-parser-ex = released;
+       ghc-source-gen = released;
+-      ghc-tags = lib.subtractLists [
+-        # https://github.com/arybczak/ghc-tags/pull/31
+-        compilerNames.ghc9142
+-      ] released;
++      ghc-tags = released;
+       hashable = released;
+       primitive = released;
+       scrod = [
