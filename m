@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.pcsx-rearmed: 0-unstable-2026-12-07 -> 0-unstable-2026-12-14
-Date: Sun, 20 Dec 2026 16:34:55 +0000
-Message-ID: <604729.c7890400279@nixpkgs.nixlore.dev>
-In-Reply-To: <604729@nixpkgs.nixlore.dev>
-References: <604729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.stella: 0-unstable-2026-12-08 -> 0-unstable-2026-12-19
+Date: Sun, 20 Dec 2026 16:34:59 +0000
+Message-ID: <604778.c7890401332@nixpkgs.nixlore.dev>
+In-Reply-To: <604778@nixpkgs.nixlore.dev>
+References: <604778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604729#issuecomment-7890400279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604778#issuecomment-7890401332
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
