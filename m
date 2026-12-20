@@ -1,66 +1,53 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pikepdf: 10.18.4 -> 10.18.5
-Date: Sun, 20 Dec 2026 02:04:09 +0000
-Message-ID: <604906.patch.1dc530e58e77@nixpkgs.nixlore.dev>
-In-Reply-To: <604906@nixpkgs.nixlore.dev>
-References: <604906@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/immich: introduce option to include FUTO backups related packages
+Date: Sun, 20 Dec 2026 02:00:35 +0000
+Message-ID: <604904.patch.21d20619ce7d@nixpkgs.nixlore.dev>
+In-Reply-To: <604904@nixpkgs.nixlore.dev>
+References: <604904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604906/commits/1dc530e58e779bae0cf7d8f2a75f997f53adc7b5
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604904/commits/21d20619ce7d6d5cf9fe6379a30073221d606833
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pikepdf/pikepdf/compare/v10.18.4...v10.18.5
-
-Changelog: https://github.com/pikepdf/pikepdf/blob/v10.18.5/docs/releasenotes/version10.md
 ---
- .../python-modules/pikepdf/default.nix         | 18 ++----------------
- 1 file changed, 2 insertions(+), 16 deletions(-)
+ nixos/modules/services/web-apps/immich.nix | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
-index 481427db7346..db94de0ff9fd 100644
---- a/pkgs/development/python-modules/pikepdf/default.nix
-+++ b/pkgs/development/python-modules/pikepdf/default.nix
-@@ -5,7 +5,6 @@
-   clang-tools,
-   cmake,
-   fetchFromGitHub,
--  fetchpatch,
-   fonttools,
-   hypothesis,
-   jbig2dec,
-@@ -27,30 +26,17 @@
+diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
+index 67d0be54b965..e3a6277038d6 100644
+--- a/nixos/modules/services/web-apps/immich.nix
++++ b/nixos/modules/services/web-apps/immich.nix
+@@ -196,6 +196,10 @@ in
+       description = "The group immich should run as.";
+     };
  
- buildPythonPackage (finalAttrs: {
-   pname = "pikepdf";
--  version = "10.18.4";
-+  version = "10.18.5";
-   pyproject = true;
++    futo-backups = {
++      enable = mkEnableOption "Include FUTO Backups-required packages";
++    };
++
+     settings = mkOption {
+       default = null;
+       description = ''
+@@ -463,7 +467,18 @@ in
+         # gzip and pg_dumpall are used by the backup service
+         pkgs.gzip
+         cfg.database.package
+-      ];
++      ]
++      ++ (
++        if cfg.futo-backups.enable then
++          [
++            pkgs.futo-restic
++            pkgs.futo-restic-proxy
++          ]
++        else
++          [
++            pkgs.restic
++          ]
++      );
  
-   src = fetchFromGitHub {
-     owner = "pikepdf";
-     repo = "pikepdf";
-     tag = "v${finalAttrs.version}";
--    # The content of .git_archival.txt is substituted upon tarball creation,
--    # which creates indeterminism if master no longer points to the tag.
--    # See https://github.com/jbarlow83/OCRmyPDF/issues/841
--    postFetch = ''
--      rm "$out/.git_archival.txt"
--    '';
--    hash = "sha256-X2M9ph3UbdrAvIxW2nec2PIbFQzPESvNLZgtIMsl/K4=";
-+    hash = "sha256-defwSQATdbyiPV0HLHtF2sH9OIoffvLC9zf/NJKbNMc=";
-   };
+       preStart = mkIf (cfg.settings != null) secretsReplacement.script;
  
-   patches = [
--    # https://github.com/pikepdf/pikepdf/issues/773
--    (fetchpatch {
--      name = "qpdf-12.4.3-compat.patch";
--      url = "https://github.com/pikepdf/pikepdf/commit/e4424cf7975fc407f4c5baaae6e55d62d11cc3d2.patch";
--      excludes = [ "docs/releasenotes/version10.md" ];
--      hash = "sha256-r4v2FF/BDgigpV947hYXky0LIn7HaHKghObux/mdpLA=";
--    })
-     (replaceVars ./paths.patch {
-       jbig2dec = lib.getExe' jbig2dec "jbig2dec";
-       mutool =
