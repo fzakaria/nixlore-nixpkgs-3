@@ -9,7 +9,7 @@ X-GitHub-Login: adam-stamand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220045530.FHOnkpzm4uPrucsBA3pSdJgOG1M-PWxORVBENV62Z20@z>
+Message-ID: <20261220045530.1k-WwaoSAFOCqawRBE1FVBRlmCqffSKl5uFXnG_0CL0@z>
 
 Release: https://github.com/Xilinx/bootgen/releases/tag/xilinx_v2026.2
 
@@ -26,7 +26,7 @@ Release: https://github.com/Xilinx/bootgen/releases/tag/xilinx_v2026.2
   - [x] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
