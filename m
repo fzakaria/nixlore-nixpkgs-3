@@ -1,104 +1,56 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: 9.20.31 -> 9.20.32
-Date: Sun, 20 Dec 2026 23:28:56 +0000
-Message-ID: <605114.r6433160055@nixpkgs.nixlore.dev>
-In-Reply-To: <605114@nixpkgs.nixlore.dev>
-References: <605114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] md-tui: 0.11.2 -> 0.12.0
+Date: Sun, 20 Dec 2026 16:09:27 +0000
+Message-ID: <605108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605114#pullrequestreview-6433160055
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605108
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220160927.nT-Q6XrVUIuP2sLi3Qhf7nnc7sFt78wo4-_5d1417NM@z>
 
-Approved.
 
-Tested manually, looks good, and:
+Diff: https://github.com/henriklovhaug/md-tui/compare/v0.11.2...v0.12.0
+Changelog: https://github.com/henriklovhaug/md-tui/blob/v0.12.0/CHANGELOG.md
 
-## `nixpkgs-review` result
+cc @0x61nas
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 605114 --additional-package nixosTests.bind`
-Commit: `12e4479f939ba73237e297090e08d47d12b04380`
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ⏩ 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  ✅ 3 tests built:
-
-- nixosTests.bind
-- nixosTests.simple-container
-- nixosTests.simple-vm
-
-  ✅ 62 packages built:
-
-- acme-sh
-- asn
-- autofs5
-- bash-snippets
-- bind (dnsutils, host)
-- bulky
-- cinnamon
-- cinnamon-gsettings-overrides
-- cinnamon-screensaver
-- cinnamon-session
-- clockenstein
-- dig
-- dwm-status
-- freeipa
-- hw-probe
-- hypnotix
-- inxi
-- lbd
-- librenms
-- monitoring-plugins
-- nagiosPlugins.check_ssl_cert
-- nagiosPlugins.check_wmi_plus
-- nemo
-- nemo-fileroller
-- nemo-preview
-- nemo-python
-- nemo-with-extensions
-- nsdiff (perl5Packages.nsdiff, perlPackages.nsdiff)
-- pihole
-- pihole-web
-- pix
-- python313Packages.pydig
-- python313Packages.python-xapp
-- python313Packages.sss
-- python314Packages.pydig
-- python314Packages.python-xapp
-- python314Packages.sss
-- sssd
-- sticky
-- superlight
-- tests.testers.lycheeLinkCheck.network
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
-- tests.trivial-builders.references
-- testssl
-- themechanger
-- timeshift
-- timeshift-minimal
-- timeshift-unwrapped
-- twa
-- unfold
-- velocitty
-- warpinator
-- wsl-vpnkit
-- xapp
-- xapp-thumbnailers
-- xdg-desktop-portal-xapp
-- xed-editor
-- xepub
-- xfce4-settings
-- xreader
-- xviewer
-
-Reviewed-by: bartoostveen <bartoostveen@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/605108
+base-commit: 3c416d92f747f6122584cfe37e4f443e05a45edf
