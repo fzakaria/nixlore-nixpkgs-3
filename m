@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.dolphin: 0-unstable-2026-12-03 -> 0-unstable-2026-12-13
-Date: Sun, 20 Dec 2026 16:34:42 +0000
-Message-ID: <604214.c7890396969@nixpkgs.nixlore.dev>
-In-Reply-To: <604214@nixpkgs.nixlore.dev>
-References: <604214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unciv: 5.0.6 -> 5.0.7
+Date: Sun, 20 Dec 2026 16:34:43 +0000
+Message-ID: <604218.c7890397228@nixpkgs.nixlore.dev>
+In-Reply-To: <604218@nixpkgs.nixlore.dev>
+References: <604218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604214#issuecomment-7890396969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604218#issuecomment-7890397228
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
