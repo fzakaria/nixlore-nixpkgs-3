@@ -1,51 +1,43 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wlr-utils: 1.12.1 -> 1.12.2
-Date: Sun, 20 Dec 2026 14:04:08 +0000
-Message-ID: <605073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wlr-utils: 1.12.1 -> 1.12.2
+Date: Sun, 20 Dec 2026 14:04:09 +0000
+Message-ID: <605073.patch.bd7a855ed546@nixpkgs.nixlore.dev>
+In-Reply-To: <605073@nixpkgs.nixlore.dev>
+References: <605073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605073/commits/bd7a855ed54639b46490fda59159c7ce7b46d5ba
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/sjourdois/wlr-utils/blob/v1.12.2/CHANGELOG.md
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605073
-base-commit: 52c0b27b4d30b47b50211b8bab242dbd3c249011
+ pkgs/by-name/wl/wlr-utils/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/wl/wlr-utils/package.nix b/pkgs/by-name/wl/wlr-utils/package.nix
+index 39cad28ada6c..419b651b99de 100644
+--- a/pkgs/by-name/wl/wlr-utils/package.nix
++++ b/pkgs/by-name/wl/wlr-utils/package.nix
+@@ -16,16 +16,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "wlr-utils";
+-  version = "1.12.1";
++  version = "1.12.2";
+ 
+   src = fetchFromGitHub {
+     owner = "sjourdois";
+     repo = "wlr-utils";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-PdHaeG3rTSfWbCIBw13KtQ7xRH2gY23G7UK8xe3oJ3c=";
++    hash = "sha256-TGQldZrbe3BvUqHzqA06TyRLXg+VjTgobPqHnX2pnSw=";
+   };
+ 
+-  cargoHash = "sha256-EHVwWusFsNZMShtI9nZIwolUsQjcbFue3lngPWcNr6k=";
++  cargoHash = "sha256-KbEbNFnHadIWlBAVhQHmpaEWzg1xTdZ7H/XQE/Sy0ys=";
+ 
+   nativeBuildInputs = [
+     pkg-config
