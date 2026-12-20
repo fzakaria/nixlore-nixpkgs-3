@@ -1,27 +1,51 @@
-From: "adam-stamand" <adam-stamand@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xilinx-bootgen: xilinx_v2024.2 -> xilinx_v2026.2
-Date: Sun, 20 Dec 2026 18:24:37 +0000
-Message-ID: <604940.rc4994374304@nixpkgs.nixlore.dev>
-In-Reply-To: <604940.rc4994170937@nixpkgs.nixlore.dev>
-References: <604940@nixpkgs.nixlore.dev> <604940.rc4994170937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] papirus-icon-theme: don't propagate icon theme dev outputs
+Date: Sun, 20 Dec 2026 18:00:18 +0000
+Message-ID: <605144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604940#discussion_r4994374304
-X-GitHub-Login: adam-stamand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605144
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220180018.2fpFGQPSqHNhBxyONbtwOoCC4iZyRvboB8K6_dhLTMk@z>
 
-> diff --git a/pkgs/by-name/xi/xilinx-bootgen/package.nix b/pkgs/by-name/xi/xilinx-bootgen/package.nix
-> @@ -8,27 +8,27 @@
-> [...]
-> +    hash = "sha256-OWevI0fckwRmEnezKIbPu9gR1Ku2aVgZeyItehnEQ3g=";
->    };
->  
->    buildInputs = [ openssl ];
->  
->    enableParallelBuilding = true;
->  
->    installPhase = ''
+Move the theme deps from `propagatedBuildInputs` to `buildInputs`, so that their dev outputs don't pollute the final closure. Reduces closure size 987.7 MiB -> 626.3 MiB.
 
-Good call out, done!
+## Things done
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605144
+base-commit: 5d2624f5affbca892ebdf35c43b809334de501ee
