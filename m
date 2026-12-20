@@ -1,47 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] process-compose: 1.124.0 -> 1.130.0
-Date: Sun, 20 Dec 2026 02:53:24 +0000
-Message-ID: <604919.patch.0e049108c839@nixpkgs.nixlore.dev>
-In-Reply-To: <604919@nixpkgs.nixlore.dev>
-References: <604919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] futo-restic-proxy, futo-restic: init; nixos/immich: Option to include FUTO Restic backups packages
+Date: Sun, 20 Dec 2026 02:54:17 +0000
+Message-ID: <604904.rc4991098921@nixpkgs.nixlore.dev>
+In-Reply-To: <604904.rc4990955465@nixpkgs.nixlore.dev>
+References: <604904@nixpkgs.nixlore.dev> <604904.rc4990955465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604919/commits/0e049108c83979fd70dec9ad580e8eaad9a488ce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604904#discussion_r4991098921
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/process-compose/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/re/restic/futo-restic.nix b/pkgs/by-name/re/restic/futo-restic.nix
+> @@ -0,0 +1,16 @@
+> +{
+> +  fetchFromGitHub,
+> +  lib,
+> +  restic,
+> +  ...
+> +}:
+> +restic.overrideAttrs (_: {
 
-diff --git a/pkgs/by-name/pr/process-compose/package.nix b/pkgs/by-name/pr/process-compose/package.nix
-index 95074aa6341e..1e7ad7918c5a 100644
---- a/pkgs/by-name/pr/process-compose/package.nix
-+++ b/pkgs/by-name/pr/process-compose/package.nix
-@@ -10,13 +10,13 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "process-compose";
--  version = "1.124.0";
-+  version = "1.130.0";
- 
-   src = fetchFromGitHub {
-     owner = "F1bonacc1";
-     repo = "process-compose";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-o7uTJqEj0rI2xHGsTmK+wdmL/Z1jNokSSRDAesNbL1Y=";
-+    hash = "sha256-gVcSEKtTeIuxzxVIyR/3XmOFcFUIkMlJjZfMOUTEDqo=";
- 
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-@@ -46,7 +46,7 @@ buildGoModule (finalAttrs: {
-     installShellFiles
-   ];
- 
--  vendorHash = "sha256-Je5L5/Yrss/mfwMty0PdWZChTIue24u447zGConInAA=";
-+  vendorHash = "sha256-vRbn+0VWfAde/MwyHb1bkjgm4edaAGKtoW5L+6YTCus=";
- 
-   doCheck = false;
- 
+resolved, i repeated the pattern from forgejo.
