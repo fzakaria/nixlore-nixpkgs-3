@@ -1,594 +1,111 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tracking: invalid unstable version scheme
-Date: Tue, 14 Jul 2026 15:16:03 +0000
-Message-ID: <541820.c4970825012@nixpkgs.nixlore.dev>
-In-Reply-To: <541820@nixpkgs.nixlore.dev>
-References: <541820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-providers.buildkite_buildkite: 1.50.0 -> 1.54.0
+Date: Sun, 20 Dec 2026 02:03:53 +0000
+Message-ID: <604905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/541820#issuecomment-4970825012
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604905
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260714151603.sAlslnAXIwmGLIIhIMZ0ixbbfmrismn9joYAf6QsA4Y@z>
 
-- [x] acme #541866
-- [x] ams #541876
-- [x] ananicy #541881
-- [x] apacheHttpdPackages.mod_mbtiles #546849
-- [x] apg #541905
-- [x] arc_unpacker #546836
-- [x] ardopc #546478
-- [x] arftracksat #541972
-- [x] aritim-dark #541971
-- [x] armitage #541973
-- [x] as-tree #542399
-- [x] ath9k-htc-blobless-firmware-unstable #546851
-- [x] ayu-theme-gtk
-- [ ] azure-sdk-for-cpp.c-shared-utility #546852
-- [x] basiliskii #546855
-- [x] beam27Packages.webdriver
-- [x] bean-add #542405
-- [x] bfetch #541865
-- [x] bfscripts #546858
-- [x] bicgl #542408
-- [x] bioawk #546472
-- [x] blobs_gg #546870
-- [x] bookworm #542412
-- [x] bootil #546476
-- [x] bosun #542416
-- [x] brise #546872
-- [x] bsp-layout #542417
-- [x] buck2
-- [x] bwa-mem2 #546875
-- [x] byzanz #546483
-- [x] cambrinary #542421
-- [x] carps-cups #546820
-- [x] cc-token #542743
-- [x] ccemux #546877
-- [ ] celeste-classic
-- [x] chez-racket #546879
-- [x] clipnotify #542744
-- [x] comfortaa #546831
-- [x] conglomerate #546880
-- [x] cooper-hewitt #546485
-- [x] coreboot-configurator #546884
-- [x] courier-prime #546504
-- [x] crackle #546473
-- [x] crimson-pro #546887
-- [x] crowbar #546888
-- [x] ctx #546892
-- [x] culvert #546895
-- [x] cutterPlugins.sigdb #546896
-- [x] cwiid
-- [x] cyclone #546899
-- [x] dab_lib #546905
-- [x] damon #546908
-- [x] dasher #546910
-- [x] datalad-gooey #546911
-- [x] dbus-test-runner #546912
-- [x] deadbeefPlugins.lyricbar #546913
-- [x] deadbeefPlugins.musical-spectrum #546914
-- [x] deadbeefPlugins.playlist-manager #546916
-- [x] decoder #546917
-- [x] dee #546918
-- [x] devd #546919
-- [x] devmem2
-- [x] dia #545336
-- [x] dialogbox #546920
-- [x] diopser #546922
-- [x] disk_indicator #546923
-- [x] dmsdos #546924
-- [x] docker-gc #546926
-- [x] dockfmt #546927
-- [x] dockstarter #546928
-- [x] doom-bcc #546929
-- [x] drone-runner-exec #543796
-- [x] drone-runner-ssh #543800
-- [x] duckling-proxy #546931
-- [x] dvtm-unstable #546933
-- [x] dwt1-shell-color-scripts #546936
-- [x] edac-utils #547233
-- [x] edit #547240
-- [x] ekam #547251
-- [ ] email #547249
-- [x] emscriptenPackages.xmlmirror #547253
-- [x] emu2 #547256
-- [x] enblend-enfuse #547260
-- [x] evhz #546499
-- [x] faq #545796
-- [x] fasd #553114
-- [x] fetchutils #541898
-- [x] fffuu #553117
-- [x] filegive #553118
-- [x] finalfrontier #553121
-- [x] fish-irssi #543813
-- [x] footswitch #553124
-- [x] freqtweak #553131
-- [x] freshrss-extensions.demo #553140
-- [x] freshrss-extensions.title-wrap #553140
-- [x] freshrss-extensions.unsafe-auto-login #553140
-- [x] freshrss-extensions.youtube #553140
-- [x] frogatto #555346
-- [x] fusee-nano #543810
-- [x] fverb #553133
-- [x] gambit-unstable #553149
-- [ ] gawkextlib.abort #553154
-- [x] gbforth #553157
-- [x] gerbil-unstable #553162
-- [x] ghidra-extensions.ghidraninja-ghidra-scripts #553164
-- [x] gimp2Plugins.farbfeld #561125
-- [x] gimp2Plugins.gimplensfun #561125
-- [x] gimp2Plugins.texturize #561125
-- [x] git-appraise #553168
-- [x] git-fire #553172
-- [x] gl-gsync-demo #555217
-- [x] glabels-qt #555360
-- [x] gladtex #546510
-- [x] glow-lang #555540
-- [x] glpaper #555541
-- [x] gmad #561642
-- [x] gnome-inform7 #555545
-- [x] gnome2.gtkglext
-- [x] gnomeExtensions.argos
-- [x] gnomeExtensions.drop-down-terminal
-- [x] gnomeExtensions.sound-output-device-chooser
-- [x] gnomeExtensions.tilingnome
-- [x] gnomeExtensions.window-corner-preview
-- [x] gnomecast #555547
-- [x] gnuradioPackages.fosphor #555550
-- [x] go-autoconfig #555553
-- [x] go-bindata-assetfs #555554
-- [x] go-check #555555
-- [x] go-neb
-- [x] go-outline #555562
-- [x] go-sct #555568
-- [x] golint #555569
-- [x] goofys #555572
-- [x] gpm #555577
-- [x] grpc-health-check #555580
-- [x] gsmlib #555582
-- [x] gst_all_1.icamerasrc-ipu6 #555584
-- [x] guile-commonmark #555587
-- [x] guile-xcb #555591
-- [x] gx-go #555593
-- [x] handlr #558546
-- [x] hash_extender #558547
-- [x] haskellPackages.hoogle #558552
-- [x] haskellPackages.leveldb-haskell #558557
-- [x] haste-server #558563
-- [x] hdl-dump #558574
-- [x] hecate #545807
-- [x] herqq #558585
-- [x] hidrd #561090
-- [x] hub #558591
-- [x] hypr #558300
-- [x] i3-auto-layout #561092
-- [x] i3-cycle-focus #561093
-- [x] i3-layout-manager #561094
-- [x] i3-swallow #561095
-- [x] i3lock-fancy #561098
-- [x] i3lock-fancy-rapid #561099
-- [x] iannix #561101
-- [x] ibus-engines.cangjie #561108
-- [ ] ifupdown-ng #536753
-- [x] imnodes #561110
-- [x] in-formant #561111
-- [x] inav-blackbox-tools #561114
-- [x] indradb-client #561116
-- [x] inkscape-extensions.applytransforms #561118
-- [x] inkscape-extensions.hexmap #561120
-- [x] intel-llvm
-- [x] ion #545799
-- [x] ioq3-scion #555343
-- [x] ios-safari-remote-debug #561122
-- [x] iotools #545800
-- [x] ipu6-camera-bins #561643
-- [x] ipu6-camera-hal #561648
-- [ ] ivsc-firmware
-- [x] jabcode #561654
-- [x] jack-autoconnect #567252
-- [x] jack-passthrough #537629
-- [x] jackline #567253
-- [x] joomscan #543076
-- [x] jpegexiforient #565844
-- [x] jpegrescan #564610
-- [ ] jtdx #565856
-- [x] justify #545792
-- [x] kbdd #564613
-- [x] kepler
-- [x] kerf #565849
-- [x] keyleds #565928
-- [x] keym #570180
-- [x] kjv #545782
-- [x] kmscube #565846
-- [x] kxstitch #565847
-- [x] l2md #565848
-- [x] lalezar-fonts #570179
-- [x] lamb #570178
-- [x] ldapvi #565851
-- [x] lemon #546488
-- [x] lemonade #570159
-- [x] lemonbar-xft #570157
-- [x] lerpn #565572
-- [x] lguf-brightness #565573
-- [x] libgumath #570156
-- [x] libndtypes #565853
-- [x] libnixxml #565855
-- [x] libnut #565577
-- [x] libsForQt5.qmltermwidget #570155
-- [x] libsForQt5.qtfeedback #570155
-- [x] libsForQt5.qtpim #570155
-- [x] libsForQt5.qtstyleplugins #563212
-- [x] libstrangle #565576
-- [x] libunity #565584
-- [x] libusbgx #565854
-- [x] libuvc
-- [x] libvdwxc
-- [x] libyafaray
-- [ ] libykclient
-- [ ] lightum
-- [x] linja-pi-pu-lukin
-- [ ] linthesia
-- [x] linuxKernel.packages.linux_5_10.bbswitch
-- [x] linuxKernel.packages.linux_5_10.fanout
-- [x] linuxKernel.packages.linux_5_10.gcadapter-oc-kmod
-- [x] linuxKernel.packages.linux_5_10.ipu6-drivers
-- [x] linuxKernel.packages.linux_5_10.it87
-- [x] linuxKernel.packages.linux_5_10.ithc
-- [x] linuxKernel.packages.linux_5_10.ivsc-driver
-- [x] linuxKernel.packages.linux_5_10.mba6x_bl
-- [x] linuxKernel.packages.linux_5_10.nxp-pn5xx
-- [x] linuxKernel.packages.linux_5_10.rtw89
-- [x] linuxKernel.packages.linux_5_10.sheep-net #546855
-- [x] linuxKernel.packages.linux_5_10.vendor-reset
-- [x] linuxKernel.packages.linux_5_10.zenpower
-- [ ] linx-server
-- [ ] livedl
-- [ ] lssecret
-- [ ] lua51Packages.ljsyscall
-- [ ] lua51Packages.lua-pam
-- [x] lua51Packages.luarocks-nix
-- [x] lukesmithxyz-bible-kjv #554858
-- [x] lukesmithxyz-st #554857
-- [x] lwc #545804
-- [x] m2libc #567255
-- [ ] manga-cli
-- [x] mar1d #567257
-- [x] maxfetch #567258
-- [x] mdctags #567260
-- [x] meh #545788
-- [x] meslo-lgs-nf #567261
-- [x] minc_widgets #567262
-- [x] mio #567263
-- [x] mjpg-streamer #567266
-- [x] mlxbf-bootctl #567268
-- [x] mmh #567272
-- [ ] modd #567275
-- [ ] models-dev
-- [x] moka-icon-theme #567279
-- [x] molly-brown #567280
-- [x] mons #567281
-- [x] mpd-touch-screen-gui #567283
-- [ ] mplus-outline-fonts.githubRelease #567285
-- [x] mpvScripts.youtube-chat #567287
-- [x] mro-unicode #567291
-- [x] mswatch #567293
-- [x] multipart-parser-c #567299
-- [x] muso #567300
-- [ ] nanotts
-- [ ] naproche
-- [ ] nasmfmt
-- [ ] ncdns
-- [ ] networkd-notify
-- [ ] ngadmin #604474
-- [x] nim-atlas
-- [ ] nix-tour
-- [ ] non
-- [x] nsf-ordlista
-- [x] numix-gtk-theme
-- [ ] numworks-udev-rules
-- [ ] nvibrant
-- [ ] obconf
-- [x] obs-studio-plugins.wlrobs
-- [ ] ocamlPackages.bistro
-- [ ] ocamlPackages.cooltt
-- [ ] ocamlPackages.flex
-- [ ] ocamlPackages.fontconfig
-- [ ] ocamlPackages.rebez
-- [ ] ocamlPackages.telegraml
-- [ ] odroid-xu3-bootloader
-- [ ] ofono-phonesim
-- [x] oh-my-fish #543815
-- [ ] open-music-kontrollers.jit
-- [ ] openbrf #604478
-- [x] opensoldat #546497
-- [ ] openspin
-- [ ] openvpn_learnaddress
-- [x] openwith
-- [ ] opkg-utils
-- [ ] orca-c
-- [ ] osx-cpu-temp #604479
-- [ ] pan-bindings
-- [ ] paper-icon-theme
-- [x] pdfmm #545817
-- [ ] perf-tools
-- [ ] persistent-evdev
-- [ ] pflask
-- [ ] pgmanage
-- [ ] photon-rss
-- [ ] picoprobe-udev-rules
-- [x] pidginPackages.purple-discord
-- [x] pidginPackages.purple-googlechat
-- [x] pidginPackages.purple-xmpp-http-upload
-- [x] piglit
-- [ ] play-with-mpv
-- [ ] pms
-- [ ] pngloss
-- [x] polar
-- [x] ponysay #545791
-- [x] postgresql14Packages.pg_similarity
-- [ ] potreeconverter
-- [ ] powerline-fonts
-- [x] precice-config-visualizer
-- [ ] primus-lib #604481
-- [ ] prometheus-fritzbox-exporter
-- [ ] prometheus-idrac-exporter
-- [ ] prometheus-siebenmann-zfs-exporter
-- [x] prosody-filer
-- [ ] ps2client
-- [x] pulseaudio-dlna
-- [x] pup #545795
-- [x] python313Packages.aioprometheus #546859
-- [x] python313Packages.amqtt
-- [x] python313Packages.changefinder #541974
-- [x] python313Packages.clip #550017
-- [ ] python313Packages.cocotb-bus
-- [x] python313Packages.contexttimer #541981
-- [ ] python313Packages.dasbus
-- [ ] python313Packages.gps3
-- [ ] python313Packages.gyp
-- [x] python313Packages.june-analytics-python #541987
-- [x] python313Packages.mediafire-dl
-- [ ] python313Packages.mkdocs-linkcheck
-- [ ] python313Packages.muscima
-- [ ] python313Packages.nix-kernel #604880
-- [x] python313Packages.opensfm #436700
-- [ ] python313Packages.osc-diagram
-- [ ] python313Packages.oscscreen
-- [ ] python313Packages.ovmfvartool
-- [ ] python313Packages.oyaml
-- [x] python313Packages.paranoid-crypto
-- [ ] python313Packages.polarizationsolver
-- [ ] python313Packages.pybluez
-- [ ] python313Packages.pydes
-- [ ] python313Packages.pylibjpeg-data
-- [ ] python313Packages.pymumble
-- [x] python313Packages.pysim
-- [ ] python313Packages.pyspinel
-- [ ] python313Packages.python-mapnik
-- [ ] python313Packages.pytikz-allefeld
-- [ ] python313Packages.radicale-infcloud
-- [ ] python313Packages.rumps
-- [x] python313Packages.serializable
-- [x] python313Packages.soapysdr #546964
-- [ ] python313Packages.sphinx-fortran
-- [ ] python313Packages.tree-sitter-grammars.tree-sitter-adl
-- [ ] python313Packages.typechecks
-- [x] python313Packages.vqgan-jax #550012
-- [x] python313Packages.yaswfp #543069
-- [ ] qboot
-- [ ] qdjango
-- [x] qgo
-- [ ] qmarkdowntextedit
-- [ ] qremotecontrol-server
-- [ ] qscreenshot
-- [ ] qt-box-editor
-- [ ] quake3hires
-- [x] quark #555199
-- [ ] quintom-cursor-theme
-- [x] rapidsvn
-- [ ] raspberrypi-armstubs
-- [x] rc #545794
-- [ ] recastnavigation
-- [x] redprl
-- [x] remarkable-mouse
-- [ ] remontoire
-- [ ] reredirect
-- [ ] rkdeveloptool #462998
-- [ ] rkdeveloptool-pine64 #462998
-- [x] rocmPackages.mscclpp #572001
-- [ ] rootbar
-- [ ] rose-pine-icon-theme
-- [ ] rspamd-trainer
-- [ ] rxvt-unicode-plugins.perl
-- [ ] rxvt-unicode-plugins.theme-switch
-- [x] salut #543822
-- [ ] scala-runners
-- [x] scion-apps #552735
-- [ ] selectdefaultapplication
-- [ ] sgp4
-- [x] shellnoob #558623
-- [ ] shrikhand
-- [x] sierra-gtk-theme
-- [ ] sigutils
-- [ ] sixpair
-- [ ] sks
-- [ ] skydns
-- [x] sleek-grub-theme #543819
-- [ ] smartcrop
-- [x] smpeg2 #563215
-- [ ] smuxi
-- [ ] snet
-- [ ] soil
-- [x] sony-dump
-- [ ] soundfont-ydp-grand
-- [x] sox #541888
-- [ ] sparrow3d
-- [ ] spectre-cli
-- [ ] speedread
-- [ ] squishyball
-- [ ] srt-to-vtt-cl
-- [x] sstp
-- [ ] stderred
-- [ ] stepreduce
-- [ ] string-machine
-- [ ] stw
-- [ ] surf-display
-- [ ] suwidgets
-- [x] svgcleaner #546503
-- [ ] swaycons
-- [ ] swaylock-fancy
-- [x] sweet-nova #546502
-- [x] synapse-bt #556397
-- [x] syslinux #556396
-- [x] systrayhelper #556399
-- [x] tai-ahom #556400
-- [x] tamgamp-lv2 #556402
-- [x] tcping-go #556404
-- [x] tcptrack #556405
-- [x] teavpn2 #556406
-- [x] tensor #545816
-- [ ] termbench-pro
-- [ ] termdbms
-- [x] tests.pkg-config.defaultPkgConfigPackages.SoapySDR #546964
-- [ ] textql
-- [x] times-newer-roman #563210
-- [x] tinyalsa
-- [ ] tmate
-- [ ] tmate-ssh-server
-- [x] tmux-cssh #563213
-- [x] tmuxPlugins.better-mouse-mode #558068
-- [x] tmuxPlugins.continuum #558068
-- [x] tmuxPlugins.copycat #558068
-- [x] tmuxPlugins.cpu #558068
-- [x] tmuxPlugins.fpp #558068
-- [x] tmuxPlugins.fuzzback #558068
-- [x] tmuxPlugins.fzf-tmux-url #558068
-- [x] tmuxPlugins.logging #558068
-- [x] tmuxPlugins.maildir-counter #558068
-- [x] tmuxPlugins.mode-indicator #558068
-- [x] tmuxPlugins.net-speed #558068
-- [x] tmuxPlugins.onedark-theme #558068
-- [x] tmuxPlugins.online-status #558068
-- [x] tmuxPlugins.open #558068
-- [x] tmuxPlugins.pain-control #558068
-- [x] tmuxPlugins.power-theme #558068
-- [x] tmuxPlugins.prefix-highlight #558068
-- [x] tmuxPlugins.resurrect #558068
-- [x] tmuxPlugins.rose-pine #558068
-- [x] tmuxPlugins.sensible #558068
-- [x] tmuxPlugins.sessionist #558068
-- [x] tmuxPlugins.sidebar #558068
-- [x] tmuxPlugins.sysstat #558068
-- [x] tmuxPlugins.tilish #558068
-- [x] tmuxPlugins.tmux-colors-solarized #558068
-- [x] tmuxPlugins.tmux-fzf #558068
-- [x] tmuxPlugins.urlview #558068
-- [x] tmuxPlugins.vim-tmux-focus-events #558068
-- [x] tmuxPlugins.vim-tmux-navigator #558068
-- [x] tmuxPlugins.weather #558068
-- [x] tmuxPlugins.yank #558068
-- [x] tpm-luks #545813
-- [ ] tracefilesim
-- [ ] trellis
-- [x] tremor
-- [ ] trezor-udev-rules
-- [ ] tt-rss-plugin-auth-ldap
-- [x] tty-clock #543806
-- [ ] tunnelto
-- [ ] twilight
-- [ ] twinkle
-- [ ] u001-font
-- [ ] u9fs
-- [x] ubus
-- [ ] ucg
-- [x] uci #547512
-- [ ] uclient
-- [ ] udebug
-- [x] udis86
-- [ ] udunits
-- [ ] uhub
-- [ ] ultrablue-server
-- [ ] update-resolv-conf
-- [ ] upspin
-- [ ] uqmi
-- [ ] usbmuxd2
-- [ ] vapoursynth-eedi3
-- [x] vapoursynth-znedi3
-- [ ] vdrift
-- [ ] vdrift-bin
-- [x] vimPlugins.fidget-nvim #558059
-- [x] vimPlugins.fzf-lua #558059
-- [x] vimPlugins.gitsigns-nvim #558059
-- [x] vimPlugins.grug-far-nvim #558059
-- [x] vimPlugins.haskell-tools-nvim #558059
-- [x] vimPlugins.image-nvim #558059
-- [x] vimPlugins.kulala-nvim #558059
-- [x] vimPlugins.lsp-progress-nvim #558059
-- [x] vimPlugins.lualine-nvim #558059
-- [x] vimPlugins.luasnip #558059
-- [x] vimPlugins.lush-nvim #558059
-- [x] vimPlugins.lz-n #558059
-- [x] vimPlugins.lze #558059
-- [x] vimPlugins.lzextras #558059
-- [x] vimPlugins.lzn-auto-require #558059
-- [x] vimPlugins.middleclass #558059
-- [x] vimPlugins.mini-test #558059
-- [x] vimPlugins.neorg #558059
-- [x] vimPlugins.neorg-interim-ls #558059
-- [x] vimPlugins.neotest #558059
-- [x] vimPlugins.neotest-nix #558059
-- [x] vimPlugins.nui-nvim #558059
-- [x] vimPlugins.nvim-cmp #558059
-- [x] vimPlugins.nvim-nio #558059
-- [x] vimPlugins.nvim-web-devicons #558059
-- [x] vimPlugins.oil-nvim #558059
-- [x] vimPlugins.orgmode #558059
-- [x] vimPlugins.papis-nvim #558059
-- [x] vimPlugins.plenary-nvim #558059
-- [x] vimPlugins.rest-nvim #558059
-- [x] vimPlugins.rocks-config-nvim #558059
-- [x] vimPlugins.rocks-dev-nvim #558059
-- [x] vimPlugins.rocks-git-nvim #558059
-- [x] vimPlugins.rocks-nvim #558059
-- [x] vimPlugins.rtp-nvim #558059
-- [x] vimPlugins.rustaceanvim #558059
-- [x] vimPlugins.telescope-manix #558059
-- [x] vimPlugins.telescope-nvim #558059
-- [ ] vobsub2srt
-- [ ] vpnc-scripts
-- [ ] vsc-leetcode-cli
-- [x] waylogout
-- [ ] webdav-server-rs
-- [x] weechatScripts.weechat-matrix-bridge
-- [ ] wemux
-- [ ] weylus
-- [ ] wgautomesh
-- [ ] wireworld
-- [x] wlay #542382
-- [ ] wlprop
-- [x] wlr-protocols #544809
-- [x] wmderland #557775
-- [x] wmderlandc #557774
-- [x] workstyle #557773
-- [x] wvdial #557772
-- [ ] wwcd #462998
-- [ ] xf86-video-intel
-- [x] xfs-undelete #557769
-- [x] xhosts #554852
-- [ ] xidel
-- [x] xmonad_log_applet #546494
-- [x] xss-lock #546507
-- [ ] xygrib
-- [x] yafetch #555203
-- [ ] yersinia
-- [ ] zabbixctl
-- [x] zenmonitor #541850
-- [ ] zeyple
-- [ ] zfsbackup
-- [x] zi #557778
-- [ ] zotero-translation-server #557777
-- [ ] zpool-iostat-viz
-- [ ] zsa-udev-rules #557779
+Automatic update generated by [nixpkgs-update](https://github.com/NixOS/nixpkgs-update) tools. This update was made based on information from passthru.updateScript.
+
+meta.homepage for terraform-providers.buildkite_buildkite is: https://registry.terraform.io/providers/buildkite/buildkite
+
+###### Updates performed
+- Ran passthru.UpdateScript
+
+###### To inspect upstream changes
+
+- [Release on GitHub](https://github.com/buildkite/terraform-provider-buildkite/releases/tag/v1.54.0)
+
+- [Compare changes on GitHub](https://github.com/buildkite/terraform-provider-buildkite/compare/v1.50.0...v1.54.0)
+
+###### Impact
+
+**Checks done**
+
+---
+
+- built on NixOS
+- The tests defined in `passthru.tests`, if any, passed
+- found 1.54.0 with grep in /nix/store/833h31whgjfsgs2jqhypn62lylfn8iln-terraform-provider-buildkite-1.54.0
+- found 1.54.0 in filename of file in /nix/store/833h31whgjfsgs2jqhypn62lylfn8iln-terraform-provider-buildkite-1.54.0
+
+---
+
+**Rebuild report** (if merged into master) (click to expand)
+```
+20 total rebuild path(s)
+
+2 package rebuild(s)
+
+First fifty rebuilds by attrpath
+
+terraform-providers.buildkite_buildkite
+```
+**Instructions to test this update** (click to expand)
+---
+
+Either **download from the cache**:
+```
+nix-store -r /nix/store/833h31whgjfsgs2jqhypn62lylfn8iln-terraform-provider-buildkite-1.54.0 \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nixos.org/' \
+  --option trusted-public-keys '
+  nixpkgs-update-cache.nixos.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  '
+```
+(The nixpkgs-update cache is only trusted for this store-path realization.)
+For the cached download to work, your user must be in the `trusted-users` list or you can use `sudo` since root is effectively trusted.
+
+Or, **build yourself**:
+```
+nix-build -A terraform-providers.buildkite_buildkite https://github.com/r-ryantm/nixpkgs/archive/4ce229ce51f73a544219941b94f8c6edcc71cc50.tar.gz
+```
+Or:
+```
+nix build github:r-ryantm/nixpkgs/4ce229ce51f73a544219941b94f8c6edcc71cc50#terraform-providers.buildkite_buildkite
+```
+After you've downloaded or built it, look at the files and if there are any, run the binaries:
+```
+ls -la /nix/store/833h31whgjfsgs2jqhypn62lylfn8iln-terraform-provider-buildkite-1.54.0
+ls -la /nix/store/833h31whgjfsgs2jqhypn62lylfn8iln-terraform-provider-buildkite-1.54.0/bin
+```
+---
+
+### Pre-merge build results
+
+We have automatically built all packages that will get rebuilt due to
+this change.
+
+This gives evidence on whether the upgrade will break dependent packages.
+Note sometimes packages show up as _failed to build_ independent of the
+change, simply because they are already broken on the target branch.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
+Commit: `4ce229ce51f73a544219941b94f8c6edcc71cc50`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- terraform-providers.buildkite_buildkite
+
+---
+
+###### Maintainer pings
+
+> [!TIP]
+> As a maintainer, if your package is located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this update using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604905
+base-commit: f3b5481b364b165f5e43f48bf71045dea9fa75ef
