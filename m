@@ -1,44 +1,57 @@
-From: "tkyanko" <tkyanko@users.noreply.github.com>
+From: "Thomas Kyanko" <tkyanko@tkyanko.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jolt-physics: Use `apple-sdk_15` as build input
-Date: Sun, 20 Dec 2026 04:27:20 +0000
-Message-ID: <604936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fix: Add apple-sdk-15 as build input and ignore optional targets that require the metal compiler
+Date: Sun, 20 Dec 2026 04:27:21 +0000
+Message-ID: <604936.patch.edca87707033@nixpkgs.nixlore.dev>
+In-Reply-To: <604936@nixpkgs.nixlore.dev>
+References: <604936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604936/commits/edca877070334dc5605ff29a6771f0186c032233
 X-GitHub-Login: tkyanko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220042720.OyNnGe1b8rexgDP4u-t-5aJjYOqfODQgYt-PV37g9bY@z>
-
-This PR adds `apple-sdk_15` as a build input for `jolt-physics`, as it now uses features not available in SDK 14 (e.g. `MTLPipelineOptionBindingInfo`). This is intended to fix the build failure reported in #602478. Some build targets that are not installed are also removed, as they rely on the Metal compiler that is included in Xcode, and not available via `nixpkgs`.
-
-## Things done
-
-- Add `apple-sdk_15` as a build input to `jolt-physics`. This is only included for `Darwin` builds.
-- Disable the "samples" and "viewer" CMake targets when built for Darwin, as they require the Metal compiler that is only available from Xcode. As these are not installed by the derivation, this change should have no impact on users. To be safe, however, they are only disabled on Darwin, so Linux builds are not impacted.
-
-NOTE: This PR contains work that was developed using an AI tool for debugging and some initial code generation, but the final code, comments, and documentation have been significantly edited or written by hand.
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604936
-base-commit: 333458edb823bd5aa25a13b7f7ddacad64da5563
+ pkgs/by-name/jo/jolt-physics/package.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/pkgs/by-name/jo/jolt-physics/package.nix b/pkgs/by-name/jo/jolt-physics/package.nix
+index ccaa6e420a84..fdf10d57e728 100644
+--- a/pkgs/by-name/jo/jolt-physics/package.nix
++++ b/pkgs/by-name/jo/jolt-physics/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  apple-sdk_15,
+   cmake,
+   fetchFromGitHub,
+   nix-update-script,
+@@ -22,10 +23,27 @@ stdenv.mkDerivation (finalAttrs: {
+   cmakeDir = "../Build";
+   cmakeBuildDir = "builddir"; # avoid case-insensitive conflict with ./Build
+ 
++  cmakeFlags = lib.optionals stdenv.hostPlatform.isDarwin [
++    # Samples and JoltViewer pull in TestFramework, whose shaders need Apple's
++    # `metal` compiler on Darwin, which is not available in nixpkgs. These are
++    # supported upstream by using the `metal` compiler from an Xcode install.
++      (lib.cmakeBool "TARGET_SAMPLES" false)
++      (lib.cmakeBool "TARGET_VIEWER" false)
++      (lib.cmakeBool "TARGET_UNIT_TESTS" false)
++      (lib.cmakeBool "TARGET_HELLO_WORLD" false)
++      (lib.cmakeBool "TARGET_PERFORMANCE_TEST" false)
++  ];
++
+   nativeBuildInputs = [
+     cmake
+   ];
+ 
++  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
++    # JoltPhysics builds with `metal` shader support on Darwin and uses features
++    # from SDK 15 that are not supported by older SDK versions.
++    apple-sdk_15
++  ];
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
