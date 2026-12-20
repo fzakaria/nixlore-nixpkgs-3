@@ -1,42 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongodb-atlas-cli: 1.60.2 -> 1.60.3
-Date: Sun, 20 Dec 2026 08:32:17 +0000
-Message-ID: <604979.patch.6364e23ce94d@nixpkgs.nixlore.dev>
-In-Reply-To: <604979@nixpkgs.nixlore.dev>
-References: <604979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] dprint-plugins: update plugins and build from source
+Date: Sun, 20 Dec 2026 06:35:11 +0000
+Message-ID: <604954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604979/commits/6364e23ce94d49ff55d086e0f430523d3718819a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604954
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220063511.ulKSlXuphS3DX7hNZftayObOpTZONgWVR4y-NWMszeI@z>
+
+- **dprint-plugins: refactor plugins composition**
+- **dprint-plugins: build from source**
+- **dprint-plugins: update plugins**
+
+Shouldn't break any external consumers, I tested with [treefmt-nix](https://github.com/numtide/treefmt-nix/blob/main/programs/dprint.nix).
+
+This should allow `nixpkgs-update` to work, I fixed the `meta.position` attributes for all plugins.
+
+- closes #568748
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/mo/mongodb-atlas-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/mo/mongodb-atlas-cli/package.nix b/pkgs/by-name/mo/mongodb-atlas-cli/package.nix
-index 69ae9bcf39ec..436214fbfb3a 100644
---- a/pkgs/by-name/mo/mongodb-atlas-cli/package.nix
-+++ b/pkgs/by-name/mo/mongodb-atlas-cli/package.nix
-@@ -13,16 +13,16 @@ buildGoModule (finalAttrs: {
-   __structuredAttrs = true;
- 
-   pname = "mongodb-atlas-cli";
--  version = "1.60.2";
-+  version = "1.60.3";
- 
-   src = fetchFromGitHub {
-     owner = "mongodb";
-     repo = "mongodb-atlas-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-XSlte4BeFcuCmoxPCldLpBXd2x9Kc6wreVOqFqD9oZA=";
-+    hash = "sha256-KvGKCtjm20kHwEpZLtemDpYDa4/7PedizPZlP0Yh/uo=";
-   };
- 
--  vendorHash = "sha256-bmqgQJchFtB6fuGE4qxaNlvVMCxlDWLg4WtCCaUL68A=";
-+  vendorHash = "sha256-kzsRBAyhfwYDYCVOiXtV5mYoiyOag3Y7fGr7nGPhLws=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/604954
+base-commit: 35c7db126bb54ae28eeeda169484b24eb6d8a2f4
