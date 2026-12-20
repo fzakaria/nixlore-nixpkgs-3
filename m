@@ -1,31 +1,15 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] unixtools.locale: use openbsd.locale on OpenBSD
-Date: Sun, 20 Dec 2026 17:42:33 +0000
-Message-ID: <605140.patch.80b3ae6994a5@nixpkgs.nixlore.dev>
-In-Reply-To: <605140@nixpkgs.nixlore.dev>
-References: <605140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.cord-nvim: 2.2.7 -> 2.3.29
+Date: Sun, 20 Dec 2026 17:43:53 +0000
+Message-ID: <605085.merged.1797788633@nixpkgs.nixlore.dev>
+In-Reply-To: <605085@nixpkgs.nixlore.dev>
+References: <605085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605140/commits/80b3ae6994a5dcf2c6a426d5c429d87a2db0c5f7
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605085
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (GPT-6.3-Astra)
----
- pkgs/top-level/unixtools.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/top-level/unixtools.nix b/pkgs/top-level/unixtools.nix
-index bf37bbf047e6..c38367c24550 100644
---- a/pkgs/top-level/unixtools.nix
-+++ b/pkgs/top-level/unixtools.nix
-@@ -154,6 +154,7 @@ let
-       linux = pkgs.glibc;
-       darwin = pkgs.darwin.adv_cmds;
-       freebsd = pkgs.freebsd.locale;
-+      openbsd = pkgs.openbsd.locale;
-       # technically just targeting glibc version
-       # no obvious exec in manpage
-       binlore = ''
+Merged into master as 0e246b9ab445ee3e9fe1cfda9143f7a9e349b6ea.
