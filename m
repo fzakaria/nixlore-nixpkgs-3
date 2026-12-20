@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traccar: 6.18.0 -> 6.18.1
-Date: Sun, 20 Dec 2026 11:12:43 +0000
-Message-ID: <601908.c7885609339@nixpkgs.nixlore.dev>
-In-Reply-To: <601908@nixpkgs.nixlore.dev>
-References: <601908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roslyn-ls: 5.14.0-1.26561.8 -> 5.15.0-1.26609.1
+Date: Sun, 20 Dec 2026 11:12:44 +0000
+Message-ID: <604355.c7885609560@nixpkgs.nixlore.dev>
+In-Reply-To: <604355@nixpkgs.nixlore.dev>
+References: <604355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601908#issuecomment-7885609339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604355#issuecomment-7885609560
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@frederictobiasc wants to merge this PR.
+@konradmalik wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: frederictobiasc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: frederictobiasc is a maintainer of all touched packages on the master branch.
+- :white_check_mark: konradmalik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: konradmalik is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
