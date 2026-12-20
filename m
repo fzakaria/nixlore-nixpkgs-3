@@ -1,49 +1,75 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aria2: fix build with nettle 4.0
-Date: Sun, 20 Dec 2026 19:02:17 +0000
-Message-ID: <605168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aria2: fix build with nettle 4.0
+Date: Sun, 20 Dec 2026 19:02:18 +0000
+Message-ID: <605168.patch.a8149099519e@nixpkgs.nixlore.dev>
+In-Reply-To: <605168@nixpkgs.nixlore.dev>
+References: <605168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605168/commits/a8149099519e2012d4570c2f10c532148b5442ef
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605168
-base-commit: e654c7575b3b0e2f9f83e14cd6064ecc643bdf57
+ pkgs/by-name/ar/aria2/nettle-4-compat.patch | 33 +++++++++++++++++++++
+ pkgs/by-name/ar/aria2/package.nix           |  5 ++++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/ar/aria2/nettle-4-compat.patch
+
+diff --git a/pkgs/by-name/ar/aria2/nettle-4-compat.patch b/pkgs/by-name/ar/aria2/nettle-4-compat.patch
+new file mode 100644
+index 000000000000..a0f65eb3814d
+--- /dev/null
++++ b/pkgs/by-name/ar/aria2/nettle-4-compat.patch
+@@ -0,0 +1,33 @@
++From be1caa2db4912df28d4d9236beb64e7a17b8cdfe Mon Sep 17 00:00:00 2001
++From: Antonio Rojas <arojas@archlinux.org>
++Date: Tue, 19 May 2026 16:20:16 +0800
++Subject: [PATCH] Fix build against nettle 4.0
++
++---
++ src/LibnettleMessageDigestImpl.cc | 5 +++++
++ 1 file changed, 5 insertions(+)
++
++diff --git a/src/LibnettleMessageDigestImpl.cc b/src/LibnettleMessageDigestImpl.cc
++index c6c2d7cec6..d85c42ed37 100644
++--- a/src/LibnettleMessageDigestImpl.cc
+++++ b/src/LibnettleMessageDigestImpl.cc
++@@ -36,6 +36,7 @@
++ #include "MessageDigestImpl.h"
++ 
++ #include <nettle/nettle-meta.h>
+++#include <nettle/version.h>
++ 
++ #include "Adler32MessageDigestImpl.h"
++ 
++@@ -69,7 +70,11 @@ class MessageDigestBase : public MessageDigestImpl {
++   }
++   virtual void digest(unsigned char* md) CXX11_OVERRIDE
++   {
+++#if NETTLE_VERSION_MAJOR > 3
+++    hash->digest(ctx_.get(), md);
+++#else
++     hash->digest(ctx_.get(), getDigestLength(), md);
+++#endif
++   }
++ 
++ private:
+diff --git a/pkgs/by-name/ar/aria2/package.nix b/pkgs/by-name/ar/aria2/package.nix
+index 272b4498f3d1..1bb1237eb711 100644
+--- a/pkgs/by-name/ar/aria2/package.nix
++++ b/pkgs/by-name/ar/aria2/package.nix
+@@ -26,6 +26,11 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "sha256-xbiNSg/Z+CA0x0DQfMNsWdA+TATyX6dCeW2Nf3L3Kfs=";
+   };
+ 
++  patches = [
++    # https://github.com/aria2/aria2/pull/2358
++    ./nettle-4-compat.patch
++  ];
++
+   strictDeps = true;
+   nativeBuildInputs = [
+     pkg-config
