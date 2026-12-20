@@ -1,15 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rewindvm: init at 0.20.0
-Date: Sun, 20 Dec 2026 04:06:51 +0000
-Message-ID: <604425.merged.1797739611@nixpkgs.nixlore.dev>
-In-Reply-To: <604425@nixpkgs.nixlore.dev>
-References: <604425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tsx: fix missing package.json
+Date: Sun, 20 Dec 2026 04:06:56 +0000
+Message-ID: <604914.rc4991306598@nixpkgs.nixlore.dev>
+In-Reply-To: <604914.rc4991298477@nixpkgs.nixlore.dev>
+References: <604914@nixpkgs.nixlore.dev> <604914.rc4991298477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604425
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604914#discussion_r4991306598
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90214d4d2eba8ea20a612c88032d39b5fdc99422.
+> diff --git a/pkgs/by-name/ts/tsx/package.nix b/pkgs/by-name/ts/tsx/package.nix
+> @@ -101,6 +101,11 @@ stdenv.mkDerivation (finalAttrs: {
+>      versionCheckHook
+>    ];
+>    doInstallCheck = true;
+> +  # testing just `--version` misses a broken loader
+> +  postInstallCheck = ''
+> +    echo 'console.log("ok" as string)' > test.ts
+
+Sure, i will update the pr after i got a bit of a free time :)
