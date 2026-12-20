@@ -1,28 +1,24 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pnpm_11: 11.27.0 -> 11.29.1
-Date: Sun, 20 Dec 2026 13:06:13 +0000
-Message-ID: <604673.c7887231461@nixpkgs.nixlore.dev>
-In-Reply-To: <604673@nixpkgs.nixlore.dev>
-References: <604673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.11] wayshot: install Nushell completion and add maintainer
+Date: Sun, 20 Dec 2026 13:09:34 +0000
+Message-ID: <605062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604673#issuecomment-7887231461
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605062
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220130613.qp7xIcLVgey4Y1Fkh14ZGM6DJD7cYOf4VqghsN-NaAo@z>
 
-Diff of store index of karakeep
+Bot-based backport to `release-26.11`, triggered by a label in #600200.
 
-```diff
- Mapping sha512-RbOBxmLBG8uvFUc15X9+9SFemKcQ0WBuISBVkpuiaUB2qblC8UWlHEjdWVoZ8AdhSwmoEgsiXKfopX0CQxaACQ==        better-sqlite3@13.0.3...
- {
--  requiresBuild: true,
-+  requiresBuild: false,
-   manifest: {
-     version: '13.0.3',
-     dependencies: { 'node-addon-api': '^8.0.0' },
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-wtf???
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605062
+base-commit: cc373c648e456b2639eb2111ad5db0ecc72e8149
