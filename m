@@ -1,53 +1,26 @@
-From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/immich: introduce option to include FUTO backups related packages
-Date: Sun, 20 Dec 2026 02:00:35 +0000
-Message-ID: <604904.patch.05df5acb5660@nixpkgs.nixlore.dev>
-In-Reply-To: <604904@nixpkgs.nixlore.dev>
-References: <604904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] futo-restic-proxy, futo-restic: init; nixos/immich: Option to include FUTO Restic backups packages
+Date: Sun, 20 Dec 2026 02:09:11 +0000
+Message-ID: <604904.rc4990955465@nixpkgs.nixlore.dev>
+In-Reply-To: <604904.patch.9b0e3f2e1419@nixpkgs.nixlore.dev>
+References: <604904@nixpkgs.nixlore.dev> <604904.patch.9b0e3f2e1419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604904/commits/05df5acb5660101622cb457366904025b6f7550c
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604904#discussion_r4990955465
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220020911.sM9uFFrgdIkWfI1_m3G361FO8jtmE4zH6QUmDuPHlSI@z>
 
----
- nixos/modules/services/web-apps/immich.nix | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/re/restic/futo-restic.nix b/pkgs/by-name/re/restic/futo-restic.nix
+> @@ -0,0 +1,16 @@
+> +{
+> +  fetchFromGitHub,
+> +  lib,
+> +  restic,
+> +  ...
+> +}:
+> +restic.overrideAttrs (_: {
 
-diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
-index 67d0be54b965..e3a6277038d6 100644
---- a/nixos/modules/services/web-apps/immich.nix
-+++ b/nixos/modules/services/web-apps/immich.nix
-@@ -196,6 +196,10 @@ in
-       description = "The group immich should run as.";
-     };
- 
-+    futo-backups = {
-+      enable = mkEnableOption "Include FUTO Backups-required packages";
-+    };
-+
-     settings = mkOption {
-       default = null;
-       description = ''
-@@ -463,7 +467,18 @@ in
-         # gzip and pg_dumpall are used by the backup service
-         pkgs.gzip
-         cfg.database.package
--      ];
-+      ]
-+      ++ (
-+        if cfg.futo-backups.enable then
-+          [
-+            pkgs.futo-restic
-+            pkgs.futo-restic-proxy
-+          ]
-+        else
-+          [
-+            pkgs.restic
-+          ]
-+      );
- 
-       preStart = mkIf (cfg.settings != null) secretsReplacement.script;
- 
+https://github.com/NixOS/nixpkgs/pull/421201
