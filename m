@@ -1,18 +1,16 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] bulwark: 1.14.2 -> 1.25.2, nixos/bulwark: update & improve module, add themes support, bulwark-plugins: add missing plugins from extension store, update
-Date: Thu, 17 Dec 2026 22:00:25 +0000
-Message-ID: <574920.c7822504482@nixpkgs.nixlore.dev>
+Date: Sun, 20 Dec 2026 15:25:36 +0000
+Message-ID: <574920.c7889326277@nixpkgs.nixlore.dev>
 In-Reply-To: <574920@nixpkgs.nixlore.dev>
 References: <574920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#issuecomment-7822504482
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#issuecomment-7889326277
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217220025._TZ0gwd01YKYQKoZs9J3xVkL5_rSpphrtNxih-GXfvY@z>
+Message-ID: <20261220152536.n5ErGgBKyJAALfWgSZK7UQpcEN2YStAB6K1K3SUOmdI@z>
 
-well it's a bit of a balance, but usually I would have one commit per logical unit: service, package, maybe one for the themes addition in toplevel?
-
-And add the description to the extended commit message of what was done and why
+Doesn’t work yet, because Nix sorts the statement which Bulwark does not do.
