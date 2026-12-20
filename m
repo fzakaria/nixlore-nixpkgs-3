@@ -1,42 +1,34 @@
-From: "GabrielMatozo" <GabrielMatozo@users.noreply.github.com>
+From: "Gabriel Matozo" <gabrielmatozoo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] gronx: init at 0.4.5
-Date: Sun, 20 Dec 2026 13:43:50 +0000
-Message-ID: <605067@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] gronx: format derivation
+Date: Sun, 20 Dec 2026 13:43:57 +0000
+Message-ID: <605067.patch.bc308e697d43@nixpkgs.nixlore.dev>
+In-Reply-To: <605067@nixpkgs.nixlore.dev>
+References: <605067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605067/commits/bc308e697d4388324127fb4b2cc1a4d81620003d
 X-GitHub-Login: GabrielMatozo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220134350.K-mFN4bAQoiZyGRIccc6tO7bEnjijenaEs2z8kY_TDA@z>
-
-## Description of changes
-
-Adds [`gronx`](https://github.com/GabrielMatozo/gronx) v0.4.5, a fast, safe Rust port of [`gron`](https://github.com/tomnomnom/gron): it flattens JSON into greppable assignments (`json.user.name = "Ada";`) and rebuilds JSON with `--ungron`.
-
-- Drop-in CLI flags and byte-identical output with upstream gron v0.7.1 (checked in CI against a 13-document corpus plus `--ungron` round-trip)
-- `#![forbid(unsafe_code)]`, streaming flatten API, hard limits on nesting depth, array index and line length
-- ~0.9 MiB stripped core binary, ~1.1 MiB with the `completions,man` features this package enables; URL input is behind an opt-in `url` feature, so the default build pulls no TLS/HTTP dependencies
-- Installs shell completions (bash/zsh/fish), the man page, and wrapper scripts (`gronx-to-csv`, `gronx-to-yaml`, `gronx-to-toml`, `gronx-diff`, `gronx-validate`, `gronx-jq`)
-
-Also adds the maintainer entry for `GabrielMatozo`.
-
-The source hash was computed with `nix-prefetch-url --unpack` on the v0.4.5 release tarball (the same NAR hash `fetchFromGitHub` verifies).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-  - [ ] Tested execution of all binary files (usually in `./result/bin/`)
-  - [ ] Tests included
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605067
-base-commit: 1aca7d0110f331720e7ed264a336c343bdc7913f
+ pkgs/by-name/gr/gronx/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/gr/gronx/package.nix b/pkgs/by-name/gr/gronx/package.nix
+index 34ca12295a39..4751380b02d5 100644
+--- a/pkgs/by-name/gr/gronx/package.nix
++++ b/pkgs/by-name/gr/gronx/package.nix
+@@ -20,7 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoLock.lockFile = ./Cargo.lock;
+ 
+-  buildFeatures = [ "completions" "man" ];
++  buildFeatures = [
++    "completions"
++    "man"
++  ];
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
