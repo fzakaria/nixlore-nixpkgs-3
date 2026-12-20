@@ -1,23 +1,27 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: sort the meson options, enable strictDeps
-Date: Sun, 20 Dec 2026 16:47:27 +0000
-Message-ID: <594846.rc4993984335@nixpkgs.nixlore.dev>
-In-Reply-To: <594846.rc4993826966@nixpkgs.nixlore.dev>
-References: <594846@nixpkgs.nixlore.dev> <594846.rc4993826966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] man-pages: 6.20 -> 6.21
+Date: Sun, 20 Dec 2026 16:48:03 +0000
+Message-ID: <605024.c7890602079@nixpkgs.nixlore.dev>
+In-Reply-To: <605024@nixpkgs.nixlore.dev>
+References: <605024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594846#discussion_r4993984335
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605024#issuecomment-7890602079
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -193,7 +193,7 @@ assert withHomed -> withCryptsetup;
->  assert withHomed -> withPam;
->  assert withHomed -> withOpenSSL;
->  assert withFido2 -> withOpenSSL;
-> -assert withSysupdate -> withOpenSSL;
-> +assert withSysupdate -> (withOpenSSL && withImportd);
+## `nixpkgs-review` result
 
-Fixed
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 605024`
+Commit: `b1f3beee5edd9bd9fcf0a6800f6b6b612b8b06ac`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- man-pages
