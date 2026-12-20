@@ -1,17 +1,16 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xsys35c: init at 1.14.0
-Date: Sun, 20 Dec 2026 09:36:47 +0000
-Message-ID: <605007@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sys3c: init at 0.5.0
+Date: Sun, 20 Dec 2026 09:38:51 +0000
+Message-ID: <605008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605008
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220093647.E2zEqNWfcXdLqqhpKW4BZRl93EAgqRc8Lpq4QgZKDPo@z>
 
-init [xsys35c](https://github.com/kichikuou/xsys35c), compiler and decompiler for AliceSoft's System 3.x game engine.
+init [sys3c](https://github.com/kichikuou/sys3c), compiler and decompiler for AliceSoft's System 1-3 game engines.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 
@@ -50,5 +49,5 @@ Assisted-by: Claude Code (claude-opus-5-5)
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605007
+GitHub: https://github.com/NixOS/nixpkgs/pull/605008
 base-commit: 3bdd178d5444548334fd089f197bc94a46bff97b
