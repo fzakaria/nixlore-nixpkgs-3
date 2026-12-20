@@ -1,50 +1,32 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nacelle: use finalAttrs
-Date: Sun, 20 Dec 2026 00:51:33 +0000
-Message-ID: <604871.patch.57a278ab1b88@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nacelle: set __structuredAttrs, strictDeps
+Date: Sun, 20 Dec 2026 00:51:34 +0000
+Message-ID: <604871.patch.1510834f7af9@nixpkgs.nixlore.dev>
 In-Reply-To: <604871@nixpkgs.nixlore.dev>
 References: <604871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604871/commits/57a278ab1b88b3bf30bd8f2d1df3299a2017ad34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604871/commits/1510834f7af9bdbaa4ec607caa8611c0eee90f80
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/na/nacelle/package.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ pkgs/by-name/na/nacelle/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/na/nacelle/package.nix b/pkgs/by-name/na/nacelle/package.nix
-index 00b774fa738e..beda83c7ea7e 100644
+index beda83c7ea7e..86d801edc5b0 100644
 --- a/pkgs/by-name/na/nacelle/package.nix
 +++ b/pkgs/by-name/na/nacelle/package.nix
-@@ -5,16 +5,14 @@
-   installFonts,
- }:
- 
--let
--  majorVersion = "1";
--  minorVersion = "00";
--in
--stdenvNoCC.mkDerivation {
-+stdenvNoCC.mkDerivation (finalAttrs: {
+@@ -9,6 +9,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
    pname = "nacelle";
--  version = "${majorVersion}.${minorVersion}";
-+  version = "1.00";
+   version = "1.00";
  
++  __structuredAttrs = true;
++  strictDeps = true;
++
    src = fetchzip {
--    url = "https://dotcolon.net/files/fonts/nacelle_${majorVersion}${minorVersion}.zip";
-+    url = "https://dotcolon.net/files/fonts/nacelle_${
-+      lib.replaceStrings [ "." ] [ "" ] finalAttrs.version
-+    }.zip";
-     hash = "sha256-e4QsPiyfWEAYHWdwR3CkGc2UzuA3hZPYYlWtIubY0Oo=";
-     stripRoot = false;
-   };
-@@ -28,4 +26,4 @@ stdenvNoCC.mkDerivation {
-     maintainers = with lib.maintainers; [ minijackson ];
-     license = lib.licenses.ofl;
-   };
--}
-+})
+     url = "https://dotcolon.net/files/fonts/nacelle_${
+       lib.replaceStrings [ "." ] [ "" ] finalAttrs.version
