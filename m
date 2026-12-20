@@ -1,63 +1,50 @@
-From: "Kasifrasi" <Kasifrasi@users.noreply.github.com>
+From: "Kasifrasi" <ardit.abrashi03@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] readest: 0.12.20 -> 0.12.26
-Date: Sun, 20 Dec 2026 01:29:10 +0000
-Message-ID: <604890@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] readest: select the app frontend and tolerate CEF plugin mismatches
+Date: Sun, 20 Dec 2026 01:29:14 +0000
+Message-ID: <604890.patch.c295d10d5681@nixpkgs.nixlore.dev>
+In-Reply-To: <604890@nixpkgs.nixlore.dev>
+References: <604890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604890/commits/c295d10d5681346a5cc2cc47ff8122444dbe0db2
 X-GitHub-Login: Kasifrasi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220012910.CjDDcxFtQ2urW7iq9OHRGfZQmM-kEb4-M9o4_53srmw@z>
 
-readest: 0.12.20 -> 0.12.26
+Point Tauri at the app instead of the nested Turso plugin. Keep the
+upstream pnpm lockfile unchanged. The HTTP and log plugins ship
+identical JavaScript across the differing versions, and the updater
+adds a Windows-only installation option.
 
-https://github.com/readest/readest/releases/tag/v0.12.26
-
-### CEF bundle and OpenGL
-
-- Keep only `en-US.pak` in Readest’s CEF bundle, as [suggested by @eljamm in #574874](https://github.com/NixOS/nixpkgs/pull/574874#discussion_r4375275808). This reduces the CEF locale directory from 49 MiB to 572 KiB.
-- Remove `libGL` and the graphics driver directory from the wrapper’s `LD_LIBRARY_PATH` and drop `autoAddDriverRunpath`. `libcef.so` already finds `libGL` through its own RUNPATH, and `libGLX.so` has the driver directory in its RUNPATH. The wrapper still provides `libpulseaudio`.
-
-### Tauri
-
-Tauri picks the Turso plugin as Readest’s frontend. [pnpm 11.29.1 (#604673)](https://github.com/NixOS/nixpkgs/pull/604673) makes this visible because `pnpm list` now returns only the local project. Readest’s own HTTP, log and updater plugins also use newer JavaScript minor versions than the Rust versions pinned in `Cargo.cef.lock`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex (GPT-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604890
-base-commit: 8af00bb1b5e91881c0a86ee3384532f48e5e4a1a
+ pkgs/by-name/re/readest/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/re/readest/package.nix b/pkgs/by-name/re/readest/package.nix
+index dc0cd103a3d7..203cdc8d7749 100644
+--- a/pkgs/by-name/re/readest/package.nix
++++ b/pkgs/by-name/re/readest/package.nix
+@@ -73,6 +73,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   buildFeatures = [ "cef" ];
+   buildNoDefaultFeatures = true;
+ 
++  # Upstream's CEF fork pins older Rust plugin versions.
++  # The HTTP and log JS implementations are identical, and the
++  # updater's additional install option only affects Windows.
++  tauriBuildFlags = [ "--ignore-version-mismatches" ];
++
+   # Skip WebKit/GStreamer setup; preserve the NVIDIA workaround in preFixup.
+   # https://github.com/NixOS/nixpkgs/blob/964f593dcb68c9be87ea8b1b2fd5c093c81a3e1c/pkgs/by-name/ca/cargo-tauri/hook.nix#L39-L48
+   dontTauriFixup = true;
+@@ -134,6 +139,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   env.CEF_PATH = finalAttrs.passthru.cefPath;
+ 
+   preBuild = ''
++    # The Tauri hook enters src-tauri, where discovery finds the Turso plugin.
++    export TAURI_FRONTEND_PATH="$PWD"
++
+     # Assert that `cef-dll-sys` and `cef-binary`'s major versions are the same
+     cefMajor=$(
+       grep -A1 '^name = "cef-dll-sys"$' "$cargoDepsLockfile" |
