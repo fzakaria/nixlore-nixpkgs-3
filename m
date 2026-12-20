@@ -1,23 +1,27 @@
-From: "wariuccio" <wariuccio@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papra: 26.7.1 -> 26.8.0
-Date: Sun, 20 Dec 2026 11:41:36 +0000
-Message-ID: <604601.r6429966769@nixpkgs.nixlore.dev>
-In-Reply-To: <604601@nixpkgs.nixlore.dev>
-References: <604601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcap-cli: add passthru.tests.full
+Date: Sun, 20 Dec 2026 11:41:51 +0000
+Message-ID: <560711.rc4992768295@nixpkgs.nixlore.dev>
+In-Reply-To: <560711.patch.63f6580ea2ff@nixpkgs.nixlore.dev>
+References: <560711@nixpkgs.nixlore.dev> <560711.patch.63f6580ea2ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604601#pullrequestreview-6429966769
-X-GitHub-Login: wariuccio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560711#discussion_r4992768295
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/mc/mcap-cli/package.nix b/pkgs/by-name/mc/mcap-cli/package.nix
+> @@ -70,12 +70,38 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +      checkFlags = [ ];
+> +      # Replace the Git LFS pointer files with the real fixtures. preCheck runs at the
+> +      # source root, before cargoCheckHook enters buildAndTestSubdir, so the copy lands
+> +      # at the repo-relative paths the tests read.
+> +      preCheck = ''
+> +        cp -rf --no-preserve=mode ${finalAttrs.passthru.testFixtures}/. .
+> +      '';
+> +    });
 
-Confirmed working using the `tax` patch from https://github.com/NixOS/nixpkgs/pull/604914
-
-Since the issue with `tsx` is unrelated to this PR and Papra in `master` already broken I think we can kick off the bot to merge this PR and everything will be fixed once the `tsx` patch lands.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: wariuccio <wariuccio@users.noreply.github.com>
+Why don't you just set another `sourceRoot` for this passthru test?
