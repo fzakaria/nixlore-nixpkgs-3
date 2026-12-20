@@ -1,23 +1,46 @@
-From: "KaiStarkk" <KaiStarkk@users.noreply.github.com>
+From: "swsammy" <swsammy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kambrc and tree-sitter-grammars.tree-sitter-kambr: init at 0.8.0
-Date: Fri, 02 Oct 2026 02:46:15 +0000
-Message-ID: <569269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] audacity: 4.0.0 -> 4.0.2
+Date: Sun, 20 Dec 2026 07:34:39 +0000
+Message-ID: <604966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569269
-X-GitHub-Login: KaiStarkk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604966
+X-GitHub-Login: swsammy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261002024615.qaXjOn4YrV-pjDHYaWabVxkY9v5_euOe_OxVw0YpxC8@z>
 
-Adds the compiler and [Tree-sitter grammar](https://github.com/overyonder/tree-sitter-kambr) for [Kambr](https://kambr.over-yonder.tech/), a language for writing SIMD kernels.
+## Problem
 
-I opened this PR when the language was called Rake. It was [renamed in 0.8.0](https://github.com/overyonder/kambr/blob/v0.8.0/CHANGELOG.md#080), so the two packages are now `kambrc` and `tree-sitter-grammars.tree-sitter-kambr`.
+The automatic update to Audacity 4.0.2 fails because the macOS
+deployment-target patch still expects 10.15, while 4.0.2 sets 13.0.
+The new release also needs additional libraries to configure
+successfully. In the desktop build, newer Qt cuts off button labels.
 
-Built both on `x86_64-linux`. The installed compiler passed the version check and generated object files for SSE2, AVX2, AVX-512, AArch64 NEON and WebAssembly SIMD.
+## Change
 
-AI was used to assist with this PR body.
+Update to [Audacity 4.0.2](https://github.com/audacity/audacity/releases/tag/Audacity-4.0.2),
+refresh the deployment-target patch, and add the required system
+libraries. Use the bundled VST3 SDK and backport the
+[Muse Framework button fix](https://github.com/musescore/muse_framework/pull/389)
+so button labels display in full.
+
+## Scope
+
+The LV2 dependencies are Linux-only. The updater and usage-info
+changes are tracked separately in #604947.
+
+## Verification
+
+Built `6b2606167` on `x86_64-linux`. The version check, plugin
+registration self-test, and offscreen launch passed. I also opened
+the desktop build and confirmed the button labels looked right.
+
+Evaluation passed on `aarch64-linux` and `aarch64-darwin`.
+Build and runtime verification covered `x86_64-linux` only.
+Would appreciate an `aarch64-darwin` build test since the deployment-target patch changed.
+
+I used AI tools to write and review this patch.
 
 ## Things done
 
@@ -30,7 +53,7 @@ AI was used to assist with this PR body.
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -47,12 +70,12 @@ AI was used to assist with this PR body.
 [automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
 [lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
 [maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[nixos/tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
 [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 [Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569269
+GitHub: https://github.com/NixOS/nixpkgs/pull/604966
 base-commit: 00e2add43aaa5034640825c4779ab8d32b4f5819
