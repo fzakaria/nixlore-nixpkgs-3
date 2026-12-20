@@ -1,15 +1,15 @@
-From: "znaniye" <znaniye@users.noreply.github.com>
+From: "phucisstupid" <phucisstupid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openfreebuds: 0.18.1 -> 0.19.0, add darwin support
-Date: Sun, 20 Dec 2026 18:14:28 +0000
-Message-ID: <605133.c7891933709@nixpkgs.nixlore.dev>
-In-Reply-To: <605133@nixpkgs.nixlore.dev>
-References: <605133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2026.11.6 -> 2026.12.9
+Date: Sun, 20 Dec 2026 18:14:29 +0000
+Message-ID: <599762.closed.1797790469@nixpkgs.nixlore.dev>
+In-Reply-To: <599762@nixpkgs.nixlore.dev>
+References: <599762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605133#issuecomment-7891933709
-X-GitHub-Login: znaniye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599762
+X-GitHub-Login: phucisstupid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Closed without merging.
