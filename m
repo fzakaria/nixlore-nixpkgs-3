@@ -1,15 +1,27 @@
-From: "as3ii" <as3ii@users.noreply.github.com>
+From: "justjakka" <justjakka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 1.1.0 -> 1.2.0
-Date: Sun, 20 Dec 2026 16:49:50 +0000
-Message-ID: <604538.c7890629038@nixpkgs.nixlore.dev>
-In-Reply-To: <604538@nixpkgs.nixlore.dev>
-References: <604538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdsdecomp: init at 2.7.4
+Date: Sun, 20 Dec 2026 16:50:35 +0000
+Message-ID: <605047.c7890640553@nixpkgs.nixlore.dev>
+In-Reply-To: <605047@nixpkgs.nixlore.dev>
+References: <605047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604538#issuecomment-7890629038
-X-GitHub-Login: as3ii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605047#issuecomment-7890640553
+X-GitHub-Login: justjakka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that the build fails when enabling vulkan: cmake tries to pull stuff from github
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 605047`
+Commit: `1ae6996bf5fe54a3ebbca38441e4794f3208e4fe`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- gdsdecomp
