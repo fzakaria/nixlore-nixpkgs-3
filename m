@@ -1,122 +1,18 @@
-From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stalwart-keep: init at 1.0.2
-Date: Sat, 14 Nov 2026 00:14:18 +0000
-Message-ID: <587904.patch.e7b005993ae3@nixpkgs.nixlore.dev>
-In-Reply-To: <587904@nixpkgs.nixlore.dev>
-References: <587904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-coredump: add systemd-coredumpd
+Date: Sun, 20 Dec 2026 00:38:22 +0000
+Message-ID: <598220.c7877613521@nixpkgs.nixlore.dev>
+In-Reply-To: <598220@nixpkgs.nixlore.dev>
+References: <598220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587904/commits/e7b005993ae33f2472e0adbecde3f9245f8ffa1c
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598220#issuecomment-7877613521
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220003822.48BEWJLHbaOAYSyJcO2_TUJgvE_hUTdDzGX_m4FEgc0@z>
 
-Ephemeral key-value store and event stream server for
-clustered applications. Intended to be used with `stalwart`
-as drop in replacement for `valkey`, or `redis` for in-memory
-store.
+systemd-coredumpd.service and systemd-coredump-register.service both have ExecCondition= checks which should prevent them from loading on incompatible kernels -- are you able to revert and then check `systemd-coredump --check-requirements`?
 
-* changelog: https://github.com/stalwartlabs/keep/releases/tag/v1.0.2
-* upstream does not support 32-bit
----
- .../01-remove-cargo-config.patch              |  8 ++
- pkgs/by-name/st/stalwart-keep/package.nix     | 74 +++++++++++++++++++
- 2 files changed, 82 insertions(+)
- create mode 100644 pkgs/by-name/st/stalwart-keep/01-remove-cargo-config.patch
- create mode 100644 pkgs/by-name/st/stalwart-keep/package.nix
-
-diff --git a/pkgs/by-name/st/stalwart-keep/01-remove-cargo-config.patch b/pkgs/by-name/st/stalwart-keep/01-remove-cargo-config.patch
-new file mode 100644
-index 000000000000..7adf52451f1e
---- /dev/null
-+++ b/pkgs/by-name/st/stalwart-keep/01-remove-cargo-config.patch
-@@ -0,0 +1,8 @@
-+diff --git a/.cargo/config.toml b/.cargo/config.toml
-+deleted file mode 100644
-+index 059c0a6..0000000
-+--- a/.cargo/config.toml
-++++ /dev/null
-+@@ -1,2 +0,0 @@
-+-[target.'cfg(all(target_arch = "x86_64", not(target_env = "musl")))']
-+-rustflags = ["-C", "target-cpu=x86-64-v2"]
-diff --git a/pkgs/by-name/st/stalwart-keep/package.nix b/pkgs/by-name/st/stalwart-keep/package.nix
-new file mode 100644
-index 000000000000..010fa61868ec
---- /dev/null
-+++ b/pkgs/by-name/st/stalwart-keep/package.nix
-@@ -0,0 +1,74 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  versionCheckHook,
-+
-+  aws-lc,
-+  pkg-config,
-+  zstd,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "stalwart-keep";
-+  version = "1.0.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "stalwartlabs";
-+    repo = "keep";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-2U1jO5nm2qNazNyehRte6GbOycKjcxbEptKH/rgSYoo=";
-+  };
-+
-+  patches = [
-+    # support for older cpus
-+    ./01-remove-cargo-config.patch
-+  ];
-+
-+  cargoHash = "sha256-GrJ8uKLznlAyXIAZrLuFPV5drxcEV/pzFOigyOKS0vI=";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    aws-lc
-+    zstd
-+  ];
-+
-+  cargoBuildFlags = [
-+    "-p"
-+    "keep-server"
-+    "--bin"
-+    "keep"
-+  ];
-+
-+  doCheck = true;
-+  doInstallCheck = true;
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+
-+  meta = {
-+    description = "Ephemeral key-value store and event stream server for clustered applications";
-+    longDescription = ''
-+      Stalwart Keep is an ephemeral state and cluster messaging server for clustered applications
-+      with a thread-per-core, share-nothing design.
-+    '';
-+    homepage = "https://github.com/stalwartlabs/keep";
-+    changelog = "https://github.com/stalwartlabs/keep/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.OR [
-+      lib.licenses.agpl3Only
-+      lib.licenses.stalwart
-+    ];
-+    mainProgram = "keep";
-+    maintainers = with lib.maintainers; [
-+      debtquity
-+    ];
-+    platforms = lib.platforms.linux;
-+    badPlatforms = [ lib.systems.inspect.patterns.is32bit ];
-+  };
-+})
+Edit: this is an upstream issue: https://github.com/systemd/systemd/issues/43963; are you still on systemd 262? nixpkgs uses 262.2 which has [the fix](https://github.com/systemd/systemd/commit/53072ada65b14fafce1acc61b37189b8690b130b).
