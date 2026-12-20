@@ -1,31 +1,57 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mariadb: fix hash
-Date: Sun, 20 Dec 2026 01:21:02 +0000
-Message-ID: <604887.patch.dea9e58e0d3c@nixpkgs.nixlore.dev>
-In-Reply-To: <604887@nixpkgs.nixlore.dev>
-References: <604887@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/systemd.coredump: add kernel version conditions
+Date: Sun, 20 Dec 2026 01:21:31 +0000
+Message-ID: <604888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604887/commits/dea9e58e0d3cff471d3a5940cc5c7051fff37e5a
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604888
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mariadb/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+systemd-coredumpd.service and systemd-coredump-register.service should only be enabled on Linux kernel versions >= 6.19. This is implemented with ExecCondition=, but systemd 262.x does not properly handle the created dependency chains, resulting in boot failures.
 
-diff --git a/pkgs/development/python-modules/mariadb/default.nix b/pkgs/development/python-modules/mariadb/default.nix
-index 8c926b01dd20..73ee9ca4551f 100644
---- a/pkgs/development/python-modules/mariadb/default.nix
-+++ b/pkgs/development/python-modules/mariadb/default.nix
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "mariadb-corporation";
-     repo = "mariadb-connector-python";
-     tag = "v${version}";
--    hash = "sha256-iFYffZdOaydFeWsHktc8PVr1njxT504ToL2SVCWgPGU=";
-+    hash = "sha256-lTn5HRlS5B4h0B4vW0z1ngUGGV/BoPKhdClrQ+wsgYA=";
-   };
- 
-   build-system = [ setuptools ];
+Upstream systemd rejected ConditionKernelVersion=, as older kernels can backport these changes. But this is the best workaround for the systemd bug for the time being.
+
+Fixes c025c931eb6247e1937f89c437bfa5a50cb981ae
+
+See https://github.com/NixOS/nixpkgs/pull/598220#issuecomment-7877569120 for the issue this is fixing
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604888
+base-commit: b34294c6659d8522797b138b896d6ecdf45e21ab
