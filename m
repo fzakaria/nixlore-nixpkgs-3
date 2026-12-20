@@ -1,41 +1,40 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] logdy: set main.Version
-Date: Sun, 20 Dec 2026 15:42:35 +0000
-Message-ID: <605095.patch.0540e0f08b54@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] logdy: enable versionCheckHook
+Date: Sun, 20 Dec 2026 15:42:36 +0000
+Message-ID: <605095.patch.e0cc8ea86ee2@nixpkgs.nixlore.dev>
 In-Reply-To: <605095@nixpkgs.nixlore.dev>
 References: <605095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605095/commits/0540e0f08b549bf9418ee8a2ecb13f33db23f47b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605095/commits/e0cc8ea86ee2e47177acdc0b131b475424c210db
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lo/logdy/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/by-name/lo/logdy/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/by-name/lo/logdy/package.nix b/pkgs/by-name/lo/logdy/package.nix
-index 417f69877334..cd7b8df53dfd 100644
+index cd7b8df53dfd..a73556f4a01f 100644
 --- a/pkgs/by-name/lo/logdy/package.nix
 +++ b/pkgs/by-name/lo/logdy/package.nix
-@@ -19,10 +19,17 @@ buildGoModule (finalAttrs: {
-   vendorHash = "sha256-kFhcbBMymzlJ+2zw7l09LJfCdps26Id+VzOehqrLDWU=";
+@@ -3,6 +3,7 @@
+   buildGoModule,
+   fetchFromGitHub,
+   installShellFiles,
++  versionCheckHook,
+ }:
  
-   ldflags = [
-+    "-X 'main.Version=${finalAttrs.version}'"
-     "-s"
--    "-w"
-   ];
+ buildGoModule (finalAttrs: {
+@@ -57,6 +58,9 @@ buildGoModule (finalAttrs: {
+       "-skip=^${lib.concatStringsSep "|" skippedTests}$"
+     ];
  
-+  # We want both version correct and disabling updates.
-+  # As the update message propose curl | sh / brew instruction
-+  postPatch = ''
-+    substituteInPlace main.go \
-+      --replace-fail 'Version != "0.0.0"' 'false'
-+  '';
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
 +
-   nativeBuildInputs = [ installShellFiles ];
+   __darwinAllowLocalNetworking = true;
  
-   # After the build this derivation will generate two binaries.
+   meta = {
