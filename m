@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "euxane" <euxane.trangirard@euxane.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] mpvScripts.sponsorblock: hand over maintainership euxane -> colinsane
-Date: Sun, 20 Dec 2026 01:49:04 +0000
-Message-ID: <604900@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpvScripts.sponsorblock: hand over maintainership euxane -> colinsane
+Date: Sun, 20 Dec 2026 01:49:05 +0000
+Message-ID: <604900.patch.4fb636b0442e@nixpkgs.nixlore.dev>
+In-Reply-To: <604900@nixpkgs.nixlore.dev>
+References: <604900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604900/commits/4fb636b0442e55c65558d04db1a893198e2298ec
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #591904.
+See https://github.com/NixOS/nixpkgs/pull/590978#issuecomment-7086576245
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 27451e67ca7061b80bda10ba7022f2add7c62a0e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604900
-base-commit: a69a8a0f98f461731e74388db98323f6c60e0858
+ pkgs/by-name/mp/mpv/scripts/sponsorblock.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/mp/mpv/scripts/sponsorblock.nix b/pkgs/by-name/mp/mpv/scripts/sponsorblock.nix
+index b65646c079a5..eaa8ad6ae6b1 100644
+--- a/pkgs/by-name/mp/mpv/scripts/sponsorblock.nix
++++ b/pkgs/by-name/mp/mpv/scripts/sponsorblock.nix
+@@ -47,6 +47,6 @@ buildLua {
+     description = "Script for mpv to skip sponsored segments of YouTube videos";
+     homepage = "https://github.com/po5/mpv_sponsorblock";
+     license = lib.licenses.gpl3;
+-    maintainers = with lib.maintainers; [ euxane ];
++    maintainers = with lib.maintainers; [ colinsane ];
+   };
+ }
