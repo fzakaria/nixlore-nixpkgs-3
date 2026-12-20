@@ -1,15 +1,24 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.shiny: 1.9.0 -> 1.11.0
-Date: Sun, 20 Dec 2026 17:15:34 +0000
-Message-ID: <604849.r6431253462@nixpkgs.nixlore.dev>
-In-Reply-To: <604849@nixpkgs.nixlore.dev>
-References: <604849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] aldente: 1.39.4 -> 1.40.3
+Date: Sun, 20 Dec 2026 17:15:46 +0000
+Message-ID: <605131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604849#pullrequestreview-6431253462
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605131
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bump of shiny also has a bunch of breaking changes (on 1.10.0 and 1.11.0), which is why I was thinking about getting `4c6b06` and `e58d1a` fetchpatch'ed.
+Bot-based backport to `release-26.11`, triggered by a label in #596745.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605131
+base-commit: 96baf37e148c05a312fc2bb4ee2257eeb3d70b51
