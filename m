@@ -1,27 +1,27 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiobookshelf: 2.39.0 -> 3.0.0
-Date: Sun, 20 Dec 2026 23:04:53 +0000
-Message-ID: <605242.rc4995484755@nixpkgs.nixlore.dev>
-In-Reply-To: <605242.patch.70346ed513ac@nixpkgs.nixlore.dev>
-References: <605242@nixpkgs.nixlore.dev> <605242.patch.70346ed513ac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
+Date: Sun, 20 Dec 2026 23:05:24 +0000
+Message-ID: <520196.rc4995486880@nixpkgs.nixlore.dev>
+In-Reply-To: <520196.rc4995469294@nixpkgs.nixlore.dev>
+References: <520196@nixpkgs.nixlore.dev> <520196.rc4995469294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605242#discussion_r4995484755
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4995486880
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/audiobookshelf/client.nix b/pkgs/by-name/au/audiobookshelf/client.nix
-> @@ -1,28 +1,52 @@
+> diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
+> @@ -0,0 +1,124 @@
 > [...]
-> +    inherit pnpm;
-> +    fetcherVersion = 5;
-> +    hash = "sha256-Wj4ExP3aisdaZo0JKeLhGFa4HknfFAxRaQsneTJjp3o=";
-> +  };
->  
-> -  npmBuildScript = "generate";
-> +  env = {
-> +    NEXT_TELEMETRY_DISABLED = "1";
+> +  preBuild = ''
+> +    npm --prefix $npmRoot run build
+> +  '';
+> +
+> +  # The prebuilt dashboard was not functional
+> +  postPatch = ''
+> +    rm -rf resurrector/dashboard/static
+> +  '';
 
-figure we want to opt-out of next.js telemetry
+It's done. :) Now, I'll go to sleep. The next time, I'll react will be in 8 hours.
