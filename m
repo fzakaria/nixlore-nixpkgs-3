@@ -1,18 +1,27 @@
-From: "typedrat" <typedrat@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dragonflydb: 1.39.0 -> 2.2.1
-Date: Mon, 30 Nov 2026 02:20:24 +0000
-Message-ID: <595159.r6106172474@nixpkgs.nixlore.dev>
-In-Reply-To: <595159@nixpkgs.nixlore.dev>
-References: <595159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] img4tool: 229 -> 230
+Date: Sun, 20 Dec 2026 11:01:25 +0000
+Message-ID: <604627.c7885453452@nixpkgs.nixlore.dev>
+In-Reply-To: <604627@nixpkgs.nixlore.dev>
+References: <604627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595159#pullrequestreview-6106172474
-X-GitHub-Login: typedrat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604627#issuecomment-7885453452
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261130022024.WVPfDbkDFRHDickyGWkcihxE-xfSEBYsbqgZxOSl6As@z>
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: typedrat <typedrat@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604627`
+Commit: `cbeec5eb14ec6871fccdbb979819909886dfbf09`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- img4tool
