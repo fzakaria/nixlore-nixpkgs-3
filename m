@@ -1,58 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Abhinav Gupta" <mail@abhinavg.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus: 3.16.0 -> 3.17.0
+Subject: [PATCH 1/1] git-spice: rename binary to match upstream
 Date: Sun, 20 Dec 2026 01:39:46 +0000
-Message-ID: <604895.patch.22ea3ff2252d@nixpkgs.nixlore.dev>
-In-Reply-To: <604895@nixpkgs.nixlore.dev>
-References: <604895@nixpkgs.nixlore.dev>
+Message-ID: <604896.patch.3f85b4cb0868@nixpkgs.nixlore.dev>
+In-Reply-To: <604896@nixpkgs.nixlore.dev>
+References: <604896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604895/commits/22ea3ff2252d7e58d41e8d7c4f6626fcdb69346b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604896/commits/3f85b4cb0868729124dcea83f5b19fe65d9a2213
+X-GitHub-Login: abhinav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prometheus/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+The git-spice binary was renamed from 'gs' to 'git-spice' in v0.24,
+and the compatibility alias 'gs' was removed in v0.25.
 
-diff --git a/pkgs/by-name/pr/prometheus/package.nix b/pkgs/by-name/pr/prometheus/package.nix
-index c8ff9206ab9f..4d84d4df65e3 100644
---- a/pkgs/by-name/pr/prometheus/package.nix
-+++ b/pkgs/by-name/pr/prometheus/package.nix
-@@ -38,7 +38,7 @@
- }:
+Ref:
+
+- [0.24 release notes](https://github.com/abhinav/git-spice/blob/main/CHANGELOG.md#v0240---2026-02-22)
+- [0.25 release notes](https://github.com/abhinav/git-spice/blob/main/CHANGELOG.md#v0250---2026-04-06)
+
+This updates the git-spice derivation to the correct name
+for the installed binary.
+---
+ doc/release-notes/rl-2705.section.md  |  4 ++++
+ pkgs/by-name/gi/git-spice/package.nix | 16 ++++++++++------
+ 2 files changed, 14 insertions(+), 6 deletions(-)
+
+diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+index f15fe0add983..87770d61af8e 100644
+--- a/doc/release-notes/rl-2705.section.md
++++ b/doc/release-notes/rl-2705.section.md
+@@ -72,6 +72,10 @@
+   CLI interface has changed, and coverage files generated before may be rejected.
+   See the [upstream changelog](https://github.com/gcovr/gcovr/blob/8.9/CHANGELOG.rst) for details.
  
- let
--  version = "3.16.0";
-+  version = "3.17.0";
++- The main binary of `git-spice`has been renamed from `gs` to `git-spice`.
++  This matches the name used by the upstream project.
++  See [upstream release notes](https://abhinav.github.io/git-spice/changelog/#v0250-2026-04-06) for details.
++
+ - `gpaste` has been updated from 45.5 to [51.3](https://github.com/Keruspe/GPaste/blob/v51.3/NEWS).
+   It is now a GTK 4 and libadwaita application, which drops the GTK 3 `libgpaste-gtk3` library, and its D-Bus interface moved to `org.gnome.GPaste3`, so third-party clients need updating.
+   The GNOME Shell extension requires GNOME Shell 51.
+diff --git a/pkgs/by-name/gi/git-spice/package.nix b/pkgs/by-name/gi/git-spice/package.nix
+index 97efceff1df6..a869571cea98 100644
+--- a/pkgs/by-name/gi/git-spice/package.nix
++++ b/pkgs/by-name/gi/git-spice/package.nix
+@@ -36,11 +36,15 @@ buildGoModule (finalAttrs: {
  
-   pname = "prometheus";
+   __darwinAllowLocalNetworking = true;
  
-@@ -46,7 +46,7 @@ let
-     owner = "prometheus";
-     repo = "prometheus";
-     tag = "v${version}";
--    hash = "sha256-vkFloS1cfC3EtqT0Ta0C5SeOqcNxRyYDKtjLPU3YPT8=";
-+    hash = "sha256-6KyUny1k7G5vadkgODoaPEQAymTx6L6ajCTNI0rxhDo=";
+-  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+-    installShellCompletion --cmd gs \
+-      --bash <($out/bin/gs shell completion bash) \
+-      --zsh <($out/bin/gs shell completion zsh) \
+-      --fish <($out/bin/gs shell completion fish)
++  postInstall = ''
++    # Import path ends in "gs", so we get a "gs" binary,
++    # but the binary is intended to be called "git-spice".
++    mv "$out/bin/gs" "$out/bin/git-spice"
++  '' + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd git-spice \
++      --bash <($out/bin/git-spice shell completion bash) \
++      --zsh <($out/bin/git-spice shell completion zsh) \
++      --fish <($out/bin/git-spice shell completion fish)
+   '';
+ 
+   passthru.updateScript = nix-update-script { };
+@@ -51,6 +55,6 @@ buildGoModule (finalAttrs: {
+     changelog = "https://github.com/abhinav/git-spice/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+     license = lib.licenses.gpl3Only;
+     maintainers = [ lib.maintainers.vinnymeller ];
+-    mainProgram = "gs";
++    mainProgram = "git-spice";
    };
- 
-   assets = stdenv.mkDerivation (finalAssetsAttrs: {
-@@ -65,7 +65,7 @@ let
-       inherit (finalAssetsAttrs) pname version src;
-       pnpm = pnpm_11;
-       fetcherVersion = 4;
--      hash = "sha256-39gQDCdBq4QtEEBpZvF4h9AyQduS4lq0tgKLYe+pNUc=";
-+      hash = "sha256-j6yZAYdsK76am/kwjNle+erlCREWc/K78b0i7RC+N1Y=";
-     };
- 
-     nativeBuildInputs = [
-@@ -113,7 +113,7 @@ buildGoModule (finalAttrs: {
-     src
-     ;
- 
--  vendorHash = "sha256-IX7dR1SS/gPTHZ3WJQraMt35SONizf1ZRb8FIk401Ok=";
-+  vendorHash = "sha256-YSsjTr/wTtbACROdhjSXXgXI8Z1KykUfu3A/9Zfeh0c=";
- 
-   proxyVendor = true;
- 
+ })
