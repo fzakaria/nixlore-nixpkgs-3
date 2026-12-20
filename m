@@ -1,15 +1,17 @@
-From: "funsafemath" <funsafemath@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: enable intel native context support
-Date: Sun, 20 Dec 2026 00:56:15 +0000
-Message-ID: <604863.c7877845581@nixpkgs.nixlore.dev>
-In-Reply-To: <604863@nixpkgs.nixlore.dev>
-References: <604863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-podcasts: 25.3 -> 26.0
+Date: Sun, 20 Dec 2026 00:56:16 +0000
+Message-ID: <604619.r6427427409@nixpkgs.nixlore.dev>
+In-Reply-To: <604619@nixpkgs.nixlore.dev>
+References: <604619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604863#issuecomment-7877845581
-X-GitHub-Login: funsafemath
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604619#pullrequestreview-6427427409
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-actually why shouldn't i enable the panfrost too
+I'm not super happy about us pulling in an ancient vendored aws-lc with version 26.0: https://gitlab.gnome.org/World/podcasts/-/blob/26.0/Cargo.lock?ref_type=tags#L340. FWICT, the aws-lc version used there is old enough that we cannot devendor it via https://github.com/NixOS/nixpkgs/pull/537108.
+
+Otherwise LGTM
