@@ -1,50 +1,38 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "bitplane" <bitplane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.llvm-tf: link through Accelerate on Darwin
-Date: Sun, 20 Dec 2026 08:02:22 +0000
-Message-ID: <604974@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add rars-cli v0.13.5
+Date: Sun, 20 Dec 2026 08:08:04 +0000
+Message-ID: <604977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604974
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604977
+X-GitHub-Login: bitplane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220080222.xO5DU49EV7I9UkYE5VoOdUkimiutOPN8Wx0hzb6HUac@z>
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+Added myself as maintainer for [rars-cli](https://github.com/bitplane/rars/), and packaged it for nix.
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+`rars` is a free implementation of RAR, originally generated from an AI-developed spec rather than encumbered unrar sources. It supports all RAR versions, including compression, encryption, multi-volume and recovery, and contains a drop in replacement for `unrar`.
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+As per the commit message trailers, GPT Astra 6.3 assisted with the nix script and testing.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604974
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files
+  - [x] Ran nixpkgs-review
+  - [ ] Package tests at passthru.tests
+  - [ ] NixOS tests
+  - [x] Tests in lib/tests or pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604977
 base-commit: c94845abce388da775e617a354cf0042f9154d00
