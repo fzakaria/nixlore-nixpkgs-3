@@ -1,17 +1,30 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] top-level/release-haskell: add mergeable-next / maintained-next jobsets
-Date: Sun, 20 Dec 2026 13:21:40 +0000
-Message-ID: <605061.r6430389420@nixpkgs.nixlore.dev>
-In-Reply-To: <605061@nixpkgs.nixlore.dev>
-References: <605061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libass: enable libunibreak
+Date: Sun, 20 Dec 2026 13:21:56 +0000
+Message-ID: <600841.rc4993142201@nixpkgs.nixlore.dev>
+In-Reply-To: <600841.patch.e0388218ab3f@nixpkgs.nixlore.dev>
+References: <600841@nixpkgs.nixlore.dev> <600841.patch.e0388218ab3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605061#pullrequestreview-6430389420
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600841#discussion_r4993142201
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/li/libass/package.nix b/pkgs/by-name/li/libass/package.nix
+> @@ -44,20 +46,15 @@ stdenv.mkDerivation (finalAttrs: {
+>      freetype
+>      fribidi
+>      harfbuzz
+> +    libunibreak
+>    ]
+>    ++ lib.optional fontconfigSupport fontconfig;
 
-Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
+`libunibreak` is added to `buildInputs` unconditionally, so `libunibreakSupport = false` only passes `--disable-libunibreak`, the package still builds against libunibreak and rebuilds whenever it changes. Could you make it conditional, the same way `fontconfig` is handled?
+
+```suggestion
+  ]
+  ++ lib.optional libunibreakSupport libunibreak
+  ++ lib.optional fontconfigSupport fontconfig;
+```
