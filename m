@@ -1,113 +1,52 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] pantheon.elementary-bluetooth-daemon: 1.1.0 -> 8.0.0
-Date: Sun, 20 Dec 2026 06:29:28 +0000
-Message-ID: <604953.patch.611de11210c5@nixpkgs.nixlore.dev>
-In-Reply-To: <604953@nixpkgs.nixlore.dev>
-References: <604953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Pantheon updates 2026-12-20
+Date: Sun, 20 Dec 2026 06:29:23 +0000
+Message-ID: <604953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604953/commits/611de11210c505467bbb83ed9376de21aa29d0dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604953
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220062923.uZDOjJPWA0ZsgUZ4N-VXet3YTQmwFXtzWKPelR-5FpM@z>
 
-https://github.com/elementary/bluetooth-daemon/compare/1.1.0...8.0.0
+Still skipping the risky ones for now.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../services/desktop-managers/pantheon.nix    | 26 ++++++++++---------
- .../elementary-bluetooth-daemon/default.nix   | 18 +++++++------
- 2 files changed, 24 insertions(+), 20 deletions(-)
-
-diff --git a/nixos/modules/services/desktop-managers/pantheon.nix b/nixos/modules/services/desktop-managers/pantheon.nix
-index 24fa8fb8a1ff..3d448440cee3 100644
---- a/nixos/modules/services/desktop-managers/pantheon.nix
-+++ b/nixos/modules/services/desktop-managers/pantheon.nix
-@@ -195,6 +195,7 @@ in
-         gnome-session
-         pantheon.gala
-         pantheon.gnome-settings-daemon
-+        pantheon.elementary-bluetooth-daemon
-         pantheon.elementary-session-settings
-         pantheon.elementary-settings-daemon
-         pantheon.pantheon-agent-polkit
-@@ -209,18 +210,19 @@ in
-         "org.gnome.SettingsDaemon.XSettings.service"
-       ];
- 
--      systemd.user.services."io.elementary.settings-daemon" = {
--        # https://github.com/NixOS/nixpkgs/issues/81138
--        wantedBy = [ "gnome-session-initialized.target" ];
--        # The daemon might launch external applications via g_app_info_launch.
--        environment.PATH = lib.mkForce null;
--      };
--
--      systemd.user.services."io.elementary.desktop.agent-polkit" = {
--        # Same as above.
--        wantedBy = [ "gnome-session-initialized.target" ];
--        environment.PATH = lib.mkForce null;
--      };
-+      systemd.user.services =
-+        lib.genAttrs
-+          [
-+            "io.elementary.settings-daemon"
-+            "io.elementary.desktop.agent-polkit"
-+            "io.elementary.bluetooth"
-+          ]
-+          (_: {
-+            # https://github.com/NixOS/nixpkgs/issues/81138
-+            wantedBy = [ "gnome-session-initialized.target" ];
-+            # These services might launch external applications via g_app_info_launch.
-+            environment.PATH = lib.mkForce null;
-+          });
- 
-       # Global environment
-       environment.systemPackages =
-diff --git a/pkgs/desktops/pantheon/services/elementary-bluetooth-daemon/default.nix b/pkgs/desktops/pantheon/services/elementary-bluetooth-daemon/default.nix
-index 853f03b8633d..548981bf4162 100644
---- a/pkgs/desktops/pantheon/services/elementary-bluetooth-daemon/default.nix
-+++ b/pkgs/desktops/pantheon/services/elementary-bluetooth-daemon/default.nix
-@@ -6,21 +6,22 @@
-   ninja,
-   pkg-config,
-   vala,
--  wrapGAppsHook3,
--  granite,
--  gtk3,
-+  wrapGAppsHook4,
-+  granite7,
-+  gtk4,
-+  systemdLibs,
-   nix-update-script,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "elementary-bluetooth-daemon";
--  version = "1.1.0";
-+  version = "8.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "bluetooth-daemon";
-     rev = finalAttrs.version;
--    hash = "sha256-Qr4hg2OY7l/LpGB+/yfIXCnjCXsjQLFZX9f4CoYRtLo=";
-+    hash = "sha256-pTUBn6rBn0wdvdPckGjCf5QtTWUNcr9qAGxf7ofgMa4=";
-   };
- 
-   nativeBuildInputs = [
-@@ -28,12 +29,13 @@ stdenv.mkDerivation (finalAttrs: {
-     ninja
-     pkg-config
-     vala
--    wrapGAppsHook3
-+    wrapGAppsHook4
-   ];
- 
-   buildInputs = [
--    granite
--    gtk3
-+    granite7
-+    gtk4
-+    systemdLibs
-   ];
- 
-   passthru = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/604953
+base-commit: a240712a36b91e7233386a987f6d516954a3e9ff
