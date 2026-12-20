@@ -1,28 +1,15 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xilinx-bootgen: xilinx_v2024.2 -> xilinx_v2026.2
-Date: Sun, 20 Dec 2026 17:34:53 +0000
-Message-ID: <604940.rc4994170937@nixpkgs.nixlore.dev>
-In-Reply-To: <604940.patch.c9c641914eb1@nixpkgs.nixlore.dev>
-References: <604940@nixpkgs.nixlore.dev> <604940.patch.c9c641914eb1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boxfort: fix strictDeps attribute
+Date: Sun, 20 Dec 2026 18:17:31 +0000
+Message-ID: <601480.merged.1797790651@nixpkgs.nixlore.dev>
+In-Reply-To: <601480@nixpkgs.nixlore.dev>
+References: <601480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604940#discussion_r4994170937
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601480
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220173453.3_1_arEPqN--NTsiyfF9LLeWp6lBJVQ7GTin15JBA_4@z>
 
-> diff --git a/pkgs/by-name/xi/xilinx-bootgen/package.nix b/pkgs/by-name/xi/xilinx-bootgen/package.nix
-> @@ -8,27 +8,27 @@
-> [...]
-> +    hash = "sha256-OWevI0fckwRmEnezKIbPu9gR1Ku2aVgZeyItehnEQ3g=";
->    };
->  
->    buildInputs = [ openssl ];
->  
->    enableParallelBuilding = true;
->  
->    installPhase = ''
-
-While we're at it, can we add `runHook` here for pre and post install?
+Merged into master as 487cff866cf54dfb36128ea257b6d1c8bffe5c06.
