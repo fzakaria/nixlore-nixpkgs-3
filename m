@@ -1,30 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 2.5.1 -> 2.6.6
-Date: Sun, 20 Dec 2026 12:29:36 +0000
-Message-ID: <603606.rc4992950251@nixpkgs.nixlore.dev>
-In-Reply-To: <603606.patch.b25789cb4280@nixpkgs.nixlore.dev>
-References: <603606@nixpkgs.nixlore.dev> <603606.patch.b25789cb4280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: allow multiple ech configurations
+Date: Sun, 20 Dec 2026 12:29:55 +0000
+Message-ID: <593758.r6430173931@nixpkgs.nixlore.dev>
+In-Reply-To: <593758@nixpkgs.nixlore.dev>
+References: <593758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603606#discussion_r4992950251
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593758#pullrequestreview-6430173931
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencode-desktop/package.nix b/pkgs/by-name/op/opencode-desktop/package.nix
-> @@ -1,227 +1,370 @@
-> [...]
-> -    for f in $(find node_modules -path "*/app-builder-lib/out/codeSign/macCodeSign.js" -type f 2>/dev/null); do
-> -      substituteInPlace "$f" \
-> -        --replace-fail "async function getValidIdentities" \
-> -        "async function getValidIdentities() { return []; }; async function getValidIdentities_DISABLED"
-> -    done
-> -  '';
-> +      # Mirror fallback matching crates/terminal/build.rs prefetch_arocc.
-> +      ${lib.getExe zig_0_17} fetch "${aroccGithub}" || true
+Approved.
 
-```suggestion
-      zig fetch "${aroccGithub}" || true
-```
-And below. Otherwise I don't get why zig is in nativeBuildInputs
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
