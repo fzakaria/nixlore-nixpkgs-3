@@ -1,20 +1,24 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] ocamlPackages.*: prepare to enable structuredAttrs for builders
-Date: Sat, 19 Dec 2026 22:58:06 +0000
-Message-ID: <604836.r6426902902@nixpkgs.nixlore.dev>
-In-Reply-To: <604836@nixpkgs.nixlore.dev>
-References: <604836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/openssh: default to post-quantum key exchange and ECDSA host keys
+Date: Sun, 20 Dec 2026 14:55:51 +0000
+Message-ID: <602306.r6430818770@nixpkgs.nixlore.dev>
+In-Reply-To: <602306@nixpkgs.nixlore.dev>
+References: <602306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604836#pullrequestreview-6426902902
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602306#pullrequestreview-6430818770
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219225806.UfEGRANCkJxHojGi1D9oKKlRdkl4OxH_aLCchiUIpv4@z>
+Message-ID: <20261220145551.Boewkh0rWEMdkSwMV5wYPA5c8n-NeTz94MjtY8kDivk@z>
 
-Changes requested.
+Approved.
 
-The PR's base branch is set to `master`, but this PR causes 2989 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Looks sensible to me.
+
+Personally, I think it's worth considering to backport the restriction of Kex algorithms to 26.11 actually, that'd address the most prominent concern of harvest-now-decrypt-later. Whereas the host-key change is likely to have too much fallout given it's a relatively common practice to encrypt machine secrets against the hostkey.
+
+Only nit-pick I'd have is, please remove `MT-17429` from the commit-messages, doesn't make sense ot have internal issue tracker refs in nixpkgs commits :)
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
