@@ -1,12 +1,12 @@
 From: "rntpts" <git@rntpts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] devpod: enable structuredAttrs
-Date: Sun, 20 Dec 2026 23:58:33 +0000
-Message-ID: <605266.patch.0cc611d105ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] devpod-desktop: enable structuredAttrs
+Date: Sun, 20 Dec 2026 23:58:34 +0000
+Message-ID: <605266.patch.4e69c80cd0e0@nixpkgs.nixlore.dev>
 In-Reply-To: <605266@nixpkgs.nixlore.dev>
 References: <605266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605266/commits/0cc611d105ef64d2a35aa93ea1d42a2f3818be35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605266/commits/4e69c80cd0e00e7cdb0f8bee1ce9195ecb26eb60
 X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/tools/devpod/default.nix b/pkgs/development/tools/devpod/default.nix
-index 4f80ecb18eb0..6502eef88d06 100644
+index 6502eef88d06..5836ab111403 100644
 --- a/pkgs/development/tools/devpod/default.nix
 +++ b/pkgs/development/tools/devpod/default.nix
-@@ -47,6 +47,8 @@ let
-     pname = "devpod";
-     inherit version src meta;
+@@ -79,6 +79,8 @@ let
+     pname = "devpod-desktop";
+     inherit version src;
  
 +    __structuredAttrs = true;
 +
-     vendorHash = null;
+     sourceRoot = "${src.name}/desktop";
  
-     env.CGO_ENABLED = 0;
+     offlineCache = fetchYarnDeps {
