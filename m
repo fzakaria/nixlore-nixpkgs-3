@@ -1,49 +1,24 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
-Date: Sun, 20 Dec 2026 11:42:04 +0000
-Message-ID: <520196.rc4992768972@nixpkgs.nixlore.dev>
-In-Reply-To: <520196.patch.6e20d71c867c@nixpkgs.nixlore.dev>
-References: <520196@nixpkgs.nixlore.dev> <520196.patch.6e20d71c867c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages_7.migraphx: namespace TensorFlow protobuf descriptors
+Date: Sun, 20 Dec 2026 12:04:41 +0000
+Message-ID: <604847.c7886357245@nixpkgs.nixlore.dev>
+In-Reply-To: <604847@nixpkgs.nixlore.dev>
+References: <604847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4992768972
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604847#issuecomment-7886357245
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220114204.Ar2REUOZcmY-CNGsjU2dXOa9gHYAMqKEoK6yGDPU5RE@z>
 
-> diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
-> @@ -0,0 +1,135 @@
-> [...]
-> +    # therefore they're added ass passthru tests
-> +    disabledTests = [ ];
-> +    enabledTests = [
-> +      "bridge_keeps_serving_past_a_pipe_buffer_of_access_log"
-> +      "start_works_when_log_dir_cannot_be_created"
-> +      "bridge_streams_what_it_can_with_the_loaded_definitions"
-> +    ];
-> +  };
+From a comment on the upstream bug report:
 
-I Like this thinking, but here's how I'd do it:
+> By the way, this only happens when MIGraphX is built against a shared `libprotobuf`, as in distributions or in our application. The reference build in `requirements.txt` uses a static protobuf, and `libmigraphx_tf` is linked with `--exclude-libs,ALL`, so it gets its own private descriptor pool, which is probably why it did not show up in your CI.
 
-```suggestion
-  pythonImportsCheck = [ "resurrector" ];
-  
-  disabledTests = finalAttrs.passthru.flakyTests;
-  
-  passthru = {
-    flakyTests = [
-      "bridge_keeps_serving_past_a_pipe_buffer_of_access_log"
-      "start_works_when_log_dir_cannot_be_created"
-      "bridge_streams_what_it_can_with_the_loaded_definitions"
-    ];
-    tests.flaky = finalAttrs.finalPackage.overrideAttrs {
-      # Keep the non-flaky tests disabled
-      disabledTests = lib.subtractLists finalAttrs.passthru.flakyTests finalAttrs.finalPackage.disabledTests;
-      enabledTests = finalAttrs.passthru.flakyTests;
-    };
-  };
+That sounds like a less invasive fix would be to link protobuf statically. Maybe something like this already works:
+```nix
+  protobuf' = protobuf.override { enableShared = false; };
 ```
 
-And thus not write the list of flaky tests twice.
+cc @anund for rocm 10
