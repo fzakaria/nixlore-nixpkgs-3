@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] maintainers/scripts/update-typst-packages: various improvements
-Date: Sun, 20 Dec 2026 11:54:29 +0000
-Message-ID: <596281.c7886217888@nixpkgs.nixlore.dev>
-In-Reply-To: <596281@nixpkgs.nixlore.dev>
-References: <596281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.b2sdk: 2.12.0 -> 2.13.6
+Date: Sun, 20 Dec 2026 11:54:31 +0000
+Message-ID: <564142.merged.1797767671@nixpkgs.nixlore.dev>
+In-Reply-To: <564142@nixpkgs.nixlore.dev>
+References: <564142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596281#issuecomment-7886217888
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564142
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RossSmyth Can we move on with this ? Have you had the chance to test yet ?
+Merged into master as ed8312e922291f310c1ed5f93efc6737d91b4bb9.
