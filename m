@@ -1,28 +1,39 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/home-assistant: allow specifying multiple entrypoints in custom-lovelace-modules; home-assistant-custom-lovelace-modules.flightradar24: set all 3 entrypoints
-Date: Sun, 20 Dec 2026 22:37:02 +0000
-Message-ID: <604952.rc4995369310@nixpkgs.nixlore.dev>
-In-Reply-To: <604952.patch.69bd8618afc4@nixpkgs.nixlore.dev>
-References: <604952@nixpkgs.nixlore.dev> <604952.patch.69bd8618afc4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
+Date: Sun, 20 Dec 2026 23:00:39 +0000
+Message-ID: <520196.rc4995469294@nixpkgs.nixlore.dev>
+In-Reply-To: <520196.patch.d239189170dc@nixpkgs.nixlore.dev>
+References: <520196@nixpkgs.nixlore.dev> <520196.patch.d239189170dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604952#discussion_r4995369310
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4995469294
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220223702.X1m9tCPWTg8fYzTG4jhXileSD9aeYnAN86Nbnp85Jtk@z>
 
-> diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/README.md b/pkgs/servers/home-assistant/custom-lovelace-modules/README.md
-> @@ -2,12 +2,23 @@
+> diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
+> @@ -0,0 +1,124 @@
 > [...]
-> +```nix
-> +{
-> +  passthru.entrypoints = [
-> +    "demo-card.js"
-> +    "demo-editor-card.js"
-> +  ];
-> +}
-> +```
+> +  preBuild = ''
+> +    npm --prefix $npmRoot run build
+> +  '';
+> +
+> +  # The prebuilt dashboard was not functional
+> +  postPatch = ''
+> +    rm -rf resurrector/dashboard/static
+> +  '';
 
-I nearly missed the singular vs plural difference. I think we should just have one canonical name for this purpose. That one is `entrypoint` right now. It can become `entrypoints` if we migrate all consumers and ideally raise a warning in the builder with `passthru.entrypoint` is set.
+The order in which these are executed is reversed:
+
+
+```suggestion
+  # The prebuilt dashboard is not functional
+  postPatch = ''
+    rm -rf resurrector/dashboard/static
+  '';
+  
+  preBuild = ''
+    npm --prefix $npmRoot run build
+  '';
+```
