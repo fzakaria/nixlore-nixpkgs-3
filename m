@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] logdy: 0.17.1 -> 0.20.2
-Date: Sun, 20 Dec 2026 09:42:23 +0000
-Message-ID: <605009.patch.3ba13b9d6367@nixpkgs.nixlore.dev>
-In-Reply-To: <605009@nixpkgs.nixlore.dev>
-References: <605009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zram-generator: Multiple fixes (unbinding systemd, bash{,nonInteractive})
+Date: Sun, 20 Dec 2026 09:42:31 +0000
+Message-ID: <602744.merged.1797759751@nixpkgs.nixlore.dev>
+In-Reply-To: <602744@nixpkgs.nixlore.dev>
+References: <602744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605009/commits/3ba13b9d6367f0d62d21a36d753c192719e60015
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602744
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/logdy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/lo/logdy/package.nix b/pkgs/by-name/lo/logdy/package.nix
-index 417f69877334..5dc58f89c584 100644
---- a/pkgs/by-name/lo/logdy/package.nix
-+++ b/pkgs/by-name/lo/logdy/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "logdy";
--  version = "0.17.1";
-+  version = "0.20.2";
- 
-   src = fetchFromGitHub {
-     owner = "logdyhq";
-     repo = "logdy-core";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NV1vgHUeIH1k1E5hdO3fXrXl1+B30AUM2aexlxz5g8o=";
-+    hash = "sha256-g8FelHr3bDdDYKuLYRDpGsoEP/l1EGUsisZ0HXJWf1E=";
-   };
- 
--  vendorHash = "sha256-kFhcbBMymzlJ+2zw7l09LJfCdps26Id+VzOehqrLDWU=";
-+  vendorHash = "sha256-S9YPUCQUzh/zffA5EySthMl1aATJl+IehWTlwJfUoRs=";
- 
-   ldflags = [
-     "-s"
+Merged into master as 97435c3517b71b31d746869658bb814ee3f66250.
