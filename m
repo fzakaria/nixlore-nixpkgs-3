@@ -1,29 +1,17 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] immich: 3.4.3 -> 4.0.0
-Date: Sun, 20 Dec 2026 01:40:08 +0000
-Message-ID: <603364.rc4990870604@nixpkgs.nixlore.dev>
+Date: Sun, 20 Dec 2026 01:42:41 +0000
+Message-ID: <603364.rc4990878428@nixpkgs.nixlore.dev>
 In-Reply-To: <603364.patch.6133ee995551@nixpkgs.nixlore.dev>
 References: <603364@nixpkgs.nixlore.dev> <603364.patch.6133ee995551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603364#discussion_r4990870604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603364#discussion_r4990878428
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
-> @@ -197,35 +197,40 @@ in
-> [...]
->            };
-> -        }
-> -      );
-> +          server.externalDomain = mkOption {
-> +            type = types.str;
-> +            default = "";
-> +            description = "Domain for publicly shared links, including `http(s)://`.";
-> +          };
+> diff --git a/pkgs/by-name/im/immich/0001-add-config-ignore-db-env.patch b/pkgs/by-name/im/immich/0001-add-config-ignore-db-env.patch
 
-```suggestion
-```
-Otherwise that setting cannot be set in the web interface.
+If you feel like it, this patch can be upstreamed. I can do so if you'd rather spend your time on other things.
