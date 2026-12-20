@@ -1,86 +1,59 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] suitesparse-graphblas: Remove gcc-wrapper when not compiling with Jit
-Date: Sun, 20 Dec 2026 20:29:31 +0000
-Message-ID: <603331.c7893992725@nixpkgs.nixlore.dev>
-In-Reply-To: <603331@nixpkgs.nixlore.dev>
-References: <603331@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] k3s: update all packages
+Date: Sun, 20 Dec 2026 20:29:40 +0000
+Message-ID: <605188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603331#issuecomment-7893992725
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605188
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+- https://github.com/k3s-io/k3s/releases/tag/v1.35.12%2Bk3s1
+- https://github.com/k3s-io/k3s/releases/tag/v1.36.8%2Bk3s1
+- https://github.com/k3s-io/k3s/releases/tag/v1.37.4%2Bk3s1
 
-Command: `nixpkgs-review pr 603331`
-Commit: [`68e07b5986d8d3b7fdaa21ae78eba4e2e2dbdca0`](https://github.com/NixOS/nixpkgs/commit/68e07b5986d8d3b7fdaa21ae78eba4e2e2dbdca0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/68e07b5986d8d3b7fdaa21ae78eba4e2e2dbdca0..pull/603331/head))
-Merge: [`faa396bb68cde6187b5022cb26b6475b3f6aa341`](https://github.com/NixOS/nixpkgs/commit/faa396bb68cde6187b5022cb26b6475b3f6aa341)
+Warning for k3s_1_35:
 
-Triggered by @wegank (9713184)
-Logs: https://github.com/wegank/nixpkgs-review-gha/actions/runs/50674032342/attempts/1
+This release upgrades Traefik chart to v40.x which includes a breaking change for the ingress-nginx migration: the provider name changes from kubernetesIngressNginx to kubernetesIngressNGINX. Check https://github.com/traefik/traefik-helm-chart/releases/tag/v40.0.0 for more details
 
-Download packages from cache:
+@NixOS/k3s
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://wegank.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    wegank.cachix.org-1:xHignps7GtkPP/gYK5LvA/6UFyz98+sgaxBSy7qK0Vs=
-  ' \
-  /nix/store/a9d5gscflabr10vhsc61lzg06a66ifga-suitesparse-lagraph-1.2.2-dev \
-  /nix/store/r81ajip2h8kvaf81wxb6wv73padmsqpw-suitesparse-lagraph-1.2.2 \
-  /nix/store/rm2pacabclzglyspjxgif145wilvc5m7-suitesparse-graphblas-10.5.3-dev \
-  /nix/store/wf2g3gzbd7phc304h11f36pn3fv56wy3-suitesparse-graphblas-10.5.3
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://wegank.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    wegank.cachix.org-1:xHignps7GtkPP/gYK5LvA/6UFyz98+sgaxBSy7qK0Vs=
-  ' \
-  /nix/store/kcq78cxxizjgvj2zhxjdawxf91qpc0zh-suitesparse-graphblas-10.5.3-dev \
-  /nix/store/yzwi5hg6d2kilkh7nlsrrhjj41qngqqr-suitesparse-lagraph-1.2.2-dev \
-  /nix/store/wc7mr7zw9db52pp9l6c8km22bifcsvfq-suitesparse-lagraph-1.2.2 \
-  /nix/store/iggdbyf65rc43nfwb12c752rhmz08axf-suitesparse-graphblas-10.5.3
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://wegank.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    wegank.cachix.org-1:xHignps7GtkPP/gYK5LvA/6UFyz98+sgaxBSy7qK0Vs=
-  ' \
-  /nix/store/ghvrxdb6w73xd1fn3fsana22v16qgzsh-suitesparse-graphblas-10.5.3 \
-  /nix/store/fcabd78n7wmwyysiwcwz1p2rdhkdqk6d-suitesparse-graphblas-10.5.3-dev \
-  /nix/store/042l4h9y6kiky9npgz9jiy5a0afngxvc-suitesparse-lagraph-1.2.2 \
-  /nix/store/fnbiv1livpxzgskgvgwsbh049hncg545-suitesparse-lagraph-1.2.2-dev
-```
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-- suitesparse-graphblas
-- suitesparse-lagraph
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- suitesparse-graphblas
-- suitesparse-lagraph
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- suitesparse-graphblas
-- suitesparse-lagraph
+GitHub: https://github.com/NixOS/nixpkgs/pull/605188
+base-commit: bdc2d80e0fc0bc1a7c8df155b062977b698dec4b
