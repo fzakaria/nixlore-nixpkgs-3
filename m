@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-cover-treemap: exclude web UI
-Date: Sun, 20 Dec 2026 11:52:34 +0000
-Message-ID: <578836.merged.1797767554@nixpkgs.nixlore.dev>
-In-Reply-To: <578836@nixpkgs.nixlore.dev>
-References: <578836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] maintainers/scripts/update-typst-packages: various improvements
+Date: Sun, 20 Dec 2026 11:54:29 +0000
+Message-ID: <596281.c7886217888@nixpkgs.nixlore.dev>
+In-Reply-To: <596281@nixpkgs.nixlore.dev>
+References: <596281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578836
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596281#issuecomment-7886217888
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5187b28c6890a260821bff3443fb53636ec6e606.
+@RossSmyth Can we move on with this ? Have you had the chance to test yet ?
