@@ -1,41 +1,50 @@
-From: "Wolfgang Meier" <womeier@posteo.de>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] rocqPackages.CertiRocq: declare core dependency on theories explicitly
-Date: Fri, 18 Dec 2026 10:28:04 +0000
-Message-ID: <604141.patch.7ac6028a442e@nixpkgs.nixlore.dev>
-In-Reply-To: <604141@nixpkgs.nixlore.dev>
-References: <604141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3Packages.docling-slim: 2.145.0 -> 2.159.1
+Date: Sun, 20 Dec 2026 18:31:29 +0000
+Message-ID: <605155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604141/commits/7ac6028a442e57851e46d151efcab84148765651
-X-GitHub-Login: womeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605155
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220183129.VZU4JmqSkvqyaWVXJlBeadSqer6_HAkyhIz3vHvliKA@z>
 
-Assisted-by: OpenCode (openai/gpt-6.3-astra)
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/rocq-modules/CertiRocq/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/rocq-modules/CertiRocq/default.nix b/pkgs/development/rocq-modules/CertiRocq/default.nix
-index 22c7e4071593..52b97146be95 100644
---- a/pkgs/development/rocq-modules/CertiRocq/default.nix
-+++ b/pkgs/development/rocq-modules/CertiRocq/default.nix
-@@ -56,7 +56,7 @@ let
-     core = {
-       pname = "CertiRocq";
-       description = "Verified compiler for Rocq, optimized plugin and C runtime";
--      deps = [ ];
-+      deps = [ "theories" ];
-     };
-     vanilla = {
-       pname = "CertiRocq-vanilla";
-@@ -124,7 +124,7 @@ let
-       inherit (packages.${package}) pname description deps;
-       # Dune resolves CertiRocq from the first matching directory, before plugins
-       # that install only subdirectories of the same namespace.
--      certirocq-deps = map certirocq_ (lib.optional (package != "theories") "theories" ++ deps);
-+      certirocq-deps = map certirocq_ (lib.optional (builtins.elem "core" deps) "theories" ++ deps);
-       opam-name = "rocq-${lib.toLower pname}";
-       mkPackage = if package == "theories" then mkTheories else mkRocqDerivation;
-     in
+GitHub: https://github.com/NixOS/nixpkgs/pull/605155
+base-commit: e1608d2c327195d7c0ac955438cbf6f92ce9410f
