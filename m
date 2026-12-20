@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jelu: init at 0.90.5
-Date: Thu, 29 Oct 2026 18:40:38 +0000
-Message-ID: <473285.rc4416456421@nixpkgs.nixlore.dev>
-In-Reply-To: <473285.patch.466c3abc351b@nixpkgs.nixlore.dev>
-References: <473285@nixpkgs.nixlore.dev> <473285.patch.466c3abc351b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbsd: fix man page installation paths
+Date: Sun, 20 Dec 2026 20:24:03 +0000
+Message-ID: <605115.r6432307763@nixpkgs.nixlore.dev>
+In-Reply-To: <605115@nixpkgs.nixlore.dev>
+References: <605115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473285#discussion_r4416456421
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605115#pullrequestreview-6432307763
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261029184038.gLOEGXrblSfgQJoaN6wpy1bUDCRZDzgbxcx6uhjUxSo@z>
 
-> diff --git a/nixos/tests/jelu.nix b/nixos/tests/jelu.nix
-> @@ -0,0 +1,20 @@
-> +{ lib, ... }:
-> +{
-> +  name = "jelu";
-> +  meta.maintainers = with lib.maintainers; [ m0streng0 ];
-> +
-> +  nodes.machine = {
+Approved.
 
-```suggestion
-  containers.machine = {
-```
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
