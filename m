@@ -1,55 +1,18 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/54] home-assistant-custom-components.gtfs-realtime: 0.4.13 -> 0.4.14
-Date: Sat, 19 Dec 2026 22:24:28 +0000
-Message-ID: <604828.patch.e307744182b1@nixpkgs.nixlore.dev>
-In-Reply-To: <604828@nixpkgs.nixlore.dev>
-References: <604828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/54] home-assistant: 2026.12.2 -> 2026.12.3
+Date: Sun, 20 Dec 2026 00:38:20 +0000
+Message-ID: <604828.rc4990682952@nixpkgs.nixlore.dev>
+In-Reply-To: <604828.patch.fb784bb4e498@nixpkgs.nixlore.dev>
+References: <604828@nixpkgs.nixlore.dev> <604828.patch.fb784bb4e498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828/commits/e307744182b18e85c8ae66f12f93270467e85f32
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828#discussion_r4990682952
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220003820.oftseJsZHzYPYLBpEWnsFGcUb1mJ2A77rjyceLrnGsE@z>
 
-Diff: https://github.com/bcpearce/homeassistant-gtfs-realtime/compare/0.4.13...0.4.14
+> diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/sonos-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/sonos-card/package.nix
 
-Changelog: https://github.com/bcpearce/homeassistant-gtfs-realtime/releases/tag/0.4.14
----
- .../custom-components/gtfs-realtime/package.nix             | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/custom-components/gtfs-realtime/package.nix b/pkgs/servers/home-assistant/custom-components/gtfs-realtime/package.nix
-index 3224941fec38..b640011eaf22 100644
---- a/pkgs/servers/home-assistant/custom-components/gtfs-realtime/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/gtfs-realtime/package.nix
-@@ -7,18 +7,19 @@
-   pytest-freezer,
-   pytest-homeassistant-custom-component,
-   pytestCheckHook,
-+  tqdm,
- }:
- 
- buildHomeAssistantComponent rec {
-   owner = "bcpearce";
-   domain = "gtfs_realtime";
--  version = "0.4.13";
-+  version = "0.4.14";
- 
-   src = fetchFromGitHub {
-     owner = "bcpearce";
-     repo = "homeassistant-gtfs-realtime";
-     tag = version;
--    hash = "sha256-KGhUDflAiUJGHFEIwrwjCmroLs81a6G+fr/EdYCT9cQ=";
-+    hash = "sha256-tVgMTLnkOeeXKskxf8dvCuaBDKZS+L3UNK5L/GvjkEc=";
-   };
- 
-   dependencies = [ gtfs-station-stop ];
-@@ -28,6 +29,7 @@ buildHomeAssistantComponent rec {
-     pytest-freezer
-     pytest-homeassistant-custom-component
-     pytestCheckHook
-+    tqdm
-   ];
- 
-   disabledTests = [
+That will require music-assistant 2.11 which I have not merged yet.
