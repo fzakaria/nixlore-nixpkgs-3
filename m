@@ -1,81 +1,52 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Mausimux" <Mausimux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] element-web-unwrapped, element-desktop: 1.12.33 -> 1.12.38
-Date: Mon, 21 Dec 2026 02:05:46 +0000
-Message-ID: <592161.c7899245211@nixpkgs.nixlore.dev>
-In-Reply-To: <592161@nixpkgs.nixlore.dev>
-References: <592161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] millennium: 3.7.0 -> 3.8.0
+Date: Sun, 20 Dec 2026 20:35:11 +0000
+Message-ID: <605196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592161#issuecomment-7899245211
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605196
+X-GitHub-Login: Mausimux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220203511.tAWvFsHcvCy6tAOxGxOgTsNrm_VliHIyqQftzS2CSnI@z>
 
-## :x: `nixpkgs-review` result
+Diff: https://github.com/SteamClientHomebrew/Millennium/compare/v3.7.0...v3.8.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+## Things done
 
-Command: `nixpkgs-review pr 592161`
-Commit: [`3caaa822494429b4e253d27cb7664c90a996090e`](https://github.com/NixOS/nixpkgs/commit/3caaa822494429b4e253d27cb7664c90a996090e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3caaa822494429b4e253d27cb7664c90a996090e..pull/592161/head))
-Merge: [`28dcae26cde0acc1065e5079057a5ce5a9ad69f5`](https://github.com/NixOS/nixpkgs/commit/28dcae26cde0acc1065e5079057a5ce5a9ad69f5)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @schembriaiden (81376423)
-Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/50705155389/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://schembriaiden.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    schembriaiden.cachix.org-1:RZFUtz2M+lZMB92WeB1Sr7HuwEmE5AIKgswai7oG8is=
-  ' \
-  /nix/store/yfyah8d4llfvij7z31n7axnsaw03kyv8-element-web-1.12.38 \
-  /nix/store/lj3j4glln8zr2x8v7s323w449qn0q869-element-desktop-1.12.38
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://schembriaiden.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    schembriaiden.cachix.org-1:RZFUtz2M+lZMB92WeB1Sr7HuwEmE5AIKgswai7oG8is=
-  ' \
-  /nix/store/s5ns9l88qq9nx3kianv34714kn9g1rn4-element-desktop-1.12.38 \
-  /nix/store/zkr12274zb3hwpaclchhbyhqcw0y7adr-element-web-1.12.38
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://schembriaiden.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    schembriaiden.cachix.org-1:RZFUtz2M+lZMB92WeB1Sr7HuwEmE5AIKgswai7oG8is=
-  ' \
-  /nix/store/ll2765878749ari3qxwiwk9jry4rp3z6-element-web-1.12.38
-```
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- element-web (element-web-unwrapped)
-- element-desktop
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- element-web (element-web-unwrapped)
-- element-desktop
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- element-desktop
-:white_check_mark: 1 package built:
-
-- element-web (element-web-unwrapped)
+GitHub: https://github.com/NixOS/nixpkgs/pull/605196
+base-commit: 1455adddf67584694e26692fd7a87e4c5d779219
