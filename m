@@ -1,103 +1,72 @@
 From: "lillecarl" <carl.andersson@dynamist.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] lib.modules: document override and order properties
-Date: Sun, 20 Dec 2026 11:44:45 +0000
-Message-ID: <605042.patch.c227b4123369@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] lib.modules: fix evalModules and fixMergeModules doc comments
+Date: Sun, 20 Dec 2026 11:44:46 +0000
+Message-ID: <605042.patch.6c3b4eb055ba@nixpkgs.nixlore.dev>
 In-Reply-To: <605042@nixpkgs.nixlore.dev>
 References: <605042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605042/commits/c227b41233694d436b4c9be443ae65368b3a22ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605042/commits/6c3b4eb055bacebe37aca8876a6e4739a2a32a0c
 X-GitHub-Login: Lillecarl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/modules.nix | 58 +++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 58 insertions(+)
+ lib/modules.nix | 26 +++++++++++++++-----------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
 
 diff --git a/lib/modules.nix b/lib/modules.nix
-index ee921b62be02..94296219967c 100644
+index 94296219967c..9800fb1489d4 100644
 --- a/lib/modules.nix
 +++ b/lib/modules.nix
-@@ -1961,6 +1961,9 @@ let
-   */
-   mkDefault = mkOverride 1000;
- 
-+  /**
-+    The override priority of a definition without `mkOverride`: 100.
-+  */
-   defaultOverridePriority = 100;
+@@ -83,16 +83,16 @@ let
+     );
  
    /**
-@@ -1981,6 +1984,50 @@ let
+-    See https://nixos.org/manual/nixpkgs/unstable/#module-system-lib-evalModules
+-    or file://./../doc/module-system/module-system.chapter.md
+-
+-    !!! Please think twice before adding to this argument list! The more
+-    that is specified here instead of in the modules themselves the harder
+-    it is to transparently move a set of modules to be a submodule of another
+-    config (as the proper arguments need to be replicated at each call to
+-    evalModules) and the less declarative the module set is.
++    Evaluate a list of modules, and return their `options` and `config`.
++    Refer to [`lib.evalModules`](#module-system-lib-evalModules) in the Module System chapter.
+   */
+   evalModules =
++    # Please think twice before adding to this argument list! The more
++    # that is specified here instead of in the modules themselves the harder
++    # it is to transparently move a set of modules to be a submodule of another
++    # config (as the proper arguments need to be replicated at each call to
++    # evalModules) and the less declarative the module set is.
++    # Source for the documentation: doc/module-system/module-system.chapter.md
+     evalModulesArgs@{
+       modules,
+       prefix ? [ ],
+@@ -2181,17 +2181,21 @@ let
+       (option: mkIf option.isDefined);
  
-   mkFixStrictness = warn "lib.mkFixStrictness has no effect and will be removed. It returns its argument unmodified, so you can just remove any calls." id;
+   /**
+-    Compatibility.
++    Evaluate `modules` with [`evalModules`](#module-system-lib-evalModules), with `args` as module arguments and `check = false`.
++
++    Do not use it in new code.
++    It passes the `args` and `check` arguments of `evalModules`, and both cause a deprecation warning.
++    Use `evalModules`, and set `_module.args` and `_module.check` in a module instead.
  
-+  /**
-+    Give a definition an order priority.
-+    The module system sorts the definitions of an option by this number, lowest first, before the option type merges them.
-+    Definitions with the same number keep their order.
-+    A definition without `mkOrder` has priority [`defaultOrderPriority`](#function-library-lib.modules.defaultOrderPriority) (1000).
-+    Refer to [Ordering Definitions](https://nixos.org/manual/nixos/unstable/#sec-option-definitions-ordering).
-+
-+    `mkOrder` removes no definitions.
-+    It changes the result only for a type that depends on order, such as `types.listOf` or `types.lines`.
-+
-+    Use `mkOrder` only on the value of one option.
-+    The module system does not move it down from an attribute set: `config = mkAfter { ... }` fails.
-+    Put `mkOrder` in `mkOverride`, `mkMerge` and `mkIf`: `mkIf cond (mkForce (mkBefore x))`.
-+
-+    # Inputs
-+
-+    `priority`
-+
-+    : An integer. Common values have their own functions: [`mkBefore`](#function-library-lib.modules.mkBefore) (500) and [`mkAfter`](#function-library-lib.modules.mkAfter) (1500).
-+
-+    `content`
-+
-+    : The definition.
-+
-+    # Type
-+
-+    ```
-+    mkOrder :: Int -> a -> AttrSet
-+    ```
-+
-+    # Examples
-+    :::{.example}
-+    ## `lib.modules.mkOrder` usage example
-+
-+    ```nix
-+    { lib, pkgs, ... }:
-+    {
-+      # The module system puts this list before the definitions from other modules.
-+      environment.systemPackages = lib.mkBefore [ pkgs.git ];
-+    }
-+    ```
-+
-+    :::
-+  */
-   mkOrder = priority: content: {
-     _type = "order";
-     inherit priority content;
-@@ -2080,8 +2127,19 @@ let
-       }
-     ) opt.valueMeta.attrs;
+     # Inputs
  
-+  /**
-+    `mkOrder 500`. The definition comes before definitions without `mkOrder`.
-+  */
-   mkBefore = mkOrder 500;
-+
-+  /**
-+    The order priority of a definition without `mkOrder`: 1000.
-+  */
-   defaultOrderPriority = 1000;
-+
-+  /**
-+    `mkOrder 1500`. The definition comes after definitions without `mkOrder`.
-+  */
-   mkAfter = mkOrder 1500;
+     `modules`
  
-   # Convenient property used to transfer all definitions and their
+-    : 1\. Function argument
++    : A list of modules.
+ 
+     `args`
+ 
+-    : 2\. Function argument
++    : An attribute set of module arguments.
+   */
+   fixMergeModules =
+     modules: args:
