@@ -1,35 +1,24 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/review: minimize comments when backport commit check is dismissed
-Date: Sun, 20 Dec 2026 04:13:08 +0000
-Message-ID: <604932.patch.1e81b3534cef@nixpkgs.nixlore.dev>
-In-Reply-To: <604932@nixpkgs.nixlore.dev>
-References: <604932@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] ci/review: minimize comments when backport commit check is dismissed
+Date: Sun, 20 Dec 2026 04:13:13 +0000
+Message-ID: <604933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604932/commits/1e81b3534cefb2d368366e8a46072fccd24140b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604933
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f551adf55b06052b1a17525b7a58c0ddc8e35d5a)
----
- .github/workflows/review.yml | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.11`, triggered by a label in #584128.
 
-diff --git a/.github/workflows/review.yml b/.github/workflows/review.yml
-index fbf373c55035..56f476250808 100644
---- a/.github/workflows/review.yml
-+++ b/.github/workflows/review.yml
-@@ -65,7 +65,10 @@ jobs:
-                     // are encouraged to manually dismiss if they're not relevant.
-                     // When a CI-generated review is dismissed, this job automatically minimizes
-                     // it, preventing it from cluttering the PR.
--                    if (review.user?.login == 'github-actions[bot]' && review.state == 'DISMISSED')
-+                    if (
-+                      ['github-actions[bot]', 'nixpkgs-commit-check[bot]'].includes(review.user?.login) &&
-+                      review.state == 'DISMISSED'
-+                    )
-                       return github.graphql(`
-                         mutation($node_id:ID!) {
-                           minimizeComment(input: {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604933
+base-commit: 1150254bccc91648fe7f18133d62939adf596018
