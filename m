@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "e-v-o-l-v-e" <e-v-o-l-v-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.yabause: 0-unstable-2026-05-30 -> 0-unstable-2026-12-13
-Date: Sun, 20 Dec 2026 16:43:16 +0000
-Message-ID: <604171.merged.1797784996@nixpkgs.nixlore.dev>
-In-Reply-To: <604171@nixpkgs.nixlore.dev>
-References: <604171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] immich: 3.4.3 -> 4.0.0
+Date: Sun, 20 Dec 2026 16:43:32 +0000
+Message-ID: <603364.c7890532500@nixpkgs.nixlore.dev>
+In-Reply-To: <603364@nixpkgs.nixlore.dev>
+References: <603364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604171
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603364#issuecomment-7890532500
+X-GitHub-Login: e-v-o-l-v-e
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 680b9e46f7c006c5f66cfb08e37dcda6deaab57a.
+> Like with Immich 3, I don't think this should be backported, but we will see if the v4 mobile app will break with the v3 server.
+
+According to the migration guide "a v4 mobile app only supports Immich servers on v3 or v4." ([link](https://immich.app/blog/v4-migration#mobile)) so it should not be a problem.
