@@ -1,17 +1,17 @@
-From: "wangl-cc" <wangl-cc@users.noreply.github.com>
+From: "justjakka" <justjakka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maa-assistant-arknights: modernize
-Date: Sun, 20 Dec 2026 16:50:40 +0000
-Message-ID: <594719.r6431361940@nixpkgs.nixlore.dev>
-In-Reply-To: <594719@nixpkgs.nixlore.dev>
-References: <594719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdsdecomp: init at 2.7.4
+Date: Sun, 20 Dec 2026 12:17:49 +0000
+Message-ID: <605047.c7886543527@nixpkgs.nixlore.dev>
+In-Reply-To: <605047@nixpkgs.nixlore.dev>
+References: <605047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594719#pullrequestreview-6431361940
-X-GitHub-Login: wangl-cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605047#issuecomment-7886543527
+X-GitHub-Login: justjakka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220121749.DLLU_fkjUNrCt9g_QAlds_rXDvxVORisq2yNia6rhzc@z>
 
-Approved.
-
-Reviewed-by: wangl-cc <wangl-cc@users.noreply.github.com>
+most of the code was taken from godot common package
+~~the package builds, but spits out a bunch of GDScript-related errors~~
