@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-ktop: 0.8.0 -> 0.8.1
+Subject: Re: [PATCH 0/1] xsys35c: init at 1.14.0
 Date: Sun, 20 Dec 2026 13:50:41 +0000
-Message-ID: <604970.merged.1797774641@nixpkgs.nixlore.dev>
-In-Reply-To: <604970@nixpkgs.nixlore.dev>
-References: <604970@nixpkgs.nixlore.dev>
+Message-ID: <605007.merged.1797774641@nixpkgs.nixlore.dev>
+In-Reply-To: <605007@nixpkgs.nixlore.dev>
+References: <605007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604970
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605007
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 991041b995b7920b8f331e81f4bc76acf17f318c.
+Merged into master as 094269fdfedbd5baf01fa69cf20ec160c2ee3486.
