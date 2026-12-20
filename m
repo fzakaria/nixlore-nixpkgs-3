@@ -1,16 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] staging-nixos merge for 2026-12-20
-Date: Sun, 20 Dec 2026 23:23:49 +0000
-Message-ID: <605251.c7896633234@nixpkgs.nixlore.dev>
-In-Reply-To: <605251@nixpkgs.nixlore.dev>
-References: <605251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.transformer-engine: 2.21.0 -> 2.22.0
+Date: Sun, 20 Dec 2026 23:39:54 +0000
+Message-ID: <604728.r6433205611@nixpkgs.nixlore.dev>
+In-Reply-To: <604728@nixpkgs.nixlore.dev>
+References: <604728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605251#issuecomment-7896633234
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604728#pullrequestreview-6433205611
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220232349.4UgvMvwLPfNefpk9m1mCaC65xWV_p-abaEmQCafBeA4@z>
 
-That's a suspiciously small change, so either an annoying regression or something security-relevant. I wouldn't overcomplicate and send straight to master.
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
