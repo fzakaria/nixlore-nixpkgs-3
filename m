@@ -1,17 +1,15 @@
-From: "SemtexError" <SemtexError@users.noreply.github.com>
+From: "ImUrX" <ImUrX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docfx: 2.81.0 -> 2.82.0
+Subject: Re: [PATCH 0/1] [Backport release-26.11] rebelle: init at 8.5.1
 Date: Sun, 20 Dec 2026 15:51:55 +0000
-Message-ID: <598131.r6431079547@nixpkgs.nixlore.dev>
-In-Reply-To: <598131@nixpkgs.nixlore.dev>
-References: <598131@nixpkgs.nixlore.dev>
+Message-ID: <605097.c7889730982@nixpkgs.nixlore.dev>
+In-Reply-To: <605097@nixpkgs.nixlore.dev>
+References: <605097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598131#pullrequestreview-6431079547
-X-GitHub-Login: SemtexError
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605097#issuecomment-7889730982
+X-GitHub-Login: ImUrX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SemtexError <SemtexError@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
