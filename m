@@ -1,91 +1,48 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tatr: init at 0-unstable-2026-12-20
-Date: Sun, 20 Dec 2026 18:45:41 +0000
-Message-ID: <574480.c7892413620@nixpkgs.nixlore.dev>
-In-Reply-To: <574480@nixpkgs.nixlore.dev>
-References: <574480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgrest: 16.4 -> 16.8
+Date: Sun, 20 Dec 2026 18:46:02 +0000
+Message-ID: <605160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574480#issuecomment-7892413620
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605160
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Release Notes:
+- https://github.com/PostgREST/postgrest/releases#release-v16.5
+- https://github.com/PostgREST/postgrest/releases#release-v16.6
+- https://github.com/PostgREST/postgrest/releases#release-v16.7
+- https://github.com/PostgREST/postgrest/releases#release-v16.8
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+## Things done
 
-Command: `nixpkgs-review pr 574480 --tests`
-Commit: [`fcf98d6a7ed9ac6d38cbbec93e437a43355d22ca`](https://github.com/NixOS/nixpkgs/commit/fcf98d6a7ed9ac6d38cbbec93e437a43355d22ca) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fcf98d6a7ed9ac6d38cbbec93e437a43355d22ca..pull/574480/head))
-Merge: [`a43c7b73295ac29270bee24bbf920d2a8491a14b`](https://github.com/NixOS/nixpkgs/commit/a43c7b73295ac29270bee24bbf920d2a8491a14b)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
 
-Logs: https://github.com/DimitarNestorov/nixpkgs-review-gha/actions/runs/50664392002/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://dimitar.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    dimitar.cachix.org-1:y+vnGLwTFoGipOScJFDZZxA1F+dvx45Gz6mTx8m1eEk=
-  ' \
-  /nix/store/m5avjbyz5yblkdc2zkdcpz7zpzpljcjw-tatr-simple-test \
-  /nix/store/bj2c598rnhd8lslbbd5gz8a4j1b2sm07-tatr-0-unstable-2026-12-20
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://dimitar.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    dimitar.cachix.org-1:y+vnGLwTFoGipOScJFDZZxA1F+dvx45Gz6mTx8m1eEk=
-  ' \
-  /nix/store/qxq21qf8jr7rhkvh77jmip0qgrx71njs-tatr-0-unstable-2026-12-20 \
-  /nix/store/mk544yvqh3a75k1pf2ac8l5ban8m2ich-tatr-simple-test
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://dimitar.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    dimitar.cachix.org-1:y+vnGLwTFoGipOScJFDZZxA1F+dvx45Gz6mTx8m1eEk=
-  ' \
-  /nix/store/8fji18axphpq5c1j51yqn4vzlpa9ahmr-tatr-simple-test \
-  /nix/store/zhpm97y1j1hq2nqhrbmraw8zhz7q01bh-tatr-0-unstable-2026-12-20
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- tatr.tests.simple-test
-
-  :white_check_mark: 1 package built:
-
-- tatr
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 test built:
-
-- tatr.tests.simple-test
-
-  :white_check_mark: 1 package built:
-
-- tatr
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 test built:
-
-- tatr.tests.simple-test
-
-  :white_check_mark: 1 package built:
-
-- tatr
+GitHub: https://github.com/NixOS/nixpkgs/pull/605160
+base-commit: b87fffca28fef043178c5905473482f72c08f152
