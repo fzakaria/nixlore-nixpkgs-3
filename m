@@ -1,15 +1,27 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.scummvm: 0-unstable-2026-10-22 -> 0-unstable-2026-12-09
-Date: Sun, 20 Dec 2026 16:28:42 +0000
-Message-ID: <604065.c7890303304@nixpkgs.nixlore.dev>
-In-Reply-To: <604065@nixpkgs.nixlore.dev>
-References: <604065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/initrd: add `boot.initrd.credentials`
+Date: Sun, 20 Dec 2026 16:28:49 +0000
+Message-ID: <603760.rc4993909856@nixpkgs.nixlore.dev>
+In-Reply-To: <603760.patch.ea4624c6ae3b@nixpkgs.nixlore.dev>
+References: <603760@nixpkgs.nixlore.dev> <603760.patch.ea4624c6ae3b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604065#issuecomment-7890303304
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603760#discussion_r4993909856
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/nixos/tests/initrd-secrets-encrypted.nix b/nixos/tests/initrd-secrets-encrypted.nix
+> @@ -0,0 +1,125 @@
+> [...]
+> +        boot.initrd.credentials.creds."/test" = secret;
+> +        # During the image build auto-initrd falls back to the null key;
+> +        # installing the bootloader at runtime with the TPM present uses TPM2.
+> +        boot.initrd.credentials.key = "auto-initrd";
+> +
+> +        boot.initrd.kernelModules = [ "tpm_tis" ];
+> +        boot.initrd.systemd.services.initrd-nixos-copy-secrets = {
+> +          wants = [ "tpm2.target" ];
+
+I don't think the test should do that, but it's a bit difficult because the key type will make these dependencies optional or mandatory. Any idea?
