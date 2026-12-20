@@ -1,38 +1,35 @@
 From: "ryan4yin" <ryan4yin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openvino*: 2026.4.0 -> 2026.5.1, onnxruntime: fix OpenVINO 2026.5 tests
-Date: Sat, 19 Dec 2026 14:32:12 +0000
-Message-ID: <604585.c7868851677@nixpkgs.nixlore.dev>
-In-Reply-To: <604585@nixpkgs.nixlore.dev>
-References: <604585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] intel-graphics-compiler: 2.42.6 -> 2.43.9, intel-compute-runtime: 26.40.40196.8 -> 26.44.40734.8
+Date: Sun, 20 Dec 2026 03:03:38 +0000
+Message-ID: <604630.c7879434835@nixpkgs.nixlore.dev>
+In-Reply-To: <604630@nixpkgs.nixlore.dev>
+References: <604630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604585#issuecomment-7868851677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604630#issuecomment-7879434835
 X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219143212.6GkhG7E_JQnfd-Yky3RshQZN_Ts91Z-794bf2T7Jw60@z>
+Message-ID: <20261220030338.AwVn5ATlTutI61NegHdZ5sIzIZMES7vwfI8ckKvxsWg@z>
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 604585 --package openvino-tokenizers --package python3Packages.openvino-tokenizers --package python3Packages.openvino-genai --package python3Packages.ai-edge-litert --package openvino --package openvino-genai --package python3Packages.openvino`
-Commit: `eb3c37f643aa86e2f565fc988211f505cb16aa6d`
+Command: `nixpkgs-review pr 604630`
+Commit: `cfdcfde73578918dfe4da5545cde13fb777af50f`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 7 packages built:
+  ✅ 8 packages built:
 
-- openvino
-- openvino-tokenizers
-- openvino-genai
-- python3Packages.openvino
-- python3Packages.openvino-genai
-- python3Packages.openvino-tokenizers
-- python3Packages.ai-edge-litert
-
-Limited to the packages changed here plus `python3Packages.ai-edge-litert` (links against libopenvino); the remaining reverse dependencies were not built.
-
-AI assistance: run and posted with an AI coding agent (DeepSeek Harness).
+- generic-sycl-components
+- intel-compute-runtime
+- intel-graphics-compiler
+- intel-llvm
+- intelLlvmStdenv
+- oneMath
+- onedpl
+- blender-oneapi
