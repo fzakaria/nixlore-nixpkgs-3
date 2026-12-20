@@ -1,46 +1,52 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] strata: init at 1.5.0
-Date: Mon, 14 Dec 2026 14:20:38 +0000
-Message-ID: <570118.c7702073340@nixpkgs.nixlore.dev>
-In-Reply-To: <570118@nixpkgs.nixlore.dev>
-References: <570118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docbook-xsl-{nons,ns}: migrate aliases from all-packages to aliases.nix, fix evaluation errors
+Date: Sun, 20 Dec 2026 20:37:48 +0000
+Message-ID: <605197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570118#issuecomment-7702073340
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605197
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214142038.ZTtdBris6uavs2cI6mqcmxMwyy4NPSbJTytQ8QSnRRQ@z>
+Message-ID: <20261220203748.ZWcK3TYC-xPA5CqWf2aMgnNatmdcUybWG0-7CzieT3U@z>
 
-## :white_check_mark: `nixpkgs-review` result
+migrate `docbook-xsl-ns` and `docbook-xsl-nons` aliases from all-packages.nix into aliases.nix, fix eval errors
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+## Things done
 
-Command: `nixpkgs-review pr 570118`
-Commit: [`48e7d6d97625c1d33c058af664122656718037c7`](https://github.com/NixOS/nixpkgs/commit/48e7d6d97625c1d33c058af664122656718037c7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/48e7d6d97625c1d33c058af664122656718037c7..pull/570118/head))
-Merge: [`bdc3618556423b05dd2346bfcc958ab16890b6d2`](https://github.com/NixOS/nixpkgs/commit/bdc3618556423b05dd2346bfcc958ab16890b6d2)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/49300752721/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- strata
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- strata
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/605197
+base-commit: bfa16c535bd93bec20d41c97927ef1eac8790a43
