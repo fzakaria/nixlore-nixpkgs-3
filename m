@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stalwart_1: 1.2.4 -> 1.3.1; stalwart_1.spam-filter: 3.0.5 -> 3.0.7; stalwart_1.webui: 2.2.0 -> 2.3.1
-Date: Sun, 20 Dec 2026 18:49:48 +0000
-Message-ID: <603561.merged.1797792588@nixpkgs.nixlore.dev>
-In-Reply-To: <603561@nixpkgs.nixlore.dev>
-References: <603561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xlsx2csv: 0.8.7 -> 0.8.8
+Date: Sun, 20 Dec 2026 18:51:23 +0000
+Message-ID: <604800.c7892500347@nixpkgs.nixlore.dev>
+In-Reply-To: <604800@nixpkgs.nixlore.dev>
+References: <604800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603561
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604800#issuecomment-7892500347
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4dcdba60c8f25a1ad9ca2b7c3fb1bdc46a85def.
+dupe of #593596
