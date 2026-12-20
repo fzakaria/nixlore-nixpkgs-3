@@ -1,30 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jelu: init at 0.90.5
-Date: Sun, 20 Dec 2026 17:25:24 +0000
-Message-ID: <473285.rc4994134106@nixpkgs.nixlore.dev>
-In-Reply-To: <473285.patch.646044c48d41@nixpkgs.nixlore.dev>
-References: <473285@nixpkgs.nixlore.dev> <473285.patch.646044c48d41@nixpkgs.nixlore.dev>
+Subject: Re: Discussing the legality/viability of using the Wayback Machine to freeze proprietary download links
+Date: Sun, 20 Dec 2026 17:25:29 +0000
+Message-ID: <359366.c7891176579@nixpkgs.nixlore.dev>
+In-Reply-To: <359366@nixpkgs.nixlore.dev>
+References: <359366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473285#discussion_r4994134106
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359366#issuecomment-7891176579
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/je/jelu/package.nix b/pkgs/by-name/je/jelu/package.nix
-> @@ -0,0 +1,154 @@
-> [...]
-> +      It provides an alternative to online services like Goodreads, giving you
-> +      full control over your reading data.
-> +    '';
-> +    homepage = "https://github.com/bayang/jelu";
-> +    changelog = "https://github.com/bayang/jelu/releases/tag/v${finalAttrs.version}";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ m0streng0 ];
-> +    platforms = lib.intersectLists jdk17.meta.platforms gradle.meta.platforms;
+> If we used i.e. IPFS, we could even make content accessible via HTTPS via a public gateway.
 
-```suggestion
-    platforms = jdk17.meta.platforms;
-```
-They should be the same
+Currently suffering through a very slow 160MB download from the IA (probably due to significant stress from abusive scrapers) and this thought just re-occurred to me.
+
+It wouldn't even require any hairy additions to fetchurl and friends as it'd just be HTTPS from our PoV. We should probably just try this.
