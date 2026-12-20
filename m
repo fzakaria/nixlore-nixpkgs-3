@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.dolphin: 0-unstable-2026-12-03 -> 0-unstable-2026-12-13
-Date: Sun, 20 Dec 2026 16:26:51 +0000
-Message-ID: <604214.c7890275707@nixpkgs.nixlore.dev>
-In-Reply-To: <604214@nixpkgs.nixlore.dev>
-References: <604214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lstk: 2.0.0 -> 2.1.3
+Date: Sun, 20 Dec 2026 16:26:56 +0000
+Message-ID: <604599.merged.1797784016@nixpkgs.nixlore.dev>
+In-Reply-To: <604599@nixpkgs.nixlore.dev>
+References: <604599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604214#issuecomment-7890275707
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604599
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as fbccb6f4415dcfdb5764c35405133b52852df30b.
