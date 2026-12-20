@@ -1,38 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kasifrasi" <Kasifrasi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simplebluez: 1.4.0 -> 1.5.1
-Date: Fri, 11 Dec 2026 05:53:08 +0000
-Message-ID: <600641.patch.82ab3056f3b2@nixpkgs.nixlore.dev>
-In-Reply-To: <600641@nixpkgs.nixlore.dev>
-References: <600641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] readest: 0.12.20 -> 0.12.26
+Date: Sun, 20 Dec 2026 01:29:10 +0000
+Message-ID: <604890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600641/commits/82ab3056f3b219450b21e8e92e4462c471354a1d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604890
+X-GitHub-Login: Kasifrasi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220012910.8PSsVf2tZ7Dul9TYxM0SRwAGCcI-3PtGKQQG6vCZ9VQ@z>
+
+readest: 0.12.20 -> 0.12.26
+
+https://github.com/readest/readest/releases/tag/v0.12.26
+
+Also sort the package arguments and build inputs alphabetically.
+
+### CEF bundle and OpenGL
+
+- Keep only `en-US.pak` in Readest’s CEF bundle, as [suggested by @eljamm in #574874](https://github.com/NixOS/nixpkgs/pull/574874#discussion_r4375275808). This reduces the CEF locale directory from 49 MiB to 572 KiB.
+- Remove `libGL` and the graphics driver directory from the wrapper’s `LD_LIBRARY_PATH` and drop `autoAddDriverRunpath`. `libcef.so` already finds `libGL` through its own RUNPATH, and `libGLX.so` has the driver directory in its RUNPATH. The wrapper still provides `libpulseaudio`.
+
+### Tauri
+
+Set `TAURI_FRONTEND_PATH` so Tauri checks Readest instead of the Turso plugin with [pnpm 11.29.1](https://github.com/NixOS/nixpkgs/pull/604673).
+
+Use `--ignore-version-mismatches` to keep upstream’s lockfiles intact. The CEF fork pins older Rust plugins, but the HTTP and log JavaScript is identical across versions and the updater only adds a Windows installer option.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/si/simplebluez/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/si/simplebluez/package.nix b/pkgs/by-name/si/simplebluez/package.nix
-index 11e5796c6862..187b04eef388 100644
---- a/pkgs/by-name/si/simplebluez/package.nix
-+++ b/pkgs/by-name/si/simplebluez/package.nix
-@@ -10,13 +10,13 @@
- stdenv.mkDerivation (finalAttrs: {
-   pname = "simplebluez";
- 
--  version = "1.4.0";
-+  version = "1.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "simpleble";
-     repo = "SimpleBLE";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-LhWL2Ukw2/rfgrHUbnH3Xbhf9y8aW99zmaxDn0vnL7c=";
-+    hash = "sha256-n7T+BGs0nXY8DhRsQl3uAka2trgESQaTECEh5KK7ZCM=";
-   };
- 
-   outputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/604890
+base-commit: 8af00bb1b5e91881c0a86ee3384532f48e5e4a1a
