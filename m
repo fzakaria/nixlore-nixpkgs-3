@@ -1,389 +1,60 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "neolouker" <neolouker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] heroic: add Darwin support
-Date: Thu, 26 Nov 2026 01:45:05 +0000
-Message-ID: <593389.patch.0499e009c586@nixpkgs.nixlore.dev>
-In-Reply-To: <593389@nixpkgs.nixlore.dev>
-References: <593389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rimstack: 1.1.0 -> 1.2.1
+Date: Sun, 20 Dec 2026 21:21:16 +0000
+Message-ID: <605222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593389/commits/0499e009c586eeeaacd063f5071c6427d395af23
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605222
+X-GitHub-Login: neolouker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220212116.G6OvycYd8mXSVEw0kMpqG0INBGgBI39QIl3F9Z7oXPQ@z>
 
-Co-authored-by: Rafael Ieda <60272+iedame@users.noreply.github.com>
+RimStack 1.2 moves from Qt to GPUI-fast, requiring updated build dependencies and runtime wrapping. On Darwin, shaders are compiled at runtime because the Nix Darwin SDK lacks the Metal shader compiler.
+
+The desktop integration patch prevents RimStack from creating a launcher that bypasses the Nix wrapper. On Linux, SteamCMD and RimWorld are launched through ```steam-run``` to provide the required FHS environment. A small layout patch fixes overlapping texture comparison controls in narrow windows.
+
+Successfully built on x86_64-linux and aarch64-darwin, with 1,022 and 903 upstream tests passing respectively. The 19 additional Darwin test exclusions account for AppKit's main-thread requirement, a platform-specific keyboard shortcut and a timing-sensitive assertion.
+
+- [RimStack 1.2.0 release notes](https://github.com/TheForgotten69/RimStack/releases/tag/v1.2.0)
+- [RimStack 1.2.1 release notes](https://github.com/TheForgotten69/RimStack/releases/tag/v1.2.1)
+- [Successful aarch64-darwin build and test run](https://github.com/neolouker/nixpkgs-review-gha/actions/runs/49143597423)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/he/heroic-unwrapped/package.nix | 130 ++++++++++------
- pkgs/by-name/he/heroic/package.nix           | 153 ++++++++++---------
- 2 files changed, 165 insertions(+), 118 deletions(-)
-
-diff --git a/pkgs/by-name/he/heroic-unwrapped/package.nix b/pkgs/by-name/he/heroic-unwrapped/package.nix
-index 65df9ead71c7..0882eba5935f 100644
---- a/pkgs/by-name/he/heroic-unwrapped/package.nix
-+++ b/pkgs/by-name/he/heroic-unwrapped/package.nix
-@@ -30,19 +30,26 @@ let
-   # Electron version: devDependencies.electron in upstream package.json
-   electron = electron_45;
-   epic-integration = callPackage ./epic-integration.nix { };
--  helpersDir = "$out/share/heroic/resources/app.asar.unpacked/build/bin";
-+  resourcesDir =
-+    if stdenv.hostPlatform.isDarwin then
-+      "$out/Applications/Heroic.app/Contents/Resources"
-+    else
-+      "$out/share/heroic/resources";
-+  helpersDir = "${resourcesDir}/app.asar.unpacked/build/bin";
-   # Helper versions: RELEASE_TAGS in upstream meta/downloadHelperBinaries.ts
--  linuxHelpers = lib.concatMapStringsSep " " lib.getExe [
--    aurelia
--    butler
--    comet-gog
--    gogdl
--    legendary-gl
--    nile
--    vulkan-helper
--  ];
--  # Heroic looks up helpers by Node's arch name (x64, arm64).
--  linuxHelpersDir = "${helpersDir}/${stdenv.hostPlatform.node.arch}/linux";
-+  nativeHelpers = lib.concatMapStringsSep " " lib.getExe (
-+    [
-+      aurelia
-+      butler
-+      comet-gog
-+      gogdl
-+      legendary-gl
-+      nile
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [ vulkan-helper ]
-+  );
-+  # Heroic looks up helpers by Node's arch (x64, arm64) and platform (linux, darwin) names.
-+  nativeHelpersDir = "${helpersDir}/${stdenv.hostPlatform.node.arch}/${stdenv.hostPlatform.node.platform}";
-   # Pinned, because our FODs are not guaranteed to be stable between major versions.
-   pnpm = pnpm_12;
- in
-@@ -68,10 +75,22 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   postPatch = ''
-+    # Our helpers are added after packing, so they aren't in the asar's file list.
-+    # Look for them on disk, or Heroic falls back to the x64 directory on arm64.
-+    substituteInPlace src/backend/utils.ts \
-+      --replace-fail "existsSync(archSpecificPath)" "existsSync(fixAsarPath(archSpecificPath))"
-+    # GNU arch from coreutils doesn't have -x86_64, so Rosetta is never found if it comes first in PATH.
-+    substituteInPlace src/backend/utils.ts \
-+      --replace-fail "'arch -x86_64" "'/usr/bin/arch -x86_64"
-     substituteInPlace src/frontend/screens/Game/GameSubMenu/__tests__/GameSubMenu.test.tsx \
-       --replace-fail "frontend/helpers/steamPrefix" "common/steamPrefix"
-     substituteInPlace src/frontend/screens/Settings/sections/LogSettings/__tests__/LogSettings.test.tsx \
-       --replace-fail "sideloadedLibrary: []" "humbleBundle: { library: [] }, sideloadedLibrary: []"
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    # These expect Flatpak Steam and Proton, which only exist on Linux
-+    rm src/backend/__tests__/config_steam_path.test.ts
-+    rm src/backend/wine/manager/__tests__/architecture.test.ts
-   '';
- 
-   nativeBuildInputs = [
-@@ -79,8 +98,8 @@ stdenv.mkDerivation (finalAttrs: {
-     pnpmConfigHook
-     pnpm
-     makeWrapper
--    desktop-file-utils
--  ];
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [ desktop-file-utils ];
- 
-   # Stop the electron npm package from downloading its binary; we use nixpkgs' electron.
-   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-@@ -88,14 +107,19 @@ stdenv.mkDerivation (finalAttrs: {
-   buildPhase = ''
-     runHook preBuild
- 
-+    # electronDist needs to be writable on darwin
-+    cp -r ${electron.dist} electron-dist
-+    chmod -R u+w electron-dist
-+
-     pnpm --offline build
-     # npmRebuild: Heroic has no native modules, so skip rebuilding them for electron.
-     pnpm --offline electron-builder \
-       --dir \
--      -c.electronDist=${electron.dist} \
-+      -c.electronDist=electron-dist \
-       -c.electronVersion=${electron.version} \
-       -c.extraMetadata.desktopName=${appId}.desktop \
--      -c.npmRebuild=false
-+      -c.npmRebuild=false \
-+      -c.mac.identity=null
- 
-     runHook postBuild
-   '';
-@@ -116,41 +140,60 @@ stdenv.mkDerivation (finalAttrs: {
-   installPhase = ''
-     runHook preInstall
- 
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isLinux ''
-     # Skip default_app.asar and app-update.yml; unused with nixpkgs' electron.
--    mkdir -p $out/share/heroic/resources
--    cp -r dist/*-unpacked/resources/app.asar{,.unpacked} $out/share/heroic/resources
-+    mkdir -p ${resourcesDir}
-+    cp -r dist/*-unpacked/resources/app.asar{,.unpacked} ${resourcesDir}
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    mkdir -p $out/Applications
-+    cp -r dist/mac*/Heroic.app $out/Applications
-+  ''
-+  + ''
- 
-     runHook postInstall
-   '';
- 
--  postInstall = ''
--    # Upstream's desktop file targets the Flatpak's heroic-run wrapper.
--    desktop-file-install --dir $out/share/applications \
--      --set-key=Exec --set-value="heroic %u" \
--      --set-key=StartupWMClass --set-value=${appId} \
--      flatpak/${appId}.desktop
--    for icon in public/icons/*.png; do
--      install -Dm644 $icon $out/share/icons/hicolor/$(basename $icon .png)/apps/${appId}.png
--    done
--
--    # Replace the bundled helper binaries with ours.
--    rm -r ${helpersDir}
--    install -d ${linuxHelpersDir} ${helpersDir}/x64/win32
--    ln -st ${linuxHelpersDir} ${linuxHelpers}
--
--    # Copied, not symlinked, so Windows programs under Wine/Proton aren't confused.
--    cp -t ${helpersDir}/x64/win32 \
--      ${comet-gog.dummy-service}/GalaxyCommunication.exe \
--      ${epic-integration}/EpicGamesLauncher.exe
--
--    makeWrapper ${lib.getExe electron} $out/bin/heroic "''${makeWrapperArgs[@]}"
--  '';
--
--  doInstallCheck = true;
-+  postInstall =
-+    lib.optionalString stdenv.hostPlatform.isLinux ''
-+      # Upstream's desktop file targets the Flatpak's heroic-run wrapper.
-+      desktop-file-install --dir $out/share/applications \
-+        --set-key=Exec --set-value="heroic %u" \
-+        --set-key=StartupWMClass --set-value=${appId} \
-+        flatpak/${appId}.desktop
-+      for icon in public/icons/*.png; do
-+        install -Dm644 $icon $out/share/icons/hicolor/$(basename $icon .png)/apps/${appId}.png
-+      done
-+
-+      # The source bundles a prebuilt vulkan-helper for Linux, use ours instead.
-+      rm -r ${helpersDir}
-+    ''
-+    + ''
-+      install -d ${nativeHelpersDir} ${helpersDir}/x64/win32
-+      ln -st ${nativeHelpersDir} ${nativeHelpers}
-+
-+      # Copied, not symlinked, so Windows programs under Wine/Proton aren't confused.
-+      cp -t ${helpersDir}/x64/win32 \
-+        ${comet-gog.dummy-service}/GalaxyCommunication.exe \
-+        ${epic-integration}/EpicGamesLauncher.exe
-+
-+      makeWrapper ${
-+        if stdenv.hostPlatform.isDarwin then
-+          "$out/Applications/Heroic.app/Contents/MacOS/Heroic"
-+        else
-+          lib.getExe electron
-+      } $out/bin/heroic "''${makeWrapperArgs[@]}"
-+    '';
-+
-+  # Electron aborts in the darwin build sandbox
-+  doInstallCheck = stdenv.hostPlatform.isLinux;
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
-   makeWrapperArgs = [
-     "--inherit-argv0"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-     "--set"
-     "ELECTRON_FORCE_IS_PACKAGED"
-     "1"
-@@ -194,8 +237,7 @@ stdenv.mkDerivation (finalAttrs: {
-       DieracDelta
-       baksa
-     ];
--    # Heroic may work on nix-darwin, but it needs a dedicated maintainer for the platform.
--    platforms = lib.platforms.linux;
-+    platforms = lib.platforms.linux ++ [ "aarch64-darwin" ];
-     mainProgram = "heroic";
-   };
- })
-diff --git a/pkgs/by-name/he/heroic/package.nix b/pkgs/by-name/he/heroic/package.nix
-index 0cfec54e981a..f457db59400c 100644
---- a/pkgs/by-name/he/heroic/package.nix
-+++ b/pkgs/by-name/he/heroic/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   steam,
-   heroic-unwrapped,
- 
-@@ -13,83 +14,87 @@
-   extraBwrapArgs ? [ ],
- }:
- 
--steam.buildRuntimeEnv {
--  pname = "heroic";
--  inherit (heroic-unwrapped) version meta;
-+# The Steam runtime environment only exists on Linux and isn't needed on darwin.
-+if stdenv.hostPlatform.isDarwin then
-+  heroic-unwrapped
-+else
-+  steam.buildRuntimeEnv {
-+    pname = "heroic";
-+    inherit (heroic-unwrapped) version meta;
- 
--  runScript = "heroic ${commandLineArgs}";
-+    runScript = "heroic ${commandLineArgs}";
- 
--  extraPkgs =
--    pkgs:
--    [
--      heroic-unwrapped
--      pkgs.cabextract
--      pkgs.curl
--      pkgs.dpkg
--      pkgs.rsync
--      pkgs.unzip
--      # winetricks and heroic look for `7z`
--      (pkgs.runCommand "7zz-compat" { } ''
--        mkdir -p $out/bin
--        ln -s ${lib.getExe pkgs._7zz} $out/bin/7z
--        ln -s ${lib.getExe pkgs._7zz} $out/bin/7za
--        ln -s ${lib.getExe pkgs._7zz} $out/bin/7zz
--      '')
--    ]
--    ++ extraPkgs pkgs;
-+    extraPkgs =
-+      pkgs:
-+      [
-+        heroic-unwrapped
-+        pkgs.cabextract
-+        pkgs.curl
-+        pkgs.dpkg
-+        pkgs.rsync
-+        pkgs.unzip
-+        # winetricks and heroic look for `7z`
-+        (pkgs.runCommand "7zz-compat" { } ''
-+          mkdir -p $out/bin
-+          ln -s ${lib.getExe pkgs._7zz} $out/bin/7z
-+          ln -s ${lib.getExe pkgs._7zz} $out/bin/7za
-+          ln -s ${lib.getExe pkgs._7zz} $out/bin/7zz
-+        '')
-+      ]
-+      ++ extraPkgs pkgs;
- 
--  extraLibraries =
--    pkgs:
--    with pkgs;
--    [
--      alsa-lib
--      cups
--      dbus
--      fontconfig
--      freetype
--      gnutls
--      gst_all_1.gst-libav
--      gst_all_1.gst-plugins-bad
--      gst_all_1.gst-plugins-base
--      gst_all_1.gst-plugins-good
--      gst_all_1.gst-plugins-ugly
--      gst_all_1.gstreamer
--      libgphoto2
--      libkrb5
--      libpcap
--      libpulseaudio
--      libusb1
--      libv4l
--      libxkbcommon
--      libx11
--      libxcomposite
--      libxcursor
--      libxext
--      libxfixes
--      libxi
--      libxinerama
--      libxrandr
--      libxrender
--      ocl-icd
--      SDL2
--      sane-backends
--      unixodbc
--      wayland
--    ]
--    ++ extraLibraries pkgs;
-+    extraLibraries =
-+      pkgs:
-+      with pkgs;
-+      [
-+        alsa-lib
-+        cups
-+        dbus
-+        fontconfig
-+        freetype
-+        gnutls
-+        gst_all_1.gst-libav
-+        gst_all_1.gst-plugins-bad
-+        gst_all_1.gst-plugins-base
-+        gst_all_1.gst-plugins-good
-+        gst_all_1.gst-plugins-ugly
-+        gst_all_1.gstreamer
-+        libgphoto2
-+        libkrb5
-+        libpcap
-+        libpulseaudio
-+        libusb1
-+        libv4l
-+        libxkbcommon
-+        libx11
-+        libxcomposite
-+        libxcursor
-+        libxext
-+        libxfixes
-+        libxi
-+        libxinerama
-+        libxrandr
-+        libxrender
-+        ocl-icd
-+        SDL2
-+        sane-backends
-+        unixodbc
-+        wayland
-+      ]
-+      ++ extraLibraries pkgs;
- 
--  inherit
--    extraEnv
--    extraProfile
--    extraPreBwrapCmds
--    extraBwrapArgs
--    ;
-+    inherit
-+      extraEnv
-+      extraProfile
-+      extraPreBwrapCmds
-+      extraBwrapArgs
-+      ;
- 
--  privateTmp = false;
-+    privateTmp = false;
- 
--  extraInstallCommands = ''
--    mkdir -p $out/share
--    ln -s ${heroic-unwrapped}/share/applications $out/share
--    ln -s ${heroic-unwrapped}/share/icons $out/share
--  '';
--}
-+    extraInstallCommands = ''
-+      mkdir -p $out/share
-+      ln -s ${heroic-unwrapped}/share/applications $out/share
-+      ln -s ${heroic-unwrapped}/share/icons $out/share
-+    '';
-+  }
+GitHub: https://github.com/NixOS/nixpkgs/pull/605222
+base-commit: 51fcc64a7c708a231e1d02d7a8251316b805ba2b
