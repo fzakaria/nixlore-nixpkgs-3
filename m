@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] Merge master into staging-next
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.7bc5f525e6d6@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.jaraco-path: unbreak on darwin, avoid rebuilds on non-darwin platforms
+Date: Sun, 20 Dec 2026 00:15:55 +0000
+Message-ID: <604032.c7877312145@nixpkgs.nixlore.dev>
+In-Reply-To: <604032@nixpkgs.nixlore.dev>
+References: <604032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/7bc5f525e6d6e3c0193512d50d14a66da41547b4
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604032#issuecomment-7877312145
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7bc5f525e6d6e3c0193512d50d14a66da41547b4 is a merge and has no patch of its own.]
+Staging revert: https://github.com/NixOS/nixpkgs/pull/604864
