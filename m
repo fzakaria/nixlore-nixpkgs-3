@@ -1,47 +1,35 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "agile" <agile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sandbox-runtime: 0.0.83 -> 0.0.84
-Date: Sun, 20 Dec 2026 15:59:17 +0000
-Message-ID: <605103.patch.74544969b497@nixpkgs.nixlore.dev>
-In-Reply-To: <605103@nixpkgs.nixlore.dev>
-References: <605103@nixpkgs.nixlore.dev>
+Subject: nixos/forgejo-runner: allow a static user/group and state directory instead of hardcoded DynamicUser
+Date: Sun, 20 Dec 2026 15:59:29 +0000
+Message-ID: <605104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605103/commits/74544969b497e65b0e86b1063c0df4030fc44b5c
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/605104
+X-GitHub-Login: agile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/anthropics/sandbox-runtime/compare/v0.0.83...v0.0.84
+The new `services.forgejo-runner` module (initially added in #529621) hardcodes its service identity and state layout in `nixos/modules/services/continuous-integration/forgejo-runner.nix`:
 
-Changelog: https://github.com/anthropics/sandbox-runtime/releases/tag/v0.0.84
+- `serviceConfig.DynamicUser = true;`
+- `StateDirectory = "forgejo-runner/${name}";`
+- `WorkingDirectory = "/var/lib/forgejo-runner/${name}";`
+- `environment.HOME = "/var/lib/forgejo-runner/${name}";`
+
+and exposes no way to choose a static `user`/`group`, override `DynamicUser`, or set the state directory.
+
+That blocks migrating a runner whose jobs depend on a stable Unix identity:
+
+- `security.sudo.extraRules` keyed to the static username (the runner pins Nix store GC roots and dispatches root-owned helper scripts via sudo);
+- files/directories owned by that user (`/run/attic/push-token` at 0400, node_exporter textfile dir, security-scan report dirs, sops secret);
+- boot-time `tmpfiles`/sops/timer chowns that cannot target an ephemeral DynamicUser that only exists while the service runs.
+
+With `DynamicUser = true`, sudoers cannot match the ephemeral name, and activation-time ownership cannot be assigned reliably.
+
+Could the per-instance submodule gain options for `user`/`group` and a state directory (or `dynamicUser = false` / `stateDirectory`), keeping today's DynamicUser behaviour as the default? `hostPackages` already covers the PATH side.
+
+Context: migrating a host runner that uses a fixed `forgejo-actions-runner` user for the above; the module is otherwise at parity for labels, capacity/timeouts, cache, host mode and token-from-file (`secrets.*.token_url`).
+
 ---
- pkgs/by-name/sa/sandbox-runtime/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/sa/sandbox-runtime/package.nix b/pkgs/by-name/sa/sandbox-runtime/package.nix
-index da9a14616be1..6a0962bb1c65 100644
---- a/pkgs/by-name/sa/sandbox-runtime/package.nix
-+++ b/pkgs/by-name/sa/sandbox-runtime/package.nix
-@@ -18,7 +18,7 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "sandbox-runtime";
--  version = "0.0.83";
-+  version = "0.0.84";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -27,10 +27,10 @@ buildNpmPackage (finalAttrs: {
-     owner = "anthropics";
-     repo = "sandbox-runtime";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-t+Xky8dJXu11C9Zdl2dAWl5FryYGbZDTdxVTm3xOfNc=";
-+    hash = "sha256-QgUfIEF83XEmQzLOXjPwGh6T5zJj5uHG/Q3duxlFfTc=";
-   };
- 
--  npmDepsHash = "sha256-di2CbKfrlpiJWUgqSmklG3Uz+yxVFsSU2kBVb0U2cy0=";
-+  npmDepsHash = "sha256-iHuClEHotxIzuN1HDUExwBvonfEgpA90ocjJZNOT3wU=";
- 
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-     stdenv.cc
+GitHub: https://github.com/NixOS/nixpkgs/issues/605104
