@@ -1,56 +1,47 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] coolercontrol: 5.1.2 -> 5.2.1, modernize, move to `pkgs/by-name`
+Subject: [PATCH 1/1] grpc-health-probe: 0.4.64 -> 0.4.65
 Date: Sun, 20 Dec 2026 17:05:49 +0000
-Message-ID: <604733.c7890873718@nixpkgs.nixlore.dev>
-In-Reply-To: <604733@nixpkgs.nixlore.dev>
-References: <604733@nixpkgs.nixlore.dev>
+Message-ID: <605123.patch.f2f8ead4da92@nixpkgs.nixlore.dev>
+In-Reply-To: <605123@nixpkgs.nixlore.dev>
+References: <605123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604733#issuecomment-7890873718
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605123/commits/f2f8ead4da920bfb1020af6ea21039b2d96a40b5
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
-
-Command: `nixpkgs-review pr 604733`
-Commit: [`e237f590c1fea2fd7d719be4d785fed8b410fc49`](https://github.com/NixOS/nixpkgs/commit/e237f590c1fea2fd7d719be4d785fed8b410fc49) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e237f590c1fea2fd7d719be4d785fed8b410fc49..pull/604733/head))
-Merge: [`a6d7f884b7a2dd9c583b28a87307d53653decaa3`](https://github.com/NixOS/nixpkgs/commit/a6d7f884b7a2dd9c583b28a87307d53653decaa3)
-
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/50652468420/attempts/1
-
 ---
-### `x86_64-linux`
-:fast_forward: 3 packages present in ofBorgs evaluation, but not found in the checkout:
+ pkgs/by-name/gr/grpc-health-probe/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-- coolercontrol.coolercontrold
-- coolercontrol.coolercontrol-gui
-- coolercontrol.coolercontrol-ui-data
-:fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-:white_check_mark: 2 packages built:
-
-- coolercontrol-gui
-- coolercontrold
-
----
-### `aarch64-linux`
-:fast_forward: 3 packages present in ofBorgs evaluation, but not found in the checkout:
-
-- coolercontrol.coolercontrol-ui-data
-- coolercontrol.coolercontrol-gui
-- coolercontrol.coolercontrold
-:fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-:white_check_mark: 2 packages built:
-
-- coolercontrol-gui
-- coolercontrold
+diff --git a/pkgs/by-name/gr/grpc-health-probe/package.nix b/pkgs/by-name/gr/grpc-health-probe/package.nix
+index 3f401447555b..6b548fb72a68 100644
+--- a/pkgs/by-name/gr/grpc-health-probe/package.nix
++++ b/pkgs/by-name/gr/grpc-health-probe/package.nix
+@@ -7,13 +7,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "grpc-health-probe";
+-  version = "0.4.64";
++  version = "0.4.65";
+ 
+   src = fetchFromGitHub {
+     owner = "grpc-ecosystem";
+     repo = "grpc-health-probe";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-Hm85KycNQNz5SClTJGn9Enq0DJD+6xaMPgcGNRC0fgc=";
++    hash = "sha256-wL0mWT1Wxtuq7w6oRblX1fSOidV97O4DmusL0cR5Po8=";
+   };
+ 
+   tags = [
+@@ -25,7 +25,7 @@ buildGoModule (finalAttrs: {
+     "-X main.versionTag=${finalAttrs.version}"
+   ];
+ 
+-  vendorHash = "sha256-YjP8XVxaKn52587HkKvUO8VEEBNtjQw4zq5iBn+HA94=";
++  vendorHash = "sha256-hXSNYYM22bR5RwxnTgpTgjmj3O7f2LGrY8CctKaWWsQ=";
+ 
+   nativeInstallCheckInputs = [
+     versionCheckHook
