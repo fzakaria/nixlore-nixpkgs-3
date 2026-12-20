@@ -1,49 +1,50 @@
-From: "jakka" <jakka@jakka.fyi>
+From: "vimlinuz" <vimlinuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add jakka
-Date: Sun, 20 Dec 2026 12:16:19 +0000
-Message-ID: <605047.patch.1ae6996bf5fe@nixpkgs.nixlore.dev>
-In-Reply-To: <605047@nixpkgs.nixlore.dev>
-References: <605047@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mdwatch: 0.2.9 -> 0.2.10
+Date: Sun, 20 Dec 2026 16:17:48 +0000
+Message-ID: <605110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605047/commits/1ae6996bf5fe54a3ebbca38441e4794f3208e4fe
-X-GitHub-Login: justjakka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605110
+X-GitHub-Login: vimlinuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220161748.U42UY7T6V94LK9JPCy22OuFvjFZxf-_NUNyW_3ALifo@z>
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- maintainers/maintainer-list.nix       | 7 +++++++
- pkgs/by-name/gd/gdsdecomp/package.nix | 1 +
- 2 files changed, 8 insertions(+)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index c833439fbe4b..3f102252ebf0 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -13237,6 +13237,13 @@
-     githubId = 5283991;
-     name = "Jake Waksbaum";
-   };
-+  jakka = {
-+    email = "jakka@jakka.fyi";
-+    github = "justjakka";
-+    githubId = 12088444;
-+    name = "jakka";
-+    keys = [ { fingerprint = "D984 697A 7A07 CAAC 6FC5  8C9F 0035 5A27 77EA DE18"; } ];
-+  };
-   jakubgs = {
-     email = "jakub@gsokolowski.pl";
-     github = "jakubgs";
-diff --git a/pkgs/by-name/gd/gdsdecomp/package.nix b/pkgs/by-name/gd/gdsdecomp/package.nix
-index 33ca01782698..b775fb1c57a2 100644
---- a/pkgs/by-name/gd/gdsdecomp/package.nix
-+++ b/pkgs/by-name/gd/gdsdecomp/package.nix
-@@ -436,6 +436,7 @@ let
-         "aarch64-linux"
-         "aarch64-darwin"
-       ];
-+      maintainers = with lib.maintainers; [ jakka ];
-       mainProgram = "gdsdecomp";
-     };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/605110
+base-commit: 39e990560c8a44dca9d3e07a0e6f9aee42c83265
