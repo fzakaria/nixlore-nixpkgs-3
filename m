@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.arcam-fmj: 3.2.0 -> 3.3.0
-Date: Sun, 20 Dec 2026 06:20:22 +0000
-Message-ID: <604951.patch.0fe9ad6b3ab3@nixpkgs.nixlore.dev>
-In-Reply-To: <604951@nixpkgs.nixlore.dev>
-References: <604951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-zsh: 2026-12-04 -> 2026-12-16
+Date: Sun, 20 Dec 2026 06:20:49 +0000
+Message-ID: <603124.c7881803779@nixpkgs.nixlore.dev>
+In-Reply-To: <603124@nixpkgs.nixlore.dev>
+References: <603124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604951/commits/0fe9ad6b3ab3636165387fa3d5e52c96756817b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603124#issuecomment-7881803779
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/arcam-fmj/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@typeparameter wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/arcam-fmj/default.nix b/pkgs/development/python-modules/arcam-fmj/default.nix
-index 47f342115e2d..24255de25dc2 100644
---- a/pkgs/development/python-modules/arcam-fmj/default.nix
-+++ b/pkgs/development/python-modules/arcam-fmj/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "arcam-fmj";
--  version = "3.2.0";
-+  version = "3.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "elupus";
-     repo = "arcam_fmj";
-     tag = finalAttrs.version;
--    hash = "sha256-joEgIGIT9IFbSJCLyJkdS3tMrxETvQDie3/w0ILZdAA=";
-+    hash = "sha256-1dYTq8RMt1KqaQN5lUcWH4jYuFxhhoVx4Q1lBq7k22E=";
-   };
- 
-   build-system = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: typeparameter is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: typeparameter is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
