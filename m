@@ -1,17 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pakku: 1.5.0 -> 1.6.0
-Date: Sun, 20 Dec 2026 13:51:03 +0000
-Message-ID: <601589.r6430516314@nixpkgs.nixlore.dev>
-In-Reply-To: <601589@nixpkgs.nixlore.dev>
-References: <601589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pnpm_11: 11.27.0 -> 11.29.1
+Date: Sun, 20 Dec 2026 13:51:09 +0000
+Message-ID: <604673.c7887885004@nixpkgs.nixlore.dev>
+In-Reply-To: <604673@nixpkgs.nixlore.dev>
+References: <604673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601589#pullrequestreview-6430516314
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604673#issuecomment-7887885004
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+Maybe <https://github.com/pnpm/pnpm/commit/297701dac8234f466000bd4be88f0e4e1ea1cf6e>?
