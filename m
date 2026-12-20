@@ -1,26 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ryan4yin" <ryan4yin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: update platform support table
-Date: Sun, 20 Dec 2026 03:02:59 +0000
-Message-ID: <604921.r6427941386@nixpkgs.nixlore.dev>
-In-Reply-To: <604921@nixpkgs.nixlore.dev>
-References: <604921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] intel-graphics-compiler: 2.42.6 -> 2.43.9, intel-compute-runtime: 26.40.40196.8 -> 26.44.40734.8
+Date: Sun, 20 Dec 2026 03:03:38 +0000
+Message-ID: <604630.c7879434835@nixpkgs.nixlore.dev>
+In-Reply-To: <604630@nixpkgs.nixlore.dev>
+References: <604630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604921#pullrequestreview-6427941386
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604630#issuecomment-7879434835
+X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+## `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 604630`
+Commit: `cfdcfde73578918dfe4da5545cde13fb777af50f`
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+---
+### `x86_64-linux`
+
+  ✅ 8 packages built:
+
+- generic-sycl-components
+- intel-compute-runtime
+- intel-graphics-compiler
+- intel-llvm
+- intelLlvmStdenv
+- oneMath
+- onedpl
+- blender-oneapi
+
+Note: current head `3317aaf13dbc` differs from the reviewed commit `cfdcfde73578` only by a single comment line in `pkgs/by-name/in/intel-graphics-compiler/package.nix` (no derivation change).
