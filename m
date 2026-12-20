@@ -1,19 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stown: 1.2.1 -> 1.3.1
+Subject: Re: [PATCH 0/2] openttd: 15.3 -> 16.0
 Date: Sun, 20 Dec 2026 21:04:41 +0000
-Message-ID: <600998.r6432494825@nixpkgs.nixlore.dev>
-In-Reply-To: <600998@nixpkgs.nixlore.dev>
-References: <600998@nixpkgs.nixlore.dev>
+Message-ID: <605082.c7894521642@nixpkgs.nixlore.dev>
+In-Reply-To: <605082@nixpkgs.nixlore.dev>
+References: <605082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600998#pullrequestreview-6432494825
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605082#issuecomment-7894521642
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Btw I remembered and the pipeline has opened a backport PR for the `openttd-jgrpp` package I manage. I'd auto-merge it, but... it's okay to backport it, right? 😅
 
-Should be good now :)
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Go for it!
