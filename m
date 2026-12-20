@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] livebook: 0.19.12 -> 0.19.13
-Date: Sun, 20 Dec 2026 15:32:20 +0000
-Message-ID: <605091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] livebook: 0.19.12 -> 0.19.13
+Date: Sun, 20 Dec 2026 15:32:21 +0000
+Message-ID: <605091.patch.885b51a73e68@nixpkgs.nixlore.dev>
+In-Reply-To: <605091@nixpkgs.nixlore.dev>
+References: <605091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605091/commits/885b51a73e68f55b13fb6ffb7311803bda4d1438
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #605014.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 85f1312133720493731ffa905de36b1aef38d641)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605091
-base-commit: 96baf37e148c05a312fc2bb4ee2257eeb3d70b51
+ pkgs/development/beam-modules/livebook/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/beam-modules/livebook/default.nix b/pkgs/development/beam-modules/livebook/default.nix
+index da5c4b1fb5f3..86e23857f519 100644
+--- a/pkgs/development/beam-modules/livebook/default.nix
++++ b/pkgs/development/beam-modules/livebook/default.nix
+@@ -15,7 +15,7 @@
+ 
+ beamPackages.mixRelease (finalAttrs: {
+   pname = "livebook";
+-  version = "0.19.12";
++  version = "0.19.13";
+ 
+   buildInputs = [ beamPackages.erlang ];
+ 
+@@ -29,7 +29,7 @@ beamPackages.mixRelease (finalAttrs: {
+     owner = "livebook-dev";
+     repo = "livebook";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-GyLimDwl9Sy6IzMoSJTTdzg+VvtWlwLCoqZTmc1fgZc=";
++    hash = "sha256-Eet1oyflgcmINIOlfyxm5OPJReGG0FFc5nAfR0MlL2U=";
+   };
+ 
+   mixFodDeps = beamPackages.fetchMixDeps {
