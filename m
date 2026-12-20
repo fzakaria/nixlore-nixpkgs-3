@@ -1,19 +1,16 @@
-From: "GZGavinZhao" <GZGavinZhao@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radiance: init at 2.13.0
-Date: Thu, 31 Dec 2026 14:34:19 +0000
-Message-ID: <606316.r6575167419@nixpkgs.nixlore.dev>
-In-Reply-To: <606316@nixpkgs.nixlore.dev>
-References: <606316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] romm: 5.2.0 -> 5.3.1
+Date: Sun, 20 Dec 2026 15:01:41 +0000
+Message-ID: <568721.r6430843577@nixpkgs.nixlore.dev>
+In-Reply-To: <568721@nixpkgs.nixlore.dev>
+References: <568721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606316#pullrequestreview-6575167419
-X-GitHub-Login: GZGavinZhao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568721#pullrequestreview-6430843577
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220150141.fUoyJmWE5DnLxYA-mu0zw4kZlyokN-FN46I7Ozd-wOQ@z>
 
-Approved.
-
-Thanks! I don't know enough about the builder process; maybe people more familiar with the CI can comment on whether we can just send this to the builders and adjust the `disabledTests` if things fail.
-
-Reviewed-by: GZGavinZhao <GZGavinZhao@users.noreply.github.com>
+Please update to the latest version
