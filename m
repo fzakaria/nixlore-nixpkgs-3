@@ -1,30 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GabrielMatozo" <GabrielMatozo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-text-pthread: 3.0.0 -> 3.0.1
-Date: Mon, 28 Dec 2026 00:36:13 +0000
-Message-ID: <608280.c8134496699@nixpkgs.nixlore.dev>
-In-Reply-To: <608280@nixpkgs.nixlore.dev>
-References: <608280@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] gronx: init at 0.4.5
+Date: Sun, 20 Dec 2026 13:43:50 +0000
+Message-ID: <605067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608280#issuecomment-8134496699
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605067
+X-GitHub-Login: GabrielMatozo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220134350.K-mFN4bAQoiZyGRIccc6tO7bEnjijenaEs2z8kY_TDA@z>
 
-@iedame wants to merge this PR.
+## Description of changes
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: iedame is a maintainer of all touched packages on the master branch.
+Adds [`gronx`](https://github.com/GabrielMatozo/gronx) v0.4.5, a fast, safe Rust port of [`gron`](https://github.com/tomnomnom/gron): it flattens JSON into greppable assignments (`json.user.name = "Ada";`) and rebuilds JSON with `--ungron`.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+- Drop-in CLI flags and byte-identical output with upstream gron v0.7.1 (checked in CI against a 13-document corpus plus `--ungron` round-trip)
+- `#![forbid(unsafe_code)]`, streaming flatten API, hard limits on nesting depth, array index and line length
+- ~0.9 MiB stripped core binary, ~1.1 MiB with the `completions,man` features this package enables; URL input is behind an opt-in `url` feature, so the default build pulls no TLS/HTTP dependencies
+- Installs shell completions (bash/zsh/fish), the man page, and wrapper scripts (`gronx-to-csv`, `gronx-to-yaml`, `gronx-to-toml`, `gronx-diff`, `gronx-validate`, `gronx-jq`)
+
+Also adds the maintainer entry for `GabrielMatozo`.
+
+The source hash was computed with `nix-prefetch-url --unpack` on the v0.4.5 release tarball (the same NAR hash `fetchFromGitHub` verifies).
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable:
+  - [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+  - [ ] Tested execution of all binary files (usually in `./result/bin/`)
+  - [ ] Tests included
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605067
+base-commit: 1aca7d0110f331720e7ed264a336c343bdc7913f
