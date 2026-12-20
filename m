@@ -1,31 +1,31 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] docbook-xsl-nons: switch to SRI hash
-Date: Sun, 20 Dec 2026 18:43:26 +0000
-Message-ID: <605159.patch.f2fcf7dbd283@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] docbook-xsl-ns: switch to SRI hash format
+Date: Sun, 20 Dec 2026 18:43:27 +0000
+Message-ID: <605159.patch.00202520b7e6@nixpkgs.nixlore.dev>
 In-Reply-To: <605159@nixpkgs.nixlore.dev>
 References: <605159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605159/commits/f2fcf7dbd2835b30660fee9cce0f8984d052753d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605159/commits/00202520b7e6de7e19df8ac2b32830a2e2c6e4e4
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/do/docbook-xsl-nons/package.nix | 6 +++---
+ pkgs/by-name/do/docbook-xsl-ns/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/do/docbook-xsl-nons/package.nix b/pkgs/by-name/do/docbook-xsl-nons/package.nix
-index bbc6f6f18389..b0449b2850a7 100644
---- a/pkgs/by-name/do/docbook-xsl-nons/package.nix
-+++ b/pkgs/by-name/do/docbook-xsl-nons/package.nix
+diff --git a/pkgs/by-name/do/docbook-xsl-ns/package.nix b/pkgs/by-name/do/docbook-xsl-ns/package.nix
+index 4232dade03a4..e19f47d2dfdd 100644
+--- a/pkgs/by-name/do/docbook-xsl-ns/package.nix
++++ b/pkgs/by-name/do/docbook-xsl-ns/package.nix
 @@ -17,7 +17,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "https://github.com/docbook/xslt10-stylesheets/releases/download/release%2F${finalAttrs.version}/docbook-xsl-nons-${finalAttrs.version}.tar.bz2";
--    sha256 = "00i1hdyxim8jymv2dz68ix3wbs5w6isxm8ijb03qk3vs1g59x2zf";
-+    hash = "sha256-7oueygt6j4kHWDKi2nU0vOjFR4/I/CZ29RLV2H2DIQI=";
+     url = "https://github.com/docbook/xslt10-stylesheets/releases/download/release%2F${finalAttrs.version}/docbook-xsl-${finalAttrs.version}.tar.bz2";
+-    sha256 = "0wd33z41kdsybyx3ay21w6bdlmgpd9kyn3mr5y520lsf8km28r9i";
++    hash = "sha256-MWUk6kROUyCKL7kO62dq91XaluFBeDW6X163Gcgfo3E=";
    };
  
    patches = [
