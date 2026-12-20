@@ -1,39 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.beetle-saturn: 0-unstable-2026-12-08 -> 0-unstable-2026-12-17
-Date: Sun, 20 Dec 2026 22:33:03 +0000
-Message-ID: <605241.patch.3933ed36d3c6@nixpkgs.nixlore.dev>
-In-Reply-To: <605241@nixpkgs.nixlore.dev>
-References: <605241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aurelia: 0.6.2 -> 0.7.0
+Date: Sun, 20 Dec 2026 22:33:41 +0000
+Message-ID: <605203.c7895885503@nixpkgs.nixlore.dev>
+In-Reply-To: <605203@nixpkgs.nixlore.dev>
+References: <605203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605241/commits/3933ed36d3c6945ee2107f617606cfa0d9439d08
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605203#issuecomment-7895885503
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/beetle-saturn.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/beetle-saturn.nix b/pkgs/by-name/li/libretroPackages/cores/beetle-saturn.nix
-index 2a535c5be21a..eddfe53324b4 100644
---- a/pkgs/by-name/li/libretroPackages/cores/beetle-saturn.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/beetle-saturn.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "mednafen-saturn";
--  version = "0-unstable-2026-12-08";
-+  version = "0-unstable-2026-12-17";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "beetle-saturn-libretro";
--    rev = "673f3e5bd5f410bb8a824f27fb591c904e365fcf";
--    hash = "sha256-bgEnDoYzVFMitmLvp1E6WVLgF3TTg7gdu1z42xw00oE=";
-+    rev = "0094b49fc0c01acb6d6636506559ed6c7378ae1f";
-+    hash = "sha256-6T6uuKlvgrT+dVJdt+h5UP9h/7GjO6Cls7GUowkzsmk=";
-   };
- 
-   makefile = "Makefile";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+
+Command: `nixpkgs-review pr 605203`
+Commit: [`6ad3b41910d54556fe05c4339e9771f664258885`](https://github.com/NixOS/nixpkgs/commit/6ad3b41910d54556fe05c4339e9771f664258885) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6ad3b41910d54556fe05c4339e9771f664258885..pull/605203/head))
+Merge: [`9deaffb2345b1ec8713e21ec5b0c8884e31ff6d6`](https://github.com/NixOS/nixpkgs/commit/9deaffb2345b1ec8713e21ec5b0c8884e31ff6d6)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/50682575874/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- aurelia
+- irori-unwrapped
+- irori
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- aurelia
+- irori-unwrapped
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- aurelia
+- irori-unwrapped
