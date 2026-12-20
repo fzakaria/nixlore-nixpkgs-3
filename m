@@ -1,17 +1,17 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] immich: 3.4.3 -> 4.0.0
-Date: Sun, 20 Dec 2026 01:36:53 +0000
-Message-ID: <603364.c7878367458@nixpkgs.nixlore.dev>
-In-Reply-To: <603364@nixpkgs.nixlore.dev>
-References: <603364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd.coredump: add kernel version conditions
+Date: Sun, 20 Dec 2026 01:37:07 +0000
+Message-ID: <604888.r6427565052@nixpkgs.nixlore.dev>
+In-Reply-To: <604888@nixpkgs.nixlore.dev>
+References: <604888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603364#issuecomment-7878367458
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604888#pullrequestreview-6427565052
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If not, a restic package option would be nice so that I can replace it with my build.
+Approved.
 
-@tebriel I opted to add `restic` to `immich.passthru`, so you can just override that. It makes it easier to support futo's fork in-tree in the future too (although I think they should upstream their work).
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
