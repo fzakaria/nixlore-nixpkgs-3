@@ -1,27 +1,30 @@
-From: "qacow37" <qacow37@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.cord-nvim: 2.2.7 -> 2.3.29
-Date: Sun, 20 Dec 2026 16:01:14 +0000
-Message-ID: <605085.rc4993791783@nixpkgs.nixlore.dev>
-In-Reply-To: <605085.rc4993769042@nixpkgs.nixlore.dev>
-References: <605085@nixpkgs.nixlore.dev> <605085.rc4993769042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] umoupen: init at 0.9.66
+Date: Sun, 20 Dec 2026 16:01:42 +0000
+Message-ID: <605094.c7889881968@nixpkgs.nixlore.dev>
+In-Reply-To: <605094@nixpkgs.nixlore.dev>
+References: <605094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605085#discussion_r4993791783
-X-GitHub-Login: qacow37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605094#issuecomment-7889881968
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/cord-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/cord-nvim/default.nix
-> @@ -62,10 +62,18 @@ vimUtils.buildVimPlugin {
-> [...]
->      license = lib.licenses.asl20;
->      changelog = "https://github.com/vyfor/cord.nvim/releases/tag/v${version}";
-> -    maintainers = with lib.maintainers; [ GaetanLepage ];
-> +    maintainers = with lib.maintainers; [
-> +      GaetanLepage
-> +      qacow37
-> +    ];
->    };
+@ImUrX wants to merge this PR.
 
-Moved it to a dedicated commit
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ImUrX is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :x: ImUrX is a maintainer of all touched packages on the release-26.11 branch.
+
+:x: Pull Request could not be merged (#305350)
