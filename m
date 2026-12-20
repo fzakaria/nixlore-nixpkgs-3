@@ -1,30 +1,29 @@
 From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libwiipy: init at 0.6.0
-Date: Sun, 20 Dec 2026 16:54:37 +0000
-Message-ID: <605120.patch.818c64e6b9b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.libtwlpy: init at 0.1.0
+Date: Sun, 20 Dec 2026 16:54:38 +0000
+Message-ID: <605120.patch.11193a899715@nixpkgs.nixlore.dev>
 In-Reply-To: <605120@nixpkgs.nixlore.dev>
 References: <605120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605120/commits/818c64e6b9b657a186acf41ed663b5c1b898b1d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605120/commits/11193a89971559e5dc0ab93cfa2e42fa56b9c826
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220165437.G9d-chemp7xQ38aWbs4zxcFcy-k5uE3t55ScbD2cJzA@z>
 
 ---
- .../python-modules/libwiipy/default.nix       | 46 +++++++++++++++++++
+ .../python-modules/libtwlpy/default.nix       | 45 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/libwiipy/default.nix
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/libtwlpy/default.nix
 
-diff --git a/pkgs/development/python-modules/libwiipy/default.nix b/pkgs/development/python-modules/libwiipy/default.nix
+diff --git a/pkgs/development/python-modules/libtwlpy/default.nix b/pkgs/development/python-modules/libtwlpy/default.nix
 new file mode 100644
-index 000000000000..6f3874398118
+index 000000000000..727209d85c5c
 --- /dev/null
-+++ b/pkgs/development/python-modules/libwiipy/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/libtwlpy/default.nix
+@@ -0,0 +1,45 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -36,15 +35,15 @@ index 000000000000..6f3874398118
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  name = "libwiipy";
-+  version = "0.6.0";
++  pname = "libtwlpy";
++  version = "0.1.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "NinjaCheetah";
-+    repo = "libWiiPy";
++    repo = "libTWLPy";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-KNmytmO9dzXwEawqhKDQoQ7WDqn6o1ZXC31UKPdOQHY=";
++    hash = "sha256-hXd6p9mUxNB1cUy+WhAqSM/7lNYNqVQUmdlHdjI1Ypc=";
 +  };
 +
 +  build-system = [
@@ -57,29 +56,28 @@ index 000000000000..6f3874398118
 +  ];
 +
 +  pythonImportsCheck = [
-+    "libWiiPy"
++    "libTWLPy"
 +  ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "A modern Python library for handling files and formats used by the Wii";
-+    homepage = "https://github.com/NinjaCheetah/libWiiPy";
-+    changelog = "https://github.com/NinjaCheetah/libWiiPy/releases/tag/${finalAttrs.src.tag}";
++    description = "A modern Python library for handling files and formats used by the DSi";
++    homepage = "https://github.com/NinjaCheetah/libTWLPy";
++    changelog = "https://github.com/NinjaCheetah/libTWLPy/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ];
++    maintainers = with lib.maintainers; [ matthewcroughan ];
 +  };
 +})
-+
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c50a1b5114f9..a7ade8b753bc 100644
+index a7ade8b753bc..82c68a26b6c5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9816,6 +9816,8 @@ self: super: with self; {
+@@ -9818,6 +9818,8 @@ self: super: with self; {
  
-   libasyncns = callPackage ../development/python-modules/libasyncns { inherit (pkgs) libasyncns; };
+   libwiipy = callPackage ../development/python-modules/libwiipy { };
  
-+  libwiipy = callPackage ../development/python-modules/libwiipy { };
++  libtwlpy = callPackage ../development/python-modules/libtwlpy { };
 +
    libcap_ng = callPackage (
      {
