@@ -1,33 +1,39 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant-custom-lovelace-modules.flightradar24: set all 3 entrypoints
-Date: Sun, 20 Dec 2026 06:28:21 +0000
-Message-ID: <604952.patch.e375e60132ce@nixpkgs.nixlore.dev>
-In-Reply-To: <604952@nixpkgs.nixlore.dev>
-References: <604952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/home-assistant: allow specifying multiple entrypoints in custom-lovelace-modules; home-assistant-custom-lovelace-modules.flightradar24: set all 3 entrypoints
+Date: Sun, 20 Dec 2026 22:31:27 +0000
+Message-ID: <604952.rc4995347332@nixpkgs.nixlore.dev>
+In-Reply-To: <604952.patch.69bd8618afc4@nixpkgs.nixlore.dev>
+References: <604952@nixpkgs.nixlore.dev> <604952.patch.69bd8618afc4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604952/commits/e375e60132ce5c77aef42d8a5e431020d592d1a7
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604952#discussion_r4995347332
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220223127._Pv-pSzF_QgsvsgK9362pggGNAOYrOGGSgcPM1l1ZdY@z>
 
----
- .../custom-lovelace-modules/flightradar24/package.nix       | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
+> @@ -143,10 +143,24 @@ let
+> [...]
+> +        ++ (
+> +          # The pname fallback only makes sense when there is only a single entrypoint
+> +          if card ? entrypoints then
+> +            map (e: mkCard e card.version) card.entrypoints
+> +          else
+> +            [ (mkCard (card.entrypoint or (card.pname + ".js")) card.version) ]
+> +        )
+> +      ) [ ] cfg.customLovelaceModules;
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/flightradar24/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/flightradar24/package.nix
-index 511980932140..c5b6f727e05b 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/flightradar24/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/flightradar24/package.nix
-@@ -20,5 +20,9 @@ stdenv.mkDerivation {
-     runHook postInstall
-   '';
- 
--  passthru.entrypoint = "flightradar24-card.js";
-+  passthru.entrypoints = [
-+    "flightradar24-card.js"
-+    "flightradar24-most-tracked-card.js"
-+    "flightradar24-tracking-card.js"
-+  ];
- }
+```suggestion
+    let
+      mkResource = entrypoint: version: {
+        url = "/local/nixos-lovelace-modules/${entrypoint}?${version}";
+        type = "module";
+      };
+    in
+    lib.concatMap (card:
+      map (entrypoint: mkResource entrypoint card.version)
+        (lib.toList (card.entrypoint or (card.pname + ".js")))
+    ) cfg.customLovelaceModules;
+```
