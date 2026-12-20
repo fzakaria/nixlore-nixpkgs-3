@@ -1,53 +1,31 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.python-sbom: 0.6.0 -> 0.7.1
-Date: Sun, 20 Dec 2026 03:57:55 +0000
-Message-ID: <604927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.python-sbom: update meta.changelog
+Date: Sun, 20 Dec 2026 03:57:56 +0000
+Message-ID: <604927.patch.a0fab6001164@nixpkgs.nixlore.dev>
+In-Reply-To: <604927@nixpkgs.nixlore.dev>
+References: <604927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604927/commits/a0fab60011648839c05f1b7df9b1d988a89e2b24
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-- **python3Packages.python-sbom: update meta.changelog**
-- **python3Packages.python-sbom: 0.6.0 -> 0.7.1**
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604927
-base-commit: 46c732d84ad7a5f06b032de322170ae761b0f37a
+ pkgs/development/python-modules/python-sbom/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/python-sbom/default.nix b/pkgs/development/python-modules/python-sbom/default.nix
+index a766ffca125d..91d69406c173 100644
+--- a/pkgs/development/python-modules/python-sbom/default.nix
++++ b/pkgs/development/python-modules/python-sbom/default.nix
+@@ -123,7 +123,7 @@ buildPythonPackage (finalAttrs: {
+   pythonImportsCheck = [ "python_sbom" ];
+ 
+   meta = {
+-    changelog = "https://github.com/tox-dev/python-sbom/releases/tag/${finalAttrs.src.tag}";
++    changelog = "https://github.com/tox-dev/python-sbom/blob/${finalAttrs.src.rev}/docs/changelog.rst";
+     description = "SBOMs for Python distributions: write PEP 770 CycloneDX SBOMs into wheels";
+     homepage = "https://github.com/tox-dev/python-sbom";
+     license =
