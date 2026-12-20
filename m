@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] staging-nixos merge for 2026-12-20
-Date: Sun, 20 Dec 2026 23:23:49 +0000
-Message-ID: <605251.c7896633234@nixpkgs.nixlore.dev>
-In-Reply-To: <605251@nixpkgs.nixlore.dev>
-References: <605251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/72] R,rPackages: R 4.6.1 -> 4.6.2 and bump CRAN/BioC
+Date: Sun, 20 Dec 2026 23:23:55 +0000
+Message-ID: <598093.merged.1797809035@nixpkgs.nixlore.dev>
+In-Reply-To: <598093@nixpkgs.nixlore.dev>
+References: <598093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605251#issuecomment-7896633234
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's a suspiciously small change, so either an annoying regression or something security-relevant. I wouldn't overcomplicate and send straight to master.
+Merged into master as c66dfda6c37d5e436b6319f4157b6ab9c35d2930.
