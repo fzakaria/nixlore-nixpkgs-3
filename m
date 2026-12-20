@@ -1,49 +1,36 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
-Date: Sun, 20 Dec 2026 11:42:04 +0000
-Message-ID: <520196.rc4992768972@nixpkgs.nixlore.dev>
+Date: Sun, 20 Dec 2026 12:15:32 +0000
+Message-ID: <520196.rc4992895964@nixpkgs.nixlore.dev>
 In-Reply-To: <520196.patch.063fa83802e9@nixpkgs.nixlore.dev>
 References: <520196@nixpkgs.nixlore.dev> <520196.patch.063fa83802e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4992768972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4992895964
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220114204.tc5TrM54_3lffxLSsyM3fvmfcfhCjUsC9VJrjU4ynRA@z>
+Message-ID: <20261220121532.SE56nQofmeqW5NJJ1dV8q8WpjQTnGyNUr-0qQiy21YQ@z>
 
 > diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
-> @@ -0,0 +1,135 @@
+> @@ -0,0 +1,132 @@
 > [...]
-> +    # therefore they're added ass passthru tests
-> +    disabledTests = [ ];
-> +    enabledTests = [
-> +      "bridge_keeps_serving_past_a_pipe_buffer_of_access_log"
-> +      "start_works_when_log_dir_cannot_be_created"
-> +      "bridge_streams_what_it_can_with_the_loaded_definitions"
-> +    ];
-> +  };
+> +  psutil,
+> +  pytest-asyncio,
+> +  pytestCheckHook,
+> +}:
+> +let
+> +  flakyTests = [
+> +    # the flaky tests would always crash the buildprocess
+> +    # thei're needed to be enabled as passthru
 
-I Like this thinking, but here's how I'd do it:
+The comment refers to all of this list, and it has a typo:
 
 ```suggestion
-  pythonImportsCheck = [ "resurrector" ];
-  
-  disabledTests = finalAttrs.passthru.flakyTests;
-  
-  passthru = {
-    flakyTests = [
-      "bridge_keeps_serving_past_a_pipe_buffer_of_access_log"
-      "start_works_when_log_dir_cannot_be_created"
-      "bridge_streams_what_it_can_with_the_loaded_definitions"
-    ];
-    tests.flaky = finalAttrs.finalPackage.overrideAttrs {
-      # Keep the non-flaky tests disabled
-      disabledTests = lib.subtractLists finalAttrs.passthru.flakyTests finalAttrs.finalPackage.disabledTests;
-      enabledTests = finalAttrs.passthru.flakyTests;
-    };
-  };
+  # The flaky tests would always crash the build process.
+  # They are enabled in a `passthru` package
+  flakyTests = [
 ```
 
-And thus not write the list of flaky tests twice.
+Also, not that I see this comment: If these tests _always_ crash the build process, why are they considered flaky?
