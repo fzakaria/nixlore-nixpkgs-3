@@ -1,85 +1,30 @@
-From: "matthewcroughan" <matt@croughan.sh>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libwiipy: init at 0.6.0
-Date: Sun, 20 Dec 2026 16:54:37 +0000
-Message-ID: <605120.patch.818c64e6b9b6@nixpkgs.nixlore.dev>
-In-Reply-To: <605120@nixpkgs.nixlore.dev>
-References: <605120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-llvm: 7.2.0 -> 7.2.1
+Date: Sun, 20 Dec 2026 16:54:42 +0000
+Message-ID: <605098.c7890703454@nixpkgs.nixlore.dev>
+In-Reply-To: <605098@nixpkgs.nixlore.dev>
+References: <605098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605120/commits/818c64e6b9b657a186acf41ed663b5c1b898b1d3
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605098#issuecomment-7890703454
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/libwiipy/default.nix       | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/libwiipy/default.nix
+@kilyanni wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/libwiipy/default.nix b/pkgs/development/python-modules/libwiipy/default.nix
-new file mode 100644
-index 000000000000..6f3874398118
---- /dev/null
-+++ b/pkgs/development/python-modules/libwiipy/default.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  pycryptodome,
-+  requests,
-+  nix-update-script,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  name = "libwiipy";
-+  version = "0.6.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "NinjaCheetah";
-+    repo = "libWiiPy";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-KNmytmO9dzXwEawqhKDQoQ7WDqn6o1ZXC31UKPdOQHY=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-+    pycryptodome
-+    requests
-+  ];
-+
-+  pythonImportsCheck = [
-+    "libWiiPy"
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "A modern Python library for handling files and formats used by the Wii";
-+    homepage = "https://github.com/NinjaCheetah/libWiiPy";
-+    changelog = "https://github.com/NinjaCheetah/libWiiPy/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ];
-+  };
-+})
-+
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c50a1b5114f9..a7ade8b753bc 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9816,6 +9816,8 @@ self: super: with self; {
- 
-   libasyncns = callPackage ../development/python-modules/libasyncns { inherit (pkgs) libasyncns; };
- 
-+  libwiipy = callPackage ../development/python-modules/libwiipy { };
-+
-   libcap_ng = callPackage (
-     {
-       python,
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kilyanni is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: kilyanni is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
