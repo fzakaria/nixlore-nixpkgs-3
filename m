@@ -1,30 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "plarpoon" <plarpoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] tutanota-desktop: 375.261202.1 -> 377.261215.0
-Date: Sun, 20 Dec 2026 00:32:40 +0000
-Message-ID: <604848.c7877538048@nixpkgs.nixlore.dev>
-In-Reply-To: <604848@nixpkgs.nixlore.dev>
-References: <604848@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ps3-disc-dumper: add Plarpoon to maintainers
+Date: Sun, 20 Dec 2026 00:33:17 +0000
+Message-ID: <604867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604848#issuecomment-7877538048
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604867
+X-GitHub-Login: plarpoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@plarpoon wants to merge this PR.
+I'd like to help maintain ps3-disc-dumper.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: plarpoon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: plarpoon is a maintainer of all touched packages on the release-26.11 branch.
+I backported 4.6.0 to 26.11 in #604862 and tested it on 26.11 just now, I have a few discs I would like to dump from my collection for preservation purposes so I think I can help out with this project the same way in the future!
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
+cc @gepbird @keenanweaver
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604867
+base-commit: aa068dd7618e2eb94ffbaa1a41a5e443d2a19ab3
