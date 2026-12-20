@@ -1,26 +1,17 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] immich: 3.4.3 -> 4.0.0
-Date: Sun, 20 Dec 2026 01:36:53 +0000
-Message-ID: <603364.c7878367458@nixpkgs.nixlore.dev>
-In-Reply-To: <603364@nixpkgs.nixlore.dev>
-References: <603364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.svg-path: 7.0 -> 7.1
+Date: Sun, 20 Dec 2026 01:38:28 +0000
+Message-ID: <541242.r6427569178@nixpkgs.nixlore.dev>
+In-Reply-To: <541242@nixpkgs.nixlore.dev>
+References: <541242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603364#issuecomment-7878367458
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541242#pullrequestreview-6427569178
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220013653.6hjXAbaz-ey0ZwwmyABckp0he2_7CO22EFcLbnUJMnE@z>
 
-> If not, a restic package option would be nice so that I can replace it with my build.
+Approved.
 
-@tebriel I opted to add `restic` to `immich.passthru`, so you can just override that. It makes it easier to support futo's fork in-tree in the future too (although I think they should upstream their work).
-
----
-
-I accept renaming suggestions for `ignoreDBConfig`. Some other suggestions I came up with:
-- `ignoreDbConfig`
-- `ignoreDatabaseConfig`
-- `ignore{DB,Db,Database}Settings`
-- `forceDeclarative{Settings,Config}`
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
