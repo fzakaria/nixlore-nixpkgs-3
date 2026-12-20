@@ -1,44 +1,90 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli: unpin nodejs version
-Date: Sun, 20 Dec 2026 19:22:08 +0000
-Message-ID: <603266.c7892976210@nixpkgs.nixlore.dev>
-In-Reply-To: <603266@nixpkgs.nixlore.dev>
-References: <603266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boxfort: fix strictDeps attribute
+Date: Sun, 20 Dec 2026 19:22:56 +0000
+Message-ID: <601480.c7892988607@nixpkgs.nixlore.dev>
+In-Reply-To: <601480@nixpkgs.nixlore.dev>
+References: <601480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603266#issuecomment-7892976210
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601480#issuecomment-7892988607
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-Command: `nixpkgs-review pr 603266 --tests`
-Commit: `f6e6a54a0e147fd156a5ccd01847c971def4ebd1`
+Command: `nixpkgs-review pr 601480`
+Commit: [`d037b9b22f1f32cb0d39adcd8188002b0376d9eb`](https://github.com/NixOS/nixpkgs/commit/d037b9b22f1f32cb0d39adcd8188002b0376d9eb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d037b9b22f1f32cb0d39adcd8188002b0376d9eb..pull/601480/head))
+Merge: [`e288cd8a976b11ae6f4d0c08b60603a405d8c97b`](https://github.com/NixOS/nixpkgs/commit/e288cd8a976b11ae6f4d0c08b60603a405d8c97b)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/50646293776/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  ✅ 2 packages built:
+  :white_check_mark: 16 packages built:
 
-- vscode-extensions.Google.gemini-cli-vscode-ide-companion
-- gemini-cli
+- boxfort
+- criterion
+- neuropil
+- or-tools
+- openroad
+- python313Packages.ortools
+- python313Packages.slothy
+- python314Packages.ortools
+- scipopt-gcg
+- scipopt-scip
+- scipopt-ug
+- python314Packages.slothy
+- slothy
+- ubridge
+- librelane
+- siril
 
 ---
 ### `aarch64-linux`
 
-  ✅ 2 packages built:
+  :white_check_mark: 16 packages built:
 
-- gemini-cli
-- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+- boxfort
+- criterion
+- neuropil
+- openroad
+- or-tools
+- python313Packages.ortools
+- python313Packages.slothy
+- python314Packages.ortools
+- python314Packages.slothy
+- scipopt-scip
+- scipopt-gcg
+- scipopt-ug
+- slothy
+- ubridge
+- siril
+- librelane
 
 ---
-### `aarch64-darwin`
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
-  ✅ 2 packages built:
+---
+### `aarch64-darwin` (sandbox = relaxed)
 
-- gemini-cli
-- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+  :white_check_mark: 13 packages built:
+
+- boxfort
+- criterion
+- librelane
+- openroad
+- or-tools
+- python313Packages.ortools
+- python313Packages.slothy
+- python314Packages.ortools
+- python314Packages.slothy
+- scipopt-gcg
+- scipopt-scip
+- scipopt-ug
+- slothy
