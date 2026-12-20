@@ -1,20 +1,16 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] staging-nixos merge for 2026-12-20
-Date: Sun, 20 Dec 2026 23:20:41 +0000
-Message-ID: <605251.c7896587004@nixpkgs.nixlore.dev>
+Date: Sun, 20 Dec 2026 23:23:49 +0000
+Message-ID: <605251.c7896633234@nixpkgs.nixlore.dev>
 In-Reply-To: <605251@nixpkgs.nixlore.dev>
 References: <605251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605251#issuecomment-7896587004
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605251#issuecomment-7896633234
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220232041.MQF1giEYenjKh-ZZ-h_R-8BiPb3bxLqLVNzOS4zD83M@z>
+Message-ID: <20261220232349.4UgvMvwLPfNefpk9m1mCaC65xWV_p-abaEmQCafBeA4@z>
 
-https://lore.kernel.org/stable/2026122019-dance-cocoa-009c@gregkh/T/#u
-
-Not sure if we want to merge this or send it staging-next?
-
-@NixOS/linux-kernel @vcunat
+That's a suspiciously small change, so either an annoying regression or something security-relevant. I wouldn't overcomplicate and send straight to master.
