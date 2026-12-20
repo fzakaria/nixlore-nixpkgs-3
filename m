@@ -1,15 +1,15 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipcat: 0.27.1 -> 0.28.0
-Date: Sun, 20 Dec 2026 08:18:33 +0000
-Message-ID: <604957.c7883247445@nixpkgs.nixlore.dev>
-In-Reply-To: <604957@nixpkgs.nixlore.dev>
-References: <604957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] memcached: 1.6.45 -> 1.6.47
+Date: Sun, 20 Dec 2026 08:21:01 +0000
+Message-ID: <604840.c7883279129@nixpkgs.nixlore.dev>
+In-Reply-To: <604840@nixpkgs.nixlore.dev>
+References: <604840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604957#issuecomment-7883247445
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604840#issuecomment-7883279129
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Hmm, I'll check in on why Django fails
