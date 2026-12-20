@@ -1,15 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wayshot: install Nushell completion and add maintainer
-Date: Sun, 20 Dec 2026 13:02:38 +0000
-Message-ID: <600200.c7887178735@nixpkgs.nixlore.dev>
-In-Reply-To: <600200@nixpkgs.nixlore.dev>
-References: <600200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omp: 19.8.2 -> 19.8.6
+Date: Sun, 20 Dec 2026 13:03:05 +0000
+Message-ID: <605000.merged.1797771785@nixpkgs.nixlore.dev>
+In-Reply-To: <605000@nixpkgs.nixlore.dev>
+References: <605000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600200#issuecomment-7887178735
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605000
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution!
+Merged into master as e446bed326624c8851fc7e03d16c100f0d99d5f2.
