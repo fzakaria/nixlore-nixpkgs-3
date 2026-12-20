@@ -1,28 +1,28 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
-Date: Sun, 20 Dec 2026 20:47:18 +0000
-Message-ID: <520196.rc4994939428@nixpkgs.nixlore.dev>
-In-Reply-To: <520196.patch.a68d1f432574@nixpkgs.nixlore.dev>
-References: <520196@nixpkgs.nixlore.dev> <520196.patch.a68d1f432574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gamemode: fix libgamemodeauto error, modernize
+Date: Sun, 20 Dec 2026 22:38:02 +0000
+Message-ID: <605087.rc4995373045@nixpkgs.nixlore.dev>
+In-Reply-To: <605087.patch.7719b7cce5bd@nixpkgs.nixlore.dev>
+References: <605087@nixpkgs.nixlore.dev> <605087.patch.7719b7cce5bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4994939428
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605087#discussion_r4995373045
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220204718.ErA0038qC50yFwsbAFVKW3jN0rjZiqHYqL6r8ZVuhmU@z>
+Message-ID: <20261220223802.CaSyk_JQtNRceZ_LO95Jc2N1Z69MwQM5bgiXeX_weQc@z>
 
-> diff --git a/pkgs/development/python-modules/mcap-ros2-support/default.nix b/pkgs/development/python-modules/mcap-ros2-support/default.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/pkgs/by-name/ga/gamemode/package.nix b/pkgs/by-name/ga/gamemode/package.nix
+> @@ -2,25 +2,31 @@
 > [...]
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "foxglove";
-> +    repo = "mcap";
-> +    tag = "releases/python/mcap-ros2-support/v${finalAttrs.version}";
-> +    hash = "sha256-DzXce7PP/4qL/wY7Mn6JOsb28TAOcoLulSLnO8c+djw=";
-> +    fetchLFS = true;
-> +  };
+> +  ninja,
+>    nix-update-script,
+> +  pkg-config,
+> +  pkgsi686Linux,
+> +  procps,
+> +  systemdLibs,
+> +  testers,
+> +  versionCheckHook,
 
-In #560364, we used `sparseCheckout` on this same monorepo. Should we do the same here? It does seem like it has rather a lot of not-Python things in it!
+nit: I intentionally order params by use-order, not alphabetically. I would prefer to keep it that way.
