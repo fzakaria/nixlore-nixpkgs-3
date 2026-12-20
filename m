@@ -1,15 +1,44 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "tkyanko" <tkyanko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] obs-studio: clean up and modernise
-Date: Sun, 20 Dec 2026 04:37:25 +0000
-Message-ID: <603079.c7880582047@nixpkgs.nixlore.dev>
-In-Reply-To: <603079@nixpkgs.nixlore.dev>
-References: <603079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] jolt-physics: Use `apple-sdk_15` as build input
+Date: Sun, 20 Dec 2026 04:27:20 +0000
+Message-ID: <604936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603079#issuecomment-7880582047
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604936
+X-GitHub-Login: tkyanko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220042720.zXbsYTtGHUBmTKy6xZz_rz7jRLIfmfIcxF9fOPIgNvk@z>
 
-Alrighty, that fixes that :)
+This PR adds `apple-sdk_15` as a build input for `jolt-physics`, as it now uses features not available in SDK 14 (e.g. `MTLPipelineOptionBindingInfo`). This is intended to fix the build failure reported in #602478. Some build targets that are not installed are also removed, as they rely on the Metal compiler that is included in Xcode, and not available via `nixpkgs`.
+
+## Things done
+
+- Add `apple-sdk_15` as a build input to `jolt-physics`. This is only included for `Darwin` builds.
+- Disable the "samples" and "viewer" CMake targets when built for Darwin, as they require the Metal compiler that is only available from Xcode. As these are not installed by the derivation, this change should have no impact on users. To be safe, however, they are only disabled on Darwin, so Linux builds are not impacted.
+
+NOTE: This PR contains work that was developed using an AI tool for debugging and some initial code generation, but the final code, comments, and documentation have been significantly edited or written by hand.
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604936
+base-commit: 3b8b435ea19a7815ead26d9403e21d862b9546b2
