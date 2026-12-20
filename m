@@ -1,183 +1,69 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "returntoreality" <returntoreality@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking: libgcrypt removal
-Date: Wed, 14 Oct 2026 10:20:08 +0000
-Message-ID: <573961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] siril: fix python and script paths
+Date: Sun, 20 Dec 2026 13:37:43 +0000
+Message-ID: <605065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573961
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605065
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261014102008.tfty6l8R0ZGyVsflqCPsOHY4o5pwR6gN0PvcWq9iCDc@z>
+Message-ID: <20261220133743.S-tIMvgLM7JjHujHb54RPpWzskA7QcfnDQQzWBti6JI@z>
 
-Libgcrypt is a general purpose cryptographic library originally based on code from GnuPG
+This adds two patches. One is addressing two problems with python: First, during first start of siril a venv is created that refers to a python executable in the nix store, when this becomes outdated the venv no longer works. Now the venv is recreated in this case. The second problem is that numpy and other binary packages when installed via pip in this venv do not properly work, by using `--system-site-packages` during venv creation and allowing extra python packages to be added to the python package passed to siril, these scripts now work.
+The second patch addresses the problem of the script path. On first startup when creating the config in the user directory the script path includes the store path of the currently running siril. But this is never updated when the store path changes so the scripts are no longer found when the original store path no longer exists and also reference possibly outdated scripts. The patch automatically updates the nix store path to the currently running siril on startup.
 
-Recently there were various vulnerabilties uncovered:
-https://media.ccc.de/v/2026-728-the-gpg-fail-aftermath-on-responsible-disclosure-gpg-and-the-state-of-security-in-2026
-https://media.ccc.de/v/39c3-to-sign-or-not-to-sign-practical-vulnerabilities-i
-https://gpg.fail/
+Assisted-by: OpenCode (DeepSeek V4.1 Flash)
 
-The tldr is that gnupg upstream doesn't have their act together and it is a giant disaster.
+## Things done
 
-Thereby we would like to reduce the usage in nixpkgs as much as possible.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-A LOT of projects (including systemd, microhttpd, libvirt, xmlsec, networkmanager, tpm2-tss) have already migrated away from libgcrypt, often the dependency is unused nowadays.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-In many cases, the dependency may be unnecessary, offering an opportunity to simplify dependency trees and reduce closure sizes.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-## Direct dependents
+## `nixpkgs-review` result
 
-- [ ] gnupg
-- [ ] webkitgtk_4_1
-- [ ] kdePackages.kwallet
-- [ ] shishi https://github.com/NixOS/nixpkgs/pull/603839
-- [ ] gcr_4 https://github.com/NixOS/nixpkgs/pull/563880
-- [ ] webkitgtk_6_0
-- [ ] libaacs
-- [ ] libbdplus
-- [ ] libvlc
-- [ ] haskellPackages.wxc
-- [ ] haskellPackages.wxcore
-- [ ] gcr_3
-- [ ] ntfs3g
-- [ ] freeipmi
-- [ ] tshark
-- [ ] libotr
-- [ ] gnunet
-- [ ] chromedriver https://github.com/NixOS/nixpkgs/pull/573710
-- [ ] gnome-keyring
-- [ ] gvm-libs
-- [ ] lightdm
-- [ ] recutils
-- [ ] gwenhywfar
-- [ ] guile-gcrypt
-- [ ] libmirage
-- [ ] taler-exchange
-- [ ] vpnc
-- [ ] libgnome-keyring
-- [ ] taler-merchant
-- [ ] vlc
-- [ ] lightdm_qt
-- [ ] weechat-unwrapped
-- [ ] zsync2 https://github.com/NixOS/nixpkgs/pull/604337
-- [ ] ccrtp
-- [ ] freediameter
-- [ ] guix
-- [ ] irssi
-- [ ] libcmatrix
-- [ ] libcotp https://github.com/NixOS/nixpkgs/pull/604229
-- [ ] libdatovka https://github.com/NixOS/nixpkgs/pull/604238
-- [ ] libgnunetchat
-- [ ] libspectrum
-- [ ] openscap https://github.com/NixOS/nixpkgs/pull/604263
-- [ ] spotify https://github.com/NixOS/nixpkgs/pull/553987
-- [ ] tomb
-- [ ] wireshark
-- [ ] aide
-- [ ] aircrack-ng https://github.com/NixOS/nixpkgs/pull/604712
-- [ ] alock
-- [X] ansel https://github.com/NixOS/nixpkgs/pull/573983
-- [ ] animeko https://github.com/NixOS/nixpkgs/pull/604308
-- [ ] appflowy
-- [ ] appimage https://github.com/NixOS/nixpkgs/pull/577994
-- [ ] appimageupdate https://github.com/NixOS/nixpkgs/pull/604337
-- [ ] appimageupdate-qt https://github.com/NixOS/nixpkgs/pull/604337
-- [ ] apt https://github.com/NixOS/nixpkgs/pull/563886
-- [ ] banana-accounting https://github.com/NixOS/nixpkgs/pull/604393
-- [ ] bitlbee-steam
-- [ ] collectd
-- [ ] dar
-- [ ] darktable https://github.com/NixOS/nixpkgs/pull/598544
-- [ ] dino
-- [ ] duperemove https://github.com/NixOS/nixpkgs/pull/604578
-- [ ] feishu
-- [ ] fsarchiver
-- [ ] ggz_base_libs
-- [ ] gnunet-gtk
-- [ ] gnunet-messenger-cli
-- [ ] gnupg-pkcs11-scd
-- [ ] gnupgMinimal
-- [ ] gnupg_25_experimental
-- [X] gnustep-base https://github.com/NixOS/nixpkgs/pull/603843
-- [ ] grive2
-- [X] gvfs https://github.com/NixOS/nixpkgs/pull/578332
-- [ ] haskellPackages.gi-gtksheet
-- [ ] haskellPackages.gnome-keyring
-- [ ] jpilot https://github.com/NixOS/nixpkgs/pull/604602
-- [X] kodi https://github.com/NixOS/nixpkgs/pull/603874
-- [ ] kdePackages.kwallet-pam
-- [ ] kdePackages.libktorrent https://github.com/NixOS/nixpkgs/pull/604198
-- [ ] killerbee
-- [ ] ldmud
-- [ ] ldmud-full
-- [ ] libbase58
-- [ ] libimobiledevice https://github.com/NixOS/nixpkgs/pull/563848
-- [ ] libisds https://github.com/NixOS/nixpkgs/pull/604606
-- [ ] libmicrohttpd https://github.com/NixOS/nixpkgs/pull/563739
-- [x] libsecret https://github.com/NixOS/nixpkgs/pull/563817
-- [ ] libvirt https://github.com/NixOS/nixpkgs/pull/563853
-- [ ] libvncserver https://github.com/NixOS/nixpkgs/pull/564181
-- [ ] libxslt https://github.com/NixOS/nixpkgs/pull/604264
-- [ ] lifeograph
-- [ ] linuxKernel.packages.linux_6_1.shufflecake
-- [ ] linuxKernel.packages.linux_6_12.shufflecake
-- [ ] linuxKernel.packages.linux_6_6.shufflecake
-- [ ] linuxPackages.shufflecake
-- [ ] linuxPackages_latest.shufflecake
-- [ ] linuxPackages_xanmod.shufflecake
-- [ ] linuxPackages_xanmod_latest.shufflecake
-- [ ] linuxPackages_zen.shufflecake
-- [ ] monero-gui
-- [ ] monkeysphere
-- [ ] mozillavpn https://github.com/NixOS/nixpkgs/pull/604618
-- [ ] mpd https://github.com/NixOS/nixpkgs/pull/604620
-- [ ] mpd-small https://github.com/NixOS/nixpkgs/pull/604620
-- [ ] mpdscribble
-- [ ] munge https://github.com/NixOS/nixpkgs/pull/563841
-- [ ] netatalk
-- [ ] networkmanager https://github.com/NixOS/nixpkgs/pull/563825
-- [ ] ntfsprogs-plus
-- [ ] nzbget https://github.com/NixOS/nixpkgs/pull/604624
-- [ ] open5gs
-- [ ] openscap https://github.com/NixOS/nixpkgs/pull/604263
-- [ ] openvas-scanner
-- [ ] otpclient
-- [ ] owntone
-- [ ] pam-pgsql
-- [ ] parallel-launcher
-- [ ] pdfgrep
-- [ ] percona-xtrabackup
-- [ ] percona-xtrabackup_9_7
-- [ ] pianobar
-- [ ] pokerth
-- [ ] pokerth-server
-- [ ] profanity
-- [ ] psi-plus https://github.com/NixOS/nixpkgs/pull/604647
-- [ ] qq https://github.com/NixOS/nixpkgs/pull/604655
-- [ ] remmina
-- [ ] reqable https://github.com/NixOS/nixpkgs/pull/604658
-- [ ] rsyslog https://github.com/NixOS/nixpkgs/pull/604665
-- [ ] seccure
-- [ ] shairport-sync-airplay2
-- [ ] sirikali
-- [ ] sngrep https://github.com/NixOS/nixpkgs/pull/604682
-- [ ] srecord https://github.com/NixOS/nixpkgs/pull/604268
-- [ ] stress-ng https://github.com/NixOS/nixpkgs/pull/563950
-- [ ] svxlink
-- [X] systemd https://github.com/NixOS/nixpkgs/pull/559244
-- [ ] taler-challenger
-- [ ] taler-mdb
-- [ ] taler-sync
-- [ ] taler-twister
-- [ ] tmp2-tss https://github.com/NixOS/nixpkgs/pull/563733
-- [ ] vdrPlugins.fritzbox
-- [ ] vmime https://github.com/NixOS/nixpkgs/pull/604692
-- [ ] webex https://github.com/NixOS/nixpkgs/pull/604704
-- [ ] wemeet https://github.com/NixOS/nixpkgs/pull/604707
-- [ ] wlvncc https://github.com/NixOS/nixpkgs/pull/604709
-- [ ] xfce4-mailwatch-plugin https://github.com/NixOS/nixpkgs/pull/604710
-- [ ] xmlsec https://github.com/NixOS/nixpkgs/pull/560583
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 605065`
+Commit: `59542372ff691ae686b2b0b5b7b3e1e558c9de6e`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/573961
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- siril
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605065
+base-commit: 95bbc2f0f77ff15680ae9bc7b59eb482dbea935b
