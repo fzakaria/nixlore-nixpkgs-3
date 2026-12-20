@@ -1,57 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] modrinth-app-unwrapped: 0.24.0 -> 0.25.0
-Date: Sun, 20 Dec 2026 02:50:28 +0000
-Message-ID: <604918.patch.aedf199bdd13@nixpkgs.nixlore.dev>
-In-Reply-To: <604918@nixpkgs.nixlore.dev>
-References: <604918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cheat-engine: init at 7.7.3.1
+Date: Sun, 20 Dec 2026 02:52:36 +0000
+Message-ID: <560244.c7879304082@nixpkgs.nixlore.dev>
+In-Reply-To: <560244@nixpkgs.nixlore.dev>
+References: <560244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604918/commits/aedf199bdd132f0d905d5e3bc55cccae26d37dcf
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560244#issuecomment-7879304082
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6efc0b40686c81be66801e0e59b3bf36d9d98a80)
----
- pkgs/by-name/mo/modrinth-app-unwrapped/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
-index 2589be423ef7..a34db61ad3ee 100644
---- a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
-+++ b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
-@@ -35,13 +35,13 @@ in
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "modrinth-app-unwrapped";
--  version = "0.24.0";
-+  version = "0.25.0";
- 
-   src = fetchFromGitHub {
-     owner = "modrinth";
-     repo = "code";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hvmZNz5n7f9U8aLayWQabMQoe4DH9LAEjxHn1N3spJg=";
-+    hash = "sha256-+By7xkzWWJtsxdAJt5/5lH3rsyXDe5m0rRmZpp2eKXo=";
-   };
- 
-   patches = [
-@@ -82,7 +82,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     echo 'pmOnFail: warn' >> pnpm-workspace.yaml
-   '';
- 
--  cargoHash = "sha256-hLYEfi4KvrD0G/RdylnuZRa3l/19yTPmdZLphrGhQok=";
-+  cargoHash = "sha256-m0/zDT4JJwJCHUHOMpRTnH+B2d/ECQua0JdBbSLsZB0=";
- 
-   mitmCache = gradle.fetchDeps {
-     inherit (finalAttrs) pname;
-@@ -93,7 +93,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     inherit pnpm;
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 5;
--    hash = "sha256-ji0BhElj/9ZOcg5yhdTMQI0Znoz8O0tgyrAYSXWSKo0=";
-+    hash = "sha256-lOcf2KHVeHXY0jVQf/MF+Xfj+7O+UcFNw8IR8rDc0fw=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+
+Command: `nixpkgs-review pr 560244`
+Commit: [`118b0bf76d87b4f3fc42e272e2088c64c93b8a67`](https://github.com/NixOS/nixpkgs/commit/118b0bf76d87b4f3fc42e272e2088c64c93b8a67) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/118b0bf76d87b4f3fc42e272e2088c64c93b8a67..pull/560244/head))
+Merge: [`00bdc9d3c1c2b1866e0f01f1d8d01228cdd9d5b6`](https://github.com/NixOS/nixpkgs/commit/00bdc9d3c1c2b1866e0f01f1d8d01228cdd9d5b6)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/50572361767/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- cheat-engine
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- cheat-engine
