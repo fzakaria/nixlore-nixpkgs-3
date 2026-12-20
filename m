@@ -1,27 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/initrd: add `boot.initrd.credentials`
-Date: Sun, 20 Dec 2026 16:30:25 +0000
-Message-ID: <603760.rc4993915697@nixpkgs.nixlore.dev>
-In-Reply-To: <603760.patch.d3f5c9e98299@nixpkgs.nixlore.dev>
-References: <603760@nixpkgs.nixlore.dev> <603760.patch.d3f5c9e98299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spirv-headers: 1.4.363.0 -> 1.4.370.0
+Date: Sun, 20 Dec 2026 16:31:05 +0000
+Message-ID: <603193.c7890341198@nixpkgs.nixlore.dev>
+In-Reply-To: <603193@nixpkgs.nixlore.dev>
+References: <603193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603760#discussion_r4993915697
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603193#issuecomment-7890341198
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd/initrd-secrets.nix b/nixos/modules/system/boot/systemd/initrd-secrets.nix
-> @@ -28,17 +46,49 @@
-> [...]
-> +                  dest: _:
-> +                  let
-> +                    archive = archivePath dest;
-> +                    target = targetPath dest;
-> +                  in
-> +                  # bash
-> +                  ''
-> +                    if [ -e ${lib.escapeShellArg archive} ]; then
-
-Why absence of the archive do not lead to a louder error?
+https://github.com/NixOS/nixpkgs/pull/603363
