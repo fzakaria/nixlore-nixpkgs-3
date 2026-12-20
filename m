@@ -1,51 +1,110 @@
-From: "rachalaraj" <rachalaraj@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/caelestia-shell: init module
-Date: Sun, 23 Aug 2026 19:24:55 +0000
-Message-ID: <555829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.exinst-base: fix test macro expansion on Darwin
+Date: Sun, 20 Dec 2026 11:16:18 +0000
+Message-ID: <604971.c7885660196@nixpkgs.nixlore.dev>
+In-Reply-To: <604971@nixpkgs.nixlore.dev>
+References: <604971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555829
-X-GitHub-Login: rachalaraj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604971#issuecomment-7885660196
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260823192455.DCl3GXpE-vHKkMZUMUP92pWJeaAyIX5VXVqL47izCOY@z>
 
-Adds `programs.caelestia-shell`, a NixOS module that aims to provide the full Caelestia mini-desktop out of the box.
+## `nixpkgs-review` result
 
-Caelestia upstream is Arch-first, so this module wires its shell and services natively for NixOS.
-The defaults are unopinionated: every service uses `lib.mkDefault`, `recommendedServices.enable` turns off the recommended stack, and `systemd.enable` is opt-in.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-For the complete Caelestia experience, use it with https://github.com/caelestia-dots/caelestia.
-
-What it does:
-- Installs the shell, CLI, fonts, cursor/icon themes, clipboard tools, and Qt/GTK integration.
-- Configures the Polkit agent, XDG portals, cursor/icons, and optional shell/resizer systemd user services.
-- Can enable recommended services: Hyprland + UWSM, NetworkManager, Bluetooth, I2C, Power Profiles Daemon, GeoClue2, GPU Screen Recorder.
-- Fingerprint and face auth work with `fprintd`, Howdy, and out-of-tree Visage packages. The shell service `PATH` includes `/run/current-system/sw`, matching Caelestia's PAM module lookup path. Add runtime packages not in nixpkgs with `extraPackages`.
-
-On Arch, `caelestia update` updates both the system and the dotfiles. On NixOS, rebuild the system to update the shell and packages, and update the dotfiles separately: `caelestia update` updates them while skipping package management off Arch (requires `git`), or manage them with git or Home Manager.
-
-Tested on x86_64-linux with Hyprland/UWSM, including `services.fprintd`, `services.howdy`, and `extraPackages`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+Command: `nixpkgs-review pr 604971`
+Commit: `81a3a3fc61f837118cb5f54545890ebdd72666ce`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555829
-base-commit: 83e3c6ff55a4517aae36264ccffd1144bf61cf85
+### `aarch64-darwin`
+
+  ❌ 4 packages failed to build:
+
+- haskellPackages.exinst-aeson
+- haskellPackages.exinst-serialise
+- haskellPackages.exinst-cereal
+- haskellPackages.exinst-bytes
+
+  ✅ 1 package built:
+
+- haskellPackages.exinst-base
+
+---
+
+Error logs: `aarch64-darwin`
+
+haskellPackages.exinst-aeson
+<pre>    • Illegal head of an instance declaration: ‘c (X3
+                                                     True False True)’.
+      Instance heads must be of the form
+        C ty_1 ... ty_n
+      where ‘C’ is a class.
+    • In the instance declaration for ‘c (X3 &#x27;True &#x27;False &#x27;True)’
+    |
+186 | INSTANCETRON(Aeson.FromJSON)
+    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/Main.hs:186:561: error: [8;;https://errors.haskell.org/messages/GHC-53946GHC-539468;;]
+    • Illegal head of an instance declaration: ‘c (X3 True True True)’.
+      Instance heads must be of the form
+        C ty_1 ... ty_n
+      where ‘C’ is a class.
+    • In the instance declaration for ‘c (X3 &#x27;True &#x27;True &#x27;True)’
+    |
+186 | INSTANCETRON(Aeson.FromJSON)
+    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^
+</pre>
+
+haskellPackages.exinst-serialise
+<pre>    • Illegal head of an instance declaration: ‘c (X3
+                                                     True False True)’.
+      Instance heads must be of the form
+        C ty_1 ... ty_n
+      where ‘C’ is a class.
+    • In the instance declaration for ‘c (X3 &#x27;True &#x27;False &#x27;True)’
+    |
+186 | INSTANCETRON(Cborg.Serialise)
+    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/Main.hs:186:570: error: [8;;https://errors.haskell.org/messages/GHC-53946GHC-539468;;]
+    • Illegal head of an instance declaration: ‘c (X3 True True True)’.
+      Instance heads must be of the form
+        C ty_1 ... ty_n
+      where ‘C’ is a class.
+    • In the instance declaration for ‘c (X3 &#x27;True &#x27;True &#x27;True)’
+    |
+186 | INSTANCETRON(Cborg.Serialise)
+    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^
+</pre>
+
+haskellPackages.exinst-cereal
+<pre>    • Illegal head of an instance declaration: ‘c (X3
+                                                     True False True)’.
+      Instance heads must be of the form
+        C ty_1 ... ty_n
+      where ‘C’ is a class.
+    • In the instance declaration for ‘c (X3 &#x27;True &#x27;False &#x27;True)’
+    |
+190 | INSTANCETRON(Cer.Serialize)
+    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/Main.hs:190:552: error: [8;;https://errors.haskell.org/messages/GHC-53946GHC-539468;;]
+    • Illegal head of an instance declaration: ‘c (X3 True True True)’.
+      Instance heads must be of the form
+        C ty_1 ... ty_n
+      where ‘C’ is a class.
+    • In the instance declaration for ‘c (X3 &#x27;True &#x27;True &#x27;True)’
+    |
+190 | INSTANCETRON(Cer.Serialize)
+    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^
+</pre>
+
+---
+
+Seems like related packages have potentially similar problems?
+
+I'd really prefer if we could do something that wouldn't require us to carry such a patch.
