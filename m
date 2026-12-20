@@ -1,19 +1,27 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-ktop: 0.8.0 -> 0.8.1
-Date: Sun, 20 Dec 2026 13:41:00 +0000
-Message-ID: <604970.r6430468003@nixpkgs.nixlore.dev>
-In-Reply-To: <604970@nixpkgs.nixlore.dev>
-References: <604970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
+Date: Sun, 20 Dec 2026 13:42:16 +0000
+Message-ID: <520196.rc4993217498@nixpkgs.nixlore.dev>
+In-Reply-To: <520196.rc4992895964@nixpkgs.nixlore.dev>
+References: <520196@nixpkgs.nixlore.dev> <520196.rc4992895964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604970#pullrequestreview-6430468003
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4993217498
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
+> @@ -0,0 +1,132 @@
+> [...]
+> +  psutil,
+> +  pytest-asyncio,
+> +  pytestCheckHook,
+> +}:
+> +let
+> +  flakyTests = [
+> +    # the flaky tests would always crash the buildprocess
+> +    # thei're needed to be enabled as passthru
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: ivankovnatsky <ivankovnatsky@users.noreply.github.com>
+They crash the build process, because they include sleep timers. The `nix build` command considers this as a timeout and disrupts the process.
