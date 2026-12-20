@@ -1,67 +1,16 @@
-From: "poz" <poz@poz.pet>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wiiudownloader: init at 3.3
-Date: Sun, 20 Dec 2026 18:13:59 +0000
-Message-ID: <605149.patch.f31340350d5d@nixpkgs.nixlore.dev>
-In-Reply-To: <605149@nixpkgs.nixlore.dev>
-References: <605149@nixpkgs.nixlore.dev>
+Subject: Re: gopeed: Unable to initialize Gopeed runtime.
+Date: Sun, 20 Dec 2026 19:46:58 +0000
+Message-ID: <605122.c7893348700@nixpkgs.nixlore.dev>
+In-Reply-To: <605122@nixpkgs.nixlore.dev>
+References: <605122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605149/commits/f31340350d5d9d39c192ee9d7fdb6150db198f45
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/605122#issuecomment-7893348700
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220194658.iHUNNkK330-XbCtmLG-gaa8BLZTsbMHYklfVdxBUGug@z>
 
----
- pkgs/by-name/wi/wiiudownloader/package.nix | 42 ++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/wi/wiiudownloader/package.nix
-
-diff --git a/pkgs/by-name/wi/wiiudownloader/package.nix b/pkgs/by-name/wi/wiiudownloader/package.nix
-new file mode 100644
-index 000000000000..8d8ca3e7d90d
---- /dev/null
-+++ b/pkgs/by-name/wi/wiiudownloader/package.nix
-@@ -0,0 +1,42 @@
-+{
-+  curl,
-+  lib,
-+  makeWrapper,
-+  stdenvNoCC,
-+  symlinkJoin,
-+  wiiudownloader-unwrapped,
-+}:
-+let
-+  titlesPath =
-+    if stdenvNoCC.hostPlatform.isDarwin then
-+      ''"$HOME/Library/Application Support/WiiUDownloader/titles.json"''
-+    else
-+      ''"''${XDG_CONFIG_HOME:-$HOME/.config}/WiiUDownloader/titles.json"'';
-+in
-+symlinkJoin {
-+  pname = "wiiudownloader";
-+  inherit (wiiudownloader-unwrapped) version;
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    # makeBinaryWrapper doesn't have --run
-+    makeWrapper
-+  ];
-+
-+  paths = [ wiiudownloader-unwrapped ];
-+
-+  postBuild = ''
-+    wrapProgram $out/bin/WiiUDownloader --run '[ -e ${titlesPath} ] ||
-+      ${lib.getExe curl} -4 --compressed -fsSL -H "User-Agent: NUSspliBuilder/2.2" \
-+        "https://napi.v10lator.de/db?t=go" | '"$out"'/bin/.WiiUDownloader-wrapped_ --import-db - ||
-+      echo "WiiUDownloader: could not fetch the title database" >&2'
-+  '';
-+
-+  passthru = {
-+    unwrapped = wiiudownloader-unwrapped;
-+  };
-+
-+  inherit (wiiudownloader-unwrapped) meta;
-+}
+Sorry, but I have no relation to this package other than one PR as preparation for a larger change in nixpkgs that I very much doubt being the cause. I'm not going to be able to help here.
