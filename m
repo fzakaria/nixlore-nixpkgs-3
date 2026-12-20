@@ -1,29 +1,29 @@
 From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libwiipy: init at 0.6.0
-Date: Sun, 20 Dec 2026 16:54:37 +0000
-Message-ID: <605120.patch.96c7690582ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.libtwlpy: init at 0.1.0
+Date: Sun, 20 Dec 2026 16:54:38 +0000
+Message-ID: <605120.patch.2c781d946886@nixpkgs.nixlore.dev>
 In-Reply-To: <605120@nixpkgs.nixlore.dev>
 References: <605120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605120/commits/96c7690582abb9d5c95a4a3f231a76e3b793dd60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605120/commits/2c781d94688608056be5056b7d43a5269e57b7f0
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/libwiipy/default.nix       | 48 +++++++++++++++++++
+ .../python-modules/libtwlpy/default.nix       | 45 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/libwiipy/default.nix
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/libtwlpy/default.nix
 
-diff --git a/pkgs/development/python-modules/libwiipy/default.nix b/pkgs/development/python-modules/libwiipy/default.nix
+diff --git a/pkgs/development/python-modules/libtwlpy/default.nix b/pkgs/development/python-modules/libtwlpy/default.nix
 new file mode 100644
-index 000000000000..7e8dc5bff1b6
+index 000000000000..727209d85c5c
 --- /dev/null
-+++ b/pkgs/development/python-modules/libwiipy/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/libtwlpy/default.nix
+@@ -0,0 +1,45 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -31,20 +31,19 @@ index 000000000000..7e8dc5bff1b6
 +  setuptools,
 +  pycryptodome,
 +  requests,
-+  types-requests,
 +  nix-update-script,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  name = "libwiipy";
-+  version = "0.6.0";
++  pname = "libtwlpy";
++  version = "0.1.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "NinjaCheetah";
-+    repo = "libWiiPy";
-+    rev = "539ced36a730e05638d4b9f104c6f2a80f1f75b2";
-+    hash = "sha256-A0vE0/9avZp7j6vc2pQCOTfR+QHtk5K03p1BdLBz8M0=";
++    repo = "libTWLPy";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-hXd6p9mUxNB1cUy+WhAqSM/7lNYNqVQUmdlHdjI1Ypc=";
 +  };
 +
 +  build-system = [
@@ -54,33 +53,31 @@ index 000000000000..7e8dc5bff1b6
 +  dependencies = [
 +    pycryptodome
 +    requests
-+    types-requests
 +  ];
 +
 +  pythonImportsCheck = [
-+    "libWiiPy"
++    "libTWLPy"
 +  ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "A modern Python library for handling files and formats used by the Wii";
-+    homepage = "https://github.com/NinjaCheetah/libWiiPy";
-+    changelog = "https://github.com/NinjaCheetah/libWiiPy/releases/tag/${finalAttrs.src.tag}";
++    description = "A modern Python library for handling files and formats used by the DSi";
++    homepage = "https://github.com/NinjaCheetah/libTWLPy";
++    changelog = "https://github.com/NinjaCheetah/libTWLPy/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ];
++    maintainers = with lib.maintainers; [ matthewcroughan ];
 +  };
 +})
-+
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c50a1b5114f9..a7ade8b753bc 100644
+index a7ade8b753bc..82c68a26b6c5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9816,6 +9816,8 @@ self: super: with self; {
+@@ -9818,6 +9818,8 @@ self: super: with self; {
  
-   libasyncns = callPackage ../development/python-modules/libasyncns { inherit (pkgs) libasyncns; };
+   libwiipy = callPackage ../development/python-modules/libwiipy { };
  
-+  libwiipy = callPackage ../development/python-modules/libwiipy { };
++  libtwlpy = callPackage ../development/python-modules/libtwlpy { };
 +
    libcap_ng = callPackage (
      {
