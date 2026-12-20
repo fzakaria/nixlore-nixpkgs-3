@@ -1,62 +1,57 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] open-webui: 0.13.4 -> 0.14.1
-Date: Sun, 20 Dec 2026 07:29:01 +0000
-Message-ID: <604020.c7882627703@nixpkgs.nixlore.dev>
-In-Reply-To: <604020@nixpkgs.nixlore.dev>
-References: <604020@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] source2viewer-cli: fix build with .NET 11.0.1, add darwin support
+Date: Sun, 20 Dec 2026 07:29:23 +0000
+Message-ID: <604962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604020#issuecomment-7882627703
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604962
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Hydra log: https://hydra.nixos.org/build/357803679
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`70252cf`](https://github.com/Defelo/nixpkgs-review-gha/commit/70252cf3fdb7c0ac485577b7a7787bde729393f7))
+Upstream recently [stopped pinning](https://github.com/ValveResourceFormat/ValveResourceFormat/commit/ba472d09b2c6) `System.IO.Hashing` and now uses the SDK's bundled .NET version for it and `System.Numerics.Tensors`, so each .NET update will break the package. This change pins the version again, and the update script refreshes it on each package update.
 
-Command: `nixpkgs-review pr 604020`
-Commit: [`172b6b2f0ba0b25fbe5d908e4b29371569d4c388`](https://github.com/NixOS/nixpkgs/commit/172b6b2f0ba0b25fbe5d908e4b29371569d4c388) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/172b6b2f0ba0b25fbe5d908e4b29371569d4c388..pull/604020/head))
-Merge: [`1d17f27a12d93ec8470d564bfeeaae4eee360b2a`](https://github.com/NixOS/nixpkgs/commit/1d17f27a12d93ec8470d564bfeeaae4eee360b2a)
+Also adds darwin support and myself as maintainer.
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/50593698894/attempts/1
+Assisted-by: Claude Code (claude-opus-5-5)
 
-Download packages from cache:
+## Things done
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://gradient.c3d2.de/cache/nixpkgs-review-gha' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    gradient.c3d2.de-nixpkgs-review-gha:pXOmxNfDINod6RrtP069IQ9kXBga6IAz5K0PvUl7jLM=
-  ' \
-  /nix/store/zfahvm343hrvh6rrlp5p8qjnqs5incp3-python3.13-pydantic-monty-runtime-1.7.0 \
-  /nix/store/cll59ffgm7kw78q9z4i3sbwblj4pi7cf-python3.14-pydantic-monty-1.7.0 \
-  /nix/store/c4hjdgyqypfsjqdy7rd3157qgj291imj-python3.14-pydantic-monty-client-1.7.0 \
-  /nix/store/dsn1h0c0svyj5m8v6bc1n9i9gyhzgbvk-python3.14-pydantic-monty-runtime-1.7.0 \
-  /nix/store/n2mynh3vx3dn5zb36rpndn2r3j3k0y09-python3.13-pydantic-monty-client-1.7.0-dist \
-  /nix/store/jpwmjw9b85pcmg9fffy94n6s2gqqs4bq-python3.14-pydantic-monty-client-1.7.0-dist \
-  /nix/store/7gm9kk618amnyjrmzns76a1vj6dmnimy-python3.13-pydantic-monty-1.7.0 \
-  /nix/store/m8vv54v3k1i08k008jc38svl2kl152ra-python3.13-pydantic-monty-1.7.0-dist \
-  /nix/store/gm66vkgzzaki7ahwj9z6ihclaq236x74-python3.13-pydantic-monty-client-1.7.0 \
-  /nix/store/3w87zcfv26y4nnyp14r8rqk2cw5lf6z2-python3.13-pydantic-monty-runtime-1.7.0-dist \
-  /nix/store/y20d0av4kq94jfjr847fxgvvnlxgx0db-python3.14-pydantic-monty-runtime-1.7.0-dist \
-  /nix/store/sfkdp35nxa72bpda5nq7f74hxd0i8h1k-python3.14-pydantic-monty-1.7.0-dist
-```
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- open-webui
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.pydantic-monty-runtime
-- python313Packages.pydantic-monty-client
-- python313Packages.pydantic-monty_1
-- python314Packages.pydantic-monty-runtime
-- python314Packages.pydantic-monty-client
-- python314Packages.pydantic-monty_1
+GitHub: https://github.com/NixOS/nixpkgs/pull/604962
+base-commit: 00e2add43aaa5034640825c4779ab8d32b4f5819
