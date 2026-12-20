@@ -1,15 +1,20 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] bind: 9.20.31 -> 9.20.32 (#605114)
-Date: Sun, 20 Dec 2026 22:54:58 +0000
-Message-ID: <605251.patch.e7cd8e8f62ec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] staging-nixos merge for 2026-12-20
+Date: Sun, 20 Dec 2026 23:20:41 +0000
+Message-ID: <605251.c7896587004@nixpkgs.nixlore.dev>
 In-Reply-To: <605251@nixpkgs.nixlore.dev>
 References: <605251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605251/commits/e7cd8e8f62ec04c9f2e4a3f7a52fd3bdd90a21d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605251#issuecomment-7896587004
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220232041.MQF1giEYenjKh-ZZ-h_R-8BiPb3bxLqLVNzOS4zD83M@z>
 
-[nixlore: commit e7cd8e8f62ec04c9f2e4a3f7a52fd3bdd90a21d7 is a merge and has no patch of its own.]
+https://lore.kernel.org/stable/2026122019-dance-cocoa-009c@gregkh/T/#u
+
+Not sure if we want to merge this or send it staging-next?
+
+@NixOS/linux-kernel @vcunat
