@@ -1,12 +1,12 @@
 From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] openbsd.mklocale: init
-Date: Sun, 20 Dec 2026 17:42:30 +0000
-Message-ID: <605140.patch.ae0fbf2bff11@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] openbsd.localeData: init
+Date: Sun, 20 Dec 2026 17:42:31 +0000
+Message-ID: <605140.patch.bea64c3424cf@nixpkgs.nixlore.dev>
 In-Reply-To: <605140@nixpkgs.nixlore.dev>
 References: <605140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605140/commits/ae0fbf2bff111d5656a4dcc336a2a3fbeef02b4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605140/commits/bea64c3424cfb8503854188f7570981fb48b548a
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,50 +14,37 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Codex (GPT-6.3-Astra)
 ---
- .../os-specific/bsd/openbsd/pkgs/mklocale.nix | 37 +++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/os-specific/bsd/openbsd/pkgs/mklocale.nix
+ .../bsd/openbsd/pkgs/localeData.nix           | 24 +++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+ create mode 100644 pkgs/os-specific/bsd/openbsd/pkgs/localeData.nix
 
-diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/mklocale.nix b/pkgs/os-specific/bsd/openbsd/pkgs/mklocale.nix
+diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/localeData.nix b/pkgs/os-specific/bsd/openbsd/pkgs/localeData.nix
 new file mode 100644
-index 000000000000..abd19a3b262e
+index 000000000000..c1ee687bb98b
 --- /dev/null
-+++ b/pkgs/os-specific/bsd/openbsd/pkgs/mklocale.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/os-specific/bsd/openbsd/pkgs/localeData.nix
+@@ -0,0 +1,24 @@
 +{
 +  lib,
-+  stdenv,
 +  mkDerivation,
-+  byacc,
-+  flex,
-+  compat,
++  mklocale,
 +}:
 +
 +mkDerivation {
-+  path = "usr.bin/mklocale";
-+  extraPaths = [
-+    "lib/libc/locale/runetype.h"
-+    "lib/libc/include/ctype_private.h"
-+  ];
++  pname = "locale-data-openbsd";
++  path = "share/locale/ctype";
++  noCC = true;
 +
-+  extraNativeBuildInputs = [
-+    byacc
-+    flex
-+  ];
++  extraNativeBuildInputs = [ mklocale ];
 +
-+  buildInputs = lib.optional stdenv.hostPlatform.isLinux compat;
-+
-+  # OpenBSD's private libc headers expect __packed and visibility macros.
-+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isLinux (toString [
-+    "-include sys/cdefs.h"
-+    "-D__BEGIN_HIDDEN_DECLS="
-+    "-D__END_HIDDEN_DECLS="
-+  ]);
++  postInstall = ''
++    mkdir -p "$out/share/doc/$pname"
++    sed '/^ENCODING/,$d' en_US.UTF-8.src > "$out/share/doc/$pname/COPYING"
++  '';
 +
 +  meta = {
-+    description = "Generator for OpenBSD LC_CTYPE locale files";
-+    license = lib.licenses.bsd3;
-+    mainProgram = "mklocale";
++    description = "OpenBSD UTF-8 character classification data";
++    license = lib.licenses.unicode-dfs-2016;
 +    platforms = lib.platforms.openbsd ++ lib.platforms.linux;
 +  };
 +}
