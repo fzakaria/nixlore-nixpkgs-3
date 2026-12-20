@@ -11,5 +11,6 @@ X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220144625.QGnACb3RBtEtrAonLvchDM_dbRlQ8vVVU2JjIKzm_q4@z>
 
-To be clear, `mesa` builds `driversi686Linux.mesa` is breaking with the panfrost compile errors above.
+To be clear, `mesa` builds but `driversi686Linux.mesa` is breaking with the panfrost compile errors above.
