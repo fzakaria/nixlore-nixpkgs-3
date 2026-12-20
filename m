@@ -1,164 +1,30 @@
-From: "Naxdy" <naxdy@naxdy.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/initrd-secrets-encrypted: init
-Date: Thu, 17 Dec 2026 12:56:01 +0000
-Message-ID: <603760.patch.ea4624c6ae3b@nixpkgs.nixlore.dev>
-In-Reply-To: <603760@nixpkgs.nixlore.dev>
-References: <603760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ppsspp: 2.0 -> 2.0.1
+Date: Sun, 20 Dec 2026 15:24:01 +0000
+Message-ID: <605079.c7889301220@nixpkgs.nixlore.dev>
+In-Reply-To: <605079@nixpkgs.nixlore.dev>
+References: <605079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603760/commits/ea4624c6ae3becf09583a120b45d84de4c9025f2
-X-GitHub-Login: Naxdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605079#issuecomment-7889301220
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-By: omp / DeepSeek V4.1 Flash 1214
----
- nixos/tests/all-tests.nix                |   1 +
- nixos/tests/initrd-secrets-encrypted.nix | 125 +++++++++++++++++++++++
- 2 files changed, 126 insertions(+)
- create mode 100644 nixos/tests/initrd-secrets-encrypted.nix
+@Gliczy wants to merge this PR.
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 7216c7e31aa2..153903159479 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -921,6 +921,7 @@ in
-   initrd-network-openvpn = handleTestOn [ "x86_64-linux" "i686-linux" ] ./initrd-network-openvpn { };
-   initrd-secrets = handleTest ./initrd-secrets.nix { };
-   initrd-secrets-changing = handleTest ./initrd-secrets-changing.nix { };
-+  initrd-secrets-encrypted = runTest ./initrd-secrets-encrypted.nix;
-   input-remapper = runTest ./input-remapper.nix;
-   inspircd = runTest ./inspircd.nix;
-   installed-tests = recurseIntoAttrs (handleTest ./installed-tests { });
-diff --git a/nixos/tests/initrd-secrets-encrypted.nix b/nixos/tests/initrd-secrets-encrypted.nix
-new file mode 100644
-index 000000000000..cc41a56ccfb0
---- /dev/null
-+++ b/nixos/tests/initrd-secrets-encrypted.nix
-@@ -0,0 +1,125 @@
-+{
-+  pkgs,
-+  ...
-+}:
-+let
-+  secretText = "uhh-ooh-uhh-security";
-+  secret = pkgs.writeText "initrd-secret" secretText;
-+in
-+{
-+  name = "initrd-secrets-encrypted";
-+
-+  meta.broken = pkgs.stdenv.hostPlatform.isAarch64;
-+
-+  nodes.machine =
-+    { pkgs, ... }:
-+    {
-+      virtualisation.useBootLoader = true;
-+      virtualisation.useBIOSBoot = true;
-+      virtualisation.tpm.enable = true;
-+
-+      boot.initrd.systemd.tpm2.enable = true;
-+      boot.loader.grub.enable = true;
-+      boot.loader.grub.copyKernels = true;
-+      environment.systemPackages = with pkgs; [
-+        coreutils
-+        findutils
-+        gnugrep
-+        zstd
-+      ];
-+      # The main generation has no initrd credentials, so the bootloader
-+      # installation performed during the sandboxed image build succeeds
-+      # without a TPM. The encrypted credentials are installed at runtime,
-+      # when the emulated TPM is available.
-+      specialisation.encrypted.configuration = {
-+        boot.initrd.credentials.creds."/test" = secret;
-+        # During the image build auto-initrd falls back to the null key;
-+        # installing the bootloader at runtime with the TPM present uses TPM2.
-+        boot.initrd.credentials.key = "auto-initrd";
-+
-+        boot.initrd.kernelModules = [ "tpm_tis" ];
-+        boot.initrd.systemd.services.initrd-nixos-copy-secrets = {
-+          wants = [ "tpm2.target" ];
-+          after = [
-+            "systemd-modules-load.service"
-+            "tpm2.target"
-+          ];
-+        };
-+
-+        testing.initrdBackdoor = true;
-+
-+        # Hold the decryption service until the test has checked the initrd.
-+        boot.initrd.systemd.services.hold-before-decrypt = {
-+          wantedBy = [ "sysinit.target" ];
-+          before = [ "initrd-nixos-copy-secrets.service" ];
-+          unitConfig.DefaultDependencies = false;
-+          script = ''
-+            export PATH=/bin:/sbin
-+            touch /run/hold-before-decrypt
-+            while [ ! -e /run/release-decrypt ]; do
-+              sleep 0.1
-+            done
-+          '';
-+          serviceConfig.Type = "oneshot";
-+        };
-+      };
-+    };
-+
-+  testScript =
-+    { nodes, ... }:
-+    let
-+      encryptedSystem = nodes.machine.specialisation.encrypted.configuration.system.build.toplevel;
-+    in
-+    # python
-+    ''
-+      machine.wait_for_unit("multi-user.target")
-+
-+      with subtest("install an encrypted generation at runtime"):
-+        switch_output = machine.succeed(
-+          "${encryptedSystem}/bin/switch-to-configuration boot 2>&1"
-+        )
-+        assert "Using a null key" not in switch_output, switch_output
-+        assert "TPM2 sealing didn't work" not in switch_output, switch_output
-+        machine.succeed("sync")
-+
-+      with subtest("boot partition artifacts contain no plaintext secret"):
-+        boot_files = machine.succeed(
-+          "${pkgs.findutils}/bin/find /boot -type f"
-+        ).splitlines()
-+        assert boot_files, "no files found on /boot"
-+        zstd_files = 0
-+        for boot_file in boot_files:
-+          machine.fail(
-+            f"${pkgs.gnugrep}/bin/grep -a -q -- '${secretText}' {boot_file}"
-+          )
-+          is_zstd = machine.succeed(
-+            f"if ${pkgs.zstd}/bin/zstd -t {boot_file} 2>/dev/null; then echo yes; else echo no; fi"
-+          ).strip()
-+          if is_zstd == "yes":
-+            zstd_files += 1
-+            machine.succeed(
-+              f"${pkgs.zstd}/bin/zstd -dc {boot_file} > /tmp/boot-artifact.decompressed"
-+            )
-+            machine.fail(
-+            "${pkgs.gnugrep}/bin/grep -a -q -- '${secretText}' /tmp/boot-artifact.decompressed"
-+            )
-+        assert zstd_files >= 2, boot_files
-+        assert any(path.endswith("-secrets") for path in boot_files), boot_files
-+        assert any(path.endswith("-initrd") for path in boot_files), boot_files
-+
-+      machine.crash()
-+
-+      with subtest("the initrd contains only ciphertext before the decryption service runs"):
-+        machine.wait_for_file("/run/hold-before-decrypt")
-+        machine.succeed("test -e /.initrd-secrets/test")
-+        machine.fail("test -e /test")
-+        ciphertext = machine.succeed("cat /.initrd-secrets/test")
-+        assert "${secretText}" not in ciphertext, ciphertext
-+
-+      machine.succeed("touch /run/release-decrypt")
-+      machine.wait_for_unit("initrd.target")
-+
-+      with subtest("the decryption service installs the plaintext credential"):
-+        assert machine.succeed("cat /test").strip() == "${secretText}"
-+    '';
-+}
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Gliczy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Gliczy is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
