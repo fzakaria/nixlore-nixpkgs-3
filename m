@@ -1,50 +1,56 @@
-From: "trosler-helsing" <trosler-helsing@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Mintlify init
-Date: Sun, 20 Dec 2026 20:34:25 +0000
-Message-ID: <605194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [26.11] grocy: 4.7.1 -> 4.8.1
+Date: Sun, 20 Dec 2026 22:36:41 +0000
+Message-ID: <605244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605194
-X-GitHub-Login: trosler-helsing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605244
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220203425.J4O75e0579vAP1ijk1sEzWIxRjt4QJOoGSqqz6TV0aQ@z>
+Message-ID: <20261220223641.ImRzryMfuljuDc-geFhQafROR0tYV6OSXTX-sMJJAz0@z>
 
-### Summary
+Backport of:
+- #604313
+- #605166
 
-Adds the [Mintlify](https://mintlify.com) CLI (`mint`), used to preview, validate and deploy documentation sites. It's packaged from the npm release.
-
-Notes for reviewers:
-- Unfree: parts of the CLI are under the Elastic License 2.0 (alongside Apache-2.0 and LGPL-3.0+ code).
-- On Darwin, keytar is built with `clang_20`, because its bundled node-addon-api fails to compile with Clang >= 21.
-- keytar's leftover build files are removed in `postInstall`, which shrinks the closure from ~681 MiB to ~256 MiB and keeps Python out of the runtime closure. `disallowedRequisites` makes sure they don't come back.
-- The wrapper sets `MINTLIFY_DISABLE_AUTOUPDATE=1`, because the Nix store is read-only.
-
----
+Closes https://github.com/NixOS/nixpkgs/pull/604916
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-darwin
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files in `./result/bin/` (`mint version`, `mint --help`, `mint status`).
-  - [x] Functional preview verification: created a docs site with `mint new` and verified build with `mint validate`.
-  - [x] Verified native bindings for `keytar` and `@parcel/watcher` in `installCheckPhase`.
-  - [x] Package tests at `passthru.tests`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
-  - [ ] Package update: not applicable (new package).
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
 [CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
 [automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
 [maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
 [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 [Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605194
-base-commit: 1dc1fa7902e3b442f5011a953342821a64375925
+GitHub: https://github.com/NixOS/nixpkgs/pull/605244
+base-commit: f2666ea8855aad6e92776976d93ec2249afa792a
