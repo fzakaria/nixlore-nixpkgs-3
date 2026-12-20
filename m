@@ -1,51 +1,88 @@
-From: "haansn08" <haansn08@users.noreply.github.com>
+From: "Stefan Haan" <stefan@kikeriki.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fluux-messenger: 0.19.0 -> 0.19.1
-Date: Sun, 20 Dec 2026 17:10:37 +0000
-Message-ID: <605127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fluux-messenger: 0.19.0 -> 0.19.1
+Date: Sun, 20 Dec 2026 17:10:38 +0000
+Message-ID: <605127.patch.6dca5be845eb@nixpkgs.nixlore.dev>
+In-Reply-To: <605127@nixpkgs.nixlore.dev>
+References: <605127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605127/commits/6dca5be845eb6384faedddb0f486823772c5ac8b
 X-GitHub-Login: haansn08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream release: https://github.com/processone/fluux-messenger/releases/tag/v0.19.1
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605127
-base-commit: 97da7a62e8e74e798596dfe0270bcdc4e6b7c645
+ pkgs/by-name/fl/fluux-messenger/package.nix | 20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/fl/fluux-messenger/package.nix b/pkgs/by-name/fl/fluux-messenger/package.nix
+index a703e4d4f63b..23626d97347a 100644
+--- a/pkgs/by-name/fl/fluux-messenger/package.nix
++++ b/pkgs/by-name/fl/fluux-messenger/package.nix
+@@ -21,7 +21,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "fluux-messenger";
+-  version = "0.19.0";
++  version = "0.19.1";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+@@ -29,13 +29,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "processone";
+     repo = "fluux-messenger";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-FcyOi22qcU+AKw4vxJdrViJyNGvP3hMzEu72VmQdJsU=";
++    hash = "sha256-zGAIeGSgk+5mAN7vFx3SQoFF/6/OGBRZ7SMpnUSSc3s=";
+   };
+ 
+   npmDeps = fetchNpmDeps {
+     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
+     inherit (finalAttrs) src;
+-    hash = "sha256-fYbsrAj+LJuMtmRXwdIS4iVq8AaEYlsaOtjxAAmba+I=";
++    hash = "sha256-AhrmOrP83ml978aIvqjPj8GWVj68Pvj+3gubk/WD/Y4=";
+   };
+ 
+   cargoRoot = "apps/fluux/src-tauri";
+@@ -49,7 +49,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail "run('/usr/bin/xcrun', ['lipo'," "run('lipo', ["
+   '';
+ 
+-  cargoHash = "sha256-iO0hqemknilF2z0dlnYu4QDOfPzFN9t/9QmCeMyIzWQ=";
++  cargoHash = "sha256-w4VY8Bt9Ln3a3+v5ALWE/34KxsTEGujijlyKRfs9gcc=";
+ 
+   nativeBuildInputs = [
+     cargo-tauri.hook
+@@ -72,22 +72,28 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     libxscrnsaver
+   ];
+ 
+-  nativeCheckInputs = [ cacert ];
+-
+   # libayatana-appindicator is not in the RUNPATH by default
+   runtimeDependencies = lib.optionals stdenv.hostPlatform.isLinux [ libayatana-appindicator ];
+ 
+   tauriBuildFlags = [ "--no-sign" ];
+ 
++  nativeCheckInputs = [ cacert ];
++
+   # setting buildAndTestSubdir from the beginning interferes with buildPhase
+   preCheck = "export buildAndTestSubdir=${finalAttrs.cargoRoot}";
++
++  checkFlags = [
++    # developer only use tests that invoke git
++    "--skip=refreshes_the_commit"
++  ];
++
+   # tauriInstallHook only works when we are in cargoRoot
+   preInstall = "pushd $buildAndTestSubdir";
+   postInstall = ''
+     popd
+   ''
+   + lib.optionalString stdenv.hostPlatform.isLinux ''
+-    install -Dm644 packaging/flatpak/net.processone.fluux.metainfo.xml -t $out/share/metainfo
++    install -Dm644 packaging/flatpak/net.process_one.fluux.metainfo.xml -t $out/share/metainfo
+   '';
+ 
+   # Stripping the Share Extension executable invalidates its bundle signature.
