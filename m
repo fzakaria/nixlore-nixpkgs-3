@@ -1,136 +1,102 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python316: 3.16.0a1 -> 3.16.0a3
-Date: Sun, 20 Dec 2026 20:46:25 +0000
-Message-ID: <605201.patch.e2c3543358a3@nixpkgs.nixlore.dev>
-In-Reply-To: <605201@nixpkgs.nixlore.dev>
-References: <605201@nixpkgs.nixlore.dev>
+Subject: nixos/librenms: `phpOptions` has invalid `defaultText` and no `default`
+Date: Sun, 20 Dec 2026 20:47:21 +0000
+Message-ID: <605202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605201/commits/e2c3543358a30b5da4351eadc120aa2a96f380b1
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/605202
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.python.org/3.16/whatsnew/changelog.html#python-3-16-0-alpha-3
----
- .../python/cpython/3.14/mimetypes.patch       | 21 ----------
- .../interpreters/python/cpython/default.nix   |  7 +---
- .../python/cpython/mimetypes.patch            | 40 +++++++++----------
- .../interpreters/python/default.nix           |  4 +-
- 4 files changed, 23 insertions(+), 49 deletions(-)
- delete mode 100644 pkgs/development/interpreters/python/cpython/3.14/mimetypes.patch
+### Nixpkgs version
 
-diff --git a/pkgs/development/interpreters/python/cpython/3.14/mimetypes.patch b/pkgs/development/interpreters/python/cpython/3.14/mimetypes.patch
-deleted file mode 100644
-index f7531a9883cb..000000000000
---- a/pkgs/development/interpreters/python/cpython/3.14/mimetypes.patch
-+++ /dev/null
-@@ -1,21 +0,0 @@
--diff --git a/Lib/mimetypes.py b/Lib/mimetypes.py
--index ba942c6..ec82ef0 100644
----- a/Lib/mimetypes.py
--+++ b/Lib/mimetypes.py
--@@ -49,15 +49,7 @@ if sys.platform == "win32":
--     knownfiles = []
-- else:
--     knownfiles = [
---        "/etc/mime.types",
---        "/etc/httpd/mime.types",                    # Mac OS X
---        "/etc/httpd/conf/mime.types",               # Apache
---        "/etc/apache/mime.types",                   # Apache 1
---        "/etc/apache2/mime.types",                  # Apache 2
---        "/usr/local/etc/httpd/conf/mime.types",
---        "/usr/local/lib/netscape/mime.types",
---        "/usr/local/etc/httpd/conf/mime.types",     # Apache 1.2
---        "/usr/local/etc/mime.types",                # Apache 1.3
--+        "@mime-types@/etc/mime.types"
--         ]
-- 
-- inited = False
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index 80a24733a7c4..3ddd9f6c484c 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -397,16 +397,13 @@ stdenv.mkDerivation (finalAttrs: {
-     # errors.
-     ./virtualenv-permissions.patch
-   ]
--  ++ optionals (pythonAtLeast "3.13" && pythonOlder "3.14") [
-+  ++ optionals isPy313 [
-     ./3.13/virtualenv-permissions.patch
-   ]
--  ++ optionals (mimetypesSupport && pythonAtLeast "3.16") [
-+  ++ optionals mimetypesSupport [
-     # Make the mimetypes module refer to the right file
-     ./mimetypes.patch
-   ]
--  ++ optionals (mimetypesSupport && pythonOlder "3.16") [
--    ./3.14/mimetypes.patch
--  ]
-   ++ optionals (hasDistutilsCxxPatch && pythonOlder "3.12") [
-     # Fix for http://bugs.python.org/issue1222585
-     # Upstream distutils is calling C compiler to compile C++ code, which
-diff --git a/pkgs/development/interpreters/python/cpython/mimetypes.patch b/pkgs/development/interpreters/python/cpython/mimetypes.patch
-index 4ea700a1f2a7..f7531a9883cb 100644
---- a/pkgs/development/interpreters/python/cpython/mimetypes.patch
-+++ b/pkgs/development/interpreters/python/cpython/mimetypes.patch
-@@ -1,23 +1,21 @@
--diff --git i/Lib/mimetypes.py w/Lib/mimetypes.py
--index f3343c8..ab5b886 100644
----- i/Lib/mimetypes.py
--+++ w/Lib/mimetypes.py
--@@ -40,16 +40,8 @@
-- ]
-- 
-- knownfiles = [
---    "/etc/mime.types",
---    "/etc/httpd/mime.types",                    # Mac OS X
---    "/etc/httpd/conf/mime.types",               # Apache
---    "/etc/apache/mime.types",                   # Apache 1
---    "/etc/apache2/mime.types",                  # Apache 2
---    "/usr/local/etc/httpd/conf/mime.types",
---    "/usr/local/lib/netscape/mime.types",
---    "/usr/local/etc/httpd/conf/mime.types",     # Apache 1.2
---    "/usr/local/etc/mime.types",                # Apache 1.3
---    ]
--+    "@mime-types@/etc/mime.types",
--+]
-+diff --git a/Lib/mimetypes.py b/Lib/mimetypes.py
-+index ba942c6..ec82ef0 100644
-+--- a/Lib/mimetypes.py
-++++ b/Lib/mimetypes.py
-+@@ -49,15 +49,7 @@ if sys.platform == "win32":
-+     knownfiles = []
-+ else:
-+     knownfiles = [
-+-        "/etc/mime.types",
-+-        "/etc/httpd/mime.types",                    # Mac OS X
-+-        "/etc/httpd/conf/mime.types",               # Apache
-+-        "/etc/apache/mime.types",                   # Apache 1
-+-        "/etc/apache2/mime.types",                  # Apache 2
-+-        "/usr/local/etc/httpd/conf/mime.types",
-+-        "/usr/local/lib/netscape/mime.types",
-+-        "/usr/local/etc/httpd/conf/mime.types",     # Apache 1.2
-+-        "/usr/local/etc/mime.types",                # Apache 1.3
-++        "@mime-types@/etc/mime.types"
-+         ]
-  
-  inited = False
-- _db = None
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 6653938d2bee..4ed8eb282887 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -92,9 +92,9 @@
-         major = "3";
-         minor = "16";
-         patch = "0";
--        suffix = "a1";
-+        suffix = "a3";
-       };
--      hash = "sha256-3KqQKUNrcj4zQSxoyhfwEwvnMFjkejp8BJy4zfYDTuk=";
-+      hash = "sha256-ME+E+Y76227ldmuuZI1k3/F3nlNY3okti4cgFVBmqME=";
-       inherit passthruFun;
+- Unstable (27.05)
+
+### Describe the bug
+
+See [code](https://github.com/NixOS/nixpkgs/blob/bdc2d80e0fc0bc1a7c8df155b062977b698dec4b/nixos/modules/services/monitoring/librenms.nix#L223-L241):
+
+- No `default`
+- `defaultText` is [broken](https://search.nixos.org/options?channel=unstable&query=services.librenms.phpOptions&type=options#show=option%253Aservices.librenms.phpOptions):
+
+   ```
+   {
+     "date.timezone" = {
+       _type = "literalExpression";
+       text = "config.time.timeZone";
      };
- 
+     log_errors = "on";
+     memory_limit = {
+       _type = "literalExpression";
+       text = "\${toString cfg.settings.php_memory_limit}M";
+     };
+     "opcache.enable" = {
+       _type = "literalExpression";
+       text = "1";
+     };
+     "opcache.memory_consumption" = {
+       _type = "literalExpression";
+       text = "256";
+     };
+     post_max_size = "100M";
+     upload_max_filesize = "100M";
+     zend_extension = {
+       _type = "literalExpression";
+       text = "opcache";
+     };
+   }
+   ```
+
+### Steps to reproduce
+
+N/A
+
+### Expected behaviour
+
+N/A
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+N/A
+
+### Notify maintainers
+
+@NetaliDev @johannwagner 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/605202
