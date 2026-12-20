@@ -1,49 +1,54 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] docbook-xsl-ns: switch to SRI hash format
-Date: Sun, 20 Dec 2026 18:43:27 +0000
-Message-ID: <605159.patch.00202520b7e6@nixpkgs.nixlore.dev>
-In-Reply-To: <605159@nixpkgs.nixlore.dev>
-References: <605159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] docbook-xsl-{nons,ns}: refactor to pkgs/by-name, use SRI hashes
+Date: Sun, 20 Dec 2026 18:43:23 +0000
+Message-ID: <605159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605159/commits/00202520b7e6de7e19df8ac2b32830a2e2c6e4e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605159
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220184323.Wm28jJGFlkAAW2_wimn2kDIR64pEumgH-wRXy-pjxjk@z>
+
+- Move `docbook-xsl-nons` and `docbook-xsl-ns` from `pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl/default.nix` into standalone `pkgs/by-name/do/{docbook-xsl-nons,docbook-xsl-ns}/package.nix` derivations using `finalAttrs` and `finalAttrs.finalPackage` in `passthru.dbtoepub`
+- Move `catalog-legacy-uris.patch` and `fix-man-options-duplication.patch` alongside each package (hardcoding variant/legacy suffixes while keeping `@version@` in `replaceVars`) and remove the `all-packages.nix` `inherit` block
+- Switch `src` and `patches` hashes to SRI format (`hash = "sha256-..."`)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/do/docbook-xsl-ns/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/do/docbook-xsl-ns/package.nix b/pkgs/by-name/do/docbook-xsl-ns/package.nix
-index 4232dade03a4..e19f47d2dfdd 100644
---- a/pkgs/by-name/do/docbook-xsl-ns/package.nix
-+++ b/pkgs/by-name/do/docbook-xsl-ns/package.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://github.com/docbook/xslt10-stylesheets/releases/download/release%2F${finalAttrs.version}/docbook-xsl-${finalAttrs.version}.tar.bz2";
--    sha256 = "0wd33z41kdsybyx3ay21w6bdlmgpd9kyn3mr5y520lsf8km28r9i";
-+    hash = "sha256-MWUk6kROUyCKL7kO62dq91XaluFBeDW6X163Gcgfo3E=";
-   };
- 
-   patches = [
-@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # https://github.com/docbook/xslt10-stylesheets/pull/37
-     (fetchpatch {
-       url = "https://src.fedoraproject.org/rpms/docbook-style-xsl/raw/e3ae7a97ed1d185594dd35954e1a02196afb205a/f/docbook-style-xsl-non-recursive-string-subst.patch";
--      sha256 = "0lrjjg5kpwwmbhkxzz6i5zmimb6lsvrrdhzc2qgjmb3r6jnsmii3";
-+      hash = "sha256-I8aqrTR5rCofFuzDlvPW1Kwa6y/R/N8nXJXzO8uTMlM=";
-       stripLen = "1";
-     })
- 
-@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # https://sourceforge.net/p/docbook/bugs/1385/
-     (fetchpatch {
-       url = "https://github.com/docbook/xslt10-stylesheets/commit/07631601e6602bc49b8eac3aab9d2b35968d3e7a.patch";
--      sha256 = "0igfhcr6hzcydqsnjsd181h5yl3drjnrwdmxcybr236m8255vkq3";
-+      hash = "sha256-A89dikDVDJGXZ702nq3MbVBfYEChaWk1bp59aDKD7kU=";
-       stripLen = "1";
-     })
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/605159
+base-commit: b87fffca28fef043178c5905473482f72c08f152
