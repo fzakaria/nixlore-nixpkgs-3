@@ -1,86 +1,54 @@
-From: "Nima Kalantar" <nima.kalantar@focusrite.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant-custom-components.illuminance: remove obsolete integration
-Date: Sun, 20 Dec 2026 17:46:49 +0000
-Message-ID: <605141.patch.0b6c023fda69@nixpkgs.nixlore.dev>
-In-Reply-To: <605141@nixpkgs.nixlore.dev>
-References: <605141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] openbsd: add SNMP support
+Date: Sun, 20 Dec 2026 17:07:49 +0000
+Message-ID: <605124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605141/commits/0b6c023fda691566158b3bd221bcffe21b46c93c
-X-GitHub-Login: nimakalantar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605124
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220170749.iJ7jyLlwF7pQl3XkRqwozTp-4Cqz_wdfgNuuqBAz2yQ@z>
 
-Upstream says it is obsolete in favour of Solar Illuminance. The attribute is
-kept as an alias that warns on instantiation and points at the successor; the
-two are different domains, so a config entry still has to be moved in Home
-Assistant.
+Add OpenBSD's SNMP client and daemon, along with libagentx, the metrics backend and MIB files
 
-Assisted-by: pi (deepseek-v4.1-flash)
+Cross-built the normal and static sets from `x86_64-linux` to `x86_64-openbsd` and tested both in an OpenBSD VM
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../custom-components/aliases.nix             |  3 ++-
- .../custom-components/illuminance/package.nix | 26 -------------------
- pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 3 insertions(+), 28 deletions(-)
- delete mode 100644 pkgs/servers/home-assistant/custom-components/illuminance/package.nix
-
-diff --git a/pkgs/servers/home-assistant/custom-components/aliases.nix b/pkgs/servers/home-assistant/custom-components/aliases.nix
-index 7f8d1d143f31..b5dceda11a74 100644
---- a/pkgs/servers/home-assistant/custom-components/aliases.nix
-+++ b/pkgs/servers/home-assistant/custom-components/aliases.nix
-@@ -1,7 +1,8 @@
- # Removed or renamed home-assistant custom components
- 
--_self: {
-+lib: self: {
-   # keep-sorted start case=no numeric=yes block=yes
-+  illuminance = lib.warnOnInstantiate "home-assistant-custom-components.illuminance is obsolete upstream and has been replaced by home-assistant-custom-components.solar_illuminance. It is a different integration with a different domain (\`solar_illuminance\`), so the Home Assistant config entry has to be migrated too." self.solar_illuminance; # Added 2026-12-20
-   volkswagencarnet = throw "home-assistant-custom-lovelace-modules.volkswagencarnet has been removed because it is broken. See <https://github.com/robinostlund/homeassistant-volkswagencarnet/issues/989> for more details."; # Added 2026-11-06
-   volvo_cars = throw "home-assistant-custom-components.volvo_cars has been removed because upstream archived it in favour of the official Home Assistant `volvo` integration; use `services.home-assistant.extraComponents = [ \"volvo\" ];` instead. See <https://github.com/thomasddn/ha-volvo-cars> for more details."; # Added 2026-12-07
-   # keep-sorted end
-diff --git a/pkgs/servers/home-assistant/custom-components/illuminance/package.nix b/pkgs/servers/home-assistant/custom-components/illuminance/package.nix
-deleted file mode 100644
-index 5850f0dc4094..000000000000
---- a/pkgs/servers/home-assistant/custom-components/illuminance/package.nix
-+++ /dev/null
-@@ -1,26 +0,0 @@
--{
--  lib,
--  buildHomeAssistantComponent,
--  fetchFromGitHub,
--}:
--
--buildHomeAssistantComponent rec {
--  owner = "pnbruckner";
--  domain = "illuminance";
--  version = "5.9.1";
--
--  src = fetchFromGitHub {
--    inherit owner;
--    repo = "ha-illuminance";
--    tag = version;
--    hash = "sha256-xYHQShpLO5a5cmMzfY0qaJF9NTLhuMMPCnCvMV9rZ3I=";
--  };
--
--  meta = {
--    changelog = "https://github.com/pnbruckner/ha-illuminance/releases/tag/${version}";
--    description = "Estimate outdoor illuminance from weather data";
--    homepage = "https://github.com/pnbruckner/ha-illuminance";
--    license = lib.licenses.unlicense;
--    maintainers = with lib.maintainers; [ nimakalantar ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 41539452de06..dca2ac3a1e71 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6578,7 +6578,7 @@ with pkgs;
-           directory = ../servers/home-assistant/custom-components;
-         };
- 
--        aliases = import ../servers/home-assistant/custom-components/aliases.nix self;
-+        aliases = import ../servers/home-assistant/custom-components/aliases.nix lib self;
-       in
-       packages // (lib.optionalAttrs config.allowAliases aliases)
-     )
+GitHub: https://github.com/NixOS/nixpkgs/pull/605124
+base-commit: 0e246b9ab445ee3e9fe1cfda9143f7a9e349b6ea
