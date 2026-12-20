@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] livebook: 0.19.12 -> 0.19.13
-Date: Sun, 20 Dec 2026 10:00:47 +0000
-Message-ID: <605014.patch.85f131213372@nixpkgs.nixlore.dev>
-In-Reply-To: <605014@nixpkgs.nixlore.dev>
-References: <605014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nmrs-gui: init at 2.3.0
+Date: Sun, 20 Dec 2026 10:00:55 +0000
+Message-ID: <601343.r6429547844@nixpkgs.nixlore.dev>
+In-Reply-To: <601343@nixpkgs.nixlore.dev>
+References: <601343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605014/commits/85f1312133720493731ffa905de36b1aef38d641
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601343#pullrequestreview-6429547844
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/beam-modules/livebook/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/beam-modules/livebook/default.nix b/pkgs/development/beam-modules/livebook/default.nix
-index da5c4b1fb5f3..86e23857f519 100644
---- a/pkgs/development/beam-modules/livebook/default.nix
-+++ b/pkgs/development/beam-modules/livebook/default.nix
-@@ -15,7 +15,7 @@
- 
- beamPackages.mixRelease (finalAttrs: {
-   pname = "livebook";
--  version = "0.19.12";
-+  version = "0.19.13";
- 
-   buildInputs = [ beamPackages.erlang ];
- 
-@@ -29,7 +29,7 @@ beamPackages.mixRelease (finalAttrs: {
-     owner = "livebook-dev";
-     repo = "livebook";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GyLimDwl9Sy6IzMoSJTTdzg+VvtWlwLCoqZTmc1fgZc=";
-+    hash = "sha256-Eet1oyflgcmINIOlfyxm5OPJReGG0FFc5nAfR0MlL2U=";
-   };
- 
-   mixFodDeps = beamPackages.fetchMixDeps {
+Since no blockers yet, merging.
