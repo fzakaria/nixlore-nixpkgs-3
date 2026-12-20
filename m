@@ -1,15 +1,23 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "ippyaku" <ippyaku@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: wasmtime
-Date: Sun, 27 Dec 2026 14:21:12 +0000
-Message-ID: <607985.c8122481991@nixpkgs.nixlore.dev>
-In-Reply-To: <607985@nixpkgs.nixlore.dev>
-References: <607985@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] helium-bin: init at 0.23.4.1
+Date: Sun, 20 Dec 2026 13:54:36 +0000
+Message-ID: <605069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607985#issuecomment-8122481991
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605069
+X-GitHub-Login: ippyaku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220135436.HAUMXn-GUmT5Sy4JezHUS_Bya5ANfZeiR7vdOFKkCSQ@z>
 
-Thank you @tb148, it's fixed at https://github.com/NixOS/nixpkgs/pull/608070
+## Description of changes
+Add prebuilt binary package `helium-bin` (version 0.23.4.1) for `x86_64-linux` and `aarch64-linux`.
+
+Tested on `x86_64-linux`; `aarch64-linux` source is included with verified hash, though untested on hardware.
+
+Following the discussion in #498572, building Helium from source in Hydra is currently impractical due to Chromium build timeouts, so a `-bin` package in `pkgs/by-name` provides a working alternative.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605069
+base-commit: 3fafc60e63a9402d5141986ea946bfd9cc9ce880
