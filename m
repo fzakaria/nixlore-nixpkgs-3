@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.scummvm: 0-unstable-2026-10-22 -> 0-unstable-2026-12-09
-Date: Sun, 20 Dec 2026 16:34:37 +0000
-Message-ID: <604065.c7890395694@nixpkgs.nixlore.dev>
-In-Reply-To: <604065@nixpkgs.nixlore.dev>
-References: <604065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.picodrive: 0-unstable-2026-09-26 -> 0-unstable-2026-12-16
+Date: Sun, 20 Dec 2026 16:34:38 +0000
+Message-ID: <604185.c7890395939@nixpkgs.nixlore.dev>
+In-Reply-To: <604185@nixpkgs.nixlore.dev>
+References: <604185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604065#issuecomment-7890395694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604185#issuecomment-7890395939
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
