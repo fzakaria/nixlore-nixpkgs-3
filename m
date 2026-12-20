@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] matrix-hookshot: 7.6.2 -> 7.7.0
-Date: Sun, 20 Dec 2026 18:35:01 +0000
-Message-ID: <605049.merged.1797791701@nixpkgs.nixlore.dev>
-In-Reply-To: <605049@nixpkgs.nixlore.dev>
-References: <605049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] python3Packages.imageio: backport patch for tests with new pyav
+Date: Sun, 20 Dec 2026 18:35:04 +0000
+Message-ID: <604769.c7892251456@nixpkgs.nixlore.dev>
+In-Reply-To: <604769@nixpkgs.nixlore.dev>
+References: <604769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605049
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604769#issuecomment-7892251456
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 096a2ddeb2bb7c64439b64f3f618eb872dd7efef.
+https://github.com/NixOS/nixpkgs/commit/65f97aea9b9236e97d715b466a5ff4f760369484
