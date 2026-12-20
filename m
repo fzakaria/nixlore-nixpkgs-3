@@ -1,28 +1,17 @@
-From: "adam-stamand" <adam-stamand@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] xilinx-bootgen: xilinx_v2024.2 -> xilinx_v2026.2
-Date: Sun, 20 Dec 2026 18:24:37 +0000
-Message-ID: <604940.rc4994374304@nixpkgs.nixlore.dev>
-In-Reply-To: <604940.rc4994170937@nixpkgs.nixlore.dev>
-References: <604940@nixpkgs.nixlore.dev> <604940.rc4994170937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valeStyles.alex: 0.3.0 -> 0.3.1
+Date: Sun, 20 Dec 2026 18:26:56 +0000
+Message-ID: <605076.r6431786323@nixpkgs.nixlore.dev>
+In-Reply-To: <605076@nixpkgs.nixlore.dev>
+References: <605076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604940#discussion_r4994374304
-X-GitHub-Login: adam-stamand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605076#pullrequestreview-6431786323
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220182437.T048RyTX0TwYZerJnaqN4NbvENb5ypCcxIYmbee7Pl8@z>
 
-> diff --git a/pkgs/by-name/xi/xilinx-bootgen/package.nix b/pkgs/by-name/xi/xilinx-bootgen/package.nix
-> @@ -8,27 +8,27 @@
-> [...]
-> +    hash = "sha256-OWevI0fckwRmEnezKIbPu9gR1Ku2aVgZeyItehnEQ3g=";
->    };
->  
->    buildInputs = [ openssl ];
->  
->    enableParallelBuilding = true;
->  
->    installPhase = ''
+Approved.
 
-Good call out, done!
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>
