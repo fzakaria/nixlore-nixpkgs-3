@@ -1,18 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/54] home-assistant: 2026.12.2 -> 2026.12.3
-Date: Sun, 20 Dec 2026 00:38:54 +0000
-Message-ID: <604828.rc4990684617@nixpkgs.nixlore.dev>
-In-Reply-To: <604828.rc4990682952@nixpkgs.nixlore.dev>
-References: <604828@nixpkgs.nixlore.dev> <604828.rc4990682952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grocy: 4.7.1 -> 4.8.0
+Date: Sun, 20 Dec 2026 01:33:29 +0000
+Message-ID: <604313.c7878322525@nixpkgs.nixlore.dev>
+In-Reply-To: <604313@nixpkgs.nixlore.dev>
+References: <604313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604828#discussion_r4990684617
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604313#issuecomment-7878322525
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220003854.GR9DxMzPnchstb5yUNGn99ze1c2q-M-iB_D8gpu1BBw@z>
 
-> diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/sonos-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/sonos-card/package.nix
+> Haven't had a chance to look at the diff to see if any places need patching. Did you do that/feel confident it's not necessary?
 
-No, sorry, that was the queue custom component....
+@tebriel I just looked at https://github.com/grocy/grocy/compare/v4.7.1...v4.8.0 and nothing stood out. But feel free to skim over it as well, just in case I missed something
