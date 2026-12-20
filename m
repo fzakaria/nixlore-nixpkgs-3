@@ -1,46 +1,31 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openbsd.librpcsvc: fix XDR generation and header installation
-Date: Sun, 20 Dec 2026 20:18:35 +0000
-Message-ID: <605186.patch.fdcf75aa33a7@nixpkgs.nixlore.dev>
-In-Reply-To: <605186@nixpkgs.nixlore.dev>
-References: <605186@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] amethyst-mod-manager: enable umu-launcher on aarch64
+Date: Sun, 20 Dec 2026 20:18:36 +0000
+Message-ID: <605185.patch.3ca9c7b74200@nixpkgs.nixlore.dev>
+In-Reply-To: <605185@nixpkgs.nixlore.dev>
+References: <605185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605186/commits/fdcf75aa33a72f09681779e8147c100da32296f2
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605185/commits/3ca9c7b742002edd7da26ea818729bfbae293cff
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (GPT-6.3-Astra)
 ---
- pkgs/os-specific/bsd/openbsd/pkgs/librpcsvc.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/by-name/am/amethyst-mod-manager/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/librpcsvc.nix b/pkgs/os-specific/bsd/openbsd/pkgs/librpcsvc.nix
-index 77783a041894..d7f759523972 100644
---- a/pkgs/os-specific/bsd/openbsd/pkgs/librpcsvc.nix
-+++ b/pkgs/os-specific/bsd/openbsd/pkgs/librpcsvc.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  buildPackages,
-   mkDerivation,
-   bsdSetupHook,
-   openbsdSetupHook,
-@@ -32,7 +33,14 @@ mkDerivation {
-     statHook
-   ];
+diff --git a/pkgs/by-name/am/amethyst-mod-manager/package.nix b/pkgs/by-name/am/amethyst-mod-manager/package.nix
+index 0bfc861b259b..1fa7a36a4092 100644
+--- a/pkgs/by-name/am/amethyst-mod-manager/package.nix
++++ b/pkgs/by-name/am/amethyst-mod-manager/package.nix
+@@ -27,7 +27,7 @@
+   xdg-utils,
+   withLoot ? true,
+   withMe3 ? !stdenv.hostPlatform.isAarch64,
+-  withUmu ? !stdenv.hostPlatform.isAarch64,
++  withUmu ? true,
+ }:
  
--  makeFlags = [ "INCSDIR=$(dev)/include/rpcsvc" ];
-+  # NetBSD rpcgen's inline code uses IXDR macros missing from OpenBSD.
-+  postPatch = ''
-+    substituteInPlace lib/librpcsvc/Makefile \
-+      --replace-fail "rpcgen -C -c" "rpcgen -C -i 0 -c"
-+  '';
-+
-+  # Without a working preprocessor, rpcgen silently generates empty stubs.
-+  makeFlags = [ "RPCGEN_CPP=${buildPackages.stdenv.cc.cc}/bin/cpp" ];
- 
-   meta.platforms = lib.platforms.openbsd;
- }
+ python3Packages.buildPythonApplication (finalAttrs: {
