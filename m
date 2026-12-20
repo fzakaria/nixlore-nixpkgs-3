@@ -1,81 +1,67 @@
 From: "teto" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.docling-slim: 2.145.0 -> 2.159.1
-Date: Sun, 20 Dec 2026 18:31:30 +0000
-Message-ID: <605155.patch.5bdf0914b04c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.docling-core: 2.105.0 -> 2.110.0
+Date: Sun, 20 Dec 2026 18:31:31 +0000
+Message-ID: <605155.patch.4459b1299dd4@nixpkgs.nixlore.dev>
 In-Reply-To: <605155@nixpkgs.nixlore.dev>
 References: <605155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605155/commits/5bdf0914b04c87dfc208ac6218e64d7e4a3e136a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605155/commits/4459b1299dd4c5b794771268c8f2cccd51a9c014
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220183130.lCxnZswj68vE7cCdgSokQobZOiQ4Sn3BwEiXbX-SjtA@z>
+Message-ID: <20261220183131.GstUCqWarNCFvDm7qRlxvPvSDyLDaYrtNKw13N3L-z4@z>
 
++ disabled mismatched pytest API test
 ---
- .../python-modules/docling-slim/default.nix     | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+ .../python-modules/docling-core/default.nix           | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/docling-slim/default.nix b/pkgs/development/python-modules/docling-slim/default.nix
-index e56538d49a45..ab1ed49f00bf 100644
---- a/pkgs/development/python-modules/docling-slim/default.nix
-+++ b/pkgs/development/python-modules/docling-slim/default.nix
-@@ -104,14 +104,14 @@
+diff --git a/pkgs/development/python-modules/docling-core/default.nix b/pkgs/development/python-modules/docling-core/default.nix
+index 53de7b5edf81..5c8ee5760703 100644
+--- a/pkgs/development/python-modules/docling-core/default.nix
++++ b/pkgs/development/python-modules/docling-core/default.nix
+@@ -31,20 +31,19 @@
+   jsondiff,
+   opencv-python-headless,
+   pytestCheckHook,
+-  saxonche,
+   universal-pathlib,
+ }:
  
  buildPythonPackage (finalAttrs: {
-   pname = "docling-slim";
--  version = "2.145.0";
-+  version = "2.159.1";
+   pname = "docling-core";
+-  version = "2.105.0";
++  version = "2.110.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "docling-project";
-     repo = "docling";
+     repo = "docling-core";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-yjDXSiu6mgXYP2FcYTkNA62BcFr+IXjVDRLqm1Ebad4=";
-+    hash = "sha256-xjl4oS3w3hBgrcZ/VxGwenL9+tf/J8soevC+kSnyAuw=";
+-    hash = "sha256-1e98ahll1NI6tklVmglTtbKzEFNQNqkniG5NhlcQ3d8=";
++    hash = "sha256-xJntt8uAztNJ2c2y3xNe1QRENv7kVVqV9D74mFGot3Q=";
    };
  
    build-system = [
-@@ -309,6 +309,7 @@ buildPythonPackage (finalAttrs: {
-     marko
-     matplotlib
-     openpyxl
-+    polyfactory
-     pylatexenc
-     pypdfium2
-     pytest-xdist
-@@ -342,6 +343,7 @@ buildPythonPackage (finalAttrs: {
-     "test_fetch_remote_images"
-     "test_fetch_remote_images_with_custom_headers"
-     "test_get_text_from_rect_rotated"
-+    "test_the_published_model_keys_a_real_form"
-     "test_load_image_data_enforces_size_limit"
-     "test_page_error_carries_page_no"
-     "test_page_range"
-@@ -362,6 +364,14 @@ buildPythonPackage (finalAttrs: {
-     "test_native_run_failure_sets_status"
-     "test_native_run_success_with_bytesio_builds_document"
+@@ -87,7 +86,6 @@ buildPythonPackage (finalAttrs: {
+     # reference files are generated with it: https://github.com/docling-project/docling-core/pull/562
+     opencv-python-headless
+     pytestCheckHook
+-    saxonche
+     universal-pathlib
+   ];
  
-+    # need whisper
-+    "test_silent_slide_video_keeps_its_frames"
-+    "test_slide_video_and_audio_are_transcribed"
+@@ -103,6 +101,11 @@ buildPythonPackage (finalAttrs: {
+     "packages/dclq/tests/test_cli.py"
+   ];
+ 
++  disabledTests = [
++    # current pytest.approx() does not support nested data structures (list of tuples)
++    "test_instants_get_a_duration"
++  ];
 +
-+    # The DocLang ground truth does not match the output of the packaged doclang, probably due
-+    # 0.11 doclang bump. revisit on next doclang bump
-+    "test_e2e_latex_conversions"
-+
-     # The sandbox pins OMP_NUM_THREADS=1, while the test expects the built-in default of 4
-     "test_accelerator_options"
+   # test_connect_time_validation_connects_to_validated_address binds a local socket
+   __darwinAllowLocalNetworking = true;
  
-@@ -390,6 +400,9 @@ buildPythonPackage (finalAttrs: {
-     "tests/test_layout_picture_table_overlap.py"
-     "tests/test_pdf_password.py"
-     "tests/test_progress_events_pdf.py"
-+    "tests/test_script_position_pdf.py"
-+    "tests/test_table_structure_degenerate_pipeline.py"
-+    "tests/test_tableformer_column_alignment.py"
-     "tests/test_threaded_pipeline.py"
- 
-     # arelle-release is not packaged in nixpkgs
