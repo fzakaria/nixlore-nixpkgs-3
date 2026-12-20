@@ -1,16 +1,75 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vpayno" <vpayno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komikku: 51.6.0 -> 51.7.0
-Date: Mon, 21 Dec 2026 03:34:13 +0000
-Message-ID: <603342.c7900690204@nixpkgs.nixlore.dev>
-In-Reply-To: <603342@nixpkgs.nixlore.dev>
-References: <603342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.hpuefi-mod: install module through modules_install
+Date: Sun, 20 Dec 2026 05:47:40 +0000
+Message-ID: <604948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603342#issuecomment-7900690204
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604948
+X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220054740.UanwnkQ_UrUHpSWrmgW2rq0db18679Ldwq5pBDByOIY@z>
 
-Successfully created backport PR for `release-26.11`:
-- #605327
+- before PR
+```text
+./result
+└── lib
+    └── modules
+        └── 6.18.69
+            └── kernel
+                └── drivers
+                    └── hpuefi
+                        ├── hpuefi.ko
+                        └── mkdevhpuefi
+```
+- after PR
+```text
+./result
+└── lib
+    └── modules
+        └── 6.18.69
+            └── kernel
+                └── drivers
+                    └── hpuefi
+                        ├── hpuefi.ko.cer
+                        ├── hpuefi.ko.xz
+                        └── mkdevhpuefi
+```
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/604948
+base-commit: 981cf00c8c3c9bdecee98cf8016cab91b02e5e49
