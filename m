@@ -1,33 +1,71 @@
-From: "Fedi Jamoussi" <fedi.jamoussi@protonmail.ch>
+From: "Kasifrasi" <ardit.abrashi03@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] readest: keep only en-US.pak for CEF
-Date: Sun, 20 Dec 2026 01:29:12 +0000
-Message-ID: <604890.patch.b87057fa9d3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] readest: drop redundant OpenGL search paths
+Date: Sun, 20 Dec 2026 01:29:13 +0000
+Message-ID: <604890.patch.0da169e3c73a@nixpkgs.nixlore.dev>
 In-Reply-To: <604890@nixpkgs.nixlore.dev>
 References: <604890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604890/commits/b87057fa9d3a27c04f3fe01ab1a12704655dacbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604890/commits/0da169e3c73a0931233b43491d05ef92b0f9334d
 X-GitHub-Login: Kasifrasi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220012912.AQMTzx_0e4NjU8A4g7yHCnDRJZq8GfExQ25Biez1Ziw@z>
+Message-ID: <20261220012913.gIeR78TvrEC5JhIPYKJs0P-V8RLkarkZ8_f1mRRzh58@z>
 
-https://github.com/NixOS/nixpkgs/pull/574874#discussion_r4375275808
+CEF finds libGL through the RUNPATH of libcef.so. libglvnd sets the
+driver search path on libGLX.so, so neither directory needs to be
+added to LD_LIBRARY_PATH.
+
+Drop autoAddDriverRunpath as well. It only patches Readest’s own
+output, while CEF and libGLX are separate derivations.
 ---
- pkgs/by-name/re/readest/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/re/readest/package.nix | 15 ++-------------
+ 1 file changed, 2 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/by-name/re/readest/package.nix b/pkgs/by-name/re/readest/package.nix
-index 3d9289da6b69..867bb9b51ace 100644
+index 867bb9b51ace..dc0cd103a3d7 100644
 --- a/pkgs/by-name/re/readest/package.nix
 +++ b/pkgs/by-name/re/readest/package.nix
-@@ -187,6 +187,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-         find $out -mindepth 1 -delete
-         strip ./Release/*.so*
-         mv ./Release/* $out/
-+
-+        find "./Resources/locales" -maxdepth 1 -type f ! -name 'en-US.pak' -delete
-         mv ./Resources/* $out/
-         mv ./include $out/
+@@ -1,15 +1,12 @@
+ {
+   lib,
+-  addDriverRunpath,
+   alsa-lib,
+-  autoAddDriverRunpath,
+   autoPatchelfHook,
+   cargo-tauri,
+   cef-binary,
+   fetchFromGitHub,
+   fetchPnpmDeps,
+   gtk3,
+-  libGL,
+   libpulseaudio,
+   librsvg,
+   libx11,
+@@ -108,7 +105,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   '';
+ 
+   nativeBuildInputs = [
+-    autoAddDriverRunpath
+     autoPatchelfHook
+     cargo-tauri.hook
+     nodejs
+@@ -167,15 +163,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       # The opener plugin uses xdg-open to launch the browser for OAuth.
+       --prefix PATH : "${lib.makeBinPath [ xdg-utils ]}"
+ 
+-      # CEF dlopens PulseAudio; ANGLE needs libGL and GPU drivers.
+-      # Provide search paths for loads originating in the separate CEF libraries.
+-      --prefix LD_LIBRARY_PATH : "${
+-        lib.makeLibraryPath [
+-          addDriverRunpath.driverLink
+-          libGL
+-          libpulseaudio
+-        ]
+-      }"
++      # CEF dlopens PulseAudio.
++      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libpulseaudio ]}"
+     )
+   '';
  
