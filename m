@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wootility: add darwin support; wootility: 5.4.2 -> 5.4.3; wootility: add debtquity as maintainer
-Date: Sun, 20 Dec 2026 01:02:10 +0000
-Message-ID: <593907.c7877920105@nixpkgs.nixlore.dev>
-In-Reply-To: <593907@nixpkgs.nixlore.dev>
-References: <593907@nixpkgs.nixlore.dev>
+Subject: Re: `pkgs.pkgsStatic.pkgsLLVM.hello` != `pkgs.pkgsLLVM.pkgsStatic.hello`
+Date: Sun, 20 Dec 2026 01:02:11 +0000
+Message-ID: <434755.c7877920334@nixpkgs.nixlore.dev>
+In-Reply-To: <434755@nixpkgs.nixlore.dev>
+References: <434755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593907#issuecomment-7877920105
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434755#issuecomment-7877920334
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8239
+I opened #604876 to address this by keeping the selected compiler and linker when switching to musl. Both orderings now produce the same `hello` derivation
