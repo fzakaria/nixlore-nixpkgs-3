@@ -1,18 +1,17 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.connector-x: init at 0.4.5
-Date: Thu, 17 Dec 2026 22:07:47 +0000
-Message-ID: <478929.r6401164793@nixpkgs.nixlore.dev>
-In-Reply-To: <478929@nixpkgs.nixlore.dev>
-References: <478929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mitmproxy: 12.3.1 -> 12.3.2
+Date: Sun, 20 Dec 2026 10:16:10 +0000
+Message-ID: <604391.r6429606318@nixpkgs.nixlore.dev>
+In-Reply-To: <604391@nixpkgs.nixlore.dev>
+References: <604391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929#pullrequestreview-6401164793
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604391#pullrequestreview-6429606318
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217220747.sWsIRuiuRambSaoeB407O7Bmx6G61fxqEBpkUrNgGw4@z>
 
 Approved.
 
-Reviewed-by: IogaMaster <IogaMaster@users.noreply.github.com>
+Reviewed-by: ibizaman <ibizaman@users.noreply.github.com>
