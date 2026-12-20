@@ -1,24 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vaultwarden: 1.37.5 -> 1.38.0
-Date: Sun, 20 Dec 2026 21:28:19 +0000
-Message-ID: <605225.rc4995101644@nixpkgs.nixlore.dev>
-In-Reply-To: <605225.patch.9ea85b992e73@nixpkgs.nixlore.dev>
-References: <605225@nixpkgs.nixlore.dev> <605225.patch.9ea85b992e73@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] matterjs-server: 1.6.1 -> 1.6.2
+Date: Sun, 20 Dec 2026 21:30:03 +0000
+Message-ID: <605226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605225#discussion_r4995101644
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605226
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220212819.6udyx1-gruz0bjcPI_DWeLoIXs9mCQakBANzUrhJ4mk@z>
 
-> diff --git a/pkgs/by-name/va/vaultwarden/webvault.nix b/pkgs/by-name/va/vaultwarden/webvault.nix
-> @@ -10,17 +10,17 @@
->  
->  buildNpmPackage rec {
->    pname = "vaultwarden-webvault";
-> -  version = "2026.10.1+0";
-> +  version = "2026.11.2+0";
+Bot-based backport to `release-26.11`, triggered by a label in #603809.
 
-Actually this should be https://github.com/dani-garcia/bw_web_builds/releases/tag/v2026.11.5 but that's missing from https://github.com/vaultwarden/vw_web_builds/tags.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605226
+base-commit: 897b2a1f06a58aa464f96e0d853d8c300a9de392
