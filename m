@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CodeCorrupt" <CodeCorrupt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtatsu: 1.1.1 -> 1.2.0
-Date: Sun, 20 Dec 2026 01:47:12 +0000
-Message-ID: <604899.patch.37aecb2fbdb5@nixpkgs.nixlore.dev>
-In-Reply-To: <604899@nixpkgs.nixlore.dev>
-References: <604899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chainctl: 0.2.423 -> 0.2.433
+Date: Sun, 20 Dec 2026 01:47:16 +0000
+Message-ID: <604711.r6427602606@nixpkgs.nixlore.dev>
+In-Reply-To: <604711@nixpkgs.nixlore.dev>
+References: <604711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604899/commits/37aecb2fbdb565db289ce9ea4e3495859a0fccb6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604711#pullrequestreview-6427602606
+X-GitHub-Login: CodeCorrupt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libtatsu/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/li/libtatsu/package.nix b/pkgs/by-name/li/libtatsu/package.nix
-index d296a5e457e3..6e505e19c111 100644
---- a/pkgs/by-name/li/libtatsu/package.nix
-+++ b/pkgs/by-name/li/libtatsu/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libtatsu";
--  version = "1.1.1";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "libimobiledevice";
-     repo = "libtatsu";
-     tag = finalAttrs.version;
--    hash = "sha256-DdYJhT/Fwhf3QRIEnYMMUSui5JtqKDAIf5mZ9kxjLME=";
-+    hash = "sha256-0+f6oIrMY/q5oWTMiUEayEO8f0UsyzpJ+yJoSydwvcg=";
-   };
- 
-   preAutoreconf = ''
+Reviewed-by: CodeCorrupt <CodeCorrupt@users.noreply.github.com>
