@@ -1,21 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nezha: 2.12.1 -> 2.12.3; nezha-agent: 2.5.2 -> 2.12.3; nezha-theme-admin: 2.7.1 -> 2.12.1; nezha-theme-user: 2.7.0 -> 2.7.2
-Date: Sat, 19 Dec 2026 08:51:38 +0000
-Message-ID: <598215.c7864173633@nixpkgs.nixlore.dev>
-In-Reply-To: <598215@nixpkgs.nixlore.dev>
-References: <598215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openrgb-plugin-visualmap: init at 1.0
+Date: Sun, 20 Dec 2026 15:10:13 +0000
+Message-ID: <604648.merged.1797779413@nixpkgs.nixlore.dev>
+In-Reply-To: <604648@nixpkgs.nixlore.dev>
+References: <604648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598215#issuecomment-7864173633
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604648
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219085138.ICQFKeO6RX3JBLf75sPzqIuIOPlRV61pJPbV2pM7-YM@z>
 
-> ❌ 2 packages failed to build:
-> * nezha
-> * nezha-agent
-
-
-Just a GHA network problem.
+Merged into master as 1277d0379845a53027d423a1925801a1f00cbd43.
