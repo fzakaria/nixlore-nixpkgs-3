@@ -1,41 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zx: unpin nodejs version
-Date: Sun, 20 Dec 2026 18:52:10 +0000
-Message-ID: <603258.c7892512502@nixpkgs.nixlore.dev>
-In-Reply-To: <603258@nixpkgs.nixlore.dev>
-References: <603258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imlib2Full: 1.12.7 -> 1.13.0
+Date: Sun, 20 Dec 2026 18:52:46 +0000
+Message-ID: <604199.closed.1797792766@nixpkgs.nixlore.dev>
+In-Reply-To: <604199@nixpkgs.nixlore.dev>
+References: <604199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603258#issuecomment-7892512502
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604199
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 603258 --tests`
-Commit: `df5b8d4af3f71bc5cb62939b2bb0071c4770dcc6`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- zx
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- zx
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- zx
+Closed without merging.
