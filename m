@@ -1,19 +1,27 @@
-From: "Limosine" <Limosine@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-tuwunel: 2.1.0 -> 2.1.1
-Date: Sun, 20 Dec 2026 14:33:14 +0000
-Message-ID: <603276.r6430714269@nixpkgs.nixlore.dev>
-In-Reply-To: <603276@nixpkgs.nixlore.dev>
-References: <603276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cleanuparr: init
+Date: Sun, 20 Dec 2026 14:23:10 +0000
+Message-ID: <593588.rc4993387558@nixpkgs.nixlore.dev>
+In-Reply-To: <593588.patch.80aa1a5c514d@nixpkgs.nixlore.dev>
+References: <593588@nixpkgs.nixlore.dev> <593588.patch.80aa1a5c514d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603276#pullrequestreview-6430714269
-X-GitHub-Login: Limosine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593588#discussion_r4993387558
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/cleanuparr.nix b/nixos/modules/services/misc/cleanuparr.nix
+> @@ -0,0 +1,294 @@
+> [...]
+> +      {
+> +        assertion = pgLocal -> cfg.settings.POSTGRES_USER == cfg.user;
+> +        message = "services.cleanuparr.settings.POSTGRES_USER must match services.cleanuparr.user when database.createLocally is true, since peer authentication matches on the OS username.";
+> +      }
+> +    ]
+> +    ++ map (name: {
+> +      assertion = !(cfg.settings ? ${name});
+> +      message = "services.cleanuparr.settings.${name} is managed by the module and must not be set.";
 
-Tested sync v2/v3, ran the nixos tests for x86_64-linux and deployed on x86_64-linux.
-
-Reviewed-by: Limosine <Limosine@users.noreply.github.com>
+Why do this? Feels like a warning at best, users could still put it in an env var file and this wouldn’t catch it.
