@@ -1,17 +1,17 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "9bingyin" <9bingyin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] bun: build from source
-Date: Tue, 15 Dec 2026 18:06:58 +0000
-Message-ID: <555390.rc4934330420@nixpkgs.nixlore.dev>
-In-Reply-To: <555390.patch.88bcf33c8f42@nixpkgs.nixlore.dev>
-References: <555390@nixpkgs.nixlore.dev> <555390.patch.88bcf33c8f42@nixpkgs.nixlore.dev>
+Date: Sun, 20 Dec 2026 11:46:46 +0000
+Message-ID: <555390.rc4992788415@nixpkgs.nixlore.dev>
+In-Reply-To: <555390.rc4934330420@nixpkgs.nixlore.dev>
+References: <555390@nixpkgs.nixlore.dev> <555390.rc4934330420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555390#discussion_r4934330420
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555390#discussion_r4992788415
+X-GitHub-Login: 9bingyin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215180658.RzPSbTOx9BY3bF_2pZPi2qUNUzKmL324jxEcCSpP5J4@z>
+Message-ID: <20261220114646.aQXUwHgtlXLJoxdQaFa6sV8uzgXYWNyBTsAAnxHkyT0@z>
 
 > diff --git a/pkgs/by-name/bu/bun-unwrapped/package.nix b/pkgs/by-name/bu/bun-unwrapped/package.nix
 > @@ -0,0 +1,489 @@
@@ -25,4 +25,4 @@ Message-ID: <20261215180658.RzPSbTOx9BY3bF_2pZPi2qUNUzKmL324jxEcCSpP5J4@z>
 > +    repo = "bun";
 > +    rev = revision;
 
-Why are we not using a tag here?
+We should use a tag here, we didnt use it at first so `bun --revision` would work properly
