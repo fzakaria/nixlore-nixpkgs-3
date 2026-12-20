@@ -1,15 +1,34 @@
-From: "ser" <ser@users.noreply.github.com>
+From: "vpayno" <vpayno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencommit: 3.3.12 -> 4.0.0
-Date: Sun, 20 Dec 2026 06:06:12 +0000
-Message-ID: <601591.c7881623759@nixpkgs.nixlore.dev>
-In-Reply-To: <601591@nixpkgs.nixlore.dev>
-References: <601591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nxp-pn5xx: install module through modules_install
+Date: Sun, 20 Dec 2026 06:06:24 +0000
+Message-ID: <603390.c7881626393@nixpkgs.nixlore.dev>
+In-Reply-To: <603390@nixpkgs.nixlore.dev>
+References: <603390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601591#issuecomment-7881623759
-X-GitHub-Login: ser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603390#issuecomment-7881626393
+X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there is 4.0.1 already
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603390`
+Commit: `132ee7313e5fd264fc17f20cdf43858baf7d1ca0`
+
+---
+### `x86_64-linux`
+
+  ✅ 8 packages built:
+
+- linuxKernel.packages.linux_6_1.nxp-pn5xx
+- linuxKernel.packages.linux_6_12.nxp-pn5xx
+- linuxPackages.nxp-pn5xx (linuxKernel.packages.linux_6_18.nxp-pn5xx)
+- linuxKernel.packages.linux_6_6.nxp-pn5xx
+- linuxPackages_latest.nxp-pn5xx (linuxKernel.packages.linux_7_3.nxp-pn5xx)
+- linuxPackages_xanmod.nxp-pn5xx (linuxKernel.packages.linux_xanmod.nxp-pn5xx)
+- linuxPackages_xanmod_latest.nxp-pn5xx (linuxKernel.packages.linux_xanmod_latest.nxp-pn5xx, linuxPackages_xanmod_stable.nxp-pn5xx)
+- linuxPackages_zen.nxp-pn5xx (linuxKernel.packages.linux_zen.nxp-pn5xx)
