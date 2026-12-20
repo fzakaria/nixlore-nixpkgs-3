@@ -1,41 +1,62 @@
-From: "klea" <klea@iwnp.org>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] llvmPackages.bintools: Fix metadata
-Date: Sun, 20 Dec 2026 16:23:49 +0000
-Message-ID: <605112.patch.2a5e5151f016@nixpkgs.nixlore.dev>
-In-Reply-To: <605112@nixpkgs.nixlore.dev>
-References: <605112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] llvmPackages.{bintools{,-unwrapped,NoLibc},tblgen}: Fix metadata
+Date: Sun, 20 Dec 2026 16:23:47 +0000
+Message-ID: <605112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605112/commits/2a5e5151f01650c2284acb89ce7f61e2a98fd715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605112
 X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220162347.L7bVAEkdUBY74Pl6gqNttgEvNUSCXwACRIoqkKr7Er4@z>
+
+Fixing metadata in the only two places where they are needed, so `meta.licenses` is properly set, ticking two entries in #43716
+
+I don't know if I made the commit names properly, so please verify that.
+```
+lib.unique (lib.map (p: if lib.isDerivation p.value then p.value.meta.license or p.name else null) (lib.attrsToList llvmPackages))
+```
+Now doesn't return the strings for the four attributes in `llvmPackages` this touches:
+- `bintools`
+- `bintools-unwrapped`
+- `bintoolsNoLibc`
+- `tblgen`
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/development/compilers/llvm/common/bintools.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/compilers/llvm/common/bintools.nix b/pkgs/development/compilers/llvm/common/bintools.nix
-index a9bf5e2c3af6..53ca19d7b833 100644
---- a/pkgs/development/compilers/llvm/common/bintools.nix
-+++ b/pkgs/development/compilers/llvm/common/bintools.nix
-@@ -3,6 +3,7 @@
-   runCommand,
-   stdenv,
-   llvm,
-+  llvm_meta,
-   lld,
-   version,
-   release_version,
-@@ -25,9 +26,7 @@ runCommand "${pname}-${version}"
-       inherit llvm lld;
-     };
-     __structuredAttrs = true;
--    meta = {
--      inherit (llvm.meta) teams;
--    };
-+    meta = llvm_meta;
-   }
-   ''
-     mkdir -p $out/bin
+GitHub: https://github.com/NixOS/nixpkgs/pull/605112
+base-commit: 854cc720b4a7046f85db4fa8d96a5477b86e9c83
