@@ -1,43 +1,44 @@
-From: "Alexis Hildebrandt" <afh@surryhill.net>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llmserve: 0.0.10 -> 0.0.11
-Date: Sun, 20 Dec 2026 19:21:15 +0000
-Message-ID: <605174.patch.da56e650f449@nixpkgs.nixlore.dev>
-In-Reply-To: <605174@nixpkgs.nixlore.dev>
-References: <605174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli: unpin nodejs version
+Date: Sun, 20 Dec 2026 19:22:08 +0000
+Message-ID: <603266.c7892976210@nixpkgs.nixlore.dev>
+In-Reply-To: <603266@nixpkgs.nixlore.dev>
+References: <603266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605174/commits/da56e650f449fc9b01a4b57d8b08f8a1a4e57aeb
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603266#issuecomment-7892976210
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/AlexsJones/llmserve/blob/vrefs/tags/v0.0.11/CHANGELOG.md
----
- pkgs/by-name/ll/llmserve/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ll/llmserve/package.nix b/pkgs/by-name/ll/llmserve/package.nix
-index e50adcffb25b..a45319ff87d7 100644
---- a/pkgs/by-name/ll/llmserve/package.nix
-+++ b/pkgs/by-name/ll/llmserve/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "llmserve";
--  version = "0.0.10";
-+  version = "0.0.11";
- 
-   src = fetchFromGitHub {
-     owner = "AlexsJones";
-     repo = "llmserve";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-V0DtCjTQhgfO/WQy/OZc2ayDY9nl2YzstCnsoRAJDFo=";
-+    hash = "sha256-uN873bSIgyUUSYk5v2Reu0i8Ueei7g8xlmQQHNme9cE=";
-   };
- 
--  cargoHash = "sha256-5svPhLTpWfJgDVNyoytF42efiXzSZ2vbbrglSuNl3Ck=";
-+  cargoHash = "sha256-ljuxWEgz2hctL4QO+UuvYlM/BwgyuRmKWlnRnzwnqzY=";
- 
-   __structuredAttrs = true;
-   __darwinAllowLocalNetworking = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603266 --tests`
+Commit: `f6e6a54a0e147fd156a5ccd01847c971def4ebd1`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+- gemini-cli
+
+---
+### `aarch64-linux`
+
+  ✅ 2 packages built:
+
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
