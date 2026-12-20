@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.transformer-engine: 2.21.0 -> 2.22.0
-Date: Sun, 20 Dec 2026 23:39:54 +0000
-Message-ID: <604728.r6433205611@nixpkgs.nixlore.dev>
-In-Reply-To: <604728@nixpkgs.nixlore.dev>
-References: <604728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bind: 9.20.31 -> 9.20.32
+Date: Sun, 20 Dec 2026 23:40:36 +0000
+Message-ID: <605114.merged.1797810036@nixpkgs.nixlore.dev>
+In-Reply-To: <605114@nixpkgs.nixlore.dev>
+References: <605114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604728#pullrequestreview-6433205611
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605114
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Merged into staging-nixos as e7cd8e8f62ec04c9f2e4a3f7a52fd3bdd90a21d7.
