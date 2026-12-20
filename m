@@ -1,24 +1,23 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "PatrickShaw" <PatrickShaw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clash-verge-rev: remove
-Date: Sun, 20 Dec 2026 00:05:46 +0000
-Message-ID: <595497.r6427162369@nixpkgs.nixlore.dev>
-In-Reply-To: <595497@nixpkgs.nixlore.dev>
-References: <595497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] playwright-driver: expose chromium executablePath
+Date: Sun, 20 Dec 2026 00:09:01 +0000
+Message-ID: <600899.c7877216466@nixpkgs.nixlore.dev>
+In-Reply-To: <600899@nixpkgs.nixlore.dev>
+References: <600899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595497#pullrequestreview-6427162369
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600899#issuecomment-7877216466
+X-GitHub-Login: PatrickShaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220000546.prG0K0hQvorf3_8egKsTA9Jp2XkZkdb0yDdxY0HTBlU@z>
 
-Approved.
+Hi @kalekseev sorry to ping back again but I could use a hand with understanding how to move forward with the PR. Fairly new to contributing to nixpkgs.
 
-Doesn't look like there are takers.
+Looks like I need perms to run the following CI workflows?
 
-So i guess let's do this then.
+https://github.com/user-attachments/assets/1d70ddd6-71d6-417e-af0d-d5ca607f47b2
 
-Drop looks okay to me. Tested that the `mkRemovedOptionModule` and the `throw` both do their thing and checked that it looks like there don't seem to be leftovers othere then what's necessary.
+I assume we need to get a particular person's approval for this? Any ideas if there's docs I can read up on about this or if you're able to just point out what's next?
 
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+Thank you for your help thus far - I appreciate it very much.
