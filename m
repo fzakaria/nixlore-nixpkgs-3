@@ -1,31 +1,38 @@
 From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] amethyst-mod-manager: enable umu-launcher on aarch64
-Date: Sun, 20 Dec 2026 20:18:36 +0000
-Message-ID: <605185.patch.3ca9c7b74200@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] lutris-unwrapped: remove libstrangle
+Date: Sun, 20 Dec 2026 20:18:37 +0000
+Message-ID: <605185.patch.d9475f3f6bca@nixpkgs.nixlore.dev>
 In-Reply-To: <605185@nixpkgs.nixlore.dev>
 References: <605185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605185/commits/3ca9c7b742002edd7da26ea818729bfbae293cff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605185/commits/d9475f3f6bcacd364472d34db4fe08a0b72f8573
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/am/amethyst-mod-manager/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/lu/lutris-unwrapped/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/am/amethyst-mod-manager/package.nix b/pkgs/by-name/am/amethyst-mod-manager/package.nix
-index 0bfc861b259b..1fa7a36a4092 100644
---- a/pkgs/by-name/am/amethyst-mod-manager/package.nix
-+++ b/pkgs/by-name/am/amethyst-mod-manager/package.nix
-@@ -27,7 +27,7 @@
-   xdg-utils,
-   withLoot ? true,
-   withMe3 ? !stdenv.hostPlatform.isAarch64,
--  withUmu ? !stdenv.hostPlatform.isAarch64,
-+  withUmu ? true,
- }:
- 
- python3Packages.buildPythonApplication (finalAttrs: {
+diff --git a/pkgs/by-name/lu/lutris-unwrapped/package.nix b/pkgs/by-name/lu/lutris-unwrapped/package.nix
+index 07be3e770ddb..96050421fbc1 100644
+--- a/pkgs/by-name/lu/lutris-unwrapped/package.nix
++++ b/pkgs/by-name/lu/lutris-unwrapped/package.nix
+@@ -30,7 +30,6 @@
+   p7zip,
+   xgamma,
+   gettext,
+-  libstrangle,
+   fluidsynth,
+   xorg-server,
+   xkbcomp,
+@@ -52,7 +51,6 @@ let
+     pulseaudio
+     p7zip
+     xgamma
+-    libstrangle
+     fluidsynth
+     xorg-server
+     setxkbmap
