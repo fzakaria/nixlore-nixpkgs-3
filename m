@@ -1,27 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vpayno" <vpayno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ruby: 3_4 -> 4_0
-Date: Fri, 02 Oct 2026 10:29:21 +0000
-Message-ID: <527421.r5390786608@nixpkgs.nixlore.dev>
-In-Reply-To: <527421@nixpkgs.nixlore.dev>
-References: <527421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.hpuefi-mod: install module through modules_install
+Date: Sun, 20 Dec 2026 05:53:55 +0000
+Message-ID: <604948.c7881477085@nixpkgs.nixlore.dev>
+In-Reply-To: <604948@nixpkgs.nixlore.dev>
+References: <604948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527421#pullrequestreview-5390786608
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604948#issuecomment-7881477085
+X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261002102921._yNlVZ0roZT7JC6YhOdHpagWHNo1AaHbNy2NXEYeTJM@z>
 
-Thanks for contributing to the documentation.
+## `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 604948`
+Commit: `74d993bd2d4c85eba67e0bc5d7ffe315ed200ecc`
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+---
+### `x86_64-linux`
+
+  ✅ 8 packages built:
+
+- linuxKernel.packages.linux_6_1.hpuefi-mod
+- linuxKernel.packages.linux_6_12.hpuefi-mod
+- linuxPackages.hpuefi-mod (linuxKernel.packages.linux_6_18.hpuefi-mod)
+- linuxKernel.packages.linux_6_6.hpuefi-mod
+- linuxPackages_latest.hpuefi-mod (linuxKernel.packages.linux_7_3.hpuefi-mod)
+- linuxPackages_xanmod.hpuefi-mod (linuxKernel.packages.linux_xanmod.hpuefi-mod)
+- linuxPackages_xanmod_latest.hpuefi-mod (linuxKernel.packages.linux_xanmod_latest.hpuefi-mod, linuxPackages_xanmod_stable.hpuefi-mod)
+- linuxPackages_zen.hpuefi-mod (linuxKernel.packages.linux_zen.hpuefi-mod)
