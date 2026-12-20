@@ -1,16 +1,22 @@
-From: "zibaone" <zibaone@users.noreply.github.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] kodiPackages.sendtokodi: 0.9.924 -> 0.11.3
-Date: Sun, 20 Dec 2026 12:22:15 +0000
-Message-ID: <570970.c7886606141@nixpkgs.nixlore.dev>
+Date: Sun, 20 Dec 2026 19:54:32 +0000
+Message-ID: <570970.r6432171336@nixpkgs.nixlore.dev>
 In-Reply-To: <570970@nixpkgs.nixlore.dev>
 References: <570970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570970#issuecomment-7886606141
-X-GitHub-Login: zibaone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570970#pullrequestreview-6432171336
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220122215.YYEHQkHFilOwOra_LHaSc7nI52pDTHe4JijYlTeSWF0@z>
+Message-ID: <20261220195432.yOBk3TkzSXx6fJdPjf56UuRs-A1fLrAh8eZ0oAQBI_0@z>
 
-Bumped to v0.11.3 in acffd9931148 (`0.10.3 -> 0.11.3`, hash updated): no new runtime dependencies and the system yt-dlp/Deno wiring and setting IDs are unchanged. Upstream test suite on 0.11.3: 469 passed, 1 skipped; `kodiPackages.sendtokodi` builds on x86_64-linux and the build-time setting/link assertions pass. All review comments from the earlier revision are still addressed. @pks-t as listed maintainer (and @Mynacol / @Zocker1999NET who reviewed the earlier revision), could you take another look when you have a moment?
+Hi! Thanks for working on this. I have two comments;
+
+1. With `ytdlp_source = "nightly"` (or `"stable"`), I expect that the add-on uses its own `yt-dlp`, which does not know about the Deno from Nixpkgs. Does YouTube still work in this case? If not, could we patch the add-on so that it finds the Deno that the default Nixpkgs `yt-dlp` uses?
+
+2. The lock does not cover the "Select Deno version" and "Update Deno now" buttons. They download the upstream Deno, which does not run on NixOS. Should we disable these buttons as well?
+
+Also, `yt-dlp` ships the solver scripts itself, so I am not sure we need the `yt_dlp_ejs` link.
