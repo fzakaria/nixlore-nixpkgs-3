@@ -1,43 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] droast: 1.8.0 -> 1.9.0
-Date: Sun, 20 Dec 2026 19:19:58 +0000
-Message-ID: <605173.patch.5bff44fc17f2@nixpkgs.nixlore.dev>
-In-Reply-To: <605173@nixpkgs.nixlore.dev>
-References: <605173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nightfox-nvim: skip Vim polyfill module in require check
+Date: Sun, 20 Dec 2026 19:20:06 +0000
+Message-ID: <605167.c7892944376@nixpkgs.nixlore.dev>
+In-Reply-To: <605167@nixpkgs.nixlore.dev>
+References: <605167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605173/commits/5bff44fc17f245dd59f9662ab3d2ab7934dcf0ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605167#issuecomment-7892944376
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dr/droast/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/dr/droast/package.nix b/pkgs/by-name/dr/droast/package.nix
-index fc0803c215df..586835384fbf 100644
---- a/pkgs/by-name/dr/droast/package.nix
-+++ b/pkgs/by-name/dr/droast/package.nix
-@@ -8,17 +8,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "droast";
--  version = "1.8.0";
-+  version = "1.9.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "immanuwell";
-     repo = "dockerfile-roast";
-     tag = finalAttrs.version;
--    hash = "sha256-9vk3GM/mPt79+gytKIZczQC6LqhDYWwSAIHBGIrBv3g=";
-+    hash = "sha256-ff6+hn7/sjo2ojK8wa5hHXUlLLmPxYUMSM+N1BntwB4=";
-   };
- 
--  cargoHash = "sha256-tPLeZwban3tCw8XeBItpWjoavTA4vprY9vnaDjG25VA=";
-+  cargoHash = "sha256-wUJRXpzJ0x/Os8sMS+7+4PiDeIdvxb1xLUNWd77DjVw=";
- 
-   # Some CLI tests require the source tree to be a Git checkout, which is not
-   # available from the release archive used by fetchFromGitHub.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 605167 --package vimPlugins.nightfox-nvim`
+Commit: `bbbdb85aaf1d6d969ec46de7e7da4b0f04312d21`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- vimPlugins.nightfox-nvim
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- vimPlugins.nightfox-nvim
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- vimPlugins.nightfox-nvim
