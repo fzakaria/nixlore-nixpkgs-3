@@ -1,10 +1,12 @@
-From: "vpayno" <vpayno@users.noreply.github.com>
+From: "Victor Payno" <vpayno.oss@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.lkrg: install module through modules_install
-Date: Sun, 20 Dec 2026 01:07:50 +0000
-Message-ID: <604881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.lkrg: install module through modules_install
+Date: Sun, 20 Dec 2026 01:07:51 +0000
+Message-ID: <604881.patch.a989aca00044@nixpkgs.nixlore.dev>
+In-Reply-To: <604881@nixpkgs.nixlore.dev>
+References: <604881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604881/commits/a989aca0004410da63d02ec62b05a7bb3c8107aa
 X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,6 +20,7 @@ Content-Transfer-Encoding: 8bit
             └── extra
                 └── lkrg.ko
 ```
+
 ```text
 ./result
 └── lib
@@ -27,40 +30,51 @@ Content-Transfer-Encoding: 8bit
                 ├── lkrg.ko.cer
                 └── lkrg.ko.xz
 ```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604881
-base-commit: 327de100c2ffecd104e3000383d81206763f52f5
+ pkgs/os-specific/linux/lkrg/default.nix | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/lkrg/default.nix b/pkgs/os-specific/linux/lkrg/default.nix
+index d4f6ca01c4c8..33f00669db17 100644
+--- a/pkgs/os-specific/linux/lkrg/default.nix
++++ b/pkgs/os-specific/linux/lkrg/default.nix
+@@ -9,6 +9,7 @@ let
+   isKernelRT =
+     (kernel.structuredExtraConfig ? PREEMPT_RT)
+     && (kernel.structuredExtraConfig.PREEMPT_RT == lib.kernel.yes);
++  KDIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}";
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   name = "${finalAttrs.pname}-${finalAttrs.version}-${kernel.version}";
+@@ -27,7 +28,11 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = kernel.moduleBuildDependencies;
+ 
+   makeFlags = kernelModuleMakeFlags ++ [
+-    "KERNEL=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
++    "KERNEL=${KDIR}/build"
++    "P_KVER=${kernel.modDirVersion}"
++    "KERNELRELEASE=${kernel.modDirVersion}"
++    "INSTALL_MOD_PATH=${placeholder "out"}"
++    "INSTALL_MOD_DIR=extra"
+   ];
+ 
+   enableParallelBuilding = true;
+@@ -37,11 +42,13 @@ stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace Makefile --replace "KERNEL := " "KERNEL ?= "
+   '';
+ 
+-  installPhase = ''
+-    runHook preInstall
+-    install -D lkrg.ko $out/lib/modules/${kernel.modDirVersion}/extra/lkrg.ko
+-    runHook postInstall
+-  '';
++  installTargets = [ "modules_install" ];
++
++  installFlags = [
++    "-C"
++    "${KDIR}/build"
++    "M=$(PWD)"
++  ];
+ 
+   meta = {
+     description = "LKRG Linux Kernel module";
