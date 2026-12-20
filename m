@@ -1,23 +1,15 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clash-verge-rev: remove
-Date: Sun, 20 Dec 2026 00:05:46 +0000
-Message-ID: <595497.r6427162369@nixpkgs.nixlore.dev>
-In-Reply-To: <595497@nixpkgs.nixlore.dev>
-References: <595497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calibre: 9.17.0 -> 9.19.0
+Date: Sun, 20 Dec 2026 00:06:39 +0000
+Message-ID: <599705.c7877183138@nixpkgs.nixlore.dev>
+In-Reply-To: <599705@nixpkgs.nixlore.dev>
+References: <599705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595497#pullrequestreview-6427162369
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599705#issuecomment-7877183138
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Doesn't look like there are takers.
-
-So i guess let's do this then.
-
-Drop looks okay to me. Tested that the `mkRemovedOptionModule` and the `throw` both do their thing.
-
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+I've tried locally updating to 9.21, but it seems that the debian patches from 9.19 no longer apply, same wtih 9.20. For ease of use, I'm happy with waiting for debian to update, otherwise we can try carrying these patches downstream, but I'd prefer not too.
