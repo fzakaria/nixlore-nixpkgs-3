@@ -1,8 +1,8 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.svg-path: 7.0 -> 7.1
-Date: Sun, 20 Dec 2026 18:06:47 +0000
-Message-ID: <541242.closed.1797790007@nixpkgs.nixlore.dev>
+Date: Sun, 20 Dec 2026 18:06:50 +0000
+Message-ID: <541242.reopened.1797790010@nixpkgs.nixlore.dev>
 In-Reply-To: <541242@nixpkgs.nixlore.dev>
 References: <541242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
