@@ -1,17 +1,15 @@
 From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grocy: 4.7.1 -> 4.8.0
-Date: Sun, 20 Dec 2026 01:33:29 +0000
-Message-ID: <604313.c7878322525@nixpkgs.nixlore.dev>
-In-Reply-To: <604313@nixpkgs.nixlore.dev>
-References: <604313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ultrastardx: 2026.12.0 -> 2026.12.1
+Date: Sun, 20 Dec 2026 01:33:49 +0000
+Message-ID: <604757.merged.1797730429@nixpkgs.nixlore.dev>
+In-Reply-To: <604757@nixpkgs.nixlore.dev>
+References: <604757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604313#issuecomment-7878322525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604757
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Haven't had a chance to look at the diff to see if any places need patching. Did you do that/feel confident it's not necessary?
-
-@tebriel I just looked at https://github.com/grocy/grocy/compare/v4.7.1...v4.8.0 and nothing stood out. But feel free to skim over it as well, just in case I missed something
+Merged into master as 56eb72f4d22528481188998de068b5519ef0d6c2.
