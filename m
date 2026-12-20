@@ -1,15 +1,19 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uhdm 1.87 -> 2.3; surelog 1.87 -> 2.3
-Date: Sun, 20 Dec 2026 13:08:29 +0000
-Message-ID: <602846.c7887264927@nixpkgs.nixlore.dev>
-In-Reply-To: <602846@nixpkgs.nixlore.dev>
-References: <602846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] purple-ssh: 3.35.1 -> 3.38.0
+Date: Sun, 20 Dec 2026 13:08:37 +0000
+Message-ID: <604098.r6430336350@nixpkgs.nixlore.dev>
+In-Reply-To: <604098@nixpkgs.nixlore.dev>
+References: <604098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602846#issuecomment-7887264927
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604098#pullrequestreview-6430336350
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthuszagh can you have a look ?
+Approved.
+
+I was the one that got the bot to stop removing approval tags for such trivial updates, but I will approve again to help you (& hopefully help my karma—I have a ton of things open).
+
+Reviewed-by: toastal <toastal@users.noreply.github.com>
