@@ -1,35 +1,28 @@
-From: "adam-stamand" <adam-stamand@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xilinx-bootgen: xilinx_v2024.2 -> xilinx_v2026.2
-Date: Sun, 20 Dec 2026 04:55:30 +0000
-Message-ID: <604940@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Xfce updates 2026-12-20
+Date: Sun, 20 Dec 2026 05:04:26 +0000
+Message-ID: <604941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604940
-X-GitHub-Login: adam-stamand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604941
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220045530.1k-WwaoSAFOCqawRBE1FVBRlmCqffSKl5uFXnG_0CL0@z>
-
-Release: https://github.com/Xilinx/bootgen/releases/tag/xilinx_v2026.2
-
-- nixpkgs packages `xilinx_v2024.2`. The `xilinx_v2026.2` release adds Versal Gen 2, Versal 2VP and Spartan UltraScale+ support, along with bugfixes.
-- The binary is now built into build/bin/
-- The package description now lists Versal and Spartan UltraScale+, which `bootgen -arch` accepts
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -52,5 +45,5 @@ Release: https://github.com/Xilinx/bootgen/releases/tag/xilinx_v2026.2
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604940
+GitHub: https://github.com/NixOS/nixpkgs/pull/604941
 base-commit: a7184fe992754623569e1ed770642884de06253d
