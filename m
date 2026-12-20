@@ -1,31 +1,42 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GabrielMatozo" <GabrielMatozo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sqlite: 3.54.1 -> 3.55.0, improve version handling
-Date: Sat, 26 Dec 2026 13:40:19 +0000
-Message-ID: <603045.c8094406157@nixpkgs.nixlore.dev>
-In-Reply-To: <603045@nixpkgs.nixlore.dev>
-References: <603045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] gronx: init at 0.4.5
+Date: Sun, 20 Dec 2026 13:43:50 +0000
+Message-ID: <605067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603045#issuecomment-8094406157
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605067
+X-GitHub-Login: GabrielMatozo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220134350.As0S0MY1IRueLuqvJwDiJkgSzo-pzb08COwrz1gI1H4@z>
 
-## `nixpkgs-review` result
+## Description of changes
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Adds [`gronx`](https://github.com/GabrielMatozo/gronx) v0.4.5, a fast, safe Rust port of [`gron`](https://github.com/tomnomnom/gron): it flattens JSON into greppable assignments (`json.user.name = "Ada";`) and rebuilds JSON with `--ungron`.
 
-Command: `nixpkgs-review pr 603045 --package pkgsMusl.sqlite`
-Commit: `ff8aac2cb05617059ff8abfa68028ce6ab884d00`
+- Drop-in CLI flags and byte-identical output with upstream gron v0.7.1 (checked in CI against a 13-document corpus plus `--ungron` round-trip)
+- `#![forbid(unsafe_code)]`, streaming flatten API, hard limits on nesting depth, array index and line length
+- ~0.9 MiB stripped core binary, ~1.1 MiB with the `completions,man` features this package enables; URL input is behind an opt-in `url` feature, so the default build pulls no TLS/HTTP dependencies
+- Installs shell completions (bash/zsh/fish), the man page, and wrapper scripts (`gronx-to-csv`, `gronx-to-yaml`, `gronx-to-toml`, `gronx-diff`, `gronx-validate`, `gronx-jq`)
+
+Also adds the maintainer entry for `GabrielMatozo`.
+
+The source hash was computed with `nix-prefetch-url --unpack` on the v0.4.5 release tarball (the same NAR hash `fetchFromGitHub` verifies).
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable:
+  - [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+  - [ ] Tested execution of all binary files (usually in `./result/bin/`)
+  - [ ] Tests included
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- pkgsMusl.sqlite
-
----
-
-Seems like the test was just flaky, re-running fixed it.
+GitHub: https://github.com/NixOS/nixpkgs/pull/605067
+base-commit: 95bbc2f0f77ff15680ae9bc7b59eb482dbea935b
