@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-keep: init at 1.0.2
-Date: Sun, 20 Dec 2026 01:17:36 +0000
-Message-ID: <587904.c7878122714@nixpkgs.nixlore.dev>
-In-Reply-To: <587904@nixpkgs.nixlore.dev>
-References: <587904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nolibc: init
+Date: Sun, 20 Dec 2026 01:18:34 +0000
+Message-ID: <402322.rc4990807218@nixpkgs.nixlore.dev>
+In-Reply-To: <402322.rc4990527937@nixpkgs.nixlore.dev>
+References: <402322@nixpkgs.nixlore.dev> <402322.rc4990527937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587904#issuecomment-7878122714
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402322#discussion_r4990807218
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/no/nolibc/package.nix b/pkgs/by-name/no/nolibc/package.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +      echo "Doing a running test"
+> +      ./hello-world
+> +    '';
+> +
+> +  meta = {
+> +    description = "Libc alternative for minimal programs with very limited requirements";
+> +    homepage = "https://git.kernel.org/pub/scm/linux/kernel/git/nolibc/linux-nolibc.git";
+> +    license = lib.licenses.mit; # Actually LGPL-2.1 OR MIT
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3604
+It would yeah. This PR pre-dates #468378 which is why i didn't use it at first.
