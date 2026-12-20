@@ -1,15 +1,18 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "vpayno" <vpayno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] ultrastardx: 2026.12.0 -> 2026.12.1
-Date: Sun, 20 Dec 2026 01:53:20 +0000
-Message-ID: <604891.merged.1797731600@nixpkgs.nixlore.dev>
-In-Reply-To: <604891@nixpkgs.nixlore.dev>
-References: <604891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.corefreq: install module through modules_install
+Date: Sun, 20 Dec 2026 01:54:08 +0000
+Message-ID: <604737.c7878582418@nixpkgs.nixlore.dev>
+In-Reply-To: <604737@nixpkgs.nixlore.dev>
+References: <604737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604891
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604737#issuecomment-7878582418
+X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as ef0c7282ab235829d9785a76d0960193724e042b.
+@mrene should `linuxKernel.packages.linux_6_6.corefreq` be marked as broken? 7.3 only matters if it becomes LTS.
+
+- https://hydra.nixos.org/job/nixos/release-26.05/nixpkgs.linuxKernel.packages.linux_6_6.corefreq.x86_64-linux - broken since 2026-10-28
+- https://hydra.nixos.org/job/nixos/release-26.05/nixpkgs.linuxKernel.packages.linux_6_6.corefreq.aarch64-linux - broken since 2026-10-28
