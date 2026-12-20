@@ -1,27 +1,15 @@
-From: "Naxdy" <Naxdy@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/initrd: add `boot.initrd.credentials`
-Date: Sun, 20 Dec 2026 18:56:01 +0000
-Message-ID: <603760.rc4994495750@nixpkgs.nixlore.dev>
-In-Reply-To: <603760.rc4993907140@nixpkgs.nixlore.dev>
-References: <603760@nixpkgs.nixlore.dev> <603760.rc4993907140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jello: 2.0.0 -> 2.1.0
+Date: Sun, 20 Dec 2026 18:56:34 +0000
+Message-ID: <601668.c7892579475@nixpkgs.nixlore.dev>
+In-Reply-To: <601668@nixpkgs.nixlore.dev>
+References: <601668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603760#discussion_r4994495750
-X-GitHub-Login: Naxdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601668#issuecomment-7892579475
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
-> @@ -196,6 +270,75 @@ in
-> [...]
-> +              ./secret-dropbear-key;
-> +          }
-> +        '';
-> +      };
-> +
-> +      key = mkOption {
-> +        default = null;
-> +        type = types.nullOr types.str;
-
-Done, afaik it's only `null`, `auto-initrd`, and `tpm2` for now.
+dupe of #600666
