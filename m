@@ -1,34 +1,20 @@
-From: "qtnihyaku" <362062771+ippyaku@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] helium-bin: include bsd3 in meta.license
-Date: Sun, 20 Dec 2026 13:54:40 +0000
-Message-ID: <605069.patch.3af48c81a856@nixpkgs.nixlore.dev>
-In-Reply-To: <605069@nixpkgs.nixlore.dev>
-References: <605069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] gnome: 51.1 -> 51.2
+Date: Sun, 20 Dec 2026 17:10:58 +0000
+Message-ID: <600515.r6431449817@nixpkgs.nixlore.dev>
+In-Reply-To: <600515@nixpkgs.nixlore.dev>
+References: <600515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605069/commits/3af48c81a856639a6c8ae893a36de2c93da91fd5
-X-GitHub-Login: ippyaku
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600515#pullrequestreview-6431449817
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/helium-bin/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/he/helium-bin/package.nix b/pkgs/by-name/he/helium-bin/package.nix
-index 88bdaff85147..8b5a7b3f49de 100644
---- a/pkgs/by-name/he/helium-bin/package.nix
-+++ b/pkgs/by-name/he/helium-bin/package.nix
-@@ -111,7 +111,10 @@ stdenv.mkDerivation {
-   meta = {
-     description = "Privacy-first browser without distractions";
-     homepage = "https://helium.computer/";
--    license = lib.licenses.gpl3Only;
-+    license = with lib.licenses; [
-+      gpl3Only
-+      bsd3
-+    ];
-     maintainers = with lib.maintainers; [ ippyaku ];
-     platforms = [
-       "x86_64-linux"
+The PR's base branch is set to `master`, and this PR causes 505 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
