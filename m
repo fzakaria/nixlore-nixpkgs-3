@@ -1,18 +1,19 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zram-generator: use nix-update-script, update Cargo.lock
-Date: Sat, 19 Dec 2026 22:30:20 +0000
-Message-ID: <604827.rc4990257792@nixpkgs.nixlore.dev>
-In-Reply-To: <604827.patch.f0618c277cc8@nixpkgs.nixlore.dev>
-References: <604827@nixpkgs.nixlore.dev> <604827.patch.f0618c277cc8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-hookshot: 7.6.2 -> 7.7.0
+Date: Sun, 20 Dec 2026 12:21:37 +0000
+Message-ID: <604626.r6430134426@nixpkgs.nixlore.dev>
+In-Reply-To: <604626@nixpkgs.nixlore.dev>
+References: <604626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604827#discussion_r4990257792
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604626#pullrequestreview-6430134426
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219223020.d0qMLRM2bUDWFAyy6epi-Opa4QeAyuHHvNvwX41f5H8@z>
 
-> diff --git a/pkgs/by-name/zr/zram-generator/package.nix b/pkgs/by-name/zr/zram-generator/package.nix
+Approved.
 
-Its been a second since i worked with missing cargo lock files, but is this `cp` actually necessary? It might be due to `make` build script shenanigans. If it is necessary, shouldn't it be `finalAttrs.cargoLock.lockFile` to make `overrideAttrs` less painful?
+Simple, maintainer authored and tested, version bump that builds. Seems okay to me. :)
+
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
