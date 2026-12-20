@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freediameter: 1.6.0-unstable-2026-11-29 -> 2.0.1-unstable-2026-12-16
-Date: Thu, 10 Dec 2026 05:31:01 +0000
-Message-ID: <600171.patch.61e2f8065ced@nixpkgs.nixlore.dev>
-In-Reply-To: <600171@nixpkgs.nixlore.dev>
-References: <600171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.vultr_vultr: 2.33.2 -> 2.34.1
+Date: Sun, 20 Dec 2026 22:35:42 +0000
+Message-ID: <605142.merged.1797806142@nixpkgs.nixlore.dev>
+In-Reply-To: <605142@nixpkgs.nixlore.dev>
+References: <605142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600171/commits/61e2f8065cedc6fa75c3ad749f9709e38b3ad80f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605142
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/freediameter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/fr/freediameter/package.nix b/pkgs/by-name/fr/freediameter/package.nix
-index 73a853aeb42a..5ec99d5c0aaa 100644
---- a/pkgs/by-name/fr/freediameter/package.nix
-+++ b/pkgs/by-name/fr/freediameter/package.nix
-@@ -14,13 +14,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "freediameter";
--  version = "1.6.0-unstable-2026-11-29";
-+  version = "2.0.1-unstable-2026-12-16";
- 
-   src = fetchFromGitHub {
-     owner = "freeDiameter";
-     repo = "freeDiameter";
--    rev = "04cb69730fce0d9a58956ee798543a8127287e71";
--    hash = "sha256-PQLGJbSKX+1pdPsPIg+Dp5pMgBs62A0jeUB7zvYguiw=";
-+    rev = "0014585ccca74dd59a8adeff885b23e9ed5ded71";
-+    hash = "sha256-UrOjd1X/DKxi7zKwMkfzNNeRu7Ab663AggCC87rIPBc=";
-   };
- 
-   strictDeps = true;
+Merged into master as 918ee7d2f8023e19879007c87076447246d70d5c.
