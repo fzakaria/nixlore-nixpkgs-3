@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: sort the meson options, enable strictDeps
-Date: Sun, 20 Dec 2026 17:49:36 +0000
-Message-ID: <594846.merged.1797788976@nixpkgs.nixlore.dev>
-In-Reply-To: <594846@nixpkgs.nixlore.dev>
-References: <594846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] badvpn: add knownVulnerabilities: unmaintained upstream
+Date: Sun, 20 Dec 2026 17:50:57 +0000
+Message-ID: <605135.c7891568119@nixpkgs.nixlore.dev>
+In-Reply-To: <605135@nixpkgs.nixlore.dev>
+References: <605135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594846
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605135#issuecomment-7891568119
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5c6362795b71cbd918529064dd7c6d7b7ae89ad9.
+`nixfmt` highlighted a typo, fixed before merging.
