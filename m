@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pillow-heif: 1.8.1 -> 1.9.0
-Date: Sun, 20 Dec 2026 19:26:00 +0000
-Message-ID: <592942.c7893035740@nixpkgs.nixlore.dev>
-In-Reply-To: <592942@nixpkgs.nixlore.dev>
-References: <592942@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Packages whose repository is archived
+Date: Sun, 20 Dec 2026 19:26:09 +0000
+Message-ID: <579923.c7893038064@nixpkgs.nixlore.dev>
+In-Reply-To: <579923@nixpkgs.nixlore.dev>
+References: <579923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592942#issuecomment-7893035740
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579923#issuecomment-7893038064
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #605176
+Can we not start removing fonts? Fonts don't need active upstream maintenance, there's no reason to remove them unless there's a clear successor.
