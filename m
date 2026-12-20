@@ -1,31 +1,27 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.geoserver: fix test
-Date: Sun, 20 Dec 2026 08:37:05 +0000
-Message-ID: <604981.patch.5438c31052be@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] geoserver: 3.0.2 -> 3.0.3
+Date: Sun, 20 Dec 2026 17:40:11 +0000
+Message-ID: <604981.c7891402291@nixpkgs.nixlore.dev>
 In-Reply-To: <604981@nixpkgs.nixlore.dev>
 References: <604981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604981/commits/5438c31052bedbd36e569cb5e86c9934afe117f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604981#issuecomment-7891402291
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220174011.W0uavPuKbKaMpqeNIBqmxfjQ0TznPTuhom-d_lfMVDY@z>
 
----
- nixos/tests/geoserver.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/tests/geoserver.nix b/nixos/tests/geoserver.nix
-index 06bc8ec5a54c..95579c77dfae 100644
---- a/nixos/tests/geoserver.nix
-+++ b/nixos/tests/geoserver.nix
-@@ -71,7 +71,7 @@ in
-       service_name = "geoserver"
-       try:
-         print(f"Launching service {service_name}...")
--        machine.execute(f"systemctl start {service_name} > tee {log_file} 2>&1")
-+        machine.succeed(f"systemctl start {service_name}")
-         machine.wait_until_succeeds(f"{CURL_CMD} {BASE_URL_SERVICE} 2>&1", timeout=60)
-         yield
-       finally:
+A test defined in passthru.tests did not pass:
+```sh
+vm-test-run-geoserver> [82.47s] machine: waiting for success: curl --fail --connect-timeout 2 http://localhost:8090/geoserver 2>&1
+vm-test-run-geoserver> [143.87s] !!! Test "Geoserver can be run as a service. Some Extensions are available." failed with error: "action timed out after 60.36 seconds (timeout=60.0)"
+vm-test-run-geoserver> [143.87s] !!! Traceback (most recent call last):
+vm-test-run-geoserver> [143.87s] !!!   File "<string>", line 58, in <module>
+vm-test-run-geoserver> [143.87s] !!!     with running_geoserver_service():
+vm-test-run-geoserver> [143.87s] !!!   File "<string>", line 27, in running_geoserver_service
+vm-test-run-geoserver> [143.87s] !!!     machine.wait_until_succeeds(f"{CURL_CMD} {BASE_URL_SERVICE} 2>&1", timeout=60)
+vm-test-run-geoserver> [143.87s] !!!
+vm-test-run-geoserver> [143.87s] !!! RequestedAssertionFailed: action timed out after 60.36 seconds (timeout=60.0)
+```
