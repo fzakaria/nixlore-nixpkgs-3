@@ -1,27 +1,31 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Andy-Zi" <Andy-Zi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
-Date: Sun, 20 Dec 2026 11:35:31 +0000
-Message-ID: <520196.rc4992742775@nixpkgs.nixlore.dev>
-In-Reply-To: <520196.patch.f2282bd48450@nixpkgs.nixlore.dev>
-References: <520196@nixpkgs.nixlore.dev> <520196.patch.f2282bd48450@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libserdes: fix build with glibc 2.44
+Date: Sun, 20 Dec 2026 11:37:43 +0000
+Message-ID: <605037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4992742775
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605037
+X-GitHub-Login: Andy-Zi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220113743.uON1XLELGR17__dG8ogGCzvAt4CsRRb6VVAY-mvkQJM@z>
 
-> diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
-> @@ -0,0 +1,135 @@
-> [...]
-> +  # this dashboard appears if you write resurrector dashboard
-> +  npmDeps = fetchNpmDeps {
-> +    inherit (finalAttrs) src;
-> +    sourceRoot = "${finalAttrs.src.name}/${finalAttrs.npmRoot}";
-> +    hash = "sha256-n1oPgRiC5UKeFVZQVh6l1x5CqUXf5PqmI1yUpA+yziY=";
-> +  };
-> +
-> +  npmRoot = "resurrector/dashboard/app";
+Fix the name collision between libserdes’ bundled tinycthread library and glibc 2.44 when building kcat. The fix has been submitted [upstream](https://github.com/confluentinc/libserdes/pull/69), but the project seems abandoned.
 
-Excellent, exactly what I was thinking of!
+Assisted-by: OpenCode (openai/gpt-6.3-astra)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other READMEs.
+- [x] Follows the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
+- Built on platform:
+  - [x] x86_64-linux
+- Tested, as applicable:
+  - [x] `nix-build --no-out-link -A libserdes -A kcat`
+  - [x] `kcat -V` (Avro)
+  - [x] Ran `nixpkgs-review` on this PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605037
+base-commit: 4808036785c0fbdd178f11a6c381a90ec2bdda18
