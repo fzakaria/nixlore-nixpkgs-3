@@ -1,36 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GabrielMatozo" <GabrielMatozo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpich: 5.0.2 -> 5.0.3
-Date: Sun, 20 Dec 2026 13:43:47 +0000
-Message-ID: <605066.patch.501ca9615f1f@nixpkgs.nixlore.dev>
-In-Reply-To: <605066@nixpkgs.nixlore.dev>
-References: <605066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gronx: init at 0.4.0
+Date: Sun, 20 Dec 2026 13:43:50 +0000
+Message-ID: <605067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605066/commits/501ca9615f1ff761c0211703d0d6900098057ed2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605067
+X-GitHub-Login: GabrielMatozo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mpich/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/mpich/default.nix b/pkgs/development/libraries/mpich/default.nix
-index 88460fd90592..57d6d83ecb1f 100644
---- a/pkgs/development/libraries/mpich/default.nix
-+++ b/pkgs/development/libraries/mpich/default.nix
-@@ -46,11 +46,11 @@ assert (ch4backend.pname == "ucx" || ch4backend.pname == "libfabric");
- 
- stdenv.mkDerivation rec {
-   pname = "mpich";
--  version = "5.0.2";
-+  version = "5.0.3";
- 
-   src = fetchurl {
-     url = "https://www.mpich.org/static/downloads/${version}/mpich-${version}.tar.gz";
--    hash = "sha256-kowvGNNQqRRD/oAkrQHOLGAJ6cVR4Kc+eX/FZ/EZE30=";
-+    hash = "sha256-kYI48PaDYPSxAROP6D9FiisQhRQD3kXzMLOErN/GYw0=";
-   };
- 
-   patches = [
+Adds [`gronx`](https://github.com/GabrielMatozo/gronx) v0.4.0, a fast, safe Rust port of [`gron`](https://github.com/tomnomnom/gron): it flattens JSON into greppable assignments (`json.user.name = "Ada";`) and rebuilds JSON with `--ungron`.
+
+- Drop-in CLI flags and byte-identical output with upstream gron v0.7.1 (checked in CI against a 13-document corpus plus `--ungron` round-trip)
+- `#![forbid(unsafe_code)]`, streaming flatten API, hard limits on nesting depth, array index and line length
+- ~900 KiB stripped default binary; URL input is behind an opt-in `url` feature, so the default build pulls no TLS/HTTP dependencies
+- Installs shell completions (bash/zsh/fish), the man page, and wrapper scripts (`gronx-to-csv`, `gronx-to-yaml`, `gronx-to-toml`, `gronx-diff`, `gronx-validate`, `gronx-jq`)
+
+Also adds the maintainer entry for `GabrielMatozo`.
+
+The source hash was computed from the GitHub release tarball using a NAR-hash script validated against existing `fetchFromGitHub` hashes in nixpkgs. I don't have Nix available in this environment, so I couldn't run `nix-build` locally.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable:
+  - [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+  - [ ] Tested execution of all binary files (usually in `./result/bin/`)
+  - [ ] Tests included
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605067
+base-commit: 95bbc2f0f77ff15680ae9bc7b59eb482dbea935b
