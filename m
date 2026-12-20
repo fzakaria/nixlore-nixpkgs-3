@@ -1,61 +1,16 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/treefmt: exclude default files recursively
-Date: Sun, 20 Dec 2026 18:26:53 +0000
-Message-ID: <605151.patch.c703dd0cbe51@nixpkgs.nixlore.dev>
-In-Reply-To: <605151@nixpkgs.nixlore.dev>
-References: <605151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/treefmt: exclude default files recursively
+Date: Sun, 20 Dec 2026 18:26:54 +0000
+Message-ID: <590057.c7892126472@nixpkgs.nixlore.dev>
+In-Reply-To: <590057@nixpkgs.nixlore.dev>
+References: <590057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605151/commits/c703dd0cbe516670516b443f2ad20c3080461d95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590057#issuecomment-7892126472
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to
-https://treefmt.com/latest/getting-started/configure/#glob-patterns-format
-the values for `excludes` need to be proper glob patterns to match sub
-directories. `*/<file>` works here recursively.
-
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
-(cherry picked from commit bd8ac8701d598fb6d96473c223f609de864e3a9c)
----
- ci/treefmt.nix | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
-
-diff --git a/ci/treefmt.nix b/ci/treefmt.nix
-index e338593f9a81..3e152d457a78 100644
---- a/ci/treefmt.nix
-+++ b/ci/treefmt.nix
-@@ -10,20 +10,20 @@
-   ];
- 
-   settings = {
--    # Based on numtide/treefmt-nix defaults
-+    # Modified from numtide/treefmt-nix defaults
-     excludes = [
--      "*.lock"
--      "*.patch"
--      "*.diff"
--      "package-lock.json"
--      "pnpm-lock.yaml"
--      "go.mod"
--      "go.sum"
-+      "*/*.diff"
-+      "*/*.lock"
-+      "*/*.patch"
-+      "*/.gitignore"
-+      "*/COPYING"
-+      "*/LICENSE"
-+      "*/go.mod"
-+      "*/go.sum"
-+      "*/package-lock.json"
-+      "*/pnpm-lock.yaml"
-       ".gitattributes"
--      ".gitignore"
-       ".gitmodules"
--      "COPYING"
--      "LICENSE"
-     ];
- 
-     # Be a bit more verbose by default, so we can see progress happening
+Successfully created backport PR for `release-26.05`:
+- #605151
