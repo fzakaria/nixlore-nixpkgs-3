@@ -1,26 +1,59 @@
-From: "trespaul" <trespaul@users.noreply.github.com>
+From: "pranav-sivaraman" <pranav-sivaraman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/treewide: reword meta prose
-Date: Thu, 22 Oct 2026 20:43:02 +0000
-Message-ID: <576829.rc4353320019@nixpkgs.nixlore.dev>
-In-Reply-To: <576829.patch.e63fd3569cc1@nixpkgs.nixlore.dev>
-References: <576829@nixpkgs.nixlore.dev> <576829.patch.e63fd3569cc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/systemd-boot: handle empty /etc/machine-id
+Date: Sun, 20 Dec 2026 20:32:09 +0000
+Message-ID: <605193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576829#discussion_r4353320019
-X-GitHub-Login: trespaul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605193
+X-GitHub-Login: pranav-sivaraman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261022204302.q3tRVtr5rMcKkjBCbC_xQ8s6VmUChXkI-_HC_d2LUmM@z>
+Message-ID: <20261220203209.A4dpZ-efa4yZjVQCxJ0xRkPEEC6iKkVMnSbm7AOwvRI@z>
 
-> diff --git a/doc/using/configuration.chapter.md b/doc/using/configuration.chapter.md
-> @@ -344,7 +344,7 @@ To install it into our environment, you can just run `nix-env -iA nixpkgs.myPack
->  
->  ### Getting documentation {#sec-getting-documentation}
->  
-> -After building that new environment, look through `~/.nix-profile` to make sure everything is there that we wanted. Discerning readers will note that some files are missing. Look inside `~/.nix-profile/share/man/man1/` to verify this. There are no man pages for any of the Nix tools! This is because some packages like Nix have multiple outputs for things like documentation (see section 4). Let's make Nix install those as well.
-> +After building that new environment, look through `~/.nix-profile` to make sure everything is there that we wanted. Some files are missing. Look inside `~/.nix-profile/share/man/man1/` to verify this: there are no man pages for any of the Nix tools. This is because some packages like Nix have multiple outputs for things like documentation (see [Multiple-output packages](#chap-multiple-output)). Install those as well:
+Closes #605181
 
-```suggestion
-After building that new environment, the results will be in `~/.nix-profile`. However, some files will be missing — `~/.nix-profile/share/man/man1/` won't have man pages for any of the Nix tools. This is because some packages like Nix have multiple outputs for things like documentation (see [Multiple-output packages](#chap-multiple-output)). Install those as well:
+## Things done
+
+Fix `systemd-boot-builder.py` to handle an empty `/etc/machine-id`. This can occur when the following NixOS options are set.
+```nix
+system.etc.overlay.enable = true;
+system.etc.overlay.mutable = false;
 ```
+I have added a corresponding regression test
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605193
+base-commit: a93eed8d6429b6cd3cb0dee15910488b891aa6db
