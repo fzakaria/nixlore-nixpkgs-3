@@ -1,27 +1,19 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: 2025-final -> 2026.20261101
-Date: Sun, 20 Dec 2026 20:48:37 +0000
-Message-ID: <582441.rc4994944976@nixpkgs.nixlore.dev>
-In-Reply-To: <582441.patch.d84912bf2bcb@nixpkgs.nixlore.dev>
-References: <582441@nixpkgs.nixlore.dev> <582441.patch.d84912bf2bcb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nagiosPlugins.check_ssl_cert: 2.103.8 -> 2.104.0
+Date: Sun, 20 Dec 2026 20:57:05 +0000
+Message-ID: <604554.r6432461835@nixpkgs.nixlore.dev>
+In-Reply-To: <604554@nixpkgs.nixlore.dev>
+References: <604554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582441#discussion_r4994944976
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604554#pullrequestreview-6432461835
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-> @@ -438,16 +419,19 @@ let
-> [...]
-> +      lppl11
->        lppl12
->        lppl13a
->        lppl13c
->        mit
->        ofl
->        publicDomain
-> +      unfree
+Approved.
 
-To reiterate in review: TeX Live schemes must not be unfree. Unfree packages must be temporarily removed from the relevant .deps attribute until the situation is clarify (it's very likely that the non-free parts have already been removed from TeX Live and the license metadata is stale).
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
