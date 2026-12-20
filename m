@@ -1,19 +1,52 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc1001: init at 10.0.1-rc1
-Date: Wed, 09 Dec 2026 06:06:39 +0000
-Message-ID: <589534.c7542105023@nixpkgs.nixlore.dev>
-In-Reply-To: <589534@nixpkgs.nixlore.dev>
-References: <589534@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wiiudownloader{,-unwrapped}: init at 3.3
+Date: Sun, 20 Dec 2026 18:13:57 +0000
+Message-ID: <605149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589534#issuecomment-7542105023
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605149
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209060639.My5GZwmDhB5srZo1IqvkDeEKaaXb8tXZLIXdpE62JXA@z>
+Message-ID: <20261220181357.BLFUKfVSLAFGYk00t-Fzt1yu8O2NTEd-v6wxI2YxMns@z>
 
-@sternenseemann Actually wouldn't the right solution be to:
-1. Drop the current configuration-10.0.x.nix from this PR
-2. Instead rename the existing 9.16 to 10.0: `git mv configuration-ghc-9.16.x.nix configuration-ghc-10.0.x.nix`
-3. Then copy the `configuration-ghc-10.0.x.nix` to `configuration-ghc-10.2.x.nix` and point ghcHEAD to use the 10.2 file?
+@hughobrien
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605149
+base-commit: 027794ea525a3f0f317115acf5c843df2688187e
