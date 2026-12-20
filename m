@@ -1,30 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jd-diff-patch: 2.5.0 -> 2.5.1
-Date: Sun, 20 Dec 2026 20:52:57 +0000
-Message-ID: <605165.c7894347234@nixpkgs.nixlore.dev>
-In-Reply-To: <605165@nixpkgs.nixlore.dev>
-References: <605165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wiiudownloader{,-unwrapped}: init at 3.3
+Date: Sun, 20 Dec 2026 20:54:24 +0000
+Message-ID: <605149.c7894368431@nixpkgs.nixlore.dev>
+In-Reply-To: <605149@nixpkgs.nixlore.dev>
+References: <605149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605165#issuecomment-7894347234
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605149#issuecomment-7894368431
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JuliusFreudenberger wants to merge this PR.
+> ## ❌ `nixpkgs-review` result
+> 
+> Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+> 
+> Command: `nixpkgs-review pr 605149` Commit: [`5e536d242c3ce3b4b8d78c4a61efeba24c8bdeaf`](https://github.com/NixOS/nixpkgs/commit/5e536d242c3ce3b4b8d78c4a61efeba24c8bdeaf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5e536d242c3ce3b4b8d78c4a61efeba24c8bdeaf..pull/605149/head)) Merge: [`b708072203af816e951829c8dca07b4a54d5fc6f`](https://github.com/NixOS/nixpkgs/commit/b708072203af816e951829c8dca07b4a54d5fc6f)
+> 
+> Triggered by @keenanweaver (37268985) Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/50671881135/attempts/1
+> ### `x86_64-linux`
+> ❌ 2 packages failed to build:
+> 
+>     * wiiudownloader-unwrapped
+> 
+>     * wiiudownloader
+> 
+> 
+> ### `aarch64-linux`
+> ❌ 2 packages failed to build:
+> 
+> 
+> ### `aarch64-darwin` (sandbox = relaxed)
+> ❌ 2 packages failed to build:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: JuliusFreudenberger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: JuliusFreudenberger is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+@keenanweaver not sure exactly where to look for the logs of this
