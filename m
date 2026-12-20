@@ -1,18 +1,30 @@
-From: "vpayno" <vpayno@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.lkrg: install module through modules_install
-Date: Sun, 20 Dec 2026 02:17:24 +0000
-Message-ID: <604881.c7878873328@nixpkgs.nixlore.dev>
-In-Reply-To: <604881@nixpkgs.nixlore.dev>
-References: <604881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubedb-cli: 0.66.0 -> 0.70.0
+Date: Sun, 20 Dec 2026 02:17:42 +0000
+Message-ID: <572892.c7878876942@nixpkgs.nixlore.dev>
+In-Reply-To: <572892@nixpkgs.nixlore.dev>
+References: <572892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604881#issuecomment-7878873328
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572892#issuecomment-7878876942
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-7.3 aarch64 & x86_64 has always been broken
+@starcraft66 wants to merge this PR.
 
-- https://hydra.nixos.org/job/nixos/release-26.11/nixpkgs.linuxKernel.packages.linux_7_3.lkrg.aarch64-linux/all
-- https://hydra.nixos.org/job/nixos/release-26.11/nixpkgs.linuxKernel.packages.linux_7_3.lkrg.x86_64-linux/all
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: starcraft66 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: starcraft66 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
