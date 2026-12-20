@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.shiny: 1.9.0 -> 1.11.0
-Date: Sun, 20 Dec 2026 16:29:13 +0000
-Message-ID: <604849.rc4993911320@nixpkgs.nixlore.dev>
-In-Reply-To: <604849.patch.db823b5ee324@nixpkgs.nixlore.dev>
-References: <604849@nixpkgs.nixlore.dev> <604849.patch.db823b5ee324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: add LOCALE_ARCHIVE to UNSECURE_ENVVARS
+Date: Sun, 20 Dec 2026 17:15:00 +0000
+Message-ID: <604526.merged.1797786900@nixpkgs.nixlore.dev>
+In-Reply-To: <604526@nixpkgs.nixlore.dev>
+References: <604526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604849#discussion_r4993911320
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604526
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/shiny/default.nix b/pkgs/development/python-modules/shiny/default.nix
-
-> Shiny now uses `meteorjson`, an API-compatible, [...] in place of `orjson` (#2678).
+Merged into staging as cf7889bd711858dac4e50574d496ab4603aabe80.
