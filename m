@@ -1,53 +1,92 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] scs: 3.3.2 -> 3.4.0
-Date: Sun, 20 Dec 2026 17:36:13 +0000
-Message-ID: <605137@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.cvxpy: 1.9.4 -> 1.10.0
+Date: Sun, 20 Dec 2026 17:36:15 +0000
+Message-ID: <605137.patch.08597290635a@nixpkgs.nixlore.dev>
+In-Reply-To: <605137@nixpkgs.nixlore.dev>
+References: <605137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605137/commits/08597290635a301c964743eab73adfad27136776
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220173613.1ROvGFSCKPRN2Es81eZpYr7QbMgoL22HYr12vFbwy1k@z>
 
-- **scs: 3.3.2 -> 3.4.0** ([Diff](https://github.com/cvxgrp/scs/compare/3.3.2...3.4.0), [Changelog](https://github.com/cvxgrp/scs/releases/tag/3.4.0))
-- **python3Packages.cvxpy: 1.9.4 -> 1.10.0** ([Diff](https://github.com/cvxpy/cvxpy/compare/v1.9.4...v1.10.0), [Changelog](https://github.com/cvxpy/cvxpy/releases/tag/v1.10.0))
+Diff: https://github.com/cvxpy/cvxpy/compare/v1.9.4...v1.10.0
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://github.com/cvxpy/cvxpy/releases/tag/v1.10.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605137
-base-commit: e62e643b02111a263c3f618a1914f91055a6b151
+ .../python-modules/cvxpy/default.nix          | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cvxpy/default.nix b/pkgs/development/python-modules/cvxpy/default.nix
+index b48b2feae68d..981fc694dc6d 100644
+--- a/pkgs/development/python-modules/cvxpy/default.nix
++++ b/pkgs/development/python-modules/cvxpy/default.nix
+@@ -8,6 +8,7 @@
+   numpy,
+   pybind11,
+   setuptools,
++  setuptools-scm,
+ 
+   # dependencies
+   clarabel,
+@@ -28,14 +29,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "cvxpy";
+-  version = "1.9.4";
++  version = "1.10.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "cvxpy";
+     repo = "cvxpy";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-/PHf9Yd2X+TvEljLkl9J770CWBy9QCBQnLEyIAq4jVI=";
++    hash = "sha256-E+TxZ9TKkU3jqtII3JqujdT9BsNoycC5TKJMPF39pK8=";
+   };
+ 
+   postPatch =
+@@ -51,8 +52,12 @@ buildPythonPackage (finalAttrs: {
+     numpy
+     pybind11
+     setuptools
++    setuptools-scm
+   ];
+ 
++  # setuptools-scm derives the version from git metadata, which fetchFromGitHub does not keep
++  env.SETUPTOOLS_SCM_PRETEND_VERSION = finalAttrs.version;
++
+   pythonRelaxDeps = [
+     "sparsediffpy"
+   ];
+@@ -79,6 +84,11 @@ buildPythonPackage (finalAttrs: {
+     export LDFLAGS="-lgomp"
+   '';
+ 
++  # The unpacked sources shadow the installed extension module
++  preCheck = ''
++    rm cvxpy/__init__.py
++  '';
++
+   enabledTestPaths = [ "cvxpy" ];
+ 
+   disabledTests = [
+@@ -98,16 +108,6 @@ buildPythonPackage (finalAttrs: {
+     "test_oprelcone_1_m1_k3_complex"
+     "test_oprelcone_1_m3_k1_complex"
+     "test_oprelcone_2"
+-
+-    # `use_indirect` was dropped from the SCS python bindings in 3.3.0:
+-    # https://github.com/bodono/scs-python/pull/189
+-    "test_scs_options"
+-
+-    # Numerical assertions failing with scs 3.3.0.
+-    "test_dist_ratio"
+-    "test_sdp_problem"
+-    "test_variable_name_conflict"
+-    "test_vector2norm"
+   ];
+ 
+   pythonImportsCheck = [ "cvxpy" ];
