@@ -1,30 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jakka" <jakka@jakka.fyi>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] officecli: 1.0.164 -> 1.0.165
-Date: Sun, 20 Dec 2026 16:20:26 +0000
-Message-ID: <605106.c7890176086@nixpkgs.nixlore.dev>
-In-Reply-To: <605106@nixpkgs.nixlore.dev>
-References: <605106@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: add jakka
+Date: Sun, 20 Dec 2026 12:16:19 +0000
+Message-ID: <605047.patch.1ae6996bf5fe@nixpkgs.nixlore.dev>
+In-Reply-To: <605047@nixpkgs.nixlore.dev>
+References: <605047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605106#issuecomment-7890176086
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605047/commits/1ae6996bf5fe54a3ebbca38441e4794f3208e4fe
+X-GitHub-Login: justjakka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qrzbing wants to merge this PR.
+---
+ maintainers/maintainer-list.nix       | 7 +++++++
+ pkgs/by-name/gd/gdsdecomp/package.nix | 1 +
+ 2 files changed, 8 insertions(+)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: qrzbing is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: qrzbing is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c833439fbe4b..3f102252ebf0 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13237,6 +13237,13 @@
+     githubId = 5283991;
+     name = "Jake Waksbaum";
+   };
++  jakka = {
++    email = "jakka@jakka.fyi";
++    github = "justjakka";
++    githubId = 12088444;
++    name = "jakka";
++    keys = [ { fingerprint = "D984 697A 7A07 CAAC 6FC5  8C9F 0035 5A27 77EA DE18"; } ];
++  };
+   jakubgs = {
+     email = "jakub@gsokolowski.pl";
+     github = "jakubgs";
+diff --git a/pkgs/by-name/gd/gdsdecomp/package.nix b/pkgs/by-name/gd/gdsdecomp/package.nix
+index 33ca01782698..b775fb1c57a2 100644
+--- a/pkgs/by-name/gd/gdsdecomp/package.nix
++++ b/pkgs/by-name/gd/gdsdecomp/package.nix
+@@ -436,6 +436,7 @@ let
+         "aarch64-linux"
+         "aarch64-darwin"
+       ];
++      maintainers = with lib.maintainers; [ jakka ];
+       mainProgram = "gdsdecomp";
+     };
+ 
