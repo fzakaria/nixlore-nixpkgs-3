@@ -1,80 +1,43 @@
-From: "Dan Xin" <davinci42.cn@gmail.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linkerd: 2.14.9 -> 2.20
-Date: Mon, 21 Dec 2026 15:07:28 +0000
-Message-ID: <605576.patch.7d38f150e79b@nixpkgs.nixlore.dev>
-In-Reply-To: <605576@nixpkgs.nixlore.dev>
-References: <605576@nixpkgs.nixlore.dev>
+Subject: fetchPnpmDeps is broken and should be removed
+Date: Sun, 20 Dec 2026 19:04:42 +0000
+Message-ID: <605171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605576/commits/7d38f150e79bf372586bd66f2d2b38ca61cff7bb
-X-GitHub-Login: DaVinci42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/605171
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220190442.6C3EB5AHFT245Kh0nbWcpag_rhyng3CvcnwLbNjmtQg@z>
 
-Fix: https://nixpkgs-update-logs.nixos.org/linkerd/2026-12-15.log
-Changelog: https://linkerd.io/releases/
-Diff: https://github.com/linkerd/linkerd2/compare/stable-2.14.9...version-2.20
+As evident by PRs such as #569968 and #604673 updating pnpm has become basically impossible in its current state. It has also become too big (as in too popular) to just drop in nixpkgs.
 
-Assisted-by: Crush (gemini-4-neon)
+pnpm development has accelerated significantly due to heavy use of LLMs by upstream, which also means that the amount of regressions has increased substantially. At the same time, our tooling (`fetchPnpmDeps`) relies on the pnpm store which is not promised to be stable. In fact, many little changes to the store format are currently blocking #569968 and are the reason I am starting this discussion.
+
+I think we need to replace our tooling. I have proposed #531657 (`fetchPnpmCache`) already which aims to introduce an alternative fetcher and config hook. So far it has not received a lot of feedback so we are unable to move forward at this moment.
+
+fetchPnpmCache relies on https://github.com/Scrumplex/pnpm-mirror which is a fairly simple program that downloads all packages listed in a `pnpm-lock.yaml` file into a directory structure that [`mitm-cache`](https://search.nixos.org/packages?channel=unstable&query=mitm-cache#show=mitm-cache) can use to serve it to a "real" pnpm during `pnpmCacheConfigHook`'s configure phase.
+
+## Open points
+
+### `pnpm-mirror` shouldn't belong to @Scrumplex
+
+It should be probably be moved into a common organization to avoid [XKCD 2347](https://xkcd.com/2347/). Not sure if nix-community is the right home, as the project is fairly general-purpose and may even be used by other distributions and package ecosystems.
+
+Where should it go?
+
+### Any alternatives?
+
+Perhaps there are alternatives I have not considered yet?
+
+## Proposed transition
+
+1. Introduce `fetchPnpmCache`
+1. Create tracking issue to migrate affected packages
+1. Upgrade all pnpm versions and block usage of `fetchPnpmDeps` with newer (mostly incompatible) pnpm versions
+1. (after some time) Deprecate `fetchPnpmDeps` (throw eval warnings)
+1. Drop after 27.05 branch-off
+
 ---
- pkgs/applications/networking/cluster/linkerd/default.nix  | 6 +++---
- pkgs/applications/networking/cluster/linkerd/generic.nix  | 4 ++--
- .../networking/cluster/linkerd/update-stable.sh           | 8 ++++----
- 3 files changed, 9 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/linkerd/default.nix b/pkgs/applications/networking/cluster/linkerd/default.nix
-index 0a80fd2bac2d..8d53c578443c 100644
---- a/pkgs/applications/networking/cluster/linkerd/default.nix
-+++ b/pkgs/applications/networking/cluster/linkerd/default.nix
-@@ -2,7 +2,7 @@
- 
- (callPackage ./generic.nix { }) {
-   channel = "stable";
--  version = "2.14.9";
--  sha256 = "135x5q0a8knckbjkag2xqcr76zy49i57zf2hlsa70iknynq33ys7";
--  vendorHash = "sha256-bGl8IZppwLDS6cRO4HmflwIOhH3rOhE/9slJATe+onI=";
-+  version = "2.20";
-+  sha256 = "0mz24d3bhc3li9qwxh0zx00c1vqr0bdd879fhn67ddfzmf09gkws";
-+  vendorHash = "sha256-wTllIS5V88+oc88hykSY2t2/MLrwtN9lDtrQxPT3e8E=";
- }
-diff --git a/pkgs/applications/networking/cluster/linkerd/generic.nix b/pkgs/applications/networking/cluster/linkerd/generic.nix
-index 7df69dabc1e2..a892b87e2681 100644
---- a/pkgs/applications/networking/cluster/linkerd/generic.nix
-+++ b/pkgs/applications/networking/cluster/linkerd/generic.nix
-@@ -20,13 +20,13 @@ buildGoModule rec {
-   src = fetchFromGitHub {
-     owner = "linkerd";
-     repo = "linkerd2";
--    rev = "${channel}-${version}";
-+    rev = if channel == "edge" then "edge-${version}" else "version-${version}";
-     inherit sha256;
-   };
- 
-   subPackages = [ "cli" ];
- 
--  preBuild = ''
-+  preBuild = lib.optionalString (channel == "edge") ''
-     env GOFLAGS="" go generate ./pkg/charts/static
-     env GOFLAGS="" go generate ./jaeger/static
-     env GOFLAGS="" go generate ./multicluster/static
-diff --git a/pkgs/applications/networking/cluster/linkerd/update-stable.sh b/pkgs/applications/networking/cluster/linkerd/update-stable.sh
-index 8643262ec3ad..eaa40406943d 100755
---- a/pkgs/applications/networking/cluster/linkerd/update-stable.sh
-+++ b/pkgs/applications/networking/cluster/linkerd/update-stable.sh
-@@ -5,11 +5,11 @@ set -x -eu -o pipefail
- 
- cd $(dirname "$0")
- 
--VERSION=$(curl ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} \
--    --silent https://api.github.com/repos/linkerd/linkerd2/releases | \
--    jq 'map(.tag_name)' | grep -v -e '-rc' | grep stable | sed 's/["|,| ]//g' | sed 's/stable-//' | sort -V -r | head -n1)
-+VERSION=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} \
-+    --silent https://api.github.com/repos/linkerd/linkerd2/git/matching-refs/tags/version- | \
-+    jq -r '.[].ref | sub("^refs/tags/version-"; "")' | grep -v -e '-rc' | sort -V -r | head -n1)
- 
--SHA256=$(nix-prefetch-url --quiet --unpack https://github.com/linkerd/linkerd2/archive/refs/tags/stable-${VERSION}.tar.gz)
-+SHA256=$(nix-prefetch-url --quiet --unpack https://github.com/linkerd/linkerd2/archive/refs/tags/version-${VERSION}.tar.gz)
- 
- setKV () {
-   sed -i "s|$1 = \".*\"|$1 = \"${2:-}\"|" ./default.nix
+GitHub: https://github.com/NixOS/nixpkgs/issues/605171
