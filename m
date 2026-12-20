@@ -1,28 +1,25 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "phenric26" <phenric26@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust platform: cross-compilation correct libs for build platform linking
-Date: Tue, 24 Nov 2026 03:07:03 +0000
-Message-ID: <592304.rc4675021258@nixpkgs.nixlore.dev>
-In-Reply-To: <592304.patch.f651db53c884@nixpkgs.nixlore.dev>
-References: <592304@nixpkgs.nixlore.dev> <592304.patch.f651db53c884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-podman-exporter: 2.0.0 -> 2.1.0
+Date: Sun, 20 Dec 2026 03:13:47 +0000
+Message-ID: <604917.r6427974249@nixpkgs.nixlore.dev>
+In-Reply-To: <604917@nixpkgs.nixlore.dev>
+References: <604917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592304#discussion_r4675021258
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604917#pullrequestreview-6427974249
+X-GitHub-Login: phenric26
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261124030703.n9zXtab1uOuEus0XqsozJCC9mCeEY_CmpAhgCHYjwyo@z>
+Message-ID: <20261220031347.g4NuLVei7BDOrUihxS73FL1HeF_nZRAdsYEgCv7853s@z>
 
-> diff --git a/pkgs/build-support/rust/hooks/cargo-setup-hook.sh b/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
-> @@ -158,6 +158,16 @@ cargoSetupBuildJobs() {
-> [...]
-> +# build dependencies and proc macros can probe libraries for the Nix host.
-> +cargoSetupPkgConfig() {
-> +  if [[ -n "${PKG_CONFIG_FOR_BUILD-}" && ! -v HOST_PKG_CONFIG ]]; then
-> +    export HOST_PKG_CONFIG="$PKG_CONFIG_FOR_BUILD"
-> +  fi
-> +}
-> +
-> +postHooks+=(cargoSetupPkgConfig)
+Approved.
 
-Please put this in a hook array that makes sense
+Tested locally with `nixpkgs-review` on `x86_64-linux` (NixOS, `sandbox = true`):
+  
+- `prometheus-podman-exporter` builds cleanly.
+- Verified `prometheus-podman-exporter --version` outputs `version=2.1.0`.
+  
+LGTM!
+
+Reviewed-by: phenric26 <phenric26@users.noreply.github.com>
