@@ -1,85 +1,27 @@
-From: "snue" <snue@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdata: 2.12.3 -> 2.13.1
-Date: Sun, 20 Dec 2026 11:17:06 +0000
-Message-ID: <590575.c7885672043@nixpkgs.nixlore.dev>
-In-Reply-To: <590575@nixpkgs.nixlore.dev>
-References: <590575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcap-cli: add passthru.tests.full
+Date: Sun, 20 Dec 2026 11:18:02 +0000
+Message-ID: <560711.rc4992678867@nixpkgs.nixlore.dev>
+In-Reply-To: <560711.patch.63f6580ea2ff@nixpkgs.nixlore.dev>
+References: <560711@nixpkgs.nixlore.dev> <560711.patch.63f6580ea2ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590575#issuecomment-7885672043
-X-GitHub-Login: snue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560711#discussion_r4992678867
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/mc/mcap-cli/package.nix b/pkgs/by-name/mc/mcap-cli/package.nix
+> @@ -70,12 +70,38 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +      sparseCheckout = [
+> +        "go/ros/testdata"
+> +        "testdata/bags"
+> +        "testdata/db3"
+> +        "tests/conformance/data"
+> +      ];
+> +      fetchLFS = true;
+> +      hash = "sha256-lhErIL0hW/XFo8WWTtAc0LewtFFDzX8QvdKksngk2Ow=";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 590575 --tests`
-Commit: `69c59cddb2b5e976ac8e7aba318a2e138fe2f478`
-
----
-### `x86_64-linux`
-
-  ⏩ 3 packages marked as broken and skipped:
-
-- nixos-install-tools.tests.nixos-tests.bcachefsEncryptedRcKernel
-- nixos-install-tools.tests.nixos-tests.switchFromByAttrToFlake
-- nixos-install-tools.tests.nixos-tests.switchToByAttr
-
-  ⏩ 44 packages blacklisted:
-
-- nixos-install-tools
-- nixos-install-tools.tests.nixos-install-help
-- nixos-install-tools.tests.nixos-tests.bcachefsEncrypted
-- nixos-install-tools.tests.nixos-tests.bcachefsEncryptedLatestKernel
-- nixos-install-tools.tests.nixos-tests.bcache
-- nixos-install-tools.tests.nixos-tests.bcachefsSimple
-- nixos-install-tools.tests.nixos-tests.bcachefsMulti
-- nixos-install-tools.tests.nixos-tests.btrfsSimple
-- nixos-install-tools.tests.nixos-tests.btrfsSubvolDefault
-- nixos-install-tools.tests.nixos-tests.btrfsSubvolEscape
-- nixos-install-tools.tests.nixos-tests.btrfsSubvols
-- nixos-install-tools.tests.nixos-tests.clevisBcachefs
-- nixos-install-tools.tests.nixos-tests.clevisLuks
-- nixos-install-tools.tests.nixos-tests.clevisBcachefsFallback
-- nixos-install-tools.tests.nixos-tests.clevisLuksAskpassFallback
-- nixos-install-tools.tests.nixos-tests.clevisLuksAskpass
-- nixos-install-tools.tests.nixos-tests.clevisLuksFallback
-- nixos-install-tools.tests.nixos-tests.clevisZfs
-- nixos-install-tools.tests.nixos-tests.clevisZfsFallback
-- nixos-install-tools.tests.nixos-tests.clevisZfsParentDatasetFallback
-- nixos-install-tools.tests.nixos-tests.clevisZfsParentDataset
-- nixos-install-tools.tests.nixos-tests.luksroot
-- nixos-install-tools.tests.nixos-tests.fullDiskEncryption
-- nixos-install-tools.tests.nixos-tests.grubCryptodiskLegacyBios
-- nixos-install-tools.tests.nixos-tests.encryptedFSWithKeyfile
-- nixos-install-tools.tests.nixos-tests.gptAutoRoot
-- nixos-install-tools.tests.nixos-tests.separateBoot
-- nixos-install-tools.tests.nixos-tests.luksroot-format1
-- nixos-install-tools.tests.nixos-tests.luksroot-format2
-- nixos-install-tools.tests.nixos-tests.lvm
-- nixos-install-tools.tests.nixos-tests.simpleLabels
-- nixos-install-tools.tests.nixos-tests.separateBootZfs
-- nixos-install-tools.tests.nixos-tests.simple
-- nixos-install-tools.tests.nixos-tests.separateBootFat
-- nixos-install-tools.tests.nixos-tests.simpleSpecialised
-- nixos-install-tools.tests.nixos-tests.simpleUefiGrub
-- nixos-install-tools.tests.nixos-tests.simpleProvided
-- nixos-install-tools.tests.nixos-tests.stratisRoot
-- nixos-install-tools.tests.nixos-tests.simpleUefiSystemdBoot
-- nixos-install-tools.tests.nixos-tests.simpleUefiGrubSpecialisation
-- tests.nixos-functions.nixos-test
-- nixos-install-tools.tests.nixos-tests.switchToFlake
-- nixos-install-tools.tests.nixos-tests.zfsroot
-- nixos-install-tools.tests.nixos-tests.swraid
-
-  ❌ 2 packages failed to build:
-
-- netdataCloud
-- netdata.tests.netdata (netdataCloud.tests.netdata)
-
-  ✅ 1 package built:
-
-- netdata
+Why not always `fetchLFS`, and then maintain only a single `hash`?
