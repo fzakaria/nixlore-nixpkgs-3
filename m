@@ -1,17 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-podcasts: 25.3 -> 26.0
-Date: Sun, 20 Dec 2026 00:56:16 +0000
-Message-ID: <604619.r6427427409@nixpkgs.nixlore.dev>
-In-Reply-To: <604619@nixpkgs.nixlore.dev>
-References: <604619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_awscc: 1.111.0 -> 1.112.0
+Date: Sun, 20 Dec 2026 00:56:20 +0000
+Message-ID: <600630.merged.1797728180@nixpkgs.nixlore.dev>
+In-Reply-To: <600630@nixpkgs.nixlore.dev>
+References: <600630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604619#pullrequestreview-6427427409
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600630
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not super happy about us pulling in an ancient vendored aws-lc with version 26.0: https://gitlab.gnome.org/World/podcasts/-/blob/26.0/Cargo.lock?ref_type=tags#L340. FWICT, the aws-lc version used there is old enough that we cannot devendor it via https://github.com/NixOS/nixpkgs/pull/537108.
-
-Otherwise LGTM
+Merged into master as 327de100c2ffecd104e3000383d81206763f52f5.
