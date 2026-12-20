@@ -1,15 +1,21 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "vpayno" <vpayno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grocy: 4.7.1 -> 4.8.0
-Date: Sun, 20 Dec 2026 02:42:37 +0000
-Message-ID: <604313.c7879185230@nixpkgs.nixlore.dev>
-In-Reply-To: <604313@nixpkgs.nixlore.dev>
-References: <604313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.lkrg: install module through modules_install
+Date: Sun, 20 Dec 2026 02:17:24 +0000
+Message-ID: <604881.c7878873328@nixpkgs.nixlore.dev>
+In-Reply-To: <604881@nixpkgs.nixlore.dev>
+References: <604881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604313#issuecomment-7879185230
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604881#issuecomment-7878873328
+X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220021724.9AvMQquWwC9hP-rvL0-_gvuc71PyX4E_hfRd-HdaRIs@z>
 
-oh wow for some reason I thought I was a maintainer! haha
+7.3 aarch64 & x86_64 have always been broken
+
+- https://hydra.nixos.org/job/nixos/release-26.11/nixpkgs.linuxKernel.packages.linux_7_3.lkrg.aarch64-linux/all
+- https://hydra.nixos.org/job/nixos/release-26.11/nixpkgs.linuxKernel.packages.linux_7_3.lkrg.x86_64-linux/all
+- https://hydra.nixos.org/job/nixos/release-26.11/nixpkgs.linuxKernel.packages.linux_xanmod_latest.lkrg.x86_64-linux/all
+- https://hydra.nixos.org/job/nixos/release-26.11/nixpkgs.linuxKernel.packages.linux_xanmod_latest.lkrg.x86_64-linux/all
