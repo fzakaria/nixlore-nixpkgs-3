@@ -1,19 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.hpuefi-mod: install module through modules_install
-Date: Sun, 20 Dec 2026 06:38:27 +0000
-Message-ID: <604948.r6428772001@nixpkgs.nixlore.dev>
-In-Reply-To: <604948@nixpkgs.nixlore.dev>
-References: <604948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.localthings: 0.41.0 -> 0.42.0
+Date: Sun, 20 Dec 2026 06:41:50 +0000
+Message-ID: <604878.c7882056140@nixpkgs.nixlore.dev>
+In-Reply-To: <604878@nixpkgs.nixlore.dev>
+References: <604878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604948#pullrequestreview-6428772001
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604878#issuecomment-7882056140
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Lgtm. If you're interested in maintaining this package, feel free to add a commit doing so, otherwise will merge in a little while.
-
-Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>
+Why draft?
