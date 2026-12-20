@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "qrzbing" <qrzbing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: sort the meson options, enable strictDeps
-Date: Sun, 20 Dec 2026 16:12:55 +0000
-Message-ID: <594846.c7890057935@nixpkgs.nixlore.dev>
-In-Reply-To: <594846@nixpkgs.nixlore.dev>
-References: <594846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] officecli: 1.0.164 -> 1.0.165
+Date: Sun, 20 Dec 2026 16:13:30 +0000
+Message-ID: <605106.c7890067083@nixpkgs.nixlore.dev>
+In-Reply-To: <605106@nixpkgs.nixlore.dev>
+References: <605106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594846#issuecomment-7890057935
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605106#issuecomment-7890067083
+X-GitHub-Login: qrzbing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very minor cleanups if you're OK with them and we can send this.
+@NixOS/nixpkgs-merge-bot merge
