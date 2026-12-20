@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
+Subject: Re: [PATCH 0/1] python3Packages.azure-servicebus: 7.14.3 -> 7.15.0
 Date: Sun, 20 Dec 2026 22:07:55 +0000
-Message-ID: <520196.c7895497106@nixpkgs.nixlore.dev>
-In-Reply-To: <520196@nixpkgs.nixlore.dev>
-References: <520196@nixpkgs.nixlore.dev>
+Message-ID: <586301.c7895497198@nixpkgs.nixlore.dev>
+In-Reply-To: <586301@nixpkgs.nixlore.dev>
+References: <586301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#issuecomment-7895497106
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586301#issuecomment-7895497198
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@doronbehar](https://github.com/doronbehar), do you know what tests he's talking about?
-
-No.
+- superseded by #583840
