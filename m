@@ -1,47 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Limosine" <Limosine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] music-assistant-desktop: 0.8.2 -> 0.8.3
-Date: Sun, 20 Dec 2026 14:28:33 +0000
-Message-ID: <605078.patch.3e2cb3f3b1dd@nixpkgs.nixlore.dev>
-In-Reply-To: <605078@nixpkgs.nixlore.dev>
-References: <605078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-tuwunel: 2.1.0 -> 2.1.1
+Date: Sun, 20 Dec 2026 14:33:14 +0000
+Message-ID: <603276.r6430714269@nixpkgs.nixlore.dev>
+In-Reply-To: <603276@nixpkgs.nixlore.dev>
+References: <603276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605078/commits/3e2cb3f3b1ddeb7b5c8809d76e768ab0cb5e2deb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603276#pullrequestreview-6430714269
+X-GitHub-Login: Limosine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mu/music-assistant-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/mu/music-assistant-desktop/package.nix b/pkgs/by-name/mu/music-assistant-desktop/package.nix
-index 76c804859d71..efe83ad15eb1 100644
---- a/pkgs/by-name/mu/music-assistant-desktop/package.nix
-+++ b/pkgs/by-name/mu/music-assistant-desktop/package.nix
-@@ -33,13 +33,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "music-assistant-desktop";
--  version = "0.8.2";
-+  version = "0.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "music-assistant";
-     repo = "desktop-app";
-     tag = finalAttrs.version;
--    hash = "sha256-tFDQxmH3Gg7Tmwkj7nzf507r/woFGB7o78RX+mGYWis=";
-+    hash = "sha256-ywweRmC8k/rulkVXZPu2i9O0QxLvapljSCqXgKxjBFg=";
-   };
- 
-   patches = [
-@@ -59,7 +59,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   cargoRoot = "src-tauri";
-   buildAndTestSubdir = finalAttrs.cargoRoot;
- 
--  cargoHash = "sha256-2pLvJc8+Voikk8h03ybi6QGbC4NaKhzp/PTW4BSX+mQ=";
-+  cargoHash = "sha256-f2CfX+AkzLFeY/ij4bA5r9CLnLbmtl9UqSeW5idWgLM=";
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = finalAttrs.src + "/yarn.lock";
+Tested sync v2/v3, ran the nixos tests for x86_64-linux and deployed on x86_64-linux.
+
+Reviewed-by: Limosine <Limosine@users.noreply.github.com>
