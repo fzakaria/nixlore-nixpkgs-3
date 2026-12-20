@@ -1,15 +1,38 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bulwark-plugins.spam-score: 1.0.0 -> 1.2.0
-Date: Sun, 20 Dec 2026 10:32:23 +0000
-Message-ID: <605016.closed.1797762743@nixpkgs.nixlore.dev>
-In-Reply-To: <605016@nixpkgs.nixlore.dev>
-References: <605016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] redisinsight: 3.6.0 -> 3.12.0
+Date: Sun, 20 Dec 2026 10:32:47 +0000
+Message-ID: <553443.r6429674395@nixpkgs.nixlore.dev>
+In-Reply-To: <553443@nixpkgs.nixlore.dev>
+References: <553443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605016
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553443#pullrequestreview-6429674395
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 553443`
+Commit: `f0f1bb99fd9066062e12ccf35227a1647ea4412f`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- redisinsight
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- redisinsight
+
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
