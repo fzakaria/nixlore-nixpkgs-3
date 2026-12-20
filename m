@@ -1,39 +1,18 @@
-From: "Aiden Schembri" <aidsch0605@outlook.com>
+From: "Irgendeinwer" <Irgendeinwer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] proton-vp-cli: 1.1.2 -> 1.2.0
-Date: Sun, 20 Dec 2026 08:25:51 +0000
-Message-ID: <604978.patch.1b325f556509@nixpkgs.nixlore.dev>
-In-Reply-To: <604978@nixpkgs.nixlore.dev>
-References: <604978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dms: 1.9.0 -> 1.9.1
+Date: Sun, 20 Dec 2026 08:24:51 +0000
+Message-ID: <599701.c7883328400@nixpkgs.nixlore.dev>
+In-Reply-To: <599701@nixpkgs.nixlore.dev>
+References: <599701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604978/commits/1b325f5565092cbf361233d7889073c6b6b6f95f
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599701#issuecomment-7883328400
+X-GitHub-Login: Irgendeinwer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220082451.Y8DtDAtv2B28z3Mw2_C5K0qP5h78tAiZ7m3s-knCyiQ@z>
 
----
- pkgs/by-name/pr/proton-vpn-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I'm guessing the backported is just waiting on #602279 being backported. Or we could just adjust this pr accordingly so that it's backported
 
-diff --git a/pkgs/by-name/pr/proton-vpn-cli/package.nix b/pkgs/by-name/pr/proton-vpn-cli/package.nix
-index e3b21c5fcbad..3ab2bee1592d 100644
---- a/pkgs/by-name/pr/proton-vpn-cli/package.nix
-+++ b/pkgs/by-name/pr/proton-vpn-cli/package.nix
-@@ -9,14 +9,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "proton-vpn-cli";
--  version = "1.1.2";
-+  version = "1.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ProtonVPN";
-     repo = "proton-vpn-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-sfISii4UJPx639rJBOkiX4sv+NQmY0zqw1om2tfOb6A=";
-+    hash = "sha256-WQPkApfN/ydVBg/RSmwQLBjemJnARSFgFHufcXR6LYI=";
-   };
- 
-   nativeBuildInputs = [
+@ilyagr The automatic backport failed because [the previous PR](https://github.com/NixOS/nixpkgs/pull/602279) isn't on the release branch yet. You can either wait for it to be merged and retry the backport (just add the label), or you can cherry-pick both bump commits and open a new BP PR yourself.
