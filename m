@@ -1,40 +1,27 @@
-From: "Kasifrasi" <Kasifrasi@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] readest: 0.12.20 -> 0.12.26
-Date: Sun, 20 Dec 2026 01:29:10 +0000
-Message-ID: <604890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.docling-slim: 2.145.0 -> 2.159.1
+Date: Sun, 20 Dec 2026 18:31:29 +0000
+Message-ID: <605155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604890
-X-GitHub-Login: Kasifrasi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605155
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220012910.J-da3Lj5t6DF5SMmk4GaallXisN8-wIBEKI2MQGBiG4@z>
-
-readest: 0.12.20 -> 0.12.26
-
-https://github.com/readest/readest/releases/tag/v0.12.26
-
-### CEF bundle and OpenGL
-
-- Keep only `en-US.pak` in Readest’s CEF bundle, as [suggested by @eljamm in #574874](https://github.com/NixOS/nixpkgs/pull/574874#discussion_r4375275808). This reduces the CEF locale directory from 49 MiB to 572 KiB.
-- Remove `libGL` and the graphics driver directory from the wrapper’s `LD_LIBRARY_PATH` and drop `autoAddDriverRunpath`. `libcef.so` already finds `libGL` through its own RUNPATH, and `libGLX.so` has the driver directory in its RUNPATH. The wrapper still provides `libpulseaudio`.
-
-### Tauri
-
-Tauri picks the Turso plugin as Readest’s frontend. [pnpm 11.29.1 (#604673)](https://github.com/NixOS/nixpkgs/pull/604673) makes this visible because `pnpm list` now returns only the local project. Readest’s own HTTP, log and updater plugins also use newer JavaScript minor versions than the Rust versions pinned in `Cargo.cef.lock`.
+Message-ID: <20261220183129.k-noC-CBkIEsZ-9BvgfaQ75Fooe0PimJCEwWxNl2Cb4@z>
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -59,5 +46,5 @@ Tauri picks the Turso plugin as Readest’s frontend. [pnpm 11.29.1 (#604673)](h
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604890
-base-commit: 086bdaf7401885c52ed218034ddbbc7621121a27
+GitHub: https://github.com/NixOS/nixpkgs/pull/605155
+base-commit: e1608d2c327195d7c0ac955438cbf6f92ce9410f
