@@ -1,27 +1,15 @@
-From: "haansn08" <haansn08@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weavon: init at 0.3.1
-Date: Sun, 20 Dec 2026 08:38:12 +0000
-Message-ID: <602159.rc4992115478@nixpkgs.nixlore.dev>
-In-Reply-To: <602159.rc4916159557@nixpkgs.nixlore.dev>
-References: <602159@nixpkgs.nixlore.dev> <602159.rc4916159557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virt-manager: fix Wayland app_id by setting sys.argv[0]
+Date: Sun, 20 Dec 2026 08:38:53 +0000
+Message-ID: <604805.c7883508216@nixpkgs.nixlore.dev>
+In-Reply-To: <604805@nixpkgs.nixlore.dev>
+References: <604805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602159#discussion_r4992115478
-X-GitHub-Login: haansn08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604805#issuecomment-7883508216
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/we/weavon/package.nix b/pkgs/by-name/we/weavon/package.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +  cargoHash = "sha256-bN9hqzqZ2B6GrTUAe1hleY52cZIOqv6JtAU8wveXlNE=";
-> +
-> +  cargoBuildFlags = [
-> +    "--package"
-> +    "weavon-cli"
-> +  ];
-> +
-> +  cargoTestFlags = finalAttrs.cargoBuildFlags ++ [
-
-We don't necessarily have to restrict tests to `--package weavon-cli`, but enabling all test would add more complexity to the package.nix.
+Can you wrap the git commit message body at 72 chars please? (Currently the whole body/paragraph is one single line.)
