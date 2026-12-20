@@ -1,15 +1,18 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "Irgendeinwer" <Irgendeinwer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.proton-vpn-api-core: 6.3.0 -> 7.0.0
-Date: Sun, 20 Dec 2026 08:27:01 +0000
-Message-ID: <604910.closed.1797755221@nixpkgs.nixlore.dev>
-In-Reply-To: <604910@nixpkgs.nixlore.dev>
-References: <604910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dms: 1.9.0 -> 1.9.1
+Date: Sun, 20 Dec 2026 08:24:51 +0000
+Message-ID: <599701.c7883328400@nixpkgs.nixlore.dev>
+In-Reply-To: <599701@nixpkgs.nixlore.dev>
+References: <599701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604910
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599701#issuecomment-7883328400
+X-GitHub-Login: Irgendeinwer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220082451.i6hevVVDRsYl10YzRfqccxw3x16gEleccWcHdSokwHU@z>
 
-Closed without merging.
+> I'm guessing the backported is just waiting on #602279 being backported. Or we could just adjust this pr accordingly so that it's backported
+
+@ilyagr Yes, the automatic backport failed because https://github.com/NixOS/nixpkgs/pull/602279 isn't on the release branch yet. You can either wait for it to be merged and retry the backport (just add the label), or you can cherry-pick both bump commits and open a new BP PR yourself.
