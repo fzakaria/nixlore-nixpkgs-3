@@ -1,28 +1,29 @@
-From: "Kasifrasi" <Kasifrasi@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] readest: 0.12.20 -> 0.12.26
-Date: Sun, 20 Dec 2026 01:42:21 +0000
-Message-ID: <604890.c7878436339@nixpkgs.nixlore.dev>
-In-Reply-To: <604890@nixpkgs.nixlore.dev>
-References: <604890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrgb: fix autostart path for xdg-autostart file
+Date: Sun, 20 Dec 2026 11:58:46 +0000
+Message-ID: <604378.rc4992837791@nixpkgs.nixlore.dev>
+In-Reply-To: <604378.patch.dca188349698@nixpkgs.nixlore.dev>
+References: <604378@nixpkgs.nixlore.dev> <604378.patch.dca188349698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604890#issuecomment-7878436339
-X-GitHub-Login: Kasifrasi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604378#discussion_r4992837791
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220014221.14KCmhTrVsKz0gV4Fej8bL_C1_VdybS6JAHRNRhHiqs@z>
+Message-ID: <20261220115846.f2UUYwpgX1P9XkXeItHz_OOnZGOmXFU05YWVXM8SSCI@z>
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/op/openrgb/package.nix b/pkgs/by-name/op/openrgb/package.nix
+> @@ -86,6 +89,11 @@ stdenv.mkDerivation (finalAttrs: {
+>      "QT_TOOL.lrelease.binary=${lib.getDev qt6Packages.qttools}/bin/lrelease"
+>    ];
+>  
+> +  # fix the autostart path to point to the wrapped binary instead of the original binary
+> +  preFixup = ''
+> +    qtWrapperArgs+=(--set-default OPENRGB_AUTOSTART_EXE "$out/bin/openrgb")
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+So: The generated ~/.config/autostart/OpenRGB.desktop will contain a store path. After an update or GC it can point at an old/deleted path; the app rewrites it when the new version runs, but autostart can break in between.
 
-Command: `nixpkgs-review pr 604890`
-Commit: `0da169e3c73a0931233b43491d05ef92b0f9334d`
+Can we just set  OPENRGB_AUTOSTART_EXE=openrgb instead?
 
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- readest
+Nextcloud-client has a similar patch. https://github.com/NixOS/nixpkgs/blob/4808036785c0fbdd178f11a6c381a90ec2bdda18/pkgs/by-name/ne/nextcloud-client/0001-When-creating-the-autostart-entry-do-not-use-an-abso.patch
