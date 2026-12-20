@@ -1,30 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nirimod: 0-unstable-2026-11-13 -> 0-unstable-2026-12-10
-Date: Sun, 20 Dec 2026 13:27:32 +0000
-Message-ID: <604999.c7887543777@nixpkgs.nixlore.dev>
-In-Reply-To: <604999@nixpkgs.nixlore.dev>
-References: <604999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: add LOCALE_ARCHIVE to UNSECURE_ENVVARS
+Date: Sun, 20 Dec 2026 13:27:53 +0000
+Message-ID: <604526.c7887548675@nixpkgs.nixlore.dev>
+In-Reply-To: <604526@nixpkgs.nixlore.dev>
+References: <604526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604999#issuecomment-7887543777
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604526#issuecomment-7887548675
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sophronesis wants to merge this PR.
+Apologies if I missed something, I haven't followed your discussions about suid in Matrix closely, but unless I'm mistaken, I don't think this fixes the problem for our security wrappers though, no? They're linked against musl, not glibc, so Skye's original proposal to do this in the C code was the correct call in my understanding.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: sophronesis is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: sophronesis is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+That being said, this patch already uses `__libc_secure_getenv` which is defined as
+```c
+char *
+__libc_secure_getenv (const char *name)
+{
+  return __libc_enable_secure ? NULL : getenv (name);
+}
+```
+Quick experiment shows that this should already be enough to return NULL, at least in the patch above:
+```c
+#define _GNU_SOURCE
+#include <stdio.h>
+#include <stdlib.h>
+int main(void) {
+    char *x = secure_getenv("FOO");
+    printf("foo: %s", x);
+    return 0;
+}
+```
+```
+$ gcc test.c -o test
+$ ./test 
+$ env GLIBC_TUNABLES=glibc.rtld.enable_secure=1 FOO=abc ./test 
+foo: (null)
+$ env FOO=abc ./test
+foo: abc
+```
