@@ -1,60 +1,45 @@
-From: "Gabriel Matozo" <69991354+GabrielMatozo@users.noreply.github.com>
+From: "Gabriel Matozo" <gabrielmatozoo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] gronx: 0.4.0 -> 0.4.1
-Date: Sun, 20 Dec 2026 13:43:52 +0000
-Message-ID: <605067.patch.e9039f002c16@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] gronx: enable __structuredAttrs and drop unreachable maintainer email
+Date: Sun, 20 Dec 2026 13:43:53 +0000
+Message-ID: <605067.patch.f2ba5ab4f38a@nixpkgs.nixlore.dev>
 In-Reply-To: <605067@nixpkgs.nixlore.dev>
 References: <605067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605067/commits/e9039f002c16cd168e7c5670e761bf9d3bcbf3b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605067/commits/f2ba5ab4f38ab7dc76f1b1283a024daf9f4f04c0
 X-GitHub-Login: GabrielMatozo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220134352.GLjq_5zjmiNakjj2aJOc1zEW1tWMQs5enUe8EOHk73Q@z>
+Message-ID: <20261220134353.BjF8NvpVXe9HTHaCPCi7hADXh03XdPMOfaoKHYqAu5Y@z>
 
-Update to the bug-fix release, which also enables the completions and man features so the installed completions/man page match the binary.
 ---
- pkgs/by-name/gr/gronx/Cargo.lock  | 2 +-
- pkgs/by-name/gr/gronx/package.nix | 6 ++++--
- 2 files changed, 5 insertions(+), 3 deletions(-)
+ maintainers/maintainer-list.nix   | 1 -
+ pkgs/by-name/gr/gronx/package.nix | 2 ++
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/gr/gronx/Cargo.lock b/pkgs/by-name/gr/gronx/Cargo.lock
-index 0bfe9540bbca..6d7dabe619c8 100644
---- a/pkgs/by-name/gr/gronx/Cargo.lock
-+++ b/pkgs/by-name/gr/gronx/Cargo.lock
-@@ -199,7 +199,7 @@ dependencies = [
- 
- [[package]]
- name = "gronx"
--version = "0.4.0"
-+version = "0.4.1"
- dependencies = [
-  "clap",
-  "clap_complete",
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 30bbcf630825..edd3c8e8b61b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10403,7 +10403,6 @@
+     name = "Gabriel Maguire";
+   };
+   GabrielMatozo = {
+-    email = "gabrielmatozo@users.noreply.github.com";
+     github = "GabrielMatozo";
+     githubId = 69991354;
+     name = "Gabriel Matozo";
 diff --git a/pkgs/by-name/gr/gronx/package.nix b/pkgs/by-name/gr/gronx/package.nix
-index 27c4262af198..3ae4520c2268 100644
+index 3ae4520c2268..45e3432407fb 100644
 --- a/pkgs/by-name/gr/gronx/package.nix
 +++ b/pkgs/by-name/gr/gronx/package.nix
-@@ -7,17 +7,19 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
+@@ -9,6 +9,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
    pname = "gronx";
--  version = "0.4.0";
-+  version = "0.4.1";
+   version = "0.4.1";
  
++  __structuredAttrs = true;
++
    src = fetchFromGitHub {
      owner = "GabrielMatozo";
      repo = "gronx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7oVS/qnSL5ujgEpqwn5GaN4eBTrKPfrSHopwuTEYLOc=";
-+    hash = "sha256-/cmGjeDiYdTmPs38+P+tN4gDrFYMiFTNc/L2n73pCdc=";
-   };
- 
-   cargoLock.lockFile = ./Cargo.lock;
- 
-+  buildFeatures = [ "completions" "man" ];
-+
-   nativeBuildInputs = [ installShellFiles ];
- 
-   postInstall = ''
