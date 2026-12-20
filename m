@@ -1,27 +1,15 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
-Date: Sun, 20 Dec 2026 12:10:57 +0000
-Message-ID: <520196.rc4992879698@nixpkgs.nixlore.dev>
-In-Reply-To: <520196.rc4992742775@nixpkgs.nixlore.dev>
-References: <520196@nixpkgs.nixlore.dev> <520196.rc4992742775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: link Cargo.lock from finalAttrs
+Date: Sun, 20 Dec 2026 12:11:07 +0000
+Message-ID: <604845.merged.1797768667@nixpkgs.nixlore.dev>
+In-Reply-To: <604845@nixpkgs.nixlore.dev>
+References: <604845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4992879698
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604845
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
-> @@ -0,0 +1,135 @@
-> [...]
-> +  # this dashboard appears if you write resurrector dashboard
-> +  npmDeps = fetchNpmDeps {
-> +    inherit (finalAttrs) src;
-> +    sourceRoot = "${finalAttrs.src.name}/${finalAttrs.npmRoot}";
-> +    hash = "sha256-n1oPgRiC5UKeFVZQVh6l1x5CqUXf5PqmI1yUpA+yziY=";
-> +  };
-> +
-> +  npmRoot = "resurrector/dashboard/app";
-
-Thanks.
+Merged into master as ad05d8c18dc407343bc23d365231df4b88c34cdd.
