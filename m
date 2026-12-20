@@ -1,52 +1,31 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "rntpts" <git@rntpts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] devpod{,-desktop}: enable structuredAttrs
-Date: Sun, 20 Dec 2026 23:58:32 +0000
-Message-ID: <605266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] devpod: enable structuredAttrs
+Date: Sun, 20 Dec 2026 23:58:33 +0000
+Message-ID: <605266.patch.0cc611d105ef@nixpkgs.nixlore.dev>
+In-Reply-To: <605266@nixpkgs.nixlore.dev>
+References: <605266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605266/commits/0cc611d105ef64d2a35aa93ea1d42a2f3818be35
 X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no change in CA hashes for `devpod`
-`devpod-desktop` differs in store path and the order of some embedded hashes compared to the `devpod` commit
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605266
-base-commit: 25c19369144508eebc5202b81812c6570b359993
+ pkgs/development/tools/devpod/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/tools/devpod/default.nix b/pkgs/development/tools/devpod/default.nix
+index 4f80ecb18eb0..6502eef88d06 100644
+--- a/pkgs/development/tools/devpod/default.nix
++++ b/pkgs/development/tools/devpod/default.nix
+@@ -47,6 +47,8 @@ let
+     pname = "devpod";
+     inherit version src meta;
+ 
++    __structuredAttrs = true;
++
+     vendorHash = null;
+ 
+     env.CGO_ENABLED = 0;
