@@ -1,54 +1,34 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zed-editor: avoid pulling livekit-libwebrtc.dev into the runtime closure
-Date: Sun, 20 Dec 2026 08:43:58 +0000
-Message-ID: <604983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zed-editor: avoid pulling livekit-libwebrtc.dev into the runtime closure
+Date: Sun, 20 Dec 2026 08:43:59 +0000
+Message-ID: <604983.patch.dd6e1df1ac85@nixpkgs.nixlore.dev>
+In-Reply-To: <604983@nixpkgs.nixlore.dev>
+References: <604983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604983/commits/dd6e1df1ac85314de84988681a0b8c035e70e888
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220084358.Ze76Wh_yDVWQYHGPS225PvJXB_p3LqPvlmqhf9E9BVk@z>
-
-Resolves: https://github.com/NixOS/nixpkgs/issues/604839
-
-We could also add a `disallowedReference` as mentioned in the issue, but for now I stayed away from defining that to try and reduce the extra syntax on the file, but if you want me to add it I will.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage]. (Currently running: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/50603424100)
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261220084359.SLT-n5wwKgsDjhSQdB259hd6FKU631UYqMbiJGrsD04@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604983
-base-commit: f18513c08710009146930c6f2b5b1da1f0142606
+ pkgs/by-name/ze/zed-editor/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
+index 6a7303b88dbb..ce58d6dd933d 100644
+--- a/pkgs/by-name/ze/zed-editor/package.nix
++++ b/pkgs/by-name/ze/zed-editor/package.nix
+@@ -133,8 +133,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail '$CARGO_ABOUT_VERSION' '${cargo-about.version}'
+   ''
+   + lib.optionalString stdenv.hostPlatform.isLinux ''
++    # Link directly to the runtime output to avoid retaining livekit-libwebrtc.dev in RUNPATH.
+     # webrtc-sys expects glib headers to be in the sysroot, so we have to point it in the right direction
+     substituteInPlace $cargoDepsCopy/*/webrtc-sys-*/build.rs \
++      --replace-fail 'webrtc_dir.join("lib")' 'Path::new("${lib.getLib livekit-libwebrtc}/lib")' \
+       --replace-fail 'builder.include(&glib_path);' 'builder.include("${lib.getInclude glib}/include/glib-2.0");' \
+       --replace-fail 'builder.include(&glib_path_config);' 'builder.include("${lib.getLib glib}/lib/glib-2.0/include");'
+   '';
