@@ -1,79 +1,59 @@
-From: "Sergey" <merdedok@gmail.com>
+From: "Flesxka" <Flesxka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jextract: 0-unstable-2025-11-12 -> 0-unstable-2026-10-14
-Date: Sun, 20 Dec 2026 19:35:10 +0000
-Message-ID: <605179.patch.b4bc13cddd42@nixpkgs.nixlore.dev>
-In-Reply-To: <605179@nixpkgs.nixlore.dev>
-References: <605179@nixpkgs.nixlore.dev>
+Subject: calamares: internet requirement check fails on https://cache.nixos.org/ despite working network (curl and ping succeed)
+Date: Sun, 20 Dec 2026 19:34:42 +0000
+Message-ID: <605178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605179/commits/b4bc13cddd42adf00adb0d87d04400f79afbe9ed
-X-GitHub-Login: Merded
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/605178
+X-GitHub-Login: Flesxka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220193442.981B4NsHbu0acSQmCGCrt9UhEKymWZZfsEz6Bj_bhtc@z>
+
+### Description
+During NixOS installation from the graphical Live ISO, Calamares fails the `internet` requirement check on the Welcome screen with:
+> `The system is not connected to the Internet.`
+
+However, network connectivity, DNS, and HTTPS access to `https://cache.nixos.org/` all work fine from the terminal in the same Live session.
+
+### Environment
+- **Calamares version:** `3.4.2`
+- **Qt version:** `6.12.1`
+- **Extensions package:** `calamares-nixos-extensions-0.3.23`
+- **NixOS ISO:** `nixos-graphical-26.11.2683.1a164748c5d5-x86_64-linux.iso`
+
+### Steps to Reproduce
+1. Boot the NixOS graphical Live ISO.
+2. Connect to the network (in my case, wired Ethernet `Wired connection 1` became active after Wi-Fi disconnected).
+3. Launch the NixOS Installer (Calamares).
+4. Even after restarting Calamares (`sudo -E calamares -d`), the Welcome screen reports `internet` as `not-satisfied`.
+
+### Actual Behavior / Logs
+Debug output from `sudo -E calamares -d` shows the check targeting `https://cache.nixos.org/` failing:
+```text
+Got 5 requirement results from "welcome"
+All requirements have been checked.
+RequirementsModel::describe() const
+Requirements model has 6 items
+.. requirement 0 "storage" satisfied? true mandatory? true
+.. requirement 1 "ram" satisfied? true mandatory? true
+.. requirement 2 "power" satisfied? true mandatory? false
+.. requirement 3 "internet" satisfied? false mandatory? true
+.. requirement 4 "screen" satisfied? true mandatory? false
+.. requirement 5 "partitions" satisfied? true mandatory? true
+CheckerContainer::requirementsComplete(bool)
+Requirements not satisfied 6 entries:
+.. 3 "internet" not-satisfied mandatory? true
+```
+
+Meanwhile, from Konsole in the same session:
+- `ping -c 3 nixos.org` succeeds (0% packet loss, ~61 ms avg).
+- `ping -c 3 1.1.1.1` succeeds (0% packet loss, ~48 ms avg).
+- `curl -v https://cache.nixos.org/` successfully connects over TLS (port 443) and returns the full HTML page.
+
+### Workaround
+Copying `/nix/store/...-calamares-nixos-extensions-0.3.23/etc/calamares` to `/tmp/calamares`, removing `- internet` from `modules/welcome.conf`, symlinking `qml/` and `branding/`, and running `sudo -E calamares -c /tmp/calamares -d` bypasses the block.
 
 ---
- pkgs/by-name/je/jextract/copy_lib_clang.patch | 14 +++++++-------
- pkgs/by-name/je/jextract/package.nix          |  9 ++++++---
- 2 files changed, 13 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/by-name/je/jextract/copy_lib_clang.patch b/pkgs/by-name/je/jextract/copy_lib_clang.patch
-index 5c636b5ea21c..20f5f6a23036 100644
---- a/pkgs/by-name/je/jextract/copy_lib_clang.patch
-+++ b/pkgs/by-name/je/jextract/copy_lib_clang.patch
-@@ -1,13 +1,13 @@
- diff --git a/build.gradle b/build.gradle
--index 9ce544a..9445e97 100644
-+index 03c70e4..4914275 100644
- --- a/build.gradle
- +++ b/build.gradle
--@@ -76,7 +76,7 @@ task copyLibClang(type: Sync) {
--     // make sure we only pick up the "real" shared library file from LLVM installation
-+@@ -77,7 +77,7 @@ task copyLibClang(type: Sync) {
-      // (e.g. exclude symlinks on Linux)
--     def clang_path_include = (Os.isFamily(Os.FAMILY_UNIX) && !Os.isFamily(Os.FAMILY_MAC)) ?
---            "libclang.so.${clang_version}" : "*clang*"
--+            "libclang.so*" : "*clang*"
-- 
-+     def isAix = Os.isName("AIX") || Os.isName("aix")
-+     def isUnixNotMac  = Os.isFamily(Os.FAMILY_UNIX) && !Os.isFamily(Os.FAMILY_MAC)
-+-    def clang_path_include = isAix  ? "libclang.a" : isUnixNotMac ? "libclang.so.${clang_version}" : "*clang*"
-++    def clang_path_include = isAix  ? "libclang.a" : isUnixNotMac ? "libclang.so.*.*.*" : "*clang*"
-      from("${libclang_dir}") {
-          include(clang_path_include)
-+         include("libLLVM.*")
-diff --git a/pkgs/by-name/je/jextract/package.nix b/pkgs/by-name/je/jextract/package.nix
-index 109d3ebb3b14..9b79b3c1e251 100644
---- a/pkgs/by-name/je/jextract/package.nix
-+++ b/pkgs/by-name/je/jextract/package.nix
-@@ -6,17 +6,18 @@
-   gradle,
-   jdk25,
-   llvmPackages,
-+  unstableGitUpdater,
- }:
- 
- stdenv.mkDerivation {
-   pname = "jextract";
--  version = "0-unstable-2025-11-12";
-+  version = "0-unstable-2026-10-14";
- 
-   src = fetchFromGitHub {
-     owner = "openjdk";
-     repo = "jextract";
--    rev = "91fc954c46fac907cae6cd1417d835208c9df150";
--    hash = "sha256-RAK7A0BCFaYe/q1nCdvXk091bhSj9DKxg2uQfABk4eo=";
-+    rev = "a2bc4e427842bfcc350ea873e90427440b3eed92";
-+    hash = "sha256-dRZu+TWGISBBQxxVwluaq32irN7Hv+6DMzMG3OZtuHY=";
-   };
- 
-   nativeBuildInputs = [
-@@ -47,6 +48,8 @@ stdenv.mkDerivation {
-     runHook postInstall
-   '';
- 
-+  passthru.updateScript = unstableGitUpdater { };
-+
-   meta = {
-     description = "Tool which mechanically generates Java bindings from a native library headers";
-     mainProgram = "jextract";
+GitHub: https://github.com/NixOS/nixpkgs/issues/605178
