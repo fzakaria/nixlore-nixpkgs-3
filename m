@@ -1,17 +1,52 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/music-assistant: document how to provide service credentials
-Date: Sun, 20 Dec 2026 18:33:14 +0000
-Message-ID: <564869.c7892223347@nixpkgs.nixlore.dev>
-In-Reply-To: <564869@nixpkgs.nixlore.dev>
-References: <564869@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wiiudownloader{,-unwrapped}: init at 3.3
+Date: Sun, 20 Dec 2026 18:13:57 +0000
+Message-ID: <605149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564869#issuecomment-7892223347
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605149
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220181357.O0AGvsuRHsZkyz9cRGgQoPNUNlQcz-sMioR_pTlKIps@z>
 
-@axelsimon I'm not sure exactly what they mean, but looking at the code (https://github.com/music-assistant/server/blob/994933fb5afab9d0585e41cb83b5d9a45d9ab7e3/music_assistant/helpers/app_vars.py#L52-L53) it should be possible to set those env variables. I think it might just be difficult to get keys from Qobuz (whatever that is, never heard of it).
+@hughobrien
 
-If you have keys, great, it should just work, hopefully. If not, well, you can always extract them from the official MA wheel, at your own risk and against the project's desires.
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605149
+base-commit: 4290278b6709230f28894fdc828fbe23a351dcd0
