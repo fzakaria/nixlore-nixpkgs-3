@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.inject: 5.5.0 -> 5.6.0
-Date: Sun, 20 Dec 2026 00:26:48 +0000
-Message-ID: <604866.patch.1ca0effffd5b@nixpkgs.nixlore.dev>
-In-Reply-To: <604866@nixpkgs.nixlore.dev>
-References: <604866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: link Cargo.lock from finalAttrs
+Date: Sun, 20 Dec 2026 00:29:55 +0000
+Message-ID: <604845.r6427274974@nixpkgs.nixlore.dev>
+In-Reply-To: <604845@nixpkgs.nixlore.dev>
+References: <604845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604866/commits/1ca0effffd5b7534e4dd100fea1ee81d407a8958
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604845#pullrequestreview-6427274974
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/inject/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/inject/default.nix b/pkgs/development/python-modules/inject/default.nix
-index f0e3c8e8643a..1670a6899b3b 100644
---- a/pkgs/development/python-modules/inject/default.nix
-+++ b/pkgs/development/python-modules/inject/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "inject";
--  version = "5.5.0";
-+  version = "5.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ivankorobkov";
-     repo = "python-inject";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-F2YzzcMFmhurTcP1ETvJIfsFHUpPyi0mubGws2YYpok=";
-+    hash = "sha256-+bC6YfugeqBS+I4lSk7xRBPrRwM6/uGrCSgFiwRvZVY=";
-   };
- 
-   build-system = [
+yeah, sure, why not. we see no issue with encouraging this pattern, and easier overriding is nice. diffs all look fine to us, and eval shows everything is same, so yay.
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
