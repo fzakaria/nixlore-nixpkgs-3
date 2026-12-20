@@ -1,45 +1,21 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gamemode: fix libgamemodeauto error, modernize
-Date: Sun, 20 Dec 2026 15:21:57 +0000
-Message-ID: <605087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [26.11] grocy: 4.7.1 -> 4.8.1
+Date: Sun, 20 Dec 2026 22:36:41 +0000
+Message-ID: <605244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605087
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605244
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220152157.CREM5Pav0e1gX_d0Zg9E4oydVFhBFLokAhpPLiK7koQ@z>
+Message-ID: <20261220223641.l1nzaEeftE_UuCysmDwnMuzjmw39mZTx9GK33OWRT48@z>
 
-Attempt to address https://github.com/NixOS/nixpkgs/issues/389142
+Backport of:
+- #604313
+- #605166
 
-Modernized at the same time.
-
-Verified by:
-``` bash
-export NIXPKGS_ALLOW_UNFREE=1
-OLD=/nix/store/wbv4yi2cyiq7kxi9hivg373bz8lkdw0h-gamemode-1.8.2
-NEW=/nix/store/8r8y7lc1bf90p67i005gkxsyxrsc48fy-gamemode-1.8.2
-SLR=~/.local/share/Steam/steamapps/common/SteamLinuxRuntime_sniper/_v2-entry-point
-for gm in $OLD $NEW; do
-  echo "=== $gm"
-  nix run --impure nixpkgs#steam-run -- $gm/bin/gamemoderun $SLR --verb=waitforexitandrun -- \
-  bash -c 'grep -o "libgamemode.*" /proc/$$/maps | sort -u; :' 2>&1 | grep gamemode
-done
-```
-stdout:
-```
-=== /nix/store/wbv4yi2cyiq7kxi9hivg373bz8lkdw0h-gamemode-1.8.2
-gamemodeauto: dlopen failed - libgamemode.so: cannot open shared object file: No such file or directory
-gamemodeauto: dlopen failed - libgamemode.so: cannot open shared object file: No such file or directory
-gamemodeauto: dlopen failed - libgamemode.so: cannot open shared object file: No such file or directory
-libgamemodeauto.so.0.0.0
-gamemodeauto: dlopen failed - libgamemode.so: cannot open shared object file: No such file or directory
-=== /nix/store/8r8y7lc1bf90p67i005gkxsyxrsc48fy-gamemode-1.8.2
-libgamemode.so.0.0.0
-libgamemodeauto.so.0.0.0
-```
-GameMode works without this for me, it just cleans up the output.
+Closes https://github.com/NixOS/nixpkgs/pull/604916
 
 ## Things done
 
@@ -50,10 +26,10 @@ GameMode works without this for me, it just cleans up the output.
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -76,5 +52,5 @@ GameMode works without this for me, it just cleans up the output.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605087
-base-commit: a241395d20b869902adb95ff064a8eee46c83cea
+GitHub: https://github.com/NixOS/nixpkgs/pull/605244
+base-commit: f2666ea8855aad6e92776976d93ec2249afa792a
