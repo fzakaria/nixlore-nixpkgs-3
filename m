@@ -1,10 +1,12 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aurelia: 0.6.2 -> 0.7.0
-Date: Sun, 20 Dec 2026 20:48:00 +0000
-Message-ID: <605203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aurelia: 0.6.2 -> 0.7.0
+Date: Sun, 20 Dec 2026 20:48:01 +0000
+Message-ID: <605203.patch.6ad3b41910d5@nixpkgs.nixlore.dev>
+In-Reply-To: <605203@nixpkgs.nixlore.dev>
+References: <605203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605203/commits/6ad3b41910d54556fe05c4339e9771f664258885
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,41 +14,46 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/Drackrath/Aurelia/releases/tag/v0.7.0
 Diff: https://github.com/Drackrath/Aurelia/compare/v0.6.2...v0.7.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605203
-base-commit: ae4541ea869b892618dc1ab851f5559c833a22ff
+ pkgs/by-name/au/aurelia/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/au/aurelia/package.nix b/pkgs/by-name/au/aurelia/package.nix
+index baf2529ace43..180b87153723 100644
+--- a/pkgs/by-name/au/aurelia/package.nix
++++ b/pkgs/by-name/au/aurelia/package.nix
+@@ -11,11 +11,12 @@
+   versionCheckHook,
+   writableTmpDirAsHomeHook,
+   xz,
++  zstd,
+ }:
+ 
+ rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "aurelia";
+-  version = "0.6.2";
++  version = "0.7.0";
+ 
+   __structuredAttrs = true;
+ 
+@@ -23,7 +24,7 @@ rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "Drackrath";
+     repo = "Aurelia";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-6wPrjWVeQpSqXxnKg7ORz8cmYnY0WKWmbGsCtg7kYOs=";
++    hash = "sha256-eF0w53mYvQDsOzkVuRDMSuHQrfGnhO8NMXIjeHrKr7A=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+@@ -32,9 +33,10 @@ rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
+     aws-lc
+     dbus
+     xz
++    zstd
+   ];
+ 
+-  cargoHash = "sha256-LDGj+1sIaXA6IKyiVKiuyFzzMcqb2lOM6K5sdqnYBxs=";
++  cargoHash = "sha256-t0mANq9kzGlP2PFIdIyBWvl02pu7SbBEMKpNrjPhTCA=";
+ 
+   nativeCheckInputs = [
+     cacert
