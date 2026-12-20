@@ -1,23 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnetCorePackages.dotnet_{10..11}.vmr: use system libraries
-Date: Sun, 20 Dec 2026 23:55:13 +0000
-Message-ID: <603906.rc4995690381@nixpkgs.nixlore.dev>
-In-Reply-To: <603906.rc4989509987@nixpkgs.nixlore.dev>
-References: <603906@nixpkgs.nixlore.dev> <603906.rc4989509987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbsd: simplify build flags and bootstrap tools
+Date: Sun, 20 Dec 2026 23:55:58 +0000
+Message-ID: <605210.r6433281998@nixpkgs.nixlore.dev>
+In-Reply-To: <605210@nixpkgs.nixlore.dev>
+References: <605210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603906#discussion_r4995690381
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605210#pullrequestreview-6433281998
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/source/patch-restored-packages.proj b/pkgs/development/compilers/dotnet/source/patch-restored-packages.proj
-> @@ -2,7 +2,7 @@
->    <Target Name="PatchIlasm" AfterTargets="ResolveIlToolPaths">
->      <Exec Command="patch-nupkgs '$(NUGET_PACKAGES)' 2>&amp;1"/>
->    </Target>
-> -  <Target Name="PatchCrossgen" AfterTargets="Restore;_PrepareForReadyToRunCompilation;PrepareForCrossGen">
-> +  <Target Name="PatchCrossgen" AfterTargets="Restore;_PrepareForReadyToRunCompilation;PrepareForCrossGen;PrepareForILLink">
+Approved.
 
-I think the problem with `BeforeTargets` is making sure it runs after restore is completed.
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
