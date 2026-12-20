@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium-hsts-preload-list: 161.0.8209.2 -> 162.0.8227.1
-Date: Sun, 20 Dec 2026 11:51:38 +0000
-Message-ID: <604859.c7886179267@nixpkgs.nixlore.dev>
-In-Reply-To: <604859@nixpkgs.nixlore.dev>
-References: <604859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
+Date: Sun, 20 Dec 2026 11:51:43 +0000
+Message-ID: <520196.rc4992809389@nixpkgs.nixlore.dev>
+In-Reply-To: <520196.rc4992768972@nixpkgs.nixlore.dev>
+References: <520196@nixpkgs.nixlore.dev> <520196.rc4992768972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604859#issuecomment-7886179267
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4992809389
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@schembriaiden wants to merge this PR.
+> diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
+> @@ -0,0 +1,135 @@
+> [...]
+> +    # therefore they're added ass passthru tests
+> +    disabledTests = [ ];
+> +    enabledTests = [
+> +      "bridge_keeps_serving_past_a_pipe_buffer_of_access_log"
+> +      "start_works_when_log_dir_cannot_be_created"
+> +      "bridge_streams_what_it_can_with_the_loaded_definitions"
+> +    ];
+> +  };
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: schembriaiden is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: schembriaiden is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I'll tinker it a bit, because the `passthru` system is designed to add new modules to your packages. I think someone who’s just tinkering around with this package—and suddenly runs `nix build .#rosbag-resurrector.flakyTests`—might actually find a use for a random list of strings that’s just attached to the package.
