@@ -1,22 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "rawkode" <rawkode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rscue: init at 0.18.0
-Date: Sun, 20 Dec 2026 17:35:35 +0000
-Message-ID: <605126.c7891333199@nixpkgs.nixlore.dev>
+Date: Sun, 20 Dec 2026 17:58:37 +0000
+Message-ID: <605126.c7891685636@nixpkgs.nixlore.dev>
 In-Reply-To: <605126@nixpkgs.nixlore.dev>
 References: <605126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605126#issuecomment-7891333199
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605126#issuecomment-7891685636
+X-GitHub-Login: rawkode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220173535.yREb5vBkwCfpfDI_aP3WNIzE1X7Wqi6zQpj10InlAXo@z>
+Message-ID: <20261220175837.pDBwcUrWtF-AAsdZWkW69KXRmidaSEX02_wMfNhkkp0@z>
 
-@rawkode I was searching the `nixpkgs` repository for "rawkode" and came across an entry in `maintainer-list.nix`, but the name didn't match.
-
-To make sure I wasn't conflating you with someone else, I also checked your GitHub ID, which does indeed match.
-
-Feel free not to answer if it's personal, but I'm curious about the discrepancy: on GitHub, you're listed as "David Flanagan", whereas in `nixpkgs`, you're listed as "David McKay". Is there a story behind that ?
-
-Context: you were added in `nixpkgs` in https://github.com/NixOS/nixpkgs/pull/45021 (~8 years ago).
+I took my wife's name when I got married. I'll update the maintainer file 😀
