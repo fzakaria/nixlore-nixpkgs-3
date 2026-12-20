@@ -1,31 +1,23 @@
-From: "joel" <joel.edwardson1@gmail.com>
+From: "ippyaku" <ippyaku@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hyprwhspr-rs: add joeledwardson to maintainers
-Date: Fri, 18 Dec 2026 13:19:19 +0000
-Message-ID: <604211.patch.6aadea8e4e39@nixpkgs.nixlore.dev>
-In-Reply-To: <604211@nixpkgs.nixlore.dev>
-References: <604211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] helium-bin: init at 0.23.4.1
+Date: Sun, 20 Dec 2026 13:54:36 +0000
+Message-ID: <605069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604211/commits/6aadea8e4e39869e01f702013034bef75efdd563
-X-GitHub-Login: joeledwardson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605069
+X-GitHub-Login: ippyaku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261220135436.EkKrkA55w1lSuxigA-XwAKp1-Quu1UQixEwT0qGnclA@z>
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+## Description of changes
+Add prebuilt binary package `helium-bin` (version 0.23.4.1) for `x86_64-linux` and `aarch64-linux`.
+
+Tested on `x86_64-linux`; `aarch64-linux` source is included with verified hash, though untested on hardware.
+
+Following the discussion in #498572, building Helium from source in Hydra is currently impractical due to Chromium build timeouts, so a `-bin` package in `pkgs/by-name` provides a working alternative.
+
 ---
- pkgs/by-name/hy/hyprwhspr-rs/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/hy/hyprwhspr-rs/package.nix b/pkgs/by-name/hy/hyprwhspr-rs/package.nix
-index 239c9fd3f2ee..405a73f94203 100644
---- a/pkgs/by-name/hy/hyprwhspr-rs/package.nix
-+++ b/pkgs/by-name/hy/hyprwhspr-rs/package.nix
-@@ -65,6 +65,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     license = lib.licenses.mit;
-     platforms = lib.platforms.linux;
-     mainProgram = "hyprwhspr-rs";
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ joeledwardson ];
-   };
- })
+GitHub: https://github.com/NixOS/nixpkgs/pull/605069
+base-commit: 3fafc60e63a9402d5141986ea946bfd9cc9ce880
