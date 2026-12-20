@@ -1,77 +1,46 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devbox: 0.22.0 -> 0.23.1
-Date: Mon, 30 Nov 2026 05:17:33 +0000
-Message-ID: <595319.c7269529799@nixpkgs.nixlore.dev>
-In-Reply-To: <595319@nixpkgs.nixlore.dev>
-References: <595319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fvwm3: 1.1.5 -> 1.1.6
+Date: Sun, 20 Dec 2026 19:34:24 +0000
+Message-ID: <605157.c7893161920@nixpkgs.nixlore.dev>
+In-Reply-To: <605157@nixpkgs.nixlore.dev>
+References: <605157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595319#issuecomment-7269529799
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605157#issuecomment-7893161920
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261130051733.A_pXUKFchPgD93MrAjojMZf8EBu1w2zJblAa0-QvOP0@z>
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
 
-Command: `nixpkgs-review pr 595319`
-Commit: [`2142337c4b83c059600634413b45f54e8bd799fc`](https://github.com/NixOS/nixpkgs/commit/2142337c4b83c059600634413b45f54e8bd799fc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2142337c4b83c059600634413b45f54e8bd799fc..pull/595319/head))
-Merge: [`5578020d67772dc729c2a3395e753e7081f8380c`](https://github.com/NixOS/nixpkgs/commit/5578020d67772dc729c2a3395e753e7081f8380c)
+Command: `nixpkgs-review pr 605157 --tests`
+Commit: [`5bfd5936e86f60e3b2f386370ee84a53d724ac71`](https://github.com/NixOS/nixpkgs/commit/5bfd5936e86f60e3b2f386370ee84a53d724ac71) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5bfd5936e86f60e3b2f386370ee84a53d724ac71..pull/605157/head))
+Merge: [`774523de1cbb4b76554f7bac69a6b9b3f083b14d`](https://github.com/NixOS/nixpkgs/commit/774523de1cbb4b76554f7bac69a6b9b3f083b14d)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46354484972/attempts/1
+Triggered by @SeTSeR (12733495)
+Logs: https://github.com/SeTSeR/nixpkgs-review-gha/actions/runs/50669680163/attempts/1
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/7a2kafsmmg22xblym0vsk8ihj5wagkb7-devbox-0.23.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/hvbdxh99g1n9ccimvwcbxcn7cmm3b5y7-devbox-0.23.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/m2lpaxmg3d12zdaqvph2swmslmjjmfy9-devbox-0.23.0
-```
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  :white_check_mark: 1 package built:
-
-- devbox
+- fvwm3
 
 ---
 ### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-  :white_check_mark: 1 package built:
-
-- devbox
+- fvwm3
 
 ---
-### `aarch64-darwin` (sandbox = true)
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
-  :white_check_mark: 1 package built:
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
 
-- devbox
+- fvwm3
