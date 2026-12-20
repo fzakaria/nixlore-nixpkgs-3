@@ -1,22 +1,15 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "philipmw" <philipmw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-spice: rename binary to match upstream
-Date: Sun, 20 Dec 2026 07:43:33 +0000
-Message-ID: <604896.r6428990342@nixpkgs.nixlore.dev>
-In-Reply-To: <604896@nixpkgs.nixlore.dev>
-References: <604896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.b2sdk: 2.12.0 -> 2.13.6
+Date: Sun, 20 Dec 2026 07:56:22 +0000
+Message-ID: <564142.c7882960280@nixpkgs.nixlore.dev>
+In-Reply-To: <564142@nixpkgs.nixlore.dev>
+References: <564142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604896#pullrequestreview-6428990342
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564142#issuecomment-7882960280
+X-GitHub-Login: philipmw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220074333.9fSRNer2eOdkIWpo5Sk8dxOqI3gVr8IxY7pAJm1Tjfc@z>
 
-Approved.
-
-should have done this a long time ago, was half waiting until someone complained but never happened 😬 thanks @abhinav 
-
-time for me to make an alias :laughing:
-
-Reviewed-by: vinnymeller <vinnymeller@users.noreply.github.com>
+`backblaze-b2` is failing because the current version in Nixpkgs is not compatible with this new version, while a new version of `backblaze-b2` needs some updates to its package.nix before it can build. I will work on that update. For now, I'll accept this change, temporarily breaking `backblaze-b2`.
