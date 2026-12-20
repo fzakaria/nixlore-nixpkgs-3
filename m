@@ -1,28 +1,28 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
-Date: Sat, 19 Dec 2026 20:01:29 +0000
-Message-ID: <520196.rc4989694334@nixpkgs.nixlore.dev>
+Date: Sun, 20 Dec 2026 11:35:31 +0000
+Message-ID: <520196.rc4992742775@nixpkgs.nixlore.dev>
 In-Reply-To: <520196.patch.42109ec70dfe@nixpkgs.nixlore.dev>
 References: <520196@nixpkgs.nixlore.dev> <520196.patch.42109ec70dfe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4989694334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4992742775
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219200129.a6GijI57tGsJl7cfJ5QK9MdrrlqTcLcjVvZz7sX4KnE@z>
+Message-ID: <20261220113531.F4ScAtsLp2eqUvgfQK-9NWA2AsvddXVbfy_F6FTjV34@z>
 
 > diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
-> @@ -0,0 +1,132 @@
+> @@ -0,0 +1,135 @@
 > [...]
-> +  ];
+> +  # this dashboard appears if you write resurrector dashboard
+> +  npmDeps = fetchNpmDeps {
+> +    inherit (finalAttrs) src;
+> +    sourceRoot = "${finalAttrs.src.name}/${finalAttrs.npmRoot}";
+> +    hash = "sha256-n1oPgRiC5UKeFVZQVh6l1x5CqUXf5PqmI1yUpA+yziY=";
+> +  };
 > +
-> +  pythonImportsCheck = [ "resurrector" ];
-> +
-> +  passthru = {
-> +    # this dashboard appears if you write resurrector dashboard
-> +    # It's not really functional without rosbag-resurrector
-> +    dashboard = buildNpmPackage {
+> +  npmRoot = "resurrector/dashboard/app";
 
-I am pretty sure it should be possible to make the `npmDepsHash` part of the `python3Packages.rosbag-resurrector` package, and then even `nix-update` will automatically pick it up when after it updates the hash of the `src`. I'm incapable of doing that myself and instruct you exactly how to do it, but an AI will surely help.
+Excellent, exactly what I was thinking of!
