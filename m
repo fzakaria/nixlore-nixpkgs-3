@@ -1,52 +1,93 @@
-From: "definfo" <definfo@users.noreply.github.com>
+From: "comonad" <comonad@a-stable.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openfreebuds: 0.18.1 -> 0.19.0, add darwin support
-Date: Sun, 20 Dec 2026 17:21:59 +0000
-Message-ID: <605133@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openfreebuds: add darwin support
+Date: Sun, 20 Dec 2026 17:22:01 +0000
+Message-ID: <605133.patch.05fdbd0b11a2@nixpkgs.nixlore.dev>
+In-Reply-To: <605133@nixpkgs.nixlore.dev>
+References: <605133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605133/commits/05fdbd0b11a20cde84fcaca4f866d68e9bca9f65
 X-GitHub-Login: definfo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220172159.rxTPxhJLMqNsejss6l_eiK4B0k40mFxORKt44ztqJpQ@z>
-
-## Things done
-
-Bump openfreebuds to 0.19.0, and add Python deps for aarch64-darwin.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605133
-base-commit: b8428d29c3fd5a1e66a3756d5c4e70de539d0246
+ pkgs/by-name/op/openfreebuds/package.nix | 40 ++++++++++++++----------
+ 1 file changed, 24 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/by-name/op/openfreebuds/package.nix b/pkgs/by-name/op/openfreebuds/package.nix
+index f0acd45b0c48..9b9550ae01bd 100644
+--- a/pkgs/by-name/op/openfreebuds/package.nix
++++ b/pkgs/by-name/op/openfreebuds/package.nix
+@@ -1,9 +1,9 @@
+ {
+-  fetchFromGitHub,
+   lib,
++  stdenv,
++  fetchFromGitHub,
+   nix-update-script,
+   python3Packages,
+-  qt6,
+   qt6Packages,
+ }:
+ python3Packages.buildPythonApplication (finalAttrs: {
+@@ -31,7 +31,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     qt6Packages.qttools
+   ];
+ 
+-  buildInputs = [ qt6.qtbase ];
++  buildInputs = [ qt6Packages.qtbase ];
+ 
+   nativeCheckInputs = with python3Packages; [
+     pytest-asyncio
+@@ -43,17 +43,25 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     "openfreebuds/test/test_event_bus.py"
+   ];
+ 
+-  dependencies = with python3Packages; [
+-    aiocmd
+-    aiohttp
+-    dbus-next
+-    pillow
+-    psutil
+-    pynput
+-    pyqt6
+-    pyyaml
+-    qasync
+-  ];
++  dependencies =
++    with python3Packages;
++    (
++      [
++        aiocmd
++        aiohttp
++        dbus-next
++        pillow
++        psutil
++        pynput
++        pyqt6
++        pyyaml
++        qasync
++      ]
++      ++ lib.optionals stdenv.hostPlatform.isDarwin [
++        pyobjc-framework-CoreBluetooth
++        pyobjc-framework-ApplicationServices
++      ]
++    );
+ 
+   preBuild = ''
+     find openfreebuds_qt/designer -name "*.ui" | while read ui_file; do
+@@ -77,10 +85,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
+ 
+   meta = {
+     changelog = "https://github.com/melianmiko/OpenFreebuds/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+-    description = "Open source app for HUAWEI FreeBuds (Linux + Windows)";
++    description = "Open source app for HUAWEI FreeBuds";
+     homepage = "https://github.com/melianmiko/OpenFreebuds";
+     license = lib.licenses.gpl3Only;
+     maintainers = [ lib.maintainers.znaniye ];
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+   };
+ })
