@@ -1,23 +1,35 @@
-From: "ippyaku" <ippyaku@users.noreply.github.com>
+From: "qtnihyaku" <362062771+ippyaku@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] helium-bin: init at 0.23.4.1
-Date: Sun, 20 Dec 2026 13:54:36 +0000
-Message-ID: <605069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] maintainers: add ippyaku
+Date: Sun, 20 Dec 2026 13:54:37 +0000
+Message-ID: <605069.patch.21a26fe80570@nixpkgs.nixlore.dev>
+In-Reply-To: <605069@nixpkgs.nixlore.dev>
+References: <605069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605069/commits/21a26fe805709c1f3a42ccc296ab861e4f707465
 X-GitHub-Login: ippyaku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220135436.Wgx-8i6PRM90fi-4bf_Ch-t5M8Y5_u-444toWNNfsMs@z>
-
-## Description of changes
-Add prebuilt binary package `helium-bin` (version 0.23.4.1) for `x86_64-linux` and `aarch64-linux`.
-
-Tested on `x86_64-linux`; `aarch64-linux` source is included with verified hash, though untested on hardware.
-
-Following the discussion in #498572, building Helium from source in Hydra is currently impractical due to Chromium build timeouts, so a `-bin` package in `pkgs/by-name` provides a working alternative.
+Message-ID: <20261220135437.DQrvbDDk_xXIC3POtBjA3cJwsPEi6msZo7qDkmNZQAc@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605069
-base-commit: 3fafc60e63a9402d5141986ea946bfd9cc9ce880
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index aefefecedab0..08b45e8cf948 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12821,6 +12821,11 @@
+     githubId = 1638690;
+     email = "nixpkgs@ipetkov.dev";
+   };
++  ippyaku = {
++    name = "ippyaku";
++    github = "ippyaku";
++    githubId = 362062771;
++  };
+   ipsavitsky = {
+     email = "ipsavitsky234@gmail.com";
+     github = "ipsavitsky";
