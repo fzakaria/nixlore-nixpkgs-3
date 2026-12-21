@@ -1,55 +1,57 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libiconv, iconv: use GNU libiconv for static FreeBSD builds
-Date: Mon, 21 Dec 2026 23:35:54 +0000
-Message-ID: <605765@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libiconv, iconv: use GNU libiconv for static FreeBSD builds
+Date: Mon, 21 Dec 2026 23:35:55 +0000
+Message-ID: <605765.patch.f2cbf9d56970@nixpkgs.nixlore.dev>
+In-Reply-To: <605765@nixpkgs.nixlore.dev>
+References: <605765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605765/commits/f2cbf9d569700b3fa41515af6fe613eebf3c4ae5
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FreeBSD provides iconv in libc, but statically linked binaries can't load its conversion modules, causing character conversions to fail at runtime
-
-This uses GNU libiconv for static builds while keeping regular builds unchanged
-
-Cross-built and tested character conversions on FreeBSD
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex (GPT-6.3-Astra)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605765
-base-commit: 8282eef7503538b98123cdb4ce8039e261d340c8
+ pkgs/top-level/all-packages.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a82362873bd6..2aaedd7591d5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5434,10 +5434,10 @@ with pkgs;
+     memHierarchy = "L3:16/64/8192K,L2:16/64/2048K,L1:8/64/16K";
+   };
+ 
+-  # GNU libc provides libiconv so systems with glibc don't need to
+-  # build libiconv separately. Additionally, Apple forked/repackaged
+-  # libiconv, so build and use the upstream one with a compatible ABI,
+-  # and BSDs include libiconv in libc.
++  # GNU libc, musl, NetBSD and FreeBSD provide iconv in libc, so they
++  # don't need a separate libiconv. Static FreeBSD binaries are an exception
++  # because they cannot load libc's conversion modules.
++  # Apple ships a fork of libiconv, so Darwin needs a compatible ABI.
+   #
+   # We also provide `libiconvReal`, which will always be a standalone libiconv,
+   # just in case you want it regardless of platform.
+@@ -5448,8 +5448,8 @@ with pkgs;
+         "musl"
+         "nblibc"
+         "wasilibc"
+-        "fblibc"
+       ]
++      || (stdenv.hostPlatform.libc == "fblibc" && !stdenv.hostPlatform.isStatic)
+     then
+       libcIconv pkgs.libc
+     else if stdenv.hostPlatform.isDarwin then
+@@ -5485,7 +5485,7 @@ with pkgs;
+       lib.getBin libc
+     else if stdenv.hostPlatform.isDarwin then
+       lib.getBin libiconv
+-    else if stdenv.hostPlatform.isFreeBSD then
++    else if stdenv.hostPlatform.isFreeBSD && !stdenv.hostPlatform.isStatic then
+       lib.getBin freebsd.iconv
+     else
+       lib.getBin libiconvReal;
