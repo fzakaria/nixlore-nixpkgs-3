@@ -1,28 +1,36 @@
 From: "Felix Stupp" <felix.stupp@banananet.work>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/gotenberg: add restrictNetwork option
-Date: Mon, 21 Dec 2026 01:09:59 +0000
-Message-ID: <605296.patch.8d6319993faf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/tika: add restrictNetwork option
+Date: Mon, 21 Dec 2026 01:10:00 +0000
+Message-ID: <605296.patch.42a2dbd1915d@nixpkgs.nixlore.dev>
 In-Reply-To: <605296@nixpkgs.nixlore.dev>
 References: <605296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605296/commits/8d6319993faffc59a356fcbf7eee546500cce854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605296/commits/42a2dbd1915d3de04e1099a33ade45f0bdb8131c
 X-GitHub-Login: Zocker1999NET
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/gotenberg.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ nixos/modules/services/search/tika.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/nixos/modules/services/misc/gotenberg.nix b/nixos/modules/services/misc/gotenberg.nix
-index bdc24bf13291..766eda495b92 100644
---- a/nixos/modules/services/misc/gotenberg.nix
-+++ b/nixos/modules/services/misc/gotenberg.nix
-@@ -255,6 +255,19 @@ in
-         default = [ ];
-         description = "Any extra command-line flags to pass to the Gotenberg service.";
+diff --git a/nixos/modules/services/search/tika.nix b/nixos/modules/services/search/tika.nix
+index f72c2b081f71..37b3b61a3dfb 100644
+--- a/nixos/modules/services/search/tika.nix
++++ b/nixos/modules/services/search/tika.nix
+@@ -14,6 +14,7 @@ let
+     mkOption
+     mkPackageOption
+     getExe
++    optionalAttrs
+     types
+     ;
+ in
+@@ -67,6 +68,19 @@ in
+           This adds `services.tika.port` to `networking.firewall.allowedTCPPorts`.
+         '';
        };
 +
 +      restrictNetwork = mkOption {
@@ -34,20 +42,20 @@ index bdc24bf13291..766eda495b92 100644
 +          Prevents malicious documents from accessing the network
 +          while keeping the API reachable from localhost.
 +
-+          Keep disabled when wanting Gotenberg & its dependencies to access the network for downloading files or other purposes.
++          Keep disabled when wanting Tika & its dependencies to access the network for downloading files or other purposes.
 +        '';
 +      };
      };
    };
  
-@@ -333,6 +346,10 @@ in
- 
-         UMask = "0077";
-       }
-+      // optionalAttrs cfg.restrictNetwork {
-+        IPAddressAllow = "localhost";
-+        IPAddressDeny = "any";
-+      }
-       // optionalAttrs (cfg.environmentFile != null) { EnvironmentFile = cfg.environmentFile; };
+@@ -93,6 +107,10 @@ in
+           DynamicUser = true;
+           StateDirectory = "tika";
+           CacheDirectory = "tika";
++        }
++        // optionalAttrs cfg.restrictNetwork {
++          IPAddressAllow = "localhost";
++          IPAddressDeny = "any";
+         };
      };
-   };
+ 
