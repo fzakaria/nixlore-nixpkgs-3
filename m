@@ -1,47 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python3Packages.torchcodec: fix tests with FFmpeg 9.1
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.aa901a514b49@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] music-assistant: 2.10.16 -> 2.11.1
+Date: Mon, 21 Dec 2026 02:10:50 +0000
+Message-ID: <568727.merged.1797819050@nixpkgs.nixlore.dev>
+In-Reply-To: <568727@nixpkgs.nixlore.dev>
+References: <568727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/aa901a514b4912e6ab00efda126245cdae67bde5
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152052.fILQeOix_T2JlO-QRM46aRgo_FMvZZ7PyhXJVoKDAco@z>
 
----
- pkgs/development/python-modules/torchcodec/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/pkgs/development/python-modules/torchcodec/default.nix b/pkgs/development/python-modules/torchcodec/default.nix
-index d1f343f23c5f..c689674f2f20 100644
---- a/pkgs/development/python-modules/torchcodec/default.nix
-+++ b/pkgs/development/python-modules/torchcodec/default.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
-   symlinkJoin,
- 
-   # nativeBuildInputs
-@@ -58,6 +59,15 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
-     hash = "sha256-CCJrx8DguVCKGHBkAb7Q0B4jm7IBBNB5puFGKcrOtAk=";
-   };
- 
-+  patches = [
-+    # https://github.com/meta-pytorch/torchcodec/pull/1889
-+    (fetchpatch {
-+      name = "fix-tests-for-ffmpeg-9.1.patch";
-+      url = "https://github.com/meta-pytorch/torchcodec/commit/b9e7bfe769a3ff6f55a86194de5f491c7ae67b66.patch";
-+      hash = "sha256-uyt5mYY6K+op8QAKL+RQlzi32DOjhQNAqA7sJmvnjsQ=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace \
-       test/utils.py \
+Merged into staging-next as 55035a5c6b97ed38024459c73c89aa3e1090d4f5.
