@@ -1,60 +1,56 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-risczero: 3.0.6 -> 3.2.0
-Date: Sat, 21 Nov 2026 21:56:33 +0000
-Message-ID: <591441.c7069827765@nixpkgs.nixlore.dev>
-In-Reply-To: <591441@nixpkgs.nixlore.dev>
-References: <591441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/postfix: add whitespace support for submission parameters
+Date: Mon, 21 Dec 2026 00:53:47 +0000
+Message-ID: <605285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591441#issuecomment-7069827765
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605285
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261121215633.7s8V1tFEHhZh1HI7ViCY5F5-QquXPf3go78RQrexoA0@z>
+Message-ID: <20261221005347.DsZIQiYMTpj2bBqtAhzQEaSeMBtlvSOqMpz51lPf5GQ@z>
 
-## :white_check_mark: `nixpkgs-review` result
+This allows passing arguments that contain whitespace by safely wrapping them into long form.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d1a8f12`](https://github.com/Defelo/nixpkgs-review-gha/commit/d1a8f12f19666c2a2eb24e4f45346b792673e3f0))
+See https://www.postfix.org/master.5.html
 
-Command: `nixpkgs-review pr 591441`
-Commit: [`e46426f27cc1d2a431bfe697e2e91a28c5248fea`](https://github.com/NixOS/nixpkgs/commit/e46426f27cc1d2a431bfe697e2e91a28c5248fea) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e46426f27cc1d2a431bfe697e2e91a28c5248fea..pull/591441/head))
-Merge: [`da3cd6d642c78e9643db1c961b278063e516f380`](https://github.com/NixOS/nixpkgs/commit/da3cd6d642c78e9643db1c961b278063e516f380)
+Tested in nixos-mailserver.
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44952719775/attempts/1
+## Things done
 
-Download packages from cache:
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/sv2p4sxkj26kx15pa9xv9is26v36231l-cargo-risczero-3.1.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/cbsqxrvd3i20cwsfxp6cbisvggd53vcs-cargo-risczero-3.1.0
-```
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cargo-risczero
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cargo-risczero
+GitHub: https://github.com/NixOS/nixpkgs/pull/605285
+base-commit: ad82937953df7ced5d76695ac62ca925c25381f2
