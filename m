@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.buildstream-plugins: add per-plugin optional-dependencies
-Date: Mon, 21 Dec 2026 15:55:37 +0000
-Message-ID: <566852.c7918026897@nixpkgs.nixlore.dev>
-In-Reply-To: <566852@nixpkgs.nixlore.dev>
-References: <566852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildstream: make plugin packages overridable, add community plugins flag
+Date: Mon, 21 Dec 2026 15:55:39 +0000
+Message-ID: <566888.c7918027570@nixpkgs.nixlore.dev>
+In-Reply-To: <566888@nixpkgs.nixlore.dev>
+References: <566888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566852#issuecomment-7918026897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566888#issuecomment-7918027570
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
