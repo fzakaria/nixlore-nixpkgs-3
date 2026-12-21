@@ -1,12 +1,12 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] lxtask: enable strictDeps and structuredAttrs
-Date: Mon, 21 Dec 2026 12:27:26 +0000
-Message-ID: <605494.patch.1fb9c00c95fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] papirus-maia-icon-theme: enable strictDeps and structuredAttrs
+Date: Mon, 21 Dec 2026 12:27:27 +0000
+Message-ID: <605494.patch.3c8c866345af@nixpkgs.nixlore.dev>
 In-Reply-To: <605494@nixpkgs.nixlore.dev>
 References: <605494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605494/commits/1fb9c00c95fc653c7048cbc44d5e65cf19edb3e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605494/commits/3c8c866345af0ecf1c7d9cf32628f0748a107306
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: T3 Code (Claude Opus 5.5)
 ---
- pkgs/by-name/lx/lxtask/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/pa/papirus-maia-icon-theme/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/lx/lxtask/package.nix b/pkgs/by-name/lx/lxtask/package.nix
-index 4f83726c5b43..788eac336dd8 100644
---- a/pkgs/by-name/lx/lxtask/package.nix
-+++ b/pkgs/by-name/lx/lxtask/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   autoreconfHook,
-+  glib,
-   gtk3,
-   intltool,
-   libintl,
-@@ -21,8 +22,12 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-BI50jV/17jGX91rcmg98+gkoy35oNpdSSaVDLyagbIc=";
+diff --git a/pkgs/by-name/pa/papirus-maia-icon-theme/package.nix b/pkgs/by-name/pa/papirus-maia-icon-theme/package.nix
+index 59192814017d..d95b3bbf3261 100644
+--- a/pkgs/by-name/pa/papirus-maia-icon-theme/package.nix
++++ b/pkgs/by-name/pa/papirus-maia-icon-theme/package.nix
+@@ -20,9 +20,13 @@ stdenv.mkDerivation {
+     sha256 = "0d6lvdg5nw5wfaq8lxszcws174vg12ywkrqzn6czimhmhp48jf5p";
    };
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
    nativeBuildInputs = [
-     autoreconfHook
-+    glib # AM_GLIB_GNU_GETTEXT
-     intltool
-     pkg-config
+     cmake
+     gtk3
++    hicolor-icon-theme # Setup hook symlinks inherited parent icon themes
    ];
+ 
+   propagatedBuildInputs = [
