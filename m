@@ -1,54 +1,89 @@
-From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] entangled: 2.4.3 -> 2.10.0
-Date: Tue, 22 Dec 2026 00:07:52 +0000
-Message-ID: <605776.patch.78e0aef47299@nixpkgs.nixlore.dev>
-In-Reply-To: <605776@nixpkgs.nixlore.dev>
-References: <605776@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] linux/kernel: port make config driver to Python, multiple fixes
+Date: Mon, 21 Dec 2026 23:11:46 +0000
+Message-ID: <605757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605776/commits/78e0aef4729962da6f4e7ced608d30da4a16820f
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605757
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221231146.zvAbry0UsTyit-SbT1TBxqOdULYIDeQeT2eqne6ZoTc@z>
 
-Changelog: https://github.com/entangled/entangled.py/releases/tag/v2.10.0
-Assisted-by: Antigravity (Gemini Neon)
+## Things done
+
+Perl generator expanded the architecture defconfig and answered interactive `make config` prompts twice. The first step recorded computed defaults in `.config`. On the next pass Kconfig treated those values as user choices, even when Nixpkgs changed their dependencies.
+
+For example, Linux 7.4 defines the boolean `SND_SEQ_UMP` with a default of `SND_UMP`.
+
+| Option | Before | After |
+|---|---|---|
+| `SND_UMP` | m | m |
+| `SND_SEQ_UMP` | n | y |
+| `SND_SEQ_UMP_CLIENT` | absent | m |
+
+Resolving defaults after applying Nixpkgs settings allows Kconfig to enable dependent options correctly.
+
+Interactive Linux 7.4 Kconfig comparison across six architectures - [View the HTML source on GitHub](https://gist.github.com/qweered/743c749ab14c801c109a32cdeb054815).
+
+Also deprecated string `extraConfig` in favor of `structuredExtraConfig` 
+
+For other changes see individual commits.
+
+- Closes: #59914 — Removes the interactive prompts that could repeat and flood the log with EOF errors.
+- Closes: #88073 — Lets Kconfig resolve dependencies after applying overrides while preserving automatic module selection.
+- Closes: #521048 — Accepts `n` for known booleans and tristates omitted from `.config`. Still reports a mismatch if Kconfig forces the option on.
+- Closes: #592167 — Supersedes the proposed `ignoreMissingN` flag. The check applies automatically and still catches unknown symbols.
+
+## Testing
+
+The generator tests can be run with:
+
+```sh
+nix build -f . linux_latest.tests.generateConfig 
+```
+
+To test configuration generation independently of kernel compilation:
+
+```sh
+nix build -f . linux_latest.configfile 
+```
+
+Codex assisted with the implementation, tests and configuration comparison.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux (only linux_latest kernel, but tested many configfiles with different kernels and architectures)
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/en/entangled/package.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/by-name/en/entangled/package.nix b/pkgs/by-name/en/entangled/package.nix
-index a8d59f8c1e61..1eaf1d1f6ec7 100644
---- a/pkgs/by-name/en/entangled/package.nix
-+++ b/pkgs/by-name/en/entangled/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "entangled";
--  version = "2.4.3";
-+  version = "2.10.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "entangled";
-     repo = "entangled.py";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ORUjjoxHRseupuB7K/BO8xBEgn3hTbkGuUp2VTP6PLs=";
-+    hash = "sha256-6dp6I2oEG52u0AeDaaZrmxxnLHm5BqMs1r/6dowUnDU=";
-   };
- 
-   build-system = [ python3Packages.hatchling ];
-@@ -41,12 +41,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     git
-   ];
- 
--  pythonRelaxDeps = [
--    "filelock"
--    "rich"
--    "tomlkit"
--  ];
--
-   meta = {
-     description = "Python port of Entangled";
-     homepage = "https://github.com/entangled/entangled.py";
+GitHub: https://github.com/NixOS/nixpkgs/pull/605757
+base-commit: 8282eef7503538b98123cdb4ce8039e261d340c8
