@@ -1,44 +1,42 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] medfile: fix build with hdf5 2.x
-Date: Mon, 21 Dec 2026 19:08:16 +0000
-Message-ID: <605656.patch.bdcd665781e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vtk: pin to 1.14 api compat
+Date: Mon, 21 Dec 2026 19:08:17 +0000
+Message-ID: <605656.patch.c5fc8f030355@nixpkgs.nixlore.dev>
 In-Reply-To: <605656@nixpkgs.nixlore.dev>
 References: <605656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605656/commits/bdcd665781e31334d8a1239b40a1e1e2a5e59d90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605656/commits/c5fc8f03035541826da4cbb525be9924d1bf16e3
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/medfile/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/vtk/generic.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/me/medfile/package.nix b/pkgs/by-name/me/medfile/package.nix
-index a817b94053e8..eff07b768a4b 100644
---- a/pkgs/by-name/me/medfile/package.nix
-+++ b/pkgs/by-name/me/medfile/package.nix
-@@ -29,7 +29,11 @@ stdenv.mkDerivation (finalAttrs: {
-     "dev"
-   ];
- 
--  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
+index 6266a60126d1..bd47ab37bb43 100644
+--- a/pkgs/development/libraries/vtk/generic.nix
++++ b/pkgs/development/libraries/vtk/generic.nix
+@@ -107,6 +107,7 @@ let
+     hdf5 = hdf5.override {
+       inherit mpi mpiSupport;
+       cppSupport = !mpiSupport;
++      apiVersion = "v114";
+     };
+     netcdf = self.callPackage netcdf.override { };
+     catalyst = self.callPackage catalyst.override { };
+@@ -128,7 +129,10 @@ stdenv.mkDerivation (finalAttrs: {
+   # The vendored pegtl module creates a `pegtl` CMake target, which clashes with the `pegtl` target
+   # exported by openusd >= 26.05 when VTK::IOUSD calls find_package(pxr).
+   # Rename the module VTK::pegtl -> VTK::vtkpegtl so that its target becomes `vtkpegtl`.
+-  postPatch = lib.optionalString (lib.versionAtLeast version "9.6") ''
 +  postPatch = ''
-+    # Upstream version check expects 1.14.x and breaks on 2.x even in compatibility mode despite working perfectly.
-+    substituteInPlace config/cmake_files/medMacros.cmake \
-+      --replace-fail 'IF (NOT HDF_VERSION_MAJOR_REF EQUAL 1 OR NOT HDF_VERSION_MINOR_REF EQUAL 14 OR NOT HDF_VERSION_RELEASE_REF GREATER_EQUAL 0)' 'IF (FALSE)'
-+  '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
-     # Some medfile test files #define _a, which
-     # breaks system header files that use _a as a function parameter
-     substituteInPlace tests/c/*.c \
-@@ -44,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [ cmake ];
- 
--  buildInputs = [ (hdf5.override { apiVersion = "v110"; }) ];
-+  buildInputs = [ hdf5 ];
- 
-   checkPhase = "make test";
- 
++    substituteInPlace ThirdParty/hdf5/CMakeLists.txt \
++      --replace-fail 'HDF5_IS_PARALLEL' 'HDF5_PROVIDES_PARALLEL'
++  '' + lib.optionalString (lib.versionAtLeast version "9.6") ''
+     substituteInPlace ThirdParty/pegtl/vtk.module Common/DataModel/vtk.module IO/MotionFX/vtk.module \
+       --replace-fail \
+         "VTK::pegtl" \
