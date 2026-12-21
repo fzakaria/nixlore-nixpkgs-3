@@ -1,58 +1,15 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] immich: 4.0.0 -> 4.0.1
-Date: Mon, 21 Dec 2026 19:56:13 +0000
-Message-ID: <605679.patch.1e358e58b340@nixpkgs.nixlore.dev>
-In-Reply-To: <605679@nixpkgs.nixlore.dev>
-References: <605679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.togrill-bluetooth: 0.10.0 -> 0.13.0
+Date: Mon, 21 Dec 2026 19:56:16 +0000
+Message-ID: <605670.merged.1797882976@nixpkgs.nixlore.dev>
+In-Reply-To: <605670@nixpkgs.nixlore.dev>
+References: <605670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605679/commits/1e358e58b340bd4956664f4232ba099b6e6d92d4
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605670
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/immich-app/immich/releases/tag/v4.0.1
----
- pkgs/by-name/im/immich/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
-index 8ae500958686..ee2d0151e0f7 100644
---- a/pkgs/by-name/im/immich/package.nix
-+++ b/pkgs/by-name/im/immich/package.nix
-@@ -113,7 +113,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "immich";
--  version = "4.0.0";
-+  version = "4.0.1";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -122,14 +122,14 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "immich-app";
-     repo = "immich";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NfzI++Jtn06baiAoOML4N89Tne2g+TMTPY5U9a+haHo=";
-+    hash = "sha256-tkANSiP2Bf7xsdriozVJDpwsZFN4/dOVepvC56eHtc0=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 4;
--    hash = "sha256-zt4C/JcFldbZKox57ESXHkt95+ONMqaHzzUO19j128s=";
-+    hash = "sha256-/3WGLIX7//c7LgIHhExQ3HUkPdBpR+GViMZ3cqYARqo=";
-   };
- 
-   cargoRoot = "native";
-@@ -140,7 +140,7 @@ stdenv.mkDerivation (finalAttrs: {
-       src
-       cargoRoot
-       ;
--    hash = "sha256-AgCk9zjWUhJfFvw5TWCcPWQlW6/LdRJbLNWKEvYTqTg=";
-+    hash = "sha256-AOy64j7U4X7/rgI+VpofZuOEspTEL6pEMvsiK7wkFZI=";
-   };
- 
-   patches = [
+Merged into master as e6e5334b7aae5a518762859e72175357c0b1eabd.
