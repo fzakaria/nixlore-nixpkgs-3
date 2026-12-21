@@ -1,183 +1,64 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking: libgcrypt removal
-Date: Wed, 14 Oct 2026 10:20:08 +0000
-Message-ID: <573961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git: 2.56.1 -> 2.98.0
+Date: Mon, 21 Dec 2026 19:30:44 +0000
+Message-ID: <605663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573961
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605663
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261014102008.HZ9FrdIl6iskdBtWeBKpXZcCXs7wxQdV3xzilGbgp-A@z>
+Message-ID: <20261221193044.3b5VhOiggVH3Gb-MuD2KsTbi7wri7XjWTu-UFfkLwgk@z>
 
-Libgcrypt is a general purpose cryptographic library originally based on code from GnuPG
+Upstream changelog: https://github.com/git/git/blob/v2.98.0/Documentation/RelNotes/2.98.0.adoc
 
-Recently there were various vulnerabilties uncovered:
-https://media.ccc.de/v/2026-728-the-gpg-fail-aftermath-on-responsible-disclosure-gpg-and-the-state-of-security-in-2026
-https://media.ccc.de/v/39c3-to-sign-or-not-to-sign-practical-vulnerabilities-i
-https://gpg.fail/
+## Things done
 
-The TLDR is that gnupg upstream doesn't have their act together and it is a giant disaster.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+    - [x] gitMinimal
+    - [x] git
+    - [x] gitSVN
+    - [x] gitFull
+  - [ ] aarch64-linux
+    - [ ] gitMinimal
+    - [ ] git
+    - [ ] gitSVN
+    - [ ] gitFull
+  - [ ] aarch64-darwin
+    - [ ] gitMinimal
+    - [ ] git
+    - [ ] gitSVN
+    - [ ] gitFull
+- Teste , as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Thereby we would like to reduce the usage in nixpkgs as much as possible.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-A LOT of projects (including systemd, microhttpd, libvirt, xmlsec, networkmanager, tpm2-tss) have already migrated away from libgcrypt, often the dependency is unused nowadays.
-
-In many cases, the dependency may be unnecessary, offering an opportunity to simplify dependency trees and reduce closure sizes.
-
-## Direct dependents
-
-- [ ] gnupg
-- [ ] webkitgtk_4_1
-- [ ] kdePackages.kwallet
-- [ ] shishi https://github.com/NixOS/nixpkgs/pull/603839
-- [ ] gcr_4 https://github.com/NixOS/nixpkgs/pull/563880
-- [ ] webkitgtk_6_0
-- [ ] libaacs
-- [ ] libbdplus
-- [ ] libvlc
-- [ ] haskellPackages.wxc
-- [ ] haskellPackages.wxcore
-- [ ] gcr_3
-- [ ] ntfs3g
-- [ ] freeipmi
-- [ ] tshark
-- [ ] libotr
-- [ ] gnunet
-- [x] chromedriver https://github.com/NixOS/nixpkgs/pull/573710
-- [ ] gnome-keyring
-- [ ] gvm-libs
-- [ ] lightdm
-- [ ] recutils
-- [ ] gwenhywfar
-- [ ] guile-gcrypt
-- [ ] libmirage
-- [ ] taler-exchange
-- [ ] vpnc
-- [ ] libgnome-keyring https://github.com/NixOS/nixpkgs/pull/604135
-- [ ] taler-merchant
-- [ ] vlc
-- [ ] lightdm_qt
-- [ ] weechat-unwrapped
-- [ ] zsync2 https://github.com/NixOS/nixpkgs/pull/604337
-- [ ] ccrtp
-- [ ] freediameter
-- [ ] guix
-- [ ] irssi
-- [ ] libcmatrix
-- [ ] libcotp https://github.com/NixOS/nixpkgs/pull/604229
-- [X] libdatovka https://github.com/NixOS/nixpkgs/pull/604238
-- [ ] libgnunetchat
-- [ ] libspectrum
-- [ ] openscap https://github.com/NixOS/nixpkgs/pull/604263
-- [ ] spotify https://github.com/NixOS/nixpkgs/pull/553987
-- [ ] tomb
-- [ ] wireshark
-- [ ] aide
-- [ ] aircrack-ng https://github.com/NixOS/nixpkgs/pull/604712
-- [ ] alock
-- [X] ansel https://github.com/NixOS/nixpkgs/pull/573983
-- [X] animeko https://github.com/NixOS/nixpkgs/pull/604308
-- [ ] appflowy
-- [X] appimage https://github.com/NixOS/nixpkgs/pull/577994
-- [ ] appimageupdate https://github.com/NixOS/nixpkgs/pull/604337
-- [ ] appimageupdate-qt https://github.com/NixOS/nixpkgs/pull/604337
-- [X] apt https://github.com/NixOS/nixpkgs/pull/563886
-- [ ] banana-accounting https://github.com/NixOS/nixpkgs/pull/604393
-- [ ] bitlbee-steam
-- [ ] collectd
-- [ ] dar
-- [X] darktable https://github.com/NixOS/nixpkgs/pull/598544
-- [ ] dino
-- [ ] duperemove https://github.com/NixOS/nixpkgs/pull/604578
-- [ ] feishu
-- [ ] fsarchiver
-- [ ] ggz_base_libs
-- [ ] gnunet-gtk
-- [ ] gnunet-messenger-cli
-- [ ] gnupg-pkcs11-scd
-- [ ] gnupgMinimal
-- [ ] gnupg_25_experimental
-- [X] gnustep-base https://github.com/NixOS/nixpkgs/pull/603843
-- [ ] grive2
-- [X] gvfs https://github.com/NixOS/nixpkgs/pull/578332
-- [ ] haskellPackages.gi-gtksheet
-- [ ] haskellPackages.gnome-keyring
-- [ ] jpilot https://github.com/NixOS/nixpkgs/pull/604602
-- [X] kodi https://github.com/NixOS/nixpkgs/pull/603874
-- [ ] kdePackages.kwallet-pam
-- [X] kdePackages.libktorrent https://github.com/NixOS/nixpkgs/pull/604198
-- [ ] killerbee
-- [ ] ldmud
-- [ ] ldmud-full
-- [ ] libbase58
-- [X] libimobiledevice https://github.com/NixOS/nixpkgs/pull/563848
-- [ ] libisds https://github.com/NixOS/nixpkgs/pull/604606
-- [X] libmicrohttpd https://github.com/NixOS/nixpkgs/pull/563739
-- [x] libsecret https://github.com/NixOS/nixpkgs/pull/563817
-- [X] libvirt https://github.com/NixOS/nixpkgs/pull/563853
-- [X] libvncserver https://github.com/NixOS/nixpkgs/pull/564181
-- [ ] libxslt https://github.com/NixOS/nixpkgs/pull/604264
-- [ ] lifeograph
-- [ ] linuxKernel.packages.linux_6_1.shufflecake
-- [ ] linuxKernel.packages.linux_6_12.shufflecake
-- [ ] linuxKernel.packages.linux_6_6.shufflecake
-- [ ] linuxPackages.shufflecake
-- [ ] linuxPackages_latest.shufflecake
-- [ ] linuxPackages_xanmod.shufflecake
-- [ ] linuxPackages_xanmod_latest.shufflecake
-- [ ] linuxPackages_zen.shufflecake
-- [ ] monero-gui
-- [ ] monkeysphere
-- [X] mozillavpn https://github.com/NixOS/nixpkgs/pull/604618
-- [ ] mpd https://github.com/NixOS/nixpkgs/pull/604620
-- [ ] mpd-small https://github.com/NixOS/nixpkgs/pull/604620
-- [ ] mpdscribble
-- [X] munge https://github.com/NixOS/nixpkgs/pull/563841
-- [ ] netatalk
-- [X] networkmanager https://github.com/NixOS/nixpkgs/pull/563825
-- [ ] ntfsprogs-plus
-- [X] nzbget https://github.com/NixOS/nixpkgs/pull/604624
-- [ ] open5gs
-- [ ] openscap https://github.com/NixOS/nixpkgs/pull/604263
-- [ ] openvas-scanner
-- [ ] otpclient
-- [ ] owntone
-- [ ] pam-pgsql
-- [ ] parallel-launcher
-- [ ] pdfgrep
-- [ ] percona-xtrabackup
-- [ ] percona-xtrabackup_9_7
-- [ ] pianobar
-- [ ] pokerth
-- [ ] pokerth-server
-- [ ] profanity
-- [ ] psi-plus https://github.com/NixOS/nixpkgs/pull/604647
-- [ ] qq https://github.com/NixOS/nixpkgs/pull/604655
-- [ ] remmina
-- [ ] reqable https://github.com/NixOS/nixpkgs/pull/604658
-- [ ] rsyslog https://github.com/NixOS/nixpkgs/pull/604665
-- [ ] seccure
-- [ ] shairport-sync-airplay2
-- [ ] sirikali
-- [ ] sngrep https://github.com/NixOS/nixpkgs/pull/604682
-- [X] srecord https://github.com/NixOS/nixpkgs/pull/604268
-- [X] stress-ng https://github.com/NixOS/nixpkgs/pull/563950
-- [ ] svxlink
-- [X] systemd https://github.com/NixOS/nixpkgs/pull/559244
-- [ ] taler-challenger
-- [ ] taler-mdb
-- [ ] taler-sync
-- [ ] taler-twister
-- [X] tmp2-tss https://github.com/NixOS/nixpkgs/pull/563733
-- [ ] vdrPlugins.fritzbox
-- [X] vmime https://github.com/NixOS/nixpkgs/pull/604692
-- [ ] webex https://github.com/NixOS/nixpkgs/pull/604704
-- [ ] wemeet https://github.com/NixOS/nixpkgs/pull/604707
-- [X] wlvncc https://github.com/NixOS/nixpkgs/pull/604709
-- [X] xfce4-mailwatch-plugin https://github.com/NixOS/nixpkgs/pull/604710
-- [X] xmlsec https://github.com/NixOS/nixpkgs/pull/560583
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/573961
+GitHub: https://github.com/NixOS/nixpkgs/pull/605663
+base-commit: 8a531a8aa7b87d9ccdfc4a18c46f43c6bc59f598
