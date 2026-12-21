@@ -1,26 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "joe-saronic" <joe-saronic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.4.5 -> 1.5.0
-Date: Mon, 21 Dec 2026 09:54:27 +0000
-Message-ID: <605407.r6438046676@nixpkgs.nixlore.dev>
-In-Reply-To: <605407@nixpkgs.nixlore.dev>
-References: <605407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcap-cli: run all tests including those requiring git-lfs
+Date: Mon, 21 Dec 2026 09:55:49 +0000
+Message-ID: <560711.c7908308353@nixpkgs.nixlore.dev>
+In-Reply-To: <560711@nixpkgs.nixlore.dev>
+References: <560711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605407#pullrequestreview-6438046676
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560711#issuecomment-7908308353
+X-GitHub-Login: joe-saronic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+## `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 560711`
+Commit: `100f51a5a4b008450bd7658f60b5af54ea357809`
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- mcap-cli
