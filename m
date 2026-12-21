@@ -9,6 +9,7 @@ X-GitHub-Login: aoqia194
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221234827.hfQaQRUG2VRzCUjG5NNFr-smV_K9Ow54TpGL2YN-yzs@z>
 
 ### Nixpkgs version
 
@@ -23,7 +24,7 @@ Using the `vivaldi` package after upgrading to 26.11 results in the browser GPU 
 1. Install `vivaldi` package using any method
 2. Open vivaldi using any method other than the terminal - I am using KDE's application launcher
 3. Navigate to `vivaldi://gpu` and observe all of the hardware information being either **Disabled** or software rendering only[1]
-4. Scroll to the bottom and observe similar logs (see below)[2]
+4. Scroll to the bottom and observe similar logs[2]
 
 [1] - GPU features:
 ```
