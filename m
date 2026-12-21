@@ -1,35 +1,23 @@
-From: "Nadir Ishiguro" <23151917+nadir-ishiguro@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pcloud: add nadir-ishiguro to maintainers
-Date: Mon, 21 Dec 2026 12:30:46 +0000
-Message-ID: <605496.patch.305c1ef217a2@nixpkgs.nixlore.dev>
-In-Reply-To: <605496@nixpkgs.nixlore.dev>
-References: <605496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.colcon: modernizing, enabled now working tests, added changelog; python3Packages.colcon-argcomplete: modernizing, enabled now working tests, added changelog
+Date: Mon, 21 Dec 2026 12:29:19 +0000
+Message-ID: <600364.r6440104227@nixpkgs.nixlore.dev>
+In-Reply-To: <600364@nixpkgs.nixlore.dev>
+References: <600364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605496/commits/305c1ef217a27ab37f009924624693d52bdf7ba2
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600364#pullrequestreview-6440104227
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221122919.EyyMkZEMWj1B_EkYa9NU2VjXu-ktOrmpkVSzPvjGx1M@z>
 
-(cherry picked from commit bce4bcc43b3a87c2f1edc7d7241ae15f1814ad33)
----
- pkgs/by-name/pc/pcloud/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/pc/pcloud/package.nix b/pkgs/by-name/pc/pcloud/package.nix
-index 1f1eebf3ed3f..e957f7e8bc0b 100644
---- a/pkgs/by-name/pc/pcloud/package.nix
-+++ b/pkgs/by-name/pc/pcloud/package.nix
-@@ -132,7 +132,10 @@ stdenv.mkDerivation {
-     downloadPage = "https://www.pcloud.com/release-notes/linux.html";
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-     license = lib.licenses.unfree;
--    maintainers = with lib.maintainers; [ patryk27 ];
-+    maintainers = with lib.maintainers; [
-+      patryk27
-+      nadir-ishiguro
-+    ];
-     platforms = [ "x86_64-linux" ];
-     mainProgram = "pcloud";
-   };
+The PR's base branch is set to `master`, but 6 commits from the `staging-nixos` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging-nixos` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging-nixos HEAD)
+  git rebase --onto bfa16c535bd93bec20d41c97927ef1eac8790a43 c7ddd790eb646fdc541d8e5b4970a46270da6cfd
+  git push --force-with-lease
+  ```
