@@ -1,10 +1,12 @@
-From: "DaVinci42" <DaVinci42@users.noreply.github.com>
+From: "Dan Xin" <davinci42.cn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iwe: 0.32.0 -> 0.40.0
-Date: Mon, 21 Dec 2026 16:05:47 +0000
-Message-ID: <605598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iwe: 0.32.0 -> 0.40.0
+Date: Mon, 21 Dec 2026 16:05:48 +0000
+Message-ID: <605598.patch.fbd8ef44075f@nixpkgs.nixlore.dev>
+In-Reply-To: <605598@nixpkgs.nixlore.dev>
+References: <605598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605598/commits/fbd8ef44075fb0ce317cc573b3f162e0452650ef
 X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,45 +16,55 @@ Fix: https://nixpkgs-update-logs.nixos.org/iwe/2026-12-12.log
 Changelog: https://github.com/iwe-org/iwe/releases/tag/iwe-v0.40.0
 Diff: https://github.com/iwe-org/iwe/compare/iwe-v0.32.0...iwe-v0.40.0
 
-Local verification (`x86_64-linux`):
-- `nix-build -A iwe` (`rustc 1.100.0`, 1033 tests)
-- `iwe --version` (`0.40.0`), `iwec --version` (`0.40.0`), `iwes` (LSP starts)
-- `nixpkgs-review rev HEAD --no-shell` (`iwe` built)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Crush (copilot/gemini-4-neon)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605598
-base-commit: edae131b873255504c1fc52270745e603e28dc40
+ pkgs/by-name/iw/iwe/package.nix | 17 +++++------------
+ 1 file changed, 5 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/iw/iwe/package.nix b/pkgs/by-name/iw/iwe/package.nix
+index 409c06284865..b7687bbdcb6e 100644
+--- a/pkgs/by-name/iw/iwe/package.nix
++++ b/pkgs/by-name/iw/iwe/package.nix
+@@ -1,24 +1,23 @@
+ {
+-  stdenv,
+   lib,
+   fetchFromGitHub,
+-  rustPlatform,
++  rustPackages_1_100,
+   gitMinimal,
+   versionCheckHook,
+   nix-update-script,
+ }:
+-rustPlatform.buildRustPackage (finalAttrs: {
++rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "iwe";
+-  version = "0.32.0";
++  version = "0.40.0";
+ 
+   src = fetchFromGitHub {
+     owner = "iwe-org";
+     repo = "iwe";
+     tag = "iwe-v${finalAttrs.version}";
+-    hash = "sha256-hmHNNmUBL5SjXNQenFnJY8Ua46uQsRuhjvbgTg7SH2Q=";
++    hash = "sha256-7kg52+esKwikeUSTPJ0sA9piZyQ/tg07kU7pmSP00MI=";
+   };
+ 
+-  cargoHash = "sha256-u6g+oCHlp5nTPb+2srV5a5HZseyF0zl5VvqMo/od9Tg=";
++  cargoHash = "sha256-bIHQN+KaT9XuuIVhJwjWKsA77Ioece6q/O2HTqIl9pA=";
+ 
+   cargoBuildFlags = [
+     "--package=iwe"
+@@ -29,12 +28,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   nativeCheckInputs = [ gitMinimal ];
+   __darwinAllowLocalNetworking = true;
+ 
+-  preCheck = ''
+-    substituteInPlace crates/iwe/tests/common.rs --replace-fail \
+-      'binary_path.push("target");' \
+-      'binary_path.push("target/${stdenv.hostPlatform.rust.rustcTarget}");'
+-  '';
+-
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+ 
