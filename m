@@ -1,73 +1,40 @@
 From: "DrymarchonShaun" <40149778+drymarchonshaun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] millennium: make typescript-deps more reproducible
-Date: Mon, 21 Dec 2026 04:46:36 +0000
-Message-ID: <605340.patch.4ebff3ed2833@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] millennium: 3.7.0 -> 3.8.0
+Date: Mon, 21 Dec 2026 04:46:37 +0000
+Message-ID: <605340.patch.e0f5db8714b2@nixpkgs.nixlore.dev>
 In-Reply-To: <605340@nixpkgs.nixlore.dev>
 References: <605340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605340/commits/4ebff3ed283355c3a762dd0d730984806bc9f0cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605340/commits/e0f5db8714b2e42eaf8237f70be90377eba01fb7
 X-GitHub-Login: DrymarchonShaun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude (Claude Sonnet 5.5)
 ---
- pkgs/by-name/mi/millennium/package.nix | 24 ++++++++++--------------
- 1 file changed, 10 insertions(+), 14 deletions(-)
+ pkgs/by-name/mi/millennium/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/mi/millennium/package.nix b/pkgs/by-name/mi/millennium/package.nix
-index 60396435ed2e..422d1e2223b6 100644
+index 422d1e2223b6..6907c0f0ff7f 100644
 --- a/pkgs/by-name/mi/millennium/package.nix
 +++ b/pkgs/by-name/mi/millennium/package.nix
-@@ -69,29 +69,26 @@ stdenv.mkDerivation (finalAttrs: {
-       bun
-     ];
+@@ -30,7 +30,7 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "millennium";
+-  version = "3.7.0";
++  version = "3.8.0";
  
-+    dontFixup = true;
-+
-     buildPhase = ''
-       bun install  --frozen-lockfile \
-         --ignore-scripts \
-         --no-progress \
--        --os="*" \
--        --cpu="*"
--
--      (cd ttc && bun node_modules/.bin/rollup -c)
-+        --linker=hoisted \
-+        --os=linux \
-+        --cpu=x64
-     '';
- 
-     installPhase = ''
--      mkdir -p $out
--      for dir in "./." "ttc"  "sdk" "frontend"; do
--          mkdir -p "$out/src/typescript/$dir"
--          cp -r "$dir/node_modules" "$out/src/typescript/$dir/node_modules"
--      done
--
--      cp -r "ttc/dist" "$out/src/typescript/ttc/dist"
-+      mkdir -p $out/src/typescript
-+      find . -name node_modules -type d -prune \
-+        -exec cp -r --parents -t $out/src/typescript {} +
-     '';
- 
-     outputHashMode = "recursive";
-     outputHashAlgo = "sha256";
--    outputHash = "sha256-HrgEEmrBjirAkOv6v2qe3XWsNlNuCUOTbOkUfUuCRP4=";
-+    outputHash = "sha256-YcjAZViriKVFePLq8BTdsdCnWxVlJpRW3CJlUJoki+g=";
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "SteamClientHomebrew";
+     repo = "Millennium";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-W7QYDRVxsAAxHIDlwDmDrpIiS3jAGiDT52vkL9Ji1pY=";
++    hash = "sha256-SOkDlY1MXYbGr9AWO0iB3zcxl4SJ6w4A8kuIazCVMMY=";
    };
  
-   cargoRoot = "src/instrumentation/loopback";
-@@ -123,9 +120,8 @@ stdenv.mkDerivation (finalAttrs: {
-                    '#define MILLENNIUM_DEFAULT_LIBRARY_DIR "${placeholder "out"}/lib"'
- 
-      cp -r ${finalAttrs.typescript-deps}/src .
--     chmod -R u+w src/typescript/ttc/dist
- 
--     patchShebangs src/typescript/node_modules
-+     patchShebangs src/typescript/node_modules src/typescript/ttc/node_modules
-      for dir in "ttc/" "sdk/" "frontend/"; do
-          (cd "src/typescript/$dir" && bun run build)
-      done
+   nativeBuildInputs = [
