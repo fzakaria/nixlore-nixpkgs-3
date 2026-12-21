@@ -1,21 +1,22 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] outline: 1.13.0 -> 1.14.0
-Date: Mon, 21 Dec 2026 18:29:29 +0000
-Message-ID: <605641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clipcat: 0.28.0 -> 0.29.0
+Date: Mon, 21 Dec 2026 18:33:29 +0000
+Message-ID: <605642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605641
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605642
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221182929.a6-aIA5gaXSmA7LZntZbbtBlgDEXW7NUOO9BFXD2Jq4@z>
+Message-ID: <20261221183329.3EMMhg556ZIr-fDsFFWjmkE1kAMo9v_vKd7K8206eJg@z>
 
-Diff: https://github.com/outline/outline/compare/v1.13.0...v1.14.0
-
-Changelog: https://github.com/outline/outline/releases/v1.14.0
 
 ## Things done
+
+Update `clipcat` to the latest release.
+
+https://github.com/xrelkd/clipcat/releases/tag/v0.29.0
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
@@ -24,10 +25,10 @@ Changelog: https://github.com/outline/outline/releases/v1.14.0
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -50,5 +51,5 @@ Changelog: https://github.com/outline/outline/releases/v1.14.0
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605641
-base-commit: 10010df637fe9384687327aa212021650f1c6734
+GitHub: https://github.com/NixOS/nixpkgs/pull/605642
+base-commit: 61ef32561100c0487af90072a5f4d45668f52448
