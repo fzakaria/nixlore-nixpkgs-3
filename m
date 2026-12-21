@@ -1,50 +1,30 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paseo: 0.22.0 -> 0.22.2
-Date: Mon, 21 Dec 2026 17:30:46 +0000
-Message-ID: <605623.patch.d16245908798@nixpkgs.nixlore.dev>
-In-Reply-To: <605623@nixpkgs.nixlore.dev>
-References: <605623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homebridge: 2.5.1 -> 2.6.0
+Date: Mon, 21 Dec 2026 17:31:06 +0000
+Message-ID: <605306.c7920787639@nixpkgs.nixlore.dev>
+In-Reply-To: <605306@nixpkgs.nixlore.dev>
+References: <605306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605623/commits/d162459087988ef46821cce5bcd7066485a1e0b9
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605306#issuecomment-7920787639
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/getpaseo/paseo/compare/v0.22.0...v0.22.2
+@fmoda3 wants to merge this PR.
 
-Changelog: https://github.com/getpaseo/paseo/blob/refs/tags/v0.22.2/CHANGELOG.md
----
- pkgs/by-name/pa/paseo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: fmoda3 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: fmoda3 is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/by-name/pa/paseo/package.nix b/pkgs/by-name/pa/paseo/package.nix
-index 71c66925258c..7435156e9e91 100644
---- a/pkgs/by-name/pa/paseo/package.nix
-+++ b/pkgs/by-name/pa/paseo/package.nix
-@@ -14,7 +14,7 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "paseo";
--  version = "0.22.0";
-+  version = "0.22.2";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -23,13 +23,13 @@ buildNpmPackage (finalAttrs: {
-     owner = "getpaseo";
-     repo = "paseo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CB+gBpF3A3IsqBpYuJmY0xVEDJYF9CVdcpsmiJ50UG4=";
-+    hash = "sha256-XSL50VyJaXgOSzibOiDVKPmyfkcKNQYGwMpOVuY1+Qc=";
-   };
- 
-   nodejs = nodejs_26;
- 
-   npmDepsFetcherVersion = 2;
--  npmDepsHash = "sha256-lL5E99eLe3YtGZCmb5MzCdgOK3iz0uJ08JLfFq+EpyQ=";
-+  npmDepsHash = "sha256-pKx/YeVkuWz9JSjpcVVqcgChA6RUnSjjfpVC5xAO4L4=";
- 
-   npmRebuildFlags = [ "--ignore-scripts" ];
- 
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
