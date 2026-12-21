@@ -1,28 +1,30 @@
-From: "Ruixi-rebirth" <Ruixi-rebirth@users.noreply.github.com>
+From: "knightfemale" <knightfemale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] binance: init at 2.6.1
-Date: Fri, 18 Dec 2026 17:03:53 +0000
-Message-ID: <604289.c7847541267@nixpkgs.nixlore.dev>
-In-Reply-To: <604289@nixpkgs.nixlore.dev>
-References: <604289@nixpkgs.nixlore.dev>
+Date: Mon, 21 Dec 2026 12:26:02 +0000
+Message-ID: <604289.rc5001071801@nixpkgs.nixlore.dev>
+In-Reply-To: <604289.patch.958a62fd856c@nixpkgs.nixlore.dev>
+References: <604289@nixpkgs.nixlore.dev> <604289.patch.958a62fd856c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604289#issuecomment-7847541267
-X-GitHub-Login: Ruixi-rebirth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604289#discussion_r5001071801
+X-GitHub-Login: knightfemale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218170353.FT6-GvTWcYkOLSPr-AM_yV4Ph17elYIZdeWZROJdWVM@z>
+Message-ID: <20261221122602.Oncrgy2AYSs0N4t1uTc-oOGUnyAjRtLR8Q6HRKn2IqU@z>
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/bi/binance/package.nix b/pkgs/by-name/bi/binance/package.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +        ]
+> +      }" \
+> +      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
+> +      --add-flags ${lib.escapeShellArg commandLineArgs}
+> +  '';
+> +
+> +  meta = {
+> +    description = "Binance Desktop Application";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `40e5066aa5651bc28fffeb51359c658be0531739`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- binance
+```suggestion
+    description = "Binance desktop application";
+```
