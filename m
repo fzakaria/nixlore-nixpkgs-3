@@ -1,17 +1,37 @@
-From: "RamReso" <RamReso@users.noreply.github.com>
+From: "karaolidis" <karaolidis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] candle: 1.1.8 -> 11.11
-Date: Mon, 21 Dec 2026 13:04:45 +0000
-Message-ID: <474093.c7912926140@nixpkgs.nixlore.dev>
-In-Reply-To: <474093@nixpkgs.nixlore.dev>
-References: <474093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linkwarden: add aarch64-linux support
+Date: Mon, 21 Dec 2026 13:05:05 +0000
+Message-ID: <605521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474093#issuecomment-7912926140
-X-GitHub-Login: RamReso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605521
+X-GitHub-Login: karaolidis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matti-kariluoma could you please review this PR?
+Title. All testing was done via emulation.
 
-@iedame this update removes the custom installPhase, including your Darwin fix, so the Darwin build may be broken. Would you be able to test it and possibly contribute a fix?
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605521
+base-commit: 537e4f88009495271aeac2009473f51193d65808
