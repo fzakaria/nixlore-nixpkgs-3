@@ -1,28 +1,39 @@
-From: "RisGar" <RisGar@users.noreply.github.com>
+From: "naderhaj" <naderhaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] jellyfin-mpv-shim: support darwin
-Date: Fri, 18 Dec 2026 02:43:34 +0000
-Message-ID: <604033.c7828359588@nixpkgs.nixlore.dev>
+Date: Mon, 21 Dec 2026 09:14:25 +0000
+Message-ID: <604033.r6437528137@nixpkgs.nixlore.dev>
 In-Reply-To: <604033@nixpkgs.nixlore.dev>
 References: <604033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604033#issuecomment-7828359588
-X-GitHub-Login: RisGar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604033#pullrequestreview-6437528137
+X-GitHub-Login: naderhaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218024334.hJqnGLSVe6JvGiV98jlwHRyHQ1QDlsihlcFgRqJKUEY@z>
+Message-ID: <20261221091425.vNspb2DRWnMpG_oYkJJ4YHqzG-nzaRkkspk0xIWP09k@z>
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Built with `nixpkgs-review` and ran it on `aarch64-darwin`.
 
-Command: `nixpkgs-review pr 604033`
-Commit: `8b60ea741709c8967ea8250ecaa45cbab4860889`
+```
+$ nix run nixpkgs#nixpkgs-review -- pr 604033
+$ R=./results/jellyfin-mpv-shim-aarch64-darwin
+$ $R/bin/jellyfin-mpv-shim
+[    INFO] player: Using external mpv playback backend.
+[ WARNING] mpvtk_browser.ui: mpvtk browser: no servers configured; showing login
+[    INFO] tray: System tray is up.
+```
 
----
-### `aarch64-darwin`
+The login window opened and the tray icon showed up in the menu bar.
+The config was written to `~/.config/jellyfin-mpv-shim`, and nothing was created in `~/Library/Application Support`.
 
-  ✅ 1 package built:
+Not blocking: server auto-discovery fails on darwin.
 
-- jellyfin-mpv-shim
+```
+[   ERROR] JELLYFIN.jellyfin_apiclient_python.discovery: Could not send the server discovery query
+OSError: [Errno 49] Can't assign requested address
+```
+
+Reviewed-by: naderhaj <naderhaj@users.noreply.github.com>
