@@ -1,23 +1,36 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "ginkogruen" <ginkogruen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flex: 2.6.4 -> 2.7.27
-Date: Wed, 11 Nov 2026 21:00:48 +0000
-Message-ID: <586905@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gleam: 1.19.2 -> 1.20.0
+Date: Mon, 21 Dec 2026 14:24:34 +0000
+Message-ID: <605561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586905
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605561
+X-GitHub-Login: ginkogruen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261111210048.B3rEp3J7rLpc5Wnc5ZwPKrfGX0BRv3wA-ikyYlryPXY@z>
+Message-ID: <20261221142434.43VuX9tFH9PwzJhWxvfrWi89GNCTgk2b6scTDvMWtNE@z>
 
-changelog: https://raw.githubusercontent.com/westes/flex/refs/tags/v2.7.27/NEWS
-diff: https://github.com/westes/flex/compare/v2.6.4...v2.7.27
+**UN-DRAFT TODO LIST** (for myself):
+- [ ] Update hashes to final release version
+- [ ] Add link to release changelog & check if it works
+- [ ] Add changelog & changes to commit description
+- [ ] (Optionally) Add link to release post
+- [x] Check if `rustPackages_1_100` is still necessary
+- [ ] Run `nixpkgs-review` once more & test binary
 
-Upstream seems to be releasing quite a lot of fixes for issues that were introduced in `v2.6.5`. Quite a bit of stuff is still broken so we probably have to wait for upstream and consumers to keep fixing things here and there before it's ready.
+---
 
-### Currently Failing
-- [ ] `librdf_raptor2` fixed upstream in master; [new release soon?](https://github.com/dajobe/raptor/commit/52525279567a47b452fc6eb92d16b491e03ca184)
+Changelog: https://github.com/gleam-lang/gleam/blob/main/changelog/v1.20.md (**NOT EXISTING YET**)
+Release Post: **TODO**
+
+Changes done:
+
+- I removed the patches as [upstream `zip` crate is now at `9.10.0`](https://github.com/gleam-lang/gleam/blob/b55dc18ec262a80206b5609aa397b1911ffdc92d/Cargo.lock#L4989).
+- ~~I set `rustPlatform.buildRustPackage` to be the one from `rustPackages_1_100` as that is necessary to build. This can be reverted when the [default `rustPlatform.buildRustPackage` is not from `rustPackages_1_99`](https://github.com/NixOS/nixpkgs/blob/14c299212f5033f197dbecdd5a4f5a00fcab51b6/pkgs/top-level/all-packages.nix#L3632) anymore.~~
+- I set tests to be skipped that were failing because they were unable to make HTTP requests (or where the snapshot test was failing because the HTTP error ends up in there).
+
+I've been using the nightly version for a short while now and it works without issues.
 
 ## Things done
 
@@ -26,10 +39,10 @@ Upstream seems to be releasing quite a lot of fixes for issues that were introdu
 - Built on platform:
   - [x] x86_64-linux
   - [x] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -54,5 +67,5 @@ Upstream seems to be releasing quite a lot of fixes for issues that were introdu
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586905
-base-commit: c210392b23556cef81f36eb754c4bae766331bd2
+GitHub: https://github.com/NixOS/nixpkgs/pull/605561
+base-commit: f2cd2ba82712112b5dcb1cfd1be4b7291d043e37
