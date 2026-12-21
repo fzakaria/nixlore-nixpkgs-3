@@ -1,15 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] dokieli: 0-unstable-2026-12-10 -> 0-unstable-2026-12-19
-Date: Mon, 21 Dec 2026 08:27:25 +0000
-Message-ID: <605371.merged.1797841645@nixpkgs.nixlore.dev>
-In-Reply-To: <605371@nixpkgs.nixlore.dev>
-References: <605371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.229 -> 3.1.230
+Date: Mon, 21 Dec 2026 08:28:53 +0000
+Message-ID: <605206.c7906243802@nixpkgs.nixlore.dev>
+In-Reply-To: <605206@nixpkgs.nixlore.dev>
+References: <605206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605371
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605206#issuecomment-7906243802
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as d634eb97b43e8ac6e4833e0daa4cd245bd5f671f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 605206`
+Commit: `11677cbeafc47cc83f6fa5ea1a91b08c5cdec442`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python314Packages.tencentcloud-sdk-python
+- python313Packages.tencentcloud-sdk-python
