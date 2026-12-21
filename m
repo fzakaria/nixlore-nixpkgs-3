@@ -1,36 +1,18 @@
-From: "Jory Severijnse" <jory@severijnse.eu>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add JorySeverijnse
-Date: Mon, 21 Dec 2026 22:31:52 +0000
-Message-ID: <605746.patch.c32a1f97f4b2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cfait: 1.2.1 -> 1.2.3
+Date: Mon, 21 Dec 2026 22:32:12 +0000
+Message-ID: <605746.r6449749088@nixpkgs.nixlore.dev>
 In-Reply-To: <605746@nixpkgs.nixlore.dev>
 References: <605746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605746/commits/c32a1f97f4b232d5ffd22866f30933743ee83df3
-X-GitHub-Login: JorySeverijnse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605746#pullrequestreview-6449749088
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221223212.cGYFeOsG-CJSp8gAKeqRqr81L85jJYgwlA_6j1AeJxs@z>
 
----
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b8b8b358532f..dc622cd26bc4 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14539,6 +14539,13 @@
-     github = "jorsn";
-     githubId = 4646725;
-   };
-+  jory = {
-+    name = "Jory Severijnse";
-+    email = "jory@severijnse.eu";
-+    github = "JorySeverijnse";
-+    githubId = 117462355;
-+    keys = [ { fingerprint = "6A4F BFEC CA8B 3818 952E  7796 3647 9ED8 8650 0530"; } ];
-+  };
-   joscha = {
-     name = "Joscha Loos";
-     email = "j.loos@posteo.net";
+Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then target the correct branch (probably `release-*` or `master`) instead.
