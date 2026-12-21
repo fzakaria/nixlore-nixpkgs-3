@@ -1,17 +1,27 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "Ruixi-rebirth" <Ruixi-rebirth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuxedo: 2026.8.1 -> 2026.12.1
-Date: Mon, 21 Dec 2026 15:47:57 +0000
-Message-ID: <605582.r6443530275@nixpkgs.nixlore.dev>
-In-Reply-To: <605582@nixpkgs.nixlore.dev>
-References: <605582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binance: init at 2.6.1
+Date: Mon, 21 Dec 2026 15:48:13 +0000
+Message-ID: <604289.rc5003850399@nixpkgs.nixlore.dev>
+In-Reply-To: <604289.rc5001119002@nixpkgs.nixlore.dev>
+References: <604289@nixpkgs.nixlore.dev> <604289.rc5001119002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605582#pullrequestreview-6443530275
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604289#discussion_r5003850399
+X-GitHub-Login: Ruixi-rebirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/bi/binance/package.nix b/pkgs/by-name/bi/binance/package.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "binance";
+> +  version = "2.6.1";
+> +
+> +  src = fetchurl {
+> +    url = "https://download.binance.com/desktop/linux/production/binance-${finalAttrs.version}-amd64-linux.deb";
+> +    hash = "sha512-plYOMx1lt+/esU8bRVmNVNmtJCoZalaPCPkoDUlrGV7TzeRfZ2xeVzSem0HJYfGsLSZCZ7OY/w4EGbAE1IFmPA==";
 
-Reviewed-by: IogaMaster <IogaMaster@users.noreply.github.com>
+Done
