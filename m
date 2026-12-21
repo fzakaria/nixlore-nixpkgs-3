@@ -1,39 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] cinnamon: 6.8.6 -> 6.8.7
-Date: Mon, 21 Dec 2026 21:34:27 +0000
-Message-ID: <605724.patch.7f2f38fce90e@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] folder-color-switcher: 1.7.3 -> 1.7.4
+Date: Mon, 21 Dec 2026 21:34:28 +0000
+Message-ID: <605724.patch.808953272383@nixpkgs.nixlore.dev>
 In-Reply-To: <605724@nixpkgs.nixlore.dev>
 References: <605724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605724/commits/7f2f38fce90e52642c9cb39ff38a29c3f0c0ad2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605724/commits/808953272383c5dd30d3eba28ba7450be915c5a3
 X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/cinnamon/compare/6.8.6...6.8.7
+https://github.com/linuxmint/folder-color-switcher/compare/22cbc6745fe2ade342475d7a0c29a75c7760e8ef...d3219475479a90ff637477a0af43f8c5a66f9cfc
 ---
- pkgs/by-name/ci/cinnamon/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/fo/folder-color-switcher/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ci/cinnamon/package.nix b/pkgs/by-name/ci/cinnamon/package.nix
-index b607387bf640..4dff6316e313 100644
---- a/pkgs/by-name/ci/cinnamon/package.nix
-+++ b/pkgs/by-name/ci/cinnamon/package.nix
-@@ -91,13 +91,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cinnamon";
--  version = "6.8.6";
-+  version = "6.8.7";
+diff --git a/pkgs/by-name/fo/folder-color-switcher/package.nix b/pkgs/by-name/fo/folder-color-switcher/package.nix
+index b6d8e695f31f..fcb558c107d1 100644
+--- a/pkgs/by-name/fo/folder-color-switcher/package.nix
++++ b/pkgs/by-name/fo/folder-color-switcher/package.nix
+@@ -8,14 +8,14 @@
+ 
+ stdenvNoCC.mkDerivation {
+   pname = "folder-color-switcher";
+-  version = "1.7.3";
++  version = "1.7.4";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "cinnamon";
-     tag = finalAttrs.version;
--    hash = "sha256-mihJU8gl5zri6ZmMrhaWI73RgpdxSkxuzjNVLKRQgsE=";
-+    hash = "sha256-6I0SUmM9PS40vs2Qa+Zz/21vVAPSEk37d7o8Q72aMmM=";
+     repo = "folder-color-switcher";
+     # They don't really do tags, this is just a named commit.
+-    rev = "22cbc6745fe2ade342475d7a0c29a75c7760e8ef";
+-    hash = "sha256-BZL2WtR9yXa9hBKWGOWZVc1s2qDmlQQuvGjBfLyGNYU=";
++    rev = "d3219475479a90ff637477a0af43f8c5a66f9cfc";
++    hash = "sha256-DZ0NTs3q44b/+0z3g/L7FchsCwF/c8QLzvoOFkQOpXo=";
    };
  
-   patches = [
+   nativeBuildInputs = [
