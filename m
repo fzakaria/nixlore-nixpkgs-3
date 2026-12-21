@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] sbt-extras: modernize
-Date: Mon, 21 Dec 2026 07:47:46 +0000
-Message-ID: <605373.patch.d624cd4ba4c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] sqlite-jdbc: modernize
+Date: Mon, 21 Dec 2026 07:47:47 +0000
+Message-ID: <605373.patch.19e14fc18e9a@nixpkgs.nixlore.dev>
 In-Reply-To: <605373@nixpkgs.nixlore.dev>
 References: <605373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605373/commits/d624cd4ba4c01dc31c3997f4e55e080af8a325b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605373/commits/19e14fc18e9afc25c4aa67323177384a1b582267
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,55 +14,50 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/sb/sbt-extras/package.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/by-name/sq/sqlite-jdbc/package.nix | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/sb/sbt-extras/package.nix b/pkgs/by-name/sb/sbt-extras/package.nix
-index 296c36bbfee1..97408a3a6277 100644
---- a/pkgs/by-name/sb/sbt-extras/package.nix
-+++ b/pkgs/by-name/sb/sbt-extras/package.nix
-@@ -16,7 +16,7 @@
-   gnused,
+diff --git a/pkgs/by-name/sq/sqlite-jdbc/package.nix b/pkgs/by-name/sq/sqlite-jdbc/package.nix
+index 4a1ff93e7808..12e54db2f170 100644
+--- a/pkgs/by-name/sq/sqlite-jdbc/package.nix
++++ b/pkgs/by-name/sq/sqlite-jdbc/package.nix
+@@ -4,27 +4,35 @@
+   fetchMavenArtifact,
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "sbt-extras";
-   rev = "aefe8ae5982ad5b4aee01fd11bc8c021b7888c1e";
-   version = "2026-05-04";
-@@ -24,8 +24,8 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "dwijnand";
-     repo = "sbt-extras";
--    inherit rev;
--    sha256 = "yJZ509OU7bZzG22BxEt3bs71Vlhz+9oOi13RWVhqE2M=";
-+    rev = finalAttrs.rev;
-+    hash = "sha256-yJZ509OU7bZzG22BxEt3bs71Vlhz+9oOi13RWVhqE2M=";
+   pname = "sqlite-jdbc";
+   version = "3.49.1.0";
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   src = fetchMavenArtifact {
+     groupId = "org.xerial";
+     artifactId = "sqlite-jdbc";
+-    inherit version;
++    version = finalAttrs.version;
+     hash = "sha256-XIYJ0so0HeuMb3F3iXS1ukmVx9MtfHyJ2TkqPnLDkpE=";
    };
  
-   dontBuild = true;
-@@ -71,14 +71,14 @@ stdenv.mkDerivation rec {
-          gnused
-        ]
-      }
--    oldVersion="$(nix-instantiate --eval -E "with import ./. {}; lib.getVersion ${pname}" | tr -d '"')"
-+    oldVersion="$(nix-instantiate --eval -E "with import ./. {}; lib.getVersion ${finalAttrs.pname}" | tr -d '"')"
-      latestSha="$(curl -L -s https://api.github.com/repos/paulp/sbt-extras/commits\?sha\=master\&since\=$oldVersion | jq -r '.[0].sha')"
-     if [ ! "null" = "$latestSha" ]; then
-        latestDate="$(curl -L -s https://api.github.com/repos/paulp/sbt-extras/commits/$latestSha | jq '.commit.committer.date' | sed 's|"\(.*\)T.*|\1|g')"
--       update-source-version ${pname} "$latestSha" --version-key=rev
--       update-source-version ${pname} "$latestDate" --ignore-same-hash
-+       update-source-version ${finalAttrs.pname} "$latestSha" --version-key=rev
-+       update-source-version ${finalAttrs.pname} "$latestDate" --ignore-same-hash
-      else
--       echo "${pname} is already up-to-date"
-+       echo "${finalAttrs.pname} is already up-to-date"
-      fi
+   installPhase = ''
+-    install -m444 -D ${src}/share/java/*${pname}-${version}.jar "$out/share/java/${pname}-${version}.jar"
++    runHook preInstall
++
++    install -m444 -D ${finalAttrs.src}/share/java/*${finalAttrs.pname}-${finalAttrs.version}.jar "$out/share/java/${finalAttrs.pname}-${finalAttrs.version}.jar"
++
++    runHook postInstall
    '';
  
-@@ -92,4 +92,4 @@ stdenv.mkDerivation rec {
-     mainProgram = "sbt";
+   meta = {
+     homepage = "https://github.com/xerial/sqlite-jdbc";
+     description = "Library for accessing and creating SQLite database files in Java";
++    changelog = "https://github.com/xerial/sqlite-jdbc/releases";
+     license = lib.licenses.asl20;
+     sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
      platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [ jraygauthier ];
    };
 -}
 +})
