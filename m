@@ -1,57 +1,73 @@
-From: "DrymarchonShaun" <DrymarchonShaun@users.noreply.github.com>
+From: "DrymarchonShaun" <40149778+drymarchonshaun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Millennum: 3.7.0 -> 3.8.0, more reproducibility for typescript-deps
-Date: Mon, 21 Dec 2026 04:46:35 +0000
-Message-ID: <605340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] millennium: make typescript-deps more reproducible
+Date: Mon, 21 Dec 2026 04:46:36 +0000
+Message-ID: <605340.patch.4ebff3ed2833@nixpkgs.nixlore.dev>
+In-Reply-To: <605340@nixpkgs.nixlore.dev>
+References: <605340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605340/commits/4ebff3ed283355c3a762dd0d730984806bc9f0cc
 X-GitHub-Login: DrymarchonShaun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes some changes to the `typescript-deps` subpackage to (hopefully) improve its reproducibility
-
-- Main change is using bun's hoisted linker instead of the default isolated one, which should work around https://github.com/oven-sh/bun/issues/30209.
-
-- Also set the --os and --cpu flags to match the package's `meta.platforms` (at Claude suggestion).
-
-- Version bumped from 3.7.0 to 3.8.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude (Claude Sonnet 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605340
-base-commit: 6c48f5836af6c27a5860109665468d40fa4ea4d9
+ pkgs/by-name/mi/millennium/package.nix | 24 ++++++++++--------------
+ 1 file changed, 10 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/by-name/mi/millennium/package.nix b/pkgs/by-name/mi/millennium/package.nix
+index 60396435ed2e..422d1e2223b6 100644
+--- a/pkgs/by-name/mi/millennium/package.nix
++++ b/pkgs/by-name/mi/millennium/package.nix
+@@ -69,29 +69,26 @@ stdenv.mkDerivation (finalAttrs: {
+       bun
+     ];
+ 
++    dontFixup = true;
++
+     buildPhase = ''
+       bun install  --frozen-lockfile \
+         --ignore-scripts \
+         --no-progress \
+-        --os="*" \
+-        --cpu="*"
+-
+-      (cd ttc && bun node_modules/.bin/rollup -c)
++        --linker=hoisted \
++        --os=linux \
++        --cpu=x64
+     '';
+ 
+     installPhase = ''
+-      mkdir -p $out
+-      for dir in "./." "ttc"  "sdk" "frontend"; do
+-          mkdir -p "$out/src/typescript/$dir"
+-          cp -r "$dir/node_modules" "$out/src/typescript/$dir/node_modules"
+-      done
+-
+-      cp -r "ttc/dist" "$out/src/typescript/ttc/dist"
++      mkdir -p $out/src/typescript
++      find . -name node_modules -type d -prune \
++        -exec cp -r --parents -t $out/src/typescript {} +
+     '';
+ 
+     outputHashMode = "recursive";
+     outputHashAlgo = "sha256";
+-    outputHash = "sha256-HrgEEmrBjirAkOv6v2qe3XWsNlNuCUOTbOkUfUuCRP4=";
++    outputHash = "sha256-YcjAZViriKVFePLq8BTdsdCnWxVlJpRW3CJlUJoki+g=";
+   };
+ 
+   cargoRoot = "src/instrumentation/loopback";
+@@ -123,9 +120,8 @@ stdenv.mkDerivation (finalAttrs: {
+                    '#define MILLENNIUM_DEFAULT_LIBRARY_DIR "${placeholder "out"}/lib"'
+ 
+      cp -r ${finalAttrs.typescript-deps}/src .
+-     chmod -R u+w src/typescript/ttc/dist
+ 
+-     patchShebangs src/typescript/node_modules
++     patchShebangs src/typescript/node_modules src/typescript/ttc/node_modules
+      for dir in "ttc/" "sdk/" "frontend/"; do
+          (cd "src/typescript/$dir" && bun run build)
+      done
