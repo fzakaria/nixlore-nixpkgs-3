@@ -1,43 +1,41 @@
-From: "jon" <jon.garmilla.dev@gmail.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rtorrent: 0.16.30 -> 0.16.31
-Date: Mon, 21 Dec 2026 15:19:57 +0000
-Message-ID: <605579.patch.88e038a4fec9@nixpkgs.nixlore.dev>
-In-Reply-To: <605579@nixpkgs.nixlore.dev>
-References: <605579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ocamlPackages.buildDunePackage: enable structuredAttrs, warn on redundant attrs
+Date: Mon, 21 Dec 2026 14:41:42 +0000
+Message-ID: <605566.patch.d48ab9073af2@nixpkgs.nixlore.dev>
+In-Reply-To: <605566@nixpkgs.nixlore.dev>
+References: <605566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605579/commits/88e038a4fec9e70e7816e4cf278b08dc8bff7a18
-X-GitHub-Login: jon-garmilla-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605566/commits/d48ab9073af2d91274e365d35ec9defd603dacc0
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rakshasa/rtorrent/compare/v0.16.30...v0.16.31
-
-Changelog: https://github.com/rakshasa/rtorrent/releases/tag/v0.16.31
 ---
- pkgs/by-name/rt/rtorrent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/build-support/ocaml/dune.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/rt/rtorrent/package.nix b/pkgs/by-name/rt/rtorrent/package.nix
-index 23e4d65455d9..37f0477ff823 100644
---- a/pkgs/by-name/rt/rtorrent/package.nix
-+++ b/pkgs/by-name/rt/rtorrent/package.nix
-@@ -23,7 +23,7 @@
+diff --git a/pkgs/build-support/ocaml/dune.nix b/pkgs/build-support/ocaml/dune.nix
+index 18fb515b619b..23d690432943 100644
+--- a/pkgs/build-support/ocaml/dune.nix
++++ b/pkgs/build-support/ocaml/dune.nix
+@@ -43,7 +43,17 @@ lib.extendMkDerivation {
+       {
+         name = "ocaml${ocaml.version}-${pname}-${finalAttrs.version}";
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rtorrent";
--  version = "0.16.30";
-+  version = "0.16.31";
+-        strictDeps = true;
++        __structuredAttrs =
++          if args ? structuredAttrs then
++            lib.warn "Explicitly setting `__structuredAttrs` for ocaml${ocaml.version}-${pname}-${finalAttrs.version} via buildDunePackage has no effect" true
++          else
++            true;
++
++        strictDeps =
++          if args ? strictDeps then
++            lib.warn "Explicitly setting `strictDeps` for ocaml${ocaml.version}-${pname}-${finalAttrs.version} via buildDunePackage has no effect" true
++          else
++            true;
  
-   __structuredAttrs = true;
- 
-@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "rakshasa";
-     repo = "rtorrent";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-XYBkBrbmwLg/t/SmuRigCz2dggMc/riU/2LPD10XA3M=";
-+    hash = "sha256-G77Yz1rIHS79MUy8CTcvtPU6+3bP1+TkcG8sQSr08LM=";
-   };
- 
-   outputs = [
+         # OCaml libraries, and the dependencies they propagate, are only needed
+         # to build other packages. Unless the package chooses its outputs,
