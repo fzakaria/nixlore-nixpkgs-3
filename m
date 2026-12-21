@@ -1,35 +1,27 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "neolouker" <neolouker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libssh2: fix static builds on BSD
-Date: Mon, 21 Dec 2026 15:40:44 +0000
-Message-ID: <605586.patch.d19934a264a8@nixpkgs.nixlore.dev>
-In-Reply-To: <605586@nixpkgs.nixlore.dev>
-References: <605586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rimstack: 1.1.0 -> 1.2.1
+Date: Mon, 21 Dec 2026 15:41:25 +0000
+Message-ID: <605222.rc5003747470@nixpkgs.nixlore.dev>
+In-Reply-To: <605222.rc4995218384@nixpkgs.nixlore.dev>
+References: <605222@nixpkgs.nixlore.dev> <605222.rc4995218384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605586/commits/d19934a264a88c5487c226f70e6e905f4858d14f
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605222#discussion_r5003747470
+X-GitHub-Login: neolouker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (GPT-6.3-Astra)
----
- pkgs/by-name/li/libssh2/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/pkgs/by-name/ri/rimstack/package.nix b/pkgs/by-name/ri/rimstack/package.nix
+> @@ -4,62 +4,95 @@
+> [...]
+>  
+> -  nativeCheckInputs = [ git ];
+> +  preCheck = lib.optionalString stdenv.hostPlatform.isLinux ''
+> +    patchShebangs --build tools/fixture-game.sh tools/fixture-downloads.sh
+> +    export FONTCONFIG_FILE="${makeFontsConf { fontDirectories = [ dejavu_fonts ]; }}"
+> +  '';
+>  
+>    checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
 
-diff --git a/pkgs/by-name/li/libssh2/package.nix b/pkgs/by-name/li/libssh2/package.nix
-index 1e2299e9075e..d4b0542ba3d0 100644
---- a/pkgs/by-name/li/libssh2/package.nix
-+++ b/pkgs/by-name/li/libssh2/package.nix
-@@ -116,6 +116,11 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   strictDeps = true;
- 
-+  # The examples link against static libcrypto without using its pkg-config flags.
-+  env = lib.optionalAttrs (stdenv.hostPlatform.isBSD && stdenv.hostPlatform.isStatic) {
-+    LDFLAGS = "-pthread";
-+  };
-+
-   passthru.tests = {
-     inherit
-       aria2
+Good idea! I'll keep this in mind when updating to the next release.
