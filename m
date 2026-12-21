@@ -1,110 +1,25 @@
-From: "GueLaKais" <koroyeldiores@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.colcon-argcomplete: modernizing, enabled now working tests, added changelog
-Date: Thu, 10 Dec 2026 14:44:41 +0000
-Message-ID: <600364.patch.e084467dcd67@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.colcon: modernizing, enabled now working tests, added changelog; python3Packages.colcon-argcomplete: modernizing, enabled now working tests, added changelog
+Date: Mon, 21 Dec 2026 12:29:19 +0000
+Message-ID: <600364.r6440104227@nixpkgs.nixlore.dev>
 In-Reply-To: <600364@nixpkgs.nixlore.dev>
 References: <600364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600364/commits/e084467dcd67a60e19adb135f18c072671033ca8
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600364#pullrequestreview-6440104227
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221122919.E0lVgVZiAVnZWLrFn1_iif8TK1nivUCk9avKW3VJ25w@z>
 
----
- .../colcon-argcomplete/default.nix            | 31 ++++++++++++++-----
- .../colcon-argcomplete/no-pkg-resources.patch | 11 +++++++
- 2 files changed, 35 insertions(+), 7 deletions(-)
- create mode 100644 pkgs/development/python-modules/colcon-argcomplete/no-pkg-resources.patch
+Changes requested.
 
-diff --git a/pkgs/development/python-modules/colcon-argcomplete/default.nix b/pkgs/development/python-modules/colcon-argcomplete/default.nix
-index 51318977456c..bdc9f9e929ae 100644
---- a/pkgs/development/python-modules/colcon-argcomplete/default.nix
-+++ b/pkgs/development/python-modules/colcon-argcomplete/default.nix
-@@ -5,10 +5,13 @@
-   colcon,
-   setuptools,
-   argcomplete,
-+  flake8,
-   pytestCheckHook,
-   pytest-cov-stub,
-+  scspell,
-+  writableTmpDirAsHomeHook,
- }:
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "colcon-argcomplete";
-   version = "0.3.3";
-   pyproject = true;
-@@ -16,10 +19,15 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "colcon";
-     repo = "colcon-argcomplete";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-A6ia9OVZa+DwChVwCmkjvDtUloiFQyqtmhlaApbD7iI=";
-   };
- 
-+  patches = [
-+    # pkg_resources was removed in setuptools >= 82
-+    ./no-pkg-resources.patch
-+  ];
-+
-   build-system = [ setuptools ];
- 
-   dependencies = [
-@@ -28,13 +36,20 @@ buildPythonPackage rec {
-   ];
- 
-   nativeCheckInputs = [
-+    flake8
-     pytestCheckHook
-     pytest-cov-stub
-+    scspell
-+    writableTmpDirAsHomeHook
-   ];
- 
--  disabledTestPaths = [
--    "test/test_flake8.py"
--    "test/test_spell_check.py"
-+  enabledTestPaths = [ "test/" ];
-+
-+  enabledTests = [ "test" ];
-+
-+  disabledTests = [
-+    # Fails with newer flake8 rules
-+    "flake8"
-   ];
- 
-   pythonImportsCheck = [
-@@ -43,8 +58,10 @@ buildPythonPackage rec {
- 
-   meta = {
-     description = "Extension for colcon-core to provide command line completion using argcomplete";
--    homepage = "https://github.com/colcon/colcon-argcomplete";
-+    homepage = "https://colcon.readthedocs.io/en/released/";
-+    downloadPage = "https://github.com/colcon/colcon-argcomplete";
-+    changelog = "https://github.com/colcon/colcon-argcomplete/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ guelakais ];
-   };
--}
-+})
-diff --git a/pkgs/development/python-modules/colcon-argcomplete/no-pkg-resources.patch b/pkgs/development/python-modules/colcon-argcomplete/no-pkg-resources.patch
-new file mode 100644
-index 000000000000..b38e04d2c91b
---- /dev/null
-+++ b/pkgs/development/python-modules/colcon-argcomplete/no-pkg-resources.patch
-@@ -0,0 +1,11 @@
-+--- a/setup.py
-++++ b/setup.py
-+@@ -13,7 +13,7 @@
-+     sys.exit(1)
-+ 
-+ if 'BUILD_DEBIAN_PACKAGE' not in os.environ:
-+-    from pkg_resources import parse_version
-++    parse_version = lambda s: tuple(int(x) for x in __import__('re').findall(r'\d+', s))
-+     from setuptools import __version__ as setuptools_version
-+     minimum_version = '40.5.0'
-+     if parse_version(setuptools_version) < parse_version(minimum_version):
+The PR's base branch is set to `master`, but 6 commits from the `staging-nixos` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging-nixos` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging-nixos HEAD)
+  git rebase --onto bfa16c535bd93bec20d41c97927ef1eac8790a43 c7ddd790eb646fdc541d8e5b4970a46270da6cfd
+  git push --force-with-lease
+  ```
