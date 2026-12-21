@@ -1,55 +1,38 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] sabnzbd: fix GHSA-m524-v3qr-wf4r
-Date: Mon, 21 Dec 2026 21:07:33 +0000
-Message-ID: <605713.patch.43d59d6d8c8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] sabnzbd: restrict NZB metadata copied into job state
+Date: Mon, 21 Dec 2026 21:07:34 +0000
+Message-ID: <605713.patch.66abcfda60ee@nixpkgs.nixlore.dev>
 In-Reply-To: <605713@nixpkgs.nixlore.dev>
 References: <605713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605713/commits/43d59d6d8c8c6e73b93ab50dbad488348ee81a79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605713/commits/66abcfda60ee66d8d5265ce9f0fce857cf29f3f1
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switch to 7zz because it correctly handles -spd used in the fix.
+Prevent NZB files from setting internal fields such as article
+counters. Simplifies the next backport.
 
 Assisted-by: Codex, GPT-6.3-Astra medium
 ---
- pkgs/by-name/sa/sabnzbd/package.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/by-name/sa/sabnzbd/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/by-name/sa/sabnzbd/package.nix b/pkgs/by-name/sa/sabnzbd/package.nix
-index ee8df1844c55..c0e8c64f5e6c 100644
+index c0e8c64f5e6c..f4e90a971f47 100644
 --- a/pkgs/by-name/sa/sabnzbd/package.nix
 +++ b/pkgs/by-name/sa/sabnzbd/package.nix
-@@ -9,7 +9,7 @@
-   par2cmdline-turbo,
-   unzip,
-   unrar,
--  p7zip,
-+  _7zz,
-   util-linux,
-   makeWrapper,
-   nixosTests,
-@@ -72,7 +72,7 @@ let
-     par2cmdline-turbo
-     unrar
-     unzip
--    p7zip
-+    _7zz
-     util-linux
-   ];
- in
-@@ -100,6 +100,12 @@ stdenv.mkDerivation rec {
-       excludes = [ "tests/test_nzbobject.py" ];
-       hash = "sha256-WJGmviB87tO+z+H8zy1BbncP+/pfJ3POE5UFmIDUet0=";
+@@ -106,6 +106,12 @@ stdenv.mkDerivation rec {
+       includes = [ "sabnzbd/newsunpack.py" ];
+       hash = "sha256-Sj5ducMhN9rW7U/AUv/U3XOnzqvCuxOeldxz3c+S2po=";
      })
 +    (fetchpatch {
-+      name = "GHSA-m524-v3qr-wf4r.patch";
-+      url = "https://github.com/sabnzbd/sabnzbd/commit/cf2be460d010c3898e8d51e87a42785326eba2fd.patch";
-+      includes = [ "sabnzbd/newsunpack.py" ];
-+      hash = "sha256-Sj5ducMhN9rW7U/AUv/U3XOnzqvCuxOeldxz3c+S2po=";
++      name = "restrict-nzb-metadata.patch";
++      url = "https://github.com/sabnzbd/sabnzbd/commit/495297a8de8b760fdfb114321ebb4de698abd82d.patch";
++      excludes = [ "tests/test_nzbobject.py" ];
++      hash = "sha256-oQc9iYhP4B8OboXYUoqkFJrv+oW2s+VhfJ7A7Ja94FU=";
 +    })
    ];
  
