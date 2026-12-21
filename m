@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_7_4: init at 7.4
-Date: Mon, 21 Dec 2026 13:07:47 +0000
-Message-ID: <605308.c7913018627@nixpkgs.nixlore.dev>
-In-Reply-To: <605308@nixpkgs.nixlore.dev>
-References: <605308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] komikku: 51.6.0 -> 51.7.0
+Date: Mon, 21 Dec 2026 13:08:20 +0000
+Message-ID: <605326.c7913036238@nixpkgs.nixlore.dev>
+In-Reply-To: <605326@nixpkgs.nixlore.dev>
+References: <605326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605308#issuecomment-7913018627
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605326#issuecomment-7913036238
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It also broke eval of `nixos-unstable`, as bcachefs is marked as broken for 7.4.
+@NixOS/nixpkgs-merge-bot merge
