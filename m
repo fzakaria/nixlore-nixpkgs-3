@@ -1,95 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] pantheon.elementary-calendar: 8.0.2 -> 9.0.0
-Date: Mon, 21 Dec 2026 23:12:42 +0000
-Message-ID: <605757.patch.02740698c941@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] pantheon.elementary-notifications: 8.1.2 -> 9.0.0
+Date: Mon, 21 Dec 2026 23:12:43 +0000
+Message-ID: <605757.patch.9298460aaa9a@nixpkgs.nixlore.dev>
 In-Reply-To: <605757@nixpkgs.nixlore.dev>
 References: <605757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605757/commits/02740698c941f176bdab955dbd18030d7f7ef5d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605757/commits/9298460aaa9a955c9adca5a47bec58d93df299fa
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/calendar/compare/8.0.2...9.0.0
+https://github.com/elementary/notifications/compare/8.1.2...9.0.0
 ---
- .../apps/elementary-calendar/default.nix      | 36 +++++++++----------
- 1 file changed, 18 insertions(+), 18 deletions(-)
+ .../pantheon/services/elementary-notifications/default.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix b/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
-index 74b72ebecde4..bb4e98a1c082 100644
---- a/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
-@@ -7,30 +7,30 @@
-   ninja,
-   pkg-config,
-   vala,
--  wrapGAppsHook3,
--  clutter,
--  evolution-data-server,
-+  wrapGAppsHook4,
-+  evolution-data-server-gtk4,
-   folks,
-   geoclue2,
-   geocode-glib_2,
--  granite,
--  gtk3,
--  libchamplain_libsoup3,
-+  glib,
-+  granite7,
-+  gtk4,
-+  libadwaita,
-   libgee,
--  libhandy,
-   libical,
--  libportal-gtk3,
-+  libportal-gtk4,
-+  libshumate,
- }:
+diff --git a/pkgs/desktops/pantheon/services/elementary-notifications/default.nix b/pkgs/desktops/pantheon/services/elementary-notifications/default.nix
+index fa96bd9e7141..0b4953ae4db9 100644
+--- a/pkgs/desktops/pantheon/services/elementary-notifications/default.nix
++++ b/pkgs/desktops/pantheon/services/elementary-notifications/default.nix
+@@ -18,13 +18,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "elementary-calendar";
--  version = "8.0.2";
+   pname = "elementary-notifications";
+-  version = "8.1.2";
 +  version = "9.0.0";
  
    src = fetchFromGitHub {
      owner = "elementary";
-     repo = "calendar";
+     repo = "notifications";
      tag = version;
--    hash = "sha256-YFO+tMJsidp5Tq8mAobdc1VBHR2DuMJlEnwSg+mVScM=";
-+    hash = "sha256-oLyxHj8JakWb+D+6qZe/VJI+YQsU3qO2wGO87Oo2cuU=";
+-    hash = "sha256-qod76RSsCO9NvjnYTLRW6P1UyR1K6Uu9fEjU2WgHUWk=";
++    hash = "sha256-Suj8vSlVaXyEImv7JKfBwc7yrsmQ8Rlmidv4+HRKA4o=";
    };
  
-   nativeBuildInputs = [
-@@ -38,22 +38,22 @@ stdenv.mkDerivation rec {
-     ninja
-     pkg-config
-     vala
--    wrapGAppsHook3
-+    wrapGAppsHook4
-   ];
- 
-   buildInputs = [
--    clutter
--    evolution-data-server
-+    evolution-data-server-gtk4
-     folks
-     geoclue2
-     geocode-glib_2
--    granite
--    gtk3
--    libchamplain_libsoup3
-+    glib
-+    granite7
-+    gtk4
-+    libadwaita
-     libgee
--    libhandy
-     libical
--    libportal-gtk3
-+    libportal-gtk4
-+    libshumate
-   ];
- 
-   passthru = {
+   strictDeps = true;
