@@ -1,27 +1,17 @@
-From: "joe-saronic" <joe-saronic@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcap-cli: add passthru.tests.full
-Date: Mon, 21 Dec 2026 07:21:31 +0000
-Message-ID: <560711.rc4998089445@nixpkgs.nixlore.dev>
-In-Reply-To: <560711.rc4992768295@nixpkgs.nixlore.dev>
-References: <560711@nixpkgs.nixlore.dev> <560711.rc4992768295@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.{camlpdf,cpdf}:_2.9.3_=E2=86=92_2?= =?utf-8?q?.9.4?=
+Date: Mon, 21 Dec 2026 07:23:15 +0000
+Message-ID: <602937.r6436294603@nixpkgs.nixlore.dev>
+In-Reply-To: <602937@nixpkgs.nixlore.dev>
+References: <602937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560711#discussion_r4998089445
-X-GitHub-Login: joe-saronic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602937#pullrequestreview-6436294603
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mc/mcap-cli/package.nix b/pkgs/by-name/mc/mcap-cli/package.nix
-> @@ -70,12 +70,38 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
-> +      checkFlags = [ ];
-> +      # Replace the Git LFS pointer files with the real fixtures. preCheck runs at the
-> +      # source root, before cargoCheckHook enters buildAndTestSubdir, so the copy lands
-> +      # at the repo-relative paths the tests read.
-> +      preCheck = ''
-> +        cp -rf --no-preserve=mode ${finalAttrs.passthru.testFixtures}/. .
-> +      '';
-> +    });
+Approved.
 
-Because tests need both the tests themselves and the files in the same place.
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
