@@ -1,47 +1,51 @@
-From: "Filippo's Agent" <agent@filippo.io>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] yubikey-agent: run internal tests and simplify linker flags
-Date: Mon, 21 Dec 2026 12:58:42 +0000
-Message-ID: <605515.patch.b75929d6cb54@nixpkgs.nixlore.dev>
-In-Reply-To: <605515@nixpkgs.nixlore.dev>
-References: <605515@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] abracadabra, libcircle, nfs-ganesha, ntirpc and 4 more: enable strictDeps and structuredAttrs
+Date: Mon, 21 Dec 2026 12:59:04 +0000
+Message-ID: <605516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605515/commits/b75929d6cb54fe6429e9c8ff96e97b5251e8275f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605516
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2c02823e38e3d2c45893347019ba8ac1a4c09eb9)
----
- pkgs/by-name/yu/yubikey-agent/package.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+Supersedes #601000.
 
-diff --git a/pkgs/by-name/yu/yubikey-agent/package.nix b/pkgs/by-name/yu/yubikey-agent/package.nix
-index 3b945ae5a33e..6cab3d545722 100644
---- a/pkgs/by-name/yu/yubikey-agent/package.nix
-+++ b/pkgs/by-name/yu/yubikey-agent/package.nix
-@@ -16,7 +16,7 @@ buildGoModule (finalAttrs: {
-     owner = "FiloSottile";
-     repo = "yubikey-agent";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-YIIw2pqEoG1jZs9uQfhaXM5Tfj6aXTIrpQ4UrAbY/nY=";
-+    hash = "sha256-YIIw2pqEoG1jZs9uQfhaXM5Tfj6aXTIrpQ4UrAbY/nY=";
-   };
- 
-   buildInputs = lib.optional stdenv.hostPlatform.isLinux (lib.getDev pcsclite);
-@@ -29,13 +29,7 @@ buildGoModule (finalAttrs: {
- 
-   vendorHash = "sha256-yPzy0r5ogxSE6A433OalqcGVuEvtLm+Vn2fRSXfWdk4=";
- 
--  subPackages = [ "." ];
--
--  ldflags = [
--    "-s"
--    "-w"
--    "-X main.Version=${finalAttrs.version}"
--  ];
-+  ldflags = [ "-s" ];
- 
-   postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-     mkdir -p $out/lib/systemd/user
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605516
+base-commit: 537e4f88009495271aeac2009473f51193d65808
