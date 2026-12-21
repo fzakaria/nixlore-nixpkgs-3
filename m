@@ -1,51 +1,38 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] bicon, colormake, geteltorito, lifelines and 6 more: enable strictDeps and structuredAttrs
-Date: Mon, 21 Dec 2026 13:54:07 +0000
-Message-ID: <605551@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] bicon: enable strictDeps and structuredAttrs
+Date: Mon, 21 Dec 2026 13:54:08 +0000
+Message-ID: <605551.patch.a723bffb96dd@nixpkgs.nixlore.dev>
+In-Reply-To: <605551@nixpkgs.nixlore.dev>
+References: <605551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605551/commits/a723bffb96dd24c7475b039698c43238d3822469
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes #601199.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: T3 Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605551
-base-commit: 9fae947fa14d930269bb27873388a661b23b3382
+ pkgs/by-name/bi/bicon/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/bi/bicon/package.nix b/pkgs/by-name/bi/bicon/package.nix
+index 62a0a8db3b6e..1f3aa11f1520 100644
+--- a/pkgs/by-name/bi/bicon/package.nix
++++ b/pkgs/by-name/bi/bicon/package.nix
+@@ -25,10 +25,13 @@ stdenv.mkDerivation (finalAttrs: {
+     fribidi
+     kbd
+     xkbutils
+-    perl
+   ];
++  strictDeps = true;
++  __structuredAttrs = true;
+   nativeBuildInputs = [
+     autoreconfHook
++    kbd # psfaddtable
++    perl # bicon-bdf2psf.pl
+     pkg-config
+   ];
+ 
