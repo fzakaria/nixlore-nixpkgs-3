@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "uku3lig" <uku3lig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fosrl-pangolin: 1.28.2 -> 1.28.3
-Date: Mon, 21 Dec 2026 18:03:25 +0000
-Message-ID: <604202.c7921735492@nixpkgs.nixlore.dev>
-In-Reply-To: <604202@nixpkgs.nixlore.dev>
-References: <604202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jay: init modules and add myself as maintainers list
+Date: Mon, 21 Dec 2026 18:03:35 +0000
+Message-ID: <600167.r6445761008@nixpkgs.nixlore.dev>
+In-Reply-To: <600167@nixpkgs.nixlore.dev>
+References: <600167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604202#issuecomment-7921735492
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600167#pullrequestreview-6445761008
+X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.11`, because it was unable to cherry-pick the commit(s).
+As Guelakais said, you need to add an entry into the 27.05 release notes. You checked the item in the "Things done" list but didn't add anything.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.11
-git worktree add -d .worktree/backport-604202-to-release-26.11 origin/release-26.11
-cd .worktree/backport-604202-to-release-26.11
-git switch --create backport-604202-to-release-26.11
-git cherry-pick -x 9d9a89f0ffa0335fd9f0b8b44459336a540ce8c7
-```
+Also, no, I don't have the commit bit and cannot merge this myself, sorry.
