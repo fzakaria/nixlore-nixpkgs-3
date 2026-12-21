@@ -1,54 +1,52 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.sparse: 0.18.0 -> 0.19.3
-Date: Mon, 21 Dec 2026 09:24:53 +0000
-Message-ID: <605398@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.sparse: 0.18.0 -> 0.19.3
+Date: Mon, 21 Dec 2026 09:24:54 +0000
+Message-ID: <605398.patch.5758093807ce@nixpkgs.nixlore.dev>
+In-Reply-To: <605398@nixpkgs.nixlore.dev>
+References: <605398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605398/commits/5758093807ce664abaf24d5c386aac7aa8722c36
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221092453.QCoYSsSSkZAd3o85emVaqdYOFJDS5V3FAcwVHKhe8L4@z>
-
 
 Diff: https://github.com/pydata/sparse/compare/0.18.0...0.19.3
+
 Changelog: https://sparse.pydata.org/en/stable/changelog.html
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605398
-base-commit: dd33928ec5f36d05e5828c13ec2d96bade8bd681
+ pkgs/development/python-modules/sparse/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/sparse/default.nix b/pkgs/development/python-modules/sparse/default.nix
+index 2693af7d471e..f2eae4523424 100644
+--- a/pkgs/development/python-modules/sparse/default.nix
++++ b/pkgs/development/python-modules/sparse/default.nix
+@@ -20,14 +20,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "sparse";
+-  version = "0.18.0";
++  version = "0.19.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pydata";
+     repo = "sparse";
+     tag = finalAttrs.version;
+-    hash = "sha256-HHZ47TAgNbEEZj1sEe85yQRleW4Un2wfwQyFp4BPCbI=";
++    hash = "sha256-B2i5hf2AMSfyGJ1DHh8/Gej6LS+2lNY7rgVil5/USuM=";
+   };
+ 
+   build-system = [
+@@ -52,8 +52,7 @@ buildPythonPackage (finalAttrs: {
+   meta = {
+     description = "Sparse n-dimensional arrays computations";
+     homepage = "https://sparse.pydata.org/";
+-    changelog = "https://sparse.pydata.org/en/stable/changelog.html";
+-    downloadPage = "https://github.com/pydata/sparse/releases/tag/${finalAttrs.src.tag}";
++    changelog = "https://github.com/pydata/sparse/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ GaetanLepage ];
+   };
