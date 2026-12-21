@@ -1,15 +1,43 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/90] nixos/dbus: use libxml2.bin for config check (#607951)
-Date: Mon, 21 Dec 2026 11:51:19 +0000
-Message-ID: <605470.patch.c32616612562@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/90] nixos/networkd: assert systemd build options
+Date: Mon, 21 Dec 2026 11:51:20 +0000
+Message-ID: <605470.patch.19a17b787185@nixpkgs.nixlore.dev>
 In-Reply-To: <605470@nixpkgs.nixlore.dev>
 References: <605470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605470/commits/c32616612562ef77a288089a4c019049ca0925a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605470/commits/19a17b78718544e09888d93cdbd5623feb992f77
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c32616612562ef77a288089a4c019049ca0925a2 is a merge and has no patch of its own.]
+---
+ nixos/modules/system/boot/networkd.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+index e3cedb7bb2ed..00c1706c88b4 100644
+--- a/nixos/modules/system/boot/networkd.nix
++++ b/nixos/modules/system/boot/networkd.nix
+@@ -4358,6 +4358,20 @@ in
+   };
+ 
+   config = mkMerge [
++    {
++      assertions = [
++        {
++          assertion = config.systemd.network.enable -> config.systemd.package.withNetworkd;
++          message = "systemd.network.enable requires systemd.package to be built with withNetworkd.";
++        }
++        {
++          assertion =
++            config.boot.initrd.enable && config.boot.initrd.systemd.network.enable
++            -> config.boot.initrd.systemd.package.withNetworkd;
++          message = "boot.initrd.systemd.network.enable requires config.boot.initrd.systemd.package to be built with withNetworkd.";
++        }
++      ];
++    }
+     stage2Config
+     (mkIf config.boot.initrd.enable {
+       boot.initrd = stage1Config;
