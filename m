@@ -1,40 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cortex-tools: 0.21.1 -> 0.22.0
-Date: Mon, 21 Dec 2026 18:56:57 +0000
-Message-ID: <605653.patch.63e296b019ca@nixpkgs.nixlore.dev>
-In-Reply-To: <605653@nixpkgs.nixlore.dev>
-References: <605653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] templ: enable structuredAttrs
+Date: Mon, 21 Dec 2026 18:57:40 +0000
+Message-ID: <595280.c7923150134@nixpkgs.nixlore.dev>
+In-Reply-To: <595280@nixpkgs.nixlore.dev>
+References: <595280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605653/commits/63e296b019ca7975f4c5507692a5a56c3abd4dff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595280#issuecomment-7923150134
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cortex-tools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/cortex-tools/package.nix b/pkgs/by-name/co/cortex-tools/package.nix
-index 47ea8124ab8e..560cec2404b5 100644
---- a/pkgs/by-name/co/cortex-tools/package.nix
-+++ b/pkgs/by-name/co/cortex-tools/package.nix
-@@ -10,7 +10,7 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "cortex-tools";
--  version = "0.21.1";
-+  version = "0.22.0";
- 
-   __structuredAttrs = true;
- 
-@@ -18,7 +18,7 @@ buildGoModule (finalAttrs: {
-     owner = "cortexproject";
-     repo = "cortex-tools";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TOD5QkZCkgyM2WAwx2BPFqFEfLJO5u867bPW3Y3CTnc=";
-+    hash = "sha256-khsOGjwCmlbR4qxdR8Hv3vpIRAQu9vZxlDg6dUzxQjI=";
-   };
- 
-   vendorHash = null;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+
+Command: `nixpkgs-review pr 595280`
+Commit: [`6847b97579ecef008cff1b664e69f9f222b9f1e3`](https://github.com/NixOS/nixpkgs/commit/6847b97579ecef008cff1b664e69f9f222b9f1e3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6847b97579ecef008cff1b664e69f9f222b9f1e3..pull/595280/head))
+Merge: [`499d126a42fe3c067f700a92f74184c364af5870`](https://github.com/NixOS/nixpkgs/commit/499d126a42fe3c067f700a92f74184c364af5870)
+
+Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/50866745117/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- gowebly
+- foks
+- templ
+- foks-server
+- readeck
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- foks
+- gowebly
+- templ
+- foks-server
+- readeck
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- foks
+- foks-server
+- gowebly
+- readeck
+- templ
