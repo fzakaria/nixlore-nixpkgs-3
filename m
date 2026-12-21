@@ -1,15 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.eigenpy: 3.14.0 -> 4.0.0
-Date: Mon, 21 Dec 2026 10:03:21 +0000
-Message-ID: <605352.closed.1797847401@nixpkgs.nixlore.dev>
-In-Reply-To: <605352@nixpkgs.nixlore.dev>
-References: <605352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubikey-agent: 0.1.6 -> 0.2.0
+Date: Mon, 21 Dec 2026 10:03:37 +0000
+Message-ID: <605248.r6438113620@nixpkgs.nixlore.dev>
+In-Reply-To: <605248@nixpkgs.nixlore.dev>
+References: <605248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605352
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605248#pullrequestreview-6438113620
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
