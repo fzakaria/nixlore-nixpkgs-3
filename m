@@ -1,12 +1,12 @@
 From: "Connor Grady" <connor.grady@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/17] qui: stop skipping TestRollback
-Date: Mon, 21 Dec 2026 23:17:36 +0000
-Message-ID: <605759.patch.dc3f0066dc9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/17] qui: drop the TMPDIR preCheck
+Date: Mon, 21 Dec 2026 23:17:37 +0000
+Message-ID: <605759.patch.c616331d32e6@nixpkgs.nixlore.dev>
 In-Reply-To: <605759@nixpkgs.nixlore.dev>
 References: <605759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605759/commits/dc3f0066dc9eacae52d4bfa7f7b8487a7ed2cc13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605759/commits/c616331d32e6ebcc326602c1ac37298087cc8daf
 X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,33 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenCode (Claude Opus 5.5)
 ---
- pkgs/by-name/qu/qui/package.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ pkgs/by-name/qu/qui/package.nix | 10 ----------
+ 1 file changed, 10 deletions(-)
 
 diff --git a/pkgs/by-name/qu/qui/package.nix b/pkgs/by-name/qu/qui/package.nix
-index 1aba04d8217c..f3df0eb1dbbb 100644
+index f3df0eb1dbbb..a7c5ca11cde9 100644
 --- a/pkgs/by-name/qu/qui/package.nix
 +++ b/pkgs/by-name/qu/qui/package.nix
-@@ -87,11 +87,17 @@ buildGo127Module (finalAttrs: {
-     export TMPDIR="$(realpath /tmp)"
-   '';
+@@ -77,16 +77,6 @@ buildGo127Module (finalAttrs: {
+     writableTmpDirAsHomeHook
+   ];
  
--  checkFlags = [
--    # TestRollback fails in the sandbox. The capture tests need go-qbittorrent
--    # fixtures from the module cache, which go mod vendor does not include.
--    "-skip=TestRollback|^(TestStatusRuleMatchesQBittorrent|TestCategoryAndTagRulesMatchQBittorrent|TestCapabilityTableMatchesCaptures)$"
--  ];
-+  checkFlags =
-+    let
-+      # The capture tests find go-qbittorrent's fixtures with `go list -m`,
-+      # which reports no module directory in vendor mode.
-+      skippedTests = [
-+        "TestCapabilityTableMatchesCaptures"
-+        "TestCategoryAndTagRulesMatchQBittorrent"
-+        "TestStatusRuleMatchesQBittorrent"
-+      ];
-+    in
-+    [ "-skip=^${lib.join "$|^" skippedTests}$" ];
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+-  # some season-pack tests use non-existent source paths (e.g. /media/...) and
+-  # assert on a same-filesystem check that resolves them up to /. go's
+-  # t.TempDir honours $TMPDIR, which defaults to /build. so just point it to
+-  # something sane. We use realpath, because on macOS it's symliked to
+-  # /private/tmp during the build, and tests were failing when comparing
+-  # non-resolved paths to resolved paths.
+-  preCheck = ''
+-    export TMPDIR="$(realpath /tmp)"
+-  '';
+-
+   checkFlags =
+     let
+       # The capture tests find go-qbittorrent's fixtures with `go list -m`,
