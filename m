@@ -1,112 +1,59 @@
-From: "slashformotion" <45801817+slashformotion@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beancount-format: init at 0.2.3
-Date: Fri, 11 Dec 2026 19:55:44 +0000
-Message-ID: <600986.patch.e4cbd14588e8@nixpkgs.nixlore.dev>
-In-Reply-To: <600986@nixpkgs.nixlore.dev>
-References: <600986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages_git: 24.0.0-unstable-2026-12-06 -> 24.0.0-unstable-2026-12-20
+Date: Mon, 21 Dec 2026 21:29:06 +0000
+Message-ID: <602172.c7927187713@nixpkgs.nixlore.dev>
+In-Reply-To: <602172@nixpkgs.nixlore.dev>
+References: <602172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600986/commits/e4cbd14588e833ae0aa6d4c7f93c1fd983afbfdf
-X-GitHub-Login: slashformotion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602172#issuecomment-7927187713
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/beancount-format/package.nix | 87 ++++++++++++++++++++
- 1 file changed, 87 insertions(+)
- create mode 100644 pkgs/by-name/be/beancount-format/package.nix
+rebased on latest master, when i try to build on x86_64-linux, i'm seeing `llvmPackages_git.llvm` fail with
+```
+llvm-24.0.0-unstable> FAIL: LLVM :: tools/gold/PowerPC/mtriple.ll (64794 of 73585)
+llvm-24.0.0-unstable> ******************** TEST 'LLVM :: tools/gold/PowerPC/mtriple.ll' FAILED ********************
+llvm-24.0.0-unstable> Exit Code: 1
+llvm-24.0.0-unstable>
+llvm-24.0.0-unstable> Command Output (stdout):
+llvm-24.0.0-unstable> --
+llvm-24.0.0-unstable> # RUN: at line 3
+llvm-24.0.0-unstable> /build/llvm-src-24.0.0-unstable-2026-12-20/llvm/build/bin/llvm-as /build/llvm-src-24.0.0-unstable-2026-12-20/llvm/test/tools/gold/PowerPC/mtriple.ll -o /build/llvm-src-24.0.0-unstable-2026-12-20/llvm/build/test/tools/gold/PowerPC/Output/mtriple.ll.tmp.o
+llvm-24.0.0-unstable> # executed command: /build/llvm-src-24.0.0-unstable-2026-12-20/llvm/build/bin/llvm-as /build/llvm-src-24.0.0-unstable-2026-12-20/llvm/test/tools/gold/PowerPC/mtriple.ll -o /build/llvm-src-24.0.0-unstable-2026-12-20/llvm/build/test/tools/gold/PowerPC/Output/mtriple.ll.tmp.o
+llvm-24.0.0-unstable> # RUN: at line 4
+llvm-24.0.0-unstable> /nix/store/2kc8y3acq22x2s36q52haxkagvvkj8ag-gcc-wrapper-16.2.0/bin/ld.bfd -plugin /build/llvm-src-24.0.0-unstable-2026-12-20/llvm/build/lib/LLVMgold.so -m elf32ppc     -plugin-opt=mtriple=powerpc-linux-gnu     -plugin-opt=obj-path=/build/llvm-src-24.0.0-unstable-2026-12-20/llvm/build/test/tools/gold/PowerPC/Output/mtriple.ll.tmp3.o     -shared /build/llvm-src-24.0.0-unstable-2026-12-20/llvm/build/test/tools/gold/PowerPC/Output/mtriple.ll.tmp.o -o /build/llvm-src-24.0.0-unstable-2026-12-20/llvm/build/test/tools/gold/PowerPC/Output/mtriple.ll.tmp2
+llvm-24.0.0-unstable> # executed command: /nix/store/2kc8y3acq22x2s36q52haxkagvvkj8ag-gcc-wrapper-16.2.0/bin/ld.bfd -plugin /build/llvm-src-24.0.0-unstable-2026-12-20/llvm/build/lib/LLVMgold.so -m elf32ppc -plugin-opt=mtriple=powerpc-linux-gnu -plugin-opt=obj-path=/build/llvm-src-24.0.0-unstable-2026-12-20/llvm/build/test/tools/gold/PowerPC/Output/mtriple.ll.tmp3.o -shared /build/llvm-src-24.0.0-unstable-2026-12-20/llvm/build/test/tools/gold/PowerPC/Output/mtriple.ll.tmp.o -o /build/llvm-src-24.0.0-unstable-2026-12-20/llvm/build/test/tools/gold/PowerPC/Output/mtriple.ll.tmp2
+llvm-24.0.0-unstable> # .---command stderr------------
+llvm-24.0.0-unstable> # | /nix/store/s416crz0daqjbma8bmcb0rwadzvdq0vk-binutils-2.46/bin/ld.bfd: unrecognised emulation mode: elf32ppc
+llvm-24.0.0-unstable> # | Supported emulations: elf_x86_64 elf_i386 elf32_x86_64 elf_iamcu
+llvm-24.0.0-unstable> # `-----------------------------
+llvm-24.0.0-unstable> # error: command failed with exit status: 1
+llvm-24.0.0-unstable>
+llvm-24.0.0-unstable> --
+llvm-24.0.0-unstable>
+llvm-24.0.0-unstable> ********************
 
-diff --git a/pkgs/by-name/be/beancount-format/package.nix b/pkgs/by-name/be/beancount-format/package.nix
-new file mode 100644
-index 000000000000..31933143b353
---- /dev/null
-+++ b/pkgs/by-name/be/beancount-format/package.nix
-@@ -0,0 +1,87 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  python3,
-+  nix-update-script,
-+  testers,
-+  runCommand,
-+  beancount,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "beancount-format";
-+  version = "0.2.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "trim21";
-+    repo = "beancount-format";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-D2LmlNGCfCf2hvWhqmBopEo+Cv5CWslcPa47SlKraBM=";
-+  };
-+
-+  cargoHash = "sha256-2isk5flar7+QQoBmD+7168a/JpUEc1pGft1FP3UzKr4=";
-+
-+  nativeBuildInputs = [
-+    python3
-+  ];
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "v([0-9.]+)"
-+    ];
-+  };
-+
-+  doInstallCheck = true;
-+  postInstallCheck = ''
-+    $out/bin/beancount-format --help > /dev/null
-+  '';
-+
-+  passthru.tests = {
-+    version = testers.testVersion {
-+      package = finalAttrs.finalPackage;
-+    };
-+
-+    help = runCommand "${finalAttrs.pname}-help-test" { } ''
-+      ${lib.getExe finalAttrs.finalPackage} --help > /dev/null
-+      touch $out
-+    '';
-+
-+    format =
-+      # the goal is to make sure that after a formating, the file is still valid beancount "code"
-+      runCommand "${finalAttrs.pname}-format-test"
-+        {
-+          nativeBuildInputs = [ beancount ];
-+        }
-+        ''
-+          cat > ledger.beancount <<'EOF'
-+          2024-01-01 open Assets:Cash
-+          2024-01-01 open Expenses:Food
-+
-+          2024-01-02 * "Coffee"
-+            Expenses:Food  5.00 EUR
-+            Assets:Cash
-+          EOF
-+
-+          ${lib.getExe finalAttrs.finalPackage} ledger.beancount
-+
-+          # check the the formated text does not change when formating again
-+          ${lib.getExe finalAttrs.finalPackage} --exit-code ledger.beancount
-+          bean-check ledger.beancount
-+
-+          touch $out
-+        '';
-+
-+  };
-+
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "Beancount formater written in rust";
-+    mainProgram = "beancount-format";
-+    homepage = "https://github.com/trim21/beancount-format";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ slashformotion ];
-+  };
-+})
+-- snip --
+
+llvm-24.0.0-unstable> ********************
+llvm-24.0.0-unstable> Failed Tests (1):
+llvm-24.0.0-unstable>   LLVM :: tools/gold/PowerPC/mtriple.ll
+llvm-24.0.0-unstable>
+llvm-24.0.0-unstable>
+llvm-24.0.0-unstable> Testing Time: 650.05s
+llvm-24.0.0-unstable>
+llvm-24.0.0-unstable> Total Discovered Tests: 85013
+llvm-24.0.0-unstable>   Skipped          :    18 (0.02%)
+llvm-24.0.0-unstable>   Unsupported      :  2496 (2.94%)
+llvm-24.0.0-unstable>   Passed           : 82318 (96.83%)
+llvm-24.0.0-unstable>   Expectedly Failed:   180 (0.21%)
+llvm-24.0.0-unstable>   Failed           :     1 (0.00%)
+llvm-24.0.0-unstable> FAILED: [code=1] CMakeFiles/check-all /build/llvm-src-24.0.0-unstable-2026-12-20/llvm/build/CMakeFiles/check-all
+llvm-24.0.0-unstable> cd /build/llvm-src-24.0.0-unstable-2026-12-20/llvm/build && /nix/store/vgfq8g4zisg2nq6y3ixxcfkyalxslzhc-python3-3.14.10-env/bin/python3.14 /build/llvm-src-24.0.0-unstable-2026-12-20/llvm/build/./bin/llvm-lit --verbose -j16 --param polly_site_config=/build/llvm-src-24.0.0-unstable-2026-12-20/llvm/build/tools/polly/test/lit.site.cfg --param polly_unit_site_config=/build/llvm-src-24.0.0-unstable-2026-12-20/llvm/build/tools/polly/test/Unit/lit.site.cfg /build/llvm-src-24.0.0-unstable-2026-12-20/llvm/build/utils/mlgo-utils /build/llvm-src-24.0.0-unstable-2026-12-20/llvm/build/tools/polly/test /build/llvm-src-24.0.0-unstable-2026-12-20/llvm/build/utils/lit /build/llvm-src-24.0.0-unstable-2026-12-20/llvm/build/test
+llvm-24.0.0-unstable> ninja: build stopped: subcommand failed.
+```
+
+does it build for you?
