@@ -1,15 +1,15 @@
-From: "ShadowApex" <ShadowApex@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powerstation: 0.10.2 -> 0.10.3
-Date: Mon, 21 Dec 2026 20:38:31 +0000
-Message-ID: <605674.c7925848308@nixpkgs.nixlore.dev>
-In-Reply-To: <605674@nixpkgs.nixlore.dev>
-References: <605674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symlinkJoin: Use proper quoting for structuredAttrs for whitespace
+Date: Mon, 21 Dec 2026 20:38:59 +0000
+Message-ID: <605700.closed.1797885539@nixpkgs.nixlore.dev>
+In-Reply-To: <605700@nixpkgs.nixlore.dev>
+References: <605700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605674#issuecomment-7925848308
-X-GitHub-Login: ShadowApex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605700
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Closed without merging.
