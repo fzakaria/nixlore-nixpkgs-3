@@ -1,24 +1,39 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] dav1d: 1.5.3 -> 1.5.5
+Subject: [PATCH 1/1] python3Packages.eigenpy: 3.14.0 -> 4.0.0
 Date: Mon, 21 Dec 2026 05:55:38 +0000
-Message-ID: <603347.r6435466207@nixpkgs.nixlore.dev>
-In-Reply-To: <603347@nixpkgs.nixlore.dev>
-References: <603347@nixpkgs.nixlore.dev>
+Message-ID: <605352.patch.355a205a8430@nixpkgs.nixlore.dev>
+In-Reply-To: <605352@nixpkgs.nixlore.dev>
+References: <605352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603347#pullrequestreview-6435466207
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605352/commits/355a205a8430cfaaed8e55626bc4808ad9f1752f
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+---
+ pkgs/development/python-modules/eigenpy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-The PR's base branch is set to `staging`, but 33 commits from the `staging-next` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `staging-next` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/staging-next HEAD)
-  git rebase --onto 65bb4dccb5f113f934e8d071961f8df1e4c4d05e 55035a5c6b97ed38024459c73c89aa3e1090d4f5
-  git push --force-with-lease
-  ```
+diff --git a/pkgs/development/python-modules/eigenpy/default.nix b/pkgs/development/python-modules/eigenpy/default.nix
+index 9575ac8a55a1..725c860d458d 100644
+--- a/pkgs/development/python-modules/eigenpy/default.nix
++++ b/pkgs/development/python-modules/eigenpy/default.nix
+@@ -25,14 +25,14 @@
+ }:
+ buildPythonPackage (finalAttrs: {
+   pname = "eigenpy";
+-  version = "3.14.0";
++  version = "4.0.0";
+   pyproject = false; # Built with cmake
+ 
+   src = fetchFromGitHub {
+     owner = "stack-of-tasks";
+     repo = "eigenpy";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-fYQVXCn2hElsZFQXEm313IdK/CZ+ZCmuK+Gj5uHb1c8=";
++    hash = "sha256-sD2j+u1nmDAoOT7b1QDaCabmmpIApuj9aIhfjqKc2Kg=";
+   };
+ 
+   outputs = [
