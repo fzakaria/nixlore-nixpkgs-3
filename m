@@ -1,57 +1,53 @@
-From: "MCSeekeri" <mcseekeri@outlook.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geph: 5.9.1 -> 5.9.5, fix Darwin check phase
-Date: Mon, 21 Dec 2026 12:48:08 +0000
-Message-ID: <605508.patch.0cbce6f14be5@nixpkgs.nixlore.dev>
-In-Reply-To: <605508@nixpkgs.nixlore.dev>
-References: <605508@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libnbd: enable strictDeps, structuredAttrs, modernize
+Date: Mon, 21 Dec 2026 12:48:19 +0000
+Message-ID: <605509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605508/commits/0cbce6f14be51fe94fd7f0368ab37614d72f161c
-X-GitHub-Login: MCSeekeri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605509
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/geph/package.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+Preparation for preparation: https://github.com/NixOS/nixpkgs/pull/604836
 
-diff --git a/pkgs/by-name/ge/geph/package.nix b/pkgs/by-name/ge/geph/package.nix
-index e809fb995dce..5d8c2c89f8d9 100644
---- a/pkgs/by-name/ge/geph/package.nix
-+++ b/pkgs/by-name/ge/geph/package.nix
-@@ -15,19 +15,19 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "geph5";
--  version = "5.9.1";
-+  version = "5.9.5";
- 
-   src = fetchFromGitHub {
-     owner = "geph-official";
-     repo = "gephgui-pkg";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GP9kLtC3OrwHIfNena/wLDeWLkLGIOtvE5UpNUiSoco=";
-+    hash = "sha256-1Xt90lsWUNF66SNwCqe6s4N+5PK3WWA1sNq5OCW94Gc=";
-     fetchSubmodules = true;
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/geph5";
- 
--  cargoHash = "sha256-5krILNIoc9xtDfSP37xVB+GEegvBGOOPETvMxA9GAVI=";
-+  cargoHash = "sha256-ja0TzjSzzalWARuDpV8RnlKXhWcPdBWMJf6AtLLvyBY=";
- 
-   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
-     substituteInPlace binaries/geph5-app/src/platform.rs \
-@@ -67,10 +67,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     # Never finish
-     "--skip=tests::test_blind_sign"
-     "--skip=tests::test_generate_secret_key"
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    "--skip=vpn::macos::discovery::tests::live_physical_service_v4"
--    "--skip=vpn::macos::discovery::tests::live_primary_v4"
-+    "--skip=tests::live_"
-   ];
- 
-   passthru.updateScript = nix-update-script { };
+No change in CA hash of the output, also tested with `libnbd.override { buildPythonBindings = true; buildOcamlBindings = true; }`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605509
+base-commit: 5f055ebc83bd77114c9dca3ae305cb7d57324b5d
