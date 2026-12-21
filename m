@@ -1,41 +1,52 @@
-From: "Cathal Mullan" <contact@cathal.dev>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresql: pass LDFLAGS_EX_BE for all cross builds
-Date: Mon, 21 Dec 2026 00:19:41 +0000
-Message-ID: <605270.patch.cecd492d79c4@nixpkgs.nixlore.dev>
-In-Reply-To: <605270@nixpkgs.nixlore.dev>
-References: <605270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] firefox-unwrapped: 162.0.1 -> 162.0.2
+Date: Mon, 21 Dec 2026 17:46:59 +0000
+Message-ID: <605627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605270/commits/cecd492d79c486091deb7193b866d3bfa2e5a8dc
-X-GitHub-Login: CathalMullan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605627
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221174659.LPkObb8PnTMTshfAE4Rrz772GLkKoQvZd_XCtxjurs0@z>
 
-This also applies to cross builds where `canExecute` is true, for
-example `pkgsCross.musl64.postgresql` on x86_64-linux.
+https://www.firefox.com/en-US/firefox/162.0.2/releasenotes/
 
-`pkgsStatic` would be such a case as well, but building PostgreSQL in
-that is not supported anyway - and the failure related to loading shared
-objects would still be there anyway.
+## Things done
 
-Co-authored-by: Wolfgang Walther <walther@technowledgy.de>
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/servers/sql/postgresql/generic.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-index cfd6151c6a82..d47fba2d06cb 100644
---- a/pkgs/servers/sql/postgresql/generic.nix
-+++ b/pkgs/servers/sql/postgresql/generic.nix
-@@ -338,8 +338,8 @@ stdenv'.mkDerivation (finalAttrs: {
-     ++
-       lib.optionals
-         (
--          (!stdenv'.hostPlatform.isDarwin)
--          && (!(stdenv'.buildPlatform.canExecute stdenv.hostPlatform))
-+          !stdenv'.hostPlatform.isDarwin
-+          && !(lib.systems.equals stdenv'.buildPlatform stdenv'.hostPlatform)
-           && atLeast "16"
-         )
-         [
+GitHub: https://github.com/NixOS/nixpkgs/pull/605627
+base-commit: affa21700f9dcfa81b036a174a7a1586edfb5f88
