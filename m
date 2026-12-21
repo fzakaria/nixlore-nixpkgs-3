@@ -1,31 +1,15 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] kube-router: enable structuredAttrs
-Date: Mon, 21 Dec 2026 13:28:32 +0000
-Message-ID: <605535.patch.cd239d922447@nixpkgs.nixlore.dev>
-In-Reply-To: <605535@nixpkgs.nixlore.dev>
-References: <605535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] tenacity: 1.3.4 -> 1.3.5
+Date: Mon, 21 Dec 2026 13:28:35 +0000
+Message-ID: <604808.merged.1797859715@nixpkgs.nixlore.dev>
+In-Reply-To: <604808@nixpkgs.nixlore.dev>
+References: <604808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605535/commits/cd239d9224477199fb05b5aef283bb106729618d
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604808
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: T3 Code (Claude Opus 5.5)
----
- pkgs/by-name/ku/kube-router/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/ku/kube-router/package.nix b/pkgs/by-name/ku/kube-router/package.nix
-index 1031e3a04f8a..43517e6702bf 100644
---- a/pkgs/by-name/ku/kube-router/package.nix
-+++ b/pkgs/by-name/ku/kube-router/package.nix
-@@ -18,6 +18,7 @@ buildGoModule (finalAttrs: {
-   };
- 
-   vendorHash = "sha256-XdCqwOfOUAjiNeNNto/x2KqjfdW/mjzSIiHNAdLfFiw=";
-+  __structuredAttrs = true;
- 
-   env.CGO_ENABLED = 0;
- 
+Merged into release-26.05 as a761c6685ec36f4b16db85dfb4f95eb611ae3f97.
