@@ -1,31 +1,23 @@
 From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fido2-manage: 0-unstable-2025-06-06 -> 0.2.3
-Date: Mon, 21 Dec 2026 04:23:49 +0000
-Message-ID: <598263.rc4996947821@nixpkgs.nixlore.dev>
-In-Reply-To: <598263.patch.7c81d36df832@nixpkgs.nixlore.dev>
-References: <598263@nixpkgs.nixlore.dev> <598263.patch.7c81d36df832@nixpkgs.nixlore.dev>
+Date: Mon, 21 Dec 2026 05:44:20 +0000
+Message-ID: <598263.r6434760774@nixpkgs.nixlore.dev>
+In-Reply-To: <598263@nixpkgs.nixlore.dev>
+References: <598263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598263#discussion_r4996947821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598263#pullrequestreview-6434760774
 X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/fido2-manage/package.nix b/pkgs/by-name/fi/fido2-manage/package.nix
-> @@ -2,137 +2,230 @@
-> [...]
-> +      # the multi-output handling join it with the prefix.
-> +      "-DCMAKE_INSTALL_LIBDIR=lib"
-> +    ]
-> +    ++ lib.optionals stdenv.hostPlatform.isLinux [ "-DNFC_LINUX=ON" ];
-> +    # possible redefinition of _FORTIFY_SOURCE (same workaround as nixpkgs' libfido2)
-> +    hardeningDisable = [ "fortify3" ];
-> +    meta = {
-> +      description = "libfido2 with Token2 CCID-tunnel patches (statically linked into fido2-manage)";
+Changes requested.
 
-```suggestion
-      description = "Libfido2 with Token2 CCID-tunnel patches (statically linked into fido2-manage)";
-```
-`meta.description` must:
-https://github.com/NixOS/nixpkgs/blob/d5d36b20d6eea24ca4d93d86806a558d85e2b4e2/pkgs/README.md?plain=1#L501
+I note that there is [another PR](https://github.com/NixOS/nixpkgs/pull/585745.) that is simultaneously trying to update this package; it would be ideal to decide which PR is going to be progressed. The other PR also includes the `token2-piv-tool` CLI, which would be good to have included in the final package.
+
+It might be worth adding a thin module for this package, such as `programs.fido2-manage`, that enables `services.pcscd`, else this warning will pop-up with the wrong instructions for NixOS users.
+https://github.com/user-attachments/assets/e52d8e71-2fab-4294-9092-23e4610867f7
+
+I have built this on `x86_64-linux` and tested it with a Solo 2 Security Key with FIDO2/Passkeys using `token2-key-manager` and `fido2-manage`. It works okay, but after changing my pin I could no longer see my passkeys in the GUI, although they remain present. I am assuming this is a bug as `Token2` [states](https://www.token2.com/pages/fido2-token-management-tool-fido2-manage-exe) that it should work with any brand.
+> Any brand: the tool works with FIDO2.1 keys from any manufacturer, not only Token2.
