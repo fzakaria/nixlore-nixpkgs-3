@@ -1,15 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openur-ffmpeg: 9.0.2.508 -> 9.1.0.534
-Date: Mon, 21 Dec 2026 09:59:21 +0000
-Message-ID: <590896.reopened.1797847161@nixpkgs.nixlore.dev>
-In-Reply-To: <590896@nixpkgs.nixlore.dev>
-References: <590896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-lighthouse: 13.7.0 -> 13.9.0
+Date: Mon, 21 Dec 2026 09:59:09 +0000
+Message-ID: <603905.r6438108568@nixpkgs.nixlore.dev>
+In-Reply-To: <603905@nixpkgs.nixlore.dev>
+References: <603905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590896
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603905#pullrequestreview-6438108568
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+- Confirmed build locally
+- Ran basic lighthouse report
+
+Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
