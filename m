@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildstream: make plugin packages overridable, add community plugins flag
-Date: Mon, 21 Dec 2026 15:55:39 +0000
-Message-ID: <566888.c7918027570@nixpkgs.nixlore.dev>
-In-Reply-To: <566888@nixpkgs.nixlore.dev>
-References: <566888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildstream-sbom: init at 1.2
+Date: Mon, 21 Dec 2026 15:55:40 +0000
+Message-ID: <566633.c7918028240@nixpkgs.nixlore.dev>
+In-Reply-To: <566633@nixpkgs.nixlore.dev>
+References: <566633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566888#issuecomment-7918027570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566633#issuecomment-7918028240
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
