@@ -1,62 +1,50 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] nixos/wrappers: adopt, add more tests
-Date: Mon, 21 Dec 2026 11:50:25 +0000
-Message-ID: <605470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] nixos/wrappers: adopt
+Date: Mon, 21 Dec 2026 11:50:26 +0000
+Message-ID: <605470.patch.a4b904b8d8e6@nixpkgs.nixlore.dev>
+In-Reply-To: <605470@nixpkgs.nixlore.dev>
+References: <605470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605470/commits/a4b904b8d8e62de8fb0e8cd9c0dcea2353d0c1db
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221115025.Tp2u5IWFH1rZ57AV1iShR6QeJ2fjvZOX0a3RuChxzZU@z>
+Message-ID: <20261221115026.lvSC6nvkeRf_zZOK_8WBzVgEi4AsSYYexAjxHX0lBMY@z>
 
-- move `unsecvars.h` logic to `glibc.passthru`
-- adopt `nixos/modules/security/wrappers` (via `meta.maintainer` entry and codeowners for the non-nix parts)
-- adopt `nixos/tests/wrappers.nix`
-- document `AT_SECURE`/`secure_getenv()` weirdness with capability wrappers
-- test `AT_SECURE`/`segure_getenv` for suid/sgid wrappers
-- regression test for https://github.com/NixOS/nixpkgs/pull/597236
-- regression test for https://github.com/NixOS/nixpkgs/pull/599597 / CVE-2026-136270
-- made `nixosTests.wrappers` a release blocker
-- TODO: regression test for https://github.com/NixOS/nixpkgs/pull/604526 once it hits channels
-
-Changes are zero-rebuild except the nixos test (which isn't counted in tags).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Includes a ci/OWNERS entry as module maintainership
+does not create pings on changes to the C sources
+of wrappers. I hate wrappers, they need to be removed,
+but currently they are necessary and I probably
+have the most domain knowledge here.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605470
-base-commit: 51029c6dd963c3a824d770ccc799c4f6f894730b
+ ci/OWNERS                                   | 1 +
+ nixos/modules/security/wrappers/default.nix | 2 ++
+ 2 files changed, 3 insertions(+)
+
+diff --git a/ci/OWNERS b/ci/OWNERS
+index 5f7ef2d88cac..c59eb6762c7a 100644
+--- a/ci/OWNERS
++++ b/ci/OWNERS
+@@ -119,6 +119,7 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @Artturin @Ericson2314 @lo
+ /nixos/modules/misc/ids.nix                           @R-VdP
+ /nixos/modules/system/activation/bootspec.nix         @grahamc @cole-h @raitobezarius
+ /nixos/modules/system/activation/bootspec.cue         @grahamc @cole-h @raitobezarius
++/nixos/modules/security/wrappers                      @GrimmTheShrimp
+ 
+ # NixOS Render Docs
+ /pkgs/by-name/ni/nixos-render-docs @GetPsyched @hsjobeki
+diff --git a/nixos/modules/security/wrappers/default.nix b/nixos/modules/security/wrappers/default.nix
+index 7d1c24674d09..01fbbb3dd125 100644
+--- a/nixos/modules/security/wrappers/default.nix
++++ b/nixos/modules/security/wrappers/default.nix
+@@ -181,6 +181,8 @@ in
+     (lib.mkRemovedOptionModule [ "security" "setuidPrograms" ] "Use security.wrappers instead")
+   ];
+ 
++  meta.maintainers = with lib.maintainers; [ grimmauld ];
++
+   ###### interface
+ 
+   options = {
