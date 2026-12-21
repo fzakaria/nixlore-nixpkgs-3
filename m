@@ -1,32 +1,27 @@
-From: "Esteve Fernandez" <33620+esteve@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] Update nixos/modules/services/misc/tangled-spindle.nix
-Date: Mon, 21 Dec 2026 22:08:51 +0000
-Message-ID: <605737.patch.9a38884d04b2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] tangled-knot, tangled-bobbin, tangled-spindle: init at 1.20.2
+Date: Mon, 21 Dec 2026 22:09:34 +0000
+Message-ID: <605737.r6449478916@nixpkgs.nixlore.dev>
 In-Reply-To: <605737@nixpkgs.nixlore.dev>
 References: <605737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737/commits/9a38884d04b2fc17c9ae6a5fd0e7fc81f307c26c
-X-GitHub-Login: esteve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#pullrequestreview-6449478916
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221220934.WceS05a8FOJRNg2AiNlS0vmNYnPKGz1-ighMzhbXsn0@z>
 
-Co-authored-by: Keenan Weaver <keenanweaver@protonmail.com>
----
- nixos/modules/services/misc/tangled-spindle.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Thanks for contributing to the documentation.
 
-diff --git a/nixos/modules/services/misc/tangled-spindle.nix b/nixos/modules/services/misc/tangled-spindle.nix
-index 955077456ae5..f8414d9a8d56 100644
---- a/nixos/modules/services/misc/tangled-spindle.nix
-+++ b/nixos/modules/services/misc/tangled-spindle.nix
-@@ -52,7 +52,7 @@ let
-       set +a
-     ''}
-     if [ "$(id -u)" = 0 ]; then
--      exec ${pkgs.util-linux}/bin/runuser -u ${lib.escapeShellArg cfg.user} -- ${lib.getExe cfg.package} "$@"
-+      exec ${lib.getExe' pkgs.util-linux "runuser"} -u ${lib.escapeShellArg cfg.user} -- ${lib.getExe cfg.package} "$@"
-     fi
-     exec ${lib.getExe cfg.package} "$@"
-   '';
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
