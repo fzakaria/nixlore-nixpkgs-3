@@ -1,127 +1,64 @@
-From: "Raymond Gauthier" <jraygauthier@gmail.com>
+From: "mfairley" <mfairley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/initrd: add PKCS#11 support for LUKS unlocking
-Date: Fri, 25 Dec 2026 01:23:18 +0000
-Message-ID: <607101.patch.59c8d78a9dda@nixpkgs.nixlore.dev>
-In-Reply-To: <607101@nixpkgs.nixlore.dev>
-References: <607101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] fleet: 4.96.1 -> 5.0.1
+Date: Mon, 21 Dec 2026 00:56:44 +0000
+Message-ID: <605289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607101/commits/59c8d78a9dda5a6de319aac69efa43dd5e28dea1
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605289
+X-GitHub-Login: mfairley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221005644.4f9bYbzj9J-UedgDAI8OczABfiLpA2zlCwNbwhTpkPA@z>
 
-Refs: https://github.com/NixOS/nixpkgs/issues/265366
-Assisted-by: opencode:openai/gpt-6.3-astra
+Update fleet and fleetctl 4.96.1 -> 5.0.1.
+
+Add @mfairley as co-maintainer on fleet and fleetctl
+
+Add passthru.updateScript (nix-update-script with --version-regex and --subpackage frontend) so @r-ryantm / maintainers/scripts/update.nix can automatically update src, vendorHash, and frontend.yarnOfflineCache together (generic auto-updates stopped working once frontend was added). Tested end-to-end with maintainers/scripts/update.nix.
+
+Enable __structuredAttrs = true and strictDeps = true to modernize both derivations
+
+Add 27.05 release note entry for Fleet 5 breaking changes and the >= 4.95.0 upgrade prerequisite
+
+Diff: https://github.com/fleetdm/fleet/compare/fleet-v4.96.1...fleet-v5.0.1
+
+Changelog: https://github.com/fleetdm/fleet/releases/tag/fleet-v5.0.1
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../manual/release-notes/rl-2705.section.md   |  4 ++
- nixos/modules/module-list.nix                 |  1 +
- nixos/modules/system/boot/systemd/pkcs11.nix  | 71 +++++++++++++++++++
- 3 files changed, 76 insertions(+)
- create mode 100644 nixos/modules/system/boot/systemd/pkcs11.nix
-
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 2fdf5fe7ecbd..88fb57db928e 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -20,6 +20,10 @@
-   activation and configurable reader drivers. Available as
-   [boot.initrd.systemd.pcscd](#opt-boot.initrd.systemd.pcscd.enable).
- 
-+- PKCS#11 support for unlocking LUKS devices in the systemd initrd
-+  using OpenSC. Automatically enables PC/SC support. Available as
-+  [boot.initrd.systemd.pkcs11](#opt-boot.initrd.systemd.pkcs11.enable).
-+
- - [Edgepad](https://github.com/assembledev/edgepad), a touchpad edge gesture daemon. Available as [services.edgepad](#opt-services.edgepad.enable).
- 
- - [LiberaForms](https://liberaforms.org), a libre software tool for creating online forms. Available as [services.liberaforms](#opt-services.liberaforms.enable).
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index f34e7fe7f9b0..61ba30866b04 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -2061,6 +2061,7 @@
-   ./system/boot/systemd/nspawn.nix
-   ./system/boot/systemd/oomd.nix
-   ./system/boot/systemd/pcscd.nix
-+  ./system/boot/systemd/pkcs11.nix
-   ./system/boot/systemd/repart.nix
-   ./system/boot/systemd/shutdown.nix
-   ./system/boot/systemd/sysupdate.nix
-diff --git a/nixos/modules/system/boot/systemd/pkcs11.nix b/nixos/modules/system/boot/systemd/pkcs11.nix
-new file mode 100644
-index 000000000000..ef86acfacaa7
---- /dev/null
-+++ b/nixos/modules/system/boot/systemd/pkcs11.nix
-@@ -0,0 +1,71 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  utils,
-+  ...
-+}:
-+let
-+  cfg = config.boot.initrd.systemd.pkcs11;
-+  systemd = config.boot.initrd.systemd.package;
-+  openscModule = "${pkgs.opensc}/lib/opensc-pkcs11.so";
-+
-+  # Only configure cryptsetup services that use PKCS#11.
-+  pkcs11Devices = lib.filterAttrs (
-+    _: device: lib.any (lib.hasPrefix "pkcs11-uri=") device.crypttabExtraOpts
-+  ) config.boot.initrd.luks.devices;
-+
-+  cryptsetupServices = lib.mapAttrs' (
-+    name: _:
-+    lib.nameValuePair "systemd-cryptsetup@${utils.escapeSystemdPath name}" {
-+      overrideStrategy = "asDropin";
-+
-+      # Use Wants rather than Requires to avoid coupling the lifetime
-+      # of encrypted mappings to that of the PC/SC socket.
-+      #
-+      # The socket is stopped during initrd cleanup. A Requires
-+      # dependency would propagate the stop operation to cryptsetup
-+      # services, prematurely detaching their encrypted mappings.
-+      #
-+      # A weak dependency also allows password-based unlocking if
-+      # the PC/SC infrastructure fails to start.
-+      wants = [ "pcscd.socket" ];
-+      after = [ "pcscd.socket" ];
-+
-+      environment = lib.optionalAttrs cfg.debug {
-+        P11_KIT_DEBUG = "all";
-+      };
-+    }
-+  ) pkcs11Devices;
-+in
-+{
-+  options.boot.initrd.systemd.pkcs11 = {
-+    enable = lib.mkEnableOption "OpenSC-backed PKCS#11 support for LUKS unlocking in the systemd initrd";
-+
-+    debug = lib.mkEnableOption "PKCS#11 diagnostic utilities and verbose p11-kit logging in the initrd";
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    boot.initrd.systemd = {
-+      pcscd.enable = true;
-+
-+      storePaths = [
-+        "${systemd}/lib/cryptsetup/libcryptsetup-token-systemd-pkcs11.so"
-+        openscModule
-+        "${lib.getLib pkgs.p11-kit}/lib/libp11-kit.so.0"
-+      ]
-+      ++ lib.optionals cfg.debug [
-+        "${lib.getBin pkgs.p11-kit}/bin/p11-kit"
-+        "${lib.getBin pkgs.opensc}/bin/opensc-tool"
-+      ];
-+
-+      contents."/etc/pkcs11/modules/opensc.module".text = ''
-+        module: ${openscModule}
-+      '';
-+
-+      services = cryptsetupServices;
-+    };
-+  };
-+
-+  meta.maintainers = [ lib.maintainers.jraygauthier ];
-+}
+GitHub: https://github.com/NixOS/nixpkgs/pull/605289
+base-commit: 9e4891880d2370e659509e32c8e5c2295bc96e22
