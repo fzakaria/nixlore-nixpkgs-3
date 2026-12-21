@@ -1,38 +1,46 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Polyfloyd" <floyd@polyfloyd.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] python3Packages.grpcio: 1.86.0 -> 1.86.1
-Date: Mon, 21 Dec 2026 06:14:25 +0000
-Message-ID: <605356.patch.e8b1aed995cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] memcached: add updateScript
+Date: Mon, 21 Dec 2026 06:14:26 +0000
+Message-ID: <605356.patch.3283ae516bee@nixpkgs.nixlore.dev>
 In-Reply-To: <605356@nixpkgs.nixlore.dev>
 References: <605356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605356/commits/e8b1aed995cdf4044a70ac1ee72538655ca535b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605356/commits/3283ae516bee14dbb809084843b6de3f2ef04b8d
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/grpc/grpc/releases/tag/v1.86.1
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/development/python-modules/grpcio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/me/memcached/package.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/grpcio/default.nix b/pkgs/development/python-modules/grpcio/default.nix
-index 36acce724ea9..770969e5a84a 100644
---- a/pkgs/development/python-modules/grpcio/default.nix
-+++ b/pkgs/development/python-modules/grpcio/default.nix
-@@ -20,12 +20,12 @@
- # nixpkgs-update: no auto update
- buildPythonPackage rec {
-   pname = "grpcio";
--  version = "1.86.0";
-+  version = "1.86.1";
-   pyproject = true;
+diff --git a/pkgs/by-name/me/memcached/package.nix b/pkgs/by-name/me/memcached/package.nix
+index a9d895dc01cc..205d792eee46 100644
+--- a/pkgs/by-name/me/memcached/package.nix
++++ b/pkgs/by-name/me/memcached/package.nix
+@@ -5,6 +5,7 @@
+   pkg-config,
+   cyrus_sasl,
+   libevent,
++  nix-update-script,
+   nixosTests,
+ }:
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Kr/w2fxN3xi5zFrZxkZAZerdgWbb91LKgyH2mTIXOXU=";
-+    hash = "sha256-RkWOtuseElUvFP1u8tacqxgpgoByVT1B/rC6TsASjOg=";
+@@ -40,7 +41,12 @@ stdenv.mkDerivation (finalAttrs: {
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+     mainProgram = "memcached";
    };
- 
-   postPatch = ''
+-  passthru.tests = {
+-    smoke-tests = nixosTests.memcached;
++  passthru = {
++    tests = {
++      smoke-tests = nixosTests.memcached;
++    };
++    updateScript = nix-update-script {
++      extraArgs = [ "--url=https://github.com/memcached/memcached" ];
++    };
+   };
+ })
