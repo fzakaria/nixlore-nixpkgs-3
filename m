@@ -1,23 +1,27 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.colcon: modernizing, enabled now working tests, added changelog; python3Packages.colcon-argcomplete: modernizing, enabled now working tests, added changelog
-Date: Mon, 21 Dec 2026 12:29:19 +0000
-Message-ID: <600364.r6440104227@nixpkgs.nixlore.dev>
-In-Reply-To: <600364@nixpkgs.nixlore.dev>
-References: <600364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pomerium: 0.34.2 -> 0.34.4
+Date: Mon, 21 Dec 2026 12:31:54 +0000
+Message-ID: <605343.c7912080067@nixpkgs.nixlore.dev>
+In-Reply-To: <605343@nixpkgs.nixlore.dev>
+References: <605343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600364#pullrequestreview-6440104227
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605343#issuecomment-7912080067
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221122919.EyyMkZEMWj1B_EkYa9NU2VjXu-ktOrmpkVSzPvjGx1M@z>
 
-The PR's base branch is set to `master`, but 6 commits from the `staging-nixos` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `staging-nixos` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging-nixos HEAD)
-  git rebase --onto bfa16c535bd93bec20d41c97927ef1eac8790a43 c7ddd790eb646fdc541d8e5b4970a46270da6cfd
-  git push --force-with-lease
-  ```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 605343`
+Commit: `39f1d3c6480bca5167758f1dfb2529280605d34d`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- pomerium
