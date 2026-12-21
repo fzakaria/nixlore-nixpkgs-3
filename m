@@ -1,40 +1,51 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yaziPlugins.jump-to-char: 0-unstable-2026-09-01 -> 0-unstable-2026-12-19
-Date: Mon, 21 Dec 2026 09:28:33 +0000
-Message-ID: <605399.patch.2f1c580cd7f6@nixpkgs.nixlore.dev>
-In-Reply-To: <605399@nixpkgs.nixlore.dev>
-References: <605399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maka{,-desktop}: init at 0.2.2
+Date: Mon, 21 Dec 2026 09:28:34 +0000
+Message-ID: <574603.c7907644611@nixpkgs.nixlore.dev>
+In-Reply-To: <574603@nixpkgs.nixlore.dev>
+References: <574603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605399/commits/2f1c580cd7f6c4d6e422fa980982e5b963053df0
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574603#issuecomment-7907644611
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compare: https://github.com/yazi-rs/plugins/compare/4dc7f1b6458c2578f4494f10d468c68c1082214f...67cefda7b8084fccc4ae13a1c0dc8c797aecfd94
----
- pkgs/by-name/ya/yazi/plugins/jump-to-char/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ya/yazi/plugins/jump-to-char/default.nix b/pkgs/by-name/ya/yazi/plugins/jump-to-char/default.nix
-index ea939fbd95e7..262161a79e3a 100644
---- a/pkgs/by-name/ya/yazi/plugins/jump-to-char/default.nix
-+++ b/pkgs/by-name/ya/yazi/plugins/jump-to-char/default.nix
-@@ -5,13 +5,13 @@
- }:
- mkYaziPlugin {
-   pname = "jump-to-char.yazi";
--  version = "0-unstable-2026-09-01";
-+  version = "0-unstable-2026-12-19";
- 
-   src = fetchFromGitHub {
-     owner = "yazi-rs";
-     repo = "plugins";
--    rev = "4dc7f1b6458c2578f4494f10d468c68c1082214f";
--    hash = "sha256-BSAOkL4H4LVMbTRFv4kzGGRpLgtKkfNTEsDH2EQ219Q=";
-+    rev = "67cefda7b8084fccc4ae13a1c0dc8c797aecfd94";
-+    hash = "sha256-WYRPfkh0KQJ8Syew2OgF5nJtFs2Fa3jtXimrtcK6MjE=";
-   };
- 
-   meta = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+
+Command: `nixpkgs-review pr 574603`
+Commit: [`59d53e368819c6ca63eb1ad5907222b615dab60a`](https://github.com/NixOS/nixpkgs/commit/59d53e368819c6ca63eb1ad5907222b615dab60a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/59d53e368819c6ca63eb1ad5907222b615dab60a..pull/574603/head))
+Merge: [`3aee3e2e83e74d9e1fb3cb57ff7d6ae6ac90ef3b`](https://github.com/NixOS/nixpkgs/commit/3aee3e2e83e74d9e1fb3cb57ff7d6ae6ac90ef3b)
+
+Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/50767619356/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- maka
+- maka-desktop
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- maka
+- maka-desktop
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages failed to build:
+
+- maka
+- maka-desktop
