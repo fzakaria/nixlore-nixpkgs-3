@@ -1,31 +1,51 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llama-cpp: fix vulkan build with prefetch shaderc deps
-Date: Mon, 21 Dec 2026 12:46:00 +0000
-Message-ID: <605331.rc5001288035@nixpkgs.nixlore.dev>
-In-Reply-To: <605331.patch.67709d94b912@nixpkgs.nixlore.dev>
-References: <605331@nixpkgs.nixlore.dev> <605331.patch.67709d94b912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mariadb: restore GSSAPI authentication plugins
+Date: Mon, 21 Dec 2026 12:46:08 +0000
+Message-ID: <605507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605331#discussion_r5001288035
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605507
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-> @@ -60,6 +60,40 @@ let
->    buildNumber = "13368";
->    buildCommit = "7b923e6";
->  
-> +  # Refs pinned in upstream ggml/src/ggml-vulkan/cmake/shaderc/sources.json
+Supersedes #600720.
 
-Should we use versions from nixpkgs instead? Like:
+## Things done
 
-```
-shadercDeps = runCommand "ggml-vulkan-shaderc-sources" { } ''
-  cp -r --no-preserve=mode ${shaderc.src} $out
-  ln -s ${glslang.src} $out/third_party/glslang
-  ln -s ${spirv-tools.src} $out/third_party/spirv-tools
-  ln -s ${spirv-headers.src} $out/third_party/spirv-headers
-'';
-```
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605507
+base-commit: 5f055ebc83bd77114c9dca3ae305cb7d57324b5d
