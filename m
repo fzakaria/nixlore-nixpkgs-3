@@ -1,39 +1,39 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/54] vimPlugins.mini-fuzzy: 0.18.0 -> 0.19.0
-Date: Mon, 21 Dec 2026 11:44:28 +0000
-Message-ID: <605465.patch.dbc1a6dabe8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/54] vimPlugins.mini-git: 0.18.0 -> 0.19.0
+Date: Mon, 21 Dec 2026 11:44:29 +0000
+Message-ID: <605465.patch.ed208b34d1f1@nixpkgs.nixlore.dev>
 In-Reply-To: <605465@nixpkgs.nixlore.dev>
 References: <605465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605465/commits/dbc1a6dabe8eaedb8fa67e068f59ab33151b47bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605465/commits/ed208b34d1f1b2004af814e03350059ace6326ee
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nvim-mini/mini.fuzzy/tree/v0.19.0
+https://github.com/nvim-mini/mini-git/tree/v0.19.0
 ---
  pkgs/applications/editors/vim/plugins/generated.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index d4c41775a656..0756ce5ebaa0 100644
+index 0756ce5ebaa0..5e0f2d4f5e9e 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -10324,12 +10324,12 @@ final: prev: {
+@@ -10338,12 +10338,12 @@ final: prev: {
  
-   mini-fuzzy = buildVimPlugin {
-     pname = "mini.fuzzy";
+   mini-git = buildVimPlugin {
+     pname = "mini-git";
 -    version = "0.18.0";
 +    version = "0.19.0";
      src = fetchFromGitHub {
        owner = "nvim-mini";
-       repo = "mini.fuzzy";
+       repo = "mini-git";
 -      tag = "v0.18.0";
--      hash = "sha256-xk7PqaKzvUXl7v2DSRD3xu6aV1lrHB0GtbGOaoSRyZc=";
+-      hash = "sha256-Xu3yiQU1ibvq1skFiyie5IkHWGU7UQ46jChyO3hrgZw=";
 +      tag = "v0.19.0";
-+      hash = "sha256-20KqcqFhq6isrh2pEdycsCBISGPHAgYFwaOVFoQaXpQ=";
++      hash = "sha256-JPYtNYATR8JaOzi7YEoyD4Ud65bsEsf+V+YoagLrUEM=";
      };
-     meta.homepage = "https://github.com/nvim-mini/mini.fuzzy/";
+     meta.homepage = "https://github.com/nvim-mini/mini-git/";
      meta.license = getLicenseFromSpdxId "MIT";
