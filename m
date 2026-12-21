@@ -1,290 +1,176 @@
 From: "Esteve Fernandez" <esteve@apache.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] nixos/tangled-bobbin: init module
-Date: Mon, 21 Dec 2026 22:08:47 +0000
-Message-ID: <605737.patch.52aef508a28b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] tangled-spindle: init at 1.20.2
+Date: Mon, 21 Dec 2026 22:08:48 +0000
+Message-ID: <605737.patch.c0ed9794b799@nixpkgs.nixlore.dev>
 In-Reply-To: <605737@nixpkgs.nixlore.dev>
 References: <605737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737/commits/52aef508a28b0281ec294721e6e3ab6b0c81c854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737/commits/c0ed9794b799a91697da498291b962618cafcee3
 X-GitHub-Login: esteve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Claude Code (Claude Opus 5.5)
+Co-authored-by: Niklas Korz <niklas@niklaskorz.de>
 ---
- .../manual/release-notes/rl-2705.section.md   |   2 +
- nixos/modules/module-list.nix                 |   1 +
- .../modules/services/misc/tangled-bobbin.nix  | 172 ++++++++++++++++++
- nixos/tests/all-tests.nix                     |   1 +
- nixos/tests/tangled-bobbin.nix                |  23 +++
- pkgs/by-name/ta/tangled-bobbin/package.nix    |   3 +
- 6 files changed, 202 insertions(+)
- create mode 100644 nixos/modules/services/misc/tangled-bobbin.nix
- create mode 100644 nixos/tests/tangled-bobbin.nix
+ .../ta/tangled-spindle/hydrant-ffi.nix        | 64 +++++++++++++++
+ pkgs/by-name/ta/tangled-spindle/package.nix   | 77 +++++++++++++++++++
+ 2 files changed, 141 insertions(+)
+ create mode 100644 pkgs/by-name/ta/tangled-spindle/hydrant-ffi.nix
+ create mode 100644 pkgs/by-name/ta/tangled-spindle/package.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index b3abde645b1d..d275c0f041b0 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -14,6 +14,8 @@
- 
- - [Tangled knot](https://tangled.org/tangled.org/core), the git server for Tangled, the code hosting platform based on AT Protocol. Available as [services.tangled-knot](#opt-services.tangled-knot.enable).
- 
-+- [Tangled bobbin](https://tangled.org/tangled.org/core), the network index for Tangled, the code hosting platform based on AT Protocol. Available as [services.tangled-bobbin](#opt-services.tangled-bobbin.enable).
-+
- - [Cloud Foundry CLI](https://github.com/cloudfoundry/cli), the command line client for Cloud Foundry, with declarative plugin management. Available as [programs.cloudfoundry-cli](#opt-programs.cloudfoundry-cli.enable).
- 
- - [LiberaForms](https://liberaforms.org), a libre software tool for creating online forms. Available as [services.liberaforms](#opt-services.liberaforms.enable).
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index faa29733db89..0f5c8cfc290a 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1045,6 +1045,7 @@
-   ./services/misc/sysprof.nix
-   ./services/misc/tabby.nix
-   ./services/misc/tandoor-recipes.nix
-+  ./services/misc/tangled-bobbin.nix
-   ./services/misc/tangled-knot.nix
-   ./services/misc/taskchampion-sync-server.nix
-   ./services/misc/taskserver
-diff --git a/nixos/modules/services/misc/tangled-bobbin.nix b/nixos/modules/services/misc/tangled-bobbin.nix
+diff --git a/pkgs/by-name/ta/tangled-spindle/hydrant-ffi.nix b/pkgs/by-name/ta/tangled-spindle/hydrant-ffi.nix
 new file mode 100644
-index 000000000000..d16033f224f7
+index 000000000000..15fcc9acd9f1
 --- /dev/null
-+++ b/nixos/modules/services/misc/tangled-bobbin.nix
-@@ -0,0 +1,172 @@
++++ b/pkgs/by-name/ta/tangled-spindle/hydrant-ffi.nix
+@@ -0,0 +1,64 @@
 +{
-+  config,
 +  lib,
-+  pkgs,
-+  ...
++  rustPlatform,
++  fetchFromTangled,
++  cmake,
++  pkg-config,
++  aws-lc,
++  zstd,
++  rust-jemalloc-sys,
 +}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "hydrant-ffi";
++  version = "0-unstable-2026-10-21";
++  __structuredAttrs = true;
++
++  # Must match the version of tangled.org/ptr.pet/hydrant pinned in tangled-spindle's go.mod,
++  # since the Go bindings and this library share a C API
++  src = fetchFromTangled {
++    did = "did:plc:6v3ul2ptnqctyxwkz5ti4amn";
++    rev = "0128352f6b73d26e7ffaa5a79446ef556e452617";
++    hash = "sha256-fm0cuIyHjJTSvleJyLbT4E5KugtanuysL/oMOnGhN3I=";
++  };
++
++  # Upstream's development config links with clang and wild, neither of which is needed
++  postPatch = ''
++    rm .cargo/config.toml
++  '';
++
++  cargoHash = "sha256-2x8ALFLTx6QRYyJNPfRjf45N2ww4zpkwfe6jXBRfvHk=";
++
++  cargoBuildFlags = [
++    "--package"
++    "hydrant-ffi"
++  ];
++  cargoTestFlags = finalAttrs.cargoBuildFlags;
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  dontUseCmakeConfigure = true;
++
++  buildInputs = [ rust-jemalloc-sys ];
++
++  # The static library leaves these to the final link
++  propagatedBuildInputs = [
++    aws-lc
++    zstd
++  ];
++
++  postInstall = ''
++    install -Dm644 ffi/include/hydrant.h -t $out/include
++  '';
++
++  meta = {
++    description = "C bindings for hydrant, an AT Protocol indexer";
++    homepage = "https://tangled.org/ptr.pet/hydrant";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ esteve ];
++    platforms = lib.platforms.unix;
++  };
++})
+diff --git a/pkgs/by-name/ta/tangled-spindle/package.nix b/pkgs/by-name/ta/tangled-spindle/package.nix
+new file mode 100644
+index 000000000000..9bde49c8ab83
+--- /dev/null
++++ b/pkgs/by-name/ta/tangled-spindle/package.nix
+@@ -0,0 +1,77 @@
++{
++  lib,
++  stdenv,
++  buildGoModule,
++  fetchFromTangled,
++  callPackage,
++  sqlite,
++  gitMinimal,
++  nix-update-script,
++}:
++
 +let
-+  cfg = config.services.tangled-bobbin;
++  hydrant-ffi = callPackage ./hydrant-ffi.nix { };
++in
++buildGoModule (finalAttrs: {
++  pname = "tangled-spindle";
++  version = "1.20.2";
++  __structuredAttrs = true;
 +
-+  inherit (lib)
-+    mkEnableOption
-+    mkOption
-+    mkPackageOption
-+    types
-+    ;
++  src = fetchFromTangled {
++    did = "did:plc:j5hmlfdrwkvtxm7cjmu7j2is";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-k5qfFx6arXOLVx1lVnzSVZtUfaUL87HK6mlVwbRJ2/Y=";
++  };
 +
-+  settingsFormat = pkgs.formats.toml { };
++  vendorHash = "sha256-+z6TXz7OOK6RLVfHj/abEZeb+vd6fkhMlfAfZPbNTSU=";
 +
-+  rendered = settingsFormat.generate "bobbin.toml" (
-+    lib.filterAttrs (_: value: value != { }) (
-+      lib.filterAttrsRecursive (_: value: value != null) cfg.settings
-+    )
++  subPackages = [ "cmd/spindle" ];
++
++  # Link against the system sqlite instead of the one bundled with go-sqlite3
++  tags = [ "libsqlite3" ];
++
++  buildInputs = [
++    hydrant-ffi
++    sqlite
++  ];
++
++  # hydrant-ffi is a static library whose own dependencies are left to the final link.
++  # Its sha2-asm objects lack a .note.GNU-stack section, which would otherwise give ELF
++  # binaries an executable stack and make thread creation fail under MemoryDenyWriteExecute
++  env.CGO_LDFLAGS = toString (
++    [
++      "-lcrypto-awslc"
++      "-lzstd"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isElf [
++      "-Wl,-z,noexecstack"
++    ]
 +  );
 +
-+  configFile =
-+    if pkgs.stdenv.buildPlatform.canExecute pkgs.stdenv.hostPlatform then
-+      pkgs.runCommand "bobbin-config.toml" { nativeBuildInputs = [ cfg.package ]; } ''
-+        bobbin --config ${rendered} validate
-+        ln -s ${rendered} $out
-+      ''
-+    else
-+      rendered;
-+in
-+{
-+  options.services.tangled-bobbin = {
-+    enable = mkEnableOption "bobbin, the Tangled network index";
++  ldflags = [
++    "-s"
++    "-w"
++  ];
 +
-+    package = mkPackageOption pkgs "tangled-bobbin" { };
++  nativeCheckInputs = [ gitMinimal ];
 +
-+    environmentFile = mkOption {
-+      type = types.nullOr types.path;
-+      default = null;
-+      example = "/run/secrets/bobbin.env";
-+      description = ''
-+        Environment file as defined in {manpage}`systemd.exec(5)`.
-+        Every `BOBBIN_*` variable it sets overrides the matching key in
-+        {option}`services.tangled-bobbin.settings`, so use it for secrets.
-+      '';
-+    };
-+
-+    settings = mkOption {
-+      type = types.submodule {
-+        freeformType = settingsFormat.type;
-+
-+        options = {
-+          server = {
-+            binds = mkOption {
-+              type = types.listOf types.str;
-+              default = [
-+                "127.0.0.1:8090"
-+                "[::1]:8090"
-+              ];
-+              description = "Addresses the XRPC server listens on.";
-+            };
-+
-+            trusted_proxies = mkOption {
-+              type = types.listOf types.str;
-+              default = [ ];
-+              example = [ "127.0.0.1" ];
-+              description = ''
-+                IP addresses or CIDR blocks of reverse proxies in front of bobbin,
-+                whose `x-forwarded-for` header bobbin trusts.
-+                Leave empty when bobbin takes connections directly.
-+              '';
-+            };
-+
-+            cors_origins = mkOption {
-+              type = types.listOf types.str;
-+              default = [ ];
-+              example = [ "https://tangled.example.com" ];
-+              description = "Browser origins allowed to call XRPC, or `*` for every origin.";
-+            };
-+          };
-+
-+          service_auth.did = mkOption {
-+            type = types.str;
-+            example = "did:web:index.example.com";
-+            description = "The index's own DID.";
-+          };
-+
-+          hydrant.url = mkOption {
-+            type = types.str;
-+            example = "wss://hydrant.example.com";
-+            description = "Base URL of the hydrant instance bobbin rebuilds its index from on every start.";
-+          };
-+
-+          slingshot.url = mkOption {
-+            type = types.str;
-+            example = "https://hydrant.example.com";
-+            description = "Slingshot used to fetch records and resolve identities.";
-+          };
-+
-+          mirror.url = mkOption {
-+            type = types.nullOr types.str;
-+            default = null;
-+            example = "https://mirror.example.com";
-+            description = "Knotmirror serving repository contents. Without it, repository pages have no code.";
-+          };
-+        };
-+      };
-+      default = { };
-+      description = ''
-+        Configuration for bobbin. Keys beyond the ones declared here are passed through unchanged,
-+        and `bobbin validate` checks the result at build time.
-+        Run `bobbin config-template` for the full list of keys.
-+      '';
++  passthru = {
++    inherit hydrant-ffi;
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--version-regex"
++        "^v(\\d+\\.\\d+\\.\\d+)$"
++      ];
 +    };
 +  };
 +
-+  config = lib.mkIf cfg.enable {
-+    environment.systemPackages = [ cfg.package ];
-+
-+    systemd.services.tangled-bobbin = {
-+      description = "Tangled network index";
-+      after = [ "network-online.target" ];
-+      wants = [ "network-online.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+
-+      serviceConfig = {
-+        DynamicUser = true;
-+        EnvironmentFile = lib.mkIf (cfg.environmentFile != null) cfg.environmentFile;
-+        ExecStart = "${lib.getExe cfg.package} --config ${configFile}";
-+        Restart = "on-failure";
-+        RestartSec = 5;
-+        LimitNOFILE = 65536;
-+        CapabilityBoundingSet = [ "" ];
-+        NoNewPrivileges = true;
-+        ProtectProc = "invisible";
-+        ProcSubset = "pid";
-+        ProtectSystem = "strict";
-+        ProtectHome = true;
-+        PrivateTmp = true;
-+        PrivateDevices = true;
-+        PrivateUsers = true;
-+        ProtectHostname = true;
-+        ProtectClock = true;
-+        ProtectKernelTunables = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelLogs = true;
-+        ProtectControlGroups = true;
-+        RestrictAddressFamilies = [
-+          "AF_INET"
-+          "AF_INET6"
-+          "AF_UNIX"
-+        ];
-+        RestrictNamespaces = true;
-+        LockPersonality = true;
-+        MemoryDenyWriteExecute = true;
-+        RestrictRealtime = true;
-+        RestrictSUIDSGID = true;
-+        SystemCallFilter = [
-+          "@system-service"
-+          "~@privileged @resources"
-+        ];
-+        SystemCallArchitectures = "native";
-+        UMask = "0077";
-+      };
-+    };
++  meta = {
++    description = "CI runner for Tangled, the code hosting platform based on ATProto";
++    homepage = "https://tangled.org/tangled.org/core";
++    changelog = "https://tangled.org/tangled.org/core/tags/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ esteve ];
++    mainProgram = "spindle";
++    platforms = lib.platforms.unix;
 +  };
-+
-+  meta.maintainers = with lib.maintainers; [ esteve ];
-+}
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 8772eac92e39..8fecf07b176f 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1907,6 +1907,7 @@ in
-   tandoor-recipes-media = runTest ./tandoor-recipes-media.nix;
-   tandoor-recipes-script-name = runTest ./tandoor-recipes-script-name.nix;
-   tang = runTest ./tang.nix;
-+  tangled-bobbin = runTest ./tangled-bobbin.nix;
-   tangled-knot = runTest ./tangled-knot.nix;
-   taskchampion-sync-server = runTest ./taskchampion-sync-server.nix;
-   taskserver = runTest ./taskserver.nix;
-diff --git a/nixos/tests/tangled-bobbin.nix b/nixos/tests/tangled-bobbin.nix
-new file mode 100644
-index 000000000000..7370052aaf43
---- /dev/null
-+++ b/nixos/tests/tangled-bobbin.nix
-@@ -0,0 +1,23 @@
-+{ lib, ... }:
-+{
-+  name = "tangled-bobbin";
-+  meta.maintainers = with lib.maintainers; [ esteve ];
-+
-+  nodes.machine = {
-+    services.tangled-bobbin = {
-+      enable = true;
-+      settings = {
-+        service_auth.did = "did:web:index.example.com";
-+        # Neither is reachable in the VM, bobbin has to start regardless
-+        hydrant.url = "ws://127.0.0.1:13010";
-+        slingshot.url = "http://127.0.0.1:13011";
-+      };
-+    };
-+  };
-+
-+  testScript = ''
-+    machine.wait_for_unit("tangled-bobbin.service")
-+    machine.wait_for_open_port(8090)
-+    machine.succeed("curl --fail http://127.0.0.1:8090/.well-known/did.json | grep did:web:index.example.com")
-+  '';
-+}
-diff --git a/pkgs/by-name/ta/tangled-bobbin/package.nix b/pkgs/by-name/ta/tangled-bobbin/package.nix
-index a42587523130..f73cda4b9024 100644
---- a/pkgs/by-name/ta/tangled-bobbin/package.nix
-+++ b/pkgs/by-name/ta/tangled-bobbin/package.nix
-@@ -10,6 +10,7 @@
-   cacert,
-   gitMinimal,
-   writableTmpDirAsHomeHook,
-+  nixosTests,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -47,6 +48,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # Tests start servers on localhost
-   __darwinAllowLocalNetworking = true;
- 
-+  passthru.tests.nixos = nixosTests.tangled-bobbin;
-+
-   meta = {
-     description = "Index of the Tangled network, serving the Tangled API";
-     homepage = "https://tangled.org/tangled.org/core";
++})
