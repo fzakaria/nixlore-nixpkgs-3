@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simde: 0.8.2 -> 0.8.4
-Date: Mon, 21 Dec 2026 20:17:06 +0000
-Message-ID: <605689.patch.f48a964b2ae2@nixpkgs.nixlore.dev>
-In-Reply-To: <605689@nixpkgs.nixlore.dev>
-References: <605689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quartoMinimal: 1.11.9 -> 1.11.10
+Date: Mon, 21 Dec 2026 20:24:15 +0000
+Message-ID: <605690.c7925461467@nixpkgs.nixlore.dev>
+In-Reply-To: <605690@nixpkgs.nixlore.dev>
+References: <605690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605689/commits/f48a964b2ae22e5012dbbb3b52d815af025b666a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605690#issuecomment-7925461467
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221201706.SSWgGwk3GOYwt71giVqVIL3KmvZGkN7Qjpdx6CR-TrE@z>
 
----
- pkgs/by-name/si/simde/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@UlyssesZh wants to merge this PR.
 
-diff --git a/pkgs/by-name/si/simde/package.nix b/pkgs/by-name/si/simde/package.nix
-index dabe255eb73c..1425872a4be2 100644
---- a/pkgs/by-name/si/simde/package.nix
-+++ b/pkgs/by-name/si/simde/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "simde";
--  version = "0.8.2";
-+  version = "0.8.4";
- 
-   src = fetchFromGitHub {
-     owner = "simd-everywhere";
-     repo = "simde";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-igjDHCpKXy6EbA9Mf6peL4OTVRPYTV0Y2jbgYQuWMT4=";
-+    hash = "sha256-s6RWDdjCn0d4sBkWgEw3eX07O9JTOCIIF9XSz38ezXw=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: UlyssesZh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: UlyssesZh is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
