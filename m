@@ -1,86 +1,18 @@
-From: "Aiden Schembri" <aiden.schembri.23@um.edu.mt>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] element-desktop: fix Darwin build
-Date: Mon, 21 Dec 2026 09:49:12 +0000
-Message-ID: <605408.patch.bbd77737b1d0@nixpkgs.nixlore.dev>
-In-Reply-To: <605408@nixpkgs.nixlore.dev>
-References: <605408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wrappers: set gid for write
+Date: Mon, 21 Dec 2026 09:37:42 +0000
+Message-ID: <605404.r6437826136@nixpkgs.nixlore.dev>
+In-Reply-To: <605404@nixpkgs.nixlore.dev>
+References: <605404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605408/commits/bbd77737b1d09126c26199b8bea71c411b37e17d
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605404#pullrequestreview-6437826136
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221093742.lGsCwWKRTt3RDS7PyKarl4GaC_1CORM3jIkbn8Qdx_o@z>
 
----
- pkgs/by-name/el/element-desktop/package.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-diff --git a/pkgs/by-name/el/element-desktop/package.nix b/pkgs/by-name/el/element-desktop/package.nix
-index d77fd2299468..76f67448613e 100644
---- a/pkgs/by-name/el/element-desktop/package.nix
-+++ b/pkgs/by-name/el/element-desktop/package.nix
-@@ -23,6 +23,7 @@
-   copyDesktopItems,
-   darwin,
-   actool,
-+  re-plistbuddy,
- }:
- 
- let
-@@ -75,6 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     darwin.autoSignDarwinBinariesHook
-     actool
-+    re-plistbuddy # plutil for the upstream ASAR integrity check
-   ];
- 
-   inherit seshat;
-@@ -88,16 +90,29 @@ stdenv.mkDerivation (finalAttrs: {
-     # `@electron/fuses` tries to run `codesign` and fails. Disable and use autoSignDarwinBinariesHook instead
-     substituteInPlace ./electron-builder.ts \
-       --replace-fail "resetAdHocDarwinSignature:" "// resetAdHocDarwinSignature:"
-+  ''
-+  + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
- 
-     # Need to disable asar integrity check to copy in native seshat files, see postBuild phase
-     substituteInPlace ./electron-builder.ts \
-       --replace-fail "enableEmbeddedAsarIntegrityValidation: true" "enableEmbeddedAsarIntegrityValidation: false"
-+  ''
-+  + ''
- 
-     cd ../../
-   '';
- 
-   preBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
-     patchShebangs apps/*/node_modules/.bin packages/*/node_modules/.bin
-+
-+    # Replace the native module before electron-builder records the ASAR hashes in Info.plist.
-+    (
-+      cd apps/desktop
-+      binary=$(node -p "require.resolve('@matrix-org/seshat-darwin-' + process.arch, {
-+        paths: [require.resolve('@matrix-org/seshat')]
-+      })")
-+      cp --remove-destination "$seshat/index.node" "$binary"
-+    )
-   '';
- 
-   # faketty is required to work around a bug in nx.
-@@ -118,6 +133,8 @@ stdenv.mkDerivation (finalAttrs: {
-     pnpm -C apps/desktop exec electron-builder --dir -c.electronDist=electron-dist -c.electronVersion=${electron.version} -c.mac.identity=null
- 
-     cd apps/desktop
-+  ''
-+  + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
- 
-     # relative path to app.asar differs on Linux and MacOS
-     packed=$(find ./dist -name app.asar)
-@@ -127,6 +144,8 @@ stdenv.mkDerivation (finalAttrs: {
-     cp -r $seshat tmp-app/node_modules/matrix-seshat
- 
-     asar pack tmp-app "$packed"
-+  ''
-+  + ''
- 
-     # element-web is linked into the output during installPhase.
-     find ./dist -name webapp.asar -delete
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
