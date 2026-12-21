@@ -1,21 +1,16 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib.licenses: allow marking licenses as patent-encumbered
-Date: Thu, 19 Nov 2026 09:22:30 +0000
-Message-ID: <590298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] hugs: fix the library build on FreeBSD,haskell.compiler.microhs: find the path of mhs on FreeBSD,haskell.compiler.ghc622Bootstrap: support x86_64-freebsd
+Date: Mon, 21 Dec 2026 10:53:46 +0000
+Message-ID: <605435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590298
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605435
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261119092230.SzzfD6UZTDETOPeit4PwndENzCP0fBuz-iKIG6fGe6Q@z>
 
-Allow marking packages as patent-encumbered, using `meta.needsPatentGrant` or a license with `needsPatentGrant = true`. Set `config.allowPatentEncumbered = false` to refuse these packages, and `config.allowPatentEncumberedPredicate` to allow some of them.
-
-Further mark `lib.licenses.fraunhofer-fdk` and `lib.licenses.fraunhofer-fdk-mpeg-h` as patent-encumbered, in line with their license texts ([FDK-AAC](https://sourceforge.net/p/opencore-amr/fdk-aac/ci/master/tree/NOTICE), [FDK-MPEG-H](https://spdx.org/licenses/FDK-MPEG-H.html)): both grant no patent license.
-
-Change assisted by claude-code.
+Supersedes #599558.
 
 ## Things done
 
@@ -30,7 +25,7 @@ Change assisted by claude-code.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
@@ -52,5 +47,5 @@ Change assisted by claude-code.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590298
+GitHub: https://github.com/NixOS/nixpkgs/pull/605435
 base-commit: 2911d17882719f92fe629d6724eb5517b77c16cc
