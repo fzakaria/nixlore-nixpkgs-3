@@ -1,53 +1,36 @@
-From: "icyguider" <icyguider@users.noreply.github.com>
+From: "icyguider" <icyguider@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gvisor: add icyguider as maintainer
-Date: Mon, 21 Dec 2026 16:19:44 +0000
-Message-ID: <605604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add icyguider
+Date: Mon, 21 Dec 2026 16:19:45 +0000
+Message-ID: <605604.patch.a8b5051b4129@nixpkgs.nixlore.dev>
+In-Reply-To: <605604@nixpkgs.nixlore.dev>
+References: <605604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605604/commits/a8b5051b4129e75bf10f7272c4745aa00a0f8dae
 X-GitHub-Login: icyguider
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to become a maintainer of the `gvisor` package. This PR adds my maintainer information to `maintainers/maintainer-list.nix` and adds me to the meta.maintainers list of `pkgs/by-name/gv/gvisor/package.nix`.
-
-This also addresses the gVisor adoption request in #576945.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605604
-base-commit: 1a778cbdb1754a89f3d3d4b5e28ffc74147853a3
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3f93de04aac9..4365fc9a9011 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12368,6 +12368,13 @@
+     github = "Icy-Thought";
+     githubId = 53710398;
+   };
++  icyguider = {
++    name = "icyguider";
++    email = "icyguider@protonmail.com";
++    matrix = "@icyguider:matrix.org";
++    github = "icyguider";
++    githubId = 79864975;
++  };
+   icyrockcom = {
+     github = "icyrockcom";
+     githubId = 785140;
