@@ -1,27 +1,19 @@
-From: "Kasifrasi" <Kasifrasi@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] readest: 0.12.20 -> 0.12.26
-Date: Mon, 21 Dec 2026 03:40:41 +0000
-Message-ID: <604890.c7900797725@nixpkgs.nixlore.dev>
-In-Reply-To: <604890@nixpkgs.nixlore.dev>
-References: <604890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbrf: fix version
+Date: Mon, 21 Dec 2026 03:42:20 +0000
+Message-ID: <604478.r6434558513@nixpkgs.nixlore.dev>
+In-Reply-To: <604478@nixpkgs.nixlore.dev>
+References: <604478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604890#issuecomment-7900797725
-X-GitHub-Login: Kasifrasi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604478#pullrequestreview-6434558513
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks!
 
-Command: `nixpkgs-review pr 604890`
-Commit: `57a46d9470313f1afd71bb4cf7a0ff5e9f1ef995`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- readest
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
