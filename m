@@ -1,32 +1,15 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python3Packages.workos: allow local networking on darwin
-Date: Mon, 21 Dec 2026 13:08:38 +0000
-Message-ID: <605523.patch.00997e332a1b@nixpkgs.nixlore.dev>
-In-Reply-To: <605523@nixpkgs.nixlore.dev>
-References: <605523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_7_4: init at 7.4
+Date: Mon, 21 Dec 2026 13:10:21 +0000
+Message-ID: <605308.c7913098616@nixpkgs.nixlore.dev>
+In-Reply-To: <605308@nixpkgs.nixlore.dev>
+References: <605308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605523/commits/00997e332a1b99080434f09c29f2bfac66be8cbb
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605308#issuecomment-7913098616
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: T3 Code (Claude Opus 5.5)
----
- pkgs/development/python-modules/workos/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/python-modules/workos/default.nix b/pkgs/development/python-modules/workos/default.nix
-index 88ccb52bb463..cb323810e1e3 100644
---- a/pkgs/development/python-modules/workos/default.nix
-+++ b/pkgs/development/python-modules/workos/default.nix
-@@ -33,6 +33,8 @@ buildPythonPackage (finalAttrs: {
-     typing-extensions
-   ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   nativeCheckInputs = [
-     pytest-asyncio
-     pytestCheckHook
+That would get fixed by PR https://github.com/NixOS/nixpkgs/pull/601905.  It would be great if we could avoid repeating such blockers on master, as it looks to me like the workflow around this is broken.
