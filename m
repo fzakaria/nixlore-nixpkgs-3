@@ -1,12 +1,12 @@
 From: "Michael Fairley" <4374785+mfairley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] fleet: pass --offline to yarn in frontend preBuild
-Date: Mon, 21 Dec 2026 00:56:49 +0000
-Message-ID: <605289.patch.f2b9ce942f38@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] fleet: skip expiring dev license test
+Date: Mon, 21 Dec 2026 00:56:50 +0000
+Message-ID: <605289.patch.095d06cbe4ec@nixpkgs.nixlore.dev>
 In-Reply-To: <605289@nixpkgs.nixlore.dev>
 References: <605289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605289/commits/f2b9ce942f388b34bd55027f9d275a23884e119b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605289/commits/095d06cbe4ec2fc7263ed28a32a5baeffe85a026
 X-GitHub-Login: mfairley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Antigravity (Gemini)
 ---
- pkgs/by-name/fl/fleet/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/fl/fleet/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/fl/fleet/package.nix b/pkgs/by-name/fl/fleet/package.nix
-index 596146f7d102..2a9089afc5a7 100644
+index 2a9089afc5a7..ca32bbd811f2 100644
 --- a/pkgs/by-name/fl/fleet/package.nix
 +++ b/pkgs/by-name/fl/fleet/package.nix
-@@ -48,7 +48,7 @@ let
-     yarnBuildScript = "webpack";
+@@ -93,6 +93,11 @@ buildGoModule (finalAttrs: {
  
-     preBuild = ''
--      yarn generate:osquery-sql-parser
-+      yarn --offline generate:osquery-sql-parser
-     '';
+   tags = [ "full" ];
  
-     installPhase = ''
++  checkFlags = [
++    # Hardcoded dev license JWT in cmd/fleet/serve.go expires periodically
++    "-skip=^TestInitLicense/dev_license$"
++  ];
++
+   doInstallCheck = true;
+   versionCheckProgramArg = "version";
+   nativeInstallCheckInputs = [
