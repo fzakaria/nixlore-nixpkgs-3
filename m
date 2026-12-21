@@ -1,19 +1,30 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "mfairley" <mfairley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] xits-math: revert drop, adopt
-Date: Sun, 20 Dec 2026 19:23:02 +0000
-Message-ID: <605175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildkite-cli: 3.54.2 -> 3.78.0
+Date: Mon, 21 Dec 2026 00:56:41 +0000
+Message-ID: <605288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605175
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605288
+X-GitHub-Login: mfairley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220192302.zf4FRQx9ixawZ_K3dEIFGt0UfwE6sTVUKp8WXHtsIys@z>
+Message-ID: <20261221005641.UE6xf1sj9y3rJW2j_taUlVmO6eAz2fGzarGMXsVvMEM@z>
 
-- **Revert "xits-math: drop"**
-  - font packages don't need active maintenance, and #601002 should never have been merged.
-- **xits-math: adopt by eclairevoyant**
+Update buildkite-cli from 3.54.2 -> 3.78.0 (supersedes #554507)
+
+Add mfairley to buildkite-cli maintainers
+
+Fix tests introduced since 3.54.2 to run cleanly in the Nix sandbox:
+- Exclude .buildkite (contains CI release tests requiring mise, which go test ./... normally ignores).
+- Add python3 to nativeCheckInputs so the secret-migration bash test can run instead of being skipped.
+- Skip TestOperationsMatchSchema (scans the repo root for *.graphql and hits Nix's generated vendor/ directory).
+- Skip the new keyring credential-lock tests (they intentionally bypass HOME and read the OS account database home dir, which isn't a writable uid-owned directory in the Nix sandbox).
+- Enable __structuredAttrs = true to align with current nixpkgs buildGoModule conventions.
+
+Diff: https://github.com/buildkite/cli/compare/v3.54.2...v3.78.0
+
+Changelog: https://github.com/buildkite/cli/releases/tag/v3.78.0
 
 ## Things done
 
@@ -22,9 +33,9 @@ Message-ID: <20261220192302.zf4FRQx9ixawZ_K3dEIFGt0UfwE6sTVUKp8WXHtsIys@z>
 - Built on platform:
   - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -50,5 +61,5 @@ Message-ID: <20261220192302.zf4FRQx9ixawZ_K3dEIFGt0UfwE6sTVUKp8WXHtsIys@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605175
-base-commit: e1a88b97ceb0a6d38e181940db4c0592d7e143a3
+GitHub: https://github.com/NixOS/nixpkgs/pull/605288
+base-commit: 163af27aaa180fa02ef3febced81ae9e10a4db2d
