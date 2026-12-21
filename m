@@ -1,30 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/paperless: restrict network access to Gotenberg & Tika
-Date: Mon, 21 Dec 2026 02:26:24 +0000
-Message-ID: <605296.rc4996381207@nixpkgs.nixlore.dev>
-In-Reply-To: <605296.patch.5dc801f3f472@nixpkgs.nixlore.dev>
-References: <605296@nixpkgs.nixlore.dev> <605296.patch.5dc801f3f472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocqPackages.parseque: 0.3.1 -> 0.3.2
+Date: Mon, 21 Dec 2026 08:57:36 +0000
+Message-ID: <604383.c7906885237@nixpkgs.nixlore.dev>
+In-Reply-To: <604383@nixpkgs.nixlore.dev>
+References: <604383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605296#discussion_r4996381207
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604383#issuecomment-7906885237
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221022624.GzYeNZfNeMcdcRec6SWirWUZyf0nxqltParY4Oky-oo@z>
 
-> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-> @@ -773,11 +773,15 @@ in
-> [...]
-> +          restrictNetwork = true;
->          };
->  
->          services.tika = lib.mkIf cfg.configureTika {
->            enable = true;
->            enableOcr = true;
-> +          # https://github.com/paperless-ngx/paperless-ngx/commit/6e7154ef648359bc8d042dc5d2f4be31654f2b90
-> +          restrictNetwork = true;
-
-```suggestion
-          restrictNetwork = lib.mkDefault true;
-```
+@vbgl CI green both here and on https://github.com/rocq-community/coq-nix-toolbox/pull/560
