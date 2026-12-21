@@ -1,24 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Millennum: 3.7.0 -> 3.8.0, more reproducibility for typescript-deps
-Date: Mon, 21 Dec 2026 18:13:20 +0000
-Message-ID: <605340.c7921999227@nixpkgs.nixlore.dev>
-In-Reply-To: <605340@nixpkgs.nixlore.dev>
-References: <605340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-lc: fix static cross compilation
+Date: Mon, 21 Dec 2026 18:14:42 +0000
+Message-ID: <604408.r6446046195@nixpkgs.nixlore.dev>
+In-Reply-To: <604408@nixpkgs.nixlore.dev>
+References: <604408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605340#issuecomment-7921999227
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604408#pullrequestreview-6446046195
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.11
-git worktree add -d .worktree/backport-605340-to-release-26.11 origin/release-26.11
-cd .worktree/backport-605340-to-release-26.11
-git switch --create backport-605340-to-release-26.11
-git cherry-pick -x 4ebff3ed283355c3a762dd0d730984806bc9f0cc 01a56abed88b84fd5f147d8f9f2f5a88fedd73be
-```
+i hate these hacks. but this works on the cases i can test, so good enough for me, i guess.
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
