@@ -1,73 +1,60 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "esteve" <esteve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flask-principal: fix build with flit-core 4.2
-Date: Sat, 26 Dec 2026 19:11:26 +0000
-Message-ID: <607175.c8101061704@nixpkgs.nixlore.dev>
-In-Reply-To: <607175@nixpkgs.nixlore.dev>
-References: <607175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] tangled-knot, tangled-bobbin: init at 1.21.0, tangled-spindle: init at 1.20.2, nixos/tangled-knot, nixos/tangled-bobbin, nixos/tangled-spindle: init module
+Date: Mon, 21 Dec 2026 22:08:43 +0000
+Message-ID: <605737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607175#issuecomment-8101061704
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737
+X-GitHub-Login: esteve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221220843.U89WTZlOiwntpb0et2jYqUY5DTlvV4SpX9BGrKtj0lM@z>
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · a0be47a3a2cc692f58a653e18ff5562a7304fede → 3447c9dfb9f42a812e4e0e823381490fda6a6c0d
-```sh
-npb -s x86_64-linux -s aarch64-linux -s aarch64-darwin --base a0be47a3a2cc692f58a653e18ff5562a7304fede --head fade8bcf795553e22763dffa1ffb207c7a95e8ca --patch fade8bcf795553e22763dffa1ffb207c7a95e8ca...3447c9dfb9f42a812e4e0e823381490fda6a6c0d
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+This PR adds packages and NixOS modules for the self-hostable services of [Tangled](https://tangled.org), the code hosting platform based on ATProto. `tangled-knot` and `tangled-bobbin` are built from [tangled.org/core](https://tangled.org/tangled.org/core) at `knot-v1.21.0` and `tangled-spindle` from `v.1.20.2`:
 
-### `x86_64-linux`
+  - `tangled-knot`: the git server that stores repositories (`knot-server`), plus `knot-migrate` for moving from the old Go knot. Module: `services.tangled-knot`.
+  - `tangled-bobbin`: the network index behind the Tangled API. It reuses knot's source and vendored crates, since both come from the same Cargo workspace and release. Module: `services.tangled-bobbin`.
+  - `tangled-spindle`: the CI runner, with the Docker/Nixery engine. Module: `services.tangled-spindle`.
 
-🚫 → ❌ · 2 packages
-- `pgadmin4-desktopmode`
-- `pgadmin4`
+The modules are adapted from upstream's own modules to follow nixpkgs conventions: `mkPackageOption`, `openFirewall` off by default, freeform `settings`, secrets through `environmentFile`, and systemd hardening.
 
-🚫 → 🚫 · 4 packages (3 unique)
-- `calibre-web.tests.calibre-web`
-- `calibre-web`
-- `pgadmin4.tests.pgadmin4` = `pgadmin4-desktopmode.tests.pgadmin4`
+The `tangled-spindle` commit was prepared with AI assistance (Claude Code) and reviewed by me. Tested on x86_64-linux only.
 
-🚫 → ✅ · 1 package
-- `python314Packages.flask-security`
+## Things done
 
-❌ → ✅ · 1 package
-- `python314Packages.flask-principal`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-### `aarch64-linux`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-🚫 → ❌ · 2 packages
-- `pgadmin4-desktopmode`
-- `pgadmin4`
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-🚫 → 🚫 · 4 packages (3 unique)
-- `calibre-web.tests.calibre-web`
-- `calibre-web`
-- `pgadmin4.tests.pgadmin4` = `pgadmin4-desktopmode.tests.pgadmin4`
-
-🚫 → ✅ · 1 package
-- `python314Packages.flask-security`
-
-❌ → ✅ · 1 package
-- `python314Packages.flask-principal`
-
-### `aarch64-darwin`
-
-🚫 → 🚫 · 5 packages (4 unique)
-- `calibre-web`
-- `pgadmin4-desktopmode`
-- `pgadmin4.tests.pgadmin4` = `pgadmin4-desktopmode.tests.pgadmin4`
-- `pgadmin4`
-
-🚫 → ✅ · 1 package
-- `python314Packages.flask-security`
-
-❌ → ✅ · 1 package
-- `python314Packages.flask-principal`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605737
+base-commit: a39fe55bcd9694bec71f5370aa6f32cbdcce3bc9
