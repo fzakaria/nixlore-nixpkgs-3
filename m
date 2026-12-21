@@ -1,32 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sarunint" <sarunint@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rerun: 0.46.1 -> 0.47.0
-Date: Mon, 21 Dec 2026 08:35:57 +0000
-Message-ID: <605386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] muse-sounds-manager: 2.3.0.984 -> 2.3.3.1011
+Date: Mon, 21 Dec 2026 11:39:30 +0000
+Message-ID: <605460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605386
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605460
+X-GitHub-Login: sarunint
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221083557.2y4H6cI5A4dnENYjksBpLXBkOfzFl1Oa95978QE6bLs@z>
+Message-ID: <20261221113930.1lvTbShR168gYz6DiDilue8TLrrIi7zP7cDGMZRcRVw@z>
 
+Muse Sounds Manager tarball is now signed since 2.3.2. This commit also add signature verification into the derivation.
 
-Diff: https://github.com/rerun-io/rerun/compare/0.46.1...0.47.0
-Changelog: https://github.com/rerun-io/rerun/blob/0.47.0/CHANGELOG.md
-
-cc @SomeoneSerge
+Changelog: https://support.musehub.com/en/articles/15070607-changelog#h_191c35b1c4
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -52,5 +50,5 @@ cc @SomeoneSerge
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605386
-base-commit: 60de194ac424df6c3e05d66179667dc3e57ce838
+GitHub: https://github.com/NixOS/nixpkgs/pull/605460
+base-commit: 1c6d74420af11040c7b3eb94865e1ef7ecc28049
