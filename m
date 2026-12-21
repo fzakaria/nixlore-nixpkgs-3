@@ -1,25 +1,16 @@
-From: "samooyo" <samooyo@users.noreply.github.com>
+From: "thesn10" <thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] foundry: 1.8.6 -> 1.11.0
-Date: Wed, 16 Dec 2026 17:08:16 +0000
-Message-ID: <590855.r6376286758@nixpkgs.nixlore.dev>
+Date: Mon, 21 Dec 2026 15:43:40 +0000
+Message-ID: <590855.c7917680377@nixpkgs.nixlore.dev>
 In-Reply-To: <590855@nixpkgs.nixlore.dev>
 References: <590855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590855#pullrequestreview-6376286758
-X-GitHub-Login: samooyo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590855#issuecomment-7917680377
+X-GitHub-Login: thesn10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216170816.jW4w2BvtceyT39Xj5lKcRFaCu70m1txFEbKx0OXxN4Q@z>
+Message-ID: <20261221154340.07UiR-fFme45SdlsIdaKaeD_jbXgg5roKpfFgmh5FB8@z>
 
-Approved.
-
-Thanks! 
-
-I downloaded both `*-network-identity.json` files at that rev and confirmed their hashes match. `tempo-chainspec` searches the crate directory and every folder above it for these files, so copying them into the vendored crate is enough IMO
-
-nit: `nix-update` won't touch the tempo rev or these two hashes. On a future bump that changes the tempo rev in `Cargo.lock`, the build would still succeed but quietly use the old files.
-Maybe add a comment to say the URL rev must match the `tempo-chainspec` entry in `Cargo.lock`?
-
-Reviewed-by: samooyo <samooyo@users.noreply.github.com>
+Thanks for the suggestion! Instead of only a comment I added an update script: it runs `nix-update`, then takes the tempo rev from `Cargo.lock` and refreshes both identity file hashes. I also added myself as a maintainer.
