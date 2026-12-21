@@ -1,55 +1,59 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ngtcp2: fix OpenBSD and static BSD builds
-Date: Mon, 21 Dec 2026 05:20:36 +0000
-Message-ID: <605345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ngtcp2: fix OpenBSD and static BSD builds
+Date: Mon, 21 Dec 2026 05:20:37 +0000
+Message-ID: <605345.patch.804ad17a57cf@nixpkgs.nixlore.dev>
+In-Reply-To: <605345@nixpkgs.nixlore.dev>
+References: <605345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605345/commits/804ad17a57cf48488440b594474ecdc1d97c6c37
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disable examples on OpenBSD as they rely on unsupported socket options
-
-Also add `pkg-config` for static BSD builds so CMake picks up `-pthread` when linking OpenSSL
-
-Both normal and static builds work fine on OpenBSD, but running the upstream tests requires #604944
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex (GPT-6.3-Astra)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605345
-base-commit: 6c48f5836af6c27a5860109665468d40fa4ea4d9
+ pkgs/by-name/ng/ngtcp2/package.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ng/ngtcp2/package.nix b/pkgs/by-name/ng/ngtcp2/package.nix
+index b3be9612b843..e9ea7b00349c 100644
+--- a/pkgs/by-name/ng/ngtcp2/package.nix
++++ b/pkgs/by-name/ng/ngtcp2/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchurl,
+   cmake,
++  pkg-config,
+   brotli,
+   libev,
+   nghttp3,
+@@ -27,7 +28,12 @@ stdenv.mkDerivation (finalAttrs: {
+     "doc"
+   ];
+ 
+-  nativeBuildInputs = [ cmake ];
++  # FindOpenSSL needs pkg-config to pick up -pthread for static BSD builds.
++  nativeBuildInputs = [
++    cmake
++  ]
++  ++ lib.optional (stdenv.hostPlatform.isBSD && stdenv.hostPlatform.isStatic) pkg-config;
++
+   buildInputs = [
+     brotli
+     libev
+@@ -41,11 +47,10 @@ stdenv.mkDerivation (finalAttrs: {
+   cmakeFlags = [
+     # The examples try to link against `ngtcp2_crypto_ossl` and `ngtcp2` libraries.
+     # This works in the dynamic case where the targets have the same name, but not here where they're suffixed with `_static`.
+-    # Also, the examples depend on Linux-specific APIs, so we avoid them on FreeBSD/Cygwin too.
++    # The examples also use socket options like IP_PKTINFO that aren't available everywhere.
+     (lib.cmakeBool "ENABLE_LIB_ONLY" (
+       stdenv.hostPlatform.isStatic
+-      || stdenv.hostPlatform.isFreeBSD
+-      || stdenv.hostPlatform.isNetBSD
++      || stdenv.hostPlatform.isBSD
+       || stdenv.hostPlatform.isCygwin
+       || stdenv.hostPlatform.isWindows
+     ))
