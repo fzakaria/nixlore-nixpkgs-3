@@ -1,28 +1,27 @@
-From: "GueLaKais" <koroyeldiores@gmail.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nixos/doc/manual: added entry to rl-2705
-Date: Mon, 07 Dec 2026 12:51:08 +0000
-Message-ID: <598753.patch.1e7eef6fea7b@nixpkgs.nixlore.dev>
-In-Reply-To: <598753@nixpkgs.nixlore.dev>
-References: <598753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libgit2_2: init at 2.0.0; nixVersions.git: 2.37pre20261202_edcb7373 -> 2.37pre20261220_2984107c
+Date: Mon, 21 Dec 2026 10:11:34 +0000
+Message-ID: <605333.rc4999644564@nixpkgs.nixlore.dev>
+In-Reply-To: <605333.patch.b71d1685f9e0@nixpkgs.nixlore.dev>
+References: <605333@nixpkgs.nixlore.dev> <605333.patch.b71d1685f9e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/1e7eef6fea7b84fe8e613d9295048bedd23ebf2c
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605333#discussion_r4999644564
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2705.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/li/libgit2_2/package.nix b/pkgs/by-name/li/libgit2_2/package.nix
+> @@ -0,0 +1,124 @@
+> [...]
+> +  krb5,
+> +  # for passthru.tests
+> +  nixVersions,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "libgit2";
+> +  version = "2.0.0";
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 827c6945e3ca..8e11c1e3bfa8 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -116,3 +116,5 @@
- - GARM can be configured declaratively with [services.garm.provision](#opt-services.garm.provision.enable), which applies its admin user, credentials, repositories, pools and scale sets with [garm-reconcile](https://github.com/katexochen/garm-reconcile).
- 
- - The new option {option}`boot.loader.limine.installDeviceTree` passes the devicetree blob set by {option}`hardware.deviceTree.name` to Linux, like {option}`boot.loader.systemd-boot.installDeviceTree`.
-+
-+- `system.tmpfiles.<name>.enable` has been added to enable tmpfile generation backend switchability.
+Tbh I don't think duplication is well-founded. The existing expression can build both versions. I'm leaning towards adding an entry in all-packages.nix and sprinkling some conditionals in the original libgit2 expression to adapt to the minimal cmake flags changes.
