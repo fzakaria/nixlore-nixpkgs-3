@@ -1,50 +1,55 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perfetto: 59.2 -> 60.0
-Date: Mon, 21 Dec 2026 17:43:35 +0000
-Message-ID: <605626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perfetto: 59.2 -> 60.0
+Date: Mon, 21 Dec 2026 17:43:36 +0000
+Message-ID: <605626.patch.16c94eb84f47@nixpkgs.nixlore.dev>
+In-Reply-To: <605626@nixpkgs.nixlore.dev>
+References: <605626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605626/commits/16c94eb84f474df40a88226ce13d154f82588d3c
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221174335.4of4TDy03nIGHyTh7imhyugMvR_OCe56ME2oCiz5Z8Y@z>
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605626
-base-commit: 7c3b476d046e4f7c8259848c7a8efde6a1cb0ade
+ pkgs/by-name/pe/perfetto/package.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pe/perfetto/package.nix b/pkgs/by-name/pe/perfetto/package.nix
+index 4b9136c7da0a..da4021bcac6d 100644
+--- a/pkgs/by-name/pe/perfetto/package.nix
++++ b/pkgs/by-name/pe/perfetto/package.nix
+@@ -95,7 +95,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "perfetto";
+-  version = "59.2";
++  version = "60.0";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -104,7 +104,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "google";
+     repo = "perfetto";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-nLNCXU388saxREO/IbH95ChhnPFsk1keLR2KnLOAPsk=";
++    hash = "sha256-4LylbareoqAhXRrTcZOwTEumRNrrABBNwEXl2BXmATk=";
+   };
+ 
+   outputs = [
+@@ -112,7 +112,13 @@ stdenv.mkDerivation (finalAttrs: {
+     "tools"
+   ];
+ 
+-  patches = [ ];
++  patches = [
++    # TODO: remove once support for Clang23 is included in a release
++    (fetchpatch2 {
++      url = "https://github.com/google/perfetto/commit/2be7dfed0074c8996d923730c14d6bccaf86c923.patch?full_index=1";
++      hash = "sha256-0Jbo8QeQF2JNqHhnWvJXBSPG5rMG2umGei/bEeMt51o=";
++    })
++  ];
+ 
+   # Upstream includes its own tooling to download its deps, we have to disable it to make it use the ones from the PATH.
+   postPatch = ''
