@@ -1,25 +1,15 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] dnscrypt-proxy: 2.1.20 -> 2.1.22
-Date: Wed, 25 Nov 2026 23:34:09 +0000
-Message-ID: <593341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] {nixos/}clampazzo: init at 0.2.0-unstable-2026-12-11
+Date: Mon, 21 Dec 2026 02:28:43 +0000
+Message-ID: <605319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593341
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605319
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261125233409.sYLtPtu7wsEP5FR2_gMEBhXWbNhBWKocLRVg-fSyUVc@z>
-
-### `dnscrypt-proxy`: 2.1.20 -> 2.1.22
-
-- Enabled `__darwinAllowLocalNetworking` for the test phase on Darwin.
-- Added `meta.changelog`.
-- Removed an unnecessary `with`.
-
-Release:
-https://github.com/DNSCrypt/dnscrypt-proxy/releases/tag/2.1.22
-https://github.com/DNSCrypt/dnscrypt-proxy/releases/tag/2.1.21
+Message-ID: <20261221022843.4JkJW-93T0iIIkGCpISqTemhpnJ-wszC7LU4K_SHHBM@z>
 
 ## Things done
 
@@ -27,18 +17,18 @@ https://github.com/DNSCrypt/dnscrypt-proxy/releases/tag/2.1.21
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [ ] aarch64-linux
+  - [x] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
@@ -56,5 +46,5 @@ https://github.com/DNSCrypt/dnscrypt-proxy/releases/tag/2.1.21
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593341
-base-commit: 1455adddf67584694e26692fd7a87e4c5d779219
+GitHub: https://github.com/NixOS/nixpkgs/pull/605319
+base-commit: 464a582bd1ed56d7421297e0b0ad8130037f6db7
