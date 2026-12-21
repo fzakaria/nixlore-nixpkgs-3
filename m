@@ -1,41 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] xapp: 3.4.4 -> 3.4.5
-Date: Mon, 21 Dec 2026 23:12:32 +0000
-Message-ID: <605757.patch.540101226a5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] hypnotix: 5.12 -> 5.13
+Date: Mon, 21 Dec 2026 23:12:33 +0000
+Message-ID: <605757.patch.ab9bfe342fd0@nixpkgs.nixlore.dev>
 In-Reply-To: <605757@nixpkgs.nixlore.dev>
 References: <605757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605757/commits/540101226a5cc1eeb4e3dd8390cd3dd9c613c040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605757/commits/ab9bfe342fd05658a5269875ffc50a0ec4780a4c
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/xapp/compare/3.4.4...3.4.5
+https://github.com/linuxmint/hypnotix/compare/5.12...5.13
 ---
- pkgs/by-name/xa/xapp/package.nix | 4 ++--
+ pkgs/by-name/hy/hypnotix/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/xa/xapp/package.nix b/pkgs/by-name/xa/xapp/package.nix
-index c34a1708e3ef..8416655a3a5d 100644
---- a/pkgs/by-name/xa/xapp/package.nix
-+++ b/pkgs/by-name/xa/xapp/package.nix
-@@ -27,7 +27,7 @@
+diff --git a/pkgs/by-name/hy/hypnotix/package.nix b/pkgs/by-name/hy/hypnotix/package.nix
+index 0d0d3367e93f..4f79f7d27ed5 100644
+--- a/pkgs/by-name/hy/hypnotix/package.nix
++++ b/pkgs/by-name/hy/hypnotix/package.nix
+@@ -16,13 +16,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "xapp";
--  version = "3.4.4";
-+  version = "3.4.5";
+   pname = "hypnotix";
+-  version = "5.12";
++  version = "5.13";
  
-   outputs = [
-     "out"
-@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "xapp";
-     rev = finalAttrs.version;
--    hash = "sha256-HEiJB8r8O5O6KsMuN7yqbfjzYVCk39EjjIbbS9nUkRs=";
-+    hash = "sha256-lWI55zng/xJprYHP/xuj1nNQ6TbTN2E41s9/v+zTijQ=";
+     repo = "hypnotix";
+     tag = finalAttrs.version;
+-    hash = "sha256-uGJcK2kTe85o08QW9YsDHE/3BFP2hf86h4FRULar6Nc=";
++    hash = "sha256-Lj4vobR8ZYi6kyt/dICGIduXY7LdDtN1oN0sQoyMjGc=";
    };
  
-   # Recommended by upstream, which enables the build of xapp-debug.
+   patches = [
