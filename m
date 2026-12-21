@@ -1,47 +1,20 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] displaycal: add libxscrnsaver to wrapper
-Date: Sun, 20 Dec 2026 16:56:45 +0000
-Message-ID: <605121.patch.7338049afca6@nixpkgs.nixlore.dev>
-In-Reply-To: <605121@nixpkgs.nixlore.dev>
-References: <605121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2026-12-12
+Date: Mon, 21 Dec 2026 04:57:29 +0000
+Message-ID: <601400.c7902058796@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605121/commits/7338049afca6d4b76c7bfd931a64e67db4cdbff3
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400#issuecomment-7902058796
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221045729.FkWZ9rjRH-kggv1QtvZxu8Ui3g8NvFiRRxRRC5mZpGA@z>
 
-libxscrnsaver added to cover libXss.so missing errors
----
- pkgs/by-name/di/displaycal/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/di/displaycal/package.nix b/pkgs/by-name/di/displaycal/package.nix
-index 8285a2da27e1..a5f914b0a51c 100644
---- a/pkgs/by-name/di/displaycal/package.nix
-+++ b/pkgs/by-name/di/displaycal/package.nix
-@@ -9,6 +9,7 @@
-   libxrandr,
-   libxinerama,
-   libxext,
-+  libxscrnsaver,
-   libx11,
-   argyllcms,
- }:
-@@ -59,6 +60,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     libxext
-     libxinerama
-     libxrandr
-+    libxscrnsaver
-   ];
- 
-   # Workaround for eoyilmaz/displaycal-py3#261
-@@ -73,6 +75,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-   preFixup = ''
-     makeWrapperArgs+=(
-       ''${gappsWrapperArgs[@]}
-+      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libxscrnsaver ]}
-       --prefix PATH : ${lib.makeBinPath [ argyllcms ]}
-       --prefix PYTHONPATH : $PYTHONPATH
-     )
+Another channel blocker:
+- [ ] `amazonImage` fails with a kernel crash
+  https://hydra.nixos.org/build/357915542/step/27/log/tail (I reproduce it locally)
+  Maintainers @nixos/amis probably
+  https://github.com/NixOS/nixpkgs/pull/606298
