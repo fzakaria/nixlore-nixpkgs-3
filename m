@@ -1,127 +1,111 @@
 From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] perl: fix static extensions and musl locales in cross builds
-Date: Mon, 21 Dec 2026 19:35:47 +0000
-Message-ID: <605667.patch.985ef5d64ef7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] perl: use the target OS when configuring extensions
+Date: Mon, 21 Dec 2026 19:35:48 +0000
+Message-ID: <605667.patch.7de2c3c9a60c@nixpkgs.nixlore.dev>
 In-Reply-To: <605667@nixpkgs.nixlore.dev>
 References: <605667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605667/commits/985ef5d64ef71af9a5203b5882b7cfa45c7e15cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605667/commits/7de2c3c9a60cb68f64b866e617f99cdb7876a9fd
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221193547.j3bUV4_nsMP_vrvy6JE5XowmBQFMdsdc6yABcUDOSXo@z>
 
 Assisted-by: Codex (GPT-6.3-Astra)
 ---
- .../interpreters/perl/interpreter.nix         | 12 ++++
- .../interpreters/perl/perl-cross-static.patch | 69 +++++++++++++++++++
- 2 files changed, 81 insertions(+)
- create mode 100644 pkgs/development/interpreters/perl/perl-cross-static.patch
+ .../interpreters/perl/interpreter.nix         |  3 +
+ .../interpreters/perl/perl-cross-osname.patch | 70 +++++++++++++++++++
+ 2 files changed, 73 insertions(+)
+ create mode 100644 pkgs/development/interpreters/perl/perl-cross-osname.patch
 
 diff --git a/pkgs/development/interpreters/perl/interpreter.nix b/pkgs/development/interpreters/perl/interpreter.nix
-index fbe7a1847b62..128199bfcdfc 100644
+index 128199bfcdfc..d34553995149 100644
 --- a/pkgs/development/interpreters/perl/interpreter.nix
 +++ b/pkgs/development/interpreters/perl/interpreter.nix
-@@ -214,6 +214,15 @@ stdenv.mkDerivation (
-         "-A"
-         "clear:d_crypt_r"
-       ]
-+      ++ lib.optionals (crossCompiling && stdenv.hostPlatform.isMusl) [
-+        # musl separates mixed locale categories with semicolons.
-+        # https://github.com/arsv/perl-cross/pull/183
-+        "-Ud_perl_lc_all_uses_name_value_pairs"
-+        "-Dd_perl_lc_all_separator"
-+        ''-Dperl_lc_all_separator=";"''
-+        "-Dd_perl_lc_all_category_positions_init"
-+        "-Dperl_lc_all_category_positions_init={0,1,2,3,4,5}"
-+      ]
-       ++ lib.optionals (stdenv.hostPlatform.isFreeBSD && crossCompiling && enableCrypt) [
-         # https://github.com/Perl/perl5/issues/22295
-         # configure cannot figure out that we have crypt automatically, but we really do
-@@ -399,6 +408,9 @@ stdenv.mkDerivation (
-       ./cross-fdopendir.patch
+@@ -411,6 +411,9 @@ stdenv.mkDerivation (
  
-       ./perl-cross-1.6.4--5.42.3.patch
+       # https://github.com/arsv/perl-cross/pull/182
+       ./perl-cross-static.patch
 +
-+      # https://github.com/arsv/perl-cross/pull/182
-+      ./perl-cross-static.patch
++      # https://github.com/arsv/perl-cross/pull/185
++      ./perl-cross-osname.patch
      ];
  
      depsBuildBuild = [
-diff --git a/pkgs/development/interpreters/perl/perl-cross-static.patch b/pkgs/development/interpreters/perl/perl-cross-static.patch
+diff --git a/pkgs/development/interpreters/perl/perl-cross-osname.patch b/pkgs/development/interpreters/perl/perl-cross-osname.patch
 new file mode 100644
-index 000000000000..8716dad6fc12
+index 000000000000..b44ff542486e
 --- /dev/null
-+++ b/pkgs/development/interpreters/perl/perl-cross-static.patch
-@@ -0,0 +1,69 @@
++++ b/pkgs/development/interpreters/perl/perl-cross-osname.patch
+@@ -0,0 +1,70 @@
 +diff --git a/Makefile b/Makefile
-+index 4b80079..9fee8ed 100644
++index 9fee8ed..cf8b91a 100644
 +--- a/Makefile
 ++++ b/Makefile
-+@@ -241,7 +241,7 @@ ext/DynaLoader/pm_to_blib: %/pm_to_blib: | %/Makefile
-+ ext/DynaLoader/Makefile: config.h | dist/lib/pm_to_blib
-+ 
-+ $(static_modules): %/pm_to_blib: | %/Makefile $(nonxs_tgt)
-+-	$(MAKE) -C $(dir $@) PERL_CORE=1 LIBPERL=$(LIBPERL) LINKTYPE=static static
-++	$(MAKE) -C $(dir $@) PERL_CORE=1 LIBPERL=$(LIBPERL) LINKTYPE=static static pm_to_blib
++@@ -248,6 +248,9 @@ $(dynamic_modules) $(disabled_dynamic): %/pm_to_blib: | %/Makefile
++ 	$(MAKE) -C $(dir $@) PERL_CORE=1 LIBPERL=$(LIBPERL) LINKTYPE=dynamic
 + 	@touch $@
 + 
-+ $(dynamic_modules) $(disabled_dynamic): %/pm_to_blib: | %/Makefile
-+@@ -261,9 +261,11 @@ dist/lib/Makefile: dist/lib/Makefile.PL cflags config.h $(CONFIGPM) | miniperl$X
+++# Match buildcustomize.pl when running extension Makefile.PL scripts.
+++makefile_pl = $(if $(CROSS),-MTargetConfig) Makefile.PL
+++
++ # Make sure re.pm and lib.pm are available for Makefile.PLs to use
++ lib/re.pm: ext/re/re.pm
++ 	cp -f ext/re/re.pm lib/re.pm
++@@ -256,7 +259,7 @@ lib/lib.pm: dist/lib/pm_to_blib
 + 
-+ preplibrary = miniperl$X lib/re.pm lib/lib.pm
-+ 
-++# ext/re needs LINKTYPE when choosing its compiler flags in Makefile.PL.
-+ %/Makefile: %/Makefile.PL cflags config.h $(CONFIGPM) | $(XSUBPP) $(preplibrary)
++ dist/lib/Makefile: dist/lib/Makefile.PL cflags config.h $(CONFIGPM) | miniperl$X
 + 	$(eval top=$(shell echo $(dir $@) | sed -re 's![^/]+!..!g'))
-+ 	cd $(dir $@) && $(top)miniperl_top -I$(top)lib Makefile.PL \
-++	 $(if $(filter $*,$(fullpath_static_ext)),LINKTYPE=static) \
-+ 	 INSTALLDIRS=perl INSTALLMAN1DIR=none INSTALLMAN3DIR=none \
++-	cd $(dir $@) && $(top)miniperl_top -I$(top)lib Makefile.PL \
+++	cd $(dir $@) && $(top)miniperl_top -I$(top)lib $(makefile_pl) \
 + 	 PERL_CORE=1 LIBPERL_A=$(LIBPERL) PERL="$(top)miniperl_top"
 + 
-+diff --git a/Makefile.config.SH b/Makefile.config.SH
-+index f0f0d17..e1de573 100755
-+--- a/Makefile.config.SH
-++++ b/Makefile.config.SH
-+@@ -46,12 +46,6 @@ ifprefixed() {
-+ 	fi
-+ }
++ preplibrary = miniperl$X lib/re.pm lib/lib.pm
++@@ -264,7 +267,7 @@ preplibrary = miniperl$X lib/re.pm lib/lib.pm
++ # ext/re needs LINKTYPE when choosing its compiler flags in Makefile.PL.
++ %/Makefile: %/Makefile.PL cflags config.h $(CONFIGPM) | $(XSUBPP) $(preplibrary)
++ 	$(eval top=$(shell echo $(dir $@) | sed -re 's![^/]+!..!g'))
++-	cd $(dir $@) && $(top)miniperl_top -I$(top)lib Makefile.PL \
+++	cd $(dir $@) && $(top)miniperl_top -I$(top)lib $(makefile_pl) \
++ 	 $(if $(filter $*,$(fullpath_static_ext)),LINKTYPE=static) \
++ 	 INSTALLDIRS=perl INSTALLMAN1DIR=none INSTALLMAN3DIR=none \
++ 	 PERL_CORE=1 LIBPERL_A=$(LIBPERL) PERL="$(top)miniperl_top"
++@@ -327,7 +330,7 @@ lib/ExtUtils/xsubpp: dist/ExtUtils-ParseXS/lib/ExtUtils/xsubpp
++ cpan/ExtUtils-ParseXS/Makefile cpan/ExtUtils-Constant/Makefile: \
++ 		%/Makefile: %/Makefile.PL cflags $(CONFIGPM) | $(preplibrary)
++ 	$(eval top=$(shell echo $(dir $@) | sed -re 's![^/]+!..!g'))
++-	cd $(dir $@) && $(top)miniperl_top Makefile.PL PERL_CORE=1 PERL=$(top)miniperl_top
+++	cd $(dir $@) && $(top)miniperl_top $(makefile_pl) PERL_CORE=1 PERL=$(top)miniperl_top
 + 
-+-if [ "$usedl" = 'undef' ]; then
-+-	dynaloader=''
-+-else
-+-	dynaloader="DynaLoader"
-+-fi
-+-
-+ cflags="-DPERL_CORE $ccflags $optimize"
-+ test "$useshrplib" = 'true' && cflags="$cflags $cccdlflags"
++ cpan/List-Util/pm_to_blib: | ext/DynaLoader/pm_to_blib
 + 
-+@@ -122,7 +116,7 @@ cat >> Makefile.config <<END
-+ package = $package
-+ perlname = $perlname
-+ version = $version
-+-dynaloader = $dynaloader
-++dynaloader = DynaLoader
-+ useshrplib = $useshrplib
-+ soname = $soname
-+ patchset = $package-$version
-+diff --git a/cnf/configure_misc.sh b/cnf/configure_misc.sh
-+index ff10bce..afb620d 100644
-+--- a/cnf/configure_misc.sh
-++++ b/cnf/configure_misc.sh
-+@@ -33,7 +33,12 @@ define usemmldlt 'define'
++diff --git a/cnf/configure b/cnf/configure
++index 2f451c6..d92817b 100755
++--- a/cnf/configure
+++++ b/cnf/configure
++@@ -101,7 +101,10 @@ fi
 + 
-+ # Used by modules?
-+ define dlext 'so'
-+-define dlsrc 'dl_dlopen.xs'
-++# Perl modules use DynaLoader::boot_DynaLoader to distinguish perl from miniperl.
-++if [ "$usedl" = 'undef' ]; then
-++	define dlsrc 'dl_none.xs'
-++else
-++	define dlsrc 'dl_dlopen.xs'
-++fi
 + 
-+ # Required by lib/Config.t, and configpm may use these.
-+ # Empty values pass tests but essentially disable the code
++ if [ "$mode" = 'native' -o "$mode" = 'buildmini' -o "$mode" = "target" ]; then
++-	test "$mode" = "target" && define usecrosscompile 'define'
+++	if [ "$mode" = "target" ]; then
+++		define usecrosscompile 'define'
+++		test -f xconfig.sh && define hostosname "$( . ./xconfig.sh; echo "$osname" )"
+++	fi
++ 	define targetarch "$targetarch"
++ 
++ 	. $base/configure_version.sh
++diff --git a/cnf/stub/TargetConfig.pm b/cnf/stub/TargetConfig.pm
++new file mode 100644
++index 0000000..95640dc
++--- /dev/null
+++++ b/cnf/stub/TargetConfig.pm
++@@ -0,0 +1,7 @@
+++package TargetConfig;
+++
+++use Config;
+++
+++$^O = $Config{osname} if $Config{osname};
+++
+++1;
