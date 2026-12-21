@@ -1,37 +1,32 @@
 From: "icyguider" <icyguider@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add icyguider
-Date: Mon, 21 Dec 2026 16:19:45 +0000
-Message-ID: <605604.patch.a8b5051b4129@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gvisor: add icyguider as maintainer
+Date: Mon, 21 Dec 2026 16:19:46 +0000
+Message-ID: <605604.patch.090fd5ac6b92@nixpkgs.nixlore.dev>
 In-Reply-To: <605604@nixpkgs.nixlore.dev>
 References: <605604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605604/commits/a8b5051b4129e75bf10f7272c4745aa00a0f8dae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605604/commits/090fd5ac6b92d4ca02067dca18a92cd34db5a2ff
 X-GitHub-Login: icyguider
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221161945.db0XH-06_ZRg6nyIUQoeIDT4_EkCUnBN1Kfwf1x2Cgc@z>
+Message-ID: <20261221161946.SkBdLSiza0M8n9BpjoCU8LschIHzdBT6vWqTyhzUZ-4@z>
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/gv/gvisor/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3f93de04aac9..4365fc9a9011 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -12368,6 +12368,13 @@
-     github = "Icy-Thought";
-     githubId = 53710398;
-   };
-+  icyguider = {
-+    name = "icyguider";
-+    email = "icyguider@protonmail.com";
-+    matrix = "@icyguider:matrix.org";
-+    github = "icyguider";
-+    githubId = 79864975;
-+  };
-   icyrockcom = {
-     github = "icyrockcom";
-     githubId = 785140;
+diff --git a/pkgs/by-name/gv/gvisor/package.nix b/pkgs/by-name/gv/gvisor/package.nix
+index 8a92b984e5d7..1993b11b3607 100644
+--- a/pkgs/by-name/gv/gvisor/package.nix
++++ b/pkgs/by-name/gv/gvisor/package.nix
+@@ -114,7 +114,7 @@ buildGoModule {
+     description = "Application Kernel for Containers";
+     homepage = "https://github.com/google/gvisor";
+     license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ gpl ];
++    maintainers = with lib.maintainers; [ gpl icyguider ];
+     platforms = [
+       "x86_64-linux"
+       "aarch64-linux"
