@@ -1,15 +1,20 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "jkachmar" <jkachmar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.metio_migadu: 2026.12.16 -> 2026.12.29
-Date: Wed, 30 Dec 2026 05:04:00 +0000
-Message-ID: <609258.merged.1798607040@nixpkgs.nixlore.dev>
-In-Reply-To: <609258@nixpkgs.nixlore.dev>
-References: <609258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyroscope: 2.4.4 -> 2.5.1
+Date: Mon, 21 Dec 2026 19:14:29 +0000
+Message-ID: <598640.r6446907594@nixpkgs.nixlore.dev>
+In-Reply-To: <598640@nixpkgs.nixlore.dev>
+References: <598640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609258
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598640#pullrequestreview-6446907594
+X-GitHub-Login: jkachmar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221191429.0GP20N4z1lZZ4nq3LGP4lzu2eE_dgWMhiBBSXAHmCRM@z>
 
-Merged into master as 92c7f183168ced388576d9ad4055afea2c518c77.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: jkachmar <jkachmar@users.noreply.github.com>
