@@ -1,15 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "devmobasa" <devmobasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode-unstable-bin: 1.17.1+20261210gita821b3141 -> 1.17.1+20261221git6099fb8ac
-Date: Mon, 21 Dec 2026 18:09:13 +0000
-Message-ID: <605632.closed.1797876553@nixpkgs.nixlore.dev>
-In-Reply-To: <605632@nixpkgs.nixlore.dev>
-References: <605632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wayscriber: 0.9.21 -> 0.9.33, add devmobasa and PerchunPak as maintainers
+Date: Mon, 21 Dec 2026 18:10:01 +0000
+Message-ID: <582779.c7921912823@nixpkgs.nixlore.dev>
+In-Reply-To: <582779@nixpkgs.nixlore.dev>
+References: <582779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605632
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582779#issuecomment-7921912823
+X-GitHub-Login: devmobasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Rebased onto `master`, updated to `0.9.33` (just released), and added you to `meta.maintainers`, @PerchunPak. `maintainers.nix`, `nixfmt --check`, and `nix-build -A wayscriber` all passed locally in `nixos/nix`.
