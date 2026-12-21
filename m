@@ -1,31 +1,32 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] sabnzbd: add booxter as maintainer
-Date: Mon, 21 Dec 2026 19:37:14 +0000
-Message-ID: <605668.patch.1c25da1fc28a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] nixos/sabnzbd: inherit package maintainers
+Date: Mon, 21 Dec 2026 19:37:15 +0000
+Message-ID: <605668.patch.6e49ad8b7e80@nixpkgs.nixlore.dev>
 In-Reply-To: <605668@nixpkgs.nixlore.dev>
 References: <605668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605668/commits/1c25da1fc28a1b3de9ae9f286a1291b5c4f258f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605668/commits/6e49ad8b7e80bc6061f8da6517794c847bb6ea7b
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221193714.dRK8e8jy879PA_S5K-_p_Pg4Ij777XgO3ucT6gCFJ2E@z>
+Message-ID: <20261221193715.-lqmX8c5ZN7FVQqdqMDRp0Qd5E5q2bWKpsKgTK4rq60@z>
 
 ---
- pkgs/by-name/sa/sabnzbd/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/modules/services/networking/sabnzbd/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/sa/sabnzbd/package.nix b/pkgs/by-name/sa/sabnzbd/package.nix
-index 6e889dea8bc4..f79ced345995 100644
---- a/pkgs/by-name/sa/sabnzbd/package.nix
-+++ b/pkgs/by-name/sa/sabnzbd/package.nix
-@@ -99,6 +99,7 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.gpl2Plus;
-     platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [
-+      booxter
-       jojosch
-     ];
-     mainProgram = "sabnzbd";
+diff --git a/nixos/modules/services/networking/sabnzbd/default.nix b/nixos/modules/services/networking/sabnzbd/default.nix
+index a318dcff6140..9634aeb46df5 100644
+--- a/nixos/modules/services/networking/sabnzbd/default.nix
++++ b/nixos/modules/services/networking/sabnzbd/default.nix
+@@ -59,6 +59,8 @@ let
+ in
+ 
+ {
++  meta.maintainers = pkgs.sabnzbd.meta.maintainers;
++
+   options = {
+     services.sabnzbd = {
+       enable = mkEnableOption "the sabnzbd server";
