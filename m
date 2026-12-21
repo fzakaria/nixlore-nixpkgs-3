@@ -1,27 +1,27 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "plarpoon" <plarpoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cleanuparr: init
-Date: Mon, 21 Dec 2026 14:49:50 +0000
-Message-ID: <593588.rc5002978712@nixpkgs.nixlore.dev>
-In-Reply-To: <593588.rc4993427196@nixpkgs.nixlore.dev>
-References: <593588@nixpkgs.nixlore.dev> <593588.rc4993427196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tutanota-desktop: keep desktop integration working across updates
+Date: Mon, 21 Dec 2026 14:50:29 +0000
+Message-ID: <605568.c7916088836@nixpkgs.nixlore.dev>
+In-Reply-To: <605568@nixpkgs.nixlore.dev>
+References: <605568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593588#discussion_r5002978712
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605568#issuecomment-7916088836
+X-GitHub-Login: plarpoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/cleanuparr.nix b/nixos/modules/services/misc/cleanuparr.nix
-> @@ -0,0 +1,294 @@
-> [...]
-> +
-> +    openFirewall = lib.mkOption {
-> +      type = lib.types.bool;
-> +      default = false;
-> +      description = "Whether to open the firewall for the configured port.";
-> +    };
-> +
-> +    dataDir = lib.mkOption {
+## `nixpkgs-review` result
 
-ah yes sorry was reviewing from my device so I lost mental context scrolling back and forth. This one can go either way def my preference not required.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 605568`
+Commit: `3584a093ae80e5e7fa4335bfcfad6d431b7ca429`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- tutanota-desktop
