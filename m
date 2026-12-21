@@ -1,45 +1,18 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] luaPackages.xml2lua: 1.6-2 -> 1.7-0
-Date: Mon, 21 Dec 2026 23:13:26 +0000
-Message-ID: <605757.patch.d954030f1468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] linux/kernel: port make config driver from Perl to Python
+Date: Mon, 21 Dec 2026 23:16:57 +0000
+Message-ID: <605757.c7929983378@nixpkgs.nixlore.dev>
 In-Reply-To: <605757@nixpkgs.nixlore.dev>
 References: <605757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605757/commits/d954030f146890c9df8576c41079472835ff1252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605757#issuecomment-7929983378
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221231657.Kf3eyA-7Ou128CjbA1ZinlnlVROFYCsK7fHOmlaQfwE@z>
 
----
- pkgs/development/lua-modules/generated-packages.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+[Download the interactive Linux 7.4 Kconfig comparison across six architectures (ZIP)](https://gist.github.com/qweered/743c749ab14c801c109a32cdeb054815/archive/23227b6b8579bdbd4faa2cfa0c43231e85004953.zip)
 
-diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 14dd044b3320..8aad3ced7bc4 100644
---- a/pkgs/development/lua-modules/generated-packages.nix
-+++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -6921,17 +6921,17 @@ final: prev: {
-     }:
-     buildLuarocksPackage {
-       pname = "xml2lua";
--      version = "1.6-2";
-+      version = "1.7-0";
-       knownRockspec =
-         (fetchurl {
--          url = "mirror://luarocks/xml2lua-1.6-2.rockspec";
--          sha256 = "1fh57kv95a18q4869hmr4fbzbnlmq5z83mkkixvwzg3szf9kvfcn";
-+          url = "mirror://luarocks/xml2lua-1.7-0.rockspec";
-+          sha256 = "0nas5qcay84459n6krn2b2sg4pvbzb5gx8h2r02kr6d4l3idwhf3";
-         }).outPath;
-       src = fetchFromGitHub {
-         owner = "manoelcampos";
-         repo = "xml2lua";
--        tag = "v1.6-2";
--        hash = "sha256-4il5mmRLtuyCJ2Nm1tKv2hXk7rmiq7Fppx9LMbjkne0=";
-+        tag = "v1.7-0";
-+        hash = "sha256-X3W0SjrAraz0jgVGGt9qRDt97xcM7t11Z2m4vdMG0fg=";
-       };
- 
-       disabled = luaOlder "5.1";
+Extract the archive and open `top-six.html` in your browser. [View the HTML source on GitHub](https://gist.github.com/qweered/743c749ab14c801c109a32cdeb054815).
