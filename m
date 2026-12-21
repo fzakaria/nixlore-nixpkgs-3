@@ -1,41 +1,53 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaziPlugins.jump-to-char: 0-unstable-2026-09-01 -> 0-unstable-2026-12-19
-Date: Mon, 21 Dec 2026 09:28:36 +0000
-Message-ID: <605399.c7907645309@nixpkgs.nixlore.dev>
-In-Reply-To: <605399@nixpkgs.nixlore.dev>
-References: <605399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] d2: 0.11.0 -> 0.12.0
+Date: Mon, 21 Dec 2026 09:28:49 +0000
+Message-ID: <605400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605399#issuecomment-7907645309
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605400
+X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bump version 0.11.0 to 0.12.0 with nix-update.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+[Release notes](https://github.com/d2lang/d2/releases/tag/v0.12.0)
 
-Command: `nixpkgs-review`
-Commit: `2f1c580cd7f6c4d6e422fa980982e5b963053df0`
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- yaziPlugins.jump-to-char
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- yaziPlugins.jump-to-char
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- yaziPlugins.jump-to-char
+GitHub: https://github.com/NixOS/nixpkgs/pull/605400
+base-commit: dd33928ec5f36d05e5828c13ec2d96bade8bd681
