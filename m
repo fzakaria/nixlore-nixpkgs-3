@@ -1,27 +1,27 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.spook: 5.12.0 -> 6.1.0
-Date: Mon, 21 Dec 2026 21:43:27 +0000
-Message-ID: <605311.rc5008359444@nixpkgs.nixlore.dev>
-In-Reply-To: <605311.patch.0a7d59eeb739@nixpkgs.nixlore.dev>
-References: <605311@nixpkgs.nixlore.dev> <605311.patch.0a7d59eeb739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postfix: add whitespace support for submission parameters
+Date: Mon, 21 Dec 2026 23:04:02 +0000
+Message-ID: <605285.rc5009193218@nixpkgs.nixlore.dev>
+In-Reply-To: <605285.rc5008756326@nixpkgs.nixlore.dev>
+References: <605285@nixpkgs.nixlore.dev> <605285.rc5008756326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605311#discussion_r5008359444
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605285#discussion_r5009193218
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221214327.4AoQSVWDPyAKFR7VmUSLrx7JTDOp2_D-FmE89L25NJY@z>
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/spook/package.nix b/pkgs/servers/home-assistant/custom-components/spook/package.nix
-> @@ -32,57 +34,51 @@ buildHomeAssistantComponent (finalAttrs: {
->  
->    dependencies = [
->      cronsim
-> +    skia-pathops
->    ];
->  
-> +  postInstall = ''
-> +    cp -r design $out/
+> diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
+> @@ -209,6 +209,31 @@ let
+> [...]
+> +              "\n"
+> +              "\r"
+> +            ]
+> +          then
+> +            "{ ${opt} = ${val} }"
+> +          else
+> +            "${opt}=${val}"
+> +        )
 
-Can we copy just `design/icons/keywords`? That should save us ~70 MB.
+I prefer keeping the module simple instead.
