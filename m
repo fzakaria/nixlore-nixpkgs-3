@@ -1,71 +1,76 @@
 From: "Ingo Reitz" <9l@9lo.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] clampazzo: init at 0.2.0-unstable-2026-12-11
-Date: Mon, 21 Dec 2026 02:28:44 +0000
-Message-ID: <605319.patch.a7a18c676d60@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/clampazzo: init
+Date: Mon, 21 Dec 2026 02:28:45 +0000
+Message-ID: <605319.patch.06bc7aed71d0@nixpkgs.nixlore.dev>
 In-Reply-To: <605319@nixpkgs.nixlore.dev>
 References: <605319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605319/commits/a7a18c676d60e61cd3e233afcb099d3a47bf0146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605319/commits/06bc7aed71d0655a0ecb585ab9e20294d933e0c3
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cl/clampazzo/package.nix | 46 +++++++++++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/cl/clampazzo/package.nix
+ .../manual/release-notes/rl-2705.section.md   |  2 +
+ nixos/modules/services/desktops/clampazzo.nix | 37 +++++++++++++++++++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 nixos/modules/services/desktops/clampazzo.nix
 
-diff --git a/pkgs/by-name/cl/clampazzo/package.nix b/pkgs/by-name/cl/clampazzo/package.nix
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index 2e9df80a8153..4d9c1be82cf3 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -20,6 +20,8 @@
+ 
+ - [Cleanuparr](https://github.com/Cleanuparr/Cleanuparr), a download queue cleaner for the *arr ecosystem. Available as [services.cleanuparr](#opt-services.cleanuparr.enable).
+ 
++- [Clampazzo](https://gitlab.nura.eco/nura/clampazzo), a user daemon that tries to increase the responsiveness of the compositor, shell, and whichever app currently has focus by adjusting their `cpu.uclamp.min`.
++
+ - [LiberaForms](https://liberaforms.org), a libre software tool for creating online forms. Available as [services.liberaforms](#opt-services.liberaforms.enable).
+ 
+ - [Musivault](https://github.com/Jeanball/Musivault), a web application to catalog and explore your vinyl and CD collection. Available as [services.musivault](#opt-services.musivault.enable).
+diff --git a/nixos/modules/services/desktops/clampazzo.nix b/nixos/modules/services/desktops/clampazzo.nix
 new file mode 100644
-index 000000000000..532913530fe9
+index 000000000000..efea50d363f8
 --- /dev/null
-+++ b/pkgs/by-name/cl/clampazzo/package.nix
-@@ -0,0 +1,46 @@
++++ b/nixos/modules/services/desktops/clampazzo.nix
+@@ -0,0 +1,37 @@
 +{
++  config,
 +  lib,
-+  stdenv,
-+  fetchFromGitLab,
-+  fetchpatch,
-+  just,
-+  rustPlatform,
++  pkgs,
++  ...
 +}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "clampazzo";
-+  version = "0.2.0-unstable-2026-12-11";
++let
++  cfg = config.services.clampazzo;
++in
++{
++  options = {
++    services.clampazzo = {
++      enable = lib.mkEnableOption "clampazzo, a user daemon that boosts desktop performance by raising the minimum utilization clamp of supported compositors, shells and its currently focused application.";
 +
-+  src = fetchFromGitLab {
-+    owner = "nura";
-+    repo = "clampazzo";
-+    # TODO: use next tagged release
-+    #tag = finalAttrs.version;
-+    rev = "8b55655eb71ecd4ec2a5dfb95111f4a630d81e57";
-+    hash = "sha256-lXYdXoxLq0aXuSKf3zHuXUm8OEUoAIyKJInm0eoUEus=";
-+    domain = "gitlab.nura.eco";
++      package = lib.mkPackageOption pkgs "clampazzo" { };
++
++      uclampMin = lib.mkOption {
++        description = "The value of `CLAMPAZZO_UCLAMP_MIN`. Optinal value depends on the CPU.";
++        type = lib.types.ints.between 0 1024;
++        default = 800;
++      };
++    };
 +  };
 +
-+  cargoHash = "sha256-kzhB5QXoTdwrIAniJiupRKwCpgtCesqgy3M0+4rQsAg=";
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
 +
-+  nativeBuildInputs = [
-+    just
-+  ];
++    systemd.packages = [ cfg.package ];
 +
-+  justFlags = [
-+    "--set"
-+    "prefix"
-+    (placeholder "out")
-+  ];
-+
-+  #passthru.updateScript = nix-update-script { };
-+
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    homepage = "https://gitlab.nura.eco/nura/clampazzo/";
-+    description = "User daemon that tries to increase the responsiveness of the compositor, shell, and whichever app currently has focus.";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = [ lib.maintainers.ninelore ];
-+    platforms = lib.platforms.linux;
++    systemd.user.services.clampazzo = {
++      wantedBy = [ "graphical-session.target" ];
++      environment.CLAMPAZZO_UCLAMP_MIN = cfg.uclampMin;
++    };
 +  };
-+})
++
++  meta.maintainers = pkgs.clampazzo.meta.maintainers;
++}
