@@ -1,12 +1,12 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] smokeping: enable strictDeps and structuredAttrs
-Date: Mon, 21 Dec 2026 13:54:15 +0000
-Message-ID: <605551.patch.42db884f5092@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] sslmate: enable strictDeps and structuredAttrs
+Date: Mon, 21 Dec 2026 13:54:16 +0000
+Message-ID: <605551.patch.f9623bb4d5f6@nixpkgs.nixlore.dev>
 In-Reply-To: <605551@nixpkgs.nixlore.dev>
 References: <605551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605551/commits/42db884f509214155d7d7914813b4e33b73c55a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605551/commits/f9623bb4d5f6fda95d84e617389a0449e6535b7f
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,37 +14,34 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: T3 Code (Claude Opus 5.5)
 ---
- pkgs/by-name/sm/smokeping/package.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ pkgs/by-name/ss/sslmate/package.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/sm/smokeping/package.nix b/pkgs/by-name/sm/smokeping/package.nix
-index ee3fb085f4f7..e4196e40b743 100644
---- a/pkgs/by-name/sm/smokeping/package.nix
-+++ b/pkgs/by-name/sm/smokeping/package.nix
-@@ -3,6 +3,7 @@
+diff --git a/pkgs/by-name/ss/sslmate/package.nix b/pkgs/by-name/ss/sslmate/package.nix
+index 2d20853d8cc6..dc05c78343ec 100644
+--- a/pkgs/by-name/ss/sslmate/package.nix
++++ b/pkgs/by-name/ss/sslmate/package.nix
+@@ -2,6 +2,7 @@
+   lib,
    stdenv,
    fetchurl,
-   fetchpatch,
 +  bashNonInteractive,
-   fping,
-   rrdtool,
    perlPackages,
-@@ -47,7 +48,17 @@ stdenv.mkDerivation (finalAttrs: {
-     perlldap
-   ]);
+   makeWrapper,
+   openssl,
+@@ -18,8 +19,14 @@ stdenv.mkDerivation (finalAttrs: {
  
--  nativeBuildInputs = [ autoreconfHook ];
+   makeFlags = [ "PREFIX=$(out)" ];
+ 
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    perlPackages.perl # Run by configure and the install rules
-+  ];
-+
+   nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [ perlPackages.perl ];
 +  buildInputs = [
-+    bashNonInteractive # Shebang of smokeping.fcgi
++    bashNonInteractive # Shebang of approval/http/documentroot
++    perlPackages.perl
 +  ];
  
    postInstall = ''
-     mv $out/htdocs/smokeping.fcgi.dist $out/htdocs/smokeping.fcgi
+     wrapProgram $out/bin/sslmate --prefix PERL5LIB : \
