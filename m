@@ -1,113 +1,45 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] pantheon.elementary-bluetooth-daemon: 1.1.0 -> 8.0.0
-Date: Mon, 21 Dec 2026 23:12:46 +0000
-Message-ID: <605757.patch.611de11210c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python3Packages.proton-vpn-api-core: 6.3.0 -> 7.0.0
+Date: Mon, 21 Dec 2026 23:12:47 +0000
+Message-ID: <605757.patch.d12caf098ff9@nixpkgs.nixlore.dev>
 In-Reply-To: <605757@nixpkgs.nixlore.dev>
 References: <605757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605757/commits/611de11210c505467bbb83ed9376de21aa29d0dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605757/commits/d12caf098ff9c4375c9dfefafceb6c1063517339
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/bluetooth-daemon/compare/1.1.0...8.0.0
 ---
- .../services/desktop-managers/pantheon.nix    | 26 ++++++++++---------
- .../elementary-bluetooth-daemon/default.nix   | 18 +++++++------
- 2 files changed, 24 insertions(+), 20 deletions(-)
+ .../python-modules/proton-vpn-api-core/default.nix          | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/desktop-managers/pantheon.nix b/nixos/modules/services/desktop-managers/pantheon.nix
-index 24fa8fb8a1ff..3d448440cee3 100644
---- a/nixos/modules/services/desktop-managers/pantheon.nix
-+++ b/nixos/modules/services/desktop-managers/pantheon.nix
-@@ -195,6 +195,7 @@ in
-         gnome-session
-         pantheon.gala
-         pantheon.gnome-settings-daemon
-+        pantheon.elementary-bluetooth-daemon
-         pantheon.elementary-session-settings
-         pantheon.elementary-settings-daemon
-         pantheon.pantheon-agent-polkit
-@@ -209,18 +210,19 @@ in
-         "org.gnome.SettingsDaemon.XSettings.service"
-       ];
+diff --git a/pkgs/development/python-modules/proton-vpn-api-core/default.nix b/pkgs/development/python-modules/proton-vpn-api-core/default.nix
+index 06848bd59122..7e65da8eb8d2 100644
+--- a/pkgs/development/python-modules/proton-vpn-api-core/default.nix
++++ b/pkgs/development/python-modules/proton-vpn-api-core/default.nix
+@@ -35,19 +35,19 @@
  
--      systemd.user.services."io.elementary.settings-daemon" = {
--        # https://github.com/NixOS/nixpkgs/issues/81138
--        wantedBy = [ "gnome-session-initialized.target" ];
--        # The daemon might launch external applications via g_app_info_launch.
--        environment.PATH = lib.mkForce null;
--      };
--
--      systemd.user.services."io.elementary.desktop.agent-polkit" = {
--        # Same as above.
--        wantedBy = [ "gnome-session-initialized.target" ];
--        environment.PATH = lib.mkForce null;
--      };
-+      systemd.user.services =
-+        lib.genAttrs
-+          [
-+            "io.elementary.settings-daemon"
-+            "io.elementary.desktop.agent-polkit"
-+            "io.elementary.bluetooth"
-+          ]
-+          (_: {
-+            # https://github.com/NixOS/nixpkgs/issues/81138
-+            wantedBy = [ "gnome-session-initialized.target" ];
-+            # These services might launch external applications via g_app_info_launch.
-+            environment.PATH = lib.mkForce null;
-+          });
- 
-       # Global environment
-       environment.systemPackages =
-diff --git a/pkgs/desktops/pantheon/services/elementary-bluetooth-daemon/default.nix b/pkgs/desktops/pantheon/services/elementary-bluetooth-daemon/default.nix
-index 853f03b8633d..548981bf4162 100644
---- a/pkgs/desktops/pantheon/services/elementary-bluetooth-daemon/default.nix
-+++ b/pkgs/desktops/pantheon/services/elementary-bluetooth-daemon/default.nix
-@@ -6,21 +6,22 @@
-   ninja,
-   pkg-config,
-   vala,
--  wrapGAppsHook3,
--  granite,
--  gtk3,
-+  wrapGAppsHook4,
-+  granite7,
-+  gtk4,
-+  systemdLibs,
-   nix-update-script,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "elementary-bluetooth-daemon";
--  version = "1.1.0";
-+  version = "8.0.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "proton-vpn-api-core";
+-  version = "6.3.0";
++  version = "7.0.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "bluetooth-daemon";
-     rev = finalAttrs.version;
--    hash = "sha256-Qr4hg2OY7l/LpGB+/yfIXCnjCXsjQLFZX9f4CoYRtLo=";
-+    hash = "sha256-pTUBn6rBn0wdvdPckGjCf5QtTWUNcr9qAGxf7ofgMa4=";
+     owner = "ProtonVPN";
+     repo = "python-proton-vpn-api-core";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-26m09Z6TfF24oqE9nbQG8ZX3wIUN4YUOtMegty7x2vU=";
++    hash = "sha256-7LmViJBXvEaVgmWIh0ZbFnLZam8YnAFT+D1uhBzdXjo=";
    };
  
-   nativeBuildInputs = [
-@@ -28,12 +29,13 @@ stdenv.mkDerivation (finalAttrs: {
-     ninja
-     pkg-config
-     vala
--    wrapGAppsHook3
-+    wrapGAppsHook4
-   ];
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-dn59sbkSuIQJd6+jiqLDPSKENWl9NidHxisXRkIYrZs=";
++    hash = "sha256-ox61x2w93cTjUCNLj5Oh2JEy9xNUZqdums/CI6z6JTo=";
+   };
  
-   buildInputs = [
--    granite
--    gtk3
-+    granite7
-+    gtk4
-+    systemdLibs
-   ];
- 
-   passthru = {
+   # https://github.com/ProtonVPN/python-proton-vpn-api-core/issues/44
