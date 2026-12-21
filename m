@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] linux/kernel: port make config driver from Perl to Python
-Date: Mon, 21 Dec 2026 23:20:46 +0000
-Message-ID: <605757.closed.1797895246@nixpkgs.nixlore.dev>
+Date: Mon, 21 Dec 2026 23:20:47 +0000
+Message-ID: <605757.reopened.1797895247@nixpkgs.nixlore.dev>
 In-Reply-To: <605757@nixpkgs.nixlore.dev>
 References: <605757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
