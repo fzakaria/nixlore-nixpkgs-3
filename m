@@ -1,128 +1,116 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] sabnzbd: 5.1.3 -> 5.2.0
-Date: Mon, 21 Dec 2026 19:37:11 +0000
-Message-ID: <605668.patch.afe3c6aa19e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] nixos/sabnzbd: drop the obsolete html_login option
+Date: Mon, 21 Dec 2026 19:37:12 +0000
+Message-ID: <605668.patch.b138a943777a@nixpkgs.nixlore.dev>
 In-Reply-To: <605668@nixpkgs.nixlore.dev>
 References: <605668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605668/commits/afe3c6aa19e87d7d5c4b2b785e7c926f7e8dc6bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605668/commits/b138a943777a6d945ae404fd1fe24f218f1fc8dd
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221193711.-I1V2_b5-xR-quCa8B5dYtsKyRLS62TwABiPcSek7xc@z>
-
-https://github.com/sabnzbd/sabnzbd/releases/tag/5.2.0
-
-SABnzbd now serves the UI with Starlette and Uvicorn and handles PAR2
-repair in SABCTools. Switch to 7zz because upstream relies on the new
--spd flag that is not supported by p7zip.
+Message-ID: <20261221193712.vKTKmoy9qHRhxGR0gTYIY-QhMvFuOpItXHqdrGA1mIQ@z>
 
 Assisted-by: Codex, GPT-6.3-Astra medium
 ---
- pkgs/by-name/sa/sabnzbd/package.nix | 38 +++++++++--------------------
- 1 file changed, 12 insertions(+), 26 deletions(-)
+ .../manual/release-notes/rl-2705.section.md   |  5 +++++
+ .../services/networking/sabnzbd/default.nix   | 20 +++++++++++--------
+ nixos/tests/sabnzbd-module.nix                |  8 ++++----
+ 3 files changed, 21 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/sa/sabnzbd/package.nix b/pkgs/by-name/sa/sabnzbd/package.nix
-index 4f3d55d93fab..6e889dea8bc4 100644
---- a/pkgs/by-name/sa/sabnzbd/package.nix
-+++ b/pkgs/by-name/sa/sabnzbd/package.nix
-@@ -5,85 +5,71 @@
-   fetchFromGitHub,
-   fetchPypi,
-   python3,
--  par2cmdline-turbo,
-   unzip,
-   unrar,
--  p7zip,
-+  _7zz,
-   util-linux,
-   makeWrapper,
-   nixosTests,
- }:
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index 03a4254d5017..7801ae77082f 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -33,6 +33,11 @@
+ - `bridge-utils` has been removed. Replace calls to the deprecated `brctl` command with `ip` and `bridge` from `iproute2`.
+   For example, use `ip link add name br0 type bridge` instead of `brctl addbr br0`.
  
- let
--  sabctoolsVersion = "9.6.3";
--  sabctoolsHash = "sha256-+qzSDV7JER45yBMmyh5Jor4rJLlcE8KPguPnrBmMkSk=";
-+  sabctoolsVersion = "10.5.0";
-+  sabctoolsHash = "sha256-9j0+kY8Quz+4A+e4naw+Srh+KNbVGid4hrCov8M/msE=";
++- SABnzbd 5.2 removed HTTP Basic authentication for the web interface.
++  Remove `services.sabnzbd.settings.misc.html_login` from your NixOS configuration or `html_login` from your `sabnzbd.ini`.
++  If you set it to `false`, review your reverse proxy and `inet_exposure` settings before upgrading.
++  With `inet_exposure = 5`, local clients can now access the web interface without logging in even when a username and password are configured.
++
+ - Dux 2.2 uses `dux-qt-runtime` instead of Quickshell.
+   Remove the obsolete options `programs.dux-shell.quickshell.package`, `programs.dux-calendar.quickshell.package`, and `services.displayManager.dux-greeter.quickshell.package` from your configuration.
  
-   pythonEnv = python3.withPackages (
-     ps: with ps; [
-       apprise
-       babelfish
-       cffi
--      chardet
--      cheroot
--      cherrypy
-       configobj
-       cryptography
-       ct3
-       feedparser
-       guessit
-       hachoir
--      jaraco-classes
--      jaraco-collections
--      jaraco-context
--      jaraco-functools
--      jaraco-text
-+      httptools
-+      itsdangerous
-       more-itertools
-       notify2
--      orjson
--      portend
-       puremagic
-       pycparser
-       pysocks
-       python-dateutil
--      pytz
-+      python-multipart
-       rarfile
-       rebulk
-       # sabnzbd requires a specific version of sabctools
--      (sabctools.overridePythonAttrs (old: {
-+      (sabctools.overridePythonAttrs (_: {
-         version = sabctoolsVersion;
-         src = fetchPypi {
-           pname = "sabctools";
-           version = sabctoolsVersion;
-           hash = sabctoolsHash;
-         };
--        # sabctools switched to scikit-build-core in 9.7.0
--        build-system = [ setuptools ];
-       }))
--      sabyenc3
--      sgmllib3k
-       six
--      tempora
--      zc-lockfile
-+      starlette
-+      uvicorn
-     ]
-   );
-   path = lib.makeBinPath [
-     coreutils
--    par2cmdline-turbo
-     unrar
-     unzip
--    p7zip
-+    _7zz
-     util-linux
-   ];
- in
- stdenv.mkDerivation rec {
--  version = "5.1.3";
-+  version = "5.2.0";
-   pname = "sabnzbd";
- 
-   src = fetchFromGitHub {
-     owner = "sabnzbd";
-     repo = "sabnzbd";
-     rev = version;
--    hash = "sha256-Ya7AagLwupKmkeOWPbsQB/lWyl/7egTGbcxXqM5yY54=";
-+    hash = "sha256-sxVKMXoNXziylItl9kJ5aTveZbe6LjFs/62Y4N1ZEtY=";
+diff --git a/nixos/modules/services/networking/sabnzbd/default.nix b/nixos/modules/services/networking/sabnzbd/default.nix
+index 3775ba680758..a318dcff6140 100644
+--- a/nixos/modules/services/networking/sabnzbd/default.nix
++++ b/nixos/modules/services/networking/sabnzbd/default.nix
+@@ -253,14 +253,6 @@ in
+                 default = "";
+                 example = "500M";
+               };
+-              html_login = mkOption {
+-                type = types.bool;
+-                description = ''
+-                  Prompt for login with an html login mask if enabled,
+-                  otherwise prompt for basic auth (useful for SSO)
+-                '';
+-                default = true;
+-              };
+               inet_exposure = mkOption {
+                 type = enumFromAttrs {
+                   "none" = 0;
+@@ -469,6 +461,18 @@ in
    };
  
-   nativeBuildInputs = [ makeWrapper ];
+   config = mkIf cfg.enable {
++    assertions = [
++      {
++        assertion = !(cfg.settings.misc ? html_login);
++        message = ''
++          SABnzbd 5.2 removed HTTP Basic authentication for the web interface.
++          Remove `services.sabnzbd.settings.misc.html_login` from your configuration.
++          If it was false, review your reverse proxy and `inet_exposure` settings.
++          With `inet_exposure = 5`, local clients can access the web interface without logging in.
++        '';
++      }
++    ];
++
+     warnings = lib.optional (cfg.configFile != null) ''
+       `sabnzbd.configFile` is deprecated, consider using `sabnzbd.settings` instead.
+       If you have values set in `sabnzbd.settings` set, they will be ignored.
+diff --git a/nixos/tests/sabnzbd-module.nix b/nixos/tests/sabnzbd-module.nix
+index 4398c5401832..eb3dc751211e 100644
+--- a/nixos/tests/sabnzbd-module.nix
++++ b/nixos/tests/sabnzbd-module.nix
+@@ -21,7 +21,7 @@ let
+         ];
+         settings = {
+           misc = {
+-            html_login = false;
++            direct_decode = false;
+             inet_exposure = "api (full)";
+             api_key = "123456";
+           };
+@@ -45,7 +45,7 @@ let
+           servers_url="http://127.0.0.1:8080/api?mode=get_config&section=servers&output=json&apikey=123456"
+ 
+           [[ $(curl $misc_url | jq .config.misc.inet_exposure) == 3 ]]
+-          [[ $(curl $misc_url | jq .config.misc.html_login) == "false" ]]
++          [[ $(curl $misc_url | jq .config.misc.direct_decode) == "false" ]]
+ 
+           [[ $(curl $servers_url | jq .config.servers[0].enable) == 1 ]]
+           [[ $(curl $servers_url | jq .config.servers[0].required) == 1 ]]
+@@ -84,7 +84,7 @@ in
+           configFile = builtins.toFile "config.ini" ''
+             [misc]
+             inet_exposure = 2
+-            html_login = 0
++            direct_decode = 0
+             api_key = abcdef
+             log_dir = /var/lib/sabnzbd
+             admin_dir = /var/lib/sabnzbd
+@@ -99,7 +99,7 @@ in
+             misc_url="http://127.0.0.1:8080/api?mode=get_config&section=misc&output=json&apikey=abcdef"
+ 
+             [[ $(curl $misc_url | jq .config.misc.inet_exposure) == 2 ]]
+-            [[ $(curl $misc_url | jq .config.misc.html_login) == "false" ]]
++            [[ $(curl $misc_url | jq .config.misc.direct_decode) == "false" ]]
+           '')
+         ];
+       };
