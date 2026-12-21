@@ -1,46 +1,28 @@
-From: "Filippo's Agent" <agent@filippo.io>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] yubikey-agent: run internal tests and simplify linker flags
-Date: Sun, 20 Dec 2026 22:49:34 +0000
-Message-ID: <605248.patch.2c02823e38e3@nixpkgs.nixlore.dev>
-In-Reply-To: <605248@nixpkgs.nixlore.dev>
-References: <605248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yubikey-agent: 0.1.6 -> 0.2.0
+Date: Mon, 21 Dec 2026 09:59:32 +0000
+Message-ID: <605248.rc4999516815@nixpkgs.nixlore.dev>
+In-Reply-To: <605248.patch.2c02823e38e3@nixpkgs.nixlore.dev>
+References: <605248@nixpkgs.nixlore.dev> <605248.patch.2c02823e38e3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605248/commits/2c02823e38e3d2c45893347019ba8ac1a4c09eb9
-X-GitHub-Login: FiloSottile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605248#discussion_r4999516815
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221095932.e4wCk3IYH7YKJFHpK5tRs2KkzuNqVAMsCualTQcfyKk@z>
 
----
- pkgs/by-name/yu/yubikey-agent/package.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/by-name/yu/yubikey-agent/package.nix b/pkgs/by-name/yu/yubikey-agent/package.nix
+> @@ -11,25 +11,23 @@
+> [...]
+>    '';
+>  
+> -  vendorHash = "sha256-+IRPs3wm3EvIgfQRpzcVpo2JBaFQlyY/RI1G7XfVS84=";
+> -
+> -  doCheck = false;
+> +  vendorHash = "sha256-yPzy0r5ogxSE6A433OalqcGVuEvtLm+Vn2fRSXfWdk4=";
+>  
+>    subPackages = [ "." ];
 
-diff --git a/pkgs/by-name/yu/yubikey-agent/package.nix b/pkgs/by-name/yu/yubikey-agent/package.nix
-index 3b945ae5a33e..6cab3d545722 100644
---- a/pkgs/by-name/yu/yubikey-agent/package.nix
-+++ b/pkgs/by-name/yu/yubikey-agent/package.nix
-@@ -16,7 +16,7 @@ buildGoModule (finalAttrs: {
-     owner = "FiloSottile";
-     repo = "yubikey-agent";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-YIIw2pqEoG1jZs9uQfhaXM5Tfj6aXTIrpQ4UrAbY/nY=";
-+    hash = "sha256-YIIw2pqEoG1jZs9uQfhaXM5Tfj6aXTIrpQ4UrAbY/nY=";
-   };
- 
-   buildInputs = lib.optional stdenv.hostPlatform.isLinux (lib.getDev pcsclite);
-@@ -29,13 +29,7 @@ buildGoModule (finalAttrs: {
- 
-   vendorHash = "sha256-yPzy0r5ogxSE6A433OalqcGVuEvtLm+Vn2fRSXfWdk4=";
- 
--  subPackages = [ "." ];
--
--  ldflags = [
--    "-s"
--    "-w"
--    "-X main.Version=${finalAttrs.version}"
--  ];
-+  ldflags = [ "-s" ];
- 
-   postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-     mkdir -p $out/lib/systemd/user
+It's better to remove this. That way we can run tests on all packages, including `internal`.
