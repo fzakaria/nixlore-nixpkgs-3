@@ -1,32 +1,17 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] coreutils: fix static builds on FreeBSD
-Date: Mon, 21 Dec 2026 23:32:14 +0000
-Message-ID: <605764.patch.254f70f1970c@nixpkgs.nixlore.dev>
-In-Reply-To: <605764@nixpkgs.nixlore.dev>
-References: <605764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnetCorePackages.dotnet_{10..11}.vmr: use system libraries
+Date: Mon, 21 Dec 2026 23:33:01 +0000
+Message-ID: <603906.c7930377106@nixpkgs.nixlore.dev>
+In-Reply-To: <603906@nixpkgs.nixlore.dev>
+References: <603906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605764/commits/254f70f1970c7e1cbef9a9f6225efe3ca9265352
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603906#issuecomment-7930377106
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (GPT-6.3-Astra)
----
- pkgs/by-name/co/coreutils/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+That crossgen2 stack trace matches the one in dotnet/runtime#130577. The .NET team closed dotnet/runtime#134044 as a duplicate.
 
-diff --git a/pkgs/by-name/co/coreutils/package.nix b/pkgs/by-name/co/coreutils/package.nix
-index d649877a197e..d0b42547c40b 100644
---- a/pkgs/by-name/co/coreutils/package.nix
-+++ b/pkgs/by-name/co/coreutils/package.nix
-@@ -176,6 +176,8 @@ stdenv.mkDerivation (finalAttrs: {
-   )
-   ++ optional withOpenssl "--with-openssl"
-   ++ optional stdenv.hostPlatform.isSunOS "ac_cv_func_inotify_init=no"
-+  # FreeBSD's libc.a exposes a private random_r.
-+  ++ optional (stdenv.hostPlatform.isFreeBSD && stdenv.hostPlatform.isStatic) "ac_cv_func_random_r=no"
-   ++ optional withPrefix "--program-prefix=g"
-   # the shipped configure script doesn't enable nls, but using autoreconfHook
-   # does so which breaks the build
+If you're cherry-picking libunwind/libunwind#993, I'd include libunwind/libunwind#1120 as well. It fixes [a file descriptor leak](https://github.com/libunwind/libunwind/issues/1119) introduced by the first patch.
