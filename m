@@ -1,24 +1,60 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Dennis Wuitz" <dennish@wuitz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] gradient: 2.1.1 -> 2.1.2
-Date: Mon, 21 Dec 2026 19:11:29 +0000
-Message-ID: <605657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gradient: 2.1.1 -> 2.1.2
+Date: Mon, 21 Dec 2026 19:11:30 +0000
+Message-ID: <605657.patch.524941dfa829@nixpkgs.nixlore.dev>
+In-Reply-To: <605657@nixpkgs.nixlore.dev>
+References: <605657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605657/commits/524941dfa829019919710305c32aaec8fb35cf4e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #605493.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2ebe38b4880eac4782372ab0dbe43d27d3385be3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605657
-base-commit: 68e1e90cce23b7df70c0006c31c704fbe4616e9d
+ pkgs/by-name/gr/gradient-cli/package.nix | 2 +-
+ pkgs/by-name/gr/gradient/package.nix     | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/gr/gradient-cli/package.nix b/pkgs/by-name/gr/gradient-cli/package.nix
+index 063b420f3980..aefc863cf73b 100644
+--- a/pkgs/by-name/gr/gradient-cli/package.nix
++++ b/pkgs/by-name/gr/gradient-cli/package.nix
+@@ -19,7 +19,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   sourceRoot = "${finalAttrs.src.name}/cli";
+ 
+-  cargoHash = "sha256-n2oYL1EGgcaWoND0dcYu8L6sVoIYK1lAUKNP2d7yq7U=";
++  cargoHash = "sha256-ZULOzJb0ldt4rEELsduIcrkSj8KpF1+XtriQNSDKubI=";
+ 
+   buildFeatures = [ "nix" ] ++ lib.optional withEval "eval";
+ 
+diff --git a/pkgs/by-name/gr/gradient/package.nix b/pkgs/by-name/gr/gradient/package.nix
+index 5f1cf604e03d..0ac7960b9dbd 100644
+--- a/pkgs/by-name/gr/gradient/package.nix
++++ b/pkgs/by-name/gr/gradient/package.nix
+@@ -20,19 +20,19 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "gradient";
+-  version = "2.1.1";
++  version = "2.1.2";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "wavelens";
+     repo = "gradient";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-usf5xA2B4Nz67wK95fdq4G+E7Ud1RUtp/GmuQWeeuEc=";
++    hash = "sha256-qzLQKFOcMR9WzpyHwIJz9Z+6qc26JgRTAdTfjuXdHWs=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/backend";
+ 
+-  cargoHash = "sha256-niu8EJHWxpoaCfk1uTIXtXXe/v25eKJPDuOkq9cho6w=";
++  cargoHash = "sha256-S2NIBmoNwrq1abBzhuNyOjWcsURTKrhXEjni8bNg3V0=";
+ 
+   nativeBuildInputs = [
+     pkg-config
