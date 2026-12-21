@@ -1,12 +1,12 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] doc/hooks: add generateShellCompletions
-Date: Mon, 21 Dec 2026 10:25:57 +0000
-Message-ID: <605419.patch.ad4845ec4d7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] gokrazy: use generateShellCompletions
+Date: Mon, 21 Dec 2026 10:25:58 +0000
+Message-ID: <605419.patch.614f061e8ef2@nixpkgs.nixlore.dev>
 In-Reply-To: <605419@nixpkgs.nixlore.dev>
 References: <605419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605419/commits/ad4845ec4d7e9cea35741718298244f6cdee9a85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605419/commits/614f061e8ef224575abd8fb05d1dd2e8ae019f83
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,235 +14,42 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- doc/hooks/generateShellCompletions.section.md | 146 ++++++++++++++++++
- doc/hooks/installShellFiles.section.md        |   2 +
- doc/nav.json                                  |   4 +
- doc/redirects.json                            |  30 ++++
- 4 files changed, 182 insertions(+)
- create mode 100644 doc/hooks/generateShellCompletions.section.md
+ pkgs/by-name/go/gokrazy/package.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-diff --git a/doc/hooks/generateShellCompletions.section.md b/doc/hooks/generateShellCompletions.section.md
-new file mode 100644
-index 000000000000..1ccdbddbbdf7
---- /dev/null
-+++ b/doc/hooks/generateShellCompletions.section.md
-@@ -0,0 +1,146 @@
-+# `generateShellCompletions` {#generateshellcompletions}
-+
-+Generate shell completion scripts by running a program from the package.
-+
-+## Install completions that are printed by a program {#generateshellcompletions-usage}
-+
-+:::{.example #ex-generateshellcompletions-usage}
-+
-+# Install the completions printed by `gok completion <shell>`
-+
-+```nix
-+{
+diff --git a/pkgs/by-name/go/gokrazy/package.nix b/pkgs/by-name/go/gokrazy/package.nix
+index dcb4a7c83fc3..d5a5891e235d 100644
+--- a/pkgs/by-name/go/gokrazy/package.nix
++++ b/pkgs/by-name/go/gokrazy/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
+-  installShellFiles,
++  generateShellCompletions,
+   nix-update-script,
+ }:
+ buildGoModule (finalAttrs: {
+@@ -26,17 +26,14 @@ buildGoModule (finalAttrs: {
+ 
+   subPackages = [ "cmd/gok" ];
+ 
+-  nativeBuildInputs = [ installShellFiles ];
 +  nativeBuildInputs = [ generateShellCompletions ];
-+
 +  generateShellCompletionsArgs = [
 +    "completion"
 +    "{shell}"
 +  ];
-+
-+  meta.mainProgram = "gok";
-+}
-+```
-+
-+:::
-+
-+After `postInstall`, this runs `gok completion bash`, `gok completion fish` and `gok completion zsh`.
-+It installs each output as the completion script for that shell with [`installShellCompletion`](#installshellfiles-installshellcompletion).
-+
-+It is not necessary to use `stdenv.buildPlatform.canExecute stdenv.hostPlatform` to check if the program can be run.
-+If the build platform cannot execute programs built for the host platform, the hook only checks its arguments and installs no completions.
-+
-+## Pass the shell in an environment variable {#generateshellcompletions-env}
-+
-+:::{.example #ex-generateshellcompletions-env}
-+
-+# Install the completions printed by `COMPLETE=<shell> tms`
-+
-+```nix
-+{
-+  nativeBuildInputs = [ generateShellCompletions ];
-+
-+  generateShellCompletionsEnv = [ "COMPLETE={shell}" ];
-+
-+  meta.mainProgram = "tms";
-+}
-+```
-+
-+:::
-+
-+Programs that use clap's dynamic completions read `COMPLETE`.
-+For programs that use click, such as `khal`, set `generateShellCompletionsEnv = [ "_KHAL_COMPLETE={shell}_source" ];` instead.
-+
-+## Install completions for several programs {#generateshellcompletions-programs}
-+
-+:::{.example #ex-generateshellcompletions-programs}
-+
-+# Install the completions of `easytier-cli` and `easytier-core`
-+
-+```nix
-+{
-+  nativeBuildInputs = [ generateShellCompletions ];
-+
-+  postInstall = ''
-+    generateShellCompletions --program easytier-cli -- gen-autocomplete {shell}
-+    generateShellCompletions --program easytier-core -- --gen-autocomplete {shell}
-+  '';
-+}
-+```
-+
-+:::
-+
-+When the attributes cannot describe the completions, leave them unset and call the [`generateShellCompletions`](#generateshellcompletions-function) function instead.
-+
-+With the attributes, the hook runs the program before `fixupPhase`.
-+If the program only works after it is wrapped or patched during `fixupPhase`, call the function from `postFixup`.
-+The same applies to programs installed in `sbin`, which `fixupPhase` moves to `bin`.
-+Some hooks, such as [`autoPatchelfHook`](#setup-hook-autopatchelfhook), patch the programs only after `postFixup`.
-+For such a package, patch the programs before the hook runs them, for example with `autoPatchelf -- "$out"` in `postInstall`.
-+
-+## Reference {#generateshellcompletions-reference}
-+
-+Add the hook to `nativeBuildInputs`.
-+The build fails if it is in a dependency list for another platform, such as `buildInputs`.
-+The hook propagates [`installShellFiles`](#installshellfiles).
-+
-+### Attributes {#generateshellcompletions-attributes}
-+
-+After `postInstall`, the hook calls the [`generateShellCompletions`](#generateshellcompletions-function) function with these attributes, if `generateShellCompletionsArgs` or `generateShellCompletionsEnv` is set.
-+Set the attributes or call the function, not both.
-+For a program that takes no arguments and reads no environment variables, call the function.
-+
-+`generateShellCompletionsArgs`
-+:   List of arguments for the program.
-+    See [](#ex-generateshellcompletions-usage).
-+
-+`generateShellCompletionsEnv`
-+:   List of environment variables for the program, as `<name>=<value>`.
-+    See [](#ex-generateshellcompletions-env).
-+
-+`generateShellCompletionsProgram`
-+:   Program to run, as for `--program`.
-+    For a path in the package, use `placeholder` with the name of the output, such as `placeholder "out"`.
-+
-+`generateShellCompletionsCmd`
-+:   Command the completions are for, as for `--cmd`.
-+
-+`generateShellCompletionsShells`
-+:   List of shells, as for `--shells`.
-+
-+`dontGenerateShellCompletions`
-+:   Do not call the function after `postInstall`, do not fail the build when the function never runs, and allow calls of the function when other attributes are set.
-+
-+The hook does not expand shell variables such as `$out` or `$TMPDIR` in the values of these attributes.
-+Without [`__structuredAttrs`](#var-stdenv-__structuredAttrs), the items of these lists cannot be empty or contain whitespace.
-+
-+### `generateShellCompletions` {#generateshellcompletions-function}
-+
-+```
-+generateShellCompletions [--program <path>] [--cmd <name>] [--shells <list>] [--env <name>=<value>]... [--] [<arg>...]
-+```
-+
-+This hook runs the specified program once for each shell, and installs what it prints on standard output as the completion script for that shell.
-+The hook replaces every `{shell}` in the arguments and in the `--env` values with the name of the shell.
-+
-+`--program <path>`
-+:   Program to run, as a path or as a name in the `bin` directory of [`$outputBin`](#outputbin).
-+    Defaults to [`meta.mainProgram`](#var-meta-mainProgram).
-+
-+`--cmd <name>`
-+:   Command the completions are for.
-+    Bash and fish load completions by command name, so it must name an executable in the `bin` directory of `$outputBin`.
-+    Defaults to the name of the program.
-+
-+`--shells <list>`
-+:   Space-separated list of shells, from `bash`, `fish`, `nushell` and `zsh`.
-+    Defaults to `bash fish zsh`.
-+
-+`--env <name>=<value>`
-+:   Environment variable to set for the program.
-+    Repeat the option to set more than one variable.
-+
-+The build fails if the program exits with a non-zero status or prints nothing, if it prints the same script for fish or nushell as for another shell, if the program or the command does not exist, if an option is unknown or malformed, if a shell is not supported or listed twice, or if more than one shell is requested and neither the arguments nor the `--env` values contain `{shell}`.
-+Unless `dontGenerateShellCompletions` is set, it also fails if any of the other attributes is set and the function is called as well, or if the hook is added but the function never runs.
-+The check that the function ran happens at the end of `fixupPhase`, so it is skipped when `fixupPhase` does not run, such as when `dontFixup` is set or the derivation uses `buildCommand`.
-+
-+See [](#ex-generateshellcompletions-programs).
-diff --git a/doc/hooks/installShellFiles.section.md b/doc/hooks/installShellFiles.section.md
-index 5400ccc7bf89..452c7b778d1d 100644
---- a/doc/hooks/installShellFiles.section.md
-+++ b/doc/hooks/installShellFiles.section.md
-@@ -141,3 +141,5 @@ failure. To prevent this, guard the completion generation commands.
-   '';
- }
- ```
-+
-+To generate the completions without writing this guard, use [`generateShellCompletions`](#generateshellcompletions), which runs the program only when the build platform can execute it.
-diff --git a/doc/nav.json b/doc/nav.json
-index b5dcda1a62ea..66da26e240dd 100644
---- a/doc/nav.json
-+++ b/doc/nav.json
-@@ -465,6 +465,10 @@
-                   "id": "gdk-pixbuf",
-                   "file": "hooks/gdk-pixbuf.section.md"
-                 },
-+                {
-+                  "id": "generateshellcompletions",
-+                  "file": "hooks/generateShellCompletions.section.md"
-+                },
-                 {
-                   "id": "gnome",
-                   "file": "hooks/gnome.section.md"
-diff --git a/doc/redirects.json b/doc/redirects.json
-index f349a294f71c..03ebdb0339e6 100644
---- a/doc/redirects.json
-+++ b/doc/redirects.json
-@@ -117,6 +117,15 @@
-   "ex-first-package-go": [
-     "index.html#ex-first-package-go"
-   ],
-+  "ex-generateshellcompletions-env": [
-+    "index.html#ex-generateshellcompletions-env"
-+  ],
-+  "ex-generateshellcompletions-programs": [
-+    "index.html#ex-generateshellcompletions-programs"
-+  ],
-+  "ex-generateshellcompletions-usage": [
-+    "index.html#ex-generateshellcompletions-usage"
-+  ],
-   "ex-modularServiceCompliance-nixos": [
-     "index.html#ex-modularServiceCompliance-nixos"
-   ],
-@@ -155,6 +164,27 @@
-   "friction-graphics-wayland": [
-     "index.html#friction-graphics-wayland"
-   ],
-+  "generateshellcompletions": [
-+    "index.html#generateshellcompletions"
-+  ],
-+  "generateshellcompletions-attributes": [
-+    "index.html#generateshellcompletions-attributes"
-+  ],
-+  "generateshellcompletions-env": [
-+    "index.html#generateshellcompletions-env"
-+  ],
-+  "generateshellcompletions-function": [
-+    "index.html#generateshellcompletions-function"
-+  ],
-+  "generateshellcompletions-programs": [
-+    "index.html#generateshellcompletions-programs"
-+  ],
-+  "generateshellcompletions-reference": [
-+    "index.html#generateshellcompletions-reference"
-+  ],
-+  "generateshellcompletions-usage": [
-+    "index.html#generateshellcompletions-usage"
-+  ],
-   "getting-started": [
-     "index.html#getting-started"
-   ],
+ 
+   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
+ 
+-  postInstall = ''
+-    installShellCompletion --cmd gok \
+-      --bash <($out/bin/gok completion bash) \
+-      --fish <($out/bin/gok completion fish) \
+-      --zsh <($out/bin/gok completion zsh)
+-  '';
+-
+   meta = {
+     description = "Turn your Go program(s) into an appliance running on the Raspberry Pi 3, Pi 4, Pi 5, Pi Zero 2 W, or amd64 PCs";
+     homepage = "https://github.com/gokrazy/gokrazy";
