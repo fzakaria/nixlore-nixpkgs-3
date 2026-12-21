@@ -1,53 +1,35 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libxcrypt: fix shared library build on OpenBSD
-Date: Mon, 21 Dec 2026 06:30:00 +0000
-Message-ID: <605358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libxcrypt: fix shared library build on OpenBSD
+Date: Mon, 21 Dec 2026 06:30:01 +0000
+Message-ID: <605358.patch.287c063c8b20@nixpkgs.nixlore.dev>
+In-Reply-To: <605358@nixpkgs.nixlore.dev>
+References: <605358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605358/commits/287c063c8b20e746e75355a404f8f7f53f88a571
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Libtool strips `-lc` on OpenBSD, so we need to pass it directly to the linker to avoid unresolved libc symbols
-
-Cross-built from `x86_64-linux` and tested both shared and static linking on OpenBSD
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex (GPT-6.3-Astra)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605358
-base-commit: e837984cc4715c71a04ddcf8bb92c69e74b5e6fe
+ pkgs/by-name/li/libxcrypt/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/li/libxcrypt/package.nix b/pkgs/by-name/li/libxcrypt/package.nix
+index 52fe50a5a980..a002b319fae0 100644
+--- a/pkgs/by-name/li/libxcrypt/package.nix
++++ b/pkgs/by-name/li/libxcrypt/package.nix
+@@ -57,6 +57,11 @@ stdenv.mkDerivation (finalAttrs: {
+     # fixes: can't build x86_64-w64-mingw32 shared library unless -no-undefined is specified
+     ++ lib.optionals stdenv.hostPlatform.isPE [ "LDFLAGS+=-no-undefined" ]
+ 
++    # OpenBSD needs explicit libc linkage with -z defs. Libtool strips a bare -lc.
++    ++ lib.optionals (stdenv.hostPlatform.isOpenBSD && !stdenv.hostPlatform.isStatic) [
++      "libcrypt_la_LIBADD=-Wl,-lc"
++    ]
++
+     # lld 17 sets `--no-undefined-version` by default and `libxcrypt`'s
+     # version script unconditionally lists legacy compatibility symbols, even
+     # when not exported: https://github.com/besser82/libxcrypt/issues/181
