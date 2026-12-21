@@ -1,15 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] root: 6.42.00 -> 6.42.02
-Date: Mon, 21 Dec 2026 16:18:12 +0000
-Message-ID: <602988.merged.1797869892@nixpkgs.nixlore.dev>
-In-Reply-To: <602988@nixpkgs.nixlore.dev>
-References: <602988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] nixos-shell: 2.2.0 -> 2.3.0
+Date: Mon, 21 Dec 2026 16:18:27 +0000
+Message-ID: <605596.c7918753993@nixpkgs.nixlore.dev>
+In-Reply-To: <605596@nixpkgs.nixlore.dev>
+References: <605596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602988
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605596#issuecomment-7918753993
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8398ecd0fc7f7e5708ee11634ae38566714f859.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 605596`
+Commit: `a8f958b7e9d5a16af6039f3ef07ed39cb94411dd`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- nixos-shell
