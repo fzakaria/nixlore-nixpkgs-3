@@ -1,42 +1,54 @@
-From: "jon" <jon.garmilla.dev@gmail.com>
+From: "Jonas Rembser" <jonas.rembser@cern.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] visidata: 3.5 -> 3.5.1
-Date: Mon, 21 Dec 2026 21:33:58 +0000
-Message-ID: <605724.patch.5b39f01205ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] root: 6.42.00 -> 6.42.02
+Date: Mon, 21 Dec 2026 21:33:59 +0000
+Message-ID: <605724.patch.bfc342b4e62e@nixpkgs.nixlore.dev>
 In-Reply-To: <605724@nixpkgs.nixlore.dev>
 References: <605724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605724/commits/5b39f01205ad06ef801a7888623166c365f4fd23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605724/commits/bfc342b4e62e5af3a55c43f07fc70ae26611aa66
 X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/saulpw/visidata/compare/v3.5...v3.5.1
-
-Changelog: https://github.com/saulpw/visidata/blob/v3.5.1/CHANGELOG.md
+Update ROOT, and also set the C++ standard to C++20 explicitly. That's
+because of ROOT also being a C++ interpreter, and downstream project
+that use the interpreter need to use a consistent C++ version. And right
+now, because ROOT takes the default C++ version of the compiler, the
+ROOT C++ version is inconsistent between Linux and Nix Darwin (C++20 vs.
+C++17), which makes things unnecessarily complicated.
 ---
- pkgs/by-name/vi/visidata/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ro/root/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/vi/visidata/package.nix b/pkgs/by-name/vi/visidata/package.nix
-index d8914c8df56c..c9385ceb7b2c 100644
---- a/pkgs/by-name/vi/visidata/package.nix
-+++ b/pkgs/by-name/vi/visidata/package.nix
-@@ -20,14 +20,14 @@
- }:
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "visidata";
--  version = "3.5";
-+  version = "3.5.1";
-   pyproject = true;
+diff --git a/pkgs/by-name/ro/root/package.nix b/pkgs/by-name/ro/root/package.nix
+index ffb111267fe9..fef6f9c372fa 100644
+--- a/pkgs/by-name/ro/root/package.nix
++++ b/pkgs/by-name/ro/root/package.nix
+@@ -58,7 +58,7 @@
  
-   src = fetchFromGitHub {
-     owner = "saulpw";
-     repo = "visidata";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Lvs8BFgHdr51MCFtTbQVK4iFUwn5b5o/L6rmMGwA5To=";
-+    hash = "sha256-FMP6Awyti+s5C56nh/Kp5YnDOuf+WC0EPMfgB+OPIDg=";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "root";
+-  version = "6.42.00";
++  version = "6.42.02";
+ 
+   passthru = {
+     tests = import ./tests { inherit callPackage; } // {
+@@ -69,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://root.cern.ch/download/root_v${finalAttrs.version}.source.tar.gz";
+-    hash = "sha256-lkmtFtV3O9BRmetePMoVgIR6MMlZ4+aMNxe0ccFUxLI=";
++    hash = "sha256-hNUEGUpg4SYe8miiit4DuHuiVJJpW3gfkaOi9e8VIr0=";
    };
  
-   postPatch = ''
+   # Hashes are checked at ROOT build time, so wrong downloads will not be silently accepted
+@@ -182,6 +182,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   cmakeFlags = [
++    "-DCMAKE_CXX_STANDARD=20"
+     "-DClang_DIR=${finalAttrs.clang}/lib/cmake/clang"
+     "-Dbuiltin_clang=OFF"
+     "-Dbuiltin_llvm=OFF"
