@@ -1,18 +1,17 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] strata: init at 1.2.1
-Date: Mon, 21 Dec 2026 09:58:27 +0000
-Message-ID: <570118.c7908370832@nixpkgs.nixlore.dev>
-In-Reply-To: <570118@nixpkgs.nixlore.dev>
-References: <570118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] matterjs-server: 1.6.1 -> 1.6.2
+Date: Mon, 21 Dec 2026 09:58:59 +0000
+Message-ID: <605226.r6438106295@nixpkgs.nixlore.dev>
+In-Reply-To: <605226@nixpkgs.nixlore.dev>
+References: <605226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570118#issuecomment-7908370832
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605226#pullrequestreview-6438106295
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a new version need to update.
-Upstream also has packaging, please follow upstream as much as possible.
-If it can't be tested, keep it the same as upstream: `doCheck = false;`
-Avoid adding too many patches unless they're really necessary.
+Approved.
+
+Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>
