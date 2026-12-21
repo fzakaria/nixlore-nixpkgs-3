@@ -1,31 +1,48 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] symlinkJoin: Use proper quoting for structuredAttrs with whitespace
-Date: Mon, 21 Dec 2026 21:54:57 +0000
-Message-ID: <605700.rc5008496325@nixpkgs.nixlore.dev>
-In-Reply-To: <605700.patch.2cf954384b01@nixpkgs.nixlore.dev>
-References: <605700@nixpkgs.nixlore.dev> <605700.patch.2cf954384b01@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bai-jamuree-font: init at 0-unstable-2018-08-08
+Date: Mon, 21 Dec 2026 21:56:43 +0000
+Message-ID: <576454.c7927929299@nixpkgs.nixlore.dev>
+In-Reply-To: <576454@nixpkgs.nixlore.dev>
+References: <576454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605700#discussion_r5008496325
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576454#issuecomment-7927929299
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-> @@ -619,9 +619,9 @@ rec {
-> [...]
->            fi
->            for i in "''${paths[@]}"; do
-> -            ${optionalString (!failOnMissing) "if test -d $i; then "}${lndir}/bin/lndir -silent $i $out${
-> -              optionalString (!failOnMissing) "; fi"
-> -            }
-> +            ${
-> +              optionalString (!failOnMissing) ''if test -d "$i"; then ''
-> +            }${lndir}/bin/lndir -silent "$i" $out${optionalString (!failOnMissing) "; fi"}
+## :white_check_mark: `nixpkgs-review` result
 
-Why not
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
 
-```suggestion
-            }${lib.getExe lndir} -silent "$i" $out${optionalString (!failOnMissing) "; fi"}
-```
+Command: `nixpkgs-review pr 576454`
+Commit: [`61f82cf8eb742862578ae624daf29b0ea30cbb08`](https://github.com/NixOS/nixpkgs/commit/61f82cf8eb742862578ae624daf29b0ea30cbb08) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/61f82cf8eb742862578ae624daf29b0ea30cbb08..pull/576454/head))
+Merge: [`21b62825127cd3ed221b43d22ef3423b1a77a419`](https://github.com/NixOS/nixpkgs/commit/21b62825127cd3ed221b43d22ef3423b1a77a419)
+
+Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/50871608786/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bai-jamjuree-font
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bai-jamjuree-font
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- bai-jamjuree-font
