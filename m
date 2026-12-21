@@ -1,145 +1,36 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/postfix: drop submission tls security level hack
-Date: Mon, 21 Dec 2026 00:53:49 +0000
-Message-ID: <605285.patch.dbfeb99a0849@nixpkgs.nixlore.dev>
-In-Reply-To: <605285@nixpkgs.nixlore.dev>
-References: <605285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/postfix: add whitespace support for submission parameters
+Date: Mon, 21 Dec 2026 22:19:19 +0000
+Message-ID: <605285.rc5008756326@nixpkgs.nixlore.dev>
+In-Reply-To: <605285.patch.dbfeb99a0849@nixpkgs.nixlore.dev>
+References: <605285@nixpkgs.nixlore.dev> <605285.patch.dbfeb99a0849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605285/commits/dbfeb99a0849c6c3970d94c5817255fc235a07b2
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605285#discussion_r5008756326
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221221919.uC0mHlbh5_AG33_FQiS8GeOgkKjXSn9F-7lg23SURLk@z>
 
-The `smtpd_tls_security_level` parameter is ignored with
-`smtpd_tls_wrappermode = "yes"`.
----
- nixos/modules/services/mail/postfix.nix       | 25 +++--------
- nixos/tests/all-tests.nix                     |  3 --
- ...postfix-raise-smtpd-tls-security-level.nix | 45 -------------------
- pkgs/by-name/po/postfix/package.nix           |  2 +-
- 4 files changed, 7 insertions(+), 68 deletions(-)
- delete mode 100644 nixos/tests/postfix-raise-smtpd-tls-security-level.nix
+> diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
+> @@ -209,6 +209,31 @@ let
+> [...]
+> +              "\n"
+> +              "\r"
+> +            ]
+> +          then
+> +            "{ ${opt} = ${val} }"
+> +          else
+> +            "${opt}=${val}"
+> +        )
 
-diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
-index 586358f96d55..af35db36d59d 100644
---- a/nixos/modules/services/mail/postfix.nix
-+++ b/nixos/modules/services/mail/postfix.nix
-@@ -451,9 +451,6 @@ in
-         description = ''
-           Options for the submission config via smtps in master.cf.
- 
--          smtpd_tls_security_level will be set to encrypt, if it is missing
--          or has one of the values "may" or "none".
--
-           smtpd_tls_wrappermode with value "yes" will be added automatically.
-         '';
-       };
-@@ -1180,22 +1177,12 @@ in
-             type = "inet";
-             private = false;
-             command = "smtpd";
--            args =
--              let
--                adjustSmtpTlsSecurityLevel =
--                  !(cfg.submissionsOptions ? smtpd_tls_security_level)
--                  || cfg.submissionsOptions.smtpd_tls_security_level == "none"
--                  || cfg.submissionsOptions.smtpd_tls_security_level == "may";
--                submissionsOptions =
--                  cfg.submissionsOptions
--                  // {
--                    smtpd_tls_wrappermode = "yes";
--                  }
--                  // lib.optionalAttrs adjustSmtpTlsSecurityLevel {
--                    smtpd_tls_security_level = "encrypt";
--                  };
--              in
--              mkMasterCfArgs submissionsOptions;
-+            args = mkMasterCfArgs (
-+              cfg.submissionsOptions
-+              // {
-+                smtpd_tls_wrappermode = "yes";
-+              }
-+            );
-           };
-         };
-       }
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 7b784a585193..2d581064d012 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1539,9 +1539,6 @@ in
-   portunus = runTest ./portunus.nix;
-   porxie = runTest ./porxie.nix;
-   postfix = handleTest ./postfix.nix { };
--  postfix-raise-smtpd-tls-security-level =
--    handleTest ./postfix-raise-smtpd-tls-security-level.nix
--      { };
-   postfix-tlspol = runTest ./postfix-tlspol.nix;
-   postgres-websockets = runTest ./postgres-websockets.nix;
-   postgresql = import ./postgresql {
-diff --git a/nixos/tests/postfix-raise-smtpd-tls-security-level.nix b/nixos/tests/postfix-raise-smtpd-tls-security-level.nix
-deleted file mode 100644
-index e9366f96f878..000000000000
---- a/nixos/tests/postfix-raise-smtpd-tls-security-level.nix
-+++ /dev/null
-@@ -1,45 +0,0 @@
--import ./make-test-python.nix {
--  name = "postfix";
--
--  nodes.machine =
--    { pkgs, ... }:
--    {
--      imports = [ common/user-account.nix ];
--      services.postfix = {
--        enable = true;
--        enableSubmissions = true;
--        submissionsOptions = {
--          smtpd_tls_security_level = "none";
--        };
--      };
--
--      environment.systemPackages =
--        let
--          checkConfig = pkgs.writeScriptBin "check-config" ''
--            #!${pkgs.python3.interpreter}
--            import sys
--
--            state = 1
--            success = False
--
--            with open("/etc/postfix/master.cf") as masterCf:
--              for line in masterCf:
--                if state == 1 and line.startswith("submissions"):
--                  state = 2
--                elif state == 2 and line.startswith(" ") and "smtpd_tls_security_level=encrypt" in line:
--                  success = True
--                elif state == 2 and not line.startswith(" "):
--                  state == 3
--            if not success:
--              sys.exit(1)
--          '';
--
--        in
--        [ checkConfig ];
--    };
--
--  testScript = ''
--    machine.wait_for_unit("postfix.service")
--    machine.succeed("check-config")
--  '';
--}
-diff --git a/pkgs/by-name/po/postfix/package.nix b/pkgs/by-name/po/postfix/package.nix
-index b1daae5eb1d7..3f94fdefa627 100644
---- a/pkgs/by-name/po/postfix/package.nix
-+++ b/pkgs/by-name/po/postfix/package.nix
-@@ -191,7 +191,7 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   passthru = {
--    tests = { inherit (nixosTests) postfix postfix-raise-smtpd-tls-security-level; };
-+    tests = { inherit (nixosTests) postfix; };
- 
-     updateScript = ./update.sh;
-   };
+Why not
+
+```suggestion
+          # Use long form parameter syntax to protect whitespaces in parameter values
+          # per https://www.postfix.org/master.5.html
+          "{ ${opt} = ${val} }"
+```
+?
+I don't think we need to be so concerned about readability.
