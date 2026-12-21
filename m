@@ -1,41 +1,30 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python3Packages.django-js-asset: 4.2 -> 5.0
-Date: Mon, 21 Dec 2026 21:33:43 +0000
-Message-ID: <605723.patch.2a7240612250@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] pretalx: relax django-minify-html constraint
+Date: Mon, 21 Dec 2026 21:33:44 +0000
+Message-ID: <605723.patch.4cfe6297594a@nixpkgs.nixlore.dev>
 In-Reply-To: <605723@nixpkgs.nixlore.dev>
 References: <605723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605723/commits/2a724061225083b8365c2102f8951c860d123527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605723/commits/4cfe6297594ab361f51a8d3ac099cec07cc6598e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221213343.hrwApTA6yxVurEWtq9KkmXuXq0S4j6iI7p5WfqRwhq4@z>
 
-https://github.com/feincms/django-js-asset/blob/5.0/CHANGELOG.rst
 ---
- pkgs/development/python-modules/django-js-asset/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pr/pretalx/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/django-js-asset/default.nix b/pkgs/development/python-modules/django-js-asset/default.nix
-index 12c6499b033f..ddb16d332036 100644
---- a/pkgs/development/python-modules/django-js-asset/default.nix
-+++ b/pkgs/development/python-modules/django-js-asset/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-js-asset";
--  version = "4.2";
-+  version = "5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "feincms";
-     repo = "django-js-asset";
-     tag = version;
--    hash = "sha256-DGaVoscW76sLqP7E1goKgzphIk1tyqeW3B5ZCoCyGtM=";
-+    hash = "sha256-nKl/G3gCNNH4njDTb6jR5gGKDvDVV/rpDY40JcLtSuU=";
-   };
- 
-   build-system = [ hatchling ];
+diff --git a/pkgs/by-name/pr/pretalx/package.nix b/pkgs/by-name/pr/pretalx/package.nix
+index 783768d5464f..cd0ab19ce40a 100644
+--- a/pkgs/by-name/pr/pretalx/package.nix
++++ b/pkgs/by-name/pr/pretalx/package.nix
+@@ -83,6 +83,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
+     "django-formset-js-improved"
+     "django-formtools"
+     "django-i18nfield"
++    "django-minify-html"
+     "django-scopes"
+     "djangorestframework"
+     "markdown"
