@@ -1,16 +1,19 @@
-From: "rachalaraj" <rachalaraj@users.noreply.github.com>
+From: "Zocker1999NET" <Zocker1999NET@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] strata: init at 1.2.1
-Date: Mon, 21 Dec 2026 09:32:57 +0000
-Message-ID: <570118.c7907754110@nixpkgs.nixlore.dev>
-In-Reply-To: <570118@nixpkgs.nixlore.dev>
-References: <570118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tika: 2.9.3 -> 4.3.0
+Date: Mon, 21 Dec 2026 09:33:02 +0000
+Message-ID: <605342.r6437766984@nixpkgs.nixlore.dev>
+In-Reply-To: <605342@nixpkgs.nixlore.dev>
+References: <605342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570118#issuecomment-7907754110
-X-GitHub-Login: rachalaraj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605342#pullrequestreview-6437766984
+X-GitHub-Login: Zocker1999NET
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Committers will ignore the PR if description is too long
-Make it [concise](https://gists.sh/rachalaraj/015a4e2abb25388535e7cc32fa644a68), copy raw and replace current PR description
+Approved.
+
+for what its worth, I built the tika package & the NixOS test on my x86_64-linux system with success
+
+Reviewed-by: Zocker1999NET <Zocker1999NET@users.noreply.github.com>
