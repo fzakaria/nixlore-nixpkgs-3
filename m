@@ -1,27 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nelua: use lua55Packages.luacheck
-Date: Mon, 21 Dec 2026 18:41:46 +0000
-Message-ID: <602095.rc5006167904@nixpkgs.nixlore.dev>
-In-Reply-To: <602095.patch.ea87292f2b20@nixpkgs.nixlore.dev>
-References: <602095@nixpkgs.nixlore.dev> <602095.patch.ea87292f2b20@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_27: 1.27.4 -> 1.27.5
+Date: Mon, 21 Dec 2026 18:42:18 +0000
+Message-ID: <599489.c7922761873@nixpkgs.nixlore.dev>
+In-Reply-To: <599489@nixpkgs.nixlore.dev>
+References: <599489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602095#discussion_r5006167904
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599489#issuecomment-7922761873
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nelua/package.nix b/pkgs/by-name/ne/nelua/package.nix
-> @@ -25,10 +26,18 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->    makeFlags = [ "PREFIX=$(out)" ];
->  
-> -  nativeCheckInputs = [ lua52Packages.luacheck ];
-> +  nativeCheckInputs = [ lua55Packages.luacheck ];
->  
->    doCheck = true;
->  
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> This is an old PR by security standards, and I don't see it in either `unstable` or `26.11` release channels yet. Are there more PRs that need to be opened etc. to have it land in those channels?
 
-@teto adding the hook, as requested upstream.
+see https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging on the process involved here. it's already queued up for the relevant channels, and is currently part of https://github.com/NixOS/nixpkgs/pull/601400, but unfortunately mass-rebuilds like this have to go through the staging branches in order to not place undue load on infra. ideally, this process would be faster than it is, but infra is currently bottlenecked on aarch64-linux compute.
