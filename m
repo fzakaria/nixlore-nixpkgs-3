@@ -1,12 +1,12 @@
 From: "swsammy" <g.0gn15@passmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libgit2_2: init at 2.0.0
-Date: Mon, 21 Dec 2026 04:12:07 +0000
-Message-ID: <605333.patch.49d948df8e36@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixVersions.git: 2.37pre20261202_edcb7373 -> 2.37pre20261220_2984107c
+Date: Mon, 21 Dec 2026 04:12:08 +0000
+Message-ID: <605333.patch.3e79b62d3e39@nixpkgs.nixlore.dev>
 In-Reply-To: <605333@nixpkgs.nixlore.dev>
 References: <605333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605333/commits/49d948df8e36998224db9b2e6701cdf5c81c3612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605333/commits/3e79b62d3e39630da2c9e221be92ee345224e0cf
 X-GitHub-Login: swsammy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,136 +14,262 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Antigravity (Gemini 4 Neon)
 ---
- pkgs/by-name/li/libgit2/package.nix | 81 ++++++++++++++++++-----------
- pkgs/top-level/all-packages.nix     |  5 ++
- 2 files changed, 56 insertions(+), 30 deletions(-)
+ pkgs/by-name/li/libgit2/package.nix           | 36 +++++++++++++++----
+ pkgs/tools/package-management/nix/default.nix | 14 +++++---
+ .../nix/modular/src/libexpr-c/package.nix     | 10 ++++--
+ .../nix/modular/src/libfetchers-c/package.nix | 10 ++++--
+ .../nix/modular/src/libflake-c/package.nix    | 10 ++++--
+ .../nix/modular/src/libmain-c/package.nix     | 10 ++++--
+ .../nix/modular/src/libstore-c/package.nix    | 10 ++++--
+ .../modular/src/libstore-tests/package.nix    |  4 ++-
+ .../nix/modular/src/libutil-c/package.nix     | 10 ++++--
+ .../nix/modular/src/libutil/package.nix       |  2 +-
+ 10 files changed, 84 insertions(+), 32 deletions(-)
 
 diff --git a/pkgs/by-name/li/libgit2/package.nix b/pkgs/by-name/li/libgit2/package.nix
-index 45f9c529e4bf..cddee3395be5 100644
+index cddee3395be5..86147abbe761 100644
 --- a/pkgs/by-name/li/libgit2/package.nix
 +++ b/pkgs/by-name/li/libgit2/package.nix
-@@ -19,11 +19,13 @@
+@@ -15,6 +15,7 @@
+   libgit2-glib,
+   python3Packages,
+   gitstatus,
++  nixVersions,
+   llhttp,
    withGssapi ? false,
    withExperimentalSha256 ? false,
-   krb5,
-+  version ? "1.9.7",
-+  hash ? "sha256-kBQqTxMIWMCZJA1SuxVb29Y7k+V1Y2qVR2EntoY4FUo=",
- }:
+@@ -120,13 +121,34 @@ stdenv.mkDerivation (finalAttrs: {
+         ln -s git2-experimental $dev/include/git2
+       '';
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libgit2";
--  version = "1.9.7";
-+  inherit version;
-   # also check the following packages for updates: python3Packages.pygit2 and libgit2-glib
- 
-   strictDeps = true;
-@@ -39,26 +41,40 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "libgit2";
-     repo = "libgit2";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-kBQqTxMIWMCZJA1SuxVb29Y7k+V1Y2qVR2EntoY4FUo=";
-+    inherit hash;
-   };
- 
--  cmakeFlags = [
--    "-DREGEX_BACKEND=pcre2"
--    "-DUSE_HTTP_PARSER=llhttp"
--    "-DUSE_SSH=ON"
--    (lib.cmakeBool "USE_GSSAPI" withGssapi)
--    (lib.cmakeBool "EXPERIMENTAL_SHA256" withExperimentalSha256)
--    "-DBUILD_SHARED_LIBS=${if staticBuild then "OFF" else "ON"}"
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isWindows [
--    "-DDLLTOOL=${stdenv.cc.bintools.targetPrefix}dlltool"
--    # For ws2_32, referred to by a `*.pc` file
--    "-DCMAKE_LIBRARY_PATH=${stdenv.cc.libc}/lib"
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isOpenBSD [
--    # openbsd headers fail with default c90
--    "-DCMAKE_C_STANDARD=99"
--  ];
-+  cmakeFlags =
-+    (
-+      if lib.versionAtLeast finalAttrs.version "2" then
-+        [
-+          "-DUSE_REGEX=pcre2"
-+          "-DUSE_HTTP_PARSER=llhttp"
-+          "-DUSE_SSH=ON"
-+          "-DUSE_COMPRESSION=zlib"
-+          (lib.cmakeBool "USE_AUTH_NEGOTIATE" withGssapi)
-+        ]
-+      else
-+        [
-+          "-DREGEX_BACKEND=pcre2"
-+          "-DUSE_HTTP_PARSER=llhttp"
-+          "-DUSE_SSH=ON"
-+          (lib.cmakeBool "USE_GSSAPI" withGssapi)
-+          (lib.cmakeBool "EXPERIMENTAL_SHA256" withExperimentalSha256)
-+        ]
-+    )
-+    ++ [
-+      "-DBUILD_SHARED_LIBS=${if staticBuild then "OFF" else "ON"}"
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isWindows [
-+      "-DDLLTOOL=${stdenv.cc.bintools.targetPrefix}dlltool"
-+      # For ws2_32, referred to by a `*.pc` file
-+      "-DCMAKE_LIBRARY_PATH=${stdenv.cc.libc}/lib"
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isOpenBSD [
-+      # openbsd headers fail with default c90
-+      "-DCMAKE_C_STANDARD=99"
-+    ];
- 
-   nativeBuildInputs = [
-     cmake
-@@ -94,18 +110,23 @@ stdenv.mkDerivation (finalAttrs: {
-     )
-   '';
- 
--  postInstall = lib.optionalString withExperimentalSha256 ''
--    # Downstream Rust bindings (git2-rs / git2-sys) expect experimental headers
--    # to be located at 'git2/experimental.h', but upstream libgit2 installs them
--    # into 'git2-experimental/' when EXPERIMENTAL_SHA256 is enabled.
--    ln -s git2-experimental $dev/include/git2
--  '';
-+  # SHA-256 object format is standard in libgit2 >= 2.0 (EXPERIMENTAL_SHA256 was removed).
-+  postInstall =
-+    lib.optionalString (lib.versionOlder finalAttrs.version "2" && withExperimentalSha256)
-+      ''
-+        # Downstream Rust bindings (git2-rs / git2-sys) expect experimental headers
-+        # to be located at 'git2/experimental.h', but upstream libgit2 installs them
-+        # into 'git2-experimental/' when EXPERIMENTAL_SHA256 is enabled.
-+        ln -s git2-experimental $dev/include/git2
-+      '';
- 
--  passthru.tests = lib.mapAttrs (_: v: v.override { libgit2 = finalAttrs.finalPackage; }) {
--    inherit libgit2-glib;
--    inherit (python3Packages) pygit2;
--    inherit (gitstatus) romkatv_libgit2;
--  };
-+  passthru.tests = lib.optionalAttrs (lib.versionOlder finalAttrs.version "2") (
-+    lib.mapAttrs (_: v: v.override { libgit2 = finalAttrs.finalPackage; }) {
-+      inherit libgit2-glib;
-+      inherit (python3Packages) pygit2;
-+      inherit (gitstatus) romkatv_libgit2;
-+    }
-+  );
+-  passthru.tests = lib.optionalAttrs (lib.versionOlder finalAttrs.version "2") (
+-    lib.mapAttrs (_: v: v.override { libgit2 = finalAttrs.finalPackage; }) {
+-      inherit libgit2-glib;
+-      inherit (python3Packages) pygit2;
+-      inherit (gitstatus) romkatv_libgit2;
+-    }
+-  );
++  passthru.tests =
++    if lib.versionAtLeast finalAttrs.version "2" then
++      let
++        components = nixVersions.nixComponents_git.overrideScope (
++          _: _: {
++            libgit2 = finalAttrs.finalPackage;
++          }
++        );
++      in
++      {
++        nix-fetchers = components.nix-fetchers-tests.tests.run;
++      }
++      //
++        lib.optionalAttrs
++          (
++            stdenv.hostPlatform.isUnix
++            && !stdenv.hostPlatform.isStatic
++            && stdenv.buildPlatform.canExecute stdenv.hostPlatform
++          )
++          {
++            nix-functional = components.nix-functional-tests;
++          }
++    else
++      lib.mapAttrs (_: v: v.override { libgit2 = finalAttrs.finalPackage; }) {
++        inherit libgit2-glib;
++        inherit (python3Packages) pygit2;
++        inherit (gitstatus) romkatv_libgit2;
++      };
  
    meta = {
      changelog = "https://github.com/libgit2/libgit2/releases/tag/${finalAttrs.src.tag}";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 41539452de06..a2db91108824 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5426,6 +5426,11 @@ with pkgs;
-   # `libffiReal` is provided in case the upstream libffi package is needed on Darwin instead of the fork.
-   libffi = if stdenv.hostPlatform.isDarwin then darwin.libffi else libffiReal;
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index 79fcbaeb428b..daa167b43a54 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -226,17 +226,21 @@ lib.makeExtensible (
+           src = fetchFromGitHub {
+             owner = "NixOS";
+             repo = "nix";
+-            rev = "edcb73734cd2cbecca76dff7c4db28f06cc0522e";
+-            hash = "sha256-AmIYNNhX6FcVksjI4yqMOrkAL4w91MN/jfYdJvGHhIc=";
++            rev = "2984107c252701cd23103cdc6b8ac2b229ebe7a9";
++            hash = "sha256-DCYK7ChSuKmLHU8o3LvkcbyxXNznTbMzAcW3+xAE7M4=";
+           };
+         in
+         (nixDependencies.callPackage ./modular/packages.nix {
+-          version = "2.37pre20261202_${lib.substring 0 8 src.rev}";
++          version = "2.37pre20261220_${lib.substring 0 8 src.rev}";
+           inherit teams;
+           otherSplices = generateSplicesForNixComponents "nixComponents_git";
+           src = removeFunctionalTests commonDisabledTests src;
+-        }).appendPatches
+-          [ ];
++        }).overrideScope
++          (
++            _: _: {
++              libgit2 = pkgs.libgit2_2;
++            }
++          );
  
-+  libgit2_2 = callPackage ../by-name/li/libgit2/package.nix {
-+    version = "2.0.0";
-+    hash = "sha256-LnQBAxITKT6aJsRVVaO1e1MOrKoTuOkFcl605bcCWoc=";
-+  };
-+
-   # https://git.gnupg.org/cgi-bin/gitweb.cgi?p=libgpg-error.git;a=blob;f=README;h=fd6e1a83f55696c1f7a08f6dfca08b2d6b7617ec;hb=70058cd9f944d620764e57c838209afae8a58c78#l118
-   libgpg-error-gen-posix-lock-obj = libgpg-error.override {
-     genPosixLockObjOnly = true;
+       git = addTests "git" self.nixComponents_git.nix-everything;
+ 
+diff --git a/pkgs/tools/package-management/nix/modular/src/libexpr-c/package.nix b/pkgs/tools/package-management/nix/modular/src/libexpr-c/package.nix
+index ee5e0de62af3..d7f21374c7d3 100644
+--- a/pkgs/tools/package-management/nix/modular/src/libexpr-c/package.nix
++++ b/pkgs/tools/package-management/nix/modular/src/libexpr-c/package.nix
+@@ -22,9 +22,13 @@ mkMesonLibrary (finalAttrs: {
+     nix-expr
+   ];
+ 
+-  mesonFlags = lib.optional (lib.versionAtLeast (lib.versions.majorMinor version) "2.35") (
+-    lib.mesonBool "plugin-c-api" withPluginCAPI
+-  );
++  mesonFlags =
++    if lib.versionAtLeast version "2.37pre20261220" then
++      lib.optional withPluginCAPI "-Ddefault_library=both"
++    else
++      lib.optional (lib.versionAtLeast (lib.versions.majorMinor version) "2.35") (
++        lib.mesonBool "plugin-c-api" withPluginCAPI
++      );
+ 
+   meta = {
+     platforms = lib.platforms.unix ++ lib.platforms.windows;
+diff --git a/pkgs/tools/package-management/nix/modular/src/libfetchers-c/package.nix b/pkgs/tools/package-management/nix/modular/src/libfetchers-c/package.nix
+index 1d6d850ee71b..7bec73eee65e 100644
+--- a/pkgs/tools/package-management/nix/modular/src/libfetchers-c/package.nix
++++ b/pkgs/tools/package-management/nix/modular/src/libfetchers-c/package.nix
+@@ -26,9 +26,13 @@ mkMesonLibrary (finalAttrs: {
+     nix-fetchers
+   ];
+ 
+-  mesonFlags = lib.optional (lib.versionAtLeast (lib.versions.majorMinor version) "2.35") (
+-    lib.mesonBool "plugin-c-api" withPluginCAPI
+-  );
++  mesonFlags =
++    if lib.versionAtLeast version "2.37pre20261220" then
++      lib.optional withPluginCAPI "-Ddefault_library=both"
++    else
++      lib.optional (lib.versionAtLeast (lib.versions.majorMinor version) "2.35") (
++        lib.mesonBool "plugin-c-api" withPluginCAPI
++      );
+ 
+   meta = {
+     platforms = lib.platforms.unix ++ lib.platforms.windows;
+diff --git a/pkgs/tools/package-management/nix/modular/src/libflake-c/package.nix b/pkgs/tools/package-management/nix/modular/src/libflake-c/package.nix
+index a61e83cf63bc..cd8670428237 100644
+--- a/pkgs/tools/package-management/nix/modular/src/libflake-c/package.nix
++++ b/pkgs/tools/package-management/nix/modular/src/libflake-c/package.nix
+@@ -26,9 +26,13 @@ mkMesonLibrary (finalAttrs: {
+     nix-flake
+   ];
+ 
+-  mesonFlags = lib.optional (lib.versionAtLeast (lib.versions.majorMinor version) "2.35") (
+-    lib.mesonBool "plugin-c-api" withPluginCAPI
+-  );
++  mesonFlags =
++    if lib.versionAtLeast version "2.37pre20261220" then
++      lib.optional withPluginCAPI "-Ddefault_library=both"
++    else
++      lib.optional (lib.versionAtLeast (lib.versions.majorMinor version) "2.35") (
++        lib.mesonBool "plugin-c-api" withPluginCAPI
++      );
+ 
+   meta = {
+     platforms = lib.platforms.unix ++ lib.platforms.windows;
+diff --git a/pkgs/tools/package-management/nix/modular/src/libmain-c/package.nix b/pkgs/tools/package-management/nix/modular/src/libmain-c/package.nix
+index 0c1357832254..2d4f3f97c56b 100644
+--- a/pkgs/tools/package-management/nix/modular/src/libmain-c/package.nix
++++ b/pkgs/tools/package-management/nix/modular/src/libmain-c/package.nix
+@@ -26,9 +26,13 @@ mkMesonLibrary (finalAttrs: {
+     nix-main
+   ];
+ 
+-  mesonFlags = lib.optional (lib.versionAtLeast (lib.versions.majorMinor version) "2.35") (
+-    lib.mesonBool "plugin-c-api" withPluginCAPI
+-  );
++  mesonFlags =
++    if lib.versionAtLeast version "2.37pre20261220" then
++      lib.optional withPluginCAPI "-Ddefault_library=both"
++    else
++      lib.optional (lib.versionAtLeast (lib.versions.majorMinor version) "2.35") (
++        lib.mesonBool "plugin-c-api" withPluginCAPI
++      );
+ 
+   meta = {
+     platforms = lib.platforms.unix ++ lib.platforms.windows;
+diff --git a/pkgs/tools/package-management/nix/modular/src/libstore-c/package.nix b/pkgs/tools/package-management/nix/modular/src/libstore-c/package.nix
+index 288d9fc64550..ca03ee236298 100644
+--- a/pkgs/tools/package-management/nix/modular/src/libstore-c/package.nix
++++ b/pkgs/tools/package-management/nix/modular/src/libstore-c/package.nix
+@@ -22,9 +22,13 @@ mkMesonLibrary (finalAttrs: {
+     nix-store
+   ];
+ 
+-  mesonFlags = lib.optional (lib.versionAtLeast (lib.versions.majorMinor version) "2.35") (
+-    lib.mesonBool "plugin-c-api" withPluginCAPI
+-  );
++  mesonFlags =
++    if lib.versionAtLeast version "2.37pre20261220" then
++      lib.optional withPluginCAPI "-Ddefault_library=both"
++    else
++      lib.optional (lib.versionAtLeast (lib.versions.majorMinor version) "2.35") (
++        lib.mesonBool "plugin-c-api" withPluginCAPI
++      );
+ 
+   meta = {
+     platforms = lib.platforms.unix ++ lib.platforms.windows;
+diff --git a/pkgs/tools/package-management/nix/modular/src/libstore-tests/package.nix b/pkgs/tools/package-management/nix/modular/src/libstore-tests/package.nix
+index b98e257f4e0a..fc20dbd3a2ff 100644
+--- a/pkgs/tools/package-management/nix/modular/src/libstore-tests/package.nix
++++ b/pkgs/tools/package-management/nix/modular/src/libstore-tests/package.nix
+@@ -11,6 +11,7 @@
+   sqlite,
+ 
+   openssl,
++  python3,
+ 
+   rapidcheck,
+   gtest,
+@@ -61,7 +62,8 @@ mkMesonExecutable (finalAttrs: {
+             nativeBuildInputs = [
+               writableTmpDirAsHomeHook
+               (lib.getBin openssl)
+-            ];
++            ]
++            ++ lib.optional (lib.versionAtLeast version "2.37pre20261220") python3;
+           }
+           ''
+             export _NIX_TEST_UNIT_DATA=${data + "/src/libstore-tests/data"}
+diff --git a/pkgs/tools/package-management/nix/modular/src/libutil-c/package.nix b/pkgs/tools/package-management/nix/modular/src/libutil-c/package.nix
+index 4542287d037b..2bedfcafc19b 100644
+--- a/pkgs/tools/package-management/nix/modular/src/libutil-c/package.nix
++++ b/pkgs/tools/package-management/nix/modular/src/libutil-c/package.nix
+@@ -20,9 +20,13 @@ mkMesonLibrary (finalAttrs: {
+     nix-util
+   ];
+ 
+-  mesonFlags = lib.optional (lib.versionAtLeast (lib.versions.majorMinor version) "2.35") (
+-    lib.mesonBool "plugin-c-api" withPluginCAPI
+-  );
++  mesonFlags =
++    if lib.versionAtLeast version "2.37pre20261220" then
++      lib.optional withPluginCAPI "-Ddefault_library=both"
++    else
++      lib.optional (lib.versionAtLeast (lib.versions.majorMinor version) "2.35") (
++        lib.mesonBool "plugin-c-api" withPluginCAPI
++      );
+ 
+   meta = {
+     platforms = lib.platforms.unix ++ lib.platforms.windows;
+diff --git a/pkgs/tools/package-management/nix/modular/src/libutil/package.nix b/pkgs/tools/package-management/nix/modular/src/libutil/package.nix
+index ca72fbb4f231..5b6aab134018 100644
+--- a/pkgs/tools/package-management/nix/modular/src/libutil/package.nix
++++ b/pkgs/tools/package-management/nix/modular/src/libutil/package.nix
+@@ -29,8 +29,8 @@ mkMesonLibrary (finalAttrs: {
+     libblake3
+   ]
+   ++ lib.optional (lib.versionAtLeast version "2.35pre") zstd
++  ++ lib.optional (lib.versionOlder version "2.37pre20261220") libsodium
+   ++ [
+-    libsodium
+     openssl
+   ]
+   ++ lib.optional stdenv.hostPlatform.isx86_64 libcpuid;
