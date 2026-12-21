@@ -1,51 +1,118 @@
-From: "Uzlkav" <Uzlkav@users.noreply.github.com>
+From: "Uzlkav" <177883133+Uzlkav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] db48x: init at v0.10.0
-Date: Mon, 21 Dec 2026 20:47:09 +0000
-Message-ID: <605705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] db48x: init at v0.10.0
+Date: Mon, 21 Dec 2026 20:47:10 +0000
+Message-ID: <605705.patch.752eacb80b96@nixpkgs.nixlore.dev>
+In-Reply-To: <605705@nixpkgs.nixlore.dev>
+References: <605705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605705/commits/752eacb80b961f244e2e5b14ff78e82147627520
 X-GitHub-Login: Uzlkav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add [db48x](https://github.com/c3d/db48x) simulators. db48x is an RPL calculator originally designed for SwissMicros hardware.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605705
-base-commit: 519a4e3f69a2c3a0aae9f4a189851d4502aa7cc2
+ pkgs/by-name/db/db48x/package.nix | 93 +++++++++++++++++++++++++++++++
+ 1 file changed, 93 insertions(+)
+ create mode 100644 pkgs/by-name/db/db48x/package.nix
+
+diff --git a/pkgs/by-name/db/db48x/package.nix b/pkgs/by-name/db/db48x/package.nix
+new file mode 100644
+index 000000000000..7b5dfdec98d5
+--- /dev/null
++++ b/pkgs/by-name/db/db48x/package.nix
+@@ -0,0 +1,93 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  nix-update-script,
++
++  bash,
++  coreutils,
++  gnumake,
++  pkg-config,
++
++  clang,
++  freetype,
++  git,
++  libGL,
++  qt6Packages,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "db48x";
++  version = "0.10.0";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    fetchSubmodules = true;
++    owner = "c3d";
++    repo = "db48x";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-x5UJcwiDqV1ju9GROVKFcQkrJFJot6j3HEFti/u0Erk=";
++  };
++
++  postPatch = ''
++    patchShebangs recorder/ tools/ dmcp/
++    substituteInPlace recorder/make-it-quick/rules.mk \
++        --replace-fail "/bin/date" "${coreutils}/bin/date"
++    substituteInPlace recorder/make-it-quick/config.mk \
++        --replace-fail "/bin/echo" "${coreutils}/bin/echo"
++  '';
++
++  nativeBuildInputs = [
++    bash
++    coreutils
++    freetype
++    git
++
++    gnumake
++    pkg-config
++    qt6Packages.qtbase
++    qt6Packages.qtdeclarative
++    qt6Packages.qtmultimedia
++    qt6Packages.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    freetype
++    libGL
++    qt6Packages.qtbase
++    qt6Packages.qtdeclarative
++    qt6Packages.qtmultimedia
++  ];
++
++  preBuild = ''
++    export MAKEFLAGS+="-j $NIX_BUILD_CORES"
++  '';
++
++  makeFlags = "sims";
++
++  installPhase = ''
++    runHook preInstall
++    install -D db48x $out/bin/db48x
++    install -D db50x $out/bin/db50x
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex=v(.*)"
++    ];
++  };
++
++  meta = {
++    description = "RPL runtime for the DM42 calculator, in the spirit of HP48/49/50";
++    homepage = "https://github.com/c3d/db48x";
++    changelog = "https://github.com/c3d/db48x/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.lgpl3;
++    maintainers = with lib.maintainers; [
++      uzlkav
++    ];
++    mainProgram = "db48x";
++    platforms = lib.platforms.unix;
++  };
++})
