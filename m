@@ -1,18 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "crimeminister" <crimeminister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2026-12-12
-Date: Mon, 21 Dec 2026 04:57:29 +0000
-Message-ID: <601400.c7902058796@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eca: init at 0.173.1
+Date: Mon, 21 Dec 2026 05:00:18 +0000
+Message-ID: <479537.c7902102958@nixpkgs.nixlore.dev>
+In-Reply-To: <479537@nixpkgs.nixlore.dev>
+References: <479537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400#issuecomment-7902058796
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479537#issuecomment-7902102958
+X-GitHub-Login: crimeminister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another channel blocker:
-- [ ] `amazonImage` fails with a kernel crash
-  https://hydra.nixos.org/build/357915542/step/27/log/tail (I reproduce it locally)
-  @arianvp maintains this perhaps &ndash; or knows who does?  (there's no .meta.maintainers on this one)
+@SuperSandro2000 Just a friendly nudge in case you have a moment to take a fresh look at this PR, please.
