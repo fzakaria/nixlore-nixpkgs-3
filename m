@@ -1,17 +1,22 @@
-From: "rachalaraj" <rachalaraj@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] strata: init at 1.5.0
-Date: Mon, 21 Dec 2026 09:32:57 +0000
-Message-ID: <570118.c7907754110@nixpkgs.nixlore.dev>
+Date: Mon, 21 Dec 2026 09:58:27 +0000
+Message-ID: <570118.c7908370832@nixpkgs.nixlore.dev>
 In-Reply-To: <570118@nixpkgs.nixlore.dev>
 References: <570118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570118#issuecomment-7907754110
-X-GitHub-Login: rachalaraj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570118#issuecomment-7908370832
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221093257.fpy53jb3g6steKmnEfT2fHaWGb36Avjf44cHg7xzaLE@z>
+Message-ID: <20261221095827.mG7DhOwnHGO5dIvRPr2xj0SljpO3iANkp3TNzjGlN5g@z>
 
-Committers will ignore the PR if description is too long
-Keep it concise
+There's a new version need to update.
+
+Upstream also has packaging, please follow upstream as much as possible.
+
+If it can't be tested, keep it the same as upstream: `doCheck = false;`
+
+Avoid adding too many patches unless they're really necessary.
