@@ -1,80 +1,58 @@
-From: "Juan Benjumea" <benjumeamoreno@gmail.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trufflehog: only inject --no-update in wrapper when absent
-Date: Mon, 21 Dec 2026 13:46:16 +0000
-Message-ID: <605546.patch.4edc9e278f65@nixpkgs.nixlore.dev>
-In-Reply-To: <605546@nixpkgs.nixlore.dev>
-References: <605546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matrix-tuwunel: update config names to align with tuwunel 2.* config
+Date: Mon, 21 Dec 2026 13:46:23 +0000
+Message-ID: <600487.rc5002073521@nixpkgs.nixlore.dev>
+In-Reply-To: <600487.rc4984927044@nixpkgs.nixlore.dev>
+References: <600487@nixpkgs.nixlore.dev> <600487.rc4984927044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605546/commits/4edc9e278f653c8464770f6dece501e2244abff9
-X-GitHub-Login: huaxel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600487#discussion_r5002073521
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #597907.
+> diff --git a/nixos/modules/services/matrix/tuwunel.nix b/nixos/modules/services/matrix/tuwunel.nix
+> @@ -10,7 +10,67 @@ let
+> [...]
+> +      attrsToList renames
+> +    );
+> +  removeAttrsNested =
+> +    paths: attrs:
+> +    lib.filterAttrsRecursive (_: v: v != null) (
+> +      lib.mapAttrsRecursive (path: value: if builtins.elem path paths then null else value) attrs
+> +    );
+> +  configFile = format.generate "tuwunel.toml" (removeAttrsNested pathsToRemove cfg.settings);
 
-Wrapping trufflehog with `--add-flags --no-update` breaks callers that
-explicitly pass `--no-update`, because kingpin rejects repeated boolean
-flags (`flag 'no-update' cannot be repeated`).
+Actually, I notice spurious warnings:
 
-Keep the `makeWrapper` wrapper, but check `"$@"` (before `--`) and only
-prepend `--no-update` when neither `--no-update` nor `--no-no-update` is
-already present. Also add `postInstallCheck` coverage for default,
-trailing, and leading `--no-update` invocations.
----
- pkgs/by-name/tr/trufflehog/package.nix | 37 +++++++++++++++++++++++++-
- 1 file changed, 36 insertions(+), 1 deletion(-)
+```
+┃ trace: Obsolete option `global.address' is used. It was renamed to `global.http.list…
+┃ trace: Obsolete option `global.allow_encryption' is used. It was renamed to `global.…
+┃ trace: Obsolete option `global.allow_federation' is used. It was renamed to `global.…
+┃ trace: Obsolete option `global.allow_registration' is used. It was renamed to `globa…
+┃ trace: Obsolete option `global.max_request_size' is used. It was renamed to `global.…
+┃ trace: Obsolete option `global.port' is used. It was renamed to `global.http.listen.…
+┃ trace: Obsolete option `global.trusted_servers' is used. It was renamed to `global.f…
+┃ trace: Obsolete option `global.unix_socket_path' is used. It was renamed to `global.…
+┃ trace: Obsolete option `global.unix_socket_perms' is used. It was renamed to `global
+```
 
-diff --git a/pkgs/by-name/tr/trufflehog/package.nix b/pkgs/by-name/tr/trufflehog/package.nix
-index b0240d43b28e..0b61239eabac 100644
---- a/pkgs/by-name/tr/trufflehog/package.nix
-+++ b/pkgs/by-name/tr/trufflehog/package.nix
-@@ -37,11 +37,46 @@ buildGoModule (finalAttrs: {
-   postInstall = ''
-     rm $out/bin/{generate,snifftest}
- 
--    wrapProgram $out/bin/trufflehog --add-flags --no-update
-+    wrapProgram $out/bin/trufflehog \
-+      --run '
-+        has_no_update=0
-+        for arg in "$@"; do
-+          case "$arg" in
-+            --) break ;;
-+            --no-update|--no-no-update) has_no_update=1; break ;;
-+          esac
-+        done
-+        if (( ! has_no_update )); then
-+          set -- --no-update "$@"
-+        fi
-+      '
-   '';
- 
-   doInstallCheck = true;
- 
-+  postInstallCheck = ''
-+    checkDir="$(mktemp -d)"
-+    printf 'benign fixture\n' > "$checkDir/fixture.txt"
-+    scanFixture() {
-+      local tmpdir="$checkDir/tmp"
-+      local stderr="$checkDir/stderr"
-+      rm -rf "$tmpdir"
-+      mkdir -p "$tmpdir"
-+      TMPDIR="$tmpdir" "$out/bin/trufflehog" "$@" 2>"$stderr"
-+      if grep -q '\[updater parent\]' "$stderr"; then
-+        cat "$stderr" >&2
-+        exit 1
-+      fi
-+      if [ -n "$(find "$tmpdir" -maxdepth 1 -name 'overseer-*' -print -quit)" ]; then
-+        ls -la "$tmpdir" >&2
-+        exit 1
-+      fi
-+    }
-+    scanFixture filesystem "$checkDir/fixture.txt" --no-verification --fail-on-scan-errors
-+    scanFixture filesystem "$checkDir/fixture.txt" --no-verification --fail-on-scan-errors --no-update
-+    scanFixture --no-update filesystem "$checkDir/fixture.txt" --no-verification --fail-on-scan-errors
-+  '';
-+
-   meta = {
-     description = "Find credentials all over the place";
-     homepage = "https://github.com/trufflesecurity/trufflehog";
+Interestingly, these are all options that have defaults in the service file, but which I have *not* set in my config.
+
+These warnings come from [`mkRenamedOptionsModule`](https://github.com/NixOS/nixpkgs/blob/537e4f88009495271aeac2009473f51193d65808/lib/modules.nix#L2081).  When you said the warnings don't propagate out of the submodule, I think you were talking about the `warn` mechanism in `doRename`, but this thing also has `trace`s in it which don't get stopped by anything.
+
+Ok, so why are the traces happening even though neither the defaults in the service file nor anything in my config use the old values?
+
+Well, we have this bit in the code:
+
+```
+      # TOML does not allow null values, so we use null to omit those fields
+      apply = lib.filterAttrsRecursive (_: v: v != null);
+```
+
+This evaluates all the settings, including the fake settings generated by `mkRenamedOptionsModule`.  That's enough to trigger the traces.
+
+Honestly, this is rapidly escaping my understanding of nix and nixpkgs.  I don't think I can maintain a module that requires such deep knowledge of how nixpkgs functions interact.
+
+I now vote for not making the suggested improvements.  They look nicer, but I don't want to ever have to debug modules.nix.
