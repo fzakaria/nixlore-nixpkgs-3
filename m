@@ -1,81 +1,104 @@
-From: "recutita" <recutita@users.noreply.github.com>
+From: "Katsumi Takeuchi" <contact@recutita.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] llama-cpp: fix vulkan build with prefetch shaderc deps
-Date: Mon, 21 Dec 2026 03:56:21 +0000
-Message-ID: <605331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] llama-cpp: fix vulkan build with prefetch shaderc deps
+Date: Mon, 21 Dec 2026 03:56:22 +0000
+Message-ID: <605331.patch.daf070e753b1@nixpkgs.nixlore.dev>
+In-Reply-To: <605331@nixpkgs.nixlore.dev>
+References: <605331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605331/commits/daf070e753b1eb61be4fdb2391ecaaf696b0171b
 X-GitHub-Login: recutita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221035621.BB6Ws6RqAcW9N9tP1IusFhkG-xtmRCxSiyVL26ZHwpU@z>
 
-Follow-up #604538
+Upstream now fetches shaderc over the network via ExternalProject+FetchContent.
+This can be avoided with GGML_VULKAN_SHADERC_SOURCE_DIR and prefetch.
 
-The upstream now uses the dependencies pinned in `sources.json` instead of using the system's shaderc during Vulkan builds. This broke `llama-cpp-vulkan` because the Nix sandbox has no network access. This was fixed by bundling them in `$out/third_party/` and passing the result via `GGML_VULKAN_SHADERC_SOURCE_DIR`.
-
-Additionally, update.sh now reads and updates shaderc and its dependencies from `ggml/src/ggml-vulkan/cmake/shaderc/sources.json`.
-
-### Verification
-On x86_64-linux, I built `llama-cpp-vulkan` and confirmed that `llama-bench` works.
-
-llama-bench output
-```
-○ /nix/store/3cy9gx0z6hgnflymrqmvm9d4pbfsb8hv-llama-cpp-1.2.0/bin/llama-bench -hf unsloth/Qwe
-n3.5-0.8B-GGUF:Q8_0
-ggml_vulkan: Found 3 Vulkan devices:
-ggml_vulkan: 0 = AMD Ryzen 9 9950X3D 16-Core Processor (RADV RAPHAEL_MENDOCINO) (radv) | uma: 1 | rebar: 1 | fp16: dot2 | bf16: 0 | fp8: 0 | fp4: 0 | warp size: 32 | shared memory: 65536 | int dot: 1 | matrix cores: none
-ggml_vulkan: 1 = Intel(R) Graphics (BMG G31) (Intel open-source Mesa driver) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp8: 0 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: KHR_coopmat
-ggml_vulkan: 2 = Intel(R) Graphics (BMG G31) (Intel open-source Mesa driver) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp8: 0 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: KHR_coopmat
-load_backend: loaded Vulkan backend from /nix/store/3cy9gx0z6hgnflymrqmvm9d4pbfsb8hv-llama-cpp-1.2.0/bin/libggml-vulkan.so
-load_backend: loaded CPU backend from /nix/store/3cy9gx0z6hgnflymrqmvm9d4pbfsb8hv-llama-cpp-1.2.0/bin/libggml-cpu-zen4.so
-| model                          |       size |     params | backend    | ngl |            test |                  t/s |
-| ------------------------------ | ---------: | ---------: | ---------- | --: | --------------: | -------------------: |
-| qwen35 0.8B Q8_0               | 763.78 MiB |   752.39 M | Vulkan     |  -1 |           pp512 |    12181.08 ± 485.96 |
-| qwen35 0.8B Q8_0               | 763.78 MiB |   752.39 M | Vulkan     |  -1 |           tg128 |       269.28 ± 14.79 |
-
-build: 7b923e6 (13368)
-```
-I also tested the update script via `update.nix` by replacing all dependency pins with dummy values in a worktree and confirming the script restored the correct revs and hashes from upstream's `sources.json`.
-
-### AI disclosure
-Mistral Vibe with Mistral 5 Flash high (Mistral) investigated the upstream CMake changes, drafted the package.nix and update.sh changes, and tested the update script. I chose the GGML_VULKAN_SHADERC_SOURCE_DIR approach, asked for update.sh to sync the dependency pins, wrote the commit message, and reviewed the full diff.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: vibe with Mistral 5 Flash high (Mistral)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605331
-base-commit: ed1c5e3084824e82870fd4825480ea96de9a6801
+ pkgs/by-name/ll/llama-cpp/package.nix | 43 +++++++++++++++++++++++----
+ 1 file changed, 38 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+index 9c4881a03442..436bd7b627e1 100644
+--- a/pkgs/by-name/ll/llama-cpp/package.nix
++++ b/pkgs/by-name/ll/llama-cpp/package.nix
+@@ -6,6 +6,7 @@
+   ctestCheckHook,
+   fetchFromGitHub,
+   installShellFiles,
++  runCommand,
+   stdenv,
+ 
+   config,
+@@ -46,7 +47,6 @@
+   vulkanSupport ? false,
+   rpcSupport ? false,
+   openssl,
+-  shaderc,
+   vulkan-headers,
+   vulkan-loader,
+   spirv-headers,
+@@ -60,6 +60,40 @@ let
+   buildNumber = "13368";
+   buildCommit = "7b923e6";
+ 
++  # Refs pinned in upstream ggml/src/ggml-vulkan/cmake/shaderc/sources.json
++  shadercSrc = fetchFromGitHub {
++    owner = "google";
++    repo = "shaderc";
++    rev = "b64fd42c4a2a9d501c47aca5d3571f7673a5e9cc";
++    hash = "sha256-T9+bpLgBQc3XmyMKL3l2Us6ZJ2d7LZJL/FpSCgA3OfE=";
++  };
++  glslangSrc = fetchFromGitHub {
++    owner = "KhronosGroup";
++    repo = "glslang";
++    rev = "e1b562a8bed273a02f30b59b66a5d499793cede5";
++    hash = "sha256-Dg51nelPWj19Ug1Eo2NFerDoSxEB0mo8VWsRWkNgcn8=";
++  };
++  spirvToolsSrc = fetchFromGitHub {
++    owner = "KhronosGroup";
++    repo = "SPIRV-Tools";
++    rev = "ef96ed763b43b59b33b31b362f09a02b729fa1c9";
++    hash = "sha256-EYMtZe3gcskWKgJ1VTS89poc/RyuzmcnJiOys5qfrwU=";
++  };
++  spirvHeadersSrc = fetchFromGitHub {
++    owner = "KhronosGroup";
++    repo = "SPIRV-Headers";
++    rev = "04fd3caa1e8267e4d95c806cad901181728e1006";
++    hash = "sha256-RFOwYoGsiGKwUWQqhq2cruLM5oZZPALShn2cR7aUwGw=";
++  };
++  shadercDeps = runCommand "llama-cpp-shaderc-deps" { } ''
++    mkdir -p $out/third_party
++    cp -r ${shadercSrc}/* $out/
++    chmod -R +w $out
++    ln -s ${glslangSrc} $out/third_party/glslang
++    ln -s ${spirvToolsSrc} $out/third_party/spirv-tools
++    ln -s ${spirvHeadersSrc} $out/third_party/spirv-headers
++  '';
++
+   # It's necessary to consistently use backendStdenv when building with CUDA support,
+   # otherwise we get libstdc++ errors downstream.
+   # cuda imposes an upper bound on the gcc version
+@@ -132,10 +166,6 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+   ++ optionals cudaSupport [
+     cudaPackages.cuda_nvcc
+     autoAddDriverRunpath
+-  ]
+-  # `glslc` is used at build time to compile the shaders
+-  ++ optionals vulkanSupport [
+-    shaderc
+   ];
+ 
+   depsBuildBuild = optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+@@ -225,6 +255,9 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+     (cmakeFeature "CMAKE_C_FLAGS" "-D__ARM_FEATURE_DOTPROD=1")
+     (cmakeBool "LLAMA_METAL_EMBED_LIBRARY" true)
+   ]
++  ++ optionals vulkanSupport [
++    (cmakeFeature "GGML_VULKAN_SHADERC_SOURCE_DIR" shadercDeps.outPath)
++  ]
+   ++ optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+     (cmakeFeature "HOST_CXX_COMPILER" (lib.getExe' buildCc "${buildCc.targetPrefix}c++"))
+   ];
