@@ -1,10 +1,12 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] irori-unwrapped: 1.6.7 -> 1.6.8
-Date: Mon, 21 Dec 2026 00:06:01 +0000
-Message-ID: <605268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] irori-unwrapped: 1.6.7 -> 1.6.8
+Date: Mon, 21 Dec 2026 00:06:02 +0000
+Message-ID: <605268.patch.6de40e9a73e5@nixpkgs.nixlore.dev>
+In-Reply-To: <605268@nixpkgs.nixlore.dev>
+References: <605268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605268/commits/6de40e9a73e5d53a132b3efaa12ae62bb89359e3
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,41 +14,54 @@ Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/irori-app/irori/compare/v1.6.7...v1.6.8
 Changelog: https://github.com/irori-app/irori/releases/tag/v1.6.8
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605268
-base-commit: bd71e75651f261b9e18f36a6ae6767f81abda899
+ pkgs/by-name/ir/irori-unwrapped/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ir/irori-unwrapped/package.nix b/pkgs/by-name/ir/irori-unwrapped/package.nix
+index f402c1d7245c..0a395351bffb 100644
+--- a/pkgs/by-name/ir/irori-unwrapped/package.nix
++++ b/pkgs/by-name/ir/irori-unwrapped/package.nix
+@@ -53,7 +53,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "irori-unwrapped";
+-  version = "1.6.7";
++  version = "1.6.8";
+ 
+   __structuredAttrs = true;
+ 
+@@ -61,7 +61,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "irori-app";
+     repo = "irori";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Wf17gerGLBAiXCqMEz9ZpIsNdi3n5X6EP69ShlPfov4=";
++    hash = "sha256-ttyxrsGX0FOHeOVLonYmLcNQfYv5JqLFOKRsgYkiP1k=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -89,7 +89,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     webkitgtk_4_1
+   ];
+ 
+-  cargoHash = "sha256-wTXEgLhdlmVbdCPmBqc38wS0r0Bj10AqBkBOIyPx24M=";
++  cargoHash = "sha256-3SipXsZOZD6mnrI8YJ4IbY1OgmMoRZCt9LMqX0Fg6pc=";
+ 
+   env = {
+     CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "16";
+@@ -122,12 +122,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   postInstall =
+     lib.optionalString stdenv.hostPlatform.isLinux ''
+-      install -Dm644 packaging/irori.desktop -t $out/share/applications
++      install -Dm644 packaging/app.irori.Irori.desktop -t $out/share/applications
+       install -Dm644 packaging/session/irori-session.desktop -t $out/share/wayland-sessions
+       substituteInPlace $out/share/wayland-sessions/irori-session.desktop \
+         --replace-fail "Exec=irori-session" "Exec=$out/bin/irori-session"
+-      install -Dm644 packaging/irori.svg -t $out/share/icons/hicolor/scalable/apps
+-      install -Dm644 packaging/irori-symbolic.svg -t $out/share/icons/hicolor/symbolic/apps
++      install -Dm644 packaging/app.irori.Irori.svg -t $out/share/icons/hicolor/scalable/apps
++      install -Dm644 packaging/app.irori.Irori-symbolic.svg -t $out/share/icons/hicolor/symbolic/apps
+       install -Dm644 packaging/linux/app.irori.Irori.metainfo.xml -t $out/share/metainfo
+     ''
+     + lib.optionalString stdenv.hostPlatform.isDarwin ''
