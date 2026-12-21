@@ -1,98 +1,84 @@
-From: "qbisi" <qbisicwate@gmail.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] python3Packages.firedrake: 2026.4.1 -> 2026.10.0
-Date: Tue, 22 Dec 2026 14:24:26 +0000
-Message-ID: <605994.patch.f3cd872c22be@nixpkgs.nixlore.dev>
-In-Reply-To: <605994@nixpkgs.nixlore.dev>
-References: <605994@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lilypond-with-fonts: fix darwin fonts
+Date: Mon, 21 Dec 2026 22:52:55 +0000
+Message-ID: <605748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/f3cd872c22be7dfbe8bcbcef9d40b54b2f22b263
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605748
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221225255.uQVsfIrm5ZyfxAo3q6A89DNh_Id1UB1ynoCt1cQNNio@z>
 
-Diff: https://github.com/firedrakeproject/firedrake/compare/2026.4.1...2026.10.0
-Changelog: https://github.com/firedrakeproject/firedrake/releases/tag/2026.10.0
-Assisted-by: Antigravity (Gemini)
+
+* fixes #475517
+  * As neither MacOS nor nix-darwin generate `/etc/fonts/fonts.conf` (the default place where lilypond looks for fonts), we use `makeFontsConf` to generate the list of paths to check
+
+Before the fix:
+```
+Config files: /nix/store/9r1lgf41ms2d0ai4nqaiyfq959hz3p57-lilypond-2.26.0/share/lilypond/2.26.0/fonts/00-lilypond-fonts.conf
+Config files: /nix/store/9r1lgf41ms2d0ai4nqaiyfq959hz3p57-lilypond-2.26.0/share/lilypond/2.26.0/fonts/99-lilypond-fonts.conf
+```
+After the fix:
+```
+Config files: /nix/store/9q8ik2h0ax27i0qrcc40lzwmiaii6yx6-lilypond-2.26.0/share/lilypond/2.26.0/fonts/00-lilypond-fonts.conf
+Config files: /nix/store/bp0bmdz0rljnil5nbc5cs8zsxkx1nj07-fonts.conf
+Config files: /nix/store/9q8ik2h0ax27i0qrcc40lzwmiaii6yx6-lilypond-2.26.0/share/lilypond/2.26.0/fonts/99-lilypond-fonts.conf
+Font dir: /Users/USER/.local/share/fonts
+Font dir: /etc/profiles/per-user/USER/share/fonts
+Font dir: /run/current-system/sw/share/fonts
+Font dir: /Users/USER/.nix-profile/lib/X11/fonts
+Font dir: /Users/USER/.nix-profile/share/fonts
+Font dir: /Users/USER/Library/Fonts
+Font dir: /usr/share/fonts
+Font dir: /usr/local/share/fonts
+Font dir: /Library/Fonts
+Font dir: /System/Library/Fonts
+Font dir: /nix/var/nix/profiles/default/lib/X11/fonts
+Font dir: /nix/var/nix/profiles/default/share/fonts
+Font dir: /nix/store/p4c11wlqqaf37p2iqmmc6lr86dicjwz2-dejavu-fonts-minimal-2.37
+Font dir: /Library/Fonts/Nix Fonts
+Font dir: /System/Library/Fonts/Supplemental
+Font dir: /nix/store/p4c11wlqqaf37p2iqmmc6lr86dicjwz2-dejavu-fonts-minimal-2.37/share
+Font dir: /Library/Fonts/Nix Fonts/pfqavvk5qi7671ga148w5rysx08skz1c-sf-nerd
+Font dir: /nix/store/p4c11wlqqaf37p2iqmmc6lr86dicjwz2-dejavu-fonts-minimal-2.37/share/fonts
+Font dir: /nix/store/p4c11wlqqaf37p2iqmmc6lr86dicjwz2-dejavu-fonts-minimal-2.37/share/fonts/truetype
+```
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../python-modules/firedrake/default.nix        | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/python-modules/firedrake/default.nix b/pkgs/development/python-modules/firedrake/default.nix
-index dbff6724aa46..adad4fe9c4da 100644
---- a/pkgs/development/python-modules/firedrake/default.nix
-+++ b/pkgs/development/python-modules/firedrake/default.nix
-@@ -17,6 +17,7 @@
-   mpi4py,
-   firedrake-ufl,
-   firedrake-fiat,
-+  firedrake-rtree,
-   h5py,
-   libsupermesh,
-   loopy,
-@@ -58,28 +59,32 @@ let
- in
- buildPythonPackage (finalAttrs: {
-   pname = "firedrake";
--  version = "2026.4.1";
-+  version = "2026.10.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "firedrakeproject";
-     repo = "firedrake";
-     tag = finalAttrs.version;
--    hash = "sha256-scsxxs9k280R9+mM5CC7aIkKJ8rR1faexnUuMrDO9+k=";
-+    hash = "sha256-iAyGmLwgc7hqECeYeXc+7DaHDw/ajkUMu9ShGdI8mA0=";
-   };
- 
-   # relax build-dependency petsc4py
-   postPatch = ''
-     substituteInPlace pyproject.toml --replace-fail \
--      "petsc4py==3.25.0" "petsc4py"
-+      "petsc4py==3.26.0" "petsc4py"
-   '';
- 
-   pythonRelaxDeps = [
-     "decorator"
-+    "fenics-ufl"
-+    "firedrake-fiat"
-+    "islpy"
-   ];
- 
-   build-system = [
-     cython
-+    firedrake-rtree
-     libsupermesh
-     firedrakePackages.mpi4py
-     numpy
-@@ -87,6 +92,7 @@ buildPythonPackage (finalAttrs: {
-     pybind11
-     setuptools
-     petsc4py
-+    petsctools
-     rtree
-   ];
- 
-@@ -100,8 +106,10 @@ buildPythonPackage (finalAttrs: {
-     firedrakePackages.mpi4py
-     firedrake-ufl
-     firedrake-fiat
-+    firedrake-rtree
-     firedrakePackages.h5py
-     immutabledict
-+    islpy
-     libsupermesh
-     loopy
-     petsc4py
-@@ -119,9 +127,6 @@ buildPythonPackage (finalAttrs: {
-     sympy
-     # required by script spydump
-     matplotlib
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    islpy
-   ];
- 
-   postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/605748
+base-commit: ef080a4e50e3bbd684437b95b8492d03e936441c
