@@ -1,87 +1,33 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] rerun: 0.46.1 -> 0.47.0
-Date: Mon, 21 Dec 2026 23:13:15 +0000
-Message-ID: <605757.patch.f483241db2a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] luaPackages.coop-nvim: 1.2.0-0-ce1b286857412dc15cdac8e7e1637375fd5adddd -> 1.2.0-0-8a7fcb4b76886fa82b8d36a017bd332b94da6b32
+Date: Mon, 21 Dec 2026 23:13:16 +0000
+Message-ID: <605757.patch.b53596b8d2bf@nixpkgs.nixlore.dev>
 In-Reply-To: <605757@nixpkgs.nixlore.dev>
 References: <605757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605757/commits/f483241db2a6c2ccd74b67290ac61df11f773c59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605757/commits/b53596b8d2bf6405dd5aae529b3ae873634ee249
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rerun-io/rerun/compare/0.46.1...0.47.0
-
-Changelog: https://github.com/rerun-io/rerun/blob/0.47.0/CHANGELOG.md
 ---
- pkgs/by-name/re/rerun/package.nix                          | 6 +++---
- pkgs/development/python-modules/rerun-notebook/default.nix | 2 +-
- pkgs/development/python-modules/rerun-sdk/default.nix      | 2 ++
- 3 files changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/lua-modules/generated-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/re/rerun/package.nix b/pkgs/by-name/re/rerun/package.nix
-index 3bb114c0dbe9..40e566f4cf3d 100644
---- a/pkgs/by-name/re/rerun/package.nix
-+++ b/pkgs/by-name/re/rerun/package.nix
-@@ -43,7 +43,7 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rerun";
--  version = "0.46.1";
-+  version = "0.47.0";
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index 3905b0e2ee64..e612786eb305 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -552,8 +552,8 @@ final: prev: {
+       src = fetchFromGitHub {
+         owner = "gregorias";
+         repo = "coop.nvim";
+-        rev = "ce1b286857412dc15cdac8e7e1637375fd5adddd";
+-        hash = "sha256-BifuLUAkDjZOkJag/fqNQMqs+zKaLfVkqudqK6vOjMs=";
++        rev = "8a7fcb4b76886fa82b8d36a017bd332b94da6b32";
++        hash = "sha256-Inzc+JuV1Gt5RLSJUxGVKO99yn2sXSd+qWMeNT8y9Cw=";
+       };
  
-   __structuredAttrs = true;
- 
-@@ -56,7 +56,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "rerun-io";
-     repo = "rerun";
-     tag = finalAttrs.version;
--    hash = "sha256-c9/7GxmuBBW0BO7GBG5EsknGS0cOl4O6rTL5zvIyPzo=";
-+    hash = "sha256-AY7INbVQh2LyblPUBrT5DXRshXbG8sRnmlTKmgpzGLg=";
-   };
- 
-   postPatch =
-@@ -76,7 +76,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-           'f"--config={WORKSPACE_ROOT / '"'"'.cargo/config.toml'"'"'}",'
-     '';
- 
--  cargoHash = "sha256-lzypf7iF16ohHzyfgJpfvi7EP0jBGZEyrbV+S0y7Cuo=";
-+  cargoHash = "sha256-zYD8zeIfUZ1je1xJiVLex7M/ozLQdnn5pmVXxC/dCZE=";
- 
-   cargoBuildFlags = [
-     "--package"
-diff --git a/pkgs/development/python-modules/rerun-notebook/default.nix b/pkgs/development/python-modules/rerun-notebook/default.nix
-index 730ed373d7df..ea3dc38dc81e 100644
---- a/pkgs/development/python-modules/rerun-notebook/default.nix
-+++ b/pkgs/development/python-modules/rerun-notebook/default.nix
-@@ -21,7 +21,7 @@ buildPythonPackage (finalAttrs: {
-     inherit (finalAttrs) version;
-     format = "wheel";
-     python = "py2.py3";
--    hash = "sha256-/IDa2pJxOZnOU5q/v2EbF9KSh33CTUNmj8rd6OrrKPE=";
-+    hash = "sha256-Hw3XIcFGjL14k/aPVZOiKPHAbrRqTlJbnmCE4fD1KH0=";
-   };
- 
-   pythonRelaxDeps = [
-diff --git a/pkgs/development/python-modules/rerun-sdk/default.nix b/pkgs/development/python-modules/rerun-sdk/default.nix
-index 594d2e4b6083..f798b5cb931f 100644
---- a/pkgs/development/python-modules/rerun-sdk/default.nix
-+++ b/pkgs/development/python-modules/rerun-sdk/default.nix
-@@ -22,6 +22,7 @@
-   gitMinimal,
-   inline-snapshot,
-   polars,
-+  pytest-xdist,
-   pytestCheckHook,
-   rerun-notebook,
-   semver,
-@@ -112,6 +113,7 @@ buildPythonPackage {
-     gitMinimal
-     inline-snapshot
-     polars
-+    pytest-xdist
-     pytestCheckHook
-     rerun-notebook
-     semver
+       disabled = luaOlder "5.1";
