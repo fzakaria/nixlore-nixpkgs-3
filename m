@@ -1,31 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] Millennium: 3.7.0 -> 3.8.0, more reproducibility for typescript-deps
-Date: Mon, 21 Dec 2026 19:31:48 +0000
-Message-ID: <605658.c7924014561@nixpkgs.nixlore.dev>
-In-Reply-To: <605658@nixpkgs.nixlore.dev>
-References: <605658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cortex-tools: 0.21.1 -> 0.22.0
+Date: Mon, 21 Dec 2026 19:31:56 +0000
+Message-ID: <605653.c7924018062@nixpkgs.nixlore.dev>
+In-Reply-To: <605653@nixpkgs.nixlore.dev>
+References: <605653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605658#issuecomment-7924014561
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605653#issuecomment-7924018062
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@Videl wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Videl is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Videl is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 605658`
-Commit: [`a163a4348f093bd0c014aa94983d4f9ee841e66b`](https://github.com/NixOS/nixpkgs/commit/a163a4348f093bd0c014aa94983d4f9ee841e66b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a163a4348f093bd0c014aa94983d4f9ee841e66b..pull/605658/head))
-Merge: [`3e2815a2feb8b082614aeb7406d5594ee89f0fe7`](https://github.com/NixOS/nixpkgs/commit/3e2815a2feb8b082614aeb7406d5594ee89f0fe7)
-
-Triggered by @DrymarchonShaun (40149778)
-Logs: https://github.com/DrymarchonShaun/nixpkgs-review-gha/actions/runs/50880933206/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- millennium
-- steamWithMillennium
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
