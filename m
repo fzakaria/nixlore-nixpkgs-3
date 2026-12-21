@@ -1,19 +1,15 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gomuks-web: enable structuredAttrs
-Date: Mon, 21 Dec 2026 00:39:07 +0000
-Message-ID: <605271.r6433505694@nixpkgs.nixlore.dev>
-In-Reply-To: <605271@nixpkgs.nixlore.dev>
-References: <605271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glibc.passthru.tests.withCheck: Fix C++ tests on non-minimal-bootstrap systems
+Date: Mon, 21 Dec 2026 00:39:16 +0000
+Message-ID: <603914.merged.1797813556@nixpkgs.nixlore.dev>
+In-Reply-To: <603914@nixpkgs.nixlore.dev>
+References: <603914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605271#pullrequestreview-6433505694
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603914
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically on behalf of @thetayloredman (26350849) following the successful run of `nixpkgs-review` ([Logs](https://github.com/thetayloredman/nixpkgs-review-gha/actions/runs/50701212884/attempts/1))
-
-Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
+Merged into staging as bb421d20ff62df8749276d2d5926a79e469a8fb8.
