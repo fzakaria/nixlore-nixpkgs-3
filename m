@@ -1,31 +1,31 @@
-From: "andrew-field" <andrew-field@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iw4x-launcher: 1.1.6 -> 1.1.8
-Date: Tue, 08 Dec 2026 12:45:16 +0000
-Message-ID: <599227@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] ocamlPackages.build{Dune,Oasis,Topkg}Package: enable structuredAttrs
+Date: Mon, 21 Dec 2026 14:41:41 +0000
+Message-ID: <605566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599227
-X-GitHub-Login: andrew-field
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605566
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208124516.6_zjHIcpuj7xzGh4AUxzHatM0HU--L_fWmvZVD7daBA@z>
+Message-ID: <20261221144141.IsR_fwlgaLCOUkSyVemLXQuwbBNW0JnsfO_QOMCjIQU@z>
 
-Updated iw4x-launcher from version 1.1.6 to 1.1.8
+This also temporarily includes some code to fish out redundant attributes, we can drop this later.
 
-This update includes a change in the build pipeline because the project went from rust to the build2 system.
+If we merge https://github.com/NixOS/nixpkgs/pull/604836 first, this change should not change any CA hashes.
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -50,5 +50,5 @@ This update includes a change in the build pipeline because the project went fro
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599227
-base-commit: b7fab90695cb7ca742787284b05345c3d627b51e
+GitHub: https://github.com/NixOS/nixpkgs/pull/605566
+base-commit: 21f822e3c6db309a89b01556bec685fa4f78f14c
