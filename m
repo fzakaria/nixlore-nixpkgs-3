@@ -1,37 +1,48 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] writers.writeFSharp: create HOME before running dotnet
-Date: Mon, 21 Dec 2026 21:27:22 +0000
-Message-ID: <605722.patch.ab1431f918a1@nixpkgs.nixlore.dev>
-In-Reply-To: <605722@nixpkgs.nixlore.dev>
-References: <605722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dolibarr: support extra fonts + passthru script to make compatible fonts
+Date: Mon, 21 Dec 2026 21:27:51 +0000
+Message-ID: <570923.c7927154493@nixpkgs.nixlore.dev>
+In-Reply-To: <570923@nixpkgs.nixlore.dev>
+References: <570923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605722/commits/ab1431f918a132fbc4db26e8a8c27f8fc49759c3
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570923#issuecomment-7927154493
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fsi wrapper points HOME at a directory that does not exist, and
-dotnet 10 then aborts with "The user's home directory could not be
-determined". This fixes tests.writers.simple.fsharpNoNugetDeps.
+## :white_check_mark: `nixpkgs-review` result
 
-Assisted-by: claude-opus-5-5
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+
+Command: `nixpkgs-review pr 570923`
+Commit: [`eaf9be818f287b083d8920ccaf0957d0cca58836`](https://github.com/NixOS/nixpkgs/commit/eaf9be818f287b083d8920ccaf0957d0cca58836) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eaf9be818f287b083d8920ccaf0957d0cca58836..pull/570923/head))
+Merge: [`0512e5fac7a47c98ed53847dc8b72ee2c4714b53`](https://github.com/NixOS/nixpkgs/commit/0512e5fac7a47c98ed53847dc8b72ee2c4714b53)
+
+Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/50871034875/attempts/1
+
 ---
- pkgs/build-support/writers/scripts.nix | 3 +++
- 1 file changed, 3 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
-index 24673d2bd6ce..45de0c78d8ea 100644
---- a/pkgs/build-support/writers/scripts.nix
-+++ b/pkgs/build-support/writers/scripts.nix
-@@ -1345,6 +1345,9 @@ rec {
-       fsi = writeBash "fsi" ''
-         set -euo pipefail
-         export HOME=$NIX_BUILD_TOP/.home
-+        # dotnet fails with "The user's home directory could not be determined"
-+        # when $HOME doesn't exist
-+        mkdir -p "$HOME"
-         export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
-         export DOTNET_CLI_TELEMETRY_OPTOUT=1
-         export DOTNET_NOLOGO=1
+  :white_check_mark: 1 package built:
+
+- dolibarr
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dolibarr
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- dolibarr
