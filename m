@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/49] nixos/wrappers: set gid for write
-Date: Mon, 21 Dec 2026 09:42:01 +0000
-Message-ID: <605404.closed.1797846121@nixpkgs.nixlore.dev>
+Date: Mon, 21 Dec 2026 09:42:02 +0000
+Message-ID: <605404.reopened.1797846122@nixpkgs.nixlore.dev>
 In-Reply-To: <605404@nixpkgs.nixlore.dev>
 References: <605404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
