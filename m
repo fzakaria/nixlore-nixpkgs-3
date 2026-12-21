@@ -1,33 +1,16 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "Shrub24" <Shrub24@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] pantheon.elementary-settings-daemon: enable strictDeps and structuredAttrs
-Date: Mon, 21 Dec 2026 12:05:27 +0000
-Message-ID: <605479.patch.e30bdd8df65d@nixpkgs.nixlore.dev>
-In-Reply-To: <605479@nixpkgs.nixlore.dev>
-References: <605479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] codexbar: add Linux support, 0.76.0 -> 0.87.0
+Date: Mon, 21 Dec 2026 12:06:02 +0000
+Message-ID: <581605.c7911428787@nixpkgs.nixlore.dev>
+In-Reply-To: <581605@nixpkgs.nixlore.dev>
+References: <581605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605479/commits/e30bdd8df65da7082024d360dadd980273c48979
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581605#issuecomment-7911428787
+X-GitHub-Login: Shrub24
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: T3 Code (Claude Opus 5.5)
----
- .../pantheon/services/elementary-settings-daemon/default.nix   | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix b/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
-index c94fd0ef3345..853981a6edb7 100644
---- a/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
-+++ b/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
-@@ -36,6 +36,9 @@ stdenv.mkDerivation rec {
-     hash = "sha256-npHSj+Zq0fqWVjr5kl/C96gfziLMNOeXxCUgxFGht/s=";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [
-     desktop-file-utils
-     gobject-introspection
+Thank you @FliegendeWurst - this failed due to changes in #599253 
+I've rebased onto master and simplified the PR and verified it builds now.
