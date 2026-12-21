@@ -1,122 +1,122 @@
 From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] t3code: ship only runtime dependencies
-Date: Mon, 21 Dec 2026 13:19:30 +0000
-Message-ID: <605531.patch.273cfa18fe38@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] t3code: fix native module loading on Linux
+Date: Mon, 21 Dec 2026 13:19:31 +0000
+Message-ID: <605531.patch.2a736123aab4@nixpkgs.nixlore.dev>
 In-Reply-To: <605531@nixpkgs.nixlore.dev>
 References: <605531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605531/commits/273cfa18fe3880b28fd885649c9042da1cdec512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605531/commits/2a736123aab401bf06f1be81d26c24935b8a075e
 X-GitHub-Login: NikoPit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Codex (GPT-6-Astra)
+Assisted-by: Codex (GPT-6.2-Astra)
 Assisted-by: Codex (GPT-6.3-Astra)
 ---
- pkgs/by-name/t3/t3code/unwrapped.nix | 36 ++++++++++------------------
- 1 file changed, 13 insertions(+), 23 deletions(-)
+ pkgs/by-name/t3/t3code/unwrapped.nix | 51 ++++++++++++++++++++--------
+ 1 file changed, 36 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwrapped.nix
-index e0292a39a572..aafb327ae458 100644
+index aafb327ae458..600185e3bc66 100644
 --- a/pkgs/by-name/t3/t3code/unwrapped.nix
 +++ b/pkgs/by-name/t3/t3code/unwrapped.nix
-@@ -11,10 +11,8 @@
+@@ -1,4 +1,5 @@
+ {
++  autoPatchelfHook,
+   cctools,
+   copyDesktopItems,
+   electron_44,
+@@ -8,12 +9,14 @@
+   lib,
+   libicns,
+   libsecret,
++  libxkbcommon,
    makeBinaryWrapper,
    makeDesktopItem,
    nix-update-script,
--  node-gyp,
    nodejs_26,
    pkg-config,
--  python3,
    stdenv,
++  vulkan-loader,
    writeDarwinBundle,
    xcbuild,
-@@ -22,7 +20,6 @@
-   pnpm_12,
-   pnpmConfigHook,
-   pnpmBuildHook,
--  cacert,
- }:
- 
- stdenv.mkDerivation (
-@@ -58,13 +55,10 @@ stdenv.mkDerivation (
-       installShellFiles
-       jq
-       makeBinaryWrapper
--      node-gyp
-       nodejs
--      python3
-       pnpmConfigHook
-       pnpmBuildHook
+   fetchPnpmDeps,
+@@ -61,6 +64,7 @@ stdenv.mkDerivation (
        pnpm
--      cacert
      ]
      ++ lib.optionals stdenv.hostPlatform.isLinux [
++      autoPatchelfHook
        copyDesktopItems
-@@ -116,11 +110,6 @@ stdenv.mkDerivation (
+       pkg-config
+     ]
+@@ -71,7 +75,12 @@ stdenv.mkDerivation (
+       xcbuild
+     ];
  
-       node scripts/update-release-package-versions.ts ${finalAttrs.version}
+-    buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ libsecret ];
++    buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
++      libsecret
++      libxkbcommon
++      stdenv.cc.cc.lib
++      vulkan-loader
++    ];
  
--      export npm_config_nodedir=${nodejs}
--      # Exclude the `@t3tools/monorepo` workspace from the pending rebuild since
--      # `vp config` needs git
--      pnpm rebuild --pending "''${pnpmInstallFlags[@]}" --filter '!@t3tools/monorepo'
--
-       # pnpmConfigHook only patches root node_modules. Workspace shims must also
-       # use Nix's shell: macOS /bin/sh breaks pnpm's sandbox helper lookup.
-       patchShebangs apps/*/node_modules packages/*/node_modules scripts/node_modules
-@@ -128,10 +117,6 @@ stdenv.mkDerivation (
+     pnpmWorkspaces = [
+       # `...` suffix is used to also include other workspace packages that are
+@@ -117,15 +126,11 @@ stdenv.mkDerivation (
  
      pnpmBuildScript = "build:desktop";
  
--    postBuild = ''
--      pnpm vp cache clean
--    '';
--
-     # Many dependencies vendors many prebuilt native artifacts for non-host
-     # platforms, and some of those binaries are statically linked. Let fixup
-     # handle wrappers, shebangs, and stripping, but skip patchelf on the
-@@ -145,8 +130,18 @@ stdenv.mkDerivation (
+-    # Many dependencies vendors many prebuilt native artifacts for non-host
+-    # platforms, and some of those binaries are statically linked. Let fixup
+-    # handle wrappers, shebangs, and stripping, but skip patchelf on the
+-    # vendored tree.
+-    dontPatchELF = true;
+-    # The tmpdir audit hook also shells out to patchelf while scanning every
+-    # vendored ELF for leaked build paths. That produces spurious warnings on
+-    # some dependencies' static foreign-platform binaries.
+-    noAuditTmpdir = true;
++    # Some npm packages ship musl and glibc binaries together.
++    autoPatchelfIgnoreMissingDeps = [ "libc.musl-*.so.*" ];
++
++    # Speech backends load sibling libraries relative to their own directory.
++    autoPatchelfFlags = [ "--preserve-origin" ];
+ 
      installPhase = ''
        runHook preInstall
+@@ -197,11 +202,27 @@ stdenv.mkDerivation (
+       done
+     '';
  
-+      # Reinstall runtime dependencies because --prod leaves previously installed
-+      # build tools in node_modules/.pnpm.
-+      rm -rf node_modules apps/{server,desktop}/node_modules
-+      pnpm install --offline --prod --ignore-scripts --frozen-lockfile \
-+        --filter t3 --filter @t3tools/desktop
+-    postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+-      # Electron's Node runtime does not provide libstdc++ for the bundled node-pty prebuild
+-      for module in "$out"/libexec/t3code/node_modules/.pnpm/node-pty@*/node_modules/node-pty/prebuilds/linux-${nodeArch}/pty.node; do
+-        patchelf --add-rpath ${lib.makeLibraryPath [ stdenv.cc.cc.lib ]} "$module"
+-      done
++    preFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
++      # Load Vulkan with Koffi so Read Aloud's downloaded plugin can find it.
++      patchelf --add-needed libvulkan.so.1 \
++        "$out/libexec/t3code/node_modules/.pnpm/node_modules/@koromix/koffi-linux-${nodeArch}/linux_${nodeArch}/koffi.node"
++    '';
 +
-+      # Match upstream's pruneOnnxBindings for the dictation cleanup worker.
-+      find apps/server/node_modules/onnxruntime-node/bin/napi-v6 -mindepth 2 -maxdepth 2 \
-+        ! -path '*/${stdenv.hostPlatform.node.platform}/${nodeArch}' -exec rm -r {} +
++    doInstallCheck = stdenv.hostPlatform.isLinux && stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++    installCheckPhase = ''
++      runHook preInstallCheck
 +
-       mkdir -p "$out/libexec/t3code"
--      cp -r --parents --no-preserve=mode \
-+      cp -r --parents \
-         node_modules apps/server/{node_modules,dist} apps/desktop/{node_modules,dist-electron} \
-         "$out/libexec/t3code"
++      # Electron can expose missing C++ dependencies that standalone Node masks.
++      cd "$out/libexec/t3code/apps/server"
++      ELECTRON_RUN_AS_NODE=1 ${lib.getExe electron} --input-type=module -e '
++        import "onnxruntime-node";
++        import { getAvailableBackends } from "transcribe-cpp";
++        if (!getAvailableBackends().some(backend => backend.kind === "cpu")) {
++          throw new Error("Native speech CPU backend is unavailable");
++        }
++      '
++
++      runHook postInstallCheck
+     '';
  
-@@ -166,7 +161,8 @@ stdenv.mkDerivation (
-     ''
-     + ''
- 
--      find "$out"/libexec/t3code -xtype l -delete
-+      # Drop dangling workspace links and exclude source maps like upstream.
-+      find "$out/libexec/t3code" \( -xtype l -o -name '*.map' \) -delete
- 
-       makeWrapper ${lib.getExe nodejs} "$out"/bin/t3 \
-         --add-flags "$out"/libexec/t3code/apps/server/dist/bin.mjs
-@@ -176,12 +172,6 @@ stdenv.mkDerivation (
-         --inherit-argv0
-     ''
-     + lib.optionalString stdenv.hostPlatform.isDarwin ''
--      # node-pty tries to chmod this helper at runtime, but the Nix store is
--      # immutable by then.
--      find "$out"/libexec/t3code \
--        -path '*/node-pty/prebuilds/darwin-*/spawn-helper' \
--        -exec chmod 755 {} +
--
-       mkdir --parents "$out/Applications/${appName}.app/Contents/"{MacOS,Resources}
-       png2icns \
-         "$out/Applications/${appName}.app/Contents/Resources/t3code.icns" \
+     desktopItems = [
