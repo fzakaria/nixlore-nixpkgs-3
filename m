@@ -1,30 +1,31 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "TyceHerrman" <TyceHerrman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fish: 4.9.3 -> 4.10.0
-Date: Mon, 21 Dec 2026 18:25:23 +0000
-Message-ID: <605637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oxker: 0.13.4 -> 0.14.0
+Date: Mon, 21 Dec 2026 20:57:21 +0000
+Message-ID: <605710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605637
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605710
+X-GitHub-Login: TyceHerrman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221182523.9haxf7qgKZ5Jqy1hS8VUtjf1PQJyJx7wd1u1Q3dHijY@z>
 
-Closes #510353
+Changelog: https://github.com/mrjackwills/oxker/releases/tag/v0.14.0
+
+Assisted-by: OpenAI Codex (GPT-6)
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -48,5 +49,5 @@ Closes #510353
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605637
-base-commit: 023fba1950b9f4cfeba59b9e97184c55d8348c64
+GitHub: https://github.com/NixOS/nixpkgs/pull/605710
+base-commit: f5271ef37fc4078bbaed4094f6a1ad4d793b685c
