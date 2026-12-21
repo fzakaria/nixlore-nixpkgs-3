@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-jsonpath: 2.3.0 -> 2.4.1
-Date: Mon, 21 Dec 2026 15:50:32 +0000
-Message-ID: <605544.merged.1797868232@nixpkgs.nixlore.dev>
-In-Reply-To: <605544@nixpkgs.nixlore.dev>
-References: <605544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildstream-plugins: run the test suite as a NixOS VM test
+Date: Mon, 21 Dec 2026 15:50:58 +0000
+Message-ID: <567698.c7917890188@nixpkgs.nixlore.dev>
+In-Reply-To: <567698@nixpkgs.nixlore.dev>
+References: <567698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605544
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567698#issuecomment-7917890188
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5750218604e2eb19d7b88e76f9553284f700e907.
+@Skyb0rg007 Is this PR in a good state for merge now?
