@@ -1,27 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.connector-x: init at 0.4.5
-Date: Mon, 21 Dec 2026 04:11:37 +0000
-Message-ID: <478929.r6434743383@nixpkgs.nixlore.dev>
-In-Reply-To: <478929@nixpkgs.nixlore.dev>
-References: <478929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rqlite: 10.9.1 -> 10.10.2
+Date: Mon, 21 Dec 2026 06:00:04 +0000
+Message-ID: <605347.c7903167855@nixpkgs.nixlore.dev>
+In-Reply-To: <605347@nixpkgs.nixlore.dev>
+References: <605347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929#pullrequestreview-6434743383
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605347#issuecomment-7903167855
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221041137.TZxheYyxnQRLvyk8Pmdk1ykGcEi7Q61Q4Fdo99Nj6lQ@z>
 
-Thanks for contributing to the documentation.
+## :white_check_mark: `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 605347`
+Commit: [`26f07bc1d08752dc842ced1cbdd9827b7516a270`](https://github.com/NixOS/nixpkgs/commit/26f07bc1d08752dc842ced1cbdd9827b7516a270) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/26f07bc1d08752dc842ced1cbdd9827b7516a270..pull/605347/head))
+Merge: [`ce21e1fa352e40a0511097dc2f4f8939f4ef20ba`](https://github.com/NixOS/nixpkgs/commit/ce21e1fa352e40a0511097dc2f4f8939f4ef20ba)
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Triggered by @iamanaws (78835633)
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/50738293633/attempts/1
+
+---
+### `x86_64-linux`
+:fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+:white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- rqlite
+
+---
+### `aarch64-linux`
+:fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+:white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- rqlite
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- rqlite
