@@ -1,51 +1,47 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "gs-101" <gs-101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] perl: fix BSD cross-compilation, static builds and musl locales
-Date: Mon, 21 Dec 2026 19:35:45 +0000
-Message-ID: <605667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/zotero-translation-server: init module
+Date: Mon, 21 Dec 2026 20:31:25 +0000
+Message-ID: <605698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605667
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605698
+X-GitHub-Login: gs-101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221193545.yZCM4frAo29Ww4ii4UzbIufwY9DdQA9yJWIGO4kHruc@z>
 
-I ran into a few issues while trying to cross-compile Perl for OpenBSD and found similar problems on FreeBSD and NetBSD
+This PR adds a NixOS module for [zotero-translation-server](https://github.com/zotero/translation-server).
 
-This fixes cross-compilation to all three BSDs, static extensions and mixed locale handling on musl. Also drops an unnecessary glibc workaround
+The reason for this that I was getting tired of Zotero on my configuration. It's way too havey for what I want it for now, which is spewing BibLaTeX for everything that I pass to it. I have a home server now, so one way of replacing it is hosting the translation server and making requests to it:
+```bash
+# URL.
+xh -b --raw 'https://github.com/quarto-dev/quarto-cli' https://cite.gs-101.dev/web single==1 Content-Type:text/plain | xh -b https://cite.gs-101.dev/export format==biblatex
 
-Cross-built and tested on FreeBSD, NetBSD, OpenBSD and AArch64 musl, including static builds
+# ISBN 
+xh -b --raw '978-85-430-0478-5' https://cite.gs-101.dev/search Content-Type:text/plain | xh -b https://cite.gs-101.dev/export format==biblatex
+```
+I also had to update the package so it doesn't break with Node 24:
 
-Regular OpenBSD builds still need #604946 for coreutils. Static FreeBSD and NetBSD were tested with local workarounds, with some UTF-8 locale limitations remaining on static NetBSD
-
-Fixes #389201
-
-Upstream PRs:
-- https://github.com/arsv/perl-cross/pull/182
-- https://github.com/arsv/perl-cross/pull/183
-- https://github.com/arsv/perl-cross/pull/184
-- https://github.com/Perl/perl5/pull/25328
-- https://github.com/Perl-Toolchain-Gang/ExtUtils-MakeMaker/pull/496
+https://github.com/zotero/translation-server/compare/cf96d57f4e2af66fee7df9bad00681b3f4ac7d77...dc641b4e03bd0ac9060ece42e4b823301475afbd
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [X] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [X] [Package tests] at `passthru.tests`.
+  - [X] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
+  - [X] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
@@ -63,5 +59,5 @@ Upstream PRs:
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605667
+GitHub: https://github.com/NixOS/nixpkgs/pull/605698
 base-commit: e3525b35695bed1a44075bf32cb6a9cbfc4cdff9
