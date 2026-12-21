@@ -1,39 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/49] dokieli: 0-unstable-2026-12-10 -> 0-unstable-2026-12-19
-Date: Mon, 21 Dec 2026 09:32:26 +0000
-Message-ID: <605404.patch.6a4423f3dcab@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/49] ansifilter: 2.24 -> 2.25
+Date: Mon, 21 Dec 2026 09:32:27 +0000
+Message-ID: <605404.patch.7def32152b86@nixpkgs.nixlore.dev>
 In-Reply-To: <605404@nixpkgs.nixlore.dev>
 References: <605404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605404/commits/6a4423f3dcab13435e3dae1d657409ffcc661dfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605404/commits/7def32152b868448fa1527095b205ee0b3839c99
 X-GitHub-Login: Uzlkav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/do/dokieli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/an/ansifilter/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/do/dokieli/package.nix b/pkgs/by-name/do/dokieli/package.nix
-index 7bf3cc1b8d97..8f77f2ecab27 100644
---- a/pkgs/by-name/do/dokieli/package.nix
-+++ b/pkgs/by-name/do/dokieli/package.nix
-@@ -14,13 +14,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dokieli";
--  version = "0-unstable-2026-12-10";
-+  version = "0-unstable-2026-12-19";
+diff --git a/pkgs/by-name/an/ansifilter/package.nix b/pkgs/by-name/an/ansifilter/package.nix
+index cf6325e08216..412a76164c64 100644
+--- a/pkgs/by-name/an/ansifilter/package.nix
++++ b/pkgs/by-name/an/ansifilter/package.nix
+@@ -7,13 +7,13 @@
  
-   src = fetchFromGitHub {
-     owner = "dokieli";
-     repo = "dokieli";
--    rev = "36249c02ed242616ac19fda10b3ee9bf29834bc3";
--    hash = "sha256-5HyRi3Ws0JfMHXV+qsGgqmIJCSeGO+WuSDx1xcLEacI=";
-+    rev = "13e1da17dc7b4990c6ecb94bef3a3b66efbb27f8";
-+    hash = "sha256-rLp8wan0lK1jWSNhaLfhriaUls/QRz2SUN6RKRFcOJo=";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ansifilter";
+-  version = "2.24";
++  version = "2.25";
+ 
+   src = fetchFromGitLab {
+     owner = "saalen";
+     repo = "ansifilter";
+     tag = finalAttrs.version;
+-    hash = "sha256-0ghiBiZ9gPFwQS3rMmAy6PCopZUdsVMVQsFRs0ehMaU=";
++    hash = "sha256-jyS8HHO0SMQD0V+hFfMZ21u+UqCewmZR8u7eqUSvhjA=";
    };
  
-   # fails in `preInstall` without doing this
+   nativeBuildInputs = [
