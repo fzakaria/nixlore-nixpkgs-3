@@ -1,39 +1,19 @@
-From: "Jory Severijnse" <jory@severijnse.eu>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cfait: 1.2.1 -> 1.2.3
-Date: Mon, 21 Dec 2026 22:31:51 +0000
-Message-ID: <605746.patch.c17eeecac2dc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfait: 1.2.1 -> 1.2.3
+Date: Mon, 21 Dec 2026 22:32:12 +0000
+Message-ID: <605746.r6449749088@nixpkgs.nixlore.dev>
 In-Reply-To: <605746@nixpkgs.nixlore.dev>
 References: <605746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605746/commits/c17eeecac2dc345181e927f93c8bee48077a7543
-X-GitHub-Login: JorySeverijnse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605746#pullrequestreview-6449749088
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cf/cfait/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/cf/cfait/package.nix b/pkgs/by-name/cf/cfait/package.nix
-index 6b3539ae995c..4e7117c2544c 100644
---- a/pkgs/by-name/cf/cfait/package.nix
-+++ b/pkgs/by-name/cf/cfait/package.nix
-@@ -21,14 +21,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cfait";
--  version = "1.2.1";
-+  version = "1.2.3";
-   __structuredAttrs = true;
- 
-   src = fetchFromCodeberg {
-     owner = "trougnouf";
-     repo = "cfait";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Y5O6+bsfoNC52+YTgptfH8Rv7IORN/m2MwzXh39ofXk=";
-+    hash = "sha256-jDr0z5Z+CWuhzYS1WwNjnBbZLA5onjpvbshnqzzcYk8=";
-   };
- 
-   nativeBuildInputs = [
+The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
+
+Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then target the correct branch (probably `release-*` or `master`) instead.
