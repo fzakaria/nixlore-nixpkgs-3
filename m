@@ -1,49 +1,68 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] various: modernize
-Date: Mon, 21 Dec 2026 07:47:41 +0000
-Message-ID: <605373@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] varscan: modernize
+Date: Mon, 21 Dec 2026 07:47:42 +0000
+Message-ID: <605373.patch.d52029a39545@nixpkgs.nixlore.dev>
+In-Reply-To: <605373@nixpkgs.nixlore.dev>
+References: <605373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605373/commits/d52029a395450ab9f149af06165c17daf7cad142
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605373
-base-commit: 9cefe937895e9afe3dc5f17421aa8aa07e5ad54a
+ pkgs/by-name/va/varscan/package.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/va/varscan/package.nix b/pkgs/by-name/va/varscan/package.nix
+index d748f75bfaad..94ad265aef31 100644
+--- a/pkgs/by-name/va/varscan/package.nix
++++ b/pkgs/by-name/va/varscan/package.nix
+@@ -6,13 +6,16 @@
+   makeWrapper,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "varscan";
+   version = "2.4.6";
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   src = fetchurl {
+-    url = "https://github.com/dkoboldt/varscan/raw/master/VarScan.v${version}.jar";
+-    sha256 = "sha256-6CcjC0epbKsDXFxxeOUImSGh4cjR5INqawL/iOOkwqs=";
++    url = "https://github.com/dkoboldt/varscan/raw/master/VarScan.v${finalAttrs.version}.jar";
++    hash = "sha256-6CcjC0epbKsDXFxxeOUImSGh4cjR5INqawL/iOOkwqs=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -21,10 +24,14 @@ stdenv.mkDerivation rec {
+   dontUnpack = true;
+ 
+   installPhase = ''
++    runHook preInstall
++
+     mkdir -p $out/libexec/varscan
+     cp $src $out/libexec/varscan/varscan.jar
+     mkdir -p $out/bin
+     makeWrapper ${jre}/bin/java $out/bin/varscan --add-flags "-jar $out/libexec/varscan/varscan.jar"
++
++    runHook postInstall
+   '';
+ 
+   meta = {
+@@ -38,7 +45,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/dkoboldt/varscan";
+     sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
+     maintainers = with lib.maintainers; [ jbedo ];
++    mainProgram = "varscan";
+     platforms = lib.platforms.all;
+   };
+-
+-}
++})
