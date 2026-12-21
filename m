@@ -1,15 +1,15 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gleam: 1.19.2 -> 1.20.0
-Date: Mon, 21 Dec 2026 22:53:55 +0000
-Message-ID: <605561.c7929392648@nixpkgs.nixlore.dev>
-In-Reply-To: <605561@nixpkgs.nixlore.dev>
-References: <605561@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_workout-tracker:_2.12.0_=E2=86=92_3.0.1?=
+Date: Mon, 21 Dec 2026 22:54:07 +0000
+Message-ID: <601868.c7929397699@nixpkgs.nixlore.dev>
+In-Reply-To: <601868@nixpkgs.nixlore.dev>
+References: <601868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605561#issuecomment-7929392648
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601868#issuecomment-7929397699
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, tracking URL for rust 1.100 is [here](https://nixpkgs-tracker.ocfox.me/?pr=586088). Once it's merged to master, we can use rustPlatform.
+3.0.3 is out
