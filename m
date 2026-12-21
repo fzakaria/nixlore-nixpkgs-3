@@ -1,46 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crate2nix: 0.15.0 -> 0.16.0
-Date: Mon, 21 Dec 2026 00:52:27 +0000
-Message-ID: <605284.patch.9819823ac6ea@nixpkgs.nixlore.dev>
-In-Reply-To: <605284@nixpkgs.nixlore.dev>
-References: <605284@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/postfix: add whitespace support for submission parameters
+Date: Mon, 21 Dec 2026 00:53:47 +0000
+Message-ID: <605285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605284/commits/9819823ac6ea4a2244006249afb37a0c4522fa93
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605285
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/crate2nix/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This allows passing arguments that contain whitespace by safely wrapping them into long form.
 
-diff --git a/pkgs/by-name/cr/crate2nix/package.nix b/pkgs/by-name/cr/crate2nix/package.nix
-index 170e53124ab1..4e3046191fec 100644
---- a/pkgs/by-name/cr/crate2nix/package.nix
-+++ b/pkgs/by-name/cr/crate2nix/package.nix
-@@ -12,7 +12,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "crate2nix";
--  version = "0.15.0";
-+  version = "0.16.0";
- 
-   __structuredAttrs = true;
- 
-@@ -20,12 +20,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "nix-community";
-     repo = "crate2nix";
-     tag = finalAttrs.version;
--    hash = "sha256-SUuruvw1/moNzCZosHaa60QMTL+L9huWdsCBN6XZIic=";
-+    hash = "sha256-PAZu7Ft0SDIhsaoAoWpRIohfYzn3genSGt8fFCPzXDk=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/crate2nix";
- 
--  cargoHash = "sha256-q/nPKNXZ1eJijeTBXA6Uuz235p+Q1uilXY5a/s8btMM=";
-+  cargoHash = "sha256-bPfm2wDMRKAKSOSGeVwxv/7V+i2XqC3JYMLSO+f5OTg=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+See https://www.postfix.org/master.5.html
+
+Tested in nixos-mailserver.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605285
+base-commit: 728ba4f035f245004ae6c049e87f1add03fb1d1e
