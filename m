@@ -1,15 +1,25 @@
-From: "Tiebe" <Tiebe@users.noreply.github.com>
+From: "locnide" <locnide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitfocus-companion: add update script
-Date: Mon, 21 Dec 2026 15:06:22 +0000
-Message-ID: <598914.c7916570863@nixpkgs.nixlore.dev>
-In-Reply-To: <598914@nixpkgs.nixlore.dev>
-References: <598914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taskopen: 2.0.3 -> 2.0.3-unstable-2026-05-21
+Date: Mon, 21 Dec 2026 15:06:43 +0000
+Message-ID: <604436.c7916581591@nixpkgs.nixlore.dev>
+In-Reply-To: <604436@nixpkgs.nixlore.dev>
+References: <604436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598914#issuecomment-7916570863
-X-GitHub-Login: Tiebe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604436#issuecomment-7916581591
+X-GitHub-Login: locnide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer Sorry to bother you, but you merged the first PR (#418848) for this package. Would you be willing to take a look at this? Thanks in advance :)
+>  we used nim_lk  because nix build use network isolation
+
+Yes, we have to get dependencies with nix, a lockfile generated with `nim_lk` being the simplest way to do so for nim.
+
+>  makefile build used nimble setup which requires network access and doesn't work 
+
+Previously, the makefile worked because it did not contain a `nimble setup` : the `taskopen` project had no dependencies.
+
+> and manually replicated steps from source's makefile
+
+I choosed to replicate the makefile steps for script and man  to have less "custom" steps for `buildNimPackage` but we could also choose to patch the makefile.
