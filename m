@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] nixos-shell: 2.2.0 -> 2.3.0
-Date: Mon, 21 Dec 2026 16:02:26 +0000
-Message-ID: <605596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-shell: 2.2.0 -> 2.3.0
+Date: Mon, 21 Dec 2026 16:02:27 +0000
+Message-ID: <605596.patch.a8f958b7e9d5@nixpkgs.nixlore.dev>
+In-Reply-To: <605596@nixpkgs.nixlore.dev>
+References: <605596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605596/commits/a8f958b7e9d5a16af6039f3ef07ed39cb94411dd
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #595924.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 18a91ddd0eccc83fd74456a85a6692664f1f4845)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605596
-base-commit: 7d5a70a0d0fc3459539fcd17833ab92793a6ea4f
+ pkgs/by-name/ni/nixos-shell/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ni/nixos-shell/package.nix b/pkgs/by-name/ni/nixos-shell/package.nix
+index 237195bb2014..ef1f0c22057c 100644
+--- a/pkgs/by-name/ni/nixos-shell/package.nix
++++ b/pkgs/by-name/ni/nixos-shell/package.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "nixos-shell";
+-  version = "2.2.0";
++  version = "2.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Mic92";
+     repo = "nixos-shell";
+     rev = finalAttrs.version;
+-    sha256 = "sha256-sVlbbhRVpAJ8fcjdwJFXlw9MOpb9aqFmAzDCzDi0jqo=";
++    sha256 = "sha256-oeUc3lTr0PtqHYX0Kwt5GwA3ZToIlDniR0LLSKGh2KQ=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
