@@ -1,15 +1,15 @@
-From: "har7an" <har7an@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] docs: Mention more shell functions in `stdenv`
-Date: Mon, 21 Dec 2026 11:03:12 +0000
-Message-ID: <543787.c7909925009@nixpkgs.nixlore.dev>
-In-Reply-To: <543787@nixpkgs.nixlore.dev>
-References: <543787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perf: fix build after Linux 7.4 update
+Date: Mon, 21 Dec 2026 11:03:32 +0000
+Message-ID: <605433.merged.1797851012@nixpkgs.nixlore.dev>
+In-Reply-To: <605433@nixpkgs.nixlore.dev>
+References: <605433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543787#issuecomment-7909925009
-X-GitHub-Login: har7an
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605433
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I finally managed to work through all of the function and did a rebase onto current staging (ref f4da931d).
+Merged into master as c356f4ba3837fbafdea63992fda51c7be8ee8117.
