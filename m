@@ -1,167 +1,70 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "swsammy" <swsammy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unreproducible Package: gomuks-web
-Date: Mon, 21 Dec 2026 11:17:23 +0000
-Message-ID: <605450@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libgit2_2: init at 2.0.0; nixVersions.git: 2.37pre20261202_edcb7373 -> 2.37pre20261220_2984107c
+Date: Mon, 21 Dec 2026 04:12:06 +0000
+Message-ID: <605333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/605450
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605333
+X-GitHub-Login: swsammy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221041206.Ggogo9wiaEn74WyD7aA_0LSzC9XLPIDlNPN0FJEYoyA@z>
 
-### Nixpkgs Revision
+Following https://github.com/NixOS/nix/pull/16997 (SHA-256 Git repository support) and https://github.com/NixOS/nix/pull/17056 (`libgit2` 2.0.0 support) landing on Nix `master`, this PR:
 
-ae4541ea869b892618dc1ab851f5559c833a22ff
+1. **Adds `libgit2_2` at `2.0.0`** (`pkgs/by-name/li/libgit2_2/package.nix`, [v2.0.0 release](https://github.com/libgit2/libgit2/releases/tag/v2.0.0)) as a separate top-level attribute so existing `libgit2` (1.9.x) dependents do not break or rebuild.
+   - Drops the obsolete `withExperimentalSha256` option and `git2-experimental` header symlink (SHA-256 object format is standard in 2.0) and uses the updated CMake flags (`USE_REGEX=pcre2`, `USE_AUTH_NEGOTIATE`, `USE_COMPRESSION=zlib`).
+2. **Updates `nixVersions.git` (`nixComponents_git`)** from `2.37pre20261202_edcb7373` to `2.37pre20261220_2984107c` and wires `nixComponents_git` to `libgit2_2` via `overrideScope`.
+   - Adds version-gated compatibility for `>= 2.37pre20261220`:
+     - Builds the six `lib*-c` libraries with `-Ddefault_library=both` when `withPluginCAPI` is enabled (preserving `.override { withPluginCAPI = ... }` across all releases).
+     - Gates `libsodium` in `nix-util` to `< 2.37pre20261220`.
+     - Adds `python3` to `nix-store-tests.tests.run` `nativeBuildInputs` for `>= 2.37pre20261220`.
+   - Adds `libgit2_2.passthru.tests` covering `nixComponents_git` fetchers unit tests (and `nix-functional-tests` on native dynamic Unix builds).
 
-### Introduction
+`libgit2` (`1.9.7`) and `nixVersions.{nix_2_34,nix_2_35,nix_2_36}` produce identical derivations with no rebuilds.
 
-Building **gomuks-web** multiple times does not yield bit-by-bit identical
-results, complicating the detection of Continuous Integration (CI) breaches. For
-more information on this issue, visit [reproducible-builds.org](https://reproducible-builds.org/).
+Assisted-by: Antigravity (Gemini 4 Neon)
 
-Fixing bit-by-bit reproducibility also has additional advantages, such as
-avoiding hard-to-reproduce bugs, making content-addressed storage more effective
-and reducing rebuilds in such systems.
+cc @xokdvium
 
-### Steps to reproduce
+## Things done
 
-### 1. Build the package
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+    - Verified `nix version --json` reports `libraries.libgit2 == "2.0.0"` and fetched a live GitHub SHA-256 repository (`github:xokdvium/test-sha256` and `builtins.fetchGit`) on both `x86_64-linux` and `aarch64-linux`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+    - Built and passed `libgit2_2` (`libgit2_tests`, independently verified on commit 1), `nixVersions.git` (all 5 unit test suites + `nix-functional-tests`: 236 Ok / 0 Fail on `x86_64-linux`, 237 Ok / 0 Fail on `aarch64-linux`, including `plugins:export-c-api` and `git-sha256` tests), and `libgit2_2.tests` (`nix-fetchers` and `nix-functional`) on both `x86_64-linux` and `aarch64-linux`.
+    - Verified `nixpkgs-vet`, `nixfmt --check`, zero derivation changes for `libgit2` and `nixVersions.nix_2_{34,35,36}`, `.override { withPluginCAPI = false; }` across all 6 C API libraries, and cross-evaluation (`pkgsCross.aarch64-multiplatform`).
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-This step will build the package. Specific arguments are passed to the command
-to keep the build artifacts so we can compare them in case of differences.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Execute the following command:
-```
-nix-build '<nixpkgs>' -A gomuks-web && nix-build '<nixpkgs>' -A gomuks-web --check --keep-failed
-```
-Or using the new command line style:
-```
-nix build nixpkgs#gomuks-web && nix build nixpkgs#gomuks-web --rebuild --keep-failed
-```
-### 2. Compare the build artifacts
-
-If the previous command completes successfully, no differences were found and
-there's nothing to do, builds are reproducible.
-If it terminates with the error message `error: derivation '<X>' may not be
-deterministic: output '<Y>' differs from '<Z>'`, use `diffoscope` to investigate
-the discrepancies between the two build outputs. You may need to add the
-`--exclude-directory-metadata recursive` option to ignore files and directories
-metadata (*e.g. timestamp*) differences.
-```
-nix run nixpkgs#diffoscopeMinimal -- --exclude-directory-metadata recursive <Y> <Z>
-```
-### 3. Examine the build log
-
-To examine the build log, use:
-```
-nix-store --read-log $(nix-instantiate '<nixpkgs>' -A gomuks-web)
-```
-Or with the new command line style:
-```
-nix log $(nix path-info --derivation nixpkgs#gomuks-web)
-```
-### Diffoscope log
-```console
-Too big to include in full, the cut parts are more asset suffixes.
-
---- /nix/store/bjq4xcvyiyk4zc5pa4zx9lakbbwwfd5q-gomuks-web-26.12
-+++ /nix/store/bjq4xcvyiyk4zc5pa4zx9lakbbwwfd5q-gomuks-web-26.12.check
-│   --- /nix/store/bjq4xcvyiyk4zc5pa4zx9lakbbwwfd5q-gomuks-web-26.12/bin
-├── +++ /nix/store/bjq4xcvyiyk4zc5pa4zx9lakbbwwfd5q-gomuks-web-26.12.check/bin
-│ │   --- /nix/store/bjq4xcvyiyk4zc5pa4zx9lakbbwwfd5q-gomuks-web-26.12/bin/gomuks-web
-│ ├── +++ /nix/store/bjq4xcvyiyk4zc5pa4zx9lakbbwwfd5q-gomuks-web-26.12.check/bin/gomuks-web
-│ │ ├── strings --all --bytes=8 {}
-│ │ │ [0;36m@@ -2498,42 +2498,42 @@[0m
-│ │ │  expected %s event but got %sincompatible %YAML directivetag handle must not be emptytag handle must end with '!'tag prefix must not be emptywhile parsing a flow mappinginvalid trailing UTF-8 octetfound unknown directive nameyaml: unmarshal errors:
-│ │ │    %sunsupported database dialect/usr/local/share/mime/globs2text/calendar; charset=utf-8unsupported olm message typeGenerated cross-signing keysMaster key of user not foundEvent decrypted successfullycreating inbound olm sessionFailed to delete olm sessionupdating session in databaseFailed to update device listDidn't get any keys for userEncrypted event successfullyFailed to fetch missing keysfailed to export session: %wfailed to import session: %wreceived new key from deviceResponding to secret requestfailed to clear children: %wwebpEncodeRGB: bad argumentsapplication/vnd.ms-publisherapplication/vnd.sun.xml.calcapplication/x-zip-compressedapplication/x-rar-compressedtext/vnd.familysearch.gedcomapplication/vnd.tcpdump.pcaptile size exceeds image sizefailed to decode FLOE headerattachments.FLOEFile: %w: %sgif: reading color table: %sattachment; filename="trace"Could not enable tracing: %sfastEncoder: Reset with dictSet your global display nameOpen the room state explorercannot convert %s to INTEGERPRAGMA writable_schema = %d;missing style name attributeinvalid background colour %qget-dispatch-macro-characterinvoke-restart-interactivelyset-dispatch-macro-charactertwo-way-stream-output-streamdefine-globalized-minor-modewith-tramp-progress-reporterbool-vector-count-populationcombine-after-change-executecurrent-window-configurationfind-operation-coding-systeminternal-face-x-get-resourcenext-read-file-uses-dialog-pregister-code-conversion-mapset-process-datagram-addressset-process-filter-multibyteset-window-combination-limitthis-single-command-raw-keyswindow-redisplay-end-trigger\b(try_files|tls|log|bind)\b^(=>)(\s*)([^\s]+)(\s+)(.+)$(?<!\$)(\$)([a-zA-Z_][\w.]*)([\t ]+)([^\r\n]+)(\r?\n|\Z)( *)([^, \]\n]+)([^,\]\n]+)?Telemetry::Instrument::Usage(?<=^|\b|\s)(ms|m|rx)\b(\s*)^( *\.\.)(\s*)(\[.+\])(.*?)$embedded/morrowindscript.xmlembedded/protocol_buffer.xml-//w3c//dtd html 3.2 draft//-//w3c//dtd html 3.2 final//ms-settings-emailandaccountsfailed to calculate hash: %w%w: failed to decode mac: %winput too small (truncated?)the input base64 was invalidmultipart: message too largemultipart: boundary is emptytext/plain; charset=utf-16betext/plain; charset=utf-16leinvalid byte in chunk lengthforgetting unknown stream idhttp2: Transport received %sinvalid proxy address %q: %vcrypto/rsa: decryption errorcannot parse URI host %q: %vx509: invalid RSA public keyx509: invalid DSA public keyx509: invalid DSA parametersx509: negative serial numberx509: unknown elliptic curvecurrent time %s is before %scrypto/aes: counter overflowpending ASN.1 child too longaccess-control-allow-headersaccess-control-allow-methodsbig: misuse of expNNWindowedlog/syslog: invalid priority10-mark-ratchetable-keys.sql19-megolm-session-source.sqlmimetypeapplication/epub+ziplzw: reader/writer is closedriff: list subchunk too longvp8: too much data to decodevp8l: too many Huffman treesinconsistent function %p: %dcpu profiling already in useerror reading batch M ID: %werror reading batch size: %w
-│ │ │  Search range: from 0 to %v
-│ │ │  DetECDSA P-256 SHA2-512 signmldsa: invalid random lengthasn1: string not valid UTF-8fips140: verified code+data
-│ │ │  OneTimeKeyMessage decode: %w__recip_version1.0_#00000000input too big, must be < 2GBLiteralAfterLoop_LeftToRightSet[%d]:     distance=%d %s
-│ │ │  duplicate capture group nameinvalid P224Element encodinginvalid P384Element encodinginvalid P521Element encodingView gomuks version and quit.Updating from build %d to %d
-│ │ │  syntax error scanning booleansync.WaitGroup.Wait (durable)SIGPIPE: write to broken pipeSIGPWR: power failure restartexecuting on Go runtime stackruntime: mmap: access denied
-│ │ │ [32m+/cpu/classes/idle:cpu-seconds/cpu/classes/user:cpu-seconds/gc/heap/allocs-by-size:bytes/gc/stack/starting-size:bytesgc done but gcphase != _GCoffruntime: marking free object scanObject of a noscan objectaddspecial on invalid pointerruntime: summary max pages = runtime: levelShift[level] = doRecordGoroutineProfile gp1=runtime: eventfd failed with tried to unpin non-Go pointerruntime: sudog with non-nil centersyscall inconsistent bp entersyscall inconsistent sp gfput: bad status (not Gdead)LockOSThread nesting overflowsemacquire not on the G stackruntime: split stack overflowstring concatenation too longinvalid function symbol tabletrace: reading after shutdownruntime: traceback stuck. pc=tried to trace dead goroutineruntime: impossible type kindMon, 02 Jan 2006 15:04:05 MSTMAUTRIX_LOG_SENSITIVE_CONTENT.well-known response not JSONFI.MAU.GOMUKS.THUMBNAIL_ERRORFI.MAU.GOMUKS.REQUEST_EXPIREDwebp encoding not implementedFailed to open cache file: %vfailed to parse HEIC EXIF: %wfailed to create temp file %wfailed to open cache file: %wFailed to parse magick outputfailed to stat cache file: %wFailed to unmarshal FCM tokenFailed to create push requestFailed to create flate writerFailed to import session dataFinished importing key backupFailed to set room avatar: %vunrecognized escape character<span class="spoiler-reason">failed to get space edges: %wfailed to mark room as DM: %wCreating Olm account instanceUpdated push rules from fetchfailed to save next_batch: %wfailed to append timeline: %w[MALFORMED ROOM TOPIC EVENT] failed to sign public key: %wfailed to sign own device: %wdist/assets/emoji-BFsrtIv3.jsdist/assets/index-BZ-hXbet.jsio: read/write on closed pipehttp: '=' not found in cookieMon, 02 Jan 2006 15:04:05 GMThttp: idle connection timeoutMon, 02-Jan-2006 15:04:05 MSTHTTP/1.1 %d %s: %s%s%d %s: %shttp: panic serving %v: %v[0m
-│ │ │ [31m-/cpu/classes/idle:cpu-seconds/cpu/classes/user:cpu-seconds/gc/heap/allocs-by-size:bytes/gc/stack/starting-size:bytesgc done but gcphase != _GCoffruntime: marking free object scanObject of a noscan objectaddspecial on invalid pointerruntime: summary max pages = runtime: levelShift[level] = doRecordGoroutineProfile gp1=runtime: eventfd failed with tried to unpin non-Go pointerruntime: sudog with non-nil centersyscall inconsistent bp entersyscall inconsistent sp gfput: bad status (not Gdead)LockOSThread nesting overflowsemacquire not on the G stackruntime: split stack overflowstring concatenation too longinvalid function symbol tabletrace: reading after shutdownruntime: traceback stuck. pc=tried to trace dead goroutineruntime: impossible type kindMon, 02 Jan 2006 15:04:05 MSTMAUTRIX_LOG_SENSITIVE_CONTENT.well-known response not JSONFI.MAU.GOMUKS.THUMBNAIL_ERRORFI.MAU.GOMUKS.REQUEST_EXPIREDwebp encoding not implementedFailed to open cache file: %vfailed to parse HEIC EXIF: %wfailed to create temp file %wfailed to open cache file: %wFailed to parse magick outputfailed to stat cache file: %wFailed to unmarshal FCM tokenFailed to create push requestFailed to create flate writerFailed to import session dataFinished importing key backupFailed to set room avatar: %vunrecognized escape character<span class="spoiler-reason">failed to get space edges: %wfailed to mark room as DM: %wCreating Olm account instanceUpdated push rules from fetchfailed to save next_batch: %wfailed to append timeline: %w[MALFORMED ROOM TOPIC EVENT] failed to sign public key: %wfailed to sign own device: %wdist/assets/emoji-BFsrtIv3.jsdist/assets/index-TgWZIzs7.jsio: read/write on closed pipehttp: '=' not found in cookieMon, 02 Jan 2006 15:04:05 GMThttp: idle connection timeoutMon, 02-Jan-2006 15:04:05 MSTHTTP/1.1 %d %s: %s%s%d %s: %shttp: panic serving %v: %v[0m
-│ │ │  %sNon-Authoritative InformationProxy Authentication RequiredUnavailable For Legal Reasonsdup idle pconn %p in freelistexec: Wait was already calledreflect: Key of non-map type reflect: In of non-func type  cannot be converted to type jsontext: invalid nil Decodertoo many open files in systemnumerical result out of rangemachine is not on the networkprotocol family not supportedoperation already in progressno XENIX semaphores availableTime.UnmarshalBinary: no data45474735088646411895751953125bufio.Scanner: token too longmismatched local address typeunknown IP protocol specifiedunknown certificate authorityhash function unavailable: %vtls: too many ignored recordstls: invalid outer extensionstls: invalid NextProtos valuetls: invalid server key sharetls: invalid client key sharetls: unsupported key exchangetls: invalid session encodingtls: unknown session encodingwrite on uninitialized bufferhttp2: client conn not usableinternal error: took too muchframe_pushpromise_zero_streamframe_pushpromise_pad_too_bigio.element.functional_memberscom.beeper.disappearing_timerorg.matrix.msc3381.poll.start.m.rule.contains_display_namefailed to write fin frame: %wfailed to write frame payload2006-01-02T15:04:05.999Z07:00alias value must not be emptywhile parsing a block mappingwhile parsing a flow sequenceunexpected low surrogate areacannot decode %s `%s` as a %swhile increasing indent leveldid not find the expected '>'did not find expected tag URIwhile scanning a block scalarwhile parsing a quoted scalarwhile scanning a plain scalarmime: invalid media parameterapplication/vnd.ms-powerpointsession has unknown algorithmfailed to sign master key: %wdecrypting prekey olm messageFailed to decrypt olm messageQuery keys failure for serverFailed to get devices of userUser has no devices, skippingCreating missing olm sessionsdidn't get any devices for %s($1, $%d, $%d, $%d, $%d, $%d)webpDecodeRGBA: bad argumentswebpEncodeGray: bad argumentswebpEncodeRGBA: bad argumentswebpEncodeLosslessRGB: failedapplication/x-gzip-compressedapplication/x-bytecode.pythonapplication/vnd.cyclonedx+xmlapplication/vnd.apple.mpegurlapplication/x-shockwave-flashapplication/vnd.ms-fontobjectimage/x-portable-arbitrarymapfailed to decode SHA-256 hashgif: unknown extension 0x%.2xluma/chroma subsampling ratioHuffman table has zero lengthrepeated component identifierbad spectral selection boundscrypto/aes: invalid key size internal error: block too biginternal error: remaining < 1Mark the current room as a DM2006-01-02 15:04:05.9999999992006-01-02T15:04:05.999999999argument must be BLOB or TEXTInvalid _busy_timeout: %v: %vPRAGMA wal_autocheckpoint = 0logical-pathname-translationsmake-dispatch-macro-characterpprint-exit-if-list-exhaustedbool-vector-count-consecutivecompare-window-configurationsdefine-coding-system-internaldelete-other-windows-internalget-char-property-and-overlayget-unicode-property-internalinternal-make-var-non-specialinternal-merge-in-global-facemsdos-remember-default-colorsprevious-char-property-changeput-unicode-property-internalunhandled-file-name-directoryapplication/x-ruby-templating\b(import|invoke)\b( [^\s#]+)(?<!\$)(\$)([a-zA-Z_][\w\.]*)~/(\\\\|\\/|[^/\n])*/[gimsu]*Encoding::GlobalLexerRegistryMetamodel::AttributeContainerTelemetry::Instrument::Threadprotect-or-queue-on-recursioncolon-pair-attribute-keyvalue-//ietf//dtd html 3.2 final//-//w3c//dtd html 3.2s draft//ms-lockscreencomponent-configms-settings-displays-topologycould not find default key IDillegal array schema in unionillegal array schema in arrayarray schema has extra fieldsunion schema has extra fieldshttp2: client connection lostinvalid character class rangex509: cannot parse dnsName %qx509: unsupported time formatx509: cannot parse URI %q: %sx509: malformed serial numbercrypto/des: invalid key size crypto/rc4: invalid key size invalid encapsulated key sizeaccess-control-expose-headersaccess-control-request-method13-megolm-session-sharing.sql17-decrypted-olm-messages.sql21-megolm-history-sharing.sqlUse m.direct for direct chatsccitt: unsupported sub-formatlzw: litWidth %d out of rangevp8l: invalid LZ77 parametersinvalid characters between </expected target name after <?expected element name after <invalid P256 element encodingcrypto/rsa: |p - q| too smallinteger not minimally-encodedzero length OBJECT IDENTIFIER20060102150405.999999999Z0700FIPS 140-3 self-test failed: FIPS 140-3 self-test passed: Major type is: %d in map2JsonGrapheme_Cluster_Break=ExtendWord_Break=Regional_IndicatorLeadingAnchor_LeftToRight_EndLeadingAnchor_RightToLeft_EndFixedDistanceChar_LeftToRightFixedDistanceSets_LeftToRightregexp/syntax: internal errorcapture number cannot be zero%sBM Pattern: %s
-│ │ │  %sPositive: Already up to date (%d >= %d)
-│ │ │  called entry on non-entry nodelooking for beginning of valueerrSymlink is not user-visibleruntime.AddCleanup: ptr is nilassignment to entry in nil mapSIGUSR1: user-defined signal 1SIGUSR2: user-defined signal 2SIGVTALRM: virtual alarm clockSIGPROF: profiling alarm clockruntime: bad g in cgocallback
-│ │ │   (types from different scopes)failed to get system page sizeruntime: found in object at *( in prepareForSweep; sweepgen   is reachable from finalizer
-[...]
-│ │ │ [0;36m@@ -108790,15 +108790,15 @@[0m
-│ │ │  InternalFieldOptions
-│ │ │  .pb.InternalFieldOptionsCpp:R
-│ │ │  internal_field_options
-│ │ │  .proto2.FieldOptions
-│ │ │  .pb.InternalFieldOptionsb
-│ │ │  editionsp
-│ │ │  go:buildid
-│ │ │ [32m+ Go build ID: "eJkKNHRNz5TKaXR6mHkV/tDPdmgE63FK36pliWfSn/FbajQkLnrmRvtEtgocx4/HJIkNk6FZjK5DU-DQwMr"[0m
-│ │ │ [31m- Go build ID: "198MovVgqrNvG95hCrPg/tDPdmgE63FK36pliWfSn/FbajQkLnrmRvtEtgocx4/pEywycGupOoTASFOGijQ"[0m
-│ │ │  runtime.scheduleTimeoutEvent
-│ │ │  runtime.clearTimeoutEvent
-│ │ │  runtime.resetMemoryDataView
-│ │ │  runtime.wasmWrite
-│ │ │  runtime.getRandomData
-│ │ │  runtime.nanotime1
-│ │ │  runtime.wasmExit
-│ │ │ [0;36m@@ -159132,15 +159132,15 @@[0m
-│ │ │  UUUUUUUUUUUUUUUUj
-│ │ │  AAAAAAAAAA
-│ │ │  U	U	U	U	U	U	U	%
-│ │ │  TKUUUUUUU
-│ │ │  KUUUUUUSUUUUUUUU
-│ │ │  go1.27.4
-│ │ │  )v0.2612.0
-│ │ │ [32m+2026-12-21T10:54:28+00:00[0m
-│ │ │ [31m-2026-12-17T09:49:27+00:00[0m
-│ │ │  (*+,-./0123<FGPVZdmnopqrstxy
-│ │ │  Xtracebacklabels=0,x509sslcertoverrideplatform=0
-│ │ │  tncarknaravatadbdehbcolbnlsbpamcravc tvcCSBEcsdftaefxtmfdnofmgpfravfpsagdicgfylgravgxmdhdaehaehhxtmhlgvhmpvhtsujnrekxrekraclacolgatlpxamatemtromxromemandbpo2/SOBUSGSOPGESABFTSJFEDGHTAMTDBCCLBC FFC2FFCRLOCLAPCGISDTDBECLBERAVHHSTLGREMRAVMTLCPtsopperpxibsTATS GVSXMDVaehvxtmvGROVRAVV
-│ │ │  path	go.mau.fi/gomuks/cmd/wasmuks
-│ │ │  mod	go.mau.fi/gomuks	(devel)	
-│ │ │  dep	filippo.io/edwards25519	v1.2.0	h1:crnVqOiS4jqYleHd9vaKZ+HKtHfllngJIiOpNpoJsjo=
-│ │ │  dep	github.com/SherClockHolmes/webpush-go	v1.4.0	h1:ocnzNKWN23T9nvHi6IfyrQjkIc0oJWv1B1pULsf9i3s=
-│ │ ├── readelf --wide --decompress --hex-dump=.rodata {}
-│ │ │ [0;36m@@ -11546,15 +11546,15 @@[0m
-│ │ │    0x00def170 4556454e 545d2066 61696c65 6420746f EVENT] failed to
-│ │ │    0x00def180 20736967 6e207075 626c6963 206b6579  sign public key
-│ │ │    0x00def190 3a202577 6661696c 65642074 6f207369 : %wfailed to si
-│ │ │    0x00def1a0 676e206f 776e2064 65766963 653a2025 gn own device: %
-│ │ │    0x00def1b0 77646973 742f6173 73657473 2f656d6f wdist/assets/emo
-│ │ │    0x00def1c0 6a692d42 46737274 4976332e 6a736469 ji-BFsrtIv3.jsdi
-│ │ │    0x00def1d0 73742f61 73736574 732f696e 6465782d st/assets/index-
-│ │ │ [32m+  0x00def1e0 425a2d68 58626574 2e6a7369 6f3a2072 BZ-hXbet.jsio: r[0m
-│ │ │ [31m-  0x00def1e0 5467575a 497a7337 2e6a7369 6f3a2072 TgWZIzs7.jsio: r[0m
-│ │ │    0x00def1f0 6561642f 77726974 65206f6e 20636c6f ead/write on clo
-│ │ │    0x00def200 73656420 70697065 68747470 3a20273d sed pipehttp: '=
-│ │ │    0x00def210 27206e6f 7420666f 756e6420 696e2063 ' not found in c
-│ │ │    0x00def220 6f6f6b69 654d6f6e 2c203032 204a616e ookieMon, 02 Jan
-│ │ │    0x00def230 20323030 36203135 3a30343a 30352047  2006 15:04:05 G
-│ │ │    0x00def240 4d546874 74703a20 69646c65 20636f6e MThttp: idle con
-│ │ │    0x00def250 6e656374 696f6e20 74696d65 6f75744d nection timeoutM
-│ │ │ [0;36m@@ -11976,19 +11976,19 @@[0m
-[...]
-```
-### Notify maintainers
-
-@katjakwast @thetayloredman
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%226.topic%3A+reproducible+builds%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/605450
+GitHub: https://github.com/NixOS/nixpkgs/pull/605333
+base-commit: 13c068f9288fc03384bbfc5f3cefc294b39fd8b9
