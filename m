@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] cacert: 3.131.1 -> 3.135
-Date: Mon, 21 Dec 2026 06:13:24 +0000
-Message-ID: <605356.patch.2e55038bf959@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] zxing-cpp: add gst-plugins-bad and prison to passthru.tests
+Date: Mon, 21 Dec 2026 06:13:25 +0000
+Message-ID: <605356.patch.84505008e39a@nixpkgs.nixlore.dev>
 In-Reply-To: <605356@nixpkgs.nixlore.dev>
 References: <605356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605356/commits/2e55038bf959aa38bfacf3e569f4c17ad53713f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605356/commits/84505008e39aed9fee9c8321c7c331ceb2cf3e5d
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: OpenAI Codex (GPT-6.3-Astra)
 ---
- pkgs/by-name/ca/cacert/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/zx/zxing-cpp/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ca/cacert/package.nix b/pkgs/by-name/ca/cacert/package.nix
-index 0c5f16b2ab7a..8d28f4837ba8 100644
---- a/pkgs/by-name/ca/cacert/package.nix
-+++ b/pkgs/by-name/ca/cacert/package.nix
-@@ -20,7 +20,7 @@ let
-     lib.concatStringsSep "\n\n" extraCertificateStrings
-   );
+diff --git a/pkgs/by-name/zx/zxing-cpp/package.nix b/pkgs/by-name/zx/zxing-cpp/package.nix
+index c09c5cae3115..03fe6e78cf09 100644
+--- a/pkgs/by-name/zx/zxing-cpp/package.nix
++++ b/pkgs/by-name/zx/zxing-cpp/package.nix
+@@ -3,11 +3,15 @@
+   cmake,
+   fetchFromGitHub,
+   nix-update-script,
+-  python3,
+   stdenv,
+   libzint,
+   pkg-config,
+   stb,
++
++  # for passthru.tests
++  gst_all_1,
++  kdePackages,
++  python3,
+   testers,
+ }:
  
--  version = "3.131.1";
-+  version = "3.135";
-   meta = {
-     homepage = "https://firefox-source-docs.mozilla.org/security/nss/runbooks/rootstore.html#root-store-consumers";
-     description = "Bundle of X.509 certificates of public Certificate Authorities (CA)";
-@@ -52,7 +52,7 @@ stdenv.mkDerivation {
-         "https://hg-edge.mozilla.org/projects/nss/raw-file/${tag}/${file}"
-         "https://raw.githubusercontent.com/nss-dev/nss/refs/tags/${tag}/${file}"
-       ];
--    hash = "sha256-PsK00kDcEsdH6vRQBh24SvdXxIO72jAvninOtdcL5RA=";
-+    hash = "sha256-bRd+M6tUszjt/uJNw4aFhYM2NnFqMgpyUTerShWScpI=";
-   };
+@@ -56,6 +60,8 @@ stdenv.mkDerivation (finalAttrs: {
  
-   unpackPhase = ''
+   passthru = {
+     tests = {
++      inherit (gst_all_1) gst-plugins-bad;
++      inherit (kdePackages) prison;
+       inherit (python3.pkgs) zxing-cpp;
+       pkg-config = testers.hasPkgConfigModules {
+         package = finalAttrs.finalPackage;
