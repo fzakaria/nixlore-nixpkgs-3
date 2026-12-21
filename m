@@ -1,12 +1,12 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] f3: enable strictDeps and structuredAttrs
-Date: Mon, 21 Dec 2026 12:33:41 +0000
-Message-ID: <605498.patch.26232994827f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] gen-oath-safe: enable strictDeps and structuredAttrs
+Date: Mon, 21 Dec 2026 12:33:42 +0000
+Message-ID: <605498.patch.a4e5a2b7a4da@nixpkgs.nixlore.dev>
 In-Reply-To: <605498@nixpkgs.nixlore.dev>
 References: <605498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605498/commits/26232994827fe937c7375f093f15f187261a1d90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605498/commits/a4e5a2b7a4da8b8fc1d49451c1995a27d4f9adf3
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,42 +14,31 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: T3 Code (Claude Opus 5.5)
 ---
- pkgs/by-name/f3/f3/package.nix | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ pkgs/by-name/ge/gen-oath-safe/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/f3/f3/package.nix b/pkgs/by-name/f3/f3/package.nix
-index 2ce7af9cc928..1c090bea45c5 100644
---- a/pkgs/by-name/f3/f3/package.nix
-+++ b/pkgs/by-name/f3/f3/package.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   lib,
-   fetchFromGitHub,
+diff --git a/pkgs/by-name/ge/gen-oath-safe/package.nix b/pkgs/by-name/ge/gen-oath-safe/package.nix
+index a3ad53cebc06..2b770a8363ce 100644
+--- a/pkgs/by-name/ge/gen-oath-safe/package.nix
++++ b/pkgs/by-name/ge/gen-oath-safe/package.nix
+@@ -1,4 +1,5 @@
+ {
 +  bashNonInteractive,
-   parted,
-   systemdLibs,
-   argp-standalone,
-@@ -27,12 +28,17 @@ stdenv.mkDerivation (finalAttrs: {
-     done
-   '';
- 
--  buildInputs =
--    lib.optionals stdenv.hostPlatform.isLinux [
--      systemdLibs
--      parted
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [ argp-standalone ];
+   coreutils,
+   fetchFromSourcehut,
+   file,
+@@ -22,8 +23,14 @@ stdenv.mkDerivation (finalAttrs: {
+     tag = finalAttrs.version;
+     hash = "sha256-t/kh8pNPXvhXhZWJlFuH9aA9n5xUw+EsiJYe+ST4JKQ=";
+   };
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-+  buildInputs = [
-+    bashNonInteractive # Shebangs of f3write.h2w and log-f3wr
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    systemdLibs
-+    parted
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ argp-standalone ];
+   nativeBuildInputs = [ makeWrapper ];
  
-   buildFlags = [
-     "all" # f3read, f3write
++  # Shebang of gen-oath-safe
++  buildInputs = [ bashNonInteractive ];
++
+   dontBuild = true;
+ 
+   installPhase =
