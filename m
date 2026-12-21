@@ -1,52 +1,61 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Gliczy" <gliczy.h@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lsfg-vk{-ui}: 2.0.0 -> 2.1.0
-Date: Mon, 21 Dec 2026 20:22:24 +0000
-Message-ID: <605692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lsfg-vk{-ui}: add update script
+Date: Mon, 21 Dec 2026 20:22:25 +0000
+Message-ID: <605692.patch.4b96c8c46d08@nixpkgs.nixlore.dev>
+In-Reply-To: <605692@nixpkgs.nixlore.dev>
+References: <605692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605692/commits/4b96c8c46d0856b7e48930ebf5e04a65e3804586
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://lsfg-vk.dev/blog/release-v2.1.0/
-Diff: https://git.lsfg-vk.dev/lsfg-vk/log/
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605692
-base-commit: 023fba1950b9f4cfeba59b9e97184c55d8348c64
+ pkgs/by-name/ls/lsfg-vk-ui/package.nix | 3 +++
+ pkgs/by-name/ls/lsfg-vk/package.nix    | 3 +++
+ 2 files changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/ls/lsfg-vk-ui/package.nix b/pkgs/by-name/ls/lsfg-vk-ui/package.nix
+index d6adede25992..0c6bbe758e0f 100644
+--- a/pkgs/by-name/ls/lsfg-vk-ui/package.nix
++++ b/pkgs/by-name/ls/lsfg-vk-ui/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchgit,
+   cmake,
++  gitUpdater,
+   qt6,
+ }:
+ 
+@@ -33,6 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
+   __structuredAttrs = true;
+   strictDeps = true;
+ 
++  passthru.updateScript = gitUpdater { ignoredVersions = "rc"; };
++
+   meta = {
+     description = "Graphical configuration interface for lsfg-vk";
+     homepage = "https://lsfg-vk.dev/";
+diff --git a/pkgs/by-name/ls/lsfg-vk/package.nix b/pkgs/by-name/ls/lsfg-vk/package.nix
+index 9ecd8487d175..9b6fa9d0ce85 100644
+--- a/pkgs/by-name/ls/lsfg-vk/package.nix
++++ b/pkgs/by-name/ls/lsfg-vk/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchgit,
+   cmake,
++  gitUpdater,
+   vulkan-headers,
+   vulkan-loader,
+ }:
+@@ -41,6 +42,8 @@ stdenv.mkDerivation (finalAttrs: {
+   __structuredAttrs = true;
+   strictDeps = true;
+ 
++  passthru.updateScript = gitUpdater { ignoredVersions = "rc"; };
++
+   meta = {
+     description = "Vulkan layer for frame generation (Requires owning Lossless Scaling)";
+     homepage = "https://lsfg-vk.dev/";
