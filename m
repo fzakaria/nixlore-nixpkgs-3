@@ -1,15 +1,17 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tail-tray: 0.2.36 -> 0.2.38
-Date: Mon, 21 Dec 2026 11:51:38 +0000
-Message-ID: <604920.closed.1797853898@nixpkgs.nixlore.dev>
-In-Reply-To: <604920@nixpkgs.nixlore.dev>
-References: <604920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Millennum: 3.7.0 -> 3.8.0, more reproducibility for typescript-deps
+Date: Mon, 21 Dec 2026 11:51:47 +0000
+Message-ID: <605340.r6439625693@nixpkgs.nixlore.dev>
+In-Reply-To: <605340@nixpkgs.nixlore.dev>
+References: <605340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604920
-X-GitHub-Login: Svenum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605340#pullrequestreview-6439625693
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
