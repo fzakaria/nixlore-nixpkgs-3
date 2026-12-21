@@ -1,78 +1,26 @@
-From: "Ingo Reitz" <9l@9lo.re>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/clampazzo: init
-Date: Mon, 21 Dec 2026 02:28:45 +0000
-Message-ID: <605319.patch.5931101509aa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {nixos/}clampazzo: init at 0.2.0-unstable-2026-12-11
+Date: Mon, 21 Dec 2026 02:31:52 +0000
+Message-ID: <605319.r6434152373@nixpkgs.nixlore.dev>
 In-Reply-To: <605319@nixpkgs.nixlore.dev>
 References: <605319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605319/commits/5931101509aac3413b02da0861c69d912d7bbf1e
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605319#pullrequestreview-6434152373
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual/release-notes/rl-2705.section.md   |  2 +
- nixos/modules/services/desktops/clampazzo.nix | 39 +++++++++++++++++++
- 2 files changed, 41 insertions(+)
- create mode 100644 nixos/modules/services/desktops/clampazzo.nix
+Thanks for contributing to the documentation.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 1bb7f22e75ae..1fb75e98fed2 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -14,6 +14,8 @@
- 
- - [Cloud Foundry CLI](https://github.com/cloudfoundry/cli), the command line client for Cloud Foundry, with declarative plugin management. Available as [programs.cloudfoundry-cli](#opt-programs.cloudfoundry-cli.enable).
- 
-+- [Clampazzo](https://gitlab.nura.eco/nura/clampazzo), a user daemon that tries to increase the responsiveness of the compositor, shell, and whichever app currently has focus by adjusting their `cpu.uclamp.min`.
-+
- - [LiberaForms](https://liberaforms.org), a libre software tool for creating online forms. Available as [services.liberaforms](#opt-services.liberaforms.enable).
- 
- - [Musivault](https://github.com/Jeanball/Musivault), a web application to catalog and explore your vinyl and CD collection. Available as [services.musivault](#opt-services.musivault.enable).
-diff --git a/nixos/modules/services/desktops/clampazzo.nix b/nixos/modules/services/desktops/clampazzo.nix
-new file mode 100644
-index 000000000000..3a0dec96dacc
---- /dev/null
-+++ b/nixos/modules/services/desktops/clampazzo.nix
-@@ -0,0 +1,39 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+let
-+  cfg = config.services.clampazzo;
-+in
-+{
-+  options = {
-+    services.clampazzo = {
-+      enable = lib.mkEnableOption "clampazzo, a user daemon that boosts desktop performance by raising the minimum utilization clamp of supported compositors, shells and its currently focused application.";
-+
-+      package = lib.mkPackageOption pkgs "clampazzo" { };
-+
-+      uclampMin = lib.mkOption {
-+        description = "The value of `CLAMPAZZO_UCLAMP_MIN`. Optinal value depends on the CPU.";
-+        type = lib.types.ints.between 0 1024;
-+        default = 800;
-+      };
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    environment.systemPackages = [ cfg.package ];
-+
-+    services.dbus.packages = [ cfg.package ];
-+
-+    systemd.packages = [ cfg.package ];
-+
-+    systemd.user.services.clampazzo = {
-+      wantedBy = [ "graphical-session.target" ];
-+      environment.CLAMPAZZO_UCLAMP_MIN = cfg.uclampMin;
-+    };
-+  };
-+
-+  meta.maintainers = pkgs.clampazzo.meta.maintainers;
-+}
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
