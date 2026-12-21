@@ -1,31 +1,17 @@
-From: "Wolfgang Meier" <womeier@posteo.de>
+From: "maxence-lefebvre" <maxence-lefebvre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] rocqPackages.CertiRocq: mention C and WebAssembly targets in description
-Date: Fri, 18 Dec 2026 10:28:03 +0000
-Message-ID: <604141.patch.371531d7fd79@nixpkgs.nixlore.dev>
-In-Reply-To: <604141@nixpkgs.nixlore.dev>
-References: <604141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moon: 2.6.9 -> 2.6.10
+Date: Mon, 21 Dec 2026 08:46:51 +0000
+Message-ID: <605305.r6437187574@nixpkgs.nixlore.dev>
+In-Reply-To: <605305@nixpkgs.nixlore.dev>
+References: <605305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604141/commits/371531d7fd79468e51b13bc9eb5e2b08a3c3f2c4
-X-GitHub-Login: womeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605305#pullrequestreview-6437187574
+X-GitHub-Login: maxence-lefebvre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/rocq-modules/CertiRocq/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/rocq-modules/CertiRocq/default.nix b/pkgs/development/rocq-modules/CertiRocq/default.nix
-index 2d8b2571332d..8580c6c1f610 100644
---- a/pkgs/development/rocq-modules/CertiRocq/default.nix
-+++ b/pkgs/development/rocq-modules/CertiRocq/default.nix
-@@ -50,7 +50,7 @@ let
-   packages = {
-     core = {
-       pname = "CertiRocq";
--      description = "Verified compiler for Rocq, optimized plugin and C runtime";
-+      description = "Verified compiler from Rocq to C and WebAssembly";
-       deps = [ ];
-     };
-     vanilla = {
+Reviewed-by: maxence-lefebvre <maxence-lefebvre@users.noreply.github.com>
