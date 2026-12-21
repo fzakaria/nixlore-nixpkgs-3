@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "okwilkins" <okwilkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/54] vimPlugins: update on 2026-12-21
-Date: Mon, 21 Dec 2026 21:25:54 +0000
-Message-ID: <605465.merged.1797888354@nixpkgs.nixlore.dev>
-In-Reply-To: <605465@nixpkgs.nixlore.dev>
-References: <605465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.tmux-sessionx: 0-unstable-2024-09-22 -> 0-unstable-2026-10-21
+Date: Mon, 21 Dec 2026 21:26:04 +0000
+Message-ID: <605650.r6448899679@nixpkgs.nixlore.dev>
+In-Reply-To: <605650@nixpkgs.nixlore.dev>
+References: <605650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605465
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605650#pullrequestreview-6448899679
+X-GitHub-Login: okwilkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efdebbee251d09c87c475cbae68acb32e5dee5ec.
+Approved.
+
+Reviewed-by: okwilkins <okwilkins@users.noreply.github.com>
