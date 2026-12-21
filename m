@@ -1,17 +1,17 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.11] redis: 8.10.3 -> 8.10.5
-Date: Mon, 21 Dec 2026 12:41:28 +0000
-Message-ID: <600352.c7912314258@nixpkgs.nixlore.dev>
-In-Reply-To: <600352@nixpkgs.nixlore.dev>
-References: <600352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] proton-vpn-cli: 1.1.2 -> 1.2.0, proton-vpn: 4.20.0 -> 4.22.0, python3Packages.proton-vpn-api-core: 6.3.0 -> 7.0.0
+Date: Mon, 21 Dec 2026 12:41:33 +0000
+Message-ID: <604978.r6440275231@nixpkgs.nixlore.dev>
+In-Reply-To: <604978@nixpkgs.nixlore.dev>
+References: <604978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600352#issuecomment-7912314258
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604978#pullrequestreview-6440275231
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not sure how this affects NixOS, maybe redis updates should be evaluated carefully in the next days/weeks. What do you think?
+Approved.
 
-Checking updates is always a good idea but this specific incident shouldn't affect us. Only credentials were leaked that have long been rotated now. In their [official statement](https://redis.io/blog/security-incident-redis-development-systems-122026/) they also claim to have checked almost all their repos and have found nothing suspicious.
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
