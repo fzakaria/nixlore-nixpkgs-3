@@ -1,39 +1,39 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/54] vimPlugins.mini-map: 0.18.0 -> 0.19.0
-Date: Mon, 21 Dec 2026 11:44:38 +0000
-Message-ID: <605465.patch.3ca0689f1c2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/54] vimPlugins.mini-misc: 0.18.0 -> 0.19.0
+Date: Mon, 21 Dec 2026 11:44:39 +0000
+Message-ID: <605465.patch.29e21fa7a8da@nixpkgs.nixlore.dev>
 In-Reply-To: <605465@nixpkgs.nixlore.dev>
 References: <605465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605465/commits/3ca0689f1c2cb9d32d630167119bf6de669b8bca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605465/commits/29e21fa7a8daa7fb1cf24031c074bd95e2f2dc54
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nvim-mini/mini.map/tree/v0.19.0
+https://github.com/nvim-mini/mini.misc/tree/v0.19.0
 ---
  pkgs/applications/editors/vim/plugins/generated.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 9201ca5fe857..8934163d6637 100644
+index 8934163d6637..3a50b0b77795 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -10464,12 +10464,12 @@ final: prev: {
+@@ -10478,12 +10478,12 @@ final: prev: {
  
-   mini-map = buildVimPlugin {
-     pname = "mini.map";
+   mini-misc = buildVimPlugin {
+     pname = "mini.misc";
 -    version = "0.18.0";
 +    version = "0.19.0";
      src = fetchFromGitHub {
        owner = "nvim-mini";
-       repo = "mini.map";
+       repo = "mini.misc";
 -      tag = "v0.18.0";
--      hash = "sha256-c80XxN/jrC9qqCWmERaRrpNOrkDadcXuy02zr7ffvlI=";
+-      hash = "sha256-m5jbhTNVT2A9lQhwEVGay3hJD7SkFc+az6DwfishVj0=";
 +      tag = "v0.19.0";
-+      hash = "sha256-4QztwIvGxxH+7YUGf8P818PFNfFkEJ2uFSDLbmqgKV8=";
++      hash = "sha256-oIpLfSnWTGdaubziVMLI3ArHVTCY6HcQ5YlBrYi2soI=";
      };
-     meta.homepage = "https://github.com/nvim-mini/mini.map/";
+     meta.homepage = "https://github.com/nvim-mini/mini.misc/";
      meta.license = getLicenseFromSpdxId "MIT";
