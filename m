@@ -1,34 +1,35 @@
-From: "Sirius902" <Sirius902@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: drop unused pkgs.path bind mount in updateScript
-Date: Mon, 21 Dec 2026 05:08:10 +0000
-Message-ID: <605334.c7902235493@nixpkgs.nixlore.dev>
-In-Reply-To: <605334@nixpkgs.nixlore.dev>
-References: <605334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Millennum: 3.7.0 -> 3.8.0, more reproducibility for typescript-deps
+Date: Mon, 21 Dec 2026 05:08:56 +0000
+Message-ID: <605340.c7902248930@nixpkgs.nixlore.dev>
+In-Reply-To: <605340@nixpkgs.nixlore.dev>
+References: <605340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605334#issuecomment-7902235493
-X-GitHub-Login: Sirius902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605340#issuecomment-7902248930
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-Command: `nixpkgs-review pr 605334 --additional-package jspecify.mitmCache.updateScript`
-Commit: `3ed1be844a9367cd7e97bc22293f0ac45f63fbf1`
+Command: `nixpkgs-review pr 605340`
+Commit: [`01a56abed88b84fd5f147d8f9f2f5a88fedd73be`](https://github.com/NixOS/nixpkgs/commit/01a56abed88b84fd5f147d8f9f2f5a88fedd73be) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/01a56abed88b84fd5f147d8f9f2f5a88fedd73be..pull/605340/head))
+Merge: [`4d62eab2e34f91526188088c0cb3ab4dd13389c7`](https://github.com/NixOS/nixpkgs/commit/4d62eab2e34f91526188088c0cb3ab4dd13389c7)
+
+Triggered by @DrymarchonShaun (40149778)
+Logs: https://github.com/DrymarchonShaun/nixpkgs-review-gha/actions/runs/50730620794/attempts/2
 
 ---
 ### `x86_64-linux`
+:white_check_mark: 2 packages built:
 
-  ✅ 1 package built:
-
-- jspecify.mitmCache.updateScript
+- millennium
+- steamWithMillennium
 
 ---
 ### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- jspecify.mitmCache.updateScript
+:white_check_mark: *No rebuilds*
