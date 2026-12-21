@@ -1,15 +1,36 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] Merge staging-next into staging
-Date: Mon, 21 Dec 2026 06:13:52 +0000
-Message-ID: <605356.patch.b31a56bce3d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] mobile-broadband-provider-info: 20240407 -> 20261111
+Date: Mon, 21 Dec 2026 06:13:53 +0000
+Message-ID: <605356.patch.3396c302823b@nixpkgs.nixlore.dev>
 In-Reply-To: <605356@nixpkgs.nixlore.dev>
 References: <605356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605356/commits/b31a56bce3d8897347df9f6a5dde9c8e505e5458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605356/commits/3396c302823b3f15c91ec092649979bc57bbea6e
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b31a56bce3d8897347df9f6a5dde9c8e505e5458 is a merge and has no patch of its own.]
+---
+ pkgs/by-name/mo/mobile-broadband-provider-info/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/mo/mobile-broadband-provider-info/package.nix b/pkgs/by-name/mo/mobile-broadband-provider-info/package.nix
+index 20058aa6a22d..4cfb6e126db8 100644
+--- a/pkgs/by-name/mo/mobile-broadband-provider-info/package.nix
++++ b/pkgs/by-name/mo/mobile-broadband-provider-info/package.nix
+@@ -11,11 +11,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mobile-broadband-provider-info";
+-  version = "20240407";
++  version = "20261111";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-ib/v8hX0v/jpw/8uwlJQ/bCA0R6b+lnG/HGYKsAcgUo=";
++    hash = "sha256-5ZHB0yfClpZLGumeb5RYlSsfjiczemvEs/Po5VAWoYI=";
+   };
+ 
+   nativeBuildInputs = [
