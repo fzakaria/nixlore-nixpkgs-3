@@ -1,61 +1,38 @@
 From: "Felix Stupp" <felix.stupp@banananet.work>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/tika: add restrictNetwork option
-Date: Mon, 21 Dec 2026 01:10:00 +0000
-Message-ID: <605296.patch.42a2dbd1915d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/paperless: restrict Gotenberg and Tika network access
+Date: Mon, 21 Dec 2026 01:10:01 +0000
+Message-ID: <605296.patch.4d7cc45688b1@nixpkgs.nixlore.dev>
 In-Reply-To: <605296@nixpkgs.nixlore.dev>
 References: <605296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605296/commits/42a2dbd1915d3de04e1099a33ade45f0bdb8131c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605296/commits/4d7cc45688b1ab619b9be921d2dd1f5a5aa99d2c
 X-GitHub-Login: Zocker1999NET
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/search/tika.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ nixos/modules/services/misc/paperless.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/nixos/modules/services/search/tika.nix b/nixos/modules/services/search/tika.nix
-index f72c2b081f71..37b3b61a3dfb 100644
---- a/nixos/modules/services/search/tika.nix
-+++ b/nixos/modules/services/search/tika.nix
-@@ -14,6 +14,7 @@ let
-     mkOption
-     mkPackageOption
-     getExe
-+    optionalAttrs
-     types
-     ;
- in
-@@ -67,6 +68,19 @@ in
-           This adds `services.tika.port` to `networking.firewall.allowedTCPPorts`.
-         '';
-       };
-+
-+      restrictNetwork = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Restrict the service to loopback network access only.
-+
-+          Prevents malicious documents from accessing the network
-+          while keeping the API reachable from localhost.
-+
-+          Keep disabled when wanting Tika & its dependencies to access the network for downloading files or other purposes.
-+        '';
-+      };
-     };
-   };
- 
-@@ -93,6 +107,10 @@ in
-           DynamicUser = true;
-           StateDirectory = "tika";
-           CacheDirectory = "tika";
-+        }
-+        // optionalAttrs cfg.restrictNetwork {
-+          IPAddressAllow = "localhost";
-+          IPAddressDeny = "any";
+diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+index 8ff9cafcbeb4..264f2b1ac4e0 100644
+--- a/nixos/modules/services/misc/paperless.nix
++++ b/nixos/modules/services/misc/paperless.nix
+@@ -773,11 +773,15 @@ in
+           # https://github.com/paperless-ngx/paperless-ngx/blob/v3.3.1/docker/compose/docker-compose.sqlite-tika.yml#L64-L66
+           chromium.disableJavascript = true;
+           extraArgs = [ "--chromium-allow-list=^file:///tmp/.*" ];
++          # https://github.com/paperless-ngx/paperless-ngx/commit/6e7154ef648359bc8d042dc5d2f4be31654f2b90
++          restrictNetwork = true;
          };
-     };
+ 
+         services.tika = lib.mkIf cfg.configureTika {
+           enable = true;
+           enableOcr = true;
++          # https://github.com/paperless-ngx/paperless-ngx/commit/6e7154ef648359bc8d042dc5d2f4be31654f2b90
++          restrictNetwork = true;
+         };
+       }
  
