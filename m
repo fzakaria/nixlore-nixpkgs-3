@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freediameter: 1.6.0-unstable-2026-11-29 -> 2.0.1-unstable-2026-12-16
-Date: Mon, 21 Dec 2026 09:17:38 +0000
-Message-ID: <600171.c7907374967@nixpkgs.nixlore.dev>
-In-Reply-To: <600171@nixpkgs.nixlore.dev>
-References: <600171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rbitcoin: 0.10.2 -> 0.10.3
+Date: Mon, 21 Dec 2026 09:17:39 +0000
+Message-ID: <605300.merged.1797844659@nixpkgs.nixlore.dev>
+In-Reply-To: <605300@nixpkgs.nixlore.dev>
+References: <605300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600171#issuecomment-7907374967
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605300
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #605395
+Merged into master as 346d920d15fe9fdd2f0447fb6e150d0f6c9a0eb4.
