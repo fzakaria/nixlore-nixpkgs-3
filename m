@@ -1,22 +1,19 @@
-From: "brudel" <brudel@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-desktop: init at 19.39161.7
-Date: Tue, 15 Dec 2026 19:12:11 +0000
-Message-ID: <587988.c7746705515@nixpkgs.nixlore.dev>
-In-Reply-To: <587988@nixpkgs.nixlore.dev>
-References: <587988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] desync: remove obsolete test skips
+Date: Mon, 21 Dec 2026 20:48:46 +0000
+Message-ID: <605349.r6448384847@nixpkgs.nixlore.dev>
+In-Reply-To: <605349@nixpkgs.nixlore.dev>
+References: <605349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988#issuecomment-7746705515
-X-GitHub-Login: brudel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605349#pullrequestreview-6448384847
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215191211.SfrWbkw6IKzcGTru7ZNcQOfGVFESG0-Wj653OQEI42s@z>
 
-> My only question is: is it worth it ?
+Approved.
 
-@Djabx, not sure actually, I'm kinda new contributing to nixpkgs. I just thought that bringing software for the official repo would be a good goal to make it more easily found and more trustful for the users, on the premise that the less exceptions the better.
+Maintainer authored, only touches the skippedTests config and those still seem to work. Looks good :)
 
-Also, more review can be useful and forces following more strictly the nix way. Numtide package uses fhs and runs Claude Code inside bubblewrap what causes some issues, while this packaging overrides hardcoded paths needing neither of those.
-
-And it has required little maintenance since I packaged, apart from the automated bumps.
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
