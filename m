@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mausimux" <Mausimux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyforeca: 0.4.1 -> 0.5.0
-Date: Mon, 21 Dec 2026 01:34:02 +0000
-Message-ID: <605304.patch.989c79a100dd@nixpkgs.nixlore.dev>
-In-Reply-To: <605304@nixpkgs.nixlore.dev>
-References: <605304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] millennium: 3.7.0 -> 3.8.0
+Date: Mon, 21 Dec 2026 01:35:02 +0000
+Message-ID: <605196.c7898748331@nixpkgs.nixlore.dev>
+In-Reply-To: <605196@nixpkgs.nixlore.dev>
+References: <605196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605304/commits/989c79a100dd6d3db33326e81043020a337ddf2d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605196#issuecomment-7898748331
+X-GitHub-Login: Mausimux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyforeca/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> ### `x86_64-linux`
+> ❌ 2 packages failed to build:
 
-diff --git a/pkgs/development/python-modules/pyforeca/default.nix b/pkgs/development/python-modules/pyforeca/default.nix
-index 21c512ec8449..02e92baafae7 100644
---- a/pkgs/development/python-modules/pyforeca/default.nix
-+++ b/pkgs/development/python-modules/pyforeca/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyforeca";
--  version = "0.4.1";
-+  version = "0.5.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.12";
-@@ -20,7 +20,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "foreca-dev";
-     repo = "pyforeca";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-njOxGhr5EvwQyjjejjs9CTmDmKtRmwkqm853i7KkbQM=";
-+    hash = "sha256-sGCyzQOr+1dFoyEDSLdmRnRZJj42UsTqfOKBq9ro2bo=";
-   };
- 
-   build-system = [ hatchling ];
+How could this happen?
+I've run `nix build .#millennium` locally and it worked, and I am even using these changes in my own config:
+https://github.com/user-attachments/assets/907db24f-78f1-410f-84cc-cbe366aa7864
