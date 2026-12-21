@@ -1,17 +1,15 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rqlite: 10.9.1 -> 10.10.2
-Date: Mon, 21 Dec 2026 05:32:59 +0000
-Message-ID: <605347.r6435302892@nixpkgs.nixlore.dev>
-In-Reply-To: <605347@nixpkgs.nixlore.dev>
-References: <605347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] the-foundation: 1.14.1 -> 1.14.3
+Date: Mon, 21 Dec 2026 05:33:57 +0000
+Message-ID: <605295.c7902706407@nixpkgs.nixlore.dev>
+In-Reply-To: <605295@nixpkgs.nixlore.dev>
+References: <605295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605347#pullrequestreview-6435302892
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605295#issuecomment-7902706407
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mfrw <mfrw@users.noreply.github.com>
+Duplicate https://github.com/NixOS/nixpkgs/pull/604571
