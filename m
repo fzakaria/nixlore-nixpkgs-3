@@ -1,91 +1,15 @@
-From: "Skye Soss" <skye@soss.website>
+From: "DrymarchonShaun" <DrymarchonShaun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_7_4: init at 7.4
-Date: Mon, 21 Dec 2026 01:46:02 +0000
-Message-ID: <605308.patch.7eb8d5a4c67b@nixpkgs.nixlore.dev>
-In-Reply-To: <605308@nixpkgs.nixlore.dev>
-References: <605308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] millennium: 3.7.0 -> 3.8.0
+Date: Mon, 21 Dec 2026 01:46:19 +0000
+Message-ID: <605196.c7898933237@nixpkgs.nixlore.dev>
+In-Reply-To: <605196@nixpkgs.nixlore.dev>
+References: <605196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605308/commits/7eb8d5a4c67b669eb552f08f14ce9bc943c51a94
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605196#issuecomment-7898933237
+X-GitHub-Login: DrymarchonShaun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json |  5 +++++
- pkgs/top-level/aliases.nix                     |  2 ++
- pkgs/top-level/linux-kernels.nix               | 11 ++++++++++-
- 3 files changed, 17 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index e01f43e2c8aa..a1ab3bbbdc82 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -28,5 +28,10 @@
-         "version": "7.3.10",
-         "hash": "sha256-QtDpenVz83e5jzcraaccTnVRyWlJN5FxNPB21JYQMKE=",
-         "lts": false
-+    },
-+    "7.4": {
-+        "version": "7.4",
-+        "hash": "sha256-WeSkSScQEgwru7QwiiMBN9QOXDrd/aZW70QxU/AsXbY=",
-+        "lts": false
-     }
- }
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 10e11d7d837e..69f6328ad368 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1697,6 +1697,7 @@ mapAliases {
-   linux_7_1 = linuxKernel.kernels.linux_7_1;
-   linux_7_2 = linuxKernel.kernels.linux_7_2;
-   linux_7_3 = linuxKernel.kernels.linux_7_3;
-+  linux_7_4 = linuxKernel.kernels.linux_7_4;
-   linux_ham = throw "linux_ham has been removed in favour of the standard kernel packages"; # Added 2025-06-24
-   linux_hardened = throw "linux_hardened has been removed due to lack of maintenance"; # Added 2026-03-18
-   linux_latest-libre = throw "linux_latest_libre has been removed due to lack of maintenance"; # Added 2025-10-01
-@@ -1736,6 +1737,7 @@ mapAliases {
-   linuxPackages_7_1 = linuxKernel.packages.linux_7_1;
-   linuxPackages_7_2 = linuxKernel.packages.linux_7_2;
-   linuxPackages_7_3 = linuxKernel.packages.linux_7_3;
-+  linuxPackages_7_4 = linuxKernel.packages.linux_7_4;
-   linuxPackages_ham = throw "linux_ham has been removed in favour of the standard kernel packages"; # Added 2025-06-24
-   linuxPackages_hardened = throw "linuxPackages_hardened has been removed due to lack of maintenance"; # Added 2026-03-18
-   linuxPackages_latest-libre = throw "linux_latest_libre has been removed due to lack of maintenance"; # Added 2025-10-01
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 447a32805225..3582561c40f5 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -84,6 +84,14 @@ in
-           ];
-         };
- 
-+        linux_7_4 = callPackage ../os-specific/linux/kernel/mainline.nix {
-+          branch = "7.4";
-+          kernelPatches = [
-+            kernelPatches.bridge_stp_helper
-+            kernelPatches.request_key_helper
-+          ];
-+        };
-+
-         linux_testing =
-           let
-             testing = callPackage ../os-specific/linux/kernel/mainline.nix {
-@@ -625,6 +633,7 @@ in
-     linux_6_12 = recurseIntoAttrs (packagesFor kernels.linux_6_12);
-     linux_6_18 = recurseIntoAttrs (packagesFor kernels.linux_6_18);
-     linux_7_3 = recurseIntoAttrs (packagesFor kernels.linux_7_3);
-+    linux_7_4 = recurseIntoAttrs (packagesFor kernels.linux_7_4);
-   }
-   // lib.optionalAttrs config.allowAliases {
-     linux_4_19 = throw "linux 4.19 was removed because it will reach its end of life within 24.11"; # Added 2024-09-21
-@@ -695,7 +704,7 @@ in
-   packageAliases = {
-     linux_default = packages.linux_6_18;
-     # Update this when adding the newest kernel major version!
--    linux_latest = packages.linux_7_3;
-+    linux_latest = packages.linux_7_4;
-   }
-   // lib.optionalAttrs config.allowAliases {
-     linux_mptcp = throw "'linux_mptcp' has been moved to https://github.com/teto/mptcp-flake";
+Best guess is the pnpm dependencies hash changed, did you update using nix-update or manually?
