@@ -1,24 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_[Backport_release-26.11]_ocamlPackages.{camlpdf,cpd?= =?utf-8?q?f}:_2.9.3_=E2=86=92_2.9.4?=
-Date: Mon, 21 Dec 2026 07:47:51 +0000
-Message-ID: <605374@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_ocamlPackages.camlpdf:_2.9.3_=E2=86=92_2.9.4?=
+Date: Mon, 21 Dec 2026 07:47:52 +0000
+Message-ID: <605374.patch.68010f362313@nixpkgs.nixlore.dev>
+In-Reply-To: <605374@nixpkgs.nixlore.dev>
+References: <605374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605374/commits/68010f362313b85168b4f93cf13658c7303b30b0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #602937.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 86f524a168621242495de406bfeba8c85673e432)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605374
-base-commit: ae44fe242dea339f888cfca610b0b3470c310479
+ pkgs/development/ocaml-modules/camlpdf/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/camlpdf/default.nix b/pkgs/development/ocaml-modules/camlpdf/default.nix
+index 5944a59c2484..743a73927a93 100644
+--- a/pkgs/development/ocaml-modules/camlpdf/default.nix
++++ b/pkgs/development/ocaml-modules/camlpdf/default.nix
+@@ -8,14 +8,14 @@
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "2.9.3";
++  version = "2.9.4";
+   pname = "ocaml${ocaml.version}-camlpdf";
+ 
+   src = fetchFromGitHub {
+     owner = "johnwhitington";
+     repo = "camlpdf";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-qXOHF0c+y10tSH6Ns9SqnpXryMfKCyUWWP3IqrcKOaU=";
++    hash = "sha256-9wLxd/DObCNdid0XoWHXk7mhebBQhAtDgAWYVBaVHHs=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "OCaml library for reading, writing and modifying PDF files";
+     homepage = "https://github.com/johnwhitington/camlpdf";
+-    changelog = "https://github.com/johnwhitington/camlpdf/blob/${finalAttrs.src.rev}/Changes.txt";
++    changelog = "https://github.com/johnwhitington/camlpdf/blob/${finalAttrs.src.rev}/CHANGES.md";
+     license = lib.licenses.lgpl21Plus;
+     maintainers = with lib.maintainers; [ vbgl ];
+     teams = with lib.teams; [ ngi ];
