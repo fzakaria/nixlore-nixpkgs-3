@@ -1,31 +1,53 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] tecnoballz: 0.93.1 -> 0.93.1-unstable-2016-05-14, fix build on darwin
-Date: Mon, 21 Dec 2026 10:55:17 +0000
-Message-ID: <597884.rc5000124103@nixpkgs.nixlore.dev>
-In-Reply-To: <597884.rc4999546739@nixpkgs.nixlore.dev>
-References: <597884@nixpkgs.nixlore.dev> <597884.rc4999546739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildFlutterApplication: do not clobber preFixup
+Date: Mon, 21 Dec 2026 10:55:19 +0000
+Message-ID: <605436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597884#discussion_r5000124103
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605436
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/tecnoballz/scores-in-config-dir.patch b/pkgs/by-name/te/tecnoballz/scores-in-config-dir.patch
-> @@ -0,0 +1,65 @@
-> [...]
-> +index ad130a6..5e54a3a 100644
-> +--- a/src/configfile.cc
-> ++++ b/src/configfile.cc
-> +@@ -178,6 +178,17 @@ configfile::get_fullpathname ()
-> +       conf_dirname += "/.config/" + CONF_DIR_NAME;
-> +     }
-> +   conf_filename += conf_dirname + "/" + CONF_FILENAME;
-> ++  scores_filename = conf_dirname + "/tecnoballz.hi";
+Fixes https://github.com/NixOS/nixpkgs/issues/605122 : `gopeed` no longer complains about a missing runtime.
 
-tecnoballz hasn't had a commit in 10 years, and an older PR on Powermanga (same author, which has a similar issue) has had no answer since 2022, so I didn't try.
+Followup to https://github.com/NixOS/nixpkgs/pull/562933 (https://github.com/NixOS/nixpkgs/pull/562933/changes/3650b5b0e86734bd72216a1c610798ddef06ab53).
 
-My reasoning was that we didn't have highscores at all before so it seemed reasonable to keep those together with the conf files since the game already created that folder.
+## Things done
 
-I will open a PR for each game upstream doing this change but I am not hopeful the upstream PRs will be merged soon. Your point is right though, and I'd prefer to vendor a patch that might be merged instead of one that upstream doesn't know about. :)
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605436
+base-commit: 2911d17882719f92fe629d6724eb5517b77c16cc
