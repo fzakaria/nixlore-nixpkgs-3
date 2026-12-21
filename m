@@ -1,12 +1,12 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] networkmanager-strongswan: enable strictDeps and structuredAttrs
-Date: Mon, 21 Dec 2026 12:49:19 +0000
-Message-ID: <605510.patch.351ddba00fc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pulseaudio-module-xrdp: enable strictDeps and structuredAttrs
+Date: Mon, 21 Dec 2026 12:49:20 +0000
+Message-ID: <605510.patch.c15a2f4d270a@nixpkgs.nixlore.dev>
 In-Reply-To: <605510@nixpkgs.nixlore.dev>
 References: <605510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605510/commits/351ddba00fc3a4219b647c8b8f80d9e9b413eadb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605510/commits/c15a2f4d270ad414b946d07bc9aabdd821f52efe
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +14,39 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: T3 Code (Claude Opus 5.5)
 ---
- pkgs/by-name/ne/networkmanager-strongswan/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/pu/pulseaudio-module-xrdp/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/by-name/ne/networkmanager-strongswan/package.nix b/pkgs/by-name/ne/networkmanager-strongswan/package.nix
-index 5356a0c52696..10a516615e95 100644
---- a/pkgs/by-name/ne/networkmanager-strongswan/package.nix
-+++ b/pkgs/by-name/ne/networkmanager-strongswan/package.nix
-@@ -2,6 +2,7 @@
+diff --git a/pkgs/by-name/pu/pulseaudio-module-xrdp/package.nix b/pkgs/by-name/pu/pulseaudio-module-xrdp/package.nix
+index 2d8f61780942..c63be31937a8 100644
+--- a/pkgs/by-name/pu/pulseaudio-module-xrdp/package.nix
++++ b/pkgs/by-name/pu/pulseaudio-module-xrdp/package.nix
+@@ -2,8 +2,10 @@
    stdenv,
+   fetchFromGitHub,
    lib,
-   fetchurl,
-+  glib,
-   intltool,
++  bashNonInteractive,
+   pulseaudio,
+   autoreconfHook,
++  libtool,
    pkg-config,
-   networkmanager,
-@@ -22,7 +23,12 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "sha256-OpHK38x8dGFkcLKw+A203BfxAzYrOG7XY0edhQBQG2c=";
-   };
+   nixosTests,
+   gitUpdater,
+@@ -41,9 +43,17 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
    nativeBuildInputs = [
-+    glib # glib-compile-resources
-+    gtk4 # gtk4-builder-tool
-     intltool
+     autoreconfHook
      pkg-config
++  ];
++
++  buildInputs = [
++    bashNonInteractive # Shebang of pulseaudio_xrdp_init
++    libtool # ltdl.h, included by pulsecore/module.h
+     pulseaudio.dev
    ];
+ 
