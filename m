@@ -1,43 +1,60 @@
-From: "ShowhyT" <ShowhyT@users.noreply.github.com>
+From: "esteve" <esteve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qmplay2: 26.06.27 -> 26.12.21
-Date: Fri, 11 Sep 2026 16:35:03 +0000
-Message-ID: <548515.c5637580093@nixpkgs.nixlore.dev>
-In-Reply-To: <548515@nixpkgs.nixlore.dev>
-References: <548515@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] tangled-knot, tangled-bobbin, tangled-spindle: init at 1.20.2
+Date: Mon, 21 Dec 2026 22:08:43 +0000
+Message-ID: <605737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548515#issuecomment-5637580093
-X-GitHub-Login: ShowhyT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737
+X-GitHub-Login: esteve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260911163503.Ka-svZtYoIZo4ESdELQlQInbJJMPQZVRea-eO-NOhe8@z>
+Message-ID: <20261221220843.C03zYCovesczR5rZc7GzVKk9hjSN5MWCqzH1OOcbGzo@z>
 
-I tested the build using vulkan-headers from nixpkgs. The build was
-successful, and I checked the playback of several videos. As soon as I
-clarify a few details, I will submit a commit. If it's still better not to use vulkan-headers from nixpkgs, I'll roll back this commit.
+This PR adds packages and NixOS modules for the self-hostable services of [Tangled](https://tangled.org), the code hosting platform based on ATProto. All three are built from [tangled.org/core](https://tangled.org/tangled.org/core) at `v1.20.2`:
 
-On 9/11/2026 2:17 AM, Sandro wrote:
->
-> ***@***.**** commented on this pull request.
->
-> ------------------------------------------------------------------------
->
-> In pkgs/by-name/qm/qmplay2/sources.nix
-> <https://github.com/NixOS/nixpkgs/pull/548515#discussion_r3984329694>:
->
-> > @@ -21,13 +21,13 @@
->       let
->         self = {
->           pname = "vulkan-headers";
->
-> I would highly prefer using our package for the vulkan headers.
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/548515?email_source=notifications&email_token=A2FO2RA54VFEIJ5JDUNB3RL5OMZABA5CNFSNUABKM5UWIORPF5TWS5BNNB2WEL2QOVWGYUTFOF2WK43UKJSXM2LFO4XTKMJXGMYTMMJRGU42M4TFMFZW63VGMF2XI2DPOKSWK5TFNZ2KYZTPN52GK4S7MNWGSY3L#discussion_r3984329694>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/A2FO2RFHJZZ6GIMS552IQW35OMZABAVCNFSNUABDKJSXA33TNF2G64TZHM2DKNBSG4YTMO2JONZXKZJ3GUYDINBQGE2TAMJZUF3AE>.
-> You are receiving this because you authored the thread.Message ID:
-> ***@***.***>
->
+  - `tangled-knot`: the git server that stores repositories (`knot-server`), plus `knot-migrate` for moving from the old Go knot. Module: `services.tangled-knot`.
+  - `tangled-bobbin`: the network index behind the Tangled API. It reuses knot's source and vendored crates, since both come from the same Cargo workspace and release. Module: `services.tangled-bobbin`.
+  - `tangled-spindle`: the CI runner, with the Docker/Nixery engine. Module: `services.tangled-spindle`.
+
+The modules are adapted from upstream's own modules to follow nixpkgs conventions: `mkPackageOption`, `openFirewall` off by default, freeform `settings`, secrets through `environmentFile`, and systemd hardening.
+
+The `tangled-spindle` commit was prepared with AI assistance (Claude Code) and reviewed by me. Tested on x86_64-linux only.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605737
+base-commit: 1b1c8d9013326c1bb2541dd1c5c3b6e0c53de1ca
