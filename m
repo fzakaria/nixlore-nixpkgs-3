@@ -1,27 +1,17 @@
-From: "ginkogruen" <ginkogruen@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gleam: 1.19.2 -> 1.20.0
-Date: Mon, 21 Dec 2026 14:24:34 +0000
-Message-ID: <605561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] writers.writeFSharp: create HOME before running dotnet
+Date: Mon, 21 Dec 2026 21:27:21 +0000
+Message-ID: <605722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605561
-X-GitHub-Login: ginkogruen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605722
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221142434.ViIGhh2kbvUtOWM_MExkn2mJ3Fh4KA0I7VeJvuwEtGY@z>
+Message-ID: <20261221212721.CT88BTbgaSyzTJKn2DAle2fGvX5LZ07Uvy8NuMDwVkg@z>
 
-Changelog: https://github.com/gleam-lang/gleam/blob/v1.20.0/CHANGELOG.md
-Release Post: https://gleam.run/news/banning-zerover-and-verifying-semver
-
-Changes done:
-
-- I removed the patches as [upstream `zip` crate is now at `9.10.0`](https://github.com/gleam-lang/gleam/blob/eafbd0bed67f9a36caf2bbfbb5798bce08d36d63/Cargo.lock#L4982).
-- ~~I set `rustPlatform.buildRustPackage` to be the one from `rustPackages_1_100` as that is necessary to build. This can be reverted when the [default `rustPlatform.buildRustPackage` is not from `rustPackages_1_99`](https://github.com/NixOS/nixpkgs/blob/14c299212f5033f197dbecdd5a4f5a00fcab51b6/pkgs/top-level/all-packages.nix#L3632) anymore.~~
-- I set tests to be skipped that were failing because they were unable to make HTTP requests (or where the snapshot test was failing because the HTTP error ends up in there).
-- One test failed once for me and then never again, I've skipped that too just to be sure
-
-I've been using the nightly version for a short while now and it works without issues.
+The fsi wrapper points `HOME` at a directory that does not exist, and dotnet 10 then aborts with "The user's home directory could not be determined". This fixes `tests.writers.simple.fsharpNoNugetDeps`.
 
 ## Things done
 
@@ -29,11 +19,11 @@ I've been using the nightly version for a short while now and it works without i
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -58,5 +48,5 @@ I've been using the nightly version for a short while now and it works without i
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605561
-base-commit: 0adb31eb5bb6fd88388a0d81c2fde49a9440579d
+GitHub: https://github.com/NixOS/nixpkgs/pull/605722
+base-commit: efdebbee251d09c87c475cbae68acb32e5dee5ec
