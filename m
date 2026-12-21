@@ -1,24 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] pomerium: 0.34.2 -> 0.34.4
-Date: Mon, 21 Dec 2026 12:44:51 +0000
-Message-ID: <605505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pomerium: 0.34.2 -> 0.34.4
+Date: Mon, 21 Dec 2026 12:44:52 +0000
+Message-ID: <605505.patch.9c76ba388c17@nixpkgs.nixlore.dev>
+In-Reply-To: <605505@nixpkgs.nixlore.dev>
+References: <605505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605505/commits/9c76ba388c172bdf12b959a6bd66a42edd3d9c0f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #605343.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 39f1d3c6480bca5167758f1dfb2529280605d34d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605505
-base-commit: 7a8559d8fa9cfce371011f4b81e893dc03839ecd
+ pkgs/by-name/po/pomerium/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/po/pomerium/package.nix b/pkgs/by-name/po/pomerium/package.nix
+index bffeff59571c..9979d4b3f2d2 100644
+--- a/pkgs/by-name/po/pomerium/package.nix
++++ b/pkgs/by-name/po/pomerium/package.nix
+@@ -20,12 +20,12 @@ let
+ 
+   pomerium-envoy = callPackage ./pomerium-envoy.nix { };
+ 
+-  version = "0.34.2";
++  version = "0.34.4";
+   src = fetchFromGitHub {
+     owner = "pomerium";
+     repo = "pomerium";
+     rev = "v${version}";
+-    hash = "sha256-CYeP8pxJSQLsiweurdug953G/BMtrP5IDdVDT/+f4LA=";
++    hash = "sha256-CtIR08m0Oae3E5laTEaDpUSH0ySedqy2ESfCtPiLHE4=";
+   };
+   vendorHash = "sha256-dBDsHFV+G32aAoj8pNPyC/AHu+teFmmkB+MaBOwTmDQ=";
+ 
+@@ -50,6 +50,11 @@ buildGo127Module (finalAttrs: {
+     overrideModAttrs
+     ;
+ 
++  postPatch = ''
++    # Unpin from specific minor versions
++    sed -Ei 's,^go ([0-9]+.[0-9]+)(.[0-9]+)?$,go \1,' go.work go.mod
++  '';
++
+   nativeBuildInputs = [ jq ];
+ 
+   ui = buildNpmPackage {
