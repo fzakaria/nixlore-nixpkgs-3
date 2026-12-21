@@ -1,93 +1,56 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking: Packages depending on `mpv` that should depend on `mpv-unwrapped` instead
-Date: Wed, 02 Dec 2026 08:23:02 +0000
-Message-ID: <596480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] onnx: 1.23.2 -> 1.24.0
+Date: Mon, 21 Dec 2026 09:15:23 +0000
+Message-ID: <605394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596480
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605394
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261202082302.kMBp1AjwRPpmNVWH1fZNWlIFGHex3nY6a6Bg-Chjgdw@z>
+Message-ID: <20261221091523.3Xkc4nRQz_egbiNTMJm4ugX1KX9zNVuxw3roeOlvNZ0@z>
 
-There are many packages that depend on `mpv` but should depend on `mpv-unwrapped` instead. Using `mpv-unwrapped` has the benefit of smaller closure size and less rebuilds, mainly because it does not depend on `yt-dlp`. The expected reduction in closure size is about 240 MiB for each affected package that does not already depend on `yt-dlp`.
 
-Here is a list of packages that I believe should make the change:
+Diff: https://github.com/onnx/onnx/compare/v1.23.2...v1.24.0
+Changelog: https://github.com/onnx/onnx/releases/tag/v1.24.0
 
-- [ ] `ani-cli`
-- [ ] `bluebubbles` #596758
-- [x] `celluloid` #463164
-- [ ] `castero`
-- [ ] `cine` #604821
-- [ ] `cplay-ng`
-- [ ] `curseradio`
-- [ ] `delfin` #596752
-- [ ] `dmlive`
-- [x] `feishin` #495910
-- [ ] `ff2mpv`
-- [ ] `gophertube`
-- [ ] `gonic`
-- [ ] `hydrus`
-- [ ] `hypnotix`
-- [ ] `invidtui`
-- [ ] `jellytui`
-- [x] `jellyfin-mpv-shim` #596761
-- [ ] `jellyfin-tui`
-- [ ] `jftui`
-- [ ] `kdePackages.kalarm`
-- [ ] `kikoplay`
-- [ ] `klipperscreen`
-- [ ] `linux-wallpaperengine`
-- [ ] `losange`
-- [x] `memento` #597292
-- [ ] `minitube`
-- [ ] `mov-cli`
-- [ ] `mpc-qt`
-- [ ] `mpvpaper`
-- [ ] `photoqt`
-- [ ] `pipe-viewer`
-- [ ] `previewqt`
-- [ ] `python3Packages.mpv`
-- [ ] `python3Packages.python-mpv-jsonipc`
-- [ ] `qimgv`
-- [ ] `qtgreet`
-- [ ] `radio-cli`
-- [ ] `radioboat`
-- [ ] `simple-live-app`
-- [ ] `stremio-linux-shell`
-- [ ] `somafm-cli`
-- [ ] `switchfin`
-- [ ] `tplay`
-- [ ] `vidcutter`
-- [ ] `wtwitch`
-- [ ] `ytfzf`
-- [ ] `ytui-music`
+cc @acairncross @ConnorBaker
 
-Packages that already depend on `yt-dlp` in addition to `mpv` (they benefit very little in terms of closure sizes) are:
+## Things done
 
-- `ani-cli`
-- `gophertube`
-- `hypnotix`
-- `invidtui`
-- `memento`
-- `pipe-viewer`
-- `ytfzf`
-- `ytui-music`
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Packages that depend on `mpv` but does not have it in the closure (they do no benefit at all in terms of closure sizes) are:
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `ff2mpv`: `mpv` is only a build input
-- `jftui`: only `libmpv` enters the closure
-- `python3Packages.python-mpv-jsonipc`: `mpv` is only a test input
-
-Packages that depend on `mpv` but should not depend on `mpv-unwrapped`:
-
-- `ff2mpv-go`: relies on the wrapper
-- `svp`: overrides the wrapper
-- `youtube-tui`: relies on the wrapper
-
-The change is easy to make: simply replacing `mpv` with `mpv-unwrapped` should work. For each package in the list, this is simply a 2-line diff.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/596480
+GitHub: https://github.com/NixOS/nixpkgs/pull/605394
+base-commit: b171cb7836f7438788e621b6b4e65db98827bb7f
