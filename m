@@ -1,55 +1,24 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] switchaudio-osx: modernize
+Subject: =?utf-8?q?[PATCH_0/2]_[Backport_release-26.11]_ocamlPackages.{camlpdf,cpd?= =?utf-8?q?f}:_2.9.3_=E2=86=92_2.9.4?=
 Date: Mon, 21 Dec 2026 07:47:51 +0000
-Message-ID: <605373.patch.c2372f22a18d@nixpkgs.nixlore.dev>
-In-Reply-To: <605373@nixpkgs.nixlore.dev>
-References: <605373@nixpkgs.nixlore.dev>
+Message-ID: <605374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605373/commits/c2372f22a18df0c280f681a70d1478aa087d8bf5
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605374
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/sw/switchaudio-osx/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #602937.
 
-diff --git a/pkgs/by-name/sw/switchaudio-osx/package.nix b/pkgs/by-name/sw/switchaudio-osx/package.nix
-index bc19ec897783..d5bd1e8e04c1 100644
---- a/pkgs/by-name/sw/switchaudio-osx/package.nix
-+++ b/pkgs/by-name/sw/switchaudio-osx/package.nix
-@@ -5,14 +5,17 @@
-   xcbuildHook,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "switchaudio-osx";
-   version = "1.2.2";
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "deweller";
-     repo = "switchaudio-osx";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-AZJn5kHK/al94ONfIHcG+W0jyMfgdJkIngN+PVj+I44=";
-   };
- 
-@@ -36,9 +39,10 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "Command-line utility to manage audio input/output devices on macOS";
-     homepage = "https://github.com/deweller/switchaudio-osx";
-+    changelog = "https://github.com/deweller/switchaudio-osx/releases";
-     mainProgram = "SwitchAudioSource";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ taranarmo ];
-     platforms = lib.platforms.darwin;
-   };
--}
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605374
+base-commit: ae44fe242dea339f888cfca610b0b3470c310479
