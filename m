@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cliamp: 2.5.0 -> 3.1.0
-Date: Sun, 20 Dec 2026 08:03:52 +0000
-Message-ID: <604975.patch.880366ad3ca3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cliamp: 2.5.0 -> 3.1.0
+Date: Mon, 21 Dec 2026 08:45:28 +0000
+Message-ID: <604975.c7906611735@nixpkgs.nixlore.dev>
 In-Reply-To: <604975@nixpkgs.nixlore.dev>
 References: <604975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604975/commits/880366ad3ca3d978e10f8e5234e5534b1c70c8e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604975#issuecomment-7906611735
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221084528.y3zTRMfNpkf2krffjB9eIfSmheZYpFr0z11nwQwB7DA@z>
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604975`
+Commit: `e964b3a09d5003e4b1eff1d4f843f37318a43ef4`
 
 ---
- pkgs/by-name/cl/cliamp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/cl/cliamp/package.nix b/pkgs/by-name/cl/cliamp/package.nix
-index b918801991f1..376c556fcd41 100644
---- a/pkgs/by-name/cl/cliamp/package.nix
-+++ b/pkgs/by-name/cl/cliamp/package.nix
-@@ -18,16 +18,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "cliamp";
--  version = "2.5.0";
-+  version = "3.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "bjarneo";
-     repo = "cliamp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ESxIsVzJvtgvyHKldb7wlQnfrTnavUT6/oqal4KWCs0=";
-+    hash = "sha256-4EBjF1iJYoy332CybQof9zCtyV8ogjW37RzGZe01pjI=";
-   };
- 
--  vendorHash = "sha256-pjIjLm8pnegxk5+FI9zElYKf7AHitSrc4AKMD67kOwQ=";
-+  vendorHash = "sha256-I1Yod4wQibzY/czbT8jhATSw3I5jeWIdnwUul1sJBKY=";
- 
-   ldflags = [
-     "-s"
+  ✅ 1 package built:
+
+- cliamp
