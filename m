@@ -1,12 +1,12 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] gokrazy: use generateShellCompletions
-Date: Mon, 21 Dec 2026 10:25:58 +0000
-Message-ID: <605419.patch.614f061e8ef2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] tmux-sessionizer: use generateShellCompletions
+Date: Mon, 21 Dec 2026 10:25:59 +0000
+Message-ID: <605419.patch.1f2cd8d1dfae@nixpkgs.nixlore.dev>
 In-Reply-To: <605419@nixpkgs.nixlore.dev>
 References: <605419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605419/commits/614f061e8ef224575abd8fb05d1dd2e8ae019f83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605419/commits/1f2cd8d1dfaea684beac386686df6de58eeb30a2
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,42 +14,45 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/go/gokrazy/package.nix | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ pkgs/by-name/tm/tmux-sessionizer/package.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/go/gokrazy/package.nix b/pkgs/by-name/go/gokrazy/package.nix
-index dcb4a7c83fc3..d5a5891e235d 100644
---- a/pkgs/by-name/go/gokrazy/package.nix
-+++ b/pkgs/by-name/go/gokrazy/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   buildGoModule,
+diff --git a/pkgs/by-name/tm/tmux-sessionizer/package.nix b/pkgs/by-name/tm/tmux-sessionizer/package.nix
+index fbf09f182422..f54a531feee2 100644
+--- a/pkgs/by-name/tm/tmux-sessionizer/package.nix
++++ b/pkgs/by-name/tm/tmux-sessionizer/package.nix
+@@ -1,10 +1,9 @@
+ {
    fetchFromGitHub,
 -  installShellFiles,
 +  generateShellCompletions,
-   nix-update-script,
+   lib,
+   pkg-config,
+   rustPlatform,
+-  stdenv,
+   versionCheckHook,
+   git,
  }:
- buildGoModule (finalAttrs: {
-@@ -26,17 +26,14 @@ buildGoModule (finalAttrs: {
+@@ -29,20 +28,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-   subPackages = [ "cmd/gok" ];
+   nativeBuildInputs = [
+     pkg-config
+-    installShellFiles
++    generateShellCompletions
+   ];
++  generateShellCompletionsEnv = [ "COMPLETE={shell}" ];
  
--  nativeBuildInputs = [ installShellFiles ];
-+  nativeBuildInputs = [ generateShellCompletions ];
-+  generateShellCompletionsArgs = [
-+    "completion"
-+    "{shell}"
-+  ];
+   nativeCheckInputs = [
+     git
+   ];
  
-   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
- 
--  postInstall = ''
--    installShellCompletion --cmd gok \
--      --bash <($out/bin/gok completion bash) \
--      --fish <($out/bin/gok completion fish) \
--      --zsh <($out/bin/gok completion zsh)
+-  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+-    installShellCompletion --cmd tms \
+-      --bash <(COMPLETE=bash $out/bin/tms) \
+-      --fish <(COMPLETE=fish $out/bin/tms) \
+-      --zsh <(COMPLETE=zsh $out/bin/tms)
 -  '';
 -
    meta = {
-     description = "Turn your Go program(s) into an appliance running on the Raspberry Pi 3, Pi 4, Pi 5, Pi Zero 2 W, or amd64 PCs";
-     homepage = "https://github.com/gokrazy/gokrazy";
+     description = "Fastest way to manage projects as tmux sessions";
+     homepage = "https://github.com/jrmoulton/tmux-sessionizer";
