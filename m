@@ -1,52 +1,60 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sparse: 0.18.0 -> 0.19.3
-Date: Mon, 21 Dec 2026 09:24:54 +0000
-Message-ID: <605398.patch.5758093807ce@nixpkgs.nixlore.dev>
-In-Reply-To: <605398@nixpkgs.nixlore.dev>
-References: <605398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] blink-qt: 7.1.3 -> 7.4.0; update dependencies
+Date: Mon, 21 Dec 2026 09:28:00 +0000
+Message-ID: <605391.c7907630387@nixpkgs.nixlore.dev>
+In-Reply-To: <605391@nixpkgs.nixlore.dev>
+References: <605391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605398/commits/5758093807ce664abaf24d5c386aac7aa8722c36
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605391#issuecomment-7907630387
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pydata/sparse/compare/0.18.0...0.19.3
+## :white_check_mark: `npb` result for [#605391](https://github.com/NixOS/nixpkgs/pull/605391)
 
-Changelog: https://sparse.pydata.org/en/stable/changelog.html
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/50767996191/attempts/1
+
+#### [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · fc36828f4cb4353dccec24f0cb2e6a9570d3f778 → 8528568a67366fc5fcf2f15aa0bfa06d47f87729 (`aarch64-linux`, `x86_64-linux`)
+
+Expand this for more info
+
+To reproduce this, run:
+```sh
+npb -s aarch64-linux -s x86_64-linux --base fc36828f4cb4353dccec24f0cb2e6a9570d3f778 --head 8528568a67366fc5fcf2f15aa0bfa06d47f87729
+```
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
 ---
- pkgs/development/python-modules/sparse/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/development/python-modules/sparse/default.nix b/pkgs/development/python-modules/sparse/default.nix
-index 2693af7d471e..f2eae4523424 100644
---- a/pkgs/development/python-modules/sparse/default.nix
-+++ b/pkgs/development/python-modules/sparse/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "sparse";
--  version = "0.18.0";
-+  version = "0.19.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pydata";
-     repo = "sparse";
-     tag = finalAttrs.version;
--    hash = "sha256-HHZ47TAgNbEEZj1sEe85yQRleW4Un2wfwQyFp4BPCbI=";
-+    hash = "sha256-B2i5hf2AMSfyGJ1DHh8/Gej6LS+2lNY7rgVil5/USuM=";
-   };
- 
-   build-system = [
-@@ -52,8 +52,7 @@ buildPythonPackage (finalAttrs: {
-   meta = {
-     description = "Sparse n-dimensional arrays computations";
-     homepage = "https://sparse.pydata.org/";
--    changelog = "https://sparse.pydata.org/en/stable/changelog.html";
--    downloadPage = "https://github.com/pydata/sparse/releases/tag/${finalAttrs.src.tag}";
-+    changelog = "https://github.com/pydata/sparse/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
-   };
+✅ → ✅ · 8 packages
+- `blink-qt`
+- `python313Packages.python3-gnutls`
+- `python313Packages.python3-sipsimple`
+- `python313Packages.python3-xcaplib`
+- `python314Packages.python3-gnutls`
+- `python314Packages.python3-sipsimple`
+- `python314Packages.python3-xcaplib`
+- `sylkserver`
+
+---
+
+---
+### `x86_64-linux`
+
+✅ → ✅ · 8 packages
+- `blink-qt`
+- `python313Packages.python3-gnutls`
+- `python313Packages.python3-sipsimple`
+- `python313Packages.python3-xcaplib`
+- `python314Packages.python3-gnutls`
+- `python314Packages.python3-sipsimple`
+- `python314Packages.python3-xcaplib`
+- `sylkserver`
