@@ -1,58 +1,51 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matrix-tuwunel: update config names to align with tuwunel 2.* config
-Date: Mon, 21 Dec 2026 13:46:23 +0000
-Message-ID: <600487.rc5002073521@nixpkgs.nixlore.dev>
-In-Reply-To: <600487.rc4984927044@nixpkgs.nixlore.dev>
-References: <600487@nixpkgs.nixlore.dev> <600487.rc4984927044@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] fcitx5-{gtk,lua,rime,table-extra,table-other}: enable strictDeps and structuredAttrs
+Date: Mon, 21 Dec 2026 13:47:24 +0000
+Message-ID: <605547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600487#discussion_r5002073521
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605547
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/tuwunel.nix b/nixos/modules/services/matrix/tuwunel.nix
-> @@ -10,7 +10,67 @@ let
-> [...]
-> +      attrsToList renames
-> +    );
-> +  removeAttrsNested =
-> +    paths: attrs:
-> +    lib.filterAttrsRecursive (_: v: v != null) (
-> +      lib.mapAttrsRecursive (path: value: if builtins.elem path paths then null else value) attrs
-> +    );
-> +  configFile = format.generate "tuwunel.toml" (removeAttrsNested pathsToRemove cfg.settings);
+Supersedes #601195.
 
-Actually, I notice spurious warnings:
+## Things done
 
-```
-┃ trace: Obsolete option `global.address' is used. It was renamed to `global.http.list…
-┃ trace: Obsolete option `global.allow_encryption' is used. It was renamed to `global.…
-┃ trace: Obsolete option `global.allow_federation' is used. It was renamed to `global.…
-┃ trace: Obsolete option `global.allow_registration' is used. It was renamed to `globa…
-┃ trace: Obsolete option `global.max_request_size' is used. It was renamed to `global.…
-┃ trace: Obsolete option `global.port' is used. It was renamed to `global.http.listen.…
-┃ trace: Obsolete option `global.trusted_servers' is used. It was renamed to `global.f…
-┃ trace: Obsolete option `global.unix_socket_path' is used. It was renamed to `global.…
-┃ trace: Obsolete option `global.unix_socket_perms' is used. It was renamed to `global
-```
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Interestingly, these are all options that have defaults in the service file, but which I have *not* set in my config.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-These warnings come from [`mkRenamedOptionsModule`](https://github.com/NixOS/nixpkgs/blob/537e4f88009495271aeac2009473f51193d65808/lib/modules.nix#L2081).  When you said the warnings don't propagate out of the submodule, I think you were talking about the `warn` mechanism in `doRename`, but this thing also has `trace`s in it which don't get stopped by anything.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-Ok, so why are the traces happening even though neither the defaults in the service file nor anything in my config use the old values?
-
-Well, we have this bit in the code:
-
-```
-      # TOML does not allow null values, so we use null to omit those fields
-      apply = lib.filterAttrsRecursive (_: v: v != null);
-```
-
-This evaluates all the settings, including the fake settings generated by `mkRenamedOptionsModule`.  That's enough to trigger the traces.
-
-Honestly, this is rapidly escaping my understanding of nix and nixpkgs.  I don't think I can maintain a module that requires such deep knowledge of how nixpkgs functions interact.
-
-I now vote for not making the suggested improvements.  They look nicer, but I don't want to ever have to debug modules.nix.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605547
+base-commit: bde4ab8ff2078ef5c5c97ad3aedab5b5c49e8c97
