@@ -1,122 +1,128 @@
 From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] t3code: fix native module loading on Linux
-Date: Mon, 21 Dec 2026 13:19:31 +0000
-Message-ID: <605531.patch.2a736123aab4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] t3code: install Linux window capture resources
+Date: Mon, 21 Dec 2026 13:19:32 +0000
+Message-ID: <605531.patch.a63cb199cc27@nixpkgs.nixlore.dev>
 In-Reply-To: <605531@nixpkgs.nixlore.dev>
 References: <605531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605531/commits/2a736123aab401bf06f1be81d26c24935b8a075e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605531/commits/a63cb199cc27082781374c00bdcf719970359c03
 X-GitHub-Login: NikoPit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Assisted-by: Codex (GPT-6-Astra)
-Assisted-by: Codex (GPT-6.2-Astra)
-Assisted-by: Codex (GPT-6.3-Astra)
 ---
- pkgs/by-name/t3/t3code/unwrapped.nix | 51 ++++++++++++++++++++--------
- 1 file changed, 36 insertions(+), 15 deletions(-)
+ pkgs/by-name/t3/t3code/capture-helper.nix | 47 +++++++++++++++++++++++
+ pkgs/by-name/t3/t3code/unwrapped.nix      | 23 +++++++++++
+ 2 files changed, 70 insertions(+)
+ create mode 100644 pkgs/by-name/t3/t3code/capture-helper.nix
 
+diff --git a/pkgs/by-name/t3/t3code/capture-helper.nix b/pkgs/by-name/t3/t3code/capture-helper.nix
+new file mode 100644
+index 000000000000..8d4c105a2352
+--- /dev/null
++++ b/pkgs/by-name/t3/t3code/capture-helper.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  rustPlatform,
++  pkg-config,
++  wayland,
++  dbus,
++  backend,
++  src,
++  version,
++}:
++
++rustPlatform.buildRustPackage {
++  pname = "t3code-${backend}-snap-shot";
++  inherit src version;
++
++  sourceRoot = "${src.name}/native/${backend}-snap-shot";
++  cargoHash =
++    {
++      kde = "sha256-ZbetrRAvnNLLS51IwR9xLb1NhnpFQB4J1ahn4CthJy0=";
++      hyprland = "sha256-oki1DAzUJ/8YIFhaJlw2wOukiQMcAaexdJqxDcFXFW4=";
++    }
++    .${backend};
++
++  nativeBuildInputs = lib.optionals (backend == "hyprland") [ pkg-config ];
++  buildInputs = lib.optionals (backend == "hyprland") [ wayland ];
++  nativeCheckInputs = lib.optionals (backend == "kde") [ dbus ];
++
++  postPatch = lib.optionalString (backend == "kde") ''
++    # The tests start a private bus; /etc/dbus-1 is absent in the sandbox.
++    substituteInPlace src/transport_tests.rs \
++      --replace-fail '"--session"' '"--config-file=${dbus}/share/dbus-1/session.conf"'
++  '';
++
++  postInstall = lib.optionalString (backend == "hyprland") ''
++    # The protocol XML files contain the notices required for redistribution.
++    mkdir -p "$out/share/t3code/hyprland-capture"
++    cp -r protocols "$out/share/t3code/hyprland-capture/"
++  '';
++
++  meta = {
++    description = "Native ${backend} window capture helper for T3 Code";
++    homepage = "https://github.com/pingdotgg/t3code";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.linux;
++    mainProgram = "t3-${backend}-snap-shot";
++  };
++}
 diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwrapped.nix
-index aafb327ae458..600185e3bc66 100644
+index 600185e3bc66..014c23b0783f 100644
 --- a/pkgs/by-name/t3/t3code/unwrapped.nix
 +++ b/pkgs/by-name/t3/t3code/unwrapped.nix
-@@ -1,4 +1,5 @@
+@@ -1,5 +1,6 @@
  {
-+  autoPatchelfHook,
+   autoPatchelfHook,
++  callPackage,
    cctools,
    copyDesktopItems,
    electron_44,
-@@ -8,12 +9,14 @@
-   lib,
-   libicns,
-   libsecret,
-+  libxkbcommon,
-   makeBinaryWrapper,
-   makeDesktopItem,
-   nix-update-script,
-   nodejs_26,
-   pkg-config,
-   stdenv,
-+  vulkan-loader,
-   writeDarwinBundle,
-   xcbuild,
-   fetchPnpmDeps,
-@@ -61,6 +64,7 @@ stdenv.mkDerivation (
-       pnpm
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isLinux [
-+      autoPatchelfHook
-       copyDesktopItems
-       pkg-config
-     ]
-@@ -71,7 +75,12 @@ stdenv.mkDerivation (
-       xcbuild
+@@ -34,6 +35,13 @@ stdenv.mkDerivation (
+     # Upstream package.json requires Node.js 26; the nixpkgs default is still 24.
+     nodejs = nodejs_26;
+     pnpm = pnpm_12;
++    captureHelpers = lib.genAttrs [ "kde" "hyprland" ] (
++      backend:
++      callPackage ./capture-helper.nix {
++        inherit backend;
++        inherit (finalAttrs) src version;
++      }
++    );
+     desktopIcon =
+       if stdenv.hostPlatform.isDarwin then
+         "assets/prod/black-macos-1024.png"
+@@ -163,6 +171,20 @@ stdenv.mkDerivation (
+       install -Dm755 \
+         native/browser-secret/build/${nodeArch}/t3-browser-secret \
+         "$out"/libexec/t3code/apps/desktop/prod-resources/browser-secret/t3-browser-secret
++
++      # Shared Electron uses the unpackaged resource paths in DesktopSnapShot.
++      while IFS= read -r file; do
++        install -Dm444 "apps/desktop/gnome-extension/$file" \
++          "$out/libexec/t3code/apps/desktop/gnome-extension/$file"
++      done < <(jq -r '.files[]' apps/desktop/gnome-extension/bundle.json)
++
++      # The setup code rejects symlinks, including for bundled helpers.
++      install -Dm755 ${lib.getExe captureHelpers.kde} \
++        "$out/libexec/t3code/native/kde-snap-shot/target/release/t3-kde-snap-shot"
++      install -Dm755 ${lib.getExe captureHelpers.hyprland} \
++        "$out/libexec/t3code/native/hyprland-snap-shot/target/release/t3-hyprland-snap-shot"
++      cp -r ${captureHelpers.hyprland}/share/t3code/hyprland-capture/protocols \
++        "$out/libexec/t3code/native/hyprland-snap-shot/"
+     ''
+     + ''
+ 
+@@ -239,6 +261,7 @@ stdenv.mkDerivation (
      ];
  
--    buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ libsecret ];
-+    buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-+      libsecret
-+      libxkbcommon
-+      stdenv.cc.cc.lib
-+      vulkan-loader
-+    ];
- 
-     pnpmWorkspaces = [
-       # `...` suffix is used to also include other workspace packages that are
-@@ -117,15 +126,11 @@ stdenv.mkDerivation (
- 
-     pnpmBuildScript = "build:desktop";
- 
--    # Many dependencies vendors many prebuilt native artifacts for non-host
--    # platforms, and some of those binaries are statically linked. Let fixup
--    # handle wrappers, shebangs, and stripping, but skip patchelf on the
--    # vendored tree.
--    dontPatchELF = true;
--    # The tmpdir audit hook also shells out to patchelf while scanning every
--    # vendored ELF for leaked build paths. That produces spurious warnings on
--    # some dependencies' static foreign-platform binaries.
--    noAuditTmpdir = true;
-+    # Some npm packages ship musl and glibc binaries together.
-+    autoPatchelfIgnoreMissingDeps = [ "libc.musl-*.so.*" ];
-+
-+    # Speech backends load sibling libraries relative to their own directory.
-+    autoPatchelfFlags = [ "--preserve-origin" ];
- 
-     installPhase = ''
-       runHook preInstall
-@@ -197,11 +202,27 @@ stdenv.mkDerivation (
-       done
-     '';
- 
--    postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
--      # Electron's Node runtime does not provide libstdc++ for the bundled node-pty prebuild
--      for module in "$out"/libexec/t3code/node_modules/.pnpm/node-pty@*/node_modules/node-pty/prebuilds/linux-${nodeArch}/pty.node; do
--        patchelf --add-rpath ${lib.makeLibraryPath [ stdenv.cc.cc.lib ]} "$module"
--      done
-+    preFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
-+      # Load Vulkan with Koffi so Read Aloud's downloaded plugin can find it.
-+      patchelf --add-needed libvulkan.so.1 \
-+        "$out/libexec/t3code/node_modules/.pnpm/node_modules/@koromix/koffi-linux-${nodeArch}/linux_${nodeArch}/koffi.node"
-+    '';
-+
-+    doInstallCheck = stdenv.hostPlatform.isLinux && stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-+    installCheckPhase = ''
-+      runHook preInstallCheck
-+
-+      # Electron can expose missing C++ dependencies that standalone Node masks.
-+      cd "$out/libexec/t3code/apps/server"
-+      ELECTRON_RUN_AS_NODE=1 ${lib.getExe electron} --input-type=module -e '
-+        import "onnxruntime-node";
-+        import { getAvailableBackends } from "transcribe-cpp";
-+        if (!getAvailableBackends().some(backend => backend.kind === "cpu")) {
-+          throw new Error("Native speech CPU backend is unavailable");
-+        }
-+      '
-+
-+      runHook postInstallCheck
-     '';
- 
-     desktopItems = [
+     passthru = {
++      inherit captureHelpers;
+       updateScript = nix-update-script {
+         attrPath = "t3code.unwrapped";
+         extraArgs = [ "--use-github-releases" ];
