@@ -1,54 +1,42 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] ocamlPackages.build{Dune,Oasis,Topkg}Package: enable structuredAttrs
-Date: Mon, 21 Dec 2026 14:41:41 +0000
-Message-ID: <605566@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] ocamlPackages.buildDunePackage: enable structuredAttrs, warn on redundant attrs
+Date: Mon, 21 Dec 2026 14:41:42 +0000
+Message-ID: <605566.patch.d48ab9073af2@nixpkgs.nixlore.dev>
+In-Reply-To: <605566@nixpkgs.nixlore.dev>
+References: <605566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605566/commits/d48ab9073af2d91274e365d35ec9defd603dacc0
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221144141.Sox1Yjr3OOsF3ehDLtBWLOFt3TWIdGlnpwzTHQsgcaA@z>
-
-This also includes some code to fish out redundant attributes, similar to https://github.com/NixOS/nixpkgs/pull/564651 - we can maybe drop this later.
-
-If we merge https://github.com/NixOS/nixpkgs/pull/604836 first, this change should not change any CA hashes.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261221144142.e6cOQTpYCB1bsyJ3LZDCgDPPieARVSidfUyQvN4y7jk@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605566
-base-commit: 21f822e3c6db309a89b01556bec685fa4f78f14c
+ pkgs/build-support/ocaml/dune.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/ocaml/dune.nix b/pkgs/build-support/ocaml/dune.nix
+index 18fb515b619b..23d690432943 100644
+--- a/pkgs/build-support/ocaml/dune.nix
++++ b/pkgs/build-support/ocaml/dune.nix
+@@ -43,7 +43,17 @@ lib.extendMkDerivation {
+       {
+         name = "ocaml${ocaml.version}-${pname}-${finalAttrs.version}";
+ 
+-        strictDeps = true;
++        __structuredAttrs =
++          if args ? structuredAttrs then
++            lib.warn "Explicitly setting `__structuredAttrs` for ocaml${ocaml.version}-${pname}-${finalAttrs.version} via buildDunePackage has no effect" true
++          else
++            true;
++
++        strictDeps =
++          if args ? strictDeps then
++            lib.warn "Explicitly setting `strictDeps` for ocaml${ocaml.version}-${pname}-${finalAttrs.version} via buildDunePackage has no effect" true
++          else
++            true;
+ 
+         # OCaml libraries, and the dependencies they propagate, are only needed
+         # to build other packages. Unless the package chooses its outputs,
