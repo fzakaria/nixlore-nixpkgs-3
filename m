@@ -1,30 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faugus-launcher: 2.6.5 -> 2.6.6
-Date: Mon, 21 Dec 2026 21:42:37 +0000
-Message-ID: <605695.c7927555334@nixpkgs.nixlore.dev>
-In-Reply-To: <605695@nixpkgs.nixlore.dev>
-References: <605695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.spook: 5.12.0 -> 6.1.0
+Date: Mon, 21 Dec 2026 21:42:46 +0000
+Message-ID: <605311.rc5008352615@nixpkgs.nixlore.dev>
+In-Reply-To: <605311.patch.83a6f13e99c6@nixpkgs.nixlore.dev>
+References: <605311@nixpkgs.nixlore.dev> <605311.patch.83a6f13e99c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605695#issuecomment-7927555334
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605311#discussion_r5008352615
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RoGreat wants to merge this PR.
+> diff --git a/pkgs/servers/home-assistant/custom-components/spook/package.nix b/pkgs/servers/home-assistant/custom-components/spook/package.nix
+> @@ -32,57 +34,51 @@ buildHomeAssistantComponent (finalAttrs: {
+>  
+>    dependencies = [
+>      cronsim
+> +    skia-pathops
+>    ];
+>  
+> +  postInstall = ''
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: RoGreat is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: RoGreat is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+We're missing `custom_components/spook/static/` in the build output, so the sidebar, dashboard cards and icons won't load. Can we run `npm run build:release` in `frontend/` like [upstream does](https://github.com/frenck/spook/blob/v6.1.0/.github/workflows/release.yaml#L33-L37)?
