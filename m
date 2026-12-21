@@ -1,27 +1,19 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "jkachmar" <jkachmar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wayscriber: 0.9.21 -> 0.9.33, add devmobasa and PerchunPak as maintainers
-Date: Mon, 21 Dec 2026 19:13:20 +0000
-Message-ID: <582779.rc5006527064@nixpkgs.nixlore.dev>
-In-Reply-To: <582779.patch.36ed04357249@nixpkgs.nixlore.dev>
-References: <582779@nixpkgs.nixlore.dev> <582779.patch.36ed04357249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyroscope: 2.4.4 -> 2.5.1
+Date: Mon, 21 Dec 2026 19:14:29 +0000
+Message-ID: <598640.r6446907594@nixpkgs.nixlore.dev>
+In-Reply-To: <598640@nixpkgs.nixlore.dev>
+References: <598640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582779#discussion_r5006527064
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598640#pullrequestreview-6446907594
+X-GitHub-Login: jkachmar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/wayscriber/package.nix b/pkgs/by-name/wa/wayscriber/package.nix
-> @@ -4,44 +4,96 @@
-> [...]
-> +
-> +    install -Dm644 packaging/icons/wayscriber.svg \
-> +      $out/share/icons/hicolor/scalable/apps/wayscriber.svg
-> +    install -Dm644 packaging/icons/wayscriber-symbolic.svg \
-> +      $out/share/icons/hicolor/symbolic/apps/wayscriber-symbolic.svg
-> +
-> +    install -Dm644 config.example.toml \
-> +      $out/share/doc/wayscriber/config.example.toml
+Approved.
 
-I don't think we need this, `$out` is not easy to discover and it is much easier to just read the docs
+@NixOS/nixpkgs-merge-bot
+
+Reviewed-by: jkachmar <jkachmar@users.noreply.github.com>
