@@ -1,38 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "esteve" <esteve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] temporal-ui-server: 2.60.1 -> 2.61.0
-Date: Wed, 23 Dec 2026 21:49:35 +0000
-Message-ID: <606660.patch.c75b3b4c0047@nixpkgs.nixlore.dev>
-In-Reply-To: <606660@nixpkgs.nixlore.dev>
-References: <606660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] tangled-knot, tangled-bobbin, tangled-spindle: init at 1.20.2
+Date: Mon, 21 Dec 2026 22:08:43 +0000
+Message-ID: <605737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606660/commits/c75b3b4c00473485852c628a027745fe8ce0d9d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737
+X-GitHub-Login: esteve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221220843.PzPETf13_5jTPNEGhXQnpsVfU0H8phMJsDkSFGT4OZ8@z>
+
+This PR adds packages and NixOS modules for the self-hostable services of [Tangled](https://tangled.org), the code hosting platform based on ATProto. All three are built from [tangled.org/core](https://tangled.org/tangled.org/core) at `v1.20.2`:
+
+  - `tangled-knot`: the git server that stores repositories (`knot-server`), plus `knot-migrate` for moving from the old Go knot. Module: `services.tangled-knot`.
+  - `tangled-bobbin`: the network index behind the Tangled API. It reuses knot's source and vendored crates, since both come from the same Cargo workspace and release. Module: `services.tangled-bobbin`.
+  - `tangled-spindle`: the CI runner, with the Docker/Nixery engine. Module: `services.tangled-spindle`.
+
+The modules are adapted from upstream's own modules to follow nixpkgs conventions: `mkPackageOption`, `openFirewall` off by default, freeform `settings`, secrets through `environmentFile`, and systemd hardening.
+
+The `tangled-spindle` commit was prepared with AI assistance (Claude Code) and reviewed by me. Tested on x86_64-linux only.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/te/temporal-ui-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/te/temporal-ui-server/package.nix b/pkgs/by-name/te/temporal-ui-server/package.nix
-index e87d73360935..d185e177de7a 100644
---- a/pkgs/by-name/te/temporal-ui-server/package.nix
-+++ b/pkgs/by-name/te/temporal-ui-server/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "temporal-ui-server";
--  version = "2.60.1";
-+  version = "2.61.0";
- 
-   src = fetchFromGitHub {
-     owner = "temporalio";
-     repo = "ui-server";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yRDjNrem1TlJ+/A4HJXLQMU2jUal+czVoK9zGp/7jhA=";
-+    hash = "sha256-hKpQRPxcRG6sNJPD2hppaUep/22irxu9Rg8xXWRTyfI=";
-   };
- 
-   vendorHash = "sha256-hyhJCWyy9bUBGnyFR3cnxTkgtNSNn+Gde9S+ckmyvSk=";
+GitHub: https://github.com/NixOS/nixpkgs/pull/605737
+base-commit: 4b2614ad2e7dce845bcd92a9190fe29df2041c52
