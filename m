@@ -1,41 +1,30 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] d2: 0.11.0 -> 0.12.0
-Date: Mon, 21 Dec 2026 09:59:46 +0000
-Message-ID: <605400.c7908402375@nixpkgs.nixlore.dev>
-In-Reply-To: <605400@nixpkgs.nixlore.dev>
-References: <605400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] ledger-live-desktop: 4.32.0 -> 4.32.1
+Date: Mon, 21 Dec 2026 09:59:54 +0000
+Message-ID: <605405.c7908405615@nixpkgs.nixlore.dev>
+In-Reply-To: <605405@nixpkgs.nixlore.dev>
+References: <605405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605400#issuecomment-7908402375
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605405#issuecomment-7908405615
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@nyanloutre wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: nyanloutre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: nyanloutre is a maintainer of all touched packages on the release-26.11 branch.
 
-Command: `nixpkgs-review pr 605400`
-Commit: `f27df61e12c27be71a4b0b65b6cc47aff98b935a`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- d2
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- d2
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- d2
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
