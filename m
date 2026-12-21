@@ -1,15 +1,27 @@
-From: "br4yd" <br4yd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/by-name/en/ente-desktop/package.nix
-Date: Mon, 21 Dec 2026 21:22:07 +0000
-Message-ID: <605720.patch.7b4789fc934d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ente-desktop: 1.7.27 -> 2.0.0
+Date: Mon, 21 Dec 2026 21:23:08 +0000
+Message-ID: <605720.r6448862109@nixpkgs.nixlore.dev>
 In-Reply-To: <605720@nixpkgs.nixlore.dev>
 References: <605720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605720/commits/7b4789fc934d39f9badae26554900824c1159536
-X-GitHub-Login: br4yd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605720#pullrequestreview-6448862109
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221212308.DrZIqORLYl2ztTQvo7MyAPMXoiv9TaH7befgEAelA8o@z>
 
-[nixlore: commit 7b4789fc934d39f9badae26554900824c1159536 is not available, so this message has no patch.]
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
