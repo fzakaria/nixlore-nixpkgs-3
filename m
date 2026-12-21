@@ -1,39 +1,51 @@
-From: "Noah Markert" <RamReso@gmail.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] candle: 11.2 -> 11.11
-Date: Thu, 25 Dec 2025 12:58:01 +0000
-Message-ID: <474093.patch.33ba4d104990@nixpkgs.nixlore.dev>
-In-Reply-To: <474093@nixpkgs.nixlore.dev>
-References: <474093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] frog, libfolia, mbt, timbl and 2 more: enable strictDeps and structuredAttrs
+Date: Mon, 21 Dec 2026 12:36:45 +0000
+Message-ID: <605500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474093/commits/33ba4d1049908fb21bbc83e58c17fe0103c4145d
-X-GitHub-Login: RamReso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605500
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Denvi/Candle/compare/v11.2...v11.11
----
- pkgs/by-name/ca/candle/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Supersedes #600713.
 
-diff --git a/pkgs/by-name/ca/candle/package.nix b/pkgs/by-name/ca/candle/package.nix
-index 519a7a654a1e..9a450612720c 100644
---- a/pkgs/by-name/ca/candle/package.nix
-+++ b/pkgs/by-name/ca/candle/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "candle";
--  version = "11.2";
-+  version = "11.11";
- 
-   src = fetchFromGitHub {
-     owner = "Denvi";
-     repo = "Candle";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-WSy5ld5UiIycGO9VrcKij0YTdoP9wauFgYOMGR33xzY=";
-+    sha256 = "sha256-lShUXMXsMHx5ufbZPVQWHmSygp3lwHdHJivlsRURf4Q=";
-   };
- 
-   cmakeFlags = [ "-DCMAKE_INSTALL_PREFIX=${placeholder "out"}/bin" ];
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605500
+base-commit: bfa16c535bd93bec20d41c97927ef1eac8790a43
