@@ -2,11 +2,11 @@ From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
 Subject: [PATCH 1/1] dokieli: 0-unstable-2026-12-19 -> 0-unstable-2026-12-26
 Date: Mon, 21 Dec 2026 13:17:25 +0000
-Message-ID: <605528.patch.91e153d9eb80@nixpkgs.nixlore.dev>
+Message-ID: <605528.patch.ca93a4c93b12@nixpkgs.nixlore.dev>
 In-Reply-To: <605528@nixpkgs.nixlore.dev>
 References: <605528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605528/commits/91e153d9eb801d76d27a371b55b61529908b989a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605528/commits/ca93a4c93b12e783e0a47810644522b2f896bc7a
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
