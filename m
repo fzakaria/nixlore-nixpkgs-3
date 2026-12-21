@@ -1,37 +1,51 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/etc: Deterministic NixOS rw-etc mount ordering
-Date: Sun, 27 Dec 2026 01:50:20 +0000
-Message-ID: <570131.rc5063949817@nixpkgs.nixlore.dev>
-In-Reply-To: <570131.patch.cd29dfc6307e@nixpkgs.nixlore.dev>
-References: <570131@nixpkgs.nixlore.dev> <570131.patch.cd29dfc6307e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] kicad-mcp-server: init at 2.10.0
+Date: Mon, 21 Dec 2026 22:05:15 +0000
+Message-ID: <605735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570131#discussion_r5063949817
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605735
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227015020.TxvDBM79w0yUlsAjcKu9iAZKv8Ipbt_Wj7I7Gfh0pus@z>
+Message-ID: <20261221220515.9yjuW5VVO7VWHlYDM5DgDIIj5XVag35oY6eSrF22r34@z>
 
-> diff --git a/nixos/tests/activation/etc-overlay-mutable.nix b/nixos/tests/activation/etc-overlay-mutable.nix
-> @@ -53,6 +53,21 @@
-> [...]
-> +
-> +    virtualisation.emptyDiskImages = [ 64 ];
-> +    virtualisation.fileSystems."/.rw-etc" = {
-> +      device = "/dev/vdb";
-> +      fsType = "ext4";
-> +      autoFormat = true;
-> +      neededForBoot = true;
-> +    };
 
-Any reason for this not to just be a bind mount, just to avoid the FS / block device machinery? Like maybe:
+## Things done
 
-```suggestion
-    virtualisation.fileSystems."/.rw-etc" = {
-      device = "/.rw-etc-source";
-      fsType = "none";
-      options = [ "bind" ];
-      neededForBoot = true;
-    };
-```
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605735
+base-commit: 7213b711b5b808647d927611d695c4258316b8d4
