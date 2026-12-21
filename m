@@ -1,17 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "RamReso" <RamReso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsecretspec-resolver: 0.21.1 -> 0.22.0
-Date: Mon, 21 Dec 2026 13:03:22 +0000
-Message-ID: <603421.r6440619637@nixpkgs.nixlore.dev>
-In-Reply-To: <603421@nixpkgs.nixlore.dev>
-References: <603421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] candle: 1.1.8 -> 11.11
+Date: Mon, 21 Dec 2026 13:04:45 +0000
+Message-ID: <474093.c7912926140@nixpkgs.nixlore.dev>
+In-Reply-To: <474093@nixpkgs.nixlore.dev>
+References: <474093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603421#pullrequestreview-6440619637
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474093#issuecomment-7912926140
+X-GitHub-Login: RamReso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@matti-kariluoma could you please review this PR?
 
-Reviewed-by: domenkozar <domenkozar@users.noreply.github.com>
+@iedame this update removes the custom installPhase, including your Darwin fix, so the Darwin build may be broken. Would you be able to test it and possibly contribute a fix?
