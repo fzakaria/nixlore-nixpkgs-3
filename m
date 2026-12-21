@@ -1,31 +1,33 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] ocamlPackages.buildOasisPackage: enable structuredAttrs
-Date: Mon, 21 Dec 2026 14:41:44 +0000
-Message-ID: <605566.patch.dece9fdc8987@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] doc: update release notes for ocaml builder changes
+Date: Mon, 21 Dec 2026 14:41:45 +0000
+Message-ID: <605566.patch.17d963bd27c8@nixpkgs.nixlore.dev>
 In-Reply-To: <605566@nixpkgs.nixlore.dev>
 References: <605566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605566/commits/dece9fdc89875aa5ab7caf5182f517323a96f446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605566/commits/17d963bd27c863180c3eeb16e25cf2eab7bd8523
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221144144.SD4q-idynzWLLtSjOSGx8k0x1wyVbO-qLGnHw4cZfDQ@z>
+Message-ID: <20261221144145.7ic0r-3r2J3iZBR7FawuGeIBV4UMEGmQT_zCConzBm8@z>
 
 ---
- pkgs/build-support/ocaml/oasis.nix | 1 +
- 1 file changed, 1 insertion(+)
+ doc/release-notes/rl-2705.section.md | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/build-support/ocaml/oasis.nix b/pkgs/build-support/ocaml/oasis.nix
-index de8b7039e84e..cc3333d0ba47 100644
---- a/pkgs/build-support/ocaml/oasis.nix
-+++ b/pkgs/build-support/ocaml/oasis.nix
-@@ -37,6 +37,7 @@ stdenv.mkDerivation (
-     inherit dontStrip;
+diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+index 9638d0ec3e0a..8da678f18eea 100644
+--- a/doc/release-notes/rl-2705.section.md
++++ b/doc/release-notes/rl-2705.section.md
+@@ -42,6 +42,9 @@
  
-     strictDeps = true;
-+    __structuredAttrs = true;
+ - `renovate` has been updated to major version 45, which contains breaking changes. See the [upstream release notes](https://github.com/renovatebot/renovate/releases/tag/45.0.0).
  
-     buildPhase = ''
-       runHook preBuild
++- `buildDunePackage`, `buildOasisPackage` and `buildTopkgPackage` now enable `__structuredAttrs`.
++  `buildTopkgPackage` no longer allows `strictDeps = true;` to be overridden.
++
+ - `nitrotpm-tools` has been updated from 1.1.2 to 2.0.0, which contains several breaking changes:
+   - `nitro-tpm-attest` now needs the kernel resource manager `/dev/tpmrm0`, and `TPM_RESOURCE_MANAGER_DEVICE` sets its path.
+   - On kernels before 6.3, `nitro-tpm-attest` also needs `/dev/tpm0`, and `TPM_DEVICE` now only sets the path of this device.
