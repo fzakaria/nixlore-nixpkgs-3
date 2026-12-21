@@ -1,49 +1,51 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "bjsowa" <bjsowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] lxqt.libfm-qt: enable strictDeps and structuredAttrs
-Date: Mon, 21 Dec 2026 12:02:18 +0000
-Message-ID: <605476.patch.3cfeb50ffed7@nixpkgs.nixlore.dev>
-In-Reply-To: <605476@nixpkgs.nixlore.dev>
-References: <605476@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pydsdl: 1.22.2 -> 1.25.0
+Date: Mon, 21 Dec 2026 12:03:02 +0000
+Message-ID: <605477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605476/commits/3cfeb50ffed7b0a8e396e1b89ac5f8e44548ffae
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605477
+X-GitHub-Login: bjsowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: T3 Code (Claude Opus 5.5)
----
- pkgs/desktops/lxqt/libfm-qt/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Upstream changelog: https://github.com/OpenCyphal/pydsdl/compare/1.22.2...1.25.0
 
-diff --git a/pkgs/desktops/lxqt/libfm-qt/default.nix b/pkgs/desktops/lxqt/libfm-qt/default.nix
-index 33a74a89bdc1..2ce0936a8f3f 100644
---- a/pkgs/desktops/lxqt/libfm-qt/default.nix
-+++ b/pkgs/desktops/lxqt/libfm-qt/default.nix
-@@ -11,6 +11,7 @@
-   lxqt-build-tools,
-   lxqt-menu-data,
-   pkg-config,
-+  qtbase,
-   qttools,
-   wrapQtAppsHook,
-   gitUpdater,
-@@ -27,6 +28,9 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-mKn70TQt8/P94EVcHsLBansb0wQqWd4fIyDtI+STCpQ=";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-@@ -42,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libpthread-stubs
-     libxcb
-     lxqt-menu-data
-+    qtbase
-   ];
- 
-   passthru.updateScript = gitUpdater { };
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605477
+base-commit: bfa16c535bd93bec20d41c97927ef1eac8790a43
