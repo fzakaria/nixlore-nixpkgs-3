@@ -1,12 +1,12 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] phrase-cli: allow local networking on darwin
-Date: Mon, 21 Dec 2026 12:55:49 +0000
-Message-ID: <605512.patch.cf5a78e8da4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] pyroscope: allow local networking on darwin
+Date: Mon, 21 Dec 2026 12:55:50 +0000
+Message-ID: <605512.patch.79fbf1c32c4b@nixpkgs.nixlore.dev>
 In-Reply-To: <605512@nixpkgs.nixlore.dev>
 References: <605512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605512/commits/cf5a78e8da4b6288f5c2e870b92be87ca6f3a82f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605512/commits/79fbf1c32c4b69124f4ad546de0144d9a7cef348
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: T3 Code (Claude Opus 5.5)
 ---
- pkgs/by-name/ph/phrase-cli/package.nix | 2 ++
+ pkgs/by-name/py/pyroscope/package.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/ph/phrase-cli/package.nix b/pkgs/by-name/ph/phrase-cli/package.nix
-index 1abab7ff6339..bb7cee538186 100644
---- a/pkgs/by-name/ph/phrase-cli/package.nix
-+++ b/pkgs/by-name/ph/phrase-cli/package.nix
-@@ -23,6 +23,8 @@ buildGoModule (finalAttrs: {
-     ln -s $out/bin/phrase-cli $out/bin/phrase
-   '';
+diff --git a/pkgs/by-name/py/pyroscope/package.nix b/pkgs/by-name/py/pyroscope/package.nix
+index 7a2033a8ff27..c0fafb83ef5e 100644
+--- a/pkgs/by-name/py/pyroscope/package.nix
++++ b/pkgs/by-name/py/pyroscope/package.nix
+@@ -32,6 +32,8 @@ buildGoModule (finalAttrs: {
+     "-X=github.com/grafana/pyroscope/v2/pkg/util/build.BuildDate=1970-01-01T00:00:00Z"
+   ];
  
 +  __darwinAllowLocalNetworking = true;
 +
-   meta = {
-     homepage = "http://docs.phraseapp.com";
-     description = "PhraseApp API v2 Command Line Client";
+   # We're overriding the version in 'ldFlags', so we should check that the
+   # derivation 'version' string is found in 'pyroscope --version'.
+   nativeInstallCheckInputs = [ versionCheckHook ];
