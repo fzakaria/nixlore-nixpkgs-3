@@ -1,31 +1,17 @@
-From: "icyguider" <icyguider@protonmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gvisor: add icyguider as maintainer
-Date: Mon, 21 Dec 2026 16:19:46 +0000
-Message-ID: <605604.patch.090fd5ac6b92@nixpkgs.nixlore.dev>
-In-Reply-To: <605604@nixpkgs.nixlore.dev>
-References: <605604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audiobookshelf: 2.39.0 -> 3.0.0
+Date: Mon, 21 Dec 2026 16:19:57 +0000
+Message-ID: <605242.c7918807395@nixpkgs.nixlore.dev>
+In-Reply-To: <605242@nixpkgs.nixlore.dev>
+References: <605242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605604/commits/090fd5ac6b92d4ca02067dca18a92cd34db5a2ff
-X-GitHub-Login: icyguider
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605242#issuecomment-7918807395
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gv/gvisor/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Unsure if we should backport the change.
 
-diff --git a/pkgs/by-name/gv/gvisor/package.nix b/pkgs/by-name/gv/gvisor/package.nix
-index 8a92b984e5d7..1993b11b3607 100644
---- a/pkgs/by-name/gv/gvisor/package.nix
-+++ b/pkgs/by-name/gv/gvisor/package.nix
-@@ -114,7 +114,7 @@ buildGoModule {
-     description = "Application Kernel for Containers";
-     homepage = "https://github.com/google/gvisor";
-     license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ gpl ];
-+    maintainers = with lib.maintainers; [ gpl icyguider ];
-     platforms = [
-       "x86_64-linux"
-       "aarch64-linux"
+I tend to favor backporting here. This is an edge package where upstream probably really only supports a single release. A few of the fixes really read as security related, but are not flagged as such. We can wait for a couple potential fix releases though if we want to give it some time first.
