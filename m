@@ -1,41 +1,60 @@
-From: "Zocker1999NET" <Zocker1999NET@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/paperless: restrict network access to Gotenberg & Tika
-Date: Mon, 21 Dec 2026 08:51:25 +0000
-Message-ID: <605296.c7906746798@nixpkgs.nixlore.dev>
-In-Reply-To: <605296@nixpkgs.nixlore.dev>
-References: <605296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] blink-qt: 7.1.3 -> 7.4.0; update dependencies
+Date: Mon, 21 Dec 2026 09:03:04 +0000
+Message-ID: <605391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605296#issuecomment-7906746798
-X-GitHub-Login: Zocker1999NET
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605391
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221085125.oh17y5cYVOOvhYl-z4a706FQav_Hji8iRX2Kn6hlFKc@z>
+Message-ID: <20261221090304.8OXPOcAs5jrWPPiwtNt3JY14GUOT2E3whSICzXyFqzc@z>
 
-Thx for the quick review, I will apply most of your suggestions quickly
+## Changes
 
-> I found out that we are on a super old version from 2025 with CVEs, so updating that is much more important.
+- **python3Packages.python3-xcaplib:** 2.0.2-unstable-2026-07-09 -> 2.0.3
+- **python3Packages.python3-gnutls:** 3.1.10 -> 3.1.14
+- **python3Packages.python3-sipsimple:** 5.6.2 -> 5.7.2
+- **blink-qt:** 7.1.3 -> 7.4.0
 
-obviously that is indeed more important :sweat_smile: good that you catched that
+Assisted-By: `DeepSeek V4.1 Flash 1214`
+Supersedes and closes: https://github.com/NixOS/nixpkgs/pull/591794
 
+## Things done
 
-> It also has many other options to restrict how it uses internet, so this is more like a bit of feature creep that duplicates already existing upstream options. 
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-I get the feature creep, but saying to Gotenberg to not connect to the internet & making systemd enforce that are IMO 2 different "features". The first gets you some security & sane error messages. The second gives security even when a vulnerability in Gotenberg is exploited to make Gotenberg ignore its setting. If Gotenberg has a global setting for the former which we could also inject on `.restrictNetwork = true`, then I would also do that, primarily to get the sane error messages. People who then want to have such a feature will most probably encounter `.restrictNetwork` and its full consequences.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-> So I think the best way forward here would probably be an extended configureTika description which mentions the code you can set to further restrict networking or we write it in the manual.
-
-I see what you mean, I added a short description to `services.paperless.configureTika` as well, linking to the other two options.
-
-Through I would assume 2 things:
-- as upstream configured the same in https://github.com/paperless-ngx/paperless-ngx/commit/6e7154ef648359bc8d042dc5d2f4be31654f2b90, those settings should not conflict with the intended usage in Paperless
-- having `services.paperless.configureTika = true;` implies IMO "I do not care about Gotenberg&Tika, as long as my Paperless works fine", so users which are then also using either Gotenberg/Tika not as Paperless intended are to expect breaking changes
-
-Thats also why I would backport them. IMO if a user does not want breaking changes to its custom Tika use case, then they should have `.configureTika = false;` and configure it manually.
-
-
-> I really want to avoid more custom code for the paperless and related modules as it is already challenging to support in its current form with eg the exporter which has been broken already for months before someone noticed. 😅
-
-I kinda get that, as adding that felt duplicated to what upstream did. But at least here it is due to the different deployment method in nixpkgs.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605391
+base-commit: fc36828f4cb4353dccec24f0cb2e6a9570d3f778
