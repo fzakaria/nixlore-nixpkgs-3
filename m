@@ -1,28 +1,71 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "ginkogruen" <ginkogruen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.rendercanvas: 2.7.2 -> 3.1.2; python3Packages.wgpu: 0.32.0 -> 0.33.0
-Date: Fri, 25 Dec 2026 20:14:31 +0000
-Message-ID: <607278.rc5056938898@nixpkgs.nixlore.dev>
-In-Reply-To: <607278.patch.4d14ab83a718@nixpkgs.nixlore.dev>
-References: <607278@nixpkgs.nixlore.dev> <607278.patch.4d14ab83a718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gleam: 1.19.2 -> 1.20.0
+Date: Mon, 21 Dec 2026 14:24:34 +0000
+Message-ID: <605561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607278#discussion_r5056938898
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605561
+X-GitHub-Login: ginkogruen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225201431.4zeyY_-P5-P4cF4OMimqASsU7iCH1aK1bSfAYWkY_kc@z>
+Message-ID: <20261221142434.RHtO2gV882YB0UopzUnPWMJrKmse9HbymM0Ga4_MOVc@z>
 
-> diff --git a/pkgs/development/python-modules/rendercanvas/default.nix b/pkgs/development/python-modules/rendercanvas/default.nix
-> @@ -9,27 +9,30 @@
-> [...]
-> -    tag = "v${version}";
-> -    hash = "sha256-ht9oFB1pQu+NGQ7CIE+5iWM6NSd8gpgrSgeclGDZJDs=";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-HebP5V5wXQK3laWOQtdgatRA+JJH3XlDOBBgJhTZSL0=";
->    };
->  
->    postPatch = ''
-> -    rm -r rendercanvas/__pyinstaller
+**UN-DRAFT TODO LIST** (for myself):
+- [ ] Update hashes to final release version
+- [ ] Add link to release changelog & check if it works
+- [ ] Add changelog & changes to commit description
+- [ ] (Optionally) Add link to release post
+- [x] Check if `rustPackages_1_100` is still necessary
+- [ ] Run `nixpkgs-review` once more & test binary
 
-Why remove the removal of the pyinstaller folder?
+---
+
+Changelog: https://github.com/gleam-lang/gleam/blob/main/changelog/v1.20.md (**NOT EXISTING YET**)
+Release Post: **TODO**
+
+Changes done:
+
+- I removed the patches as [upstream `zip` crate is now at `9.10.0`](https://github.com/gleam-lang/gleam/blob/b55dc18ec262a80206b5609aa397b1911ffdc92d/Cargo.lock#L4989).
+- ~~I set `rustPlatform.buildRustPackage` to be the one from `rustPackages_1_100` as that is necessary to build. This can be reverted when the [default `rustPlatform.buildRustPackage` is not from `rustPackages_1_99`](https://github.com/NixOS/nixpkgs/blob/14c299212f5033f197dbecdd5a4f5a00fcab51b6/pkgs/top-level/all-packages.nix#L3632) anymore.~~
+- I set tests to be skipped that were failing because they were unable to make HTTP requests (or where the snapshot test was failing because the HTTP error ends up in there).
+
+I've been using the nightly version for a short while now and it works without issues.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605561
+base-commit: 0d29900d8b3db967dd54b1b7f41bdf26b812030c
