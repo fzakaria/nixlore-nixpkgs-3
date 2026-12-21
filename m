@@ -1,24 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Stefan Haan" <stefan@kikeriki.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] prosody: 13.0.8 -> 13.0.9
-Date: Mon, 21 Dec 2026 23:13:55 +0000
-Message-ID: <605758@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prosody: 13.0.8 -> 13.0.9
+Date: Mon, 21 Dec 2026 23:13:56 +0000
+Message-ID: <605758.patch.ef073c0c3bf5@nixpkgs.nixlore.dev>
+In-Reply-To: <605758@nixpkgs.nixlore.dev>
+References: <605758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605758/commits/ef073c0c3bf5d07dc4117c6fa8c43a4b3bf27adc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #605338.
+Upstream release announcement: https://blog.prosody.im/prosody-13.0.9-released/
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 5136cbc21f53ef4715ce5e8c392626720d51d628)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605758
-base-commit: 0d71e36a4b758ffcb8bdbe3ee02eabd4d07801aa
+ pkgs/by-name/pr/prosody/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/pr/prosody/package.nix b/pkgs/by-name/pr/prosody/package.nix
+index 4492fe17148a..2b30c9bc3921 100644
+--- a/pkgs/by-name/pr/prosody/package.nix
++++ b/pkgs/by-name/pr/prosody/package.nix
+@@ -38,11 +38,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "prosody";
+-  version = "13.0.8"; # also update communityModules
++  version = "13.0.9"; # also update communityModules
+ 
+   src = fetchurl {
+     url = "https://prosody.im/downloads/source/prosody-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-FNjac2njjQ7vNJFf9ECZu4QuukzFuTHK54LgL+ucYiY=";
++    hash = "sha256-Pde6b1EcqtgH7hRnQXvoNTVvXAg1mgsoNfclzNV4ZMA=";
+   };
+ 
+   # A note to all those merging automated updates: Please also update this
+@@ -50,8 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
+   # version.
+   communityModules = fetchhg {
+     url = "https://hg.prosody.im/prosody-modules";
+-    rev = "e9ec93949fe0";
+-    hash = "sha256-r3q8c4D8WFyor/nml+apk1pWxJuxQX9XJZ3CqLHSReE=";
++    rev = "ab902813457c";
++    hash = "sha256-6mzr4XSC7UeRQ/jtyTKcK9kmaY2nxHLBhM6Tpb2Tl6o=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
