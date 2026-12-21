@@ -1,57 +1,63 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] krb5: fix build on OpenBSD
-Date: Mon, 21 Dec 2026 06:13:21 +0000
-Message-ID: <605356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] krb5: fix build on OpenBSD
+Date: Mon, 21 Dec 2026 06:13:22 +0000
+Message-ID: <605356.patch.3adaf2f3e4b0@nixpkgs.nixlore.dev>
+In-Reply-To: <605356@nixpkgs.nixlore.dev>
+References: <605356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605356/commits/3adaf2f3e4b0db022ad6d95b3db546b95b89317a
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reuse the FreeBSD patch for the missing `ENODATA` constant and fix shared library linking on OpenBSD
-
-Submitted both fixes upstream in krb5/krb5#1601 and krb5/krb5#1602
-
-Cross-built both normal and static variants and tested them on OpenBSD
-
-The default build also needs #604946 to find `libedit`
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex (GPT-6.3-Astra)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605356
-base-commit: f8fba6730c8a35129befa4ba9265006acff54ead
+ pkgs/by-name/kr/krb5/package.nix | 26 ++++++++++++++++----------
+ 1 file changed, 16 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/kr/krb5/package.nix b/pkgs/by-name/kr/krb5/package.nix
+index 1603c7743838..254a039b565a 100644
+--- a/pkgs/by-name/kr/krb5/package.nix
++++ b/pkgs/by-name/kr/krb5/package.nix
+@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # vendored: https://github.com/krb5/krb5/commit/76d5e90c8a686235b27c6b3934f8295a9c619e5e
+     ./add-libkrb5support-to-gssrpc-library-dependencies.patch
+   ]
+-  ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
++  ++ lib.optionals (stdenv.hostPlatform.isFreeBSD || stdenv.hostPlatform.isOpenBSD) [
+     (fetchpatch {
+       name = "fix-missing-ENODATA.patch";
+       url = "https://cgit.freebsd.org/ports/plain/security/krb5-122/files/patch-lib_krad_packet.c?id=0501f716c4aff7880fde56e42d641ef504593b7d";
+@@ -124,15 +124,21 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   sourceRoot = "krb5-${finalAttrs.version}/src";
+ 
+-  postPatch = ''
+-    substituteInPlace config/shlib.conf \
+-      --replace "'ld " "'${stdenv.cc.targetPrefix}ld "
+-  ''
+-  # this could be accomplished by updateAutotoolsGnuConfigScriptsHook, but that causes infinite recursion
+-  # necessary for FreeBSD code path in configure
+-  + ''
+-    substituteInPlace ./config/config.guess --replace-fail /usr/bin/uname uname
+-  '';
++  postPatch =
++    # Use the compiler to link OpenBSD's per-library stack guard.
++    lib.optionalString stdenv.hostPlatform.isOpenBSD ''
++      substituteInPlace config/shlib.conf \
++        --replace-fail 'ld -Bshareable -z nodelete' '$(CC) -shared -Wl,-z,nodelete'
++    ''
++    + ''
++      substituteInPlace config/shlib.conf \
++        --replace "'ld " "'${stdenv.cc.targetPrefix}ld "
++    ''
++    # this could be accomplished by updateAutotoolsGnuConfigScriptsHook, but that causes infinite recursion
++    # necessary for FreeBSD code path in configure
++    + ''
++      substituteInPlace ./config/config.guess --replace-fail /usr/bin/uname uname
++    '';
+ 
+   libFolders = [
+     "util"
