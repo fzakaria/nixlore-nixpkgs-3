@@ -1,31 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] katawa-shoujo-re-engineered: 2.0.5-unstable-2026-11-28 -> 2.0.5
-Date: Mon, 21 Dec 2026 18:54:47 +0000
-Message-ID: <605652.patch.f17e7c199d12@nixpkgs.nixlore.dev>
-In-Reply-To: <605652@nixpkgs.nixlore.dev>
-References: <605652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openwebstart: init at 1.14.1
+Date: Mon, 21 Dec 2026 18:50:30 +0000
+Message-ID: <603648.rc5006267788@nixpkgs.nixlore.dev>
+In-Reply-To: <603648.patch.ca2986be2723@nixpkgs.nixlore.dev>
+References: <603648@nixpkgs.nixlore.dev> <603648.patch.ca2986be2723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605652/commits/f17e7c199d12e08cb50eb2fb1c98bc302a4c873b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603648#discussion_r5006267788
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/op/openwebstart/package.nix b/pkgs/by-name/op/openwebstart/package.nix
+> @@ -0,0 +1,256 @@
+> [...]
+> +      OpenWebStart normally downloads JVM runtimes at runtime. Instead of
+> +      that, set `ows.jvm.manager.customSearchLocation` to
+> +      `<package>/share/openwebstart/jvm-registration` in the deployment
+> +      properties (`/etc/.java/deployment/deployment.properties` or
+> +      `~/.config/icedtea-web/deployment.properties`) to use the nixpkgs JDK.
+> +    '';
+> +    homepage = "https://openwebstart.com/";
+> +    changelog = "https://github.com/karakun/OpenWebStart/releases/tag/v${finalAttrs.version}";
 
-diff --git a/pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix b/pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix
-index 141bc2ce3c81..e56ac106b2ae 100644
---- a/pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix
-+++ b/pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix
-@@ -11,7 +11,7 @@
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "katawa-shoujo-re-engineered";
-   # Use unstable to fix https://codeberg.org/fhs/katawa-shoujo-re-engineered/issues/238
--  version = "2.0.5-unstable-2026-11-28";
-+  version = "2.0.5";
- 
-   src = fetchFromCodeberg {
-     # GitHub mirror at fleetingheart/ksre
+```suggestion
+    changelog = "https://github.com/karakun/OpenWebStart/releases/tag/${finalAttrs.src.tag}";
+```
