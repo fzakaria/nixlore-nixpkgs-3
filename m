@@ -1,57 +1,120 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libiconv, iconv: use GNU libiconv for static FreeBSD builds
-Date: Mon, 21 Dec 2026 23:35:55 +0000
-Message-ID: <605765.patch.f2cbf9d56970@nixpkgs.nixlore.dev>
-In-Reply-To: <605765@nixpkgs.nixlore.dev>
-References: <605765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resvg: enable structuredAttrs
+Date: Mon, 21 Dec 2026 23:36:13 +0000
+Message-ID: <593290.c7930453027@nixpkgs.nixlore.dev>
+In-Reply-To: <593290@nixpkgs.nixlore.dev>
+References: <593290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605765/commits/f2cbf9d569700b3fa41515af6fe613eebf3c4ae5
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593290#issuecomment-7930453027
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (GPT-6.3-Astra)
----
- pkgs/top-level/all-packages.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a82362873bd6..2aaedd7591d5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5434,10 +5434,10 @@ with pkgs;
-     memHierarchy = "L3:16/64/8192K,L2:16/64/2048K,L1:8/64/16K";
-   };
- 
--  # GNU libc provides libiconv so systems with glibc don't need to
--  # build libiconv separately. Additionally, Apple forked/repackaged
--  # libiconv, so build and use the upstream one with a compatible ABI,
--  # and BSDs include libiconv in libc.
-+  # GNU libc, musl, NetBSD and FreeBSD provide iconv in libc, so they
-+  # don't need a separate libiconv. Static FreeBSD binaries are an exception
-+  # because they cannot load libc's conversion modules.
-+  # Apple ships a fork of libiconv, so Darwin needs a compatible ABI.
-   #
-   # We also provide `libiconvReal`, which will always be a standalone libiconv,
-   # just in case you want it regardless of platform.
-@@ -5448,8 +5448,8 @@ with pkgs;
-         "musl"
-         "nblibc"
-         "wasilibc"
--        "fblibc"
-       ]
-+      || (stdenv.hostPlatform.libc == "fblibc" && !stdenv.hostPlatform.isStatic)
-     then
-       libcIconv pkgs.libc
-     else if stdenv.hostPlatform.isDarwin then
-@@ -5485,7 +5485,7 @@ with pkgs;
-       lib.getBin libc
-     else if stdenv.hostPlatform.isDarwin then
-       lib.getBin libiconv
--    else if stdenv.hostPlatform.isFreeBSD then
-+    else if stdenv.hostPlatform.isFreeBSD && !stdenv.hostPlatform.isStatic then
-       lib.getBin freebsd.iconv
-     else
-       lib.getBin libiconvReal;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+
+Command: `nixpkgs-review pr 593290`
+Commit: [`ac47106f413e6337f4a20d75e0e24ee6a1e69496`](https://github.com/NixOS/nixpkgs/commit/ac47106f413e6337f4a20d75e0e24ee6a1e69496) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ac47106f413e6337f4a20d75e0e24ee6a1e69496..pull/593290/head))
+Merge: [`b632646d89cf06bb81ea66ac4a6245e9c3099ebd`](https://github.com/NixOS/nixpkgs/commit/b632646d89cf06bb81ea66ac4a6245e9c3099ebd)
+
+Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/50867003540/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 27 packages built:
+
+- cliphist
+- caelestia-cli
+- fuzzel
+- gerbolyze
+- gftools
+- jetbrains-mono
+- caelestia-shell
+- libopenshot
+- nanoemoji
+- nwg-clipman
+- openmoji-black
+- openmoji-color
+- martian-mono
+- openshot-qt
+- python313Packages.gftools
+- python313Packages.nanoemoji
+- python313Packages.notobuilder
+- python314Packages.gftools
+- python314Packages.nanoemoji
+- python314Packages.notobuilder
+- raffi
+- resvg
+- serenityos-emoji-font
+- stowaway
+- yazi
+- previewqt
+- convertx
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 27 packages built:
+
+- cliphist
+- caelestia-cli
+- fuzzel
+- gerbolyze
+- gftools
+- jetbrains-mono
+- libopenshot
+- martian-mono
+- nanoemoji
+- nwg-clipman
+- openmoji-black
+- openmoji-color
+- caelestia-shell
+- openshot-qt
+- python313Packages.gftools
+- python313Packages.nanoemoji
+- python313Packages.notobuilder
+- python314Packages.gftools
+- python314Packages.nanoemoji
+- python314Packages.notobuilder
+- raffi
+- resvg
+- serenityos-emoji-font
+- stowaway
+- yazi
+- previewqt
+- convertx
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages still failing to build (also failed on master):
+
+- libopenshot
+- openshot-qt
+
+  :white_check_mark: 16 packages built:
+
+- gftools
+- jetbrains-mono
+- martian-mono
+- nanoemoji
+- openmoji-black
+- openmoji-color
+- python313Packages.gftools
+- python313Packages.nanoemoji
+- python313Packages.notobuilder
+- python314Packages.gftools
+- python314Packages.nanoemoji
+- python314Packages.notobuilder
+- resvg
+- serenityos-emoji-font
+- stoat-desktop
+- yazi
