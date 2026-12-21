@@ -1,38 +1,55 @@
-From: "naderhaj" <naderhaj@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-mpv-shim: support darwin
-Date: Mon, 21 Dec 2026 09:14:25 +0000
-Message-ID: <604033.r6437528137@nixpkgs.nixlore.dev>
-In-Reply-To: <604033@nixpkgs.nixlore.dev>
-References: <604033@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] onnx: 1.23.2 -> 1.24.0
+Date: Mon, 21 Dec 2026 09:15:23 +0000
+Message-ID: <605394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604033#pullrequestreview-6437528137
-X-GitHub-Login: naderhaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605394
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-Built with `nixpkgs-review` and ran it on `aarch64-darwin`.
+Diff: https://github.com/onnx/onnx/compare/v1.23.2...v1.24.0
+Changelog: https://github.com/onnx/onnx/releases/tag/v1.24.0
 
-```
-$ nix run nixpkgs#nixpkgs-review -- pr 604033
-$ R=./results/jellyfin-mpv-shim-aarch64-darwin
-$ $R/bin/jellyfin-mpv-shim
-[    INFO] player: Using external mpv playback backend.
-[ WARNING] mpvtk_browser.ui: mpvtk browser: no servers configured; showing login
-[    INFO] tray: System tray is up.
-```
+cc @acairncross @ConnorBaker
 
-The login window opened and the tray icon showed up in the menu bar.
-The config was written to `~/.config/jellyfin-mpv-shim`, and nothing was created in `~/Library/Application Support`.
+## Things done
 
-Not blocking: server auto-discovery fails on darwin.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-```
-[   ERROR] JELLYFIN.jellyfin_apiclient_python.discovery: Could not send the server discovery query
-OSError: [Errno 49] Can't assign requested address
-```
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Reviewed-by: naderhaj <naderhaj@users.noreply.github.com>
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605394
+base-commit: f9bc631c9b7b73a2fce3dcd20010a0a1d16dcf50
