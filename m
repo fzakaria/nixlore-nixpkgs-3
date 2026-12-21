@@ -1,54 +1,68 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] ocamlPackages.build{Dune,Oasis,Topkg}Package: enable structuredAttrs
-Date: Mon, 21 Dec 2026 14:41:41 +0000
-Message-ID: <605566@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] merlin: do not redundantly set strictDeps, modernize
+Date: Mon, 21 Dec 2026 14:41:50 +0000
+Message-ID: <605566.patch.a5c2aa09c7ef@nixpkgs.nixlore.dev>
+In-Reply-To: <605566@nixpkgs.nixlore.dev>
+References: <605566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605566/commits/a5c2aa09c7ef558fedb38dfa494930d85dc37045
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221144141._C7avL-ZPGGc2yG5UfAaPoLbv_9bUfZLuX4iUKysIXE@z>
-
-This also temporarily includes some code to fish out redundant attributes, we can drop this later.
-
-If we merge https://github.com/NixOS/nixpkgs/pull/604836 first, this change should not change any CA hashes.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605566
-base-commit: 21f822e3c6db309a89b01556bec685fa4f78f14c
+ pkgs/development/tools/ocaml/merlin/4.x.nix     |  2 --
+ pkgs/development/tools/ocaml/merlin/default.nix | 10 ++++------
+ 2 files changed, 4 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/tools/ocaml/merlin/4.x.nix b/pkgs/development/tools/ocaml/merlin/4.x.nix
+index 26aaeae95127..1be743a78e8d 100644
+--- a/pkgs/development/tools/ocaml/merlin/4.x.nix
++++ b/pkgs/development/tools/ocaml/merlin/4.x.nix
+@@ -72,8 +72,6 @@ buildDunePackage {
+       })
+     ];
+ 
+-  strictDeps = true;
+-
+   nativeBuildInputs = [
+     menhir
+     jq
+diff --git a/pkgs/development/tools/ocaml/merlin/default.nix b/pkgs/development/tools/ocaml/merlin/default.nix
+index 797c2dbdd71e..e53ca230cf01 100644
+--- a/pkgs/development/tools/ocaml/merlin/default.nix
++++ b/pkgs/development/tools/ocaml/merlin/default.nix
+@@ -13,13 +13,13 @@
+   menhirSdk,
+ }:
+ 
+-buildDunePackage rec {
++buildDunePackage (finalAttrs: {
+   pname = "merlin";
+   version = "3.8.0";
+ 
+   src = fetchurl {
+-    url = "https://github.com/ocaml/merlin/releases/download/v${version}/merlin-${version}.tbz";
+-    sha256 = "sha256-wmBGNwXL3BduF4o1sUXtAOUHJ4xmMvsWAxl/QdNj/28=";
++    url = "https://github.com/ocaml/merlin/releases/download/v${finalAttrs.version}/merlin-${finalAttrs.version}.tbz";
++    hash = "sha256-wmBGNwXL3BduF4o1sUXtAOUHJ4xmMvsWAxl/QdNj/28=";
+   };
+ 
+   minimalOCamlVersion = "4.02.3";
+@@ -37,8 +37,6 @@ buildDunePackage rec {
+     })
+   ];
+ 
+-  strictDeps = true;
+-
+   buildInputs = [
+     dot-merlin-reader
+     yojson
+@@ -54,4 +52,4 @@ buildDunePackage rec {
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.vbgl ];
+   };
+-}
++})
