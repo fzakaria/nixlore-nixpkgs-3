@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solanum: 0-unstable-2026-12-15 -> 0-unstable-2026-12-20
+Subject: Re: [PATCH 0/1] maintainers/github-teams.json: Automated sync
 Date: Mon, 21 Dec 2026 19:57:43 +0000
-Message-ID: <605671.merged.1797883063@nixpkgs.nixlore.dev>
-In-Reply-To: <605671@nixpkgs.nixlore.dev>
-References: <605671@nixpkgs.nixlore.dev>
+Message-ID: <605673.merged.1797883063@nixpkgs.nixlore.dev>
+In-Reply-To: <605673@nixpkgs.nixlore.dev>
+References: <605673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605671
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605673
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 583cec11aa1467e73fc31fd6799eddb3300a63f0.
+Merged into master as c67a9a1cfdf7cba18c81a49f324fde40a5e757cd.
