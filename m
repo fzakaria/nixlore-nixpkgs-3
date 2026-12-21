@@ -1,12 +1,12 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] ber_metaocaml: enable strictDeps and structuredAttrs
-Date: Mon, 21 Dec 2026 12:30:31 +0000
-Message-ID: <605495.patch.6fae70fa98da@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] bigloo: enable strictDeps and structuredAttrs
+Date: Mon, 21 Dec 2026 12:30:32 +0000
+Message-ID: <605495.patch.cb24d7c60117@nixpkgs.nixlore.dev>
 In-Reply-To: <605495@nixpkgs.nixlore.dev>
 References: <605495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605495/commits/6fae70fa98da7f32c90bd9567322e50b8b114fc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605495/commits/cb24d7c6011746fa65f4778b7e02baf8ec3cd261
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,33 +14,39 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: T3 Code (Claude Opus 5.5)
 ---
- pkgs/by-name/be/ber_metaocaml/package.nix | 9 ++++++++-
+ pkgs/by-name/bi/bigloo/package.nix | 9 ++++++++-
  1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/be/ber_metaocaml/package.nix b/pkgs/by-name/be/ber_metaocaml/package.nix
-index 38df7bddbacd..f445474ee69f 100644
---- a/pkgs/by-name/be/ber_metaocaml/package.nix
-+++ b/pkgs/by-name/be/ber_metaocaml/package.nix
+diff --git a/pkgs/by-name/bi/bigloo/package.nix b/pkgs/by-name/bi/bigloo/package.nix
+index 6e0b54cbca75..e7e4e02c0539 100644
+--- a/pkgs/by-name/bi/bigloo/package.nix
++++ b/pkgs/by-name/bi/bigloo/package.nix
 @@ -2,6 +2,7 @@
+   fetchurl,
    lib,
    stdenv,
-   fetchurl,
 +  bashNonInteractive,
-   ncurses,
-   libx11,
-   xorgproto,
-@@ -46,7 +47,13 @@ stdenv.mkDerivation rec {
-   configureFlags = optionals useX11 [ "--enable-flambda" ];
+   autoconf,
+   automake,
+   libtool,
+@@ -18,13 +19,19 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-RCXDf0meLfGnvjM0roUg/XYhRzPZ2f6XsvunHRxM9js=";
+   };
  
-   dontStrip = true;
--  buildInputs = [ ncurses ] ++ optionals useX11 x11deps;
 +  strictDeps = true;
 +  __structuredAttrs = true;
-+  buildInputs = [
-+    bashNonInteractive # Shebang of metaocamlmktop
-+    ncurses
-+  ]
-+  ++ optionals useX11 x11deps;
++
+   nativeBuildInputs = [
+     autoconf
+     automake
+     libtool
+   ];
  
-   postConfigure = ''
-     tar -xvzf $metaocaml
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
++  buildInputs = [
++    bashNonInteractive # Shebangs of bigloo.sh and the other scripts
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     libunistring
+   ];
+ 
