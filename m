@@ -1,15 +1,26 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_`symlinkJoin`:_=E2=80=9CNo_such_file_or_directory=E2=80=9D_?= =?utf-8?q?error_when_path_contains_spaces?=
-Date: Mon, 21 Dec 2026 20:31:55 +0000
-Message-ID: <596699.c7925675214@nixpkgs.nixlore.dev>
-In-Reply-To: <596699@nixpkgs.nixlore.dev>
-References: <596699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/zotero-translation-server: init module
+Date: Mon, 21 Dec 2026 20:32:09 +0000
+Message-ID: <605698.r6448162026@nixpkgs.nixlore.dev>
+In-Reply-To: <605698@nixpkgs.nixlore.dev>
+References: <605698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596699#issuecomment-7925675214
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605698#pullrequestreview-6448162026
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I just assumed that since structuredAttrs is now supported that would fix it, since that is the point of structuredAttrs. I'll put up a patch that fixes it.
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
