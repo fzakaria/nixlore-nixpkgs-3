@@ -1,19 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wrappers: set gid for write
-Date: Mon, 21 Dec 2026 09:37:42 +0000
-Message-ID: <605404.r6437826136@nixpkgs.nixlore.dev>
-In-Reply-To: <605404@nixpkgs.nixlore.dev>
-References: <605404@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_[Backport_release-26.11]_ocamlPackages.{camlpdf?= =?utf-8?q?,cpdf}:_2.9.3_=E2=86=92_2.9.4?=
+Date: Mon, 21 Dec 2026 09:37:50 +0000
+Message-ID: <605374.merged.1797845870@nixpkgs.nixlore.dev>
+In-Reply-To: <605374@nixpkgs.nixlore.dev>
+References: <605374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605404#pullrequestreview-6437826136
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605374
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
-
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+Merged into release-26.11 as 9cd89adaf9717a31ab501362e86c2515391857fa.
