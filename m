@@ -1,28 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yanone-kaffeesatz: build from source, use installFonts
-Date: Wed, 09 Dec 2026 00:26:19 +0000
-Message-ID: <531833.rc4849817398@nixpkgs.nixlore.dev>
-In-Reply-To: <531833.patch.22ee8f3f7c1c@nixpkgs.nixlore.dev>
-References: <531833@nixpkgs.nixlore.dev> <531833.patch.22ee8f3f7c1c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] various: modernize
+Date: Mon, 21 Dec 2026 19:57:20 +0000
+Message-ID: <605373.c7924695791@nixpkgs.nixlore.dev>
+In-Reply-To: <605373@nixpkgs.nixlore.dev>
+References: <605373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531833#discussion_r4849817398
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605373#issuecomment-7924695791
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209002619.RBQteomzP92Zz-W19oMq7UkuDPocPYDEr_K9MUw3hUA@z>
 
-> diff --git a/pkgs/by-name/ya/yanone-kaffeesatz/package.nix b/pkgs/by-name/ya/yanone-kaffeesatz/package.nix
-> @@ -1,32 +1,73 @@
-> [...]
-> +  python3Packages,
-> +  installFonts,
->  }:
->  
->  stdenvNoCC.mkDerivation {
->    pname = "yanone-kaffeesatz";
-> -  version = "2004";
-> +  version = "2.003-unstable-2023-12-13";
-
-where this comes from? couldn't find version reference on the repo
+Apart from already mentioned changelog link change LGTM for switchaudio-osx
