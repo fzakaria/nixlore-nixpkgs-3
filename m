@@ -1,30 +1,59 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luarocks-packages-updater: format output with the checkout's treefmt
-Date: Mon, 21 Dec 2026 18:37:20 +0000
-Message-ID: <601907.rc5006108947@nixpkgs.nixlore.dev>
-In-Reply-To: <601907.rc4941633778@nixpkgs.nixlore.dev>
-References: <601907@nixpkgs.nixlore.dev> <601907.rc4941633778@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] python3Packages.pynng: use properly pytestCheckHook
+Date: Mon, 21 Dec 2026 22:05:16 +0000
+Message-ID: <605735.patch.040f9fb916be@nixpkgs.nixlore.dev>
+In-Reply-To: <605735@nixpkgs.nixlore.dev>
+References: <605735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601907#discussion_r5006108947
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605735/commits/040f9fb916be0caafbe7034046cf527a1539d1a8
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221183720.ob7k4Lb9n2GzRCdlg3myWnmkPOW0wKEEcpAMJnD21b0@z>
+Message-ID: <20261221220516.Enf-ouD7aDYF9igZSds86ijeQuFu53ikRwUF2xZOY8Y@z>
 
-> diff --git a/pkgs/by-name/lu/luarocks-packages-updater/updater.py b/pkgs/by-name/lu/luarocks-packages-updater/updater.py
-> @@ -497,7 +493,57 @@ def run_luarocks(cmd: list[str]) -> str:
-> [...]
-> +    if not body.startswith(prefix):
-> +        raise ValueError(f"Formatted output missing attribute {attr_name}")
-> +    return body.removeprefix(prefix).strip() + "\n\n"
-> +
-> +
-> +def format_nix(content: str, formatter: list[str]) -> str:
-> +    # Nixpkgs' treefmt runs nixf-diagnose --auto-fix, which repairs some syntax
-> +    # errors instead of rejecting them.
+pytest and its plugins were listed as runtime dependencies, so the test
+suite never ran.
 
-Per-package validation was already there (#574856) because `luarocks nix` can exit 0 with malformed output or prefetch diagnostics on stdout.
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+---
+ pkgs/development/python-modules/pynng/default.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-With `ci/treefmt.nix`, `nixf-diagnose --auto-fix` runs before `nixfmt` and silently repairs some parse errors (e.g. inserting a missing `;` and exiting 0), so `nix-instantiate --parse` keeps strict syntax checking. The undefined-variable check is lexical scope within the generated file (`sema-undefined-variable`, e.g. stray text or a missing `callPackage` arg), not nixpkgs eval, so formatting per package keeps a bad row from breaking the whole file.
+diff --git a/pkgs/development/python-modules/pynng/default.nix b/pkgs/development/python-modules/pynng/default.nix
+index 40834e556e0f..43d7d6b30601 100644
+--- a/pkgs/development/python-modules/pynng/default.nix
++++ b/pkgs/development/python-modules/pynng/default.nix
+@@ -8,7 +8,7 @@
+   setuptools-scm,
+   cffi,
+   sniffio,
+-  pytest,
++  pytestCheckHook,
+   trio,
+   pytest-trio,
+   pytest-asyncio,
+@@ -65,12 +65,21 @@ buildPythonPackage {
+   dependencies = [
+     cffi
+     sniffio
+-    pytest
+     trio
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
+     pytest-trio
+     pytest-asyncio
+   ];
+ 
++  # The source tree shadows the installed package, which alone has the
++  # compiled _nng module the tests import.
++  preCheck = ''
++    rm -r pynng
++  '';
++
+   pythonImportsCheck = [ "pynng" ];
+ 
+   meta = {
