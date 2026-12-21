@@ -1,93 +1,44 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/postfix: add whitespace support for submission parameters
-Date: Mon, 21 Dec 2026 00:53:48 +0000
-Message-ID: <605285.patch.6e781725f00d@nixpkgs.nixlore.dev>
-In-Reply-To: <605285@nixpkgs.nixlore.dev>
-References: <605285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irori-unwrapped: 1.6.7 -> 1.6.8
+Date: Mon, 21 Dec 2026 00:55:39 +0000
+Message-ID: <605268.c7898105423@nixpkgs.nixlore.dev>
+In-Reply-To: <605268@nixpkgs.nixlore.dev>
+References: <605268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605285/commits/6e781725f00db80a1edc772623a83d5db1a03485
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605268#issuecomment-7898105423
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221005348._pGZeHooZrQfsO8W5E6uKnKucJAdFylxCIjQsDuHd00@z>
 
-This allows passing arguments that contain whitespace by safely wrapping
-them into long form.
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+
+Command: `nixpkgs-review pr 605268`
+Commit: [`6de40e9a73e5d53a132b3efaa12ae62bb89359e3`](https://github.com/NixOS/nixpkgs/commit/6de40e9a73e5d53a132b3efaa12ae62bb89359e3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6de40e9a73e5d53a132b3efaa12ae62bb89359e3..pull/605268/head))
+Merge: [`25ff9135e0f907dadcd34a87ccf7952e76a906da`](https://github.com/NixOS/nixpkgs/commit/25ff9135e0f907dadcd34a87ccf7952e76a906da)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/50698598605/attempts/1
+
 ---
- nixos/modules/services/mail/postfix.nix | 40 +++++++++++++++++--------
- 1 file changed, 27 insertions(+), 13 deletions(-)
+### `x86_64-linux`
+:x: 2 packages failed to build:
 
-diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
-index cfc6a08895d1..1db741a404cb 100644
---- a/nixos/modules/services/mail/postfix.nix
-+++ b/nixos/modules/services/mail/postfix.nix
-@@ -209,6 +209,31 @@ let
-         ];
-     };
- 
-+  mkMasterCfArgs =
-+    options:
-+    let
-+      mkKeyVal = opt: val: [
-+        "-o"
-+        (
-+          # Use long form parameter syntax to protect whitespaces in parameter values
-+          # per https://www.postfix.org/master.5.html
-+          if
-+            lib.any (ws: lib.hasInfix ws val) [
-+              # master_blanks = CHARS_SPACE = " \t\r\n"
-+              " "
-+              "\t"
-+              "\n"
-+              "\r"
-+            ]
-+          then
-+            "{ ${opt} = ${val} }"
-+          else
-+            "${opt}=${val}"
-+        )
-+      ];
-+    in
-+    lib.concatLists (lib.mapAttrsToList mkKeyVal options);
-+
-   masterCfContent =
-     let
- 
-@@ -1145,14 +1170,7 @@ in
-             type = "inet";
-             private = false;
-             command = "smtpd";
--            args =
--              let
--                mkKeyVal = opt: val: [
--                  "-o"
--                  (opt + "=" + val)
--                ];
--              in
--              lib.concatLists (lib.mapAttrsToList mkKeyVal cfg.submissionOptions);
-+            args = mkMasterCfArgs cfg.submissionOptions;
-           };
-         }
-         // lib.optionalAttrs cfg.enableSmtp {
-@@ -1178,10 +1196,6 @@ in
-             command = "smtpd";
-             args =
-               let
--                mkKeyVal = opt: val: [
--                  "-o"
--                  (opt + "=" + val)
--                ];
-                 adjustSmtpTlsSecurityLevel =
-                   !(cfg.submissionsOptions ? smtpd_tls_security_level)
-                   || cfg.submissionsOptions.smtpd_tls_security_level == "none"
-@@ -1195,7 +1209,7 @@ in
-                     smtpd_tls_security_level = "encrypt";
-                   };
-               in
--              lib.concatLists (lib.mapAttrsToList mkKeyVal submissionsOptions);
-+              mkMasterCfArgs submissionsOptions;
-           };
-         };
-       }
+- irori-unwrapped
+- irori
+
+---
+### `aarch64-linux`
+:x: 2 packages failed to build:
+
+- irori-unwrapped
+- irori
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- irori-unwrapped
