@@ -1,28 +1,26 @@
-From: "qappell" <qappell@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ladybird: 0-unstable-2026-11-01 -> 2026.51.2
-Date: Thu, 26 Nov 2026 04:14:55 +0000
-Message-ID: <584562.rc4703819786@nixpkgs.nixlore.dev>
-In-Reply-To: <584562.patch.c43d11a5a40f@nixpkgs.nixlore.dev>
-References: <584562@nixpkgs.nixlore.dev> <584562.patch.c43d11a5a40f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hevel: init at 0-unstable-2026-05-07, neuswc: init at 0-unstable-2026-10-02, neuwld: init at 0-unstable-2026-08-13, nixos/hevel: init
+Date: Mon, 21 Dec 2026 11:37:53 +0000
+Message-ID: <605459.r6439448229@nixpkgs.nixlore.dev>
+In-Reply-To: <605459@nixpkgs.nixlore.dev>
+References: <605459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584562#discussion_r4703819786
-X-GitHub-Login: qappell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605459#pullrequestreview-6439448229
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261126041455.FtabEEcQUrLlBExMF6YYOSZP0nTcii-l2N4lnCa9qA8@z>
 
-> diff --git a/pkgs/by-name/la/ladybird/patches/linux-native-egl.patch b/pkgs/by-name/la/ladybird/patches/linux-native-egl.patch
-> @@ -0,0 +1,253 @@
-> [...]
-> +     }
-> +     for (auto directory : { "/etc/glvnd/egl_vendor.d"sv, "/usr/share/glvnd/egl_vendor.d"sv })
-> +         TRY(add_manifest_paths(paths, directory));
-> ++
-> ++    NixDriverLibraries nix_drivers;
-> ++    for (auto directory : { "@NIX_DRIVER_LINK@/share/glvnd/egl_vendor.d"sv,
-> ++             "@NIX_DRIVER_LINK@/share/vulkan/icd.d"sv })
-> ++        TRY(add_manifest_paths(paths, directory, &nix_drivers));
+Thanks for contributing to the documentation.
 
-Would it be worth also adding `share/vulkan/implicit_layer.d` and `explicit_layer.d` to the loop alongside `icd.d`? Right now Landlock refuses access to `implicit_layer.d` when the Vulkan loader queries driver layer manifests like Mesa device selection on startup.
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
