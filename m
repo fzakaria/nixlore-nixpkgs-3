@@ -1,48 +1,47 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_03/49]_ocamlPackages.camlpdf:_2.9.3_=E2=86=92_2.9.4?=
-Date: Mon, 21 Dec 2026 09:32:08 +0000
-Message-ID: <605404.patch.86f524a16862@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_04/49]_ocamlPackages.cpdf:_2.9.3_=E2=86=92_2.9.4?=
+Date: Mon, 21 Dec 2026 09:32:09 +0000
+Message-ID: <605404.patch.9c5688a1dd95@nixpkgs.nixlore.dev>
 In-Reply-To: <605404@nixpkgs.nixlore.dev>
 References: <605404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605404/commits/86f524a168621242495de406bfeba8c85673e432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605404/commits/9c5688a1dd95aa69868c8ad83d4a360100fbd381
 X-GitHub-Login: Uzlkav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/camlpdf/default.nix | 6 +++---
+ pkgs/development/ocaml-modules/cpdf/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/camlpdf/default.nix b/pkgs/development/ocaml-modules/camlpdf/default.nix
-index 5944a59c2484..743a73927a93 100644
---- a/pkgs/development/ocaml-modules/camlpdf/default.nix
-+++ b/pkgs/development/ocaml-modules/camlpdf/default.nix
-@@ -8,14 +8,14 @@
- }:
+diff --git a/pkgs/development/ocaml-modules/cpdf/default.nix b/pkgs/development/ocaml-modules/cpdf/default.nix
+index de3492876396..b523517e7c8c 100644
+--- a/pkgs/development/ocaml-modules/cpdf/default.nix
++++ b/pkgs/development/ocaml-modules/cpdf/default.nix
+@@ -10,13 +10,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
+   pname = "ocaml${ocaml.version}-cpdf";
 -  version = "2.9.3";
 +  version = "2.9.4";
-   pname = "ocaml${ocaml.version}-camlpdf";
  
    src = fetchFromGitHub {
      owner = "johnwhitington";
-     repo = "camlpdf";
+     repo = "cpdf-source";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-qXOHF0c+y10tSH6Ns9SqnpXryMfKCyUWWP3IqrcKOaU=";
-+    hash = "sha256-9wLxd/DObCNdid0XoWHXk7mhebBQhAtDgAWYVBaVHHs=";
+-    hash = "sha256-rMpg0JJa9IEK1IeCo1Gyq/479On5YvaheCxZHvcTuwY=";
++    hash = "sha256-VKwZbU/mddUYQJuOshn103wZ/frhRg8BnewccDHZ+y4=";
    };
  
    nativeBuildInputs = [
-@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
    meta = {
-     description = "OCaml library for reading, writing and modifying PDF files";
-     homepage = "https://github.com/johnwhitington/camlpdf";
--    changelog = "https://github.com/johnwhitington/camlpdf/blob/${finalAttrs.src.rev}/Changes.txt";
-+    changelog = "https://github.com/johnwhitington/camlpdf/blob/${finalAttrs.src.rev}/CHANGES.md";
-     license = lib.licenses.lgpl21Plus;
+     description = "PDF Command Line Tools";
+     homepage = "https://www.coherentpdf.com/";
+-    changelog = "https://github.com/johnwhitington/cpdf-source/blob/${finalAttrs.src.rev}/Changes.txt";
++    changelog = "https://github.com/johnwhitington/cpdf-source/blob/${finalAttrs.src.rev}/CHANGES.md";
+     license = lib.licenses.agpl3Only;
      maintainers = with lib.maintainers; [ vbgl ];
      teams = with lib.teams; [ ngi ];
