@@ -1,15 +1,17 @@
-From: "uku3lig" <uku3lig@users.noreply.github.com>
+From: "RoGreat" <RoGreat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] reposilite: 3.6.8 -> 3.6.9
-Date: Mon, 21 Dec 2026 17:54:45 +0000
-Message-ID: <604256.c7921504492@nixpkgs.nixlore.dev>
-In-Reply-To: <604256@nixpkgs.nixlore.dev>
-References: <604256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amethyst-mod-manager: 2.6.5 -> 2.6.6
+Date: Mon, 21 Dec 2026 17:55:20 +0000
+Message-ID: <605564.r6445720844@nixpkgs.nixlore.dev>
+In-Reply-To: <605564@nixpkgs.nixlore.dev>
+References: <605564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604256#issuecomment-7921504492
-X-GitHub-Login: uku3lig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605564#pullrequestreview-6445720844
+X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: RoGreat <RoGreat@users.noreply.github.com>
