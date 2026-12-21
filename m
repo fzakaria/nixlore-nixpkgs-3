@@ -1,55 +1,48 @@
-From: "Daniel Lazaro" <git@dlazaro.ca>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] terraform-providers.trozz_pocketid: remove
-Date: Mon, 21 Dec 2026 18:43:55 +0000
-Message-ID: <605649.patch.b6ae2ec3f179@nixpkgs.nixlore.dev>
-In-Reply-To: <605649@nixpkgs.nixlore.dev>
-References: <605649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gum: enable structuredAttrs
+Date: Mon, 21 Dec 2026 18:49:58 +0000
+Message-ID: <597997.c7922955737@nixpkgs.nixlore.dev>
+In-Reply-To: <597997@nixpkgs.nixlore.dev>
+References: <597997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605649/commits/b6ae2ec3f1790e2654d5739640f14a2afda048c7
-X-GitHub-Login: dnlzro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597997#issuecomment-7922955737
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replaced by terraform-providers.pocket-id_pocketid. The old attribute
-now throws an error pointing to the new one.
+## :white_check_mark: `nixpkgs-review` result
 
-https://github.com/pocket-id/terraform-provider-pocketid/commit/3549ed65f8d690af00045881b43025dbfd3458ff
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+
+Command: `nixpkgs-review pr 597997`
+Commit: [`47832f2d1a54337ead05bfe263b2ef9af9f8b25d`](https://github.com/NixOS/nixpkgs/commit/47832f2d1a54337ead05bfe263b2ef9af9f8b25d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/47832f2d1a54337ead05bfe263b2ef9af9f8b25d..pull/597997/head))
+Merge: [`51b2c3c9bd951242d99e553f06c554add27ac992`](https://github.com/NixOS/nixpkgs/commit/51b2c3c9bd951242d99e553f06c554add27ac992)
+
+Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/50866715885/attempts/1
+
 ---
- .../networking/cluster/terraform-providers/default.nix   | 1 +
- .../cluster/terraform-providers/providers.json           | 9 ---------
- 2 files changed, 1 insertion(+), 9 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-index f6806831c69d..385170e63b8d 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-@@ -141,6 +141,7 @@ let
-       argocd = removed "argocd" "2025/12. Try argoproj-labs_argocd instead.";
-       oboukili_argocd = removed "oboukili_argocd" "2025/12. Try argoproj-labs_argocd instead.";
-       denoland_deno = removed "denoland_deno" "2026/11";
-+      trozz_pocketid = removed "trozz_pocketid" "2026/12. Try pocket-id_pocketid instead.";
-       cloudfoundry-community_cloudfoundry = archived "cloudfoundry-community_cloudfoundry" "2026/07";
-       cullenmcdermott_porkbun = archived "cullenmcdermott_porkbun" "2025/11";
-       determinatesystems_hydra = archived "determinatesystems_hydra" "2026/05";
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 691f8df8e308..3e3c9c63f2bc 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1416,15 +1416,6 @@
-     "spdx": "MPL-2.0",
-     "vendorHash": "sha256-6ivj3olSo9t75jVnow2GvzVGE5JeVtTjWxYDirvSyFc="
-   },
--  "trozz_pocketid": {
--    "hash": "sha256-JZAUncvrj42sArGYQP2CSGxU48IBIsrgbzTl8BbrqB4=",
--    "homepage": "https://registry.terraform.io/providers/Trozz/pocketid",
--    "owner": "Trozz",
--    "repo": "terraform-provider-pocketid",
--    "rev": "v2.5.0",
--    "spdx": "MIT",
--    "vendorHash": "sha256-Xro8lh5wNsAyYQrM8zIbzcPPTIGE1x99jA3ZMXZXwyk="
--  },
-   "turbot_turbot": {
-     "hash": "sha256-JozO/SYYGTivt/l3nfAygBuyvHwbbRyrgh6dE62wXiM=",
-     "homepage": "https://registry.terraform.io/providers/turbot/turbot",
+  :white_check_mark: 1 package built:
+
+- gum
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gum
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gum
