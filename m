@@ -1,12 +1,12 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] irods: enable strictDeps and structuredAttrs
-Date: Mon, 21 Dec 2026 13:25:13 +0000
-Message-ID: <605533.patch.d65bfd0afb52@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] libmatheval: enable strictDeps and structuredAttrs
+Date: Mon, 21 Dec 2026 13:25:14 +0000
+Message-ID: <605533.patch.8afd951a15b2@nixpkgs.nixlore.dev>
 In-Reply-To: <605533@nixpkgs.nixlore.dev>
 References: <605533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605533/commits/d65bfd0afb52abf53f9e85a14031b9d3d72e6b77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605533/commits/8afd951a15b29da571da8703f52fa28a5505a94d
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,43 +14,30 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: T3 Code (Claude Opus 5.5)
 ---
- pkgs/by-name/ir/irods/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/li/libmatheval/package.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ir/irods/package.nix b/pkgs/by-name/ir/irods/package.nix
-index bee151186570..4638c9a8f317 100644
---- a/pkgs/by-name/ir/irods/package.nix
-+++ b/pkgs/by-name/ir/irods/package.nix
-@@ -2,10 +2,12 @@
-   lib,
-   llvmPackages,
-   fetchFromGitHub,
-+  bashNonInteractive,
-   cmake,
-   ninja,
-   bison,
-   flex,
-+  python3,
-   libarchive,
-   pam,
-   unixodbc,
-@@ -31,6 +33,9 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-gYwuXWRf5MZv3CTUq/RDlU9Ekbw4jZJmSgWRBKqdKJo=";
-   };
+diff --git a/pkgs/by-name/li/libmatheval/package.nix b/pkgs/by-name/li/libmatheval/package.nix
+index f19d90b7e19b..75ad50f4a651 100644
+--- a/pkgs/by-name/li/libmatheval/package.nix
++++ b/pkgs/by-name/li/libmatheval/package.nix
+@@ -12,11 +12,18 @@ stdenv.mkDerivation (finalAttrs: {
+   version = "1.1.11";
+   pname = "libmatheval";
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
    nativeBuildInputs = [
-     cmake
-     ninja
-@@ -39,6 +44,9 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+     flex
++    guile # For the guile and guile-config programs
++  ];
++  buildInputs = [
++    flex # For libfl
++    guile
    ];
+-  buildInputs = [ guile ];
  
-   buildInputs = [
-+    bashNonInteractive # Shebangs of packaging/*.sh, scripts/*.sh and hello.template
-+    python3 # Shebangs of scripts/*.py
-+    flex # FlexLexer.h
-     libarchive
-     pam
-     unixodbc
+   src = fetchurl {
+     url = "https://ftp.gnu.org/gnu/libmatheval/libmatheval-${finalAttrs.version}.tar.gz";
