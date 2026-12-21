@@ -1,42 +1,30 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powerchute-serial-shutdown: init at 1.6.0.301
-Date: Mon, 21 Dec 2026 20:25:10 +0000
-Message-ID: <566629.c7925487556@nixpkgs.nixlore.dev>
-In-Reply-To: <566629@nixpkgs.nixlore.dev>
-References: <566629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] cliproxyapi: 8.1.31 -> 8.1.32
+Date: Mon, 21 Dec 2026 20:26:17 +0000
+Message-ID: <605625.c7925519411@nixpkgs.nixlore.dev>
+In-Reply-To: <605625@nixpkgs.nixlore.dev>
+References: <605625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566629#issuecomment-7925487556
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605625#issuecomment-7925519411
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+@Moraxyc wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the release-26.11 branch.
 
-Command: `nixpkgs-review pr 566629`
-Commit: [`7617e50a71577683e599f0ebf41ca12ef7637e8d`](https://github.com/NixOS/nixpkgs/commit/7617e50a71577683e599f0ebf41ca12ef7637e8d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7617e50a71577683e599f0ebf41ca12ef7637e8d..pull/566629/head))
-Merge: [`ca0a522772137b79d2024623e0b107f0b6dcaf12`](https://github.com/NixOS/nixpkgs/commit/ca0a522772137b79d2024623e0b107f0b6dcaf12)
-
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/50868524101/attempts/1
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- powerchute-serial-shutdown
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
