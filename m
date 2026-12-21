@@ -1,39 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/49] python3Packages.bosch-alarm-mode2: 0.4.12 -> 0.4.13
-Date: Mon, 21 Dec 2026 09:32:28 +0000
-Message-ID: <605404.patch.141f98f2888d@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/49] linuxPackages.aws-neuronx: 2.31.8.0 -> 2.32.27.0
+Date: Mon, 21 Dec 2026 09:32:29 +0000
+Message-ID: <605404.patch.a2aab21f6e15@nixpkgs.nixlore.dev>
 In-Reply-To: <605404@nixpkgs.nixlore.dev>
 References: <605404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605404/commits/141f98f2888de72ca67db3ab8a9e6ae9fdde138b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605404/commits/a2aab21f6e15bcbb50164e2c713f1b707cd15639
 X-GitHub-Login: Uzlkav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bosch-alarm-mode2/default.nix | 4 ++--
+ pkgs/os-specific/linux/aws-neuronx/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bosch-alarm-mode2/default.nix b/pkgs/development/python-modules/bosch-alarm-mode2/default.nix
-index 2f122f6b268e..6a2eb98a8447 100644
---- a/pkgs/development/python-modules/bosch-alarm-mode2/default.nix
-+++ b/pkgs/development/python-modules/bosch-alarm-mode2/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/os-specific/linux/aws-neuronx/default.nix b/pkgs/os-specific/linux/aws-neuronx/default.nix
+index 50627d1fb11e..740f6f1debf4 100644
+--- a/pkgs/os-specific/linux/aws-neuronx/default.nix
++++ b/pkgs/os-specific/linux/aws-neuronx/default.nix
+@@ -9,7 +9,7 @@
  
- buildPythonPackage rec {
-   pname = "bosch-alarm-mode2";
--  version = "0.4.12";
-+  version = "0.4.13";
-   pyproject = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "aws-neuronx";
+-  version = "2.31.8.0";
++  version = "2.32.27.0";
+   name = "${finalAttrs.pname}-${finalAttrs.version}-${kernel.version}";
  
-   src = fetchFromGitHub {
-     owner = "mag1024";
-     repo = "bosch-alarm-mode2";
-     tag = "v${version}";
--    hash = "sha256-EW34tetZZkvyWB1X++fHjgRsFNXwRfmIj+CBJvwOWXA=";
-+    hash = "sha256-uo0P/0yjtPbVvUI+v0MKaKJFyimCacDMW/gvc/XfL4w=";
+   __structuredAttrs = true;
+@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "aws-neuron";
+     repo = "aws-neuron-driver";
+     tag = finalAttrs.version;
+-    hash = "sha256-GZzaL4jma/UwDbMmx+3yEMpRivXcXvZiAT+PI9DxovM=";
++    hash = "sha256-V5P/WmiPdFjYXfuoWTv/ETVAsJtbHvk8ePhptP4KYgk=";
    };
  
-   build-system = [
+   hardeningDisable = [ "pic" ];
