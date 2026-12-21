@@ -1,29 +1,31 @@
 From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] llvmPackages.{bintools{,-unwrapped,NoLibc},tblgen}: Fix metadata
-Date: Mon, 21 Dec 2026 17:51:07 +0000
-Message-ID: <605112.rc5005540480@nixpkgs.nixlore.dev>
-In-Reply-To: <605112.patch.155267ea50d8@nixpkgs.nixlore.dev>
-References: <605112@nixpkgs.nixlore.dev> <605112.patch.155267ea50d8@nixpkgs.nixlore.dev>
+Date: Mon, 21 Dec 2026 17:53:09 +0000
+Message-ID: <605112.rc5005563846@nixpkgs.nixlore.dev>
+In-Reply-To: <605112.patch.2a5e5151f016@nixpkgs.nixlore.dev>
+References: <605112@nixpkgs.nixlore.dev> <605112.patch.2a5e5151f016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605112#discussion_r5005540480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605112#discussion_r5005563846
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/tblgen.nix b/pkgs/development/compilers/llvm/common/tblgen.nix
-> @@ -123,6 +123,8 @@ let
->        mkdir -p $out/bin
->        cp "''${targets[@]/#/bin/}" $out/bin
->      '';
-> +
+> diff --git a/pkgs/development/compilers/llvm/common/bintools.nix b/pkgs/development/compilers/llvm/common/bintools.nix
+> @@ -25,9 +26,7 @@ runCommand "${pname}-${version}"
+>        inherit llvm lld;
+>      };
+>      __structuredAttrs = true;
+> -    meta = {
+> -      inherit (llvm.meta) teams;
+> -    };
 > +    meta = llvm_meta;
 
 ```suggestion
     meta = llvm_meta // {
-      description = "Target description to C++ code generator for LLVM";
-      homepage = "https://llvm.org/docs/TableGen/";
+      description = "LLVM binary utilities for manipulating object files and archives";
+      homepage = "https://llvm.org/docs/CommandGuide/";
     };
 ```
-or something to this effect, perhaps? and if you can find a good paragraph from upstream docs for `longDescription`, maybe that too?
+or something to this effect, perhaps?
