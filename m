@@ -1,40 +1,42 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] imlib2{,Full}: enable strictDeps, structuredAttrs
-Date: Mon, 21 Dec 2026 06:14:00 +0000
-Message-ID: <605356.patch.33e8a740bea5@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python3Packages.python-multipart: 0.0.36 -> 0.0.37
+Date: Mon, 21 Dec 2026 06:14:01 +0000
+Message-ID: <605356.patch.cddbcb1275c7@nixpkgs.nixlore.dev>
 In-Reply-To: <605356@nixpkgs.nixlore.dev>
 References: <605356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605356/commits/33e8a740bea5d861332f295306bd0e70c7e0f2d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605356/commits/cddbcb1275c7c5c98ea36389ae1d23ccd27b1edc
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/im/imlib2/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Diff: https://github.com/Kludex/python-multipart/compare/0.0.36...0.0.37
 
-diff --git a/pkgs/by-name/im/imlib2/package.nix b/pkgs/by-name/im/imlib2/package.nix
-index e6b46cbfa541..f6de8cae528c 100644
---- a/pkgs/by-name/im/imlib2/package.nix
-+++ b/pkgs/by-name/im/imlib2/package.nix
-@@ -72,6 +72,8 @@ stdenv.mkDerivation (finalAttrs: {
+Changelog: https://github.com/Kludex/python-multipart/blob/0.0.37/CHANGELOG.md
+---
+ pkgs/development/python-modules/python-multipart/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-multipart/default.nix b/pkgs/development/python-modules/python-multipart/default.nix
+index b3658291ba78..5d4ff79ec1c6 100644
+--- a/pkgs/development/python-modules/python-multipart/default.nix
++++ b/pkgs/development/python-modules/python-multipart/default.nix
+@@ -17,14 +17,14 @@
  
-   nativeBuildInputs = [ pkg-config ];
+ buildPythonPackage (finalAttrs: {
+   pname = "python-multipart";
+-  version = "0.0.36";
++  version = "0.0.37";
+   pyproject = true;
  
-+  strictDeps = true;
-+
-   enableParallelBuilding = true;
- 
-   # Do not build amd64 assembly code on Darwin, because it fails to compile
-@@ -108,6 +110,8 @@ stdenv.mkDerivation (finalAttrs: {
-     };
+   src = fetchFromGitHub {
+     owner = "Kludex";
+     repo = "python-multipart";
+     tag = finalAttrs.version;
+-    hash = "sha256-lMaecjnvVHa4fNgaHfAxHvisKIrxr6tvCJfS7QYq6sg=";
++    hash = "sha256-rWpwhI7KKMape1fmYCcc+MON2HEZi5RaWVC2uvYQe9g=";
    };
  
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Image manipulation library";
- 
+   build-system = [
