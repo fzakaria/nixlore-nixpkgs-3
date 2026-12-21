@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] rmpd: 0.19.1 -> 0.22.1
-Date: Mon, 21 Dec 2026 18:24:19 +0000
-Message-ID: <605636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rmpd: 0.19.1 -> 0.22.1
+Date: Mon, 21 Dec 2026 18:24:20 +0000
+Message-ID: <605636.patch.c705f3f7211b@nixpkgs.nixlore.dev>
+In-Reply-To: <605636@nixpkgs.nixlore.dev>
+References: <605636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605636/commits/c705f3f7211b36c57e8c94d461cef20aea279d0e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #605595.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 18e0b06a68a9f1589e46fabde27cd2a291f8f049)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605636
-base-commit: 9885a871b3faeb9d2206284ec48101539411469b
+ pkgs/by-name/rm/rmpd/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/rm/rmpd/package.nix b/pkgs/by-name/rm/rmpd/package.nix
+index 67ad58575dac..4f9cfc2e84d8 100644
+--- a/pkgs/by-name/rm/rmpd/package.nix
++++ b/pkgs/by-name/rm/rmpd/package.nix
+@@ -15,17 +15,17 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rmpd";
+-  version = "0.19.1";
++  version = "0.22.1";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "M0Rf30";
+     repo = "rmpd";
+     tag = finalAttrs.version;
+-    hash = "sha256-n6miRQCFYNibBJoAI70QC/6Z1JHxCxkACXW3X5utte8=";
++    hash = "sha256-DJeGr4xp9nZL7tfBQfO5GqzmnXwBE+lzgA1rIlPkT40=";
+   };
+ 
+-  cargoHash = "sha256-F4SBRpkA+QfOcBnoBvdb7vGynvxzS5X3q7IUVOkhndY=";
++  cargoHash = "sha256-ZfJ/iudpWwCZB77m3Zjb0EVJTUQNfNSud/ndWTMBfr8=";
+ 
+   postPatch = ''
+     rm .cargo/config.toml
