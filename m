@@ -1,38 +1,27 @@
-From: "MarkusZoppelt" <MarkusZoppelt@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubikey-agent: 0.1.6 -> 0.2.0
-Date: Mon, 21 Dec 2026 09:46:08 +0000
-Message-ID: <605248.c7908074083@nixpkgs.nixlore.dev>
-In-Reply-To: <605248@nixpkgs.nixlore.dev>
-References: <605248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcap-cli: run all tests including those requiring git-lfs
+Date: Mon, 21 Dec 2026 09:46:12 +0000
+Message-ID: <560711.rc4999376763@nixpkgs.nixlore.dev>
+In-Reply-To: <560711.patch.100f51a5a4b0@nixpkgs.nixlore.dev>
+References: <560711@nixpkgs.nixlore.dev> <560711.patch.100f51a5a4b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605248#issuecomment-7908074083
-X-GitHub-Login: MarkusZoppelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560711#discussion_r4999376763
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/mc/mcap-cli/package.nix b/pkgs/by-name/mc/mcap-cli/package.nix
+> @@ -19,7 +19,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+>      tag = "releases/mcap-cli/v${finalAttrs.version}";
+> -    hash = "sha256-JHQwbrLkzlBO78cHcUJ/LcnF0lOAcn9JWPIWrkHKnQk=";
+> +    # The tests read .bag, .db3 and .mcap fixtures that are Git LFS objects, which
+> +    # a tarball carries only as pointer files.
+> +    fetchLFS = true;
+> +    # build.rs embeds the commit hash that `git archive` substitutes for `$Format:%H$`.
+> +    postCheckout = ''
+> +      sed --in-place 's/\$Format:%H\$/'"$(git -C "$out" rev-parse HEAD)"'/' "$out/rust/cli/build.rs"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 605248`
-Commit: `02435ac1b02bc84366dcc12bed7ce0b55125a7f1`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- yubikey-agent
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- yubikey-agent
-
-`internal/piv` is vendored piv-go under Apache-2.0, so `meta.license` should probably be `[ bsd3 asl20 ]`.
-
-Review assisted by OpenCode 2 and Claude Opus 5.5.
+`substituteInPlace` is not available here?
