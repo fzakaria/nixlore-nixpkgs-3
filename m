@@ -1,56 +1,50 @@
-From: "RoGreat" <RoGreat@users.noreply.github.com>
+From: "RoGreat" <roguegreat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant-custom-components.eero: 1.8.1 -> 1.10.0
-Date: Mon, 21 Dec 2026 03:22:18 +0000
-Message-ID: <605325@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant-custom-components.eero: 1.8.1 -> 1.11.0
+Date: Mon, 21 Dec 2026 03:22:20 +0000
+Message-ID: <605325.patch.8214b6c8e840@nixpkgs.nixlore.dev>
+In-Reply-To: <605325@nixpkgs.nixlore.dev>
+References: <605325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605325/commits/8214b6c8e8406f2844108a77292f68d681962966
 X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221032218.dqq6a-EgyAj3YeWy83BeENsTkUXmilNNVQYygqbyq9g@z>
-
-Changes: https://github.com/schmittx/home-assistant-eero/releases
-
-There is a new dependency added. The version requirement for it is not exact this time, so it is not ignored.
-
-Also reformat with pedantix, a few changes to simplify it (don't think I need to ignore check or use a nix-update).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605325
-base-commit: 64f0fc822c548fb22096ce879175d7b75a9bed79
+ .../home-assistant/custom-components/eero/package.nix       | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/custom-components/eero/package.nix b/pkgs/servers/home-assistant/custom-components/eero/package.nix
+index a20834dcdd49..3f6ac907ff54 100644
+--- a/pkgs/servers/home-assistant/custom-components/eero/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/eero/package.nix
+@@ -4,23 +4,25 @@
+   buildHomeAssistantComponent,
+   pypng,
+   pyqrcode,
++  python-dateutil,
+ }:
+ 
+ buildHomeAssistantComponent rec {
+   owner = "schmittx";
+   domain = "eero";
+-  version = "1.8.1";
++  version = "1.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "schmittx";
+     repo = "home-assistant-eero";
+     tag = version;
+-    hash = "sha256-iAY5ZlJaSZedykIOiRxULbrs+b8iK0pGed3fHbF3b8E=";
++    hash = "sha256-RdjbaoItaep7438ZuF9OsBSGX7KVuQS2jvIHXYN57IE=";
+   };
+ 
+   dependencies = [
+     pypng
+     pyqrcode
++    python-dateutil
+   ];
+ 
+   ignoreVersionRequirement = [
