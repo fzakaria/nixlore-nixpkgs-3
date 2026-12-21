@@ -1,40 +1,27 @@
-From: "Quinn Heyman" <quinn@emo.gay>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] safe-chain: 1.5.30 -> 1.5.32
-Date: Mon, 21 Dec 2026 16:39:51 +0000
-Message-ID: <605611.patch.95070be28593@nixpkgs.nixlore.dev>
-In-Reply-To: <605611@nixpkgs.nixlore.dev>
-References: <605611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ocamlPackages.dolmen: 0.10 -> 0.11, alt-ergo: 2.6.5 -> 2.7.0pre3, colibri2: 0.6 -> 0.7.1, why3find: 1.3.1 -> 1.4.0
+Date: Mon, 21 Dec 2026 16:40:06 +0000
+Message-ID: <603639.rc5004625511@nixpkgs.nixlore.dev>
+In-Reply-To: <603639.patch.c2006c167eab@nixpkgs.nixlore.dev>
+References: <603639@nixpkgs.nixlore.dev> <603639.patch.c2006c167eab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605611/commits/95070be285935badd2f35f9137e8ff000372d56e
-X-GitHub-Login: quinnputer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603639#discussion_r5004625511
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/safe-chain/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/al/alt-ergo/package.nix b/pkgs/by-name/al/alt-ergo/package.nix
+> @@ -1,64 +1,70 @@
+> [...]
+> -    hash = "sha256-iAmjBUOsalJlifcZjZ9IWDaRkJae/OszDmnkPEr1Lps=";
+> +  src = fetchFromGitHub {
+> +    owner = "OCamlPro";
+> +    repo = "alt-ergo";
+> +    rev = "b397333e74443d2779fb3ba28c54407f73e128be";
+> +    hash = "sha256-pdTi1fLfach+U/768j2d3wMs9GbDYWyMIvEBgkTsU0k=";
+>    };
+> +
 
-diff --git a/pkgs/by-name/sa/safe-chain/package.nix b/pkgs/by-name/sa/safe-chain/package.nix
-index 1fbcadfd342c..7576a9eab902 100644
---- a/pkgs/by-name/sa/safe-chain/package.nix
-+++ b/pkgs/by-name/sa/safe-chain/package.nix
-@@ -5,7 +5,7 @@
- }:
- buildNpmPackage (finalAttrs: {
-   pname = "safe-chain";
--  version = "1.5.30";
-+  version = "1.5.32";
- 
-   __structuredAttrs = true;
- 
-@@ -13,7 +13,7 @@ buildNpmPackage (finalAttrs: {
-     owner = "AikidoSec";
-     repo = "safe-chain";
-     tag = finalAttrs.version;
--    hash = "sha256-HMVnsRXZC6r+2OAbVyuQ4Ux2cKEzoZgvwMRdXhr0dLE=";
-+    hash = "sha256-ISSFDIQt55PG2hDxA2QvOxiaUTzoHFBbA0CDAZz0tCA=";
-   };
- 
-   postPatch = ''
+Note that 2.7.0 is out.
