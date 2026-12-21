@@ -1,49 +1,27 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "jakob1379" <jakob1379@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] spirv-tools: enable strictDeps and structuredAttrs
-Date: Mon, 21 Dec 2026 11:52:55 +0000
-Message-ID: <605473.patch.ee95eda94e36@nixpkgs.nixlore.dev>
-In-Reply-To: <605473@nixpkgs.nixlore.dev>
-References: <605473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/t3code: init
+Date: Mon, 21 Dec 2026 11:54:45 +0000
+Message-ID: <566470.rc5000755173@nixpkgs.nixlore.dev>
+In-Reply-To: <566470.rc4762437575@nixpkgs.nixlore.dev>
+References: <566470@nixpkgs.nixlore.dev> <566470.rc4762437575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605473/commits/ee95eda94e36f77d66426dd7dcae6cb9f21f50db
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566470#discussion_r5000755173
+X-GitHub-Login: jakob1379
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: T3 Code (Claude Opus 5.5)
----
- pkgs/by-name/sp/spirv-tools/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> diff --git a/nixos/tests/t3code.nix b/nixos/tests/t3code.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    machine.succeed("curl --fail -s --max-time 10 http://127.0.0.1:3773/ | grep -i '<html'")
+> +    machine.succeed("su - t3code -c 't3 auth pairing create --json' | grep credential")
+> +    machine.succeed("su - t3code -c 'mkdir project && t3 project add project && t3 thread start --provider codex --model gpt-6-astra project hello'")
+> +    machine.wait_until_succeeds("journalctl _SYSTEMD_USER_UNIT=t3code.service | grep 'Agent scopes are on'")
+> +    machine.wait_until_succeeds("grep -l 't3code-codex-.*\\.scope' /proc/$(pgrep -u t3code -f 'codex app-server' | head -1)/cgroup")
+> +  '';
+> +
+> +  meta.maintainers = with lib.maintainers; [
 
-diff --git a/pkgs/by-name/sp/spirv-tools/package.nix b/pkgs/by-name/sp/spirv-tools/package.nix
-index e59feabbbff5..0ed058761647 100644
---- a/pkgs/by-name/sp/spirv-tools/package.nix
-+++ b/pkgs/by-name/sp/spirv-tools/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   abseil-cpp,
-+  bashNonInteractive,
-   cmake,
-   ctestCheckHook,
-   gtest,
-@@ -50,11 +51,17 @@ stdenv.mkDerivation (finalAttrs: {
-     "dev"
-   ];
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [
-     cmake
-     python3
-   ];
- 
-+  # Shebang of bin/spirv-lesspipe.sh
-+  buildInputs = lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
-+
-   nativeCheckInputs = [
-     ctestCheckHook
-   ];
+inherited, but with me added on top for this service module only.
