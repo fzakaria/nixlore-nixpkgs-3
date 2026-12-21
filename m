@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "esteve" <esteve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphify: 0.9.128 -> 0.9.132
-Date: Mon, 21 Dec 2026 22:10:56 +0000
-Message-ID: <605738.patch.9be6811dc906@nixpkgs.nixlore.dev>
-In-Reply-To: <605738@nixpkgs.nixlore.dev>
-References: <605738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tangled-knot: init at 1.20.2
+Date: Mon, 21 Dec 2026 20:34:22 +0000
+Message-ID: <604695.rc5007592306@nixpkgs.nixlore.dev>
+In-Reply-To: <604695.rc4988853937@nixpkgs.nixlore.dev>
+References: <604695@nixpkgs.nixlore.dev> <604695.rc4988853937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605738/commits/9be6811dc906363128bb83d3e11f859bb10da528
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604695#discussion_r5007592306
+X-GitHub-Login: esteve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221203422.RygDiZAtpw-JhyovzM3Mc7UHxfaYw9ix4-XTN87Zz14@z>
 
----
- pkgs/by-name/gr/graphify/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ta/tangled-knot/package.nix b/pkgs/by-name/ta/tangled-knot/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    rust-jemalloc-sys
+> +  ];
+> +
+> +  checkInputs = [
+> +    sqlite
+> +  ];
+> +
+> +  doCheck = false; # currently hits rustc recursion limits
 
-diff --git a/pkgs/by-name/gr/graphify/package.nix b/pkgs/by-name/gr/graphify/package.nix
-index d6feaf2257ee..0584eb7fbb33 100644
---- a/pkgs/by-name/gr/graphify/package.nix
-+++ b/pkgs/by-name/gr/graphify/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "graphify";
--  version = "0.9.128";
-+  version = "0.9.132";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Graphify-Labs";
-     repo = "graphify";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-dAywUilkOUHC37PUsevDgoD9ooNuE4v6AlnS09B+LEk=";
-+    hash = "sha256-QCDSRSCZ25QtReia7wOvC/n5tbRGnPHQV5eIQmRguFo=";
-   };
- 
-   build-system = [
+Requiring Rust 1.100 as I did for [tangled-cli](https://github.com/NixOS/nixpkgs/pull/604155/changes#diff-6241689f8c227914c86d91257966de34eebedf7ea4684011935b89d98c4acbfcR15-R16) could perhaps fix this.
