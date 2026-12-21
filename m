@@ -1,26 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ente-desktop: 1.7.27 -> 2.0.0
-Date: Mon, 21 Dec 2026 21:23:08 +0000
-Message-ID: <605720.r6448862109@nixpkgs.nixlore.dev>
-In-Reply-To: <605720@nixpkgs.nixlore.dev>
-References: <605720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] samplv1: fix LV2 plugin installation path
+Date: Mon, 21 Dec 2026 21:23:25 +0000
+Message-ID: <604615.c7927034150@nixpkgs.nixlore.dev>
+In-Reply-To: <604615@nixpkgs.nixlore.dev>
+References: <604615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605720#pullrequestreview-6448862109
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604615#issuecomment-7927034150
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+## :white_check_mark: `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 604615`
+Commit: [`39579e739965b58d8976c3a83da5c2fb26a96712`](https://github.com/NixOS/nixpkgs/commit/39579e739965b58d8976c3a83da5c2fb26a96712) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/39579e739965b58d8976c3a83da5c2fb26a96712..pull/604615/head))
+Merge: [`08300fcb269580a4ec469eb3aee289b2f71bb71b`](https://github.com/NixOS/nixpkgs/commit/08300fcb269580a4ec469eb3aee289b2f71bb71b)
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/50870958067/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- samplv1
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- samplv1
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
