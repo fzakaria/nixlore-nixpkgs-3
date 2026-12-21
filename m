@@ -1,38 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "VlaDexa" <VlaDexa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.poise: 0.198.0 -> 0.199.0
-Date: Tue, 22 Dec 2026 21:11:00 +0000
-Message-ID: <606144.patch.5d78bc0ddcad@nixpkgs.nixlore.dev>
-In-Reply-To: <606144@nixpkgs.nixlore.dev>
-References: <606144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] darktable: 5.6.2 -> 5.8.0
+Date: Mon, 21 Dec 2026 13:54:05 +0000
+Message-ID: <605550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606144/commits/5d78bc0ddcadb3d3b09ea22505e909f46510a069
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605550
+X-GitHub-Login: VlaDexa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221135405.PlYsGXfKo3ADhIlR_O7pR-2X52hg15h3BkHQ1icTqmY@z>
+
+Diff: https://github.com/darktable-org/darktable/compare/release-5.6.2...release-5.8.0
+
+Changelog: https://github.com/darktable-org/darktable/releases/tag/release-5.8.0
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../home-assistant/custom-components/poise/package.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/custom-components/poise/package.nix b/pkgs/servers/home-assistant/custom-components/poise/package.nix
-index c09da482703a..f75b29af9561 100644
---- a/pkgs/servers/home-assistant/custom-components/poise/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/poise/package.nix
-@@ -12,13 +12,13 @@
- buildHomeAssistantComponent rec {
-   owner = "Ecronika";
-   domain = "poise";
--  version = "0.198.0";
-+  version = "0.199.0";
- 
-   src = fetchFromGitHub {
-     inherit owner;
-     repo = "poise-thermostat";
-     tag = "v${version}";
--    hash = "sha256-EagduhRKRzdkzfV6iopo0iuoGuffv6ZDEbnU6tRKIz8=";
-+    hash = "sha256-G1l34PJp7Jt04C9JWH7ErugJAcDFBs907EmF7R8ruU0=";
-   };
- 
-   nativeCheckInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/605550
+base-commit: 8cb46a3993fbcd71e717222ba9f3d427147d50fd
