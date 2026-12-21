@@ -1,52 +1,54 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] distant: drop
-Date: Mon, 21 Dec 2026 20:56:21 +0000
-Message-ID: <605709@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vimPlugins.distant-nvim: drop
+Date: Mon, 21 Dec 2026 20:56:23 +0000
+Message-ID: <605709.patch.58442d40bf53@nixpkgs.nixlore.dev>
+In-Reply-To: <605709@nixpkgs.nixlore.dev>
+References: <605709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605709/commits/58442d40bf53d8faa5e926a52ff922749457c771
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221205621.IEWnnky90jnWNPk6CZPNi2gyIN3sKJWL4AkVFUJ1pgs@z>
-
-Last release is from 3y ago.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605709
-base-commit: 0308fc3442809dea35938fc1e3b6956bc854f33c
+ pkgs/applications/editors/vim/plugins/aliases.nix   | 1 +
+ pkgs/applications/editors/vim/plugins/overrides.nix | 5 -----
+ 2 files changed, 1 insertion(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/editors/vim/plugins/aliases.nix b/pkgs/applications/editors/vim/plugins/aliases.nix
+index c1529a377f14..963e8d3f8a91 100644
+--- a/pkgs/applications/editors/vim/plugins/aliases.nix
++++ b/pkgs/applications/editors/vim/plugins/aliases.nix
+@@ -43,6 +43,7 @@ mapAliases (
+     completion-tabnine = throw "'vimPlugins.completion-tabnine' has been removed, as tabnine has been dropped"; # Added 2026-10-03
+     completion-treesitter = throw "'vimPlugins.completion-treesitter' has been archived since 2024-01"; # Added 2025-12-18
+     ctags-lsp-nvim = throw "'vimPlugins.ctags-lsp-nvim' has been removed, upstream deleted the repository"; # Added 2026-02-14
++    distant-nvim = throw "'vimPlugins.distant-nvim' has been removed bevause it is unmaintained"; # Added 2026-12-21
+     feline-nvim = throw "'vimPlugins.feline-nvim' has been removed: upstream deleted repository. Consider using lualine"; # Added 2025-02-09
+     floating-nvim = throw "'vimPlugins.floating-nvim' has been removed: abandoned by upstream. Use popup-nvim or nui-nvim"; # Added 2024-11-26
+     fruzzy = throw "'vimPlugins.fruzzy' did not update since 2019-10-28 and uses EOL version of Nim"; # Added 2025-11-12
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 7b6703c5a002..e22a09fdd669 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -20,7 +20,6 @@
+   dailies,
+   dasht,
+   deno,
+-  distant,
+   direnv,
+   fzf,
+   fzy,
+@@ -1392,10 +1391,6 @@ assertNoAdditions {
+     '';
+   });
+ 
+-  distant-nvim = super.distant-nvim.overrideAttrs {
+-    runtimeDeps = [ distant ];
+-  };
+-
+   dotnet-nvim = super.dotnet-nvim.overrideAttrs {
+     dependencies = with self; [
+       telescope-nvim
