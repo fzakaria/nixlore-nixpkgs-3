@@ -1,54 +1,27 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] merlin: do not redundantly set strictDeps, modernize
-Date: Mon, 21 Dec 2026 14:41:50 +0000
-Message-ID: <605566.patch.0b284dc43354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] ocamlPackages.build{Dune,Oasis,Topkg}Package: enable structuredAttrs
+Date: Mon, 21 Dec 2026 14:42:26 +0000
+Message-ID: <605566.r6442328057@nixpkgs.nixlore.dev>
 In-Reply-To: <605566@nixpkgs.nixlore.dev>
 References: <605566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605566/commits/0b284dc4335466a89426b87e6d7e094271a06353
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605566#pullrequestreview-6442328057
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221144226.GKJeU69h1e7NxREdsqVKccU0nwDGanz9ts0TYGglHAU@z>
 
----
- pkgs/development/tools/ocaml/merlin/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/development/tools/ocaml/merlin/default.nix b/pkgs/development/tools/ocaml/merlin/default.nix
-index 797c2dbdd71e..e53ca230cf01 100644
---- a/pkgs/development/tools/ocaml/merlin/default.nix
-+++ b/pkgs/development/tools/ocaml/merlin/default.nix
-@@ -13,13 +13,13 @@
-   menhirSdk,
- }:
- 
--buildDunePackage rec {
-+buildDunePackage (finalAttrs: {
-   pname = "merlin";
-   version = "3.8.0";
- 
-   src = fetchurl {
--    url = "https://github.com/ocaml/merlin/releases/download/v${version}/merlin-${version}.tbz";
--    sha256 = "sha256-wmBGNwXL3BduF4o1sUXtAOUHJ4xmMvsWAxl/QdNj/28=";
-+    url = "https://github.com/ocaml/merlin/releases/download/v${finalAttrs.version}/merlin-${finalAttrs.version}.tbz";
-+    hash = "sha256-wmBGNwXL3BduF4o1sUXtAOUHJ4xmMvsWAxl/QdNj/28=";
-   };
- 
-   minimalOCamlVersion = "4.02.3";
-@@ -37,8 +37,6 @@ buildDunePackage rec {
-     })
-   ];
- 
--  strictDeps = true;
--
-   buildInputs = [
-     dot-merlin-reader
-     yojson
-@@ -54,4 +52,4 @@ buildDunePackage rec {
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.vbgl ];
-   };
--}
-+})
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
