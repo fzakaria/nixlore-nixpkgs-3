@@ -1,122 +1,19 @@
-From: "theta" <tom-vautray@hotmail.fr>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dextool: init at 5.3-unstable-2026-04-20
-Date: Mon, 21 Dec 2026 09:30:13 +0000
-Message-ID: <605403.patch.ca325771585a@nixpkgs.nixlore.dev>
-In-Reply-To: <605403@nixpkgs.nixlore.dev>
-References: <605403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.schema: migrate to pyproject
+Date: Mon, 21 Dec 2026 09:30:18 +0000
+Message-ID: <605397.r6437732813@nixpkgs.nixlore.dev>
+In-Reply-To: <605397@nixpkgs.nixlore.dev>
+References: <605397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605403/commits/ca325771585accf096ea0f6813527ced7df1bebd
-X-GitHub-Login: M4jor-Tom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605397#pullrequestreview-6437732813
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Pi (OpenAI GPT-6.3 Astra)
----
- pkgs/by-name/de/dextool/package.nix | 96 +++++++++++++++++++++++++++++
- 1 file changed, 96 insertions(+)
- create mode 100644 pkgs/by-name/de/dextool/package.nix
+Changes requested.
 
-diff --git a/pkgs/by-name/de/dextool/package.nix b/pkgs/by-name/de/dextool/package.nix
-new file mode 100644
-index 000000000000..0ca1cebca310
---- /dev/null
-+++ b/pkgs/by-name/de/dextool/package.nix
-@@ -0,0 +1,96 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  ldc,
-+  llvmPackages_20,
-+  sqlite,
-+}:
-+
-+let
-+  inherit (llvmPackages_20) llvm libclang clang;
-+  clangLib = "${lib.getLib libclang}/lib";
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "dextool";
-+  # v5.3 does not compile with LDC >= 1.41 (stricter DIP1000); master does.
-+  version = "5.3-unstable-2026-04-20";
-+
-+  src = fetchFromGitHub {
-+    owner = "joakim-brannstrom";
-+    repo = "dextool";
-+    rev = "32bdcad647838121160862b61c852f7a8c26f35c";
-+    hash = "sha256-FvzxrPqka53/agOXT8YtfamN60chwBZeDuBah7n0/JE=";
-+  };
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  postPatch = ''
-+    patchShebangs tools/gen_version_from_git.sh
-+    substituteInPlace tools/gen_version_from_git.sh \
-+      --replace-fail 'git describe --tags' 'echo v${finalAttrs.version}'
-+    substituteInPlace \
-+      plugin/ctestdouble/source/dextool/plugin/ctestdouble/frontend/ctestdouble.d \
-+      plugin/{cpptestdouble,mutate}/source/dextool/plugin/*/frontend/frontend.d \
-+      --replace-fail /usr/bin/ ${clang}/bin/
-+  '';
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ldc
-+    llvm.dev
-+  ];
-+
-+  buildInputs = [
-+    llvm
-+    libclang
-+    sqlite
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeFeature "D_COMPILER" "ldmd2")
-+    (lib.cmakeFeature "LIBLLVM_MAJOR_VERSION" (lib.versions.major llvm.version))
-+    # Upstream looks for libclang next to libLLVM; nixpkgs splits them.
-+    (lib.cmakeFeature "LIBCLANG_LDFLAGS" "-L${clangLib} -Wl,-rpath,${clangLib}")
-+    (lib.cmakeFeature "LIBCLANG_LIBS" "-lclang-cpp -lclang")
-+    (lib.cmakeFeature "SQLITE3_LIB" "-L${lib.getLib sqlite}/lib -lsqlite3")
-+    (lib.cmakeBool "LOW_MEM" true)
-+  ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ sqlite ];
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+    $out/bin/dextool --version | grep -F 'v${finalAttrs.version}'
-+    cd "$(mktemp -d)"
-+    mkdir c cpp
-+    printf '%s\n' '#include <stddef.h>' 'size_t nb_items(void);' > items.h
-+    $out/bin/dextool ctestdouble --in=items.h --out=c
-+    grep -F 'nb_items' c/test_double.hpp
-+    printf '%s\n' '#include <vector>' 'class Counter { public: virtual int value(std::vector<int>) const = 0; };' > counter.hpp
-+    $out/bin/dextool cpptestdouble --gmock --in=counter.hpp --out=cpp
-+    grep -F 'value' cpp/test_double_counter_gmock.hpp
-+
-+    echo 'int add(int a, int b) { return a + b; }' > add.c
-+    cat > compile_commands.json <<EOF
-+    [{"directory":"$PWD","command":"cc -c add.c","file":"add.c"}]
-+    EOF
-+    $out/bin/dextool mutate analyze --compile-db compile_commands.json
-+    test "$(sqlite3 dextool_mutate.sqlite3 'select count(*) from mutation')" -gt 0
-+    runHook postInstallCheck
-+  '';
-+
-+  meta = {
-+    description = "C/C++ mutation testing and test double generation";
-+    homepage = "https://github.com/joakim-brannstrom/dextool";
-+    license = lib.licenses.mpl20;
-+    mainProgram = "dextool";
-+    maintainers = with lib.maintainers; [ M4jor-Tom ];
-+    platforms = [
-+      "aarch64-linux"
-+      "x86_64-linux"
-+    ];
-+  };
-+})
+The PR's base branch is set to `master`, but this PR causes 5689 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
