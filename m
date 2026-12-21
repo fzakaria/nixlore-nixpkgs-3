@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] powerstation: 0.10.2 -> 0.10.3
+Subject: [PATCH 0/1] [Backport release-26.11] hifile: 0.10.1.0 -> 0.10.2.0
 Date: Mon, 21 Dec 2026 19:47:57 +0000
-Message-ID: <605674.patch.8cb294c42e88@nixpkgs.nixlore.dev>
-In-Reply-To: <605674@nixpkgs.nixlore.dev>
-References: <605674@nixpkgs.nixlore.dev>
+Message-ID: <605675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605674/commits/8cb294c42e88ea419870e58ade59b721f66d5a90
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605675
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/powerstation/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #605138.
 
-diff --git a/pkgs/by-name/po/powerstation/package.nix b/pkgs/by-name/po/powerstation/package.nix
-index c362b67df00a..25a93ab85613 100644
---- a/pkgs/by-name/po/powerstation/package.nix
-+++ b/pkgs/by-name/po/powerstation/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "powerstation";
--  version = "0.10.2";
-+  version = "0.10.3";
- 
-   src = fetchFromGitHub {
-     owner = "ShadowBlip";
-     repo = "PowerStation";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-s+AWQKF4oij3vyniUcljy90vK1ccJhZINJofPatvDMs=";
-+    hash = "sha256-qNYZHvYrXIzLHlbaLp/LdFodf2/6wj/1qsc0lcl0xRQ=";
-   };
- 
--  cargoHash = "sha256-uFwP5sRnL8V5myJjgbTZWnnUDRI7KvS0DeZm+hWOYz4=";
-+  cargoHash = "sha256-RnjjVshq0QKSx/FuL5X6qMCPEwqMKlflSSN3p0Nh4TI=";
- 
-   nativeBuildInputs = [
-     cmake
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605675
+base-commit: 4ca05df56b6685dff8a75a1e5ca4178264e70852
