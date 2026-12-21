@@ -1,41 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] md-tui: 0.12.0 -> 0.13.0
-Date: Mon, 21 Dec 2026 20:04:31 +0000
-Message-ID: <605640.c7924906417@nixpkgs.nixlore.dev>
-In-Reply-To: <605640@nixpkgs.nixlore.dev>
-References: <605640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxslt: fetch more chromium patches
+Date: Mon, 21 Dec 2026 20:04:37 +0000
+Message-ID: <604796.merged.1797883477@nixpkgs.nixlore.dev>
+In-Reply-To: <604796@nixpkgs.nixlore.dev>
+References: <604796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605640#issuecomment-7924906417
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604796
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 605640`
-Commit: `fe6ab61c2669b37819775ec5ce96e8d57dd59948`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- md-tui
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- md-tui
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- md-tui
+Merged into staging as 8a531a8aa7b87d9ccdfc4a18c46f43c6bc59f598.
