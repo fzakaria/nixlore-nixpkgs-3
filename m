@@ -1,76 +1,15 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] vsmartcard-vpcd: enable strictDeps and structuredAttrs
-Date: Mon, 21 Dec 2026 13:57:21 +0000
-Message-ID: <605554.patch.cd85aac644e9@nixpkgs.nixlore.dev>
-In-Reply-To: <605554@nixpkgs.nixlore.dev>
-References: <605554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qrcode: 0-unstable-2025-04-29 -> 0-unstable-2026-12-07
+Date: Mon, 21 Dec 2026 13:57:53 +0000
+Message-ID: <602767.merged.1797861473@nixpkgs.nixlore.dev>
+In-Reply-To: <602767@nixpkgs.nixlore.dev>
+References: <602767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605554/commits/cd85aac644e91556efafe0247c1d6dda3c7172cb
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602767
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: T3 Code (Claude Opus 5.5)
----
- pkgs/by-name/vs/vsmartcard-vpcd/package.nix | 30 ++++++++++++++-------
- 1 file changed, 20 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/by-name/vs/vsmartcard-vpcd/package.nix b/pkgs/by-name/vs/vsmartcard-vpcd/package.nix
-index b85ec94a6ac3..3c5a171da416 100644
---- a/pkgs/by-name/vs/vsmartcard-vpcd/package.nix
-+++ b/pkgs/by-name/vs/vsmartcard-vpcd/package.nix
-@@ -12,6 +12,17 @@
-   help2man,
- }:
- 
-+let
-+  pythonEnv = python3.withPackages (
-+    pp: with pp; [
-+      pyscard
-+      pycrypto
-+      pbkdf2
-+      pillow
-+      gnureadline
-+    ]
-+  );
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vsmartcard-vpcd";
-   version = "0.10";
-@@ -25,6 +36,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   sourceRoot = "${finalAttrs.src.name}/virtualsmartcard";
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [
-     autoreconfHook
-     libtool
-@@ -36,18 +50,14 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     pcsclite
-     qrencode
--    (python3.withPackages (
--      pp: with pp; [
--        pyscard
--        pycrypto
--        pbkdf2
--        pillow
--        gnureadline
--      ]
--    ))
-+    pythonEnv
-   ];
- 
--  configureFlags = lib.optional stdenv.hostPlatform.isDarwin "--enable-infoplist";
-+  configureFlags = [
-+    # Interpreter of vicc
-+    "PYTHON=${pythonEnv}/bin/python"
-+  ]
-+  ++ lib.optional stdenv.hostPlatform.isDarwin "--enable-infoplist";
- 
-   postFixup = ''
-     wrapPythonPrograms
+Merged into master as c5a669c08ba849a5312019a442497d34fd5d02ea.
