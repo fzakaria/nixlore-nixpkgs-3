@@ -1,23 +1,51 @@
-From: "kdeldycke" <kdeldycke@users.noreply.github.com>
+From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] meta-package-manager: init at 8.3.1
-Date: Mon, 21 Dec 2026 15:28:12 +0000
-Message-ID: <506145.c7917239199@nixpkgs.nixlore.dev>
-In-Reply-To: <506145@nixpkgs.nixlore.dev>
-References: <506145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] velocitty: 1.1.2 -> 1.1.3
+Date: Mon, 21 Dec 2026 15:28:29 +0000
+Message-ID: <605584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506145#issuecomment-7917239199
-X-GitHub-Login: kdeldycke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605584
+X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/xapp-project/velocitty/compare/1.1.2...1.1.3
 
-Thanks @gonsolo for the review. I rebased the branch on the latest master and added the requested entry to `disabledTests`:
+## Things done
 
-https://github.com/NixOS/nixpkgs/blob/d1b65e9dc0ddbeb7ad82848fca7c09b213d617c1/pkgs/development/python-modules/click-extra/default.nix#L86-L88
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-The `PR` workflow of the new head passes on x86_64-linux, aarch64-linux and aarch64-darwin:
-https://github.com/NixOS/nixpkgs/actions/runs/50831265494
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-I also built the five attributes in a local aarch64-linux NixOS VM on the same tree (`bbe4cf31`): every test passed.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605584
+base-commit: e39bb168ad5f0193849e892a2be43e40e8941b6d
