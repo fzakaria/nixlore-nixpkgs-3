@@ -1,40 +1,36 @@
 From: "Jory Severijnse" <jory@severijnse.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cfait: 1.2.1 -> 1.2.3
-Date: Mon, 21 Dec 2026 22:31:51 +0000
-Message-ID: <605746.patch.c17eeecac2dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: add JorySeverijnse
+Date: Mon, 21 Dec 2026 22:31:52 +0000
+Message-ID: <605746.patch.c32a1f97f4b2@nixpkgs.nixlore.dev>
 In-Reply-To: <605746@nixpkgs.nixlore.dev>
 References: <605746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605746/commits/c17eeecac2dc345181e927f93c8bee48077a7543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605746/commits/c32a1f97f4b232d5ffd22866f30933743ee83df3
 X-GitHub-Login: JorySeverijnse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221223151.zFGF3pIIv5Vjzk4tPrptQ9Y4mIuJxHggxy9cCvrXw9o@z>
 
 ---
- pkgs/by-name/cf/cfait/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/cf/cfait/package.nix b/pkgs/by-name/cf/cfait/package.nix
-index 6b3539ae995c..4e7117c2544c 100644
---- a/pkgs/by-name/cf/cfait/package.nix
-+++ b/pkgs/by-name/cf/cfait/package.nix
-@@ -21,14 +21,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cfait";
--  version = "1.2.1";
-+  version = "1.2.3";
-   __structuredAttrs = true;
- 
-   src = fetchFromCodeberg {
-     owner = "trougnouf";
-     repo = "cfait";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Y5O6+bsfoNC52+YTgptfH8Rv7IORN/m2MwzXh39ofXk=";
-+    hash = "sha256-jDr0z5Z+CWuhzYS1WwNjnBbZLA5onjpvbshnqzzcYk8=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b8b8b358532f..dc622cd26bc4 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14539,6 +14539,13 @@
+     github = "jorsn";
+     githubId = 4646725;
    };
- 
-   nativeBuildInputs = [
++  jory = {
++    name = "Jory Severijnse";
++    email = "jory@severijnse.eu";
++    github = "JorySeverijnse";
++    githubId = 117462355;
++    keys = [ { fingerprint = "6A4F BFEC CA8B 3818 952E  7796 3647 9ED8 8650 0530"; } ];
++  };
+   joscha = {
+     name = "Joscha Loos";
+     email = "j.loos@posteo.net";
