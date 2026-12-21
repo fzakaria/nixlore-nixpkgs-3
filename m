@@ -1,70 +1,39 @@
-From: "ginkogruen" <ginkogruen@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gleam: 1.19.2 -> 1.20.0
-Date: Mon, 21 Dec 2026 14:24:34 +0000
-Message-ID: <605561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] simde: 0.8.2 -> 0.8.4
+Date: Mon, 21 Dec 2026 20:17:06 +0000
+Message-ID: <605689.patch.f48a964b2ae2@nixpkgs.nixlore.dev>
+In-Reply-To: <605689@nixpkgs.nixlore.dev>
+References: <605689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605561
-X-GitHub-Login: ginkogruen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605689/commits/f48a964b2ae22e5012dbbb3b52d815af025b666a
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221142434.pxpRpK8YtLI9xQefMhvMInwvq4nhqyQbQtDxnkvWYbI@z>
-
-**UN-DRAFT TODO LIST** (for myself):
-- [ ] Add link to release changelog & check if it works
-- [ ] Add changelog & changes to commit description
-- [ ] (Optionally) Add link to release post
-- [ ] Check if `rustPackages_1_100` is still necessary
-- [ ] Run `nixpkgs-review` once more & test binary
+Message-ID: <20261221201706.SSWgGwk3GOYwt71giVqVIL3KmvZGkN7Qjpdx6CR-TrE@z>
 
 ---
+ pkgs/by-name/si/simde/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Changelog: https://github.com/gleam-lang/gleam/blob/main/changelog/v1.20.md (**NOT EXISTING YET**)
-Release Post: **TODO**
-
-Changes done:
-
-- I removed the patches as [upstream `zip` crate is now at `9.10.0`](https://github.com/gleam-lang/gleam/blob/b55dc18ec262a80206b5609aa397b1911ffdc92d/Cargo.lock#L4989).
-- I set `rustPlatform.buildRustPackage` to be the one from `rustPackages_1_100` as that is necessary to build. This can be reverted when the [default `rustPlatform.buildRustPackage` is not from `rustPackages_1_99`](https://github.com/NixOS/nixpkgs/blob/14c299212f5033f197dbecdd5a4f5a00fcab51b6/pkgs/top-level/all-packages.nix#L3632) anymore.
-- I set tests to be skipped that were failing because they were unable to make HTTP requests (or where the snapshot test was failing because the HTTP error ends up in there).
-
-I've been using the nightly version for a short while now and it works without issues.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/605561
-base-commit: 6f14c1181cc57a5a38bafffdb39b52e3613039f3
+diff --git a/pkgs/by-name/si/simde/package.nix b/pkgs/by-name/si/simde/package.nix
+index dabe255eb73c..1425872a4be2 100644
+--- a/pkgs/by-name/si/simde/package.nix
++++ b/pkgs/by-name/si/simde/package.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "simde";
+-  version = "0.8.2";
++  version = "0.8.4";
+ 
+   src = fetchFromGitHub {
+     owner = "simd-everywhere";
+     repo = "simde";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-igjDHCpKXy6EbA9Mf6peL4OTVRPYTV0Y2jbgYQuWMT4=";
++    hash = "sha256-s6RWDdjCn0d4sBkWgEw3eX07O9JTOCIIF9XSz38ezXw=";
+   };
+ 
+   nativeBuildInputs = [
