@@ -1,207 +1,53 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "otakutyrant" <otakutyrant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] learnharness: init at 0.3.8
-Date: Mon, 21 Dec 2026 10:29:01 +0000
-Message-ID: <605420.patch.0c58cf846aa6@nixpkgs.nixlore.dev>
-In-Reply-To: <605420@nixpkgs.nixlore.dev>
-References: <605420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: remove ncurses.dev from the wrapper PATH
+Date: Mon, 21 Dec 2026 10:29:08 +0000
+Message-ID: <605411.c7909119271@nixpkgs.nixlore.dev>
+In-Reply-To: <605411@nixpkgs.nixlore.dev>
+References: <605411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605420/commits/0c58cf846aa6508aa792b281e23516d2ab5fb1fc
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605411#issuecomment-7909119271
+X-GitHub-Login: otakutyrant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/by-name/le/learnharness/package.nix | 181 +++++++++++++++++++++++
- 1 file changed, 181 insertions(+)
- create mode 100644 pkgs/by-name/le/learnharness/package.nix
+[#66817](https://github.com/NixOS/nixpkgs/pull/66817) · [b1ac3587cd](https://github.com/NixOS/nixpkgs/commit/b1ac3587cdede0f7729beb52352e9e39b3ba4619) · [#66583](https://github.com/NixOS/nixpkgs/issues/66583)
 
-diff --git a/pkgs/by-name/le/learnharness/package.nix b/pkgs/by-name/le/learnharness/package.nix
-new file mode 100644
-index 000000000000..0f5eef435c05
---- /dev/null
-+++ b/pkgs/by-name/le/learnharness/package.nix
-@@ -0,0 +1,181 @@
-+{
-+  lib,
-+  stdenv,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  electron_44,
-+  autoPatchelfHook,
-+  jetbrains-mono,
-+  source-sans,
-+  makeBinaryWrapper,
-+  makeDesktopItem,
-+  copyDesktopItems,
-+  nix-update-script,
-+}:
-+
-+let
-+  electron = electron_44;
-+in
-+buildNpmPackage (finalAttrs: {
-+  pname = "learnharness";
-+  version = "0.3.8";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "amosblomqvist";
-+    repo = "learnharness";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-VnkCjNWTpzXtZyc/IkkRQsg6tNm6jH+XbyVfEecbQjs=";
-+  };
-+
-+  npmDepsHash = "sha256-7CcshvzUQrZ2anlaVTPZAbFVXIK2OExesikpyqRtO2c=";
-+
-+  env = {
-+    ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-+    NEXT_TELEMETRY_DISABLED = "1";
-+    # Keeps electron-builder from looking for a signing identity on Darwin
-+    CSC_IDENTITY_AUTO_DISCOVERY = "false";
-+  };
-+
-+  nativeBuildInputs = [
-+    makeBinaryWrapper
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    autoPatchelfHook
-+    copyDesktopItems
-+  ];
-+
-+  # For the prebuilt sharp binaries from npm
-+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ (lib.getLib stdenv.cc.cc) ];
-+
-+  postPatch = ''
-+    # next/font/google downloads the fonts during the build, so use the
-+    # copies from nixpkgs
-+    substituteInPlace app/layout.tsx \
-+      --replace-fail 'import { JetBrains_Mono, Source_Sans_3 } from "next/font/google";' \
-+        'import localFont from "next/font/local";' \
-+      --replace-fail 'JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" })' \
-+        'localFont({ src: "./JetBrainsMono.ttf", weight: "100 800", variable: "--font-jetbrains" })' \
-+      --replace-fail 'Source_Sans_3({ subsets: ["latin"], variable: "--font-sans3" })' \
-+        'localFont({ src: "./SourceSans3.ttf", weight: "200 900", variable: "--font-sans3" })'
-+    cp "${jetbrains-mono}/share/fonts/truetype/JetBrainsMono[wght].ttf" app/JetBrainsMono.ttf
-+    cp ${source-sans}/share/fonts/truetype/SourceSans3VF-Upright.ttf app/SourceSans3.ttf
-+
-+    # Updates come from nixpkgs, not electron-updater
-+    substituteInPlace electron/main.cjs \
-+      --replace-fail 'if (!app.isPackaged) {' 'if (true) {'
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isLinux ''
-+    # The shared Electron reports its own resources directory, so point the
-+    # shell at the installed server
-+    substituteInPlace electron/main.cjs --replace-fail \
-+      'path.join(process.resourcesPath, "server", "standalone", "server.js")' \
-+      "\"$out/share/learnharness/server/standalone/server.js\""
-+
-+    # The shared Electron needs the app directory to start the browser
-+    # service helper, or it opens its default app instead
-+    substituteInPlace src/agent/subagents/headless.ts --replace-fail \
-+      'process.versions.electron ? ["--browser-service"]' \
-+      "process.versions.electron ? [\"$out/share/learnharness/app\", \"--browser-service\"]"
-+  '';
-+
-+  postBuild = ''
-+    node scripts/build-server.mjs
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isLinux ''
-+    # Prebuilt sharp binaries for musl, which this libc cannot load
-+    rm -r .next/standalone/node_modules/@img/*musl*
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    cp -r ${electron.dist} electron-dist
-+    chmod -R u+w electron-dist
-+
-+    # build/icon.icon needs Xcode's actool, so use the prebuilt icns instead
-+    npm exec electron-builder -- \
-+      --dir \
-+      -c.electronDist=electron-dist \
-+      -c.electronVersion=${electron.version} \
-+      -c.npmRebuild=false \
-+      -c.mac.icon=build/icon.icns \
-+      -c.mac.identity=null \
-+      -c.mac.notarize=false
-+  '';
-+
-+  # Boots the server payload and probes its read-only API, as upstream does
-+  # before packaging.  On Linux it runs on the Electron that runs it later.
-+  doCheck = true;
-+  checkPhase = ''
-+    runHook preCheck
-+  ''
-+  + (
-+    if stdenv.hostPlatform.isLinux then
-+      ''
-+        ELECTRON_OVERRIDE_DIST_PATH=${electron.dist} node scripts/smoke-server.mjs --electron
-+      ''
-+    else
-+      ''
-+        node scripts/smoke-server.mjs
-+      ''
-+  )
-+  + ''
-+    runHook postCheck
-+  '';
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isLinux ''
-+    mkdir -p $out/share/learnharness/{app/node_modules,server}
-+    cp -r electron package.json $out/share/learnharness/app
-+    cp -r node_modules/jose $out/share/learnharness/app/node_modules
-+    cp -r .next/standalone $out/share/learnharness/server
-+    install -Dm644 docs/compaction-accounting.md $out/share/learnharness/licenses/pi-compaction.md
-+    install -Dm644 build/icon.png $out/share/icons/hicolor/512x512/apps/learnharness.png
-+
-+    makeBinaryWrapper ${lib.getExe electron} $out/bin/learnharness \
-+      --add-flags $out/share/learnharness/app \
-+      --inherit-argv0
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    mkdir -p $out/Applications
-+    cp -r dist/mac*/LearnHarness.app $out/Applications
-+
-+    makeBinaryWrapper $out/Applications/LearnHarness.app/Contents/MacOS/LearnHarness $out/bin/learnharness
-+  ''
-+  + ''
-+    runHook postInstall
-+  '';
-+
-+  desktopItems = lib.optionals stdenv.hostPlatform.isLinux [
-+    (makeDesktopItem {
-+      name = "learnharness";
-+      desktopName = "LearnHarness";
-+      comment = finalAttrs.meta.description;
-+      exec = "learnharness %U";
-+      icon = "learnharness";
-+      startupWMClass = "learnharness";
-+      categories = [ "Education" ];
-+    })
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Agent harness for learning difficult things";
-+    homepage = "https://learnharness.ai";
-+    changelog = "https://github.com/amosblomqvist/learnharness/releases/tag/${finalAttrs.src.tag}";
-+    license = with lib.licenses; [
-+      agpl3Only
-+      ofl # Bundled Computer Modern Unicode font
-+    ];
-+    maintainers = with lib.maintainers; [ yiyu ];
-+    mainProgram = "learnharness";
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+      "aarch64-darwin"
-+    ];
-+  };
-+})
+> `infocmp` from `ncruses.dev` is needed to copy kitty's terminfo e.g. to a remote server
+
+[c7fbf93ecc](https://github.com/NixOS/nixpkgs/commit/c7fbf93ecc8d009c0b1598fb443fb3088b6489a8) · [ncurses/default.nix#L248](https://github.com/NixOS/nixpkgs/blob/27742d4820387ca309030526a16769df87794698/pkgs/development/libraries/ncurses/default.nix#L248)
+
+```sh
+moveToOutput "bin/infocmp" "$out"
+```
+
+[kitty v0.51.1](https://github.com/kovidgoyal/kitty/tree/v0.51.1) · x86_64-linux
+
+```console
+$ ls /nix/store/2p7vp9456gk5dm1m2ndna3lgm7px6h8r-ncurses-6.6-dev/bin | get name | path basename | to nuon
+[ncurses-config, "ncursesw6-config", toe]
+$ rg -n 'infocmp|\btoe\b|ncurses(w6)?-config' kitty kittens tools shell-integration | complete
+╭───────────┬───╮
+│ stdout    │   │
+│ stderr    │   │
+│ exit_code │ 1 │
+╰───────────┴───╯
+```
+
+[kittens/ssh/main.go#L386-L388](https://github.com/kovidgoyal/kitty/blob/v0.51.1/kittens/ssh/main.go#L386-L388)
+
+```go
+err = add_entries(path.Join("home", ".terminfo"), shell_integration.Data()["terminfo/kitty.terminfo"])
+```
+```go
+err = add_entries(path.Join("home", ".terminfo", "x"), shell_integration.Data()["terminfo/x/"+kitty.DefaultTermName])
+```
+
+[shell-integration/ssh/bootstrap.py#L160-L189](https://github.com/kovidgoyal/kitty/blob/v0.51.1/shell-integration/ssh/bootstrap.py#L160-L189)
+
+```python
+tic = shutil.which('tic')
+```
+
+Assisted-by: OpenAI Codex (GPT-6)
