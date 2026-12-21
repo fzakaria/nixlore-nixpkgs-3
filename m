@@ -1,64 +1,72 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.kicad-python: 0.5.0 -> 0.9.3
-Date: Mon, 21 Dec 2026 22:05:18 +0000
-Message-ID: <605735.patch.710f4850e6fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.kicad-skip: init at 0.2.5
+Date: Mon, 21 Dec 2026 22:05:19 +0000
+Message-ID: <605735.patch.f9fd2fecef4a@nixpkgs.nixlore.dev>
 In-Reply-To: <605735@nixpkgs.nixlore.dev>
 References: <605735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605735/commits/710f4850e6fc6a645ce9b8fa9fdd38d0b54ca9f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605735/commits/f9fd2fecef4aec02875e7aff5c1b253cb8179203
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221220518.9roEZCRYI89KHtD-5LFLWjihVYBFCfRu2iYLmomwEL8@z>
 
 Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
 ---
- pkgs/development/python-modules/kicad-python/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ .../python-modules/kicad-skip/default.nix     | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/kicad-skip/default.nix
 
-diff --git a/pkgs/development/python-modules/kicad-python/default.nix b/pkgs/development/python-modules/kicad-python/default.nix
-index 7ff7938917c2..cdce310ed0aa 100644
---- a/pkgs/development/python-modules/kicad-python/default.nix
-+++ b/pkgs/development/python-modules/kicad-python/default.nix
-@@ -5,6 +5,7 @@
-   poetry-core,
-   protoletariat,
-   mypy-protobuf_3_6,
-+  jsonschema,
-   pkgs,
-   protobuf,
-   pynng,
-@@ -12,17 +13,18 @@
-   gitMinimal,
-   pythonOlder,
-   typing-extensions,
-+  zstandard,
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "kicad-python";
--  version = "0.5.0";
-+  version = "0.9.3";
-   pyproject = true;
+diff --git a/pkgs/development/python-modules/kicad-skip/default.nix b/pkgs/development/python-modules/kicad-skip/default.nix
+new file mode 100644
+index 000000000000..23adb5923443
+--- /dev/null
++++ b/pkgs/development/python-modules/kicad-skip/default.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  sexpdata,
++}:
++buildPythonPackage (finalAttrs: {
++  pname = "kicad-skip";
++  version = "0.2.5";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "psychogenic";
++    repo = "kicad-skip";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-PFrfaIyh8y9dZNw4oP4IBBIM7PsA5znkDbmMfo8hFT8=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [ sexpdata ];
++
++  pythonImportsCheck = [ "skip" ];
++
++  meta = {
++    description = "Manipulate KiCad 7+ s-expression schematic, netlist and PCB files";
++    homepage = "https://github.com/psychogenic/kicad-skip";
++    license = lib.licenses.lgpl21Plus;
++    maintainers = with lib.maintainers; [ doronbehar ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4cb297ca1033..6a697e7aabdc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9434,6 +9434,8 @@ self: super: with self; {
  
-   src = fetchFromGitLab {
-     owner = "kicad/code";
-     repo = "kicad-python";
-     tag = finalAttrs.version;
--    hash = "sha256-FIWTYBUauq4yUdnijjPgxaXynh/U03ppnLU8YVkKYHw=";
-+    hash = "sha256-CwC2zXa5bx7lp+LAo7gDoj9xJWQ7mOC7bqelf9pU91k=";
-     fetchSubmodules = true;
-   };
+   kicad-python = callPackage ../development/python-modules/kicad-python { };
  
-@@ -32,8 +34,10 @@ buildPythonPackage (finalAttrs: {
-   ];
++  kicad-skip = callPackage ../development/python-modules/kicad-skip { };
++
+   kicadcliwrapper = callPackage ../development/python-modules/kicadcliwrapper { };
  
-   dependencies = [
-+    jsonschema
-     protobuf
-     pynng
-+    zstandard
-   ]
-   ++ (lib.optional (pythonOlder "3.13") typing-extensions);
- 
+   kinparse = callPackage ../development/python-modules/kinparse { };
