@@ -1,19 +1,43 @@
-From: "NoobInTheNet" <NoobInTheNet@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pgbackrest: 2.58.0 -> 2.60.1
-Date: Mon, 21 Dec 2026 16:23:28 +0000
-Message-ID: <589381.c7918916107@nixpkgs.nixlore.dev>
-In-Reply-To: <589381@nixpkgs.nixlore.dev>
-References: <589381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kor: 0.7.2 -> 0.8.0
+Date: Mon, 21 Dec 2026 16:19:44 +0000
+Message-ID: <605603.patch.65dd63f92bd6@nixpkgs.nixlore.dev>
+In-Reply-To: <605603@nixpkgs.nixlore.dev>
+References: <605603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589381#issuecomment-7918916107
-X-GitHub-Login: NoobInTheNet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605603/commits/65dd63f92bd6e2eb93cabb5e0006a1c58c61a7e0
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221161944.TJqjrw0gnSBiYF7S-cCYmPbwx4roL6cz4ocsbnRjPT8@z>
 
-Hi @tcoenraad and @zaninime 😄
+---
+ pkgs/by-name/ko/kor/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-[pgBackRest 2.60.2](https://github.com/pgbackrest/pgbackrest/releases/tag/release/2.60.2) came out today with the fix from pgbackrest/pgbackrest#2927. When I [tested the fix upstream](https://github.com/pgbackrest/pgbackrest/pull/2927#issuecomment-7313744586), `repo1` got all 12 WAL segments while `repo2` was down, even with a batch size of `1MiB`.
-
-@tcoenraad, would it make sense to bump this PR to 2.60.2 now? I'm still happy to test it on `x86_64-linux`, `aarch64-linux` and `aarch64-darwin`.
+diff --git a/pkgs/by-name/ko/kor/package.nix b/pkgs/by-name/ko/kor/package.nix
+index d7eb22fbfe8e..8471c22e6d09 100644
+--- a/pkgs/by-name/ko/kor/package.nix
++++ b/pkgs/by-name/ko/kor/package.nix
+@@ -8,16 +8,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "kor";
+-  version = "0.7.2";
++  version = "0.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "yonahd";
+     repo = "kor";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-7PgyqwyzgTpaxja4fAgltpxCa+vNkv4mvTA81J2aK80=";
++    hash = "sha256-Cj2O0cHNaFW8LFwC7FCGg7Y6gkV7QVPuB1LyIPOATgg=";
+   };
+ 
+-  vendorHash = "sha256-XPqYpNiUv1I3Ghj4UKyE6TJVaTVHXq/+JXt7A5uXDPI=";
++  vendorHash = "sha256-KaKIp8x1M37pHtvXd79QMkTcj6xJulUcn6Sxk/y/GKM=";
+ 
+   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
+ 
