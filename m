@@ -1,44 +1,161 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsite: 0.7.0-unstable-2026-12-09 -> 0.8.0-unstable-2026-12-18
-Date: Mon, 21 Dec 2026 05:04:02 +0000
-Message-ID: <605074.c7902165462@nixpkgs.nixlore.dev>
-In-Reply-To: <605074@nixpkgs.nixlore.dev>
-References: <605074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libblockdev: make escrow optional, disable by default
+Date: Mon, 21 Dec 2026 05:04:10 +0000
+Message-ID: <597991.c7902167861@nixpkgs.nixlore.dev>
+In-Reply-To: <597991@nixpkgs.nixlore.dev>
+References: <597991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605074#issuecomment-7902165462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597991#issuecomment-7902167861
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+#### [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · b87fffca28fef043178c5905473482f72c08f152 → fcc594b15517f16d10b980215779df4d4e660919
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`fb23530`](https://github.com/Defelo/nixpkgs-review-gha/commit/fb23530a0534e3b0430db458a0c774c3b2b4511c))
+Expand this for more info
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-Command: `nixpkgs-review pr 605074`
-Commit: [`cc842403f08ff4e267bbd6effd7163e3bbe25a36`](https://github.com/NixOS/nixpkgs/commit/cc842403f08ff4e267bbd6effd7163e3bbe25a36) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cc842403f08ff4e267bbd6effd7163e3bbe25a36..pull/605074/head))
-Merge: [`ef1820f7fa54bc9aabe98ec9ad9382c542f51569`](https://github.com/NixOS/nixpkgs/commit/ef1820f7fa54bc9aabe98ec9ad9382c542f51569)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/50731691113/attempts/1
-
----
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
-
-- pkgsite
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pkgsite
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- pkgsite
+✅ → ✅ · 138 packages (134 unique)
+- `CuboCore.coreaction`
+- `CuboCore.corearchiver`
+- `CuboCore.corefm`
+- `CuboCore.coregarage`
+- `CuboCore.corehunt`
+- `CuboCore.coreimage`
+- `CuboCore.coreinfo`
+- `CuboCore.corekeyboard`
+- `CuboCore.corepad`
+- `CuboCore.corepaint`
+- `CuboCore.corepdf`
+- `CuboCore.corepins`
+- `CuboCore.corerenamer`
+- `CuboCore.coreshot`
+- `CuboCore.corestats`
+- `CuboCore.coreterminal`
+- `CuboCore.coretime`
+- `CuboCore.coretoppings`
+- `CuboCore.coreuniverse`
+- `CuboCore.libcsys`
+- `adapta-gtk-theme`
+- `almanah`
+- `ayatana-indicator-datetime.tests.startup`
+- `ayatana-indicator-datetime`
+- `bashmount`
+- `blivet-gui.tests.version`
+- `blivet-gui`
+- `bubblemail`
+- `budgie-control-center.tests.version`
+- `budgie-control-center`
+- `calls`
+- `cantata`
+- `cheese`
+- `cinnamon-gsettings-overrides`
+- `cinnamon-screensaver`
+- `cinnamon`
+- `convey`
+- `endeavour`
+- `enlightenment.enlightenment`
+- `eos-installer`
+- `evolution-data-server-gtk4`
+- `evolution-data-server`
+- `evolution-ews`
+- `evolutionWithPlugins`
+- `evolution` = `evolution-data-server.tests.evolution` = `evolution-data-server-gtk4.tests.evolution`
+- `exaile`
+- `folks`
+- `geary`
+- `gitg`
+- `gnome-applets`
+- `gnome-browser-connector`
+- `gnome-calendar`
+- `gnome-contacts`
+- `gnome-control-center`
+- `gnome-disk-utility`
+- `gnome-flashback.tests.gnome-flashback`
+- `gnome-flashback`
+- `gnome-multi-writer`
+- `gnome-music`
+- `gnome-notes`
+- `gnome-online-accounts-gtk`
+- `gnome-online-accounts`
+- `gnome-panel-with-modules`
+- `gnome-panel`
+- `gnome-session`
+- `gnome-shell`
+- `gnome-tweaks`
+- `gnome.gvfs`
+- `gnome.nixos-gsettings-overrides`
+- `gnomeExtensions.easyScreenCast`
+- `gnomeExtensions.gsconnect.tests.installedTests`
+- `gnomeExtensions.gsconnect`
+- `grilo-plugins`
+- `gvfs`
+- `hardinfo2`
+- `libblockdev`
+- `libmsgraph`
+- `libresplit`
+- `lomiri.lomiri-music-app.tests.vm` = `lomiri.mediascanner2.tests.music-app`
+- `lomiri-qt6.mediascanner2.tests.pkg-config`
+- `lomiri-qt6.mediascanner2`
+- `lomiri.lomiri-music-app`
+- `lomiri.mediascanner2.tests.pkg-config`
+- `lomiri.mediascanner2`
+- `marble-shell-theme`
+- `mate-control-center`
+- `mate-panel-with-applets`
+- `mate-settings-daemon-wrapped`
+- `mate-utils`
+- `mediawriter`
+- `nemo-fileroller`
+- `nemo-preview`
+- `nemo-python`
+- `nemo-with-extensions`
+- `nemo`
+- `ns-usbloader`
+- `pantheon.elementary-calendar`
+- `pantheon.elementary-greeter`
+- `pantheon.elementary-gsettings-schemas`
+- `pantheon.elementary-mail`
+- `pantheon.elementary-monitor`
+- `pantheon.elementary-session-settings`
+- `pantheon.elementary-tasks`
+- `pantheon.switchboard-plug-about`
+- `pantheon.switchboard-plug-onlineaccounts`
+- `pantheon.switchboard-with-plugs`
+- `pantheon.wingpanel-applications-menu`
+- `pantheon.wingpanel-indicator-datetime`
+- `pantheon.wingpanel-with-indicators`
+- `phosh-mobile-settings`
+- `phosh.tests.phosh` = `phosh-mobile-settings.tests.phosh`
+- `phosh`
+- `phrog.tests.phrog`
+- `phrog`
+- `planify`
+- `plasticity`
+- `python313Packages.blivet`
+- `python314Packages.blivet`
+- `rapid-photo-downloader`
+- `rapidraw`
+- `stamp`
+- `swaynotificationcenter.tests.version`
+- `swaynotificationcenter`
+- `swaysettings`
+- `themechanger`
+- `tokyonight-gtk-theme`
+- `totem`
+- `udiskie`
+- `udisks.tests.vm`
+- `udisks`
+- `usbimager`
+- `usermount`
+- `valent`
+- `vifm-full`
