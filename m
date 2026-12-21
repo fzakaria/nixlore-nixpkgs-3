@@ -1,20 +1,30 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfprint: don't install tests
-Date: Mon, 21 Dec 2026 18:00:51 +0000
-Message-ID: <605629.c7921667528@nixpkgs.nixlore.dev>
-In-Reply-To: <605629@nixpkgs.nixlore.dev>
-References: <605629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] reposilite: 3.6.8 -> 3.6.9
+Date: Mon, 21 Dec 2026 18:00:55 +0000
+Message-ID: <604256.c7921669055@nixpkgs.nixlore.dev>
+In-Reply-To: <604256@nixpkgs.nixlore.dev>
+References: <604256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605629#issuecomment-7921667528
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604256#issuecomment-7921669055
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alternative might be moving them to `installedTests` output, then we could run them:
+@uku3lig wants to merge this PR.
 
-https://github.com/NixOS/nixpkgs/blob/40ddc01f3dc1c4221aedbc550aaa603df4f62814/pkgs/by-name/fw/fwupd/package.nix#L136
-https://github.com/NixOS/nixpkgs/blob/40ddc01f3dc1c4221aedbc550aaa603df4f62814/nixos/tests/installed-tests/fwupd.nix
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: uku3lig is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: uku3lig is a maintainer of all touched packages on the release-26.05 branch.
 
-But not sure how much work that would be here.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
