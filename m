@@ -1,19 +1,27 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ffmpeg_4: drop
-Date: Mon, 21 Dec 2026 15:15:57 +0000
-Message-ID: <604795.r6442938401@nixpkgs.nixlore.dev>
-In-Reply-To: <604795@nixpkgs.nixlore.dev>
-References: <604795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] but: 0.22.3 -> 0.23.5
+Date: Mon, 21 Dec 2026 15:16:18 +0000
+Message-ID: <603275.c7916887814@nixpkgs.nixlore.dev>
+In-Reply-To: <603275@nixpkgs.nixlore.dev>
+References: <603275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604795#pullrequestreview-6442938401
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603275#issuecomment-7916887814
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-No, I am totally against adding a 2400 LoC patchfile, this is just insanity
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Let's ather wait for an upstream friction-graphics release
+Command: `nixpkgs-review pr 603275 --tests`
+Commit: `4339c5f2830a931d1e7c3e2b8dedc0ee628fe67c`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- but
