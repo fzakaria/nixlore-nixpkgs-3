@@ -1,30 +1,57 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fresh-editor: 0.5.11 -> 0.5.13
-Date: Mon, 21 Dec 2026 02:19:08 +0000
-Message-ID: <605028.c7899469446@nixpkgs.nixlore.dev>
-In-Reply-To: <605028@nixpkgs.nixlore.dev>
-References: <605028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dnscrypt-proxy: 2.1.20 -> 2.1.22
+Date: Mon, 21 Dec 2026 02:21:18 +0000
+Message-ID: <593341.c7899504594@nixpkgs.nixlore.dev>
+In-Reply-To: <593341@nixpkgs.nixlore.dev>
+References: <593341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605028#issuecomment-7899469446
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593341#issuecomment-7899504594
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@randoneering wants to merge this PR.
+## :x: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: randoneering is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: randoneering is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d49f4ae`](https://github.com/Defelo/nixpkgs-review-gha/commit/d49f4ae44b34ba16ee23755e6a88da67478d5c38))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 593341`
+Commit: [`16f525f7a24f633fb315417723681069d3edb8aa`](https://github.com/NixOS/nixpkgs/commit/16f525f7a24f633fb315417723681069d3edb8aa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/16f525f7a24f633fb315417723681069d3edb8aa..pull/593341/head))
+Merge: [`b7e6e15d8e697932a8f3e1d74e1bb42620bb7398`](https://github.com/NixOS/nixpkgs/commit/b7e6e15d8e697932a8f3e1d74e1bb42620bb7398)
+
+Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/50712964528/attempts/1
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 3 packages built:
+
+- dnscrypt-proxy
+- ivpn-service
+- ivpn-ui
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- dnscrypt-proxy
+- ivpn-service
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- dnscrypt-proxy
