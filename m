@@ -1,53 +1,42 @@
-From: "TyceHerrman" <TyceHerrman@users.noreply.github.com>
+From: "TyceHerrman" <22066434+TyceHerrman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oxker: 0.13.4 -> 0.14.0
-Date: Mon, 21 Dec 2026 20:57:21 +0000
-Message-ID: <605710@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oxker: 0.13.4 -> 0.14.0
+Date: Mon, 21 Dec 2026 20:57:22 +0000
+Message-ID: <605710.patch.39396c78d264@nixpkgs.nixlore.dev>
+In-Reply-To: <605710@nixpkgs.nixlore.dev>
+References: <605710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605710/commits/39396c78d264f8cb38915a29c692461446484aff
 X-GitHub-Login: TyceHerrman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/mrjackwills/oxker/releases/tag/v0.14.0
-
 Assisted-by: OpenAI Codex (GPT-6)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605710
-base-commit: f5271ef37fc4078bbaed4094f6a1ad4d793b685c
+ pkgs/by-name/ox/oxker/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ox/oxker/package.nix b/pkgs/by-name/ox/oxker/package.nix
+index cf4a56fe585f..b3caf321f9f8 100644
+--- a/pkgs/by-name/ox/oxker/package.nix
++++ b/pkgs/by-name/ox/oxker/package.nix
+@@ -10,14 +10,14 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "oxker";
+-  version = "0.13.4";
++  version = "0.14.0";
+ 
+   src = fetchCrate {
+     inherit (finalAttrs) pname version;
+-    hash = "sha256-W2swVJd/rygvt/q3YqqI1bVMmuitre4k9Zwl9JYZZbs=";
++    hash = "sha256-VcsCqINQHpQq3SrclGFEADTePTxNkHhDWsnHCakX9GY=";
+   };
+ 
+-  cargoHash = "sha256-pJAnR0P5/vA9HbljbC3XhQbpiSeq3oBDCCaMuwfzLZ4=";
++  cargoHash = "sha256-CY4FykXhWWlo2zeYFnrxmvL6wcl3tT2p0zP/x+Rjs4A=";
+ 
+   # See https://github.com/mrjackwills/oxker/issues/73
+   checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
