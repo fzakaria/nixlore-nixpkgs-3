@@ -1,58 +1,31 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "Connor Grady" <connor.grady@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/17] qui: clean up, add connor-grady as maintainer
-Date: Mon, 21 Dec 2026 23:17:33 +0000
-Message-ID: <605759@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/17] qui: add connor-grady as maintainer
+Date: Mon, 21 Dec 2026 23:17:34 +0000
+Message-ID: <605759.patch.43f62b6cd1e4@nixpkgs.nixlore.dev>
+In-Reply-To: <605759@nixpkgs.nixlore.dev>
+References: <605759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605759/commits/43f62b6cd1e4d6da193cdd5061639d45df422c90
 X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Adds myself as a package maintainer
-- Replaces `subPackages` with `excludedPackages` so that `internal` and `pkg` tests run
-- Drops workarounds that were fixed upstream: the `TestRollback` skip, the `TMPDIR` `preCheck`, and the `writableTmpDirAsHomeHook`
-- Builds the frontend as `passthru.web` with `pnpmBuildHook`, `fetcherVersion = 5`, `nodejs-slim_24`, and `pnpm_12`
-- Drops the outdated `buildGo127Module` pin, drops the dead `main.PolarOrgID` ldflag, and adds the `-s` ldflag
-- Various other small cleanups: input sorting, meta, etc.
-
 Assisted-by: OpenCode (Claude Opus 5.5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605759
-base-commit: 8282eef7503538b98123cdb4ce8039e261d340c8
+ pkgs/by-name/qu/qui/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/qu/qui/package.nix b/pkgs/by-name/qu/qui/package.nix
+index 98727a271f0b..e10c759a0426 100644
+--- a/pkgs/by-name/qu/qui/package.nix
++++ b/pkgs/by-name/qu/qui/package.nix
+@@ -115,6 +115,7 @@ buildGo127Module (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       pta2002
+       AAAAAASomeThingsFailToEvaluate
++      connor-grady
+     ];
+     mainProgram = "qui";
+     platforms = lib.platforms.unix;
