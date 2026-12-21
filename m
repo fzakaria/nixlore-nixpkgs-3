@@ -1,30 +1,15 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evcxr: added Maintainer, __structuredAttrs, strictDeps,functional jupyter-kernel
-Date: Mon, 21 Dec 2026 19:25:52 +0000
-Message-ID: <432632.rc5006662996@nixpkgs.nixlore.dev>
-In-Reply-To: <432632.patch.4f4d4255cf96@nixpkgs.nixlore.dev>
-References: <432632@nixpkgs.nixlore.dev> <432632.patch.4f4d4255cf96@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] tail-tray: 0.2.36 -> 0.2.38
+Date: Mon, 21 Dec 2026 20:55:54 +0000
+Message-ID: <605597.c7926289403@nixpkgs.nixlore.dev>
+In-Reply-To: <605597@nixpkgs.nixlore.dev>
+References: <605597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432632#discussion_r5006662996
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605597#issuecomment-7926289403
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221192552.F3wDV5IMubFdOvYv-HBs897p0ucSvSg-8j7yZgy6sdc@z>
 
-> diff --git a/pkgs/by-name/ev/evcxr/package.nix b/pkgs/by-name/ev/evcxr/package.nix
-> @@ -3,18 +3,28 @@
-> [...]
->  
->    # On non-darwin, `mold` is the default linker, but it's broken on Darwin.
-> +  mold-unwrapped,
->    withMold ? with stdenv.hostPlatform; isUnix && !isDarwin,
-> +
-> +  #passthru
-> +  nix-update-script,
-> +  python3,
-
-```suggestion
-  python3Packages,
-```
+@NixOS/nixpkgs-merge-bot merge
