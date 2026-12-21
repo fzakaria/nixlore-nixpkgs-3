@@ -1,51 +1,41 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maka{,-desktop}: init at 0.2.2
-Date: Mon, 21 Dec 2026 09:28:34 +0000
-Message-ID: <574603.c7907644611@nixpkgs.nixlore.dev>
-In-Reply-To: <574603@nixpkgs.nixlore.dev>
-References: <574603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins.jump-to-char: 0-unstable-2026-09-01 -> 0-unstable-2026-12-19
+Date: Mon, 21 Dec 2026 09:28:36 +0000
+Message-ID: <605399.c7907645309@nixpkgs.nixlore.dev>
+In-Reply-To: <605399@nixpkgs.nixlore.dev>
+References: <605399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574603#issuecomment-7907644611
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605399#issuecomment-7907645309
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 574603`
-Commit: [`59d53e368819c6ca63eb1ad5907222b615dab60a`](https://github.com/NixOS/nixpkgs/commit/59d53e368819c6ca63eb1ad5907222b615dab60a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/59d53e368819c6ca63eb1ad5907222b615dab60a..pull/574603/head))
-Merge: [`3aee3e2e83e74d9e1fb3cb57ff7d6ae6ac90ef3b`](https://github.com/NixOS/nixpkgs/commit/3aee3e2e83e74d9e1fb3cb57ff7d6ae6ac90ef3b)
-
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/50767619356/attempts/1
+Command: `nixpkgs-review`
+Commit: `2f1c580cd7f6c4d6e422fa980982e5b963053df0`
 
 ---
 ### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+  ✅ 1 package built:
 
-- maka
-- maka-desktop
+- yaziPlugins.jump-to-char
 
 ---
 ### `aarch64-linux`
 
-  :x: 2 packages failed to build:
+  ✅ 1 package built:
 
-- maka
-- maka-desktop
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+- yaziPlugins.jump-to-char
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
+### `aarch64-darwin`
 
-  :x: 2 packages failed to build:
+  ✅ 1 package built:
 
-- maka
-- maka-desktop
+- yaziPlugins.jump-to-char
