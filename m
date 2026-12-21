@@ -1,47 +1,82 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Letgamer" <alexstephan005@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_04/49]_ocamlPackages.cpdf:_2.9.3_=E2=86=92_2.9.4?=
-Date: Mon, 21 Dec 2026 09:32:09 +0000
-Message-ID: <605404.patch.9c5688a1dd95@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/49] libdatovka: modernize, remove libgcrypt
+Date: Mon, 21 Dec 2026 09:32:10 +0000
+Message-ID: <605404.patch.325d45c4bc5f@nixpkgs.nixlore.dev>
 In-Reply-To: <605404@nixpkgs.nixlore.dev>
 References: <605404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605404/commits/9c5688a1dd95aa69868c8ad83d4a360100fbd381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605404/commits/325d45c4bc5f7d42018d52bd57adb0dd8240b0bc
 X-GitHub-Login: Uzlkav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/cpdf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../libdatovka/libdatovka-deprecated-fn-curl.patch  | 11 -----------
+ pkgs/by-name/li/libdatovka/package.nix              | 13 ++++---------
+ 2 files changed, 4 insertions(+), 20 deletions(-)
+ delete mode 100644 pkgs/by-name/li/libdatovka/libdatovka-deprecated-fn-curl.patch
 
-diff --git a/pkgs/development/ocaml-modules/cpdf/default.nix b/pkgs/development/ocaml-modules/cpdf/default.nix
-index de3492876396..b523517e7c8c 100644
---- a/pkgs/development/ocaml-modules/cpdf/default.nix
-+++ b/pkgs/development/ocaml-modules/cpdf/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ocaml${ocaml.version}-cpdf";
--  version = "2.9.3";
-+  version = "2.9.4";
- 
-   src = fetchFromGitHub {
-     owner = "johnwhitington";
-     repo = "cpdf-source";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rMpg0JJa9IEK1IeCo1Gyq/479On5YvaheCxZHvcTuwY=";
-+    hash = "sha256-VKwZbU/mddUYQJuOshn103wZ/frhRg8BnewccDHZ+y4=";
+diff --git a/pkgs/by-name/li/libdatovka/libdatovka-deprecated-fn-curl.patch b/pkgs/by-name/li/libdatovka/libdatovka-deprecated-fn-curl.patch
+deleted file mode 100644
+index b63f850c7d71..000000000000
+--- a/pkgs/by-name/li/libdatovka/libdatovka-deprecated-fn-curl.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+---- libdatovka-v0.2.1/configure.ac	2021-11-03 13:33:03.000000000 +0100
+-+++ libdatovka-v0.2.1-patched/configure.ac	2023-01-18 11:44:25.647566474 +0100
+-@@ -46,6 +46,8 @@
+-                 [Define if you want include debugging code])
+-       )
+- 
+-+CFLAGS="${CFLAGS} -Wno-error=deprecated-declarations"
+-+
+- AC_CHECK_DECL([_WIN32])
+- AM_CONDITIONAL([WIN32], [test "$ac_cv_have_decl__WIN32" = "yes"])
+- 
+diff --git a/pkgs/by-name/li/libdatovka/package.nix b/pkgs/by-name/li/libdatovka/package.nix
+index c0900c2922d5..f7eea898df4a 100644
+--- a/pkgs/by-name/li/libdatovka/package.nix
++++ b/pkgs/by-name/li/libdatovka/package.nix
+@@ -5,11 +5,9 @@
+   pkg-config,
+   fetchurl,
+   expat,
+-  gpgme,
+-  libgcrypt,
++  openssl,
+   libxml2,
+   libxslt,
+-  gnutls,
+   curl,
+   docbook_xsl,
+ }:
+@@ -23,12 +21,11 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "sha256-pct+COy7ibyNtwB8l/vDnEHBUEihlo5OaoXWXVRJBrQ=";
    };
  
+-  patches = [
+-    ./libdatovka-deprecated-fn-curl.patch
+-  ];
++  NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
+ 
+   configureFlags = [
+     "--with-docbook-xsl-stylesheets=${docbook_xsl}/xml/xsl/docbook"
++    "--enable-openssl-backend"
+   ];
+ 
    nativeBuildInputs = [
-@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "PDF Command Line Tools";
-     homepage = "https://www.coherentpdf.com/";
--    changelog = "https://github.com/johnwhitington/cpdf-source/blob/${finalAttrs.src.rev}/Changes.txt";
-+    changelog = "https://github.com/johnwhitington/cpdf-source/blob/${finalAttrs.src.rev}/CHANGES.md";
-     license = lib.licenses.agpl3Only;
-     maintainers = with lib.maintainers; [ vbgl ];
-     teams = with lib.teams; [ ngi ];
+@@ -37,11 +34,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+   buildInputs = [
+     expat
+-    gpgme
+-    libgcrypt
++    openssl
+     libxml2
+     libxslt
+-    gnutls
+     curl
+     docbook_xsl
+   ];
