@@ -1,50 +1,71 @@
-From: "ninelore" <ninelore@users.noreply.github.com>
+From: "Ingo Reitz" <9l@9lo.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {nixos/}clampazzo: init at 0.2.0-unstable-2026-12-11
-Date: Mon, 21 Dec 2026 02:28:43 +0000
-Message-ID: <605319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] clampazzo: init at 0.2.0-unstable-2026-12-11
+Date: Mon, 21 Dec 2026 02:28:44 +0000
+Message-ID: <605319.patch.3546679454ad@nixpkgs.nixlore.dev>
+In-Reply-To: <605319@nixpkgs.nixlore.dev>
+References: <605319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605319/commits/3546679454adcebab2d847ab4234be1ddd9c937c
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221022843.4JkJW-93T0iIIkGCpISqTemhpnJ-wszC7LU4K_SHHBM@z>
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605319
-base-commit: 464a582bd1ed56d7421297e0b0ad8130037f6db7
+ pkgs/by-name/cl/clampazzo/package.nix | 46 +++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/cl/clampazzo/package.nix
+
+diff --git a/pkgs/by-name/cl/clampazzo/package.nix b/pkgs/by-name/cl/clampazzo/package.nix
+new file mode 100644
+index 000000000000..532913530fe9
+--- /dev/null
++++ b/pkgs/by-name/cl/clampazzo/package.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  fetchpatch,
++  just,
++  rustPlatform,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "clampazzo";
++  version = "0.2.0-unstable-2026-12-11";
++
++  src = fetchFromGitLab {
++    owner = "nura";
++    repo = "clampazzo";
++    # TODO: use next tagged release
++    #tag = finalAttrs.version;
++    rev = "8b55655eb71ecd4ec2a5dfb95111f4a630d81e57";
++    hash = "sha256-lXYdXoxLq0aXuSKf3zHuXUm8OEUoAIyKJInm0eoUEus=";
++    domain = "gitlab.nura.eco";
++  };
++
++  cargoHash = "sha256-kzhB5QXoTdwrIAniJiupRKwCpgtCesqgy3M0+4rQsAg=";
++
++  nativeBuildInputs = [
++    just
++  ];
++
++  justFlags = [
++    "--set"
++    "prefix"
++    (placeholder "out")
++  ];
++
++  #passthru.updateScript = nix-update-script { };
++
++  __structuredAttrs = true;
++
++  meta = {
++    homepage = "https://gitlab.nura.eco/nura/clampazzo/";
++    description = "User daemon that tries to increase the responsiveness of the compositor, shell, and whichever app currently has focus.";
++    license = lib.licenses.gpl3Only;
++    maintainers = [ lib.maintainers.ninelore ];
++    platforms = lib.platforms.linux;
++  };
++})
