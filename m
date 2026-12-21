@@ -1,20 +1,18 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] freehand: init at 0.2.1
-Date: Mon, 07 Dec 2026 14:24:08 +0000
-Message-ID: <598095.r6222973402@nixpkgs.nixlore.dev>
+Date: Mon, 21 Dec 2026 20:56:23 +0000
+Message-ID: <598095.c7926301511@nixpkgs.nixlore.dev>
 In-Reply-To: <598095@nixpkgs.nixlore.dev>
 References: <598095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598095#pullrequestreview-6222973402
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598095#issuecomment-7926301511
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207142408.b4Cfnr3Om8wcAMYI4h3UHWWbW9jF8MR5C3aHeSlIW1Q@z>
+Message-ID: <20261221205623.QUUR-rh-JCBNBNVO5h1Ufam05lvET-Sl0YCgDtpeXbM@z>
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-code looks good to me, works well from my testing.
-
-Reviewed-by: KiaraGrouwstra <KiaraGrouwstra@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3609
