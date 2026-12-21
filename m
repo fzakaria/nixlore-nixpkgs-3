@@ -11,5 +11,6 @@ X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221081058.4-K3s0oGNwKSs4oRBtpML0xY5RyYnleRjc2edV14pbY@z>
 
-They are not, and in fact this supposed "cleanup" makes it look super ugly and hard to read. The theoretical benefit of not causing a build invalidation is negligible and not worth the now introduced hardship on the reader of the code.
+They are not, and in fact this supposed "cleanup" (2256f2032cf3ddcccb3b2aeb832d52a49cd1189d) makes it look super ugly and hard to read. The theoretical benefit of not causing a build invalidation is negligible and not worth the now introduced hardship on the reader of the code.
