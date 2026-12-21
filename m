@@ -1,40 +1,95 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] xfce4-session: 4.20.4 -> 4.20.5
-Date: Mon, 21 Dec 2026 21:34:41 +0000
-Message-ID: <605724.patch.b1faa772cf07@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] pantheon.elementary-calendar: 8.0.2 -> 9.0.0
+Date: Mon, 21 Dec 2026 21:34:42 +0000
+Message-ID: <605724.patch.02740698c941@nixpkgs.nixlore.dev>
 In-Reply-To: <605724@nixpkgs.nixlore.dev>
 References: <605724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605724/commits/b1faa772cf074b1f46ee48de3c4878297f9f1619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605724/commits/02740698c941f176bdab955dbd18030d7f7ef5d0
 X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.xfce.org/xfce/xfce4-session/-/compare/xfce4-session-4.20.4...xfce4-session-4.20.5
+https://github.com/elementary/calendar/compare/8.0.2...9.0.0
 ---
- pkgs/by-name/xf/xfce4-session/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../apps/elementary-calendar/default.nix      | 36 +++++++++----------
+ 1 file changed, 18 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/by-name/xf/xfce4-session/package.nix b/pkgs/by-name/xf/xfce4-session/package.nix
-index 453da3ff08ab..8246bdf10cda 100644
---- a/pkgs/by-name/xf/xfce4-session/package.nix
-+++ b/pkgs/by-name/xf/xfce4-session/package.nix
-@@ -23,14 +23,14 @@
+diff --git a/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix b/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
+index 74b72ebecde4..bb4e98a1c082 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
+@@ -7,30 +7,30 @@
+   ninja,
+   pkg-config,
+   vala,
+-  wrapGAppsHook3,
+-  clutter,
+-  evolution-data-server,
++  wrapGAppsHook4,
++  evolution-data-server-gtk4,
+   folks,
+   geoclue2,
+   geocode-glib_2,
+-  granite,
+-  gtk3,
+-  libchamplain_libsoup3,
++  glib,
++  granite7,
++  gtk4,
++  libadwaita,
+   libgee,
+-  libhandy,
+   libical,
+-  libportal-gtk3,
++  libportal-gtk4,
++  libshumate,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xfce4-session";
--  version = "4.20.4";
-+  version = "4.20.5";
+ stdenv.mkDerivation rec {
+   pname = "elementary-calendar";
+-  version = "8.0.2";
++  version = "9.0.0";
  
-   src = fetchFromGitLab {
-     domain = "gitlab.xfce.org";
-     owner = "xfce";
-     repo = "xfce4-session";
-     tag = "xfce4-session-${finalAttrs.version}";
--    hash = "sha256-mL5fOWJtpkpskBQmyYhcVRzGJlzAHsvtcy4j3DceOBE=";
-+    hash = "sha256-9b167m6tGI2AnngcFEyFL6zbTu257+cJrHC3+DAbOFU=";
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = "calendar";
+     tag = version;
+-    hash = "sha256-YFO+tMJsidp5Tq8mAobdc1VBHR2DuMJlEnwSg+mVScM=";
++    hash = "sha256-oLyxHj8JakWb+D+6qZe/VJI+YQsU3qO2wGO87Oo2cuU=";
    };
  
    nativeBuildInputs = [
+@@ -38,22 +38,22 @@ stdenv.mkDerivation rec {
+     ninja
+     pkg-config
+     vala
+-    wrapGAppsHook3
++    wrapGAppsHook4
+   ];
+ 
+   buildInputs = [
+-    clutter
+-    evolution-data-server
++    evolution-data-server-gtk4
+     folks
+     geoclue2
+     geocode-glib_2
+-    granite
+-    gtk3
+-    libchamplain_libsoup3
++    glib
++    granite7
++    gtk4
++    libadwaita
+     libgee
+-    libhandy
+     libical
+-    libportal-gtk3
++    libportal-gtk4
++    libshumate
+   ];
+ 
+   passthru = {
