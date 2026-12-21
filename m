@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] korrosync: init at 0.4.0
-Date: Mon, 21 Dec 2026 15:55:43 +0000
-Message-ID: <559612.c7918029604@nixpkgs.nixlore.dev>
-In-Reply-To: <559612@nixpkgs.nixlore.dev>
-References: <559612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerchute-serial-shutdown: init at 1.6.0.301
+Date: Mon, 21 Dec 2026 15:55:45 +0000
+Message-ID: <566629.c7918030361@nixpkgs.nixlore.dev>
+In-Reply-To: <566629@nixpkgs.nixlore.dev>
+References: <566629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559612#issuecomment-7918029604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566629#issuecomment-7918030361
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
