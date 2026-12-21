@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] {php,wordpress}: fix cross compile
-Date: Mon, 21 Dec 2026 17:31:44 +0000
-Message-ID: <567068.closed.1797874304@nixpkgs.nixlore.dev>
+Date: Mon, 21 Dec 2026 17:31:45 +0000
+Message-ID: <567068.reopened.1797874305@nixpkgs.nixlore.dev>
 In-Reply-To: <567068@nixpkgs.nixlore.dev>
 References: <567068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
