@@ -1,22 +1,41 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Quinn Heyman" <quinn@emo.gay>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ocamlPackages.dolmen: 0.10 -> 0.11, alt-ergo: 2.6.5 -> 2.7.0pre3, colibri2: 0.6 -> 0.7.1, why3find: 1.3.1 -> 1.4.0
-Date: Mon, 21 Dec 2026 16:42:00 +0000
-Message-ID: <603639.rc5004657078@nixpkgs.nixlore.dev>
-In-Reply-To: <603639.patch.0617facb63b8@nixpkgs.nixlore.dev>
-References: <603639@nixpkgs.nixlore.dev> <603639.patch.0617facb63b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] safe-chain: 1.5.30 -> 1.5.32
+Date: Mon, 21 Dec 2026 16:39:51 +0000
+Message-ID: <605611.patch.e2ce44e138c7@nixpkgs.nixlore.dev>
+In-Reply-To: <605611@nixpkgs.nixlore.dev>
+References: <605611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603639#discussion_r5004657078
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605611/commits/e2ce44e138c70b081526e99cbcd7255ae11de912
+X-GitHub-Login: quinnputer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/flint/default.nix b/pkgs/development/ocaml-modules/flint/default.nix
-> @@ -27,8 +33,15 @@ buildDunePackage (finalAttrs: {
->      zarith
->      ctypes
->      dune-configurator
-> +    camlid
+Signed-off-by: Quinn Heyman <quinn@emo.gay>
+---
+ pkgs/by-name/sa/safe-chain/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-None of `dune-configurator` and `camlid` should be propagated.
+diff --git a/pkgs/by-name/sa/safe-chain/package.nix b/pkgs/by-name/sa/safe-chain/package.nix
+index 1fbcadfd342c..7576a9eab902 100644
+--- a/pkgs/by-name/sa/safe-chain/package.nix
++++ b/pkgs/by-name/sa/safe-chain/package.nix
+@@ -5,7 +5,7 @@
+ }:
+ buildNpmPackage (finalAttrs: {
+   pname = "safe-chain";
+-  version = "1.5.30";
++  version = "1.5.32";
+ 
+   __structuredAttrs = true;
+ 
+@@ -13,7 +13,7 @@ buildNpmPackage (finalAttrs: {
+     owner = "AikidoSec";
+     repo = "safe-chain";
+     tag = finalAttrs.version;
+-    hash = "sha256-HMVnsRXZC6r+2OAbVyuQ4Ux2cKEzoZgvwMRdXhr0dLE=";
++    hash = "sha256-ISSFDIQt55PG2hDxA2QvOxiaUTzoHFBbA0CDAZz0tCA=";
+   };
+ 
+   postPatch = ''
