@@ -1,21 +1,15 @@
-From: "DrymarchonShaun" <DrymarchonShaun@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] millennium: 3.7.0 -> 3.8.0
-Date: Mon, 21 Dec 2026 01:54:00 +0000
-Message-ID: <605196.c7899055237@nixpkgs.nixlore.dev>
-In-Reply-To: <605196@nixpkgs.nixlore.dev>
-References: <605196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] androidndkPkgs: fix compilation with NDK r30
+Date: Mon, 21 Dec 2026 01:54:25 +0000
+Message-ID: <603199.merged.1797818065@nixpkgs.nixlore.dev>
+In-Reply-To: <603199@nixpkgs.nixlore.dev>
+References: <603199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605196#issuecomment-7899055237
-X-GitHub-Login: DrymarchonShaun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603199
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
->  error: hash mismatch in fixed-output derivation '/nix/store/f7ablr6s6qjd3syw9id7gc7ipaavfa1h-millennium-typescript-deps-3.8.0.drv':
->            specified: sha256-HrgEEmrBjirAkOv6v2qe3XWsNlNuCUOTbOkUfUuCRP4=
->               got:    sha256-ompgpa7qZZ/bptjXjPienQ+vLhVl6KcZc7csgLDCoCA=
-> ```
-
-Oops, yeah thats what I meant. Have pnpm on the mind because I was fighting with a package using it earlier.
+Merged into master as 7b13677271bc5485af6432dc420a95666f22a078.
