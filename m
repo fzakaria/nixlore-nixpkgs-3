@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] bash-pinyin-completion-rs: 1.0.4 -> 1.1.0
-Date: Mon, 21 Dec 2026 23:10:45 +0000
-Message-ID: <605754@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bash-pinyin-completion-rs: 1.0.4 -> 1.1.0
+Date: Mon, 21 Dec 2026 23:10:46 +0000
+Message-ID: <605754.patch.aba4f9fae1e8@nixpkgs.nixlore.dev>
+In-Reply-To: <605754@nixpkgs.nixlore.dev>
+References: <605754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605754/commits/aba4f9fae1e89689c34bd4f2c5493dc9f05e9efa
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #602190.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 11622a209d519af4da77f0887a2bb00bfe32261a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605754
-base-commit: 0d71e36a4b758ffcb8bdbe3ee02eabd4d07801aa
+ pkgs/by-name/ba/bash-pinyin-completion-rs/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ba/bash-pinyin-completion-rs/package.nix b/pkgs/by-name/ba/bash-pinyin-completion-rs/package.nix
+index 2051f9785e5c..7c4a6e9a7267 100644
+--- a/pkgs/by-name/ba/bash-pinyin-completion-rs/package.nix
++++ b/pkgs/by-name/ba/bash-pinyin-completion-rs/package.nix
+@@ -7,13 +7,13 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "bash-pinyin-completion-rs";
+-  version = "1.0.4";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "AOSC-Dev";
+     repo = "bash-pinyin-completion-rs";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-V1rmP+bQLu766tSRfAiNtMkJEiQuBnoi6payEpITGxM=";
++    hash = "sha256-n0RsppWb5Zpi9wl4Buwx5+QvoMsS5JbRK6tQ0fsmFLg=";
+   };
+ 
+   cargoHash = "sha256-IEtGulY6EqJ74ok1xLY64K1yKSZcmb/wyObtcaHYMRk=";
