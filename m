@@ -1,21 +1,24 @@
-From: "Mausimux" <Mausimux@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] millennium: 3.7.0 -> 3.8.0
-Date: Mon, 21 Dec 2026 01:55:55 +0000
-Message-ID: <605196.c7899088794@nixpkgs.nixlore.dev>
-In-Reply-To: <605196@nixpkgs.nixlore.dev>
-References: <605196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] dwarf-fortress-packages.dwarf-fortress_0_44_12: fix evaluation without gtk2
+Date: Mon, 21 Dec 2026 01:56:10 +0000
+Message-ID: <605309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605196#issuecomment-7899088794
-X-GitHub-Login: Mausimux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605309
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Typically when you update a package in nixpkgs that has an update script, you want to use that instead of manually. What I do is go to the root of a nixpkgs checkout and run
+Bot-based backport to `release-26.11`, triggered by a label in #603762.
 
-Noted!
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-> `GITHUB_TOKEN=$(gh auth token) nix-shell maintainers/scripts/update.nix --argstr package millennium --argstr skip-prompt true`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-I just ran this but nothing changed. I must be doing something wrong :p
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605309
+base-commit: 1fbe61b5b2777efca71359c92e61e1a638760997
