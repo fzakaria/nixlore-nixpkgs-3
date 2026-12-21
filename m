@@ -1,38 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eikek" <eikek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] html2text: 2.4.0 -> 2.5.1
-Date: Mon, 21 Dec 2026 00:59:50 +0000
-Message-ID: <605291.patch.dad57a99c363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] html2text: 2.4.0 -> 2.5.1
+Date: Mon, 21 Dec 2026 17:02:13 +0000
+Message-ID: <605291.r6444882621@nixpkgs.nixlore.dev>
 In-Reply-To: <605291@nixpkgs.nixlore.dev>
 References: <605291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605291/commits/dad57a99c363dc794cc170c6bf942b4c40c4a7f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605291#pullrequestreview-6444882621
+X-GitHub-Login: eikek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221170213.Jq77tg9pV6rZBI1nVVn-jLPT0O3mlb9KaJ6coZZuPVs@z>
 
----
- pkgs/by-name/ht/html2text/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ht/html2text/package.nix b/pkgs/by-name/ht/html2text/package.nix
-index eeba214de0e5..e292ed9904f7 100644
---- a/pkgs/by-name/ht/html2text/package.nix
-+++ b/pkgs/by-name/ht/html2text/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "html2text";
--  version = "2.4.0";
-+  version = "2.5.1";
- 
-   src = fetchFromGitLab {
-     owner = "grobian";
-     repo = "html2text";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-C229ogU2YStXWizb51whQXc6oSkVnclnOeJYlIMvHWM=";
-+    hash = "sha256-60wqWXmYKRuAtpLzJJY9MojN1h1t7V9YPfXfvBN1Gsc=";
-   };
- 
-   nativeBuildInputs = [
+lgtm. i can run the binary and it reports version 2.5.0
