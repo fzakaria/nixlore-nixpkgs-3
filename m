@@ -1,51 +1,57 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mariadb: restore GSSAPI authentication plugins
-Date: Mon, 21 Dec 2026 12:46:08 +0000
-Message-ID: <605507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mariadb: restore GSSAPI authentication plugins
+Date: Mon, 21 Dec 2026 12:46:09 +0000
+Message-ID: <605507.patch.f7b17bd6e56b@nixpkgs.nixlore.dev>
+In-Reply-To: <605507@nixpkgs.nixlore.dev>
+References: <605507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605507/commits/f7b17bd6e56b67835b1b83ac48a0d76e442ef2e1
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes #600720.
+Since 44f3ff5242d3 enabled strictDeps, FindGSSAPI.cmake no longer finds
+krb5-config on PATH, and auth_gssapi.so and auth_gssapi_client.so are
+missing from the output on Linux.  Set GSSAPI_LIBS from pkg-config and
+GSSAPI_FLAVOR, which FindGSSAPI.cmake uses instead of running
+krb5-config.
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: T3 Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605507
-base-commit: 5f055ebc83bd77114c9dca3ae305cb7d57324b5d
+ pkgs/servers/sql/mariadb/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+index f3837cb54eed..ba6c47479c62 100644
+--- a/pkgs/servers/sql/mariadb/default.nix
++++ b/pkgs/servers/sql/mariadb/default.nix
+@@ -190,6 +190,12 @@ let
+           "-DCMAKE_CROSSCOMPILING_EMULATOR=${stdenv.hostPlatform.emulator buildPackages}"
+         ];
+ 
++        # FindGSSAPI.cmake gets these from krb5-config, which it cannot find under strictDeps and
++        # cannot run when cross compiling.  It skips krb5-config when they are set.
++        preConfigure = lib.optionalString stdenv.hostPlatform.isLinux ''
++          appendToVar cmakeFlags "-DGSSAPI_FLAVOR=MIT" "-DGSSAPI_LIBS=$($PKG_CONFIG --libs krb5-gssapi krb5)"
++        '';
++
+         postInstall = lib.optionalString (!withEmbedded) ''
+           # Remove Development components. Need to use libmysqlclient.
+           rm "$out"/lib/mysql/plugin/daemon_example.ini
+@@ -371,9 +377,11 @@ let
+             "-DWITHOUT_PLUGIN_S3=1"
+           ];
+ 
+-        preConfigure = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+-          patchShebangs scripts/mytop.sh
+-        '';
++        preConfigure =
++          common'.preConfigure
++          + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
++            patchShebangs scripts/mytop.sh
++          '';
+ 
+         postInstall =
+           common'.postInstall
