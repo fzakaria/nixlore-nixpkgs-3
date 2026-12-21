@@ -1,15 +1,21 @@
-From: "Shangshui0302" <Shangshui0302@users.noreply.github.com>
+From: "honnip" <honnip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] strata: init at 1.2.1
-Date: Mon, 21 Dec 2026 11:06:29 +0000
-Message-ID: <570118.c7910004335@nixpkgs.nixlore.dev>
-In-Reply-To: <570118@nixpkgs.nixlore.dev>
-References: <570118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: stop pinning metadata.json
+Date: Mon, 21 Dec 2026 11:06:31 +0000
+Message-ID: <601536.r6439034641@nixpkgs.nixlore.dev>
+In-Reply-To: <601536@nixpkgs.nixlore.dev>
+References: <601536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570118#issuecomment-7910004335
-X-GitHub-Login: Shangshui0302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601536#pullrequestreview-6439034641
+X-GitHub-Login: honnip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the suggestion, @rachalaraj! I've trimmed the PR description directly to keep it concise while keeping the required template and automation disclosure.
+Approved.
+
+Can confirm that the source hash for every extension version matches.
+
+EGO writes metadata.json only once at upload. It seems that the description edits are displayed on the website but don't actually update in the download zip.
+
+Reviewed-by: honnip <honnip@users.noreply.github.com>
