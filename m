@@ -1,48 +1,15 @@
-From: "Skye Soss" <skye@soss.website>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/90] nixos/systemd: guard features behind systemd build options
-Date: Mon, 21 Dec 2026 11:51:17 +0000
-Message-ID: <605470.patch.57ee9026db62@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_53/90]_nixos/network-interfaces:_don't_warn_about_per-in?= =?utf-8?q?terface_sysctls_at_b=E2=80=A6?=
+Date: Mon, 21 Dec 2026 11:51:18 +0000
+Message-ID: <605470.patch.6b4bc368762f@nixpkgs.nixlore.dev>
 In-Reply-To: <605470@nixpkgs.nixlore.dev>
 References: <605470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605470/commits/57ee9026db62084db17532885ac3f5eedaa58293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605470/commits/6b4bc368762f2ef12865dc8b2e306ef7644ab92d
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only add the `mymachines` nss when systemd is built `withMachined`.
-Same with the kernel module loading services and `withKmod`.
----
- nixos/modules/system/boot/systemd.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 621f1377f7af..8f85e2fec33d 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -78,10 +78,13 @@ let
-     "bluetooth.target"
-     "printer.target"
-     "smartcard.target"
--
-+  ]
-+  ++ optionals cfg.package.withKmod [
-     # Kernel module loading.
-     "systemd-modules-load.service"
-     "kmod-static-nodes.service"
-+  ]
-+  ++ [
-     "modprobe@.service"
- 
-     # Filesystems.
-@@ -613,7 +616,7 @@ in
-     system.nssDatabases = {
-       hosts = (
-         mkMerge [
--          (mkOrder 400 [ "mymachines" ]) # 400 to ensure it comes before resolve (which is 501)
-+          (mkIf cfg.package.withMachined (mkOrder 400 [ "mymachines" ])) # 400 to ensure it comes before resolve (which is 501)
-           (mkOrder 999 [ "myhostname" ]) # after files (which is 998), but before regular nss modules
-         ]
-       );
+[nixlore: commit 6b4bc368762f2ef12865dc8b2e306ef7644ab92d is a merge and has no patch of its own.]
