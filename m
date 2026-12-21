@@ -1,23 +1,30 @@
 From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] evcxr: added Maintainer, __structuredAttrs, strictDeps,functional jupyter-kernel
-Date: Mon, 21 Dec 2026 19:20:46 +0000
-Message-ID: <432632.rc5006608309@nixpkgs.nixlore.dev>
+Date: Mon, 21 Dec 2026 19:20:49 +0000
+Message-ID: <432632.rc5006608927@nixpkgs.nixlore.dev>
 In-Reply-To: <432632.patch.df612d9a7353@nixpkgs.nixlore.dev>
 References: <432632@nixpkgs.nixlore.dev> <432632.patch.df612d9a7353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432632#discussion_r5006608309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432632#discussion_r5006608927
 X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221192046.mmV7gEBHC5wL_ArTTC6dsyrBIFHikJC-uJDj6as9Mko@z>
+Message-ID: <20261221192049.RO2vXZn4vbxoE7Id-yBURmDAUV_qDlmvZr1Ec8kM-n4@z>
 
 > diff --git a/pkgs/by-name/ev/evcxr/package.nix b/pkgs/by-name/ev/evcxr/package.nix
+> @@ -86,15 +101,87 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +    updateScript = nix-update-script { };
+> +  };
+> 
+>    meta = {
+>      description = "Evaluation context for Rust";
+>      homepage = "https://github.com/evcxr/evcxr";
+> -    license = lib.licenses.asl20;
+> +    changelog = "https://github.com/evcxr/evcxr/releases/tag/v${finalAttrs.version}";
 
 ```suggestion
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-46ViRBLN+dkrMwxvKKfyW03e/DcFz3chyY/Qng2go+A=";
+    changelog = "https://github.com/evcxr/evcxr/releases/tag/${finalAttrs.src.tag}";
 ```
-
-Use `tag` and `hash` for clearer intent and adopt current conventions.
