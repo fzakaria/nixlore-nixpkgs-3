@@ -1,12 +1,12 @@
 From: "Connor Grady" <connor.grady@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/17] qui: copy hidden frontend files into web/dist
-Date: Mon, 21 Dec 2026 23:17:42 +0000
-Message-ID: <605759.patch.f0c7f979884d@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/17] qui: sort inputs
+Date: Mon, 21 Dec 2026 23:17:43 +0000
+Message-ID: <605759.patch.eb8664d6b44a@nixpkgs.nixlore.dev>
 In-Reply-To: <605759@nixpkgs.nixlore.dev>
 References: <605759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605759/commits/f0c7f979884db1a5a17fbe601c888295f1c2573f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605759/commits/eb8664d6b44a7169ad7cacc30e1321b6d57a37ef
 X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,30 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenCode (Claude Opus 5.5)
 ---
- pkgs/by-name/qu/qui/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/qu/qui/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/qu/qui/package.nix b/pkgs/by-name/qu/qui/package.nix
-index 7046a009863c..e64dcee154c5 100644
+index e64dcee154c5..9007a7a68824 100644
 --- a/pkgs/by-name/qu/qui/package.nix
 +++ b/pkgs/by-name/qu/qui/package.nix
-@@ -57,7 +57,7 @@ buildGoModule (finalAttrs: {
-   vendorHash = "sha256-K7JiV/R0RENiT7wcMLF5QiLUdGd1RxmYkfnOy9zcXJk=";
- 
-   preBuild = ''
--    cp -r ${finalAttrs.qui-web}/* web/dist
-+    cp -rT ${finalAttrs.qui-web} web/dist
-   '';
- 
-   excludedPackages = [
+@@ -1,14 +1,14 @@
+ {
+-  lib,
+   buildGoModule,
+   fetchFromGitHub,
+-  stdenvNoCC,
+-  nixosTests,
++  fetchPnpmDeps,
++  lib,
+   nix-update-script,
++  nixosTests,
+   nodejs,
+-  pnpm_11,
+-  fetchPnpmDeps,
+   pnpmConfigHook,
++  pnpm_11,
++  stdenvNoCC,
+   versionCheckHook,
+ }:
+ buildGoModule (finalAttrs: {
