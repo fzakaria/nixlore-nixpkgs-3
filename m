@@ -1,28 +1,44 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cleanuparr: init
-Date: Sun, 20 Dec 2026 14:32:08 +0000
-Message-ID: <593588.rc4993427196@nixpkgs.nixlore.dev>
-In-Reply-To: <593588.patch.e8b768cc4753@nixpkgs.nixlore.dev>
-References: <593588@nixpkgs.nixlore.dev> <593588.patch.e8b768cc4753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell: 0.117.0 -> 0.118.0
+Date: Mon, 21 Dec 2026 11:08:16 +0000
+Message-ID: <605348.c7910047901@nixpkgs.nixlore.dev>
+In-Reply-To: <605348@nixpkgs.nixlore.dev>
+References: <605348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593588#discussion_r4993427196
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605348#issuecomment-7910047901
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220143208.XJrK3cb7G3SlFFQtU_HYps6xSZjzMet8qrxrG85mPS4@z>
 
-> diff --git a/nixos/modules/services/misc/cleanuparr.nix b/nixos/modules/services/misc/cleanuparr.nix
-> @@ -0,0 +1,294 @@
-> [...]
-> +
-> +    openFirewall = lib.mkOption {
-> +      type = lib.types.bool;
-> +      default = false;
-> +      description = "Whether to open the firewall for the configured port.";
-> +    };
-> +
-> +    dataDir = lib.mkOption {
+## `nixpkgs-review` result
 
-I think we delete this, set CLEANUPARR_DATA_DIR to default of /var/lib/cleanuparr and set `StateDirectory = “cleanuparr”` to let systemd manage it and a user can create/manage their own if they want. We can then drop the temp files rule as well.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 605348`
+Commit: `729861591263b688af8ab9e6042847422312aaf5`
+
+---
+### `x86_64-linux`
+
+  ⏩ 3 packages blacklisted:
+
+- tests.writers.path.nuDocComment
+- tests.writers.simple.nu
+- tests.writers.simple.nuDocComment
+
+  ✅ 12 packages built:
+
+- bat-extras.batdiff
+- bat-extras.batgrep
+- bat-extras.batman
+- bat-extras.batpipe
+- bat-extras.batwatch
+- bat-extras.core
+- bat-extras.prettybat
+- nushell
+- nushellPlugins.formats
+- nushellPlugins.gstat
+- nushellPlugins.polars
+- nushellPlugins.query
