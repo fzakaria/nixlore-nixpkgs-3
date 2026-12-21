@@ -9,7 +9,7 @@ X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221231146.zWQG2ugKuCsZbPYbTxTOdPvbSbtA_wC92KRbijW6M8M@z>
+Message-ID: <20261221231146.cAqmkvTcKKWK8e17vDhKpW8tt0VR6eOph7jPyuEukLg@z>
 
 ## Things done
 
@@ -25,9 +25,7 @@ For example, Linux 7.4 defines the boolean `SND_SEQ_UMP` with a default of `SND_
 
 Resolving defaults after applying Nixpkgs settings allows Kconfig to enable dependent options correctly.
 
-[Download the interactive Linux 7.4 Kconfig comparison across six architectures (ZIP)](https://gist.github.com/qweered/743c749ab14c801c109a32cdeb054815/archive/23227b6b8579bdbd4faa2cfa0c43231e85004953.zip)
-
-Extract the archive and open `top-six.html` in your browser. [View the HTML source on GitHub](https://gist.github.com/qweered/743c749ab14c801c109a32cdeb054815).
+Interactive Linux 7.4 Kconfig comparison across six architectures - [View the HTML source on GitHub](https://gist.github.com/qweered/743c749ab14c801c109a32cdeb054815).
 
 Also deprecated string `extraConfig` in favor of `structuredExtraConfig` 
 
