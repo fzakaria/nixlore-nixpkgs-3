@@ -1,15 +1,40 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] rust-bindgen: enable strictDeps, enable structuredAttrs (#603387)
-Date: Mon, 21 Dec 2026 06:13:23 +0000
-Message-ID: <605356.patch.46f1b0dc3453@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] cacert: 3.131.1 -> 3.135
+Date: Mon, 21 Dec 2026 06:13:24 +0000
+Message-ID: <605356.patch.2e55038bf959@nixpkgs.nixlore.dev>
 In-Reply-To: <605356@nixpkgs.nixlore.dev>
 References: <605356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605356/commits/46f1b0dc34533cb69adfb2add509a1189f02047c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605356/commits/2e55038bf959aa38bfacf3e569f4c17ad53713f3
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 46f1b0dc34533cb69adfb2add509a1189f02047c is a merge and has no patch of its own.]
+---
+ pkgs/by-name/ca/cacert/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ca/cacert/package.nix b/pkgs/by-name/ca/cacert/package.nix
+index 0c5f16b2ab7a..8d28f4837ba8 100644
+--- a/pkgs/by-name/ca/cacert/package.nix
++++ b/pkgs/by-name/ca/cacert/package.nix
+@@ -20,7 +20,7 @@ let
+     lib.concatStringsSep "\n\n" extraCertificateStrings
+   );
+ 
+-  version = "3.131.1";
++  version = "3.135";
+   meta = {
+     homepage = "https://firefox-source-docs.mozilla.org/security/nss/runbooks/rootstore.html#root-store-consumers";
+     description = "Bundle of X.509 certificates of public Certificate Authorities (CA)";
+@@ -52,7 +52,7 @@ stdenv.mkDerivation {
+         "https://hg-edge.mozilla.org/projects/nss/raw-file/${tag}/${file}"
+         "https://raw.githubusercontent.com/nss-dev/nss/refs/tags/${tag}/${file}"
+       ];
+-    hash = "sha256-PsK00kDcEsdH6vRQBh24SvdXxIO72jAvninOtdcL5RA=";
++    hash = "sha256-bRd+M6tUszjt/uJNw4aFhYM2NnFqMgpyUTerShWScpI=";
+   };
+ 
+   unpackPhase = ''
