@@ -1,51 +1,51 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imagemagick: enable strictDeps and structuredAttrs
-Date: Mon, 21 Dec 2026 11:55:59 +0000
-Message-ID: <605474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imagemagick: enable strictDeps and structuredAttrs
+Date: Mon, 21 Dec 2026 11:56:00 +0000
+Message-ID: <605474.patch.411f98405bfb@nixpkgs.nixlore.dev>
+In-Reply-To: <605474@nixpkgs.nixlore.dev>
+References: <605474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605474/commits/411f98405bfb61c156ca044763004a1dbdaa3053
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes #597396.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: T3 Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605474
-base-commit: da76827c383b1ac8ae09ce0e3a02ed6f1b4b1331
+ pkgs/by-name/im/imagemagick/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/im/imagemagick/package.nix b/pkgs/by-name/im/imagemagick/package.nix
+index 941e1e1adadb..eb144c09d8fc 100644
+--- a/pkgs/by-name/im/imagemagick/package.nix
++++ b/pkgs/by-name/im/imagemagick/package.nix
+@@ -92,6 +92,9 @@ stdenv.mkDerivation (finalAttrs: {
+     # coreutils for filetypes it doesn't natively support.
+     "MVDelegate=${lib.getExe' coreutils "mv"}"
+     "RMDelegate=${lib.getExe' coreutils "rm"}"
++    # Host delegate programs, which configure does not find in PATH
++    "TraceEncodeDelegate=${lib.getExe' potrace "potrace"}"
++    "WWWDecodeDelegate=${lib.getExe curl}"
+     "--with-frozenpaths"
+     "--with-gcc-arch=generic"
+     (lib.withFeature librsvgSupport "rsvg")
+@@ -103,12 +106,17 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.withFeature ghostscriptSupport "gslib")
+     (lib.withFeature fftwSupport "fftw")
+   ]
++  ++ lib.optionals ghostscriptSupport [ "PSDelegate=${lib.getExe' ghostscript "gsx"}" ]
++  ++ lib.optionals librsvgSupport [ "RSVGDecodeDelegate=${lib.getExe librsvg}" ]
+   ++ lib.optionals stdenv.hostPlatform.isMinGW [
+     # due to libxml2 being without DLLs ATM
+     "--enable-static"
+     "--disable-shared"
+   ];
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [
+     pkg-config
+     libtool
