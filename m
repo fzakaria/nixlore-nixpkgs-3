@@ -1,24 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ivann" <ivann@0xf.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] koito: add known vulnerability CVE-2026-72591
-Date: Mon, 21 Dec 2026 19:56:00 +0000
-Message-ID: <605678@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] koito: add known vulnerability CVE-2026-72591
+Date: Mon, 21 Dec 2026 19:56:01 +0000
+Message-ID: <605678.patch.26c0fa408272@nixpkgs.nixlore.dev>
+In-Reply-To: <605678@nixpkgs.nixlore.dev>
+References: <605678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605678/commits/26c0fa408272f463ee2f7ee00f7d51c13df17691
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #602329.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit b3054452789289fc0da632e7eda0d5958df18b21)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605678
-base-commit: 4ca05df56b6685dff8a75a1e5ca4178264e70852
+ pkgs/by-name/ko/koito/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/ko/koito/package.nix b/pkgs/by-name/ko/koito/package.nix
+index fd1dc293ed3f..b362d1afb143 100644
+--- a/pkgs/by-name/ko/koito/package.nix
++++ b/pkgs/by-name/ko/koito/package.nix
+@@ -81,5 +81,6 @@ buildGoModule (finalAttrs: {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ iv-nn ];
+     mainProgram = "koito";
++    knownVulnerabilities = [ "CVE-2026-72591" ];
+   };
+ })
