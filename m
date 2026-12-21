@@ -1,12 +1,12 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.pynng: 0.8.1-unstable-2025-05-14 -> 0.9.0
-Date: Mon, 21 Dec 2026 22:05:17 +0000
-Message-ID: <605735.patch.ec5604af52d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.kicad-python: 0.5.0 -> 0.9.3
+Date: Mon, 21 Dec 2026 22:05:18 +0000
+Message-ID: <605735.patch.5e84568ad073@nixpkgs.nixlore.dev>
 In-Reply-To: <605735@nixpkgs.nixlore.dev>
 References: <605735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605735/commits/ec5604af52d58f07eb6f99eb4cb977705fd5d522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605735/commits/5e84568ad073e815a55592affbd94fa124dfa11b
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,74 +14,50 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Opus 5.6)
 ---
- .../python-modules/pynng/default.nix          | 31 ++++++++++++-------
- 1 file changed, 20 insertions(+), 11 deletions(-)
+ pkgs/development/python-modules/kicad-python/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pynng/default.nix b/pkgs/development/python-modules/pynng/default.nix
-index 32eb0344c278..1764afe0a37e 100644
---- a/pkgs/development/python-modules/pynng/default.nix
-+++ b/pkgs/development/python-modules/pynng/default.nix
-@@ -17,31 +17,33 @@ let
-   nng = fetchFromGitHub {
-     owner = "nanomsg";
-     repo = "nng";
--    tag = "v1.6.0";
--    hash = "sha256-Kq8QxPU6SiTk0Ev2IJoktSPjVOlAS4/e1PQvw2+e8UA=";
-+    tag = "v1.11";
-+    hash = "sha256-yH/iK/DuVff2qby/wk6jJ9Tsmxrl9eMrb9bOxCzvmdA=";
-   };
- 
-   mbedtls = fetchFromGitHub {
--    owner = "ARMmbed";
-+    owner = "Mbed-TLS";
-     repo = "mbedtls";
--    tag = "v3.5.1";
--    hash = "sha256-HxsHcGbSExp1aG5yMR/J3kPL4zqnmNoN5T5wfV3APaw=";
-+    # Upstream pins v3.6.3.1, which doesn't build with GCC 16; this is the
-+    # same LTS branch, at the patch release nixpkgs' own mbedtls is at.
-+    tag = "v3.6.7";
-+    hash = "sha256-t1ZPeFA3ftKaEIaXQ7RXZEsiOAYK4KSSm55SFr9g17A=";
-   };
- 
- in
--buildPythonPackage {
-+buildPythonPackage (finalAttrs: {
-   pname = "pynng";
--  version = "0.8.1-unstable-2025-05-14";
-+  version = "0.9.0";
+diff --git a/pkgs/development/python-modules/kicad-python/default.nix b/pkgs/development/python-modules/kicad-python/default.nix
+index 7ff7938917c2..cdce310ed0aa 100644
+--- a/pkgs/development/python-modules/kicad-python/default.nix
++++ b/pkgs/development/python-modules/kicad-python/default.nix
+@@ -5,6 +5,7 @@
+   poetry-core,
+   protoletariat,
+   mypy-protobuf_3_6,
++  jsonschema,
+   pkgs,
+   protobuf,
+   pynng,
+@@ -12,17 +13,18 @@
+   gitMinimal,
+   pythonOlder,
+   typing-extensions,
++  zstandard,
+ }:
+ buildPythonPackage (finalAttrs: {
+   pname = "kicad-python";
+-  version = "0.5.0";
++  version = "0.9.3";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "codypiersall";
-     repo = "pynng";
--    rev = "2179328f8a858bbb3e177f66ac132bde4a5aa859";
--    hash = "sha256-TxIVcqc+4bro+krc1AWgLdZKGGuQ2D6kybHnv5z1oHg=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-TX0MmMDuf2r+ZGFvXxC7PZKHC+ud/1f9/DWHFx/Rof0=";
+   src = fetchFromGitLab {
+     owner = "kicad/code";
+     repo = "kicad-python";
+     tag = finalAttrs.version;
+-    hash = "sha256-FIWTYBUauq4yUdnijjPgxaXynh/U03ppnLU8YVkKYHw=";
++    hash = "sha256-CwC2zXa5bx7lp+LAo7gDoj9xJWQ7mOC7bqelf9pU91k=";
+     fetchSubmodules = true;
    };
  
--  env.SETUPTOOLS_SCM_PRETEND_VERSION = "0.8.1";
-+  env.SETUPTOOLS_SCM_PRETEND_VERSION = finalAttrs.version;
- 
-   nativeBuildInputs = [
-     cmake
-@@ -53,6 +55,13 @@ buildPythonPackage {
-     setuptools-scm
+@@ -32,8 +34,10 @@ buildPythonPackage (finalAttrs: {
    ];
  
-+  # Upstream pins setuptools only to keep the deprecated license field
-+  # working on Python 3.8.
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail '"setuptools==75.3.2",' '"setuptools",'
-+  '';
-+
-   preBuild = ''
-     cp -r ${mbedtls} mbedtls
-     chmod -R +w mbedtls
-@@ -90,4 +99,4 @@ buildPythonPackage {
-     maintainers = with lib.maintainers; [ afermg ];
-     platforms = lib.platforms.all;
-   };
--}
-+})
+   dependencies = [
++    jsonschema
+     protobuf
+     pynng
++    zstandard
+   ]
+   ++ (lib.optional (pythonOlder "3.13") typing-extensions);
+ 
