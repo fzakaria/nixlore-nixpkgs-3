@@ -1,30 +1,26 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.spook: 5.12.0 -> 6.1.0
-Date: Mon, 21 Dec 2026 18:29:58 +0000
-Message-ID: <605311.c7922440512@nixpkgs.nixlore.dev>
-In-Reply-To: <605311@nixpkgs.nixlore.dev>
-References: <605311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jay: init modules and add myself as maintainers list
+Date: Mon, 21 Dec 2026 18:29:59 +0000
+Message-ID: <600167.r6446276999@nixpkgs.nixlore.dev>
+In-Reply-To: <600167@nixpkgs.nixlore.dev>
+References: <600167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605311#issuecomment-7922440512
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600167#pullrequestreview-6446276999
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Thanks for contributing to the documentation.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`70252cf`](https://github.com/Defelo/nixpkgs-review-gha/commit/70252cf3fdb7c0ac485577b7a7787bde729393f7))
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-Command: `nixpkgs-review pr 605311`
-Commit: [`83a6f13e99c65191e5d051e5d5458b0a3bd13a93`](https://github.com/NixOS/nixpkgs/commit/83a6f13e99c65191e5d051e5d5458b0a3bd13a93) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/83a6f13e99c65191e5d051e5d5458b0a3bd13a93..pull/605311/head))
-Merge: [`6eb21f3c0624f55f589175cffc94aec3b4f35f83`](https://github.com/NixOS/nixpkgs/commit/6eb21f3c0624f55f589175cffc94aec3b4f35f83)
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/50863688793/attempts/1
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- home-assistant-custom-components.spook
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
