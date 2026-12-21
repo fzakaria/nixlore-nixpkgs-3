@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] daisydisk: 4.34.2 -> 4.34.5
+Subject: Re: [PATCH 0/1] [Backport release-26.11] millennium: 3.6.3 -> 3.7.0
 Date: Mon, 21 Dec 2026 19:08:08 +0000
-Message-ID: <601460.c7923412950@nixpkgs.nixlore.dev>
-In-Reply-To: <601460@nixpkgs.nixlore.dev>
-References: <601460@nixpkgs.nixlore.dev>
+Message-ID: <605634.merged.1797880088@nixpkgs.nixlore.dev>
+In-Reply-To: <605634@nixpkgs.nixlore.dev>
+References: <605634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601460#issuecomment-7923412950
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605634
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8255
+Merged into release-26.11 as 68e1e90cce23b7df70c0006c31c704fbe4616e9d.
