@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postfix: add whitespace support for submission parameters
-Date: Mon, 21 Dec 2026 23:04:02 +0000
-Message-ID: <605285.rc5009193218@nixpkgs.nixlore.dev>
-In-Reply-To: <605285.rc5008756326@nixpkgs.nixlore.dev>
-References: <605285@nixpkgs.nixlore.dev> <605285.rc5008756326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faugus-launcher: gst-plugins-bad
+Date: Mon, 21 Dec 2026 23:04:58 +0000
+Message-ID: <605730.r6450117269@nixpkgs.nixlore.dev>
+In-Reply-To: <605730@nixpkgs.nixlore.dev>
+References: <605730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605285#discussion_r5009193218
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605730#pullrequestreview-6450117269
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
-> @@ -209,6 +209,31 @@ let
-> [...]
-> +              "\n"
-> +              "\r"
-> +            ]
-> +          then
-> +            "{ ${opt} = ${val} }"
-> +          else
-> +            "${opt}=${val}"
-> +        )
+Approved.
 
-I prefer keeping the module simple instead.
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
