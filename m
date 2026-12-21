@@ -1,33 +1,52 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] doc: update release notes for ocaml builder changes
-Date: Mon, 21 Dec 2026 14:41:45 +0000
-Message-ID: <605566.patch.17d963bd27c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] anders: do not redundantly set strictDeps, use finalAttrs
+Date: Mon, 21 Dec 2026 14:41:46 +0000
+Message-ID: <605566.patch.e2a7f215a42b@nixpkgs.nixlore.dev>
 In-Reply-To: <605566@nixpkgs.nixlore.dev>
 References: <605566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605566/commits/17d963bd27c863180c3eeb16e25cf2eab7bd8523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605566/commits/e2a7f215a42bd7551c48a7b1cf8dc8cde5b82b75
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221144145.rtAMcvrczcVxHjOiQbO1-tkdxYOMdkJujlfprXbUDVk@z>
+Message-ID: <20261221144146.VHhnrVEehFrg8AYhJ6gT4gPdJzzJl1PSvUHbrtzmPOc@z>
 
 ---
- doc/release-notes/rl-2705.section.md | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/an/anders/package.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index 9638d0ec3e0a..8da678f18eea 100644
---- a/doc/release-notes/rl-2705.section.md
-+++ b/doc/release-notes/rl-2705.section.md
-@@ -42,6 +42,9 @@
+diff --git a/pkgs/by-name/an/anders/package.nix b/pkgs/by-name/an/anders/package.nix
+index 8ee83c272cf4..18e06d3d3313 100644
+--- a/pkgs/by-name/an/anders/package.nix
++++ b/pkgs/by-name/an/anders/package.nix
+@@ -4,7 +4,7 @@
+   ocamlPackages,
+ }:
  
- - `renovate` has been updated to major version 45, which contains breaking changes. See the [upstream release notes](https://github.com/renovatebot/renovate/releases/tag/45.0.0).
+-ocamlPackages.buildDunePackage rec {
++ocamlPackages.buildDunePackage (finalAttrs: {
+   pname = "anders";
+   version = "5.0.0";
  
-+- `buildDunePackage`, `buildOasisPackage` and `buildTopkgPackage` now enable `__structuredAttrs`.
-+  `buildTopkgPackage` no longer allows `strictDeps = true;` to be overridden.
-+
- - `nitrotpm-tools` has been updated from 1.1.2 to 2.0.0, which contains several breaking changes:
-   - `nitro-tpm-attest` now needs the kernel resource manager `/dev/tpmrm0`, and `TPM_RESOURCE_MANAGER_DEVICE` sets its path.
-   - On kernels before 6.3, `nitro-tpm-attest` also needs `/dev/tpm0`, and `TPM_DEVICE` now only sets the path of this device.
+@@ -13,12 +13,10 @@ ocamlPackages.buildDunePackage rec {
+   src = fetchFromGitHub {
+     owner = "groupoid";
+     repo = "anders";
+-    tag = version;
++    tag = finalAttrs.version;
+     sha256 = "sha256-8T/+faVsmgghjxC4SkXQ5B6KDuhVO9NdwMvu7UDlk/0=";
+   };
+ 
+-  strictDeps = true;
+-
+   nativeBuildInputs = [ ocamlPackages.menhir ];
+   buildInputs = [ ocamlPackages.zarith ];
+ 
+@@ -29,4 +27,4 @@ ocamlPackages.buildDunePackage rec {
+     license = lib.licenses.isc;
+     maintainers = [ ];
+   };
+-}
++})
