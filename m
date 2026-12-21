@@ -1,92 +1,61 @@
-From: "Ian Getz" <7103964+iangetz@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linode-cli: 5.56.2 -> 5.72.0
-Date: Mon, 21 Dec 2026 01:44:34 +0000
-Message-ID: <605307.patch.dd66e57a7ece@nixpkgs.nixlore.dev>
-In-Reply-To: <605307@nixpkgs.nixlore.dev>
-References: <605307@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux_7_4: init at 7.4
+Date: Mon, 21 Dec 2026 01:46:01 +0000
+Message-ID: <605308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605307/commits/dd66e57a7ecea56b9daef6726406a720fc3b2fb5
-X-GitHub-Login: iangetz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605308
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version bump 5.56.2 to 5.72.0 and regenerated remove-update-check.patch
-against 5.72.0.
+Some things to consider:
 
-5.72.0 fails to bake against the old 4.176.0 spec due to a missing
-extension.
+1. We should wait until the tarball is actually released. The hash here is computed in the following way:
+```console
+```
+2. Consider the new Kconfig options:
+  - [FUSE_VDAX](https://github.com/torvalds/linux/blob/v7.4/fs/fuse/Kconfig#L43): renamed from FUSE_DAX, which was on by default while FUSE_VDAX is disabled by default
+  - [PNFS_BLOCK_LAYOUT](https://github.com/torvalds/linux/blob/v7.4/fs/nfs/Kconfig#L127): no longer part of PNFS_BLOCK and now defaults to off
+  - [BT_HCIBTUSB_QCOM](https://github.com/torvalds/linux/blob/v7.4/drivers/bluetooth/Kconfig#L93): new; bluetooth on Qualcomm QCC2072
+  - [LEDS_TRIGGERS_HW_CHANGED](https://github.com/torvalds/linux/blob/v7.4/drivers/leds/trigger/Kconfig#L12): not sure if we should enable this, we enable LEDS_BRIGHTNESS_HW_CHANGED
+  - [NET_9P_VSOCK](https://github.com/torvalds/linux/blob/v7.4/net/9p/Kconfig#L35): 9p over vsock
 
-Updated openapi.json to linode/linode-api-openapi at release-20261218
-and added pytimeparse as a dependency.
+## Things done
 
-Assisted-by: OpenCode (Claude Haiku 5.5)
-Changelog: https://github.com/linode/linode-cli/releases/tag/v5.72.0
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/li/linode-cli/package.nix              | 13 +++++++------
- .../by-name/li/linode-cli/remove-update-check.patch |  8 ++++----
- 2 files changed, 11 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/by-name/li/linode-cli/package.nix b/pkgs/by-name/li/linode-cli/package.nix
-index dfcc29871575..5a654b3ce309 100644
---- a/pkgs/by-name/li/linode-cli/package.nix
-+++ b/pkgs/by-name/li/linode-cli/package.nix
-@@ -8,12 +8,12 @@
- }:
- 
- let
--  hash = "sha256-QQxadKVEIh1PvD8FdYgJ/U1iyWdy6FvO+LUELQ70KKw=";
--  # specVersion taken from: https://www.linode.com/docs/api/openapi.yaml at `info.version`.
--  specVersion = "4.176.0";
--  specHash = "sha256-P1E8Ga5ckrsw/CX0kxFef5fe8/p/pDCLuleX9wR5l48=";
-+  hash = "sha256-+tRobdifpCKLHBgiuH53i1dX7puPjMd7EvuXklXOHiA=";
-+  # specTag taken from: https://github.com/linode/linode-api-openapi/releases, the spec's `info.version` is 4.229.1.
-+  specTag = "release-20261218";
-+  specHash = "sha256-d/+qDEcoSPEDtAFiOyApiQeXCyFZIYL8mnG4NtYzLKQ=";
-   spec = fetchurl {
--    url = "https://raw.githubusercontent.com/linode/linode-api-docs/v${specVersion}/openapi.yaml";
-+    url = "https://raw.githubusercontent.com/linode/linode-api-openapi/${specTag}/openapi.json";
-     hash = specHash;
-   };
- 
-@@ -21,7 +21,7 @@ in
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "linode-cli";
--  version = "5.56.2";
-+  version = "5.72.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-@@ -53,6 +53,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   dependencies = [
-     python3Packages.colorclass
-     python3Packages.linode-metadata
-+    python3Packages.pytimeparse
-     python3Packages.pyyaml
-     python3Packages.requests
-     python3Packages.rich
-diff --git a/pkgs/by-name/li/linode-cli/remove-update-check.patch b/pkgs/by-name/li/linode-cli/remove-update-check.patch
-index f26b30edf72d..d9c0b9e134dc 100644
---- a/pkgs/by-name/li/linode-cli/remove-update-check.patch
-+++ b/pkgs/by-name/li/linode-cli/remove-update-check.patch
-@@ -1,13 +1,13 @@
- diff --git a/linodecli/api_request.py b/linodecli/api_request.py
--index 4273aa6..3ada5c2 100644
-+index 89b922f..bcc8c42 100644
- --- a/linodecli/api_request.py
- +++ b/linodecli/api_request.py
--@@ -305,7 +305,7 @@ def _attempt_warn_old_version(ctx, result):
-+@@ -511,7 +511,7 @@
-                  file=sys.stderr,
-              )
--
-+ 
- -    if api_version_higher:
- +    if False:
-          # check to see if there is, in fact, a version to upgrade to.  If not, don't
-          # suggest an upgrade (since there's no package anyway)
--         new_version_exists = False
-\ No newline at end of file
-+         new_version_exists = False
+GitHub: https://github.com/NixOS/nixpkgs/pull/605308
+base-commit: e271bc1fecdff8ae29b76bbeaff565badf750ea0
