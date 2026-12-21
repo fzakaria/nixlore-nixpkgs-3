@@ -1,60 +1,56 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "Sam Estep" <sam@samestep.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] mister-companion: modernize
-Date: Mon, 21 Dec 2026 23:11:53 +0000
-Message-ID: <605757.patch.1c6a4a5ed89f@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] rocqPackages.MenhirLib: enable for Rocq 9.3
+Date: Mon, 21 Dec 2026 23:11:54 +0000
+Message-ID: <605757.patch.5b847f221bd8@nixpkgs.nixlore.dev>
 In-Reply-To: <605757@nixpkgs.nixlore.dev>
 References: <605757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605757/commits/1c6a4a5ed89f6fc850d65a55f44fd16c12a422de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605757/commits/5b847f221bd803eabe47766c03f5d661fb96915b
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Codex:gpt-6.2-sol
 ---
- pkgs/by-name/mi/mister-companion/package.nix | 20 +++++++-------------
- 1 file changed, 7 insertions(+), 13 deletions(-)
+ .../development/rocq-modules/MenhirLib/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mi/mister-companion/package.nix b/pkgs/by-name/mi/mister-companion/package.nix
-index f49a5c2dda5a..213956b3800b 100644
---- a/pkgs/by-name/mi/mister-companion/package.nix
-+++ b/pkgs/by-name/mi/mister-companion/package.nix
-@@ -91,13 +91,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     websocket-client
-   ];
- 
--  makeWrapperArgs = lib.optionals stdenv.hostPlatform.isLinux [
--    "--prefix"
--    "PATH"
--    ":"
--    (lib.makeBinPath [ libsecret ])
--  ];
--
-   installPhase = ''
-     runHook preInstall
- 
-@@ -114,16 +107,17 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   # Doesn't work
-   disabledTests = [ "test_private_repository_and_network_failure" ];
- 
--  dontWrapPythonPrograms = true;
-   dontWrapQtApps = true;
- 
--  preFixup = ''
--    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
--  '';
-+  qtWrapperArgs = lib.optionals stdenv.hostPlatform.isLinux [
-+    "--prefix"
-+    "PATH"
-+    ":"
-+    (lib.makeBinPath [ libsecret ])
-+  ];
- 
-   postFixup = ''
--    makeWrapper ${lib.getExe python3Packages.python} $out/bin/MiSTer-Companion \
--      "''${makeWrapperArgs[@]}" \
-+    makeQtWrapper ${lib.getExe python3Packages.python} $out/bin/MiSTer-Companion \
-       --prefix PYTHONPATH : ${python3Packages.makePythonPath finalAttrs.passthru.dependencies} \
-       --add-flags $out/share/mister-companion/main.py
-   '';
+diff --git a/pkgs/development/rocq-modules/MenhirLib/default.nix b/pkgs/development/rocq-modules/MenhirLib/default.nix
+index 6433b7813f45..b8fd46874f84 100644
+--- a/pkgs/development/rocq-modules/MenhirLib/default.nix
++++ b/pkgs/development/rocq-modules/MenhirLib/default.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   mkCoqDerivation,
++  fetchpatch,
+   coq,
+   stdlib,
+   version ? null,
+@@ -18,7 +19,7 @@ let
+       in
+       with lib.versions;
+       lib.switch coq.coq-version [
+-        (case (range "8.12" "9.2") "20260203")
++        (case (range "8.12" "9.3") "20260203")
+         (case (range "8.7" "8.11") "20200624")
+       ] null;
+     release = {
+@@ -47,5 +48,14 @@ MenhirLib.overrideAttrs (
+   if oldAttrs.version <= "20211230" then
+     { installPhase = "make TARGET=$out/lib/coq/${coq.coq-version}/user-contrib/MenhirLib install"; }
+   else
+-    { }
++    lib.optionalAttrs (coq.coq-version == "9.3" && oldAttrs.version == "20260203") {
++      patches = (oldAttrs.patches or [ ]) ++ [
++        # Rocq 9.3 requires Proof to precede tactics.
++        (fetchpatch {
++          name = "menhirlib-rocq-9.3.patch";
++          url = "https://gitlab.inria.fr/fpottier/menhir/-/commit/6dedce5de5df8f139c42326f3bd95e7a1c878674.patch";
++          hash = "sha256-S0IwSS91RfkaLDKjVtNjLg+KCpm8cbex6UbE6pkLwKw=";
++        })
++      ];
++    }
+ )
