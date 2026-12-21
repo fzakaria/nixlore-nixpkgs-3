@@ -1,27 +1,31 @@
-From: "Zocker1999NET" <Zocker1999NET@users.noreply.github.com>
+From: "mfairley" <mfairley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/paperless: restrict network access to Gotenberg & Tika
-Date: Mon, 21 Dec 2026 01:09:58 +0000
-Message-ID: <605296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildkite-cli: 3.54.2 -> 3.78.0
+Date: Mon, 21 Dec 2026 00:56:41 +0000
+Message-ID: <605288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605296
-X-GitHub-Login: Zocker1999NET
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605288
+X-GitHub-Login: mfairley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221010958.kzX1mIbyPdGEHFli5NZy7PG0uozJqxv77_jNYnhnFqM@z>
+Message-ID: <20261221005641.BKPZeOvuwLAsRxrQdKh2HsQnKf-AZXJke7_WwlNi2VA@z>
 
-Isolates Gotenberg & Tika as recommended by Paperless-NGX upstream, see https://github.com/paperless-ngx/paperless-ngx/commit/6e7154ef648359bc8d042dc5d2f4be31654f2b90, when having them configured by the paperless NixOS module. Isolation = prevent access to the Internet for those services & their dependencies (e.g. Chromium & LibreOffice).
+Update buildkite-cli from 3.54.2 -> 3.78.0 (supersedes #554507)
 
-I tested the changes not yet directly (excluding NixOS test), [through I have applied the same changes to my own Paperless instance soon](https://github.com/Zocker1999NET/server/commit/9f799dc58a87cb0d8cb5a4f9a473045a79b5db4a) (running NixOS 26.11). I decided for opening the PR now to allow others to review it more quickly.
+Add @mfairley to buildkite-cli maintainers
 
-As by-product, introduces new options for Gotenberg & Tika modules allowing direct users of these modules to apply the same isolation
+Fix tests introduced since 3.54.2 to run cleanly in the Nix sandbox:
+- Exclude .buildkite (contains CI release tests requiring mise, which go test ./... normally ignores).
+- Add python3 to nativeCheckInputs so the secret-migration bash test can run instead of being skipped.
+- Skip TestOperationsMatchSchema (scans the repo root for *.graphql and hits Nix's generated vendor/ directory).
+- Skip the new keyring credential-lock tests (they intentionally bypass HOME and read the OS account database home dir, which isn't a writable uid-owned directory in the Nix sandbox). 
 
-I'm unsure whether this needs a CHANGELOG entry, I let the maintainers decide that.
+Enable __structuredAttrs = true to align with current nixpkgs buildGoModule conventions.
 
-I suggest backporting those changes to NixOS 26.11.
+Diff: https://github.com/buildkite/cli/compare/v3.54.2...v3.78.0
 
-Pinging maintainers of Paperless module: @leona-ya @SuperSandro2000 @erikarvstedt @Atemu @ctheune
+Changelog: https://github.com/buildkite/cli/releases/tag/v3.78.0
 
 ## Things done
 
@@ -30,12 +34,12 @@ Pinging maintainers of Paperless module: @leona-ya @SuperSandro2000 @erikarvsted
 - Built on platform:
   - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -58,5 +62,5 @@ Pinging maintainers of Paperless module: @leona-ya @SuperSandro2000 @erikarvsted
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605296
-base-commit: 6466c3b1d5b60f73c15b878e217944a625ca9b91
+GitHub: https://github.com/NixOS/nixpkgs/pull/605288
+base-commit: 163af27aaa180fa02ef3febced81ae9e10a4db2d
