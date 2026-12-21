@@ -1,30 +1,48 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-lc: fix static cross compilation
-Date: Mon, 21 Dec 2026 18:15:34 +0000
-Message-ID: <604408.rc5005847939@nixpkgs.nixlore.dev>
-In-Reply-To: <604408.patch.f4843ed6677c@nixpkgs.nixlore.dev>
-References: <604408@nixpkgs.nixlore.dev> <604408.patch.f4843ed6677c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipatool: enable structuredAttrs
+Date: Mon, 21 Dec 2026 18:15:45 +0000
+Message-ID: <605272.c7922063790@nixpkgs.nixlore.dev>
+In-Reply-To: <605272@nixpkgs.nixlore.dev>
+References: <605272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604408#discussion_r5005847939
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605272#issuecomment-7922063790
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/aw/aws-lc/package.nix b/pkgs/by-name/aw/aws-lc/package.nix
-> @@ -115,7 +115,16 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -  preCheck = "export AWS_LC_NUM_TEST_WORKERS=$NIX_BUILD_CORES";
-> +  preCheck = ''
-> +    export AWS_LC_NUM_TEST_WORKERS=$NIX_BUILD_CORES
-> +  ''
-> +  # The static SSL test runner needs the system linker to resolve libc symbols.
-> +  +
-> +    lib.optionalString
-> +      (stdenv.hostPlatform.isStatic && stdenv.buildPlatform.canExecute stdenv.hostPlatform)
+## :white_check_mark: `nixpkgs-review` result
 
-```suggestion
-      stdenv.hostPlatform.isStatic
-```
-wait, i just realized, `canExecute` like this is implicit with checks anyway, so you can just drop this (and then get rid of the *horrid* nixfmt formatting here :D). it's documentation enough to have it in `preCheck` instead of globally, imo
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+
+Command: `nixpkgs-review pr 605272`
+Commit: [`920cbd234d7ba3d0fde62195298397127c43d4ae`](https://github.com/NixOS/nixpkgs/commit/920cbd234d7ba3d0fde62195298397127c43d4ae) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/920cbd234d7ba3d0fde62195298397127c43d4ae..pull/605272/head))
+Merge: [`2f2a74eba55c79b39e3e9dcc82fab0a21ccab0ed`](https://github.com/NixOS/nixpkgs/commit/2f2a74eba55c79b39e3e9dcc82fab0a21ccab0ed)
+
+Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/50865741066/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ipatool
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ipatool
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- ipatool
