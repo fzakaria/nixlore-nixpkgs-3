@@ -1,35 +1,55 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] ultimate-doom-builder: simplify src fetching with postCheckout
-Date: Mon, 21 Dec 2026 23:11:48 +0000
-Message-ID: <605757.patch.7efce8f7f216@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] vkd3d-proton: src: run git describe cleanly inside postCheckout
+Date: Mon, 21 Dec 2026 23:11:49 +0000
+Message-ID: <605757.patch.462700400d1c@nixpkgs.nixlore.dev>
 In-Reply-To: <605757@nixpkgs.nixlore.dev>
 References: <605757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605757/commits/7efce8f7f216d5652df3b4b1c24967058fe5ab5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605757/commits/462700400d1c5269293e0ced4efab819e330a917
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+git describe in postFetch with implicit leaveDotGit == false saw a dirty repo.
+It now sees a clean one in postCheckout, hence the output hash change.
 ---
- pkgs/by-name/ul/ultimate-doom-builder/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/vk/vkd3d-proton/sources.nix | 21 +++++++++------------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/ul/ultimate-doom-builder/package.nix b/pkgs/by-name/ul/ultimate-doom-builder/package.nix
-index e90574b75d89..2b452a0df57b 100644
---- a/pkgs/by-name/ul/ultimate-doom-builder/package.nix
-+++ b/pkgs/by-name/ul/ultimate-doom-builder/package.nix
-@@ -27,10 +27,10 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-6L8dND/QGK4j5rllO7RyErPDb4x04vAbIZC1BYJME9c=";
-     # The build embeds the commit count and short hash, which upstream reads from git
-     deepClone = true;
--    postFetch = ''
-+    leaveDotGit = false;
-+    postCheckout = ''
-       git -C "$out" rev-list --count HEAD > "$out/COMMIT_COUNT"
-       git -C "$out" rev-parse --short=7 HEAD > "$out/COMMIT_HASH"
--      rm -rf "$out/.git"
-     '';
-   };
- 
+diff --git a/pkgs/by-name/vk/vkd3d-proton/sources.nix b/pkgs/by-name/vk/vkd3d-proton/sources.nix
+index 3fe7a7ca8b35..0efa64527f0a 100644
+--- a/pkgs/by-name/vk/vkd3d-proton/sources.nix
++++ b/pkgs/by-name/vk/vkd3d-proton/sources.nix
+@@ -17,21 +17,18 @@
+           # More info at `checkout_ref` function in nix-prefetch-git.
+           # However, `.git` is a bit nondeterministic (and Git itself makes no
+           # guarantees whatsoever).
+-          # Then, in order to enhance reproducibility, what we will do here is:
+-          #
+-          # - Execute the desired Git commands;
+-          # - Save the obtained info into files;
+-          # - Remove `.git` afterwards.
+-          #
++          # Place these Git commands inside postCheckout and don't leave `.git`.
+           deepClone = true;
+-          postFetch = ''
+-            cd $out
++          fetchTags = true;
++          leaveDotGit = false;
++          postCheckout = ''
++            pushd $out
+             mkdir -p .nixpkgs-auxfiles/
+-            git describe --always --exclude='*' --abbrev=15 --dirty=0 > .nixpkgs-auxfiles/vkd3d_build
+-            git describe --always --tags --dirty=+ > .nixpkgs-auxfiles/vkd3d_version
+-            find $out -name .git -print0 | xargs -0 rm -fr
++            git describe --always --exclude='*' --abbrev=15 > .nixpkgs-auxfiles/vkd3d_build
++            git describe --always --tags > .nixpkgs-auxfiles/vkd3d_version
++            popd
+           '';
+-          hash = "sha256-4hhNPs5ZPSPO/Ctinunzz4SsNMVTEFW8jPLWrnHHMxA=";
++          hash = "sha256-BxuvMuV2ol92Z2QxYVLYUDfZtndjshIlZrMKgvK8flw=";
+         };
+       };
+     in
