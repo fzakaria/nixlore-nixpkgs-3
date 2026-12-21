@@ -1,17 +1,15 @@
-From: "karaolidis" <karaolidis@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linkwarden: add aarch64-linux support
-Date: Mon, 21 Dec 2026 13:24:58 +0000
-Message-ID: <605521.c7913501582@nixpkgs.nixlore.dev>
-In-Reply-To: <605521@nixpkgs.nixlore.dev>
-References: <605521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] komikku: 51.6.0 -> 51.7.0
+Date: Mon, 21 Dec 2026 13:25:08 +0000
+Message-ID: <605327.merged.1797859508@nixpkgs.nixlore.dev>
+In-Reply-To: <605327@nixpkgs.nixlore.dev>
+References: <605327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605521#issuecomment-7913501582
-X-GitHub-Login: karaolidis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605327
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't have an aarch machine, so you'll have to add yourself as a maintainer for that
-
-Added!
+Merged into release-26.11 as d2cd7390e480f5cf2927ab4b67a4059fc1943f88.
