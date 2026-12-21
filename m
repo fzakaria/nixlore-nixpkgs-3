@@ -1,36 +1,15 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/90] nixos/wrappers: move -static-pie comment out of Bash to Nix
-Date: Mon, 21 Dec 2026 11:51:06 +0000
-Message-ID: <605470.patch.9e9db8e7c8ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/90] nano: fix cross compilation (#607261)
+Date: Mon, 21 Dec 2026 11:51:07 +0000
+Message-ID: <605470.patch.644c9fba79eb@nixpkgs.nixlore.dev>
 In-Reply-To: <605470@nixpkgs.nixlore.dev>
 References: <605470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605470/commits/9e9db8e7c8ed5523149c92b20f23d7e5cb161ae8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605470/commits/644c9fba79ebb1e0decbe24cc9852ed94032f3e7
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/security/wrappers/wrapper.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/modules/security/wrappers/wrapper.nix b/nixos/modules/security/wrappers/wrapper.nix
-index 69b55e77fe0d..0b54579dc634 100644
---- a/nixos/modules/security/wrappers/wrapper.nix
-+++ b/nixos/modules/security/wrappers/wrapper.nix
-@@ -30,10 +30,10 @@ stdenv.mkDerivation {
-   );
-   dontStrip = debug;
-   installPhase =
-+    # Until something like https://github.com/NixOS/nixpkgs/pull/515233 is
-+    # done, hack in static-pie for ASLR. -static is typically appended to in
-+    # makeStaticBinaries adapter, so override it entirely.
-     lib.optionalString (stdenv.hostPlatform.isStatic) ''
--      # Until something like https://github.com/NixOS/nixpkgs/pull/515233 is done,
--      # hack in static-pie for ASLR. -static is typically appended to in makeStaticBinaries
--      # adapter, so override it entirely.
-       export NIX_CFLAGS_LINK="-static-pie"
-     ''
-     + ''
+[nixlore: commit 644c9fba79ebb1e0decbe24cc9852ed94032f3e7 is a merge and has no patch of its own.]
