@@ -1,40 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] libsecretspec-resolver: 0.21.1 -> 0.22.0
-Date: Mon, 21 Dec 2026 23:12:04 +0000
-Message-ID: <605757.patch.a2d3fb667b41@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] cel-go: 0.33.4 -> 0.33.5
+Date: Mon, 21 Dec 2026 23:12:05 +0000
+Message-ID: <605757.patch.562ae7489af0@nixpkgs.nixlore.dev>
 In-Reply-To: <605757@nixpkgs.nixlore.dev>
 References: <605757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605757/commits/a2d3fb667b4115ad8bef0efa007b1c3e0f99c886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605757/commits/562ae7489af066d04a01af5df5263d3e888f676f
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libsecretspec-resolver/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ce/cel-go/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/li/libsecretspec-resolver/package.nix b/pkgs/by-name/li/libsecretspec-resolver/package.nix
-index 17526ed556c1..775d6ee0afbd 100644
---- a/pkgs/by-name/li/libsecretspec-resolver/package.nix
-+++ b/pkgs/by-name/li/libsecretspec-resolver/package.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/by-name/ce/cel-go/package.nix b/pkgs/by-name/ce/cel-go/package.nix
+index ffe0bab84faf..c831eb18681e 100644
+--- a/pkgs/by-name/ce/cel-go/package.nix
++++ b/pkgs/by-name/ce/cel-go/package.nix
+@@ -6,18 +6,18 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libsecretspec-resolver";
--  version = "0.21.1";
-+  version = "0.22.0";
-   strictDeps = true;
-   __structuredAttrs = true;
+ buildGoModule (finalAttrs: {
+   pname = "cel-go";
+-  version = "0.33.4";
++  version = "0.33.5";
  
-@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "cachix";
-     repo = "secretspec";
+   src = fetchFromGitHub {
+     owner = "cel-expr";
+     repo = "cel-go";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-8OC1WS8VWTSwUJlT/qWx9CCPmO90G2OWJxEKZGUgXqM=";
-+    hash = "sha256-87nFqYWoIu9G5gdzIkH/AsrF/cHDk6O4KG3UvFzduXw=";
+-    hash = "sha256-dbUBqU3HXkPD/rTKheaaDc9vWqZsYJvuQwvAcraTBzg=";
++    hash = "sha256-R5lbjzqSuRGU+0SBazX3KLEF5OLT3I0LIgPT7I1AQd8=";
    };
  
-   cmakeDir = "../libsecretspec-resolver";
+   modRoot = "repl";
+ 
+-  vendorHash = "sha256-V0gXuZMjGZfk0ef7vZSjRxfgoNaXjWZzMktBk8+84+Q=";
++  vendorHash = "sha256-XiEaPw94GwMEwknCrU/znBwn0NYxWxB3DqektaC/uQM=";
+ 
+   subPackages = [
+     "main"
