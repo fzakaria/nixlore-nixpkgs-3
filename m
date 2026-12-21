@@ -1,74 +1,51 @@
-From: "MCSeekeri" <MCSeekeri@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geph: 5.9.1 -> 5.9.5, fix Darwin check phase
-Date: Mon, 21 Dec 2026 13:18:36 +0000
-Message-ID: <605508.c7913332693@nixpkgs.nixlore.dev>
-In-Reply-To: <605508@nixpkgs.nixlore.dev>
-References: <605508@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] bb, diod, masscan, pdns-recursor and 3 more: enable strictDeps and structuredAttrs
+Date: Mon, 21 Dec 2026 13:18:47 +0000
+Message-ID: <605529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605508#issuecomment-7913332693
-X-GitHub-Login: MCSeekeri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605529
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Supersedes #601013.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+## Things done
 
-Command: `nixpkgs-review pr 605508`
-Commit: [`0cbce6f14be51fe94fd7f0368ab37614d72f161c`](https://github.com/NixOS/nixpkgs/commit/0cbce6f14be51fe94fd7f0368ab37614d72f161c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0cbce6f14be51fe94fd7f0368ab37614d72f161c..pull/605508/head))
-Merge: [`63948cb97c7341e9ba3dc488b11d8992297db32a`](https://github.com/NixOS/nixpkgs/commit/63948cb97c7341e9ba3dc488b11d8992297db32a)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/MCSeekeri/nixpkgs-review-gha/actions/runs/50804166999/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://naomi.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    naomi.cachix.org-1:hxey2ZitN/9pXiP9hPiZfCI+jzd4jJiaTzJQZIfaj9o=
-  ' \
-  /nix/store/2kw23a6wf363s56jzz9yngnzaxbr8xsj-geph5-5.9.5 \
-  /nix/store/b9xinlpz35lq8fnw9hzh9r1wqr7m4q7f-gephgui-wry-5.9.4
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://naomi.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    naomi.cachix.org-1:hxey2ZitN/9pXiP9hPiZfCI+jzd4jJiaTzJQZIfaj9o=
-  ' \
-  /nix/store/hzdvlwqgrdppxi4ddvbkka0rv3ij668p-geph5-5.9.5 \
-  /nix/store/gvl0yfyw3ahflhiq6xhqafnkgdw4l7pi-gephgui-wry-5.9.4
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- geph
-- gephgui-wry
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- geph
-- gephgui-wry
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- geph
+GitHub: https://github.com/NixOS/nixpkgs/pull/605529
+base-commit: 537e4f88009495271aeac2009473f51193d65808
