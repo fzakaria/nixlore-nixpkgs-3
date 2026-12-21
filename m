@@ -1,61 +1,91 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_7_4: init at 7.4
-Date: Mon, 21 Dec 2026 01:46:01 +0000
-Message-ID: <605308@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_7_4: init at 7.4
+Date: Mon, 21 Dec 2026 01:46:02 +0000
+Message-ID: <605308.patch.7eb8d5a4c67b@nixpkgs.nixlore.dev>
+In-Reply-To: <605308@nixpkgs.nixlore.dev>
+References: <605308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605308/commits/7eb8d5a4c67b669eb552f08f14ce9bc943c51a94
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some things to consider:
-
-1. We should wait until the tarball is actually released. The hash here is computed in the following way:
-```console
-```
-2. Consider the new Kconfig options:
-  - [FUSE_VDAX](https://github.com/torvalds/linux/blob/v7.4/fs/fuse/Kconfig#L43): renamed from FUSE_DAX, which was on by default while FUSE_VDAX is disabled by default
-  - [PNFS_BLOCK_LAYOUT](https://github.com/torvalds/linux/blob/v7.4/fs/nfs/Kconfig#L127): no longer part of PNFS_BLOCK and now defaults to off
-  - [BT_HCIBTUSB_QCOM](https://github.com/torvalds/linux/blob/v7.4/drivers/bluetooth/Kconfig#L93): new; bluetooth on Qualcomm QCC2072
-  - [LEDS_TRIGGERS_HW_CHANGED](https://github.com/torvalds/linux/blob/v7.4/drivers/leds/trigger/Kconfig#L12): not sure if we should enable this, we enable LEDS_BRIGHTNESS_HW_CHANGED
-  - [NET_9P_VSOCK](https://github.com/torvalds/linux/blob/v7.4/net/9p/Kconfig#L35): 9p over vsock
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605308
-base-commit: e271bc1fecdff8ae29b76bbeaff565badf750ea0
+ pkgs/os-specific/linux/kernel/kernels-org.json |  5 +++++
+ pkgs/top-level/aliases.nix                     |  2 ++
+ pkgs/top-level/linux-kernels.nix               | 11 ++++++++++-
+ 3 files changed, 17 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index e01f43e2c8aa..a1ab3bbbdc82 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -28,5 +28,10 @@
+         "version": "7.3.10",
+         "hash": "sha256-QtDpenVz83e5jzcraaccTnVRyWlJN5FxNPB21JYQMKE=",
+         "lts": false
++    },
++    "7.4": {
++        "version": "7.4",
++        "hash": "sha256-WeSkSScQEgwru7QwiiMBN9QOXDrd/aZW70QxU/AsXbY=",
++        "lts": false
+     }
+ }
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 10e11d7d837e..69f6328ad368 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1697,6 +1697,7 @@ mapAliases {
+   linux_7_1 = linuxKernel.kernels.linux_7_1;
+   linux_7_2 = linuxKernel.kernels.linux_7_2;
+   linux_7_3 = linuxKernel.kernels.linux_7_3;
++  linux_7_4 = linuxKernel.kernels.linux_7_4;
+   linux_ham = throw "linux_ham has been removed in favour of the standard kernel packages"; # Added 2025-06-24
+   linux_hardened = throw "linux_hardened has been removed due to lack of maintenance"; # Added 2026-03-18
+   linux_latest-libre = throw "linux_latest_libre has been removed due to lack of maintenance"; # Added 2025-10-01
+@@ -1736,6 +1737,7 @@ mapAliases {
+   linuxPackages_7_1 = linuxKernel.packages.linux_7_1;
+   linuxPackages_7_2 = linuxKernel.packages.linux_7_2;
+   linuxPackages_7_3 = linuxKernel.packages.linux_7_3;
++  linuxPackages_7_4 = linuxKernel.packages.linux_7_4;
+   linuxPackages_ham = throw "linux_ham has been removed in favour of the standard kernel packages"; # Added 2025-06-24
+   linuxPackages_hardened = throw "linuxPackages_hardened has been removed due to lack of maintenance"; # Added 2026-03-18
+   linuxPackages_latest-libre = throw "linux_latest_libre has been removed due to lack of maintenance"; # Added 2025-10-01
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 447a32805225..3582561c40f5 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -84,6 +84,14 @@ in
+           ];
+         };
+ 
++        linux_7_4 = callPackage ../os-specific/linux/kernel/mainline.nix {
++          branch = "7.4";
++          kernelPatches = [
++            kernelPatches.bridge_stp_helper
++            kernelPatches.request_key_helper
++          ];
++        };
++
+         linux_testing =
+           let
+             testing = callPackage ../os-specific/linux/kernel/mainline.nix {
+@@ -625,6 +633,7 @@ in
+     linux_6_12 = recurseIntoAttrs (packagesFor kernels.linux_6_12);
+     linux_6_18 = recurseIntoAttrs (packagesFor kernels.linux_6_18);
+     linux_7_3 = recurseIntoAttrs (packagesFor kernels.linux_7_3);
++    linux_7_4 = recurseIntoAttrs (packagesFor kernels.linux_7_4);
+   }
+   // lib.optionalAttrs config.allowAliases {
+     linux_4_19 = throw "linux 4.19 was removed because it will reach its end of life within 24.11"; # Added 2024-09-21
+@@ -695,7 +704,7 @@ in
+   packageAliases = {
+     linux_default = packages.linux_6_18;
+     # Update this when adding the newest kernel major version!
+-    linux_latest = packages.linux_7_3;
++    linux_latest = packages.linux_7_4;
+   }
+   // lib.optionalAttrs config.allowAliases {
+     linux_mptcp = throw "'linux_mptcp' has been moved to https://github.com/teto/mptcp-flake";
