@@ -1,22 +1,29 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] qt6: fix cross for most modules
-Date: Sat, 28 Nov 2026 18:53:13 +0000
-Message-ID: <550761.c7244127694@nixpkgs.nixlore.dev>
-In-Reply-To: <550761@nixpkgs.nixlore.dev>
-References: <550761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stencila: init at 2.19.0
+Date: Mon, 21 Dec 2026 17:15:39 +0000
+Message-ID: <605578.rc5005089093@nixpkgs.nixlore.dev>
+In-Reply-To: <605578.patch.16122a2959fb@nixpkgs.nixlore.dev>
+References: <605578@nixpkgs.nixlore.dev> <605578.patch.16122a2959fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#issuecomment-7244127694
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605578#discussion_r5005089093
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261128185313.q3OScGDGMcwj4rqUu1zDGTLZEpalFfr5n1TWln6oS4Q@z>
 
-OK I see the objection is strong.. The most common cmake flag added here is:
+> diff --git a/pkgs/by-name/st/stencila/package.nix b/pkgs/by-name/st/stencila/package.nix
+> @@ -0,0 +1,140 @@
+> [...]
+> +  doCheck = false;
+> +
+> +  doInstallCheck = true;
+> +  installCheckPhase = ''
+> +    runHook preInstallCheck
+> +    HOME=$TMPDIR $out/bin/stencila --version
+> +    runHook postInstallCheck
+> +  '';
 
-```
-"-DQt6QuickTools_DIR=${pkgsBuildBuild.qt6.qtdeclarative}/lib/cmake/Qt6QuickTools"
-```
+Please use versionCheckHook with `versionCheckKeepEnvironment` here.
 
-And hence this suggests that cross compiling a Qt6 package that requires `qtdeclarative` will not work without a similar flag. I don't have the spoons now to check this, but I will put it in my TODO list - hopefully this week I will return with an answer. In the meantime, back to the draft state.
+Eg. https://github.com/NixOS/nixpkgs/blob/4fbf1fd3dde0c91ced7f13d3243099c5cd40f965/pkgs/by-name/te/testkube/package.nix#L32-L38
