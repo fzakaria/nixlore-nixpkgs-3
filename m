@@ -1,49 +1,40 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] telegram-bot-api: 10.3 -> 10.5
-Date: Mon, 21 Dec 2026 06:47:09 +0000
-Message-ID: <605363@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] telegram-bot-api: 10.3 -> 10.5
+Date: Mon, 21 Dec 2026 06:47:10 +0000
+Message-ID: <605363.patch.f315fdf980f6@nixpkgs.nixlore.dev>
+In-Reply-To: <605363@nixpkgs.nixlore.dev>
+References: <605363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605363/commits/f315fdf980f607ca7215439d868fd34585e3cf26
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605363
-base-commit: ff6e8e44fe8aeef391ffa99cb60140ebb52831d5
+ pkgs/by-name/te/telegram-bot-api/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/te/telegram-bot-api/package.nix b/pkgs/by-name/te/telegram-bot-api/package.nix
+index c975fbb11217..bc133e1f4a21 100644
+--- a/pkgs/by-name/te/telegram-bot-api/package.nix
++++ b/pkgs/by-name/te/telegram-bot-api/package.nix
+@@ -11,14 +11,14 @@
+ 
+ stdenv.mkDerivation {
+   pname = "telegram-bot-api";
+-  version = "10.3";
++  version = "10.5";
+ 
+   src = fetchFromGitHub {
+     owner = "tdlib";
+     repo = "telegram-bot-api";
+     # https://github.com/tdlib/telegram-bot-api/issues/783
+-    rev = "e3e9dd8e5b3d7ab8537cd5a10dc31d5ffa8f82d1";
+-    hash = "sha256-I3pCoAUgB2ilDLm4jRgIq32lyvAfvsfyhcEKEx7+6iQ";
++    rev = "5df614c91dab8662cfbb24a501ec89949fdcfebb";
++    hash = "sha256-QdqUCKBT6BuE2ssMvi58NcMb+m1uzsiGGHynsKDY3wE=";
+     fetchSubmodules = true;
+   };
+ 
