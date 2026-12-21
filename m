@@ -1,74 +1,58 @@
-From: "Victor Payno" <vpayno.oss@gmail.com>
+From: "ndenissov" <ndenissov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.openafs: sign kernel module
-Date: Tue, 22 Dec 2026 03:41:59 +0000
-Message-ID: <605838.patch.a943e0e462ff@nixpkgs.nixlore.dev>
-In-Reply-To: <605838@nixpkgs.nixlore.dev>
-References: <605838@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] cloud-hypervisor: 53.1 -> 55.0
+Date: Mon, 21 Dec 2026 05:41:17 +0000
+Message-ID: <605351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605838/commits/a943e0e462ff984a4b8ff4ae0c9107a107cabc9f
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605351
+X-GitHub-Login: ndenissov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221054117.rKJt2hgL9gBPYXdljl9L2v4g3wblCiez_khqVNu7MRg@z>
 
-- https://github.com/NixOS/nixpkgs/issues/575192
+Backport of #590877 (and earlier bump #574147 / #586917) to `release-26.05` to fix **GHSA-v7p5-939x-236r** (**CVE-2026-149223**), which currently breaks evaluation of `cloud-hypervisor` (and NixOS configs using `libvirtd`/`virtchd`) on `release-26.05` after #603035.
 
-- before PR:
+- Updates `cloud-hypervisor` from `53.1` to `55.0`
+- Removes `knownVulnerabilities` entry for `GHSA-v7p5-939x-236r`.
 
-```text
-./result
-└── lib
-    └── modules
-        └── 6.18.70
-            └── extra
-                └── openafs
-                    └── libafs.ko.xz
-```
+Changelog:
+- https://github.com/cloud-hypervisor/cloud-hypervisor/releases/tag/v54.0
+- https://github.com/cloud-hypervisor/cloud-hypervisor/releases/tag/v55.0
 
-- after PR:
+## Things done
 
-```text
-./result
-└── lib
-    └── modules
-        └── 6.18.70
-            └── extra
-                └── openafs
-                    ├── libafs.ko.cer
-                    └── libafs.ko.xz
-```
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`. (`cloud-hypervisor --version` -> `v55.0.0`, `versionCheckPhase` passed)
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/op/openafs/module.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/op/openafs/module.nix b/pkgs/by-name/op/openafs/module.nix
-index 9a27ad87cc77..7c99b8fa102e 100644
---- a/pkgs/by-name/op/openafs/module.nix
-+++ b/pkgs/by-name/op/openafs/module.nix
-@@ -12,6 +12,7 @@
-   libtool_2,
-   libkrb5,
-   nixosTests,
-+  kmodigest,
- }:
- 
- let
-@@ -37,6 +38,7 @@ stdenv.mkDerivation {
-     perl
-     which
-     bison
-+    kmodigest
-   ]
-   ++ kernel.moduleBuildDependencies;
- 
-@@ -64,7 +66,8 @@ stdenv.mkDerivation {
-   installPhase = ''
-     mkdir -p ${modDestDir}
-     cp src/libafs/MODLOAD-*/libafs-${kernel.modDirVersion}.* ${modDestDir}/libafs.ko
--    xz -f ${modDestDir}/libafs.ko
-+    kmodigest ${modDestDir}/libafs.ko
-+    xz ${modDestDir}/libafs.ko
-   '';
- 
-   passthru.tests = { inherit (nixosTests) openafs; };
+GitHub: https://github.com/NixOS/nixpkgs/pull/605351
+base-commit: d2459b10f99a84d4807eb2be29a0bb2ff2330323
