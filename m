@@ -1,29 +1,24 @@
-From: "mfairley" <mfairley@users.noreply.github.com>
+From: "Zocker1999NET" <Zocker1999NET@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fleet: 4.92.1 -> 5.0.1
-Date: Mon, 21 Dec 2026 00:56:44 +0000
-Message-ID: <605289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/paperless: restrict network access to Gotenberg & Tika
+Date: Mon, 21 Dec 2026 01:09:58 +0000
+Message-ID: <605296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605289
-X-GitHub-Login: mfairley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605296
+X-GitHub-Login: Zocker1999NET
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221005644.IVLueFYykjK4GBG5LcDLBBLho5ToE6vt2A5EhQq0nbE@z>
 
-Update fleet and fleetctl 4.92.1 -> 5.0.1. 
+Isolates Gotenberg & Tika as recommended by Paperless-NGX upstream, see https://github.com/paperless-ngx/paperless-ngx/commit/6e7154ef648359bc8d042dc5d2f4be31654f2b90, when having them configured by the paperless NixOS module. Isolation = prevent access to the Internet for those services & their dependencies (e.g. Chromium & LibreOffice).
 
-Add @mfairley as co-maintainer on fleet and fleetctl
+I tested the changes not yet directly (excluding NixOS test), through I have applied the same changes to my own Paperless instance starting now (running NixOS 26.11). I decided for opening the PR now to allow others to review it more quickly.
 
-Add passthru.updateScript (nix-update-script with --version-regex and --subpackage frontend) so @r-ryantm / maintainers/scripts/update.nix can automatically update src, vendorHash, and frontend.yarnOfflineCache together (generic auto-updates stopped working once frontend was added). Tested end-to-end with maintainers/scripts/update.nix.
+As by-product, introduces new options for Gotenberg & Tika modules allowing direct users of these modules to apply the same isolation
 
-Generate the osquery SQL parser before webpack (yarn generate:osquery-sql-parser in frontend's preBuild), which upstream now requires for frontend builds because the generated file is gitignored.
+I'm unsure whether this needs a CHANGELOG entry, I let the maintainers decide that.
 
-Enable __structuredAttrs = true and strictDeps = true to modernize both derivations
-
-Diff: https://github.com/fleetdm/fleet/compare/fleet-v4.92.1...fleet-v5.0.1
-
-Changelog: https://github.com/fleetdm/fleet/releases/tag/fleet-v5.0.1
+I suggest backporting those changes to NixOS 26.11.
 
 ## Things done
 
@@ -32,12 +27,12 @@ Changelog: https://github.com/fleetdm/fleet/releases/tag/fleet-v5.0.1
 - Built on platform:
   - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -60,5 +55,5 @@ Changelog: https://github.com/fleetdm/fleet/releases/tag/fleet-v5.0.1
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605289
-base-commit: 163af27aaa180fa02ef3febced81ae9e10a4db2d
+GitHub: https://github.com/NixOS/nixpkgs/pull/605296
+base-commit: 6466c3b1d5b60f73c15b878e217944a625ca9b91
