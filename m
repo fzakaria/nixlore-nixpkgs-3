@@ -1,141 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Zocker1999NET" <Zocker1999NET@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] blink-qt: 7.1.3 -> 7.4.0
-Date: Mon, 21 Dec 2026 09:03:08 +0000
-Message-ID: <605391.patch.f9dccfd0ecc7@nixpkgs.nixlore.dev>
-In-Reply-To: <605391@nixpkgs.nixlore.dev>
-References: <605391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/paperless: restrict network access to Gotenberg & Tika
+Date: Mon, 21 Dec 2026 08:51:25 +0000
+Message-ID: <605296.c7906746798@nixpkgs.nixlore.dev>
+In-Reply-To: <605296@nixpkgs.nixlore.dev>
+References: <605296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605391/commits/f9dccfd0ecc747cfa0e559c2af05275a34169d9c
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605296#issuecomment-7906746798
+X-GitHub-Login: Zocker1999NET
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221085125.oh17y5cYVOOvhYl-z4a706FQav_Hji8iRX2Kn6hlFKc@z>
 
-Assisted-By: `DeepSeek V4.1 Flash 1214`
----
- pkgs/by-name/bl/blink-qt/package.nix | 83 ++++++++++++++++++----------
- 1 file changed, 54 insertions(+), 29 deletions(-)
+Thx for the quick review, I will apply most of your suggestions quickly
 
-diff --git a/pkgs/by-name/bl/blink-qt/package.nix b/pkgs/by-name/bl/blink-qt/package.nix
-index 910020bf9da0..6c8c9c0bcbe8 100644
---- a/pkgs/by-name/bl/blink-qt/package.nix
-+++ b/pkgs/by-name/bl/blink-qt/package.nix
-@@ -4,23 +4,32 @@
-   fetchFromGitHub,
-   python3Packages,
-   qt6Packages,
-+  gst_all_1,
-+  gobject-introspection,
-+  libnice,
-   libvncserver,
-+  pipewire,
-   stdenv,
-+  wrapGAppsHook3,
- }:
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "blink-qt";
--  version = "7.1.3";
-+  version = "7.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "AGProjects";
-     repo = "blink-qt";
-     tag = finalAttrs.version;
--    hash = "sha256-cFfPSTCHhaZbf1Dy9nvWHd69P/pfZBjIKV1PcOSmQy4=";
-+    hash = "sha256-qDcxv1wsdYh5QwrB9Qt8s+vN+XRDD6wynWjap3/sGjk=";
-   };
- 
--  nativeBuildInputs = [ qt6Packages.wrapQtAppsHook ];
-+  nativeBuildInputs = [
-+    gobject-introspection
-+    qt6Packages.wrapQtAppsHook
-+    wrapGAppsHook3
-+  ];
- 
-   build-system = with python3Packages; [
-     cython_3_2
-@@ -30,39 +39,55 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   buildInputs = [
-     libvncserver
-     qt6Packages.qtbase
-+    qt6Packages.qtpositioning
-     qt6Packages.qtsvg
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    gst_all_1.gstreamer
-+    gst_all_1.gst-plugins-base
-+    gst_all_1.gst-plugins-good
-+    gst_all_1.gst-plugins-bad
-+    gst_all_1.gst-plugins-ugly
-+    gst_all_1.gst-libav
-+    libnice # libgstnice.so (nicesrc/nicesink)
-+    pipewire
-   ];
- 
--  dependencies =
--    with python3Packages;
--    [
--      dateutils
--      dnspython
--      google-auth-oauthlib
--      google-api-python-client
--      lxml
--      lxml-html-clean
--      python3-otr
--      pgpy
--      pyqt6
--      pyqt6-webengine
--      python3-application
--      python3-eventlib
--      python3-gnutls
--      python3-msrplib
--      python3-sipsimple
--      python3-xcaplib
--      sqlobject
--      standard-imghdr
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [
--      numpy
--    ];
-+  dependencies = with python3Packages; [
-+    dateutils
-+    dnspython
-+    google-auth-oauthlib
-+    google-api-python-client
-+    lxml
-+    lxml-html-clean
-+    numpy
-+    pgpy
-+    pygobject3
-+    pynacl
-+    pyqt6
-+    pyqt6-webengine
-+    python3-application
-+    python3-eventlib
-+    python3-gnutls
-+    python3-msrplib
-+    python3-sipsimple
-+    python3-xcaplib
-+    python3-otr
-+    requests
-+    segno
-+    sqlobject
-+    standard-imghdr
-+    zeroconf
-+  ];
- 
-   dontWrapQtApps = true;
-+  dontWrapGApps = true;
- 
-   preFixup = ''
--    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
-+    makeWrapperArgs+=(
-+      "''${qtWrapperArgs[@]}"
-+      "''${gappsWrapperArgs[@]}"
-+    )
-   '';
- 
-   postFixup = ''
+> I found out that we are on a super old version from 2025 with CVEs, so updating that is much more important.
+
+obviously that is indeed more important :sweat_smile: good that you catched that
+
+
+> It also has many other options to restrict how it uses internet, so this is more like a bit of feature creep that duplicates already existing upstream options. 
+
+I get the feature creep, but saying to Gotenberg to not connect to the internet & making systemd enforce that are IMO 2 different "features". The first gets you some security & sane error messages. The second gives security even when a vulnerability in Gotenberg is exploited to make Gotenberg ignore its setting. If Gotenberg has a global setting for the former which we could also inject on `.restrictNetwork = true`, then I would also do that, primarily to get the sane error messages. People who then want to have such a feature will most probably encounter `.restrictNetwork` and its full consequences.
+
+
+> So I think the best way forward here would probably be an extended configureTika description which mentions the code you can set to further restrict networking or we write it in the manual.
+
+I see what you mean, I added a short description to `services.paperless.configureTika` as well, linking to the other two options.
+
+Through I would assume 2 things:
+- as upstream configured the same in https://github.com/paperless-ngx/paperless-ngx/commit/6e7154ef648359bc8d042dc5d2f4be31654f2b90, those settings should not conflict with the intended usage in Paperless
+- having `services.paperless.configureTika = true;` implies IMO "I do not care about Gotenberg&Tika, as long as my Paperless works fine", so users which are then also using either Gotenberg/Tika not as Paperless intended are to expect breaking changes
+
+Thats also why I would backport them. IMO if a user does not want breaking changes to its custom Tika use case, then they should have `.configureTika = false;` and configure it manually.
+
+
+> I really want to avoid more custom code for the paperless and related modules as it is already challenging to support in its current form with eg the exporter which has been broken already for months before someone noticed. 😅
+
+I kinda get that, as adding that felt duplicated to what upstream did. But at least here it is due to the different deployment method in nixpkgs.
