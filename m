@@ -1,120 +1,20 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "71rd" <71rd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] git-mediawiki: init at 0-unstable-2026-01-27
-Date: Mon, 21 Dec 2026 10:41:23 +0000
-Message-ID: <605428.patch.3e70353d041b@nixpkgs.nixlore.dev>
-In-Reply-To: <605428@nixpkgs.nixlore.dev>
-References: <605428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] schildi-revenge: 26.10.26 -> 26.12.18
+Date: Mon, 21 Dec 2026 10:42:00 +0000
+Message-ID: <604259.r6438696199@nixpkgs.nixlore.dev>
+In-Reply-To: <604259@nixpkgs.nixlore.dev>
+References: <604259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605428/commits/3e70353d041be2660b39c583d661913f7a8c4cac
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604259#pullrequestreview-6438696199
+X-GitHub-Login: 71rd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: T3 Code (Claude Opus 5.5)
----
- pkgs/by-name/gi/git-mediawiki/package.nix | 94 +++++++++++++++++++++++
- 1 file changed, 94 insertions(+)
- create mode 100644 pkgs/by-name/gi/git-mediawiki/package.nix
+Approved.
 
-diff --git a/pkgs/by-name/gi/git-mediawiki/package.nix b/pkgs/by-name/gi/git-mediawiki/package.nix
-new file mode 100644
-index 000000000000..e3cc7eba27e3
---- /dev/null
-+++ b/pkgs/by-name/gi/git-mediawiki/package.nix
-@@ -0,0 +1,94 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  makeBinaryWrapper,
-+  perlPackages,
-+  git,
-+  nix-update-script,
-+}:
-+
-+let
-+  inherit (perlPackages) perl;
-+
-+  perlPath = perlPackages.makeFullPerlPath (
-+    with perlPackages;
-+    [
-+      DateTimeFormatISO8601
-+      HTMLTree
-+      LWP
-+      LWPProtocolHttps
-+      MediaWikiAPI
-+      URI
-+    ]
-+  );
-+in
-+stdenvNoCC.mkDerivation {
-+  pname = "git-mediawiki";
-+  version = "0-unstable-2026-01-27";
-+
-+  src = fetchFromGitHub {
-+    owner = "Git-Mediawiki";
-+    repo = "Git-Mediawiki";
-+    rev = "c493d54bb1504d2efc02372e37b2e66c3c6e5530";
-+    hash = "sha256-s4z1BOOeNTbDCukdi5VxjFIbfLBckT0zTuIuX9YPbJY=";
-+  };
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ makeBinaryWrapper ];
-+
-+  buildInputs = [ perl ];
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -D \
-+      --target-directory="$out/bin" \
-+      git-remote-mediawiki git-mw
-+    install -D --mode=644 \
-+      --target-directory="$out/${perl.libPrefix}/Git" \
-+      Git/Mediawiki.pm
-+    install -D --mode=644 \
-+      --target-directory="$out/share/doc/git-mediawiki" \
-+      README.md docs/*.md
-+
-+    runHook postInstall
-+  '';
-+
-+  postFixup = ''
-+    for program in git-remote-mediawiki git-mw; do
-+      wrapProgram "$out/bin/$program" \
-+        --prefix PERL5LIB : "${perlPath}" \
-+        --prefix PERL5LIB : "${git}/${perl.libPrefix}" \
-+        --prefix PERL5LIB : "$out/${perl.libPrefix}" \
-+        --suffix PATH : "${lib.makeBinPath [ git ]}"
-+    done
-+  '';
-+
-+  doInstallCheck = true;
-+
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    "$out/bin/git-mw" help | grep --fixed-strings "git mw commands are"
-+    { "$out/bin/git-remote-mediawiki" 2>&1 || true; } |
-+      grep --fixed-strings "was not called with a correct number of"
-+
-+    runHook postInstallCheck
-+  '';
-+
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
-+
-+  meta = {
-+    description = "Git remote helper for MediaWiki wikis";
-+    homepage = "https://github.com/Git-Mediawiki/Git-Mediawiki";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ yiyu ];
-+    mainProgram = "git-mw";
-+    platforms = lib.platforms.all;
-+  };
-+}
+builds, sends and receives messages
+lgtm
+
+Reviewed-by: 71rd <71rd@users.noreply.github.com>
