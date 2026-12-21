@@ -1,12 +1,12 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] asciidoctorj: enable strictDeps and structuredAttrs
-Date: Mon, 21 Dec 2026 14:06:44 +0000
-Message-ID: <605557.patch.12e4baa7fa04@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] micronaut: enable strictDeps and structuredAttrs
+Date: Mon, 21 Dec 2026 14:06:45 +0000
+Message-ID: <605557.patch.55b580230cd8@nixpkgs.nixlore.dev>
 In-Reply-To: <605557@nixpkgs.nixlore.dev>
 References: <605557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605557/commits/12e4baa7fa04f29947c3e900b07a883faf6a7175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605557/commits/55b580230cd8d317c793aac71cfdd9279be4d0f8
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,34 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: T3 Code (Claude Opus 5.5)
 ---
- pkgs/by-name/as/asciidoctorj/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/mi/micronaut/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/as/asciidoctorj/package.nix b/pkgs/by-name/as/asciidoctorj/package.nix
-index 71c270ba314e..cde883d0dc58 100644
---- a/pkgs/by-name/as/asciidoctorj/package.nix
-+++ b/pkgs/by-name/as/asciidoctorj/package.nix
+diff --git a/pkgs/by-name/mi/micronaut/package.nix b/pkgs/by-name/mi/micronaut/package.nix
+index 9c7f1a068ad5..38a9131889df 100644
+--- a/pkgs/by-name/mi/micronaut/package.nix
++++ b/pkgs/by-name/mi/micronaut/package.nix
 @@ -2,6 +2,7 @@
    lib,
    stdenv,
    fetchzip,
 +  bashNonInteractive,
-   jdk,
+   jdk25,
    makeWrapper,
- }:
-@@ -15,8 +16,15 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-LzmROgzHnUZaK6uKxMUoM9/3q1wmBDlU0THfOOdUgcY=";
+   installShellFiles,
+@@ -16,11 +17,17 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-Dkaevauxol3Xi6gPXQrGzzD5I8N5wJwhlxeMPGpr7TQ=";
    };
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   nativeBuildInputs = [ makeWrapper ];
+   nativeBuildInputs = [
+     makeWrapper
+     installShellFiles
+   ];
  
-+  buildInputs = [
-+    bashNonInteractive # Shebang of asciidoctorj
-+  ];
++  # Shebang of mn
++  buildInputs = [ bashNonInteractive ];
 +
    installPhase = ''
-     rm bin/asciidoctorj.bat
-     cp -r . $out
+     runHook preInstall
+     rm bin/mn.bat
