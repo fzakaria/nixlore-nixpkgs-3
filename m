@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] firefox-unwrapped: 162.0.1 -> 162.0.2
-Date: Mon, 21 Dec 2026 22:35:14 +0000
-Message-ID: <605660.merged.1797892514@nixpkgs.nixlore.dev>
-In-Reply-To: <605660@nixpkgs.nixlore.dev>
-References: <605660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfait: 1.2.1 -> 1.2.3
+Date: Mon, 21 Dec 2026 22:35:22 +0000
+Message-ID: <605746.closed.1797892522@nixpkgs.nixlore.dev>
+In-Reply-To: <605746@nixpkgs.nixlore.dev>
+References: <605746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605660
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605746
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 261fb4c58e27c90aeeb8fd8808c4ccff81246bd8.
+Closed without merging.
