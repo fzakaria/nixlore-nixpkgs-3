@@ -1,53 +1,53 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "TyceHerrman" <TyceHerrman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dasel: enable structuredAttrs
-Date: Mon, 21 Dec 2026 19:53:46 +0000
-Message-ID: <594796.c7924595236@nixpkgs.nixlore.dev>
-In-Reply-To: <594796@nixpkgs.nixlore.dev>
-References: <594796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghost-complete: 0.18.0 -> 0.19.1
+Date: Mon, 21 Dec 2026 19:54:01 +0000
+Message-ID: <605677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594796#issuecomment-7924595236
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605677
+X-GitHub-Login: TyceHerrman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Changelog: https://github.com/StanMarek/ghost-complete/blob/v0.19.1/CHANGELOG.md#0191---2026-10-03
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+Assisted-by: OpenAI Codex (GPT-6)
 
-Command: `nixpkgs-review pr 594796`
-Commit: [`7b53978a6d799602a4aaf96dbeba311146855b5a`](https://github.com/NixOS/nixpkgs/commit/7b53978a6d799602a4aaf96dbeba311146855b5a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7b53978a6d799602a4aaf96dbeba311146855b5a..pull/594796/head))
-Merge: [`30e7169a551f67eae607ee21f67acc67212bd76e`](https://github.com/NixOS/nixpkgs/commit/30e7169a551f67eae607ee21f67acc67212bd76e)
+## Things done
 
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/50866811525/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- convertx
-
-  :white_check_mark: 1 package built:
-
-- dasel
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- dasel
-- convertx
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- dasel
+GitHub: https://github.com/NixOS/nixpkgs/pull/605677
+base-commit: 7d353742f6317b904b7682502342bf175b9f9cb5
