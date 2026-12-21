@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "duckysocks22" <duckysocks22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] korrosync: init module
-Date: Mon, 21 Dec 2026 15:55:49 +0000
-Message-ID: <567635.c7918032325@nixpkgs.nixlore.dev>
-In-Reply-To: <567635@nixpkgs.nixlore.dev>
-References: <567635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] greenlight-stream: 2.4.2-unstable-2026-12-07 -> 2.4.2-unstable-2026-12-14
+Date: Mon, 21 Dec 2026 15:57:17 +0000
+Message-ID: <605249.c7918074288@nixpkgs.nixlore.dev>
+In-Reply-To: <605249@nixpkgs.nixlore.dev>
+References: <605249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567635#issuecomment-7918032325
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605249#issuecomment-7918074288
+X-GitHub-Login: duckysocks22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8253
+@NixOS/nixpkgs-merge-bot merge
