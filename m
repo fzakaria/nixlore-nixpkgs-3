@@ -1,51 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] ocamlPackages.buildTopkgPackage: enable structuredAttrs, force strictDeps, warn on redundant attrs
-Date: Mon, 21 Dec 2026 14:41:43 +0000
-Message-ID: <605566.patch.316706db0ce0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] ocamlPackages.buildOasisPackage: enable structuredAttrs
+Date: Mon, 21 Dec 2026 14:41:44 +0000
+Message-ID: <605566.patch.dece9fdc8987@nixpkgs.nixlore.dev>
 In-Reply-To: <605566@nixpkgs.nixlore.dev>
 References: <605566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605566/commits/316706db0ce0191c760699c8ea92c7a5e94cac2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605566/commits/dece9fdc89875aa5ab7caf5182f517323a96f446
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221144143.HK5cV9c8kP0dwjjGNwvroSfNG4lnllF7U5vQ2Exw3CA@z>
+Message-ID: <20261221144144.jKX-1x69mV6J9uodqrLv8HZexhIuvCjaiH8tCi4jdNA@z>
 
 ---
- pkgs/build-support/ocaml/topkg.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ pkgs/build-support/ocaml/oasis.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/build-support/ocaml/topkg.nix b/pkgs/build-support/ocaml/topkg.nix
-index 779b45fb4f33..9fc0b3b1131d 100644
---- a/pkgs/build-support/ocaml/topkg.nix
-+++ b/pkgs/build-support/ocaml/topkg.nix
-@@ -26,7 +26,7 @@ else
+diff --git a/pkgs/build-support/ocaml/oasis.nix b/pkgs/build-support/ocaml/oasis.nix
+index de8b7039e84e..cc3333d0ba47 100644
+--- a/pkgs/build-support/ocaml/oasis.nix
++++ b/pkgs/build-support/ocaml/oasis.nix
+@@ -37,6 +37,7 @@ stdenv.mkDerivation (
+     inherit dontStrip;
  
-       dontAddStaticConfigureFlags = true;
-       configurePlatforms = [ ];
--      strictDeps = true;
-+
-       inherit (topkg) buildPhase installPhase;
+     strictDeps = true;
++    __structuredAttrs = true;
  
-     }
-@@ -44,6 +44,18 @@ else
-       ++ nativeBuildInputs;
-       buildInputs = [ topkg ] ++ buildInputs;
- 
-+      __structuredAttrs =
-+        if args ? structuredAttrs then
-+          lib.warn "Explicitly setting `__structuredAttrs` for ocaml${ocaml.version}-${pname}-${version} via buildTopkgPackage has no effect" true
-+        else
-+          true;
-+
-+      strictDeps =
-+        if args ? strictDeps then
-+          lib.warn "Explicitly setting `strictDeps` for ocaml${ocaml.version}-${pname}-${version} via buildTopkgPackage has no effect" true
-+        else
-+          true;
-+
-       meta = (args.meta or { }) // {
-         platforms = args.meta.platforms or ocaml.meta.platforms;
-       };
+     buildPhase = ''
+       runHook preBuild
