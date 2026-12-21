@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gosec: 2.30.0 -> 2.31.0
-Date: Mon, 21 Dec 2026 14:43:20 +0000
-Message-ID: <605567.patch.519d16eebadf@nixpkgs.nixlore.dev>
-In-Reply-To: <605567@nixpkgs.nixlore.dev>
-References: <605567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knxd: 0.14.78 -> 0.20.1
+Date: Mon, 21 Dec 2026 14:43:52 +0000
+Message-ID: <605536.c7915903413@nixpkgs.nixlore.dev>
+In-Reply-To: <605536@nixpkgs.nixlore.dev>
+References: <605536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605567/commits/519d16eebadf296177d9f792f0b2b6feb1526554
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605536#issuecomment-7915903413
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gosec/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/gosec/package.nix b/pkgs/by-name/go/gosec/package.nix
-index bb5c3636f7d8..d0815622b071 100644
---- a/pkgs/by-name/go/gosec/package.nix
-+++ b/pkgs/by-name/go/gosec/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gosec";
--  version = "2.30.0";
-+  version = "2.31.0";
- 
-   src = fetchFromGitHub {
-     owner = "securego";
-     repo = "gosec";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-QoO+BdNFK3gPI4yES8hSGFwxAXLLj4QfBIAWxcR6HsE=";
-+    hash = "sha256-cxyupFg8ro21AAtNHf95thehfPPXqZb2evKv3DIkGyY=";
-   };
- 
--  vendorHash = "sha256-OI84VCRAkKsVB9AMmf1n20toBDhSL64By0pxssXqwwI=";
-+  vendorHash = "sha256-yE4RRuu7MFZWL0fRG8+TsOW65m+hF/R/3rG7v06jM70=";
- 
-   subPackages = [
-     "cmd/gosec"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 605536`
+Commit: `3547aeaf090392921df25a3ae62a2baa4bdc7d93`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- knxd
