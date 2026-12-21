@@ -1,46 +1,22 @@
 From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] strata: init at 1.5.0
-Date: Mon, 21 Dec 2026 12:13:54 +0000
-Message-ID: <570118.c7911629572@nixpkgs.nixlore.dev>
+Date: Mon, 21 Dec 2026 13:30:01 +0000
+Message-ID: <570118.c7913638185@nixpkgs.nixlore.dev>
 In-Reply-To: <570118@nixpkgs.nixlore.dev>
 References: <570118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570118#issuecomment-7911629572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570118#issuecomment-7913638185
 X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221121354.TlZ6b5V6QT6hofMQ8mLbiW7suigxQzZDG8KECoB7sX4@z>
+Message-ID: <20261221133001.N2R3QVMmbY6DB12jQFy5LOlEm2Fdf9T7auhIProfayo@z>
 
-## :white_check_mark: `nixpkgs-review` result
+> The PR now has the two commits you requested, and the changelog URL uses `finalAttrs.src.tag`. Is there anything else you’d like me to address before this can be merged? If the earlier requests are resolved, could you update your review on the current commit?
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+> Hi @sheeeng, sorry to bother you — I noticed CI on this PR is still stuck waiting for approval, and I'm guessing it might be because the old "Changes requested" review on `328e731` is still active. Both points are already addressed in `48e7d6d`, and your `nixpkgs-review` passed on both Linux arches. When you get a chance, could you dismiss or update that review (and approve CI to run)? Thanks!
 
-Command: `nixpkgs-review pr 570118`
-Commit: [`48e7d6d97625c1d33c058af664122656718037c7`](https://github.com/NixOS/nixpkgs/commit/48e7d6d97625c1d33c058af664122656718037c7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/48e7d6d97625c1d33c058af664122656718037c7..pull/570118/head))
-Merge: [`15ce3bb5bef2cc5360cadba5f87dc327d45ecc16`](https://github.com/NixOS/nixpkgs/commit/15ce3bb5bef2cc5360cadba5f87dc327d45ecc16)
+Sorry for the delayed response, @Shangshui0302! 🙇
 
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/50791743010/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- strata
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- strata
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Thank you! I see that it is resolved now. I don't know how to clear an obsolete "Changes requested" review after a force push. It shows resolved on that file now. Approving due to successful run of [nixpkgs-review](https://github.com/NixOS/nixpkgs/pull/570118#issuecomment-7911629572).
