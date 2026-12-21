@@ -1,51 +1,157 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] kicad-mcp-server: init at 2.10.0
-Date: Mon, 21 Dec 2026 22:05:15 +0000
-Message-ID: <605735@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] kicad-mcp-server: init at 2.10.0
+Date: Mon, 21 Dec 2026 22:05:23 +0000
+Message-ID: <605735.patch.56d14147450f@nixpkgs.nixlore.dev>
+In-Reply-To: <605735@nixpkgs.nixlore.dev>
+References: <605735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605735/commits/56d14147450f0ad229df9bdcf2d3fb5f305b11e1
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221220515.Vruu0LrKLmaWvy0eYzsv1ECrGIrMBtveaJR1ib53W8Q@z>
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605735
-base-commit: 422561622455428a44f9598562dceb1bdc3ddf9e
+ pkgs/by-name/ki/kicad-mcp-server/package.nix | 131 +++++++++++++++++++
+ 1 file changed, 131 insertions(+)
+ create mode 100644 pkgs/by-name/ki/kicad-mcp-server/package.nix
+
+diff --git a/pkgs/by-name/ki/kicad-mcp-server/package.nix b/pkgs/by-name/ki/kicad-mcp-server/package.nix
+new file mode 100644
+index 000000000000..7ad573a02cd0
+--- /dev/null
++++ b/pkgs/by-name/ki/kicad-mcp-server/package.nix
+@@ -0,0 +1,131 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchNpmDeps,
++  nodejs,
++  npmHooks,
++  makeWrapper,
++  python3,
++  kicad,
++  at-spi2-core,
++  gobject-introspection,
++  wrapGAppsNoGuiHook,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "kicad-mcp-server";
++  version = "2.10.0";
++
++  src = fetchFromGitHub {
++    owner = "mixelpixx";
++    repo = "KiCAD-MCP-Server";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-d8g/8MCHeLFMtqzls7ir3zyRxrah0/bxHoXDOv1NjnI=";
++  };
++
++  npmDeps = fetchNpmDeps {
++    inherit (finalAttrs) src;
++    hash = "sha256-8b8gPCN+t7Jt1Or4hGm7uTpoj1yTeDFfNrfL4aSCa/0=";
++  };
++
++  nativeBuildInputs = [
++    nodejs
++    npmHooks.npmConfigHook
++    makeWrapper
++    # Collects the typelib directories of buildInputs into GI_TYPELIB_PATH,
++    # which is what wrapGAppsNoGuiHook turns into gappsWrapperArgs.
++    gobject-introspection
++    wrapGAppsNoGuiHook
++  ];
++
++  buildInputs = [
++    # Only for the typelibs its AT-SPI backend reads KiCad's widget tree with.
++    at-spi2-core
++  ];
++
++  dontWrapGApps = true;
++
++  # Creating a project copies a schematic template out of the installation,
++  # and shutil.copy carries over its mode - read-only in the store - so the
++  # write that follows it fails. copyfile leaves the mode to the umask.
++  postPatch = ''
++    substituteInPlace python/commands/project.py \
++      --replace-fail \
++        'shutil.copy(template_sch_path, schematic_path)' \
++        'shutil.copyfile(template_sch_path, schematic_path)'
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    npm run build
++    npm prune --omit=dev
++
++    runHook postBuild
++  '';
++
++  # The server resolves its Python backend and its configuration relative to
++  # the directory holding dist/, and spawns the backend with $KICAD_PYTHON.
++  # That backend drives pcbnew itself rather than going through KiCad's own
++  # wrapper, so it needs the same library path variables: the stock library
++  # tables are written in terms of them, and its fallbacks are FHS paths.
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/lib/kicad-mcp-server
++    cp -r dist python config node_modules package.json $out/lib/kicad-mcp-server/
++
++    runHook postInstall
++  '';
++
++  # Wrapped here, not in installPhase, because wrapGAppsNoGuiHook only fills
++  # gappsWrapperArgs - the typelib path the AT-SPI backend needs - in preFixup.
++  postFixup = ''
++    makeWrapper ${lib.getExe nodejs} $out/bin/kicad-mcp-server \
++      "''${gappsWrapperArgs[@]}" \
++      --add-flags $out/lib/kicad-mcp-server/dist/index.js \
++      --set-default KICAD_PYTHON ${lib.getExe finalAttrs.passthru.pyInterpreter} \
++      --set-default KICAD10_FOOTPRINT_DIR ${kicad.libraries.footprints}/share/kicad/footprints \
++      --set-default KICAD10_SYMBOL_DIR ${kicad.libraries.symbols}/share/kicad/symbols \
++      --set-default KICAD10_3DMODEL_DIR ${kicad.libraries.packages3d}/share/kicad/3dmodels \
++      --set-default KICAD10_TEMPLATE_DIR ${kicad.template_dir} \
++      --prefix PATH : ${lib.makeBinPath [ kicad ]}
++  '';
++
++  passthru = {
++    pyPkgs =
++      ps: with ps; [
++        cairosvg
++        colorlog
++        # pcbnew, KiCad's own module, from `python3Packages.kicad`. The `ps.`
++        # is needed because `with` does not shadow this file's kicad
++        # argument - the top level application - which a bare kicad would
++        # resolve to instead.
++        ps.kicad
++        kicad-python
++        kicad-skip
++        pillow
++        pydantic
++        # The AT-SPI GUI driver reads KiCad's widget tree through gi
++        pygobject3
++        pymupdf
++        python-dotenv
++        requests
++        sexpdata
++      ];
++    pyInterpreter = python3.withPackages finalAttrs.passthru.pyPkgs;
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  meta = {
++    description = "MCP server driving KiCad's board and schematic editors for LLM-assisted PCB design";
++    homepage = "https://github.com/mixelpixx/KiCAD-MCP-Server";
++    changelog = "https://github.com/mixelpixx/KiCAD-MCP-Server/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    mainProgram = "kicad-mcp-server";
++    maintainers = with lib.maintainers; [ doronbehar ];
++  };
++})
