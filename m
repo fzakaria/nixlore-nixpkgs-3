@@ -1,39 +1,69 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ingo Reitz" <9l@9lo.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dms: 1.9.0 -> 1.9.1
-Date: Mon, 21 Dec 2026 02:32:26 +0000
-Message-ID: <605320.patch.8ec7c8d03779@nixpkgs.nixlore.dev>
-In-Reply-To: <605320@nixpkgs.nixlore.dev>
-References: <605320@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] clampazzo: init at 0.2.0-unstable-2026-12-11
+Date: Mon, 21 Dec 2026 02:28:44 +0000
+Message-ID: <605319.patch.a077e0a570e4@nixpkgs.nixlore.dev>
+In-Reply-To: <605319@nixpkgs.nixlore.dev>
+References: <605319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605320/commits/8ec7c8d037794f41a23597a85006a424c0a74c6f
-X-GitHub-Login: ilyagr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605319/commits/a077e0a570e42158c40c7122561a55510c00cacf
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 59c0e04f1b34bfa46f60d6a0b9cdca68105e55c8)
 ---
- pkgs/by-name/dm/dms/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/cl/clampazzo/package.nix | 44 +++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/cl/clampazzo/package.nix
 
-diff --git a/pkgs/by-name/dm/dms/package.nix b/pkgs/by-name/dm/dms/package.nix
-index fa1099653336..9e88ae116014 100644
---- a/pkgs/by-name/dm/dms/package.nix
-+++ b/pkgs/by-name/dm/dms/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "dms";
--  version = "1.9.0";
-+  version = "1.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "anacrolix";
-     repo = "dms";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-n7H83WL9Z3FB7hG+vncGyB2YL6Vp6n4C6PImnLLvuY0=";
-+    hash = "sha256-0VYpy1iFdUOPMCiSnpA/HWRy0kH30DG+dNWD/Lwi2b8=";
-   };
- 
-   vendorHash = "sha256-4UqPdHDej9KWhwaAsxr5989X6DkNimXbnhLvqgRgKhI=";
+diff --git a/pkgs/by-name/cl/clampazzo/package.nix b/pkgs/by-name/cl/clampazzo/package.nix
+new file mode 100644
+index 000000000000..f64e8a62df98
+--- /dev/null
++++ b/pkgs/by-name/cl/clampazzo/package.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  fetchpatch,
++  just,
++  rustPlatform,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "clampazzo";
++  version = "0.2.0-unstable-2026-12-11";
++
++  src = fetchFromGitLab {
++    owner = "nura";
++    repo = "clampazzo";
++    # TODO: use next tagged release
++    #tag = finalAttrs.version;
++    rev = "8b55655eb71ecd4ec2a5dfb95111f4a630d81e57";
++    hash = "sha256-lXYdXoxLq0aXuSKf3zHuXUm8OEUoAIyKJInm0eoUEus=";
++    domain = "gitlab.nura.eco";
++  };
++
++  cargoHash = "sha256-kzhB5QXoTdwrIAniJiupRKwCpgtCesqgy3M0+4rQsAg=";
++
++  nativeBuildInputs = [
++    just
++  ];
++
++  justFlags = [
++    "--set"
++    "prefix"
++    (placeholder "out")
++  ];
++
++  #passthru.updateScript = nix-update-script { };
++
++  meta = {
++    homepage = "https://gitlab.nura.eco/nura/clampazzo/";
++    description = "User daemon that tries to increase the responsiveness of the compositor, shell, and whichever app currently has focus.";
++    license = lib.licenses.gpl3Only;
++    maintainers = [ lib.maintainers.ninelore ];
++    platforms = lib.platforms.linux;
++  };
++})
