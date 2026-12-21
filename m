@@ -1,18 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex-acp: 2.9.0 -> 2.16.2
-Date: Fri, 18 Dec 2026 07:11:20 +0000
-Message-ID: <604082.c7833205439@nixpkgs.nixlore.dev>
-In-Reply-To: <604082@nixpkgs.nixlore.dev>
-References: <604082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sofka: 0.43.0 -> 0.44.1
+Date: Mon, 21 Dec 2026 17:10:47 +0000
+Message-ID: <600855.r6445015659@nixpkgs.nixlore.dev>
+In-Reply-To: <600855@nixpkgs.nixlore.dev>
+References: <600855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604082#issuecomment-7833205439
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600855#pullrequestreview-6445015659
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218071120.XVu2IeVpDHofd0rxIXpT-kZAKpDRaXu1UwOGdy9BOQI@z>
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8213
+Looks good. Thanks.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
