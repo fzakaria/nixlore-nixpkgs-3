@@ -1,69 +1,126 @@
-From: "swsammy" <swsammy@users.noreply.github.com>
+From: "swsammy" <g.0gn15@passmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libgit2_2: init at 2.0.0; nixVersions.git: 2.37pre20261202_edcb7373 -> 2.37pre20261220_2984107c
-Date: Mon, 21 Dec 2026 04:12:06 +0000
-Message-ID: <605333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libgit2_2: init at 2.0.0
+Date: Mon, 21 Dec 2026 04:12:07 +0000
+Message-ID: <605333.patch.7d7ed68be8bb@nixpkgs.nixlore.dev>
+In-Reply-To: <605333@nixpkgs.nixlore.dev>
+References: <605333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605333/commits/7d7ed68be8bb344254a67f1b2255cccef395a99b
 X-GitHub-Login: swsammy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Following https://github.com/NixOS/nix/pull/16997 (SHA-256 Git repository support) and https://github.com/NixOS/nix/pull/17056 (`libgit2` 2.0.0 support) landing on Nix `master`, this PR:
-
-1. **Adds `libgit2_2` at `2.0.0`** (`pkgs/by-name/li/libgit2_2/package.nix`, [v2.0.0 release](https://github.com/libgit2/libgit2/releases/tag/v2.0.0)) as a separate top-level attribute so existing `libgit2` (1.9.x) dependents do not break or rebuild.
-   - Drops the obsolete `withExperimentalSha256` option and `git2-experimental` header symlink (SHA-256 object format is standard in 2.0) and uses the updated CMake flags (`USE_REGEX=pcre2`, `USE_AUTH_NEGOTIATE`, `USE_COMPRESSION=zlib`).
-2. **Updates `nixVersions.git` (`nixComponents_git`)** from `2.37pre20261202_edcb7373` to `2.37pre20261220_2984107c` and wires `nixComponents_git` to `libgit2_2` via `overrideScope`.
-   - Adds version-gated compatibility for `>= 2.37pre20261220`:
-     - Builds the six `lib*-c` libraries with `-Ddefault_library=both` when `withPluginCAPI` is enabled (preserving `.override { withPluginCAPI = ... }` across all releases).
-     - Gates `libsodium` in `nix-util` to `< 2.37pre20261220`.
-     - Adds `python3` to `nix-store-tests.tests.run` `nativeBuildInputs` for `>= 2.37pre20261220`.
-   - Adds `libgit2_2.passthru.tests` covering `nixComponents_git` fetchers unit tests (and `nix-functional-tests` on native dynamic Unix builds).
-
-`libgit2` (`1.9.7`) and `nixVersions.{nix_2_34,nix_2_35,nix_2_36}` produce identical derivations with no rebuilds.
-
 Assisted-by: Antigravity (Gemini 4 Neon)
-
-cc @xokdvium
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-    - Verified `nix version --json` reports `libraries.libgit2 == "2.0.0"` and fetched a live GitHub SHA-256 repository (`github:xokdvium/test-sha256` and `builtins.fetchGit`) on both `x86_64-linux` and `aarch64-linux`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-    - Built and passed `libgit2_2` (`libgit2_tests`, independently verified on commit 1), `nixVersions.git` (all 5 unit test suites + `nix-functional-tests`: 236 Ok / 0 Fail on `x86_64-linux`, 237 Ok / 0 Fail on `aarch64-linux`, including `plugins:export-c-api` and `git-sha256` tests), and `libgit2_2.tests` (`nix-fetchers` and `nix-functional`) on both `x86_64-linux` and `aarch64-linux`.
-    - Verified `nixpkgs-vet`, `nixfmt --check`, zero derivation changes for `libgit2` and `nixVersions.nix_2_{34,35,36}`, `.override { withPluginCAPI = false; }` across all 6 C API libraries, and cross-evaluation (`pkgsCross.aarch64-multiplatform`).
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605333
-base-commit: 76c2e268928a78ab47a148f6838c518b222b8aa3
+ pkgs/by-name/li/libgit2_2/package.nix | 100 ++++++++++++++++++++++++++
+ 1 file changed, 100 insertions(+)
+ create mode 100644 pkgs/by-name/li/libgit2_2/package.nix
+
+diff --git a/pkgs/by-name/li/libgit2_2/package.nix b/pkgs/by-name/li/libgit2_2/package.nix
+new file mode 100644
+index 000000000000..f210099bcb01
+--- /dev/null
++++ b/pkgs/by-name/li/libgit2_2/package.nix
+@@ -0,0 +1,100 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  python3,
++  zlib,
++  libssh2,
++  openssl,
++  pcre2,
++  libiconv,
++  staticBuild ? stdenv.hostPlatform.isStatic,
++  llhttp,
++  withGssapi ? false,
++  krb5,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libgit2";
++  version = "2.0.0";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  outputs = [
++    "lib"
++    "dev"
++    "out"
++  ];
++
++  src = fetchFromGitHub {
++    owner = "libgit2";
++    repo = "libgit2";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-LnQBAxITKT6aJsRVVaO1e1MOrKoTuOkFcl605bcCWoc=";
++  };
++
++  cmakeFlags = [
++    "-DUSE_REGEX=pcre2"
++    "-DUSE_HTTP_PARSER=llhttp"
++    "-DUSE_SSH=ON"
++    "-DUSE_COMPRESSION=zlib"
++    (lib.cmakeBool "USE_AUTH_NEGOTIATE" withGssapi)
++    (lib.cmakeBool "BUILD_SHARED_LIBS" (!staticBuild))
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isWindows [
++    "-DDLLTOOL=${stdenv.cc.bintools.targetPrefix}dlltool"
++    # For ws2_32, referred to by a `*.pc` file
++    "-DCMAKE_LIBRARY_PATH=${stdenv.cc.libc}/lib"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isOpenBSD [
++    # openbsd headers fail with default c90
++    "-DCMAKE_C_STANDARD=99"
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    python3
++    pkg-config
++  ];
++
++  buildInputs = [
++    zlib
++    libssh2
++    openssl
++    pcre2
++    llhttp
++  ]
++  ++ lib.optional withGssapi krb5;
++
++  propagatedBuildInputs = lib.optional (!stdenv.hostPlatform.isLinux) libiconv;
++
++  doCheck = true;
++  checkPhase = ''
++    testArgs=(-v -xonline)
++
++    # slow
++    testArgs+=(-xclone::nonetwork::bad_urls)
++
++    # failed to set permissions on ...: Operation not permitted
++    testArgs+=(-xrepo::init::extended_1)
++    testArgs+=(-xrepo::template::extended_with_template_and_shared_mode)
++
++    (
++      set -x
++      ./libgit2_tests ''${testArgs[@]}
++    )
++  '';
++
++  meta = {
++    changelog = "https://github.com/libgit2/libgit2/releases/tag/${finalAttrs.src.tag}";
++    description = "Linkable library implementation of Git that you can use in your application";
++    mainProgram = "git2";
++    homepage = "https://libgit2.org/";
++    license = with lib.licenses; WITH gpl2Only gccException20;
++    platforms = lib.platforms.all;
++    maintainers = [ ];
++  };
++})
