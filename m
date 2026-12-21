@@ -1,59 +1,33 @@
-From: "DaVinci42" <DaVinci42@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linkerd: 2.14.9 -> 2.20
-Date: Mon, 21 Dec 2026 15:07:27 +0000
-Message-ID: <605576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/openssh: default to post-quantum key exchange and ECDSA host keys
+Date: Mon, 21 Dec 2026 15:10:24 +0000
+Message-ID: <602306.c7916698870@nixpkgs.nixlore.dev>
+In-Reply-To: <602306@nixpkgs.nixlore.dev>
+References: <602306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605576
-X-GitHub-Login: DaVinci42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602306#issuecomment-7916698870
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221150727.pToH2OkrLS5b9cmsn_7UWNNJAFMG8ZjTVAqdMz4cB6A@z>
 
-Resolves #605416
-Fix: https://nixpkgs-update-logs.nixos.org/linkerd/2026-12-15.log
-Changelog: https://linkerd.io/releases/
-Diff: https://github.com/linkerd/linkerd2/compare/stable-2.14.9...version-2.20
+Thanks everyone for your reviews, and sorry for my last message (my agent went wild 😵). I pushed some changes. Regarding your comments:
 
-Local verification on `aarch64-darwin`:
-- `./result/bin/linkerd version --client`: `Client version: version-2.20`
-- `nix-shell maintainers/scripts/update.nix --argstr package linkerd --argstr skip-prompt true`
+I agree with https://github.com/NixOS/nixpkgs/pull/602306#issuecomment-7895339426.
 
-## Things done
+I half-agree with https://github.com/NixOS/nixpkgs/pull/602306#issuecomment-7894662730. We can wait for OpenSSH to push a new release, or we can merge this safer alternative and, later, add yet another one. If, as suspected, ed25519 gets broken soon, still the mldsa44-ed25519 hybrid will provide a safer fallback than any non-PQC-only algorithm (because of the mldsa44 part). If a new OpenSSH release happens before NixOS 26.05, then indeed I'd remove mldsa44-ed25519 and replace it, so folks running stable NixOS only see a single change. However I'm open to waiting if that's what you still prefer.
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+> Related, btw: https://github.com/NixOS/nixpkgs/pull/598101
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+I changed that to a P-521 curve. It's a stronger default, so now that we add it, better do it right, don't you think?
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+As a side note, the `ssh-audit` module fails with:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/605576
-base-commit: b7fab90695cb7ca742787284b05345c3d627b51e
+> [fail] using elliptic curves that are suspected as being backdoored by the NSA
+
+However, that's no longer true:
+- https://www.johndcook.com/blog/2026/12/03/the-rehabilitation-of-a-curve/
+- https://github.com/jtesta/ssh-audit/commit/471930e1fb7f0d911e0033f9df28f3a4aee5854d
+
+It is already broken in master and it will be fixed automatically when a new release happens and lands in Nixpkgs. I guess the fix is out of scope from this PR.
