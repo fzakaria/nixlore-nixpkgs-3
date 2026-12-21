@@ -1,48 +1,51 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] mepo: enable strictDeps and structuredAttrs
-Date: Mon, 21 Dec 2026 13:31:31 +0000
-Message-ID: <605539.patch.816330441eb3@nixpkgs.nixlore.dev>
-In-Reply-To: <605539@nixpkgs.nixlore.dev>
-References: <605539@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] colordiff, debian-goodies, git-open, gitstatus and 3 more: enable strictDeps and structuredAttrs
+Date: Mon, 21 Dec 2026 13:34:35 +0000
+Message-ID: <605540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605539/commits/816330441eb3360664b6ef72cffc5ce51c2798c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605540
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: T3 Code (Claude Opus 5.5)
----
- pkgs/by-name/me/mepo/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Supersedes #601098.
 
-diff --git a/pkgs/by-name/me/mepo/package.nix b/pkgs/by-name/me/mepo/package.nix
-index d2fc9166a9ce..ba61ed75eda2 100644
---- a/pkgs/by-name/me/mepo/package.nix
-+++ b/pkgs/by-name/me/mepo/package.nix
-@@ -6,6 +6,7 @@
-   SDL2_gfx,
-   SDL2_image,
-   SDL2_ttf,
-+  bashNonInteractive,
-   busybox,
-   curl,
-   geoclue2-with-demo-agent,
-@@ -32,6 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-1NE8lADvcxWGi01kxYW2tCOhnVee+T76ITvwSj6M5DM=";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-   nativeBuildInputs = [
-     pkg-config
-     zig_0_14
-@@ -39,6 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    bashNonInteractive # Shebangs of mepo_*.sh scripts
-     curl
-     SDL2
-     SDL2_gfx
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605540
+base-commit: 537e4f88009495271aeac2009473f51193d65808
