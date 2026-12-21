@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dokieli: 0-unstable-2026-12-10 -> 0-unstable-2026-12-19
-Date: Mon, 21 Dec 2026 07:38:14 +0000
-Message-ID: <605265.c7905154273@nixpkgs.nixlore.dev>
-In-Reply-To: <605265@nixpkgs.nixlore.dev>
-References: <605265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: 1.28.0 -> 1.28.1
+Date: Mon, 21 Dec 2026 07:39:26 +0000
+Message-ID: <604742.merged.1797838766@nixpkgs.nixlore.dev>
+In-Reply-To: <604742@nixpkgs.nixlore.dev>
+References: <604742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605265#issuecomment-7905154273
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604742
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 9aa0ece4e13f4c62fa64f1f8be276222d43b1de8.
