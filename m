@@ -1,26 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pdzly" <Pdzly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/quad9: init
-Date: Mon, 21 Dec 2026 11:41:03 +0000
-Message-ID: <605461.r6439492964@nixpkgs.nixlore.dev>
-In-Reply-To: <605461@nixpkgs.nixlore.dev>
-References: <605461@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] clamui: init at 0.6.2-unstable-2026-12-21
+Date: Mon, 21 Dec 2026 11:41:13 +0000
+Message-ID: <605463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605461#pullrequestreview-6439492964
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605463
+X-GitHub-Login: Pdzly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+Adds [ClamUI](https://clamui.com) ([source](https://github.com/linx-systems/clamui)), a Tauri desktop interface for the ClamAV antivirus tools, and the `programs.clamui` NixOS module.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+The GUI is built with the store paths of its own privileged helper and polkit policy, so it only runs the helper from the same derivation. The module installs the package, enables polkit and the pkexec wrapper (default), and leaves ClamAV itself to `services.clamav`.
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+I am the upstream author and the maintainer. Upstream tracks this in linx-systems/clamui#652.
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+The package pins an upstream master commit (`0.6.2-unstable-2026-12-21`), because the Nix support landed after v0.6.2. I will switch to a release tag once upstream cuts one.
+
+`doCheck = false`: the upstream test suite calls host tools by FHS paths (`/usr/bin/chown` etc.), which the sandbox lacks. Upstream runs it in CI.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux (evaluates, not built)
+  - [ ] aarch64-darwin (not supported)
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`
+  - [ ] Ran `nixpkgs-review` on this PR.
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests]: `nixosTests.clamui`
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [NixOS Release Notes]
+  - [x] Module addition: when adding a new NixOS module.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605463
+base-commit: 1c6d74420af11040c7b3eb94865e1ef7ecc28049
