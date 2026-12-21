@@ -11,5 +11,6 @@ X-GitHub-Login: joe-saronic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221102724.okJMaWZBLI0DlkG3GqxOVEQgXVR_GV6eqkm2-dioGF0@z>
 
-@doronbehar I don't have access to a darwin machine for testing, but the update I just made should help.
+@doronbehar I don't have access to a darwin machine for testing, but the update I just made should help (`__darwinAllowLocalNetworking = true;`).
