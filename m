@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acli: 1.3.41-stable -> 1.3.42-stable
-Date: Mon, 21 Dec 2026 23:33:23 +0000
-Message-ID: <600639.c7930386455@nixpkgs.nixlore.dev>
-In-Reply-To: <600639@nixpkgs.nixlore.dev>
-References: <600639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codediff-watcher: 0.38.0 -> 0.52.0
+Date: Mon, 21 Dec 2026 23:33:24 +0000
+Message-ID: <601599.c7930386851@nixpkgs.nixlore.dev>
+In-Reply-To: <601599@nixpkgs.nixlore.dev>
+References: <601599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600639#issuecomment-7930386455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601599#issuecomment-7930386851
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
