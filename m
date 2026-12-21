@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_tika_2.9.3_=E2=86=92_4.1.0?=
+Subject: Re: [PATCH 0/1] [Backport release-26.11] gotenberg: 9.11.1 -> 9.16.0
 Date: Mon, 21 Dec 2026 03:33:49 +0000
-Message-ID: <575656.c7900683791@nixpkgs.nixlore.dev>
-In-Reply-To: <575656@nixpkgs.nixlore.dev>
-References: <575656@nixpkgs.nixlore.dev>
+Message-ID: <605221.merged.1797824029@nixpkgs.nixlore.dev>
+In-Reply-To: <605221@nixpkgs.nixlore.dev>
+References: <605221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575656#issuecomment-7900683791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605221
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can tell you why no one updated it in a while: updating manualMvnArtifacts is a pain 😅
+Merged into release-26.11 as f3715fad70aeb8a306e16c0d89bcb7b613296cde.
