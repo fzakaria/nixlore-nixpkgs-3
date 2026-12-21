@@ -1,49 +1,55 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] various: modernize
-Date: Mon, 21 Dec 2026 08:32:56 +0000
-Message-ID: <605385@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] mssql_jdbc: modernize
+Date: Mon, 21 Dec 2026 08:32:57 +0000
+Message-ID: <605385.patch.d7ae2f305a48@nixpkgs.nixlore.dev>
+In-Reply-To: <605385@nixpkgs.nixlore.dev>
+References: <605385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605385/commits/d7ae2f305a484c61bc5edf0bb99af8cebacf83c2
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605385
-base-commit: c784dfbe5930c39a500a50d37b2be8bbe888e1dd
+ pkgs/by-name/ms/mssql_jdbc/package.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ms/mssql_jdbc/package.nix b/pkgs/by-name/ms/mssql_jdbc/package.nix
+index 619b154fd9a2..5a539bb8f058 100644
+--- a/pkgs/by-name/ms/mssql_jdbc/package.nix
++++ b/pkgs/by-name/ms/mssql_jdbc/package.nix
+@@ -4,13 +4,16 @@
+   fetchurl,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "mssql-jdbc";
+   version = "13.6.2";
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   src = fetchurl {
+-    url = "https://github.com/Microsoft/mssql-jdbc/releases/download/v${version}/mssql-jdbc-${version}.jre8.jar";
+-    sha256 = "sha256-hOLrcTeK8muu5FfLPHXxLSJ4x2mOqX8ELgzDUX4jQOs=";
++    url = "https://github.com/Microsoft/mssql-jdbc/releases/download/v${finalAttrs.version}/mssql-jdbc-${finalAttrs.version}.jre8.jar";
++    hash = "sha256-hOLrcTeK8muu5FfLPHXxLSJ4x2mOqX8ELgzDUX4jQOs=";
+   };
+ 
+   dontUnpack = true;
+@@ -25,8 +28,10 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = {
++    description = "Microsoft JDBC Driver for SQL Server";
++    homepage = "https://github.com/Microsoft/mssql-jdbc";
+     sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
+     platforms = lib.platforms.unix;
+     license = lib.licenses.mit;
+   };
+-}
++})
