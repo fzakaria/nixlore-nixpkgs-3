@@ -1,27 +1,15 @@
 From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/cleanuparr: init
-Date: Mon, 21 Dec 2026 15:11:24 +0000
-Message-ID: <593588.rc5003293725@nixpkgs.nixlore.dev>
-In-Reply-To: <593588.patch.e8b768cc4753@nixpkgs.nixlore.dev>
-References: <593588@nixpkgs.nixlore.dev> <593588.patch.e8b768cc4753@nixpkgs.nixlore.dev>
+Date: Mon, 21 Dec 2026 15:13:31 +0000
+Message-ID: <593588.r6442513967@nixpkgs.nixlore.dev>
+In-Reply-To: <593588@nixpkgs.nixlore.dev>
+References: <593588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593588#discussion_r5003293725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593588#pullrequestreview-6442513967
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/cleanuparr.nix b/nixos/modules/services/misc/cleanuparr.nix
-> @@ -0,0 +1,293 @@
-> [...]
-> +
-> +        NoNewPrivileges = true;
-> +        PrivateTmp = true;
-> +        ProtectSystem = "strict";
-> +        ProtectHome = true;
-> +        ReadWritePaths = [
-> +          cfg.settings.CLEANUPARR_CONFIG_PATH
-> +          cfg.settings.CLEANUPARR_LOGS_PATH
-
-not really necessary in the default case but I guess it doesn't hurt either
+Ok I think this is the final pass, thanks for sticking with me on this. If you want to put data dir back as you may have a strong preference for it I won't block it, just more my preference. Anything you feel strong only please push back!
