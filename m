@@ -1,49 +1,63 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iroh-doctor: init at 0.101.0
-Date: Mon, 21 Dec 2026 11:24:34 +0000
-Message-ID: <605453@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iroh-doctor: init at 0.101.0
+Date: Mon, 21 Dec 2026 11:24:35 +0000
+Message-ID: <605453.patch.b1752fdd6323@nixpkgs.nixlore.dev>
+In-Reply-To: <605453@nixpkgs.nixlore.dev>
+References: <605453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605453/commits/b1752fdd6323384b4dd86e5537de859be58151ce
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes #443876.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ir/iroh-doctor/package.nix | 38 +++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/ir/iroh-doctor/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/605453
-base-commit: 13c068f9288fc03384bbfc5f3cefc294b39fd8b9
+diff --git a/pkgs/by-name/ir/iroh-doctor/package.nix b/pkgs/by-name/ir/iroh-doctor/package.nix
+new file mode 100644
+index 000000000000..9d9c92ebbef1
+--- /dev/null
++++ b/pkgs/by-name/ir/iroh-doctor/package.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "iroh-doctor";
++  version = "0.101.0";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "n0-computer";
++    repo = "iroh-doctor";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-bLOptu5Gw9bf0PIZ+9VImdclQJfezyW9FYDba3NMoIo=";
++  };
++
++  cargoHash = "sha256-iP5QOjv6YZWuXZJm+h94kNFIi9K1OH40+KdXsajxbU4=";
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Tool for testing iroh connectivity";
++    homepage = "https://github.com/n0-computer/iroh-doctor";
++    license = with lib.licenses; [
++      asl20 # OR
++      mit
++    ];
++    maintainers = with lib.maintainers; [ yiyu ];
++    mainProgram = "iroh-doctor";
++  };
++})
