@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxcrypt: fix shared library build on OpenBSD
-Date: Mon, 21 Dec 2026 09:23:59 +0000
-Message-ID: <605358.merged.1797845039@nixpkgs.nixlore.dev>
-In-Reply-To: <605358@nixpkgs.nixlore.dev>
-References: <605358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatbuffers: enable strictDeps, __structuredAttrs, modernize
+Date: Mon, 21 Dec 2026 09:24:13 +0000
+Message-ID: <595444.merged.1797845053@nixpkgs.nixlore.dev>
+In-Reply-To: <595444@nixpkgs.nixlore.dev>
+References: <595444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605358
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595444
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b2027bac5768ce7a037d084bd60f5075a2cb862.
+Merged into staging as d3b65c19544d16a120abf7f32d45e011c8d34495.
