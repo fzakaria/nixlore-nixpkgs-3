@@ -1,48 +1,47 @@
-From: "gs-101" <gs-101@users.noreply.github.com>
+From: "Golbinex" <Golbinex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/zotero-translation-server: init module
-Date: Mon, 21 Dec 2026 20:31:25 +0000
-Message-ID: <605698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fdroidserver: Fix building with build server VM
+Date: Mon, 21 Dec 2026 21:01:27 +0000
+Message-ID: <605711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605698
-X-GitHub-Login: gs-101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605711
+X-GitHub-Login: Golbinex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221203125.vYSZ20pzaYFkTB0UD3wPRNPNPvlEx6K0lC1YSVhjv04@z>
+Message-ID: <20261221210127.GIgoJBQ9TE6qySmTVRkd5sCmYzFO671TBbDi7ywFq40@z>
 
-This PR adds a NixOS module for [zotero-translation-server](https://github.com/zotero/translation-server).
+Currently building an app with build server VM fails for two reasons:
 
-The reason for this that I was getting tired of Zotero on my configuration. It's way too havey for what I want it for now, which is spewing BibLaTeX for everything that I pass to it. I have a home server now, so one way of replacing it is hosting the translation server and making requests to it:
-```bash
-# URL.
-xh -b --raw 'https://github.com/quarto-dev/quarto-cli' https://cite.gs-101.dev/web single==1 Content-Type:text/plain | xh -b https://cite.gs-101.dev/export format==biblatex
+- VM executes `fdroid.py` which is not present in the package
+- `build.py` executes `git rev-parse HEAD` to get head commit hash for setting `fdroidserverid` which fails because the package has no git data
 
-# ISBN.
-xh -b --raw '978-85-430-0478-5' https://cite.gs-101.dev/search Content-Type:text/plain | xh -b https://cite.gs-101.dev/export format==biblatex
-```
-I also had to update the package so it doesn't break with Node 24:
+This PR fixes it with following changes:
 
-https://github.com/zotero/translation-server/compare/cf96d57f4e2af66fee7df9bad00681b3f4ac7d77...dc641b4e03bd0ac9060ece42e4b823301475afbd
+- Copy `fdroid.py` from `src` so `build.py` can parse it to the VM
+- Include head commit hash directly so `build.py` doesn't have to use git at all
+
+### LLM disclosure
+LLM was used for troubleshooting and suggesting fixes. Building was tested and confirmed working with this PR.
 
 ## Things done
 
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [X] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [X] [Package tests] at `passthru.tests`.
-  - [X] [NixOS tests] in [nixos/tests].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
-  - [X] Module addition: when adding a new NixOS module.
+  - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
@@ -60,5 +59,5 @@ https://github.com/zotero/translation-server/compare/cf96d57f4e2af66fee7df9bad00
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605698
-base-commit: e3525b35695bed1a44075bf32cb6a9cbfc4cdff9
+GitHub: https://github.com/NixOS/nixpkgs/pull/605711
+base-commit: 0308fc3442809dea35938fc1e3b6956bc854f33c
