@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_git: 24.0.0-unstable-2026-12-06 -> 24.0.0-unstable-2026-12-20
-Date: Mon, 21 Dec 2026 21:30:22 +0000
-Message-ID: <602172.c7927223594@nixpkgs.nixlore.dev>
-In-Reply-To: <602172@nixpkgs.nixlore.dev>
-References: <602172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] cliproxyapi: 8.1.32 -> 8.1.35
+Date: Mon, 21 Dec 2026 21:30:35 +0000
+Message-ID: <605712.merged.1797888635@nixpkgs.nixlore.dev>
+In-Reply-To: <605712@nixpkgs.nixlore.dev>
+References: <605712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602172#issuecomment-7927223594
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605712
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It builds for me, I always build it before pushing.
+Merged into release-26.11 as a0664e0c31a2c66d0a50a59fdd459c7e6a679663.
