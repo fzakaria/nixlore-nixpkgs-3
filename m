@@ -1,32 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] teyjus: do not redundantly set strictDeps
-Date: Mon, 21 Dec 2026 14:41:51 +0000
-Message-ID: <605566.patch.49fa3585a7cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] ocamlPackages.ocaml-solo5.tests: do not redundantly set structuredAttrs
+Date: Mon, 21 Dec 2026 14:41:52 +0000
+Message-ID: <605566.patch.ad3594902c45@nixpkgs.nixlore.dev>
 In-Reply-To: <605566@nixpkgs.nixlore.dev>
 References: <605566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605566/commits/49fa3585a7cdf0370e64cc3e659fce837f8660ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605566/commits/ad3594902c4545a9fa6187624982f99a43417ded
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221144151.CrAobFklF1bvhfD3xC0ckpop_aWBIHAUg8walN8nmTE@z>
 
 ---
- pkgs/by-name/te/teyjus/package.nix | 2 --
+ pkgs/development/ocaml-modules/ocaml-solo5/default.nix | 2 --
  1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/te/teyjus/package.nix b/pkgs/by-name/te/teyjus/package.nix
-index cd9b6a863cbc..4282b1e17af4 100644
---- a/pkgs/by-name/te/teyjus/package.nix
-+++ b/pkgs/by-name/te/teyjus/package.nix
-@@ -22,8 +22,6 @@ in
-     hash = "sha256-N4XKDd0NFr501PYUdb7PM2sWh0uD1/SUFXoMr10f064=";
-   };
+diff --git a/pkgs/development/ocaml-modules/ocaml-solo5/default.nix b/pkgs/development/ocaml-modules/ocaml-solo5/default.nix
+index 9cdc8112a426..44ab479875a1 100644
+--- a/pkgs/development/ocaml-modules/ocaml-solo5/default.nix
++++ b/pkgs/development/ocaml-modules/ocaml-solo5/default.nix
+@@ -113,8 +113,6 @@ stdenv.mkDerivation (finalAttrs: {
+               inherit (finalAttrs) version src;
+               sourceRoot = "${finalAttrs.src.name}/example";
  
--  strictDeps = true;
+-              __structuredAttrs = true;
 -
-   nativeBuildInputs = [
-     flex
-     bison
+               nativeBuildInputs = [ finalAttrs.finalPackage ];
+ 
+               buildInputs = [ fmt ];
