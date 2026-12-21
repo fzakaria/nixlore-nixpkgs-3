@@ -1,53 +1,57 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libnbd: enable strictDeps, structuredAttrs, modernize
-Date: Mon, 21 Dec 2026 12:48:19 +0000
-Message-ID: <605509@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libnbd: enable strictDeps
+Date: Mon, 21 Dec 2026 12:48:20 +0000
+Message-ID: <605509.patch.d9548d16d18f@nixpkgs.nixlore.dev>
+In-Reply-To: <605509@nixpkgs.nixlore.dev>
+References: <605509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605509/commits/d9548d16d18feef8e18781d91d9b1912a0e44862
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Preparation for preparation: https://github.com/NixOS/nixpkgs/pull/604836
-
-No change in CA hash of the output, also tested with `libnbd.override { buildPythonBindings = true; buildOcamlBindings = true; }`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605509
-base-commit: 5f055ebc83bd77114c9dca3ae305cb7d57324b5d
+ pkgs/by-name/li/libnbd/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/li/libnbd/package.nix b/pkgs/by-name/li/libnbd/package.nix
+index 4dcb431a6b8b..22b37653cf3f 100644
+--- a/pkgs/by-name/li/libnbd/package.nix
++++ b/pkgs/by-name/li/libnbd/package.nix
+@@ -5,6 +5,7 @@
+   bash-completion,
+   pkg-config,
+   perl,
++  bashNonInteractive,
+   buildPythonBindings ? false,
+   buildOcamlBindings ? false,
+   disableFuse ? stdenv.hostPlatform.isDarwin,
+@@ -26,8 +27,8 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [
+-    bash-completion
+     pkg-config
++    gnutls # certtool, psktool
+     perl
+     autoreconfHook
+   ]
+@@ -41,11 +42,16 @@ stdenv.mkDerivation rec {
+   );
+ 
+   buildInputs = [
++    bashNonInteractive
++    bash-completion
+     gnutls
+     libxml2
+   ]
++  ++ lib.optionals buildPythonBindings [ python3 ]
+   ++ lib.optionals (!disableFuse) [ fuse3 ];
+ 
++  strictDeps = true;
++
+   postPatch = lib.optionalString buildOcamlBindings ''
+     substituteInPlace ocaml/Makefile.am \
+         --replace-fail '$(DESTDIR)$(OCAMLLIB)' '$(out)/lib/ocaml/${ocamlPackages.ocaml.version}/site-lib'
