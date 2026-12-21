@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] obfs4: 0.10.1 -> 0.10.2
-Date: Mon, 21 Dec 2026 16:53:13 +0000
-Message-ID: <605613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obfs4: 0.10.1 -> 0.10.2
+Date: Mon, 21 Dec 2026 16:53:14 +0000
+Message-ID: <605613.patch.ba4ce5a83cae@nixpkgs.nixlore.dev>
+In-Reply-To: <605613@nixpkgs.nixlore.dev>
+References: <605613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605613/commits/ba4ce5a83caea8094812b36d5c2e8b716c2e7bd5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #605609.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit cafc0ba6a0fb0cd7430ed197151474e8dff362ec)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605613
-base-commit: e508c299759168a8ac998abe48c1df917e796a06
+ pkgs/by-name/ob/obfs4/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ob/obfs4/package.nix b/pkgs/by-name/ob/obfs4/package.nix
+index 459661017676..fb394bfc628d 100644
+--- a/pkgs/by-name/ob/obfs4/package.nix
++++ b/pkgs/by-name/ob/obfs4/package.nix
+@@ -9,7 +9,7 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "obfs4";
+-  version = "0.10.1";
++  version = "0.10.2";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.torproject.org";
+@@ -19,10 +19,10 @@ buildGoModule (finalAttrs: {
+     # will collide with lyrebird Gtk3 program.
+     repo = "lyrebird";
+     tag = finalAttrs.version;
+-    hash = "sha256-7nk904it7H+jFe3xdFnV7vGCCY79Z2dE5UMtiBLUWYI=";
++    hash = "sha256-wgzsARswVUhk75UZeOSu3Lr2LuHqncyFRi3Tbtbrcv0=";
+   };
+ 
+-  vendorHash = "sha256-6psAXTrp1k8Su32VP9xuvE62fc8VlkFHM3JB8lRCNf0=";
++  vendorHash = "sha256-vdUOM0KFGzkGKt1dMF+IDqYi8jDvUNc6inDFoloAffY=";
+ 
+   ldflags = [
+     "-s"
