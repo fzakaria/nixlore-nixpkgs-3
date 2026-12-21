@@ -1,51 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] qui: clean up, add connor-grady as maintainer
-Date: Mon, 21 Dec 2026 23:37:42 +0000
-Message-ID: <605759.c7930488294@nixpkgs.nixlore.dev>
-In-Reply-To: <605759@nixpkgs.nixlore.dev>
-References: <605759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mitos: init at 0.3.0
+Date: Mon, 21 Dec 2026 23:38:31 +0000
+Message-ID: <576743.c7930506925@nixpkgs.nixlore.dev>
+In-Reply-To: <576743@nixpkgs.nixlore.dev>
+References: <576743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605759#issuecomment-7930488294
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743#issuecomment-7930506925
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
 
-Command: `nixpkgs-review pr 605759 --tests`
-Commit: [`9d13a599ba4958fd1a3eb6151a27a0218b3a228a`](https://github.com/NixOS/nixpkgs/commit/9d13a599ba4958fd1a3eb6151a27a0218b3a228a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9d13a599ba4958fd1a3eb6151a27a0218b3a228a..pull/605759/head))
-Merge: [`bfcc898407978b9889da5249f0d5b1ce70f43bf7`](https://github.com/NixOS/nixpkgs/commit/bfcc898407978b9889da5249f0d5b1ce70f43bf7)
+Command: `nixpkgs-review pr 576743 --tests`
+Commit: [`94d27d96ed3549e05944b2afb59c76d0652301d5`](https://github.com/NixOS/nixpkgs/commit/94d27d96ed3549e05944b2afb59c76d0652301d5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/94d27d96ed3549e05944b2afb59c76d0652301d5..pull/576743/head))
+Merge: [`5f852993de760aab3b1239c943596300b89d9f4e`](https://github.com/NixOS/nixpkgs/commit/5f852993de760aab3b1239c943596300b89d9f4e)
 
-Triggered by @connor-grady (50903811)
-Logs: https://github.com/connor-grady/nixpkgs-review-gha/actions/runs/50923640663/attempts/1
+Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/50880976111/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 test built:
 
-- qui.tests.qui
-:white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- qui
+- mitos-unwrapped
+- mitos
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
 
-- qui
-:grey_question: 1 package not supported on this runner:
+  :white_check_mark: 2 packages built:
 
-- qui.tests.qui
+- mitos-unwrapped
+- mitos
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
 
-- qui
-:grey_question: 1 package not supported on this runner:
+  :white_check_mark: 2 packages built:
 
-- qui.tests.qui
+- mitos
+- mitos-unwrapped
