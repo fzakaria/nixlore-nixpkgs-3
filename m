@@ -1,54 +1,54 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] meta-package-manager: init at 8.3.1
-Date: Mon, 21 Dec 2026 15:42:25 +0000
-Message-ID: <506145.c7917644443@nixpkgs.nixlore.dev>
-In-Reply-To: <506145@nixpkgs.nixlore.dev>
-References: <506145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] ocamlPackages.build{Dune,Oasis,Topkg}Package: enable structuredAttrs
+Date: Mon, 21 Dec 2026 14:41:41 +0000
+Message-ID: <605566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506145#issuecomment-7917644443
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605566
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221144141.zEVNczkmwoFHa-ua88sOjpRMBT3P48Shh4Nc0CacP-E@z>
 
-## :white_check_mark: `nixpkgs-review` result
+This also temporarily includes some code to fish out redundant attributes, we can drop this later.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+If we merge https://github.com/NixOS/nixpkgs/pull/604836 first, this change should not change any CA hashes.
 
-Command: `nixpkgs-review pr 506145`
-Commit: [`d1b65e9dc0ddbeb7ad82848fca7c09b213d617c1`](https://github.com/NixOS/nixpkgs/commit/d1b65e9dc0ddbeb7ad82848fca7c09b213d617c1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d1b65e9dc0ddbeb7ad82848fca7c09b213d617c1..pull/506145/head))
-Merge: [`800aac2640f08a9c87678757449beb67b3c2e1ba`](https://github.com/NixOS/nixpkgs/commit/800aac2640f08a9c87678757449beb67b3c2e1ba)
+## Things done
 
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/50833008595/attempts/1
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 5 packages built:
-
-- python313Packages.extra-platforms
-- python314Packages.click-extra
-- python314Packages.extra-platforms
-- python313Packages.click-extra
-- meta-package-manager
-
----
-### `aarch64-linux`
-:white_check_mark: 5 packages built:
-
-- python313Packages.extra-platforms
-- python314Packages.click-extra
-- python314Packages.extra-platforms
-- python313Packages.click-extra
-- meta-package-manager
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 5 packages built:
-
-- meta-package-manager
-- python313Packages.click-extra
-- python313Packages.extra-platforms
-- python314Packages.click-extra
-- python314Packages.extra-platforms
+GitHub: https://github.com/NixOS/nixpkgs/pull/605566
+base-commit: a5449851935db739bf19454fa35148102034b8b2
