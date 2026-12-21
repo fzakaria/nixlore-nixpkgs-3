@@ -1,51 +1,33 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyslurm: mark broken on slurm version mismatch
-Date: Mon, 21 Dec 2026 12:11:40 +0000
-Message-ID: <605485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyslurm: mark broken on slurm version mismatch
+Date: Mon, 21 Dec 2026 12:11:41 +0000
+Message-ID: <605485.patch.31886fe3ae1f@nixpkgs.nixlore.dev>
+In-Reply-To: <605485@nixpkgs.nixlore.dev>
+References: <605485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605485/commits/31886fe3ae1fca68a525144cd18026b5873edd11
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes #598633.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: T3 Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605485
-base-commit: bfa16c535bd93bec20d41c97927ef1eac8790a43
+ pkgs/development/python-modules/pyslurm/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pyslurm/default.nix b/pkgs/development/python-modules/pyslurm/default.nix
+index 166324f5e57c..7dbf341df233 100644
+--- a/pkgs/development/python-modules/pyslurm/default.nix
++++ b/pkgs/development/python-modules/pyslurm/default.nix
+@@ -39,5 +39,9 @@ buildPythonPackage (finalAttrs: {
+     description = "Python bindings to Slurm";
+     license = lib.licenses.gpl2Only;
+     platforms = lib.platforms.linux;
++    # setup.py rejects any Slurm release other than the one it was written for
++    broken =
++      lib.versions.majorMinor finalAttrs.version
++      != lib.versions.majorMinor (lib.replaceStrings [ "-" ] [ "." ] slurm.version);
+   };
+ })
