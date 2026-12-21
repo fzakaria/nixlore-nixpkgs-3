@@ -1,22 +1,22 @@
-From: "DrymarchonShaun" <DrymarchonShaun@users.noreply.github.com>
+From: "Mausimux" <Mausimux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] millennium: 3.7.0 -> 3.8.0
-Date: Mon, 21 Dec 2026 01:54:00 +0000
-Message-ID: <605196.c7899055237@nixpkgs.nixlore.dev>
+Date: Mon, 21 Dec 2026 01:55:55 +0000
+Message-ID: <605196.c7899088794@nixpkgs.nixlore.dev>
 In-Reply-To: <605196@nixpkgs.nixlore.dev>
 References: <605196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605196#issuecomment-7899055237
-X-GitHub-Login: DrymarchonShaun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605196#issuecomment-7899088794
+X-GitHub-Login: Mausimux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221015400.jrwb4yHKWoXaMvhiW-6MbiI25a57RQuNyzXm8XZPaSc@z>
+Message-ID: <20261221015555.3elZKdHxPVf1R_3z9rSoYAF74o-dzt_SrY6_1svAfsg@z>
 
-> ```
->  error: hash mismatch in fixed-output derivation '/nix/store/f7ablr6s6qjd3syw9id7gc7ipaavfa1h-millennium-typescript-deps-3.8.0.drv':
->            specified: sha256-HrgEEmrBjirAkOv6v2qe3XWsNlNuCUOTbOkUfUuCRP4=
->               got:    sha256-ompgpa7qZZ/bptjXjPienQ+vLhVl6KcZc7csgLDCoCA=
-> ```
+> Typically when you update a package in nixpkgs that has an update script, you want to use that instead of manually. What I do is go to the root of a nixpkgs checkout and run
 
-Oops, yeah thats what I meant. Have pnpm on the mind because I was fighting with a package using it earlier.
+Noted!
+
+> `GITHUB_TOKEN=$(gh auth token) nix-shell maintainers/scripts/update.nix --argstr package millennium --argstr skip-prompt true`
+
+I just ran this but nothing changed. I must be doing something wrong :p
