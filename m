@@ -1,41 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] timeshift: 26.11.2 -> 26.11.3
-Date: Mon, 21 Dec 2026 23:12:34 +0000
-Message-ID: <605757.patch.d02ef5b43f2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] xed-editor: 3.9.4 -> 3.9.5
+Date: Mon, 21 Dec 2026 23:12:35 +0000
+Message-ID: <605757.patch.de8fe39e7157@nixpkgs.nixlore.dev>
 In-Reply-To: <605757@nixpkgs.nixlore.dev>
 References: <605757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605757/commits/d02ef5b43f2ede2745cab87fccd12e88dc9f9daa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605757/commits/de8fe39e71573281ee1187b2d176a2371389dce5
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/timeshift/compare/26.11.2...26.11.3
+https://github.com/linuxmint/xed/compare/3.9.4...3.9.5
 ---
- pkgs/applications/backup/timeshift/unwrapped.nix | 4 ++--
+ pkgs/by-name/xe/xed-editor/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/backup/timeshift/unwrapped.nix b/pkgs/applications/backup/timeshift/unwrapped.nix
-index da16495f4ab3..4df6f969efa7 100644
---- a/pkgs/applications/backup/timeshift/unwrapped.nix
-+++ b/pkgs/applications/backup/timeshift/unwrapped.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/by-name/xe/xed-editor/package.nix b/pkgs/by-name/xe/xed-editor/package.nix
+index 576cf6684a4c..291ae95f853b 100644
+--- a/pkgs/by-name/xe/xed-editor/package.nix
++++ b/pkgs/by-name/xe/xed-editor/package.nix
+@@ -23,13 +23,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "timeshift";
--  version = "26.11.2";
-+  version = "26.11.3";
-   outputs = [
-     "out"
-     "man"
-@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "xed-editor";
+-  version = "3.9.4";
++  version = "3.9.5";
+ 
+   src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "timeshift";
-     tag = finalAttrs.version;
--    hash = "sha256-u4PulKq39WCNplfK8A8hkDnFtCH5gCDMmZ8dzbpgUHs=";
-+    hash = "sha256-Zk1RxrIyaUnlRs4vakvujlM3dZR8hGgDGOgwhC4HC98=";
+     repo = "xed";
+     rev = finalAttrs.version;
+-    hash = "sha256-1rWMIrh+Ui/cqGTFhjU7TAhThNlqUY2wmaLxX7Oj4+Y=";
++    hash = "sha256-X1IfG8xXVRyigcp4cCcBjvHBOdjhBqn7X9PxuYxqnM4=";
    };
  
-   postPatch = ''
+   patches = [
