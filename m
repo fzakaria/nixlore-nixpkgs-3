@@ -1,42 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] homebridge: 2.5.1 -> 2.6.0
-Date: Mon, 21 Dec 2026 23:13:08 +0000
-Message-ID: <605757.patch.d16a9c7a3a4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] pomerium: 0.34.2 -> 0.34.4
+Date: Mon, 21 Dec 2026 23:13:09 +0000
+Message-ID: <605757.patch.39f1d3c6480b@nixpkgs.nixlore.dev>
 In-Reply-To: <605757@nixpkgs.nixlore.dev>
 References: <605757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605757/commits/d16a9c7a3a4c9fccd30779ad5fb4935c20367427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605757/commits/39f1d3c6480bca5167758f1dfb2529280605d34d
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ho/homebridge/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/po/pomerium/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ho/homebridge/package.nix b/pkgs/by-name/ho/homebridge/package.nix
-index 6101b8a1b7a1..e7992922033c 100644
---- a/pkgs/by-name/ho/homebridge/package.nix
-+++ b/pkgs/by-name/ho/homebridge/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/by-name/po/pomerium/package.nix b/pkgs/by-name/po/pomerium/package.nix
+index bffeff59571c..9979d4b3f2d2 100644
+--- a/pkgs/by-name/po/pomerium/package.nix
++++ b/pkgs/by-name/po/pomerium/package.nix
+@@ -20,12 +20,12 @@ let
  
- buildNpmPackage (finalAttrs: {
-   pname = "homebridge";
--  version = "2.5.1";
-+  version = "2.6.0";
+   pomerium-envoy = callPackage ./pomerium-envoy.nix { };
  
+-  version = "0.34.2";
++  version = "0.34.4";
    src = fetchFromGitHub {
-     owner = "homebridge";
-     repo = "homebridge";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wa3Mo/swikn+nmRBpSbSMjQ19qhlEjENhAObBwCYQdU=";
-+    hash = "sha256-8ZGXV0h2vGFzOQi5v1RlrWWbZhG8iZgZpNJSYSO2xEc=";
+     owner = "pomerium";
+     repo = "pomerium";
+     rev = "v${version}";
+-    hash = "sha256-CYeP8pxJSQLsiweurdug953G/BMtrP5IDdVDT/+f4LA=";
++    hash = "sha256-CtIR08m0Oae3E5laTEaDpUSH0ySedqy2ESfCtPiLHE4=";
    };
+   vendorHash = "sha256-dBDsHFV+G32aAoj8pNPyC/AHu+teFmmkB+MaBOwTmDQ=";
  
--  npmDepsHash = "sha256-PXCRF3ZVsyIitPdAAWNiEOD61a+44yeT/S9sHXOXtIk=";
-+  npmDepsHash = "sha256-V/XtBU+rxy4eBPHATZ3aOPx7WZd/S13NG5GD3tTqVMg=";
+@@ -50,6 +50,11 @@ buildGo127Module (finalAttrs: {
+     overrideModAttrs
+     ;
  
-   meta = {
-     description = "Lightweight emulator of iOS HomeKit API";
++  postPatch = ''
++    # Unpin from specific minor versions
++    sed -Ei 's,^go ([0-9]+.[0-9]+)(.[0-9]+)?$,go \1,' go.work go.mod
++  '';
++
+   nativeBuildInputs = [ jq ];
+ 
+   ui = buildNpmPackage {
