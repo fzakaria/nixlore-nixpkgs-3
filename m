@@ -1,19 +1,26 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonarr: 5.0.0.2997 -> 5.0.0.3119
-Date: Mon, 21 Dec 2026 09:54:07 +0000
-Message-ID: <602958.r6438042442@nixpkgs.nixlore.dev>
-In-Reply-To: <602958@nixpkgs.nixlore.dev>
-References: <602958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.4.5 -> 1.5.0
+Date: Mon, 21 Dec 2026 09:54:27 +0000
+Message-ID: <605407.r6438046676@nixpkgs.nixlore.dev>
+In-Reply-To: <605407@nixpkgs.nixlore.dev>
+References: <605407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602958#pullrequestreview-6438042442
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605407#pullrequestreview-6438046676
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Thanks for contributing to the documentation.
 
-Can you update to latest tag ?
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-https://github.com/Sonarr/Sonarr/releases/tag/v5.0.0.3190
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
