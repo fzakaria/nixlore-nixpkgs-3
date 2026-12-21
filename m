@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] spatialite-tools: modernize
-Date: Mon, 21 Dec 2026 07:47:50 +0000
-Message-ID: <605373.patch.b01f8cd4309a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] switchaudio-osx: modernize
+Date: Mon, 21 Dec 2026 07:47:51 +0000
+Message-ID: <605373.patch.c2372f22a18d@nixpkgs.nixlore.dev>
 In-Reply-To: <605373@nixpkgs.nixlore.dev>
 References: <605373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605373/commits/b01f8cd4309a75b4ab329c39b7fa49d24d5d9a4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605373/commits/c2372f22a18df0c280f681a70d1478aa087d8bf5
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,34 +14,42 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/sp/spatialite-tools/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/by-name/sw/switchaudio-osx/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sp/spatialite-tools/package.nix b/pkgs/by-name/sp/spatialite-tools/package.nix
-index 69c17dbd0e6c..639bff3fff64 100644
---- a/pkgs/by-name/sp/spatialite-tools/package.nix
-+++ b/pkgs/by-name/sp/spatialite-tools/package.nix
-@@ -18,12 +18,15 @@
-   spatialite-tools,
+diff --git a/pkgs/by-name/sw/switchaudio-osx/package.nix b/pkgs/by-name/sw/switchaudio-osx/package.nix
+index bc19ec897783..d5bd1e8e04c1 100644
+--- a/pkgs/by-name/sw/switchaudio-osx/package.nix
++++ b/pkgs/by-name/sw/switchaudio-osx/package.nix
+@@ -5,14 +5,17 @@
+   xcbuildHook,
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "spatialite-tools";
-   version = "5.1.0a";
+   pname = "switchaudio-osx";
+   version = "1.2.2";
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   src = fetchurl {
--    url = "https://www.gaia-gis.it/gaia-sins/spatialite-tools-sources/spatialite-tools-${version}.tar.gz";
-+    url = "https://www.gaia-gis.it/gaia-sins/spatialite-tools-sources/spatialite-tools-${finalAttrs.version}.tar.gz";
-     hash = "sha256-EZ40dY6AiM27Q+2BtKbq6ojHZLC32hkAGlUUslRVAc4=";
+   src = fetchFromGitHub {
+     owner = "deweller";
+     repo = "switchaudio-osx";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-AZJn5kHK/al94ONfIHcG+W0jyMfgdJkIngN+PVj+I44=";
    };
  
-@@ -72,4 +75,4 @@ stdenv.mkDerivation rec {
-     teams = [ lib.teams.geospatial ];
-     mainProgram = "spatialite_tool";
+@@ -36,9 +39,10 @@ stdenv.mkDerivation rec {
+   meta = {
+     description = "Command-line utility to manage audio input/output devices on macOS";
+     homepage = "https://github.com/deweller/switchaudio-osx";
++    changelog = "https://github.com/deweller/switchaudio-osx/releases";
+     mainProgram = "SwitchAudioSource";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ taranarmo ];
+     platforms = lib.platforms.darwin;
    };
 -}
 +})
