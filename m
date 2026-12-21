@@ -1,44 +1,52 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freehand: init at 0.1.6
-Date: Mon, 21 Dec 2026 21:45:21 +0000
-Message-ID: <598095.c7927629498@nixpkgs.nixlore.dev>
-In-Reply-To: <598095@nixpkgs.nixlore.dev>
-References: <598095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] element-desktop: fix Darwin build
+Date: Mon, 21 Dec 2026 09:49:11 +0000
+Message-ID: <605408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598095#issuecomment-7927629498
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605408
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221094911.w2uOWiAHc5l_fIJSWrMuTEaYEGLUkKk8kpOe4JdX6WI@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Fixes Darwin from [yesterday''s](https://github.com/NixOS/nixpkgs/pull/592161) PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+## Things done
 
-Command: `nixpkgs-review pr 598095`
-Commit: [`59df0b1acb59f1953c13dead58115ad79c637fae`](https://github.com/NixOS/nixpkgs/commit/59df0b1acb59f1953c13dead58115ad79c637fae) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/59df0b1acb59f1953c13dead58115ad79c637fae..pull/598095/head))
-Merge: [`0a7e7cb18fc0813278cccaee907b4a918013d285`](https://github.com/NixOS/nixpkgs/commit/0a7e7cb18fc0813278cccaee907b4a918013d285)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/EpicEric/nixpkgs-review-gha/actions/runs/50895522649/attempts/3
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- freehand
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- freehand
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- freehand
+GitHub: https://github.com/NixOS/nixpkgs/pull/605408
+base-commit: 13fb066f139c1f316fce55d20991355601ebd1ae
