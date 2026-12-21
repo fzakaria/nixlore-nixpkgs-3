@@ -1,55 +1,46 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages.compiler-rt: fix static C++ builds on FreeBSD
-Date: Mon, 21 Dec 2026 23:28:54 +0000
-Message-ID: <605761@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages.compiler-rt: fix static C++ builds on FreeBSD
+Date: Mon, 21 Dec 2026 23:28:55 +0000
+Message-ID: <605761.patch.76c48b986185@nixpkgs.nixlore.dev>
+In-Reply-To: <605761@nixpkgs.nixlore.dev>
+References: <605761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605761/commits/76c48b986185965c6720015e980b6025b5275b96
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FreeBSD's bootstrap headers were being propagated through `pkgsStatic`, taking precedence over libc++ headers and breaking C++ builds
-
-This follows the same approach already used for OpenBSD
-
-Cross-built and tested regular and static C++ programs using GMP on FreeBSD
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex (GPT-6.3-Astra)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605761
-base-commit: 8282eef7503538b98123cdb4ce8039e261d340c8
+ .../compilers/llvm/common/compiler-rt/default.nix         | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+index f9cbc0097e19..66d987da8c5f 100644
+--- a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+@@ -144,8 +144,7 @@ stdenv.mkDerivation (finalAttrs: {
+       [
+         python3
+       ]
+-    ++ lib.optional (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isRiscV) linuxHeaders
+-    ++ lib.optional (stdenv.hostPlatform.isFreeBSD) freebsd.include;
++    ++ lib.optional (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isRiscV) linuxHeaders;
+ 
+   strictDeps = true;
+ 
+@@ -162,8 +161,11 @@ stdenv.mkDerivation (finalAttrs: {
+         # wrong, or perhaps there is a way to provide an assert.h.
+         "-Wno-error=implicit-function-declaration"
+       ]
++      # Bootstrap headers must not propagate into libc++ consumers through pkgsStatic.
++      ++ lib.optionals (!haveLibc && stdenv.hostPlatform.isFreeBSD) [
++        "-idirafter ${lib.getDev freebsd.include}/include"
++      ]
+       ++ lib.optionals (!haveLibc && stdenv.hostPlatform.isOpenBSD) [
+-        # Bootstrap headers must not propagate into libc++ consumers through pkgsStatic.
+         "-idirafter ${lib.getDev openbsd.include}/include"
+       ]
+     );
