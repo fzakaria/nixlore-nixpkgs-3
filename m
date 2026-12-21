@@ -1,57 +1,51 @@
-From: "ndenissov" <ndenissov@users.noreply.github.com>
+From: "Nikita Denissov" <n.denissov@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] cloud-hypervisor: 53.1 -> 55.0
-Date: Mon, 21 Dec 2026 05:41:17 +0000
-Message-ID: <605351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] [Backport release-26.05] cloud-hypervisor: 53.1 -> 55.0
+Date: Mon, 21 Dec 2026 05:41:18 +0000
+Message-ID: <605351.patch.397a8d6c60e8@nixpkgs.nixlore.dev>
+In-Reply-To: <605351@nixpkgs.nixlore.dev>
+References: <605351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605351/commits/397a8d6c60e8f2e75f7bace08431546b633b7841
 X-GitHub-Login: ndenissov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #590877 (and earlier bump #574147 / #586917) to `release-26.05` to fix **GHSA-v7p5-939x-236r** (**CVE-2026-149223**), which currently breaks evaluation of `cloud-hypervisor` (and NixOS configs using `libvirtd`/`virtchd`) on `release-26.05` after #603035.
-
-- Updates `cloud-hypervisor` from `53.1` to `55.0`
-- Removes `knownVulnerabilities` entry for `GHSA-v7p5-939x-236r`.
-
-Changelog:
-- https://github.com/cloud-hypervisor/cloud-hypervisor/releases/tag/v54.0
-- https://github.com/cloud-hypervisor/cloud-hypervisor/releases/tag/v55.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`. (`cloud-hypervisor --version` -> `v55.0.0`, `versionCheckPhase` passed)
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605351
-base-commit: e2f7c39b04b4a41c4d72507589171bc692d3554e
+ pkgs/by-name/cl/cloud-hypervisor/package.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/cl/cloud-hypervisor/package.nix b/pkgs/by-name/cl/cloud-hypervisor/package.nix
+index 8144b519120a..8cb986537eca 100644
+--- a/pkgs/by-name/cl/cloud-hypervisor/package.nix
++++ b/pkgs/by-name/cl/cloud-hypervisor/package.nix
+@@ -12,16 +12,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cloud-hypervisor";
+-  version = "53.1";
++  version = "55.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cloud-hypervisor";
+     repo = "cloud-hypervisor";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-4M4d2v49oPrdOsuYUqQZ4DdXBygmY+q8dqbpWjvH71k=";
++    hash = "sha256-KqZkfyRfyujFsCOo8SGRsrHFfZR14DHi8b6Y6ZbMdck=";
+   };
+ 
+-  cargoHash = "sha256-QPbGy39LeL/ZLZZt1JHeo1fyMsd1QwSECYG7Aicgu1g=";
++  cargoHash = "sha256-oLn2l4v0tXwnYn0OjjWNTrGO4HSsiMfMrQ+mDbMGB4I=";
+ 
+   separateDebugInfo = true;
+ 
+@@ -72,8 +72,5 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       "riscv64-linux"
+       "x86_64-linux"
+     ];
+-    knownVulnerabilities = [
+-      "GHSA-v7p5-939x-236r Host File Exfiltration via Guest-Triggered QCOW2 Metadata Corruption"
+-    ];
+   };
+ })
