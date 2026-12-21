@@ -1,15 +1,22 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] luaPackages: update on 2026-12-14
-Date: Mon, 21 Dec 2026 13:41:53 +0000
-Message-ID: <602399.merged.1797860513@nixpkgs.nixlore.dev>
-In-Reply-To: <602399@nixpkgs.nixlore.dev>
-References: <602399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tree-sitter: 0.25.2 -> 0.26.1
+Date: Mon, 21 Dec 2026 13:42:36 +0000
+Message-ID: <537800.c7913993389@nixpkgs.nixlore.dev>
+In-Reply-To: <537800@nixpkgs.nixlore.dev>
+References: <537800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537800#issuecomment-7913993389
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bde4ab8ff2078ef5c5c97ad3aedab5b5c49e8c97.
+neovim is on 
+
+```
+TREESITTER_URL https://github.com/tree-sitter/tree-sitter/archive/v0.27.2.tar.gz
+TREESITTER_SHA256 356528363bf7fbad12a2cfeb5a2678c0118ef886a4d69ad9a379db5fdef0735f
+```
+
+Anything holding this back ?
