@@ -1,151 +1,48 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clipcat: 0.28.0 -> 0.29.0
-Date: Mon, 21 Dec 2026 18:33:30 +0000
-Message-ID: <605642.patch.98ba5bbe8393@nixpkgs.nixlore.dev>
-In-Reply-To: <605642@nixpkgs.nixlore.dev>
-References: <605642@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_workout-tracker:_2.12.0_=E2=86=92_3.0.1?=
+Date: Mon, 21 Dec 2026 22:45:25 +0000
+Message-ID: <601868.c7929175877@nixpkgs.nixlore.dev>
+In-Reply-To: <601868@nixpkgs.nixlore.dev>
+References: <601868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605642/commits/98ba5bbe8393354897b86b1fcaccf704082a0237
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601868#issuecomment-7929175877
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clipcat/package.nix | 93 ++++++++++++++++++++++++-----
- 1 file changed, 79 insertions(+), 14 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/clipcat/package.nix b/pkgs/by-name/cl/clipcat/package.nix
-index 54ce6c24c12c..20a2c79dd1ac 100644
---- a/pkgs/by-name/cl/clipcat/package.nix
-+++ b/pkgs/by-name/cl/clipcat/package.nix
-@@ -3,14 +3,25 @@
-   stdenv,
-   fetchFromGitHub,
-   rustPlatform,
--  protobuf,
-+  makeBinaryWrapper,
-   installShellFiles,
-+  pkg-config,
-+  protobuf,
-+  dbus,
-+  libGL,
-+  libx11,
-+  libxcb,
-+  libxcursor,
-+  libxi,
-+  libxkbcommon,
-+  libxrandr,
-+  wayland,
-   writableTmpDirAsHomeHook,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "clipcat";
--  version = "0.28.0";
-+  version = "0.29.0";
- 
-   __structuredAttrs = true;
- 
-@@ -18,34 +29,88 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "xrelkd";
-     repo = "clipcat";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xeaMe6bagdCazFAqkEPiYiwNXgIevawJiEccsu6e0js=";
-+    hash = "sha256-UMBo1v2HVnSF1+E0O5/Oym45/gmd+0Ng9GpsEMq8mi8=";
-   };
- 
--  cargoHash = "sha256-LW7alk356apul+H+gHxKXeLB3wNb1z4nOw0t4U53Oeg=";
-+  cargoHash = "sha256-+KX/rROHtV9+CrG8yuInrlOlhe+aiIZRkOrEN8yf2fg=";
- 
-   nativeBuildInputs = [
-+    pkg-config
-     protobuf
-     installShellFiles
-   ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    makeBinaryWrapper
-+  ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     # fix following error on darwin:
-     # objc/notify.h:1:9: fatal error: could not build module 'Cocoa'
-     writableTmpDirAsHomeHook
-   ];
- 
--  checkFlags = [
--    # Some test cases interact with X11, skip them
--    "--skip=test_x11_clipboard"
--    "--skip=test_x11_primary"
-+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-+    dbus
-+    libGL
-+    libx11
-+    libxcb
-+    libxcursor
-+    libxi
-+    libxkbcommon
-+    libxrandr
-+    wayland
-   ];
- 
--  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
--    for cmd in clipcatd clipcatctl clipcat-menu clipcat-notify; do
--      installShellCompletion --cmd $cmd \
--        --bash <($out/bin/$cmd completions bash) \
--        --fish <($out/bin/$cmd completions fish) \
--        --zsh  <($out/bin/$cmd completions zsh)
-+  postInstall =
-+    lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+      for cmd in clipcatd clipcatctl clipcat-menu clipcat-notify clipcat-gui; do
-+        installShellCompletion --cmd $cmd \
-+          --bash <($out/bin/$cmd completions bash) \
-+          --fish <($out/bin/$cmd completions fish) \
-+          --zsh  <($out/bin/$cmd completions zsh)
-+      done
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isLinux ''
-+      if [ -f assets/desktop/clipcat-gui.desktop ]; then
-+        install -Dm644 assets/desktop/clipcat-gui.desktop \
-+          $out/share/applications/clipcat-gui.desktop
-+        substituteInPlace $out/share/applications/clipcat-gui.desktop \
-+          --replace-fail "Exec=clipcat-gui" "Exec=$out/bin/clipcat-gui"
-+      fi
-+
-+      for size in 16 22 24 32 48 64 128 256 512; do
-+        icon="assets/icons/hicolor/''${size}x''${size}/apps/clipcat.png"
-+        if [ -f "$icon" ]; then
-+          install -Dm644 "$icon" \
-+            "$out/share/icons/hicolor/''${size}x''${size}/apps/clipcat.png"
-+        fi
-+      done
-+
-+      tray_icon="assets/icons/hicolor/scalable/apps/clipcat-tray.svg"
-+      if [ -f "$tray_icon" ]; then
-+        install -Dm644 "$tray_icon" \
-+          "$out/share/icons/hicolor/scalable/apps/clipcat-tray.svg"
-+      fi
-+    '';
-+
-+  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
-+    for program in clipcatd clipcat-notify; do
-+      wrapProgram "$out/bin/$program" \
-+        --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ wayland ]}"
-     done
-+
-+    wrapProgram "$out/bin/clipcat-gui" \
-+      --prefix LD_LIBRARY_PATH : "${
-+        lib.makeLibraryPath [
-+          libGL
-+          libx11
-+          libxcb
-+          libxcursor
-+          libxi
-+          libxkbcommon
-+          libxrandr
-+          wayland
-+        ]
-+      }"
-   '';
- 
-   meta = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+
+Command: `nixpkgs-review pr 601868`
+Commit: [`8db8ab5a40534d23d9d2a7a7f5195a23550f25fa`](https://github.com/NixOS/nixpkgs/commit/8db8ab5a40534d23d9d2a7a7f5195a23550f25fa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8db8ab5a40534d23d9d2a7a7f5195a23550f25fa..pull/601868/head))
+Merge: [`621eb06bfbab95a559929706a95ab21f0cfaea8f`](https://github.com/NixOS/nixpkgs/commit/621eb06bfbab95a559929706a95ab21f0cfaea8f)
+
+Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/50872802684/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- workout-tracker
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- workout-tracker
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- workout-tracker
