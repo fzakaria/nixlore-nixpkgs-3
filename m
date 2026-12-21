@@ -1,12 +1,12 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] git-toolbelt: enable strictDeps and structuredAttrs
-Date: Mon, 21 Dec 2026 12:39:54 +0000
-Message-ID: <605502.patch.2b6c71f74073@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] jedit: enable strictDeps and structuredAttrs
+Date: Mon, 21 Dec 2026 12:39:55 +0000
+Message-ID: <605502.patch.b59fe0c75460@nixpkgs.nixlore.dev>
 In-Reply-To: <605502@nixpkgs.nixlore.dev>
 References: <605502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605502/commits/2b6c71f740736192f58fc4c09c16a6712850b36b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605502/commits/b59fe0c754607deaca832b83e8d5ad012fec3ae0
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,41 +14,38 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: T3 Code (Claude Opus 5.5)
 ---
- pkgs/by-name/gi/git-toolbelt/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/by-name/je/jedit/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/gi/git-toolbelt/package.nix b/pkgs/by-name/gi/git-toolbelt/package.nix
-index a664bc045873..a1e628b3afb7 100644
---- a/pkgs/by-name/gi/git-toolbelt/package.nix
-+++ b/pkgs/by-name/gi/git-toolbelt/package.nix
+diff --git a/pkgs/by-name/je/jedit/package.nix b/pkgs/by-name/je/jedit/package.nix
+index 18ca338dc964..324c878b743a 100644
+--- a/pkgs/by-name/je/jedit/package.nix
++++ b/pkgs/by-name/je/jedit/package.nix
 @@ -3,6 +3,7 @@
-   stdenvNoCC,
-   fetchFromGitHub,
-   makeWrapper,
+   stdenv,
+   fetchgit,
+   ant,
 +  bashNonInteractive,
-   git,
-   fzf,
- }:
-@@ -18,9 +19,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     hash = "sha256-xkgLJFm24ZYPQA6hcBT3db1jQD61Mh8t07Zm8l2oVdU=";
-   };
+   jdk,
+   jre,
+   xmlstarlet,
+@@ -67,6 +68,9 @@ stdenv.mkDerivation (finalAttrs: {
+         --replace-fail "public class MiscUtilitiesTest" "@org.junit.Ignore public class MiscUtilitiesTest"
+   '';
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   nativeBuildInputs = [ makeWrapper ];
- 
-   buildInputs = [
-+    bashNonInteractive # Shebangs of the git-* scripts
-     git
-     fzf # needed by git-fixup-with
+   nativeBuildInputs = [
+     ant
+     jdk
+@@ -74,6 +78,9 @@ stdenv.mkDerivation (finalAttrs: {
+     stripJavaArchivesHook
    ];
-@@ -32,7 +37,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
  
-     for exe in "$out"/bin/*; do
-       wrapProgram "$exe" \
--        --prefix PATH : "$out"/bin:${lib.makeBinPath finalAttrs.buildInputs}
-+        --prefix PATH : "$out"/bin:${lib.makeBinPath (lib.remove bashNonInteractive finalAttrs.buildInputs)}
-     done
- 
-     runHook postInstall
++  # Shebang of jedit
++  buildInputs = [ bashNonInteractive ];
++
+   buildPhase = ''
+     runHook preBuild
+     ln -s ${finalAttrs.ivyDeps}/lib ./lib
