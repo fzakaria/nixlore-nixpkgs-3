@@ -1,63 +1,48 @@
-From: "faukah" <fau@faukah.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/49] replace-secret: modernize
-Date: Mon, 21 Dec 2026 09:32:07 +0000
-Message-ID: <605404.patch.1040b96fec78@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_03/49]_ocamlPackages.camlpdf:_2.9.3_=E2=86=92_2.9.4?=
+Date: Mon, 21 Dec 2026 09:32:08 +0000
+Message-ID: <605404.patch.86f524a16862@nixpkgs.nixlore.dev>
 In-Reply-To: <605404@nixpkgs.nixlore.dev>
 References: <605404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605404/commits/1040b96fec78843d962dc8adb2ea86471fea7946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605404/commits/86f524a168621242495de406bfeba8c85673e432
 X-GitHub-Login: Uzlkav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: faukah <fau@faukah.com>
-Change-Id: I8b3025f5dcf9357935f8738eb41286da6a6a6964
 ---
- pkgs/by-name/re/replace-secret/package.nix | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ pkgs/development/ocaml-modules/camlpdf/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/re/replace-secret/package.nix b/pkgs/by-name/re/replace-secret/package.nix
-index ce2e608dd02f..7b042d5585fe 100644
---- a/pkgs/by-name/re/replace-secret/package.nix
-+++ b/pkgs/by-name/re/replace-secret/package.nix
-@@ -6,18 +6,27 @@
+diff --git a/pkgs/development/ocaml-modules/camlpdf/default.nix b/pkgs/development/ocaml-modules/camlpdf/default.nix
+index 5944a59c2484..743a73927a93 100644
+--- a/pkgs/development/ocaml-modules/camlpdf/default.nix
++++ b/pkgs/development/ocaml-modules/camlpdf/default.nix
+@@ -8,14 +8,14 @@
+ }:
  
- stdenv.mkDerivation {
-   name = "replace-secret";
--  buildInputs = [ python3 ];
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   dontUnpack = true;
-+
-+  buildInputs = [ python3 ];
-+
-   installPhase = ''
-     runHook preInstall
-+
-     install -D ${./replace-secret.py} $out/bin/replace-secret
--    patchShebangs $out
-+
-     runHook postInstall
-   '';
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "2.9.3";
++  version = "2.9.4";
+   pname = "ocaml${ocaml.version}-camlpdf";
  
-   doInstallCheck = true;
+   src = fetchFromGitHub {
+     owner = "johnwhitington";
+     repo = "camlpdf";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-qXOHF0c+y10tSH6Ns9SqnpXryMfKCyUWWP3IqrcKOaU=";
++    hash = "sha256-9wLxd/DObCNdid0XoWHXk7mhebBQhAtDgAWYVBaVHHs=";
+   };
  
-   installCheckPhase = ''
-+    runHook preInstallCheck
-+
-     install -m 0600 ${./test/input_file} long_test
-     $out/bin/replace-secret "replace this" ${./test/passwd} long_test
-     $out/bin/replace-secret "and this" ${./test/rsa} long_test
-@@ -27,6 +36,8 @@ stdenv.mkDerivation {
-     $out/bin/replace-secret "replace this" <(echo "a") short_test
-     $out/bin/replace-secret "and this" <(echo "b") short_test
-     diff ${./test/expected_short_output} short_test
-+
-+    runHook postInstallCheck
-   '';
+   nativeBuildInputs = [
+@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
    meta = {
-     platforms = lib.platforms.all;
+     description = "OCaml library for reading, writing and modifying PDF files";
+     homepage = "https://github.com/johnwhitington/camlpdf";
+-    changelog = "https://github.com/johnwhitington/camlpdf/blob/${finalAttrs.src.rev}/Changes.txt";
++    changelog = "https://github.com/johnwhitington/camlpdf/blob/${finalAttrs.src.rev}/CHANGES.md";
+     license = lib.licenses.lgpl21Plus;
+     maintainers = with lib.maintainers; [ vbgl ];
+     teams = with lib.teams; [ ngi ];
