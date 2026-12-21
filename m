@@ -1,30 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lnkparse3: 1.6.0 -> 1.7.0
-Date: Mon, 21 Dec 2026 08:26:41 +0000
-Message-ID: <605207.c7906194568@nixpkgs.nixlore.dev>
-In-Reply-To: <605207@nixpkgs.nixlore.dev>
-References: <605207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] various: modernize
+Date: Mon, 21 Dec 2026 08:22:42 +0000
+Message-ID: <605373.rc4998584721@nixpkgs.nixlore.dev>
+In-Reply-To: <605373.patch.d624cd4ba4c0@nixpkgs.nixlore.dev>
+References: <605373@nixpkgs.nixlore.dev> <605373.patch.d624cd4ba4c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605207#issuecomment-7906194568
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605373#discussion_r4998584721
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sb/sbt-extras/package.nix b/pkgs/by-name/sb/sbt-extras/package.nix
+> @@ -16,16 +16,16 @@
+> [...]
+>    version = "2026-05-04";
+>  
+>    src = fetchFromGitHub {
+>      owner = "dwijnand";
+>      repo = "sbt-extras";
+> -    inherit rev;
+> -    sha256 = "yJZ509OU7bZzG22BxEt3bs71Vlhz+9oOi13RWVhqE2M=";
+> +    rev = finalAttrs.rev;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Idiomatically, this would normally be
 
-Command: `nixpkgs-review pr 605207`
-Commit: `a526d36013103e09997600fe076832228ee1af57`
-
----
-### `x86_64-linux`
-
-  ✅ 4 packages built:
-
-- python314Packages.lnkparse3
-- python313Packages.lnkparse3
-- lnkparse
-- donpapi
+```suggestion
+    inherit (finalAttrs) rev;
+```
