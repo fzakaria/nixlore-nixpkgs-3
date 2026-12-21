@@ -1,15 +1,19 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxcrypt: fix shared library build on OpenBSD
-Date: Mon, 21 Dec 2026 15:52:05 +0000
-Message-ID: <605358.c7917922408@nixpkgs.nixlore.dev>
-In-Reply-To: <605358@nixpkgs.nixlore.dev>
-References: <605358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libass: enable libunibreak
+Date: Mon, 21 Dec 2026 15:52:10 +0000
+Message-ID: <600841.r6443618619@nixpkgs.nixlore.dev>
+In-Reply-To: <600841@nixpkgs.nixlore.dev>
+References: <600841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605358#issuecomment-7917922408
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600841#pullrequestreview-6443618619
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upstream PR https://github.com/besser82/libxcrypt/pull/228
+Approved.
+
+Thank you!
+
+Reviewed-by: dywedir <dywedir@users.noreply.github.com>
