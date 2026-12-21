@@ -1,31 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] signal-desktop: 8.38.0 -> 8.39.3
-Date: Mon, 21 Dec 2026 21:44:05 +0000
-Message-ID: <605615.c7927595763@nixpkgs.nixlore.dev>
-In-Reply-To: <605615@nixpkgs.nixlore.dev>
-References: <605615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages_git: 24.0.0-unstable-2026-12-06 -> 24.0.0-unstable-2026-12-20
+Date: Mon, 21 Dec 2026 21:45:05 +0000
+Message-ID: <602172.c7927622383@nixpkgs.nixlore.dev>
+In-Reply-To: <602172@nixpkgs.nixlore.dev>
+References: <602172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605615#issuecomment-7927595763
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602172#issuecomment-7927622383
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 605615 --tests`
-Commit: `b98c689a53404742d541cd2ddd8d0d86516e0adf`
-
----
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- signal-desktop.tests.application-launch
-
-  ✅ 1 package built:
-
-- signal-desktop
+ah, i think i see. https://github.com/llvm/llvm-project/blob/71eee42711dce62ffbbe0083fc6ab0e92ea65b1b/llvm/test/lit.cfg.py#L681-L684 does this only for x86_64-linux, but with https://github.com/llvm/llvm-project/commit/a31cc2cf8e0ca4f5507756edfd7980a8cb3bac86, i think it's a mismatch between ld.bfd and ld.gold. but that's not a regression here, that's older. sorry for the noise.
