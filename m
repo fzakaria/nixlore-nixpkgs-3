@@ -1,16 +1,40 @@
-From: "a4blue" <a4blue@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] sabnzbd: 5.1.3 -> 5.2.0
-Date: Tue, 22 Dec 2026 20:30:35 +0000
-Message-ID: <605668.c7966596566@nixpkgs.nixlore.dev>
-In-Reply-To: <605668@nixpkgs.nixlore.dev>
-References: <605668@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.csexp:_1.5.2_=E2=86=92_1.6.0?=
+Date: Mon, 21 Dec 2026 19:57:55 +0000
+Message-ID: <605680.patch.c3229b478b97@nixpkgs.nixlore.dev>
+In-Reply-To: <605680@nixpkgs.nixlore.dev>
+References: <605680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605668#issuecomment-7966596566
-X-GitHub-Login: a4blue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605680/commits/c3229b478b9795b40378b0b0e4936a822eb18e79
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a thought:
-sabnzbd is the only user of sabctools, why not keep the package version in step to the sabnzbd requirement ? it would avoid the override in the package build
+---
+ pkgs/development/ocaml-modules/csexp/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/csexp/default.nix b/pkgs/development/ocaml-modules/csexp/default.nix
+index 5e678aec876a..db165e8d52c4 100644
+--- a/pkgs/development/ocaml-modules/csexp/default.nix
++++ b/pkgs/development/ocaml-modules/csexp/default.nix
+@@ -7,15 +7,13 @@
+ 
+ buildDunePackage (finalAttrs: {
+   pname = "csexp";
+-  version = "1.5.2";
++  version = "1.6.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/ocaml-dune/csexp/releases/download/${finalAttrs.version}/csexp-${finalAttrs.version}.tbz";
+-    hash = "sha256-GhTdBLtDeaQZkCSFUGKMd5E6nAfzw1wTcLaWDml3h/8=";
++    hash = "sha256-g82F86+dN9LaaCBc9erTTzR85FGMxQcFkT+oRLJFAqU=";
+   };
+ 
+-  minimalOCamlVersion = "4.03";
+-
+   passthru.tests = {
+     inherit liquidsoap;
+   };
