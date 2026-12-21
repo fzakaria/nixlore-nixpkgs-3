@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.ppsspp: 0-unstable-2026-12-10 -> 0-unstable-2026-12-21
-Date: Mon, 21 Dec 2026 17:20:00 +0000
-Message-ID: <605619.c7920490399@nixpkgs.nixlore.dev>
-In-Reply-To: <605619@nixpkgs.nixlore.dev>
-References: <605619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irori-unwrapped: 1.6.7 -> 1.6.8
+Date: Mon, 21 Dec 2026 17:21:06 +0000
+Message-ID: <605268.merged.1797873666@nixpkgs.nixlore.dev>
+In-Reply-To: <605268@nixpkgs.nixlore.dev>
+References: <605268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605619#issuecomment-7920490399
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605268
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 56ecb56c942edf471e20d0c535fc7c9f10ed8ab1.
