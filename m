@@ -1,15 +1,18 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.togrill-bluetooth: 0.10.0 -> 0.13.0
-Date: Mon, 21 Dec 2026 19:56:16 +0000
-Message-ID: <605670.merged.1797882976@nixpkgs.nixlore.dev>
-In-Reply-To: <605670@nixpkgs.nixlore.dev>
-References: <605670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stremio-linux-shell: 1.3.0 -> 1.3.1
+Date: Mon, 21 Dec 2026 19:56:19 +0000
+Message-ID: <602591.c7924667845@nixpkgs.nixlore.dev>
+In-Reply-To: <602591@nixpkgs.nixlore.dev>
+References: <602591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605670
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602591#issuecomment-7924667845
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6e5334b7aae5a518762859e72175357c0b1eabd.
+@thunze,
+
+hmm, right yeah I see your point about the app being unusable without the server.js.
+would be nice if there was any clearer guidance on this front in nixpkgs - from what I understand, -unwrapped packages aren't supposed to be used by users?
