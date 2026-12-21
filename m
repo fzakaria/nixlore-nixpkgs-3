@@ -1,18 +1,30 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] openwebstart: init at 1.14.1
-Date: Fri, 18 Dec 2026 06:23:11 +0000
-Message-ID: <603648.c7832239912@nixpkgs.nixlore.dev>
-In-Reply-To: <603648@nixpkgs.nixlore.dev>
-References: <603648@nixpkgs.nixlore.dev>
+Date: Mon, 21 Dec 2026 18:50:30 +0000
+Message-ID: <603648.rc5006267788@nixpkgs.nixlore.dev>
+In-Reply-To: <603648.patch.bc1b1741743e@nixpkgs.nixlore.dev>
+References: <603648@nixpkgs.nixlore.dev> <603648.patch.bc1b1741743e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603648#issuecomment-7832239912
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603648#discussion_r5006267788
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218062311.x-jcuvyywm1SepTLpzZTnHcUPoJymuBP7s1y6bVZrks@z>
+Message-ID: <20261221185030.3MVi8pxM7pmaXb5zTC0EWioQGKYAeun-wtr8abZBh2c@z>
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/op/openwebstart/package.nix b/pkgs/by-name/op/openwebstart/package.nix
+> @@ -0,0 +1,256 @@
+> [...]
+> +      OpenWebStart normally downloads JVM runtimes at runtime. Instead of
+> +      that, set `ows.jvm.manager.customSearchLocation` to
+> +      `<package>/share/openwebstart/jvm-registration` in the deployment
+> +      properties (`/etc/.java/deployment/deployment.properties` or
+> +      `~/.config/icedtea-web/deployment.properties`) to use the nixpkgs JDK.
+> +    '';
+> +    homepage = "https://openwebstart.com/";
+> +    changelog = "https://github.com/karakun/OpenWebStart/releases/tag/v${finalAttrs.version}";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8210
+```suggestion
+    changelog = "https://github.com/karakun/OpenWebStart/releases/tag/${finalAttrs.src.tag}";
+```
