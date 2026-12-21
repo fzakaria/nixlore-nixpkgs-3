@@ -1,27 +1,27 @@
 From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sonarr, radarr, prowlarr: let Nix handle updates
-Date: Mon, 21 Dec 2026 09:42:51 +0000
-Message-ID: <604374.rc4999343001@nixpkgs.nixlore.dev>
+Date: Mon, 21 Dec 2026 09:43:41 +0000
+Message-ID: <604374.rc4999351728@nixpkgs.nixlore.dev>
 In-Reply-To: <604374.patch.efa7430de0e9@nixpkgs.nixlore.dev>
 References: <604374@nixpkgs.nixlore.dev> <604374.patch.efa7430de0e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604374#discussion_r4999343001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604374#discussion_r4999351728
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/pr/prowlarr/package.nix b/pkgs/by-name/pr/prowlarr/package.nix
-> @@ -141,6 +145,13 @@ buildDotnetModule {
+> @@ -63,8 +64,11 @@ buildDotnetModule {
 > [...]
->    passthru = {
-> +    package_info = (formats.keyValue { }).generate "${finalAttrs.pname}-package_info" {
-> +      PackageAuthor = "[NixOS](https://nixos.org)";
-> +      PackageVersion = finalAttrs.version;
-> +      UpdateMethod = "External";
-> +      UpdateMethodMessage = "Prowlarr is managed by Nix. Update it through your system configuration.";
-> +    };
+>    '';
+> +  installPath = "${placeholder "out"}/lib/prowlarr/bin";
 > +
+>    postInstall = ''
+> -    cp -a -- _output/UI "$out/lib/prowlarr/UI"
+> +    cp -a -- _output/UI "$dotnetInstallPath"/UI
+> +    cp -- ${finalAttrs.passthru.package_info} "$dotnetInstallPath"/../package_info
+>    '';
 
-Why is this in passthru and not defined in the let block ? This isn't a standard practice.
+You define installPath but then use dotnetInstallPath which is a different folder, why ?
