@@ -1,51 +1,18 @@
-From: "K900" <me@0upti.me>
+From: "jakob1379" <jakob1379@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python3Packages.torchcodec: relax test requirements even more
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.d4409abd878f@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/t3code: init
+Date: Mon, 21 Dec 2026 12:07:02 +0000
+Message-ID: <566470.c7911453394@nixpkgs.nixlore.dev>
+In-Reply-To: <566470@nixpkgs.nixlore.dev>
+References: <566470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/d4409abd878f0c56666addc5b5c1efdc3ea75eb4
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566470#issuecomment-7911453394
+X-GitHub-Login: jakob1379
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152052.QuTV3zGh-zz8-PWhHQEjhqjzxALOke2-cPwRUGa1Fqk@z>
 
----
- .../development/python-modules/torchcodec/default.nix |  2 ++
- .../python-modules/torchcodec/relax-tests.patch       | 11 +++++++++++
- 2 files changed, 13 insertions(+)
- create mode 100644 pkgs/development/python-modules/torchcodec/relax-tests.patch
+@qweered now that the update [v0.1.17](#589125) is finally in, and I have fixed your suggestion are in I had to rebase on master, VM test passes on x86_64-linux. Would you be a champ and have a final look as  your change request is the missing a sign-off. 
 
-diff --git a/pkgs/development/python-modules/torchcodec/default.nix b/pkgs/development/python-modules/torchcodec/default.nix
-index c689674f2f20..89d336ea13e6 100644
---- a/pkgs/development/python-modules/torchcodec/default.nix
-+++ b/pkgs/development/python-modules/torchcodec/default.nix
-@@ -66,6 +66,8 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
-       url = "https://github.com/meta-pytorch/torchcodec/commit/b9e7bfe769a3ff6f55a86194de5f491c7ae67b66.patch";
-       hash = "sha256-uyt5mYY6K+op8QAKL+RQlzi32DOjhQNAqA7sJmvnjsQ=";
-     })
-+    # relax test requirements even more
-+    ./relax-tests.patch
-   ];
- 
-   postPatch = ''
-diff --git a/pkgs/development/python-modules/torchcodec/relax-tests.patch b/pkgs/development/python-modules/torchcodec/relax-tests.patch
-new file mode 100644
-index 000000000000..f69f842db983
---- /dev/null
-+++ b/pkgs/development/python-modules/torchcodec/relax-tests.patch
-@@ -0,0 +1,11 @@
-+--- a/test/test_encoders.py
-++++ b/test/test_encoders.py
-+@@ -1028,7 +1028,7 @@ def test_video_against_ffmpeg_cli(
-+         )
-+ 
-+         # MPEG codec used for avi format does not accept CRF
-+-        percentage = 91 if format == "avi" else 99
-++        percentage = 90 if format == "avi" else 99
-+ 
-+         assert ffmpeg_frames.shape[0] == encoder_frames.shape[0]
-+         # Check that PSNR between both encoded versions is high
+Optional if your precious time allows it:
+I am still a little green to this process, so if you have any pointers on how I can do better in the future it would be much appreciated.
