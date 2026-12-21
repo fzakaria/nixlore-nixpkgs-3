@@ -1,77 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python3Packages.websocket-client: run tests
-Date: Mon, 21 Dec 2026 06:13:42 +0000
-Message-ID: <605356.patch.34e9bf9ad516@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] Merge staging-next into staging
+Date: Mon, 21 Dec 2026 06:13:43 +0000
+Message-ID: <605356.patch.296150deef40@nixpkgs.nixlore.dev>
 In-Reply-To: <605356@nixpkgs.nixlore.dev>
 References: <605356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605356/commits/34e9bf9ad5160d7b3ccf24b2704aeb487d2c12ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605356/commits/296150deef406f8ed617a6d1e2e50f38cfac37e3
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../websocket-client/default.nix              | 25 ++++++++++++-------
- 1 file changed, 16 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/development/python-modules/websocket-client/default.nix b/pkgs/development/python-modules/websocket-client/default.nix
-index b531ae124a57..e06345dadb3a 100644
---- a/pkgs/development/python-modules/websocket-client/default.nix
-+++ b/pkgs/development/python-modules/websocket-client/default.nix
-@@ -1,21 +1,22 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   pytestCheckHook,
-   python-socks,
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "websocket-client";
-   version = "1.9.2";
-   pyproject = true;
- 
--  src = fetchPypi {
--    pname = "websocket_client";
--    inherit version;
--    hash = "sha256-D8tXVFhIvoaZLhKCGP2W3Yemdp/9salo3/eWMrhWBNA=";
-+  src = fetchFromGitHub {
-+    owner = "websocket-client";
-+    repo = "websocket-client";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-yqB+8PdMDixKYegLiaU/fYbYmpOcnvH/CFEYZTG9gUQ=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -27,16 +28,22 @@ buildPythonPackage rec {
-     ];
-   };
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pytestFlags = [
-+    "websocket/tests"
-+  ];
- 
-   pythonImportsCheck = [ "websocket" ];
- 
-   meta = {
-     description = "Websocket client for Python";
-     homepage = "https://github.com/websocket-client/websocket-client";
--    changelog = "https://github.com/websocket-client/websocket-client/blob/v${version}/ChangeLog";
-+    changelog = "https://github.com/websocket-client/websocket-client/blob/${finalAttrs.src.tag}/ChangeLog";
-     license = lib.licenses.lgpl21Plus;
-     maintainers = with lib.maintainers; [ fab ];
-     mainProgram = "wsdump";
-   };
--}
-+})
+[nixlore: commit 296150deef406f8ed617a6d1e2e50f38cfac37e3 is a merge and has no patch of its own.]
