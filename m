@@ -1,30 +1,29 @@
 From: "mfairley" <mfairley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildkite-cli: 3.54.2 -> 3.78.0
-Date: Mon, 21 Dec 2026 00:56:41 +0000
-Message-ID: <605288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fleet: 4.92.1 -> 5.0.1
+Date: Mon, 21 Dec 2026 00:56:44 +0000
+Message-ID: <605289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605289
 X-GitHub-Login: mfairley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221005641.ac3P5T3M6SZoTtrXh-DTaE3YWEKaHpJg4jgRJPlKlcE@z>
+Message-ID: <20261221005644.IVLueFYykjK4GBG5LcDLBBLho5ToE6vt2A5EhQq0nbE@z>
 
-Update buildkite-cli from 3.54.2 -> 3.78.0 (supersedes #554507)
+Update fleet and fleetctl 4.92.1 -> 5.0.1. 
 
-Add @mfairley to buildkite-cli maintainers
+Add @mfairley as co-maintainer on fleet and fleetctl
 
-Fix tests introduced since 3.54.2 to run cleanly in the Nix sandbox:
-- Exclude .buildkite (contains CI release tests requiring mise, which go test ./... normally ignores).
-- Add python3 to nativeCheckInputs so the secret-migration bash test can run instead of being skipped.
-- Skip TestOperationsMatchSchema (scans the repo root for *.graphql and hits Nix's generated vendor/ directory).
-- Skip the new keyring credential-lock tests (they intentionally bypass HOME and read the OS account database home dir, which isn't a writable uid-owned directory in the Nix sandbox).
-- Enable __structuredAttrs = true to align with current nixpkgs buildGoModule conventions.
+Add passthru.updateScript (nix-update-script with --version-regex and --subpackage frontend) so @r-ryantm / maintainers/scripts/update.nix can automatically update src, vendorHash, and frontend.yarnOfflineCache together (generic auto-updates stopped working once frontend was added). Tested end-to-end with maintainers/scripts/update.nix.
 
-Diff: https://github.com/buildkite/cli/compare/v3.54.2...v3.78.0
+Generate the osquery SQL parser before webpack (yarn generate:osquery-sql-parser in frontend's preBuild), which upstream now requires for frontend builds because the generated file is gitignored.
 
-Changelog: https://github.com/buildkite/cli/releases/tag/v3.78.0
+Enable __structuredAttrs = true and strictDeps = true to modernize both derivations
+
+Diff: https://github.com/fleetdm/fleet/compare/fleet-v4.92.1...fleet-v5.0.1
+
+Changelog: https://github.com/fleetdm/fleet/releases/tag/fleet-v5.0.1
 
 ## Things done
 
@@ -61,5 +60,5 @@ Changelog: https://github.com/buildkite/cli/releases/tag/v3.78.0
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605288
+GitHub: https://github.com/NixOS/nixpkgs/pull/605289
 base-commit: 163af27aaa180fa02ef3febced81ae9e10a4db2d
