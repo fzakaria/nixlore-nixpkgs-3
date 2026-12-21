@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python316: 3.16.0a1 -> 3.16.0a3
-Date: Mon, 21 Dec 2026 19:45:44 +0000
-Message-ID: <605201.merged.1797882344@nixpkgs.nixlore.dev>
-In-Reply-To: <605201@nixpkgs.nixlore.dev>
-References: <605201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.11] python316: 3.16.0a1 -> 3.16.0a3
+Date: Mon, 21 Dec 2026 19:46:11 +0000
+Message-ID: <605672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605201
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605672
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 18e9ae4a77019bfcd03d9da55436f9fcd097ae6d.
+Bot-based backport to `staging-26.11`, triggered by a label in #605201.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605672
+base-commit: bb41dcc5e41d106cd3e8351ecfb417d6ed3c1138
