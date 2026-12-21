@@ -1,51 +1,31 @@
-From: "ginkogruen" <ginkogruen@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gleam: 1.19.2 -> 1.20.0
-Date: Mon, 21 Dec 2026 14:24:34 +0000
-Message-ID: <605561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] symlinkJoin: Use proper quoting for structuredAttrs for whitespace
+Date: Mon, 21 Dec 2026 20:38:24 +0000
+Message-ID: <605700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605561
-X-GitHub-Login: ginkogruen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605700
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221142434.8gTDBLZIEE-aSf1YKmP-zv7tek6ZvynZaZHICsEfroU@z>
-
-**UN-DRAFT TODO LIST** (for myself):
-- [ ] Update hashes to final release version
-- [ ] Add link to release changelog & check if it works
-- [ ] Add changelog & changes to commit description
-- [ ] (Optionally) Add link to release post
-- [ ] Check if `rustPackages_1_100` is still necessary
-- [ ] Run `nixpkgs-review` once more & test binary
-
----
-
-Changelog: https://github.com/gleam-lang/gleam/blob/main/changelog/v1.20.md (**NOT EXISTING YET**)
-Release Post: **TODO**
-
-Changes done:
-
-- I removed the patches as [upstream `zip` crate is now at `9.10.0`](https://github.com/gleam-lang/gleam/blob/b55dc18ec262a80206b5609aa397b1911ffdc92d/Cargo.lock#L4989).
-- I set `rustPlatform.buildRustPackage` to be the one from `rustPackages_1_100` as that is necessary to build. This can be reverted when the [default `rustPlatform.buildRustPackage` is not from `rustPackages_1_99`](https://github.com/NixOS/nixpkgs/blob/14c299212f5033f197dbecdd5a4f5a00fcab51b6/pkgs/top-level/all-packages.nix#L3632) anymore.
-- I set tests to be skipped that were failing because they were unable to make HTTP requests (or where the snapshot test was failing because the HTTP error ends up in there).
-
-I've been using the nightly version for a short while now and it works without issues.
 
 ## Things done
+Closes #596699
+Previously the paths were not quoted properly, so paths with whitespace in them would be parsed as two seperate arguments. This ruins part of the point of supporting `__structuredAttrs`. Luckily the change is simple: quote the arguments. I also added a test for it.
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
@@ -67,5 +47,5 @@ I've been using the nightly version for a short while now and it works without i
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605561
-base-commit: 6f14c1181cc57a5a38bafffdb39b52e3613039f3
+GitHub: https://github.com/NixOS/nixpkgs/pull/605700
+base-commit: 8a531a8aa7b87d9ccdfc4a18c46f43c6bc59f598
