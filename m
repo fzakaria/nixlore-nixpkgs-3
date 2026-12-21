@@ -9,7 +9,7 @@ X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221105519.nG6i7eK1qNRAdTCGCIUjsN1cQZ9JzZbIyPWj2Ccr3o4@z>
+Message-ID: <20261221105519.Z7ZwHJd-nieXU1UkQ6sxzo-7h-rRKLUmPguEk0okYHE@z>
 
 Fixes https://github.com/NixOS/nixpkgs/issues/605122 : `gopeed` no longer complains about a missing runtime.
 
@@ -20,7 +20,7 @@ Followup to https://github.com/NixOS/nixpkgs/pull/562933 (https://github.com/Nix
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
