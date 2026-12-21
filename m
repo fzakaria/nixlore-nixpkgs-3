@@ -1,67 +1,15 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] vulkan-tools: fix runtime library loading and vkcubepp on Wayland, add mock driver output and test
-Date: Mon, 21 Dec 2026 12:26:24 +0000
-Message-ID: <605492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: 2.12.3 -> 2.13.1
+Date: Mon, 21 Dec 2026 14:13:00 +0000
+Message-ID: <590575.c7914879973@nixpkgs.nixlore.dev>
+In-Reply-To: <590575@nixpkgs.nixlore.dev>
+References: <590575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605492
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590575#issuecomment-7914879973
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221122624.M-X8cMc21vvRQTiNpnCLQ2ASPzPi0HLqbRywDVWZzeM@z>
 
-`vkcube` and `vkcubepp` dlopen `libxcb`, `libX11` and `libwayland-client`, which are not on their runpath. So on master, they only work when the Vulkan driver has already loaded the windowing library they need. For example, on Mesa with an Intel GPU:
-```
-$ vkcube --wsi xlib
-Cannot load XLIB dynamic library.
-Exiting ...
-```
-This PR:
-
-- puts those libraries on the runpath
-- applies [upstream's fix](https://github.com/KhronosGroup/Vulkan-Tools/pull/1299) for `vkcubepp` hanging on Wayland
-- adds a test that runs the tools with upstream's mock driver, which goes into a separate `mock` output
-- modernizes the derivation and removes unused dependencies
-- adds myself as a co-maintainer.
-
-Closes: #586660.
-Supersedes: #589648.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/605492
-base-commit: bfa16c535bd93bec20d41c97927ef1eac8790a43
+I wrote an email to `info@archive.org` in the hope we can find a permanent fix. To get this merged i reverted the dashboard update, since this fixes security issues.
