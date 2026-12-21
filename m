@@ -1,28 +1,20 @@
 From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] but: 0.22.3 -> 0.23.7
-Date: Mon, 21 Dec 2026 15:16:18 +0000
-Message-ID: <603275.c7916887814@nixpkgs.nixlore.dev>
+Date: Mon, 21 Dec 2026 15:20:50 +0000
+Message-ID: <603275.r6443031242@nixpkgs.nixlore.dev>
 In-Reply-To: <603275@nixpkgs.nixlore.dev>
 References: <603275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603275#issuecomment-7916887814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603275#pullrequestreview-6443031242
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221151618.u7LJ20ONCq5KC4sbQZAW6OWKy8hfZmbtGUi7In_vyGI@z>
+Message-ID: <20261221152050.zneVLhhTxStVpOBNtUYX6RGB2IYDuneGo46GdySLXfU@z>
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+`OPENSSL_NO_VENDOR = true` could be removed, as `cargoSetupHook` already sets it since #537108. Otherwise LGTM.
 
-Command: `nixpkgs-review pr 603275 --tests`
-Commit: `4339c5f2830a931d1e7c3e2b8dedc0ee628fe67c`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- but
+Reviewed-by: ilkecan <ilkecan@users.noreply.github.com>
