@@ -1,66 +1,36 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] python3Packages.pikepdf: 10.18.4 -> 10.18.5
-Date: Mon, 21 Dec 2026 06:14:33 +0000
-Message-ID: <605356.patch.1dc530e58e77@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] libksba: 1.8.1 -> 1.9.2
+Date: Mon, 21 Dec 2026 06:14:34 +0000
+Message-ID: <605356.patch.33f924d114cf@nixpkgs.nixlore.dev>
 In-Reply-To: <605356@nixpkgs.nixlore.dev>
 References: <605356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605356/commits/1dc530e58e779bae0cf7d8f2a75f997f53adc7b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605356/commits/33f924d114cfa0ceef93d58546f1b1b9a854cedc
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pikepdf/pikepdf/compare/v10.18.4...v10.18.5
-
-Changelog: https://github.com/pikepdf/pikepdf/blob/v10.18.5/docs/releasenotes/version10.md
 ---
- .../python-modules/pikepdf/default.nix         | 18 ++----------------
- 1 file changed, 2 insertions(+), 16 deletions(-)
+ pkgs/by-name/li/libksba/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
-index 481427db7346..db94de0ff9fd 100644
---- a/pkgs/development/python-modules/pikepdf/default.nix
-+++ b/pkgs/development/python-modules/pikepdf/default.nix
-@@ -5,7 +5,6 @@
-   clang-tools,
-   cmake,
-   fetchFromGitHub,
--  fetchpatch,
-   fonttools,
-   hypothesis,
-   jbig2dec,
-@@ -27,30 +26,17 @@
+diff --git a/pkgs/by-name/li/libksba/package.nix b/pkgs/by-name/li/libksba/package.nix
+index c38595e7441d..22c04a0681f1 100644
+--- a/pkgs/by-name/li/libksba/package.nix
++++ b/pkgs/by-name/li/libksba/package.nix
+@@ -9,11 +9,11 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "pikepdf";
--  version = "10.18.4";
-+  version = "10.18.5";
-   pyproject = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libksba";
+-  version = "1.8.1";
++  version = "1.9.2";
  
-   src = fetchFromGitHub {
-     owner = "pikepdf";
-     repo = "pikepdf";
-     tag = "v${finalAttrs.version}";
--    # The content of .git_archival.txt is substituted upon tarball creation,
--    # which creates indeterminism if master no longer points to the tag.
--    # See https://github.com/jbarlow83/OCRmyPDF/issues/841
--    postFetch = ''
--      rm "$out/.git_archival.txt"
--    '';
--    hash = "sha256-X2M9ph3UbdrAvIxW2nec2PIbFQzPESvNLZgtIMsl/K4=";
-+    hash = "sha256-defwSQATdbyiPV0HLHtF2sH9OIoffvLC9zf/NJKbNMc=";
+   src = fetchurl {
+     url = "mirror://gnupg/libksba/libksba-${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-wvhDkwEYJyGa4RcTHbqOdoTCvtCWHu0RsGQsKsukQLU=";
++    hash = "sha256-x+fPD6jFVrzYB1i/LchCvAI/0HRh6mhHiQKdtCUsESI=";
    };
  
-   patches = [
--    # https://github.com/pikepdf/pikepdf/issues/773
--    (fetchpatch {
--      name = "qpdf-12.4.3-compat.patch";
--      url = "https://github.com/pikepdf/pikepdf/commit/e4424cf7975fc407f4c5baaae6e55d62d11cc3d2.patch";
--      excludes = [ "docs/releasenotes/version10.md" ];
--      hash = "sha256-r4v2FF/BDgigpV947hYXky0LIn7HaHKghObux/mdpLA=";
--    })
-     (replaceVars ./paths.patch {
-       jbig2dec = lib.getExe' jbig2dec "jbig2dec";
-       mutool =
+   outputs = [
