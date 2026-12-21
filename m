@@ -1,39 +1,89 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/49] freediameter: 1.6.0-unstable-2026-11-29 -> 2.0.1-unstable-2026-12-16
-Date: Mon, 21 Dec 2026 09:32:24 +0000
-Message-ID: <605404.patch.61e2f8065ced@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/49] python3Packages.mcap-ros2-support: init at 0.6.0
+Date: Mon, 21 Dec 2026 09:32:25 +0000
+Message-ID: <605404.patch.24c75b533add@nixpkgs.nixlore.dev>
 In-Reply-To: <605404@nixpkgs.nixlore.dev>
 References: <605404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605404/commits/61e2f8065cedc6fa75c3ad749f9709e38b3ad80f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605404/commits/24c75b533addea2078b5008183896b36a4f72fb2
 X-GitHub-Login: Uzlkav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fr/freediameter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../mcap-ros2-support/default.nix             | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mcap-ros2-support/default.nix
 
-diff --git a/pkgs/by-name/fr/freediameter/package.nix b/pkgs/by-name/fr/freediameter/package.nix
-index 73a853aeb42a..5ec99d5c0aaa 100644
---- a/pkgs/by-name/fr/freediameter/package.nix
-+++ b/pkgs/by-name/fr/freediameter/package.nix
-@@ -14,13 +14,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "freediameter";
--  version = "1.6.0-unstable-2026-11-29";
-+  version = "2.0.1-unstable-2026-12-16";
+diff --git a/pkgs/development/python-modules/mcap-ros2-support/default.nix b/pkgs/development/python-modules/mcap-ros2-support/default.nix
+new file mode 100644
+index 000000000000..52a72b57c259
+--- /dev/null
++++ b/pkgs/development/python-modules/mcap-ros2-support/default.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  #build-system
++  setuptools,
++
++  #dependencies
++  mcap,
++
++  #tests-inputs
++  pytestCheckHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "mcap-ros2-support";
++  version = "0.6.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "foxglove";
++    repo = "mcap";
++    tag = "releases/python/mcap-ros2-support/v${finalAttrs.version}";
++    hash = "sha256-mQyZ5cvaYXutYWfU/EdxA2LbmYzZEXDd0glyKq1r+o4=";
++    fetchLFS = true;
++    sparseCheckout = [
++      "python/mcap-ros2-support"
++    ];
++  };
++
++  sourceRoot = "${finalAttrs.src.name}/python/mcap-ros2-support";
++
++  build-system = [ setuptools ];
++
++  dependencies = [ mcap ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "mcap_ros2" ];
++
++  meta = {
++    changelog = "https://github.com/foxglove/mcap/releases/tag/${finalAttrs.src.tag}";
++    description = "ROS2 support for the Python MCAP log file format reader";
++    homepage = "https://mcap.dev/";
++    downloadPage = "https://github.com/foxglove/mcap/tree/main/python/mcap-ros2-support";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ guelakais ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8a7eeed4f56a..93c63492a3bb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10885,6 +10885,8 @@ self: super: with self; {
  
-   src = fetchFromGitHub {
-     owner = "freeDiameter";
-     repo = "freeDiameter";
--    rev = "04cb69730fce0d9a58956ee798543a8127287e71";
--    hash = "sha256-PQLGJbSKX+1pdPsPIg+Dp5pMgBs62A0jeUB7zvYguiw=";
-+    rev = "0014585ccca74dd59a8adeff885b23e9ed5ded71";
-+    hash = "sha256-UrOjd1X/DKxi7zKwMkfzNNeRu7Ab663AggCC87rIPBc=";
-   };
+   mcap-protobuf-support = callPackage ../development/python-modules/mcap-protobuf-support { };
  
-   strictDeps = true;
++  mcap-ros2-support = callPackage ../development/python-modules/mcap-ros2-support { };
++
+   mccabe = callPackage ../development/python-modules/mccabe { };
+ 
+   mcdreforged = callPackage ../development/python-modules/mcdreforged { };
