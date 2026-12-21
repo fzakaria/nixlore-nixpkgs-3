@@ -1,28 +1,24 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yanone-kaffeesatz: build from source, use installFonts
-Date: Sat, 19 Dec 2026 23:01:10 +0000
-Message-ID: <531833.rc4990362900@nixpkgs.nixlore.dev>
-In-Reply-To: <531833.rc4849747352@nixpkgs.nixlore.dev>
-References: <531833@nixpkgs.nixlore.dev> <531833.rc4849747352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] koito: add known vulnerability CVE-2026-72591
+Date: Mon, 21 Dec 2026 19:56:00 +0000
+Message-ID: <605678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531833#discussion_r4990362900
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605678
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219230110.nqk2i92Jj3aH4UUhYhGSoYzGY3XQ8jkJwYFfmk53uTA@z>
 
-> diff --git a/pkgs/by-name/ya/yanone-kaffeesatz/package.nix b/pkgs/by-name/ya/yanone-kaffeesatz/package.nix
-> @@ -1,32 +1,73 @@
-> [...]
-> +    installFonts
-> +    python3Packages.fontmake
-> +    python3Packages.fontbakery
-> +    python3Packages.gftools
-> +  ];
->  
-> +  dontUseNinjaBuild = true;
-> +  dontUseNinjaInstall = true;
+Bot-based backport to `release-26.11`, triggered by a label in #602329.
 
-yeah, I'd prefer calling `gftools` directly to avoid patching the Makefile. `gftools` already provides `fontmake` and `fontbakery` is only needed for tests
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605678
+base-commit: 4ca05df56b6685dff8a75a1e5ca4178264e70852
