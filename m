@@ -1,12 +1,12 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] das_watchdog: enable strictDeps and structuredAttrs
-Date: Mon, 21 Dec 2026 12:24:15 +0000
-Message-ID: <605491.patch.15759c6db2d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] lsp-plugins: enable strictDeps and structuredAttrs
+Date: Mon, 21 Dec 2026 12:24:16 +0000
+Message-ID: <605491.patch.10547c17e27a@nixpkgs.nixlore.dev>
 In-Reply-To: <605491@nixpkgs.nixlore.dev>
 References: <605491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605491/commits/15759c6db2d907554dead383c66c0038afba0979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605491/commits/10547c17e27a74403083123d5a5db08049040b10
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,38 +14,31 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: T3 Code (Claude Opus 5.5)
 ---
- pkgs/by-name/da/das_watchdog/package.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/by-name/ls/lsp-plugins/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/da/das_watchdog/package.nix b/pkgs/by-name/da/das_watchdog/package.nix
-index 14d2545a5adf..95d0ac85a94e 100644
---- a/pkgs/by-name/da/das_watchdog/package.nix
-+++ b/pkgs/by-name/da/das_watchdog/package.nix
-@@ -4,7 +4,6 @@
-   fetchFromGitHub,
-   libgtop,
-   xmessage,
--  which,
-   pkg-config,
- }:
+diff --git a/pkgs/by-name/ls/lsp-plugins/package.nix b/pkgs/by-name/ls/lsp-plugins/package.nix
+index 880b93e8ee10..eae5b9cad38d 100644
+--- a/pkgs/by-name/ls/lsp-plugins/package.nix
++++ b/pkgs/by-name/ls/lsp-plugins/package.nix
+@@ -59,6 +59,9 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail '$(shell pkg-config --variable=pluginsdir gstreamer-1.0)' '$(LIBDIR)/gstreamer-1.0'
+   '';
  
-@@ -19,11 +18,18 @@ stdenv.mkDerivation {
-     sha256 = "sha256-eacUn/gYCEHtHdQf3lBPYvY3kfN3Bik7AolAPpbbwQs=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace Makefile \
-+      --replace-fail 'which xmessage' 'echo ${lib.getExe xmessage}'
-+  '';
-+
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
-     libgtop
-     xmessage
--    which
-   ];
+   nativeBuildInputs = [
+     php
+     pkg-config
+@@ -88,7 +91,9 @@ stdenv.mkDerivation (finalAttrs: {
+   configurePhase = ''
+     runHook preConfigure
  
-   installPhase = ''
+-    make $makeFlags config SUB_FEATURES="${lib.concatStringsSep " " subFeatures}"
++    local flagsArray=()
++    concatTo flagsArray makeFlags
++    make "''${flagsArray[@]}" config SUB_FEATURES="${lib.concatStringsSep " " subFeatures}"
+ 
+     runHook postConfigure
+   '';
