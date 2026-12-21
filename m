@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "vpayno" <vpayno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rufin: 0.22.0 -> 0.23.0
-Date: Mon, 21 Dec 2026 03:29:51 +0000
-Message-ID: <605205.merged.1797823791@nixpkgs.nixlore.dev>
-In-Reply-To: <605205@nixpkgs.nixlore.dev>
-References: <605205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.hpuefi-mod: install module through modules_install
+Date: Mon, 21 Dec 2026 03:32:09 +0000
+Message-ID: <604948.c7900656671@nixpkgs.nixlore.dev>
+In-Reply-To: <604948@nixpkgs.nixlore.dev>
+References: <604948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605205
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604948#issuecomment-7900656671
+X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52ca6c83b4fffbf0fdfa6a3bd382d7c22d9189ec.
+@tomodachi94 I don't use this module so I probably shouldn't be a maintainer since I can't test it. I'm just practicing fixing issues to help fix all the kernel modules that aren't getting signed.
