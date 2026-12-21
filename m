@@ -1,27 +1,37 @@
-From: "DrackThor" <DrackThor@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ysort: init at version 1.2.7
-Date: Tue, 15 Dec 2026 07:31:46 +0000
-Message-ID: <602665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stencila: init at 2.19.0
+Date: Mon, 21 Dec 2026 15:14:22 +0000
+Message-ID: <605578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602665
-X-GitHub-Login: DrackThor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605578
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215073146.oLqFcTHA3sJOh-pLpMp36wTU9gKtjOm9Elds0xKK220@z>
+Message-ID: <20261221151422.uM_2EApo5MvPuYU3gaHuvc_TJ7zchiVnqNfoTuMtaSk@z>
+
+[Stencila](https://github.com/stencila/stencila) is a platform for creating and publishing, dynamic, data-driven content. See the [project documentation](https://stencila.io/docs/) for details on how to use it.
+
+Tracking: https://github.com/ngi-nix/projects/issues/831
+Closes: https://github.com/ngi-nix/projects/issues/2502
+
+Assisted-By: `DeepSeek V4.1 Flash 1214`
+
+> [!NOTE]
+> Work done as part of the [Nix@NGI](https://nixos.org/community/teams/ngi/) packaging effort for [Stencila](https://nlnet.nl/project/Stencila/)
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -30,10 +40,6 @@ Message-ID: <20261215073146.oLqFcTHA3sJOh-pLpMp36wTU9gKtjOm9Elds0xKK220@z>
 - [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
-
-Claude Code (Claude Opus 5.5) was used to assist me with this package.
-
-- [ysort repo](https://github.com/DrackThor/ysort)
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
@@ -50,5 +56,5 @@ Claude Code (Claude Opus 5.5) was used to assist me with this package.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602665
-base-commit: 239d445641e61408372b6cbd4c0db064abd4793b
+GitHub: https://github.com/NixOS/nixpkgs/pull/605578
+base-commit: d022070fc88bfeedd76055b831a9edb7cea74d7e
