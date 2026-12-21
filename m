@@ -1,62 +1,60 @@
-From: "thesn10" <thesn10@users.noreply.github.com>
+From: "thesn10" <38666407+thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gpac: fix build with ffmpeg enabled
-Date: Mon, 21 Dec 2026 12:03:16 +0000
-Message-ID: <605478@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gpac: build with ffmpeg 8
+Date: Mon, 21 Dec 2026 12:03:17 +0000
+Message-ID: <605478.patch.908c426a4ec1@nixpkgs.nixlore.dev>
+In-Reply-To: <605478@nixpkgs.nixlore.dev>
+References: <605478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605478/commits/908c426a4ec1f57963e34d732ca176b724356138
 X-GitHub-Login: thesn10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`gpac` 26.07.0 does not build with `withFfmpeg` (or `withFullDeps`) since the default ffmpeg is version 9, which removed `AVCodec.pix_fmts`:
+26.07.0 uses AVCodec.pix_fmts, which ffmpeg 9 removed, so the build
+fails with withFfmpeg enabled. gpac-unstable keeps ffmpeg 9.
 
-    filters/ff_enc.c:1674:37: error: 'AVCodec' has no member named 'pix_fmts'
-
-Upstream issue: https://github.com/gpac/gpac/issues/3850 (fixed after 26.07.0).
-
-- Build the stable `gpac` with `ffmpeg_8-headless`. `gpac-unstable` keeps the default ffmpeg, as it builds with version 9.
-- Move ffmpeg from `nativeBuildInputs` to `buildInputs`, since `libgpac` links against its libraries.
-
-Both options are off by default, so the default build does not use ffmpeg.
-
-AI disclosure: the change was made and tested with Claude Code (claude-sonnet-5-5). This description was drafted by it as well.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-sonnet-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605478
-base-commit: bfa16c535bd93bec20d41c97927ef1eac8790a43
+ pkgs/by-name/gp/gpac/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/gp/gpac/package.nix b/pkgs/by-name/gp/gpac/package.nix
+index 39bd65b5be4f..6121b59e8b55 100644
+--- a/pkgs/by-name/gp/gpac/package.nix
++++ b/pkgs/by-name/gp/gpac/package.nix
+@@ -10,6 +10,7 @@
+   pkg-config,
+   zlib,
+   ffmpeg-headless,
++  ffmpeg_8-headless,
+   freetype,
+   libjpeg_turbo,
+   libpng,
+@@ -42,6 +43,8 @@
+ let
+   stable = rec {
+     version = "26.07.0";
++    # 26.07.0 does not build against ffmpeg 9
++    ffmpeg = ffmpeg_8-headless;
+     src = fetchFromGitHub {
+       owner = "gpac";
+       repo = "gpac";
+@@ -86,6 +89,7 @@ let
+     };
+   };
+   unstable = {
++    ffmpeg = ffmpeg-headless;
+     version = "26.07.0-unstable-2026-12-17";
+     src = fetchFromGitHub {
+       owner = "gpac";
+@@ -112,7 +116,7 @@ stdenv.mkDerivation (finalAttrs: {
+     cctools
+   ]
+   ++ lib.optionals withFfmpeg [
+-    ffmpeg-headless
++    channelToUse.ffmpeg
+   ];
+ 
+   # ref: https://wiki.gpac.io/Build/build/GPAC-Build-Guide-for-Linux/#gpac-easy-build-recommended-for-most-users
