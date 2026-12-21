@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] hexfiend: modernize
-Date: Mon, 21 Dec 2026 07:47:44 +0000
-Message-ID: <605373.patch.c9d74c6fa967@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] unciv: modernize
+Date: Mon, 21 Dec 2026 07:47:45 +0000
+Message-ID: <605373.patch.0cea899328c7@nixpkgs.nixlore.dev>
 In-Reply-To: <605373@nixpkgs.nixlore.dev>
 References: <605373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605373/commits/c9d74c6fa967f5dbea766b9a1b9b0f6d687b8785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605373/commits/0cea899328c7df8ddc67d550e40a5ebd1e0f6bbb
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,46 +14,43 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/he/hexfiend/package.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/by-name/un/unciv/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/he/hexfiend/package.nix b/pkgs/by-name/he/hexfiend/package.nix
-index c3baca911c16..63edc12f6da6 100644
---- a/pkgs/by-name/he/hexfiend/package.nix
-+++ b/pkgs/by-name/he/hexfiend/package.nix
-@@ -9,20 +9,27 @@
- let
-   urlSuffix = version: if lib.versions.patch == 0 then lib.versions.majorMinor version else version;
+diff --git a/pkgs/by-name/un/unciv/package.nix b/pkgs/by-name/un/unciv/package.nix
+index 75eed6ee5670..2b9fd9a6c01c 100644
+--- a/pkgs/by-name/un/unciv/package.nix
++++ b/pkgs/by-name/un/unciv/package.nix
+@@ -36,12 +36,15 @@ let
+     ]
+   );
  in
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "hexfiend";
-   version = "2.17.1";
+   pname = "unciv";
+   inherit version;
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
    src = fetchurl {
--    url = "https://github.com/HexFiend/HexFiend/releases/download/v${version}/Hex_Fiend_${urlSuffix version}.dmg";
-+    url = "https://github.com/HexFiend/HexFiend/releases/download/v${finalAttrs.version}/Hex_Fiend_${urlSuffix finalAttrs.version}.dmg";
-     hash = "sha256-QpGmpxDpdS+sJtsNtp0VSAd9WJXaZiKTH4yDsDK8FSk=";
+-    url = "https://github.com/yairm210/Unciv/releases/download/${version}/Unciv.jar";
++    url = "https://github.com/yairm210/Unciv/releases/download/${finalAttrs.version}/Unciv.jar";
+     hash = "sha256-ISfd6AU+EgXwSA/Fc7sCxLUUYVq0XELCAyv0ywUu83o=";
    };
  
-   sourceRoot = "Hex Fiend.app";
-   nativeBuildInputs = [ undmg ];
-   installPhase = ''
-+    runHook preInstall
-+
-     mkdir -p "$out/Applications/Hex Fiend.app"
-     cp -R . "$out/Applications/Hex Fiend.app"
-+
-+    runHook postInstall
-   '';
+@@ -58,7 +61,7 @@ stdenv.mkDerivation rec {
+     makeWrapper ${jre}/bin/java $out/bin/unciv \
+       --prefix LD_LIBRARY_PATH : "${envLibPath}" \
+       --prefix PATH : ${lib.makeBinPath [ jre ]} \
+-      --add-flags "-jar ${src}"
++      --add-flags "-jar ${finalAttrs.src}"
  
-   passthru.updateScript = nix-update-script { };
-@@ -36,4 +43,4 @@ stdenv.mkDerivation rec {
-     maintainers = with lib.maintainers; [ eliandoran ];
-     platforms = lib.platforms.darwin;
+     install -Dm444 ${desktopIcon} $out/share/icons/hicolor/512x512/apps/unciv.png
+ 
+@@ -78,4 +81,4 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.mpl20;
+     platforms = lib.platforms.all;
    };
 -}
 +})
