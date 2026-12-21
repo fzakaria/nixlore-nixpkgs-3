@@ -1,74 +1,17 @@
-From: "teto" <886074+teto@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] disabled saxonche unfree tests ?
-Date: Sun, 20 Dec 2026 18:31:33 +0000
-Message-ID: <605155.patch.c7d0d412d5b1@nixpkgs.nixlore.dev>
-In-Reply-To: <605155@nixpkgs.nixlore.dev>
-References: <605155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freediameter: 1.6.0-unstable-2026-11-29 -> 2.0.1-unstable-2026-12-16
+Date: Mon, 21 Dec 2026 08:07:56 +0000
+Message-ID: <600171.c7905768833@nixpkgs.nixlore.dev>
+In-Reply-To: <600171@nixpkgs.nixlore.dev>
+References: <600171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605155/commits/c7d0d412d5b141ef5e0c6f0c70136660cb3d9835
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600171#issuecomment-7905768833
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221080756.f4y5hzYzgcfGr_tVyH6gz8BMLUfo81Sg9C1h2uoWmuw@z>
 
----
- .../python-modules/doclang/default.nix        | 21 ++++++++++++++++++-
- .../python-modules/docling-core/default.nix   |  2 --
- 2 files changed, 20 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/doclang/default.nix b/pkgs/development/python-modules/doclang/default.nix
-index adcf6387c669..d747ba2fbe4b 100644
---- a/pkgs/development/python-modules/doclang/default.nix
-+++ b/pkgs/development/python-modules/doclang/default.nix
-@@ -51,10 +51,29 @@ buildPythonPackage (finalAttrs: {
-   nativeCheckInputs = [
-     pytestCheckHook
-     python-docx
--    saxonche
-     versionCheckHook
-   ];
- 
-+  # Schematron validation needs saxonche, which is unfree and thus not used for tests
-+  disabledTests = [
-+    "test_cli_migrate_archive"
-+    "test_cli_migrate_from"
-+    "test_cli_migrate_json"
-+    "test_cli_migrate_prints_document_and_reports_changes"
-+    "test_cli_migrate_rejects_invalid_input"
-+    "test_cli_migrate_strict_fails_and_lists_changes"
-+    "test_cli_migrate_writes_output_file"
-+    "test_cli_validate_reports_archive_errors"
-+    "test_documentation_xml_snippets_are_valid"
-+    "test_validate_valid_document"
-+  ];
-+
-+  disabledTestPaths = [
-+    "tests/test_migration.py"
-+    "tests/test_packaging.py"
-+    "tests/test_validation.py"
-+  ];
-+
-   meta = {
-     description = "DocLang spec and reference toolkit";
-     homepage = "https://github.com/doclang-project/doclang";
-diff --git a/pkgs/development/python-modules/docling-core/default.nix b/pkgs/development/python-modules/docling-core/default.nix
-index d069a29bc344..f84132cb0820 100644
---- a/pkgs/development/python-modules/docling-core/default.nix
-+++ b/pkgs/development/python-modules/docling-core/default.nix
-@@ -31,7 +31,6 @@
-   jsondiff,
-   opencv-python-headless,
-   pytestCheckHook,
--  saxonche,
-   universal-pathlib,
- }:
- 
-@@ -87,7 +86,6 @@ buildPythonPackage (finalAttrs: {
-     # reference files are generated with it: https://github.com/docling-project/docling-core/pull/562
-     opencv-python-headless
-     pytestCheckHook
--    saxonche
-     universal-pathlib
-   ];
- 
+- https://github.com/advisories/GHSA-wh7x-92vw-fwqx
+- https://github.com/freeDiameter/freeDiameter/releases/tag/2.0.0 says `1.6.0` is now unsupported.
