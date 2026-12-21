@@ -1,41 +1,86 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.onnxscript: skip failing test
-Date: Mon, 21 Dec 2026 09:15:25 +0000
-Message-ID: <605394.patch.56ef73da471e@nixpkgs.nixlore.dev>
-In-Reply-To: <605394@nixpkgs.nixlore.dev>
-References: <605394@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] linux/kernel: port make config driver from Perl to Python
+Date: Mon, 21 Dec 2026 23:11:46 +0000
+Message-ID: <605757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605394/commits/56ef73da471e69293fb2cb70d64de21096eab8a6
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605757
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221231146.A63hOTpz3XRcYaJWmlsgaZ_CyBrqVYxkiYXwsOcNcLg@z>
 
-onnx 1.24.0 regression
+## Things done
+
+Perl generator expanded the architecture defconfig and answered interactive `make config` prompts twice. The first step recorded computed defaults in `.config`. On the next pass Kconfig treated those values as user choices, even when Nixpkgs changed their dependencies.
+
+For example, Linux 7.4 defines the boolean `SND_SEQ_UMP` with a default of `SND_UMP`.
+
+| Option | Before | After |
+|---|---|---|
+| `SND_UMP` | m | m |
+| `SND_SEQ_UMP` | n | y |
+| `SND_SEQ_UMP_CLIENT` | absent | m |
+
+Resolving defaults after applying Nixpkgs settings allows Kconfig to enable dependent options correctly.
+
+[Download the interactive Linux 7.4 Kconfig comparison across six architectures (ZIP)](https://gist.github.com/qweered/743c749ab14c801c109a32cdeb054815/archive/23227b6b8579bdbd4faa2cfa0c43231e85004953.zip)
+
+Extract the archive and open `top-six.html` in your browser. [View the HTML source on GitHub](https://gist.github.com/qweered/743c749ab14c801c109a32cdeb054815).
+
+Also deprecated string `extraConfig` in favor of `structuredExtraConfig` 
+
+For other changes see individual commits.
+
+## Testing
+
+The generator tests can be run with:
+
+```sh
+nix build -f . linux_latest.tests.generateConfig 
+```
+
+To test configuration generation independently of kernel compilation:
+
+```sh
+nix build -f . linux_latest.configfile 
+```
+
+Codex assisted with the implementation, tests and configuration comparison.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux (only linux_latest kernel, but tested many configfiles with different kernels and architectures)
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../development/python-modules/onnxscript/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/pkgs/development/python-modules/onnxscript/default.nix b/pkgs/development/python-modules/onnxscript/default.nix
-index cdf1c42dfcb7..4da02c56b9c5 100644
---- a/pkgs/development/python-modules/onnxscript/default.nix
-+++ b/pkgs/development/python-modules/onnxscript/default.nix
-@@ -45,6 +45,17 @@ buildPythonPackage (finalAttrs: {
-     ONNX_SCRIPT_RELEASE = "1";
-   };
- 
-+  postPatch =
-+    # Skip test_reduce_log_sum_exp_float16_large_sum added in onnx 1.24:
-+    # the test model uses a numerically unstable log(sum(exp(x))) implementation which overflows
-+    # float16 for large sums.
-+    ''
-+      substituteInPlace tests/functions/onnxfns2_test.py \
-+        --replace-fail \
-+          '"test_reduce_log_sum_exp_empty_set",' \
-+          '"test_reduce_log_sum_exp_empty_set", "test_reduce_log_sum_exp_float16_large_sum",'
-+    '';
-+
-   build-system = [
-     setuptools
-   ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/605757
+base-commit: 0868469ec09572bccfab0b187518db35d881f239
