@@ -1,22 +1,21 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] qt6: fix cross for most modules
-Date: Sat, 28 Nov 2026 18:53:13 +0000
-Message-ID: <550761.c7244127694@nixpkgs.nixlore.dev>
+Date: Mon, 21 Dec 2026 19:23:36 +0000
+Message-ID: <550761.c7923806522@nixpkgs.nixlore.dev>
 In-Reply-To: <550761@nixpkgs.nixlore.dev>
 References: <550761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#issuecomment-7244127694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#issuecomment-7923806522
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261128185313.pH-8I8OjmouggqSF-Xt1Rd7ehQrN-EcAdABG4-ae6LU@z>
+Message-ID: <20261221192336.85hZyoRe7aZ2ilUrvck4vL7sFHFDOlD8KXwLAaRuUbw@z>
 
-OK I see the objection is strong.. The most common cmake flag added here is:
+I pushed some work I did with an AI. 13 commits are left from @SFrijters' work, and:
 
-```
-"-DQt6QuickTools_DIR=${pkgsBuildBuild.qt6.qtdeclarative}/lib/cmake/Qt6QuickTools"
-```
+- 1 large commit that sets build flags automatically via hooks and a few changes to `qtModule`,
+- 2 smaller commits that fixes cross specific issues in `qttranslations` and `qtwebengine`.
 
-And hence this suggests that cross compiling a Qt6 package that requires `qtdeclarative` will not work without a similar flag. I don't have the spoons now to check this, but I will put it in my TODO list - hopefully this week I will return with an answer. In the meantime, back to the draft state.
+I haven't found yet the time to test it, but it is ready for review.
