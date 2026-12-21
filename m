@@ -1,117 +1,71 @@
-From: "Rishab Garg" <mail@rishab-garg.de>
+From: "ginkogruen" <ginkogruen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jellyfin-mpv-shim: support darwin
-Date: Fri, 18 Dec 2026 02:32:57 +0000
-Message-ID: <604033.patch.e6ebe920e575@nixpkgs.nixlore.dev>
-In-Reply-To: <604033@nixpkgs.nixlore.dev>
-References: <604033@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gleam: 1.19.2 -> 1.20.0
+Date: Mon, 21 Dec 2026 14:24:34 +0000
+Message-ID: <605561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604033/commits/e6ebe920e57525800563199d5dd02d595f9d7e4b
-X-GitHub-Login: RisGar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605561
+X-GitHub-Login: ginkogruen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221142434.RP73oxeoR_SCaU_AJGAbfH-B9uSEqweibcUf2qTD7o8@z>
 
-Co-authored-by: Connor Grady <50903811+connor-grady@users.noreply.github.com>
+**UN-DRAFT TODO LIST** (for myself):
+- [x] Update hashes to final release version
+- [x] Add link to release changelog & check if it works
+- [ ] Add changelog & changes to commit description
+- [ ] (Optionally) Add link to release post
+- [x] Check if `rustPackages_1_100` is still necessary
+- [ ] Run `nixpkgs-review` once more & test binary
+
 ---
- pkgs/by-name/je/jellyfin-mpv-shim/package.nix | 45 ++++++++++---------
- 1 file changed, 25 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/by-name/je/jellyfin-mpv-shim/package.nix b/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
-index f7e5562abb1c..601c55ea9e8f 100644
---- a/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
-+++ b/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
-@@ -3,7 +3,8 @@
-   python3Packages,
-   fetchPypi,
-   gobject-introspection,
--  mpv,
-+  mpv-unwrapped,
-+  stdenv,
-   wrapGAppsHook3,
- }:
- python3Packages.buildPythonApplication (finalAttrs: {
-@@ -18,9 +19,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     hash = "sha256-GAdTaLM+Lb0RKcAzdlU3c9aEttv9533M7dyvQAbKezk=";
-   };
- 
--  nativeBuildInputs = [
--    wrapGAppsHook3
-+  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-     gobject-introspection
-+    wrapGAppsHook3
-   ];
- 
-   build-system = with python3Packages; [ setuptools ];
-@@ -28,20 +29,24 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   # only pinned for its CA bundle
-   pythonRemoveDeps = [ "certifi" ];
- 
--  dependencies = with python3Packages; [
--    jellyfin-apiclient-python
--    python3Packages.mpv
--    pillow
--    pygobject3
--    python-mpv-jsonipc
--    requests
-+  dependencies =
-+    with python3Packages;
-+    [
-+      jellyfin-apiclient-python
-+      python3Packages.mpv
-+      pillow
-+      python-mpv-jsonipc
-+      requests
- 
--    # systray dependency
--    pystray
-+      # systray dependency
-+      pystray
- 
--    # discord rich presence dependency
--    pypresence
--  ];
-+      # discord rich presence dependency
-+      pypresence
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [
-+      pygobject3
-+    ];
- 
-   postPatch = ''
-     substituteInPlace jellyfin_mpv_shim/conf.py \
-@@ -52,7 +57,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       --replace-fail '"python-mpv>=' '"mpv>='
-   '';
- 
--  postInstall = ''
-+  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-     install -Dm644 -t "$out"/share/applications jellyfin_mpv_shim/integration/com.github.iwalton3.jellyfin-mpv-shim.desktop
-     install -Dm644 -t "$out"/share/metainfo jellyfin_mpv_shim/integration/com.github.iwalton3.jellyfin-mpv-shim.appdata.xml
-     for s in 16 32 48 64 128 256; do
-@@ -65,14 +70,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     "--suffix"
-     "PATH"
-     ":"
--    (lib.makeBinPath [ mpv ])
-+    (lib.makeBinPath [ mpv-unwrapped ])
-   ];
- 
-   # needed for pystray to access appindicator using GI
--  preFixup = ''
-+  preFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
-     makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-   '';
--  dontWrapGApps = true;
-+  dontWrapGApps = stdenv.hostPlatform.isLinux;
- 
-   pythonImportsCheck = [ "jellyfin_mpv_shim" ];
- 
-@@ -104,6 +109,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       jojosch
-     ];
-     mainProgram = "jellyfin-mpv-shim";
--    platforms = lib.platforms.linux;
-+    platforms = with lib.platforms; darwin ++ linux;
-   };
- })
+Changelog: https://github.com/gleam-lang/gleam/blob/v1.20.0/CHANGELOG.md
+Release Post: **TODO**
+
+Changes done:
+
+- I removed the patches as [upstream `zip` crate is now at `9.10.0`](https://github.com/gleam-lang/gleam/blob/b55dc18ec262a80206b5609aa397b1911ffdc92d/Cargo.lock#L4989).
+- ~~I set `rustPlatform.buildRustPackage` to be the one from `rustPackages_1_100` as that is necessary to build. This can be reverted when the [default `rustPlatform.buildRustPackage` is not from `rustPackages_1_99`](https://github.com/NixOS/nixpkgs/blob/14c299212f5033f197dbecdd5a4f5a00fcab51b6/pkgs/top-level/all-packages.nix#L3632) anymore.~~
+- I set tests to be skipped that were failing because they were unable to make HTTP requests (or where the snapshot test was failing because the HTTP error ends up in there).
+
+I've been using the nightly version for a short while now and it works without issues.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605561
+base-commit: f2cd2ba82712112b5dcb1cfd1be4b7291d043e37
