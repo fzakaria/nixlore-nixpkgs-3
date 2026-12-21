@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cel-go: 0.33.4 -> 0.33.5
+Subject: Re: [PATCH 0/1] vhs: enable structuredAttrs
 Date: Mon, 21 Dec 2026 18:57:49 +0000
-Message-ID: <603466.merged.1797879469@nixpkgs.nixlore.dev>
-In-Reply-To: <603466@nixpkgs.nixlore.dev>
-References: <603466@nixpkgs.nixlore.dev>
+Message-ID: <604237.merged.1797879469@nixpkgs.nixlore.dev>
+In-Reply-To: <604237@nixpkgs.nixlore.dev>
+References: <604237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603466
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604237
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f946abe1083f36acc95f8592df784204a5e3558.
+Merged into master as 3a859f30d44043ca9d5e49dda39572402247c49f.
