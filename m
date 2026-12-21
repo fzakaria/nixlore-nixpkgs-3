@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "joe-saronic" <joe-saronic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] generateShellCompletions: init hook
-Date: Mon, 21 Dec 2026 10:26:43 +0000
-Message-ID: <605419.r6438475180@nixpkgs.nixlore.dev>
-In-Reply-To: <605419@nixpkgs.nixlore.dev>
-References: <605419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcap-cli: run all tests including those requiring git-lfs
+Date: Mon, 21 Dec 2026 10:27:24 +0000
+Message-ID: <560711.c7909078182@nixpkgs.nixlore.dev>
+In-Reply-To: <560711@nixpkgs.nixlore.dev>
+References: <560711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605419#pullrequestreview-6438475180
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560711#issuecomment-7909078182
+X-GitHub-Login: joe-saronic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+@doronbehar I don't have access to a darwin machine for testing, but the update I just made should help.
