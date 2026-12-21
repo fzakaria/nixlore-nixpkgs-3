@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages.asn1-combinators: 0.3.3 -> 0.4.1
-Date: Mon, 21 Dec 2026 09:47:02 +0000
-Message-ID: <599306.merged.1797846422@nixpkgs.nixlore.dev>
-In-Reply-To: <599306@nixpkgs.nixlore.dev>
-References: <599306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sonarr, radarr, prowlarr: let Nix handle updates
+Date: Mon, 21 Dec 2026 09:42:51 +0000
+Message-ID: <604374.rc4999343001@nixpkgs.nixlore.dev>
+In-Reply-To: <604374.patch.efa7430de0e9@nixpkgs.nixlore.dev>
+References: <604374@nixpkgs.nixlore.dev> <604374.patch.efa7430de0e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599306
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604374#discussion_r4999343001
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffe8cd8f2755aa24fc4bc5f102bdb99402e630fb.
+> diff --git a/pkgs/by-name/pr/prowlarr/package.nix b/pkgs/by-name/pr/prowlarr/package.nix
+> @@ -141,6 +145,13 @@ buildDotnetModule {
+> [...]
+>    passthru = {
+> +    package_info = (formats.keyValue { }).generate "${finalAttrs.pname}-package_info" {
+> +      PackageAuthor = "[NixOS](https://nixos.org)";
+> +      PackageVersion = finalAttrs.version;
+> +      UpdateMethod = "External";
+> +      UpdateMethodMessage = "Prowlarr is managed by Nix. Update it through your system configuration.";
+> +    };
+> +
+
+Why is this in passthru and not defined in the let block ? This isn't a standard practice.
