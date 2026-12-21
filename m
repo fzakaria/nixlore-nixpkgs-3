@@ -1,12 +1,12 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] tnat64: enable strictDeps and structuredAttrs
-Date: Mon, 21 Dec 2026 13:18:52 +0000
-Message-ID: <605529.patch.64c3f69a999b@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] vapoursynth-mvtools: enable strictDeps and structuredAttrs
+Date: Mon, 21 Dec 2026 13:18:53 +0000
+Message-ID: <605529.patch.28c60a461ee5@nixpkgs.nixlore.dev>
 In-Reply-To: <605529@nixpkgs.nixlore.dev>
 References: <605529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605529/commits/64c3f69a999bb5ac7cd23f6967c06b9b194dd108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605529/commits/28c60a461ee5725b647a07c587a829ad5f89abf1
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,30 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: T3 Code (Claude Opus 5.5)
 ---
- pkgs/by-name/tn/tnat64/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/va/vapoursynth-mvtools/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/tn/tnat64/package.nix b/pkgs/by-name/tn/tnat64/package.nix
-index 9c5eb59c524b..62f6980bed43 100644
---- a/pkgs/by-name/tn/tnat64/package.nix
-+++ b/pkgs/by-name/tn/tnat64/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   autoreconfHook,
-+  bashNonInteractive,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -17,7 +18,11 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/va/vapoursynth-mvtools/package.nix b/pkgs/by-name/va/vapoursynth-mvtools/package.nix
+index 4aa424120832..a60e75eb59b6 100644
+--- a/pkgs/by-name/va/vapoursynth-mvtools/package.nix
++++ b/pkgs/by-name/va/vapoursynth-mvtools/package.nix
+@@ -20,12 +20,15 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-bEifU1PPNOBr6o9D6DGIzTaG4xjygBxkQYnZxd/4SwQ=";
    };
  
-   configureFlags = [ "--libdir=$(out)/lib" ];
 +  strictDeps = true;
 +  __structuredAttrs = true;
-   nativeBuildInputs = [ autoreconfHook ];
-+  # Shebang of tnat64
-+  buildInputs = [ bashNonInteractive ];
- 
-   meta = {
-     description = "IPv4 to IPv6 interceptor";
++
+   nativeBuildInputs = [
+     pkg-config
+     autoreconfHook
++    nasm
+   ];
+   buildInputs = [
+-    nasm
+     vapoursynth
+     fftwFloat
+   ];
