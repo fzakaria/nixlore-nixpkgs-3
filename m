@@ -1,28 +1,30 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql: pass LDFLAGS_EX_BE for all cross builds
-Date: Mon, 21 Dec 2026 19:07:30 +0000
-Message-ID: <605270.rc5006462283@nixpkgs.nixlore.dev>
-In-Reply-To: <605270.patch.cecd492d79c4@nixpkgs.nixlore.dev>
-References: <605270@nixpkgs.nixlore.dev> <605270.patch.cecd492d79c4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openexr: 3.5.4 -> 3.5.5
+Date: Mon, 21 Dec 2026 19:12:48 +0000
+Message-ID: <605055.c7923536163@nixpkgs.nixlore.dev>
+In-Reply-To: <605055@nixpkgs.nixlore.dev>
+References: <605055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605270#discussion_r5006462283
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605055#issuecomment-7923536163
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221190730.Fci4aw5lMQb3Ll4OxZP5N9HoVT4JNBiVSorrbXyFEfA@z>
 
-> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-> @@ -338,9 +338,7 @@ stdenv'.mkDerivation (finalAttrs: {
->      ++
->        lib.optionals
->          (
-> -          (!stdenv'.hostPlatform.isDarwin)
-> -          && (!(stdenv'.buildPlatform.canExecute stdenv.hostPlatform))
-> -          && atLeast "16"
-> +          (!stdenv'.hostPlatform.isDarwin) && (stdenv'.buildPlatform != stdenv'.hostPlatform) && atLeast "16"
+@paperdigits wants to merge this PR.
 
-Thanks for fixing the subtle `stdenv` / `stdenv'` thing.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: paperdigits is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: paperdigits is a maintainer of all touched packages on the staging branch.
 
-Instead of `!=`, we should use `lib.systems.equals`. I will push the change in a minute.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging) for merge (#306934)
