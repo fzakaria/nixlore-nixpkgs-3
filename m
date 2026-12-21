@@ -1,43 +1,148 @@
 From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] vulkan-tools: fix vkcubepp hanging on Wayland
-Date: Mon, 21 Dec 2026 12:26:28 +0000
-Message-ID: <605492.patch.35637da0f662@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] vulkan-tools: add mock driver output and test
+Date: Mon, 21 Dec 2026 12:26:29 +0000
+Message-ID: <605492.patch.0cbfcb319525@nixpkgs.nixlore.dev>
 In-Reply-To: <605492@nixpkgs.nixlore.dev>
 References: <605492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605492/commits/35637da0f662db8e7ad00a33fbed54554147970a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605492/commits/0cbfcb3195255b6ae293404c6a3fd85e30c2c0e0
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apply upstream's fix, which was merged after the packaged release.
+Use upstream's mock driver, which reports a fake GPU, to test vulkaninfo
+and the cube demos in the sandbox.
+
+The driver goes into a separate mock output that is not installed by
+default, since the Vulkan loader would otherwise find it in profiles
+like any other driver.
 ---
- pkgs/by-name/vu/vulkan-tools/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/vu/vulkan-tools/package.nix      | 24 +++++++++-
+ .../vu/vulkan-tools/test-mock-driver.nix      | 46 +++++++++++++++++++
+ 2 files changed, 68 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/vu/vulkan-tools/test-mock-driver.nix
 
 diff --git a/pkgs/by-name/vu/vulkan-tools/package.nix b/pkgs/by-name/vu/vulkan-tools/package.nix
-index d4318167a89f..d5eae20ebddb 100644
+index d5eae20ebddb..1fee7feb941d 100644
 --- a/pkgs/by-name/vu/vulkan-tools/package.nix
 +++ b/pkgs/by-name/vu/vulkan-tools/package.nix
-@@ -2,6 +2,7 @@
+@@ -1,6 +1,7 @@
+ {
    lib,
    stdenv,
++  callPackage,
    fetchFromGitHub,
-+  fetchpatch2,
+   fetchpatch2,
    cmake,
-   pkg-config,
-   libffi,
-@@ -37,6 +38,11 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -33,6 +34,11 @@ stdenv.mkDerivation (finalAttrs: {
+   __structuredAttrs = true;
+   strictDeps = true;
+ 
++  outputs = [
++    "out"
++    "mock"
++  ];
++
+   patches = [
+     # https://github.com/KhronosGroup/Vulkan-Tools/pull/1304
      ./wayland-scanner-find-program.patch
-     # https://github.com/KhronosGroup/Vulkan-Tools/pull/1305
-     ./wayland-xml-from-scanner.patch
-+    # https://github.com/KhronosGroup/Vulkan-Tools/pull/1299
-+    (fetchpatch2 {
-+      url = "https://github.com/KhronosGroup/Vulkan-Tools/commit/c99ac905add9979254147c0e6a668aa307459729.patch?full_index=1";
-+      hash = "sha256-azckbOtDXVtyNaGss49WKT1QaZUeIerVVjKMGTYdyzY=";
-+    })
+@@ -45,6 +51,11 @@ stdenv.mkDerivation (finalAttrs: {
+     })
    ];
  
++  postPatch = ''
++    substituteInPlace icd/VkICD_mock_icd.json.in \
++      --replace-fail @JSON_LIBRARY_PATH@ $mock/lib/libVkICD_mock_icd${stdenv.hostPlatform.extensions.sharedLibrary}
++  '';
++
    nativeBuildInputs = [
+     cmake
+     pkg-config
+@@ -71,6 +82,12 @@ stdenv.mkDerivation (finalAttrs: {
+     moltenvk.dev
+   ];
+ 
++  # Keep the mock driver out of profiles, where the Vulkan loader would find it.
++  postInstall = ''
++    moveToOutput lib/libVkICD_mock_icd${stdenv.hostPlatform.extensions.sharedLibrary} $mock
++    moveToOutput share/vulkan/icd.d $mock
++  '';
++
+   # The tools dlopen these libraries, so they are not on the runpath by default.
+   postFixup = lib.optionalString stdenv.hostPlatform.isElf ''
+     patchelf $out/bin/vulkaninfo --add-rpath ${lib.makeLibraryPath [ vulkan-loader ]}
+@@ -85,8 +102,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   cmakeFlags = [
+-    # Don't build the mock ICD as it may get used instead of other drivers, if installed
+-    "-DBUILD_ICD=OFF"
++    "-DINSTALL_ICD=ON"
+     # Hide dev warnings that are useless for packaging
+     "-Wno-dev"
+   ]
+@@ -98,6 +114,10 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DBUILD_CUBE=OFF"
+   ];
+ 
++  passthru.tests.mock-driver = callPackage ./test-mock-driver.nix {
++    vulkan-tools = finalAttrs.finalPackage;
++  };
++
+   meta = {
+     description = "Khronos official Vulkan Tools and Utilities";
+     longDescription = ''
+diff --git a/pkgs/by-name/vu/vulkan-tools/test-mock-driver.nix b/pkgs/by-name/vu/vulkan-tools/test-mock-driver.nix
+new file mode 100644
+index 000000000000..40e64046487b
+--- /dev/null
++++ b/pkgs/by-name/vu/vulkan-tools/test-mock-driver.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  stdenv,
++  runCommand,
++  vulkan-tools,
++  weston,
++  xvfb-run,
++}:
++
++# Upstream's mock driver reports a fake GPU, so the tools can run without one.
++runCommand "vulkan-tools-test-mock-driver"
++  {
++    nativeBuildInputs = [
++      vulkan-tools
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      weston
++      xvfb-run
++    ];
++    env.VK_DRIVER_FILES = "${vulkan-tools.mock}/share/vulkan/icd.d/VkICD_mock_icd.json";
++  }
++  (
++    ''
++      vulkaninfo --summary | grep "Vulkan Mock Device"
++    ''
++    + lib.optionalString stdenv.hostPlatform.isLinux ''
++      for cube in vkcube vkcubepp; do
++        for wsi in xcb xlib; do
++          xvfb-run -a $cube --wsi $wsi --c 20
++        done
++      done
++
++      export XDG_RUNTIME_DIR=$(mktemp -d)
++      # weston succeeds even if its program fails, hence the marker file.
++      weston --backend=headless -- bash -ec '
++        for cube in vkcube vkcubepp; do
++          $cube --wsi wayland --c 20
++        done
++        touch wayland-passed
++      '
++      test -e wayland-passed
++    ''
++    + ''
++      touch $out
++    ''
++  )
