@@ -1,23 +1,19 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "jdannenberg" <jdannenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [release-26.11] mautrix-slack: 26.11 -> 26.12
-Date: Wed, 16 Dec 2026 18:25:41 +0000
-Message-ID: <603326@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] peergos: 1.46.0 -> 1.50.0
+Date: Mon, 21 Dec 2026 08:45:32 +0000
+Message-ID: <605389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603326
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605389
+X-GitHub-Login: jdannenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216182541.s7w-7QYzyLpfOfkAr_nTMWdGn0zj3Z3-fsbpPgOnvdg@z>
+Message-ID: <20261221084532.Y2jGnfbR_vBePacNtAoCI74WnWPOhj8fOOaXO-zvW_M@z>
 
-Partial backport of https://github.com/NixOS/nixpkgs/pull/603324 to leave goolm disabled in stable.
+pqc https://github.com/Peergos/web-ui/releases/tag/v1.48.0
 
-[Release post](https://mau.fi/blog/2026-12-mautrix-release/)
-[Release notes](https://github.com/mautrix/slack/releases/tag/v0.2612.0)
-[Diff](https://github.com/mautrix/slack/compare/v0.2611.0...v0.2612.0)
-
-goolm is now the default for the mautrix ecosystem. I believe the best route is to enable it by default in nixos-unstable, and leave libolm as default for 26.11.
+and trashbin, improved pqc speeds, security fixes and more in https://github.com/Peergos/web-ui/releases/tag/v1.49.0
 
 ## Things done
 
@@ -26,11 +22,11 @@ goolm is now the default for the mautrix ecosystem. I believe the best route is 
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -54,5 +50,5 @@ goolm is now the default for the mautrix ecosystem. I believe the best route is 
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603326
-base-commit: a23a8fb3de86907e816888d7a1229ac8ab192eb4
+GitHub: https://github.com/NixOS/nixpkgs/pull/605389
+base-commit: 743573ec5ce53769232928e472cedb8c3910a6d5
