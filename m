@@ -1,58 +1,81 @@
-From: "ndenissov" <ndenissov@users.noreply.github.com>
+From: "Nikita Denissov" <n.denissov@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] cloud-hypervisor: 53.1 -> 55.0
-Date: Mon, 21 Dec 2026 05:41:17 +0000
-Message-ID: <605351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] [release-26.05] cloud-hypervisor: backport fix for GHSA-v7p5-939x-236r
+Date: Mon, 21 Dec 2026 05:41:18 +0000
+Message-ID: <605351.patch.652621e6e92d@nixpkgs.nixlore.dev>
+In-Reply-To: <605351@nixpkgs.nixlore.dev>
+References: <605351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605351/commits/652621e6e92d24c24dda388aba36039ac58178bb
 X-GitHub-Login: ndenissov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221054117.rKJt2hgL9gBPYXdljl9L2v4g3wblCiez_khqVNu7MRg@z>
 
-Backport of #590877 (and earlier bump #574147 / #586917) to `release-26.05` to fix **GHSA-v7p5-939x-236r** (**CVE-2026-149223**), which currently breaks evaluation of `cloud-hypervisor` (and NixOS configs using `libvirtd`/`virtchd`) on `release-26.05` after #603035.
+Backports the minimal fix from upstream commit 5b8ecd4eeb30369015955604fbf2f1959b83a2d0 on top of 53.1 and removes knownVulnerabilities.
 
-- Updates `cloud-hypervisor` from `53.1` to `55.0`
-- Removes `knownVulnerabilities` entry for `GHSA-v7p5-939x-236r`.
-
-Changelog:
-- https://github.com/cloud-hypervisor/cloud-hypervisor/releases/tag/v54.0
-- https://github.com/cloud-hypervisor/cloud-hypervisor/releases/tag/v55.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`. (`cloud-hypervisor --version` -> `v55.0.0`, `versionCheckPhase` passed)
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Not-cherry-picked-because: upstream fix is applied as a minimal patch on 53.1 to avoid the breaking version bump to 55.0 on release-26.05.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605351
-base-commit: d2459b10f99a84d4807eb2be29a0bb2ff2330323
+ .../GHSA-v7p5-939x-236r.patch                 | 28 +++++++++++++++++++
+ pkgs/by-name/cl/cloud-hypervisor/package.nix  |  7 +++--
+ 2 files changed, 32 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/by-name/cl/cloud-hypervisor/GHSA-v7p5-939x-236r.patch
+
+diff --git a/pkgs/by-name/cl/cloud-hypervisor/GHSA-v7p5-939x-236r.patch b/pkgs/by-name/cl/cloud-hypervisor/GHSA-v7p5-939x-236r.patch
+new file mode 100644
+index 000000000000..a5c3ee78eab9
+--- /dev/null
++++ b/pkgs/by-name/cl/cloud-hypervisor/GHSA-v7p5-939x-236r.patch
+@@ -0,0 +1,28 @@
++From 5b8ecd4eeb30369015955604fbf2f1959b83a2d0 Mon Sep 17 00:00:00 2001
++From: Cloud Hypervisor Security Fix <security@cloudhypervisor.org>
++Date: Mon, 15 Dec 2026 00:00:00 +0000
++Subject: [PATCH] block: qcow: reject host cluster offset 0
++
++Backport of upstream commit 5b8ecd4eeb30369015955604fbf2f1959b83a2d0
++for GHSA-v7p5-939x-236r (CVE-2026-149223), without the test hunk whose
++context does not exist in v53.1.
++---
++ block/src/formats/qcow/metadata.rs | 3 ++-
++ 1 file changed, 2 insertions(+), 1 deletion(-)
++
++diff --git a/block/src/formats/qcow/metadata.rs b/block/src/formats/qcow/metadata.rs
++index 79025fd37e..479b5096ff 100644
++--- a/block/src/formats/qcow/metadata.rs
+++++ b/block/src/formats/qcow/metadata.rs
++@@ -594,7 +594,8 @@ impl QcowState {
++     }
++ 
++     fn is_refcount_addressable_cluster_offset(&self, cluster_addr: u64) -> bool {
++-        cluster_addr & (self.raw_file.cluster_size() - 1) == 0
+++        cluster_addr != 0
+++            && cluster_addr & (self.raw_file.cluster_size() - 1) == 0
++             && cluster_addr <= self.refcounts.max_valid_cluster_offset()
++     }
++ 
++-- 
++2.47.0
+diff --git a/pkgs/by-name/cl/cloud-hypervisor/package.nix b/pkgs/by-name/cl/cloud-hypervisor/package.nix
+index 8144b519120a..7cccb37416a6 100644
+--- a/pkgs/by-name/cl/cloud-hypervisor/package.nix
++++ b/pkgs/by-name/cl/cloud-hypervisor/package.nix
+@@ -23,6 +23,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-QPbGy39LeL/ZLZZt1JHeo1fyMsd1QwSECYG7Aicgu1g=";
+ 
++  patches = [
++    ./GHSA-v7p5-939x-236r.patch
++  ];
++
+   separateDebugInfo = true;
+ 
+   nativeBuildInputs = [ pkg-config ];
+@@ -72,8 +76,5 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       "riscv64-linux"
+       "x86_64-linux"
+     ];
+-    knownVulnerabilities = [
+-      "GHSA-v7p5-939x-236r Host File Exfiltration via Guest-Triggered QCOW2 Metadata Corruption"
+-    ];
+   };
+ })
