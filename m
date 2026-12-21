@@ -1,20 +1,27 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] ocamlPackages.*: prepare to enable structuredAttrs for builders
-Date: Sat, 19 Dec 2026 22:58:06 +0000
-Message-ID: <604836.r6426902902@nixpkgs.nixlore.dev>
-In-Reply-To: <604836@nixpkgs.nixlore.dev>
-References: <604836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postfix: add whitespace support for submission parameters
+Date: Mon, 21 Dec 2026 22:43:56 +0000
+Message-ID: <605285.rc5009001659@nixpkgs.nixlore.dev>
+In-Reply-To: <605285.rc5008756326@nixpkgs.nixlore.dev>
+References: <605285@nixpkgs.nixlore.dev> <605285.rc5008756326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604836#pullrequestreview-6426902902
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605285#discussion_r5009001659
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219225806.LvsyqR3xX8QDMsy8Jc9JM42H3UYQDqAEanzbCpOwGFY@z>
 
-Changes requested.
+> diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
+> @@ -209,6 +209,31 @@ let
+> [...]
+> +              "\n"
+> +              "\r"
+> +            ]
+> +          then
+> +            "{ ${opt} = ${val} }"
+> +          else
+> +            "${opt}=${val}"
+> +        )
 
-The PR's base branch is set to `master`, but this PR causes 2992 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Yeah, it was to keep things more readable. No strong opinion.
