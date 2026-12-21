@@ -1,17 +1,41 @@
-From: "icyguider" <icyguider@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gvisor: add icyguider as maintainer
-Date: Mon, 21 Dec 2026 20:03:47 +0000
-Message-ID: <605604.c7924885828@nixpkgs.nixlore.dev>
-In-Reply-To: <605604@nixpkgs.nixlore.dev>
-References: <605604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] md-tui: 0.12.0 -> 0.13.0
+Date: Mon, 21 Dec 2026 20:04:31 +0000
+Message-ID: <605640.c7924906417@nixpkgs.nixlore.dev>
+In-Reply-To: <605640@nixpkgs.nixlore.dev>
+References: <605640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605604#issuecomment-7924885828
-X-GitHub-Login: icyguider
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605640#issuecomment-7924906417
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> please format the file with with `nixfmt`
+## `nixpkgs-review` result
 
-@yvnth Thanks, should be fixed now.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 605640`
+Commit: `fe6ab61c2669b37819775ec5ce96e8d57dd59948`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- md-tui
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- md-tui
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- md-tui
