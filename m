@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] gpac-unstable: 26.07.0-unstable-2026-11-18 -> 26.07.0-unstable-2026-12-17
-Date: Mon, 21 Dec 2026 11:02:51 +0000
-Message-ID: <605440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gpac-unstable: 26.07.0-unstable-2026-11-18 -> 26.07.0-unstable-2026-12-17
+Date: Mon, 21 Dec 2026 11:02:52 +0000
+Message-ID: <605440.patch.3bd3d8cd9615@nixpkgs.nixlore.dev>
+In-Reply-To: <605440@nixpkgs.nixlore.dev>
+References: <605440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605440/commits/3bd3d8cd96151cb9abb77431580c2547f67dffa8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #595530.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 5c4c38f90f25b29550bc22bb0bfe3e4b2e1d5c39)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605440
-base-commit: da868311e337726dbcb9a4e3d0bf83a54240c0c9
+ pkgs/by-name/gp/gpac/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gp/gpac/package.nix b/pkgs/by-name/gp/gpac/package.nix
+index 56b580dd6fd2..39bd65b5be4f 100644
+--- a/pkgs/by-name/gp/gpac/package.nix
++++ b/pkgs/by-name/gp/gpac/package.nix
+@@ -86,12 +86,12 @@ let
+     };
+   };
+   unstable = {
+-    version = "26.07.0-unstable-2026-11-18";
++    version = "26.07.0-unstable-2026-12-17";
+     src = fetchFromGitHub {
+       owner = "gpac";
+       repo = "gpac";
+-      rev = "f1991b1b0437182b66e710a4da22d8f081c76c95";
+-      hash = "sha256-BTM7RAXFZtiGEIVqLZnYckhMYkglf2yr1DhsIWyjdMg=";
++      rev = "372ac036e368ccea7ec6618f0e56475e40726f6e";
++      hash = "sha256-2tSQcequ5UHHoSSZ3NNGItRQ0PgW3OIOif4Ofvbtu8Q=";
+     };
+     updateScript = unstableGitUpdater {
+       tagFormat = "v*";
