@@ -1,17 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] element-web-unwrapped, element-desktop: 1.12.33 -> 1.12.38
-Date: Mon, 21 Dec 2026 17:40:59 +0000
-Message-ID: <605316.r6445485889@nixpkgs.nixlore.dev>
-In-Reply-To: <605316@nixpkgs.nixlore.dev>
-References: <605316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bibletime: fix qt call is ambiguous build failure
+Date: Mon, 21 Dec 2026 17:41:10 +0000
+Message-ID: <602235.c7921098196@nixpkgs.nixlore.dev>
+In-Reply-To: <602235@nixpkgs.nixlore.dev>
+References: <602235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605316#pullrequestreview-6445485889
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602235#issuecomment-7921098196
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3608
