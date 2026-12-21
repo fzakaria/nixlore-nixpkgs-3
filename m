@@ -1,17 +1,24 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: add libice to the FHS environment
-Date: Mon, 21 Dec 2026 02:27:32 +0000
-Message-ID: <602142.r6434128071@nixpkgs.nixlore.dev>
-In-Reply-To: <602142@nixpkgs.nixlore.dev>
-References: <602142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/paperless: restrict network access to Gotenberg & Tika
+Date: Mon, 21 Dec 2026 02:08:50 +0000
+Message-ID: <605296.rc4996296082@nixpkgs.nixlore.dev>
+In-Reply-To: <605296.patch.8d6319993faf@nixpkgs.nixlore.dev>
+References: <605296@nixpkgs.nixlore.dev> <605296.patch.8d6319993faf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602142#pullrequestreview-6434128071
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605296#discussion_r4996296082
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221020850.Yh6MX9TCtB3ZwlJz25grEHSUQv_lqerv8l0cz72Az7I@z>
 
-Approved.
+> diff --git a/nixos/modules/services/misc/gotenberg.nix b/nixos/modules/services/misc/gotenberg.nix
+> @@ -255,6 +255,19 @@ in
+>          default = [ ];
+>          description = "Any extra command-line flags to pass to the Gotenberg service.";
+>        };
+> +
+> +      restrictNetwork = mkOption {
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Gotenberg can be used together with chromium to convert web pages or mails to PDFs which is a substantial feature of it. It also has many other options to restrict how it uses internet, so this is more like a bit of feature creep that duplicates already existing upstream options. https://gotenberg.dev/docs/operate/outbound
