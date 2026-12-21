@@ -1,13 +1,13 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dashbeam: init at 0.7.4
-Date: Mon, 21 Dec 2026 21:19:06 +0000
-Message-ID: <576756.c7926918620@nixpkgs.nixlore.dev>
-In-Reply-To: <576756@nixpkgs.nixlore.dev>
-References: <576756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paper-desktop: init at 0.5.20
+Date: Mon, 21 Dec 2026 21:20:05 +0000
+Message-ID: <604161.c7926945407@nixpkgs.nixlore.dev>
+In-Reply-To: <604161@nixpkgs.nixlore.dev>
+References: <604161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576756#issuecomment-7926918620
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604161#issuecomment-7926945407
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,32 +16,21 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
 
-Command: `nixpkgs-review pr 576756`
-Commit: [`4d6402656929fe0832e89c1b749c88fd5adec70f`](https://github.com/NixOS/nixpkgs/commit/4d6402656929fe0832e89c1b749c88fd5adec70f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4d6402656929fe0832e89c1b749c88fd5adec70f..pull/576756/head))
-Merge: [`14d9847e27ad60e7508a58e62afe24d950ae7d82`](https://github.com/NixOS/nixpkgs/commit/14d9847e27ad60e7508a58e62afe24d950ae7d82)
+Command: `nixpkgs-review pr 604161`
+Commit: [`b237b4244b8e1ce726b3b0a9ed41a6c09ac101c4`](https://github.com/NixOS/nixpkgs/commit/b237b4244b8e1ce726b3b0a9ed41a6c09ac101c4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b237b4244b8e1ce726b3b0a9ed41a6c09ac101c4..pull/604161/head))
+Merge: [`b180ba7884dddd4ac5cda0c1794053f23d5c9ded`](https://github.com/NixOS/nixpkgs/commit/b180ba7884dddd4ac5cda0c1794053f23d5c9ded)
 
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/50870979994/attempts/1
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/50901284315/attempts/1
 
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  :white_check_mark: 2 packages built:
-
-- dashbeam-cli
-- dashbeam
+- paper-desktop
 
 ---
 ### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-  :white_check_mark: 2 packages built:
-
-- dashbeam-cli
-- dashbeam
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+- paper-desktop
