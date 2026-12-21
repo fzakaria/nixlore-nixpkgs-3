@@ -1,62 +1,96 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] nixos/wrappers: adopt, add more tests
-Date: Mon, 21 Dec 2026 11:50:25 +0000
-Message-ID: <605470@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] nixos/tests/wrappers: test secure_getenv
+Date: Mon, 21 Dec 2026 11:50:31 +0000
+Message-ID: <605470.patch.fb2166e3ba7d@nixpkgs.nixlore.dev>
+In-Reply-To: <605470@nixpkgs.nixlore.dev>
+References: <605470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605470/commits/fb2166e3ba7df2e5d526fec282af810935656e05
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221115025.TjwtTfvyPfJQ2WRl5lPqeItfi57MMRH-GsQFjv_EPgM@z>
-
-- move `unsecvars.h` logic to `glibc.passthru`
-- adopt `nixos/modules/security/wrappers` (via `meta.maintainer` entry and codeowners for the non-nix parts)
-- adopt `nixos/tests/wrappers.nix`
-- document `AT_SECURE`/`secure_getenv()` weirdness with capability wrappers
-- test `AT_SECURE`/`segure_getenv` for suid/sgid wrappers
-- regression test for https://github.com/NixOS/nixpkgs/pull/597236
-- regression test for https://github.com/NixOS/nixpkgs/pull/599597 / CVE-2026-136270
-- TODO: regression test for https://github.com/NixOS/nixpkgs/pull/604526 once it hits channels
-- TODO: should this be a channel blocker?
-
-Changes are zero-rebuild except the nixos test (which isn't counted in tags).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605470
-base-commit: 193eed81177c63025090127637bd64c1726c0194
+ nixos/tests/wrappers.nix | 44 ++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 42 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/wrappers.nix b/nixos/tests/wrappers.nix
+index ef918b1bf861..9bd303e4c769 100644
+--- a/nixos/tests/wrappers.nix
++++ b/nixos/tests/wrappers.nix
+@@ -1,4 +1,4 @@
+-{ pkgs, ... }:
++{ pkgs, lib, ... }:
+ let
+   userUid = 1000;
+   usersGid = 100;
+@@ -9,12 +9,25 @@ let
+       # See https://bugs.busybox.net/show_bug.cgi?id=15101
+       extraConfig = "CONFIG_FEATURE_SUID n";
+     };
++
++  secure_getenv =
++    pkgs:
++    pkgs.writeCBin "secure_getenv-foo" ''
++      #define _GNU_SOURCE
++      #include <stdio.h>
++      #include <stdlib.h>
++      int main(void) {
++          char *x = secure_getenv("FOO");
++          printf("FOO=%s", x);
++          return 0;
++      }
++    '';
+ in
+ {
+   name = "wrappers";
+ 
+   nodes.machine =
+-    { config, pkgs, ... }:
++    { lib, pkgs, ... }:
+     {
+       ids.gids.users = usersGid;
+ 
+@@ -59,6 +72,27 @@ in
+           program = "capsh_with_chown";
+           capabilities = "cap_chown+ep";
+         };
++        cap-secure_getenv = {
++          enable = true;
++          owner = "root";
++          group = "root";
++          capabilities = "cap_chown+ep";
++          source = lib.getExe (secure_getenv pkgs);
++        };
++        suid-secure_getenv = {
++          enable = true;
++          owner = "root";
++          group = "root";
++          setuid = true;
++          source = lib.getExe (secure_getenv pkgs);
++        };
++        sgid-secure_getenv = {
++          enable = true;
++          owner = "root";
++          group = "root";
++          setgid = true;
++          source = lib.getExe (secure_getenv pkgs);
++        };
+       };
+     };
+ 
+@@ -137,6 +171,12 @@ in
+       assert "OUTPUT_CHARSET" not in env, "OUTPUT_CHARSET found in env after wrapper exec"
+       assert "HARMLESS" in env, "HARMLESS was cleared by the wrapper accidentally"
+ 
++    with subtest("secure_getenv cleans env vars"):
++      test_as_regular('FOO=bar ${lib.getExe (secure_getenv pkgs)}', 'FOO=bar')
++      test_as_regular('FOO=bar /run/wrappers/bin/suid-secure_getenv', 'FOO=(null)')
++      test_as_regular('FOO=bar /run/wrappers/bin/sgid-secure_getenv', 'FOO=(null)')
++      test_as_regular('FOO=bar /run/wrappers/bin/cap-secure_getenv', 'FOO=bar') # UH OH; secure_getenv() does not return null on capability wrapper reexec
++
+     # Test that the only user of apparmor policy includes generated by
+     # wrappers works. Ideally this'd be located in a test for the module that
+     # actually makes the apparmor policy for ping, but there's no convenient
