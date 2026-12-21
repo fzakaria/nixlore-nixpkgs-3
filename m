@@ -1,15 +1,24 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_dprint-plugins.dprint-plugin-markdown_0.20.?= =?utf-8?q?0_=E2=86=92_0.25.0?=
-Date: Mon, 21 Dec 2026 06:15:59 +0000
-Message-ID: <568748.closed.1797833759@nixpkgs.nixlore.dev>
-In-Reply-To: <568748@nixpkgs.nixlore.dev>
-References: <568748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.11] dprint-plugins: update plugins and build from source
+Date: Mon, 21 Dec 2026 06:16:21 +0000
+Message-ID: <605357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568748
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605357
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Bot-based backport to `release-26.11`, triggered by a label in #604954.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605357
+base-commit: f3715fad70aeb8a306e16c0d89bcb7b613296cde
