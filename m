@@ -1,12 +1,12 @@
 From: "Connor Grady" <connor.grady@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/17] qui: add connor-grady as maintainer
-Date: Mon, 21 Dec 2026 23:17:34 +0000
-Message-ID: <605759.patch.43f62b6cd1e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/17] qui: replace subPackages with excludedPackages
+Date: Mon, 21 Dec 2026 23:17:35 +0000
+Message-ID: <605759.patch.51d196e52182@nixpkgs.nixlore.dev>
 In-Reply-To: <605759@nixpkgs.nixlore.dev>
 References: <605759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605759/commits/43f62b6cd1e4d6da193cdd5061639d45df422c90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605759/commits/51d196e5218249cdb26bbe7dd5aad2fc535b593d
 X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,18 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenCode (Claude Opus 5.5)
 ---
- pkgs/by-name/qu/qui/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/qu/qui/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/qu/qui/package.nix b/pkgs/by-name/qu/qui/package.nix
-index 98727a271f0b..e10c759a0426 100644
+index e10c759a0426..1aba04d8217c 100644
 --- a/pkgs/by-name/qu/qui/package.nix
 +++ b/pkgs/by-name/qu/qui/package.nix
-@@ -115,6 +115,7 @@ buildGo127Module (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       pta2002
-       AAAAAASomeThingsFailToEvaluate
-+      connor-grady
-     ];
-     mainProgram = "qui";
-     platforms = lib.platforms.unix;
+@@ -61,7 +61,12 @@ buildGo127Module (finalAttrs: {
+     cp -r ${finalAttrs.qui-web}/* web/dist
+   '';
+ 
+-  subPackages = [ "cmd/qui" ];
++  excludedPackages = [
++    "internal/automationsgen"
++    "internal/testutil/fakebrrbin/serve"
++    "internal/testutil/postgres"
++    "scripts"
++  ];
+ 
+   ldflags = [
+     "-X github.com/autobrr/qui/internal/buildinfo.Version=${finalAttrs.version}"
