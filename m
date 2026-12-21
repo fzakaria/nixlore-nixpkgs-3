@@ -1,45 +1,51 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] strata: init at 1.5.0
-Date: Mon, 21 Dec 2026 12:13:54 +0000
-Message-ID: <570118.c7911629572@nixpkgs.nixlore.dev>
-In-Reply-To: <570118@nixpkgs.nixlore.dev>
-References: <570118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cc-wrapper: take meta.mainProgram from the compiler, not the wrapper name
+Date: Mon, 21 Dec 2026 12:14:50 +0000
+Message-ID: <605487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570118#issuecomment-7911629572
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605487
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Supersedes #598641.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+## Things done
 
-Command: `nixpkgs-review pr 570118`
-Commit: [`48e7d6d97625c1d33c058af664122656718037c7`](https://github.com/NixOS/nixpkgs/commit/48e7d6d97625c1d33c058af664122656718037c7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/48e7d6d97625c1d33c058af664122656718037c7..pull/570118/head))
-Merge: [`15ce3bb5bef2cc5360cadba5f87dc327d45ecc16`](https://github.com/NixOS/nixpkgs/commit/15ce3bb5bef2cc5360cadba5f87dc327d45ecc16)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/50791743010/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- strata
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- strata
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/605487
+base-commit: 8483ee3649aa0f9424095eb83ffb0b2611466191
