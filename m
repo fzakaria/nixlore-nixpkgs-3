@@ -1,28 +1,60 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iw4x-launcher: 1.1.6 -> 1.1.8
-Date: Tue, 08 Dec 2026 14:32:05 +0000
-Message-ID: <599227.rc4842330071@nixpkgs.nixlore.dev>
-In-Reply-To: <599227.patch.4e014ea69ddb@nixpkgs.nixlore.dev>
-References: <599227@nixpkgs.nixlore.dev> <599227.patch.4e014ea69ddb@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [staging] game-music-emu: 0.6.5 -> 0.6.6
+Date: Mon, 21 Dec 2026 14:59:35 +0000
+Message-ID: <605573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599227#discussion_r4842330071
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605573
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208143205.LN7tMfJqEJdcfo1fnMwIwKjeNlsr0j_SMqUG7dXfaXA@z>
 
-> diff --git a/pkgs/by-name/iw/iw4x-launcher/package.nix b/pkgs/by-name/iw/iw4x-launcher/package.nix
-> @@ -1,32 +1,276 @@
-> [...]
-> +  strictDeps = true;
-> +
-> +  # At the moment there is a hard requirement for the executable to be in the game directory, which breaks with the nix store.
-> +  # Until this has changed upstream, patch out that requirement.
-> +  postPatch = ''
-> +    substituteInPlace launcher/launcher/launcher.cxx \
-> +      --replace-fail 'path d (self_path ().parent_path ());' \
-> +                     'path d (current_path ());'
+closes #603696
+closes #603681
 
-Would this not be better served as a patch file rather than a post patch?
+Drops the CVE-2026-111152 patch, included in 0.6.6.
+
+This is not the first time I noticed there's an open CVE for this, so I am adding myself as maintainer to receive pings and act a little faster next time.
+
+Tested on a master base: builds on x86_64-linux, aarch64-linux and aarch64-darwin, and SDL2_mixer, sdl3-mixer, gst-plugins-bad, mpd, gzdoom and qmmp build against it. Upstream's test files render the same as with 0.6.5, and the library stays compatible (same soname and exported functions).
+
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605573
+base-commit: 8483ee3649aa0f9424095eb83ffb0b2611466191
