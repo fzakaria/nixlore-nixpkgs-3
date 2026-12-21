@@ -1,30 +1,15 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ocamlPackages.buildOasisPackage: enable structuredAttrs
-Date: Mon, 21 Dec 2026 14:41:44 +0000
-Message-ID: <605566.patch.71a8880ab045@nixpkgs.nixlore.dev>
-In-Reply-To: <605566@nixpkgs.nixlore.dev>
-References: <605566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] libtoxcore: 0.2.24 -> 0.2.25
+Date: Mon, 21 Dec 2026 15:20:24 +0000
+Message-ID: <605570.merged.1797866424@nixpkgs.nixlore.dev>
+In-Reply-To: <605570@nixpkgs.nixlore.dev>
+References: <605570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605566/commits/71a8880ab045ba8b40d3b020bb193c6be4986af9
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605570
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/ocaml/oasis.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/build-support/ocaml/oasis.nix b/pkgs/build-support/ocaml/oasis.nix
-index de8b7039e84e..cc3333d0ba47 100644
---- a/pkgs/build-support/ocaml/oasis.nix
-+++ b/pkgs/build-support/ocaml/oasis.nix
-@@ -37,6 +37,7 @@ stdenv.mkDerivation (
-     inherit dontStrip;
- 
-     strictDeps = true;
-+    __structuredAttrs = true;
- 
-     buildPhase = ''
-       runHook preBuild
+Merged into release-26.11 as f638a313a06869bb0acf5a863f5b8eb532ded988.
