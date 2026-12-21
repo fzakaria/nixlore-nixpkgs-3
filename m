@@ -1,30 +1,52 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tika: 2.9.3 -> 4.3.0
-Date: Mon, 21 Dec 2026 16:59:40 +0000
-Message-ID: <605342.c7919922283@nixpkgs.nixlore.dev>
-In-Reply-To: <605342@nixpkgs.nixlore.dev>
-References: <605342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dokieli: 0-unstable-2026-12-19 -> 0-unstable-2026-12-21
+Date: Mon, 21 Dec 2026 13:17:24 +0000
+Message-ID: <605528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605342#issuecomment-7919922283
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605528
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221131724.DsXw1gBfpjXNMi26XVesgJvUPsci8UotiQIXUGzWzQY@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Support the change made in https://github.com/dokieli/dokieli/commit/a1bcffc67eeb36ded29e8e250ac562966c2c15c9
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`70252cf`](https://github.com/Defelo/nixpkgs-review-gha/commit/70252cf3fdb7c0ac485577b7a7787bde729393f7))
+## Things done
 
-Command: `nixpkgs-review pr 605342`
-Commit: [`bd79e7670f164ac7a92d53965d0fb4384ff89857`](https://github.com/NixOS/nixpkgs/commit/bd79e7670f164ac7a92d53965d0fb4384ff89857) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bd79e7670f164ac7a92d53965d0fb4384ff89857..pull/605342/head))
-Merge: [`bd0e6b2cf210035913ccc54dca104e544aa946c3`](https://github.com/NixOS/nixpkgs/commit/bd0e6b2cf210035913ccc54dca104e544aa946c3)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/50851655491/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tika
+GitHub: https://github.com/NixOS/nixpkgs/pull/605528
+base-commit: 4fbf1fd3dde0c91ced7f13d3243099c5cd40f965
