@@ -1,29 +1,27 @@
-From: "DeimElias" <DeimElias@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.connector-x: init at 0.4.6
-Date: Sun, 20 Dec 2026 10:16:51 +0000
-Message-ID: <478929.c7884854610@nixpkgs.nixlore.dev>
+Date: Mon, 21 Dec 2026 04:11:37 +0000
+Message-ID: <478929.r6434743383@nixpkgs.nixlore.dev>
 In-Reply-To: <478929@nixpkgs.nixlore.dev>
 References: <478929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929#issuecomment-7884854610
-X-GitHub-Login: DeimElias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929#pullrequestreview-6434743383
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220101651.HCISy8i8Todu888aN6e4kVWAfzKPPAdbsmE-5AOef7U@z>
+Message-ID: <20261221041137.lKLrtZcEmYrrMbPxcjUfc-jiHQcU_MNpj82ySPW7wY4@z>
 
-## `nixpkgs-review` result
+Thanks for contributing to the documentation.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-Command: `nixpkgs-review`
-Commit: `b82fd8441dad872ade682cb9b9c094c414e665c1`
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- python313Packages.connector-x
-- python314Packages.connector-x
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
