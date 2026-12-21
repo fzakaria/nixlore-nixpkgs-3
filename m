@@ -1,66 +1,41 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "magneticflux-" <magneticflux-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] perl: fix BSD cross-compilation, static builds and musl locales
-Date: Mon, 21 Dec 2026 19:35:45 +0000
-Message-ID: <605667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] obs-studio: clean up and modernise
+Date: Mon, 21 Dec 2026 23:47:23 +0000
+Message-ID: <603079.c7930714167@nixpkgs.nixlore.dev>
+In-Reply-To: <603079@nixpkgs.nixlore.dev>
+References: <603079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605667
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603079#issuecomment-7930714167
+X-GitHub-Login: magneticflux-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221193545.Qh97ok3j1flrkv8xfV_4PoFgS-V0t7pavpLLXGJCes8@z>
+Message-ID: <20261221234723.V--GgVVwHRN3rG3ZHtg8OwVYPEgDOL8AHchHExbooL8@z>
 
-I ran into a few issues while trying to cross-compile Perl for OpenBSD and found similar problems on FreeBSD and NetBSD
+I was going to send a quick PR myself, but now I have a side-quest: a random commit in my `nixpkgs` apparently somehow doesn't have an author or committer, preventing me from pushing... 🫪
 
-This fixes cross-compilation to all three BSDs, static extensions and mixed locale handling on musl. Also makes sure extensions are configured for the target OS and drops an unnecessary glibc workaround
+Edit: it was because my fork didn't have any up-to-date branches that included the weird commit (because I delete them after my PRs) so JJ's "immutable / already-pushed" exemption from the author+committer requirement didn't take effect. I just needed to update my fork's main branch.
 
-Cross-built and tested on FreeBSD, NetBSD, OpenBSD and AArch64 musl, including static builds
-
-Regular OpenBSD builds still need #604946 for coreutils, and static FreeBSD builds need #605761 and #605764. Static NetBSD builds work, although UTF-8 locale support is limited by libc
-
-Fixes #389201
-
-Upstream PRs:
-- https://github.com/arsv/perl-cross/pull/182
-- https://github.com/arsv/perl-cross/pull/183
-- https://github.com/arsv/perl-cross/pull/184
-- https://github.com/arsv/perl-cross/pull/185
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/605667
-base-commit: f03bc431eb7907a38c5b5a9fa64e3faa916e4aa6
+```patch
+diff --git a/pkgs/by-name/ob/obs-studio/package.nix b/pkgs/by-name/ob/obs-studio/package.nix
+index 6b66c96d2a..2731e7b00a 100644
+--- a/pkgs/by-name/ob/obs-studio/package.nix
++++ b/pkgs/by-name/ob/obs-studio/package.nix
+@@ -55,6 +55,7 @@
+   ajaSupport ? stdenv.hostPlatform.isLinux,
+   libajantv2,
+   decklinkSupport ? false,
++  webrtcSupport ? true,
+   blackmagic-desktop-video,
+   libdatachannel,
+   libvpl,
+@@ -236,6 +237,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "ENABLE_PIPEWIRE" pipewireSupport)
+     (lib.cmakeBool "ENABLE_AJA" ajaSupport)
+     (lib.cmakeBool "ENABLE_BROWSER" browserSupport)
++    (lib.cmakeBool "ENABLE_WEBRTC" webrtcSupport)
+     (lib.cmakeBool "CMAKE_COMPILE_WARNING_AS_ERROR" false)
+   ]
+   ++ optionals isLinux [
+```
