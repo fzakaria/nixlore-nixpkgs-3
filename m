@@ -1,52 +1,49 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pomerium: 0.34.2 -> 0.34.4
-Date: Mon, 21 Dec 2026 05:02:01 +0000
-Message-ID: <605343@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pomerium: 0.34.2 -> 0.34.4
+Date: Mon, 21 Dec 2026 05:02:02 +0000
+Message-ID: <605343.patch.39f1d3c6480b@nixpkgs.nixlore.dev>
+In-Reply-To: <605343@nixpkgs.nixlore.dev>
+References: <605343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605343/commits/39f1d3c6480bca5167758f1dfb2529280605d34d
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pomerium/pomerium/releases/tag/v0.34.4
-https://github.com/pomerium/pomerium/releases/tag/v0.34.3
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605343
-base-commit: 6c48f5836af6c27a5860109665468d40fa4ea4d9
+ pkgs/by-name/po/pomerium/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/po/pomerium/package.nix b/pkgs/by-name/po/pomerium/package.nix
+index bffeff59571c..9979d4b3f2d2 100644
+--- a/pkgs/by-name/po/pomerium/package.nix
++++ b/pkgs/by-name/po/pomerium/package.nix
+@@ -20,12 +20,12 @@ let
+ 
+   pomerium-envoy = callPackage ./pomerium-envoy.nix { };
+ 
+-  version = "0.34.2";
++  version = "0.34.4";
+   src = fetchFromGitHub {
+     owner = "pomerium";
+     repo = "pomerium";
+     rev = "v${version}";
+-    hash = "sha256-CYeP8pxJSQLsiweurdug953G/BMtrP5IDdVDT/+f4LA=";
++    hash = "sha256-CtIR08m0Oae3E5laTEaDpUSH0ySedqy2ESfCtPiLHE4=";
+   };
+   vendorHash = "sha256-dBDsHFV+G32aAoj8pNPyC/AHu+teFmmkB+MaBOwTmDQ=";
+ 
+@@ -50,6 +50,11 @@ buildGo127Module (finalAttrs: {
+     overrideModAttrs
+     ;
+ 
++  postPatch = ''
++    # Unpin from specific minor versions
++    sed -Ei 's,^go ([0-9]+.[0-9]+)(.[0-9]+)?$,go \1,' go.work go.mod
++  '';
++
+   nativeBuildInputs = [ jq ];
+ 
+   ui = buildNpmPackage {
