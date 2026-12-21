@@ -1,32 +1,24 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradient: 2.1.1 -> 2.1.2
-Date: Mon, 21 Dec 2026 18:57:58 +0000
-Message-ID: <605493.c7923157880@nixpkgs.nixlore.dev>
-In-Reply-To: <605493@nixpkgs.nixlore.dev>
-References: <605493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] cel-go: 0.33.4 -> 0.33.5
+Date: Mon, 21 Dec 2026 18:58:14 +0000
+Message-ID: <605654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605493#issuecomment-7923157880
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605654
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #603466.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`70252cf`](https://github.com/Defelo/nixpkgs-review-gha/commit/70252cf3fdb7c0ac485577b7a7787bde729393f7))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 605493`
-Commit: [`2ebe38b4880eac4782372ab0dbe43d27d3385be3`](https://github.com/NixOS/nixpkgs/commit/2ebe38b4880eac4782372ab0dbe43d27d3385be3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2ebe38b4880eac4782372ab0dbe43d27d3385be3..pull/605493/head))
-Merge: [`88eef302c87d91dbe942aa114ae798c78044a22b`](https://github.com/NixOS/nixpkgs/commit/88eef302c87d91dbe942aa114ae798c78044a22b)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/50864050619/attempts/1
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- gradient-cli
-- gradient
-- gradient-frontend
+GitHub: https://github.com/NixOS/nixpkgs/pull/605654
+base-commit: 4bd42c59542c933ec1396f0316dd7efd7cff67b3
