@@ -1,49 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] onnx: 1.23.2 -> 1.24.0
-Date: Mon, 21 Dec 2026 09:15:24 +0000
-Message-ID: <605394.patch.8a02f5ef2a9b@nixpkgs.nixlore.dev>
-In-Reply-To: <605394@nixpkgs.nixlore.dev>
-References: <605394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] dwarf-fortress-packages.dwarf-fortress_0_44_12: fix evaluation without gtk2
+Date: Mon, 21 Dec 2026 09:17:22 +0000
+Message-ID: <605309.merged.1797844642@nixpkgs.nixlore.dev>
+In-Reply-To: <605309@nixpkgs.nixlore.dev>
+References: <605309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605394/commits/8a02f5ef2a9b6eaa45edc4ea65041f43aeff6218
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605309
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/onnx/onnx/compare/v1.23.2...v1.24.0
-
-Changelog: https://github.com/onnx/onnx/releases/tag/v1.24.0
----
- pkgs/by-name/on/onnx/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/on/onnx/package.nix b/pkgs/by-name/on/onnx/package.nix
-index 1c4cf732b9b5..155fab031c95 100644
---- a/pkgs/by-name/on/onnx/package.nix
-+++ b/pkgs/by-name/on/onnx/package.nix
-@@ -32,18 +32,20 @@ stdenv.mkDerivation (finalAttrs: {
-   strictDeps = true;
- 
-   pname = "onnx";
--  version = "1.23.2";
-+  version = "1.24.0";
- 
-   src = fetchFromGitHub {
-     owner = "onnx";
-     repo = "onnx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5o8WhE8nQbDWN2gDs+HF1wrXbMqYg5/h0FrF5y1cils=";
-+    hash = "sha256-37Obka3+81H5XpEaYEE2VW3FbUt0bCoVmC34NmQ04dw=";
-   };
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail "protobuf==6.31.1" "protobuf"
-+      --replace-fail \
-+        "protobuf==6.31.1" \
-+        "protobuf"
-   '';
- 
-   outputs = [
+Merged into release-26.11 as 70c8bebf1bcebaba4697c1f292757ee487d2cbf1.
