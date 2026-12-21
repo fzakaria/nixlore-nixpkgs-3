@@ -1,48 +1,24 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clash-rs: 0.12.0 -> 0.13.0
-Date: Mon, 21 Dec 2026 23:13:51 +0000
-Message-ID: <601629.c7929905558@nixpkgs.nixlore.dev>
-In-Reply-To: <601629@nixpkgs.nixlore.dev>
-References: <601629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] prosody: 13.0.8 -> 13.0.9
+Date: Mon, 21 Dec 2026 23:13:55 +0000
+Message-ID: <605758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601629#issuecomment-7929905558
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605758
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #605338.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 601629`
-Commit: [`5b570f36b20b28e9514cce1250d8ecea479982a5`](https://github.com/NixOS/nixpkgs/commit/5b570f36b20b28e9514cce1250d8ecea479982a5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5b570f36b20b28e9514cce1250d8ecea479982a5..pull/601629/head))
-Merge: [`dae084961bfb7e3c42df36ca2aa8d4ed67cd77a3`](https://github.com/NixOS/nixpkgs/commit/dae084961bfb7e3c42df36ca2aa8d4ed67cd77a3)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/50874392234/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- clash-rs
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- clash-rs
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- clash-rs
+GitHub: https://github.com/NixOS/nixpkgs/pull/605758
+base-commit: 0d71e36a4b758ffcb8bdbe3ee02eabd4d07801aa
