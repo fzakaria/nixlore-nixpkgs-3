@@ -1,12 +1,12 @@
 From: "Michael Fairley" <4374785+mfairley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] fleet: 4.96.1 -> 5.0.1
-Date: Mon, 21 Dec 2026 00:56:45 +0000
-Message-ID: <605289.patch.00b35ff45957@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] fleetctl: enable structuredAttrs, add mfairley as maintainer
+Date: Mon, 21 Dec 2026 00:56:46 +0000
+Message-ID: <605289.patch.e74283894e6a@nixpkgs.nixlore.dev>
 In-Reply-To: <605289@nixpkgs.nixlore.dev>
 References: <605289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605289/commits/00b35ff45957f1ac7d87f43896c53ccfdf891e74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605289/commits/e74283894e6a20381e0935a990628ef0b1fa667b
 X-GitHub-Login: mfairley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,81 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Antigravity (Gemini)
 ---
- pkgs/by-name/fl/fleet/package.nix | 23 +++++++++++++++++++----
- 1 file changed, 19 insertions(+), 4 deletions(-)
+ pkgs/by-name/fl/fleetctl/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/fl/fleet/package.nix b/pkgs/by-name/fl/fleet/package.nix
-index 777e7012ced6..53c29b47c9e2 100644
---- a/pkgs/by-name/fl/fleet/package.nix
-+++ b/pkgs/by-name/fl/fleet/package.nix
-@@ -9,21 +9,25 @@
-   buildGoModule,
-   go-bindata,
-   versionCheckHook,
-+  nix-update-script,
- }:
- let
-   pname = "fleet";
--  version = "4.96.1";
-+  version = "5.0.1";
-   src = fetchFromGitHub {
-     owner = "fleetdm";
-     repo = "fleet";
-     tag = "fleet-v${version}";
--    hash = "sha256-cwsxvan19BwG6IJ5ThcT4Zqm3JFldAadKCmhzYYI/Es=";
-+    hash = "sha256-E9QABFRVEjMME14ih7Hr4eBNL4rvsZulfe3aROnTYzc=";
-   };
- 
-   frontend = stdenvNoCC.mkDerivation {
-     pname = "${pname}-frontend";
-     inherit version src;
- 
-+    __structuredAttrs = true;
-+    strictDeps = true;
-+
-     nativeBuildInputs = [
-       yarnConfigHook
-       yarnBuildHook
-@@ -32,7 +36,7 @@ let
- 
-     yarnOfflineCache = fetchYarnDeps {
-       yarnLock = src + "/yarn.lock";
--      hash = "sha256-yKTz9aGcrcgopyqF3QUMX9sdJHEWRx8UfMUoiDhGDJY=";
-+      hash = "sha256-/lxXrSURua5+5Eb9QbDwG3B1DxNhxnaiXCoc1yVwzIU=";
-     };
- 
-     NODE_ENV = "production";
-@@ -58,7 +62,9 @@ in
+diff --git a/pkgs/by-name/fl/fleetctl/package.nix b/pkgs/by-name/fl/fleetctl/package.nix
+index e518e12f8047..2ffbd07afa80 100644
+--- a/pkgs/by-name/fl/fleetctl/package.nix
++++ b/pkgs/by-name/fl/fleetctl/package.nix
+@@ -10,6 +10,8 @@
  buildGoModule (finalAttrs: {
-   inherit pname version src;
+   pname = "fleetctl";
  
--  vendorHash = "sha256-FIPWgHmiqfeXhhMc4DsZed/ajQnhEuD1DMXe/88lG+I=";
 +  __structuredAttrs = true;
 +
-+  vendorHash = "sha256-0/KCVxlG/tc1JtJWhzxIdj0WgE5GdX5QKR4POCk+WgM=";
+   inherit (fleet) version src vendorHash;
  
    subPackages = [
-     "cmd/fleet"
-@@ -92,6 +98,14 @@ buildGoModule (finalAttrs: {
- 
-   passthru = {
-     inherit frontend;
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--version-regex"
-+        "^fleet-v(\\d+\\.\\d+\\.\\d+)$"
-+        "--subpackage"
-+        "frontend"
-+      ];
-+    };
-   };
- 
-   meta = {
-@@ -103,6 +117,7 @@ buildGoModule (finalAttrs: {
-       asauzeau
+@@ -40,6 +42,7 @@ buildGoModule (finalAttrs: {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
        lesuisse
-       bddvlpr
 +      mfairley
      ];
-     mainProgram = "fleet";
+     mainProgram = "fleetctl";
    };
