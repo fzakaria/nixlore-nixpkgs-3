@@ -1,19 +1,15 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] templ: enable structuredAttrs
-Date: Mon, 21 Dec 2026 18:57:41 +0000
-Message-ID: <595280.r6446676228@nixpkgs.nixlore.dev>
-In-Reply-To: <595280@nixpkgs.nixlore.dev>
-References: <595280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cel-go: 0.33.4 -> 0.33.5
+Date: Mon, 21 Dec 2026 18:57:49 +0000
+Message-ID: <603466.merged.1797879469@nixpkgs.nixlore.dev>
+In-Reply-To: <603466@nixpkgs.nixlore.dev>
+References: <603466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595280#pullrequestreview-6446676228
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603466
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: sheeeng <sheeeng@users.noreply.github.com>
+Merged into master as 2f946abe1083f36acc95f8592df784204a5e3558.
