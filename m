@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] gotenberg: 9.11.1 -> 9.16.0
-Date: Mon, 21 Dec 2026 03:33:49 +0000
-Message-ID: <605221.merged.1797824029@nixpkgs.nixlore.dev>
-In-Reply-To: <605221@nixpkgs.nixlore.dev>
-References: <605221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] komikku: 51.6.0 -> 51.7.0
+Date: Mon, 21 Dec 2026 03:34:01 +0000
+Message-ID: <605326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605221
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605326
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as f3715fad70aeb8a306e16c0d89bcb7b613296cde.
+Bot-based backport to `release-26.05`, triggered by a label in #603342.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605326
+base-commit: e2f7c39b04b4a41c4d72507589171bc692d3554e
