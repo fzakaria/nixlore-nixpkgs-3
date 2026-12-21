@@ -1,27 +1,15 @@
-From: "quinnputer" <quinnputer@users.noreply.github.com>
+From: "ArtemChandragupta" <ArtemChandragupta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] safe-chain: 1.5.30 -> 1.5.32
-Date: Mon, 21 Dec 2026 16:50:14 +0000
-Message-ID: <605611.c7919664582@nixpkgs.nixlore.dev>
-In-Reply-To: <605611@nixpkgs.nixlore.dev>
-References: <605611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mitos: init at 0.3.0
+Date: Mon, 21 Dec 2026 16:50:15 +0000
+Message-ID: <576743.c7919665005@nixpkgs.nixlore.dev>
+In-Reply-To: <576743@nixpkgs.nixlore.dev>
+References: <576743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605611#issuecomment-7919664582
-X-GitHub-Login: quinnputer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743#issuecomment-7919665005
+X-GitHub-Login: ArtemChandragupta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 605611`
-Commit: `e2ce44e138c70b081526e99cbcd7255ae11de912`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- safe-chain
+By the way, all grammars was very easy to build on my laptop. If the issue is additional load for hydra, it should be considered lightweight enough to accept mitos to nixpkgs in my opinion.
