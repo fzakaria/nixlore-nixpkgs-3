@@ -1,120 +1,51 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evcxr: added Maintainer, __structuredAttrs, strictDeps,functional jupyter-kernel
-Date: Mon, 21 Dec 2026 19:37:03 +0000
-Message-ID: <432632.c7924149066@nixpkgs.nixlore.dev>
-In-Reply-To: <432632@nixpkgs.nixlore.dev>
-References: <432632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] sabnzbd: 5.1.3 -> 5.2.0
+Date: Mon, 21 Dec 2026 19:37:10 +0000
+Message-ID: <605668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432632#issuecomment-7924149066
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605668
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the reply. Valide points I'll do IT, If I'm Home. :)
+Security release. Not backportable because of a number of breaking changes.
 
-Leonard Sheng Sheng Lee ***@***.***> schrieb am Mo., 21. Dez.
-2026, 20:31:
+## Things done
 
-> ***@***.**** requested changes on this pull request.
-> <https://github.com/NixOS/nixpkgs/pull/432632?email_source=notifications_assign_comment_pull_request_reviewed&email_token=ASKIAGP5RMNWNEFUM5CET2L57F3ARBFGORXXA2LDOOKIFJLWMFWHKZNHGQ2TIMRXGE3KI5DZOBS2U4TFOBXXG2LUN5ZHTAVFOZQWY5LFVI3DINBWHE4DSNJSG2SHI6LQMWZXA5LMNRPXEZLROVSXG5C7OJSXM2LFO6BKK5TBNR2WLKRSG4ZTGNZZHE3TIMFEOR4XAZNMOB2WY3C7OJSXC5LFON2IFJLWMFWHKZNKGMZTANZZHEZDMNBYUR2HS4DFUVUXG43VMWVGC5DUOJUWE5LUMVZZJAVFOZQWY5LFUR2HE5LFURXGC3LFXN2GQ4TFMFSF64DBOJ2GSY3JOBQW45C7MFRXI2LWNF2HTAVFOZQWY5LFVRYHK3DML5ZGK4LVMVZXJJDOMFWWLK3UNBZGKYLEL52HS4DFQKSXMYLMOVS2I5DSOVS2I3TBNVS2453BORRWQX3BMN2GS5TJOR4YFJLWMFWHKZNGGMYDKNBRGSSG4YLNMWUGCY3UN5ZF62LEVRZXKYTKMVRXIX3UPFYGLMKQOVWGYUTFOF2WK43UKJSXM2LFO6TXI4TJM5TWK4VVOB2WY3C7OJSXC5LFON2F64TFOZUWK53FMQ&event=pr_review_notifications_click&notification_id=%2FNixOS%2Fnixpkgs%2Fpull%2F432632%23pullrequestreview-6446989526#pullrequestreview-6446989526>
-> ------------------------------
->
-> In pkgs/by-name/ev/evcxr/package.nix
-> <https://github.com/NixOS/nixpkgs/pull/432632?email_source=notifications_assign_comment_pull_request_reviewed&email_token=ASKIAGP5RMNWNEFUM5CET2L57F3ARBFGORXXA2LDOOKIFJLWMFWHKZNHGQ2TIMRXGE3KI5DZOBS2U4TFOBXXG2LUN5ZHTAVFOZQWY5LFVI3DINBWHE4DSNJSG2SHI6LQMWZXA5LMNRPXEZLROVSXG5C7OJSXM2LFO6BKK5TBNR2WLKRSG4ZTGNZZHE3TIMFEOR4XAZNMOB2WY3C7OJSXC5LFON2IFJLWMFWHKZNKGMZTANZZHEZDMNBYUR2HS4DFUVUXG43VMWVGC5DUOJUWE5LUMVZZJAVFOZQWY5LFUR2HE5LFURXGC3LFXN2GQ4TFMFSF64DBOJ2GSY3JOBQW45C7MFRXI2LWNF2HTAVFOZQWY5LFVRYHK3DML5ZGK4LVMVZXJJDOMFWWLK3UNBZGKYLEL52HS4DFQKSXMYLMOVS2I5DSOVS2I3TBNVS2453BORRWQX3BMN2GS5TJOR4YFJLWMFWHKZNGGMYDKNBRGSSG4YLNMWUGCY3UN5ZF62LEVRZXKYTKMVRXIX3UPFYGLMKQOVWGYUTFOF2WK43UKJSXM2LFO6TXI4TJM5TWK4VVOB2WY3C7OJSXC5LFON2F64TFOZUWK53FMQ&event=pr_review_click&notification_id=%2FNixOS%2Fnixpkgs%2Fpull%2F432632%23pullrequestreview-6446989526#discussion_r5006608309>
-> :
->
-> >
->
-> ⬇️ Suggested change
->
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-46ViRBLN+dkrMwxvKKfyW03e/DcFz3chyY/Qng2go+A=";
->
-> Use tag and hash for clearer intent and adopt current conventions.
-> ------------------------------
->
-> In pkgs/by-name/ev/evcxr/package.nix
-> <https://github.com/NixOS/nixpkgs/pull/432632?email_source=notifications_assign_comment_pull_request_reviewed&email_token=ASKIAGP5RMNWNEFUM5CET2L57F3ARBFGORXXA2LDOOKIFJLWMFWHKZNHGQ2TIMRXGE3KI5DZOBS2U4TFOBXXG2LUN5ZHTAVFOZQWY5LFVI3DINBWHE4DSNJSG2SHI6LQMWZXA5LMNRPXEZLROVSXG5C7OJSXM2LFO6BKK5TBNR2WLKRSG4ZTGNZZHE3TIMFEOR4XAZNMOB2WY3C7OJSXC5LFON2IFJLWMFWHKZNKGMZTANZZHEZDMNBYUR2HS4DFUVUXG43VMWVGC5DUOJUWE5LUMVZZJAVFOZQWY5LFUR2HE5LFURXGC3LFXN2GQ4TFMFSF64DBOJ2GSY3JOBQW45C7MFRXI2LWNF2HTAVFOZQWY5LFVRYHK3DML5ZGK4LVMVZXJJDOMFWWLK3UNBZGKYLEL52HS4DFQKSXMYLMOVS2I5DSOVS2I3TBNVS2453BORRWQX3BMN2GS5TJOR4YFJLWMFWHKZNGGMYDKNBRGSSG4YLNMWUGCY3UN5ZF62LEVRZXKYTKMVRXIX3UPFYGLMKQOVWGYUTFOF2WK43UKJSXM2LFO6TXI4TJM5TWK4VVOB2WY3C7OJSXC5LFON2F64TFOZUWK53FMQ&event=pr_review_click&notification_id=%2FNixOS%2Fnixpkgs%2Fpull%2F432632%23pullrequestreview-6446989526#discussion_r5006608927>
-> :
->
-> >
-> >    meta = {
-> >      description = "Evaluation context for Rust";
-> >      homepage = "https://github.com/evcxr/evcxr";
-> > -    license = lib.licenses.asl20;
-> > +    changelog = "https://github.com/evcxr/evcxr/releases/tag/v${finalAttrs.version}";
->
-> ⬇️ Suggested change
->
-> -    changelog = "https://github.com/evcxr/evcxr/releases/tag/v${finalAttrs.version}";
-> +    changelog = "https://github.com/evcxr/evcxr/releases/tag/${finalAttrs.src.tag}";
->
-> ------------------------------
->
-> In pkgs/by-name/ev/evcxr/package.nix
-> <https://github.com/NixOS/nixpkgs/pull/432632?email_source=notifications_assign_comment_pull_request_reviewed&email_token=ASKIAGP5RMNWNEFUM5CET2L57F3ARBFGORXXA2LDOOKIFJLWMFWHKZNHGQ2TIMRXGE3KI5DZOBS2U4TFOBXXG2LUN5ZHTAVFOZQWY5LFVI3DINBWHE4DSNJSG2SHI6LQMWZXA5LMNRPXEZLROVSXG5C7OJSXM2LFO6BKK5TBNR2WLKRSG4ZTGNZZHE3TIMFEOR4XAZNMOB2WY3C7OJSXC5LFON2IFJLWMFWHKZNKGMZTANZZHEZDMNBYUR2HS4DFUVUXG43VMWVGC5DUOJUWE5LUMVZZJAVFOZQWY5LFUR2HE5LFURXGC3LFXN2GQ4TFMFSF64DBOJ2GSY3JOBQW45C7MFRXI2LWNF2HTAVFOZQWY5LFVRYHK3DML5ZGK4LVMVZXJJDOMFWWLK3UNBZGKYLEL52HS4DFQKSXMYLMOVS2I5DSOVS2I3TBNVS2453BORRWQX3BMN2GS5TJOR4YFJLWMFWHKZNGGMYDKNBRGSSG4YLNMWUGCY3UN5ZF62LEVRZXKYTKMVRXIX3UPFYGLMKQOVWGYUTFOF2WK43UKJSXM2LFO6TXI4TJM5TWK4VVOB2WY3C7OJSXC5LFON2F64TFOZUWK53FMQ&event=pr_review_click&notification_id=%2FNixOS%2Fnixpkgs%2Fpull%2F432632%23pullrequestreview-6446989526#discussion_r5006660514>
-> :
->
-> >      '';
-> >
-> > -  passthru.updateScript = nix-update-script { };
-> > +  doInstallCheck = true;
-> > +
-> > +  installCheckPhase = ''
-> > +    runHook preInstallCheck
-> > +    test -x "$out/bin/evcxr_jupyter"
-> > +    runHook postInstallCheck
-> > +  '';
-> > +
-> > +  passthru = {
-> > +    tests.notebook =
-> > +      runCommand "evcxr-jupyter-notebook-test"
-> > +        {
-> > +          nativeBuildInputs = with python3.pkgs; [
->
-> ⬇️ Suggested change
->
-> -          nativeBuildInputs = with python3.pkgs; [
-> +          nativeBuildInputs = with python3Packages; [
->
-> Could we request python3Packages directly instead of accessing
-> python3.pkgs?
->
-> This expression needs Python packages, so the direct argument makes that
-> dependency clearer and lets callPackage supply the package set through
-> Nixpkgs’ dependency splicing machinery. This is preferable for cross
-> compilation.
-> ------------------------------
->
-> In pkgs/by-name/ev/evcxr/package.nix
-> <https://github.com/NixOS/nixpkgs/pull/432632?email_source=notifications_assign_comment_pull_request_reviewed&email_token=ASKIAGP5RMNWNEFUM5CET2L57F3ARBFGORXXA2LDOOKIFJLWMFWHKZNHGQ2TIMRXGE3KI5DZOBS2U4TFOBXXG2LUN5ZHTAVFOZQWY5LFVI3DINBWHE4DSNJSG2SHI6LQMWZXA5LMNRPXEZLROVSXG5C7OJSXM2LFO6BKK5TBNR2WLKRSG4ZTGNZZHE3TIMFEOR4XAZNMOB2WY3C7OJSXC5LFON2IFJLWMFWHKZNKGMZTANZZHEZDMNBYUR2HS4DFUVUXG43VMWVGC5DUOJUWE5LUMVZZJAVFOZQWY5LFUR2HE5LFURXGC3LFXN2GQ4TFMFSF64DBOJ2GSY3JOBQW45C7MFRXI2LWNF2HTAVFOZQWY5LFVRYHK3DML5ZGK4LVMVZXJJDOMFWWLK3UNBZGKYLEL52HS4DFQKSXMYLMOVS2I5DSOVS2I3TBNVS2453BORRWQX3BMN2GS5TJOR4YFJLWMFWHKZNGGMYDKNBRGSSG4YLNMWUGCY3UN5ZF62LEVRZXKYTKMVRXIX3UPFYGLMKQOVWGYUTFOF2WK43UKJSXM2LFO6TXI4TJM5TWK4VVOB2WY3C7OJSXC5LFON2F64TFOZUWK53FMQ&event=pr_review_click&notification_id=%2FNixOS%2Fnixpkgs%2Fpull%2F432632%23pullrequestreview-6446989526#discussion_r5006662996>
-> :
->
-> >    withMold ? with stdenv.hostPlatform; isUnix && !isDarwin,
-> > +
-> > +  #passthru
-> > +  nix-update-script,
-> > +  python3,
->
-> ⬇️ Suggested change
->
-> -  python3,
-> +  python3Packages,
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/432632?email_source=notifications_assign_comment_pull_request_reviewed&email_token=ASKIAGP5RMNWNEFUM5CET2L57F3ARBFGORXXA2LDOOKIFJLWMFWHKZNHGQ2TIMRXGE3KI5DZOBS2U4TFOBXXG2LUN5ZHTAVFOZQWY5LFVI3DINBWHE4DSNJSG2SHI6LQMWZXA5LMNRPXEZLROVSXG5C7OJSXM2LFO6BKK5TBNR2WLKRSG4ZTGNZZHE3TIMFEOR4XAZNMOB2WY3C7OJSXC5LFON2IFJLWMFWHKZNKGMZTANZZHEZDMNBYUR2HS4DFUVUXG43VMWVGC5DUOJUWE5LUMVZZJAVFOZQWY5LFUR2HE5LFURXGC3LFXN2GQ4TFMFSF64DBOJ2GSY3JOBQW45C7MFRXI2LWNF2HTAVFOZQWY5LFVRYHK3DML5ZGK4LVMVZXJJDOMFWWLK3UNBZGKYLEL52HS4DFQKSXMYLMOVS2I5DSOVS2I3TBNVS2453BORRWQX3BMN2GS5TJOR4YFJLWMFWHKZNGGMYDKNBRGSSG4YLNMWUGCY3UN5ZF62LEVRZXKYTKMVRXIX3UPFYGLMKQOVWGYUTFOF2WK43UKJSXM2LFO6TXI4TJM5TWK4VVOB2WY3C7OJSXC5LFON2F64TFOZUWK53FMQ&notification_id=%2FNixOS%2Fnixpkgs%2Fpull%2F432632%23pullrequestreview-6446989526#pullrequestreview-6446989526>
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/ASKIAGNPSRGYVPX6BLPTNGD57F3ARBFGORXXA2LDOOKIFJLWMFWHKZNHGQ2TIMRXGE3KI5DZOBS2U4TFOBXXG2LUN5ZHTAVFOZQWY5LFVI3DINBWHE4DSNJSG2SHI6LQMWZXA5LMNRPXEZLROVSXG5C7OJSXM2LFO6BKK5TBNR2WLKRSG4ZTGNZZHE3TIMFEOR4XAZNMOB2WY3C7OJSXC5LFON2IFJLWMFWHKZNKGMZTANZZHEZDMNBYUR2HS4DFUVUXG43VMWVGC5DUOJUWE5LUMVZZJAVFOZQWY5LFUR2HE5LFURXGC3LFXN2GQ4TFMFSF64DBOJ2GSY3JOBQW45C7MFRXI2LWNF2HTAVFOZQWY5LFVRYHK3DML5ZGK4LVMVZXJJDOMFWWLK3UNBZGKYLEL52HS4DFQKSXMYLMOVS2I5DSOVS2I3TBNVS2453BORRWQX3BMN2GS5TJOR4YFJLWMFWHKZNGGMYDKNBRGSSG4YLNMWUGCY3UN5ZF62LEVRZXKYTKMVRXIX3UPFYGLMKQOVWGYUTFOF2WK43UKJSXM2LFO6TXI4TJM5TWK4VVOB2WY3C7OJSXC5LFON2F64TFOZUWK53FMQ>
-> .
-> You are receiving this email because you were assigned.
->
-> Triage notifications on the go with GitHub Mobile for iOS
-> <https://apps.apple.com/app/apple-store/id1477376905?ct=notification-email&mt=8&pt=524675>
-> or Android
-> <https://play.google.com/store/apps/details?id=com.github.android&referrer=utm_campaign%3Dnotification-email%26utm_medium%3Demail%26utm_source%3Dgithub>
-> .
->
->
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605668
+base-commit: 3e1dacfd986140cc135cfa679cbb48e8bf5643ce
