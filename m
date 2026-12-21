@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amneziawg-go: 3.1.20261116 -> 3.1.20261221
-Date: Mon, 21 Dec 2026 18:26:21 +0000
-Message-ID: <605638.patch.655e3adac1e9@nixpkgs.nixlore.dev>
-In-Reply-To: <605638@nixpkgs.nixlore.dev>
-References: <605638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghorg: enable structuredAttrs
+Date: Mon, 21 Dec 2026 18:27:10 +0000
+Message-ID: <603362.c7922366433@nixpkgs.nixlore.dev>
+In-Reply-To: <603362@nixpkgs.nixlore.dev>
+References: <603362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605638/commits/655e3adac1e94dc12a67c0e0f7c95b75459a53b9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603362#issuecomment-7922366433
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/am/amneziawg-go/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/am/amneziawg-go/package.nix b/pkgs/by-name/am/amneziawg-go/package.nix
-index 72872430a15c..a033a01b4490 100644
---- a/pkgs/by-name/am/amneziawg-go/package.nix
-+++ b/pkgs/by-name/am/amneziawg-go/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "amneziawg-go";
--  version = "3.1.20261116";
-+  version = "3.1.20261221";
- 
-   src = fetchFromGitHub {
-     owner = "amnezia-vpn";
-     repo = "amneziawg-go";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/FHxgB8mFm1qVhRMDS7GSGIiRLoPFCjm233eFH24FRY=";
-+    hash = "sha256-9G0zlPnBAge70nWrMWQy/ECluht+q6/ZLb5D1KOpJu0=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+
+Command: `nixpkgs-review pr 603362`
+Commit: [`fb1965a691e6c52a42833310b20f8d2692021c76`](https://github.com/NixOS/nixpkgs/commit/fb1965a691e6c52a42833310b20f8d2692021c76) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fb1965a691e6c52a42833310b20f8d2692021c76..pull/603362/head))
+Merge: [`4e9914bdf4aeae8c3074b76777f24ef559fd0fcf`](https://github.com/NixOS/nixpkgs/commit/4e9914bdf4aeae8c3074b76777f24ef559fd0fcf)
+
+Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/50866452594/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ghorg
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ghorg
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- ghorg
