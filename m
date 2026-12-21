@@ -1,40 +1,41 @@
 From: "Cathal Mullan" <contact@cathal.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/systemd-lib: fix escaping of upstream items
-Date: Mon, 21 Dec 2026 01:33:37 +0000
-Message-ID: <605302.patch.80d75e25a5d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/systemd/dm-verity: add veritysetup slice
+Date: Mon, 21 Dec 2026 01:33:38 +0000
+Message-ID: <605302.patch.0bb69950b48b@nixpkgs.nixlore.dev>
 In-Reply-To: <605302@nixpkgs.nixlore.dev>
 References: <605302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605302/commits/80d75e25a5d80218285c55ea3da0ff944f5ddac6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605302/commits/0bb69950b48bdb4b7378cd00565eb745628360c7
 X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/systemd-lib.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/system/boot/systemd/dm-verity.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/nixos/lib/systemd-lib.nix b/nixos/lib/systemd-lib.nix
-index 7e27df3732f9..132543738f2b 100644
---- a/nixos/lib/systemd-lib.nix
-+++ b/nixos/lib/systemd-lib.nix
-@@ -403,7 +403,7 @@ rec {
-         mkdir -p $out
+diff --git a/nixos/modules/system/boot/systemd/dm-verity.nix b/nixos/modules/system/boot/systemd/dm-verity.nix
+index 21715080c6bf..cd4ad2368cc4 100644
+--- a/nixos/modules/system/boot/systemd/dm-verity.nix
++++ b/nixos/modules/system/boot/systemd/dm-verity.nix
+@@ -34,6 +34,7 @@ in
+           "veritysetup-pre.target"
+           "veritysetup.target"
+           "remote-veritysetup.target"
++          "system-systemd\\x2dveritysetup.slice"
+         ];
  
-         # Copy the upstream systemd units we're interested in.
--        for i in ${toString upstreamUnits}; do
-+        for i in ${lib.escapeShellArgs upstreamUnits}; do
-           fn=${package}/example/systemd/${typeDir}/$i
-           if ! [ -e $fn ]; then echo "missing $fn"; false; fi
-           if [ -L $fn ]; then
-@@ -420,7 +420,7 @@ rec {
+         storePaths = [
+@@ -42,6 +43,10 @@ in
+         ];
+       };
+     };
++
++    systemd.additionalUpstreamSystemUnits = [
++      "system-systemd\\x2dveritysetup.slice"
++    ];
+   };
  
-         # Copy .wants links, but only those that point to units that
-         # we're interested in.
--        for i in ${toString upstreamWants}; do
-+        for i in ${lib.escapeShellArgs upstreamWants}; do
-           fn=${package}/example/systemd/${typeDir}/$i
-           if ! [ -e $fn ]; then echo "missing $fn"; false; fi
-           x=$out/$(basename $fn)
+   meta.maintainers = with lib.maintainers; [
