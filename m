@@ -1,31 +1,24 @@
-From: "vpayno" <vpayno@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.dddvb: install module through modules_install
-Date: Mon, 21 Dec 2026 04:42:07 +0000
-Message-ID: <605336.c7901807153@nixpkgs.nixlore.dev>
-In-Reply-To: <605336@nixpkgs.nixlore.dev>
-References: <605336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.mat2: fix broken build
+Date: Mon, 21 Dec 2026 04:42:16 +0000
+Message-ID: <605339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605336#issuecomment-7901807153
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605339
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #603855.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 605336`
-Commit: `5be2b64291b2fa8ee76f7a73d2bb09550dcc0862`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  ✅ 5 packages built:
-
-- linuxKernel.packages.linux_6_1.dddvb
-- linuxPackages.dddvb (linuxKernel.packages.linux_6_18.dddvb)
-- linuxKernel.packages.linux_6_12.dddvb
-- linuxKernel.packages.linux_6_6.dddvb
-- linuxPackages_latest.dddvb (linuxKernel.packages.linux_7_3.dddvb)
+GitHub: https://github.com/NixOS/nixpkgs/pull/605339
+base-commit: f3715fad70aeb8a306e16c0d89bcb7b613296cde
