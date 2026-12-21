@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] cel-go: 0.33.4 -> 0.33.5
-Date: Mon, 21 Dec 2026 18:58:14 +0000
-Message-ID: <605654@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cel-go: 0.33.4 -> 0.33.5
+Date: Mon, 21 Dec 2026 18:58:15 +0000
+Message-ID: <605654.patch.37afaf386d04@nixpkgs.nixlore.dev>
+In-Reply-To: <605654@nixpkgs.nixlore.dev>
+References: <605654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605654/commits/37afaf386d04a211d99b738c67e455039a90fd9f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #603466.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 562ae7489af066d04a01af5df5263d3e888f676f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605654
-base-commit: 4bd42c59542c933ec1396f0316dd7efd7cff67b3
+ pkgs/by-name/ce/cel-go/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ce/cel-go/package.nix b/pkgs/by-name/ce/cel-go/package.nix
+index ffe0bab84faf..c831eb18681e 100644
+--- a/pkgs/by-name/ce/cel-go/package.nix
++++ b/pkgs/by-name/ce/cel-go/package.nix
+@@ -6,18 +6,18 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "cel-go";
+-  version = "0.33.4";
++  version = "0.33.5";
+ 
+   src = fetchFromGitHub {
+     owner = "cel-expr";
+     repo = "cel-go";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-dbUBqU3HXkPD/rTKheaaDc9vWqZsYJvuQwvAcraTBzg=";
++    hash = "sha256-R5lbjzqSuRGU+0SBazX3KLEF5OLT3I0LIgPT7I1AQd8=";
+   };
+ 
+   modRoot = "repl";
+ 
+-  vendorHash = "sha256-V0gXuZMjGZfk0ef7vZSjRxfgoNaXjWZzMktBk8+84+Q=";
++  vendorHash = "sha256-XiEaPw94GwMEwknCrU/znBwn0NYxWxB3DqektaC/uQM=";
+ 
+   subPackages = [
+     "main"
