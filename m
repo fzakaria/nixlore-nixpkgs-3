@@ -1,51 +1,66 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aurelia: 0.7.0 -> 0.7.1
-Date: Mon, 21 Dec 2026 20:29:52 +0000
-Message-ID: <605696.patch.127aff360f11@nixpkgs.nixlore.dev>
-In-Reply-To: <605696@nixpkgs.nixlore.dev>
-References: <605696@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] perl: fix BSD cross-compilation, static builds and musl locales
+Date: Mon, 21 Dec 2026 19:35:45 +0000
+Message-ID: <605667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605696/commits/127aff360f11b259e6876e8869c5b5f16b49207e
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605667
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221193545.ozatPeBblCi9mGrfAdh-sfbi_a06iPt4TUoePY99oCU@z>
 
-Changelog: https://github.com/Drackrath/Aurelia/releases/tag/v0.7.1
-Diff: https://github.com/Drackrath/Aurelia/compare/v0.7.0...v0.7.1
+I ran into a few issues while trying to cross-compile Perl for OpenBSD, some of which also affect other platforms
+
+This fixes static extensions, mixed locale handling on musl and cross-compilation to OpenBSD. Also drops an unnecessary glibc workaround
+
+Cross-built and tested both regular and static builds on OpenBSD and AArch64 musl
+Regular OpenBSD builds still need #604946 for coreutils
+
+Fixes #389201
+
+Upstream PRs:
+- https://github.com/arsv/perl-cross/pull/182
+- https://github.com/arsv/perl-cross/pull/183
+- https://github.com/arsv/perl-cross/pull/184
+- https://github.com/Perl/perl5/pull/25328
+- https://github.com/Perl-Toolchain-Gang/ExtUtils-MakeMaker/pull/496
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/au/aurelia/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/au/aurelia/package.nix b/pkgs/by-name/au/aurelia/package.nix
-index 180b87153723..bec912cfbb0f 100644
---- a/pkgs/by-name/au/aurelia/package.nix
-+++ b/pkgs/by-name/au/aurelia/package.nix
-@@ -16,7 +16,7 @@
- 
- rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "aurelia";
--  version = "0.7.0";
-+  version = "0.7.1";
- 
-   __structuredAttrs = true;
- 
-@@ -24,7 +24,7 @@ rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "Drackrath";
-     repo = "Aurelia";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-eF0w53mYvQDsOzkVuRDMSuHQrfGnhO8NMXIjeHrKr7A=";
-+    hash = "sha256-GJCpr9r+SrD5hQLT8yOxMLg2v8ECw7zzErvtY7USbeA=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -36,7 +36,7 @@ rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
-     zstd
-   ];
- 
--  cargoHash = "sha256-t0mANq9kzGlP2PFIdIyBWvl02pu7SbBEMKpNrjPhTCA=";
-+  cargoHash = "sha256-uB1Ht2D0YVc0+gcKT/npxUioup1R/yeUrZg4/MnI54w=";
- 
-   nativeCheckInputs = [
-     cacert
+GitHub: https://github.com/NixOS/nixpkgs/pull/605667
+base-commit: e3525b35695bed1a44075bf32cb6a9cbfc4cdff9
