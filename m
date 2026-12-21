@@ -1,16 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] electron_{43,44,45}: updates
-Date: Sat, 19 Dec 2026 22:56:27 +0000
-Message-ID: <604736.c7876233132@nixpkgs.nixlore.dev>
-In-Reply-To: <604736@nixpkgs.nixlore.dev>
-References: <604736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prosody: 13.0.8 -> 13.0.9
+Date: Mon, 21 Dec 2026 22:15:51 +0000
+Message-ID: <605338.r6449557148@nixpkgs.nixlore.dev>
+In-Reply-To: <605338@nixpkgs.nixlore.dev>
+References: <605338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604736#issuecomment-7876233132
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605338#pullrequestreview-6449557148
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219225627.s4eL3Bc28_J6Ddy2z_gHsw8CkjdKF0IbhO5Ps1xMrrU@z>
 
-Does not build yet...
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
