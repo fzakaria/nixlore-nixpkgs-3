@@ -1,42 +1,35 @@
-From: "Pdzly" <Pdzly@users.noreply.github.com>
+From: "Pdzly" <34943569+Pdzly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] clamui: init at 0.6.2-unstable-2026-12-21
-Date: Mon, 21 Dec 2026 11:41:13 +0000
-Message-ID: <605463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add Pdzly
+Date: Mon, 21 Dec 2026 11:41:14 +0000
+Message-ID: <605463.patch.265d97d068dd@nixpkgs.nixlore.dev>
+In-Reply-To: <605463@nixpkgs.nixlore.dev>
+References: <605463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605463/commits/265d97d068ddc04f549ef0e28366eb517c6f8970
 X-GitHub-Login: Pdzly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [ClamUI](https://clamui.com) ([source](https://github.com/linx-systems/clamui)), a Tauri desktop interface for the ClamAV antivirus tools, and the `programs.clamui` NixOS module.
-
-The GUI is built with the store paths of its own privileged helper and polkit policy, so it only runs the helper from the same derivation. The module installs the package, enables polkit and the pkexec wrapper (default), and leaves ClamAV itself to `services.clamav`.
-
-I am the upstream author and the maintainer. Upstream tracks this in linx-systems/clamui#652.
-
-The package pins an upstream master commit (`0.6.2-unstable-2026-12-21`), because the Nix support landed after v0.6.2. I will switch to a release tag once upstream cuts one.
-
-`doCheck = false`: the upstream test suite calls host tools by FHS paths (`/usr/bin/chown` etc.), which the sandbox lacks. Upstream runs it in CI.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux (evaluates, not built)
-  - [ ] aarch64-darwin (not supported)
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`
-  - [ ] Ran `nixpkgs-review` on this PR.
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests]: `nixosTests.clamui`
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [NixOS Release Notes]
-  - [x] Module addition: when adding a new NixOS module.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605463
-base-commit: 1c6d74420af11040c7b3eb94865e1ef7ecc28049
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1b5f60b91d2a..2a46b7a77495 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -23532,6 +23532,12 @@
+     github = "pdg137";
+     githubId = 466760;
+   };
++  Pdzly = {
++    name = "Pdzly";
++    email = "clamui@rooki.xyz";
++    github = "Pdzly";
++    githubId = 34943569;
++  };
+   peat-psuwit = {
+     name = "Ratchanan Srirattanamet";
+     email = "peat@peat-network.xyz";
