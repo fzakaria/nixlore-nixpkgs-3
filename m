@@ -1,66 +1,174 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] vulkan-tools: fix runtime library loading and vkcubepp on Wayland, add mock driver output and test
-Date: Mon, 21 Dec 2026 12:26:24 +0000
-Message-ID: <605492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] vulkan-tools: modernize
+Date: Mon, 21 Dec 2026 12:26:25 +0000
+Message-ID: <605492.patch.5749c23398bb@nixpkgs.nixlore.dev>
+In-Reply-To: <605492@nixpkgs.nixlore.dev>
+References: <605492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605492/commits/5749c23398bbbff71f85f2803154e709f73d8b8d
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`vkcube` and `vkcubepp` dlopen `libxcb`, `libX11` and `libwayland-client`, which are not on their runpath. So on master, they only work when the Vulkan driver has already loaded the windowing library they need. For example, on Mesa with an Intel GPU:
-```
-$ vkcube --wsi xlib
-Cannot load XLIB dynamic library.
-Exiting ...
-```
-This PR:
+CMake read the wayland-scanner executable path from wayland-scanner.pc,
+which pkg-config only finds for the host platform. Cross builds worked
+around this by pointing PKG_CONFIG_PATH at the build platform's file.
+Patch CMake to find the executable on PATH instead.
 
-- puts those libraries on the runpath
-- applies [upstream's fix](https://github.com/KhronosGroup/Vulkan-Tools/pull/1299) for `vkcubepp` hanging on Wayland
-- adds a test that runs the tools with upstream's mock driver, which goes into a separate `mock` output
-- modernizes the derivation and removes unused dependencies
-- adds myself as a co-maintainer.
-
-Closes: #586660.
-Supersedes: #589648.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+wayland-scanner stays in nativeBuildInputs for the executable. It is
+also added to buildInputs because CMake still reads the location of
+wayland.xml from its pkg-config file.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605492
-base-commit: bfa16c535bd93bec20d41c97927ef1eac8790a43
+ pkgs/by-name/vu/vulkan-tools/package.nix      | 26 ++++++++++++-------
+ .../wayland-scanner-find-program.patch        | 13 ++++++++++
+ .../vu/vulkan-tools/wayland-scanner.patch     | 17 ------------
+ .../wayland-xml-from-scanner.patch            | 17 ++++++++++++
+ 4 files changed, 47 insertions(+), 26 deletions(-)
+ create mode 100644 pkgs/by-name/vu/vulkan-tools/wayland-scanner-find-program.patch
+ delete mode 100644 pkgs/by-name/vu/vulkan-tools/wayland-scanner.patch
+ create mode 100644 pkgs/by-name/vu/vulkan-tools/wayland-xml-from-scanner.patch
+
+diff --git a/pkgs/by-name/vu/vulkan-tools/package.nix b/pkgs/by-name/vu/vulkan-tools/package.nix
+index 06e820c6250d..aa72d792babf 100644
+--- a/pkgs/by-name/vu/vulkan-tools/package.nix
++++ b/pkgs/by-name/vu/vulkan-tools/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  buildPackages,
+   cmake,
+   pkg-config,
+   python3,
+@@ -22,18 +21,29 @@
+   moltenvk,
+ }:
+ 
+-stdenv.mkDerivation rec {
++let
++  libraryPath = lib.strings.makeLibraryPath [ vulkan-loader ];
++in
++stdenv.mkDerivation (finalAttrs: {
+   pname = "vulkan-tools";
+   version = "1.4.363.0";
+ 
+   src = fetchFromGitHub {
+     owner = "KhronosGroup";
+     repo = "Vulkan-Tools";
+-    rev = "vulkan-sdk-${version}";
++    tag = "vulkan-sdk-${finalAttrs.version}";
+     hash = "sha256-N0N4ORT1gNe3SWu28498j/UzACBxgkVujTADhegBWIs=";
+   };
+ 
+-  patches = [ ./wayland-scanner.patch ];
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  patches = [
++    # https://github.com/KhronosGroup/Vulkan-Tools/pull/1304
++    ./wayland-scanner-find-program.patch
++    # https://github.com/KhronosGroup/Vulkan-Tools/pull/1305
++    ./wayland-xml-from-scanner.patch
++  ];
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -47,6 +57,7 @@ stdenv.mkDerivation rec {
+     vulkan-headers
+     vulkan-loader
+     vulkan-volk
++    wayland-scanner
+   ]
+   ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+     libffi
+@@ -63,12 +74,8 @@ stdenv.mkDerivation rec {
+     moltenvk.dev
+   ];
+ 
+-  libraryPath = lib.strings.makeLibraryPath [ vulkan-loader ];
+-
+   dontPatchELF = true;
+ 
+-  env.PKG_CONFIG_PATH = "${lib.getDev buildPackages.wayland-scanner}/lib/pkgconfig";
+-
+   cmakeFlags = [
+     # Don't build the mock ICD as it may get used instead of other drivers, if installed
+     "-DBUILD_ICD=OFF"
+@@ -92,8 +99,9 @@ stdenv.mkDerivation rec {
+       use of the Vulkan API.
+     '';
+     homepage = "https://github.com/KhronosGroup/Vulkan-Tools";
++    changelog = "https://github.com/KhronosGroup/Vulkan-Tools/releases/tag/${finalAttrs.src.tag}";
+     platforms = lib.platforms.unix;
+     license = lib.licenses.asl20;
+     maintainers = [ lib.maintainers.ralith ];
+   };
+-}
++})
+diff --git a/pkgs/by-name/vu/vulkan-tools/wayland-scanner-find-program.patch b/pkgs/by-name/vu/vulkan-tools/wayland-scanner-find-program.patch
+new file mode 100644
+index 000000000000..96d7fa7236ec
+--- /dev/null
++++ b/pkgs/by-name/vu/vulkan-tools/wayland-scanner-find-program.patch
+@@ -0,0 +1,13 @@
++diff --git a/cube/CMakeLists.txt b/cube/CMakeLists.txt
++index 7c9b778..b715b53 100644
++--- a/cube/CMakeLists.txt
+++++ b/cube/CMakeLists.txt
++@@ -100,7 +100,7 @@ if (CMAKE_SYSTEM_NAME MATCHES "Linux|BSD|GNU")
++         pkg_get_variable(WAYLAND_INCLUDE_DIRS wayland-client includedir)
++ 
++         pkg_check_modules(WAYLAND_SCANNER REQUIRED wayland-scanner)
++-        pkg_get_variable(WAYLAND_SCANNER_EXECUTABLE wayland-scanner wayland_scanner)
+++        find_program(WAYLAND_SCANNER_EXECUTABLE wayland-scanner REQUIRED)
++         message(DEBUG "WAYLAND_SCANNER_EXECUTABLE = ${WAYLAND_SCANNER_EXECUTABLE}")
++ 
++         pkg_get_variable(WAYLAND_CLIENT_PATH wayland-client pkgdatadir)
+diff --git a/pkgs/by-name/vu/vulkan-tools/wayland-scanner.patch b/pkgs/by-name/vu/vulkan-tools/wayland-scanner.patch
+deleted file mode 100644
+index cd5b56c10d04..000000000000
+--- a/pkgs/by-name/vu/vulkan-tools/wayland-scanner.patch
++++ /dev/null
+@@ -1,17 +0,0 @@
+-diff --git a/cube/CMakeLists.txt b/cube/CMakeLists.txt
+-index 4ecd3e36..17dc3f2e 100644
+---- a/cube/CMakeLists.txt
+-+++ b/cube/CMakeLists.txt
+-@@ -96,9 +96,9 @@ if (CMAKE_SYSTEM_NAME MATCHES "Linux|BSD|GNU")
+-         pkg_get_variable(WAYLAND_SCANNER_EXECUTABLE wayland-scanner wayland_scanner)
+-         message(DEBUG "WAYLAND_SCANNER_EXECUTABLE = ${WAYLAND_SCANNER_EXECUTABLE}")
+-
+--        pkg_get_variable(WAYLAND_CLIENT_PATH wayland-client pkgdatadir)
+--        message(DEBUG "WAYLAND_CLIENT_PATH = ${WAYLAND_CLIENT_PATH}")
+--        set(WAYLAND_CODE_PROTOCOL ${WAYLAND_CLIENT_PATH}/wayland.xml)
+-+        pkg_get_variable(WAYLAND_SCANNER_PATH wayland-scanner pkgdatadir)
+-+        message(DEBUG "WAYLAND_SCANNER_PATH = ${WAYLAND_SCANNER_PATH}")
+-+        set(WAYLAND_CODE_PROTOCOL ${WAYLAND_SCANNER_PATH}/wayland.xml)
+-
+-         pkg_get_variable(WAYLAND_PROTOCOLS_PATH wayland-protocols pkgdatadir)
+-         message(DEBUG "WAYLAND_PROTOCOLS_PATH = ${WAYLAND_PROTOCOLS_PATH}")
+diff --git a/pkgs/by-name/vu/vulkan-tools/wayland-xml-from-scanner.patch b/pkgs/by-name/vu/vulkan-tools/wayland-xml-from-scanner.patch
+new file mode 100644
+index 000000000000..a26cd986c210
+--- /dev/null
++++ b/pkgs/by-name/vu/vulkan-tools/wayland-xml-from-scanner.patch
+@@ -0,0 +1,17 @@
++diff --git a/cube/CMakeLists.txt b/cube/CMakeLists.txt
++index b715b53..b7f01d8 100644
++--- a/cube/CMakeLists.txt
+++++ b/cube/CMakeLists.txt
++@@ -103,9 +103,9 @@ if (CMAKE_SYSTEM_NAME MATCHES "Linux|BSD|GNU")
++         find_program(WAYLAND_SCANNER_EXECUTABLE wayland-scanner REQUIRED)
++         message(DEBUG "WAYLAND_SCANNER_EXECUTABLE = ${WAYLAND_SCANNER_EXECUTABLE}")
++ 
++-        pkg_get_variable(WAYLAND_CLIENT_PATH wayland-client pkgdatadir)
++-        message(DEBUG "WAYLAND_CLIENT_PATH = ${WAYLAND_CLIENT_PATH}")
++-        set(WAYLAND_CODE_PROTOCOL ${WAYLAND_CLIENT_PATH}/wayland.xml)
+++        pkg_get_variable(WAYLAND_SCANNER_PATH wayland-scanner pkgdatadir)
+++        message(DEBUG "WAYLAND_SCANNER_PATH = ${WAYLAND_SCANNER_PATH}")
+++        set(WAYLAND_CODE_PROTOCOL ${WAYLAND_SCANNER_PATH}/wayland.xml)
++ 
++         pkg_check_modules(WAYLAND_PROTOCOLS REQUIRED wayland-protocols)
++         pkg_get_variable(WAYLAND_PROTOCOLS_PATH wayland-protocols pkgdatadir)
