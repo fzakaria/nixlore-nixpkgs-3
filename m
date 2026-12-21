@@ -1,35 +1,34 @@
-From: "Nikolaos Karaolidis" <nick@karaolidis.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linkwarden: add karaolidis to maintainers
-Date: Mon, 21 Dec 2026 13:05:07 +0000
-Message-ID: <605521.patch.96a9f244fff6@nixpkgs.nixlore.dev>
-In-Reply-To: <605521@nixpkgs.nixlore.dev>
-References: <605521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] futo-restic-proxy, futo-restic: init; nixos/immich: Option to include FUTO Restic backups packages
+Date: Mon, 21 Dec 2026 13:09:08 +0000
+Message-ID: <604904.rc5001573205@nixpkgs.nixlore.dev>
+In-Reply-To: <604904.patch.05df5acb5660@nixpkgs.nixlore.dev>
+References: <604904@nixpkgs.nixlore.dev> <604904.patch.05df5acb5660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605521/commits/96a9f244fff677f5118fc106a2ae280f239b66c6
-X-GitHub-Login: karaolidis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604904#discussion_r5001573205
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Nikolaos Karaolidis <nick@karaolidis.com>
----
- pkgs/by-name/li/linkwarden/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
+> @@ -463,7 +467,18 @@ in
+> [...]
+> +            pkgs.futo-restic
+> +            pkgs.futo-restic-proxy
+> +          ]
+> +        else
+> +          [
+> +            pkgs.restic
+> +          ]
+> +      );
 
-diff --git a/pkgs/by-name/li/linkwarden/package.nix b/pkgs/by-name/li/linkwarden/package.nix
-index 6a8511bc694b..512db22ed80d 100644
---- a/pkgs/by-name/li/linkwarden/package.nix
-+++ b/pkgs/by-name/li/linkwarden/package.nix
-@@ -227,7 +227,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     description = "Self-hosted collaborative bookmark manager to collect, organize, and preserve webpages, articles, and more...";
-     homepage = "https://linkwarden.app/";
-     license = lib.licenses.agpl3Only;
--    maintainers = with lib.maintainers; [ jvanbruegge ];
-+    maintainers = with lib.maintainers; [
-+      jvanbruegge
-+      karaolidis
-+    ];
-     platforms = [
-       "x86_64-linux"
-       "aarch64-linux"
+Is there any reason one could want `restic` over `futo-restic`? I think the choice might be more restic vs no restic at all.
+I haven't looked much into the backups situation. I heard they're gonna allow backups to S3, is that going to be better with `futo-restic` too?
+
+I think it's the futo-restic-proxy that enables the progress monitoring, etc, that you mentioned.
+
+I can see two worlds:
+- we have `futo-backups.enable` enabled by default, and it adds `futo-restic` and `futo-restic-proxy`. This is the best for overall compatibility, but adds a non-free dependency by default, which might be a no-go.
+- we have it disabled by default, which adds no extra package (not even `restic`). If we do this, I suggest we patch immich to change the error message on the web app to include NixOS instructions, so that it is very obvious what to do.
