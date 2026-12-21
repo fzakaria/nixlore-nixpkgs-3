@@ -1,64 +1,47 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gcr-ssh-agent: add assertion for yubikey-agent
-Date: Mon, 21 Dec 2026 11:36:27 +0000
-Message-ID: <605458.patch.c1f8485e42c2@nixpkgs.nixlore.dev>
-In-Reply-To: <605458@nixpkgs.nixlore.dev>
-References: <605458@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] hevel: init at 0-unstable-2026-05-07, neuswc: init at 0-unstable-2026-10-02, neuwld: init at 0-unstable-2026-08-13, nixos/hevel: init
+Date: Mon, 21 Dec 2026 11:37:03 +0000
+Message-ID: <605459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605458/commits/c1f8485e42c2c08f260f4a177f9c9d4a1b578bac
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605459
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only one ssh agent can be enabled at the same time.
-Some desktop environments (like GNOME) enable gcr-ssh-agent, and then
-enabling yubikey-agent does do nothing.
+Supersedes #501543.
 
-Add an assertion, the same way this is already done for ssh-agent, so
-users know to disable gcr-ssh-agent.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../services/desktops/gnome/gcr-ssh-agent.nix | 22 ++++++++++++++-----
- 1 file changed, 16 insertions(+), 6 deletions(-)
-
-diff --git a/nixos/modules/services/desktops/gnome/gcr-ssh-agent.nix b/nixos/modules/services/desktops/gnome/gcr-ssh-agent.nix
-index eb1bad3b15c4..814d34be8c1a 100644
---- a/nixos/modules/services/desktops/gnome/gcr-ssh-agent.nix
-+++ b/nixos/modules/services/desktops/gnome/gcr-ssh-agent.nix
-@@ -10,6 +10,8 @@ let
-   opts = options.services.gnome.gcr-ssh-agent;
-   sshCfg = config.programs.ssh;
-   sshOpts = options.programs.ssh;
-+  yubikeyAgentCfg = config.services.yubikey-agent;
-+  yubikeyAgentOpts = options.services.yubikey-agent;
- in
- {
-   meta = {
-@@ -33,12 +35,20 @@ in
-   };
- 
-   config = lib.mkIf cfg.enable {
--    assertions = lib.singleton {
--      assertion = !sshCfg.startAgent;
--      message = ''
--        `${sshOpts.startAgent}' (defined in ${lib.showFiles sshOpts.startAgent.files}) and `${opts.enable}' (defined in ${lib.showFiles opts.enable.files}) cannot both be enabled at the same time.
--        These options conflict because only one SSH agent can be installed at a time.'';
--    };
-+    assertions = [
-+      {
-+        assertion = !sshCfg.startAgent;
-+        message = ''
-+          `${sshOpts.startAgent}' (defined in ${lib.showFiles sshOpts.startAgent.files}) and `${opts.enable}' (defined in ${lib.showFiles opts.enable.files}) cannot both be enabled at the same time.
-+          These options conflict because only one SSH agent can be installed at a time.'';
-+      }
-+      {
-+        assertion = !yubikeyAgentCfg.enable;
-+        message = ''
-+          `yubikey-agent` (defined in ${lib.showFiles yubikeyAgentOpts.enable.files}) and `gcr-ssh-agent` (defined in ${lib.showFiles opts.enable.files}) cannot both be enabled at the same time.
-+          These options conflict because only one SSH agent can be installed at a time.'';
-+      }
-+    ];
- 
-     systemd = {
-       packages = [ cfg.package ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/605459
+base-commit: e6e0e7c8440fe58e96cdd9160e46593d1e537a0c
