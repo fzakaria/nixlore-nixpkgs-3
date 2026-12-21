@@ -1,32 +1,68 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vinegar: split with fhs wrapped version
+Subject: [PATCH 1/2] game-music-emu: 0.6.5 -> 0.6.6
 Date: Mon, 21 Dec 2026 16:00:29 +0000
-Message-ID: <604321.c7918165361@nixpkgs.nixlore.dev>
-In-Reply-To: <604321@nixpkgs.nixlore.dev>
-References: <604321@nixpkgs.nixlore.dev>
+Message-ID: <605594.patch.8c8ef7a53914@nixpkgs.nixlore.dev>
+In-Reply-To: <605594@nixpkgs.nixlore.dev>
+References: <605594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604321#issuecomment-7918165361
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605594/commits/8c8ef7a539146f01c1831ae8f0e176a389bdbfe0
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
-
-Command: `nixpkgs-review pr 604321`
-Commit: [`9a29ba653ae655776c2a62d54fe56d40f5987f3d`](https://github.com/NixOS/nixpkgs/commit/9a29ba653ae655776c2a62d54fe56d40f5987f3d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9a29ba653ae655776c2a62d54fe56d40f5987f3d..pull/604321/head))
-Merge: [`fe07e456f317c42177b52a72c88a5fd9f791f53f`](https://github.com/NixOS/nixpkgs/commit/fe07e456f317c42177b52a72c88a5fd9f791f53f)
-
-Triggered by @Jerryx0709 (208721712)
-Logs: https://github.com/Jerryx0709/nixpkgs-review-gha/actions/runs/50836777325/attempts/1
-
+Assisted-by: Claude Code (claude-opus-5-5)
+(cherry picked from commit c2f8fab4f36ab04d1a58a79b9c6b8d953b603ac4)
 ---
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
+ pkgs/by-name/ga/game-music-emu/package.nix | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
 
-- vinegar-fhs
-- kombucha
-- vinegar
+diff --git a/pkgs/by-name/ga/game-music-emu/package.nix b/pkgs/by-name/ga/game-music-emu/package.nix
+index db8d4c7b4f30..28748a28791d 100644
+--- a/pkgs/by-name/ga/game-music-emu/package.nix
++++ b/pkgs/by-name/ga/game-music-emu/package.nix
+@@ -2,31 +2,23 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
+   cmake,
++  nix-update-script,
+   removeReferencesTo,
+   zlib,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "0.6.5";
++  version = "0.6.6";
+   pname = "game-music-emu";
+ 
+   src = fetchFromGitHub {
+     owner = "libgme";
+     repo = "game-music-emu";
+     tag = finalAttrs.version;
+-    hash = "sha256-zn1t0oDj8hz/sfbG7lrstkv2Kf6cL7zAEMpIu9X4dyQ=";
++    hash = "sha256-glkYK9mb5cwO/1O+MW6iZEeZRu65uXfeQ/g8mV9cmdU=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "CVE-2026-111152.patch";
+-      url = "https://github.com/libgme/game-music-emu/commit/ae10a8f05479e3c8f80429e7a59759fed06f8c13.patch";
+-      hash = "sha256-/cOKzqhUrKMXcwxRKwdUf7wthrfYkiHy/IQGy9lK0ZM=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     removeReferencesTo
+@@ -45,6 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   __structuredAttrs = true;
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     homepage = "https://github.com/libgme/game-music-emu/";
+     description = "Collection of video game music file emulators";
