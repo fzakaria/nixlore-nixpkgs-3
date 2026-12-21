@@ -1,34 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] pcloud: 2.3.1 -> 2.4.0
-Date: Mon, 21 Dec 2026 12:53:24 +0000
-Message-ID: <605496.c7912622862@nixpkgs.nixlore.dev>
-In-Reply-To: <605496@nixpkgs.nixlore.dev>
-References: <605496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resholve.mkDerivation: export the correct overrideAttrs
+Date: Mon, 21 Dec 2026 11:56:58 +0000
+Message-ID: <604762.c7911216659@nixpkgs.nixlore.dev>
+In-Reply-To: <604762@nixpkgs.nixlore.dev>
+References: <604762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605496#issuecomment-7912622862
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604762#issuecomment-7911216659
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221115658.Ex4rH1e2vzskuS4fHHzNkW8xc0WZw6z9LuVQSlnPkzg@z>
 
-@nadir-ishiguro wants to merge this PR.
+This *should* work for overriding anything not in `excludeDrvArgNames`... and that seems to be par for the course for custom builders in nixpkgs right now.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: nadir-ishiguro is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :x: nadir-ishiguro is a maintainer of all touched packages on the release-26.11 branch.
+Technically, in `resholve.mkDerivation`, all the attrs listed in `excludeDrvArgNames` are copied into `passthru`, so they could be successfully overridden with `overrideAttrs` acting on `passthru` rather than the original attr. It's convoluted, but possible, to override everything, with the really common overrides like `src` working fine, and that seems "good enough for now" to me.
 
-> [!TIP]
-> Maintainers eligible to merge are:
-> - Patryk27
-
-:x: Pull Request could not be merged (#305350)
+I feel like the right solution is to add functionality to `stdenv.mkDerivation` that takes a list of attrs to delete before the actual `derivation` call, and replace uses of `excludeDrvArgNames` with setting that attr. But that's definitely outside the scope of this PR.
