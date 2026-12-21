@@ -1,15 +1,19 @@
-From: "kinnrai" <kinnrai@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codexbar: 0.76.0 -> 0.85.0
-Date: Mon, 21 Dec 2026 16:12:30 +0000
-Message-ID: <597026.closed.1797869550@nixpkgs.nixlore.dev>
-In-Reply-To: <597026@nixpkgs.nixlore.dev>
-References: <597026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] ocamlPackages.build{Dune,Oasis,Topkg}Package: enable structuredAttrs
+Date: Mon, 21 Dec 2026 16:13:52 +0000
+Message-ID: <605566.r6444052970@nixpkgs.nixlore.dev>
+In-Reply-To: <605566@nixpkgs.nixlore.dev>
+References: <605566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597026
-X-GitHub-Login: kinnrai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605566#pullrequestreview-6444052970
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
+
+The PR's base branch is set to `master`, but this PR causes 2857 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
