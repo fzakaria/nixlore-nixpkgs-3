@@ -1,19 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] ocamlPackages.build{Dune,Oasis,Topkg}Package: enable structuredAttrs
-Date: Mon, 21 Dec 2026 16:13:52 +0000
-Message-ID: <605566.r6444052970@nixpkgs.nixlore.dev>
-In-Reply-To: <605566@nixpkgs.nixlore.dev>
-References: <605566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/netboot: fix build
+Date: Mon, 21 Dec 2026 16:14:02 +0000
+Message-ID: <603137.merged.1797869642@nixpkgs.nixlore.dev>
+In-Reply-To: <603137@nixpkgs.nixlore.dev>
+References: <603137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605566#pullrequestreview-6444052970
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603137
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The PR's base branch is set to `master`, but this PR causes 2857 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Merged into master as 17eb70f668b92cf394023eb882ebae8b2ca81041.
