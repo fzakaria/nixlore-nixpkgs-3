@@ -1,45 +1,43 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paper-desktop: init at 0.5.20
-Date: Mon, 21 Dec 2026 22:00:31 +0000
-Message-ID: <604161.c7928025404@nixpkgs.nixlore.dev>
-In-Reply-To: <604161@nixpkgs.nixlore.dev>
-References: <604161@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snphost: 0.9.0 -> 0.10.0
+Date: Mon, 21 Dec 2026 21:53:37 +0000
+Message-ID: <605733.patch.0477c9e35ef9@nixpkgs.nixlore.dev>
+In-Reply-To: <605733@nixpkgs.nixlore.dev>
+References: <605733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604161#issuecomment-7928025404
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605733/commits/0477c9e35ef930bbf90165131eb22c7fbfa2957f
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
-
-Command: `nixpkgs-review pr 604161`
-Commit: [`b237b4244b8e1ce726b3b0a9ed41a6c09ac101c4`](https://github.com/NixOS/nixpkgs/commit/b237b4244b8e1ce726b3b0a9ed41a6c09ac101c4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b237b4244b8e1ce726b3b0a9ed41a6c09ac101c4..pull/604161/head))
-Merge: [`b180ba7884dddd4ac5cda0c1794053f23d5c9ded`](https://github.com/NixOS/nixpkgs/commit/b180ba7884dddd4ac5cda0c1794053f23d5c9ded)
-
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/50872050416/attempts/1
+Message-ID: <20261221215337.r_1p2_zqezhnyfcJxKKXW9Zr7L_kSNZ9tZd0J8a0YBs@z>
 
 ---
-### `x86_64-linux`
+ pkgs/by-name/sn/snphost/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-  :white_check_mark: 1 package built:
-
-- paper-desktop
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- paper-desktop
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+diff --git a/pkgs/by-name/sn/snphost/package.nix b/pkgs/by-name/sn/snphost/package.nix
+index e960a2c36c2f..7370f222f47a 100644
+--- a/pkgs/by-name/sn/snphost/package.nix
++++ b/pkgs/by-name/sn/snphost/package.nix
+@@ -15,16 +15,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "snphost";
+-  version = "0.9.0";
++  version = "0.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "virtee";
+     repo = "snphost";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-OL6zmGO/sW/SAHs0ClAngd+EYN5OpdlrlZhEllAp4Og=";
++    hash = "sha256-5f7+3pRooplb8/ppIekVjLfdHi2uEc2rfRcD7Hj8XcI=";
+   };
+ 
+-  cargoHash = "sha256-nM1szrM4aDrWedOtmpWNOorZ6AJIJeL/vXW6sKe3gNw=";
++  cargoHash = "sha256-GpH0DI7yl8R0IX2JYm+tgBbMCcaW8X/EgEhovr3O3QY=";
+ 
+   nativeBuildInputs = [
+     asciidoctor
