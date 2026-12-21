@@ -1,48 +1,19 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edn-c: init at 1.12.0
-Date: Mon, 21 Dec 2026 21:35:32 +0000
-Message-ID: <597937.c7927358653@nixpkgs.nixlore.dev>
-In-Reply-To: <597937@nixpkgs.nixlore.dev>
-References: <597937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msoffcrypto-tool: 6.1.0 -> 6.1.2
+Date: Mon, 21 Dec 2026 21:36:17 +0000
+Message-ID: <605631.r6449028574@nixpkgs.nixlore.dev>
+In-Reply-To: <605631@nixpkgs.nixlore.dev>
+References: <605631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597937#issuecomment-7927358653
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605631#pullrequestreview-6449028574
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+Change looks good to me.
 
-Command: `nixpkgs-review pr 597937`
-Commit: [`e33555dd8c6496b777c4f28e94aa48db1c491d38`](https://github.com/NixOS/nixpkgs/commit/e33555dd8c6496b777c4f28e94aa48db1c491d38) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e33555dd8c6496b777c4f28e94aa48db1c491d38..pull/597937/head))
-Merge: [`4a96c14c832ce4a84e793d67a7eedc957eb9ae27`](https://github.com/NixOS/nixpkgs/commit/4a96c14c832ce4a84e793d67a7eedc957eb9ae27)
-
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/50871357435/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- edn-c
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- edn-c
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- edn-c
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
