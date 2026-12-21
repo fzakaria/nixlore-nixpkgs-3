@@ -1,20 +1,58 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resholve.mkDerivation: export the correct overrideAttrs
-Date: Mon, 21 Dec 2026 11:56:58 +0000
-Message-ID: <604762.c7911216659@nixpkgs.nixlore.dev>
-In-Reply-To: <604762@nixpkgs.nixlore.dev>
-References: <604762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tecnoballz: store high scores in the data directory, fix saving settings
+Date: Mon, 21 Dec 2026 12:11:48 +0000
+Message-ID: <605486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604762#issuecomment-7911216659
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605486
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221115658.78utcrrqtEZMGcsXA-FHh9x-gteXxD_LU5rKLs1dSxw@z>
+Message-ID: <20261221121148.N_SMfUjcSWdGs7QGm9RhubTnHj9dnyhUeGq1Tmx2rw0@z>
 
-This should work for overriding anything not in `excludeDrvArgNames`... and that seems to be par for the course for custom builders in nixpkgs right now.
+High scores go to `$XDG_DATA_HOME/tlk-games/tecnoballz.hi`, or `~/.local/share/tlk-games/tecnoballz.hi` by default (before, with scores-in-config-dir.patch: `~/.config/tlk-games/tecnoballz.hi`).
 
-Technically, in `resholve.mkDerivation`, all the attrs listed in `excludeDrvArgNames` are copied into `passthru`, so they could be successfully overridden with `overrideAttrs` acting on `passthru` rather than the original attr. It's convoluted, but possible, to override everything, with the really common overrides like `src` working fine, and that seems "good enough for now" to me.
+Upstream's shared file (`/var/games/tecnoballz/tecnoballz.hi`) is still used when it can be opened for reading and writing, which is what setgid installs set up. nixpkgs doesn't install that file, so the per-user file is used.
 
-I feel like the right solution is to add functionality to `stdenv.mkDerivation` that takes a list of attrs to delete before the actual `derivation` call, and replace uses of `excludeDrvArgNames` with setting that attr. But that's definitely outside the scope of this PR.
+Missing parent folders of the config and data folders are now created. Before, without an existing `~/.config`, the game never saved its settings `"opendir() was failed"`. This bug was already in upstream's code. Reproduced with an empty home folder on x86_64-linux.
+
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605486
+base-commit: bfa16c535bd93bec20d41c97927ef1eac8790a43
