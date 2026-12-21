@@ -1,37 +1,57 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] sabnzbd: fix GHSA-73q2-vw82-jr46
-Date: Mon, 21 Dec 2026 21:07:32 +0000
-Message-ID: <605713.patch.d8fd4f907c49@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] sabnzbd: fix GHSA-m524-v3qr-wf4r
+Date: Mon, 21 Dec 2026 21:07:33 +0000
+Message-ID: <605713.patch.cc0bbf79a955@nixpkgs.nixlore.dev>
 In-Reply-To: <605713@nixpkgs.nixlore.dev>
 References: <605713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605713/commits/d8fd4f907c4940dbf1d2965777db7628d8b2aeb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605713/commits/cc0bbf79a955b0c81b5711eaee05fd64e88e7e02
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Switch to 7zz because it correctly handles -spd used in the fix.
+
 Not-cherry-picked-because: sabnzbd 5.2.0 cannot be backported.
 
 Assisted-by: Codex, GPT-6.3-Astra medium
 ---
- pkgs/by-name/sa/sabnzbd/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/sa/sabnzbd/package.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/sa/sabnzbd/package.nix b/pkgs/by-name/sa/sabnzbd/package.nix
-index c7e2f6d01caf..ee8df1844c55 100644
+index ee8df1844c55..c0e8c64f5e6c 100644
 --- a/pkgs/by-name/sa/sabnzbd/package.nix
 +++ b/pkgs/by-name/sa/sabnzbd/package.nix
-@@ -94,6 +94,12 @@ stdenv.mkDerivation rec {
-       hash = "sha256-y/bnfI0qibhaK3We44QRIf0HEA78Ko2s+BwHud3mB+A=";
+@@ -9,7 +9,7 @@
+   par2cmdline-turbo,
+   unzip,
+   unrar,
+-  p7zip,
++  _7zz,
+   util-linux,
+   makeWrapper,
+   nixosTests,
+@@ -72,7 +72,7 @@ let
+     par2cmdline-turbo
+     unrar
+     unzip
+-    p7zip
++    _7zz
+     util-linux
+   ];
+ in
+@@ -100,6 +100,12 @@ stdenv.mkDerivation rec {
+       excludes = [ "tests/test_nzbobject.py" ];
+       hash = "sha256-WJGmviB87tO+z+H8zy1BbncP+/pfJ3POE5UFmIDUet0=";
      })
-     ./GHSA-rpwc-qfxm-7h2v-script-log.patch
 +    (fetchpatch {
-+      name = "GHSA-73q2-vw82-jr46.patch";
-+      url = "https://github.com/sabnzbd/sabnzbd/commit/f5552c94393c9ff10be2730ec5a66d61b9a1352a.patch";
-+      excludes = [ "tests/test_nzbobject.py" ];
-+      hash = "sha256-WJGmviB87tO+z+H8zy1BbncP+/pfJ3POE5UFmIDUet0=";
++      name = "GHSA-m524-v3qr-wf4r.patch";
++      url = "https://github.com/sabnzbd/sabnzbd/commit/cf2be460d010c3898e8d51e87a42785326eba2fd.patch";
++      includes = [ "sabnzbd/newsunpack.py" ];
++      hash = "sha256-Sj5ducMhN9rW7U/AUv/U3XOnzqvCuxOeldxz3c+S2po=";
 +    })
    ];
  
