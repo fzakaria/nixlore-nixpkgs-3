@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildbox: 1.4.34 -> 1.4.37
-Date: Mon, 21 Dec 2026 14:02:33 +0000
-Message-ID: <605246.c7914536348@nixpkgs.nixlore.dev>
+Date: Mon, 21 Dec 2026 14:02:37 +0000
+Message-ID: <605246.c7914538524@nixpkgs.nixlore.dev>
 In-Reply-To: <605246@nixpkgs.nixlore.dev>
 References: <605246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605246#issuecomment-7914536348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605246#issuecomment-7914538524
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
