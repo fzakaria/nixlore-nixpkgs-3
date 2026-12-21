@@ -1,18 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cfait: 1.2.1 -> 1.2.3
-Date: Mon, 21 Dec 2026 22:32:12 +0000
-Message-ID: <605746.r6449749088@nixpkgs.nixlore.dev>
-In-Reply-To: <605746@nixpkgs.nixlore.dev>
-References: <605746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: remove unused libgcrypt dependency
+Date: Mon, 21 Dec 2026 22:36:11 +0000
+Message-ID: <573710.merged.1797892571@nixpkgs.nixlore.dev>
+In-Reply-To: <573710@nixpkgs.nixlore.dev>
+References: <573710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605746#pullrequestreview-6449749088
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573710
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221223212.fqKU47PGsccSDLTLT2TlCsP60Ui8p2etb5qGLr7W9U8@z>
 
-The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
-
-Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then target the correct branch (probably `release-*` or `master`) instead.
+Merged into staging as 0868469ec09572bccfab0b187518db35d881f239.
