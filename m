@@ -1,57 +1,58 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] adrs: 0.13.1 -> 0.15.0
-Date: Sat, 26 Dec 2026 01:33:05 +0000
-Message-ID: <607468.patch.ce245b2a8bbf@nixpkgs.nixlore.dev>
-In-Reply-To: <607468@nixpkgs.nixlore.dev>
-References: <607468@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] krb5: fix build on OpenBSD and drop obsolete config.guess workaround
+Date: Mon, 21 Dec 2026 06:13:21 +0000
+Message-ID: <605356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607468/commits/ce245b2a8bbf1107c1f38f65b2c9d60b553dd313
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605356
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221061321.5ZdOyWLLOKbc_7uOP1tW0wB0qqLPyKtIfBvpLiCCg1w@z>
+
+Reuse the FreeBSD patch for the missing `ENODATA` constant and fix shared library linking on OpenBSD
+
+Submitted both fixes upstream in krb5/krb5#1601 and krb5/krb5#1602
+
+Cross-built both normal and static variants and tested them on OpenBSD
+
+The default build also needs #604946 to find `libedit`
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/ad/adrs/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ad/adrs/package.nix b/pkgs/by-name/ad/adrs/package.nix
-index 457469f9fc90..5f60cd20121c 100644
---- a/pkgs/by-name/ad/adrs/package.nix
-+++ b/pkgs/by-name/ad/adrs/package.nix
-@@ -4,12 +4,13 @@
-   fetchFromGitHub,
-   pkg-config,
-   oniguruma,
-+  gitMinimal,
-   versionCheckHook,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "adrs";
--  version = "0.13.1";
-+  version = "0.15.0";
- 
-   __structuredAttrs = true;
- 
-@@ -17,15 +18,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "joshrotenberg";
-     repo = "adrs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KmmDFCuWH0lqsy6NauTUMU7V68eplkAGGrH8k2TxYgg=";
-+    hash = "sha256-sxNPee+u7flYqNRHEOd0JNV7+UsEeZqofXiQch0ohx8=";
-   };
- 
--  cargoHash = "sha256-JeIA5ACi7i2E2JX8DuskhGax5jTd57rYH8pZ5UekVgc=";
-+  cargoHash = "sha256-LaojQe+6hEidCuII7irhh8iiXn2dLGtz4p6PeMputyE=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [ oniguruma ];
- 
-+  nativeCheckInputs = [ gitMinimal ];
-+
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/605356
+base-commit: 2e3d77c2496c65d81aafbd2690a41c1da2ad66f4
