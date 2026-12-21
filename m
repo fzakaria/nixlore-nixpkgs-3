@@ -1,15 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsp-plugins: 1.2.37 -> 1.2.38
-Date: Mon, 21 Dec 2026 09:38:24 +0000
-Message-ID: <605310.merged.1797845904@nixpkgs.nixlore.dev>
-In-Reply-To: <605310@nixpkgs.nixlore.dev>
-References: <605310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.schema: migrate to pyproject
+Date: Mon, 21 Dec 2026 09:30:18 +0000
+Message-ID: <605397.r6437732813@nixpkgs.nixlore.dev>
+In-Reply-To: <605397@nixpkgs.nixlore.dev>
+References: <605397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605310
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605397#pullrequestreview-6437732813
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221093018.xUT5lNGXdkRF9aEVnyJxTVE0GVV6fzRDoIOfUIdS_Q0@z>
 
-Merged into master as 6d90f9a74ed27be6d5a14570829d23980a980a68.
+The PR's base branch is set to `master`, but this PR causes 5689 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
