@@ -1,52 +1,61 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dokieli: 0-unstable-2026-12-19 -> 0-unstable-2026-12-21
-Date: Mon, 21 Dec 2026 13:17:24 +0000
-Message-ID: <605528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dokieli: 0-unstable-2026-12-19 -> 0-unstable-2026-12-21
+Date: Mon, 21 Dec 2026 13:17:25 +0000
+Message-ID: <605528.patch.6a5fc95211a1@nixpkgs.nixlore.dev>
+In-Reply-To: <605528@nixpkgs.nixlore.dev>
+References: <605528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605528/commits/6a5fc95211a1957ab54559ae5c0e1afe085a2e1b
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221131724.Fn6ZaAi5VVEzVEaTNgHED9iMh6SauUg1q-bA0hVSi_I@z>
 
-Support the change made in https://github.com/dokieli/dokieli/commit/a1bcffc67eeb36ded29e8e250ac562966c2c15c9
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605528
-base-commit: 4490c38e1db0572dfc84e8109eb1020f5eb352cd
+ pkgs/by-name/do/dokieli/package.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/do/dokieli/package.nix b/pkgs/by-name/do/dokieli/package.nix
+index 8f77f2ecab27..5c71dd0eda05 100644
+--- a/pkgs/by-name/do/dokieli/package.nix
++++ b/pkgs/by-name/do/dokieli/package.nix
+@@ -14,19 +14,23 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dokieli";
+-  version = "0-unstable-2026-12-19";
++  version = "0-unstable-2026-12-21";
+ 
+   src = fetchFromGitHub {
+     owner = "dokieli";
+     repo = "dokieli";
+-    rev = "13e1da17dc7b4990c6ecb94bef3a3b66efbb27f8";
+-    hash = "sha256-rLp8wan0lK1jWSNhaLfhriaUls/QRz2SUN6RKRFcOJo=";
++    rev = "a6645c496db897e117fb45d841d2855ecc8fa988";
++    hash = "sha256-s9xFg37NG78H1g0He2IIsCuT8qGjFOG+eCXjdIJqL5I=";
++    postCheckout = "git -C $out rev-parse HEAD > $out/.gitrev";
+   };
+ 
+-  # fails in `preInstall` without doing this
+   postPatch = ''
++    # fails in `preInstall` without doing this
+     substituteInPlace package.json \
+       --replace-fail "postinstall" "dont-postinstall"
++    # replace commitHash with git rev instead of adding git to runtime PATH
++    substituteInPlace webpack.config.cjs \
++      --replace-fail "commitHash = exec" "commitHash = \"$(< .gitrev)\"; //"
+   '';
+ 
+   missingHashes = ./missing-hashes.json;
+@@ -37,9 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildPhase = ''
+     runHook preBuild
+-
+     yarn build
+-
+     runHook postBuild
+   '';
+ 
