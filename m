@@ -1,22 +1,36 @@
-From: "cjshearer" <cjshearer@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] cq-editor: init at 0.7.0
-Date: Mon, 21 Dec 2026 18:56:19 +0000
-Message-ID: <486070.c7923115823@nixpkgs.nixlore.dev>
-In-Reply-To: <486070@nixpkgs.nixlore.dev>
-References: <486070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] audiobookshelf: 2.39.0 -> 3.0.0
+Date: Mon, 21 Dec 2026 18:56:36 +0000
+Message-ID: <605645.c7923123165@nixpkgs.nixlore.dev>
+In-Reply-To: <605645@nixpkgs.nixlore.dev>
+References: <605645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486070#issuecomment-7923115823
-X-GitHub-Login: cjshearer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605645#issuecomment-7923123165
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased on master and updated some packages with newer versions. It seems __structuredAttrs is now redundant on python packages, so I dropped them there.
+## `nixpkgs-review` result
 
-- trame-common: 1.2.6 -> 1.3.2
-- trame-client: 3.13.2 -> 4.1.5
-- trame-server: 3.13.0 -> 4.2.0
-- trame: 3.13.2 -> 4.0.0
-- trame-vuetify: 3.2.5 -> 3.3.0
-- trame-vtk: 2.11.15 -> 2.11.17
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 605645 --additional-package nixosTests.audiobookshelf`
+Commit: `b1eabb54bd100dfc5f3bf47055d40228191b0b25`
+
+---
+### `x86_64-linux`
+
+  ⏩ 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  ✅ 1 test built:
+
+- nixosTests.audiobookshelf
+
+  ✅ 2 packages built:
+
+- audiobookshelf
+- nixpkgs-manual
