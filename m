@@ -1,148 +1,49 @@
-From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libreoffice-voikko: init at 5.0
-Date: Mon, 21 Dec 2026 17:03:00 +0000
-Message-ID: <605616.patch.ab4968a39346@nixpkgs.nixlore.dev>
-In-Reply-To: <605616@nixpkgs.nixlore.dev>
-References: <605616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.spook: 5.12.0 -> 6.1.0
+Date: Mon, 21 Dec 2026 17:03:25 +0000
+Message-ID: <605311.c7920026862@nixpkgs.nixlore.dev>
+In-Reply-To: <605311@nixpkgs.nixlore.dev>
+References: <605311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605616/commits/ab4968a39346849ecf52fc1e3548dfcb1cc9bd0a
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605311#issuecomment-7920026862
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Zed (GPT-6 Luna)
----
- .../by-name/li/libreoffice-voikko/package.nix | 122 ++++++++++++++++++
- 1 file changed, 122 insertions(+)
- create mode 100644 pkgs/by-name/li/libreoffice-voikko/package.nix
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libreoffice-voikko/package.nix b/pkgs/by-name/li/libreoffice-voikko/package.nix
-new file mode 100644
-index 000000000000..e4a1f1bdbe62
---- /dev/null
-+++ b/pkgs/by-name/li/libreoffice-voikko/package.nix
-@@ -0,0 +1,122 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  libvoikko,
-+  unzip,
-+  voikko-fi,
-+  zip,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "libreoffice-voikko";
-+  version = "5.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "voikko";
-+    repo = "libreoffice-voikko";
-+    tag = "rel-${finalAttrs.version}";
-+    hash = "sha256-KGkphGK3lxK45TJvyDKuEz+T0iCh3wbDkXuAmL9Tkec=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [ zip ];
-+
-+  dontConfigure = true;
-+
-+  postPatch = ''
-+    # The extension does `from libvoikko import Voikko`, but nixpkgs has no
-+    # Python package for the binding. Bundle libvoikko.py (from the very same
-+    # source as the libvoikko package, so the versions always match) into the
-+    # extension, which is what upstream's STANDALONE_EXTENSION build mode is for.
-+    install -m644 ${libvoikko.src}/libvoikko/python/libvoikko.py oxt/pythonpath/libvoikko.py
-+    mkdir voikko  # directory the standalone mode scans for extra bundled files; intentionally empty
-+
-+    # NixOS has no global library path: load libvoikko by absolute path.
-+    substituteInPlace oxt/pythonpath/libvoikko.py \
-+      --replace-fail 'fileName = "libvoikko.so.1"' \
-+                     'fileName = "${lib.getLib libvoikko}/lib/libvoikko.so.1"'
-+
-+    # Search the Nix-provided Finnish dictionary first. libvoikko still falls
-+    # back to its own defaults afterwards ($VOIKKO_DICTIONARY_PATH, ~/.voikko,
-+    # /etc/voikko), so users can add other languages there.
-+    substituteInPlace oxt/pythonpath/VoikkoHandlePool.py \
-+      --replace-fail 'return os.path.join(self.getInstallationPath(), "voikko")' \
-+                     'return "${voikko-fi}/share/voikko-fi"'
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    # Stage the extension files in build/oxt (what `make oxt` does first)...
-+    make extension-files STANDALONE_EXTENSION=1
-+
-+    # ...and zip them ourselves instead of via `make oxt`, with a sorted file
-+    # list, normalised timestamps and no extra file attributes (-X), so that
-+    # the .oxt is reproducible. (Don't pass ZIP=... to make: Info-ZIP reads
-+    # $ZIP from the environment as default options and gets confused.)
-+    find build/oxt -exec touch -h -d "@$SOURCE_DATE_EPOCH" {} +
-+    (cd build/oxt && find . -type f | LC_ALL=C sort | zip -X -9 ../voikko.oxt -@)
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm644 build/voikko.oxt $out/share/libreoffice-voikko/voikko.oxt
-+
-+    # Also ship the unpacked extension. The .oxt is a compressed zip, so Nix
-+    # cannot see the libvoikko/voikko-fi store paths inside it; the plain-text
-+    # files here make them real runtime references (keeps them from being
-+    # garbage collected while this package is installed).
-+    cp -r --no-preserve=mode build/oxt $out/share/libreoffice-voikko/voikko
-+
-+    runHook postInstall
-+  '';
-+
-+  nativeInstallCheckInputs = [ unzip ];
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    ext=$out/share/libreoffice-voikko/voikko
-+    grep -qF '${lib.getLib libvoikko}/lib/libvoikko.so.1' $ext/pythonpath/libvoikko.py
-+    grep -qF '${voikko-fi}/share/voikko-fi' $ext/pythonpath/VoikkoHandlePool.py
-+    test -f $ext/META-INF/manifest.xml
-+    test -f $ext/description.xml
-+
-+    oxt=$out/share/libreoffice-voikko/voikko.oxt
-+    oxtContents=$(mktemp -d)
-+    unzip -q "$oxt" -d "$oxtContents"
-+    diff -r "$oxtContents" "$ext"
-+
-+    runHook postInstallCheck
-+  '';
-+
-+  passthru.oxt = "${finalAttrs.finalPackage}/share/libreoffice-voikko/voikko.oxt";
-+
-+  meta = {
-+    description = "Finnish spell checker, grammar checker and hyphenator extension for LibreOffice, based on Voikko";
-+    longDescription = ''
-+      A LibreOffice extension (`.oxt`) that uses libvoikko for spell checking,
-+      grammar checking and hyphenation. Finnish is provided by `voikko-fi`.
-+
-+      The wrapped LibreOffice in nixpkgs cannot load extensions from the Nix
-+      store by itself, so the extension has to be installed once per user, e.g.
-+      with `unopkg add <this package>/share/libreoffice-voikko/voikko.oxt`
-+      or through Tools > Extension Manager in LibreOffice.
-+    '';
-+    homepage = "https://voikko.puimula.org/";
-+    changelog = "https://github.com/voikko/libreoffice-voikko/blob/rel-${finalAttrs.version}/ChangeLog";
-+    license = with lib.licenses; [
-+      mpl20
-+      gpl3Plus
-+    ];
-+    maintainers = with lib.maintainers; [ jluttine ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`70252cf`](https://github.com/Defelo/nixpkgs-review-gha/commit/70252cf3fdb7c0ac485577b7a7787bde729393f7))
+
+Command: `nixpkgs-review pr 605311`
+Commit: [`83a6f13e99c65191e5d051e5d5458b0a3bd13a93`](https://github.com/NixOS/nixpkgs/commit/83a6f13e99c65191e5d051e5d5458b0a3bd13a93) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/83a6f13e99c65191e5d051e5d5458b0a3bd13a93..pull/605311/head))
+Merge: [`6eb21f3c0624f55f589175cffc94aec3b4f35f83`](https://github.com/NixOS/nixpkgs/commit/6eb21f3c0624f55f589175cffc94aec3b4f35f83)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/50848800618/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://gradient.c3d2.de/cache/nixpkgs-review-gha' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    gradient.c3d2.de-nixpkgs-review-gha:pXOmxNfDINod6RrtP069IQ9kXBga6IAz5K0PvUl7jLM=
+  ' \
+  /nix/store/5cbvm710rllz60j63hq343sv4xgr9gqf-python3.14-frenck-spook-6.1.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-components.spook
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- home-assistant-custom-components.spook
