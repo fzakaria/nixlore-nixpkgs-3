@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Dom Rodriguez" <shymega@shymega.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] buildbox: Add `changelog` field to `meta` attrset
-Date: Mon, 21 Dec 2026 19:34:18 +0000
-Message-ID: <605666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildbox: Add `changelog` field to `meta` attrrset
+Date: Mon, 21 Dec 2026 19:34:19 +0000
+Message-ID: <605666.patch.b34ea1f33d71@nixpkgs.nixlore.dev>
+In-Reply-To: <605666@nixpkgs.nixlore.dev>
+References: <605666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605666/commits/b34ea1f33d71315614678d4ec00c1c608771fd10
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #564308.
+This[0] MR was made, and later tweaked, so future releases of Buildbox
+will have a changelog on the release page.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+[0]: https://gitlab.com/BuildGrid/buildbox/buildbox/-/merge_requests/1262
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2bbe8b5df3863e67717ff840f5cc5b1e16505fd5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605666
-base-commit: 7575a06c4b455a572e42c988d84448a521972cf9
+ pkgs/by-name/bu/buildbox/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/bu/buildbox/package.nix b/pkgs/by-name/bu/buildbox/package.nix
+index 47ae394c6513..16c54cddd7d8 100644
+--- a/pkgs/by-name/bu/buildbox/package.nix
++++ b/pkgs/by-name/bu/buildbox/package.nix
+@@ -62,6 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
++    changelog = "https://gitlab.com/BuildGrid/buildbox/buildbox/-/releases/${finalAttrs.src.tag}";
+     description = "Set of tools for remote worker build execution";
+     homepage = "https://gitlab.com/BuildGrid/buildbox/";
+     license = lib.licenses.asl20;
