@@ -1,12 +1,12 @@
 From: "theta" <tom-vautray@hotmail.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add M4jor-Tom
-Date: Mon, 21 Dec 2026 09:30:12 +0000
-Message-ID: <605403.patch.414f365386e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dextool: init at 5.3-unstable-2026-04-20
+Date: Mon, 21 Dec 2026 09:30:13 +0000
+Message-ID: <605403.patch.ca325771585a@nixpkgs.nixlore.dev>
 In-Reply-To: <605403@nixpkgs.nixlore.dev>
 References: <605403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605403/commits/414f365386e8f366adb44a33d934b27f2a8e1bf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605403/commits/ca325771585accf096ea0f6813527ced7df1bebd
 X-GitHub-Login: M4jor-Tom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,22 +14,109 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Pi (OpenAI GPT-6.3 Astra)
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/de/dextool/package.nix | 96 +++++++++++++++++++++++++++++
+ 1 file changed, 96 insertions(+)
+ create mode 100644 pkgs/by-name/de/dextool/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b8b8b358532f..36119f403af0 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -18083,6 +18083,11 @@
-     githubId = 8094643;
-     keys = [ { fingerprint = "BAA9 7711 58CA D457 B4AE  8B06 8188 423D 2FA2 0A65"; } ];
-   };
-+  M4jor-Tom = {
-+    name = "M4jor-Tom";
-+    github = "M4jor-Tom";
-+    githubId = 56088710;
+diff --git a/pkgs/by-name/de/dextool/package.nix b/pkgs/by-name/de/dextool/package.nix
+new file mode 100644
+index 000000000000..0ca1cebca310
+--- /dev/null
++++ b/pkgs/by-name/de/dextool/package.nix
+@@ -0,0 +1,96 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  ldc,
++  llvmPackages_20,
++  sqlite,
++}:
++
++let
++  inherit (llvmPackages_20) llvm libclang clang;
++  clangLib = "${lib.getLib libclang}/lib";
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "dextool";
++  # v5.3 does not compile with LDC >= 1.41 (stricter DIP1000); master does.
++  version = "5.3-unstable-2026-04-20";
++
++  src = fetchFromGitHub {
++    owner = "joakim-brannstrom";
++    repo = "dextool";
++    rev = "32bdcad647838121160862b61c852f7a8c26f35c";
++    hash = "sha256-FvzxrPqka53/agOXT8YtfamN60chwBZeDuBah7n0/JE=";
 +  };
-   m4r1vs = {
-     email = "marius.niveri@gmail.com";
-     name = "Marius Niveri";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  postPatch = ''
++    patchShebangs tools/gen_version_from_git.sh
++    substituteInPlace tools/gen_version_from_git.sh \
++      --replace-fail 'git describe --tags' 'echo v${finalAttrs.version}'
++    substituteInPlace \
++      plugin/ctestdouble/source/dextool/plugin/ctestdouble/frontend/ctestdouble.d \
++      plugin/{cpptestdouble,mutate}/source/dextool/plugin/*/frontend/frontend.d \
++      --replace-fail /usr/bin/ ${clang}/bin/
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    ldc
++    llvm.dev
++  ];
++
++  buildInputs = [
++    llvm
++    libclang
++    sqlite
++  ];
++
++  cmakeFlags = [
++    (lib.cmakeFeature "D_COMPILER" "ldmd2")
++    (lib.cmakeFeature "LIBLLVM_MAJOR_VERSION" (lib.versions.major llvm.version))
++    # Upstream looks for libclang next to libLLVM; nixpkgs splits them.
++    (lib.cmakeFeature "LIBCLANG_LDFLAGS" "-L${clangLib} -Wl,-rpath,${clangLib}")
++    (lib.cmakeFeature "LIBCLANG_LIBS" "-lclang-cpp -lclang")
++    (lib.cmakeFeature "SQLITE3_LIB" "-L${lib.getLib sqlite}/lib -lsqlite3")
++    (lib.cmakeBool "LOW_MEM" true)
++  ];
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ sqlite ];
++  installCheckPhase = ''
++    runHook preInstallCheck
++    $out/bin/dextool --version | grep -F 'v${finalAttrs.version}'
++    cd "$(mktemp -d)"
++    mkdir c cpp
++    printf '%s\n' '#include <stddef.h>' 'size_t nb_items(void);' > items.h
++    $out/bin/dextool ctestdouble --in=items.h --out=c
++    grep -F 'nb_items' c/test_double.hpp
++    printf '%s\n' '#include <vector>' 'class Counter { public: virtual int value(std::vector<int>) const = 0; };' > counter.hpp
++    $out/bin/dextool cpptestdouble --gmock --in=counter.hpp --out=cpp
++    grep -F 'value' cpp/test_double_counter_gmock.hpp
++
++    echo 'int add(int a, int b) { return a + b; }' > add.c
++    cat > compile_commands.json <<EOF
++    [{"directory":"$PWD","command":"cc -c add.c","file":"add.c"}]
++    EOF
++    $out/bin/dextool mutate analyze --compile-db compile_commands.json
++    test "$(sqlite3 dextool_mutate.sqlite3 'select count(*) from mutation')" -gt 0
++    runHook postInstallCheck
++  '';
++
++  meta = {
++    description = "C/C++ mutation testing and test double generation";
++    homepage = "https://github.com/joakim-brannstrom/dextool";
++    license = lib.licenses.mpl20;
++    mainProgram = "dextool";
++    maintainers = with lib.maintainers; [ M4jor-Tom ];
++    platforms = [
++      "aarch64-linux"
++      "x86_64-linux"
++    ];
++  };
++})
