@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gautema" <gautema@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tparse: 0.20.0 -> 0.20.1
-Date: Mon, 21 Dec 2026 18:58:25 +0000
-Message-ID: <605655.patch.b38cfdb31cb0@nixpkgs.nixlore.dev>
-In-Reply-To: <605655@nixpkgs.nixlore.dev>
-References: <605655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pgbackrest: 2.58.0 -> 2.60.2
+Date: Mon, 21 Dec 2026 18:20:33 +0000
+Message-ID: <589381.c7922195938@nixpkgs.nixlore.dev>
+In-Reply-To: <589381@nixpkgs.nixlore.dev>
+References: <589381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605655/commits/b38cfdb31cb0203973ef542535b591090bc7ecf1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589381#issuecomment-7922195938
+X-GitHub-Login: gautema
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221182033.eau1NXEFRVv5GjaVLLBNT_EZFRD0UYOnGdhu0ULOTII@z>
 
----
- pkgs/by-name/tp/tparse/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hi @tcoenraad @zaninime and @NoobInTheNet
 
-diff --git a/pkgs/by-name/tp/tparse/package.nix b/pkgs/by-name/tp/tparse/package.nix
-index ad969ba6a3a5..37c25d20b5db 100644
---- a/pkgs/by-name/tp/tparse/package.nix
-+++ b/pkgs/by-name/tp/tparse/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tparse";
--  version = "0.20.0";
-+  version = "0.20.1";
- 
-   src = fetchFromGitHub {
-     owner = "mfridman";
-     repo = "tparse";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ecq5OHNXQOkTyNZ2bvP4hBuIdWT/TkUQoXxHGqf69+A=";
-+    hash = "sha256-NTu9DWWm1FEM/cE14pAIyOxsV8Ah3ilstbZs98otEVw=";
-   };
- 
--  vendorHash = "sha256-dV6roD9wTEiRmKAnAgbgGYrf7emwOI3AAFoEDiNnVZE=";
-+  vendorHash = "sha256-FjmBjtgbOYYuMTgVzuHoiCmRxBkF9bIsQqNpVlRZaFo=";
- 
-   ldflags = [
-     "-s"
+I have rebased your changes into a new branch and bumped pgbackrest to 2.60.2. ~~Your branch is based on an older master, so merging it as it is would remove me as a maintainer.~~
+
+https://github.com/gautema/nixpkgs/tree/pgbackrest-2.60.2
+
+I have built it on aarch64-darwin, aarch64-linux and x86_64-linux, and the NixOS tests pass on x86_64-linux. Take the commit to this PR, or I can open a new one, both work fine.
+
+```shell
+git fetch https://github.com/gautema/nixpkgs pgbackrest-2.60.2 && git reset --hard FETCH_HEAD && git push --force
+```
+
+Edit: I was wrong about the maintainers list. The PR doesn't touch it, so merging keeps master's version. Thanks for the 2.60.2 commit, @tcoenraad!
