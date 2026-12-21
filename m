@@ -1,36 +1,20 @@
-From: "Sergey Silaev" <hello@8am.dev>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python3Packages.punq: sort package registration
-Date: Wed, 25 Mar 2026 11:51:15 +0000
-Message-ID: <503348.patch.c0e1c2cb9b79@nixpkgs.nixlore.dev>
-In-Reply-To: <503348@nixpkgs.nixlore.dev>
-References: <503348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {php,wordpress}: fix cross compile
+Date: Mon, 21 Dec 2026 17:29:16 +0000
+Message-ID: <567068.r6445297487@nixpkgs.nixlore.dev>
+In-Reply-To: <567068@nixpkgs.nixlore.dev>
+References: <567068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503348/commits/c0e1c2cb9b79b241bea1d0c00e121944aa44fe60
-X-GitHub-Login: sesav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567068#pullrequestreview-6445297487
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (OpenAI GPT-6.2 Astra)
----
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 14c35639e667..bb564d8cde74 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14603,10 +14603,10 @@ self: super: with self; {
- 
-   pulumiverse-talos = callPackage pkgs.pulumiPackages.pulumiverse-talos.sdks.python.override { };
- 
--  puppetparser = callPackage ../development/python-modules/puppetparser { };
--
-   punq = callPackage ../development/python-modules/punq { };
- 
-+  puppetparser = callPackage ../development/python-modules/puppetparser { };
-+
-   pure-cdb = callPackage ../development/python-modules/pure-cdb { };
- 
-   pure-eval = callPackage ../development/python-modules/pure-eval { };
+LGTM.
+While I'd prefer to have some investigation whether we can get rid of the ac_cv_prog_* stuff by doing autoconf ourselves, I realized that this isn't as trivial as I hoped. This PR has waited long enough and fixes a real problem, hence merging.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
