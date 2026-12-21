@@ -1,67 +1,42 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] libxslt: fetch more chromium patches
-Date: Mon, 21 Dec 2026 06:14:19 +0000
-Message-ID: <605356.patch.2b86354b3f2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] glibc: add LOCALE_ARCHIVE to UNSECURE_ENVVARS
+Date: Mon, 21 Dec 2026 06:14:20 +0000
+Message-ID: <605356.patch.e439a764f2bf@nixpkgs.nixlore.dev>
 In-Reply-To: <605356@nixpkgs.nixlore.dev>
 References: <605356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605356/commits/2b86354b3f2fdac4b68efc1058cb65773efe1177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605356/commits/e439a764f2bf7ca1004e9351f3d0df099f6f9893
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This ensures the variable is cleared on setuid transition, as
+secure_getenv does not work with NixOS's current wrapper implementation
+in all cases.
 ---
- pkgs/by-name/li/libxslt/package.nix | 38 +++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
+ .../libraries/glibc/nix-locale-archive.patch        | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/by-name/li/libxslt/package.nix b/pkgs/by-name/li/libxslt/package.nix
-index 4e6561d0c271..5d770af087fb 100644
---- a/pkgs/by-name/li/libxslt/package.nix
-+++ b/pkgs/by-name/li/libxslt/package.nix
-@@ -66,6 +66,44 @@ stdenv.mkDerivation (finalAttrs: {
-       decode = "base64 -d";
-       hash = "sha256-BxgQSitPAdkv4o9iIJKtlUwwlqDHWJPFMUS7+BPjMoI=";
-     })
-+    # From here on out, libxslt upstream is just dead and no notes about these security issues can be found.
-+    # According to chromium all of these patches are vaguely security-relevant. Considering the maintenance
-+    # state of libxslt upstream, we just grab the whole kitchen sink and everything applies cleanly.
-+    (fetchpatch {
-+      url = "https://chromium.googlesource.com/chromium/src/+/263532b7f6c62ada78a0e849eb317dfedb9a7c2c/third_party/libxslt/chromium/0009-Fix-key-pattern-parsing-and-validate-node-document-i.patch?format=TEXT";
-+      decode = "base64 -d";
-+      hash = "sha256-OTW8evmSEjUP0T2Ga5fFigsKLy5Q/m+4cPjNz6FIjZw=";
-+    })
-+    (fetchpatch {
-+      url = "https://chromium.googlesource.com/chromium/src/+/263532b7f6c62ada78a0e849eb317dfedb9a7c2c/third_party/libxslt/chromium/0010-Check-element-node-type-in-xsltLoadStylesheetPI.patch?format=TEXT";
-+      decode = "base64 -d";
-+      hash = "sha256-sbwkXnRPOfRry3ZtHUIkd7Y0+7AhFyYf7jeGK84dz4E=";
-+    })
-+    (fetchpatch {
-+      url = "https://chromium.googlesource.com/chromium/src/+/263532b7f6c62ada78a0e849eb317dfedb9a7c2c/third_party/libxslt/chromium/0011-Check-allocation-failure-in-xsltAddTextString.patch?format=TEXT";
-+      decode = "base64 -d";
-+      hash = "sha256-mtYJ5eZFQCGGzkx2jq3YQA1cA4bIqF9wbvENpqIcEF0=";
-+    })
-+    (fetchpatch {
-+      url = "https://chromium.googlesource.com/chromium/src/+/263532b7f6c62ada78a0e849eb317dfedb9a7c2c/third_party/libxslt/chromium/0012-Traverse-xslt-data-structures-better-when-normalizin.patch?format=TEXT";
-+      decode = "base64 -d";
-+      hash = "sha256-yCsiY1X5xE/t6+djNBcvohFIy2KJCMrk6eFKqr2v1ec=";
-+    })
-+    (fetchpatch {
-+      url = "https://chromium.googlesource.com/chromium/src/+/263532b7f6c62ada78a0e849eb317dfedb9a7c2c/third_party/libxslt/chromium/0013-Convert-CDATA-nodes-to-text-on-implicit-HTML-output.patch?format=TEXT";
-+      decode = "base64 -d";
-+      hash = "sha256-cUYyHfR8z6Z2sXI1Im8tvPaSpzfXge5DsyHeU+o3WP8=";
-+    })
-+    (fetchpatch {
-+      url = "https://chromium.googlesource.com/chromium/src/+/263532b7f6c62ada78a0e849eb317dfedb9a7c2c/third_party/libxslt/chromium/0014-Avoid-mutating-template-content-across-includes.patch?format=TEXT";
-+      decode = "base64 -d";
-+      hash = "sha256-x40Ip1rqnh1QPmVXH3n9Nm816WcZGm3kvEd7e0gLrco=";
-+    })
-+    (fetchpatch {
-+      url = "https://chromium.googlesource.com/chromium/src/+/263532b7f6c62ada78a0e849eb317dfedb9a7c2c/third_party/libxslt/chromium/0015-Fix-pattern-extra-slot-allocation-and-error-handling.patch?format=TEXT";
-+      decode = "base64 -d";
-+      hash = "sha256-0Ry1Zj+sasDcjLcGnoGNIwjpM1J8b0II3fLHcq6mW7E=";
-+    })
-   ];
- 
-   strictDeps = true;
+diff --git a/pkgs/development/libraries/glibc/nix-locale-archive.patch b/pkgs/development/libraries/glibc/nix-locale-archive.patch
+index a5bfc2bef3db..04dceda73745 100644
+--- a/pkgs/development/libraries/glibc/nix-locale-archive.patch
++++ b/pkgs/development/libraries/glibc/nix-locale-archive.patch
+@@ -123,3 +123,16 @@ index 8d79a1b6d1..93118c52e3 100644
+        if (fd == -1)
+  	{
+  	  /* Maybe the file does not yet exist? If we are opening
++diff --git a/sysdeps/generic/unsecvars.h b/sysdeps/generic/unsecvars.h
++index 33755179f3..9373f3c4fc 100644
++--- a/sysdeps/generic/unsecvars.h
+++++ b/sysdeps/generic/unsecvars.h
++@@ -21,6 +21,8 @@
++   "LD_VERBOSE\0"							      \
++   "LD_WARN\0"								      \
++   "LOCALDOMAIN\0"							      \
+++  "LOCALE_ARCHIVE\0"							      \
+++  "LOCALE_ARCHIVE_2_27\0"						      \
++   "LOCPATH\0"								      \
++   "MALLOC_ARENA_MAX\0"							      \
++   "MALLOC_ARENA_TEST\0"							      \
