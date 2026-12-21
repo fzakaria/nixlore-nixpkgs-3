@@ -1,12 +1,12 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] libnfc-nci: enable strictDeps and structuredAttrs
-Date: Mon, 21 Dec 2026 13:57:18 +0000
-Message-ID: <605554.patch.7fbbd8a3c53c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] rastertoezpl: enable strictDeps and structuredAttrs
+Date: Mon, 21 Dec 2026 13:57:19 +0000
+Message-ID: <605554.patch.099021ad37b2@nixpkgs.nixlore.dev>
 In-Reply-To: <605554@nixpkgs.nixlore.dev>
 References: <605554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605554/commits/7fbbd8a3c53c32a9ca678bbd5fb558254cdc5f7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605554/commits/099021ad37b2e291ab965534f644475bbf3e6bc4
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +14,26 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: T3 Code (Claude Opus 5.5)
 ---
- pkgs/by-name/li/libnfc-nci/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/by-name/ra/rastertoezpl/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/li/libnfc-nci/package.nix b/pkgs/by-name/li/libnfc-nci/package.nix
-index a3038946c7d2..b47a6ef24098 100644
---- a/pkgs/by-name/li/libnfc-nci/package.nix
-+++ b/pkgs/by-name/li/libnfc-nci/package.nix
-@@ -19,9 +19,12 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "sha256-eIYey7N3CWomEDYQ8OVdx/f6vZN+TavYhNMiYh5KJPo=";
+diff --git a/pkgs/by-name/ra/rastertoezpl/package.nix b/pkgs/by-name/ra/rastertoezpl/package.nix
+index 58a037ab2929..9853cbdd39b6 100644
+--- a/pkgs/by-name/ra/rastertoezpl/package.nix
++++ b/pkgs/by-name/ra/rastertoezpl/package.nix
+@@ -15,11 +15,15 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-iBhM8Mht/XncWU75cd485WK5GZtJNv78yMsFsD0eKWQ=";
    };
  
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-+  nativeBuildInputs = [
-     autoreconfHook
-+    pkg-config
-   ];
+   buildInputs = [ cups ];
  
    configureFlags = [
+     "--datarootdir=${placeholder "out"}/share"
+     "PPDDIR=${placeholder "out"}/share/cups/model"
++    "CUPS_CONFIG=${lib.getExe' (lib.getDev cups) "cups-config"}"
+   ];
+ 
+   postInstall = ''
