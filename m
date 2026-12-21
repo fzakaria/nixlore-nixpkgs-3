@@ -1,17 +1,15 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnetCorePackages.dotnet_11.vmr: fix link order of libunwind
-Date: Mon, 21 Dec 2026 17:31:08 +0000
-Message-ID: <605558.r6445326655@nixpkgs.nixlore.dev>
-In-Reply-To: <605558@nixpkgs.nixlore.dev>
-References: <605558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {php,wordpress}: fix cross compile
+Date: Mon, 21 Dec 2026 17:31:44 +0000
+Message-ID: <567068.closed.1797874304@nixpkgs.nixlore.dev>
+In-Reply-To: <567068@nixpkgs.nixlore.dev>
+References: <567068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605558#pullrequestreview-6445326655
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567068
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
+Closed without merging.
