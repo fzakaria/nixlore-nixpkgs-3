@@ -1,30 +1,48 @@
-From: "Deric-W" <Deric-W@users.noreply.github.com>
+From: "DrymarchonShaun" <40149778+drymarchonshaun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.mat2: fix broken build
-Date: Mon, 21 Dec 2026 04:49:25 +0000
-Message-ID: <605339.c7901927167@nixpkgs.nixlore.dev>
-In-Reply-To: <605339@nixpkgs.nixlore.dev>
-References: <605339@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] millennium: 3.7.0 -> 3.8.0
+Date: Mon, 21 Dec 2026 04:46:37 +0000
+Message-ID: <605340.patch.01a56abed88b@nixpkgs.nixlore.dev>
+In-Reply-To: <605340@nixpkgs.nixlore.dev>
+References: <605340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605339#issuecomment-7901927167
-X-GitHub-Login: Deric-W
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605340/commits/01a56abed88b84fd5f147d8f9f2f5a88fedd73be
+X-GitHub-Login: DrymarchonShaun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 605339 --tests`
-Commit: `0489fb24551b01cd72c9e81578f6fcc0a40650a9`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/mi/millennium/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-  ✅ 4 packages built:
-
-- mat2
-- python313Packages.mat2
-- python314Packages.mat2
-- metadata-cleaner
+diff --git a/pkgs/by-name/mi/millennium/package.nix b/pkgs/by-name/mi/millennium/package.nix
+index 422d1e2223b6..7247ecce9f04 100644
+--- a/pkgs/by-name/mi/millennium/package.nix
++++ b/pkgs/by-name/mi/millennium/package.nix
+@@ -12,7 +12,6 @@
+   lib,
+   stdenvNoCC,
+   stdenv,
+-  pkgsi686Linux,
+   libx11,
+   libxi,
+   libxtst,
+@@ -30,7 +29,7 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "millennium";
+-  version = "3.7.0";
++  version = "3.8.0";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -39,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "SteamClientHomebrew";
+     repo = "Millennium";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-W7QYDRVxsAAxHIDlwDmDrpIiS3jAGiDT52vkL9Ji1pY=";
++    hash = "sha256-SOkDlY1MXYbGr9AWO0iB3zcxl4SJ6w4A8kuIazCVMMY=";
+   };
+ 
+   nativeBuildInputs = [
