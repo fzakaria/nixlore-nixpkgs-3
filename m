@@ -1,15 +1,52 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] symlinkJoin: Use proper quoting for structuredAttrs for whitespace
-Date: Mon, 21 Dec 2026 20:39:00 +0000
-Message-ID: <605700.reopened.1797885540@nixpkgs.nixlore.dev>
-In-Reply-To: <605700@nixpkgs.nixlore.dev>
-References: <605700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] symlinkJoin: Use proper quoting for structuredAttrs with whitespace
+Date: Mon, 21 Dec 2026 20:38:24 +0000
+Message-ID: <605700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
 X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605700
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221203824.ZEtWwWbyrJZy9ZCesU8tcH6DXlzQ2OsMwCjNyCzWn-k@z>
 
-Reopened.
+## Things done
+Closes #596699
+Previously the paths were not quoted properly, so paths with whitespace in them would be parsed as two seperate arguments. This ruins part of the point of supporting `__structuredAttrs`. Luckily the change is simple: quote the arguments. I also added a test for it.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605700
+base-commit: 8a531a8aa7b87d9ccdfc4a18c46f43c6bc59f598
