@@ -1,36 +1,27 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] haskell.compiler.ghc948: bootstrap from ghc902Bootstrap where available
-Date: Mon, 21 Dec 2026 10:59:58 +0000
-Message-ID: <605438.patch.c5f35b364bb6@nixpkgs.nixlore.dev>
-In-Reply-To: <605438@nixpkgs.nixlore.dev>
-References: <605438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcap-cli: run all tests including those requiring git-lfs
+Date: Mon, 21 Dec 2026 11:00:05 +0000
+Message-ID: <560711.c7909850885@nixpkgs.nixlore.dev>
+In-Reply-To: <560711@nixpkgs.nixlore.dev>
+References: <560711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605438/commits/c5f35b364bb6fcd14333d4a5e523bcaff0d590f4
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560711#issuecomment-7909850885
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: T3 Code (Claude Opus 5.5)
----
- pkgs/top-level/haskell-packages.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 4350fb8d3598..1d36e474cc13 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -117,7 +117,11 @@ in
-         bootPkgs =
-           # Building with 9.2 is broken due to
-           # https://gitlab.haskell.org/ghc/ghc/-/issues/21914 krank:ignore-line
--          bb.packages.ghc902Binary;
-+          if pkgs.lib.meta.availableOn stdenv.buildPlatform bb.compiler.ghc902Bootstrap then
-+            # Built from source, without a binary GHC
-+            bb.packages.ghc902Bootstrap
-+          else
-+            bb.packages.ghc902Binary;
-         inherit (buildPackages.python3Packages) sphinx;
-         inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
-         inherit buildTargetLlvmPackages llvmPackages;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 560711`
+Commit: `2de14bdd91be586025887298cbed93860d3a7485`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- mcap-cli
