@@ -1,40 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/49] linuxPackages.aws-neuronx: 2.31.8.0 -> 2.32.27.0
-Date: Mon, 21 Dec 2026 09:32:29 +0000
-Message-ID: <605404.patch.a2aab21f6e15@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/49] miniupnpc: 2.3.3 -> 2.3.5
+Date: Mon, 21 Dec 2026 09:32:30 +0000
+Message-ID: <605404.patch.ee1749a53fe1@nixpkgs.nixlore.dev>
 In-Reply-To: <605404@nixpkgs.nixlore.dev>
 References: <605404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605404/commits/a2aab21f6e15bcbb50164e2c713f1b707cd15639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605404/commits/ee1749a53fe12ef608a327bd95478016b04868a5
 X-GitHub-Login: Uzlkav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
- pkgs/os-specific/linux/aws-neuronx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/mi/miniupnpc/package.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/aws-neuronx/default.nix b/pkgs/os-specific/linux/aws-neuronx/default.nix
-index 50627d1fb11e..740f6f1debf4 100644
---- a/pkgs/os-specific/linux/aws-neuronx/default.nix
-+++ b/pkgs/os-specific/linux/aws-neuronx/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/by-name/mi/miniupnpc/package.nix b/pkgs/by-name/mi/miniupnpc/package.nix
+index 3a76e65a1bde..d1c6b5f715ac 100644
+--- a/pkgs/by-name/mi/miniupnpc/package.nix
++++ b/pkgs/by-name/mi/miniupnpc/package.nix
+@@ -11,27 +11,17 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "aws-neuronx";
--  version = "2.31.8.0";
-+  version = "2.32.27.0";
-   name = "${finalAttrs.pname}-${finalAttrs.version}-${kernel.version}";
+   pname = "miniupnpc";
+-  version = "2.3.3";
++  version = "2.3.5";
  
-   __structuredAttrs = true;
-@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "aws-neuron";
-     repo = "aws-neuron-driver";
-     tag = finalAttrs.version;
--    hash = "sha256-GZzaL4jma/UwDbMmx+3yEMpRivXcXvZiAT+PI9DxovM=";
-+    hash = "sha256-V5P/WmiPdFjYXfuoWTv/ETVAsJtbHvk8ePhptP4KYgk=";
+   src = fetchFromGitHub {
+     owner = "miniupnp";
+     repo = "miniupnp";
+     tag = "miniupnpc_${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
+-    hash = "sha256-8EWchUppW4H2kEUCGBXIk1meARJj2usKKO5gFYPoW3s=";
++    hash = "sha256-GbxRlYguf79AE1unfgPLGAXOgRbjL9h9h7rghyoBKc8=";
    };
  
-   hardeningDisable = [ "pic" ];
+   sourceRoot = "${finalAttrs.src.name}/miniupnpc";
+ 
+-  patches = [
+-    # fix missing include
+-    # remove on next release
+-    (fetchpatch {
+-      url = "https://github.com/miniupnp/miniupnp/commit/e263ab6f56c382e10fed31347ec68095d691a0e8.patch";
+-      hash = "sha256-PHqjruFOcsGT3rdFS/GD3wEvalCmoRY4BtIKFxCjKDw=";
+-      stripLen = 1;
+-    })
+-  ];
+-
+   strictDeps = true;
+   __structuredAttrs = true;
+ 
