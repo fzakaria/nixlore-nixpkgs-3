@@ -1,60 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python3Packages.django-minify-html: 1.14.0 -> 1.15.1
-Date: Mon, 21 Dec 2026 21:33:39 +0000
-Message-ID: <605723.patch.ad2e63d16ac1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python3Packages.django-mptt: 0.21.1 -> 0.25
+Date: Mon, 21 Dec 2026 21:33:40 +0000
+Message-ID: <605723.patch.86be59f36630@nixpkgs.nixlore.dev>
 In-Reply-To: <605723@nixpkgs.nixlore.dev>
 References: <605723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605723/commits/ad2e63d16ac130c32060df3609764f0f3f9bafc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605723/commits/86be59f36630043412850c03d6f5206b19cf436b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221213339.sLJtnuQr9hIBmNXDsTD7kbRAKuL2_XswRLW0h-00B9Y@z>
+Message-ID: <20261221213340.Mr9oMP-ptgrVlph5a1yJlJw1QC4549ln3aaOiYY1e2s@z>
 
-https://github.com/adamchainz/django-minify-html/blob/refs/tags/1.15.1/CHANGELOG.rst
+https://github.com/django-mptt/django-mptt/compare/0.21.1...0.25
 ---
- .../python-modules/django-minify-html/default.nix   | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/django-mptt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-minify-html/default.nix b/pkgs/development/python-modules/django-minify-html/default.nix
-index f8dff2911d45..6353a19d3ac3 100644
---- a/pkgs/development/python-modules/django-minify-html/default.nix
-+++ b/pkgs/development/python-modules/django-minify-html/default.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
- 
-   # build-system
--  setuptools,
-+  uv-build,
- 
-   # dependencies
-   asgiref,
-@@ -18,18 +18,23 @@
+diff --git a/pkgs/development/python-modules/django-mptt/default.nix b/pkgs/development/python-modules/django-mptt/default.nix
+index b4029300b3f9..c4343c8347ad 100644
+--- a/pkgs/development/python-modules/django-mptt/default.nix
++++ b/pkgs/development/python-modules/django-mptt/default.nix
+@@ -12,14 +12,14 @@
  
  buildPythonPackage rec {
-   pname = "django-minify-html";
--  version = "1.14.0";
-+  version = "1.15.1";
+   pname = "django-mptt";
+-  version = "0.21.1";
++  version = "0.25";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "adamchainz";
-     repo = "django-minify-html";
-     tag = version;
--    hash = "sha256-mTFHIZo1E9+d7bOfelFCUZRt5eEo6w+xKB5qf9jc8hY=";
-+    hash = "sha256-w2kZSpoO7XpAP+ghZPelNaNxlvLWni72D0TJCDNOJO8=";
+     owner = "django-mptt";
+     repo = "django-mptt";
+     rev = version;
+-    hash = "sha256-E5iItZ4LZA44Rft9TBNWuOCAUb2YHRyIb7D8FgoiMKQ=";
++    hash = "sha256-mH0ybLr8CL+IL+QHYVn0tEdEkTHQw8D5GVcWtpZ1Mwg=";
    };
  
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "uv-build>=0.12.1,<0.13" uv-build
-+  '';
-+
-   build-system = [
--    setuptools
-+    uv-build
-   ];
- 
-   dependencies = [
+   build-system = [ hatchling ];
