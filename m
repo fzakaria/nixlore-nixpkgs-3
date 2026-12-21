@@ -1,12 +1,12 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] mo: enable strictDeps and structuredAttrs
-Date: Mon, 21 Dec 2026 14:03:39 +0000
-Message-ID: <605556.patch.345eef2e635e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] quantum-espresso: enable strictDeps and structuredAttrs
+Date: Mon, 21 Dec 2026 14:03:40 +0000
+Message-ID: <605556.patch.e397173faa31@nixpkgs.nixlore.dev>
 In-Reply-To: <605556@nixpkgs.nixlore.dev>
 References: <605556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605556/commits/345eef2e635eaec0e763500b36eacdd08e5984e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605556/commits/e397173faa31d2b2066ae1ad6a7e170494d89eff
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +14,40 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: T3 Code (Claude Opus 5.5)
 ---
- pkgs/by-name/mo/mo/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/qu/quantum-espresso/package.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/mo/mo/package.nix b/pkgs/by-name/mo/mo/package.nix
-index f8abc2bebb5c..535606a717b5 100644
---- a/pkgs/by-name/mo/mo/package.nix
-+++ b/pkgs/by-name/mo/mo/package.nix
-@@ -2,6 +2,7 @@
+diff --git a/pkgs/by-name/qu/quantum-espresso/package.nix b/pkgs/by-name/qu/quantum-espresso/package.nix
+index 29274771c505..442646b83899 100644
+--- a/pkgs/by-name/qu/quantum-espresso/package.nix
++++ b/pkgs/by-name/qu/quantum-espresso/package.nix
+@@ -3,6 +3,7 @@
    stdenv,
-   lib,
+   fetchFromGitLab,
    fetchFromGitHub,
 +  bashNonInteractive,
- }:
+   git,
+   cmake,
+   gfortran,
+@@ -94,14 +95,20 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -15,6 +16,12 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-CFAvTpziKzSkdomvCf8PPXYbYcJxjB4EValz2RdD2b0=";
-   };
+   passthru = { inherit mpi; };
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-+  # Shebang of bin/mo
-+  buildInputs = [ bashNonInteractive ];
-+
-   dontConfigure = true;
-   dontBuild = true;
+   nativeBuildInputs = [
+     cmake
+     gfortran
+     git
+     pkg-config
+-  ];
++  ]
++  # MPI compiler wrappers for FindMPI
++  ++ lib.optional enableMpi mpi;
  
+   buildInputs = [
++    bashNonInteractive # Shebangs of the PWgui scripts
+     fftw
+     blas
+     lapack
