@@ -1,17 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dotnetCorePackages.dotnet_{10..11}.vmr: use system libraries
-Date: Sun, 20 Dec 2026 23:55:13 +0000
-Message-ID: <603906.rc4995690381@nixpkgs.nixlore.dev>
+Date: Mon, 21 Dec 2026 04:31:18 +0000
+Message-ID: <603906.rc4996984919@nixpkgs.nixlore.dev>
 In-Reply-To: <603906.rc4989509987@nixpkgs.nixlore.dev>
 References: <603906@nixpkgs.nixlore.dev> <603906.rc4989509987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603906#discussion_r4995690381
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603906#discussion_r4996984919
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220235513.DKKfLVod1UWP3VX_iZ7sPbQDCRUNefPa0KT3o9InAe4@z>
+Message-ID: <20261221043118.AOx2Oq49NuI5Tj34_NVTqPHlj2MFjBVZpYrwkiU07s4@z>
 
 > diff --git a/pkgs/development/compilers/dotnet/source/patch-restored-packages.proj b/pkgs/development/compilers/dotnet/source/patch-restored-packages.proj
 > @@ -2,7 +2,7 @@
@@ -21,4 +21,4 @@ Message-ID: <20261220235513.DKKfLVod1UWP3VX_iZ7sPbQDCRUNefPa0KT3o9InAe4@z>
 > -  <Target Name="PatchCrossgen" AfterTargets="Restore;_PrepareForReadyToRunCompilation;PrepareForCrossGen">
 > +  <Target Name="PatchCrossgen" AfterTargets="Restore;_PrepareForReadyToRunCompilation;PrepareForCrossGen;PrepareForILLink">
 
-I think the problem with `BeforeTargets` is making sure it runs after restore is completed.
+I'd keep the existing `AfterTargets="Restore"` hook and add a separate target with `BeforeTargets="IlcCompile"`. [MSBuild runs `BeforeTargets` after the target's dependencies](https://learn.microsoft.com/en-us/visualstudio/msbuild/target-build-order?view=visualstudio#determine-the-target-build-order), which should have already [resolved the ILCompiler package](https://github.com/dotnet/dotnet/blob/v11.0.101/src/runtime/src/coreclr/nativeaot/BuildIntegration/Microsoft.DotNet.ILCompiler.SingleEntry.targets#L81-L91) by then.
