@@ -1,29 +1,29 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] luarocks-packages-updater: format output with the checkout's treefmt
-Date: Mon, 21 Dec 2026 18:37:20 +0000
-Message-ID: <601907.rc5006108947@nixpkgs.nixlore.dev>
-In-Reply-To: <601907.rc4941633778@nixpkgs.nixlore.dev>
-References: <601907@nixpkgs.nixlore.dev> <601907.rc4941633778@nixpkgs.nixlore.dev>
+Date: Mon, 21 Dec 2026 18:37:28 +0000
+Message-ID: <601907.rc5006110401@nixpkgs.nixlore.dev>
+In-Reply-To: <601907.rc4941653818@nixpkgs.nixlore.dev>
+References: <601907@nixpkgs.nixlore.dev> <601907.rc4941653818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601907#discussion_r5006108947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601907#discussion_r5006110401
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/lu/luarocks-packages-updater/updater.py b/pkgs/by-name/lu/luarocks-packages-updater/updater.py
-> @@ -497,7 +493,57 @@ def run_luarocks(cmd: list[str]) -> str:
+> @@ -257,35 +266,19 @@ def update(self, args):
 > [...]
-> +    if not body.startswith(prefix):
-> +        raise ValueError(f"Formatted output missing attribute {attr_name}")
-> +    return body.removeprefix(prefix).strip() + "\n\n"
-> +
-> +
-> +def format_nix(content: str, formatter: list[str]) -> str:
-> +    # Nixpkgs' treefmt runs nixf-diagnose --auto-fix, which repairs some syntax
-> +    # errors instead of rejecting them.
+> -            f.write(FOOTER)
+> -            f.flush()
+> -
+> -            subprocess.run(["nixfmt", f.name], check=True)
+> +    def _nix_formatter(self, outfile: str | Path) -> list[str]:
+> +        assert self.nixpkgs_repo is not None
+> +        assert self.nixpkgs_repo.working_tree_dir is not None
+> +        return nix_formatter(Path(self.nixpkgs_repo.working_tree_dir), Path(outfile))
 
-Per-package validation was already there (`0e1094e4ce02`) because `luarocks nix` can exit 0 with malformed output or prefetch diagnostics on stdout.
+`ROOT` is derived from `updater.py`'s path, so when installed it points into `/nix/store/.../site-packages` (and `pkgs/by-name/lu` in-tree), not the target checkout.
 
-With `ci/treefmt.nix`, `nixf-diagnose --auto-fix` runs before `nixfmt` and silently repairs some parse errors (e.g. inserting a missing `;` and exiting 0), so `nix-instantiate --parse` keeps strict syntax checking. The undefined-variable check is lexical scope within the generated file (`sema-undefined-variable`, e.g. stray text or a missing `callPackage` arg), not nixpkgs eval, so formatting per package keeps a bad row from breaking the whole file.
+`self.nixpkgs_repo` is already opened in `nixpkgs_plugin_update` from `--nixpkgs`/`cwd` for any git repo; in a non-nixpkgs repo `ci/treefmt.nix` won't exist, so it falls back to `nixfmt`. I can swap the `assert`s for a `nixfmt` fallback if `self.nixpkgs_repo` is `None`.
