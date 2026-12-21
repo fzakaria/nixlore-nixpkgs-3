@@ -1,31 +1,29 @@
 From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] various: modernize
-Date: Mon, 21 Dec 2026 08:22:42 +0000
-Message-ID: <605373.rc4998584721@nixpkgs.nixlore.dev>
-In-Reply-To: <605373.patch.d624cd4ba4c0@nixpkgs.nixlore.dev>
-References: <605373@nixpkgs.nixlore.dev> <605373.patch.d624cd4ba4c0@nixpkgs.nixlore.dev>
+Date: Mon, 21 Dec 2026 08:25:11 +0000
+Message-ID: <605373.rc4998605678@nixpkgs.nixlore.dev>
+In-Reply-To: <605373.patch.c2372f22a18d@nixpkgs.nixlore.dev>
+References: <605373@nixpkgs.nixlore.dev> <605373.patch.c2372f22a18d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605373#discussion_r4998584721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605373#discussion_r4998605678
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sb/sbt-extras/package.nix b/pkgs/by-name/sb/sbt-extras/package.nix
-> @@ -16,16 +16,16 @@
-> [...]
->    version = "2026-05-04";
->  
->    src = fetchFromGitHub {
->      owner = "dwijnand";
->      repo = "sbt-extras";
-> -    inherit rev;
-> -    sha256 = "yJZ509OU7bZzG22BxEt3bs71Vlhz+9oOi13RWVhqE2M=";
-> +    rev = finalAttrs.rev;
+> diff --git a/pkgs/by-name/sw/switchaudio-osx/package.nix b/pkgs/by-name/sw/switchaudio-osx/package.nix
+> @@ -36,9 +39,10 @@ stdenv.mkDerivation rec {
+>    meta = {
+>      description = "Command-line utility to manage audio input/output devices on macOS";
+>      homepage = "https://github.com/deweller/switchaudio-osx";
+> +    changelog = "https://github.com/deweller/switchaudio-osx/releases";
 
-Idiomatically, this would normally be
+There's nothing on that page. You probably want this instead:
+
 
 ```suggestion
-    inherit (finalAttrs) rev;
+    changelog = "https://github.com/deweller/switchaudio-osx/releases/tag/${finalAttrs.version}";
 ```
+
+Can you please check the other changelogs as well?
