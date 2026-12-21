@@ -1,41 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] zwave-js-ui: 11.27.3 -> 11.28.1
-Date: Mon, 21 Dec 2026 23:13:10 +0000
-Message-ID: <605757.patch.1ea6274df69a@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] python3Packages.mypy-boto3-cloudformation: 1.45.0 -> 1.45.4
+Date: Mon, 21 Dec 2026 23:13:11 +0000
+Message-ID: <605757.patch.c5f28e6de728@nixpkgs.nixlore.dev>
 In-Reply-To: <605757@nixpkgs.nixlore.dev>
 References: <605757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605757/commits/1ea6274df69a5d65498fa1d471cd52678d1cc56c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605757/commits/c5f28e6de728faed0dcf91284efd25c1c0e48198
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/zw/zwave-js-ui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/zw/zwave-js-ui/package.nix b/pkgs/by-name/zw/zwave-js-ui/package.nix
-index 580f802a7ee0..b480c46a0e7f 100644
---- a/pkgs/by-name/zw/zwave-js-ui/package.nix
-+++ b/pkgs/by-name/zw/zwave-js-ui/package.nix
-@@ -7,15 +7,15 @@
+diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
+index 19a280fc3a35..ee62da4f52f4 100644
+--- a/pkgs/development/python-modules/mypy-boto3/default.nix
++++ b/pkgs/development/python-modules/mypy-boto3/default.nix
+@@ -223,8 +223,8 @@ in
+       "sha256-RLs9o+ADOzY2iC1U9btcxxP4Pw2R35dRSxsXyaKMKuk=";
  
- buildNpmPackage rec {
-   pname = "zwave-js-ui";
--  version = "11.27.3";
-+  version = "11.28.1";
+   mypy-boto3-cloudformation =
+-    buildMypyBoto3Package "cloudformation" "1.45.0"
+-      "sha256-b+UG5/DicKxEW60MSg4NP7N1zYRVCf8+IsNYGbhKQcc=";
++    buildMypyBoto3Package "cloudformation" "1.45.4"
++      "sha256-5Hd+BZrnnGDHF+2jRAXh1LwQ+YzpN8nHQqA4HYGQz0s=";
  
-   src = fetchFromGitHub {
-     owner = "zwave-js";
-     repo = "zwave-js-ui";
-     tag = "v${version}";
--    hash = "sha256-kQ9aAus5ciBKh8ODvnrGdsbE0FVr4h59axH2YnNEz7g=";
-+    hash = "sha256-WsLeUHDQs1jrRYKm9k++0hHM+TWCxCNCynH6iqe+Pqk=";
-   };
--  npmDepsHash = "sha256-0orZlSdTBwpeWXcu3FMo7XWACcDF3rv14AI6X6AgJWo=";
-+  npmDepsHash = "sha256-boNfAxqwB14e0SrH5CVMrYlT22SUcrYaMIcQTbCJDJA=";
- 
-   passthru.tests.zwave-js-ui = nixosTests.zwave-js-ui;
- 
+   mypy-boto3-cloudfront =
+     buildMypyBoto3Package "cloudfront" "1.45.3"
