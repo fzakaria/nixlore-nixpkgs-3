@@ -1,29 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcap-cli: add passthru.tests.full
-Date: Mon, 21 Dec 2026 09:16:00 +0000
-Message-ID: <560711.rc4999075113@nixpkgs.nixlore.dev>
-In-Reply-To: <560711.rc4992678867@nixpkgs.nixlore.dev>
-References: <560711@nixpkgs.nixlore.dev> <560711.rc4992678867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxcrypt: fix shared library build on OpenBSD
+Date: Mon, 21 Dec 2026 09:16:42 +0000
+Message-ID: <605358.r6437556336@nixpkgs.nixlore.dev>
+In-Reply-To: <605358@nixpkgs.nixlore.dev>
+References: <605358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560711#discussion_r4999075113
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605358#pullrequestreview-6437556336
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mc/mcap-cli/package.nix b/pkgs/by-name/mc/mcap-cli/package.nix
-> @@ -70,12 +70,38 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
-> +      sparseCheckout = [
-> +        "go/ros/testdata"
-> +        "testdata/bags"
-> +        "testdata/db3"
-> +        "tests/conformance/data"
-> +      ];
-> +      fetchLFS = true;
-> +      hash = "sha256-lhErIL0hW/XFo8WWTtAc0LewtFFDzX8QvdKksngk2Ow=";
+https://github.com/besser82/libxcrypt/blob/174c24d6e87aeae631bc0a7bb1ba983cf8def4de/configure.ac#L159-L161
 
-> which embeds the commit hash into `build.rs`
-
-I'd accept that limitation, and embed a fake hash into this file in `postFetch`, and `fetchLFS`. That hash is probably only used for a `--version` output or something.
+Please file an issue upstream.
