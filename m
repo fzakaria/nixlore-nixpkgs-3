@@ -1,68 +1,38 @@
-From: "Letgamer" <alexstephan005@protonmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/49] mozillavpn: remove unused dependencies
-Date: Mon, 21 Dec 2026 09:32:11 +0000
-Message-ID: <605404.patch.58bca4593488@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/49] python3Packages.types-tabulate: 0.10.0.20261206 -> 0.10.0.20261217
+Date: Mon, 21 Dec 2026 09:32:12 +0000
+Message-ID: <605404.patch.13866c117330@nixpkgs.nixlore.dev>
 In-Reply-To: <605404@nixpkgs.nixlore.dev>
 References: <605404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605404/commits/58bca4593488aef67fba91f8a872356327da136a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605404/commits/13866c117330414e4c98e14b7d0a86c8254b8809
 X-GitHub-Login: Uzlkav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mo/mozillavpn/package.nix | 14 +-------------
- 1 file changed, 1 insertion(+), 13 deletions(-)
+ pkgs/development/python-modules/types-tabulate/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mo/mozillavpn/package.nix b/pkgs/by-name/mo/mozillavpn/package.nix
-index ac047f437ae7..92e465cd1798 100644
---- a/pkgs/by-name/mo/mozillavpn/package.nix
-+++ b/pkgs/by-name/mo/mozillavpn/package.nix
-@@ -4,13 +4,8 @@
-   cmake,
-   fetchFromGitHub,
-   fetchGoModules,
--  fetchpatch,
-   go,
-   lib,
--  libcap,
--  libgcrypt,
--  libgpg-error,
--  libsecret,
-   nix-update-script,
-   pkg-config,
-   polkit,
-@@ -32,30 +27,23 @@ stdenv.mkDerivation (finalAttrs: {
-     fetchSubmodules = true;
-     hash = "sha256-METKAZ8c7trfs7XyoQz/mjovIJ/+PLQinxwa/jyg7Jw=";
-   };
--  patches = [
--  ];
+diff --git a/pkgs/development/python-modules/types-tabulate/default.nix b/pkgs/development/python-modules/types-tabulate/default.nix
+index cee060715662..3e8395a2e728 100644
+--- a/pkgs/development/python-modules/types-tabulate/default.nix
++++ b/pkgs/development/python-modules/types-tabulate/default.nix
+@@ -7,13 +7,13 @@
  
-   netfilter = fetchGoModules {
-     pname = "${finalAttrs.pname}-netfilter";
-     inherit (finalAttrs)
-       version
-       src
--      patches
-       ;
-     modRoot = "linux/netfilter";
-     hash = "sha256-RDSZdmQ31RW4PjZsula9V/asT36GJRdxlAHV/wX2DS8=";
+ buildPythonPackage rec {
+   pname = "types-tabulate";
+-  version = "0.10.0.20261206";
++  version = "0.10.0.20261217";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "types_tabulate";
+     inherit version;
+-    hash = "sha256-Xc0czwcmyRqRVL7hA5emzBsrGhdkQAm9ZoIxJpo+5qE=";
++    hash = "sha256-aW1qWwWfsKIgNYVWhHt6Rgv8cJYmUteBePIuLLdRsws=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit (finalAttrs) src patches;
-+    inherit (finalAttrs) src;
-     hash = "sha256-8u6nlVXSyrfRA7/5Q8BJzdWJiDRa9ODHQLPWKPjtiWg=";
-   };
- 
-   buildInputs = [
--    libcap
--    libgcrypt
--    libgpg-error
--    libsecret
-     polkit
-     qt6.qt5compat
-     qt6.qtbase
+   build-system = [ setuptools ];
