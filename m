@@ -1,19 +1,21 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.sparse: 0.18.0 -> 0.19.3
-Date: Mon, 21 Dec 2026 09:24:53 +0000
-Message-ID: <605398@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] md-tui: 0.12.0 -> 0.13.0
+Date: Mon, 21 Dec 2026 18:28:51 +0000
+Message-ID: <605640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605640
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221092453.82dSpKD0BuBYVgrP5E6aJbx4fi-Z8w9lyePC9dAoR6k@z>
+Message-ID: <20261221182851.i_2EZq_t09r5D4MIcylFYzrve7inJ5X0j7V8MEYgGxg@z>
 
 
-Diff: https://github.com/pydata/sparse/compare/0.18.0...0.19.3
-Changelog: https://sparse.pydata.org/en/stable/changelog.html
+Diff: https://github.com/henriklovhaug/md-tui/compare/v0.12.0...v0.13.0
+Changelog: https://github.com/henriklovhaug/md-tui/blob/refs/tags/v0.13.0/CHANGELOG.md
+
+cc @0x61nas
 
 ## Things done
 
@@ -50,5 +52,5 @@ Changelog: https://sparse.pydata.org/en/stable/changelog.html
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605398
-base-commit: dd33928ec5f36d05e5828c13ec2d96bade8bd681
+GitHub: https://github.com/NixOS/nixpkgs/pull/605640
+base-commit: 2024c958c792e4393d86f09af9f8de237b97c75d
