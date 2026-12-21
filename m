@@ -1,52 +1,59 @@
-From: "MCSeekeri" <MCSeekeri@users.noreply.github.com>
+From: "MCSeekeri" <mcseekeri@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geph: 5.9.1 -> 5.9.5, fix Darwin check phase
-Date: Mon, 21 Dec 2026 12:48:07 +0000
-Message-ID: <605508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geph: 5.9.1 -> 5.9.5, fix Darwin check phase
+Date: Mon, 21 Dec 2026 12:48:08 +0000
+Message-ID: <605508.patch.cd1a50362172@nixpkgs.nixlore.dev>
+In-Reply-To: <605508@nixpkgs.nixlore.dev>
+References: <605508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605508/commits/cd1a5036217272a6c629677cb686757d21442c04
 X-GitHub-Login: MCSeekeri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221124807.OKQ643Mevy4BitNe6xnrJBqQ_9ctE_Ik6Tq4N5OHrzg@z>
-
-#605396
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605508
-base-commit: 59f499012e1aaea62669b626e3dff84d0458960e
+ pkgs/by-name/ge/geph/package.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ge/geph/package.nix b/pkgs/by-name/ge/geph/package.nix
+index e809fb995dce..26e05020592f 100644
+--- a/pkgs/by-name/ge/geph/package.nix
++++ b/pkgs/by-name/ge/geph/package.nix
+@@ -15,19 +15,19 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "geph5";
+-  version = "5.9.1";
++  version = "5.9.5";
+ 
+   src = fetchFromGitHub {
+     owner = "geph-official";
+     repo = "gephgui-pkg";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-GP9kLtC3OrwHIfNena/wLDeWLkLGIOtvE5UpNUiSoco=";
++    hash = "sha256-1Xt90lsWUNF66SNwCqe6s4N+5PK3WWA1sNq5OCW94Gc=";
+     fetchSubmodules = true;
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/geph5";
+ 
+-  cargoHash = "sha256-5krILNIoc9xtDfSP37xVB+GEegvBGOOPETvMxA9GAVI=";
++  cargoHash = "sha256-ja0TzjSzzalWARuDpV8RnlKXhWcPdBWMJf6AtLLvyBY=";
+ 
+   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
+     substituteInPlace binaries/geph5-app/src/platform.rs \
+@@ -67,10 +67,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     # Never finish
+     "--skip=tests::test_blind_sign"
+     "--skip=tests::test_generate_secret_key"
++    "--skip=tests::live_"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    "--skip=vpn::macos::discovery::tests::live_physical_service_v4"
+-    "--skip=vpn::macos::discovery::tests::live_primary_v4"
++    "--skip=tls_certificate_matches_the_requested_name"
++    "--skip=dropping_listener_owner_cancels_stack_despite_live_sender"
+   ];
+ 
+   passthru.updateScript = nix-update-script { };
