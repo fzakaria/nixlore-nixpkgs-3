@@ -1,45 +1,24 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] yosys-ghdl: enable strictDeps and structuredAttrs
-Date: Mon, 21 Dec 2026 12:30:37 +0000
-Message-ID: <605495.patch.1d66976e2438@nixpkgs.nixlore.dev>
-In-Reply-To: <605495@nixpkgs.nixlore.dev>
-References: <605495@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] pcloud: 2.3.1 -> 2.4.0
+Date: Mon, 21 Dec 2026 12:30:44 +0000
+Message-ID: <605496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605495/commits/1d66976e24381cec098064d18cf39c4358e4daa1
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605496
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: T3 Code (Claude Opus 5.5)
----
- pkgs/by-name/yo/yosys-ghdl/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Bot-based backport to `release-26.11`, triggered by a label in #601373.
 
-diff --git a/pkgs/by-name/yo/yosys-ghdl/package.nix b/pkgs/by-name/yo/yosys-ghdl/package.nix
-index 9445a95be302..f624587b32f0 100644
---- a/pkgs/by-name/yo/yosys-ghdl/package.nix
-+++ b/pkgs/by-name/yo/yosys-ghdl/package.nix
-@@ -25,6 +25,9 @@ stdenv.mkDerivation {
-   # need libghdl > 6.0.0.
-   patches = [ ./yosys-0.71.patch ];
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   buildInputs = [
-     yosys
-     readline
-@@ -35,6 +38,11 @@ stdenv.mkDerivation {
-     pkg-config
-   ];
- 
-+  makeFlags = [
-+    "GHDL=${lib.getExe ghdl}"
-+    "YOSYS_CONFIG=${lib.getExe' yosys "yosys-config"}"
-+  ];
-+
-   doCheck = true;
-   installPhase = ''
-     mkdir -p $out/share/yosys/plugins
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605496
+base-commit: 15766c639861c5797bf3bca77a22a2f14027e7ef
