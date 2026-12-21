@@ -1,30 +1,31 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "knightfemale" <knightfemale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-tools: RPATH XCB/X11/wayland for vkcube dlopen
-Date: Mon, 21 Dec 2026 12:37:13 +0000
-Message-ID: <589648.rc5001187054@nixpkgs.nixlore.dev>
-In-Reply-To: <589648.patch.f1ac43ff609a@nixpkgs.nixlore.dev>
-References: <589648@nixpkgs.nixlore.dev> <589648.patch.f1ac43ff609a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binance: init at 2.6.1
+Date: Mon, 21 Dec 2026 12:30:45 +0000
+Message-ID: <604289.rc5001119002@nixpkgs.nixlore.dev>
+In-Reply-To: <604289.patch.40e5066aa565@nixpkgs.nixlore.dev>
+References: <604289@nixpkgs.nixlore.dev> <604289.patch.40e5066aa565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589648#discussion_r5001187054
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604289#discussion_r5001119002
+X-GitHub-Login: knightfemale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vu/vulkan-tools/package.nix b/pkgs/by-name/vu/vulkan-tools/package.nix
-> @@ -63,7 +63,12 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/by-name/bi/binance/package.nix b/pkgs/by-name/bi/binance/package.nix
+> @@ -0,0 +1,103 @@
 > [...]
->    ];
->  
-> -  libraryPath = lib.strings.makeLibraryPath [ vulkan-loader ];
-> +  libraryPath = lib.strings.makeLibraryPath [
-> +    vulkan-loader
-> +    libx11
-> +    libxcb
-> +    wayland
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "binance";
+> +  version = "2.6.1";
+> +
+> +  src = fetchurl {
+> +    url = "https://download.binance.com/desktop/linux/production/binance-${finalAttrs.version}-amd64-linux.deb";
+> +    hash = "sha512-plYOMx1lt+/esU8bRVmNVNmtJCoZalaPCPkoDUlrGV7TzeRfZ2xeVzSem0HJYfGsLSZCZ7OY/w4EGbAE1IFmPA==";
 
-This breaks `vulkan-tools` on Darwin, since `wayland` is not supported there. https://github.com/NixOS/nixpkgs/actions/runs/44184763535?pr=589648 shows the evaluation failed:
-> "Removed: linux 0, darwin 2"
+```suggestion
+    hash = "sha256-dYDJBKSGe4QPS9xDu+R/IDoUiJPpaaF0XhGjLM4ctK0=";
+```
 
-I opened #605492, which avoids this by adding the libraries with `patchelf` on ELF platforms only. That also gets rid of `dontPatchELF = true;`.
+Small consistency suggestion: the source hash is currently `sha512-...`. Nix accepts this, but `nix-update` (and therefore `nix-update-script`) prefetches with `outputHashAlgo = "sha256"`, so the first automated update would rewrite it to a `sha256-...` SRI hash anyway. Could we switch to the equivalent SHA-256 hash now to avoid that extra diff?
