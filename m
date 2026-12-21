@@ -1,40 +1,47 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "alsaghir" <ahmedalsaghirxyz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] atril: 1.28.7 -> 1.28.8
-Date: Mon, 21 Dec 2026 23:12:51 +0000
-Message-ID: <605757.patch.8b9e29597869@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] virt-manager: fix Wayland app_id by setting sys.argv[0]
+Date: Mon, 21 Dec 2026 23:12:52 +0000
+Message-ID: <605757.patch.ae66f4f6bc38@nixpkgs.nixlore.dev>
 In-Reply-To: <605757@nixpkgs.nixlore.dev>
 References: <605757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605757/commits/8b9e29597869b3b74e870d92ed0425f1ca68f6b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605757/commits/ae66f4f6bc38fa275eb99945980a3c722dcdf270
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mate-desktop/atril/compare/v1.28.7...v1.28.8
----
- pkgs/by-name/at/atril/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+wrapGAppsHook4 renames bin/virt-manager to bin/.virt-manager-wrapped,
+causing Python's sys.argv[0] and GTK3's prgname / xdg_toplevel.app_id
+to become .virt-manager-wrapped. KWin 6 Wayland fails to match a
+leading-dot app_id via StartupWMClass=.virt-manager-wrapped.
 
-diff --git a/pkgs/by-name/at/atril/package.nix b/pkgs/by-name/at/atril/package.nix
-index 8bf75da3b900..47db83440bd9 100644
---- a/pkgs/by-name/at/atril/package.nix
-+++ b/pkgs/by-name/at/atril/package.nix
-@@ -34,14 +34,14 @@
+Set sys.argv[0] = "virt-manager" to restore upstream
+prgname/app_id/WM_CLASS behavior and remove the obsolete
+StartupWMClass workaround.
+---
+ pkgs/by-name/vi/virt-manager/package.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/vi/virt-manager/package.nix b/pkgs/by-name/vi/virt-manager/package.nix
+index dfceeb89e769..f04488c7dbe0 100644
+--- a/pkgs/by-name/vi/virt-manager/package.nix
++++ b/pkgs/by-name/vi/virt-manager/package.nix
+@@ -81,12 +81,10 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "atril";
--  version = "1.28.7";
-+  version = "1.28.8";
+   postInstall = ''
+-    if ! grep -q StartupWMClass= "$out/share/applications/virt-manager.desktop"; then
+-        echo "StartupWMClass=.virt-manager-wrapped" >> "$out/share/applications/virt-manager.desktop"
+-    else
+-        echo "error: upstream desktop file already contains StartupWMClass=, please update Nix expr" >&2
+-        exit 1
+-    fi
++    # Prevent wrapGAppsHook4's .virt-manager-wrapped rename from leaking into
++    # sys.argv[0] (and therefore GTK's prgname / Wayland app_id / X11 WM_CLASS).
++    substituteInPlace "$out/bin/virt-manager" \
++      --replace-fail "import sys" $'import sys\nsys.argv[0] = "virt-manager"'
+   '';
  
-   src = fetchFromGitHub {
-     owner = "mate-desktop";
-     repo = "atril";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-fzmB3OKxbR1Wv7jVEGkDjqVxxDiKPEjyBVu9+RwW3v8=";
-+    hash = "sha256-NvKiYL7kSNDNCp4SW+2eQjrOObvOCYRG6WuElgZplqQ=";
-   };
- 
-   nativeBuildInputs = [
+   preFixup = ''
