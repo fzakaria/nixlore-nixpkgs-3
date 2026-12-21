@@ -1,39 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] libretro.gw: 0-unstable-2026-04-20 -> 0-unstable-2026-12-15
-Date: Mon, 21 Dec 2026 23:13:02 +0000
-Message-ID: <605757.patch.3ee757710439@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] libretro.beetle-saturn: 0-unstable-2026-12-08 -> 0-unstable-2026-12-17
+Date: Mon, 21 Dec 2026 23:13:03 +0000
+Message-ID: <605757.patch.3933ed36d3c6@nixpkgs.nixlore.dev>
 In-Reply-To: <605757@nixpkgs.nixlore.dev>
 References: <605757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605757/commits/3ee757710439afa075d522b0797d74369fc8a967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605757/commits/3933ed36d3c6945ee2107f617606cfa0d9439d08
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libretroPackages/cores/gw.nix | 6 +++---
+ pkgs/by-name/li/libretroPackages/cores/beetle-saturn.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/gw.nix b/pkgs/by-name/li/libretroPackages/cores/gw.nix
-index 524a033db0fa..006115439deb 100644
---- a/pkgs/by-name/li/libretroPackages/cores/gw.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/gw.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/beetle-saturn.nix b/pkgs/by-name/li/libretroPackages/cores/beetle-saturn.nix
+index 2a535c5be21a..eddfe53324b4 100644
+--- a/pkgs/by-name/li/libretroPackages/cores/beetle-saturn.nix
++++ b/pkgs/by-name/li/libretroPackages/cores/beetle-saturn.nix
 @@ -5,13 +5,13 @@
  }:
  mkLibretroCore {
-   core = "gw";
--  version = "0-unstable-2026-04-20";
-+  version = "0-unstable-2026-12-15";
+   core = "mednafen-saturn";
+-  version = "0-unstable-2026-12-08";
++  version = "0-unstable-2026-12-17";
  
    src = fetchFromGitHub {
      owner = "libretro";
-     repo = "gw-libretro";
--    rev = "91d599b951e7bfe7e040347f58667cba20074adc";
--    hash = "sha256-YRG16qhTHBpWynPJhrF1RS0ENEOP6kvq1TRdy+GJ478=";
-+    rev = "864cffd1a73acfecc79c9e9daec9f45d71b44efd";
-+    hash = "sha256-TmY792OalSNaqkqU7SgYSUswa9s0OzZfF+CDPITzVoQ=";
+     repo = "beetle-saturn-libretro";
+-    rev = "673f3e5bd5f410bb8a824f27fb591c904e365fcf";
+-    hash = "sha256-bgEnDoYzVFMitmLvp1E6WVLgF3TTg7gdu1z42xw00oE=";
++    rev = "0094b49fc0c01acb6d6636506559ed6c7378ae1f";
++    hash = "sha256-6T6uuKlvgrT+dVJdt+h5UP9h/7GjO6Cls7GUowkzsmk=";
    };
  
    makefile = "Makefile";
