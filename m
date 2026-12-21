@@ -1,55 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postsrsd: 2.4.1 -> 2.4.2
+Subject: [PATCH 1/7] confy: enable strictDeps and structuredAttrs
 Date: Mon, 21 Dec 2026 13:50:56 +0000
-Message-ID: <605548.patch.9ed23beac382@nixpkgs.nixlore.dev>
-In-Reply-To: <605548@nixpkgs.nixlore.dev>
-References: <605548@nixpkgs.nixlore.dev>
+Message-ID: <605549.patch.8e608eb51b4a@nixpkgs.nixlore.dev>
+In-Reply-To: <605549@nixpkgs.nixlore.dev>
+References: <605549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605548/commits/9ed23beac382fdfe66d6119552fd9392f0f820c3
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605549/commits/8e608eb51b4aab464edc7d679b64f86549e113eb
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/roehling/postsrsd/blob/2.4.2/CHANGELOG.rst
-
-(cherry picked from commit 0ac05ed099be00b4b914522e685b21ba0ad6d6e4)
+Assisted-by: T3 Code (Claude Opus 5.5)
 ---
- nixos/modules/services/mail/postsrsd.nix | 2 +-
- pkgs/by-name/po/postsrsd/package.nix     | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/confy/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/nixos/modules/services/mail/postsrsd.nix b/nixos/modules/services/mail/postsrsd.nix
-index ee18180e5a65..74c26ce41a9e 100644
---- a/nixos/modules/services/mail/postsrsd.nix
-+++ b/nixos/modules/services/mail/postsrsd.nix
-@@ -379,7 +379,7 @@ in
-           ProtectKernelModules = true;
-           ProtectKernelTunables = true;
-           ProtectSystem = "strict";
--          ProtectProc = "noaccess";
-+          ProtectProc = "invisible";
-           ProcSubset = "pid";
-           RemoveIPC = true;
-           RestrictAddressFamilies =
-diff --git a/pkgs/by-name/po/postsrsd/package.nix b/pkgs/by-name/po/postsrsd/package.nix
-index e740efb8144f..dde350cd5791 100644
---- a/pkgs/by-name/po/postsrsd/package.nix
-+++ b/pkgs/by-name/po/postsrsd/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "postsrsd";
--  version = "2.4.1";
-+  version = "2.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "roehling";
-     repo = "postsrsd";
-     tag = finalAttrs.version;
--    hash = "sha256-wSBTV79lJ4VDUKCGIG1uJm/P3QlviL6zESvo72EA/mw=";
-+    hash = "sha256-2gWuIEisHDBp7tMn44Y0hFCFnjHsbNhAD7fkH4feMEA=";
+diff --git a/pkgs/by-name/co/confy/package.nix b/pkgs/by-name/co/confy/package.nix
+index e636ff41f0b4..f08f0c63aaff 100644
+--- a/pkgs/by-name/co/confy/package.nix
++++ b/pkgs/by-name/co/confy/package.nix
+@@ -26,6 +26,9 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-7HO4ETyn1nJF0CapDtTSqfFeYBpYjsWKxkXyg3M6RQ4=";
    };
  
-   cmakeFlags = [
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [
+     blueprint-compiler
+     desktop-file-utils
