@@ -1,17 +1,17 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbox: Add `changelog` field to `meta` attrset
-Date: Mon, 21 Dec 2026 19:28:05 +0000
-Message-ID: <564308.c7923918779@nixpkgs.nixlore.dev>
-In-Reply-To: <564308@nixpkgs.nixlore.dev>
-References: <564308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnetCorePackages.dotnet_{10..11}.vmr: use system libraries
+Date: Mon, 21 Dec 2026 19:28:16 +0000
+Message-ID: <603906.c7923923433@nixpkgs.nixlore.dev>
+In-Reply-To: <603906@nixpkgs.nixlore.dev>
+References: <603906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564308#issuecomment-7923918779
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603906#issuecomment-7923923433
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Sigmanificient I apologise - I did not know.
+That stack trace looks very similar to https://github.com/dotnet/runtime/issues/134044. We're using libunwind 1.8.3, which predates https://github.com/libunwind/libunwind/pull/993. The bundled copy already has a workaound for this race: https://github.com/dotnet/runtime/pull/97817
 
-I only pinged you because we had previously discussed this on this PR, and i don't _think_ I pinged you elsewhere.
+Does it still crash with `DOTNET_TC_OnStackReplacement=0`?
