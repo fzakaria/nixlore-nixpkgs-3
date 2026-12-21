@@ -1,20 +1,28 @@
-From: "Shangshui0302" <Shangshui0302@users.noreply.github.com>
+From: "jakob1379" <jakob1379@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] strata: init at 1.5.0
-Date: Mon, 21 Dec 2026 11:10:38 +0000
-Message-ID: <570118.c7910107095@nixpkgs.nixlore.dev>
-In-Reply-To: <570118@nixpkgs.nixlore.dev>
-References: <570118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/t3code: init
+Date: Mon, 21 Dec 2026 11:54:45 +0000
+Message-ID: <566470.rc5000755173@nixpkgs.nixlore.dev>
+In-Reply-To: <566470.rc4762437575@nixpkgs.nixlore.dev>
+References: <566470@nixpkgs.nixlore.dev> <566470.rc4762437575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570118#issuecomment-7910107095
-X-GitHub-Login: Shangshui0302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566470#discussion_r5000755173
+X-GitHub-Login: jakob1379
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221111038.bBpmXTXF_t8vNUZbSAKoPc4m-DwUUSElh-pelvVWM-M@z>
+Message-ID: <20261221115445.Kd-EEBu6DM5ym_eQO08JJqfHAew_aviL3jsHGK7b5P4@z>
 
-Thanks for the review, @zendo!
+> diff --git a/nixos/tests/t3code.nix b/nixos/tests/t3code.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    machine.succeed("curl --fail -s --max-time 10 http://127.0.0.1:3773/ | grep -i '<html'")
+> +    machine.succeed("su - t3code -c 't3 auth pairing create --json' | grep credential")
+> +    machine.succeed("su - t3code -c 'mkdir project && t3 project add project && t3 thread start --provider codex --model gpt-6-astra project hello'")
+> +    machine.wait_until_succeeds("journalctl _SYSTEMD_USER_UNIT=t3code.service | grep 'Agent scopes are on'")
+> +    machine.wait_until_succeeds("grep -l 't3code-codex-.*\\.scope' /proc/$(pgrep -u t3code -f 'codex app-server' | head -1)/cgroup")
+> +  '';
+> +
+> +  meta.maintainers = with lib.maintainers; [
 
-I had frozen this PR at `1.2.1` to keep the green CI and @sheeeng's `nixpkgs-review` results on `48e7d6d` valid while waiting for the stale "Changes requested" review to be cleared.
-
-Given the jump to `v1.5.0` (including the move from GTK4 to Rune), I'll go ahead and update this PR to `v1.5.0` instead. I'll also align the derivation more closely with upstream's `package.nix` and drop the three test-only patches in favor of `doCheck = false;` (keeping nixpkgs-specific requirements where needed, e.g., avoiding `allowBuiltinFetchGit`).
+inherited, but with me added on top for this service module only.
