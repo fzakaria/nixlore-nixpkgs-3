@@ -1,16 +1,15 @@
-From: "joe-saronic" <joe-saronic@users.noreply.github.com>
+From: "thesn10" <thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcap-cli: run all tests including those requiring git-lfs
-Date: Mon, 21 Dec 2026 10:27:24 +0000
-Message-ID: <560711.c7909078182@nixpkgs.nixlore.dev>
-In-Reply-To: <560711@nixpkgs.nixlore.dev>
-References: <560711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpac-unstable: 26.07.0-unstable-2026-11-18 -> 26.07.0-unstable-2026-12-17
+Date: Mon, 21 Dec 2026 10:27:27 +0000
+Message-ID: <595530.c7909079175@nixpkgs.nixlore.dev>
+In-Reply-To: <595530@nixpkgs.nixlore.dev>
+References: <595530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560711#issuecomment-7909078182
-X-GitHub-Login: joe-saronic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595530#issuecomment-7909079175
+X-GitHub-Login: thesn10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221102724.okJMaWZBLI0DlkG3GqxOVEQgXVR_GV6eqkm2-dioGF0@z>
 
-@doronbehar I don't have access to a darwin machine for testing, but the update I just made should help (`__darwinAllowLocalNetworking = true;`).
+@NixOS/nixpkgs-merge-bot merge
