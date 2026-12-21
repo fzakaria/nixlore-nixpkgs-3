@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postsrsd: 2.4.1 -> 2.4.2
-Date: Mon, 21 Dec 2026 13:29:59 +0000
-Message-ID: <605538.patch.4137942198d6@nixpkgs.nixlore.dev>
-In-Reply-To: <605538@nixpkgs.nixlore.dev>
-References: <605538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] strata: init at 1.5.0
+Date: Mon, 21 Dec 2026 13:30:01 +0000
+Message-ID: <570118.c7913638185@nixpkgs.nixlore.dev>
+In-Reply-To: <570118@nixpkgs.nixlore.dev>
+References: <570118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605538/commits/4137942198d663b826f5c4d55c9435ef11fce5f3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570118#issuecomment-7913638185
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/postsrsd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> The PR now has the two commits you requested, and the changelog URL uses `finalAttrs.src.tag`. Is there anything else you’d like me to address before this can be merged? If the earlier requests are resolved, could you update your review on the current commit?
 
-diff --git a/pkgs/by-name/po/postsrsd/package.nix b/pkgs/by-name/po/postsrsd/package.nix
-index e740efb8144f..dde350cd5791 100644
---- a/pkgs/by-name/po/postsrsd/package.nix
-+++ b/pkgs/by-name/po/postsrsd/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "postsrsd";
--  version = "2.4.1";
-+  version = "2.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "roehling";
-     repo = "postsrsd";
-     tag = finalAttrs.version;
--    hash = "sha256-wSBTV79lJ4VDUKCGIG1uJm/P3QlviL6zESvo72EA/mw=";
-+    hash = "sha256-2gWuIEisHDBp7tMn44Y0hFCFnjHsbNhAD7fkH4feMEA=";
-   };
- 
-   cmakeFlags = [
+> Hi @sheeeng, sorry to bother you — I noticed CI on this PR is still stuck waiting for approval, and I'm guessing it might be because the old "Changes requested" review on `328e731` is still active. Both points are already addressed in `48e7d6d`, and your `nixpkgs-review` passed on both Linux arches. When you get a chance, could you dismiss or update that review (and approve CI to run)? Thanks!
+
+Sorry for the delayed response, @Shangshui0302! 🙇
+
+Thank you! I see that it is resolved now. I don't know how to clear an obsolete "Changes requested" review after a force push. It shows resolved on that file now. Approving due to successful run of [nixpkgs-review](https://github.com/NixOS/nixpkgs/pull/570118#issuecomment-7911629572).
