@@ -1,76 +1,50 @@
-From: "bloominstrong" <bloominstrong@users.noreply.github.com>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvpn: 2.6.23 -> 2.6.24
-Date: Mon, 21 Dec 2026 02:05:32 +0000
-Message-ID: <605239.c7899241513@nixpkgs.nixlore.dev>
-In-Reply-To: <605239@nixpkgs.nixlore.dev>
-References: <605239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] {nixos/}clampazzo: init at 0.2.0-unstable-2026-12-11
+Date: Mon, 21 Dec 2026 02:28:43 +0000
+Message-ID: <605319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605239#issuecomment-7899241513
-X-GitHub-Login: bloominstrong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605319
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221020532.xR-Y0wbmGlI-KKExAqJR_oUtjbTvtCEoUrugWwfWaCc@z>
+Message-ID: <20261221022843.fU8VLEKE7_-prCbYOuHRidK6s-LDOnOUX7fZtM9xMRg@z>
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 605239`
-Commit: `484bd16e0975506b9d298cf20d19309953350d7d`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  ❌ 1 package failed to build:
-
-- kdePackages.plasma-mobile
-
-  ✅ 19 packages built:
-
-- CuboCore.coretoppings
-- amnezia-vpn
-- calyx-vpn
-- connman
-- connmanFull
-- connman_dmenu
-- crowbar
-- eddie
-- ivpn-service
-- ivpn-ui
-- kdePackages.plasma-nm
-- kdePackages.plasma-setup
-- namespaced-openvpn
-- networkmanager-openvpn
-- nordvpn
-- openvpn
-- openvpn-auth-ldap
-- pritunl-client
-- riseup-vpn
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-
-kdePackages.plasma-mobile
-<pre>      You can qualify the access with its id to avoid this warning.
-
-Suggested change:
--                        + (KScreenOSDUtil.outputs &gt; 1 ? &quot;true&quot; : (component.initialConvergenceMode ? &quot;TRUE&quot; : &quot;FALSE&quot;)));
-                                                                   ^^^^^^^^^^
-Warning: /nix/store/s8065yl07id88fs3pm3266k6cgf4bb8f-plasma-mobile-6.8.4/lib/qt-6/qml/org/kde/plasma/private/mobileshell/KScreenOSDProvider.qml:28:61: Unqualified access [unqualified]
-            ShellSettings.Settings.convergenceModeEnabled = KScreenOSDUtil.outputs &gt; 1 ? true : initialConvergenceMode;
-                                                            ^^^^^^^^^^^^^^
-Warning: /nix/store/s8065yl07id88fs3pm3266k6cgf4bb8f-plasma-mobile-6.8.4/lib/qt-6/qml/org/kde/plasma/private/mobileshell/KScreenOSDProvider.qml:28:97: Unqualified access [unqualified]
-            ShellSettings.Settings.convergenceModeEnabled = KScreenOSDUtil.outputs &gt; 1 ? true : initialConvergenceMode;
-                                                                                                ^^^^^^^^^^^^^^^^^^^^^^
-Info: initialConvergenceMode is a member of a parent element.
-      You can qualify the access with its id to avoid this warning.
-
-Suggested change:
-            ShellSettings.Settings.convergenceModeEnabled = KScreenOSDUtil.outputs &gt; 1 ? true : component.initialConvergenceMode;
-                                                                                                ^^^^^^^^^^
-Warning: /nix/store/s8065yl07id88fs3pm3266k6cgf4bb8f-plasma-mobile-6.8.4/lib/qt-6/qml/org/kde/plasma/private/mobileshell/KScreenOSDProvider.qml:33:13: Unqualified access [unqualified]
-        if (KScreenOSDUtil.outputs &lt; 2) {
-            ^^^^^^^^^^^^^^</pre>
-
-kdePackages.plasma-mobile is currently not building https://hydra.nixos.org/build/357841763
+GitHub: https://github.com/NixOS/nixpkgs/pull/605319
+base-commit: 39d1f2a6f7dc1225b1b36238a997357b15e7dba5
