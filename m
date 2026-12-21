@@ -1,12 +1,12 @@
 From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yubikey-agent: 0.1.6 -> 0.2.0
-Date: Mon, 21 Dec 2026 09:59:32 +0000
-Message-ID: <605248.rc4999516815@nixpkgs.nixlore.dev>
+Date: Mon, 21 Dec 2026 10:01:39 +0000
+Message-ID: <605248.rc4999538012@nixpkgs.nixlore.dev>
 In-Reply-To: <605248.patch.02435ac1b02b@nixpkgs.nixlore.dev>
 References: <605248@nixpkgs.nixlore.dev> <605248.patch.02435ac1b02b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605248#discussion_r4999516815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605248#discussion_r4999538012
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,11 @@ Content-Transfer-Encoding: 8bit
 >  
 >    subPackages = [ "." ];
 
-It's better to remove this. That way we can run tests on all packages, including `internal`.
+```suggestion
+  ldflags = [ "-s" ];
+```
+
+https://go.dev/doc/go1.22#linker
+#601119
+
+Also, there's no `main.Version` to set (I didn't find one).
