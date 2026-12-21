@@ -1,73 +1,41 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tasmota-decode-config: init at 16.1.0
-Date: Mon, 21 Dec 2026 21:09:42 +0000
-Message-ID: <605715.patch.63884d821573@nixpkgs.nixlore.dev>
-In-Reply-To: <605715@nixpkgs.nixlore.dev>
-References: <605715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.353 -> 2.1.354
+Date: Mon, 21 Dec 2026 21:10:10 +0000
+Message-ID: <605669.c7926665967@nixpkgs.nixlore.dev>
+In-Reply-To: <605669@nixpkgs.nixlore.dev>
+References: <605669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605715/commits/63884d8215738176a294bcbb8835b77f491d7d35
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605669#issuecomment-7926665967
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ta/tasmota-decode-config/package.nix      | 48 +++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/ta/tasmota-decode-config/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ta/tasmota-decode-config/package.nix b/pkgs/by-name/ta/tasmota-decode-config/package.nix
-new file mode 100644
-index 000000000000..0f2c9a46f447
---- /dev/null
-+++ b/pkgs/by-name/ta/tasmota-decode-config/package.nix
-@@ -0,0 +1,48 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  python3,
-+  nix-update-script,
-+  versionCheckHook,
-+}:
-+
-+python3.pkgs.buildPythonApplication (finalAttrs: {
-+  pname = "tasmota-decode-config";
-+  version = "16.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "tasmota";
-+    repo = "decode-config";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-PYt58ZS5lNwB8SE6RtxVxpK8HUP1dpGczM3TwL8e0dI=";
-+  };
-+
-+  build-system = with python3.pkgs; [ setuptools ];
-+
-+  dependencies = with python3.pkgs; [
-+    configargparse
-+    paho-mqtt
-+    requests
-+  ];
-+
-+  pyproject = true;
-+
-+  postInstall = ''
-+    mv $out/bin/{decode-config.py,tasmota-decode-config}
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Backup/restore and decode configuration tool for Tasmota";
-+    changelog = "https://github.com/tasmota/decode-config/releases/tag/${finalAttrs.src.tag}";
-+    homepage = "https://github.com/tasmota/decode-config";
-+    license = lib.licenses.lgpl3;
-+    mainProgram = "tasmota-decode-config";
-+    maintainers = with lib.maintainers; [ diogotcorreia ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+
+Command: `nixpkgs-review pr 605669`
+Commit: [`1295e07f71430f01ad8e3df7d5a6504b51cbf404`](https://github.com/NixOS/nixpkgs/commit/1295e07f71430f01ad8e3df7d5a6504b51cbf404) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1295e07f71430f01ad8e3df7d5a6504b51cbf404..pull/605669/head))
+Merge: [`dd28d625110f5a60894e65844cc6cfdb40c9554f`](https://github.com/NixOS/nixpkgs/commit/dd28d625110f5a60894e65844cc6cfdb40c9554f)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/50899201782/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- vscode-extensions.anthropic.claude-code
+- claude-code
+- claude-agent-acp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- vscode-extensions.anthropic.claude-code
+- claude-code
+- claude-agent-acp
