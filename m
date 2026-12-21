@@ -1,10 +1,12 @@
-From: "kpbaks" <kpbaks@users.noreply.github.com>
+From: "kpbaks" <kristoffer.pbs@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dollarlint: init at 0.1.29
-Date: Mon, 21 Dec 2026 21:52:27 +0000
-Message-ID: <605732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dollarlint: init at 0.1.29
+Date: Mon, 21 Dec 2026 21:52:28 +0000
+Message-ID: <605732.patch.fa6d3c0fec85@nixpkgs.nixlore.dev>
+In-Reply-To: <605732@nixpkgs.nixlore.dev>
+References: <605732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605732/commits/fa6d3c0fec8550a0b33ba793801c587759db36a8
 X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,88 @@ Content-Transfer-Encoding: 8bit
 https://github.com/dollarlint/dollarlint
 
 Assisted-by: nix-init
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605732
-base-commit: 8cba1c4d15a780a82fe2af103cc22383794ab05a
+ pkgs/by-name/do/dollarlint/package.nix | 74 ++++++++++++++++++++++++++
+ 1 file changed, 74 insertions(+)
+ create mode 100644 pkgs/by-name/do/dollarlint/package.nix
+
+diff --git a/pkgs/by-name/do/dollarlint/package.nix b/pkgs/by-name/do/dollarlint/package.nix
+new file mode 100644
+index 000000000000..adf4d07b6edc
+--- /dev/null
++++ b/pkgs/by-name/do/dollarlint/package.nix
+@@ -0,0 +1,74 @@
++{
++  lib,
++  stdenv,
++  buildGoModule,
++  fetchFromGitHub,
++  versionCheckHook,
++  installShellFiles,
++  nix-update-script,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "dollarlint";
++  version = "0.1.29";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "dollarlint";
++    repo = "dollarlint";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-tpCYZB500ErWqANlRIDqSo+ShR5tIdNeS2McF+If6Go=";
++  };
++
++  vendorHash = "sha256-NFg4qkr0/jrwotK+QAj1Zr2onYZDMqcENvg47GCL4jc=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=github.com/dollarlint/dollarlint/internal/cli.version=${finalAttrs.version}"
++  ];
++
++  checkFlags =
++    let
++      testsToIgnore = [
++        # Test hardcoded to assert that the version variable equals it's default value "dev"
++        # https://github.com/dollarlint/dollarlint/blob/f99f37779a6663ae3ff820f5d2e026814803cbc3/internal/cli/cli_test.go#L715
++        "TestHelpAndVersionCommands"
++        # Issues HTTP request to https://json-schema.org/draft/2020-12/schema
++        "TestLintEndToEndWithIgnoresAndAssociations"
++        "TestSourceMapJSONPositions"
++        "TestLintBranchErrorsOutputMode"
++
++      ];
++      testsToIgnorePattern = "^(${builtins.concatStringsSep "|" testsToIgnore})$";
++    in
++    [
++      "-skip=${testsToIgnorePattern}"
++    ];
++
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd dollarlint \
++        --bash <("$out/bin/dollarlint" completion bash) \
++        --fish <("$out/bin/dollarlint" completion fish) \
++        --zsh <("$out/bin/dollarlint" completion zsh)
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Schema validation for every JSON, YAML, & TOML file you've got";
++    homepage = "https://dollarlint.dev/";
++    downloadPage = "https://github.com/dollarlint/dollarlint";
++    changelog = "https://github.com/dollarlint/dollarlint/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ kpbaks ];
++    mainProgram = "dollarlint";
++  };
++})
