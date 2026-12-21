@@ -1,15 +1,17 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kor: 0.7.2 -> 0.8.0
-Date: Mon, 21 Dec 2026 16:19:44 +0000
-Message-ID: <605603.patch.65dd63f92bd6@nixpkgs.nixlore.dev>
-In-Reply-To: <605603@nixpkgs.nixlore.dev>
-References: <605603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hubble: 1.20.5 -> 1.20.6
+Date: Mon, 21 Dec 2026 16:19:43 +0000
+Message-ID: <605572.r6444170481@nixpkgs.nixlore.dev>
+In-Reply-To: <605572@nixpkgs.nixlore.dev>
+References: <605572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605603/commits/65dd63f92bd6e2eb93cabb5e0006a1c58c61a7e0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605572#pullrequestreview-6444170481
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 65dd63f92bd6e2eb93cabb5e0006a1c58c61a7e0 is not available, so this message has no patch.]
+Approved.
+
+Reviewed-by: FKouhai <FKouhai@users.noreply.github.com>
