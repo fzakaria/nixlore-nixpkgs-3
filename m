@@ -1,67 +1,35 @@
-From: "KakatkarAkshay" <KakatkarAkshay@users.noreply.github.com>
+From: "Akshay Kakatkar" <me@kakatkarakshay.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/netbird: keep routing policy rules under systemd-networkd
-Date: Mon, 21 Dec 2026 19:33:49 +0000
-Message-ID: <605664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/netbird: keep routing policy rules under systemd-networkd
+Date: Mon, 21 Dec 2026 19:33:50 +0000
+Message-ID: <605664.patch.567cb0f9d1ad@nixpkgs.nixlore.dev>
+In-Reply-To: <605664@nixpkgs.nixlore.dev>
+References: <605664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605664/commits/567cb0f9d1ad97571ca42bcee6ea25769008bccf
 X-GitHub-Login: KakatkarAkshay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream `netbird service install` (`client/cmd/service_installer.go`):
-
-```go
-	networkdConfFile    = "/etc/systemd/networkd.conf.d/99-netbird.conf"
-	networkdConfContent = `# Created by NetBird to prevent systemd-networkd from removing
-# routes and policy rules managed by NetBird.
-
-[Network]
-ManageForeignRoutes=no
-ManageForeignRoutingPolicyRules=no
-`
-```
-
-- netbirdio/netbird#4578
-- `nixos/modules/services/networking/wg-quick.nix`
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605664
-base-commit: 12993481cdf87dc25355bc1bd7a853355e0fc297
+ nixos/modules/services/networking/netbird.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/nixos/modules/services/networking/netbird.nix b/nixos/modules/services/networking/netbird.nix
+index 1142a216ed4f..e53e2b27bdce 100644
+--- a/nixos/modules/services/networking/netbird.nix
++++ b/nixos/modules/services/networking/netbird.nix
+@@ -571,6 +571,11 @@ in
+         )
+       );
+ 
++      # Prevent networkd from clearing NetBird's routing policy rules, as `netbird service install` does.
++      systemd.network.config.networkConfig = mkIf config.networking.useNetworkd {
++        ManageForeignRoutingPolicyRules = mkDefault false;
++      };
++
+       environment.etc = toClientAttrs (
+         client:
+         nameValuePair "${client.dir.baseName}/config.d/50-nixos.json" {
