@@ -1,30 +1,19 @@
 From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dnscrypt-proxy: 2.1.20 -> 2.1.22
-Date: Mon, 21 Dec 2026 02:29:47 +0000
-Message-ID: <593341.c7899642023@nixpkgs.nixlore.dev>
-In-Reply-To: <593341@nixpkgs.nixlore.dev>
-References: <593341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: add initialHashedPasswordFile option
+Date: Mon, 21 Dec 2026 02:29:48 +0000
+Message-ID: <359104.c7899642191@nixpkgs.nixlore.dev>
+In-Reply-To: <359104@nixpkgs.nixlore.dev>
+References: <359104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593341#issuecomment-7899642023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359104#issuecomment-7899642191
 X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> It would be nice to have the `initialHashedPasswordFile` option when defining a user.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d49f4ae`](https://github.com/Defelo/nixpkgs-review-gha/commit/d49f4ae44b34ba16ee23755e6a88da67478d5c38))
+My understanding based on the documentation of the option is that `hashedPasswordFile` essentially functions as `initalHashedPasswordFile` when using `mutableUsers = true`. With impermanence, I think you just need to persist the correct file for changes not to be overrode when updating the system.
 
-Command: `nixpkgs-review pr 593341`
-Commit: [`16f525f7a24f633fb315417723681069d3edb8aa`](https://github.com/NixOS/nixpkgs/commit/16f525f7a24f633fb315417723681069d3edb8aa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/16f525f7a24f633fb315417723681069d3edb8aa..pull/593341/head))
-Merge: [`b7e6e15d8e697932a8f3e1d74e1bb42620bb7398`](https://github.com/NixOS/nixpkgs/commit/b7e6e15d8e697932a8f3e1d74e1bb42620bb7398)
-
-Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/50714027185/attempts/1
-
----
-### `aarch64-darwin` (sandbox = false)
-
-  :white_check_mark: 1 package built:
-
-- dnscrypt-proxy
+https://github.com/NixOS/nixpkgs/blob/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6/nixos/modules/config/users-groups.nix#L101-L106
