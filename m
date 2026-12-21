@@ -1,20 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] ocamlPackages.*: prepare to enable structuredAttrs for builders
-Date: Sat, 19 Dec 2026 22:58:06 +0000
-Message-ID: <604836.r6426902902@nixpkgs.nixlore.dev>
-In-Reply-To: <604836@nixpkgs.nixlore.dev>
-References: <604836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] pcloud: 2.3.1 -> 2.4.0
+Date: Mon, 21 Dec 2026 12:58:03 +0000
+Message-ID: <605496.c7912746960@nixpkgs.nixlore.dev>
+In-Reply-To: <605496@nixpkgs.nixlore.dev>
+References: <605496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604836#pullrequestreview-6426902902
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605496#issuecomment-7912746960
+X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219225806.2MVAX8K8Lh9gJH8kxsxgf3O1xxKqqwvN0A8rN33vI6A@z>
 
-Changes requested.
-
-The PR's base branch is set to `master`, but this PR causes 2989 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Ah, well. That makes sense. I'm not a maintainer on 26.11 *yet*.
