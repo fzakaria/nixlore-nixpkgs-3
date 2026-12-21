@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiopulse: 0.5.3 -> 0.6.0
-Date: Mon, 21 Dec 2026 18:28:29 +0000
-Message-ID: <605639.patch.e12cf082a10e@nixpkgs.nixlore.dev>
-In-Reply-To: <605639@nixpkgs.nixlore.dev>
-References: <605639@nixpkgs.nixlore.dev>
+Subject: Re: `steam`: Steam doesn't work with gamemode
+Date: Mon, 21 Dec 2026 18:28:36 +0000
+Message-ID: <389142.c7922404911@nixpkgs.nixlore.dev>
+In-Reply-To: <389142@nixpkgs.nixlore.dev>
+References: <389142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605639/commits/e12cf082a10ebc29a81e858411b5362a31611e56
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389142#issuecomment-7922404911
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiopulse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aiopulse/default.nix b/pkgs/development/python-modules/aiopulse/default.nix
-index e12ee2cd2ee0..1fd230cc3761 100644
---- a/pkgs/development/python-modules/aiopulse/default.nix
-+++ b/pkgs/development/python-modules/aiopulse/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "aiopulse";
--  version = "0.5.3";
-+  version = "0.6.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-acUcJM5ghUKezpYTncDADQTZa6NMyteG6Yu7GFPbuLs=";
-+    hash = "sha256-sFgPMpQqND16c2imrvqP5DMvKZPFuurLAVSGWm2b+z4=";
-   };
- 
-   build-system = [ hatchling ];
+Resolved by https://github.com/NixOS/nixpkgs/pull/605087
