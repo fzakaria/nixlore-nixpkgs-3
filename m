@@ -1,77 +1,52 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pack: 0.40.10 -> 0.41.0
-Date: Thu, 26 Nov 2026 04:40:14 +0000
-Message-ID: <592747.c7182798974@nixpkgs.nixlore.dev>
-In-Reply-To: <592747@nixpkgs.nixlore.dev>
-References: <592747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dokieli: 0-unstable-2026-12-19 -> 0-unstable-2026-12-26
+Date: Mon, 21 Dec 2026 13:17:24 +0000
+Message-ID: <605528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592747#issuecomment-7182798974
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605528
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261126044014.IpLCQ1_sTXE37dNxgngTEHrrM7j06KGvo6fp4hGJzuk@z>
+Message-ID: <20261221131724.Qnsgfv-1QBjoqDL-oxsoSO6A6170DsfIenjy6TX8hXs@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Support the change made in https://github.com/dokieli/dokieli/commit/a1bcffc67eeb36ded29e8e250ac562966c2c15c9
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+## Things done
 
-Command: `nixpkgs-review pr 592747`
-Commit: [`540468b3d12cb1114275121172946d502ef85d34`](https://github.com/NixOS/nixpkgs/commit/540468b3d12cb1114275121172946d502ef85d34) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/540468b3d12cb1114275121172946d502ef85d34..pull/592747/head))
-Merge: [`7d99162e7c8facdd8791aee72677e835cba66755`](https://github.com/NixOS/nixpkgs/commit/7d99162e7c8facdd8791aee72677e835cba66755)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45755123498/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/cldr6pzqj65and8kymr05nm78a3b8yjg-pack-0.40.11
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/dxra2d5f88j3idm73vy602892hn8yjrk-pack-0.40.11
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/pl1mzpp0yj64kcdg7v3firvslkddga39-pack-0.40.11
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pack
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pack
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- pack
+GitHub: https://github.com/NixOS/nixpkgs/pull/605528
+base-commit: aaeb0082723400fe86753c43f30bd26b4cbde9a2
