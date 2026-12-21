@@ -1,53 +1,15 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] quantum-espresso: enable strictDeps and structuredAttrs
-Date: Mon, 21 Dec 2026 14:03:40 +0000
-Message-ID: <605556.patch.e397173faa31@nixpkgs.nixlore.dev>
-In-Reply-To: <605556@nixpkgs.nixlore.dev>
-References: <605556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] postsrsd: 2.4.1 -> 2.4.2
+Date: Mon, 21 Dec 2026 14:03:41 +0000
+Message-ID: <605548.merged.1797861821@nixpkgs.nixlore.dev>
+In-Reply-To: <605548@nixpkgs.nixlore.dev>
+References: <605548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605556/commits/e397173faa31d2b2066ae1ad6a7e170494d89eff
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605548
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: T3 Code (Claude Opus 5.5)
----
- pkgs/by-name/qu/quantum-espresso/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/qu/quantum-espresso/package.nix b/pkgs/by-name/qu/quantum-espresso/package.nix
-index 29274771c505..442646b83899 100644
---- a/pkgs/by-name/qu/quantum-espresso/package.nix
-+++ b/pkgs/by-name/qu/quantum-espresso/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitLab,
-   fetchFromGitHub,
-+  bashNonInteractive,
-   git,
-   cmake,
-   gfortran,
-@@ -94,14 +95,20 @@ stdenv.mkDerivation rec {
- 
-   passthru = { inherit mpi; };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [
-     cmake
-     gfortran
-     git
-     pkg-config
--  ];
-+  ]
-+  # MPI compiler wrappers for FindMPI
-+  ++ lib.optional enableMpi mpi;
- 
-   buildInputs = [
-+    bashNonInteractive # Shebangs of the PWgui scripts
-     fftw
-     blas
-     lapack
+Merged into release-26.11 as d8937b368f03cf02f3fda28f2cf207848c4f60db.
