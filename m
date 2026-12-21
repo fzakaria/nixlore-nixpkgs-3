@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sarunint" <sarunint@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tlog: init at 15; nixos/tlog: init module
+Subject: Re: muse-sounds-manager: hash mismatch in fixed-output derivation
 Date: Mon, 21 Dec 2026 11:17:51 +0000
-Message-ID: <571777.c7910291938@nixpkgs.nixlore.dev>
-In-Reply-To: <571777@nixpkgs.nixlore.dev>
-References: <571777@nixpkgs.nixlore.dev>
+Message-ID: <582267.c7910291876@nixpkgs.nixlore.dev>
+In-Reply-To: <582267@nixpkgs.nixlore.dev>
+References: <582267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571777#issuecomment-7910291938
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/582267#issuecomment-7910291876
+X-GitHub-Login: sarunint
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Yeah, sorry this issue flew under my radar.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3606
+The derivation in 26.05 is outdated. (Yes, I simply forgot to backport it.) Now that 26.05 is EOL, I suggest you use 26.11, which I have already backported the latest version.
