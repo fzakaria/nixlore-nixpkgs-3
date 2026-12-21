@@ -1,103 +1,59 @@
-From: "EvilBoi123" <muhammadalif3003@gmail.com>
+From: "huaxel" <huaxel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/jay: init modules and myself as maintainers list
-Date: Thu, 10 Dec 2026 05:23:39 +0000
-Message-ID: <600167.patch.6df15f5b1e1f@nixpkgs.nixlore.dev>
-In-Reply-To: <600167@nixpkgs.nixlore.dev>
-References: <600167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trufflehog: only inject --no-update in wrapper when absent
+Date: Mon, 21 Dec 2026 13:46:15 +0000
+Message-ID: <605546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600167/commits/6df15f5b1e1f3c38748da2c1d882b9ff20a0ccd1
-X-GitHub-Login: EvilBoi123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605546
+X-GitHub-Login: huaxel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix        |  6 ++++
- nixos/modules/module-list.nix          |  1 +
- nixos/modules/programs/wayland/jay.nix | 47 ++++++++++++++++++++++++++
- 3 files changed, 54 insertions(+)
- create mode 100644 nixos/modules/programs/wayland/jay.nix
+Fixes #597907.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 99f8a922ea91..f233ad6fbf8f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9235,6 +9235,12 @@
-     githubId = 159288204;
-     name = "evey";
-   };
-+  evilboi123 = {
-+    name = "Alif Husaini";
-+    github = "EvilBoi123";
-+    githubId = 102599991;
-+    email = "muhammadalif3003@gmail.com";
-+  };
-   evilbulgarian = {
-     email = "vladi@aresgate.net";
-     github = "evilbulgarian";
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 8640bb985aac..a5ba1158d4b2 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -376,6 +376,7 @@
-   ./programs/wayland/hyprland.nix
-   ./programs/wayland/hyprlock.nix
-   ./programs/wayland/ironbar.nix
-+  ./programs/wayland/jay.nix
-   ./programs/wayland/kanshi.nix
-   ./programs/wayland/labwc.nix
-   ./programs/wayland/mango.nix
-diff --git a/nixos/modules/programs/wayland/jay.nix b/nixos/modules/programs/wayland/jay.nix
-new file mode 100644
-index 000000000000..2b286cea3471
---- /dev/null
-+++ b/nixos/modules/programs/wayland/jay.nix
-@@ -0,0 +1,47 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+let
-+  cfg = config.programs.jay;
-+in
-+{
-+  options.programs.jay = {
-+    enable = lib.mkEnableOption "Jay, a Wayland compositor";
-+
-+    package = lib.mkPackageOption pkgs "jay" { };
-+  };
-+
-+  config = lib.mkIf cfg.enable (
-+    lib.mkMerge [
-+      {
-+        environment.systemPackages = [
-+          cfg.package
-+        ];
-+
-+        services.displayManager = {
-+          sessionPackages = [ cfg.package ];
-+          defaultSession = lib.mkDefault "jay";
-+        };
-+
-+        xdg.portal = {
-+          enable = lib.mkDefault true;
-+          extraPortals = [ cfg.package ];
-+          configPackages = [ cfg.package ];
-+        };
-+      }
-+
-+      (import ./wayland-session.nix {
-+        inherit lib pkgs;
-+        enableWlrPortal = false;
-+        enableXWayland = true;
-+      })
-+    ]
-+  );
-+
-+  meta.maintainers = with lib.maintainers; [
-+    evilboi123
-+  ];
-+}
+Replaces `--add-flags --no-update` with a `makeWrapper --run` hook (per `@sarcasticadmin` in #598500) that prepends `--no-update` only when neither `--no-update` nor `--no-no-update` appears before `--`, avoiding `kingpin`'s duplicate-flag error while keeping `overseer` self-updates disabled. Extends `postInstallCheck` to cover default, pre-subcommand, and post-subcommand invocations.
+
+Keeping the wrapper rather than dropping it: `3.100.2`'s `overseer` v1.2.9 no longer aborts on an unwritable binary, but with the fetcher enabled every run still copies the 125 MB binary into `$TMPDIR` on cross-filesystem stores and logs a non-JSON `[updater parent]` line to stderr.
+
+Tested with `nix-build -A trufflehog --no-out-link` (`x86_64-linux`), `nixfmt --check`, and manual read-only `/nix/store` runs (clean stderr and `$TMPDIR`), including the issue's reproducer with `--no-update` both before and after the subcommand.
+
+This PR was drafted with AI assistance (Mistral Vibe, DeepSeek V4.1 Flash) and reviewed and verified by me.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605546
+base-commit: bde4ab8ff2078ef5c5c97ad3aedab5b5c49e8c97
