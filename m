@@ -1,51 +1,51 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] bb, diod, masscan, pdns-recursor and 3 more: enable strictDeps and structuredAttrs
-Date: Mon, 21 Dec 2026 13:18:47 +0000
-Message-ID: <605529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] bb: enable strictDeps and structuredAttrs
+Date: Mon, 21 Dec 2026 13:18:48 +0000
+Message-ID: <605529.patch.fb2ae1756997@nixpkgs.nixlore.dev>
+In-Reply-To: <605529@nixpkgs.nixlore.dev>
+References: <605529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605529/commits/fb2ae1756997141bdf703ebcdcb58e8de6c88be2
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes #601013.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: T3 Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605529
-base-commit: 537e4f88009495271aeac2009473f51193d65808
+ pkgs/by-name/bb/bb/package.nix | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/bb/bb/package.nix b/pkgs/by-name/bb/bb/package.nix
+index d33c18283af6..a7028338f28e 100644
+--- a/pkgs/by-name/bb/bb/package.nix
++++ b/pkgs/by-name/bb/bb/package.nix
+@@ -25,7 +25,14 @@ stdenv.mkDerivation (finalAttrs: {
+     ./included-files-updates.diff
+   ];
+ 
+-  nativeBuildInputs = [ autoreconfHook ];
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    autoreconfHook
++    aalib # AM_PATH_AALIB
++    libmikmod # AM_PATH_LIBMIKMOD
++  ];
+ 
+   buildInputs = [
+     aalib
+@@ -36,6 +43,11 @@ stdenv.mkDerivation (finalAttrs: {
+     libx11
+   ];
+ 
++  configureFlags = [
++    "AALIB_CONFIG=${lib.getExe' (lib.getDev aalib) "aalib-config"}"
++    "LIBMIKMOD_CONFIG=${lib.getExe' (lib.getDev libmikmod) "libmikmod-config"}"
++  ];
++
+   # regparm attribute is not supported by clang
+   postPatch = lib.optionalString stdenv.cc.isClang ''
+     substituteInPlace config.h \
