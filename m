@@ -1,58 +1,28 @@
 From: "mourogurt" <mourogurt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdePackages.qodeassist-plugin: remove unmaintained package
-Date: Mon, 21 Dec 2026 13:29:38 +0000
-Message-ID: <605537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.qodeassist-plugin: remove unmaintained package
+Date: Mon, 21 Dec 2026 13:39:41 +0000
+Message-ID: <605537.c7913912731@nixpkgs.nixlore.dev>
+In-Reply-To: <605537@nixpkgs.nixlore.dev>
+References: <605537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605537#issuecomment-7913912731
 X-GitHub-Login: mourogurt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221132938.NXA49RJ3ZXSDSoRI3IC9i-nsRlmX-Bn0OzUaflXl_JY@z>
 
-Remove `kdePackages.qodeassist-plugin` because upstream is archived and unmaintained.
+## `nixpkgs-review` result
 
-The [upstream README](https://github.com/Palm1r/QodeAssist#qodeassist--ai-coding-assistant-for-qt-creator) states the author's reason:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> I am shutting down the QodeAssist project completely and archiving it, because my copyright notices were removed without my knowledge or permission. All relevant evidence has been preserved.
-
-Automation disclosure: The commit was prepared with DeepSeek Harness (kimi-coding/k3.1-pro); PR's summary was written by me.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Command: `nixpkgs-review pr 605537`
+Commit: `d05982e8c16476c33af251dd00b3092a462e3581`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605537
-base-commit: 537e4f88009495271aeac2009473f51193d65808
+### `x86_64-linux`
+
+  ⏩ 2 packages present in ofBorg's evaluation, but not found in the checkout:
+
+- kdePackages.qodeassist-plugin
+- qt6Packages.qodeassist-plugin
