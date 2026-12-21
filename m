@@ -1,54 +1,15 @@
 From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildFlutterApplication: do not clobber preFixup
-Date: Mon, 21 Dec 2026 10:55:19 +0000
-Message-ID: <605436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mandoc: enable strictDeps, __structuredAttrs, modernize
+Date: Mon, 21 Dec 2026 11:14:56 +0000
+Message-ID: <595440.merged.1797851696@nixpkgs.nixlore.dev>
+In-Reply-To: <595440@nixpkgs.nixlore.dev>
+References: <595440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595440
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221105519.Z7ZwHJd-nieXU1UkQ6sxzo-7h-rRKLUmPguEk0okYHE@z>
 
-Fixes https://github.com/NixOS/nixpkgs/issues/605122 : `gopeed` no longer complains about a missing runtime.
-
-Followup to https://github.com/NixOS/nixpkgs/pull/562933 (https://github.com/NixOS/nixpkgs/pull/562933/changes/3650b5b0e86734bd72216a1c610798ddef06ab53).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/605436
-base-commit: c356f4ba3837fbafdea63992fda51c7be8ee8117
+Merged into staging as 4d32f0bd818a55da1b152a9875fd6c6f2d3bac9e.
