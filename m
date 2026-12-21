@@ -1,16 +1,18 @@
-From: "crimeminister" <crimeminister@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] eca: init at 0.173.1
-Date: Mon, 21 Dec 2026 05:00:18 +0000
-Message-ID: <479537.c7902102958@nixpkgs.nixlore.dev>
+Date: Mon, 21 Dec 2026 12:12:29 +0000
+Message-ID: <479537.r6439889751@nixpkgs.nixlore.dev>
 In-Reply-To: <479537@nixpkgs.nixlore.dev>
 References: <479537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479537#issuecomment-7902102958
-X-GitHub-Login: crimeminister
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479537#pullrequestreview-6439889751
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221050018.twH2_dtlNvWCdbnDu3gcagaFCCKn2QxetgaQs8LYogw@z>
+Message-ID: <20261221121229.V2d9UdvXw2j2iArpCAV8P9dkYa0SmH-fPEOIDhOSwsI@z>
 
-@SuperSandro2000 Just a friendly nudge in case you have a moment to take a fresh look at this PR, please.
+Changes requested.
+
+Please squash the commits
