@@ -1,23 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/paperless: restrict network access to Gotenberg & Tika
-Date: Mon, 21 Dec 2026 02:08:50 +0000
-Message-ID: <605296.rc4996296082@nixpkgs.nixlore.dev>
-In-Reply-To: <605296.patch.8d6319993faf@nixpkgs.nixlore.dev>
-References: <605296@nixpkgs.nixlore.dev> <605296.patch.8d6319993faf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [nixos-26.11] mitmproxy: 12.3.1 -> 12.3.2
+Date: Mon, 21 Dec 2026 02:09:04 +0000
+Message-ID: <604396.merged.1797818944@nixpkgs.nixlore.dev>
+In-Reply-To: <604396@nixpkgs.nixlore.dev>
+References: <604396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605296#discussion_r4996296082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604396
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gotenberg.nix b/nixos/modules/services/misc/gotenberg.nix
-> @@ -255,6 +255,19 @@ in
->          default = [ ];
->          description = "Any extra command-line flags to pass to the Gotenberg service.";
->        };
-> +
-> +      restrictNetwork = mkOption {
-
-Gotenberg can be used together with chromium to convert web pages or mails to PDFs which is a substantial feature of it. It also has many other options to restrict how it uses internet, so this is more feature creep.
+Merged into staging-next-26.11 as b8f53be70f5a746bb92f37cc84f24f4c81f87181.
