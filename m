@@ -1,37 +1,31 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tecnoballz: store high scores in the data directory, fix saving settings
-Date: Mon, 21 Dec 2026 12:11:48 +0000
-Message-ID: <605486@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xrdp: ignore release candidate tags in updateScript
+Date: Mon, 21 Dec 2026 12:16:05 +0000
+Message-ID: <605488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605486
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605488
+X-GitHub-Login: ZeikoFr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221121148.k853bjC0qQk5cYx2sBtIpa0aXuj-H3mxdkCrmH8lxwA@z>
 
-High scores go to `$XDG_DATA_HOME/tlk-games/tecnoballz.hi`, or `~/.local/share/tlk-games/tecnoballz.hi` by default (before, with scores-in-config-dir.patch: `~/.config/tlk-games/tecnoballz.hi`).
+`gitUpdater` ranks `0.10.6.1-rc.1` above `0.10.6.1`, so nixpkgs-update kept proposing the rc (#537841, #543689, #591779, #596603). This ignores `rc` tags.
 
-Upstream's shared file (`/var/games/tecnoballz/tecnoballz.hi`) is still used when it can be opened for reading and writing, which is what setgid installs set up. nixpkgs doesn't install that file, so the per-user file is used.
+Tested by replaying the tag selection: the rc is now skipped.
 
-Missing parent folders of the config and data folders are now created. Before, without an existing `~/.config`, the game never saved its settings `"opendir() was failed"`. This bug was already in upstream's code. Reproduced with an empty home folder on x86_64-linux.
-
-Follow up PR after fgaz suggestion on https://github.com/NixOS/nixpkgs/pull/597884.
-
-Assisted-by: Claude Code (claude-opus-5-5)
-
+cc @chvp
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -56,5 +50,5 @@ Assisted-by: Claude Code (claude-opus-5-5)
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605486
+GitHub: https://github.com/NixOS/nixpkgs/pull/605488
 base-commit: bfa16c535bd93bec20d41c97927ef1eac8790a43
