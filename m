@@ -1,34 +1,30 @@
-From: "ameertaweel" <ameertaweel@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diylc: 6.12.0 -> 6.13.0
-Date: Mon, 21 Dec 2026 21:42:14 +0000
-Message-ID: <603901.r6449114725@nixpkgs.nixlore.dev>
-In-Reply-To: <603901@nixpkgs.nixlore.dev>
-References: <603901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faugus-launcher: 2.6.5 -> 2.6.6
+Date: Mon, 21 Dec 2026 21:42:37 +0000
+Message-ID: <605695.c7927555334@nixpkgs.nixlore.dev>
+In-Reply-To: <605695@nixpkgs.nixlore.dev>
+References: <605695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603901#pullrequestreview-6449114725
-X-GitHub-Login: ameertaweel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605695#issuecomment-7927555334
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@RoGreat wants to merge this PR.
 
-LGTM
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: RoGreat is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: RoGreat is a maintainer of all touched packages on the master branch.
 
-Checked the following:
-
-- Commit message follows the rules.
-- The upstream changes are checked (changelog or compare link).
-- License still matches the upstream license.
-- The package builds on `x86_64-linux`.
-  ```bash
-  nix-build -A diylc https://github.com/r-ryantm/nixpkgs/archive/7e965e4e369b027ef62fcfff5abb247c9f73e71b.tar.gz
-  ````
-- The binary runs.
-  ```bash
-  ./result/bin/diylc
-  ```
-https://github.com/user-attachments/assets/a68ecda0-648e-4108-8e77-0a18113722a4
-
-Reviewed-by: ameertaweel <ameertaweel@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
