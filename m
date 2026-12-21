@@ -1,26 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] linux/kernel: port make config driver from Perl to Python
-Date: Mon, 21 Dec 2026 23:12:31 +0000
-Message-ID: <605757.r6450198820@nixpkgs.nixlore.dev>
-In-Reply-To: <605757@nixpkgs.nixlore.dev>
-References: <605757@nixpkgs.nixlore.dev>
+Subject: Re: ice-bar: uncloseable update prompt at startup
+Date: Mon, 21 Dec 2026 23:13:17 +0000
+Message-ID: <516554.c7929892054@nixpkgs.nixlore.dev>
+In-Reply-To: <516554@nixpkgs.nixlore.dev>
+References: <516554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605757#pullrequestreview-6450198820
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516554#issuecomment-7929892054
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+I'm currently traveling, but from a quick glance, this looks like an upstream Ice issue, _possibly_ related to macOS Tahoe
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+We should probably disable automatic update checks in the nix package anyway
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+I'll get a fix in when I can. In the meantime, a quick workaround should be to quit Ice, run, and reopen it:
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+```sh
+defaults write com.jordanbaird.Ice SUEnableAutomaticChecks -bool false
+```
+
+Some related upstream issues:
+ https://github.com/jordanbaird/Ice/issues/681
+ https://github.com/jordanbaird/Ice/issues/699
+ https://github.com/jordanbaird/Ice/issues/837
