@@ -1,53 +1,38 @@
-From: "Polyfloyd" <floyd@polyfloyd.nl>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] memcached: 1.6.45 -> 1.6.47 (#603691)
-Date: Mon, 21 Dec 2026 06:14:24 +0000
-Message-ID: <605356.patch.04bc71ac141a@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] python3Packages.grpcio: 1.86.0 -> 1.86.1
+Date: Mon, 21 Dec 2026 06:14:25 +0000
+Message-ID: <605356.patch.e8b1aed995cd@nixpkgs.nixlore.dev>
 In-Reply-To: <605356@nixpkgs.nixlore.dev>
 References: <605356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605356/commits/04bc71ac141abac53a840cc40c545624da85dbff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605356/commits/e8b1aed995cdf4044a70ac1ee72538655ca535b8
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+Changelog: https://github.com/grpc/grpc/releases/tag/v1.86.1
 ---
- pkgs/by-name/me/memcached/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/grpcio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/me/memcached/package.nix b/pkgs/by-name/me/memcached/package.nix
-index f9350f9874d3..a9d895dc01cc 100644
---- a/pkgs/by-name/me/memcached/package.nix
-+++ b/pkgs/by-name/me/memcached/package.nix
-@@ -2,24 +2,27 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  pkg-config,
-   cyrus_sasl,
-   libevent,
-   nixosTests,
- }:
+diff --git a/pkgs/development/python-modules/grpcio/default.nix b/pkgs/development/python-modules/grpcio/default.nix
+index 36acce724ea9..770969e5a84a 100644
+--- a/pkgs/development/python-modules/grpcio/default.nix
++++ b/pkgs/development/python-modules/grpcio/default.nix
+@@ -20,12 +20,12 @@
+ # nixpkgs-update: no auto update
+ buildPythonPackage rec {
+   pname = "grpcio";
+-  version = "1.86.0";
++  version = "1.86.1";
+   pyproject = true;
  
- stdenv.mkDerivation (finalAttrs: {
--  version = "1.6.45";
-+  version = "1.6.47";
-   pname = "memcached";
- 
-   src = fetchurl {
-     url = "https://memcached.org/files/memcached-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-02LGTm2NUocVNQHqv3yFtKdhQy+/U/XXsIXQuxZTwd0=";
-+    sha256 = "sha256-Go7PQjtSgUf4+3oe82Io4J5wXKWPj4qi78CefUO1sT4=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-Kr/w2fxN3xi5zFrZxkZAZerdgWbb91LKgyH2mTIXOXU=";
++    hash = "sha256-RkWOtuseElUvFP1u8tacqxgpgoByVT1B/rC6TsASjOg=";
    };
  
-   configureFlags = [
-     "ac_cv_c_endian=${if stdenv.hostPlatform.isBigEndian then "big" else "little"}"
-   ];
- 
-+  nativeBuildInputs = [ pkg-config ];
-+
-   buildInputs = [
-     cyrus_sasl
-     libevent
+   postPatch = ''
