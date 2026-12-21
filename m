@@ -1,78 +1,37 @@
-From: "Victor Payno" <vpayno.oss@gmail.com>
+From: "vpayno" <vpayno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.akvcam: install module through modules_install
-Date: Fri, 18 Dec 2026 16:50:22 +0000
-Message-ID: <604303.patch.79a7767d61f2@nixpkgs.nixlore.dev>
-In-Reply-To: <604303@nixpkgs.nixlore.dev>
-References: <604303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.qc71_laptop: install module through modules_install
+Date: Mon, 21 Dec 2026 03:14:38 +0000
+Message-ID: <588440.c7900369000@nixpkgs.nixlore.dev>
+In-Reply-To: <588440@nixpkgs.nixlore.dev>
+References: <588440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604303/commits/79a7767d61f26c2aec23324ce562a17f6824fc6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588440#issuecomment-7900369000
 X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/akvcam/default.nix | 31 ++++++++++++++++-------
- 1 file changed, 22 insertions(+), 9 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/linux/akvcam/default.nix b/pkgs/os-specific/linux/akvcam/default.nix
-index 61b2649cd718..d034b94ca997 100644
---- a/pkgs/os-specific/linux/akvcam/default.nix
-+++ b/pkgs/os-specific/linux/akvcam/default.nix
-@@ -6,28 +6,41 @@
-   kernelModuleMakeFlags,
- }:
- 
--stdenv.mkDerivation rec {
-+let
-+  KDIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}";
-+in
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "akvcam";
-   version = "2.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "webcamoid";
-     repo = "akvcam";
--    rev = version;
-+    rev = finalAttrs.version;
-     sha256 = "sha256-HTST8M2o60mY8Yr4YewQ3wPYD+AWJYivyZFT7mUFpsw=";
-   };
--  sourceRoot = "${src.name}/src";
-+
-+  sourceRoot = "${finalAttrs.src.name}/src";
-+
-+  enableParallelBuilding = true;
- 
-   nativeBuildInputs = kernel.moduleBuildDependencies;
-+
-   makeFlags = kernelModuleMakeFlags ++ [
--    "KERNEL_DIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-+    "KERNEL_DIR=${KDIR}/build"
-+    "KVER=${kernel.modDirVersion}"
-+    "KDIR=${KDIR}"
-+    "INSTALL_MOD_PATH=${placeholder "out"}"
-+    "INSTALL_MOD_DIR=updates"
-   ];
- 
--  installPhase = ''
--    install -m644 -b -D akvcam.ko $out/lib/modules/${kernel.modDirVersion}/akvcam.ko
--  '';
-+  installTargets = [ "modules_install" ];
- 
--  enableParallelBuilding = true;
-+  installFlags = [
-+    "-C"
-+    "${KDIR}/build"
-+    "M=$(PWD)"
-+  ];
- 
-   meta = {
-     description = "Virtual camera driver for Linux";
-@@ -36,4 +49,4 @@ stdenv.mkDerivation rec {
-     platforms = lib.platforms.linux;
-     license = lib.licenses.gpl2Only;
-   };
--}
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 588440`
+Commit: `d7ae7781cc5ff2a40b2b9ed936bc8830196c82c9`
+
+---
+### `x86_64-linux`
+
+  ⏩ 1 package marked as broken and skipped:
+
+- linuxKernel.packages.linux_6_1.qc71_laptop
+
+  ✅ 7 packages built:
+
+- linuxKernel.packages.linux_6_12.qc71_laptop
+- linuxPackages.qc71_laptop (linuxKernel.packages.linux_6_18.qc71_laptop)
+- linuxKernel.packages.linux_6_6.qc71_laptop
+- linuxPackages_latest.qc71_laptop (linuxKernel.packages.linux_7_3.qc71_laptop)
+- linuxPackages_xanmod.qc71_laptop (linuxKernel.packages.linux_xanmod.qc71_laptop)
+- linuxPackages_xanmod_latest.qc71_laptop (linuxKernel.packages.linux_xanmod_latest.qc71_laptop, linuxPackages_xanmod_stable.qc71_laptop)
+- linuxPackages_zen.qc71_laptop (linuxKernel.packages.linux_zen.qc71_laptop)
