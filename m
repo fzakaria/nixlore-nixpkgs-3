@@ -1,15 +1,49 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_81/90]_nixos/wrappers:_Fix_build_for_systems_without_PIE?= =?utf-8?q?_support_(armv7l_32_=E2=80=A6?=
-Date: Mon, 21 Dec 2026 11:51:46 +0000
-Message-ID: <605470.patch.e063346517cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 82/90] nixos/wrappers: adopt
+Date: Mon, 21 Dec 2026 11:51:47 +0000
+Message-ID: <605470.patch.5f1cf7c1bd8b@nixpkgs.nixlore.dev>
 In-Reply-To: <605470@nixpkgs.nixlore.dev>
 References: <605470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605470/commits/e063346517cc5a515046c14131dcab65d6644e8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605470/commits/5f1cf7c1bd8bd7ca57b5db435caaa59e833fb106
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e063346517cc5a515046c14131dcab65d6644e8c is a merge and has no patch of its own.]
+Includes a ci/OWNERS entry as module maintainership
+does not create pings on changes to the C sources
+of wrappers. I hate wrappers, they need to be removed,
+but currently they are necessary and I probably
+have the most domain knowledge here.
+---
+ ci/OWNERS                                   | 1 +
+ nixos/modules/security/wrappers/default.nix | 2 ++
+ 2 files changed, 3 insertions(+)
+
+diff --git a/ci/OWNERS b/ci/OWNERS
+index b100ba85d843..bcb5dc54a892 100644
+--- a/ci/OWNERS
++++ b/ci/OWNERS
+@@ -119,6 +119,7 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @Artturin @Ericson2314 @lo
+ /nixos/modules/misc/ids.nix                           @R-VdP
+ /nixos/modules/system/activation/bootspec.nix         @grahamc @cole-h @raitobezarius
+ /nixos/modules/system/activation/bootspec.cue         @grahamc @cole-h @raitobezarius
++/nixos/modules/security/wrappers                      @GrimmTheShrimp
+ 
+ # NixOS Render Docs
+ /pkgs/by-name/ni/nixos-render-docs @GetPsyched @hsjobeki
+diff --git a/nixos/modules/security/wrappers/default.nix b/nixos/modules/security/wrappers/default.nix
+index e5a83dccd2c3..897e70559bc0 100644
+--- a/nixos/modules/security/wrappers/default.nix
++++ b/nixos/modules/security/wrappers/default.nix
+@@ -181,6 +181,8 @@ in
+     (lib.mkRemovedOptionModule [ "security" "setuidPrograms" ] "Use security.wrappers instead")
+   ];
+ 
++  meta.maintainers = with lib.maintainers; [ grimmauld ];
++
+   ###### interface
+ 
+   options = {
