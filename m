@@ -1,79 +1,148 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libreoffice-voikko: init at 5.0
-Date: Mon, 21 Dec 2026 17:02:59 +0000
-Message-ID: <605616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libreoffice-voikko: init at 5.0
+Date: Mon, 21 Dec 2026 17:03:00 +0000
+Message-ID: <605616.patch.ab4968a39346@nixpkgs.nixlore.dev>
+In-Reply-To: <605616@nixpkgs.nixlore.dev>
+References: <605616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605616/commits/ab4968a39346849ecf52fc1e3548dfcb1cc9bd0a
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Nixpkgs contains voikko-fi and libvoikko packages that provide free linguistic software and data for Finnish: https://voikko.puimula.org/
-
-This new package (libreoffice-voikko) is a Libreoffice extension so that Voikko can be used in Libreoffice spellchecking. There are no other Finnish language spellcheckers available for Libreoffice.
-
-GitHub page of this extension: https://github.com/voikko/libreoffice-voikko
-
-This nix package was created with the help of GPT-6 Luna in Zed editor. I couldn't have done this without its help. I have reviewed and tested the code to the best of my knowledge and skills.
-
-**Testing**
-
-You can test the extension as follows:
-
-From the Nixpkgs checkout, build the package:
-```sh
-nix-build -A libreoffice-voikko --out-link /tmp/libreoffice-voikko-result
-```
-For a test that won’t alter your normal LibreOffice profile, start LibreOffice with a temporary one:
-```sh
-mkdir -p /tmp/lo-voikko-profile
-libreoffice -env:UserInstallation=file:///tmp/lo-voikko-profile --writer
-```
-In that LibreOffice window:
-
-1. Open **Tools → Extensions**, choose **Add**, and select:
-   `/tmp/libreoffice-voikko-result/share/libreoffice-voikko/voikko.oxt`
-2. Restart LibreOffice if prompted.
-3. In Writer, set the text language **Tools → Language -> For All Text → Finnish** and enable **Tools → Automatic Spell Checking**.
-4. Try `kissa` and `kisssa`: the first should be accepted, while the second should be flagged, with `kissa` among the suggestions (right-click the flagged word).
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Zed (GPT-6 Luna)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605616
-base-commit: 4fbf1fd3dde0c91ced7f13d3243099c5cd40f965
+ .../by-name/li/libreoffice-voikko/package.nix | 122 ++++++++++++++++++
+ 1 file changed, 122 insertions(+)
+ create mode 100644 pkgs/by-name/li/libreoffice-voikko/package.nix
+
+diff --git a/pkgs/by-name/li/libreoffice-voikko/package.nix b/pkgs/by-name/li/libreoffice-voikko/package.nix
+new file mode 100644
+index 000000000000..e4a1f1bdbe62
+--- /dev/null
++++ b/pkgs/by-name/li/libreoffice-voikko/package.nix
+@@ -0,0 +1,122 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  libvoikko,
++  unzip,
++  voikko-fi,
++  zip,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "libreoffice-voikko";
++  version = "5.0";
++
++  src = fetchFromGitHub {
++    owner = "voikko";
++    repo = "libreoffice-voikko";
++    tag = "rel-${finalAttrs.version}";
++    hash = "sha256-KGkphGK3lxK45TJvyDKuEz+T0iCh3wbDkXuAmL9Tkec=";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [ zip ];
++
++  dontConfigure = true;
++
++  postPatch = ''
++    # The extension does `from libvoikko import Voikko`, but nixpkgs has no
++    # Python package for the binding. Bundle libvoikko.py (from the very same
++    # source as the libvoikko package, so the versions always match) into the
++    # extension, which is what upstream's STANDALONE_EXTENSION build mode is for.
++    install -m644 ${libvoikko.src}/libvoikko/python/libvoikko.py oxt/pythonpath/libvoikko.py
++    mkdir voikko  # directory the standalone mode scans for extra bundled files; intentionally empty
++
++    # NixOS has no global library path: load libvoikko by absolute path.
++    substituteInPlace oxt/pythonpath/libvoikko.py \
++      --replace-fail 'fileName = "libvoikko.so.1"' \
++                     'fileName = "${lib.getLib libvoikko}/lib/libvoikko.so.1"'
++
++    # Search the Nix-provided Finnish dictionary first. libvoikko still falls
++    # back to its own defaults afterwards ($VOIKKO_DICTIONARY_PATH, ~/.voikko,
++    # /etc/voikko), so users can add other languages there.
++    substituteInPlace oxt/pythonpath/VoikkoHandlePool.py \
++      --replace-fail 'return os.path.join(self.getInstallationPath(), "voikko")' \
++                     'return "${voikko-fi}/share/voikko-fi"'
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    # Stage the extension files in build/oxt (what `make oxt` does first)...
++    make extension-files STANDALONE_EXTENSION=1
++
++    # ...and zip them ourselves instead of via `make oxt`, with a sorted file
++    # list, normalised timestamps and no extra file attributes (-X), so that
++    # the .oxt is reproducible. (Don't pass ZIP=... to make: Info-ZIP reads
++    # $ZIP from the environment as default options and gets confused.)
++    find build/oxt -exec touch -h -d "@$SOURCE_DATE_EPOCH" {} +
++    (cd build/oxt && find . -type f | LC_ALL=C sort | zip -X -9 ../voikko.oxt -@)
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm644 build/voikko.oxt $out/share/libreoffice-voikko/voikko.oxt
++
++    # Also ship the unpacked extension. The .oxt is a compressed zip, so Nix
++    # cannot see the libvoikko/voikko-fi store paths inside it; the plain-text
++    # files here make them real runtime references (keeps them from being
++    # garbage collected while this package is installed).
++    cp -r --no-preserve=mode build/oxt $out/share/libreoffice-voikko/voikko
++
++    runHook postInstall
++  '';
++
++  nativeInstallCheckInputs = [ unzip ];
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    ext=$out/share/libreoffice-voikko/voikko
++    grep -qF '${lib.getLib libvoikko}/lib/libvoikko.so.1' $ext/pythonpath/libvoikko.py
++    grep -qF '${voikko-fi}/share/voikko-fi' $ext/pythonpath/VoikkoHandlePool.py
++    test -f $ext/META-INF/manifest.xml
++    test -f $ext/description.xml
++
++    oxt=$out/share/libreoffice-voikko/voikko.oxt
++    oxtContents=$(mktemp -d)
++    unzip -q "$oxt" -d "$oxtContents"
++    diff -r "$oxtContents" "$ext"
++
++    runHook postInstallCheck
++  '';
++
++  passthru.oxt = "${finalAttrs.finalPackage}/share/libreoffice-voikko/voikko.oxt";
++
++  meta = {
++    description = "Finnish spell checker, grammar checker and hyphenator extension for LibreOffice, based on Voikko";
++    longDescription = ''
++      A LibreOffice extension (`.oxt`) that uses libvoikko for spell checking,
++      grammar checking and hyphenation. Finnish is provided by `voikko-fi`.
++
++      The wrapped LibreOffice in nixpkgs cannot load extensions from the Nix
++      store by itself, so the extension has to be installed once per user, e.g.
++      with `unopkg add <this package>/share/libreoffice-voikko/voikko.oxt`
++      or through Tools > Extension Manager in LibreOffice.
++    '';
++    homepage = "https://voikko.puimula.org/";
++    changelog = "https://github.com/voikko/libreoffice-voikko/blob/rel-${finalAttrs.version}/ChangeLog";
++    license = with lib.licenses; [
++      mpl20
++      gpl3Plus
++    ];
++    maintainers = with lib.maintainers; [ jluttine ];
++    platforms = lib.platforms.linux;
++  };
++})
