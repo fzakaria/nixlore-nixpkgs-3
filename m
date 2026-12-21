@@ -1,87 +1,69 @@
-From: "Victor Payno" <vpayno.oss@gmail.com>
+From: "mfairley" <mfairley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.qc71_laptop: install module through modules_install
-Date: Sun, 15 Nov 2026 02:21:56 +0000
-Message-ID: <588440.patch.d7ae7781cc5f@nixpkgs.nixlore.dev>
-In-Reply-To: <588440@nixpkgs.nixlore.dev>
-References: <588440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scie-pants: init at 0.13.4
+Date: Mon, 21 Dec 2026 02:57:35 +0000
+Message-ID: <605323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588440/commits/d7ae7781cc5ff2a40b2b9ed936bc8830196c82c9
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605323
+X-GitHub-Login: mfairley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261221025735.T79Ybc7mR-SxD23MuWZnaZvxbnzjDo_mrDq2y8scImY@z>
 
-```text
-./result
-└── lib
-    └── modules
-        └── 6.18.63
-            └── extra
-                └── qc71_laptop.ko
-```
+Pants is a build system. This packages the launcher (scie-pants).
 
-```text
-./result
-└── lib
-    └── modules
-        └── 6.18.63
-            └── extra
-                ├── qc71_laptop.ko.cer
-                └── qc71_laptop.ko.xz
-```
+https://www.pantsbuild.org/
+https://github.com/pantsbuild/scie-pants/releases/tag/v0.13.4
+
+Two notes:
+
+1. Prebuilt `scie` binaries:
+   - The `scie-pants` Rust crate cannot run standalone: `src/main.rs` requires `SCIE` set by `scie-jump` and delegates Python/Pants bootstrapping to the assembled `scie` lift manifest (`scie-jump`, `ptex`, `tools.pex`), which upstream builds with `a-scie/lift` (`science`) via network downloads.
+   - Upstream publishes prebuilt static/signed binaries for `aarch64-darwin`, `aarch64-linux`, and `x86_64-linux` alongside `.sha256` checksum files, `sourceProvenance` is marked `[ binaryNativeCode ]`, and `installCheckPhase` verifies the executable and lift manifest offline via `SCIE=inspect` and `SCIE=list`.
+
+
+
+2. Unwrapped instead of `buildFHSEnv`:
+   - Follows the precedent of `bazelisk` for the bazel build system (we name this package `scie-pants`, it installs `pants`, and notes `programs.nix-ld.enable = true` for NixOS in `meta.longDescription`).
+   - Wrapping the default package in `buildFHSEnv` (`bwrap` user/mount namespaces) breaks in restricted container/CI environments and can interfere with host sockets (such as `/var/run/docker.sock` for Pants's Docker backend) and `pantsd`.
+
+Related to #294330 (prior discussion on packaging Pants vs `scie-pants`).
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../os-specific/linux/qc71_laptop/default.nix | 26 ++++++++++++-------
- 1 file changed, 17 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/qc71_laptop/default.nix b/pkgs/os-specific/linux/qc71_laptop/default.nix
-index f326f7763ba7..4c3245bc829d 100644
---- a/pkgs/os-specific/linux/qc71_laptop/default.nix
-+++ b/pkgs/os-specific/linux/qc71_laptop/default.nix
-@@ -7,7 +7,10 @@
-   nix-update-script,
- }:
- 
--stdenv.mkDerivation rec {
-+let
-+  KDIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
-+in
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "qc71_laptop";
-   version = "0-unstable-2025-01-07";
- 
-@@ -21,15 +24,19 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = kernel.moduleBuildDependencies;
- 
-   makeFlags = kernelModuleMakeFlags ++ [
--    "VERSION=${version}"
--    "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-+    "VERSION=${finalAttrs.version}"
-+    "KDIR=${KDIR}"
-+    "INSTALL_MOD_PATH=${placeholder "out"}"
-+    "INSTALL_MOD_DIR=extra"
-   ];
- 
--  installPhase = ''
--    runHook preInstall
--    install -D qc71_laptop.ko -t $out/lib/modules/${kernel.modDirVersion}/extra
--    runHook postInstall
--  '';
-+  installTargets = [ "modules_install" ];
-+
-+  installFlags = [
-+    "-C"
-+    "${KDIR}"
-+    "M=$(PWD)"
-+  ];
- 
-   passthru.updateScript = nix-update-script {
-     extraArgs = [ "--version=branch" ];
-@@ -44,5 +51,6 @@ stdenv.mkDerivation rec {
-       lucasfa
-     ];
-     platforms = [ "x86_64-linux" ];
-+    broken = kernel.kernelOlder "6.6";
-   };
--}
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/605323
+base-commit: 39d1f2a6f7dc1225b1b36238a997357b15e7dba5
