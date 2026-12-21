@@ -1,15 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spandsp: enable __structuredAttrs, modernize
-Date: Mon, 21 Dec 2026 08:50:23 +0000
-Message-ID: <597682.c7906722717@nixpkgs.nixlore.dev>
-In-Reply-To: <597682@nixpkgs.nixlore.dev>
-References: <597682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radar: 1.23.1 -> 1.24.1
+Date: Mon, 21 Dec 2026 08:50:30 +0000
+Message-ID: <604561.c7906725120@nixpkgs.nixlore.dev>
+In-Reply-To: <604561@nixpkgs.nixlore.dev>
+References: <604561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597682#issuecomment-7906722717
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604561#issuecomment-7906725120
+X-GitHub-Login: ZeikoFr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-staging is fine i think tbh... itll eventually hit master
+nixpkgs-review on x86_64-linux: built, kubectl-radar tested against a cluster.
+
+@NixOS/nixpkgs-merge-bot merge
