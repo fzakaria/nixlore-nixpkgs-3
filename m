@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stencila: init at 2.19.0
-Date: Mon, 21 Dec 2026 17:15:39 +0000
-Message-ID: <605578.rc5005089093@nixpkgs.nixlore.dev>
+Date: Mon, 21 Dec 2026 17:16:36 +0000
+Message-ID: <605578.rc5005100446@nixpkgs.nixlore.dev>
 In-Reply-To: <605578.patch.16122a2959fb@nixpkgs.nixlore.dev>
 References: <605578@nixpkgs.nixlore.dev> <605578.patch.16122a2959fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605578#discussion_r5005089093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605578#discussion_r5005100446
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/st/stencila/package.nix b/pkgs/by-name/st/stencila/package.nix
 > @@ -0,0 +1,140 @@
 > [...]
-> +  doCheck = false;
 > +
-> +  doInstallCheck = true;
-> +  installCheckPhase = ''
-> +    runHook preInstallCheck
-> +    HOME=$TMPDIR $out/bin/stencila --version
-> +    runHook postInstallCheck
-> +  '';
+> +          stencila render demo.smd out.html --yes
+> +          grep -q 'stencila-integer>42</stencila-integer>' out.html
+> +          touch $out
+> +        '';
+> +  };
+> +
+> +  meta = {
 
-Please use versionCheckHook with `versionCheckKeepEnvironment` here.
-
-Eg. https://github.com/NixOS/nixpkgs/blob/4fbf1fd3dde0c91ced7f13d3243099c5cd40f965/pkgs/by-name/te/testkube/package.nix#L32-L38
+https://github.com/stencila/stencila/blob/main/CHANGELOG.md
