@@ -1,16 +1,19 @@
-From: "vpayno" <vpayno@users.noreply.github.com>
+From: "Victor Payno" <vpayno.oss@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.dddvb: install module through modules_install
-Date: Mon, 21 Dec 2026 04:34:26 +0000
-Message-ID: <605336@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.dddvb: install module through modules_install
+Date: Mon, 21 Dec 2026 04:34:27 +0000
+Message-ID: <605336.patch.5be2b64291b2@nixpkgs.nixlore.dev>
+In-Reply-To: <605336@nixpkgs.nixlore.dev>
+References: <605336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605336/commits/5be2b64291b2fa8ee76f7a73d2bb09550dcc0862
 X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 - before PR:
+
 ```text
 ./result
 └── lib
@@ -39,7 +42,9 @@ Content-Transfer-Encoding: 8bit
 
 8 directories, 16 files
 ```
+
 - after PR
+
 ```text
 ./result
 └── lib
@@ -84,40 +89,55 @@ Content-Transfer-Encoding: 8bit
 
 8 directories, 32 files
 ```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605336
-base-commit: 6c48f5836af6c27a5860109665468d40fa4ea4d9
+ pkgs/os-specific/linux/dddvb/default.nix | 23 ++++++++++++++++++-----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/dddvb/default.nix b/pkgs/os-specific/linux/dddvb/default.nix
+index 455eec375764..84696e44f270 100644
+--- a/pkgs/os-specific/linux/dddvb/default.nix
++++ b/pkgs/os-specific/linux/dddvb/default.nix
+@@ -3,8 +3,12 @@
+   stdenv,
+   fetchFromGitHub,
+   kernel,
++  kernelModuleMakeFlags,
+ }:
+ 
++let
++  KDIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}";
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dddvb";
+   version = "0.9.42";
+@@ -22,16 +26,25 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = kernel.moduleBuildDependencies;
+ 
+-  # package requires -Wno-format which collides with -Wformat-security
+-  env.NIX_CFLAGS_COMPILE = "-Wno-format-security";
+-
+-  makeFlags = [
+-    "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
++  makeFlags = kernelModuleMakeFlags ++ [
++    "KDIR=${KDIR}/build"
++    "INSTALL_MOD_PATH=$(out)"
++    "INSTALL_MOD_DIR=updates"
++    "CFLAGS=-Wall -Wno-unused -Wno-format -Wno-format-security" # package requires -Wno-format which collides with -Wformat-security
++    "CC=${stdenv.cc.targetPrefix}cc"
+     "MDIR=$(out)"
+   ];
+ 
+   enableParallelBuilding = true;
+ 
++  installTargets = [ "modules_install" ];
++
++  installFlags = [
++    "-C"
++    "${KDIR}/build"
++    "M=$(PWD)"
++  ];
++
+   meta = {
+     homepage = "https://github.com/DigitalDevices/dddvb";
+     description = "Device driver for all Digital Devices DVB demodulator and modulator cards";
