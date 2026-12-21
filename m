@@ -1,69 +1,155 @@
-From: "mfairley" <mfairley@users.noreply.github.com>
+From: "Michael Fairley" <4374785+mfairley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scie-pants: init at 0.13.4
-Date: Mon, 21 Dec 2026 02:57:35 +0000
-Message-ID: <605323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scie-pants: init at 0.13.4
+Date: Mon, 21 Dec 2026 02:57:36 +0000
+Message-ID: <605323.patch.85fadb9ced70@nixpkgs.nixlore.dev>
+In-Reply-To: <605323@nixpkgs.nixlore.dev>
+References: <605323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605323/commits/85fadb9ced70a173fd5eaca009b468a1cee49500
 X-GitHub-Login: mfairley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221025735.j_0qTyC1PO8xjmi6NWWAemvWW2NMsBRflu2R32pS-s0@z>
 
-Pants is a build system for monorepos. This packages the launcher (scie-pants).
-
-https://www.pantsbuild.org/
-https://github.com/pantsbuild/scie-pants/releases/tag/v0.13.4
-
-Two notes:
-
-1. Prebuilt `scie` binaries:
-   - The `scie-pants` Rust crate cannot run standalone: `src/main.rs` requires `SCIE` set by `scie-jump` and delegates Python/Pants bootstrapping to the assembled `scie` lift manifest (`scie-jump`, `ptex`, `tools.pex`), which upstream builds with `a-scie/lift` (`science`) via network downloads.
-   - Upstream publishes prebuilt static/signed binaries for `aarch64-darwin`, `aarch64-linux`, and `x86_64-linux` alongside `.sha256` checksum files, `sourceProvenance` is marked `[ binaryNativeCode ]`, and `installCheckPhase` verifies the executable and lift manifest offline via `SCIE=inspect` and `SCIE=list`.
-
-
-
-2. Unwrapped instead of `buildFHSEnv`:
-   - Follows the precedent of `bazelisk` for the bazel build system (we name this package `scie-pants`, it installs `pants`, and notes `programs.nix-ld.enable = true` for NixOS in `meta.longDescription`).
-   - Wrapping the default package in `buildFHSEnv` (`bwrap` user/mount namespaces) breaks in restricted container/CI environments and can interfere with host sockets (such as `/var/run/docker.sock` for Pants's Docker backend) and `pantsd`.
-
-Related to #294330 (prior discussion on packaging Pants vs `scie-pants`).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Antigravity (Gemini)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605323
-base-commit: 288d8638d6dc9833827673bf54b594e048e674ea
+ pkgs/by-name/sc/scie-pants/package.nix | 129 +++++++++++++++++++++++++
+ 1 file changed, 129 insertions(+)
+ create mode 100644 pkgs/by-name/sc/scie-pants/package.nix
+
+diff --git a/pkgs/by-name/sc/scie-pants/package.nix b/pkgs/by-name/sc/scie-pants/package.nix
+new file mode 100644
+index 000000000000..6b2a613abdb5
+--- /dev/null
++++ b/pkgs/by-name/sc/scie-pants/package.nix
+@@ -0,0 +1,129 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++  jq,
++  writeShellApplication,
++  curl,
++  gawk,
++  nix,
++  common-updater-scripts,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "scie-pants";
++  version = "0.13.4";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src =
++    finalAttrs.passthru.sources.${stdenvNoCC.hostPlatform.system}
++      or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
++
++  dontUnpack = true;
++  dontConfigure = true;
++  dontBuild = true;
++  # scie-jump appends a self-extracting payload after the executable; stripping
++  # or patching the binary corrupts it.
++  dontFixup = true;
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm755 "$src" "$out/bin/pants"
++    runHook postInstall
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ jq ];
++  installCheckPhase = ''
++    runHook preInstallCheck
++    SCIE=inspect "$out/bin/pants" | jq -e '.scie.lift.name == "scie-pants"' > /dev/null
++    SCIE=list "$out/bin/pants" | grep -Fx "pants" > /dev/null
++    runHook postInstallCheck
++  '';
++
++  passthru = {
++    sources = {
++      aarch64-darwin = fetchurl {
++        url = "https://github.com/pantsbuild/scie-pants/releases/download/v${finalAttrs.version}/scie-pants-macos-aarch64";
++        hash = "sha256-aHIp5xyqBZp84An1fALbt3laBdBQ4dv6LZM9jsNgDXg=";
++      };
++      aarch64-linux = fetchurl {
++        url = "https://github.com/pantsbuild/scie-pants/releases/download/v${finalAttrs.version}/scie-pants-linux-aarch64";
++        hash = "sha256-yydtK+keKfc6NYtDUcUVyIoc4BTorBfE1WV9vGpxTFw=";
++      };
++      x86_64-linux = fetchurl {
++        url = "https://github.com/pantsbuild/scie-pants/releases/download/v${finalAttrs.version}/scie-pants-linux-x86_64";
++        hash = "sha256-Ks24EEZfXBdkwRZoi92EJcza+Y6S+x9U8kVXKUB3KPA=";
++      };
++    };
++
++    updateScript = lib.getExe (writeShellApplication {
++      name = "update-scie-pants";
++      runtimeInputs = [
++        common-updater-scripts
++        curl
++        gawk
++        jq
++        nix
++      ];
++      text = ''
++        curl_args=(-fsSL -H "Accept: application/vnd.github+json")
++        if [[ -n "''${GITHUB_TOKEN:-}" ]]; then
++          curl_args+=(-H "Authorization: Bearer $GITHUB_TOKEN")
++        fi
++
++        new_version="$(
++          curl "''${curl_args[@]}" https://api.github.com/repos/pantsbuild/scie-pants/releases/latest \
++            | jq -r '.tag_name | ltrimstr("v")'
++        )"
++
++        if [[ "$new_version" == "${finalAttrs.version}" ]]; then
++          echo "scie-pants is already up to date ($new_version)"
++          exit 0
++        fi
++
++        declare -A assets=(
++          [aarch64-darwin]="scie-pants-macos-aarch64"
++          [aarch64-linux]="scie-pants-linux-aarch64"
++          [x86_64-linux]="scie-pants-linux-x86_64"
++        )
++
++        for platform in "''${!assets[@]}"; do
++          asset="''${assets[$platform]}"
++          hex="$(
++            curl -fsSL "https://github.com/pantsbuild/scie-pants/releases/download/v''${new_version}/''${asset}.sha256" \
++              | awk '{print $1}'
++          )"
++          sri="$(
++            nix --extra-experimental-features nix-command hash convert \
++              --hash-algo sha256 --from base16 --to sri "$hex"
++          )"
++          update-source-version scie-pants "$new_version" "$sri" \
++            --ignore-same-version --source-key="sources.$platform"
++        done
++      '';
++    });
++  };
++
++  meta = {
++    description = "Launcher for the Pants build system";
++    longDescription = ''
++      scie-pants is the official launcher for the Pants build system. It reads
++      pants.toml and downloads the matching Python distribution and Pants
++      release into $SCIE_BASE (defaulting to $XDG_CACHE_HOME/nce or ~/.cache/nce
++      on Linux, and ~/Library/Caches/nce on macOS) at runtime.
++
++      Note: On NixOS, programs.nix-ld.enable = true is required to execute the
++      downloaded binaries.
++    '';
++    homepage = "https://www.pantsbuild.org/";
++    changelog = "https://github.com/pantsbuild/scie-pants/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.asl20;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    maintainers = with lib.maintainers; [ mfairley ];
++    mainProgram = "pants";
++    platforms = builtins.attrNames finalAttrs.passthru.sources;
++  };
++})
