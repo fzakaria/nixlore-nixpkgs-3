@@ -1,31 +1,38 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/14] chamber: enable structuredAttrs
+Subject: [PATCH 1/1] knxd: 0.14.78 -> 0.20.1
 Date: Mon, 21 Dec 2026 13:28:21 +0000
-Message-ID: <605535.patch.a6b06c4e33bb@nixpkgs.nixlore.dev>
-In-Reply-To: <605535@nixpkgs.nixlore.dev>
-References: <605535@nixpkgs.nixlore.dev>
+Message-ID: <605536.patch.3547aeaf0903@nixpkgs.nixlore.dev>
+In-Reply-To: <605536@nixpkgs.nixlore.dev>
+References: <605536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605535/commits/a6b06c4e33bb329f160dbec959189136f2f2ae89
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605536/commits/3547aeaf090392921df25a3ae62a2baa4bdc7d93
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: T3 Code (Claude Opus 5.5)
 ---
- pkgs/by-name/ch/chamber/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/kn/knxd/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ch/chamber/package.nix b/pkgs/by-name/ch/chamber/package.nix
-index 3e344f91ea27..498765fcfde6 100644
---- a/pkgs/by-name/ch/chamber/package.nix
-+++ b/pkgs/by-name/ch/chamber/package.nix
-@@ -18,6 +18,7 @@ buildGoModule (finalAttrs: {
-   env.CGO_ENABLED = 0;
+diff --git a/pkgs/by-name/kn/knxd/package.nix b/pkgs/by-name/kn/knxd/package.nix
+index d8c8df984522..ac2b911fc1e5 100644
+--- a/pkgs/by-name/kn/knxd/package.nix
++++ b/pkgs/by-name/kn/knxd/package.nix
+@@ -18,13 +18,13 @@
  
-   vendorHash = "sha256-Yin8hNavlcANY8ynmzceLVHUfgk/MbH9Xx9MfW12E+0=";
-+  __structuredAttrs = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "knxd";
+-  version = "0.14.78";
++  version = "0.20.1";
  
-   ldflags = [
-     "-s"
+   src = fetchFromGitHub {
+     owner = "knxd";
+     repo = "knxd";
+     tag = finalAttrs.version;
+-    hash = "sha256-VA7310cQE+8QEFbt+ydOBA44vbTw28TmjWBu06zgxfE=";
++    hash = "sha256-pzvZ0inpRVBallKtotp9viv57JGG+joK+JGXhJBVziw=";
+   };
+ 
+   postPatch = ''
