@@ -1,16 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "magneticflux-" <magneticflux-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pika: 1.5.1 -> 1.5.2
-Date: Sun, 21 Sep 2025 18:59:41 +0000
-Message-ID: <438934.c3316194391@nixpkgs.nixlore.dev>
-In-Reply-To: <438934@nixpkgs.nixlore.dev>
-References: <438934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] obs-studio: clean up and modernise
+Date: Mon, 21 Dec 2026 23:35:39 +0000
+Message-ID: <603079.c7930439388@nixpkgs.nixlore.dev>
+In-Reply-To: <603079@nixpkgs.nixlore.dev>
+References: <603079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438934#issuecomment-3316194391
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603079#issuecomment-7930439388
+X-GitHub-Login: magneticflux-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20250921185941.TauO3twxpIx8uZ8qaVmmd-KHvBtDzs_G03l8g1fcKZg@z>
 
-pre-release
+This PR deleted `ENABLE_WEBRTC`, leaving me wondering why the button to start my stream literally vanished after updating.
