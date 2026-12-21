@@ -1,15 +1,33 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] gitlab: 19.5.10 -> 19.5.11
+Subject: [PATCH 4/9] gnome-bluetooth: enable strictDeps and structuredAttrs
 Date: Mon, 21 Dec 2026 12:08:34 +0000
-Message-ID: <603930.merged.1797854914@nixpkgs.nixlore.dev>
-In-Reply-To: <603930@nixpkgs.nixlore.dev>
-References: <603930@nixpkgs.nixlore.dev>
+Message-ID: <605482.patch.e595da3492f3@nixpkgs.nixlore.dev>
+In-Reply-To: <605482@nixpkgs.nixlore.dev>
+References: <605482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603930
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605482/commits/e595da3492f3a871e8c1e5a2ff0806e792c418f1
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 15766c639861c5797bf3bca77a22a2f14027e7ef.
+Assisted-by: T3 Code (Claude Opus 5.5)
+---
+ pkgs/by-name/gn/gnome-bluetooth/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/gn/gnome-bluetooth/package.nix b/pkgs/by-name/gn/gnome-bluetooth/package.nix
+index 7a7594931921..6815b8cda5a4 100644
+--- a/pkgs/by-name/gn/gnome-bluetooth/package.nix
++++ b/pkgs/by-name/gn/gnome-bluetooth/package.nix
+@@ -43,6 +43,9 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-QfIObWF2tyWQr2NVKyMtg/L//dd+z6perzLFpKhvrWQ=";
+   };
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [
+     meson
+     ninja
