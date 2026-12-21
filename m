@@ -1,30 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpc-health-probe: 0.4.64 -> 0.4.65
-Date: Mon, 21 Dec 2026 00:43:42 +0000
-Message-ID: <605123.c7897891431@nixpkgs.nixlore.dev>
-In-Reply-To: <605123@nixpkgs.nixlore.dev>
-References: <605123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fcitx5: 5.1.23 -> 5.1.25; remove update script for bot update
+Date: Mon, 21 Dec 2026 00:47:02 +0000
+Message-ID: <597903.c7897946211@nixpkgs.nixlore.dev>
+In-Reply-To: <597903@nixpkgs.nixlore.dev>
+References: <597903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605123#issuecomment-7897891431
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597903#issuecomment-7897946211
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jpds wants to merge this PR.
+"Arne Keller" ***@***.***> writes:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: jpds is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: jpds is a maintainer of all touched packages on the master branch.
+According to [logs](https://nixpkgs-update-logs.nixos.org/fcitx5/),
+yes. Because the multiple packages update in the script with auto
+commit, the bot never make pr on this package or other packages are
+broken to disable this package update.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Nowadays, r-ryantm is strong enough to update each packages instead of a
+script to update all of them manually.
+I remove update script so that r-ryantm can create pr on fcitx5 itself.
+
+> @FliegendeWurst commented on this pull request.
+>
+>
+>
+> On pkgs/by-name/fc/fcitx5/update.py:
+>
+> The bot uses this script for PRs?
