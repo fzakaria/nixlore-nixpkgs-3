@@ -1,16 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxslt: fetch more chromium patches
-Date: Mon, 21 Dec 2026 20:05:04 +0000
-Message-ID: <604796.c7924920600@nixpkgs.nixlore.dev>
-In-Reply-To: <604796@nixpkgs.nixlore.dev>
-References: <604796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.11] libxslt: fetch more chromium patches
+Date: Mon, 21 Dec 2026 20:05:10 +0000
+Message-ID: <605686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604796#issuecomment-7924920600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605686
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #605685
+Bot-based backport to `staging-26.11`, triggered by a label in #604796.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605686
+base-commit: bb41dcc5e41d106cd3e8351ecfb417d6ed3c1138
