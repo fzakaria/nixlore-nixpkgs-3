@@ -1,79 +1,67 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] libplist: enable strictDeps, structuredAttrs, modernize
-Date: Mon, 21 Dec 2026 06:14:37 +0000
-Message-ID: <605356.patch.7de6d2cb6f6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] libimobiledevice-glue: enable strictDeps, structuredAttrs, modernize
+Date: Mon, 21 Dec 2026 06:14:38 +0000
+Message-ID: <605356.patch.4732374374cf@nixpkgs.nixlore.dev>
 In-Reply-To: <605356@nixpkgs.nixlore.dev>
 References: <605356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605356/commits/7de6d2cb6f6b7e4122189a33bb2cb9cd5b42b897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605356/commits/4732374374cf923d20171563baa0da87fa3e94ac
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libplist/package.nix | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libimobiledevice-glue/package.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libplist/package.nix b/pkgs/by-name/li/libplist/package.nix
-index 66a78b3d711c..78fcdde98041 100644
---- a/pkgs/by-name/li/libplist/package.nix
-+++ b/pkgs/by-name/li/libplist/package.nix
-@@ -7,6 +7,8 @@
- 
-   enablePython ? false,
-   python3,
-+
+diff --git a/pkgs/by-name/li/libimobiledevice-glue/package.nix b/pkgs/by-name/li/libimobiledevice-glue/package.nix
+index 10a1991d7bf4..24ebb251f1fb 100644
+--- a/pkgs/by-name/li/libimobiledevice-glue/package.nix
++++ b/pkgs/by-name/li/libimobiledevice-glue/package.nix
+@@ -6,6 +6,7 @@
+   pkg-config,
+   libplist,
+   nix-update-script,
 +  testers,
  }:
  
  stdenv.mkDerivation (finalAttrs: {
-@@ -23,20 +25,24 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -15,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
    src = fetchFromGitHub {
      owner = "libimobiledevice";
-     repo = "libplist";
+     repo = "libimobiledevice-glue";
 -    rev = finalAttrs.version;
 +    tag = finalAttrs.version;
-     hash = "sha256-Rc1KwJR+Pb2lN8019q5ywERrR7WA2LuLRiEvNsZSxXc=";
+     hash = "sha256-3MEATpgk8OlRvPJRFcfJxkVAtB1Nszokp9u68/SME6c=";
    };
  
-   nativeBuildInputs = [
-     autoreconfHook
-     pkg-config
-+  ]
-+  ++ lib.optionals enablePython [
-+    python3.pkgs.cython
-   ];
- 
-   buildInputs = lib.optionals enablePython [
-     python3
--    python3.pkgs.cython
+@@ -32,12 +33,19 @@ stdenv.mkDerivation (finalAttrs: {
+     libplist
    ];
  
 +  strictDeps = true;
 +
-   preAutoreconf = ''
-     export RELEASE_VERSION=${finalAttrs.version}
-   '';
-@@ -55,6 +61,10 @@ stdenv.mkDerivation (finalAttrs: {
-     moveToOutput "lib/${python3.libPrefix}" "$py"
-   '';
+   outputs = [
+     "out"
+     "dev"
+   ];
  
-+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+-  passthru.updateScript = nix-update-script { };
++  passthru = {
++    updateScript = nix-update-script { };
++    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++  };
 +
 +  __structuredAttrs = true;
-+
+ 
    meta = {
-     description = "Library to handle Apple Property List format in binary or XML";
-     homepage = "https://github.com/libimobiledevice/libplist";
-@@ -62,5 +72,9 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = [ ];
+     homepage = "https://github.com/libimobiledevice/libimobiledevice-glue";
+@@ -45,5 +53,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.lgpl21Plus;
      platforms = lib.platforms.unix;
-     mainProgram = "plistutil";
-+    pkgConfigModules = [
-+      "libplist-2.0"
-+      "libplist++-2.0"
-+    ];
+     maintainers = [ ];
++    pkgConfigModules = [ "libimobiledevice-glue-1.0" ];
    };
  })
