@@ -1,15 +1,24 @@
-From: "vpayno" <vpayno@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.ch9344: install module through modules_install
-Date: Tue, 22 Dec 2026 01:06:20 +0000
-Message-ID: <604498.c7932544500@nixpkgs.nixlore.dev>
-In-Reply-To: <604498@nixpkgs.nixlore.dev>
-References: <604498@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-26.05] memcached: 1.6.45 -> 1.6.47
+Date: Tue, 22 Dec 2026 01:06:24 +0000
+Message-ID: <605789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604498#issuecomment-7932544500
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605789
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/issues/575192
+Bot-based backport to `staging-26.05`, triggered by a label in #604840.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605789
+base-commit: d426a625b9ec9193d78161fdd2ceb54b9f17d4c3
