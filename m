@@ -1,55 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/71] ocamlPackages.cmarkit: enable structuredAttrs, use finalAttrs
-Date: Tue, 22 Dec 2026 14:04:13 +0000
-Message-ID: <605990.patch.1c0d2df359f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/71] ocamlPackages.cmdliner*: enable structuredAttrs
+Date: Tue, 22 Dec 2026 14:04:14 +0000
+Message-ID: <605990.patch.2ce0c242a8ee@nixpkgs.nixlore.dev>
 In-Reply-To: <605990@nixpkgs.nixlore.dev>
 References: <605990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/1c0d2df359f25f5a7311d18b45d32fee55eae76d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/2ce0c242a8ee33077917fbce8ba99a35a72c5327
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/cmarkit/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/ocaml-modules/cmdliner/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/ocaml-modules/cmarkit/default.nix b/pkgs/development/ocaml-modules/cmarkit/default.nix
-index dc86c36ff05b..22ca0d896937 100644
---- a/pkgs/development/ocaml-modules/cmarkit/default.nix
-+++ b/pkgs/development/ocaml-modules/cmarkit/default.nix
-@@ -9,12 +9,12 @@
-   topkg,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "cmarkit";
-   version = "0.4.0";
- 
-   src = fetchurl {
--    url = "https://erratique.ch/software/cmarkit/releases/cmarkit-${version}.tbz";
-+    url = "https://erratique.ch/software/cmarkit/releases/cmarkit-${finalAttrs.version}.tbz";
-     hash = "sha256-15C1aYXp5JBXUeb1KatPXphs/iBHXSiZ2tgO8FVf/jc=";
-   };
- 
-@@ -34,13 +34,15 @@ stdenv.mkDerivation rec {
- 
-   inherit (topkg) buildPhase installPhase;
+diff --git a/pkgs/development/ocaml-modules/cmdliner/default.nix b/pkgs/development/ocaml-modules/cmdliner/default.nix
+index fe17d9d50d5f..f60797cabd4b 100644
+--- a/pkgs/development/ocaml-modules/cmdliner/default.nix
++++ b/pkgs/development/ocaml-modules/cmdliner/default.nix
+@@ -33,6 +33,8 @@ stdenv.mkDerivation {
+     mv $out/lib/ocaml/${ocaml.version}/site-lib/cmdliner/{opam,cmdliner.opam}
+   '';
  
 +  __structuredAttrs = true;
 +
    meta = {
-     description = "CommonMark parser and renderer for OCaml";
-     homepage = "https://erratique.ch/software/cmarkit";
--    changelog = "https://github.com/dbuenzli/cmarkit/blob/v${version}/CHANGES.md";
-+    changelog = "https://github.com/dbuenzli/cmarkit/blob/v${finalAttrs.version}/CHANGES.md";
-     license = lib.licenses.isc;
-     maintainers = [ ];
-     inherit (ocaml.meta) platforms;
-     broken = lib.versionOlder ocaml.version "4.14.0";
-   };
--}
-+})
+     homepage = "https://erratique.ch/software/cmdliner";
+     description = "OCaml module for the declarative definition of command line interfaces";
