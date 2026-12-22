@@ -1,17 +1,17 @@
-From: "fdeitylink" <fdeitylink@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obs-studio-plugins.svg-source: init at 1.1.0
-Date: Tue, 22 Dec 2026 18:52:43 +0000
-Message-ID: <606061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] qui: run web checks
+Date: Tue, 22 Dec 2026 19:01:28 +0000
+Message-ID: <606065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606061
-X-GitHub-Login: fdeitylink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606065
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222185243.NlCSQoI8WNgqK1hP8wLPv6Q-uHZEK4iOXtg_UUbU-jY@z>
 
-An SVG source plugin for OBS
+- Runs upstream's test suite for the web frontend
+- Drops the redundant `versionCheckProgramArg`
 
 ## Things done
 
@@ -20,12 +20,12 @@ An SVG source plugin for OBS
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -48,5 +48,5 @@ An SVG source plugin for OBS
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606061
+GitHub: https://github.com/NixOS/nixpkgs/pull/606065
 base-commit: abb98e63545e298adfb0ae42d4b7757a5ade35cc
