@@ -1,30 +1,17 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.harlequin-snowflake: init at 0.1.0, harlequin: add snowflake adapter
-Date: Tue, 08 Dec 2026 14:36:54 +0000
-Message-ID: <596192.rc4842397041@nixpkgs.nixlore.dev>
-In-Reply-To: <596192.patch.ecd8b5ffe4e8@nixpkgs.nixlore.dev>
-References: <596192@nixpkgs.nixlore.dev> <596192.patch.ecd8b5ffe4e8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] lnxlink: init at 2026.9.0, with its python dependencies
+Date: Tue, 22 Dec 2026 00:10:09 +0000
+Message-ID: <570735.c7931245895@nixpkgs.nixlore.dev>
+In-Reply-To: <570735@nixpkgs.nixlore.dev>
+References: <570735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596192#discussion_r4842397041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570735#issuecomment-7931245895
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208143654.i32o3I_eWvYzPkoPLZra9MlvFCUgtu3QhHF1VYPhEWc@z>
 
-> diff --git a/pkgs/development/python-modules/harlequin-snowflake/default.nix b/pkgs/development/python-modules/harlequin-snowflake/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  pythonRemoveDeps = [
-> +    "harlequin"
-> +  ];
-> +
-> +  meta = {
-> +    description = "Harlequin adapter for Snowflake";
-> +    homepage = "https://github.com/tconbeer/harlequin-snowflake";
-> +    changelog = "https://github.com/tconbeer/harlequin-snowflake/blob/v${finalAttrs.version}/CHANGELOG.md";
+> [@GaetanLepage](https://github.com/GaetanLepage) I'm working on it, and I will create separate PRs, they are almost done, this PR will become only about lnxlink.
 
-```suggestion
-    changelog = "https://github.com/tconbeer/harlequin-snowflake/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-```
+Thanks!
