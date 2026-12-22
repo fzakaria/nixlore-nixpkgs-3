@@ -1,52 +1,43 @@
-From: "flyingpeakock" <flyingpeakock@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/stash: allow running without authentication
-Date: Tue, 22 Dec 2026 21:13:17 +0000
-Message-ID: <606145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: 35.0.5 -> 35.0.7
+Date: Tue, 22 Dec 2026 21:13:56 +0000
+Message-ID: <606125.c7967924483@nixpkgs.nixlore.dev>
+In-Reply-To: <606125@nixpkgs.nixlore.dev>
+References: <606125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606145
-X-GitHub-Login: flyingpeakock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606125#issuecomment-7967924483
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222211317.y7ep8VZkSFQbjmIExiCIbHZRxHPPJMIEXTvBlGs4xs8@z>
 
-Allow configuring stash without authentication. This is useful for people running stash on local networks or for people who run it behind an authentication service such as authentik.
+## :white_check_mark: `nixpkgs-review` result
 
-## Things done
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`70252cf`](https://github.com/Defelo/nixpkgs-review-gha/commit/70252cf3fdb7c0ac485577b7a7787bde729393f7))
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+Command: `nixpkgs-review pr 606125`
+Commit: [`65c4d0cb858374d31b4990759867936c7d90cf50`](https://github.com/NixOS/nixpkgs/commit/65c4d0cb858374d31b4990759867936c7d90cf50) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/65c4d0cb858374d31b4990759867936c7d90cf50..pull/606125/head))
+Merge: [`cc73aac019171b1cd6b378ee0dfdb384183977bb`](https://github.com/NixOS/nixpkgs/commit/cc73aac019171b1cd6b378ee0dfdb384183977bb)
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/51167353778/attempts/1
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Download packages from cache:
 
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://gradient.c3d2.de/cache/nixpkgs-review-gha' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    gradient.c3d2.de-nixpkgs-review-gha:pXOmxNfDINod6RrtP069IQ9kXBga6IAz5K0PvUl7jLM=
+  ' \
+  /nix/store/sbf7zl6qxa6d4h3p4f5wl1c112si017h-nextcloud-client-35.0.7 \
+  /nix/store/irmgkgs33hw5acc5m9mjss7brxjp1mxa-nextcloud-client-35.0.7-dev
+```
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606145
-base-commit: 84add3b9cd2aa5531c8ad5a63d36c02bfc49f45a
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nextcloud-client
