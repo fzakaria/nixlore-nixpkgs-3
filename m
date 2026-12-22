@@ -1,23 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nemeott" <nemeott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libical: 3.0.20 -> 4.0.9
-Date: Tue, 22 Dec 2026 23:34:06 +0000
-Message-ID: <606100.rc5025434505@nixpkgs.nixlore.dev>
-In-Reply-To: <606100.rc5025189209@nixpkgs.nixlore.dev>
-References: <606100@nixpkgs.nixlore.dev> <606100.rc5025189209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musescore-evolution: 3.7.0-unstable-2026-12-11 -> 3.7.0-unstable-2026-12-14
+Date: Tue, 22 Dec 2026 23:34:17 +0000
+Message-ID: <605940.r6470454223@nixpkgs.nixlore.dev>
+In-Reply-To: <605940@nixpkgs.nixlore.dev>
+References: <605940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606100#discussion_r5025434505
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605940#pullrequestreview-6470454223
+X-GitHub-Login: nemeott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/almanah/package.nix b/pkgs/by-name/al/almanah/package.nix
-> @@ -48,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
->    buildInputs = [
->      atk
->      cairo
-> -    evolution-data-server-gtk4
-> +    (evolution-data-server-gtk4.override { libical = libical_3; })
+Approved.
 
-Nevermind, will release an upstream fix shortly.
+Binary works as expected.
+
+Reviewed-by: nemeott <nemeott@users.noreply.github.com>
