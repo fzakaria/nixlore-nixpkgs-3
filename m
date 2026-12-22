@@ -1,16 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Alex Ionescu" <github@ionescu.sh>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libfprint-2-tod1-broadcom: 5.15.285-5.15.010.0 -> 5.15.377-5.15.021.0; libfprint-2-tod1-broadcom-cv3plus: 6.3.299-6.3.040.0 -> 6.4.372-6.4.062.0
+Subject: [PATCH 2/4] libfprint-2-tod1-broadcom: add updateScript
 Date: Tue, 22 Dec 2026 08:13:41 +0000
-Message-ID: <591547.c7942818913@nixpkgs.nixlore.dev>
-In-Reply-To: <591547@nixpkgs.nixlore.dev>
-References: <591547@nixpkgs.nixlore.dev>
+Message-ID: <605906.patch.1384bcce1386@nixpkgs.nixlore.dev>
+In-Reply-To: <605906@nixpkgs.nixlore.dev>
+References: <605906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591547#issuecomment-7942818913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605906/commits/1384bcce1386ac86b72719f8bb60d45d20e4dbbb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #605906
+(cherry picked from commit 13a0638ea3a948d1d690ac8868ed89ab486a892a)
+---
+ pkgs/by-name/li/libfprint-2-tod1-broadcom/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/li/libfprint-2-tod1-broadcom/package.nix b/pkgs/by-name/li/libfprint-2-tod1-broadcom/package.nix
+index 0ea9d2dd8c15..c7d4f51fc685 100644
+--- a/pkgs/by-name/li/libfprint-2-tod1-broadcom/package.nix
++++ b/pkgs/by-name/li/libfprint-2-tod1-broadcom/package.nix
+@@ -1,6 +1,7 @@
+ {
+   autoPatchelfHook,
+   fetchgit,
++  gitUpdater,
+   lib,
+   libfprint-tod,
+   openssl,
+@@ -77,7 +78,10 @@ stdenv.mkDerivation {
+       "$out/lib/libfprint-2/tod-1/libfprint-2-tod-1-broadcom.so"
+   '';
+ 
+-  passthru.driverPath = "/lib/libfprint-2/tod-1";
++  passthru = {
++    driverPath = "/lib/libfprint-2/tod-1";
++    updateScript = gitUpdater { rev-prefix = "upstream/"; };
++  };
+ 
+   meta = {
+     description = "Broadcom driver module for libfprint-2-tod Touch OEM Driver for Dell ControlVault v3";
