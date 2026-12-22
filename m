@@ -1,51 +1,248 @@
-From: "flyingpeakock" <flyingpeakock@users.noreply.github.com>
+From: "Philip Johansson" <philip@phlipphlop.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/stash: allow running without authentication
-Date: Tue, 22 Dec 2026 21:13:17 +0000
-Message-ID: <606145@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/stash: allow running without authentication
+Date: Tue, 22 Dec 2026 21:13:18 +0000
+Message-ID: <606145.patch.5a4ac913cd39@nixpkgs.nixlore.dev>
+In-Reply-To: <606145@nixpkgs.nixlore.dev>
+References: <606145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606145/commits/5a4ac913cd391768208ff91acae287490566af5c
 X-GitHub-Login: flyingpeakock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allow configuring stash without authentication. This is useful for people running stash on local networks or for people who run it behind an authentication service such as authentik.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606145
-base-commit: 84add3b9cd2aa5531c8ad5a63d36c02bfc49f45a
+ nixos/modules/services/web-apps/stash.nix |  31 +++--
+ nixos/tests/stash.nix                     | 144 +++++++++++++---------
+ 2 files changed, 110 insertions(+), 65 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/stash.nix b/nixos/modules/services/web-apps/stash.nix
+index e4e1c65d0932..ffff5398ed54 100644
+--- a/nixos/modules/services/web-apps/stash.nix
++++ b/nixos/modules/services/web-apps/stash.nix
+@@ -6,6 +6,7 @@
+ }:
+ let
+   inherit (lib)
++    defaultTo
+     getExe
+     literalExpression
+     mkEnableOption
+@@ -432,12 +433,20 @@ in
+       };
+ 
+       jwtSecretKeyFile = mkOption {
+-        type = types.path;
+-        description = "Path to file containing a secret used to sign JWT tokens.";
++        type = types.nullOr types.path;
++        default = null;
++        description = ''
++          Path to file containing a secret used to sign JWT tokens.
++          If null, no JWT secret key is supplied by this option.
++        '';
+       };
+       sessionStoreKeyFile = mkOption {
+-        type = types.path;
+-        description = "Path to file containing a secret for session store.";
++        type = types.nullOr types.path;
++        default = null;
++        description = ''
++          Path to file containing a secret for session store.
++          If null, no session store key is supplied by this option.
++        '';
+       };
+ 
+       mutableSettings = mkOption {
+@@ -514,12 +523,16 @@ in
+               install -d ${cfg.settings.generated}
+               if [[ -z "${toString cfg.mutableSettings}" || ! -f ${cfg.dataDir}/config.yml ]]; then
+                 env \
+-                  password=$(< ${cfg.passwordFile}) \
+-                  jwtSecretKeyFile=$(< ${cfg.jwtSecretKeyFile}) \
+-                  sessionStoreKeyFile=$(< ${cfg.sessionStoreKeyFile}) \
++                  password=$(< ${defaultTo "/dev/null" cfg.passwordFile}) \
++                  jwtSecretKeyFile=$(< ${defaultTo "/dev/null" cfg.jwtSecretKeyFile}) \
++                  sessionStoreKeyFile=$(< ${defaultTo "/dev/null" cfg.sessionStoreKeyFile}) \
+                   ${lib.getExe pkgs.yq-go} '
+-                    .jwt_secret_key = strenv(jwtSecretKeyFile) |
+-                    .session_store_key = strenv(sessionStoreKeyFile) |
++                    ${optionalString (cfg.jwtSecretKeyFile != null) ''
++                      .jwt_secret_key = strenv(jwtSecretKeyFile) |
++                    ''}
++                    ${optionalString (cfg.sessionStoreKeyFile != null) ''
++                      .session_store_key = strenv(sessionStoreKeyFile) |
++                    ''}
+                     (
+                       strenv(password) as $password |
+                       with(select($password != ""); .password = $password)
+diff --git a/nixos/tests/stash.nix b/nixos/tests/stash.nix
+index 838a5e8a43c6..a6b94920099a 100644
+--- a/nixos/tests/stash.nix
++++ b/nixos/tests/stash.nix
+@@ -4,77 +4,109 @@ import ./make-test-python.nix (
+     port = 1234;
+     dataDir = "/stash";
+   in
+-  { pkgs, ... }:
++  { pkgs, lib, ... }:
+   {
+     name = "stash";
+     meta.maintainers = pkgs.stash.meta.maintainers;
+ 
+-    nodes.machine = {
+-      services.stash = {
+-        inherit dataDir;
+-        enable = true;
++    nodes =
++      let
++        config = {
++          services.stash = {
++            inherit dataDir;
++            enable = true;
+ 
+-        username = "test";
+-        passwordFile = pkgs.writeText "stash-password" "MyPassword";
++            plugins =
++              let
++                src = pkgs.fetchFromGitHub {
++                  owner = "stashapp";
++                  repo = "CommunityScripts";
++                  rev = "9b6fac4934c2fac2ef0859ea68ebee5111fc5be5";
++                  hash = "sha256-PO3J15vaA7SD4r/LyHlXjnpaeYAN9Q++O94bIWdz7OA=";
++                };
++              in
++              [
++                (pkgs.runCommand "stashNotes" { inherit src; } ''
++                  mkdir -p $out/plugins
++                  cp -r $src/plugins/stashNotes $out/plugins/stashNotes
++                '')
++                (pkgs.runCommand "Theme-Plex" { inherit src; } ''
++                  mkdir -p $out/plugins
++                  cp -r $src/themes/Theme-Plex $out/plugins/Theme-Plex
++                '')
++              ];
+ 
+-        jwtSecretKeyFile = pkgs.writeText "jwt_secret_key" "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+-        sessionStoreKeyFile = pkgs.writeText "session_store_key" "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
++            mutableScrapers = true;
++            scrapers =
++              let
++                src = pkgs.fetchFromGitHub {
++                  owner = "stashapp";
++                  repo = "CommunityScrapers";
++                  rev = "2ece82d17ddb0952c16842b0775274bcda598d81";
++                  hash = "sha256-AEmnvM8Nikhue9LNF9dkbleYgabCvjKHtzFpMse4otM=";
++                };
++              in
++              [
++                (pkgs.runCommand "FTV" { inherit src; } ''
++                  mkdir -p $out/scrapers/FTV
++                  cp -r $src/scrapers/FTV.yml $out/scrapers/FTV
++                '')
++              ];
+ 
+-        plugins =
+-          let
+-            src = pkgs.fetchFromGitHub {
+-              owner = "stashapp";
+-              repo = "CommunityScripts";
+-              rev = "9b6fac4934c2fac2ef0859ea68ebee5111fc5be5";
+-              hash = "sha256-PO3J15vaA7SD4r/LyHlXjnpaeYAN9Q++O94bIWdz7OA=";
+-            };
+-          in
+-          [
+-            (pkgs.runCommand "stashNotes" { inherit src; } ''
+-              mkdir -p $out/plugins
+-              cp -r $src/plugins/stashNotes $out/plugins/stashNotes
+-            '')
+-            (pkgs.runCommand "Theme-Plex" { inherit src; } ''
+-              mkdir -p $out/plugins
+-              cp -r $src/themes/Theme-Plex $out/plugins/Theme-Plex
+-            '')
+-          ];
++            settings = {
++              inherit host port;
+ 
+-        mutableScrapers = true;
+-        scrapers =
+-          let
+-            src = pkgs.fetchFromGitHub {
+-              owner = "stashapp";
+-              repo = "CommunityScrapers";
+-              rev = "2ece82d17ddb0952c16842b0775274bcda598d81";
+-              hash = "sha256-AEmnvM8Nikhue9LNF9dkbleYgabCvjKHtzFpMse4otM=";
++              stash = [ { path = "/srv"; } ];
+             };
+-          in
+-          [
+-            (pkgs.runCommand "FTV" { inherit src; } ''
+-              mkdir -p $out/scrapers/FTV
+-              cp -r $src/scrapers/FTV.yml $out/scrapers/FTV
+-            '')
+-          ];
+-
+-        settings = {
+-          inherit host port;
+-
+-          stash = [ { path = "/srv"; } ];
++          };
++        };
++      in
++      {
++        unauthenticated = config;
++        authenticated = lib.recursiveUpdate config {
++          services.stash = {
++            username = "test";
++            passwordFile = pkgs.writeText "stash-password" "MyPassword";
++            jwtSecretKeyFile = pkgs.writeText "jwt_secret_key" "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
++            sessionStoreKeyFile = pkgs.writeText "session_store_key" "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
++          };
+         };
+       };
+-    };
+ 
+     testScript = ''
+-      machine.wait_for_unit("stash.service")
+-      machine.wait_for_open_port(${toString port}, "${host}")
+-      machine.succeed("curl --fail http://${host}:${toString port}/")
++      import json
++
++      machines = [ authenticated, unauthenticated ]
++
++      start_all()
++
++      for m in machines:
++        m.wait_for_unit("stash.service")
++        m.wait_for_open_port(${toString port}, "${host}")
++        m.succeed("curl --fail http://${host}:${toString port}/")
+ 
+       with subtest("Test plugins/scrapers"):
+-        with subtest("mutable plugins directory should not exist"):
+-          machine.fail("test -d ${dataDir}/plugins")
+-        with subtest("mutable scrapers directory should exist and scraper FTV should be linked"):
+-          machine.succeed("test -L ${dataDir}/scrapers/FTV")
++        for m in machines:
++          with subtest("mutable plugins directory should not exist"):
++            m.fail("test -d ${dataDir}/plugins")
++          with subtest("mutable scrapers directory should exist and scraper FTV should be linked"):
++            m.succeed("test -L ${dataDir}/scrapers/FTV")
++
++      with subtest("Test authentication"):
++        query = (
++          "curl --silent --show-error "
++          "-H 'Content-Type: application/json' "
++          """-d '{"query": "{findScenes { count } }"}' """
++          "http://${host}:${toString port}/graphql"
++        )
++
++        response = json.loads(unauthenticated.succeed(query + " --fail"))
++        assert response["data"]["findScenes"]["count"] == 0, response
++
++        status = authenticated.succeed(
++          query + " --output /dev/null --write-out '%{http_code}'"
++        )
++        assert status.strip() == "401", f"Expected HTTP 401, got {status}"
+     '';
+   }
+ )
