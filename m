@@ -1,19 +1,33 @@
-From: "seberm" <seberm@users.noreply.github.com>
+From: "DerGrumpf" <DerGrumpf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtl: 0.15.18 -> 0.15.19
-Date: Tue, 22 Dec 2026 08:51:16 +0000
-Message-ID: <605921.r6456323292@nixpkgs.nixlore.dev>
-In-Reply-To: <605921@nixpkgs.nixlore.dev>
-References: <605921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pumpkin: Fix misconfigured source version
+Date: Tue, 22 Dec 2026 08:40:51 +0000
+Message-ID: <604293.rc5014118142@nixpkgs.nixlore.dev>
+In-Reply-To: <604293.patch.732b68bed30b@nixpkgs.nixlore.dev>
+References: <604293@nixpkgs.nixlore.dev> <604293.patch.732b68bed30b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605921#pullrequestreview-6456323292
-X-GitHub-Login: seberm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604293#discussion_r5014118142
+X-GitHub-Login: DerGrumpf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pu/pumpkin/package.nix b/pkgs/by-name/pu/pumpkin/package.nix
+> @@ -16,41 +33,39 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+>  
+> -  doCheck = true;
+>    # ice_socket_uses_the_shared_udp_port binds a UDP socket on 127.0.0.1
+>    __darwinAllowLocalNetworking = true;
+>  
+>    env = {
+> -    # reduce peak RAM usage during the build
+>      CARGO_PROFILE_RELEASE_LTO = "thin";
 
-Built on x86_64-linux (`nix-build -A rtl`, backend tests passed) and quickly rechecked that `rtl` starts.
+```suggestion
+    CARGO_PROFILE_RELEASE_LTO = "thin";
+    CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "16";
+    PUMPKIN_MINECRAFT_SERVER_JAR = minecraft-server-jar;
+```
 
-Reviewed-by: seberm <seberm@users.noreply.github.com>
+Don't remove the comments here, its not clear why this is the case.
