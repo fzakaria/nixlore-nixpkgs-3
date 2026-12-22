@@ -1,126 +1,68 @@
-From: "Skye Soss" <skye@soss.website>
+From: "raumfisch" <raumfisch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/systemd-validatefs: init
-Date: Tue, 22 Dec 2026 09:44:00 +0000
-Message-ID: <605932.patch.cf6ac675406d@nixpkgs.nixlore.dev>
-In-Reply-To: <605932@nixpkgs.nixlore.dev>
-References: <605932@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_postgresPackages.timescaledb:_dont_leak_build_host_?= =?utf-8?q?kernel_version_inp=E2=80=A6?=
+Date: Tue, 22 Dec 2026 09:47:25 +0000
+Message-ID: <605934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605932/commits/cf6ac675406d1a16bd9b7fe3d952282e66eae321
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605934
+X-GitHub-Login: raumfisch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a test that checks that validatefs works both in the initrd and in
-the stage 2 boot.
+## Problem:
 
-Assisted-by: Claude Code (Claude Opus 5.6)
+CMake automatically sets `CMAKE_SYSTEM_VERSION` to `uname -r` of the build host, and timescaledb then writes it into `config.h` as `BUILD_OS_VERSION`.
+
+The kernel version of the build machine therefore ends up in `timescaledb-<version>.so`, and the output differs between machines.
+
+## Solution:
+
+I am setting the variable to an empty string, with `lib.cmakeFeature "CMAKE_SYSTEM_VERSION" ""`
+
+The value is only used in the telemetry report, which is off by default in nixpkgs and would also only refer to the build machines system version.
+
+## Reproduce:
+
+    NIXPKGS_ALLOW_UNFREE=1 nix-build -A postgresql17Packages.timescaledb
+    NIXPKGS_ALLOW_UNFREE=1 nix-build -A postgresql17Packages.timescaledb --check --option impersonate-linux-26 true
+
+On master the second command fails with "may not be deterministic". With this change it succeeds.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- nixos/tests/all-tests.nix          |  1 +
- nixos/tests/systemd-validatefs.nix | 84 ++++++++++++++++++++++++++++++
- 2 files changed, 85 insertions(+)
- create mode 100644 nixos/tests/systemd-validatefs.nix
-
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index d428fc904590..aea0962225dc 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1903,6 +1903,7 @@ in
-   systemd-user-settings = runTest ./systemd-user-settings.nix;
-   systemd-user-tmpfiles-rules = runTest ./systemd-user-tmpfiles-rules.nix;
-   systemd-userdbd = runTest ./systemd-userdbd.nix;
-+  systemd-validatefs = runTest ./systemd-validatefs.nix;
-   systemd-varlink = runTest ./systemd-varlink.nix;
-   systemtap = handleTest ./systemtap.nix { };
-   szurubooru = handleTest ./szurubooru.nix { };
-diff --git a/nixos/tests/systemd-validatefs.nix b/nixos/tests/systemd-validatefs.nix
-new file mode 100644
-index 000000000000..b838057ea1c4
---- /dev/null
-+++ b/nixos/tests/systemd-validatefs.nix
-@@ -0,0 +1,84 @@
-+{ ... }:
-+let
-+  common =
-+    { pkgs, ... }:
-+    {
-+      environment.systemPackages = [ pkgs.attr ];
-+
-+      virtualisation.emptyDiskImages = [ 64 ];
-+      virtualisation.fileSystems = {
-+        # Validated in the initrd
-+        "/".options = [ "x-systemd.validatefs" ];
-+        # Validated in stage 2
-+        "/data" = {
-+          device = "/dev/vdb";
-+          fsType = "ext4";
-+          autoFormat = true;
-+          options = [ "x-systemd.validatefs" ];
-+        };
-+      };
-+    };
-+in
-+{
-+  name = "systemd-validatefs";
-+
-+  nodes = {
-+    machine = common;
-+    initrd_mount_point = common;
-+    initrd_gpt = common;
-+  };
-+
-+  testScript = ''
-+    def set_constraint(machine, name, value, path):
-+        machine.succeed(f"setfattr -n user.validatefs.{name} -v '{value}' {path}")
-+
-+    def reboot(machine):
-+        machine.succeed("sync")
-+        machine.shutdown()
-+        machine.start()
-+
-+    def passed(path):
-+        machine.wait_for_unit("multi-user.target")
-+        machine.succeed(
-+            f"journalctl -b -t systemd-validatefs --grep \"File system '{path}' passed validation constraints\""
-+        )
-+
-+    with subtest("file systems without constraints are accepted"):
-+        machine.wait_for_unit("multi-user.target")
-+        for path in ["/sysroot", "/data"]:
-+            machine.succeed(
-+                f"journalctl -b -t systemd-validatefs --grep \"File system '{path}' has no validation constraints set\""
-+            )
-+
-+    with subtest("file systems with matching constraints are accepted"):
-+        set_constraint(machine, "mount_point", "/", "/")
-+        set_constraint(machine, "mount_point", "/data", "/data")
-+        reboot(machine)
-+        passed("/sysroot")
-+        passed("/data")
-+
-+    # Validation failure triggers FailureAction=reboot-immediate, so each test
-+    # needs its own machine.
-+
-+    with subtest("mismatch is rejected in stage 2"):
-+        set_constraint(machine, "mount_point", "/elsewhere", "/data")
-+        reboot(machine)
-+        machine.wait_for_console_text("supposed to be mounted on one of /elsewhere only, but is mounted on /data")
-+        machine.wait_for_shutdown()
-+
-+    with subtest("mismatch is rejected in the initrd"):
-+        initrd_mount_point.wait_for_unit("multi-user.target")
-+        set_constraint(initrd_mount_point, "mount_point", "/elsewhere", "/")
-+        reboot(initrd_mount_point)
-+        initrd_mount_point.wait_for_console_text("supposed to be mounted on one of /elsewhere only, but is mounted on /sysroot")
-+        initrd_mount_point.wait_for_shutdown()
-+
-+    # The disk has no partition table, so any GPT constraint has to fail.
-+    with subtest("GPT constraints are checked in the initrd"):
-+        initrd_gpt.wait_for_unit("multi-user.target")
-+        set_constraint(initrd_gpt, "gpt_label", "root", "/")
-+        reboot(initrd_gpt)
-+        initrd_gpt.wait_for_console_text("supposed to be on a GPT partition table, but is not")
-+        initrd_gpt.wait_for_shutdown()
-+  '';
-+}
+GitHub: https://github.com/NixOS/nixpkgs/pull/605934
+base-commit: 9927fa2a0e7b885e5069efdae731a75fcc48c546
