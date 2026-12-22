@@ -1,55 +1,49 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "rntpts" <git@rntpts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fleet: enable structuredAttrs
-Date: Tue, 22 Dec 2026 11:03:13 +0000
-Message-ID: <605951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fleet: enable structuredAttrs
+Date: Tue, 22 Dec 2026 11:03:14 +0000
+Message-ID: <605951.patch.f60e6dc36051@nixpkgs.nixlore.dev>
+In-Reply-To: <605951@nixpkgs.nixlore.dev>
+References: <605951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605951/commits/f60e6dc36051bfa6faf51592b516887753fc2268
 X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222110313.plUYNyXJVZ3fVRqOs80W1EBHCH74ra2U-SHbINyWpkg@z>
-
-no change in CA hashes for the frontend
-very large diffoscope diff for fleet itself, package is not reproducible (https://github.com/NixOS/nixpkgs/issues/605810)
-
-prep for https://github.com/NixOS/nixpkgs/pull/580477
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605951
-base-commit: 87a5818cb70765cbd25c133916b16fb1c406d125
+ pkgs/by-name/fl/fleet/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/fl/fleet/package.nix b/pkgs/by-name/fl/fleet/package.nix
+index 777e7012ced6..0bb9f68ae72e 100644
+--- a/pkgs/by-name/fl/fleet/package.nix
++++ b/pkgs/by-name/fl/fleet/package.nix
+@@ -24,6 +24,8 @@ let
+     pname = "${pname}-frontend";
+     inherit version src;
+ 
++    __structuredAttrs = true;
++
+     nativeBuildInputs = [
+       yarnConfigHook
+       yarnBuildHook
+@@ -35,7 +37,7 @@ let
+       hash = "sha256-yKTz9aGcrcgopyqF3QUMX9sdJHEWRx8UfMUoiDhGDJY=";
+     };
+ 
+-    NODE_ENV = "production";
++    env.NODE_ENV = "production";
+     yarnBuildScript = "webpack";
+ 
+     preBuild = ''
+@@ -58,6 +60,8 @@ in
+ buildGoModule (finalAttrs: {
+   inherit pname version src;
+ 
++  __structuredAttrs = true;
++
+   vendorHash = "sha256-FIPWgHmiqfeXhhMc4DsZed/ajQnhEuD1DMXe/88lG+I=";
+ 
+   subPackages = [
