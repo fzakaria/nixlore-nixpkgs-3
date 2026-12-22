@@ -1,16 +1,28 @@
-From: "acsandmann" <acsandmann@users.noreply.github.com>
+From: "naderhaj" <naderhaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rift-wm: 0.8.5 -> 0.9.4
-Date: Tue, 22 Dec 2026 13:45:27 +0000
-Message-ID: <595960.c7953260052@nixpkgs.nixlore.dev>
+Date: Tue, 22 Dec 2026 14:07:22 +0000
+Message-ID: <595960.c7953967587@nixpkgs.nixlore.dev>
 In-Reply-To: <595960@nixpkgs.nixlore.dev>
 References: <595960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595960#issuecomment-7953260052
-X-GitHub-Login: acsandmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595960#issuecomment-7953967587
+X-GitHub-Login: naderhaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222134527.4u7-VNgJwfU-cYGN7RIy2czS2yXTtRozpk9NjP9mQ2Q@z>
+Message-ID: <20261222140722.t7GcUl3h1717lIc_0y43DasVhntSyXo_cCu0lmKrlOw@z>
 
-test failure is fixed in 0.9.4
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 595960`
+Commit: `ecbe04d1411645c65919dab2e386ef4c1a814c44`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- rift-wm
