@@ -1,40 +1,40 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/20] python3Packages.langchain-core: 1.8.1 -> 1.9.6
-Date: Tue, 22 Dec 2026 23:11:20 +0000
-Message-ID: <606194.patch.7dce89e32985@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/20] python3Packages.langgraph-sdk: 0.4.14 -> 0.4.17
+Date: Tue, 22 Dec 2026 23:11:21 +0000
+Message-ID: <606194.patch.20d63b8672c0@nixpkgs.nixlore.dev>
 In-Reply-To: <606194@nixpkgs.nixlore.dev>
 References: <606194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194/commits/7dce89e32985a9de24107818624c7d0dee7d3e65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194/commits/20d63b8672c0675924c2b982fedb20a98958b871
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222231120.LJ0O6o4cmHA6yLMPCbZJy5IcuwEA7tsyDpIS-RvBtis@z>
+Message-ID: <20261222231121.FfbYKFeokfG6v2EP05Aj-s5xzE5pMfnHZBIxLX5vASs@z>
 
 ---
- pkgs/development/python-modules/langchain-core/default.nix | 4 ++--
+ pkgs/development/python-modules/langgraph-sdk/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-core/default.nix b/pkgs/development/python-modules/langchain-core/default.nix
-index 21e81b08d981..8e68655b42ad 100644
---- a/pkgs/development/python-modules/langchain-core/default.nix
-+++ b/pkgs/development/python-modules/langchain-core/default.nix
-@@ -37,14 +37,14 @@
+diff --git a/pkgs/development/python-modules/langgraph-sdk/default.nix b/pkgs/development/python-modules/langgraph-sdk/default.nix
+index f5721a1413cb..b49768e4501e 100644
+--- a/pkgs/development/python-modules/langgraph-sdk/default.nix
++++ b/pkgs/development/python-modules/langgraph-sdk/default.nix
+@@ -21,14 +21,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "langchain-core";
--  version = "1.8.1";
-+  version = "1.9.6";
+   pname = "langgraph-sdk";
+-  version = "0.4.14";
++  version = "0.4.17";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
-     repo = "langchain";
-     tag = "langchain-core==${finalAttrs.version}";
--    hash = "sha256-Ke+HhhwZTsP3aUYnl3QMoO4GLrKWyL1vvo0SLDaX9IM=";
-+    hash = "sha256-0e5bMxNulJ5MULaspTbq4YCErIjqRRXg+1ojko2ZjaY=";
+     repo = "langgraph";
+     tag = "sdk==${finalAttrs.version}";
+-    hash = "sha256-9NV17PJVinQVMIjvpb1R/8XZltcrOqXHK5iOZVX0ZDA=";
++    hash = "sha256-vo+GkYTqpoL/5U5Nd3qZQbWTkpFE7WGSSaDfQ0y9AqI=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/libs/core";
+   sourceRoot = "${finalAttrs.src.name}/libs/sdk-py";
