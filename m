@@ -1,26 +1,54 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "kdeldycke" <kdeldycke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/wireguard-networkd: fix endpoint refresh with immutable /etc
-Date: Wed, 30 Dec 2026 15:27:11 +0000
-Message-ID: <608378.rc5099836816@nixpkgs.nixlore.dev>
-In-Reply-To: <608378.rc5099284403@nixpkgs.nixlore.dev>
-References: <608378@nixpkgs.nixlore.dev> <608378.rc5099284403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] meta-package-manager: 8.3.1 -> 8.4.0
+Date: Tue, 22 Dec 2026 17:28:56 +0000
+Message-ID: <606043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608378#discussion_r5099836816
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606043
+X-GitHub-Login: kdeldycke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222172856.hYkWtZ4XHhZtBMWPwKQxOud4b7U-9KgpWo5j4oTumaw@z>
 
-> diff --git a/nixos/tests/wireguard/dynamic-refresh.nix b/nixos/tests/wireguard/dynamic-refresh.nix
-> @@ -72,6 +72,8 @@ in
->            };
->          };
->  
-> +        networking.extraHosts = lib.mkOverride 60 "192.168.1.${toString nodes.server.virtualisation.test.nodeNumber} server";
+## Summary
 
-The problem is that the test driver adds the addresses from all shared vlans to `/etc/hosts`. So `server` resolves to both vlans and there's an even chance that wireguard starts out on either vlan 1 or 2. So taking eth1 down has a 50% chance of dropping the tunnel (as expected by the `client.fail("ping...")` statement later). I haven't bisected to see when this was introduced but I assume this was not present when this test was written.
+This PR upgrade Meta Package Manager from 8.3.1 to 8.4.0.
 
-The test is definitely flaky in the current master. The first time I ran this test it failed, so I ran it on master a few times. It basically failed 2 out of 5 times for me.
+Changelog of this release is available at https://github.com/kdeldycke/meta-package-manager/releases/tag/v8.4.0
 
-This fix pins it to vlan 1. After this, the test 5/5 times.
+I also updated some dependencies:
+- `tomlrt` moved from test dependency to the runtime dependency
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606043
+base-commit: b81e9f8b143b78e7e088b77540d808d900dcaf88
