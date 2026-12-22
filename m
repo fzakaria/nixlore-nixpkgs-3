@@ -1,39 +1,58 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/21] python3Packages.langchain-xai: 1.4.0 -> 1.4.1
-Date: Tue, 22 Dec 2026 23:11:34 +0000
-Message-ID: <606194.patch.a42bfce36a6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/21] python3Packages.langchain-mongodb: 0.12.1 -> 0.12.2
+Date: Tue, 22 Dec 2026 23:11:35 +0000
+Message-ID: <606194.patch.e5a3112f5acb@nixpkgs.nixlore.dev>
 In-Reply-To: <606194@nixpkgs.nixlore.dev>
 References: <606194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194/commits/a42bfce36a6be259ede2b2d951bde19245a265ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194/commits/e5a3112f5acb7d17f5793ea0b9bda208910f50d8
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/langchain-xai/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/langchain-mongodb/default.nix       | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-xai/default.nix b/pkgs/development/python-modules/langchain-xai/default.nix
-index f2362255f7d9..a3d776ca1409 100644
---- a/pkgs/development/python-modules/langchain-xai/default.nix
-+++ b/pkgs/development/python-modules/langchain-xai/default.nix
-@@ -24,14 +24,14 @@
+diff --git a/pkgs/development/python-modules/langchain-mongodb/default.nix b/pkgs/development/python-modules/langchain-mongodb/default.nix
+index d4ff037c9378..59eb39e585bb 100644
+--- a/pkgs/development/python-modules/langchain-mongodb/default.nix
++++ b/pkgs/development/python-modules/langchain-mongodb/default.nix
+@@ -36,21 +36,24 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "langchain-xai";
--  version = "1.4.0";
-+  version = "1.4.1";
+   pname = "langchain-mongodb";
+-  version = "0.12.1";
++  version = "0.12.2";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
-     repo = "langchain";
-     tag = "langchain-xai==${finalAttrs.version}";
--    hash = "sha256-VRH+ugYi2tQVdl8/c5LR97PxEK85qr7DqXuGGPrSzvY=";
-+    hash = "sha256-9pFtmSgEEuFDe1BQB8/5Hg61cobsMiHNYGSh7xhhRVo=";
+     repo = "langchain-mongodb";
+     tag = "libs/langchain-mongodb/v${finalAttrs.version}";
+-    hash = "sha256-cRp8wMKKmN9ONn5qJLYd3J+zEShubF49kADBxQCDu3g=";
++    hash = "sha256-BJzGo4Zwb5zb1qo5950YEmJQ36r0/gVAo2JgFc2uDTY=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/libs/partners/xai";
+   sourceRoot = "${finalAttrs.src.name}/libs/langchain-mongodb";
+ 
+   build-system = [ hatchling ];
+ 
+-  pythonRelaxDeps = [ "langchain-core" ];
++  pythonRelaxDeps = [
++    "langchain-core"
++    "pymongo"
++  ];
+ 
+   dependencies = [
+     langchain
+@@ -82,6 +85,7 @@ buildPythonPackage (finalAttrs: {
+   disabledTestPaths = [
+     # Expects a MongoDB cluster and are very slow
+     "tests/unit_tests/test_index.py"
++    "tests/unit_tests/test_cache.py::test_mongodb_cache"
+   ];
+ 
+   pytestFlags = [
