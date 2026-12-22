@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.opentelekomcloud_opentelekomcloud: 1.37.15 -> 1.37.16
-Date: Tue, 22 Dec 2026 11:22:28 +0000
-Message-ID: <605949.merged.1797938548@nixpkgs.nixlore.dev>
-In-Reply-To: <605949@nixpkgs.nixlore.dev>
-References: <605949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owncloud-client: 6.0.3 -> 7.2.0
+Date: Tue, 22 Dec 2026 11:23:15 +0000
+Message-ID: <531318.c7948807526@nixpkgs.nixlore.dev>
+In-Reply-To: <531318@nixpkgs.nixlore.dev>
+References: <531318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605949
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531318#issuecomment-7948807526
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb8c7393a355e58a9af97ee6c03427fa09400b85.
+I would merge this one once https://github.com/NixOS/nixpkgs/pull/605954 is merged, so that people can still use owncloud6
