@@ -1,8 +1,8 @@
 From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kubebuilder: 4.15.0 -> 4.16.0
-Date: Tue, 22 Dec 2026 10:40:19 +0000
-Message-ID: <561931.closed.1797936019@nixpkgs.nixlore.dev>
+Date: Tue, 22 Dec 2026 10:40:24 +0000
+Message-ID: <561931.reopened.1797936024@nixpkgs.nixlore.dev>
 In-Reply-To: <561931@nixpkgs.nixlore.dev>
 References: <561931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
