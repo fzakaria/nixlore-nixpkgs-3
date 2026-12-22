@@ -1,80 +1,106 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.type-lens: init at 0.2.6
-Date: Tue, 22 Dec 2026 17:52:32 +0000
-Message-ID: <606050.patch.603a0e36d5f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.cappa: init at 0.33.0
+Date: Tue, 22 Dec 2026 17:52:33 +0000
+Message-ID: <606050.patch.c015453ef2e5@nixpkgs.nixlore.dev>
 In-Reply-To: <606050@nixpkgs.nixlore.dev>
 References: <606050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606050/commits/603a0e36d5f23f69c1bc6c4677e779a937400db0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606050/commits/c015453ef2e5773815f4187281842ba42afdccbb
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222175232.MjSjLZDqtvhXSLFdJEImgsQ1zviuVj78lI_ZWUVB8K4@z>
 
 ---
- .../python-modules/type-lens/default.nix      | 40 +++++++++++++++++++
+ .../python-modules/cappa/default.nix          | 67 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/type-lens/default.nix
+ 2 files changed, 69 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cappa/default.nix
 
-diff --git a/pkgs/development/python-modules/type-lens/default.nix b/pkgs/development/python-modules/type-lens/default.nix
+diff --git a/pkgs/development/python-modules/cappa/default.nix b/pkgs/development/python-modules/cappa/default.nix
 new file mode 100644
-index 000000000000..622bd914c93e
+index 000000000000..57e00e5ac950
 --- /dev/null
-+++ b/pkgs/development/python-modules/type-lens/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/cappa/default.nix
+@@ -0,0 +1,67 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  hatchling,
-+  eval-type-backport,
++  rich,
 +  typing-extensions,
++  type-lens,
++  attrs,
++  docutils,
++  docstring-parser,
 +  pytestCheckHook,
++  pytest-markdown-docs,
++  sphinx,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "type-lens";
-+  version = "0.2.6";
++  pname = "cappa";
++  version = "0.33.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "litestar-org";
-+    repo = "type-lens";
++    owner = "DanCardin";
++    repo = "cappa";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-hM+j/Bgbz0ZfkRdNZTBu3fD+QtGUIqJwS8uZNbLLhNg=";
++    hash = "sha256-pFveZVfrGGGw/pjxn9q5O08RCYnOGNAdykYXz5Y8GHQ=";
 +  };
 +
 +  build-system = [ hatchling ];
 +
 +  dependencies = [
-+    eval-type-backport
++    rich
 +    typing-extensions
++    type-lens
 +  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  optional-dependencies = {
++    docstring = [ docstring-parser ];
++  };
 +
-+  pythonImportsCheck = [ "type_lens" ];
++  nativeCheckInputs = [
++    attrs
++    docutils
++    pytestCheckHook
++    pytest-markdown-docs
++    # invocked by a used
++    sphinx
++  ]
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
++
++  enabledTestPaths = [ "tests" ];
++
++  disabledTests = [
++    # extra trailing space
++    "test_line_wraps_correctly_with_terminal_escape_codes"
++  ];
++
++  pythonImportsCheck = [ "cappa" ];
 +
 +  meta = {
-+    description = "Runtime type introspection utilities";
-+    homepage = "https://https://github.com/litestar-org/type-lens";
-+    license = lib.licenses.mit;
++    description = "Declarative CLI argument parser";
++    homepage = "https://github.com/DanCardin/cappa";
++    changelog = "https://github.com/DanCardin/cappa/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ sigmanificient ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7cf933c96562..ebf73c919f24 100644
+index ebf73c919f24..dfc85f5fab03 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -21882,6 +21882,8 @@ self: super: with self; {
+@@ -2955,6 +2955,8 @@ self: super: with self; {
  
-   ty = callPackage ../development/python-modules/ty { inherit (pkgs) ty; };
+   canvasapi = callPackage ../development/python-modules/canvasapi { };
  
-+  type-lens = callPackage ../development/python-modules/type-lens { };
++  cappa = callPackage ../development/python-modules/cappa { };
 +
-   typechecks = callPackage ../development/python-modules/typechecks { };
+   capstone = callPackage ../development/python-modules/capstone { inherit (pkgs) capstone; };
  
-   typecode = callPackage ../development/python-modules/typecode { };
+   capstone_4 = callPackage ../development/python-modules/capstone/4.nix {
