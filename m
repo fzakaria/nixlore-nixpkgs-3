@@ -1,33 +1,28 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] tangled-knot, tangled-bobbin, tangled-spindle: init at 1.20.2
-Date: Tue, 22 Dec 2026 03:19:59 +0000
-Message-ID: <605737.c7935550564@nixpkgs.nixlore.dev>
-In-Reply-To: <605737@nixpkgs.nixlore.dev>
-References: <605737@nixpkgs.nixlore.dev>
+Date: Tue, 22 Dec 2026 08:50:41 +0000
+Message-ID: <605737.rc5014265445@nixpkgs.nixlore.dev>
+In-Reply-To: <605737.patch.763dba35e399@nixpkgs.nixlore.dev>
+References: <605737@nixpkgs.nixlore.dev> <605737.patch.763dba35e399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#issuecomment-7935550564
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#discussion_r5014265445
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222031959.9KZWw4G9Ct9qLRP3-90De--iXHSqeV5h1LcsUCKBjvU@z>
+Message-ID: <20261222085041._EuH2AnMzH5djuwLJYGZ6WzsM6qERNgL1JwNwhRflcc@z>
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ta/tangled-spindle/hydrant-ffi.nix b/pkgs/by-name/ta/tangled-spindle/hydrant-ffi.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "hydrant-ffi";
+> +  version = "0-unstable-2026-10-21";
+> +  __structuredAttrs = true;
+> +
+> +  # Must match the version of tangled.org/ptr.pet/hydrant pinned in tangled-spindle's go.mod,
+> +  # since the Go bindings and this library share a C API
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
-
-Command: `nixpkgs-review pr 605737`
-Commit: [`2a5b5c0735faa98289882fadebf71a57e420c4f0`](https://github.com/NixOS/nixpkgs/commit/2a5b5c0735faa98289882fadebf71a57e420c4f0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2a5b5c0735faa98289882fadebf71a57e420c4f0..pull/605737/head))
-Merge: [`7f21846c13c454623f47c29dfb4c0dabc674270d`](https://github.com/NixOS/nixpkgs/commit/7f21846c13c454623f47c29dfb4c0dabc674270d)
-
-Triggered by @esteve (33620)
-Logs: https://github.com/esteve/nixpkgs-review-gha/actions/runs/50955936848/attempts/1
-
----
-### `aarch64-darwin` (sandbox = true)
-:white_check_mark: 3 packages built:
-
-- tangled-bobbin
-- tangled-knot
-- tangled-spindle
+This should be handled by a custom update script to ensure it automatically stays in sync, but that can be done in a follow-up PR
