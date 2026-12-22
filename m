@@ -1,12 +1,12 @@
 From: "paya" <mail@paya.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add payaops
-Date: Tue, 22 Dec 2026 07:30:44 +0000
-Message-ID: <605890.patch.b1d53bd34920@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dictator: init at 5055
+Date: Tue, 22 Dec 2026 07:30:45 +0000
+Message-ID: <605890.patch.e1c667259ed4@nixpkgs.nixlore.dev>
 In-Reply-To: <605890@nixpkgs.nixlore.dev>
 References: <605890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605890/commits/b1d53bd34920a671d4b3793decb807f95e2303f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605890/commits/e1c667259ed476ab8717ab948473c67ba8317ad6
 X-GitHub-Login: payaops
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,22 +15,90 @@ Content-Transfer-Encoding: 8bit
 Assisted-by: Claude Code (claude-opus-5-6)
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/di/dictator/package.nix | 77 ++++++++++++++++++++++++++++
+ 1 file changed, 77 insertions(+)
+ create mode 100644 pkgs/by-name/di/dictator/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 6f3ac3bb8bf2..1d7536b198e8 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -23469,6 +23469,11 @@
-     githubId = 116740;
-     name = "Paweł Pacana";
-   };
-+  payaops = {
-+    github = "payaops";
-+    githubId = 59400836;
-+    name = "paya";
+diff --git a/pkgs/by-name/di/dictator/package.nix b/pkgs/by-name/di/dictator/package.nix
+new file mode 100644
+index 000000000000..d253b3dfd87c
+--- /dev/null
++++ b/pkgs/by-name/di/dictator/package.nix
+@@ -0,0 +1,77 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++  undmg,
++  versionCheckHook,
++  writeShellScript,
++  re-plistbuddy,
++  writeShellApplication,
++  curl,
++  cacert,
++  common-updater-scripts,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "dictator";
++  # CFBundleVersion; the marketing version stays at "1.0" between builds
++  version = "5055";
++
++  src = fetchurl {
++    url = "https://osx.telegram.org/updates/Dictator-${finalAttrs.version}.dmg";
++    hash = "sha256-0Kc94WXQlLdsGVPaxzkGlDnaXi9rVdWmoCqtJHV9HOc=";
 +  };
-   pb- = {
-     email = "pbaecher@gmail.com";
-     github = "pb-";
++
++  sourceRoot = ".";
++
++  nativeBuildInputs = [ undmg ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/Applications $out/bin
++    cp -R Dictator.app $out/Applications
++    ln -s $out/Applications/Dictator.app/Contents/Helpers/dictator $out/bin/dictator
++
++    runHook postInstall
++  '';
++
++  # Modifying the bundle would invalidate its signature, which Telegram checks
++  dontFixup = true;
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgram = writeShellScript "version-check" ''
++    ${lib.getExe' re-plistbuddy "PlistBuddy"} -c "Print :CFBundleVersion" "$1"
++  '';
++  versionCheckProgramArg = [ "${placeholder "out"}/Applications/Dictator.app/Contents/Info.plist" ];
++  doInstallCheck = true;
++
++  passthru.updateScript = lib.getExe (writeShellApplication {
++    name = "dictator-update-script";
++    runtimeInputs = [
++      curl
++      cacert
++      undmg
++      re-plistbuddy
++      common-updater-scripts
++    ];
++    text = ''
++      tmp=$(mktemp -d)
++      trap 'rm -rf "$tmp"' EXIT
++      curl -fsSL https://osx.telegram.org/updates/Dictator.dmg -o "$tmp/Dictator.dmg"
++      (cd "$tmp" && undmg Dictator.dmg)
++      version=$(PlistBuddy -c "Print :CFBundleVersion" "$tmp/Dictator.app/Contents/Info.plist")
++      update-source-version dictator "$version"
++    '';
++  });
++
++  meta = {
++    description = "AI agent for Telegram for macOS that runs in an isolated Linux VM";
++    homepage = "https://github.com/TelegramMessenger/Dictator";
++    license = lib.licenses.mit;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    maintainers = with lib.maintainers; [ payaops ];
++    mainProgram = "dictator";
++    platforms = [ "aarch64-darwin" ];
++  };
++})
