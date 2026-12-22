@@ -1,15 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.loopy: fix compatibility with islpy 2026.2
-Date: Tue, 22 Dec 2026 19:23:17 +0000
-Message-ID: <605993.merged.1797967397@nixpkgs.nixlore.dev>
-In-Reply-To: <605993@nixpkgs.nixlore.dev>
-References: <605993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/selfoss: provide application password from file
+Date: Tue, 22 Dec 2026 19:23:28 +0000
+Message-ID: <606079.r6466946866@nixpkgs.nixlore.dev>
+In-Reply-To: <606079@nixpkgs.nixlore.dev>
+References: <606079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605993
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606079#pullrequestreview-6466946866
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13348cf730381a609e7a55a84616493a065fb154.
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
