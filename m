@@ -1,47 +1,34 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fastbencode: enable tests
-Date: Tue, 22 Dec 2026 20:07:18 +0000
-Message-ID: <606102.patch.1593c6f41a59@nixpkgs.nixlore.dev>
-In-Reply-To: <606102@nixpkgs.nixlore.dev>
-References: <606102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] victoriametrics: 1.158.0 -> 1.159.0
+Date: Tue, 22 Dec 2026 20:07:29 +0000
+Message-ID: <606000.c7965886510@nixpkgs.nixlore.dev>
+In-Reply-To: <606000@nixpkgs.nixlore.dev>
+References: <606000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606102/commits/1593c6f41a59e91824506a30017d50198f7cf6b4
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606000#issuecomment-7965886510
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/fastbencode/default.nix            | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/fastbencode/default.nix b/pkgs/development/python-modules/fastbencode/default.nix
-index 60a1751bb596..7abd1d590fb2 100644
---- a/pkgs/development/python-modules/fastbencode/default.nix
-+++ b/pkgs/development/python-modules/fastbencode/default.nix
-@@ -7,7 +7,7 @@
-   rustPlatform,
-   setuptools,
-   setuptools-rust,
--  python,
-+  unittestCheckHook,
- }:
- 
- buildPythonPackage rec {
-@@ -40,10 +40,11 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "fastbencode" ];
- 
--  checkPhase = ''
--    runHook preCheck
--    ${python.interpreter} -m unittest tests.test_suite
--    runHook postCheck
-+  nativeCheckInputs = [ unittestCheckHook ];
-+
-+  # Avoid shadowing the installed package, which has the compiled extension
-+  preCheck = ''
-+    rm -r fastbencode
-   '';
- 
-   meta = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 606000 --additional-package victoriametrics.tests`
+Commit: `a1d8587d95e15b494f5608dce0536e838ec4b461`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 tests built:
+
+- victoriametrics.tests.external-promscrape-config
+- victoriametrics.tests.remote-write
+- victoriametrics.tests.vmalert
+
+  ✅ 2 packages built:
+
+- vmagent
+- victoriametrics
