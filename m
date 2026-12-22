@@ -1,39 +1,48 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] satochip-utils: 0.4.2 -> 0.4.3
-Date: Tue, 22 Dec 2026 07:01:35 +0000
-Message-ID: <605878.patch.8b7bcf2f8093@nixpkgs.nixlore.dev>
-In-Reply-To: <605878@nixpkgs.nixlore.dev>
-References: <605878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xdg-desktop-portal-generic: 3.0.0 -> 4.1.0
+Date: Tue, 22 Dec 2026 06:56:39 +0000
+Message-ID: <605876.patch.29095a93b69c@nixpkgs.nixlore.dev>
+In-Reply-To: <605876@nixpkgs.nixlore.dev>
+References: <605876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605878/commits/8b7bcf2f8093546b2099d8b0ea4b8948aa9ad2a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605876/commits/29095a93b69c6fcb9a9d4c0a0a48877f352d7241
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222065639.W-BhrJmy6DRa8H_KLG_xh3UEZ4rZ5rERhL_pR-_Umjc@z>
 
 ---
- pkgs/by-name/sa/satochip-utils/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/xd/xdg-desktop-portal-generic/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sa/satochip-utils/package.nix b/pkgs/by-name/sa/satochip-utils/package.nix
-index b8bd8515e52b..c5fdc64a5efb 100644
---- a/pkgs/by-name/sa/satochip-utils/package.nix
-+++ b/pkgs/by-name/sa/satochip-utils/package.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/by-name/xd/xdg-desktop-portal-generic/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-generic/package.nix
+index 559e45768a53..1cb349613d1b 100644
+--- a/pkgs/by-name/xd/xdg-desktop-portal-generic/package.nix
++++ b/pkgs/by-name/xd/xdg-desktop-portal-generic/package.nix
+@@ -11,13 +11,13 @@
  
- python3Packages.buildPythonApplication rec {
-   pname = "satochip-utils";
--  version = "0.4.2";
-+  version = "0.4.3";
-   pyproject = true;
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "xdg-desktop-portal-generic";
+-  version = "3.0.0";
++  version = "4.1.0";
  
    src = fetchFromGitHub {
-     owner = "Toporin";
-     repo = "Satochip-Utils";
-     tag = "v${version}";
--    hash = "sha256-w/ZdP5EZngD2TenGTzYLKK6zuvNfI89AoPYLFOYpza8=";
-+    hash = "sha256-Noh3qCpgfb5SNFW6g0HTISm0ENnfW3ybr39D96KGBB8=";
+     owner = "lamco-admin";
+     repo = "xdg-desktop-portal-generic";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-tCIO1sT3m8zLWPtj12wJPC7aj5bqOcOUhdG928mXEBs=";
++    hash = "sha256-o0UGn39MfjmaTF82/0seGvUHRmk7XvI17gb8byi9dVI=";
    };
  
-   build-system = [ python3Packages.setuptools ];
+   __structuredAttrs = true;
+@@ -30,7 +30,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail '/usr/libexec/' '${placeholder "out"}/libexec/'
+   '';
+ 
+-  cargoHash = "sha256-+FTRoMmZDDuBoq5h8hnUSUx36UmlIcH1C1fggS/RhlI=";
++  cargoHash = "sha256-b93cQ8SsEvWHB9TwCyxnHpUdSYiToJQbfubyA81WFic=";
+ 
+   nativeBuildInputs = [
+     pkg-config
