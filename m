@@ -1,70 +1,17 @@
-From: "Dan Lock" <codenil@proton.me>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/teamspeak3: Harden ts3 systemd service
-Date: Sat, 24 Jan 2026 22:02:46 +0000
-Message-ID: <483477.patch.3c4baf34de39@nixpkgs.nixlore.dev>
-In-Reply-To: <483477@nixpkgs.nixlore.dev>
-References: <483477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luciole: 1.2.0 -> 1.3.0
+Date: Tue, 22 Dec 2026 16:14:14 +0000
+Message-ID: <606012.c7958306311@nixpkgs.nixlore.dev>
+In-Reply-To: <606012@nixpkgs.nixlore.dev>
+References: <606012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483477/commits/3c4baf34de394dffb58edd690bd4bbd13abf6a22
-X-GitHub-Login: CodedNil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606012#issuecomment-7958306311
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/networking/teamspeak3.nix        | 41 +++++++++++++++++++
- 1 file changed, 41 insertions(+)
+> * Follows the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md?rgh-link-date=2026-12-22T15%3A47%3A52Z#automationai-policy).
 
-diff --git a/nixos/modules/services/networking/teamspeak3.nix b/nixos/modules/services/networking/teamspeak3.nix
-index d13875925cd2..dd13548e4ad9 100644
---- a/nixos/modules/services/networking/teamspeak3.nix
-+++ b/nixos/modules/services/networking/teamspeak3.nix
-@@ -191,6 +191,47 @@ in
-         User = user;
-         Group = group;
-         Restart = "on-failure";
-+
-+        # Hardening
-+        ReadWritePaths = [
-+          cfg.dataDir
-+          cfg.logPath
-+        ];
-+        CapabilityBoundingSet = "";
-+        NoNewPrivileges = true;
-+        ProtectSystem = "strict";
-+        ProtectHome = true;
-+        ProtectClock = true;
-+        ProtectKernelLogs = true;
-+        PrivateTmp = true;
-+        PrivateDevices = true;
-+        PrivateUsers = true;
-+        ProtectKernelTunables = true;
-+        ProtectKernelModules = true;
-+        ProtectControlGroups = true;
-+        RestrictSUIDSGID = true;
-+        RemoveIPC = true;
-+        UMask = "0077";
-+        ProtectHostname = true;
-+        ProtectProc = "invisible";
-+        ProcSubset = "pid";
-+        RestrictAddressFamilies = [
-+          "AF_INET"
-+          "AF_INET6"
-+          "AF_UNIX"
-+        ];
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        LockPersonality = true;
-+        MemoryDenyWriteExecute = true;
-+        SystemCallArchitectures = "native";
-+        SystemCallFilter = [
-+          "@system-service"
-+          "~@privileged"
-+          "~@resources"
-+          "~@debug"
-+          "~@mount"
-+        ];
-       };
-     };
-   };
+Clearly doesn't, as you do not have the appropriate commit trailers, since you said this patch uses LLM assistance.
