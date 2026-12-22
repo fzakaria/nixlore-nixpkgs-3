@@ -1,29 +1,27 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "lanovets" <lanovets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qq: remove libgcrypt by replacing libssh2 with the nixpkgs version
-Date: Tue, 22 Dec 2026 13:00:43 +0000
-Message-ID: <604655.rc5017495257@nixpkgs.nixlore.dev>
-In-Reply-To: <604655.patch.0d6a297a16b5@nixpkgs.nixlore.dev>
-References: <604655@nixpkgs.nixlore.dev> <604655.patch.0d6a297a16b5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] donsetch: init at 5.7.17
+Date: Tue, 22 Dec 2026 13:34:23 +0000
+Message-ID: <605953.c7952908962@nixpkgs.nixlore.dev>
+In-Reply-To: <605953@nixpkgs.nixlore.dev>
+References: <605953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604655#discussion_r5017495257
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605953#issuecomment-7952908962
+X-GitHub-Login: lanovets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qq/qq/linux.nix b/pkgs/by-name/qq/qq/linux.nix
-> @@ -98,6 +96,10 @@ stdenv.mkDerivation (finalAttrs: {
->  
->      # https://aur.archlinux.org/cgit/aur.git/commit/?h=linuxqq&id=f7644776ee62fa20e5eb30d0b1ba832513c77793
->      rm -r $out/opt/QQ/resources/app/libssh2.so.1
-> +    rm -f $out/opt/QQ/resources/app/avsdk/bugly/libssh2.so.1
-> +
-> +    ln -s ${libssh2}/lib/libssh2.so.1 \
-> +      $out/opt/QQ/resources/app/avsdk/bugly/libssh2.so.1
+## `nixpkgs-review` result
 
-This could just be force linked:
-```suggestion
-    ln -sf ${libssh2}/lib/libssh2.so.1 \
-      $out/opt/QQ/resources/app/avsdk/bugly/libssh2.so.1
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 605953`
+Commit: `b8a5f3c73043d7838fbf28541a3eb35edc4472d4`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- donsetch
