@@ -1,15 +1,19 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcs: 5.42.0 -> 5.63.0
-Date: Tue, 22 Dec 2026 22:14:25 +0000
-Message-ID: <591872.merged.1797977665@nixpkgs.nixlore.dev>
-In-Reply-To: <591872@nixpkgs.nixlore.dev>
-References: <591872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datadog-pup: 3.2.1 -> 3.2.8
+Date: Tue, 22 Dec 2026 22:15:27 +0000
+Message-ID: <605827.r6469485550@nixpkgs.nixlore.dev>
+In-Reply-To: <605827@nixpkgs.nixlore.dev>
+References: <605827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591872
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605827#pullrequestreview-6469485550
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5972944bd5347b4625986202e61ab87d05f49045.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: deejayem <deejayem@users.noreply.github.com>
