@@ -1,25 +1,30 @@
-From: "nolith" <nolith@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] framework-settings: add LRFLEW and nolith as maintainers
-Date: Tue, 15 Dec 2026 14:10:21 +0000
-Message-ID: <588455.rc4930729650@nixpkgs.nixlore.dev>
-In-Reply-To: <588455.patch.35a3a7da5821@nixpkgs.nixlore.dev>
-References: <588455@nixpkgs.nixlore.dev> <588455.patch.35a3a7da5821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goldendict-ng: 26.11.2 -> 26.11.3
+Date: Tue, 22 Dec 2026 08:18:22 +0000
+Message-ID: <605894.c7942971545@nixpkgs.nixlore.dev>
+In-Reply-To: <605894@nixpkgs.nixlore.dev>
+References: <605894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588455#discussion_r4930729650
-X-GitHub-Login: nolith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605894#issuecomment-7942971545
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215141021.rOJGMPcSqb5t25-vgrYjlTfQ0wntc7nnwvlZ0WtzUSE@z>
 
-> diff --git a/pkgs/by-name/fr/framework-settings/package.nix b/pkgs/by-name/fr/framework-settings/package.nix
-> @@ -81,6 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
->      description = "Framework Laptop settings GUI, KDE module, and system service";
->      homepage = "https://github.com/flamingspaz/framework-settings";
->      license = lib.licenses.gpl3Plus;
-> +    maintainers = with lib.maintainers; [ LRFLEW ];
+@linsui wants to merge this PR.
 
-@LRFLEW if you want I can help with this as I now own a framework laptop, and I am using this piece of software.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: linsui is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: linsui is a maintainer of all touched packages on the master branch.
 
-I am already in the maintainer list as `nolith`.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
