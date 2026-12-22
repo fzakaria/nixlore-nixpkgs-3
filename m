@@ -1,55 +1,48 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] androidndkPkgs: fix linking and cross-compilation
-Date: Tue, 22 Dec 2026 01:35:37 +0000
-Message-ID: <605803@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] androidndkPkgs: fix static and relocatable linking
+Date: Tue, 22 Dec 2026 01:35:38 +0000
+Message-ID: <605803.patch.d76ecf8f4bdc@nixpkgs.nixlore.dev>
+In-Reply-To: <605803@nixpkgs.nixlore.dev>
+References: <605803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605803/commits/d76ecf8f4bdcb1e48d5e0a6900412481962c3891
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Android NDK wrapper was forcing `-pie` even though Clang already enables it by default. This caused static binaries to crash at startup and prevented linking with `-r`
+Clang already enables PIE by default on Android. Passing -pie
+unconditionally causes static executables to segfault at startup
+and conflicts with -r during relocatable linking.
 
-Also fixes evaluation with aliases disabled and x86 builds with NDK r28
-
-Tested all four supported architectures with NDK r28, r29 and r30
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex (GPT-6.3-Astra)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605803
-base-commit: ee69614b3827530b98292e45d1626c20ad957049
+ pkgs/development/androidndk-pkgs/androidndk-pkgs.nix | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
+index b64af48446cb..9da3ae9d57a0 100644
+--- a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
++++ b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
+@@ -77,7 +77,6 @@ let
+       stdenv.targetPlatform.androidSdkVersion
+     else
+       (throw "`androidSdkVersion` is not set during the importing of nixpkgs");
+-  suffixSalt = lib.replaceStrings [ "-" "." ] [ "_" "_" ] stdenv.targetPlatform.config;
+ 
+   # targetInfo.triple is what Google thinks the toolchain should be, this is a little
+   # different from what we use. We make it four parts to conform with the existing
+@@ -175,12 +174,8 @@ else
+       bintools = binutils;
+       libc = targetAndroidndkPkgs.libraries;
+       extraBuildCommands = ''
+-        # Android needs executables linked with -pie since version 5.0
+-        # Use -fPIC for compilation, and link with -pie if no -shared flag used in ldflags
+         echo "-target ${targetInfo.triple}${androidSdkVersion} -fPIC" >> $out/nix-support/cc-cflags
+         echo "-z,noexecstack -z,relro -z,now -z,muldefs" >> $out/nix-support/cc-ldflags
+-        echo 'expandResponseParams "$@"' >> $out/nix-support/add-flags.sh
+-        echo 'if [[ ! (" ''${params[@]} " =~ " -shared ") && ! (" ''${params[@]} " =~ " -no-pie ") ]]; then NIX_LDFLAGS_${suffixSalt}+=" -pie"; fi' >> $out/nix-support/add-flags.sh
+         echo "-Xclang -mnoexecstack" >> $out/nix-support/cc-cxxflags
+         if [ ${targetInfo.triple} == arm-linux-androideabi ]; then
+           # https://android.googlesource.com/platform/external/android-cmake/+/refs/heads/cmake-master-dev/android.toolchain.cmake
