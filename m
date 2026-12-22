@@ -1,20 +1,55 @@
-From: "c0d3h01" <c0d3h01@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [Backport release-26.05] electron_{43,44,45}: updates
-Date: Tue, 22 Dec 2026 16:09:58 +0000
-Message-ID: <605986.r6463698444@nixpkgs.nixlore.dev>
-In-Reply-To: <605986@nixpkgs.nixlore.dev>
-References: <605986@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextcloud{33,34,35}Packages.apps.hmr_enabler: 0-unstable-2024-08-24 -> 1.5.0-dev.0-unstable-2026-08-26
+Date: Tue, 22 Dec 2026 16:50:18 +0000
+Message-ID: <606029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605986#pullrequestreview-6463698444
-X-GitHub-Login: c0d3h01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606029
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222160958.T0Vp_CWGTiFA3DZVYthpoGqL9NfTI25OKJCyGn5Qhbk@z>
+Message-ID: <20261222165018.N2UZocItXRu32vld6EIAJD7fYOMUuI5W4UUVlNXMaYI@z>
 
-Diff is nominal. Bin, chromedriver and headers hashes all match upstream. `info.json` for 43/44/45 is identical to master, and the only bin delta is the x86_64-darwin hashes, as you called out. GN flags match upstream `all.gn`. Dropping the `< 43` branch is a no-op, nothing below 43 builds from source here.
 
-One open item before I'm go: has `electron-source.electron_{43,44,45}` been built on this branch? The only build data I see is from master in #604736. 26.05 flies a different config (own yarn-berry, Rust 1.98, TypeScript), so master results don't fully qualify it. Green x86_64-linux builds on this branch would close it out.
+Changelog: https://github.com/nextcloud/hmr_enabler/compare/d5d9d330d405ac4aa0de1a87d1133784560462ed...fe035a3c57936adb4b14d6c20ac3b42bfae303a8
 
-Minor, non-blocking: a `Not-cherry-picked-because:` footer on the six bin/chromedriver commits would explain the cherry-pick check warnings.
+Assisted-by: OpenCode (DeepSeek V4.1 Flash 1214)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606029
+base-commit: 700a4d28d771a9f290bccd7929924b047ee023a2
