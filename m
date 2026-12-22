@@ -1,60 +1,109 @@
 From: "Cursor Agent" <cursoragent@cursor.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/19] python3Packages.fenics-ffcx: 0.11.0 -> 0.12.0
-Date: Tue, 22 Dec 2026 14:24:20 +0000
-Message-ID: <605994.patch.50829a3b5884@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/19] dolfinx: 0.11.0.post0 -> 0.12.0
+Date: Tue, 22 Dec 2026 14:24:21 +0000
+Message-ID: <605994.patch.b9be250b719a@nixpkgs.nixlore.dev>
 In-Reply-To: <605994@nixpkgs.nixlore.dev>
 References: <605994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/50829a3b588414d990e8a99705c2defdf2754a07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/b9be250b719abaa434a37385c73c54fb82236467
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222142420.3FoZ_VnFMH4B1AATjBJ5EEy8DFT9zDAoWKbFDgqmbKg@z>
+Message-ID: <20261222142421.YQklJ-iXiTM029brcLFo7FJSR8x5RCR-J2bnsI2_9LQ@z>
 
-Share version and source with the ufcx package.
+Depend on the C++ basix and ufcx packages instead of the Python modules.
 
-Diff: https://github.com/FEniCS/ffcx/compare/v0.11.0...v0.12.0
-Changelog: https://github.com/FEniCS/ffcx/releases/tag/v0.12.0
+Diff: https://github.com/FEniCS/dolfinx/compare/v0.11.0.post0...v0.12.0
+Changelog: https://github.com/FEniCS/dolfinx/releases/tag/v0.12.0
 Assisted-by: Antigravity (Gemini 4 Neon)
 Co-authored-by: qbisicwate <qbisicwate@gmail.com>
 ---
- .../python-modules/fenics-ffcx/default.nix        | 15 ++-------------
- 1 file changed, 2 insertions(+), 13 deletions(-)
+ pkgs/by-name/do/dolfinx/package.nix | 34 +++++++++++++++++++----------
+ 1 file changed, 23 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fenics-ffcx/default.nix b/pkgs/development/python-modules/fenics-ffcx/default.nix
-index b48a2e848abd..9ae3dff1cbfe 100644
---- a/pkgs/development/python-modules/fenics-ffcx/default.nix
-+++ b/pkgs/development/python-modules/fenics-ffcx/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchFromGitHub,
+diff --git a/pkgs/by-name/do/dolfinx/package.nix b/pkgs/by-name/do/dolfinx/package.nix
+index 402f9b7aa820..84b9584f339f 100644
+--- a/pkgs/by-name/do/dolfinx/package.nix
++++ b/pkgs/by-name/do/dolfinx/package.nix
+@@ -11,8 +11,10 @@
+   slepc,
+   kahip,
+   adios2,
+-  python3Packages,
++  basix,
 +  ufcx,
-   setuptools,
-   numpy,
-   cffi,
-@@ -15,20 +15,9 @@
+   catch2_3,
++  testers,
+   withParmetis ? false,
+ }:
+ let
+@@ -25,14 +27,14 @@ let
+   );
+ in
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "0.11.0.post0";
++  version = "0.12.0";
+   pname = "dolfinx";
  
- buildPythonPackage (finalAttrs: {
-   pname = "fenics-ffcx";
--  version = "0.11.0";
-+  inherit (ufcx) version src;
-   pyproject = true;
+   src = fetchFromGitHub {
+     owner = "fenics";
+     repo = "dolfinx";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-brmU6AA7lN4TyHjHcg4mHUIj/OvJ16pfspEN95M4oOE=";
++    hash = "sha256-sjC7JCLwI4iIbanlGU/DZpO1fDDdx9YZTBm0i+Hw9kU=";
+   };
  
--  src = fetchFromGitHub {
--    owner = "fenics";
--    repo = "ffcx";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-pAnoCLf1ObJ2jDOdQ0cr3qu3z+rNeAVFPnvegp/KqeM=";
--  };
--
--  pythonRelaxDeps = [
--    "fenics-ufl"
--  ];
--
-   build-system = [
-     setuptools
+   nativeBuildInputs = [
+@@ -54,25 +56,34 @@ stdenv.mkDerivation (finalAttrs: {
+     dolfinxPackages.hdf5
+     dolfinxPackages.slepc
+     dolfinxPackages.adios2
+-    python3Packages.fenics-basix
+-    python3Packages.fenics-ffcx
++    basix
++    ufcx
    ];
+ 
+   cmakeDir = "../cpp";
+ 
+   cmakeFlags = [
+-    (lib.cmakeBool "DOLFINX_ENABLE_ADIOS2" true)
+-    (lib.cmakeBool "DOLFINX_ENABLE_PETSC" true)
+-    (lib.cmakeBool "DOLFIN_ENABLE_PARMETIS" withParmetis)
+-    (lib.cmakeBool "DOLFINX_ENABLE_SCOTCH" true)
+-    (lib.cmakeBool "DOLFINX_ENABLE_SLEPC" true)
+-    (lib.cmakeBool "DOLFINX_ENABLE_KAHIP" true)
++    (lib.cmakeFeature "DOLFINX_ENABLE_ADIOS2" "ON")
++    # Find the installed C++ Basix instead of the Python module's directory.
++    (lib.cmakeBool "DOLFINX_BASIX_PYTHON" false)
++    (lib.cmakeBool "DOLFINX_UFCX_PYTHON" false)
++    (lib.cmakeFeature "DOLFINX_ENABLE_HDF5" "ON")
++    (lib.cmakeFeature "DOLFINX_ENABLE_PETSC" "ON")
++    (lib.cmakeFeature "DOLFINX_ENABLE_PARMETIS" (if withParmetis then "ON" else "OFF"))
++    (lib.cmakeFeature "DOLFINX_ENABLE_SCOTCH" "ON")
++    (lib.cmakeFeature "DOLFINX_ENABLE_SLEPC" "ON")
++    (lib.cmakeFeature "DOLFINX_ENABLE_KAHIP" "ON")
++    # FindSuperLU_DIST requires SuperLU_DIST >= 9.4.0 built with HAVE_PARMETIS (unfree)
++    (lib.cmakeFeature "DOLFINX_ENABLE_SUPERLU_DIST" "OFF")
+     (lib.cmakeFeature "CMAKE_INSTALL_BINDIR" "bin")
+     (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
+     (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
+   ];
+ 
+   passthru.tests = {
++    pkg-config = testers.hasPkgConfigModules {
++      package = finalAttrs.finalPackage;
++    };
+     unittests = stdenv.mkDerivation {
+       pname = "${finalAttrs.pname}-unittests";
+       inherit (finalAttrs) version src;
+@@ -106,6 +117,7 @@ stdenv.mkDerivation (finalAttrs: {
+       lgpl3Plus
+     ];
+     platforms = lib.platforms.unix;
++    pkgConfigModules = [ "dolfinx" ];
+     maintainers = with lib.maintainers; [ qbisi ];
+   };
+ })
