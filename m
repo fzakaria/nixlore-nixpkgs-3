@@ -1,31 +1,30 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.pymongo: 4.19.0 -> 4.20.3
-Date: Tue, 22 Dec 2026 20:02:22 +0000
-Message-ID: <606098.patch.5ea341b0889e@nixpkgs.nixlore.dev>
-In-Reply-To: <606098@nixpkgs.nixlore.dev>
-References: <606098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frankenphp: 1.14.1 -> 1.14.2
+Date: Tue, 22 Dec 2026 20:24:16 +0000
+Message-ID: <605717.c7966403859@nixpkgs.nixlore.dev>
+In-Reply-To: <605717@nixpkgs.nixlore.dev>
+References: <605717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606098/commits/5ea341b0889ec91bedecb9225a927a83f118e7c7
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605717#issuecomment-7966403859
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pymongo/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@mykiwi wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/pymongo/default.nix b/pkgs/development/python-modules/pymongo/default.nix
-index 99dbffa4c6bd..e0c6e415737a 100644
---- a/pkgs/development/python-modules/pymongo/default.nix
-+++ b/pkgs/development/python-modules/pymongo/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pymongo";
--  version = "4.19.0";
-+  version = "4.20.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: mykiwi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: mykiwi is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
