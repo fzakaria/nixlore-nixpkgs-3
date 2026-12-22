@@ -1,44 +1,113 @@
-From: "payaops" <payaops@users.noreply.github.com>
+From: "paya" <mail@paya.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dictator: init at 5055
-Date: Tue, 22 Dec 2026 07:30:43 +0000
-Message-ID: <605890@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dictator: init at 5055
+Date: Tue, 22 Dec 2026 07:30:45 +0000
+Message-ID: <605890.patch.016dfe1c6618@nixpkgs.nixlore.dev>
+In-Reply-To: <605890@nixpkgs.nixlore.dev>
+References: <605890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605890/commits/016dfe1c66182680ba01be2a5d815f95460e7f71
 X-GitHub-Login: payaops
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222073043.3M0RzXjDS8mSeLhwilZSuJWZlF69YbDTZbAiMdY5YYg@z>
 
-it's telegram ai agent for macos and it runs in a linux vm
-
-a source build needs xcode 26 and the telegeam for macos repo telegram also checks the app's signature
-
-i connected to telegram added a model and got a reply
-
-Homepage: https://github.com/TelegramMessenger/Dictator
-
-Assisted-by: Claude Code (claude-opus-5-6), for the package and testing
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-
+Assisted-by: Claude Code (claude-opus-5-6)
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605890
-base-commit: d1a683c7e1fcad98c35b4a3ef8ea2633ee365f36
+ pkgs/by-name/di/dictator/package.nix | 86 ++++++++++++++++++++++++++++
+ 1 file changed, 86 insertions(+)
+ create mode 100644 pkgs/by-name/di/dictator/package.nix
+
+diff --git a/pkgs/by-name/di/dictator/package.nix b/pkgs/by-name/di/dictator/package.nix
+new file mode 100644
+index 000000000000..3de6be8ebf87
+--- /dev/null
++++ b/pkgs/by-name/di/dictator/package.nix
+@@ -0,0 +1,86 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++  undmg,
++
++  # Install check
++  versionCheckHook,
++  writeShellScript,
++  re-plistbuddy,
++
++  # passthru
++  writeShellApplication,
++  curl,
++  cacert,
++  common-updater-scripts,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "dictator";
++  # CFBundleVersion; the marketing version stays at "1.0" between builds
++  version = "5055";
++
++  src = fetchurl {
++    url = "https://osx.telegram.org/updates/Dictator-${finalAttrs.version}.dmg";
++    hash = "sha256-0Kc94WXQlLdsGVPaxzkGlDnaXi9rVdWmoCqtJHV9HOc=";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  sourceRoot = ".";
++
++  nativeBuildInputs = [ undmg ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/Applications $out/bin
++    cp -R Dictator.app $out/Applications
++    ln -s $out/Applications/Dictator.app/Contents/Helpers/dictator $out/bin/dictator
++
++    runHook postInstall
++  '';
++
++  # Modifying the bundle would invalidate its signature, which Telegram checks
++  dontFixup = true;
++
++  doCheck = true;
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgram = writeShellScript "version-check" ''
++    ${lib.getExe' re-plistbuddy "PlistBuddy"} -c "Print :CFBundleVersion" "$1"
++  '';
++  versionCheckProgramArg = [ "${placeholder "out"}/Applications/Dictator.app/Contents/Info.plist" ];
++  doInstallCheck = true;
++
++  passthru.updateScript = lib.getExe (writeShellApplication {
++    name = "dictator-update-script";
++    runtimeInputs = [
++      curl
++      cacert
++      undmg
++      re-plistbuddy
++      common-updater-scripts
++    ];
++    text = ''
++      tmp=$(mktemp -d)
++      trap 'rm -rf "$tmp"' EXIT
++      curl -fsSL https://osx.telegram.org/updates/Dictator.dmg -o "$tmp/Dictator.dmg"
++      (cd "$tmp" && undmg Dictator.dmg)
++      version=$(PlistBuddy -c "Print :CFBundleVersion" "$tmp/Dictator.app/Contents/Info.plist")
++      update-source-version dictator "$version"
++    '';
++  });
++
++  meta = {
++    description = "AI agent for Telegram for macOS that runs in an isolated Linux VM";
++    homepage = "https://github.com/TelegramMessenger/Dictator";
++    license = lib.licenses.mit;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    maintainers = with lib.maintainers; [ payaops ];
++    mainProgram = "dictator";
++    platforms = [ "aarch64-darwin" ];
++  };
++})
