@@ -1,53 +1,42 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/71] ocamlPackages.fmt: enable structuredAttrs, use finalAttrs, remove meta.broken
-Date: Tue, 22 Dec 2026 14:04:19 +0000
-Message-ID: <605990.patch.a3908d7e4781@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/71] ocamlPackages.fontconfig: enable structuredAttrs, use --replace-fail
+Date: Tue, 22 Dec 2026 14:04:20 +0000
+Message-ID: <605990.patch.7152806fe0a3@nixpkgs.nixlore.dev>
 In-Reply-To: <605990@nixpkgs.nixlore.dev>
 References: <605990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/a3908d7e4781f9d0779bd0f5d03c3d39e1536d0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/7152806fe0a3c387c61a8240a25b1ae758baed29
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/fmt/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/ocaml-modules/fontconfig/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/fmt/default.nix b/pkgs/development/ocaml-modules/fmt/default.nix
-index b2d13cee9846..4cabf6e1cbc4 100644
---- a/pkgs/development/ocaml-modules/fmt/default.nix
-+++ b/pkgs/development/ocaml-modules/fmt/default.nix
-@@ -9,12 +9,12 @@
-   cmdliner,
- }:
+diff --git a/pkgs/development/ocaml-modules/fontconfig/default.nix b/pkgs/development/ocaml-modules/fontconfig/default.nix
+index 12f52dba995d..1b56fb049ae0 100644
+--- a/pkgs/development/ocaml-modules/fontconfig/default.nix
++++ b/pkgs/development/ocaml-modules/fontconfig/default.nix
+@@ -20,8 +20,8 @@ stdenv.mkDerivation {
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   version = "0.11.0";
-   pname = "ocaml${ocaml.version}-fmt";
+   postPatch = lib.optionalString (lib.versionAtLeast ocaml.version "4.03") ''
+     substituteInPlace extract_consts.ml \
+-      --replace String.lowercase String.lowercase_ascii \
+-      --replace String.capitalize String.capitalize_ascii
++      --replace-fail String.lowercase String.lowercase_ascii \
++      --replace-fail String.capitalize String.capitalize_ascii
+   '';
  
-   src = fetchurl {
--    url = "https://erratique.ch/software/fmt/releases/fmt-${version}.tbz";
-+    url = "https://erratique.ch/software/fmt/releases/fmt-${finalAttrs.version}.tbz";
-     hash = "sha256-hXz9R6VLUkKc2bPiZl5EFzzRvTtDW+znFy+YStU3ahs=";
-   };
- 
-@@ -33,12 +33,13 @@ stdenv.mkDerivation rec {
- 
-   inherit (topkg) buildPhase installPhase;
+   nativeBuildInputs = [
+@@ -37,6 +37,8 @@ stdenv.mkDerivation {
+     "OCAML_HAVE_OCAMLOPT=yes"
+   ];
  
 +  __structuredAttrs = true;
 +
    meta = {
-     homepage = "https://erratique.ch/software/fmt";
-     license = lib.licenses.isc;
-     description = "OCaml Format pretty-printer combinators";
-     inherit (ocaml.meta) platforms;
-     maintainers = [ lib.maintainers.vbgl ];
--    broken = lib.versionOlder ocaml.version "4.08";
-   };
--}
-+})
+     description = "Fontconfig bindings for OCaml";
+     homepage = "https://github.com/flh/ocaml-fontconfig";
