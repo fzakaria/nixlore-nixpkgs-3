@@ -1,73 +1,72 @@
-From: "kevinastone" <kevinastone@users.noreply.github.com>
+From: "Kevin Stone" <1234915+kevinastone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/cage: drop leaked PAM capabilities in ExecStart
-Date: Tue, 22 Dec 2026 05:00:39 +0000
-Message-ID: <605855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/cage: drop leaked PAM capabilities in ExecStart
+Date: Tue, 22 Dec 2026 05:00:40 +0000
+Message-ID: <605855.patch.f19c086096db@nixpkgs.nixlore.dev>
+In-Reply-To: <605855@nixpkgs.nixlore.dev>
+References: <605855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605855/commits/f19c086096db239986d8ba4c76377fb5e5a92df7
 X-GitHub-Login: kevinastone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drop Linux capabilities leaked during PAM session setup before `exec`'ing `cage` in `cage-tty1.service`.
-
-### Problem
-
-When `services.cage` launches a program that invokes `bubblewrap` (`bwrap`) — such as AppImages wrapped with `appimageTools.wrapType2`, `buildFHSEnv` binaries, or Flatpak applications — `bwrap` aborts immediately with:
-
-```
-bwrap: Unexpected capabilities but not setuid, old file caps config?
-```
-
-### Root Cause
-
-`cage-tty1.service` configures both `User = cfg.user` and `PAMName = "cage"` (which runs `pam_systemd.so`). During privileged PAM session setup as `root` prior to `setuid()`, `PR_SET_KEEPCAPS` / ambient capabilities leak Linux capabilities into `cage` and all child processes it spawns.
-
-Unit-level `CapabilityBoundingSet = ""` cannot be used because `PAMName` and `TTYReset` execute as `root` before `setuid()` and require privileges. By the time `ExecStart` runs, PAM/TTY setup and `setuid(cfg.user)` have completed, and `cage` itself requires no Linux capabilities (it acquires its DRM device from `systemd-logind` via `libseat`).
-
-Wrapping `ExecStart` with `setpriv --inh-caps -all --ambient-caps -all` (without `--no-new-privs`, preserving setuid wrapper functionality) zeroes `CapInh`, `CapAmb`, `CapPrm`, and `CapEff` across `execve()` into `cage`.
-
-### Verification
-
-- Reproduced `bwrap: Unexpected capabilities but not setuid, old file caps config?` (`rc = 1`) in `nixosTests.cage` prior to the fix.
-- Added regression assertions to `nixos/tests/cage.nix` checking that `CapInh`, `CapPrm`, `CapEff`, and `CapAmb` are all `0` for `cage` and its child process, and that `bwrap --ro-bind / / true` succeeds.
-- Verified `nixosTests.cage` builds and passes on `x86_64-linux`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605855
-base-commit: e5a0fbab4bb1064a1cc5dd263e41c93b81f4f795
+ nixos/modules/services/wayland/cage.nix |  3 ++-
+ nixos/tests/cage.nix                    | 22 +++++++++++++++++++++-
+ 2 files changed, 23 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/wayland/cage.nix b/nixos/modules/services/wayland/cage.nix
+index a18044fb6fd4..adce37663b4b 100644
+--- a/nixos/modules/services/wayland/cage.nix
++++ b/nixos/modules/services/wayland/cage.nix
+@@ -86,7 +86,8 @@ in
+       unitConfig.ConditionPathExists = "/dev/tty1";
+       serviceConfig = {
+         ExecStart = ''
+-          ${cfg.package}/bin/cage \
++          ${pkgs.util-linux}/bin/setpriv --inh-caps -all --ambient-caps -all -- \
++            ${cfg.package}/bin/cage \
+             ${escapeShellArgs cfg.extraArguments} \
+             -- ${cfg.program}
+         '';
+diff --git a/nixos/tests/cage.nix b/nixos/tests/cage.nix
+index fa0c8125862d..4fd29e4386ac 100644
+--- a/nixos/tests/cage.nix
++++ b/nixos/tests/cage.nix
+@@ -17,7 +17,12 @@
+       services.cage = {
+         enable = true;
+         user = "alice";
+-        program = "${pkgs.xterm}/bin/xterm";
++        program = pkgs.writeShellScript "cage-test-program" ''
++          grep '^Cap' /proc/self/status > /tmp/cage-caps
++          ${pkgs.bubblewrap}/bin/bwrap --ro-bind / / true > /tmp/cage-bwrap.log 2>&1
++          echo $? > /tmp/cage-bwrap.rc
++          exec ${pkgs.xterm}/bin/xterm
++        '';
+       };
+ 
+       # Need to switch to a different GPU driver than the default one (-vga std) so that Cage can launch:
+@@ -38,5 +43,20 @@
+           machine.wait_until_succeeds("pgrep xterm")
+           machine.wait_for_text("alice@machine")
+           machine.screenshot("screen")
++
++      with subtest("Verify no capabilities are leaked to cage or its children"):
++          cage_pid = machine.succeed("systemctl show -p MainPID --value cage-tty1.service").strip()
++          for status_cmd in (f"grep '^Cap' /proc/{cage_pid}/status", "cat /tmp/cage-caps"):
++              caps = {
++                  k: v.strip()
++                  for line in machine.succeed(status_cmd).splitlines()
++                  for k, v in [line.split(":", 1)]
++              }
++              for cap in ("CapInh", "CapPrm", "CapEff", "CapAmb"):
++                  assert int(caps[cap], 16) == 0, f"Expected {cap} to be 0, got {caps[cap]}"
++
++          bwrap_rc = int(machine.succeed("cat /tmp/cage-bwrap.rc").strip())
++          bwrap_log = machine.succeed("cat /tmp/cage-bwrap.log")
++          assert bwrap_rc == 0, f"bwrap failed (rc={bwrap_rc}): {bwrap_log}"
+     '';
+ }
