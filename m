@@ -1,42 +1,23 @@
-From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zig.fetchDeps: add tests
-Date: Tue, 22 Dec 2026 15:27:30 +0000
-Message-ID: <606006.patch.ef2630aadbce@nixpkgs.nixlore.dev>
-In-Reply-To: <606006@nixpkgs.nixlore.dev>
-References: <606006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monero: tighten the sandbox
+Date: Tue, 22 Dec 2026 14:48:25 +0000
+Message-ID: <596832.rc5018982797@nixpkgs.nixlore.dev>
+In-Reply-To: <596832.patch.66fe17abbd60@nixpkgs.nixlore.dev>
+References: <596832@nixpkgs.nixlore.dev> <596832.patch.66fe17abbd60@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606006/commits/ef2630aadbce9124c7131244c9d6d22a95bbd071
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596832#discussion_r5018982797
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/zig/fetcher.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+> diff --git a/nixos/modules/services/networking/monero.nix b/nixos/modules/services/networking/monero.nix
+> @@ -12,6 +12,23 @@ let
+>  
+>    login = (cfg.rpc.user != null && cfg.rpc.password != null);
+>  
+> +  # Everything monerod ever writes - the generated config, the chain and, since
 
-diff --git a/pkgs/development/compilers/zig/fetcher.nix b/pkgs/development/compilers/zig/fetcher.nix
-index 24bf90b11390..e4a2afa9b967 100644
---- a/pkgs/development/compilers/zig/fetcher.nix
-+++ b/pkgs/development/compilers/zig/fetcher.nix
-@@ -1,4 +1,5 @@
- {
-+  pkgs,
-   lib,
-   zig,
-   stdenvNoCC,
-@@ -74,5 +75,13 @@ lib.extendMkDerivation {
-         mv "$ZIG_GLOBAL_CACHE_DIR/p" "$out"
-         runHook postInstall
-       '';
-+
-+      passthru.tests = {
-+        ly-zig-deps = pkgs.ly.zigDeps;
-+        zls-zig-deps = pkgs.zls.zigDeps;
-+        cubyz-zig-deps = pkgs.cubyz.zigDeps;
-+        odiff-zig-deps = pkgs.odiff.zigDeps;
-+        flow-control-zig-deps = pkgs.flow-control.zigDeps;
-+      };
-     };
- }
+I would just deprecate `dataDir`, so we don't have to worry about all these edge cases.
+If someone wants to hold the blockchain on a different disk or location they can always just (bind) mount it at /var/lib/monero.
