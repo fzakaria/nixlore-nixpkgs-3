@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paseo: 0.22.2 -> 0.22.3
-Date: Tue, 22 Dec 2026 20:11:30 +0000
-Message-ID: <606096.merged.1797970290@nixpkgs.nixlore.dev>
-In-Reply-To: <606096@nixpkgs.nixlore.dev>
-References: <606096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/swap: allow using fallocate for swapfiles
+Date: Tue, 22 Dec 2026 20:11:49 +0000
+Message-ID: <589996.c7966019786@nixpkgs.nixlore.dev>
+In-Reply-To: <589996@nixpkgs.nixlore.dev>
+References: <589996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606096
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589996#issuecomment-7966019786
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48929a06356672f588658148d58cf75f2eff8d1d.
+I remember that fallocate may create swapfiles with holes which is not supported by Linux (anymore).
+
+I think a safer approach is `mkswap --size <size> --file <path-to-file>` from util-linux.
