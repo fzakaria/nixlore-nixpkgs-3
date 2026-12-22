@@ -1,26 +1,52 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] t3code: bake T3 Connect public identifiers into the web client
-Date: Tue, 22 Dec 2026 05:28:39 +0000
-Message-ID: <555921.rc5012156335@nixpkgs.nixlore.dev>
-In-Reply-To: <555921.patch.e7c5c78d244a@nixpkgs.nixlore.dev>
-References: <555921@nixpkgs.nixlore.dev> <555921.patch.e7c5c78d244a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.qtile: 0.37.1 -> 0.38.0
+Date: Tue, 22 Dec 2026 13:10:48 +0000
+Message-ID: <605981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555921#discussion_r5012156335
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605981
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222052839.8qImmrLcG-6M-ymLD-2DVgzHeIErM7n86TBoXdX9Kbo@z>
+Message-ID: <20261222131048.QBjNcSHK4mn4DDxDbdVmsgqhdSV6QIrySgaW3KoRWZE@z>
 
-> diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package.nix
+## Things done
 
-nit, we could move this to runtimePackages to make it simpler
+changelog: https://github.com/qtile/qtile/blob/02a722cea8e8fbbb34ac646618c08f934f19768d/CHANGELOG#L5
 
-```suggestion
-  runtimePackages =
-    lib.optionals stdenv.hostPlatform.isLinux [ xdg-utils ]
-    ++ lib.optionals enableAzureDevOps [
-      (azure-cli.withExtensions [ azure-cli-extensions.azure-devops ])
-    ]
-```
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605981
+base-commit: 01ff61514983d94c1a6f0c89acf6188db9b690ff
