@@ -1,17 +1,15 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "acsandmann" <acsandmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages_7.migraphx: namespace TensorFlow protobuf descriptors
-Date: Tue, 22 Dec 2026 13:44:47 +0000
-Message-ID: <604847.rc5018056726@nixpkgs.nixlore.dev>
-In-Reply-To: <604847.rc5018021469@nixpkgs.nixlore.dev>
-References: <604847@nixpkgs.nixlore.dev> <604847.rc5018021469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rift-wm: 0.8.5 -> 0.9.2
+Date: Tue, 22 Dec 2026 13:45:27 +0000
+Message-ID: <595960.c7953260052@nixpkgs.nixlore.dev>
+In-Reply-To: <595960@nixpkgs.nixlore.dev>
+References: <595960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604847#discussion_r5018056726
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595960#issuecomment-7953260052
+X-GitHub-Login: acsandmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/7/migraphx/default.nix b/pkgs/development/rocm-modules/7/migraphx/default.nix
-
-@Flakebi the pr test fails if only `protobuf` is changed to follow your suggestion. Maybe a difference between runtime use and development against the raw output?
+test failure is fixed in 0.9.4
