@@ -1,19 +1,24 @@
-From: "asosnovsky" <asosnovsky@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ds4: init at 0-unstable-2026-09-16
-Date: Tue, 22 Dec 2026 19:09:25 +0000
-Message-ID: <565378.c7964057735@nixpkgs.nixlore.dev>
-In-Reply-To: <565378@nixpkgs.nixlore.dev>
-References: <565378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] distrobox: 1.8.2.5 -> 1.8.2.6
+Date: Tue, 22 Dec 2026 19:09:26 +0000
+Message-ID: <606067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565378#issuecomment-7964057735
-X-GitHub-Login: asosnovsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606067
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Very well, I think you also need to split and fold [7aa8afa](https://github.com/NixOS/nixpkgs/commit/7aa8afa757ec167d5243e7aa1a02574007674ad4) into the relevant commits.
-> 
-> I will be happy to assist as a maintainer if you want, I am already in the list as `nolith`.
+Bot-based backport to `release-26.11`, triggered by a label in #595737.
 
-@nolith can you explain what you mean? like break the commit to target invdividual responses?
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606067
+base-commit: 67dda8544e126f622a1c6b0cf1722b6b218eaa93
