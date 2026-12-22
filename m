@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] hydra: 0-unstable-2026-12-16 -> 0-unstable-2026-12-21
-Date: Tue, 22 Dec 2026 09:44:13 +0000
-Message-ID: <605933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hydra: 0-unstable-2026-12-16 -> 0-unstable-2026-12-21
+Date: Tue, 22 Dec 2026 09:44:14 +0000
+Message-ID: <605933.patch.6ecb4f0d2c97@nixpkgs.nixlore.dev>
+In-Reply-To: <605933@nixpkgs.nixlore.dev>
+References: <605933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605933/commits/6ecb4f0d2c97382b87fa8d034301f6010cfc5023
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #605706.
+Diff:
+https://github.com/NixOS/hydra/compare/7d84cd6c18236da86f8d64107f1d253a37f54f34...c99e487b269b2a80888a228e0f8bf8e645f19e96
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: OpenCode (mistral-5-flash)
+(cherry picked from commit 554a0a80325ce4baa1af11b6925dbacdd9bfdc0d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605933
-base-commit: fc38eb0773254e21a1ae760c9196f16d336ac1d6
+ pkgs/by-name/hy/hydra/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/hy/hydra/package.nix b/pkgs/by-name/hy/hydra/package.nix
+index aa5c71d9679e..26e2444686b1 100644
+--- a/pkgs/by-name/hy/hydra/package.nix
++++ b/pkgs/by-name/hy/hydra/package.nix
+@@ -27,13 +27,13 @@ let
+   # Keep in sync with the nix input of https://github.com/NixOS/hydra/blob/master/flake.nix
+   nixComponents = nixVersions.nixComponents_2_36;
+ 
+-  version = "0-unstable-2026-12-16";
++  version = "0-unstable-2026-12-21";
+ 
+   src = fetchFromGitHub {
+     owner = "NixOS";
+     repo = "hydra";
+-    rev = "7d84cd6c18236da86f8d64107f1d253a37f54f34";
+-    hash = "sha256-jR7ElrnnZG9tUQEm7gUh3pXuw6dp5qFGoQ2dC2cWxOU=";
++    rev = "c99e487b269b2a80888a228e0f8bf8e645f19e96";
++    hash = "sha256-71V3yll9ALOtg/WFa3YdVcPLq+uG6Q1D/Dum08Bdms4=";
+   };
+ 
+   # Which programs each of Hydra's programs runs, as `HYDRA_PROGRAM_<NAME>` variables.
