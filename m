@@ -1,25 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] qt6: fix cross for most modules
-Date: Tue, 22 Dec 2026 14:42:36 +0000
-Message-ID: <550761.rc5018899220@nixpkgs.nixlore.dev>
-In-Reply-To: <550761.patch.4c726c98a2a4@nixpkgs.nixlore.dev>
-References: <550761@nixpkgs.nixlore.dev> <550761.patch.4c726c98a2a4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogcli: 0.48.3 -> 0.49.0
+Date: Tue, 22 Dec 2026 14:43:29 +0000
+Message-ID: <604651.merged.1797950609@nixpkgs.nixlore.dev>
+In-Reply-To: <604651@nixpkgs.nixlore.dev>
+References: <604651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#discussion_r5018899220
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604651
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/qtModule.nix b/pkgs/development/libraries/qt-6/qtModule.nix
-> @@ -69,6 +117,14 @@ stdenv.mkDerivation (
->      dontWrapQtApps = args.dontWrapQtApps or true;
->  
->      __structuredAttrs = true;
-> +
-> +    # Tell everything built against this module where to find the CMake packages
-> +    # of its build tools, see the hook for details.
-> +    setupHook = ./hooks/qt-cmake-tools-hook.sh;
-
-It might be nicer to use `replaceVars` explicitly instead of putting stuff into `env` to make the automagical substitution happen?
+Merged into master as 61dfbbd1a046ee56f9629f35cd22d1a240bc9551.
