@@ -1,15 +1,15 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keepassxc-go: enable structuredAttrs
-Date: Tue, 22 Dec 2026 02:25:31 +0000
-Message-ID: <605819.patch.e0b55b6bbcb8@nixpkgs.nixlore.dev>
-In-Reply-To: <605819@nixpkgs.nixlore.dev>
-References: <605819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cygwin.newlib-cygwin: fix build with GCC 16
+Date: Tue, 22 Dec 2026 02:26:08 +0000
+Message-ID: <605774.merged.1797906368@nixpkgs.nixlore.dev>
+In-Reply-To: <605774@nixpkgs.nixlore.dev>
+References: <605774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605819/commits/e0b55b6bbcb84c83eb01a44f4dd6e660fd38e267
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605774
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e0b55b6bbcb84c83eb01a44f4dd6e660fd38e267 is not available, so this message has no patch.]
+Merged into master as 1b186dbae7de7fca71250bcb12e8f41cbc7285eb.
