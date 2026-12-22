@@ -1,27 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tangled-knot, tangled-bobbin, tangled-spindle: init at 1.20.2
-Date: Tue, 22 Dec 2026 14:22:02 +0000
-Message-ID: <605737.rc5018583974@nixpkgs.nixlore.dev>
-In-Reply-To: <605737.rc5018465206@nixpkgs.nixlore.dev>
-References: <605737@nixpkgs.nixlore.dev> <605737.rc5018465206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tangled-tg: init at 0.14.0
+Date: Tue, 22 Dec 2026 14:22:41 +0000
+Message-ID: <604735.c7954494264@nixpkgs.nixlore.dev>
+In-Reply-To: <604735@nixpkgs.nixlore.dev>
+References: <604735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#discussion_r5018583974
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604735#issuecomment-7954494264
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/tangled-knot/package.nix b/pkgs/by-name/ta/tangled-knot/package.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +
-> +  # Tests start servers on localhost
-> +  __darwinAllowLocalNetworking = true;
-> +
-> +  passthru = {
-> +    tests.nixos = nixosTests.tangled-knot;
-> +    updateScript = nix-update-script {
-> +      extraArgs = [ "--version-regex=v(\\d+\\.\\d+\\.\\d+)$" ];
-
-It's a nit. Just suggesting uniformity with `cargoBuildFlags`
+Just as a side note, upstream seems to provide a MCP [in their package](https://tangled.org/aly.gg/tg/blob/master/nix/tg.nix) which we might also want to ship.
