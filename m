@@ -1,28 +1,29 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "luuumine" <luuumine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/71] ocamlPackages: enable strictDeps/structuredAttrs for mkDerivation
-Date: Tue, 22 Dec 2026 19:59:40 +0000
-Message-ID: <605990.rc5023143280@nixpkgs.nixlore.dev>
-In-Reply-To: <605990.patch.1ea4f966e6c1@nixpkgs.nixlore.dev>
-References: <605990@nixpkgs.nixlore.dev> <605990.patch.1ea4f966e6c1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wealthfolio: 3.13.1 -> 3.14.0
+Date: Tue, 22 Dec 2026 19:59:57 +0000
+Message-ID: <604616.c7965652087@nixpkgs.nixlore.dev>
+In-Reply-To: <604616@nixpkgs.nixlore.dev>
+References: <604616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990#discussion_r5023143280
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604616#issuecomment-7965652087
+X-GitHub-Login: luuumine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ocaml/ocamlscript/default.nix b/pkgs/development/tools/ocaml/ocamlscript/default.nix
-> @@ -29,13 +32,15 @@ stdenv.mkDerivation rec {
-> [...]
-> -    inherit (src.meta) homepage;
-> +    inherit (finalAttrs.src.meta) homepage;
->      license = lib.licenses.boost;
->      inherit (ocaml.meta) platforms;
->      description = "Natively-compiled OCaml scripts";
->      maintainers = [ lib.maintainers.vbgl ];
->      mainProgram = "ocamlscript";
->      broken = !(lib.versionAtLeast ocaml.version "4.08");
+Runs fine on my end.
 
-```suggestion
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604616`
+Commit: `9bb8514f575a16407a466ef66b78a1b4c8a00fe0`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- wealthfolio
