@@ -1,39 +1,40 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/71] ocamlPackages.zarith: enable structuredAttrs
-Date: Tue, 22 Dec 2026 14:05:04 +0000
-Message-ID: <605990.patch.457c15372e6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/71] ocamlPackages.apron: enable strictDeps, structuredAttrs
+Date: Tue, 22 Dec 2026 14:05:05 +0000
+Message-ID: <605990.patch.3a99e20f9228@nixpkgs.nixlore.dev>
 In-Reply-To: <605990@nixpkgs.nixlore.dev>
 References: <605990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/457c15372e6a931a15c0312f92fddd65ef12a5f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/3a99e20f9228b87294f49cd253fb23b1b5b7948b
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/zarith/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/development/ocaml-modules/apron/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/ocaml-modules/zarith/default.nix b/pkgs/development/ocaml-modules/zarith/default.nix
-index 1eebb509e83c..49d3c22e71f8 100644
---- a/pkgs/development/ocaml-modules/zarith/default.nix
-+++ b/pkgs/development/ocaml-modules/zarith/default.nix
-@@ -35,10 +35,15 @@ stdenv.mkDerivation (finalAttrs: {
-   dontAddPrefix = true;
-   dontAddStaticConfigureFlags = true;
-   configurePlatforms = [ ];
--  configureFlags = [ "-installdir ${placeholder "out"}/lib/ocaml/${ocaml.version}/site-lib" ];
-+  configureFlags = [
-+    "-installdir"
-+    "${placeholder "out"}/lib/ocaml/${ocaml.version}/site-lib"
-+  ];
+diff --git a/pkgs/development/ocaml-modules/apron/default.nix b/pkgs/development/ocaml-modules/apron/default.nix
+index 1a11ecff9fc1..77b8e349b90e 100644
+--- a/pkgs/development/ocaml-modules/apron/default.nix
++++ b/pkgs/development/ocaml-modules/apron/default.nix
+@@ -25,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
+   };
  
-   preInstall = "mkdir -p $out/lib/ocaml/${ocaml.version}/site-lib/stublibs";
+   nativeBuildInputs = [
++    camlidl
+     ocaml
+     findlib
+     perl
+@@ -41,6 +42,9 @@ stdenv.mkDerivation (finalAttrs: {
+     mpfr
+   ];
  
++  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   meta = {
-     description = "Fast, arbitrary precision OCaml integers";
-     homepage = "https://github.com/ocaml/Zarith";
+   outputs = [
+     "out"
+     "dev"
