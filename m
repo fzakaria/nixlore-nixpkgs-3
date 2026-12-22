@@ -1,56 +1,125 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] zsnes2: 2.2.2 -> 2.3.10, add darwin support, adopt
-Date: Tue, 22 Dec 2026 14:37:11 +0000
-Message-ID: <605995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] zsnes2: 2.2.2 -> 2.3.10
+Date: Tue, 22 Dec 2026 14:37:12 +0000
+Message-ID: <605995.patch.4f9e6c4cee66@nixpkgs.nixlore.dev>
+In-Reply-To: <605995@nixpkgs.nixlore.dev>
+References: <605995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605995/commits/4f9e6c4cee663d46b2b8f95613bdcfa641691637
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update bot log: https://nixpkgs-update-logs.nixos.org/zsnes2/2026-12-13.log
-
-Release: https://github.com/xyproto/zsnes/releases/tag/v2.3.10
-Diff: https://github.com/xyproto/zsnes/compare/2.2.2...v2.3.10
-
-upstream rewrote the assembly in C, so the package no longer uses pkgsi686Linux and supports all modern platforms.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605995
-base-commit: a8659f8ef75eec667e2bae6c7455efa83e24e427
+ pkgs/by-name/zs/zsnes2/package.nix | 72 +++++++++++++++---------------
+ 1 file changed, 37 insertions(+), 35 deletions(-)
+
+diff --git a/pkgs/by-name/zs/zsnes2/package.nix b/pkgs/by-name/zs/zsnes2/package.nix
+index fd0af619af0f..4270ac5baca7 100644
+--- a/pkgs/by-name/zs/zsnes2/package.nix
++++ b/pkgs/by-name/zs/zsnes2/package.nix
+@@ -1,64 +1,66 @@
+ {
+   lib,
++  stdenv,
+   fetchFromGitHub,
+-  pkgsi686Linux,
++  pkg-config,
++  python3,
++  libGL,
++  libpng,
++  pipewire,
++  sdl3,
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
++  nix-update-script,
+ }:
+ 
+-pkgsi686Linux.stdenv.mkDerivation (finalAttrs: {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "zsnes2";
+-  version = "2.2.2";
++  version = "2.3.10";
++
++  __structuredAttrs = true;
++  strictDeps = true;
+ 
+   src = fetchFromGitHub {
+     owner = "xyproto";
+     repo = "zsnes";
+-    tag = finalAttrs.version;
+-    hash = "sha256-GmfCqMwdGVlWlmWKYjpgdnH79nh6R0wsIujRTpABj44=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-FidE+T80RuuNm6OJztbRclSexCmMMofiJ7zqDmGS6Rc=";
+   };
+ 
+   nativeBuildInputs = [
+-    pkgsi686Linux.nasm
+-    pkgsi686Linux.pkg-config
+-    pkgsi686Linux.python3
+-    pkgsi686Linux.udevCheckHook
++    pkg-config
++    python3
+   ];
+ 
+   buildInputs = [
+-    (pkgsi686Linux.sdl3.overrideAttrs (oldAttrs: {
+-      doCheck = false;
+-    }))
+-    pkgsi686Linux.libGL
+-    pkgsi686Linux.libGLU
+-    pkgsi686Linux.libpng
+-    pkgsi686Linux.libx11
+-    pkgsi686Linux.zlib
++    libGL
++    libpng
++    pipewire
++    sdl3
+   ];
+ 
+-  dontConfigure = true;
++  makeFlags = [ "PREFIX=${placeholder "out"}" ];
+ 
+-  env.NIX_CFLAGS_COMPILE = toString [
+-    # Until upstream fixes the issues...
+-    "-Wp,-D_FORTIFY_SOURCE=0"
+-  ];
++  enableParallelBuilding = true;
++
++  doInstallCheck = true;
+ 
+-  installFlags = [
+-    "PREFIX=${placeholder "out"}"
++  nativeInstallCheckInputs = [
++    versionCheckHook
++    writableTmpDirAsHomeHook
+   ];
+ 
+-  postInstall = ''
+-    install -Dm644 linux/zsnes.desktop $out/share/applications/zsnes.desktop
+-    install -Dm644 icons/16x16x32.png $out/share/icons/hicolor/16x16/apps/zsnes.png
+-    install -Dm644 icons/32x32x32.png $out/share/icons/hicolor/32x32/apps/zsnes.png
+-    install -Dm644 icons/48x48x32.png $out/share/icons/hicolor/48x48/apps/zsnes.png
+-    install -Dm644 icons/64x64x32.png $out/share/icons/hicolor/64x64/apps/zsnes.png
+-  '';
++  versionCheckKeepEnvironment = [ "HOME" ];
+ 
+-  doInstallCheck = true;
++  passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+-    homepage = "https://github.com/xyproto/zsnes";
+     description = "Maintained fork of zsnes";
+-    license = lib.licenses.gpl2Plus;
++    homepage = "https://github.com/xyproto/zsnes";
++    changelog = "https://github.com/xyproto/zsnes/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.gpl2Only;
+     maintainers = [ ];
+-    platforms = lib.intersectLists lib.platforms.linux lib.platforms.x86;
++    mainProgram = "zsnes";
++    platforms = lib.platforms.linux;
+   };
+ })
