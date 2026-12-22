@@ -1,17 +1,17 @@
 From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ipatool: 2.8.1 -> 2.8.3
-Date: Tue, 22 Dec 2026 16:39:31 +0000
-Message-ID: <606023@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cronie: 1.7.2 -> 1.8.0
+Date: Tue, 22 Dec 2026 16:40:21 +0000
+Message-ID: <606024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606024
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222163931.YSHAEntIYqkYuGRpp6pXuxhsErYJzWsPIJHUluLmJNU@z>
+Message-ID: <20261222164021.CAWmBV0S-wjSxBoMCYkVwd0EvUf6iOmRSxe_QqZC1Uw@z>
 
-Changelog: https://github.com/majd/ipatool/releases/tag/v2.8.3
+Changelog: https://github.com/cronie-crond/cronie/blob/master/ChangeLog
 
 Assisted-by: Claude Code
 
@@ -50,5 +50,5 @@ Assisted-by: Claude Code
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606023
+GitHub: https://github.com/NixOS/nixpkgs/pull/606024
 base-commit: 4b1c500839727ab60e8eb2f1f1385d65be15fb0e
