@@ -1,61 +1,56 @@
-From: "raj-magesh" <raj-magesh@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_zotero_10.0.10_=E2=86=92_11.0?=
-Date: Tue, 22 Dec 2026 07:22:15 +0000
-Message-ID: <605887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obs-studio-plugins.obs-studio-exporter: init at 1.0.0
+Date: Tue, 22 Dec 2026 07:22:18 +0000
+Message-ID: <605875.c7941194748@nixpkgs.nixlore.dev>
+In-Reply-To: <605875@nixpkgs.nixlore.dev>
+References: <605875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/605887
-X-GitHub-Login: raj-magesh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605875#issuecomment-7941194748
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## :white_check_mark: `nixpkgs-review` result
 
-- Unstable (27.05)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
 
-### Package name
+Command: `nixpkgs-review pr 605875 --tests`
+Commit: [`22c9e2b5a54d3caf49947f5d96e68c955ac4dd61`](https://github.com/NixOS/nixpkgs/commit/22c9e2b5a54d3caf49947f5d96e68c955ac4dd61) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/22c9e2b5a54d3caf49947f5d96e68c955ac4dd61..pull/605875/head))
+Merge: [`35ac5fa08e9300256c63a576e5d459a33973e2e0`](https://github.com/NixOS/nixpkgs/commit/35ac5fa08e9300256c63a576e5d459a33973e2e0)
 
-zotero
-
-### Upstream version
-
-11.0
-
-### Nixpkgs version
-
-10.0.10
-
-### Changelog
-
-https://www.zotero.org/support/changelog
-
-### Additional context
-
-Not sure why there's no 11.0 tag (yet?) on the [Zotero git repo](https://github.com/zotero/zotero/) but it's been released. There's an 11.0 branch though.
-
-### Notify maintainers
-
-@Mynacol 
+Logs: https://github.com/Mistyttm/nixpkgs-review-gha/actions/runs/50996560862/attempts/1
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 test built:
 
+- obs-studio-plugins.obs-studio-exporter.tests.obs-studio
 
-### I assert that this issue is relevant for Nixpkgs
+  :white_check_mark: 1 package built:
 
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- obs-studio-plugins.obs-studio-exporter
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/605887
+### `aarch64-linux`
+
+  :white_check_mark: 1 test built:
+
+- obs-studio-plugins.obs-studio-exporter.tests.obs-studio
+
+  :white_check_mark: 1 package built:
+
+- obs-studio-plugins.obs-studio-exporter
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- obs-studio-plugins.obs-studio-exporter.tests.obs-studio
+
+  :white_check_mark: 1 package built:
+
+- obs-studio-plugins.obs-studio-exporter
