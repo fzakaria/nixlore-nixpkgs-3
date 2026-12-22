@@ -1,6 +1,6 @@
 From: "raumfisch" <raumfisch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresqlPackages.timescaledb: dont leak build host kernel version
+Subject: [PATCH 0/2] postgresqlPackages.timescaledb: dont leak build host kernel version
 Date: Tue, 22 Dec 2026 09:47:25 +0000
 Message-ID: <605934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -9,7 +9,7 @@ X-GitHub-Login: raumfisch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222094725.iJB7sM9LAJQKFZlED45xaY-45qDI-aHv94cUE1k3EIY@z>
+Message-ID: <20261222094725.XEtBXSXLAnwhxZL56qxLSzMzmKUkoLGPmbRzn2VRd9E@z>
 
 ## Problem:
 
