@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ejabberd: 26.09 -> 26.12
-Date: Tue, 22 Dec 2026 20:47:57 +0000
-Message-ID: <606105.merged.1797972477@nixpkgs.nixlore.dev>
-In-Reply-To: <606105@nixpkgs.nixlore.dev>
-References: <606105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pipewire: auto-add requred plugins from wireplumber configs
+Date: Tue, 22 Dec 2026 20:48:17 +0000
+Message-ID: <605929.c7967132884@nixpkgs.nixlore.dev>
+In-Reply-To: <605929@nixpkgs.nixlore.dev>
+References: <605929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606105
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605929#issuecomment-7967132884
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87450ee8ae73cfa909c7f900d1f6dfe5673e621a.
+I don't think it makes sense to put this on Pipewire's config path? It should probably just be used for the plugin lookups.
