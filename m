@@ -1,31 +1,54 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/71] ocamlPackages.hol_light: enable structuredAttrs
-Date: Tue, 22 Dec 2026 14:04:26 +0000
-Message-ID: <605990.patch.aea7fb006e34@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/71] ocamlPackages.iso8601: enable structuredAttrs, use finalAttrs, use tag
+Date: Tue, 22 Dec 2026 14:04:27 +0000
+Message-ID: <605990.patch.ad91a30154fe@nixpkgs.nixlore.dev>
 In-Reply-To: <605990@nixpkgs.nixlore.dev>
 References: <605990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/aea7fb006e3449d926b24a2dbb580c28c6a7c134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/ad91a30154feee4299ac2937e13431ea01dac6ee
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ho/hol_light/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/ocaml-modules/iso8601/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ho/hol_light/package.nix b/pkgs/by-name/ho/hol_light/package.nix
-index 8e998e9c9b12..9b78543cf5ab 100644
---- a/pkgs/by-name/ho/hol_light/package.nix
-+++ b/pkgs/by-name/ho/hol_light/package.nix
-@@ -131,6 +131,8 @@ stdenv.mkDerivation (finalAttrs: {
-     extraArgs = [ "--version-regex=Release-([\\d.]+)" ];
+diff --git a/pkgs/development/ocaml-modules/iso8601/default.nix b/pkgs/development/ocaml-modules/iso8601/default.nix
+index 2bca0a8f07c6..a4157988d0b1 100644
+--- a/pkgs/development/ocaml-modules/iso8601/default.nix
++++ b/pkgs/development/ocaml-modules/iso8601/default.nix
+@@ -7,14 +7,14 @@
+   ocamlbuild,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "ocaml-iso8601";
+   version = "0.2.5";
+ 
+   src = fetchFromGitHub {
+     owner = "sagotch";
+     repo = "ISO8601.ml";
+-    rev = version;
++    tag = finalAttrs.version;
+     hash = "sha256-QWjZ+2AjvXnnRVenbyCG/hSjfW53bHiftQUtWpK/7I8=";
    };
+ 
+@@ -28,6 +28,8 @@ stdenv.mkDerivation rec {
+ 
+   createFindlibDestdir = true;
  
 +  __structuredAttrs = true;
 +
    meta = {
-     description = "Interactive theorem prover based on Higher-Order Logic";
-     homepage = "http://www.cl.cam.ac.uk/~jrh13/hol-light/";
+     homepage = "https://ocaml-community.github.io/ISO8601.ml/";
+     description = "ISO 8601 and RFC 3999 date parsing for OCaml";
+@@ -35,4 +37,4 @@ stdenv.mkDerivation rec {
+     platforms = ocaml.meta.platforms or [ ];
+     maintainers = with lib.maintainers; [ vbgl ];
+   };
+-}
++})
