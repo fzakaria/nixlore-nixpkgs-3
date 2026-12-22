@@ -1,15 +1,20 @@
-From: "malte-v" <malte-v@users.noreply.github.com>
+From: "c0d3h01" <c0d3h01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libguestfs: 1.56.2 -> 1.60.1, libguestfs-appliance: 1.56.0 -> 1.61.7, guestfs-tools: 1.52.3 -> 1.56.1
-Date: Tue, 22 Dec 2026 16:51:27 +0000
-Message-ID: <603203.c7959559865@nixpkgs.nixlore.dev>
-In-Reply-To: <603203@nixpkgs.nixlore.dev>
-References: <603203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [Backport release-26.05] electron_{43,44,45}: updates
+Date: Tue, 22 Dec 2026 16:09:58 +0000
+Message-ID: <605986.r6463698444@nixpkgs.nixlore.dev>
+In-Reply-To: <605986@nixpkgs.nixlore.dev>
+References: <605986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603203#issuecomment-7959559865
-X-GitHub-Login: malte-v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605986#pullrequestreview-6463698444
+X-GitHub-Login: c0d3h01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222160958.T0Vp_CWGTiFA3DZVYthpoGqL9NfTI25OKJCyGn5Qhbk@z>
 
-it seems like since 1.60, the default hypervisor (usually qemu-system-...) is not configurable at compile time anymore, and only looked up in PATH. i added a fix for this to the commit that updates libguestfs. that commit also fixes an existing bug where libguestfs relies on qemu-img being in PATH.
+Diff is nominal. Bin, chromedriver and headers hashes all match upstream. `info.json` for 43/44/45 is identical to master, and the only bin delta is the x86_64-darwin hashes, as you called out. GN flags match upstream `all.gn`. Dropping the `< 43` branch is a no-op, nothing below 43 builds from source here.
+
+One open item before I'm go: has `electron-source.electron_{43,44,45}` been built on this branch? The only build data I see is from master in #604736. 26.05 flies a different config (own yarn-berry, Rust 1.98, TypeScript), so master results don't fully qualify it. Green x86_64-linux builds on this branch would close it out.
+
+Minor, non-blocking: a `Not-cherry-picked-because:` footer on the six bin/chromedriver commits would explain the cherry-pick check warnings.
