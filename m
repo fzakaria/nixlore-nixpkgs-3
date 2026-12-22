@@ -1,135 +1,24 @@
-From: "Klaus Frank" <git@frank.fyi>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/monero: remove dataDir
-Date: Wed, 02 Dec 2026 22:20:05 +0000
-Message-ID: <596832.patch.cb6fa34d1e64@nixpkgs.nixlore.dev>
-In-Reply-To: <596832@nixpkgs.nixlore.dev>
-References: <596832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] monero: tighten the sandbox
+Date: Tue, 22 Dec 2026 14:48:25 +0000
+Message-ID: <596832.rc5018982797@nixpkgs.nixlore.dev>
+In-Reply-To: <596832.patch.cb6fa34d1e64@nixpkgs.nixlore.dev>
+References: <596832@nixpkgs.nixlore.dev> <596832.patch.cb6fa34d1e64@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596832/commits/cb6fa34d1e64e2a333c8eab547204e36672cac2d
-X-GitHub-Login: agowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596832#discussion_r5018982797
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222144825.EZ7f-ieF5GmpWnTBvSAVuy0kjiQqxWebITRVD5ZQrpg@z>
 
----
- nixos/modules/services/networking/monero.nix | 54 ++++++--------------
- 1 file changed, 15 insertions(+), 39 deletions(-)
+> diff --git a/nixos/modules/services/networking/monero.nix b/nixos/modules/services/networking/monero.nix
+> @@ -12,6 +12,23 @@ let
+>  
+>    login = (cfg.rpc.user != null && cfg.rpc.password != null);
+>  
+> +  # Everything monerod ever writes - the generated config, the chain and, since
 
-diff --git a/nixos/modules/services/networking/monero.nix b/nixos/modules/services/networking/monero.nix
-index f1932ae391f4..68e05a874f19 100644
---- a/nixos/modules/services/networking/monero.nix
-+++ b/nixos/modules/services/networking/monero.nix
-@@ -12,28 +12,11 @@ let
- 
-   login = (cfg.rpc.user != null && cfg.rpc.password != null);
- 
--  # Everything monerod ever writes - the generated config, the chain and, since
--  # the generated config pins `log-file=/dev/stdout`, its logs too - lives under
--  # `dataDir`, so that single path decides both what the sandbox has to keep
--  # writable and which protections would hide the daemon's own files.
--  dataDirInVarLib = lib.strings.hasPrefix "/var/lib/" cfg.dataDir;
--
--  # `ProtectHome=` hides /home, /root and /run/user from the service. A data
--  # directory below one of those (the option is free-form and even becomes the
--  # daemon's home directory) would be hidden along with the chain, so this one
--  # protection has to follow where `dataDir` points instead of being fixed.
--  protectedHomePaths = [
--    "/home"
--    "/root"
--    "/run/user"
--  ];
--  dataDirInHome = lib.any (path: lib.strings.hasPrefix "${path}/" cfg.dataDir) protectedHomePaths;
--
-   configFile =
-     with cfg;
-     pkgs.writeText "monero.conf" ''
-       log-file=/dev/stdout
--      data-dir=${dataDir}
-+      data-dir=/var/lib/monero
- 
-       ${lib.optionalString mining.enable ''
-         start-mining=${mining.address}
-@@ -76,25 +59,18 @@ in
- 
-   ###### interface
- 
-+  imports = [
-+    (lib.mkRemovedOptionModule
-+      [ "services" "monero" "dataDir" ]
-+      "This option has been removed. Create a (bind) mount to /var/lib/monero instead.")
-+  ];
-+
-   options = {
- 
-     services.monero = {
- 
-       enable = lib.mkEnableOption "Monero node daemon";
- 
--      dataDir = lib.mkOption {
--        type = lib.types.str;
--        default = "/var/lib/monero";
--        description = ''
--          The directory where Monero stores its data files.
--
--          This is the only location the daemon writes to, so it also decides how far
--          the service can be sandboxed: below `/home`, `/root` or `/run/user` it would
--          be hidden by `ProtectHome=`, which is therefore turned off for such a
--          directory.
--        '';
--      };
--
-       banlist = lib.mkOption {
-         type = lib.types.nullOr lib.types.path;
-         default = null;
-@@ -301,8 +277,8 @@ in
-       isSystemUser = true;
-       group = "monero";
-       description = "Monero daemon user";
--      home = cfg.dataDir;
--      createHome = !(lib.strings.hasPrefix "/var/lib/" cfg.dataDir);
-+      home = "/var/lib/monero";
-+      createHome = false;
-     };
- 
-     users.groups.monero = { };
-@@ -316,7 +292,7 @@ in
-         umask 077
-         ${pkgs.envsubst}/bin/envsubst \
-           -i ${configFile} \
--          -o ${cfg.dataDir}/monerod.conf
-+          -o /var/lib/monero/monerod.conf
-       '';
- 
-       serviceConfig = {
-@@ -328,7 +304,7 @@ in
-         # counts: it asks for the full dataset instead of only the cache.
-         Environment = lib.optional cfg.randomxFullMem "MONERO_RANDOMX_FULL_MEM=1";
- 
--        ExecStart = "${lib.getExe' pkgs.monero-cli "monerod"} --config-file=${cfg.dataDir}/monerod.conf";
-+        ExecStart = "${lib.getExe' pkgs.monero-cli "monerod"} --config-file=/var/lib/monero/monerod.conf";
- 
-         # systemd hands the pipe over as standard input. Reading a descriptor it was
-         # given needs no socket of its own, so this does not widen
-@@ -342,9 +318,9 @@ in
-           0
-           1
-         ];
--        StateDirectory = lib.mkIf dataDirInVarLib (lib.strings.removePrefix "/var/lib/" cfg.dataDir);
--        ReadWritePaths = lib.mkIf (!dataDirInVarLib) [ cfg.dataDir ];
--        WorkingDirectory = "${cfg.dataDir}";
-+        StateDirectory = "monero";
-+        ReadWritePaths = [ "/var/lib/monero" ];
-+        WorkingDirectory = "/var/lib/monero";
- 
-         # An empty assignment *clears* the bounding set; leaving the setting out
-         # would instead inherit it unchanged from the service manager. Nothing here
-@@ -365,7 +341,7 @@ in
-         ProtectClock = lib.mkDefault true;
-         # Not simply `true`: that hides /home, /root and /run/user, and a data
-         # directory below one of those would take the chain with it.
--        ProtectHome = lib.mkDefault (!dataDirInHome);
-+        ProtectHome = lib.mkDefault true;
-         ProtectHostname = lib.mkDefault true;
-         ProtectSystem = lib.mkDefault "strict";
-         ProtectControlGroups = lib.mkDefault true;
+I would just deprecate `dataDir`, so we don't have to worry about all these edge cases.
+If someone wants to hold the blockchain on a different disk or location they can always just (bind) mount it at /var/lib/monero.
