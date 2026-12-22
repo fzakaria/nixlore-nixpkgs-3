@@ -1,21 +1,17 @@
-From: "LRFLEW" <LRFLEW@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] framework-settings: add LRFLEW and nolith as maintainers
-Date: Tue, 22 Dec 2026 08:23:20 +0000
-Message-ID: <588455.c7943133343@nixpkgs.nixlore.dev>
-In-Reply-To: <588455@nixpkgs.nixlore.dev>
-References: <588455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] obs-studio: clean up and modernise
+Date: Tue, 22 Dec 2026 08:23:58 +0000
+Message-ID: <603079.c7943154090@nixpkgs.nixlore.dev>
+In-Reply-To: <603079@nixpkgs.nixlore.dev>
+References: <603079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588455#issuecomment-7943133343
-X-GitHub-Login: LRFLEW
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603079#issuecomment-7943154090
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got a bit busy and forgot to update this after the first response.
+All good! OBS has some pretty non-obvious quirks going on, but I'm sure we'll get used to it, the team is only a week old after all.
 
-I went ahead and added an email address under my personal domain. I was a little worried about adding one because of possibly getting spammed, but using a unique address for this should make filtering spam easier, so I'm ok with adding it. I don't really use Matrix (at least for now), so I'm not adding an account for that.
-
-I did not know about modules having a `meta.maintainers` attribute. That's very useful to know. I went ahead and added that to the program module here as well.
-
-@nolith I went ahead and added you as a maintainer, as I would appreciate having a second maintainer in case I end up busy again or miss something.
+Going forward, it's probably best to avoid bundling big changes in batches so we can spot things like this more easily, and to check the documentation before removing flags.
