@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shopware-cli: 0.19.5 -> 0.23.0
-Date: Tue, 22 Dec 2026 08:49:28 +0000
-Message-ID: <597917.c7944057826@nixpkgs.nixlore.dev>
-In-Reply-To: <597917@nixpkgs.nixlore.dev>
-References: <597917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] prometheus-blackbox-exporter: 0.29.1 -> 0.30.0
+Date: Tue, 22 Dec 2026 08:50:08 +0000
+Message-ID: <605922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597917#issuecomment-7944057826
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605922
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Bot-based backport to `release-26.11`, triggered by a label in #598323.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8259
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605922
+base-commit: 0bd706e364865fedcec32e914500162b12e0a138
