@@ -1,27 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/quake3-server: add default baseq3
-Date: Tue, 22 Dec 2026 09:43:21 +0000
-Message-ID: <551446.r6457153559@nixpkgs.nixlore.dev>
-In-Reply-To: <551446@nixpkgs.nixlore.dev>
-References: <551446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] wine64: build with LLVM from Nixpkgs instead of a binary distribution
+Date: Tue, 22 Dec 2026 09:48:19 +0000
+Message-ID: <598316.r6457231049@nixpkgs.nixlore.dev>
+In-Reply-To: <598316@nixpkgs.nixlore.dev>
+References: <598316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551446#pullrequestreview-6457153559
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598316#pullrequestreview-6457231049
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222094321.1Z4AcMLRqNiAkCE7J2ImJw5zwFqf2cxEXevYUD-nXBU@z>
 
-Thanks for contributing to the documentation.
+Approved.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+I don't have any aarch64-darwin but code looks reasonable
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
