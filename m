@@ -1,112 +1,197 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zig.fetchDeps: fix fetching in Darwin sandbox
-Date: Tue, 22 Dec 2026 15:27:28 +0000
-Message-ID: <606006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zig.fetchDeps: fix fetching in Darwin sandbox
+Date: Tue, 22 Dec 2026 15:27:29 +0000
+Message-ID: <606006.patch.434b36480ef0@nixpkgs.nixlore.dev>
+In-Reply-To: <606006@nixpkgs.nixlore.dev>
+References: <606006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606006/commits/434b36480ef0ba8d6f8ac44345689e93f0bd938c
 X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222152728.DpgYjsMdavYztUyhq6F2Oe47nTxe0GGnsTWdXyMf2EE@z>
 
-When I switched to `zig.fetchDeps` in https://github.com/NixOS/nixpkgs/pull/604323 I noticed it didn't work in the Darwin sandbox. Sadly [Zig has hardcoded the keychain paths](https://codeberg.org/ziglang/zig/src/commit/93ba569b86e0ca312a836493a37069822ee672f9/lib/std/crypto/Certificate/Bundle/macos.zig#L16-L17) and parses them manually so we need to use `libredirect` and transform `cacert` to a format that Zig will parse correctly.
-
-I am looking for feedback about the `cacert` script. Should it be placed here? Or maybe I should move the script with `fetcher.nix` into a folder? Let me know. I hope no one else needs this script so I wouldn't put it in its own package (it's also based on Zig source code).
-
-I also added `passthru.tests` of popular Zig packages but it's very clunky to execute them. Open to suggestions.
-```sh
-nix-build --option sandbox true -E '((import ./. {}).zig.fetchDeps { pname = "test"; version = "0"; }).tests' --check
-```
-
-Here's a list of all the `zig.fetchDeps` derivations that I tested on my `aarch64-darwin` machine (I was not able to test `rill.zigDeps`):
-```
-emacsPackages.ghostel.zigDeps
-anyzig.zigDeps
-anyzls.zigDeps
-bold.zigDeps
-cubyz.zigDeps
-fast-cli-zig.zigDeps
-flow-control.zigDeps
-gameconf.zigDeps
-herdr.zigDeps
-herdr-core.zigDeps
-herdr-desktop.zigDeps
-lsr.zigDeps
-ly.zigDeps
-minizign.zigDeps
-ncdu.zigDeps
-odiff.zigDeps
-oxwm.zigDeps
-rhine.zigDeps
-river.zigDeps
-river-channel.zigDeps
-superhtml.zigDeps
-zf.zigDeps
-zig-zlint.zigDeps
-zigfetch.zigDeps
-ziggity.zigDeps
-zmx.zigDeps
-ztags.zigDeps
-zls_0_14.zigDeps
-zls_0_15.zigDeps
-zls_0_16.zigDeps
-zls_0_17.zigDeps
-```
-
-Each of them tested with following command:
-```sh
-nix-build --option sandbox true -A ztags.zigDeps --check
-```
-
-To test the cubyz libs I ran this:
-```sh
-nix-build --option sandbox true -E 'with import ./. {}; (callPackage ./pkgs/by-name/cu/cubyz/libs.nix {}).zigDeps' --check
-```
-
-blackshades doesn't support Darwin and doesn't expose `zigDeps` so I tested it on `aarch64-darwin` by running this:
-```sh
-nix-build --option sandbox true -E 'with import ./. {}; (zig_0_14.fetchDeps {
-    inherit (blackshades) src pname version;
-    hash = "sha256-wBIfLeaKtTow2Z7gjEgIFmqcTGWgpRWI+k0t294BslM=";
-}).tests' --check
-```
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: OpenCode (DeepSeek V4.1 Flash 1214)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606006
-base-commit: 6e2cc217c3d4dd29d74407c1796f7fdaa7b2ac3d
+ pkgs/by-name/he/herdr-core/package.nix        |  4 -
+ pkgs/by-name/he/herdr-desktop/package.nix     |  4 -
+ .../compilers/zig/darwin-cacert-keychain.py   | 99 +++++++++++++++++++
+ pkgs/development/compilers/zig/fetcher.nix    | 20 ++++
+ 4 files changed, 119 insertions(+), 8 deletions(-)
+ create mode 100644 pkgs/development/compilers/zig/darwin-cacert-keychain.py
+
+diff --git a/pkgs/by-name/he/herdr-core/package.nix b/pkgs/by-name/he/herdr-core/package.nix
+index f191511fb5c5..2057a93f9cdb 100644
+--- a/pkgs/by-name/he/herdr-core/package.nix
++++ b/pkgs/by-name/he/herdr-core/package.nix
+@@ -34,10 +34,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-vZqzquKU41j3NeEGdzJc/EvTSaz/JDXiHFRlQ9nE0Ls=";
+ 
+-  # zig.fetchDeps fails in the Darwin sandbox with CertificateBundleLoadFailure:
+-  # Zig reads its root certificates from the system keychains, which the
+-  # sandbox hides. The output is the same on every platform, so Darwin builds
+-  # take it from the cache; without one, build it with `--option sandbox false`.
+   zigDeps = zig_0_16.fetchDeps {
+     inherit (finalAttrs) pname version;
+     src = "${finalAttrs.src}/vendor/ghostty";
+diff --git a/pkgs/by-name/he/herdr-desktop/package.nix b/pkgs/by-name/he/herdr-desktop/package.nix
+index a6cb643f7cba..81d3e74af4ef 100644
+--- a/pkgs/by-name/he/herdr-desktop/package.nix
++++ b/pkgs/by-name/he/herdr-desktop/package.nix
+@@ -47,10 +47,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-o+FGd+1LlDLYLSI7ijxaXsqexUElvsDk0S8OSzGzXyo=";
+ 
+-  # zig.fetchDeps fails in the Darwin sandbox with CertificateBundleLoadFailure:
+-  # Zig reads its root certificates from the system keychains, which the
+-  # sandbox hides. The output is the same on every platform, so Darwin builds
+-  # take it from the cache; without one, build it with `--option sandbox false`.
+   zigDeps = zig_0_16.fetchDeps {
+     inherit (finalAttrs) pname version;
+     src = "${finalAttrs.src}/vendor/ghostty";
+diff --git a/pkgs/development/compilers/zig/darwin-cacert-keychain.py b/pkgs/development/compilers/zig/darwin-cacert-keychain.py
+new file mode 100644
+index 000000000000..026ee22b964f
+--- /dev/null
++++ b/pkgs/development/compilers/zig/darwin-cacert-keychain.py
+@@ -0,0 +1,99 @@
++#!/usr/bin/env python3
++"""Convert a PEM CA bundle to a minimal Apple keychain database.
++
++Zig on macOS only reads system keychains for its TLS roots.  Writing the
++Nixpkgs CA bundle into the keychain format lets an interposed open() redirect
++Zig's hard-coded keychain paths to the output of this script inside the sandbox
++"""
++
++import base64
++import re
++import struct
++import sys
++
++PEM_CERTIFICATE = re.compile(
++    rb"-----BEGIN CERTIFICATE-----(.*?)-----END CERTIFICATE-----",
++    re.DOTALL,
++)
++
++# struct ApplDbHeader
++APPL_DB_HEADER = struct.Struct(">4sIIII")
++# struct ApplDbSchema
++APPL_DB_SCHEMA = struct.Struct(">II")
++# struct TableHeader
++TABLE_HEADER = struct.Struct(">7I")
++# struct X509CertHeader
++X509_CERT_HEADER = struct.Struct(">15I")
++
++X509_CERTIFICATE = 0x80001000
++HEADER_SIZE = APPL_DB_HEADER.size
++SCHEMA_OFFSET = HEADER_SIZE
++
++
++def main() -> None:
++    if len(sys.argv) != 3:
++        raise SystemExit(f"usage: {sys.argv[0]} CA-BUNDLE OUTPUT")
++
++    with open(sys.argv[1], "rb") as bundle_file:
++        pem = bundle_file.read()
++
++    certificates = [
++        base64.b64decode(b"".join(match.split()))
++        for match in PEM_CERTIFICATE.findall(pem)
++    ]
++    if not certificates:
++        raise SystemExit(f"no certificates found in {sys.argv[1]}")
++
++    table_header_size = TABLE_HEADER.size
++    records_start = table_header_size + 4 * len(certificates)
++    assert records_start % 4 == 0
++
++    records = []
++    record_offsets = []
++    offset = records_start
++    for index, certificate in enumerate(certificates):
++        record_offsets.append(offset)
++        header = X509_CERT_HEADER.pack(
++            X509_CERT_HEADER.size + len(certificate),
++            index + 1,
++            0,
++            0,
++            len(certificate),
++            *([0] * 10),
++        )
++        record = header + certificate
++        record += b"\0" * (-len(record) % 4)
++        records.append(record)
++        offset += len(record)
++
++    keychain = bytearray()
++    # ApplDbHeader: signature, version, header_size, schema_offset, auth_offset
++    keychain += APPL_DB_HEADER.pack(
++        b"kych", 0, HEADER_SIZE, SCHEMA_OFFSET, 0
++    )
++    assert len(keychain) == SCHEMA_OFFSET
++
++    # ApplDbSchema followed by one table offset, relative to schema_offset.
++    table_offset = APPL_DB_SCHEMA.size + 4
++    keychain += APPL_DB_SCHEMA.pack(table_offset, 1)
++    keychain += struct.pack(">I", table_offset)
++
++    # TableHeader, record offset list, and aligned certificate records.
++    keychain += TABLE_HEADER.pack(
++        offset, X509_CERTIFICATE, len(certificates), 0, 0, 0, 0
++    )
++    for record_offset in record_offsets:
++        keychain += struct.pack(">I", record_offset)
++    assert len(keychain) == SCHEMA_OFFSET + table_offset + records_start
++    for record in records:
++        keychain += record
++
++    if len(keychain) > 0xFFFFFFFF:
++        raise SystemExit("keychain database is too large")
++
++    with open(sys.argv[2], "wb") as output_file:
++        output_file.write(keychain)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/pkgs/development/compilers/zig/fetcher.nix b/pkgs/development/compilers/zig/fetcher.nix
+index 26cdec821886..24bf90b11390 100644
+--- a/pkgs/development/compilers/zig/fetcher.nix
++++ b/pkgs/development/compilers/zig/fetcher.nix
+@@ -2,7 +2,22 @@
+   lib,
+   zig,
+   stdenvNoCC,
++  runCommand,
++  python3Minimal,
++  cacert,
++  libredirect,
+ }:
++
++let
++  darwinKeychain =
++    runCommand "darwin-cacert.keychain"
++      {
++        nativeBuildInputs = [ python3Minimal ];
++      }
++      ''
++        python3 ${./darwin-cacert-keychain.py} "${cacert}/etc/ssl/certs/ca-bundle.crt" $out
++      '';
++in
+ lib.extendMkDerivation {
+   constructDrv = stdenvNoCC.mkDerivation;
+ 
+@@ -44,6 +59,11 @@ lib.extendMkDerivation {
+           mkdir -p "$ZIG_GLOBAL_CACHE_DIR/tmp"
+         ''}
+ 
++        ${lib.optionalString stdenvNoCC.hostPlatform.isDarwin ''
++          export DYLD_INSERT_LIBRARIES="${libredirect}/lib/libredirect.dylib"
++          export NIX_REDIRECTS="/System/Library/Keychains/SystemRootCertificates.keychain=${darwinKeychain}:/Library/Keychains/System.keychain=${darwinKeychain}"
++        ''}
++
+         zig build --fetch${lib.optionalString fetchAll "=all"}
+ 
+         runHook postBuild
