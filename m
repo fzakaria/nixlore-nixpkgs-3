@@ -1,15 +1,15 @@
-From: "mykiwi" <mykiwi@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frankenphp: 1.14.1 -> 1.14.2
-Date: Tue, 22 Dec 2026 10:45:22 +0000
-Message-ID: <605717.c7947701412@nixpkgs.nixlore.dev>
-In-Reply-To: <605717@nixpkgs.nixlore.dev>
-References: <605717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtl: 0.15.18 -> 0.15.19
+Date: Tue, 22 Dec 2026 10:46:45 +0000
+Message-ID: <605921.merged.1797936405@nixpkgs.nixlore.dev>
+In-Reply-To: <605921@nixpkgs.nixlore.dev>
+References: <605921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605717#issuecomment-7947701412
-X-GitHub-Login: mykiwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605921
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as ef998bb84eaf7bb55e3aeecb6768d59da99b0b9a.
