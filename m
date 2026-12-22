@@ -1,52 +1,66 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scrcpy: 5.0.1 -> 5.2
-Date: Sat, 12 Dec 2026 02:28:58 +0000
-Message-ID: <601135.patch.28c9e41d4b79@nixpkgs.nixlore.dev>
-In-Reply-To: <601135@nixpkgs.nixlore.dev>
-References: <601135@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/71] ocamlPackages: enable strictDeps/structuredAttrs for mkDerivation
+Date: Tue, 22 Dec 2026 14:04:07 +0000
+Message-ID: <605990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601135/commits/28c9e41d4b79655ef919a5e759c9191379e72c2c
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222140407.0-LJOWaGl_0FX6679Ed_dDme67vfV_uLQjAd_D5jPHw@z>
 
-https://github.com/Genymobile/scrcpy/releases/tag/v5.2
-https://github.com/Genymobile/scrcpy/releases/tag/v5.1
+Preparation for https://github.com/NixOS/nixpkgs/pull/605566 / https://github.com/NixOS/nixpkgs/issues/205690
 
-Diff: https://github.com/Genymobile/scrcpy/compare/v5.0.1...v5.2
+Since these packages use the generic `mkDerivation` they will not be automatically affected by enabling `__structuredAttrs` on the OCaml builders, so these needed to be done manually. Where applicable I have also enabled `strictDeps` and included slight modernisations.
 
-Signed-off-by: Ryan Omasta <git@ryand.ca>
+I have verified that the commits up to `ocamlPackages.vg` do not (individually) change the CA hash(es) of the affected package.
+
+The changes caused by the remaining commits seem innocent:
+
+* Only changes in path ordering: uucp, uunf, topkg, b0, note, brr
+* Only changes in store paths: camlp5
+* Changes in store paths and some other bytes in the output: ocamlbuild, camlp4
+
+Since the last two packages only have `__structuredAttrs` enabled, I don't see how these changes could be dangerous - in my preparation I have found that some ocaml packages are generally very sensitive to anything that goes into their derivation.
+
+https://github.com/NixOS/nixpkgs/pull/605509 and https://github.com/NixOS/nixpkgs/pull/603257 could belong here as well, but they seemed different enough to warrant their own PRs.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/sc/scrcpy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/sc/scrcpy/package.nix b/pkgs/by-name/sc/scrcpy/package.nix
-index e98550198fed..29575f71812d 100644
---- a/pkgs/by-name/sc/scrcpy/package.nix
-+++ b/pkgs/by-name/sc/scrcpy/package.nix
-@@ -17,12 +17,12 @@
- }:
- 
- let
--  version = "5.0.1";
-+  version = "5.2";
-   prebuilt_server = fetchurl {
-     name = "scrcpy-server";
-     inherit version;
-     url = "https://github.com/Genymobile/scrcpy/releases/download/v${version}/scrcpy-server-v${version}";
--    hash = "sha256-dk6295gR1SEf6d80ESCIK6mZTHphuJfXvz+2YuU7xTY=";
-+    hash = "sha256-JMB3y2dbcq36dZ6dRqVhWFIBqZn7oXLhlt6FxxquflY=";
-   };
- in
- stdenv.mkDerivation {
-@@ -33,7 +33,7 @@ stdenv.mkDerivation {
-     owner = "Genymobile";
-     repo = "scrcpy";
-     tag = "v${version}";
--    hash = "sha256-zms3jDqo8CgIyaAglw13dAF0OP7mCP18Z2nIWyq0Thg=";
-+    hash = "sha256-pXD3ZsEIGZboGK8YOh2qa3yBQVZ/DLbLpfzjjQNPxEY=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/605990
+base-commit: aab949efc042c38542b53e07f5d89c6bd66189bc
