@@ -1,27 +1,15 @@
-From: "lanovets" <lanovets@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] donsetch: init at 5.7.17
-Date: Tue, 22 Dec 2026 12:47:54 +0000
-Message-ID: <605953.c7951456294@nixpkgs.nixlore.dev>
-In-Reply-To: <605953@nixpkgs.nixlore.dev>
-References: <605953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.parallel-n64: 0-unstable-2026-12-10 -> 0-unstable-2026-12-22
+Date: Tue, 22 Dec 2026 12:48:04 +0000
+Message-ID: <605962.merged.1797943684@nixpkgs.nixlore.dev>
+In-Reply-To: <605962@nixpkgs.nixlore.dev>
+References: <605962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605953#issuecomment-7951456294
-X-GitHub-Login: lanovets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605962
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 605953`
-Commit: `baf6c541501833590966f4e6b8742614dc755593`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- donsetch
+Merged into master as 2ee8d851a58e9e28a7bb1c513a9ef88adffde616.
