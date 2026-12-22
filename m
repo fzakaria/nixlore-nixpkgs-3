@@ -11,9 +11,10 @@ X-GitHub-Login: arcayr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222031536.IUlF1d_QXaYlXWiFUf4n37w_sOj0OTYbs3YSsX1ZTsg@z>
 
 > > I've [submitted the glibc patch upstream](https://patchwork.sourceware.org/project/glibc/patch/CAMvcdZQBgLfWvUXfP5g3ter54yKR8K5StbfL_G-MpKh83fQ1rQ@mail.gmail.com/), will report back if any progress is made.
 > 
 > I see it's been rejected. What are you going do now?
 
-there was a discussion on that thread about [an alternative approach](https://patchwork.sourceware.org/project/glibc/patch/CAMvcdZQBgLfWvUXfP5g3ter54yKR8K5StbfL_G-MpKh83fQ1rQ@mail.gmail.com/#247344). domen [requested that be submitted to libc-alpha](https://patchwork.sourceware.org/project/glibc/patch/CAMvcdZQBgLfWvUXfP5g3ter54yKR8K5StbfL_G-MpKh83fQ1rQ@mail.gmail.com/#250022) but i don't know if it was and given how generally user-hostile patchwork is i can't particularly be bothered to check.
+there was a discussion on that thread about [an alternative approach](https://patchwork.sourceware.org/project/glibc/patch/CAMvcdZQBgLfWvUXfP5g3ter54yKR8K5StbfL_G-MpKh83fQ1rQ@mail.gmail.com/#247344). domen [requested that be submitted to libc-alpha](https://patchwork.sourceware.org/project/glibc/patch/CAMvcdZQBgLfWvUXfP5g3ter54yKR8K5StbfL_G-MpKh83fQ1rQ@mail.gmail.com/#250022) but i don't know if it was.
