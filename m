@@ -1,15 +1,27 @@
 From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] equibop: 3.3.4 -> 3.3.8
-Date: Tue, 22 Dec 2026 08:44:50 +0000
-Message-ID: <605605.merged.1797929090@nixpkgs.nixlore.dev>
-In-Reply-To: <605605@nixpkgs.nixlore.dev>
-References: <605605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pumpkin: Fix misconfigured source version
+Date: Tue, 22 Dec 2026 08:46:30 +0000
+Message-ID: <604293.rc5014203358@nixpkgs.nixlore.dev>
+In-Reply-To: <604293.patch.732b68bed30b@nixpkgs.nixlore.dev>
+References: <604293@nixpkgs.nixlore.dev> <604293.patch.732b68bed30b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604293#discussion_r5014203358
 X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a436a49d473379cf9bd1e67ac0c32709673ed878.
+> diff --git a/pkgs/by-name/pu/pumpkin/package.nix b/pkgs/by-name/pu/pumpkin/package.nix
+> @@ -16,41 +33,39 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+>    };
+>  
+> -  cargoHash = "sha256-AgIPV5zexoA4OqTS4navDQM0U29Tg63JPnIjPrI4ssA=";
+> +  cargoHash = "sha256-ytZNjOohzpzThcQkQnloN1vGzLayLvnaqByEMUD5gw8=";
+>  
+> -  nativeBuildInputs = [ pkg-config ];
+> +  nativeBuildInputs = [
+> +    rustfmt
+
+Is `rustfmt`. I suspect a codegen component depends on this (maybe pumpkin-wasm-host?) but if it doesn't fail the build I'd rather drop this to avoid pulling `rustfmt` for a build.
