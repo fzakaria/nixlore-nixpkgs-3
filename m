@@ -1,19 +1,29 @@
-From: "KristijanZic" <KristijanZic@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dataform: 3.1.8 -> 3.2.1
-Date: Tue, 22 Dec 2026 17:06:40 +0000
-Message-ID: <599897.r6464733925@nixpkgs.nixlore.dev>
-In-Reply-To: <599897@nixpkgs.nixlore.dev>
-References: <599897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyemby: 1.11 -> 1.12
+Date: Tue, 22 Dec 2026 17:08:03 +0000
+Message-ID: <605863.c7960124143@nixpkgs.nixlore.dev>
+In-Reply-To: <605863@nixpkgs.nixlore.dev>
+References: <605863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599897#pullrequestreview-6464733925
-X-GitHub-Login: KristijanZic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605863#issuecomment-7960124143
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-@NixOS/nixpkgs-merge-bot merge
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: KristijanZic <KristijanZic@users.noreply.github.com>
+Command: `nixpkgs-review pr 605863`
+Commit: `f7dc87f0a435c5859a4f85099df715c95c3659db`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python314Packages.pyemby
+- python313Packages.pyemby
+- tests.home-assistant-components.emby
