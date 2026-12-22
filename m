@@ -1,45 +1,26 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailpit: 1.34.1 -> 1.35.1
-Date: Fri, 11 Dec 2026 20:07:46 +0000
-Message-ID: <600965.c7633108992@nixpkgs.nixlore.dev>
-In-Reply-To: <600965@nixpkgs.nixlore.dev>
-References: <600965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.qtile: 0.37.1 -> 0.38.0
+Date: Tue, 22 Dec 2026 13:22:27 +0000
+Message-ID: <605981.r6460672132@nixpkgs.nixlore.dev>
+In-Reply-To: <605981@nixpkgs.nixlore.dev>
+References: <605981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600965#issuecomment-7633108992
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605981#pullrequestreview-6460672132
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211200746.n6WNeNKAisEfFbwAtEa4Of6HJ6tyML8tCQNBDHUoYts@z>
 
-## :x: `nixpkgs-review` result
+Thanks for contributing to the documentation.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f69e9dd`](https://github.com/Defelo/nixpkgs-review-gha/commit/f69e9dd3a835f490ecfe1c2a41b936d5c637113c))
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-Command: `nixpkgs-review pr 600965 -a mailpit.passthru.tests`
-Commit: [`7196395a56a7b7c6b9a803bafcaa62db0e95bd8f`](https://github.com/NixOS/nixpkgs/commit/7196395a56a7b7c6b9a803bafcaa62db0e95bd8f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7196395a56a7b7c6b9a803bafcaa62db0e95bd8f..pull/600965/head))
-Merge: [`eb852492b531ef569e3cd679e04198ae1e612c37`](https://github.com/NixOS/nixpkgs/commit/eb852492b531ef569e3cd679e04198ae1e612c37)
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/48864399278/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 tests built:
-
-- mailpit.passthru.tests.version
-- mailpit.passthru.tests.mailpit
-
-  :white_check_mark: 1 package built:
-
-- mailpit
-
----
-### `aarch64-linux`
-
-  :x: 3 packages failed to build:
-
-- mailpit
-- mailpit.passthru.tests.version
-- mailpit.passthru.tests.mailpit
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
