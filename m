@@ -1,48 +1,54 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.datasketch: 1.10.0 -> 2.1.0
-Date: Sun, 25 Oct 2026 03:41:51 +0000
-Message-ID: <541194.c6393065006@nixpkgs.nixlore.dev>
-In-Reply-To: <541194@nixpkgs.nixlore.dev>
-References: <541194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] livedl: fix version
+Date: Tue, 22 Dec 2026 19:10:57 +0000
+Message-ID: <606068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541194#issuecomment-6393065006
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606068
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261025034151.e7kU1rFXxTbGUvahd-ImiO8PYcbZupbpqxpDeRoI5JI@z>
+Message-ID: <20261222191057.HQFCuTDcS2beQebbGFetHtlJXG6XDY049jy9TuY6bfI@z>
 
-## :x: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
+- part of #541820
 
-Command: `nixpkgs-review pr 541194 --eval local`
-Commit: [`c9065ff0cdafd4ee4d4cf640bcb50f25c4e7e5cc`](https://github.com/NixOS/nixpkgs/commit/c9065ff0cdafd4ee4d4cf640bcb50f25c4e7e5cc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c9065ff0cdafd4ee4d4cf640bcb50f25c4e7e5cc..pull/541194/head))
-Merge: [`b4b1422454c77f7a7fcc820d22b70aac28686888`](https://github.com/NixOS/nixpkgs/commit/b4b1422454c77f7a7fcc820d22b70aac28686888)
+Honestly this is up for debate, still not a fan of those double date versions
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/40158053614/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- python314Packages.datasketch
-- python313Packages.datasketch
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- python313Packages.datasketch
-- python314Packages.datasketch
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 2 packages failed to build:
-
-- python313Packages.datasketch
-- python314Packages.datasketch
+GitHub: https://github.com/NixOS/nixpkgs/pull/606068
+base-commit: 7a8552c5c7a3df7c0f584c7ad47d90865ac7b8d0
