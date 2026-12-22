@@ -1,90 +1,146 @@
 From: "DarshanCode2005" <darshanthakaregsoc2023@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.flask-themes2: init at 2.0.0
-Date: Tue, 22 Dec 2026 10:56:19 +0000
-Message-ID: <605945.patch.4f73a75ea813@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] calibre-web: 0.6.27 -> 0.6.28
+Date: Tue, 22 Dec 2026 10:56:20 +0000
+Message-ID: <605945.patch.8d09cbac812f@nixpkgs.nixlore.dev>
 In-Reply-To: <605945@nixpkgs.nixlore.dev>
 References: <605945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605945/commits/4f73a75ea813256d0d3bb72d9e818378730fe1f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605945/commits/8d09cbac812fce6336bf46721a9a1f8ead95d591
 X-GitHub-Login: DarshanCode2005
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flask-themes2/default.nix  | 37 +++++++++++++++++++
- pkgs/top-level/python-aliases.nix             |  1 -
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 39 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/flask-themes2/default.nix
+ pkgs/by-name/ca/calibre-web/db-migrations.patch        | 10 +++++-----
+ pkgs/by-name/ca/calibre-web/default-logger.patch       |  6 +++---
+ pkgs/by-name/ca/calibre-web/package.nix                | 10 ++++++----
+ .../python-modules/flask-themes2/default.nix           |  2 +-
+ pkgs/top-level/python-packages.nix                     |  2 +-
+ 5 files changed, 16 insertions(+), 14 deletions(-)
 
+diff --git a/pkgs/by-name/ca/calibre-web/db-migrations.patch b/pkgs/by-name/ca/calibre-web/db-migrations.patch
+index 2e865db68da3..fa57cd5059b8 100644
+--- a/pkgs/by-name/ca/calibre-web/db-migrations.patch
++++ b/pkgs/by-name/ca/calibre-web/db-migrations.patch
+@@ -1,14 +1,14 @@
+ diff --git a/cps/__init__.py b/cps/__init__.py
+-index 1ba1f778..fd5dc2f1 100644
++index a51c555..7a18f14 100644
+ --- a/cps/__init__.py
+ +++ b/cps/__init__.py
+-@@ -116,6 +116,9 @@ def create_app():
+-     db.CalibreDB.setup_db(config.config_calibre_dir, cli_param.settings_path)
+-     calibre_db.init_db()
++@@ -159,6 +159,9 @@ def create_app():
++
++     db.CalibreDB.update_config(config, config.config_calibre_dir, cli_param.settings_path)
+ 
+ +    if os.environ.get('__RUN_MIGRATIONS_AND_EXIT'):
+ +        sys.exit(0)
+ +
+      updater_thread.init_updater(config, web_server)
+-     # Perform dry run of updater and exit afterwards
++     # Perform dry run of updater and exit afterward
+      if cli_param.dry_run:
+diff --git a/pkgs/by-name/ca/calibre-web/default-logger.patch b/pkgs/by-name/ca/calibre-web/default-logger.patch
+index c5aecbd3d10c..9593ad4f28a7 100644
+--- a/pkgs/by-name/ca/calibre-web/default-logger.patch
++++ b/pkgs/by-name/ca/calibre-web/default-logger.patch
+@@ -1,10 +1,10 @@
+ diff --git a/cps/logger.py b/cps/logger.py
+-index b204de31..3206e2bf 100644
++index b37962a..b8140a2 100644
+ --- a/cps/logger.py
+ +++ b/cps/logger.py
+-@@ -32,10 +32,10 @@ ACCESS_FORMATTER_TORNADO = Formatter("[%(asctime)s] %(message)s")
++@@ -31,10 +31,10 @@ ACCESS_FORMATTER_TORNADO = Formatter("[%(asctime)s] %(message)s")
+  
+- FORMATTER           = Formatter("[%(asctime)s] %(levelname)5s {%(name)s:%(lineno)d} %(message)s")
++ FORMATTER           = Formatter("[%(asctime)s] %(levelname)5s {%(filename)s:%(lineno)d} %(message)s")
+  DEFAULT_LOG_LEVEL   = logging.INFO
+ -DEFAULT_LOG_FILE    = os.path.join(_CONFIG_DIR, "calibre-web.log")
+ -DEFAULT_ACCESS_LOG  = os.path.join(_CONFIG_DIR, "access.log")
+diff --git a/pkgs/by-name/ca/calibre-web/package.nix b/pkgs/by-name/ca/calibre-web/package.nix
+index 38de4cb7665a..9007ec2b7c14 100644
+--- a/pkgs/by-name/ca/calibre-web/package.nix
++++ b/pkgs/by-name/ca/calibre-web/package.nix
+@@ -8,14 +8,14 @@
+ }:
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "calibre-web";
+-  version = "0.6.27";
++  version = "0.6.28";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "janeczku";
+     repo = "calibre-web";
+     tag = finalAttrs.version;
+-    hash = "sha256-ULUEQ35R+jI0nCrwYkTvmaUqpi1a/Sjvs5kWHYfTTWY=";
++    hash = "sha256-OMn2DejOvx2Mf4j+U33DG5YdkL0irUpEcJ8VTTEk+dY=";
+   };
+ 
+   patches = [
+@@ -51,10 +51,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     flask-httpauth
+     flask-limiter
+     flask-principal
++    flask-themes2
+     flask-wtf
+     lxml
+-    netifaces-plus
+     nh3
++    psutil
+     pycountry
+     pypdf
+     python-magic
+@@ -105,6 +106,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     ];
+ 
+     metadata = with python3Packages; [
++      beautifulsoup4
+       faust-cchardet
+       html2text
+       markdown2
+@@ -124,7 +126,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+ 
+   pythonRelaxDeps = [
+     "apscheduler"
+-    "bleach"
+     "certifi"
+     "chardet"
+     "cryptography"
+@@ -136,6 +137,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     "requests"
+     "tornado"
+     "unidecode"
++    "urllib3"
+     "wand"
+   ];
+ 
 diff --git a/pkgs/development/python-modules/flask-themes2/default.nix b/pkgs/development/python-modules/flask-themes2/default.nix
-new file mode 100644
-index 000000000000..779c3aad561b
---- /dev/null
+index 779c3aad561b..4fb4aba8c807 100644
+--- a/pkgs/development/python-modules/flask-themes2/default.nix
 +++ b/pkgs/development/python-modules/flask-themes2/default.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  flit-core,
-+  flask,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "flask-themes2";
-+  version = "2.0.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "sysr-q";
-+    repo = "flask-themes2";
-+    tag = finalAttrs.version;
-+    hash = "sha256-R0+ebog9sh6EnB/pWm3mfDV9EjuC1F4EYhjEbyI8BKI=";
-+  };
-+
-+  build-system = [ flit-core ];
-+
-+  dependencies = [ flask ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "flask_themes2" ];
-+
-+  meta = {
-+    description = "Easily theme your Flask app";
-+    homepage = "https://github.com/sysr-q/flask-themes2";
-+    changelog = "https://github.com/sysr-q/flask-themes2/blob/${finalAttrs.src.tag}/CHANGES.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ darshancode2005 ];
-+  };
-+})
+@@ -34,4 +34,4 @@ buildPythonPackage (finalAttrs: {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ darshancode2005 ];
+   };
+-})
 \ No newline at end of file
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index cbea43fce52a..4552cca4726a 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -287,7 +287,6 @@ mapAliases {
-   flashinfer = warnAlias "'flashinfer' has been renamed to 'flashinfer-python'" flashinfer-python; # Added 2026-08-13
-   flask-security-too = throw "'flask-security-too' has been renamed to/replaced by 'flask-security'"; # Converted to throw 2025-10-29
-   flask-silk = throw "flask-silk was removed, as it is unmaintained since 2018."; # added 2025-05-25
--  flask-themes2 = throw "'flask-themes2' was removed as the only consumer pyload-ng was removed"; # added 2026-03-21
-   flask-versioned = throw "flask-versioned has been removed, as it has been unmaintained upstream since 2015"; # added 2026-11-07
-   flask_assets = throw "'flask_assets' has been renamed to/replaced by 'flask-assets'"; # Converted to throw 2025-10-29
-   flask_elastic = throw "'flask_elastic' has been renamed to/replaced by 'flask-elastic'"; # Converted to throw 2025-10-29
++})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4cb297ca1033..107a4acfe4fe 100644
+index 107a4acfe4fe..7e40c93614ca 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6500,6 +6500,8 @@ self: super: with self; {
+@@ -6500,7 +6500,7 @@ self: super: with self; {
    flask-testing = callPackage ../development/python-modules/flask-testing { };
  
    flask-themer = callPackage ../development/python-modules/flask-themer { };
-+  
-+  flask-themes2 = callPackage ../development/python-modules/flask-themes2 { };
+-  
++
+   flask-themes2 = callPackage ../development/python-modules/flask-themes2 { };
  
    flask-unsign = callPackage ../development/python-modules/flask-unsign { };
- 
