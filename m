@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bluetti-modbus: 0.79.0 -> 0.81.0
-Date: Wed, 23 Dec 2026 17:29:01 +0000
-Message-ID: <606551.patch.4ef9b84c6ab2@nixpkgs.nixlore.dev>
-In-Reply-To: <606551@nixpkgs.nixlore.dev>
-References: <606551@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] [Backport release-26.05] electron_{43,44,45}: updates
+Date: Tue, 22 Dec 2026 13:49:36 +0000
+Message-ID: <605986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606551/commits/4ef9b84c6ab21537ec2d1c2edcbbd3cbf366f0e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605986
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222134936.cXArzvPu0WOcvGu4KhUANSNwBueWiujo1tBUoRZjTNo@z>
+
+Manual backport of #604736.
+electron-bin diff is expected, x86_64-darwin hashes are not present on master.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/development/python-modules/bluetti-modbus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/bluetti-modbus/default.nix b/pkgs/development/python-modules/bluetti-modbus/default.nix
-index 8251add97c8f..99ed4fe17d2f 100644
---- a/pkgs/development/python-modules/bluetti-modbus/default.nix
-+++ b/pkgs/development/python-modules/bluetti-modbus/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "bluetti-modbus";
--  version = "0.79.0";
-+  version = "0.81.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bluetti-community";
-     repo = "bluetti-modbus";
-     tag = finalAttrs.version;
--    hash = "sha256-rvIpSsGhYUBcAFgGfJvuscLzI5w/dERTcDecDGVgEMY=";
-+    hash = "sha256-OpD/oJkWA8z2Khfxx33hMLI/siBwN8hA050Mq6ni3G0=";
-   };
- 
-   nativeBuildInputs = [ pyprojectVersionPatchHook ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/605986
+base-commit: 3ff16c4e68fef36995942e212f858a20aea6c026
