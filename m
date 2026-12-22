@@ -1,51 +1,55 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oxfmt: 0.82.0 -> 0.84.0
-Date: Tue, 22 Dec 2026 07:05:10 +0000
-Message-ID: <605880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oxfmt: 0.82.0 -> 0.84.0
+Date: Tue, 22 Dec 2026 07:05:11 +0000
+Message-ID: <605880.patch.ae04b619084a@nixpkgs.nixlore.dev>
+In-Reply-To: <605880@nixpkgs.nixlore.dev>
+References: <605880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605880/commits/ae04b619084a8e2136f97f8e6884cf28de13ef01
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Changelog](https://github.com/oxc-project/oxc/releases/tag/oxfmt_v0.84.0)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605880
-base-commit: d022070fc88bfeedd76055b831a9edb7cea74d7e
+ pkgs/by-name/ox/oxfmt/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ox/oxfmt/package.nix b/pkgs/by-name/ox/oxfmt/package.nix
+index 72e0606b042b..d44199ed95b3 100644
+--- a/pkgs/by-name/ox/oxfmt/package.nix
++++ b/pkgs/by-name/ox/oxfmt/package.nix
+@@ -24,7 +24,7 @@ in
+ # Build the upstream npm CLI to retain Prettier support alongside the Rust formatter.
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "oxfmt";
+-  version = "0.82.0";
++  version = "0.84.0";
+ 
+   strictDeps = true;
+   __structuredAttrs = true;
+@@ -33,12 +33,12 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "oxc-project";
+     repo = "oxc";
+     tag = "oxfmt_v${finalAttrs.version}";
+-    hash = "sha256-LzAIBmEPovwPF8JnzxyYUab2nP3YJJAsePURPc3zCNM=";
++    hash = "sha256-CKGoZ0+OMI5+dltBVCHjM0ZRZWJxNaGpVJ58+oJmvUg=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-tpX4xVQxfBiTPky04fJmazxOXYPoMYpFL88nfRVcW14=";
++    hash = "sha256-Wi5GJqMxDBMtn1WBNOiOVwi4aTGJpZiiKQZzhk3vG9w=";
+   };
+ 
+   pnpmWorkspaces = [ "oxfmt-app" ];
+@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ;
+     inherit pnpm;
+     fetcherVersion = 5;
+-    hash = "sha256-aipTMXaWN9viA9g4st1hRkKjcXkAXVLbQMaTONHRq8o=";
++    hash = "sha256-/br53f/168bQry4nsde9J7h4XTvYGmJLCmc37sxREec=";
+   };
+ 
+   nativeBuildInputs = [
