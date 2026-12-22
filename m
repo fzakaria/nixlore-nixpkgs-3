@@ -1,30 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.11] perfetto: 59.2 -> 60.0
-Date: Tue, 22 Dec 2026 17:22:25 +0000
-Message-ID: <606036.c7960613193@nixpkgs.nixlore.dev>
-In-Reply-To: <606036@nixpkgs.nixlore.dev>
-References: <606036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: split into t3code-cli and t3code-desktop
+Date: Tue, 22 Dec 2026 17:22:44 +0000
+Message-ID: <605884.r6464996455@nixpkgs.nixlore.dev>
+In-Reply-To: <605884@nixpkgs.nixlore.dev>
+References: <605884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606036#issuecomment-7960613193
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605884#pullrequestreview-6464996455
+X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aduh95 wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: aduh95 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: aduh95 is a maintainer of all touched packages on the staging-26.11 branch.
+The split looks good to me. I evaluated both packages and checked that the desktop package forwards browser and provider overrides to the CLI. Two non-blocking suggestions below.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging-26.11) for merge (#306934)
+Reviewed-by: repparw <repparw@users.noreply.github.com>
