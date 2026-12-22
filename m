@@ -1,28 +1,28 @@
 From: "esteve" <esteve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] tangled-knot, tangled-bobbin, tangled-spindle: init at 1.20.2
-Date: Tue, 22 Dec 2026 12:40:45 +0000
-Message-ID: <605737.rc5017249034@nixpkgs.nixlore.dev>
-In-Reply-To: <605737.rc5014773336@nixpkgs.nixlore.dev>
-References: <605737@nixpkgs.nixlore.dev> <605737.rc5014773336@nixpkgs.nixlore.dev>
+Date: Tue, 22 Dec 2026 12:44:48 +0000
+Message-ID: <605737.rc5017299040@nixpkgs.nixlore.dev>
+In-Reply-To: <605737.rc5014544544@nixpkgs.nixlore.dev>
+References: <605737@nixpkgs.nixlore.dev> <605737.rc5014544544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#discussion_r5017249034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#discussion_r5017299040
 X-GitHub-Login: esteve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222124045.25B1tcEuT5PoZ5DxW7ao6Ncg6Q5U-uFZY9iVJ_uFYFA@z>
+Message-ID: <20261222124448.enS1bkk03fK4X2E4h2cFnmeF4aShJWdXyTA56LdDxAQ@z>
 
-> diff --git a/pkgs/by-name/ta/tangled-spindle/package.nix b/pkgs/by-name/ta/tangled-spindle/package.nix
-> @@ -0,0 +1,69 @@
+> diff --git a/pkgs/by-name/ta/tangled-bobbin/package.nix b/pkgs/by-name/ta/tangled-bobbin/package.nix
+> @@ -0,0 +1,61 @@
 > [...]
-> +    sqlite
+> +    pkg-config
+> +    protobuf
 > +  ];
 > +
-> +  # hydrant-ffi is a static library whose own dependencies are left to the final link.
-> +  # Its sha2-asm objects lack a .note.GNU-stack section, which would otherwise give ELF
-> +  # binaries an executable stack and make thread creation fail under MemoryDenyWriteExecute
-> +  env.CGO_LDFLAGS =
-> +    "-lcrypto-awslc -lzstd" + lib.optionalString stdenv.hostPlatform.isElf " -Wl,-z,noexecstack";
+> +  buildInputs = [
+> +    aws-lc
+> +    zstd
+> +    # bobbin enables tikv-jemallocator's unprefixed_malloc_on_supported_platforms
 
-Yours looks better, thanks.
+Filed here: https://tangled.org/tangled.org/core/issues/5039
