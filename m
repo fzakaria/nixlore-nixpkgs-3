@@ -1,31 +1,31 @@
 From: "Antonio Spadaro" <9268789+ilovelinux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/33] thc-secure-delete: remove tochiaha from maintainers
-Date: Tue, 22 Dec 2026 19:13:41 +0000
-Message-ID: <606072.patch.d34f2957cd00@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/33] torctl: remove tochiaha from maintainers
+Date: Tue, 22 Dec 2026 19:13:42 +0000
+Message-ID: <606072.patch.88a42fdfe3b4@nixpkgs.nixlore.dev>
 In-Reply-To: <606072@nixpkgs.nixlore.dev>
 References: <606072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606072/commits/d34f2957cd00e3083e1c71c88b3b7d4cbbc4a104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606072/commits/88a42fdfe3b476aa4368bb5a71304f482d6e2ba2
 X-GitHub-Login: ilovelinux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/th/thc-secure-delete/package.nix | 2 +-
+ pkgs/by-name/to/torctl/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/th/thc-secure-delete/package.nix b/pkgs/by-name/th/thc-secure-delete/package.nix
-index 484327310caa..5e59a76834d8 100644
---- a/pkgs/by-name/th/thc-secure-delete/package.nix
-+++ b/pkgs/by-name/th/thc-secure-delete/package.nix
-@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/gordrs/thc-secure-delete";
-     changelog = "https://github.com/gordrs/thc-secure-delete/blob/v${finalAttrs.version}/CHANGES";
-     license = lib.licenses.gpl2Only;
+diff --git a/pkgs/by-name/to/torctl/package.nix b/pkgs/by-name/to/torctl/package.nix
+index 5bcb7a5f48e9..ca94c542290f 100644
+--- a/pkgs/by-name/to/torctl/package.nix
++++ b/pkgs/by-name/to/torctl/package.nix
+@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Script to redirect all traffic through tor network including dns queries for anonymizing entire system";
+     homepage = "https://github.com/BlackArch/torctl";
+     license = lib.licenses.gpl3Only;
 -    maintainers = with lib.maintainers; [ tochiaha ];
 +    maintainers = [ ];
-     mainProgram = "srm";
+     mainProgram = "torctl";
      platforms = lib.platforms.all;
    };
