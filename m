@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.goharbor_harbor: 3.12.5 -> 3.13.0
-Date: Tue, 22 Dec 2026 06:40:01 +0000
-Message-ID: <605873.patch.5423634524b6@nixpkgs.nixlore.dev>
-In-Reply-To: <605873@nixpkgs.nixlore.dev>
-References: <605873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sstorytime: 1.0.0-unstable-2026-10-28 -> 1.0.0-unstable-2026-11-22
+Date: Tue, 22 Dec 2026 06:40:07 +0000
+Message-ID: <586646.r6454416910@nixpkgs.nixlore.dev>
+In-Reply-To: <586646@nixpkgs.nixlore.dev>
+References: <586646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605873/commits/5423634524b6f9f3da35b385a6eb8f894b416107
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586646#pullrequestreview-6454416910
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 3c13ea1b1285..721a375c980f 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -462,13 +462,13 @@
-     "vendorHash": "sha256-xl92EeXmhKNEbdCmzfd0p8EVkCjLi2gM47A69IXXAyE="
-   },
-   "goharbor_harbor": {
--    "hash": "sha256-j1NJzxglO0C8JFp6mx3ZOYiASGFI+wzMXJ0FFzCl1Ho=",
-+    "hash": "sha256-3HRz/dugk0byfTCQrXR162epio4DMZqHnsl8MdG7Dkc=",
-     "homepage": "https://registry.terraform.io/providers/goharbor/harbor",
-     "owner": "goharbor",
-     "repo": "terraform-provider-harbor",
--    "rev": "v3.12.5",
-+    "rev": "v3.13.0",
-     "spdx": "MIT",
--    "vendorHash": "sha256-1fT8kvMvcufCSpXVi/lEygvwPiQK8CMtcODMPMPC+EA="
-+    "vendorHash": "sha256-uPJWCDtCOB3g7TEnx0MTMZsba1RxZYBwt/JwUfl9EDE="
-   },
-   "grafana_grafana": {
-     "hash": "sha256-FkBWyNGAtvUTQlH3MU5RzZblXhGLaSxjQfEQU85LUlk=",
+Tests are passing, locally.
+
+## `nixpkgs-review` result for [#586646](https://github.com/NixOS/nixpkgs/pull/586646)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 586646`
+Commit: [`c56e9dcdb6f99f03d825ccec60b27329ec9fc81a`](https://github.com/NixOS/nixpkgs/commit/c56e9dcdb6f99f03d825ccec60b27329ec9fc81a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c56e9dcdb6f99f03d825ccec60b27329ec9fc81a..pull/586646/head))
+Merge: [`2fad2549f921b669eb9d48609a574600f4d99fc7`](https://github.com/NixOS/nixpkgs/commit/2fad2549f921b669eb9d48609a574600f4d99fc7)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/50991914102
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- sstorytime
+- sstorytime.examples
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- sstorytime
+- sstorytime.examples
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
