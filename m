@@ -1,30 +1,16 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qq: remove libgcrypt by replacing libssh2 with the nixpkgs version
-Date: Tue, 22 Dec 2026 13:00:43 +0000
-Message-ID: <604655.rc5017495257@nixpkgs.nixlore.dev>
-In-Reply-To: <604655.patch.ef817943757a@nixpkgs.nixlore.dev>
-References: <604655@nixpkgs.nixlore.dev> <604655.patch.ef817943757a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] outline: 1.13.0 -> 1.14.1
+Date: Tue, 22 Dec 2026 15:07:47 +0000
+Message-ID: <605641.c7956049644@nixpkgs.nixlore.dev>
+In-Reply-To: <605641@nixpkgs.nixlore.dev>
+References: <605641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604655#discussion_r5017495257
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605641#issuecomment-7956049644
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222130043.OvEHdVrU0eKfFqmvzkd-j-iB0f5FHN8pmk8u3L5AoGA@z>
+Message-ID: <20261222150747.8EEgjEBNCIewiYNHaen-dBn6zRwP1gk4uDa89DhCG8Y@z>
 
-> diff --git a/pkgs/by-name/qq/qq/linux.nix b/pkgs/by-name/qq/qq/linux.nix
-> @@ -98,6 +96,10 @@ stdenv.mkDerivation (finalAttrs: {
->  
->      # https://aur.archlinux.org/cgit/aur.git/commit/?h=linuxqq&id=f7644776ee62fa20e5eb30d0b1ba832513c77793
->      rm -r $out/opt/QQ/resources/app/libssh2.so.1
-> +    rm -f $out/opt/QQ/resources/app/avsdk/bugly/libssh2.so.1
-> +
-> +    ln -s ${libssh2}/lib/libssh2.so.1 \
-> +      $out/opt/QQ/resources/app/avsdk/bugly/libssh2.so.1
-
-This could just be force linked:
-```suggestion
-    ln -sf ${libssh2}/lib/libssh2.so.1 \
-      $out/opt/QQ/resources/app/avsdk/bugly/libssh2.so.1
-```
+1.14.1 has been released https://github.com/outline/outline/releases/tag/v1.14.1
