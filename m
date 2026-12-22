@@ -1,49 +1,49 @@
-From: "Kevin Amado" <kamadorueda@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] modsecurity_standalone: 2.9.15 -> 2.9.17
-Date: Tue, 22 Dec 2026 16:41:27 +0000
-Message-ID: <606025.patch.c6e1ccaebb37@nixpkgs.nixlore.dev>
-In-Reply-To: <606025@nixpkgs.nixlore.dev>
-References: <606025@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] python3Packages.mypy-boto3-*: updates
+Date: Tue, 22 Dec 2026 16:43:00 +0000
+Message-ID: <606026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606025/commits/c6e1ccaebb37c4f5fea169e917085783b64a3199
-X-GitHub-Login: kamadorueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606026
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code
----
- pkgs/by-name/mo/modsecurity_standalone/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/mo/modsecurity_standalone/package.nix b/pkgs/by-name/mo/modsecurity_standalone/package.nix
-index 78876f6451a7..77cd93a1b5c5 100644
---- a/pkgs/by-name/mo/modsecurity_standalone/package.nix
-+++ b/pkgs/by-name/mo/modsecurity_standalone/package.nix
-@@ -23,14 +23,14 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "modsecurity";
--  version = "2.9.15";
-+  version = "2.9.17";
- 
-   src = fetchFromGitHub {
-     owner = "owasp-modsecurity";
-     repo = "modsecurity";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-gxR4OpY0Z9X0o0Bt3Oq921x1djxIUSCCwdXxI2CmhoM=";
-+    hash = "sha256-NM3xYrFcyvIXw8ea8DKqfvgnJvZG6ZAqZ3TKHf8srLA=";
-   };
- 
-   nativeBuildInputs = [
-@@ -81,6 +81,8 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Open source, cross-platform web application firewall (WAF)";
-     license = lib.licenses.asl20;
-     homepage = "https://github.com/owasp-modsecurity/ModSecurity";
-+    changelog = "https://github.com/owasp-modsecurity/ModSecurity/releases/tag/v${finalAttrs.version}";
-+    mainProgram = "mlogc";
-     maintainers = with lib.maintainers; [ kamadorueda ];
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-   };
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606026
+base-commit: 4b1c500839727ab60e8eb2f1f1385d65be15fb0e
