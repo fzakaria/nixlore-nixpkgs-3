@@ -1,40 +1,28 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tangled-knot, tangled-bobbin, tangled-spindle: init at 1.20.2
-Date: Tue, 22 Dec 2026 09:37:20 +0000
-Message-ID: <605737.rc5014844014@nixpkgs.nixlore.dev>
-In-Reply-To: <605737.rc5014620643@nixpkgs.nixlore.dev>
-References: <605737@nixpkgs.nixlore.dev> <605737.rc5014620643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/jay: init modules and add myself as maintainers list
+Date: Tue, 22 Dec 2026 09:43:15 +0000
+Message-ID: <600167.rc5014914283@nixpkgs.nixlore.dev>
+In-Reply-To: <600167.patch.39829eeabfd5@nixpkgs.nixlore.dev>
+References: <600167@nixpkgs.nixlore.dev> <600167.patch.39829eeabfd5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#discussion_r5014844014
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600167#discussion_r5014914283
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222093720.uyXvz9Sp1fdR48qRSQCtwWvL2HhaXjdPH53v9VRKHRc@z>
+Message-ID: <20261222094315.TBN3NVZa--gb-p23als5dTC4nNs12nwmURIvxLQHDX4@z>
 
-> diff --git a/pkgs/by-name/ta/tangled-knot/package.nix b/pkgs/by-name/ta/tangled-knot/package.nix
-> @@ -0,0 +1,77 @@
+> diff --git a/nixos/modules/programs/wayland/jay.nix b/nixos/modules/programs/wayland/jay.nix
+> @@ -0,0 +1,48 @@
 > [...]
+> +          configPackages = [ cfg.package ];
+> +        };
+> +      }
 > +
-> +  cargoTestFlags = finalAttrs.cargoBuildFlags;
-> +
-> +  nativeCheckInputs = [
-> +    cacert
-> +    gitMinimal
-> +    writableTmpDirAsHomeHook
-> +  ];
+> +      (import ./wayland-session.nix {
+> +        inherit lib pkgs;
+> +        enableWlrPortal = false;
+> +        enableXWayland = true;
 
-Note that I still get this error right now, even after adding git-lfs-transfer:
-
-```
-failures:
-
----- the_lfs_stack_is_conformant_with_the_reference_server_and_client stdout ----
-
-thread 'the_lfs_stack_is_conformant_with_the_reference_server_and_client' (35578) panicked at knot2/crates/knot-sim/tests/lfs_roundtrip.rs:101:23:
-the lfs conformance gate found no scutiger git-lfs-transfer on PATH. Install it or set KNOT_LFS_CONFORMANCE=skip to skip the gate.
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-```
-
-Edit: ah, the git-lfs-transfer in nixpkgs is not the one expected by knot-sim, it would actually need https://github.com/bk2204/scutiger/tree/dev/scutiger-lfs but we can also just disable this part with `KNOT_LFS_CONFORMANCE=skip` for now (considering scutiger is unmaintained, I don't think we should add it to nixpkgs just for this test suite)
+(non-blocking) according to the [source](https://github.com/mahkoh/jay) jay is a native wayland compositor. Additionally, Most apps nowadays don't need xwayland anymore. Therefore, this should be removed, because [`programs.xwayland.enable`](https://search.nixos.org/options?channel=unstable&query=xwayland&type=options) has it's own option
