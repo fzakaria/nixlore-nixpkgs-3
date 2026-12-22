@@ -1,44 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tlsx: 1.5.2 -> 1.5.4
-Date: Tue, 22 Dec 2026 08:25:16 +0000
-Message-ID: <605910.patch.78d4c0262a21@nixpkgs.nixlore.dev>
-In-Reply-To: <605910@nixpkgs.nixlore.dev>
-References: <605910@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nak: 0.22.3 -> 0.23.0
+Date: Tue, 22 Dec 2026 08:25:19 +0000
+Message-ID: <605911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605910/commits/78d4c0262a2142ed67292e2e56a8e609846d3c28
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605911
+X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tl/tlsx/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/fiatjaf/nak/compare/v0.22.3...v0.23.0
 
-diff --git a/pkgs/by-name/tl/tlsx/package.nix b/pkgs/by-name/tl/tlsx/package.nix
-index c82a4792b693..14f37d374cac 100644
---- a/pkgs/by-name/tl/tlsx/package.nix
-+++ b/pkgs/by-name/tl/tlsx/package.nix
-@@ -9,7 +9,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tlsx";
--  version = "1.5.2";
-+  version = "1.5.4";
- 
-   __structuredAttrs = true;
- 
-@@ -17,10 +17,10 @@ buildGoModule (finalAttrs: {
-     owner = "projectdiscovery";
-     repo = "tlsx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xLxmAljoaoh5TP+ebl8Ud3poEQH4z7MMbPSFKKY/CUo=";
-+    hash = "sha256-UMZcEFCVun6p0JK86euAzf9P2LEFyI9dh4vOfLcI5SM=";
-   };
- 
--  vendorHash = "sha256-DiSKAGzxRM1qcIj1UTlptE1vfWKIMtzRH71aTVwCio8=";
-+  vendorHash = "sha256-1z67Iba8y5vzxG+dGnw0fVOoYYO0FsHluQapdYvYZeY=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+Changelog: https://github.com/fiatjaf/nak/releases/tag/v0.23.0
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605911
+base-commit: 356c12afe3707d1a17471965365e8f4f37230590
