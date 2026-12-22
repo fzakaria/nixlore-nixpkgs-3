@@ -1,28 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "har7an" <har7an@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cartes: init at 3-unstable-2026-12-15
-Date: Fri, 18 Dec 2026 13:00:46 +0000
-Message-ID: <602816.rc4977700364@nixpkgs.nixlore.dev>
-In-Reply-To: <602816.patch.a34b184198fa@nixpkgs.nixlore.dev>
-References: <602816@nixpkgs.nixlore.dev> <602816.patch.a34b184198fa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: Abort execution on first failing hook in `runHook`
+Date: Tue, 22 Dec 2026 08:03:37 +0000
+Message-ID: <605900.c7942485791@nixpkgs.nixlore.dev>
+In-Reply-To: <605900@nixpkgs.nixlore.dev>
+References: <605900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602816#discussion_r4977700364
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605900#issuecomment-7942485791
+X-GitHub-Login: har7an
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218130046.-EMXN5Fj25WSEcerJS72CUVoFlnaS_ogmlAP43CYDjk@z>
 
-> diff --git a/pkgs/by-name/ca/cartes/package.nix b/pkgs/by-name/ca/cartes/package.nix
-> @@ -0,0 +1,229 @@
-> [...]
-> +  meta = {
-> +    description = "Web mapping application with transit support";
-> +    homepage = "https://cartes.app/";
-> +    downloadPage = "https://codeberg.org/cartes/web";
-> +    mainProgram = "cartes";
-> +    license = lib.licenses.agpl3Plus;
-> +    platforms = bun.meta.platforms;
-> +    maintainers = with lib.maintainers; [ prince213 ];
-
-Please confirm with @Prince213 is interested in being maintainer.
+I decided to keep the current behavior where `runHook` will always exit with a 0 code, regardless of whether a hook failed. I assumed this would be least intrusive to the entirety of `nixpkgs`. If you like, I can also make it mirror the current behavior of `runOneHook` and exit with the code of the failing hook instead. Just let me know.
