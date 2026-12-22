@@ -1,16 +1,30 @@
-From: "trespaul" <trespaul@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] fetchPnpmCache: init
-Date: Wed, 16 Dec 2026 21:02:46 +0000
-Message-ID: <531657.r6380358680@nixpkgs.nixlore.dev>
-In-Reply-To: <531657@nixpkgs.nixlore.dev>
-References: <531657@nixpkgs.nixlore.dev>
+Date: Tue, 22 Dec 2026 16:36:05 +0000
+Message-ID: <531657.rc5020498775@nixpkgs.nixlore.dev>
+In-Reply-To: <531657.patch.dd78e8eccc95@nixpkgs.nixlore.dev>
+References: <531657@nixpkgs.nixlore.dev> <531657.patch.dd78e8eccc95@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657#pullrequestreview-6380358680
-X-GitHub-Login: trespaul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657#discussion_r5020498775
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216210246.XMHNKYwFNwqt-UPg4pfFyIw77tKOfm0yvitUfB3Bax0@z>
+Message-ID: <20261222163605.oDITLeAp1TtOoTRHaalllt3pPUSZSX68VQOuKm9tbbw@z>
 
-Changes requested.
+> diff --git a/pkgs/by-name/pn/pnpm-mirror/package.nix b/pkgs/by-name/pn/pnpm-mirror/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  fetchFromGitHub,
+> +  lib,
+> +  nodejs-slim,
+> +  tests,
+> +}:
+> +buildNpmPackage {
+> +  pname = "pnpm-mirror";
+> +  version = "0-unstable-2026-11-01";
+
+Not a blocker whatsoever, but it'd be great to have proper releases. We can do that after this is merged.
+
+And I agree that the project can stay on your user for now, and we can move it afterwards.
