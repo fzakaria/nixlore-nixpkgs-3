@@ -1,52 +1,103 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "hellwolf" <hellwolf@freehell.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] owncloud-client6: init at 6.0.3
-Date: Tue, 22 Dec 2026 11:21:03 +0000
-Message-ID: <605954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] owncloud-client6: init at 6.0.3
+Date: Tue, 22 Dec 2026 11:21:04 +0000
+Message-ID: <605954.patch.b75ad754d81f@nixpkgs.nixlore.dev>
+In-Reply-To: <605954@nixpkgs.nixlore.dev>
+References: <605954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605954/commits/b75ad754d81f69063f199928f1d6a8752f169830
 X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222112103.wpxJ-nlJ-QXAfIQf5KbprX8ZDxTIyvxFPqtQLbpM3HY@z>
+Message-ID: <20261222112104.1ZDT7-9hrns0DT8ItE19afTwAoOEKhGtKhsfu13ojbc@z>
 
-Version 7 of the client drops support for ownCloud Classic servers. This pins the 6.x series so Classic users keep a supported client once owncloud-client moves to 7.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Version 7 of the client drops support for ownCloud Classic
+servers. This pins the 6.x series so Classic users keep a
+supported client once owncloud-client moves to 7.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605954
-base-commit: f8a51778e7efd0550ffae89e4afd17c30a868f06
+ pkgs/by-name/ow/owncloud-client6/package.nix | 74 ++++++++++++++++++++
+ 1 file changed, 74 insertions(+)
+ create mode 100644 pkgs/by-name/ow/owncloud-client6/package.nix
+
+diff --git a/pkgs/by-name/ow/owncloud-client6/package.nix b/pkgs/by-name/ow/owncloud-client6/package.nix
+new file mode 100644
+index 000000000000..34a35d875ad0
+--- /dev/null
++++ b/pkgs/by-name/ow/owncloud-client6/package.nix
+@@ -0,0 +1,74 @@
++{
++  lib,
++  stdenv,
++  fetchpatch,
++  fetchFromGitHub,
++  nix-update-script,
++  qt6Packages,
++  # nativeBuildInputs
++  pkg-config,
++  cmake,
++  kdePackages,
++  # buildInputs
++  sqlite,
++  libsecret,
++  libre-graph-api-cpp-qt-client,
++  kdsingleapplication,
++  ## darwin only
++  libinotify-kqueue,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "owncloud-client";
++  version = "6.0.3";
++
++  src = fetchFromGitHub {
++    owner = "owncloud";
++    repo = "client";
++    tag = "v${version}";
++    hash = "sha256-RNa3i+Qf/cPE+TvYFt5FjbQcHgep3z/XBzno/EyJ3EQ==";
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++    cmake
++    kdePackages.extra-cmake-modules
++    qt6Packages.qttools
++    qt6Packages.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    sqlite
++    libsecret
++    qt6Packages.qtbase
++    qt6Packages.qtsvg # Needed for the systray icon
++    qt6Packages.qtkeychain
++    libre-graph-api-cpp-qt-client
++    kdsingleapplication
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    libinotify-kqueue
++  ];
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version-regex" "^v(6\\..*)" ];
++  };
++
++  meta = {
++    description = "Desktop sync client for ownCloud (version 6, last to support ownCloud Classic servers)";
++    longDescription = ''
++      Desktop client to synchronise files with an ownCloud server.
++
++      This package tracks the 6.x series. From version 7, the client
++      only supports ownCloud Infinite Scale (oCIS); version 6 is the
++      last series that works with ownCloud Classic (10.x) servers.
++      Use pkgs.owncloud-client if you only connect to oCIS.
++    '';
++    homepage = "https://owncloud.org";
++    changelog = "https://github.com/owncloud/client/releases/tag/v${version}";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ hellwolf ];
++    mainProgram = "owncloud";
++    platforms = lib.platforms.unix;
++  };
++}
