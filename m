@@ -1,28 +1,29 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paseo: 0.22.2 -> 0.22.3
-Date: Tue, 22 Dec 2026 20:04:46 +0000
-Message-ID: <606096.c7965802076@nixpkgs.nixlore.dev>
-In-Reply-To: <606096@nixpkgs.nixlore.dev>
-References: <606096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/initrd: add `boot.initrd.credentials`
+Date: Tue, 22 Dec 2026 19:34:39 +0000
+Message-ID: <603760.rc5022830767@nixpkgs.nixlore.dev>
+In-Reply-To: <603760.patch.984ffd72f685@nixpkgs.nixlore.dev>
+References: <603760@nixpkgs.nixlore.dev> <603760.patch.984ffd72f685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606096#issuecomment-7965802076
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603760#discussion_r5022830767
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
+> @@ -196,6 +270,79 @@ in
+> [...]
+> +
+> +          Also keep in mind that encrypting your credentials may not provide
+> +          full protection against a particularly sophisticated attacker, as dTPMs may be
+> +          susceptible to bus sniffing attacks, and fTPMs may be susceptible to other
+> +          exploits that can compromise their internal state.
+> +
+> +          Therefore, it is recommended to avoid including credentials that cannot be
+> +          easily revoked or distrusted.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Tbh I find this to be vague enough to not be useful. I wouldn't even know how to act on this advice (and I feel I have more background knowledge than maybe the average NixOS user).
 
-Command: `nixpkgs-review pr 606096`
-Commit: `8c59cc3068b2880242491af6502141992b2f2d21`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- paseo
-- paseo-desktop
+Pointing out that this is not a silver bullet is Ok and maybe linking to another third party source about the topic could also be interesting. Otherwise I'd rather not have the passages in this description.
