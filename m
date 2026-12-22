@@ -1,19 +1,21 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] forgejo: 17.0.4 -> 17.0.5, forgejo-lts: 15.0.14 -> 15.0.15
-Date: Wed, 23 Dec 2026 21:49:47 +0000
-Message-ID: <606661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aws-lc: enable strictDeps / structuredAttrs for aws-lc-symbols
+Date: Tue, 22 Dec 2026 22:56:30 +0000
+Message-ID: <606191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606661
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606191
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223214947.ZK7UvwPd7V8YZkjU-7e4clOS1sAE5vjG_qfDf_5MTIY@z>
+Message-ID: <20261222225630.BasfXYoee-FyNIcT4CEQyaZD_n1tWfMfS96EkwX4vVE@z>
 
-https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.5.md
+No change in CA hashes of the outputs of `aws-lc` (when cherry-picked onto master).
 
-https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/15.0.15.md
+This is a transitive dependency of `nix` and those should soon all have strictDeps/structuredAttrs enabled.
+
+#178468
 
 ## Things done
 
@@ -50,5 +52,5 @@ https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606661
-base-commit: eb529b0e593cc2b4a0de7989af3611e765d0ea7b
+GitHub: https://github.com/NixOS/nixpkgs/pull/606191
+base-commit: 29f7b41eb31e83b7950059db30befb4adf0bb444
