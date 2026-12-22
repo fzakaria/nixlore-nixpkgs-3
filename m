@@ -1,17 +1,16 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxslt: remove optional cryptoSupport libgcrypt option
-Date: Tue, 22 Dec 2026 20:50:17 +0000
-Message-ID: <604264.r6468219398@nixpkgs.nixlore.dev>
-In-Reply-To: <604264@nixpkgs.nixlore.dev>
-References: <604264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-call: 0.29.0 -> 0.30.2
+Date: Tue, 22 Dec 2026 20:50:20 +0000
+Message-ID: <605279.c7967194058@nixpkgs.nixlore.dev>
+In-Reply-To: <605279@nixpkgs.nixlore.dev>
+References: <605279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604264#pullrequestreview-6468219398
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605279#issuecomment-7967194058
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+26.11: https://github.com/NixOS/nixpkgs/pull/606128
+26.05: https://github.com/NixOS/nixpkgs/pull/606133
