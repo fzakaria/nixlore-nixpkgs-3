@@ -1,28 +1,15 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] p2poolv2: init at 0.20.0
-Date: Fri, 20 Nov 2026 16:22:08 +0000
-Message-ID: <586845.rc4644879145@nixpkgs.nixlore.dev>
-In-Reply-To: <586845.patch.43ac24709c2d@nixpkgs.nixlore.dev>
-References: <586845@nixpkgs.nixlore.dev> <586845.patch.43ac24709c2d@nixpkgs.nixlore.dev>
+Subject: Re: Periodic merge failure reporting
+Date: Tue, 22 Dec 2026 12:07:47 +0000
+Message-ID: <562905.c7950222833@nixpkgs.nixlore.dev>
+In-Reply-To: <562905@nixpkgs.nixlore.dev>
+References: <562905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586845#discussion_r4644879145
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-7950222833
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261120162208.ROsiM2Hr-j9AuGEkbTVzGxHr0SpH2JDDgnYh-UoU5GI@z>
 
-> diff --git a/pkgs/by-name/p2/p2poolv2/package.nix b/pkgs/by-name/p2/p2poolv2/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +    aws-lc
-> +    zstd
-> +  ];
-> +
-> +  meta = {
-> +    description = "Peer-to-peer Bitcoin mining pool where miners coordinate directly and verify their rewards without centralized operators";
-> +    license = with lib.licenses; [
-> +      asl20 # apache 2.0
-
-Comment not needed here.
+Periodic merge from `staging-next` into [`staging`](https://github.com/NixOS/nixpkgs/tree/staging) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/51053210636).
