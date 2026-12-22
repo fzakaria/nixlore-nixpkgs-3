@@ -1,31 +1,17 @@
-From: "fdeitylink" <fdeitylink@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obs-studio-plugins.obs-studio-exporter: init at 1.0.0
-Date: Tue, 22 Dec 2026 17:58:26 +0000
-Message-ID: <605875.c7961803197@nixpkgs.nixlore.dev>
-In-Reply-To: <605875@nixpkgs.nixlore.dev>
-References: <605875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resholve.mkDerivation: export the correct overrideAttrs
+Date: Tue, 22 Dec 2026 17:58:29 +0000
+Message-ID: <604762.c7961804887@nixpkgs.nixlore.dev>
+In-Reply-To: <604762@nixpkgs.nixlore.dev>
+References: <604762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605875#issuecomment-7961803197
-X-GitHub-Login: fdeitylink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604762#issuecomment-7961804887
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I'd like to try implementing what I had in mind (and maybe see how your discourse thread shakes out?) before we make any call here, if you don't object?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 605875 --tests`
-Commit: `da3d7eda0efcd98e9d38db94b475894f1817f6d8`
-
----
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- obs-studio-plugins.obs-studio-exporter.tests.obs-studio
-
-  ✅ 1 package built:
-
-- obs-studio-plugins.obs-studio-exporter
+I imagine I'll have a little downtime over the holiday to give it a try, but do feel free to give me a poke.
