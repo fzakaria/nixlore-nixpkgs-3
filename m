@@ -1,17 +1,17 @@
-From: "repparw" <repparw@users.noreply.github.com>
+From: "wrench-exile-legacy" <wrench-exile-legacy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] anomaly-hex: 3.4.0 -> 3.9.1
-Date: Tue, 22 Dec 2026 14:54:52 +0000
-Message-ID: <595970.r6462399523@nixpkgs.nixlore.dev>
-In-Reply-To: <595970@nixpkgs.nixlore.dev>
-References: <595970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ente-desktop: 1.7.27 -> 2.0.0
+Date: Tue, 22 Dec 2026 14:54:57 +0000
+Message-ID: <605720.r6461911794@nixpkgs.nixlore.dev>
+In-Reply-To: <605720@nixpkgs.nixlore.dev>
+References: <605720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595970#pullrequestreview-6462399523
-X-GitHub-Login: repparw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605720#pullrequestreview-6461911794
+X-GitHub-Login: wrench-exile-legacy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: repparw <repparw@users.noreply.github.com>
+Just some minor changes, otherwise good job!
