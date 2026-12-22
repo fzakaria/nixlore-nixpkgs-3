@@ -1,54 +1,16 @@
-From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] entangled: 2.4.3 -> 2.10.0
-Date: Tue, 22 Dec 2026 00:07:52 +0000
-Message-ID: <605776.patch.1c6ceb6bfc83@nixpkgs.nixlore.dev>
-In-Reply-To: <605776@nixpkgs.nixlore.dev>
-References: <605776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport staging-26.11] python3Packages.pydantic: CVE-2026-133276, CVE-2026-133421, CVE-2026-133422, CVE-2026-133424, CVE-2026-133428
+Date: Tue, 22 Dec 2026 16:30:29 +0000
+Message-ID: <598511.c7958861144@nixpkgs.nixlore.dev>
+In-Reply-To: <598511@nixpkgs.nixlore.dev>
+References: <598511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605776/commits/1c6ceb6bfc8311f4bf80106f3f8ec4e4726af60a
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598511#issuecomment-7958861144
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222163029.2RquPUQj9xDQtzCq6_kRE0hB3k1WHYM8t7TbLATu8MQ@z>
 
-Changelog: https://github.com/entangled/entangled.py/releases/tag/v2.10.0
-Assisted-by: Antigravity (Gemini Neon)
----
- pkgs/by-name/en/entangled/package.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/by-name/en/entangled/package.nix b/pkgs/by-name/en/entangled/package.nix
-index a8d59f8c1e61..1eaf1d1f6ec7 100644
---- a/pkgs/by-name/en/entangled/package.nix
-+++ b/pkgs/by-name/en/entangled/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "entangled";
--  version = "2.4.3";
-+  version = "2.10.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "entangled";
-     repo = "entangled.py";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ORUjjoxHRseupuB7K/BO8xBEgn3hTbkGuUp2VTP6PLs=";
-+    hash = "sha256-6dp6I2oEG52u0AeDaaZrmxxnLHm5BqMs1r/6dowUnDU=";
-   };
- 
-   build-system = [ python3Packages.hatchling ];
-@@ -41,12 +41,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     git
-   ];
- 
--  pythonRelaxDeps = [
--    "filelock"
--    "rich"
--    "tomlkit"
--  ];
--
-   meta = {
-     description = "Python port of Entangled";
-     homepage = "https://github.com/entangled/entangled.py";
+You're one of the two .meta.maintainers, so it sounds fine to me that you decide this.  (and the arguments do sound good to me)
