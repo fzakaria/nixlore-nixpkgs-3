@@ -1,46 +1,40 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 67/71] ocamlPackages.camlp5: enable structuredAttrs
-Date: Tue, 22 Dec 2026 14:05:14 +0000
-Message-ID: <605990.patch.643d46eac332@nixpkgs.nixlore.dev>
+Subject: [PATCH 68/71] ocamlPackages.ocamlbuild: enable structuredAttrs, use tag
+Date: Tue, 22 Dec 2026 14:05:15 +0000
+Message-ID: <605990.patch.d3e234a3eb3a@nixpkgs.nixlore.dev>
 In-Reply-To: <605990@nixpkgs.nixlore.dev>
 References: <605990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/643d46eac33288f1a401143ec09acc4de4716b75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/d3e234a3eb3a7dace76c3a4d5547e5673815b98a
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ocaml/camlp5/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/development/tools/ocaml/ocamlbuild/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/ocaml/camlp5/default.nix b/pkgs/development/tools/ocaml/camlp5/default.nix
-index d489a9e4c68a..99c6623da593 100644
---- a/pkgs/development/tools/ocaml/camlp5/default.nix
-+++ b/pkgs/development/tools/ocaml/camlp5/default.nix
-@@ -67,8 +67,13 @@ stdenv.mkDerivation (
+diff --git a/pkgs/development/tools/ocaml/ocamlbuild/default.nix b/pkgs/development/tools/ocaml/ocamlbuild/default.nix
+index 29a567c51356..fb93d42f24d8 100644
+--- a/pkgs/development/tools/ocaml/ocamlbuild/default.nix
++++ b/pkgs/development/tools/ocaml/ocamlbuild/default.nix
+@@ -14,7 +14,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "ocaml";
+     repo = "ocamlbuild";
+-    rev = finalAttrs.version;
++    tag = finalAttrs.version;
+     hash =
+       {
+         "0.14.3" = "sha256-dfcNu4ugOYu/M0rRQla7lXum/g1UzncdLGmpPYo0QUM=";
+@@ -43,6 +43,8 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postConfigure
+   '';
  
-     prefixKey = "-prefix ";
- 
-+    configureFlags = [
-+      "--strict"
-+      "--libdir"
-+      "${placeholder "out"}/lib/ocaml/${ocaml.version}/site-lib"
-+    ];
++  __structuredAttrs = true;
 +
-     preConfigure = ''
--      configureFlagsArray=(--strict --libdir $out/lib/ocaml/${ocaml.version}/site-lib)
-       patchShebangs ./config/find_stuffversion.pl etc/META.pl tools/ ocaml_src/tools/
-     '';
- 
-@@ -83,6 +88,8 @@ stdenv.mkDerivation (
-     '';
-     dontStrip = true;
- 
-+    __structuredAttrs = true;
-+
-     meta = {
-       broken = lib.versionAtLeast ocaml.version "5.4" && !lib.versionAtLeast finalAttrs.version "8.04.00";
-       description = "Preprocessor-pretty-printer for OCaml";
+   meta = {
+     description = "Build system with builtin rules to easily build most OCaml projects";
+     homepage = "https://github.com/ocaml/ocamlbuild/";
