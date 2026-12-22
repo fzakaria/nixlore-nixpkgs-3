@@ -1,32 +1,27 @@
-From: "afermg" <afermg@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] kicad-mcp-server: init at 2.10.0
-Date: Mon, 21 Dec 2026 23:15:41 +0000
-Message-ID: <605735.rc5009302359@nixpkgs.nixlore.dev>
-In-Reply-To: <605735.patch.1307689bcf21@nixpkgs.nixlore.dev>
-References: <605735@nixpkgs.nixlore.dev> <605735.patch.1307689bcf21@nixpkgs.nixlore.dev>
+Date: Tue, 22 Dec 2026 01:31:32 +0000
+Message-ID: <605735.rc5010403576@nixpkgs.nixlore.dev>
+In-Reply-To: <605735.rc5009302349@nixpkgs.nixlore.dev>
+References: <605735@nixpkgs.nixlore.dev> <605735.rc5009302349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605735#discussion_r5009302359
-X-GitHub-Login: afermg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605735#discussion_r5010403576
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221231541.psOTCjfmoU_m1yUxIGm00kstdJBSWbs7ESRmABInJTY@z>
 
-> diff --git a/pkgs/by-name/ki/kicad-mcp-server/package.nix b/pkgs/by-name/ki/kicad-mcp-server/package.nix
-> @@ -0,0 +1,131 @@
+> diff --git a/pkgs/development/python-modules/kicad-sch-api/default.nix b/pkgs/development/python-modules/kicad-sch-api/default.nix
+> @@ -0,0 +1,74 @@
 > [...]
-> +  # That backend drives pcbnew itself rather than going through KiCad's own
-> +  # wrapper, so it needs the same library path variables: the stock library
-> +  # tables are written in terms of them, and its fallbacks are FHS paths.
-> +  installPhase = ''
-> +    runHook preInstall
+> +    inherit (finalAttrs) version;
+> +    hash = "sha256-8AH6/98XRdelLpBja+K8SuNGOQlJH/+fnUD+H3hC024=";
+> +  };
 > +
-> +    mkdir -p $out/lib/kicad-mcp-server
-> +    cp -r dist python config node_modules package.json $out/lib/kicad-mcp-server/
+> +  # Besides the library, the distribution installs a generically named
+> +  # top-level mcp_server module, which would collide in a Python environment
+> +  # and needs fastmcp, which is broken since mcp 2.
+> +  postPatch = ''
 
-```console
-$ server=$(nix build --no-link --print-out-paths '.#kicad-mcp-server') &&
-  ls -l "$server/lib/kicad-mcp-server/gui_driver_plugin/plugins/driver.py"
-ls: cannot access '/nix/store/79izlhwxx7kj2hs6g58r2bqlfj3m5iw7-kicad-mcp-server-2.10.0/lib/kicad-mcp-server/gui_driver_plugin/plugins/driver.py': No such file or directory
-```
+Indeed... Sorry. I decided to remove the `kicad-mcp-server` from this PR. Can be added later.
