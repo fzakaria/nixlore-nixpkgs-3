@@ -1,56 +1,21 @@
-From: "Ross Carter" <rcarter@anduril.com>
+From: "recutita" <recutita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] suitesparse-graphblas: Remove gcc-wrapper when not compiling with Jit
-Date: Tue, 22 Dec 2026 02:02:24 +0000
-Message-ID: <605813.patch.43b58a6375e1@nixpkgs.nixlore.dev>
-In-Reply-To: <605813@nixpkgs.nixlore.dev>
-References: <605813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llama-cpp: fix vulkan build with prefetch shaderc deps
+Date: Tue, 22 Dec 2026 02:08:46 +0000
+Message-ID: <605331.c7933960598@nixpkgs.nixlore.dev>
+In-Reply-To: <605331@nixpkgs.nixlore.dev>
+References: <605331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605813/commits/43b58a6375e18d6541fc11569a97f5ccbea5b4ed
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605331#issuecomment-7933960598
+X-GitHub-Login: recutita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222020224.dNzxYL9aa9igWwhrIYOfAM75tVrOd93T8jm-Du9VQJg@z>
 
-(cherry picked from commit 68e07b5986d8d3b7fdaa21ae78eba4e2e2dbdca0)
----
- pkgs/by-name/su/suitesparse-graphblas/package.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+Currently, there don't seem to be any major functional differences in nixpkgs rev. However, the CMake flag `SHADERC_ENABLE_HLSL` does not exist in Shaderc v2026.1 (added in v2026.2), set at https://github.com/ggml-org/llama.cpp/blob/7b923e60af99239b876f33c192b736623ab573cf/ggml/src/ggml-vulkan/cmake/shaderc/CMakeLists.txt#L60.
 
-diff --git a/pkgs/by-name/su/suitesparse-graphblas/package.nix b/pkgs/by-name/su/suitesparse-graphblas/package.nix
-index b4e6bb8fedfb..c4da456259cf 100644
---- a/pkgs/by-name/su/suitesparse-graphblas/package.nix
-+++ b/pkgs/by-name/su/suitesparse-graphblas/package.nix
-@@ -5,8 +5,9 @@
-   cmake,
-   gnum4,
-   writableTmpDirAsHomeHook,
-+  removeReferencesTo,
-+  useJit ? !(stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64),
- }:
--
- stdenv.mkDerivation (finalAttrs: {
-   pname = "suitesparse-graphblas";
-   version = "10.5.3";
-@@ -27,12 +28,16 @@ stdenv.mkDerivation (finalAttrs: {
-     cmake
-     gnum4
-     writableTmpDirAsHomeHook
--  ];
-+  ]
-+  ++ lib.optional (!useJit) removeReferencesTo;
-+
-+  postFixup = lib.optionalString (!useJit) ''
-+    remove-references-to -t ${stdenv.cc} $out/lib/libgraphblas${stdenv.hostPlatform.extensions.sharedLibrary}.${finalAttrs.version}
-+  '';
- 
-+  disallowedReferences = lib.optional (!useJit) stdenv.cc;
-   cmakeFlags = [
--    (lib.cmakeBool "GRAPHBLAS_USE_JIT" (
--      !(stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64)
--    ))
-+    (lib.cmakeBool "GRAPHBLAS_USE_JIT" useJit)
-   ];
- 
-   meta = {
+Furthermore, the upstream seems to assume dependencies newer than the versions pinned in sources.json, at least. In particular, glslang version must match (https://github.com/ggml-org/llama.cpp/blob/7b923e60af99239b876f33c192b736623ab573cf/ggml/src/ggml-vulkan/cmake/shaderc/CMakeLists.txt#L65-L70). Currently, nixpkgs' glslang 16.6.0 happens to match the pinned version.
+
+If we used nixpkgs versions, the build would break the next time upstream bumps their pins in sources.json, since nixpkgs versions wouldn't match.
+
+And most importantly, the nix package provided upstream uses the same approach as this PR (https://github.com/ggml-org/llama.cpp/blob/3f463db4e79139350ce5ab235de63bcc4bb5efdd/.devops/nix/package.nix#L124-L135). While using fetchurl instead of fetchFromGitHub to match the upstream approach is an option, I'll keep it as is for now.
