@@ -1,38 +1,43 @@
 From: "qbisicwate" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/27] parmetis: propagate metis
-Date: Tue, 22 Dec 2026 14:24:28 +0000
-Message-ID: <605994.patch.70799bd91294@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/27] petsc: restore previous hypre configuration
+Date: Tue, 22 Dec 2026 14:24:29 +0000
+Message-ID: <605994.patch.d4ab8996af1b@nixpkgs.nixlore.dev>
 In-Reply-To: <605994@nixpkgs.nixlore.dev>
 References: <605994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/70799bd9129456a2bf122ed1477c1aea3f107c56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/d4ab8996af1b31adbdbe56a8c92577439c6e041c
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Leave the handling of hypre with complex scalars unchanged from before
+the 3.26.2 update. This will be addressed separately.
 ---
- pkgs/by-name/pa/parmetis/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/pe/petsc/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/pa/parmetis/package.nix b/pkgs/by-name/pa/parmetis/package.nix
-index da3fb9ed995e..a1fd9bfcfc0b 100644
---- a/pkgs/by-name/pa/parmetis/package.nix
-+++ b/pkgs/by-name/pa/parmetis/package.nix
-@@ -30,10 +30,14 @@ stdenv.mkDerivation {
-   enableParallelBuilding = true;
-   buildInputs = [
-     gklib
--    metis
-     mpi
-   ];
+diff --git a/pkgs/by-name/pe/petsc/package.nix b/pkgs/by-name/pe/petsc/package.nix
+index fed479af3a09..f74112aceca3 100644
+--- a/pkgs/by-name/pe/petsc/package.nix
++++ b/pkgs/by-name/pe/petsc/package.nix
+@@ -31,8 +31,7 @@
+   withPtScotch ? withCommonDeps && mpiSupport,
+   withMumps ? withCommonDeps,
+   withP4est ? withFullDeps,
+-  # hypre in nixpkgs is built for real scalars only
+-  withHypre ? withCommonDeps && mpiSupport && (scalarType == "real"),
++  withHypre ? withCommonDeps && mpiSupport,
+   withFftw ? withCommonDeps,
+   withSuperLu ? withCommonDeps,
+   withSuperLuDist ? withCommonDeps && mpiSupport,
+@@ -70,7 +69,7 @@ assert withParmetis -> (withMetis && mpiSupport);
+ assert withPtScotch -> (mpiSupport && withZlib);
+ assert withScalapack -> mpiSupport;
+ assert (withMumps && mpiSupport) -> withScalapack;
+-assert withHypre -> (mpiSupport && scalarType == "real");
++assert withHypre -> mpiSupport;
+ assert withSuperLuDist -> mpiSupport;
  
-+  # parmetis.h includes metis.h
-+  propagatedBuildInputs = [
-+    metis
-+  ];
-+
-   configurePhase = ''
-     runHook preConfigure
- 
+ let
