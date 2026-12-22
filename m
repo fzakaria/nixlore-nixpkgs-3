@@ -1,15 +1,39 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "lanovets" <lanovets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.harlequin-snowflake: init at 0.1.0, harlequin: add snowflake adapter
-Date: Tue, 22 Dec 2026 11:08:29 +0000
-Message-ID: <596192.merged.1797937709@nixpkgs.nixlore.dev>
-In-Reply-To: <596192@nixpkgs.nixlore.dev>
-References: <596192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] donsetch: init at 5.7.17
+Date: Tue, 22 Dec 2026 11:09:38 +0000
+Message-ID: <605953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596192
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605953
+X-GitHub-Login: lanovets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c514f975db93dcdc88ae99648c3d197fe9aceb0.
+Adds `donsetch` 5.7.17, a local Rust CLI/MCP server for web search, fetch, crawl and screenshots for AI agents.
+
+Built from source with Nixpkgs `pdfium` and `onnxruntime`; a small `build.rs` patch enables Linux shared PDFium, and the only prebuilt binary input is the `rusty_v8` release archive. Updates use `nix-update-script`.
+
+AI assistance: package definition and patch prepared with OpenCode (DeepSeek V4.1 Flash), with technical review from Hy4 Flash; I reviewed and tested the result. The commit carries an `Assisted-by:` trailer.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic smoke test of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605953
+base-commit: 4c514f975db93dcdc88ae99648c3d197fe9aceb0
