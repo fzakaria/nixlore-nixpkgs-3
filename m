@@ -1,41 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trezor-suite: 26.11.2 -> 26.12.1
-Date: Wed, 23 Dec 2026 06:32:24 +0000
-Message-ID: <606292.patch.07f22ee2e55a@nixpkgs.nixlore.dev>
-In-Reply-To: <606292@nixpkgs.nixlore.dev>
-References: <606292@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/22] python3Packages.{langchain,langgraph,langsmith}: update and fixes
+Date: Tue, 22 Dec 2026 23:11:17 +0000
+Message-ID: <606194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606292/commits/07f22ee2e55a33d9e82d7fdc4d197268ab753304
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222231117.PJlb249kmS_Q67bD8Wj_BKnpPW2sQ_HI3CRhIE4Uvfo@z>
+
+1. Updated `langchain-`, `langgraph-`, and `langsmith` packages using the update script.
+2. Built all, ran `nixpkgs-review`, and fixed all issues.
+3. Also disabled an integration test in `python3Packages.nemo-relay` that was a bit too dependent on a specific version of langchain.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/tr/trezor-suite/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/tr/trezor-suite/package.nix b/pkgs/by-name/tr/trezor-suite/package.nix
-index c47730caf26a..1abec866bc8f 100644
---- a/pkgs/by-name/tr/trezor-suite/package.nix
-+++ b/pkgs/by-name/tr/trezor-suite/package.nix
-@@ -10,15 +10,15 @@
- 
- appimageTools.wrapType2 (finalAttrs: {
-   pname = "trezor-suite";
--  version = "26.11.2";
-+  version = "26.12.1";
- 
-   src = fetchurl {
-     url = "https://data.trezor.io/suite/releases/desktop/v${finalAttrs.version}/Trezor-Suite-${finalAttrs.version}-${finalAttrs.suffix}.AppImage";
-     hash =
-       {
-         # curl -Lfs https://data.trezor.io/suite/releases/desktop/latest/latest-linux{-arm64,}.yml | grep sha512 | sed 's/: /-/'
--        aarch64-linux = "sha512-fI3joyc9gklUhugHi/YevkR5am9+EYWWFObjEwLtQi9bVq9bGySwXDc2zeZfJ1yGNL1UFFqZZgoPJNk7JouD+A==";
--        x86_64-linux = "sha512-w9IE1bj13g0hve9gC/ZbnhCBUaKSvRH/FL+OZqeLcgTLXB3z0yqBBkG9ENWiEsP1PJMaLD3j1ZCdzesRNoCFUQ==";
-+        aarch64-linux = "sha512-6J1S+agbycYrltMed91Rd6MmSggJiRIuUArZSNfFetCG42pjkRixSWa4PeUnzOG7D3+e2Bn2OSg5Vjelly2SMg==";
-+        x86_64-linux = "sha512-J5q4R7kc8+hGB0jfyCsngUUb8M194TYNuq6pd/MsiBQVG3fbK/NdeLpjwp/8xvywGwrmNDHE2Ff1HYX8m0RbDQ==";
-       }
-       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/606194
+base-commit: 09dd9aa75fff854282cb747682268dc45b9678bc
