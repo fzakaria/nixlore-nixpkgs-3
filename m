@@ -1,81 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anytype-cli: 0.4.0 -> 0.5.4
-Date: Fri, 06 Nov 2026 13:36:34 +0000
-Message-ID: <584013.patch.9c9d6ca89045@nixpkgs.nixlore.dev>
-In-Reply-To: <584013@nixpkgs.nixlore.dev>
-References: <584013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coder: 2.39.5 -> 2.39.7
+Date: Tue, 22 Dec 2026 13:24:43 +0000
+Message-ID: <604664.c7952600864@nixpkgs.nixlore.dev>
+In-Reply-To: <604664@nixpkgs.nixlore.dev>
+References: <604664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584013/commits/9c9d6ca8904566d754d22c9fb07498df11392a5e
-X-GitHub-Login: wanderer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604664#issuecomment-7952600864
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/anytype-cli/package.nix | 19 ++++++++++++++++---
- pkgs/by-name/ta/tantivy-go/package.nix  |  2 ++
- 2 files changed, 18 insertions(+), 3 deletions(-)
+@faukah wants to merge this PR.
 
-diff --git a/pkgs/by-name/an/anytype-cli/package.nix b/pkgs/by-name/an/anytype-cli/package.nix
-index f1b8e770e8e2..71674ddf0b70 100644
---- a/pkgs/by-name/an/anytype-cli/package.nix
-+++ b/pkgs/by-name/an/anytype-cli/package.nix
-@@ -6,21 +6,23 @@
-   zstd,
-   versionCheckHook,
-   nix-update-script,
-+  stdenv,
-+  darwin,
- }:
- buildGoModule (finalAttrs: {
-   __structuredAttrs = true;
- 
-   pname = "anytype-cli";
--  version = "0.4.0";
-+  version = "0.5.4";
- 
-   src = fetchFromGitHub {
-     owner = "anyproto";
-     repo = "anytype-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RDWCFPvQISjpjLnmwJMvzfDODGQEEJW/Mt2cpDnx1ns=";
-+    hash = "sha256-g11EmmXCBZO6/H8pWy5ohP6wyKABz4X6E7wpWkHHe+c=";
-   };
- 
--  vendorHash = "sha256-nEJ/EwagspWVCr13oTwOSdxdeb0Or+tcwNs2bJV/OjM=";
-+  vendorHash = "sha256-V5SDANcmw5d/1NFRE/lGzQI8hpvzFxKxpxfuBQcAQbM=";
-   proxyVendor = true;
- 
-   env.CGO_ENABLED = 1;
-@@ -29,6 +31,17 @@ buildGoModule (finalAttrs: {
-   buildInputs = [ zstd ];
-   env.NIX_LDFLAGS = "-lzstd";
- 
-+  preCheck = "export ${
-+    if stdenv.hostPlatform.isDarwin then "DYLD_LIBRARY_PATH" else "LD_LIBRARY_PATH"
-+  }=${lib.makeLibraryPath [ zstd ]}";
-+
-+  nativeCheckInputs = lib.optionals stdenv.hostPlatform.isDarwin [ darwin.file_cmds ];
-+
-+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    substituteInPlace cmd/machine/machine_darwin_test.go core/localstate/acl_darwin_test.go \
-+      --replace-fail '"/bin/chmod"' '"${lib.getExe' darwin.file_cmds "chmod"}"'
-+  '';
-+
-   ldflags = [
-     "-s"
-     "-X github.com/anyproto/anytype-cli/core.Version=v${finalAttrs.version}"
-diff --git a/pkgs/by-name/ta/tantivy-go/package.nix b/pkgs/by-name/ta/tantivy-go/package.nix
-index d3111db09393..3f44422db755 100644
---- a/pkgs/by-name/ta/tantivy-go/package.nix
-+++ b/pkgs/by-name/ta/tantivy-go/package.nix
-@@ -27,6 +27,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   buildInputs = [ zstd ];
- 
-+  env.ZSTD_SYS_USE_PKG_CONFIG = true;
-+
-   cargoLock = {
-     lockFile = ./Cargo.lock;
-     outputHashes = {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: faukah is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: faukah is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
