@@ -1,31 +1,47 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] notion-app: add phanirithvij as maintainer
-Date: Tue, 22 Dec 2026 18:41:50 +0000
-Message-ID: <606056.patch.73cc736f8684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] notion-app: (linux) init at 7.49.0
+Date: Tue, 22 Dec 2026 19:40:10 +0000
+Message-ID: <606056.c7965039444@nixpkgs.nixlore.dev>
 In-Reply-To: <606056@nixpkgs.nixlore.dev>
 References: <606056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606056/commits/73cc736f868412b7ef571c34015006e063e884fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606056#issuecomment-7965039444
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222194010.WPjOL7tWq4D91n0vdqcC4Oa4Jx55zgCdGEwWrCnHvJg@z>
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
+## :white_check_mark: `npb` result for [#606056](https://github.com/NixOS/nixpkgs/pull/606056)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/51149071899/attempts/1
+
+#### [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 5a700bfd36e136fcf3458fd19a896fdda3efd891 → 349b635e6203c54f864eefe9da8d50d62121b3c4 (`aarch64-linux`, `x86_64-linux`)
+
+Expand this for more info
+
+To reproduce this, run:
+```sh
+npb -s aarch64-linux -s x86_64-linux --base 5a700bfd36e136fcf3458fd19a896fdda3efd891 --head 349b635e6203c54f864eefe9da8d50d62121b3c4
+```
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
 ---
- pkgs/by-name/no/notion-app/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+### `aarch64-linux`
 
-diff --git a/pkgs/by-name/no/notion-app/package.nix b/pkgs/by-name/no/notion-app/package.nix
-index cf4cb419ab5b..bbc82aa08bb0 100644
---- a/pkgs/by-name/no/notion-app/package.nix
-+++ b/pkgs/by-name/no/notion-app/package.nix
-@@ -16,6 +16,7 @@ let
-     license = lib.licenses.unfree; # https://app.notion.com/terms
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-     maintainers = with lib.maintainers; [
-+      phanirithvij # linux maintainance
-       pradyuman
-       xiaoxiangmoe
-     ];
+➖ → ✅ · 1 package
+- `notion-desktop`
+
+---
+
+---
+### `x86_64-linux`
+
+➖ → ✅ · 1 package
+- `notion-desktop`
