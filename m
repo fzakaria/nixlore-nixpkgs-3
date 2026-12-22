@@ -1,62 +1,20 @@
-From: "Ruixi-rebirth" <Ruixi-rebirth@users.noreply.github.com>
+From: "dehnert" <dehnert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] binance: init at 2.6.1
-Date: Fri, 18 Dec 2026 16:32:01 +0000
-Message-ID: <604289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] utils.genJqSecretsReplacement: Allow naming credentials to facilitate fetching credentials from a secret managers over sockets
+Date: Tue, 22 Dec 2026 06:47:53 +0000
+Message-ID: <604352.c7940244358@nixpkgs.nixlore.dev>
+In-Reply-To: <604352@nixpkgs.nixlore.dev>
+References: <604352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604289
-X-GitHub-Login: Ruixi-rebirth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604352#issuecomment-7940244358
+X-GitHub-Login: dehnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218163201.G7t_gnSq1NPNdtDBI751CoQnNcWJmRzbAFN-aybtw9w@z>
+Message-ID: <20261222064753.TopNmWRcgv2yfmrmMArb9PGr0Y1znRZr-0L9On9goXQ@z>
 
-Add the Binance desktop client (`2.6.1`) packaged from the upstream Linux `.deb` release.
+Looks like some people who have added genJqSecretsReplacement features in the past and might be interested in this PR include @talyz @linyinfeng @oddlama
 
-Homepage: https://www.binance.com
+One thing that I'm noticing is that `genJqSecretsReplacement` is growing somewhat complicated -- that doc comment is 100+ lines / 500+ words, and it's got a couple pieces of functionality now beyond just "set `_secret` to load from a file" -- `quote` and (with this PR) `credential`. Individual settings [say things like](https://search.nixos.org/options?query=services.immich.settings&type=options#show=option%253Aservices.immich.settings) "You can load secret values from a file in this configuration by setting `somevalue._secret = "/path/to/file"` instead of setting `somevalue` directly."
 
-- Packaged under `pkgs/by-name/bi/binance/package.nix` for `x86_64-linux`
-- Disabled built-in auto-update (`app-update.yml` and `package-type`)
-- Wrapped with Wayland/Ozone and input method flags, plus `commandLineArgs`
-
-> Related to #302179
->
-> Note: upstream `2.6.1` now bundles `Electron/42.3.3` (`Chrome/148.0.7778.218`), a major bump from `26.6.10` mentioned in #302179, though Electron 42 recently reached EOL (2026-10-20).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/604289
-base-commit: 21f822e3c6db309a89b01556bec685fa4f78f14c
+Is there a good way to document `genJqSecretsReplacement` directly in the manual so that settings that use it can link to it for more on what's possible? (The doc comment is useful, but AFAIK not easily linkable.) I briefly skimmed the [manual](https://nixos.org/manual/nixos/stable/) and didn't see a good home -- I'm happy to write some docs (maybe in a new PR) if anybody can suggest where to put them. (I guess the wiki is an option though I'm not sure the module docs tend to link there.)
