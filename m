@@ -1,72 +1,60 @@
-From: "Kevin Amado" <kamadorueda@gmail.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ipatool: 2.8.1 -> 2.8.3
-Date: Tue, 22 Dec 2026 16:39:33 +0000
-Message-ID: <606023.patch.2f750563fe94@nixpkgs.nixlore.dev>
-In-Reply-To: <606023@nixpkgs.nixlore.dev>
-References: <606023@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cronie: 1.7.2 -> 1.8.0
+Date: Tue, 22 Dec 2026 16:40:21 +0000
+Message-ID: <606024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606023/commits/2f750563fe9477273b2c8c8b6e5f596871d96e53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606024
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code
----
- pkgs/by-name/ip/ipatool/package.nix | 23 +++++++++--------------
- 1 file changed, 9 insertions(+), 14 deletions(-)
+Update cronie to 1.8.0 and add myself as maintainer (second commit).
 
-diff --git a/pkgs/by-name/ip/ipatool/package.nix b/pkgs/by-name/ip/ipatool/package.nix
-index a993ec5d76cd..6c91f4a20c07 100644
---- a/pkgs/by-name/ip/ipatool/package.nix
-+++ b/pkgs/by-name/ip/ipatool/package.nix
-@@ -3,24 +3,23 @@
-   buildGoModule,
-   fetchFromGitHub,
-   nix-update-script,
--  testers,
--  ipatool,
-+  versionCheckHook,
-   writableTmpDirAsHomeHook,
-   installShellFiles,
- }:
- 
- buildGoModule (finalAttrs: {
-   pname = "ipatool";
--  version = "2.8.1";
-+  version = "2.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "majd";
-     repo = "ipatool";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-CDDa2QnbXa9RAvjBVmaccKgpq46Ed3LC+ToRjZxhHmY=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-1yG0mN9SY/pDzolPne3MuZA0IDnRcUdC3LiRb0VyLzc=";
-   };
- 
--  vendorHash = "sha256-Fb5Zufd/K8a0why62V8ShQR65P/FefRFfde5tYVB4JQ=";
-+  vendorHash = "sha256-2gaIwZ592eu0qGIz1bRoiN6r5r9VqrJSrYkt7K+Swbk=";
- 
-   # Fixes "import lookup disabled by -mod=vendor" for onepassword-sdk-go on macOS
-   proxyVendor = true;
-@@ -51,14 +50,10 @@ buildGoModule (finalAttrs: {
-       --zsh <($out/bin/ipatool completion zsh)
-   '';
- 
--  passthru = {
--    updateScript = nix-update-script { };
--    tests.version = testers.testVersion {
--      inherit (finalAttrs) version;
--      package = ipatool;
--      command = "ipatool --version";
--    };
--  };
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
- 
-   meta = {
-     description = "Command-line tool that allows searching and downloading app packages (known as ipa files) from the iOS App Store";
+Changelog: https://github.com/cronie-crond/cronie/blob/master/ChangeLog
+
+- Drops the GCC 15 patch: upstream commit 09c630c is already in 1.8.0 and the package builds without it.
+- Adds `versionCheckHook` (`crond -V` prints `cronie 1.8.0`) and uses `tag` in `src`.
+- `nixpkgs-review`: 1 package built, 0 failed on x86_64-linux.
+
+AI disclosure: prepared with AI assistance (see the `Assisted-by` trailer in the commits). I reviewed the change.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Version check with `versionCheckHook` (`doInstallCheck`) passes on x86_64-linux.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606024
+base-commit: 4b1c500839727ab60e8eb2f1f1385d65be15fb0e
