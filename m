@@ -1,13 +1,13 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] futo-restic-proxy, futo-restic: init; nixos/immich: Option to include FUTO Restic backups packages
-Date: Tue, 22 Dec 2026 01:24:45 +0000
-Message-ID: <604904.rc5010354311@nixpkgs.nixlore.dev>
+Date: Tue, 22 Dec 2026 01:25:02 +0000
+Message-ID: <604904.rc5010356406@nixpkgs.nixlore.dev>
 In-Reply-To: <604904.rc5001573205@nixpkgs.nixlore.dev>
 References: <604904@nixpkgs.nixlore.dev> <604904.rc5001573205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604904#discussion_r5010354311
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604904#discussion_r5010356406
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          ]
 > +      );
 
-https://drewdevault.com/blog/Whats-up-with-FUTO/
+e.g. https://peertube.futo.org/w/eSzKtjupL928QzxPXC5k2R
