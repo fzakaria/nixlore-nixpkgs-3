@@ -1,27 +1,16 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] llvmPackages.{bintools{,-unwrapped,NoLibc},tblgen}: Fix metadata
-Date: Sun, 20 Dec 2026 16:23:47 +0000
-Message-ID: <605112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obs-studio: restore webrtc support
+Date: Tue, 22 Dec 2026 00:35:04 +0000
+Message-ID: <605784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605112
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605784
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220162347.gri2_UMY35iLRkFDvNSWyvqyOP9OEgN_y20OFeDepcY@z>
 
-Fixing metadata in the only two places where they are needed, so `meta.licenses` is properly set, ticking two entries in #43716
-
-I don't know if I made the commit names properly, so please verify that.
-```
-lib.mapAttrs (n: v: lib.unsafeGetAttrPos n llvmPackages) (lib.filterAttrs (n: v: lib.isDerivation v && !lib.hasAttr "license" v.meta) llvmPackages)
-```
-Now doesn't return the strings for the four attributes in `llvmPackages` this touches:
-- `bintools`
-- `bintools-unwrapped`
-- `bintoolsNoLibc`
-- `tblgen`
+Replaces the removed webrtc support
 
 ## Things done
 
@@ -58,5 +47,5 @@ Now doesn't return the strings for the four attributes in `llvmPackages` this to
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605112
+GitHub: https://github.com/NixOS/nixpkgs/pull/605784
 base-commit: 524a3ffb0e132d7b2761306a053e4f6862303312
