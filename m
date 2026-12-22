@@ -1,41 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "naderhaj" <naderhaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lmstudio-bionic: 1.2.6-2 -> 1.2.7-12
-Date: Tue, 22 Dec 2026 10:06:44 +0000
-Message-ID: <605937.patch.c46928de0800@nixpkgs.nixlore.dev>
-In-Reply-To: <605937@nixpkgs.nixlore.dev>
-References: <605937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libtmux: disable tests failing on darwin
+Date: Tue, 22 Dec 2026 10:09:35 +0000
+Message-ID: <603184.r6457569057@nixpkgs.nixlore.dev>
+In-Reply-To: <603184@nixpkgs.nixlore.dev>
+References: <603184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605937/commits/c46928de0800765dfc52d443b7d57109223f6422
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603184#pullrequestreview-6457569057
+X-GitHub-Login: naderhaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lm/lmstudio-bionic/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/lm/lmstudio-bionic/package.nix b/pkgs/by-name/lm/lmstudio-bionic/package.nix
-index 011e926e74df..3a33afe296c1 100644
---- a/pkgs/by-name/lm/lmstudio-bionic/package.nix
-+++ b/pkgs/by-name/lm/lmstudio-bionic/package.nix
-@@ -7,12 +7,12 @@
- let
-   pname = "lmstudio-bionic";
- 
--  version_aarch64-darwin = "1.2.6-2";
--  hash_aarch64-darwin = "sha256-YwOLh7S68fHcMCBiP5f3ByVJBbpkJnwfHsiqFHc3PU8=";
--  version_x86_64-linux = "1.2.6-2";
--  hash_x86_64-linux = "sha256-D5iUVftwZMm8zLXuOYo6/0pffkJHPksRMdTILcFMwfQ=";
--  version_aarch64-linux = "1.2.6-2";
--  hash_aarch64-linux = "sha256-JNk2HDAh2+Ot1AA74hyJ2veTjh0y9OQildZH/2A1m7o=";
-+  version_aarch64-darwin = "1.2.7-12";
-+  hash_aarch64-darwin = "sha256-c9fjNqletT1CRjzQxla1fFJOKu53xJEPmOLtt4XK+zU=";
-+  version_x86_64-linux = "1.2.7-12";
-+  hash_x86_64-linux = "sha256-hov6ND+GfYoX5VwB+jQPxm7Oj2X9x/3srma+PU9MTpY=";
-+  version_aarch64-linux = "1.2.7-12";
-+  hash_aarch64-linux = "sha256-EMypv1+vtIU1ttSqBpzU+gSRWyB8tn6KgSZ8lOiFNGo=";
- 
-   meta = {
-     description = "Bionic is an easy to use desktop app for experimenting with local and open-source Large Language Models (LLMs)";
+Built with `nixpkgs-review` on `aarch64-darwin`. `libtmux` still fails, I had 7 packages that failed to build:
+
+```
+$ nix run nixpkgs#nixpkgs-review -- pr 603184
+7 packages failed to build:
+arsenal python314Packages.libtmux python314Packages.presenterm-export tmuxPlugins.tmux-window-name tmuxp python313Packages.libtmux python313Packages.presenterm-export
+```
+
+3 tests fail, on both python3.13 and python3.14:
+
+```
+FAILED tests/test_common.py::test_tmux_cmd_timeout_kills_and_reaps_hanging_binary - assert 0 == 1
+FAILED tests/test_server.py::test_wedged_server_raises_command_timeout_instead_of_empty[raise_if_dead] - assert 0 == 1
+FAILED tests/test_server.py::test_wedged_server_is_alive_returns_false_quietly - assert 0 == 1
+=================== 3 failed, 1654 passed, 6 rerun in 48.08s ===================
+```
+
+Could you add these 3 tests to the disabled list too? Do they pass on your machine?
