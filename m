@@ -1,17 +1,28 @@
-From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
+From: "iv-nn" <iv-nn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seabird: enable structuredAttrs
-Date: Tue, 22 Dec 2026 23:22:30 +0000
-Message-ID: <606167.r6470323151@nixpkgs.nixlore.dev>
-In-Reply-To: <606167@nixpkgs.nixlore.dev>
-References: <606167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] moonfin: init at 3.2.0
+Date: Tue, 22 Dec 2026 23:23:25 +0000
+Message-ID: <579675.rc5025339704@nixpkgs.nixlore.dev>
+In-Reply-To: <579675.patch.f52e340437a0@nixpkgs.nixlore.dev>
+References: <579675@nixpkgs.nixlore.dev> <579675.patch.f52e340437a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606167#pullrequestreview-6470323151
-X-GitHub-Login: nicolas-goudry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579675#discussion_r5025339704
+X-GitHub-Login: iv-nn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/mo/moonfin/package.nix b/pkgs/by-name/mo/moonfin/package.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +  libsecret,
+> +  mpv-unwrapped,
+> +  alsa-lib,
+> +  webkitgtk_4_1,
+> +  wayland,
+> +  wayland-scanner,
+> +  libGL,
+> +  moonfin,
 
-Reviewed-by: nicolas-goudry <nicolas-goudry@users.noreply.github.com>
+```suggestion
+```
