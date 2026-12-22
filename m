@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] mesa: 26.3.2 -> 26.3.3
-Date: Tue, 22 Dec 2026 07:42:47 +0000
-Message-ID: <605889.merged.1797925367@nixpkgs.nixlore.dev>
-In-Reply-To: <605889@nixpkgs.nixlore.dev>
-References: <605889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprscreenshot: init at 0.1.0
+Date: Tue, 22 Dec 2026 07:44:03 +0000
+Message-ID: <599005.r6455218949@nixpkgs.nixlore.dev>
+In-Reply-To: <599005@nixpkgs.nixlore.dev>
+References: <599005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605889
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599005#pullrequestreview-6455218949
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 0bd706e364865fedcec32e914500162b12e0a138.
+Approved.
+
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
