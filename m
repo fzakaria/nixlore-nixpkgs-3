@@ -1,16 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-binstall: 1.30.0 -> 1.31.0
-Date: Tue, 22 Dec 2026 22:55:34 +0000
-Message-ID: <606179.c7970890030@nixpkgs.nixlore.dev>
-In-Reply-To: <606179@nixpkgs.nixlore.dev>
-References: <606179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] cargo-binstall: 1.30.0 -> 1.31.0
+Date: Tue, 22 Dec 2026 22:55:41 +0000
+Message-ID: <606190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606179#issuecomment-7970890030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606190
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #606189
+Bot-based backport to `release-26.11`, triggered by a label in #606179.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606190
+base-commit: 3085fb470598285fc7f2f7c65caa64e19a2975d1
