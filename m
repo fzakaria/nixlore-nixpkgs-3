@@ -1,27 +1,27 @@
-From: "esteve" <esteve@users.noreply.github.com>
+From: "lanovets" <lanovets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tangled-knot, tangled-bobbin, tangled-spindle: init at 1.20.2
-Date: Tue, 22 Dec 2026 12:47:40 +0000
-Message-ID: <605737.rc5017335167@nixpkgs.nixlore.dev>
-In-Reply-To: <605737.rc5014477992@nixpkgs.nixlore.dev>
-References: <605737@nixpkgs.nixlore.dev> <605737.rc5014477992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] donsetch: init at 5.7.17
+Date: Tue, 22 Dec 2026 12:47:54 +0000
+Message-ID: <605953.c7951456294@nixpkgs.nixlore.dev>
+In-Reply-To: <605953@nixpkgs.nixlore.dev>
+References: <605953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#discussion_r5017335167
-X-GitHub-Login: esteve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605953#issuecomment-7951456294
+X-GitHub-Login: lanovets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/tangled-knot/package.nix b/pkgs/by-name/ta/tangled-knot/package.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +  buildInputs = [
-> +    aws-lc
-> +    zstd
-> +    rust-jemalloc-sys
-> +    sqlite
-> +  ];
-> +
-> +  cargoTestFlags = finalAttrs.cargoBuildFlags;
+## `nixpkgs-review` result
 
-Filed here: https://tangled.org/tangled.org/core/issues/5040
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 605953`
+Commit: `baf6c541501833590966f4e6b8742614dc755593`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- donsetch
