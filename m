@@ -1,15 +1,24 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bai-jamuree-font: init at 0-unstable-2018-08-08
-Date: Tue, 22 Dec 2026 12:59:21 +0000
-Message-ID: <576454.merged.1797944361@nixpkgs.nixlore.dev>
-In-Reply-To: <576454@nixpkgs.nixlore.dev>
-References: <576454@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] bai-jamuree-font: init at 0-unstable-2018-08-08
+Date: Tue, 22 Dec 2026 12:59:52 +0000
+Message-ID: <605978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576454
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605978
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0d7a259a60284172b25ca1c44cfe32c8f2adf9d.
+Bot-based backport to `release-26.11`, triggered by a label in #576454.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605978
+base-commit: 66d2a79da5e7c8890d4a51862ccfa9d62049475b
