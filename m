@@ -1,48 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ivpn-service: 3.16.1 -> 3.17.1
-Date: Tue, 22 Dec 2026 19:40:08 +0000
-Message-ID: <606090.patch.0eaca8753705@nixpkgs.nixlore.dev>
-In-Reply-To: <606090@nixpkgs.nixlore.dev>
-References: <606090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notion-desktop: init at 7.49.0
+Date: Tue, 22 Dec 2026 19:40:10 +0000
+Message-ID: <606056.c7965039444@nixpkgs.nixlore.dev>
+In-Reply-To: <606056@nixpkgs.nixlore.dev>
+References: <606056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606090/commits/0eaca87537059a3129afe48136816f4f9f4b992c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606056#issuecomment-7965039444
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/iv/ivpn-service/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `npb` result for [#606056](https://github.com/NixOS/nixpkgs/pull/606056)
 
-diff --git a/pkgs/by-name/iv/ivpn-service/package.nix b/pkgs/by-name/iv/ivpn-service/package.nix
-index 3e1d381b3119..bf1ae10ff8e9 100644
---- a/pkgs/by-name/iv/ivpn-service/package.nix
-+++ b/pkgs/by-name/iv/ivpn-service/package.nix
-@@ -17,7 +17,7 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "ivpn-service";
--  version = "3.16.1";
-+  version = "3.17.1";
- 
-   buildInputs = [
-     wirelesstools
-@@ -29,14 +29,14 @@ buildGoModule (finalAttrs: {
-     owner = "ivpn";
-     repo = "desktop-app";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-sbi4B9gNzgipsqgTxbPrZRNjB5ulwp0gmCwjYyyYj6o=";
-+    hash = "sha256-XwSwh2sKs23PKP4FNkakS4DU5Ik3gp2rBXGgHJhqaRo=";
-   };
- 
-   __structuredAttrs = true;
- 
-   modRoot = "daemon";
-   subPackages = [ "." ];
--  vendorHash = "sha256-tygPc2hyKfiA3mTOlQMi97Zd/Ka1AtYbZqYOTmHZISA=";
-+  vendorHash = "sha256-gzv5ZE/GCUK4cCV2r33pN4PTnAeu1secU4vbadI9oiY=";
- 
-   proxyVendor = true; # .c file
- 
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/51149071899/attempts/1
+
+#### [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 5a700bfd36e136fcf3458fd19a896fdda3efd891 → 349b635e6203c54f864eefe9da8d50d62121b3c4 (`aarch64-linux`, `x86_64-linux`)
+
+Expand this for more info
+
+To reproduce this, run:
+```sh
+npb -s aarch64-linux -s x86_64-linux --base 5a700bfd36e136fcf3458fd19a896fdda3efd891 --head 349b635e6203c54f864eefe9da8d50d62121b3c4
+```
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+---
+### `aarch64-linux`
+
+➖ → ✅ · 1 package
+- `notion-desktop`
+
+---
+
+---
+### `x86_64-linux`
+
+➖ → ✅ · 1 package
+- `notion-desktop`
