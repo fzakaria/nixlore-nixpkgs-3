@@ -1,15 +1,17 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.vice-x128: 0-unstable-2026-11-28 -> 0-unstable-2026-12-14
-Date: Tue, 22 Dec 2026 08:38:52 +0000
-Message-ID: <605622.c7943695883@nixpkgs.nixlore.dev>
-In-Reply-To: <605622@nixpkgs.nixlore.dev>
-References: <605622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.mame2003-plus: 0-unstable-2026-12-10 -> 0-unstable-2026-12-22
+Date: Tue, 22 Dec 2026 08:39:11 +0000
+Message-ID: <605797.r6456105680@nixpkgs.nixlore.dev>
+In-Reply-To: <605797@nixpkgs.nixlore.dev>
+References: <605797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605622#issuecomment-7943695883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605797#pullrequestreview-6456105680
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
