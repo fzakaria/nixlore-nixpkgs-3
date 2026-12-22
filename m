@@ -1,19 +1,24 @@
 From: "bodharma" <bodharma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/kubo: start ipfs.service with multi-user.target
-Date: Tue, 22 Dec 2026 19:36:24 +0000
-Message-ID: <606088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/ananicy: start ananicy-cpp with multi-user.target
+Date: Tue, 22 Dec 2026 19:42:42 +0000
+Message-ID: <606091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606091
 X-GitHub-Login: bodharma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222193624.xZ7PnaFwKVXhiQMEZRx2ze7GTeW-qJSMZB707ONa9RY@z>
+Message-ID: <20261222194242.P6H4AKAD97fKzcI9YWto89T5_3DHQKq02TzPsmE7sMM@z>
 
 Refs #495691
 
-`services.kubo.startWhenNeeded = false`: `ipfs.service` → `multi-user.target`
+`ananicy-cpp.service` (1.2.0):
+
+~~~ini
+[Install]
+WantedBy=multi-user.target
+~~~
 
 ## Things done
 
@@ -27,7 +32,7 @@ Refs #495691
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests]. (`nixosTests.kubo.kubo`)
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -50,5 +55,5 @@ Refs #495691
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606088
-base-commit: b41b51ab5f2d5cdfb353cfe6607ce6f20c7df522
+GitHub: https://github.com/NixOS/nixpkgs/pull/606091
+base-commit: 0e83c91cf5c88f42597ea2bde17f5a8a22a7e3b9
