@@ -1,15 +1,35 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.11] python3Packages.osxphotos: 0.76.1 -> 0.78.3
-Date: Tue, 22 Dec 2026 09:38:52 +0000
-Message-ID: <605926.merged.1797932332@nixpkgs.nixlore.dev>
-In-Reply-To: <605926@nixpkgs.nixlore.dev>
-References: <605926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tangled-knot, tangled-bobbin, tangled-spindle: init at 1.20.2
+Date: Tue, 22 Dec 2026 09:18:53 +0000
+Message-ID: <605737.rc5014620643@nixpkgs.nixlore.dev>
+In-Reply-To: <605737.patch.c4d89bc64e2b@nixpkgs.nixlore.dev>
+References: <605737@nixpkgs.nixlore.dev> <605737.patch.c4d89bc64e2b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605926
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#discussion_r5014620643
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222091853.mT0vm5fTLa1N-eOHaAvbVi0dDH_wbDihTcmGJ96jLW0@z>
 
-Merged into release-26.11 as fc38eb0773254e21a1ae760c9196f16d336ac1d6.
+> diff --git a/pkgs/by-name/ta/tangled-knot/package.nix b/pkgs/by-name/ta/tangled-knot/package.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +
+> +  cargoTestFlags = finalAttrs.cargoBuildFlags;
+> +
+> +  nativeCheckInputs = [
+> +    cacert
+> +    gitMinimal
+> +    writableTmpDirAsHomeHook
+> +  ];
+
+```suggestion
+  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
+    git-lfs
+    openssh # ssh-keygen
+  ];
+```
+
+These additional inputs are needed for the knot simulations in the wider test suite.
