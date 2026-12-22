@@ -1,34 +1,15 @@
-From: "amusingimpala75" <amusingimpala75@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cogfly: add darwin build
-Date: Tue, 22 Dec 2026 22:01:04 +0000
-Message-ID: <586565.c7969320688@nixpkgs.nixlore.dev>
-In-Reply-To: <586565@nixpkgs.nixlore.dev>
-References: <586565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] proton-wineland{,-v3,-wow64}-bin: 11.0-20261217 -> 11.0-20261222
+Date: Tue, 22 Dec 2026 22:01:14 +0000
+Message-ID: <606160.merged.1797976874@nixpkgs.nixlore.dev>
+In-Reply-To: <606160@nixpkgs.nixlore.dev>
+References: <606160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586565#issuecomment-7969320688
-X-GitHub-Login: amusingimpala75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606160
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 586565`
-Commit: `77619a6980b6c8ca0430b9a860237a4518dd68e3`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- cogfly
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- cogfly
+Merged into master as 550507feea7a4255226a5f629315ca49d3938956.
