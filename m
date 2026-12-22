@@ -1,24 +1,19 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homebox: modify nuxt to enable reproducible builds
-Date: Tue, 22 Dec 2026 19:39:53 +0000
-Message-ID: <606089.rc5022903083@nixpkgs.nixlore.dev>
-In-Reply-To: <606089.patch.d20a36e2f7cc@nixpkgs.nixlore.dev>
-References: <606089@nixpkgs.nixlore.dev> <606089.patch.d20a36e2f7cc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] qui: 1.39.0 -> 1.40.0
+Date: Tue, 22 Dec 2026 19:39:54 +0000
+Message-ID: <606085.r6467222890@nixpkgs.nixlore.dev>
+In-Reply-To: <606085@nixpkgs.nixlore.dev>
+References: <606085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606089#discussion_r5022903083
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606085#pullrequestreview-6467222890
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ho/homebox/package.nix b/pkgs/by-name/ho/homebox/package.nix
-> @@ -51,6 +51,15 @@ buildGoModule {
->    preBuild = ''
->      pushd ../frontend
->  
-> +    # Nuxt embeds a random build ID and wall-clock timestamps in its manifest and prerendered pages.
-> +    echo "buildId=$(basename "$src")" >> .nuxtrc
-> +    nitro="$(realpath node_modules/nuxt)/../@nuxt/nitro-server/dist"
+Approved.
 
-I don't really like reaching so far into a package to do this, so if it's not worth it or there's a better way please lmk.
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: connor-grady <connor-grady@users.noreply.github.com>
