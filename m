@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "EvilBoi123" <EvilBoi123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qcsuper: 2.1.4 -> 2.1.5
-Date: Tue, 22 Dec 2026 04:48:07 +0000
-Message-ID: <605853.patch.d3e1021d6e51@nixpkgs.nixlore.dev>
-In-Reply-To: <605853@nixpkgs.nixlore.dev>
-References: <605853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/jay: init modules and add myself as maintainers list
+Date: Tue, 22 Dec 2026 04:50:56 +0000
+Message-ID: <600167.rc5011875652@nixpkgs.nixlore.dev>
+In-Reply-To: <600167.rc5005623356@nixpkgs.nixlore.dev>
+References: <600167@nixpkgs.nixlore.dev> <600167.rc5005623356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605853/commits/d3e1021d6e51dcdffd1c1a3092f8b4aaa28bb4bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600167#discussion_r5011875652
+X-GitHub-Login: EvilBoi123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qc/qcsuper/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -9268,6 +9235,12 @@
+>      githubId = 159288204;
+>      name = "evey";
+>    };
+> +  evilboi123 = {
 
-diff --git a/pkgs/by-name/qc/qcsuper/package.nix b/pkgs/by-name/qc/qcsuper/package.nix
-index 49595c217bca..de07d2ea7ffb 100644
---- a/pkgs/by-name/qc/qcsuper/package.nix
-+++ b/pkgs/by-name/qc/qcsuper/package.nix
-@@ -15,14 +15,14 @@ let
- in
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "qcsuper";
--  version = "2.1.4";
-+  version = "2.1.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "P1sec";
-     repo = "QCSuper";
-     tag = finalAttrs.version;
--    hash = "sha256-e2Mb3hGTIl8TYPBEB0qlrb0Q9LA21hlIpgMIzfHuzvI=";
-+    hash = "sha256-qDY+jni0nM+BCaQ/tqifRF1s0HAuKp8bcOXyAKZiALo=";
-   };
- 
-   build-system = [ poetry-core ];
+i separated commit in this pr now
