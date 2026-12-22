@@ -1,24 +1,21 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fetchPnpmCache: init
-Date: Tue, 22 Dec 2026 17:21:03 +0000
-Message-ID: <531657.rc5021113422@nixpkgs.nixlore.dev>
-In-Reply-To: <531657.rc3422917259@nixpkgs.nixlore.dev>
-References: <531657@nixpkgs.nixlore.dev> <531657.rc3422917259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki{,-bin}: 26.09.4 -> 26.11
+Date: Tue, 22 Dec 2026 23:29:45 +0000
+Message-ID: <604505.r6470403512@nixpkgs.nixlore.dev>
+In-Reply-To: <604505@nixpkgs.nixlore.dev>
+References: <604505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657#discussion_r5021113422
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604505#pullrequestreview-6470403512
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2911,6 +2911,11 @@ with pkgs;
->      pnpmConfigHook
->      ;
->  
-> +  inherit (callPackages ../build-support/node/fetch-pnpm-cache { })
-> +    fetchPnpmCache
-> +    pnpmCacheConfigHook
+Approved.
 
-Not sure if this comment is outdated, but `fetchPnpmCache` and `pnpmCacheConfigHook` seem fine here, just like their old cousins. `pnpm-mirror` is in `by-name`, which seems fine too.
+The test failure does seem to be preexisting, I've reproduced it on the darwin build box with the current version as well.
+
+Tested the app on x86_64-linux and it seems to work.
+
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
