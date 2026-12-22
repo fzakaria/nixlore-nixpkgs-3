@@ -1,54 +1,55 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/71] ocamlPackages.iso8601: enable structuredAttrs, use finalAttrs, use tag
-Date: Tue, 22 Dec 2026 14:04:27 +0000
-Message-ID: <605990.patch.ad91a30154fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/71] ocamlPackages.javalib: enable structuredAttrs, use finalAttrs, tag, remove meta.broken
+Date: Tue, 22 Dec 2026 14:04:28 +0000
+Message-ID: <605990.patch.fe5d332d2b53@nixpkgs.nixlore.dev>
 In-Reply-To: <605990@nixpkgs.nixlore.dev>
 References: <605990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/ad91a30154feee4299ac2937e13431ea01dac6ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/fe5d332d2b534f579c483794f817313328c8b7e3
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/iso8601/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/javalib/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/iso8601/default.nix b/pkgs/development/ocaml-modules/iso8601/default.nix
-index 2bca0a8f07c6..a4157988d0b1 100644
---- a/pkgs/development/ocaml-modules/iso8601/default.nix
-+++ b/pkgs/development/ocaml-modules/iso8601/default.nix
-@@ -7,14 +7,14 @@
-   ocamlbuild,
+diff --git a/pkgs/development/ocaml-modules/javalib/default.nix b/pkgs/development/ocaml-modules/javalib/default.nix
+index 1ba344e4686c..88811190157a 100644
+--- a/pkgs/development/ocaml-modules/javalib/default.nix
++++ b/pkgs/development/ocaml-modules/javalib/default.nix
+@@ -9,14 +9,14 @@
+   extlib,
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "ocaml-iso8601";
-   version = "0.2.5";
+   pname = "ocaml${ocaml.version}-javalib";
+   version = "3.2.2";
  
    src = fetchFromGitHub {
-     owner = "sagotch";
-     repo = "ISO8601.ml";
+     owner = "javalib-team";
+     repo = "javalib";
 -    rev = version;
 +    tag = finalAttrs.version;
-     hash = "sha256-QWjZ+2AjvXnnRVenbyCG/hSjfW53bHiftQUtWpK/7I8=";
+     hash = "sha256-XaI7GTU/O5UEWuYX4yqaIRmEoH7FuvCg/+gtKbE/P1s=";
    };
  
-@@ -28,6 +28,8 @@ stdenv.mkDerivation rec {
- 
-   createFindlibDestdir = true;
+@@ -45,12 +45,13 @@ stdenv.mkDerivation rec {
+     extlib
+   ];
  
 +  __structuredAttrs = true;
 +
    meta = {
-     homepage = "https://ocaml-community.github.io/ISO8601.ml/";
-     description = "ISO 8601 and RFC 3999 date parsing for OCaml";
-@@ -35,4 +37,4 @@ stdenv.mkDerivation rec {
-     platforms = ocaml.meta.platforms or [ ];
-     maintainers = with lib.maintainers; [ vbgl ];
+     description = "Library that parses Java .class files into OCaml data structures";
+     homepage = "https://javalib-team.github.io/javalib/";
+     license = lib.licenses.lgpl3;
+     maintainers = [ lib.maintainers.vbgl ];
+     inherit (ocaml.meta) platforms;
+-    broken = !(lib.versionAtLeast ocaml.version "4.08");
    };
 -}
 +})
