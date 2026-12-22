@@ -1,56 +1,55 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "samuelskovbakke" <samuelskovbakke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpd-sima: migrate to pyproject
-Date: Tue, 22 Dec 2026 19:26:32 +0000
-Message-ID: <606081.patch.59ce3cd92967@nixpkgs.nixlore.dev>
-In-Reply-To: <606081@nixpkgs.nixlore.dev>
-References: <606081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fetch: 2.3.0 -> 3.0.0
+Date: Tue, 22 Dec 2026 19:26:50 +0000
+Message-ID: <606082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606081/commits/59ce3cd929675a740b9fe12bd0c0e21120bdf270
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606082
+X-GitHub-Login: samuelskovbakke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mp/mpd-sima/package.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+Updates fetch from 2.3.0 to 3.0.0.
 
-diff --git a/pkgs/by-name/mp/mpd-sima/package.nix b/pkgs/by-name/mp/mpd-sima/package.nix
-index 5ada30334523..7265e7ca5240 100644
---- a/pkgs/by-name/mp/mpd-sima/package.nix
-+++ b/pkgs/by-name/mp/mpd-sima/package.nix
-@@ -10,6 +10,7 @@
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "mpd-sima";
-   version = "0.18.2";
-+  pyproject = true;
- 
-   src = fetchFromGitLab {
-     owner = "kaliko";
-@@ -18,7 +19,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     hash = "sha256-lMvM1EqS1govhv4B2hJzIg5DFQYgEr4yJJtgOQxnVlY=";
-   };
- 
--  format = "setuptools";
-+  build-system = with python3Packages; [ setuptools ];
-+
-+  dependencies = with python3Packages; [
-+    requests
-+    python-musicpd
-+  ];
- 
-   postPatch = ''
-     sed -i '/intersphinx/d' doc/source/conf.py
-@@ -30,11 +36,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
- 
-   sphinxBuilders = [ "man" ];
- 
--  dependencies = with python3Packages; [
--    requests
--    python-musicpd
--  ];
--
-   doCheck = true;
- 
-   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
+Changelog: https://github.com/areofyl/fetch/releases/tag/v3.0.0
+
+Notable: The `--infinite` option has been removed. The animation now runs continuously by default until a key is pressed. Scripts previously relying on `--infinite` should remove it, use `--frames` or `--duration` to control the amount of time the script runs instead.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606082
+base-commit: 5a700bfd36e136fcf3458fd19a896fdda3efd891
