@@ -1,77 +1,30 @@
-From: "fdeitylink" <11952260+fdeitylink@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio-plugins.svg-source: init at 1.1.0
-Date: Tue, 22 Dec 2026 18:52:44 +0000
-Message-ID: <606061.patch.36ea54dc0596@nixpkgs.nixlore.dev>
-In-Reply-To: <606061@nixpkgs.nixlore.dev>
-References: <606061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snowflake-cli: 3.33.0 -> 3.36.0
+Date: Tue, 22 Dec 2026 19:05:15 +0000
+Message-ID: <598869.rc5022454684@nixpkgs.nixlore.dev>
+In-Reply-To: <598869.patch.ee6a653c6e3c@nixpkgs.nixlore.dev>
+References: <598869@nixpkgs.nixlore.dev> <598869.patch.ee6a653c6e3c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606061/commits/36ea54dc0596d8bea42e71413742357eefb86385
-X-GitHub-Login: fdeitylink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598869#discussion_r5022454684
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222190515.C58NlC8WTI2G6-n0ut7edUGPkMYOFHKRPp9AAXTlp-o@z>
 
----
- .../plugins/svg-source/package.nix            | 52 +++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/svg-source/package.nix
+> diff --git a/pkgs/by-name/sn/snowflake-cli/package.nix b/pkgs/by-name/sn/snowflake-cli/package.nix
+> @@ -206,10 +206,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
+> [...]
+> +    "tests/stage/test_stage_telemetry.py"
+>  
+>      # Upstream release tooling
+>      "tests/packaging"
+>      "tests/test_assemble_channel.py"
+> +  ]
+> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+> +    # Darwin's file system is case-sensitive which, ironically, breaks this test
 
-diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/svg-source/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/svg-source/package.nix
-new file mode 100644
-index 000000000000..50524c8c40cb
---- /dev/null
-+++ b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/svg-source/package.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  obs-studio,
-+  qt6,
-+  nix-update-script,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "svg-source";
-+  version = "1.1.0";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "FiniteSingularity";
-+    repo = "svg-source";
-+    tag = finalAttrs.version;
-+    hash = "sha256-2cUcMdQ3fkgyOQEbpImoteGOH30anCzJfrwRivZZjVw=";
-+  };
-+
-+  buildInputs = [
-+    obs-studio
-+    qt6.qtbase
-+    qt6.qtsvg
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "ENABLE_FRONTEND_API" true)
-+    (lib.cmakeBool "ENABLE_QT" true)
-+  ];
-+
-+  env.NIX_CFLAGS_COMPILE = "-Wno-error=nonnull";
-+
-+  dontWrapQtApps = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "SVG source plugin for OBS";
-+    homepage = "https://github.com/FiniteSingularity/svg-source";
-+    license = lib.licenses.gpl2Only;
-+    maintainers = with lib.maintainers; [ fdeitylink ];
-+    inherit (obs-studio.meta) platforms;
-+  };
-+})
+```suggestion
+    # Darwin's file system is case-insensitive which, ironically, breaks this test
+```
