@@ -1,15 +1,24 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.osxphotos: 0.76.1 -> 0.78.3
-Date: Tue, 22 Dec 2026 09:02:07 +0000
-Message-ID: <604459.merged.1797930127@nixpkgs.nixlore.dev>
-In-Reply-To: <604459@nixpkgs.nixlore.dev>
-References: <604459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.11] python3Packages.osxphotos: 0.76.1 -> 0.78.3
+Date: Tue, 22 Dec 2026 09:02:29 +0000
+Message-ID: <605926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604459
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605926
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19018f724dbbab0edd2efd77ad9a5e85439554a9.
+Bot-based backport to `release-26.11`, triggered by a label in #604459.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605926
+base-commit: 0bd706e364865fedcec32e914500162b12e0a138
