@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/facter: do not run nix-shell with sudo
-Date: Tue, 22 Dec 2026 19:31:32 +0000
-Message-ID: <514029.r6467083296@nixpkgs.nixlore.dev>
-In-Reply-To: <514029@nixpkgs.nixlore.dev>
-References: <514029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] maintainers: remove tochiaha
+Date: Tue, 22 Dec 2026 19:31:38 +0000
+Message-ID: <606072.c7964766600@nixpkgs.nixlore.dev>
+In-Reply-To: <606072@nixpkgs.nixlore.dev>
+References: <606072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514029#pullrequestreview-6467083296
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606072#issuecomment-7964766600
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase to make CI happy
+usually we just do `maintainers: remove xxx` as the commit
