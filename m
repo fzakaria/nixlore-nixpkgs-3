@@ -1,59 +1,51 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/71] ocamlPackages.gg: enable structuredAttrs, use finalAttrs, remove meta.broken
-Date: Tue, 22 Dec 2026 14:04:23 +0000
-Message-ID: <605990.patch.f79989fa4e55@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/71] ocamlPackages.hacl-star-raw: enable structuredAttrs, use finalAttrs
+Date: Tue, 22 Dec 2026 14:04:24 +0000
+Message-ID: <605990.patch.b8267e11b011@nixpkgs.nixlore.dev>
 In-Reply-To: <605990@nixpkgs.nixlore.dev>
 References: <605990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/f79989fa4e5537bd9c94776db5656b26bc8ee491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/b8267e11b01167948b90fd9b473ade6001c5bc0c
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/gg/default.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ pkgs/development/ocaml-modules/hacl-star/raw.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/gg/default.nix b/pkgs/development/ocaml-modules/gg/default.nix
-index 8edca897ec1f..63ddb83ce9a9 100644
---- a/pkgs/development/ocaml-modules/gg/default.nix
-+++ b/pkgs/development/ocaml-modules/gg/default.nix
-@@ -10,16 +10,13 @@
- 
- let
-   homepage = "https://erratique.ch/software/gg";
--  version = "1.0.0";
- in
--
--stdenv.mkDerivation {
--
+diff --git a/pkgs/development/ocaml-modules/hacl-star/raw.nix b/pkgs/development/ocaml-modules/hacl-star/raw.nix
+index 5bbfec668c33..4e34ca13d1f0 100644
+--- a/pkgs/development/ocaml-modules/hacl-star/raw.nix
++++ b/pkgs/development/ocaml-modules/hacl-star/raw.nix
+@@ -9,12 +9,12 @@
+   ctypes,
+   cppo,
+ }:
+-stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "ocaml${ocaml.version}-gg";
--  inherit version;
-+  version = "1.0.0";
+   pname = "ocaml${ocaml.version}-hacl-star-raw";
+   version = "0.7.2";
  
-   src = fetchurl {
--    url = "${homepage}/releases/gg-${version}.tbz";
-+    url = "${homepage}/releases/gg-${finalAttrs.version}.tbz";
-     hash = "sha256-kQ1nhBnTrYxeGMvaX/tZmnvmVfozO7PNt5qdMJG860g=";
+   src = fetchzip {
+-    url = "https://github.com/cryspen/hacl-packages/releases/download/ocaml-v${version}/hacl-star.${version}.tar.gz";
++    url = "https://github.com/cryspen/hacl-packages/releases/download/ocaml-v${finalAttrs.version}/hacl-star.${finalAttrs.version}.tar.gz";
+     hash = "sha256-6WPbdkT9IsX0Q8mF2vLBJMktEES8tU45JztOPepAL0o=";
+     stripRoot = false;
    };
+@@ -72,10 +72,12 @@ stdenv.mkDerivation rec {
  
-@@ -35,6 +32,8 @@ stdenv.mkDerivation {
- 
-   inherit (topkg) buildPhase installPhase;
+   doCheck = true;
  
 +  __structuredAttrs = true;
 +
    meta = {
-     description = "Basic types for computer graphics in OCaml";
-     longDescription = ''
-@@ -47,6 +46,5 @@ stdenv.mkDerivation {
      inherit (ocaml.meta) platforms;
-     license = lib.licenses.bsd3;
-     maintainers = [ lib.maintainers.jirkamarsik ];
--    broken = !(lib.versionAtLeast ocaml.version "4.08");
+     description = "Auto-generated low-level OCaml bindings for EverCrypt/HACL*";
+     license = lib.licenses.asl20;
+     maintainers = [ lib.maintainers.ulrikstrid ];
    };
 -}
 +})
