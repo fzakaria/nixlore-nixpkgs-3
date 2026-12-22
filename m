@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlabform: 6.3.5 -> 6.4.0
-Date: Tue, 22 Dec 2026 09:23:26 +0000
-Message-ID: <605923.merged.1797931406@nixpkgs.nixlore.dev>
-In-Reply-To: <605923@nixpkgs.nixlore.dev>
-References: <605923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.11] python3Packages.osxphotos: 0.76.1 -> 0.78.3
+Date: Tue, 22 Dec 2026 09:24:33 +0000
+Message-ID: <605926.c7945263244@nixpkgs.nixlore.dev>
+In-Reply-To: <605926@nixpkgs.nixlore.dev>
+References: <605926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605923
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605926#issuecomment-7945263244
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8aa923cd8a5d1f37346b94471ddf20609d5c271.
+Oh yeah i forgot there were two channel. Yeah that one is fine i think, i got confused :sweat_smile:
