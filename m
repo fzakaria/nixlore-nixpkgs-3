@@ -1,67 +1,197 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] petsc: 3.25.5 -> 3.26.2; bulk upgrade of petsc related packages
-Date: Tue, 22 Dec 2026 14:24:11 +0000
-Message-ID: <605994@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] python3Packages.loopy: fix compatibility with islpy 2026.2
+Date: Tue, 22 Dec 2026 14:24:12 +0000
+Message-ID: <605994.patch.7db417735c43@nixpkgs.nixlore.dev>
+In-Reply-To: <605994@nixpkgs.nixlore.dev>
+References: <605994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/7db417735c4357a19ef3d0387e30043330ac34f5
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222142411.BlXkXaiT14B2_Z7JeQ0gsD9vBS2zLxSd-y55A7yxzIc@z>
 
-Depends on #605993
-
-- `kahip`: `3.23` -> `3.33` ([changelog](https://github.com/KaHIP/KaHIP/releases/tag/v3.33))
-- `petsc`: `3.25.5` -> `3.26.2` ([changelog](https://petsc.org/release/changes/326/))
-- `slepc`: `3.25.2` -> `3.26.1` ([changelog](https://slepc.upv.es/release/documentation/changes.htm))
-- `python3Packages.fenics-ufl`: `2026.1.0` -> `2026.3.0` ([changelog](https://github.com/FEniCS/ufl/releases/tag/2026.3.0))
-- `python3Packages.fenics-basix`: `0.11.0` -> `0.12.0` ([changelog](https://github.com/FEniCS/basix/releases/tag/v0.12.0))
-- `python3Packages.fenics-ffcx`: `0.11.0` -> `0.12.0` ([changelog](https://github.com/FEniCS/ffcx/releases/tag/v0.12.0))
-- `dolfinx` / `python3Packages.fenics-dolfinx`: `0.11.0.post0` -> `0.12.0` ([changelog](https://github.com/FEniCS/dolfinx/releases/tag/v0.12.0))
-- `python3Packages.firedrake-rtree`: init at `2026.3.0` ([homepage](https://github.com/firedrakeproject/firedrake-rtree))
-- `python3Packages.petsctools`: `2026.0` -> `2026.1` ([changelog](https://github.com/firedrakeproject/petsctools/releases/tag/2026.1))
-- `python3Packages.pyadjoint-ad`: `2026.9.0` -> `2026.10.0` ([changelog](https://github.com/dolfin-adjoint/pyadjoint/releases/tag/2026.10.0))
-- `python3Packages.mpi-pytest`: `2025.7` -> `2026.0` ([changelog](https://github.com/firedrakeproject/mpi-pytest/releases/tag/2026.0))
-- `python3Packages.firedrake-ufl`: `2025.3.0` -> `2026.2.1` ([changelog](https://github.com/FEniCS/ufl/releases/tag/2026.2.1))
-- `python3Packages.firedrake-fiat`: `2026.4.0` -> `2026.10.1` ([changelog](https://github.com/firedrakeproject/fiat/releases/tag/2026.10.1))
-- `python3Packages.firedrake`: `2026.4.1` -> `2026.10.0` ([changelog](https://github.com/firedrakeproject/firedrake/releases/tag/2026.10.0))
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Link: https://github.com/inducer/loopy/commit/ff5e2e20277c4cc1bbe3f4e8dfb8fe7fac0750a7
+Link: https://github.com/firedrakeproject/firedrake/pull/5378
+Assisted-by: Antigravity (Gemini)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605994
-base-commit: 1c34cc3d4d2b556977fa66c37658044ada102f07
+ .../python-modules/loopy/default.nix          |   5 +
+ .../loopy/fix-islpy-2026.2.patch              | 152 ++++++++++++++++++
+ 2 files changed, 157 insertions(+)
+ create mode 100644 pkgs/development/python-modules/loopy/fix-islpy-2026.2.patch
+
+diff --git a/pkgs/development/python-modules/loopy/default.nix b/pkgs/development/python-modules/loopy/default.nix
+index e8b93f150d03..1f76f7040f4f 100644
+--- a/pkgs/development/python-modules/loopy/default.nix
++++ b/pkgs/development/python-modules/loopy/default.nix
+@@ -40,6 +40,11 @@ buildPythonPackage (finalAttrs: {
+     fetchSubmodules = true; # submodule at `loopy/target/c/compyte`
+   };
+ 
++  patches = [
++    # Backport of https://github.com/inducer/loopy/commit/ff5e2e20277c4cc1bbe3f4e8dfb8fe7fac0750a7
++    ./fix-islpy-2026.2.patch
++  ];
++
+   build-system = [ hatchling ];
+ 
+   nativeBuildInputs = [ writableTmpDirAsHomeHook ];
+diff --git a/pkgs/development/python-modules/loopy/fix-islpy-2026.2.patch b/pkgs/development/python-modules/loopy/fix-islpy-2026.2.patch
+new file mode 100644
+index 000000000000..1e261b2520e2
+--- /dev/null
++++ b/pkgs/development/python-modules/loopy/fix-islpy-2026.2.patch
+@@ -0,0 +1,152 @@
++From ff5e2e20277c4cc1bbe3f4e8dfb8fe7fac0750a7 Mon Sep 17 00:00:00 2001
++From: Alexandru Fikl <alexfikl@gmail.com>
++Date: Sun, 22 Feb 2026 17:07:53 +0200
++Subject: [PATCH] fix: a bunch of isl deprecation for implicit conversions
++
++(backported from commit ff5e2e20277c4cc1bbe3f4e8dfb8fe7fac0750a7 to v2025.2)
++---
++ loopy/isl_helpers.py                 |  4 ++--
++ loopy/kernel/__init__.py             |  2 +-
++ loopy/statistics.py                  | 15 +++++++++------
++ loopy/transform/iname.py             |  6 +++---
++ loopy/transform/realize_reduction.py |  6 ++++--
++ 5 files changed, 19 insertions(+), 14 deletions(-)
++
++diff --git a/loopy/isl_helpers.py b/loopy/isl_helpers.py
++index c5bfaaa..ae30788 100644
++--- a/loopy/isl_helpers.py
+++++ b/loopy/isl_helpers.py
++@@ -195,7 +195,7 @@ def simplify_pw_aff(pw_aff, context=None):
++                 if i == j:
++                     continue
++ 
++-                if aff_i.gist(dom_j).is_equal(aff_j):
+++                if aff_i.gist(dom_j).to_pw_aff().is_equal(aff_j):
++                     # aff_i is sufficient to cover aff_j, eliminate aff_j
++                     new_pieces = pieces[:]
++                     if i < j:
++@@ -903,7 +903,7 @@ def find_and_rename_dim(isl_obj, dt, old_name, new_name):
++ 
++     """
++     return isl_obj.set_dim_name(
++-            dt, isl_obj.find_dim_by_name(dt, old_name), new_name)
+++            dt, isl_obj.to_set().find_dim_by_name(dt, old_name), new_name)
++ 
++ # }}}
++ 
++diff --git a/loopy/kernel/__init__.py b/loopy/kernel/__init__.py
++index d19f654..eda568b 100644
++--- a/loopy/kernel/__init__.py
+++++ b/loopy/kernel/__init__.py
++@@ -461,7 +461,7 @@ class LoopKernel(Taggable):
++                     dim_type.set,
++                     result.dim(dim_type.set),
++                     dim_type.param,
++-                    result.find_dim_by_name(dim_type.param, actual_iname),
+++                    result.to_set().find_dim_by_name(dim_type.param, actual_iname),
++                     1)
++ 
++         return result
++diff --git a/loopy/statistics.py b/loopy/statistics.py
++index 400187b..e1d2204 100755
++--- a/loopy/statistics.py
+++++ b/loopy/statistics.py
++@@ -1451,19 +1451,22 @@ def count(kernel, set, space=None):
++             .drop_dims(dim_type.set, 0, set.dim(dim_type.set))
++             .add_dims(dim_type.set, 1))
++ 
+++    if isinstance(set, isl.BasicSet):
+++        set = set.to_set()
++     set = set.make_disjoint()
++ 
++     from loopy.isl_helpers import get_simple_strides
++ 
++     for bset in set.get_basic_sets():
+++        bset_as_set = bset.to_set()
++         bset_count = None
++         bset_rebuilt = bset.universe(bset.space)
++ 
++         bset_strides = get_simple_strides(bset, key_by="index")
++ 
++         for i in range(bset.dim(isl.dim_type.set)):
++-            dmax = bset.dim_max(i)
++-            dmin = bset.dim_min(i)
+++            dmax = bset_as_set.dim_max(i)
+++            dmin = bset_as_set.dim_min(i)
++ 
++             stride = bset_strides.get((dim_type.set, i))
++             if stride is None:
++@@ -1489,8 +1492,8 @@ def count(kernel, set, space=None):
++             dmax_matched = dmax.insert_dims(
++                     dim_type.in_, 0, bset.dim(isl.dim_type.set))
++             for idx in range(bset.dim(isl.dim_type.set)):
++-                if bset.has_dim_id(isl.dim_type.set, idx):
++-                    dim_id = bset.get_dim_id(isl.dim_type.set, idx)
+++                if bset_as_set.has_dim_id(isl.dim_type.set, idx):
+++                    dim_id = bset_as_set.get_dim_id(isl.dim_type.set, idx)
++                     dmin_matched = dmin_matched.set_dim_id(
++                             isl.dim_type.in_, idx, dim_id)
++                     dmax_matched = dmax_matched.set_dim_id(
++@@ -1507,8 +1510,8 @@ def count(kernel, set, space=None):
++         if bset_count is not None:
++             total_count += bset_count
++ 
++-        is_subset = bset <= bset_rebuilt
++-        is_superset = bset >= bset_rebuilt
+++        is_subset = bset_as_set <= bset_rebuilt
+++        is_superset = bset_as_set >= bset_rebuilt
++ 
++         if not (is_subset and is_superset):
++             if is_subset:
++diff --git a/loopy/transform/iname.py b/loopy/transform/iname.py
++index 933b7ec..99ed222 100644
++--- a/loopy/transform/iname.py
+++++ b/loopy/transform/iname.py
++@@ -497,13 +497,13 @@ def chunk_iname(
++                 dom
++                 .eliminate(dt, idx, 1)
++                 & aff_zero.le_set(aff_split_iname)
++-                & aff_split_iname.lt_set(aligned_size)
+++                & aff_split_iname.to_pw_aff().lt_set(aligned_size)
++                 )
++ 
++         if not (
++-                box_dom <= dom
+++                box_dom <= dom.to_set()
++                 and
++-                dom <= box_dom):
+++                dom.to_set() <= box_dom):
++             raise LoopyError("domain '%s' is not box-shape about iname "
++                     "'%s', cannot use chunk_iname()"
++                     % (dom, split_iname))
++diff --git a/loopy/transform/realize_reduction.py b/loopy/transform/realize_reduction.py
++index 66baac9..b204f7c 100644
++--- a/loopy/transform/realize_reduction.py
+++++ b/loopy/transform/realize_reduction.py
++@@ -511,7 +511,7 @@ def _try_infer_scan_and_sweep_bounds(
++ 
++     domain = domain.project_out_except(
++             {*within_inames, *kernel.non_iname_variable_names()},
++-            (isl.dim_type.param,))
+++            (isl.dim_type.param,)).to_set()
++ 
++     try:
++         sweep_lower_bound = domain.dim_min(sweep_idx)
++@@ -535,7 +535,8 @@ def _try_infer_scan_stride(kernel, scan_iname, sweep_iname, sweep_lower_bound):
++     domain_with_sweep_param = _move_set_to_param_dims_except(domain, (scan_iname,))
++ 
++     domain_with_sweep_param = domain_with_sweep_param.project_out_except(
++-            (sweep_iname, scan_iname), (dim_type.set, dim_type.param))
+++            (sweep_iname, scan_iname), (dim_type.set, dim_type.param)
+++    ).to_set()
++ 
++     scan_iname_idx = domain_with_sweep_param.find_dim_by_name(
++             dim_type.set, scan_iname)
++@@ -600,6 +601,7 @@ def _try_infer_scan_stride(kernel, scan_iname, sweep_iname, sweep_lower_bound):
++ 
++ def _get_domain_with_iname_as_param(domain, iname):
++     dim_type = isl.dim_type
+++    domain = domain.to_set()
++ 
++     if domain.find_dim_by_name(dim_type.param, iname) >= 0:
++         return domain
