@@ -1,30 +1,33 @@
 From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] tangled-knot, tangled-bobbin, tangled-spindle: init at 1.20.2
-Date: Tue, 22 Dec 2026 14:03:46 +0000
-Message-ID: <605737.rc5018313293@nixpkgs.nixlore.dev>
-In-Reply-To: <605737.patch.1ac0ee1d3191@nixpkgs.nixlore.dev>
-References: <605737@nixpkgs.nixlore.dev> <605737.patch.1ac0ee1d3191@nixpkgs.nixlore.dev>
+Date: Tue, 22 Dec 2026 14:13:46 +0000
+Message-ID: <605737.rc5018465206@nixpkgs.nixlore.dev>
+In-Reply-To: <605737.patch.727aa556d46a@nixpkgs.nixlore.dev>
+References: <605737@nixpkgs.nixlore.dev> <605737.patch.727aa556d46a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#discussion_r5018313293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#discussion_r5018465206
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222140346.vJB41VJvnfAR7l__2gblSeqiUeCTXsHD8MYlsiprqZw@z>
+Message-ID: <20261222141346.hGczbCLPQr_sNeDPJuoQdI-ui76NN7_niNVYu88t-aI@z>
 
-> diff --git a/nixos/modules/services/misc/tangled-spindle.nix b/nixos/modules/services/misc/tangled-spindle.nix
-> @@ -0,0 +1,303 @@
+> diff --git a/pkgs/by-name/ta/tangled-knot/package.nix b/pkgs/by-name/ta/tangled-knot/package.nix
+> @@ -0,0 +1,83 @@
 > [...]
-> +    )}
-> +    ${lib.optionalString (cfg.environmentFile != null) ''
-> +      set -a
-> +      source ${lib.escapeShellArg cfg.environmentFile}
-> +      set +a
-> +    ''}
-> +    if [ "$(id -u)" = 0 ]; then
-> +      exec ${pkgs.util-linux}/bin/runuser -u ${lib.escapeShellArg cfg.user} -- ${lib.getExe cfg.package} "$@"
+> +
+> +  # Tests start servers on localhost
+> +  __darwinAllowLocalNetworking = true;
+> +
+> +  passthru = {
+> +    tests.nixos = nixosTests.tangled-knot;
+> +    updateScript = nix-update-script {
+> +      extraArgs = [ "--version-regex=v(\\d+\\.\\d+\\.\\d+)$" ];
 
 ```suggestion
-      exec ${lib.getExe' pkgs.util-linux "runuser"} -u ${lib.escapeShellArg cfg.user} -- ${lib.getExe cfg.package} "$@"
+      extraArgs = [
+         "--version-regex"
+         "v(\\d+\\.\\d+\\.\\d+)$"
+      ];
 ```
