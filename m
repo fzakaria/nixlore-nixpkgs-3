@@ -1,66 +1,57 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] petsc: 3.25.5 -> 3.26.2; bulk upgrade of petsc related packages
-Date: Tue, 22 Dec 2026 14:24:11 +0000
-Message-ID: <605994@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] python3Packages.loopy: fix compatibility with islpy 2026.2
+Date: Tue, 22 Dec 2026 14:24:12 +0000
+Message-ID: <605994.patch.36306a104a22@nixpkgs.nixlore.dev>
+In-Reply-To: <605994@nixpkgs.nixlore.dev>
+References: <605994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/36306a104a22bea4670ed5eea13f919848f8406b
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on #605993
-
-- `kahip`: `3.23` -> `3.33` ([changelog](https://github.com/KaHIP/KaHIP/releases/tag/v3.33))
-- `petsc`: `3.25.5` -> `3.26.2` ([changelog](https://petsc.org/release/changes/326/))
-- `slepc`: `3.25.2` -> `3.26.1` ([changelog](https://slepc.upv.es/release/documentation/changes.htm))
-- `python3Packages.fenics-ufl`: `2026.1.0` -> `2026.3.0` ([changelog](https://github.com/FEniCS/ufl/releases/tag/2026.3.0))
-- `python3Packages.fenics-basix`: `0.11.0` -> `0.12.0` ([changelog](https://github.com/FEniCS/basix/releases/tag/v0.12.0))
-- `python3Packages.fenics-ffcx`: `0.11.0` -> `0.12.0` ([changelog](https://github.com/FEniCS/ffcx/releases/tag/v0.12.0))
-- `dolfinx` / `python3Packages.fenics-dolfinx`: `0.11.0.post0` -> `0.12.0` ([changelog](https://github.com/FEniCS/dolfinx/releases/tag/v0.12.0))
-- `python3Packages.firedrake-rtree`: init at `2026.3.0` ([homepage](https://github.com/firedrakeproject/firedrake-rtree))
-- `python3Packages.petsctools`: `2026.0` -> `2026.1` ([changelog](https://github.com/firedrakeproject/petsctools/releases/tag/2026.1))
-- `python3Packages.pyadjoint-ad`: `2026.9.0` -> `2026.10.0` ([changelog](https://github.com/dolfin-adjoint/pyadjoint/releases/tag/2026.10.0))
-- `python3Packages.mpi-pytest`: `2025.7` -> `2026.0` ([changelog](https://github.com/firedrakeproject/mpi-pytest/releases/tag/2026.0))
-- `python3Packages.firedrake-ufl`: `2025.3.0` -> `2026.2.1` ([changelog](https://github.com/FEniCS/ufl/releases/tag/2026.2.1))
-- `python3Packages.firedrake-fiat`: `2026.4.0` -> `2026.10.1` ([changelog](https://github.com/firedrakeproject/fiat/releases/tag/2026.10.1))
-- `python3Packages.firedrake`: `2026.4.1` -> `2026.10.0` ([changelog](https://github.com/firedrakeproject/firedrake/releases/tag/2026.10.0))
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Link: https://github.com/inducer/loopy/commit/ff5e2e20277c4cc1bbe3f4e8dfb8fe7fac0750a7
+Link: https://github.com/firedrakeproject/firedrake/pull/5378
+Assisted-by: Antigravity (Gemini)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605994
-base-commit: 52a0d38fec627edf750ce49b23933ccc1c9dcd03
+ .../python-modules/loopy/default.nix           | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/pkgs/development/python-modules/loopy/default.nix b/pkgs/development/python-modules/loopy/default.nix
+index e8b93f150d03..49a7c814091a 100644
+--- a/pkgs/development/python-modules/loopy/default.nix
++++ b/pkgs/development/python-modules/loopy/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch2,
+   writableTmpDirAsHomeHook,
+ 
+   # build-system
+@@ -40,6 +41,23 @@ buildPythonPackage (finalAttrs: {
+     fetchSubmodules = true; # submodule at `loopy/target/c/compyte`
+   };
+ 
++  patches = [
++    # Fix compatibility with islpy >= 2026.2 (dropped implicit BasicSet -> Set downcasts)
++    (fetchpatch2 {
++      url = "https://github.com/inducer/loopy/commit/ff5e2e20277c4cc1bbe3f4e8dfb8fe7fac0750a7.patch?full_index=1";
++      excludes = [ "loopy/transform/iname.py" ];
++      hash = "sha256-38xcB7s5H01XBl0fUi69Gl+wDNbe5bdjm4kUNzQNtvw=";
++    })
++  ];
++
++  # Apply the remaining hunk from ff5e2e20277c4cc1bbe3f4e8dfb8fe7fac0750a7 to v2025.2
++  postPatch = ''
++    substituteInPlace loopy/transform/iname.py \
++      --replace-fail "aff_split_iname.lt_set(aligned_size)" "aff_split_iname.to_pw_aff().lt_set(aligned_size)" \
++      --replace-fail "box_dom <= dom" "box_dom <= dom.to_set()" \
++      --replace-fail "dom <= box_dom" "dom.to_set() <= box_dom"
++  '';
++
+   build-system = [ hatchling ];
+ 
+   nativeBuildInputs = [ writableTmpDirAsHomeHook ];
