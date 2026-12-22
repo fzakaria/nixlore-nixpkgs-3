@@ -1,21 +1,32 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/swap: Allow using fallocate for swapfiles
-Date: Tue, 22 Dec 2026 14:11:28 +0000
-Message-ID: <589996.rc5018430693@nixpkgs.nixlore.dev>
-In-Reply-To: <589996.patch.de6ae76cffbf@nixpkgs.nixlore.dev>
-References: <589996@nixpkgs.nixlore.dev> <589996.patch.de6ae76cffbf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tangled-knot, tangled-bobbin, tangled-spindle: init at 1.20.2
+Date: Tue, 22 Dec 2026 14:13:46 +0000
+Message-ID: <605737.rc5018465206@nixpkgs.nixlore.dev>
+In-Reply-To: <605737.patch.02335d4abc21@nixpkgs.nixlore.dev>
+References: <605737@nixpkgs.nixlore.dev> <605737.patch.02335d4abc21@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589996#discussion_r5018430693
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#discussion_r5018465206
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/swap-file-fallocate.nix b/nixos/tests/swap-file-fallocate.nix
+> diff --git a/pkgs/by-name/ta/tangled-knot/package.nix b/pkgs/by-name/ta/tangled-knot/package.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +
+> +  # Tests start servers on localhost
+> +  __darwinAllowLocalNetworking = true;
+> +
+> +  passthru = {
+> +    tests.nixos = nixosTests.tangled-knot;
+> +    updateScript = nix-update-script {
+> +      extraArgs = [ "--version-regex=v(\\d+\\.\\d+\\.\\d+)$" ];
 
-FWIW this test would pass even with `dd` because the test doesn't really prove that fallocate was used. From the top of my head I'd suggest something like:
-
-```
-machine.succeed("journalctl -b -u mkswap-var-swapfile.service | grep 'using fallocate'")
+```suggestion
+      extraArgs = [
+         "--version-regex"
+         "v(\\d+\\.\\d+\\.\\d+)$"
+      ];
 ```
