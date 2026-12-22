@@ -1,16 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kivikakk" <kivikakk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] linux_7_4: init at 7.4
-Date: Mon, 21 Dec 2026 13:18:49 +0000
-Message-ID: <605431.c7913339218@nixpkgs.nixlore.dev>
-In-Reply-To: <605431@nixpkgs.nixlore.dev>
-References: <605431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comrak: 1.3.0 -> 1.4.0
+Date: Tue, 22 Dec 2026 05:48:45 +0000
+Message-ID: <604625.r6453813253@nixpkgs.nixlore.dev>
+In-Reply-To: <604625@nixpkgs.nixlore.dev>
+References: <604625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605431#issuecomment-7913339218
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604625#pullrequestreview-6453813253
+X-GitHub-Login: kivikakk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221131849.KuthMd8KaQOSL3drxf8VoLRsWWW1L326HocqoOrfmv8@z>
 
-Drafting until `iso_minimal` eval gets fixed.
+Approved.
+
+Reviewed-by: kivikakk <kivikakk@users.noreply.github.com>
