@@ -1,17 +1,27 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "assembledev" <assembledev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: 262.2 -> 263
-Date: Tue, 22 Dec 2026 21:00:36 +0000
-Message-ID: <594575.rc5023851024@nixpkgs.nixlore.dev>
-In-Reply-To: <594575.rc4887318557@nixpkgs.nixlore.dev>
-References: <594575@nixpkgs.nixlore.dev> <594575.rc4887318557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kde-thumbnailer-apk: init at 2.0
+Date: Tue, 22 Dec 2026 21:00:43 +0000
+Message-ID: <603413.rc5023852368@nixpkgs.nixlore.dev>
+In-Reply-To: <603413.patch.659952712d35@nixpkgs.nixlore.dev>
+References: <603413@nixpkgs.nixlore.dev> <603413.patch.659952712d35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594575#discussion_r5023851024
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603413#discussion_r5023852368
+X-GitHub-Login: assembledev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> diff --git a/pkgs/by-name/kd/kde-thumbnailer-apk/package.nix b/pkgs/by-name/kd/kde-thumbnailer-apk/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +
+> +  __structuredAttrs = true;
+> +  strictDeps = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "z3ntu";
+> +    repo = "kde-thumbnailer-apk";
+> +    rev = "v${version}";
 
-oopsie, I'll push the changes for 263 soon.
+You're fetching by tag, I'd use `tag = `.
