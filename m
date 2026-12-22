@@ -1,36 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] screen: 5.0.3 -> 5.0.4
-Date: Tue, 22 Dec 2026 12:50:11 +0000
-Message-ID: <605975.patch.0c1a1263bb7a@nixpkgs.nixlore.dev>
-In-Reply-To: <605975@nixpkgs.nixlore.dev>
-References: <605975@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] labymod-launcher: 3.2.4 -> 3.2.5
+Date: Tue, 22 Dec 2026 12:50:04 +0000
+Message-ID: <605974.patch.026e70571453@nixpkgs.nixlore.dev>
+In-Reply-To: <605974@nixpkgs.nixlore.dev>
+References: <605974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605975/commits/0c1a1263bb7a4c8125545ccaea573cf8b96b6864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605974/commits/026e70571453d6147d2a2dff5263296f3b48bfc0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222125004.bRDK07Dzd95B57kyjTVMgnUf64eBEUArW9HGYz9sTfE@z>
 
 ---
- pkgs/by-name/sc/screen/package.nix | 4 ++--
+ pkgs/by-name/la/labymod-launcher/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sc/screen/package.nix b/pkgs/by-name/sc/screen/package.nix
-index 490e7c798a5b..2a0e4f4d8f03 100644
---- a/pkgs/by-name/sc/screen/package.nix
-+++ b/pkgs/by-name/sc/screen/package.nix
-@@ -12,11 +12,11 @@
+diff --git a/pkgs/by-name/la/labymod-launcher/package.nix b/pkgs/by-name/la/labymod-launcher/package.nix
+index f4d03b178b41..8358ef9ae0b4 100644
+--- a/pkgs/by-name/la/labymod-launcher/package.nix
++++ b/pkgs/by-name/la/labymod-launcher/package.nix
+@@ -6,11 +6,11 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "screen";
--  version = "5.0.3";
-+  version = "5.0.4";
- 
+ appimageTools.wrapType2 (finalAttrs: {
+   pname = "labymod-launcher";
+-  version = "3.2.4";
++  version = "3.2.5";
    src = fetchurl {
-     url = "mirror://gnu/screen/screen-${finalAttrs.version}.tar.gz";
--    hash = "sha256-lByY/+zcpL/0u9HNbwj70YlnNTr/xGUhBAqZna+9OaI=";
-+    hash = "sha256-ir1GXyDn9eDrUGVXv9uPnepBFmejRAOq0gtjkccYqiE=";
+     name = "labymod-launcher";
+     url = "https://releases.r2.labymod.net/launcher/stable/linux/x64/LabyMod%20Launcher-${finalAttrs.version}-x86_64.AppImage";
+-    hash = "sha256-u7OPjCiDx3VxhsauNvzWLXAb5oLrl2bRKWS4g2GJJ+U=";
++    hash = "sha256-KR1rwJdv6UBIvPZbOos1XF05bE/Av6AG9zXePcRPr2c=";
    };
  
-   configureFlags = [
+   extraInstallCommands = ''
