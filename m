@@ -1,34 +1,32 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] navidrome-unwrapped: 0.65.0 -> 0.66.0
-Date: Tue, 22 Dec 2026 23:11:53 +0000
-Message-ID: <606195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop cything
+Date: Tue, 22 Dec 2026 23:26:03 +0000
+Message-ID: <606203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606195
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606203
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222231153.Cg2oJHZf5g4rQ4VNyAYbivkjFsg8IgfHNHsRdMLQ2aE@z>
 
-Update Navidrome to v0.66.0
+No [comments](https://github.com/NixOS/nixpkgs/issues?q=commenter%3Acything) since 2025 despite 28 [review requests](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+created%3A%3E%3D2026-01-01+user-review-requested%3Acything). Dropping per [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/774b39e462b8b36b3722af83f2e13c6e491d7215/maintainers/README.md#losing-maintainer-status).
 
-[Changelog](https://github.com/navidrome/navidrome/releases/tag/v0.66.0)
-Diff: [https://github.com/navidrome/navidrome/compare/v0.65.0...v0.66.0](https://github.com/navidrome/navidrome/compare/v0.65.0...v0.66.0)
+@cything if you object to being dropped please respond saying so within a week. Even if you don't make it, you are of course welcome back whenever you would like!
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -51,5 +49,5 @@ Diff: [https://github.com/navidrome/navidrome/compare/v0.65.0...v0.66.0](https:/
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606195
+GitHub: https://github.com/NixOS/nixpkgs/pull/606203
 base-commit: 0718ff806beb5b7fe52bc8cafabd68d4bd1e2569
