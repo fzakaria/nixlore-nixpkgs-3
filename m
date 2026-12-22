@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "RumBugen" <RumBugen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsync2: move libgcrypt to propagatedBuildInputs
-Date: Tue, 22 Dec 2026 12:44:24 +0000
-Message-ID: <604337.merged.1797943464@nixpkgs.nixlore.dev>
-In-Reply-To: <604337@nixpkgs.nixlore.dev>
-References: <604337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecs-agent: 1.108.3 -> 1.108.4
+Date: Tue, 22 Dec 2026 12:44:27 +0000
+Message-ID: <605716.r6460089584@nixpkgs.nixlore.dev>
+In-Reply-To: <605716@nixpkgs.nixlore.dev>
+References: <605716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604337
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605716#pullrequestreview-6460089584
+X-GitHub-Login: RumBugen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c9b81251c4a83e4a1a17f1597b4e3264ec5e57a.
+Approved.
+
+Reviewed-by: RumBugen <RumBugen@users.noreply.github.com>
