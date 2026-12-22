@@ -1,18 +1,19 @@
-From: "wrench-exile-legacy" <wrench-exile-legacy@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ente-desktop: 1.7.27 -> 2.0.0
-Date: Tue, 22 Dec 2026 14:54:57 +0000
-Message-ID: <605720.r6461911794@nixpkgs.nixlore.dev>
-In-Reply-To: <605720@nixpkgs.nixlore.dev>
-References: <605720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-migrate: 1.1.0 -> 1.2.0
+Date: Tue, 22 Dec 2026 15:54:33 +0000
+Message-ID: <605563.r6463434445@nixpkgs.nixlore.dev>
+In-Reply-To: <605563@nixpkgs.nixlore.dev>
+References: <605563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605720#pullrequestreview-6461911794
-X-GitHub-Login: wrench-exile-legacy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605563#pullrequestreview-6463434445
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222145457.fNIR_IXrc0rqoMbbWTrFOxUQRuVTNf1-Rlhmon_BzZk@z>
 
-Changes requested.
+Approved.
 
-Just some minor changes, otherwise good job!
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: debtquity <debtquity@users.noreply.github.com>
