@@ -1,44 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lakectl: 1.88.0 -> 1.89.0
-Date: Tue, 22 Dec 2026 06:25:03 +0000
-Message-ID: <605870.patch.f55b022ddb4d@nixpkgs.nixlore.dev>
-In-Reply-To: <605870@nixpkgs.nixlore.dev>
-References: <605870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] fishMinimal: drop in favour of `fish.minimal`
+Date: Tue, 22 Dec 2026 06:27:58 +0000
+Message-ID: <605871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605870/commits/f55b022ddb4dcae0898c3a6bb112b5d500af6a32
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605871
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/lakectl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/la/lakectl/package.nix b/pkgs/by-name/la/lakectl/package.nix
-index ea66ab02b447..428f2776946c 100644
---- a/pkgs/by-name/la/lakectl/package.nix
-+++ b/pkgs/by-name/la/lakectl/package.nix
-@@ -7,18 +7,18 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "lakectl";
--  version = "1.88.0";
-+  version = "1.89.0";
- 
-   src = fetchFromGitHub {
-     owner = "treeverse";
-     repo = "lakeFS";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QB52EKQyyRrL2oPh7KH5E+GiFvLgULSOZ8lgYvGRXyc=";
-+    hash = "sha256-89adANP7C6OnvTUD5kJUy1PsF1o3xS11Q9PeLXdGR2Y=";
-   };
- 
-   subPackages = [ "cmd/lakectl" ];
-   proxyVendor = true;
--  vendorHash = "sha256-onaErYy7TrHmVPbN7TzntS7UZD1HSylHOAWjrf9B2UI=";
-+  vendorHash = "sha256-0O/qynVfUvLZAyRrTnr2E4BUECKlWfsDN1d31/MfgEY=";
- 
-   ldflags = [
-     "-s"
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605871
+base-commit: 5b522cedffe30779e54af0f05566d56ae77846eb
