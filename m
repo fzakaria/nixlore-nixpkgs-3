@@ -1,109 +1,44 @@
 From: "Cursor Agent" <cursoragent@cursor.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/19] python3Packages.firedrake-rtree: init at 2026.3.0
-Date: Tue, 22 Dec 2026 14:24:23 +0000
-Message-ID: <605994.patch.c09a32335b16@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/19] python3Packages.petsctools: 2026.0 -> 2026.1
+Date: Tue, 22 Dec 2026 14:24:24 +0000
+Message-ID: <605994.patch.5b4d91646049@nixpkgs.nixlore.dev>
 In-Reply-To: <605994@nixpkgs.nixlore.dev>
 References: <605994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/c09a32335b16c554c9e58f61120a467aa99ea9ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/5b4d9164604909c12878b27e710351d1c3bff998
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222142423.zt9_bEGTrkej8dpgJQrtbBX32tALpXdcLnjnRZo16fM@z>
+Message-ID: <20261222142424.yuFk-w-I_5sMgtKUd21fKqfjJ06s3Qv_dziSODWK0u8@z>
 
-Homepage: https://github.com/firedrakeproject/firedrake-rtree
+Diff: https://github.com/firedrakeproject/petsctools/compare/2026.0...2026.1
+Changelog: https://github.com/firedrakeproject/petsctools/releases/tag/2026.1
 Assisted-by: Antigravity (Gemini 4 Neon)
 Co-authored-by: qbisicwate <qbisicwate@gmail.com>
 ---
- .../firedrake-rtree/default.nix               | 66 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 68 insertions(+)
- create mode 100644 pkgs/development/python-modules/firedrake-rtree/default.nix
+ pkgs/development/python-modules/petsctools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/firedrake-rtree/default.nix b/pkgs/development/python-modules/firedrake-rtree/default.nix
-new file mode 100644
-index 000000000000..0606ebd5254a
---- /dev/null
-+++ b/pkgs/development/python-modules/firedrake-rtree/default.nix
-@@ -0,0 +1,66 @@
-+{
-+  lib,
-+  stdenv,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  cargo,
-+  rustc,
-+  rustPlatform,
-+  cffi,
-+  libiconv,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "firedrake-rtree";
-+  version = "2026.3.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "firedrakeproject";
-+    repo = "firedrake-rtree";
-+    tag = finalAttrs.version;
-+    hash = "sha256-kJHErl+hx4hSJ0RiEsp+7DU8WdaSNyPoHUfeMExUCTE=";
-+  };
-+
-+  # Avoid top-level site-packages collisions with LICENSE and README.md
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'format = ["sdist", "wheel"]' 'format = ["sdist"]'
-+  '';
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-cnYHSiB3mNWPm/+ASlU2Htz9g3YT1INM3ecjyjo1E8s=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cargo
-+    rustc
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+  ];
-+
-+  build-system = [
-+    cffi
-+  ];
-+
-+  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-+    libiconv
-+  ];
-+
-+  dependencies = [
-+    cffi
-+  ];
-+
-+  pythonImportsCheck = [
-+    "firedrake_rtree"
-+  ];
-+
-+  meta = {
-+    description = "C API for spatial indexing using interval trees and R-trees";
-+    homepage = "https://github.com/firedrakeproject/firedrake-rtree";
-+    changelog = "https://github.com/firedrakeproject/firedrake-rtree/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ qbisi ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 093585a6c842..b46cfa7657c5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6315,6 +6315,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/petsctools/default.nix b/pkgs/development/python-modules/petsctools/default.nix
+index aa6fd9d2c689..c873fd59c73f 100644
+--- a/pkgs/development/python-modules/petsctools/default.nix
++++ b/pkgs/development/python-modules/petsctools/default.nix
+@@ -11,14 +11,14 @@
  
-   firedrake-fiat = callPackage ../development/python-modules/firedrake-fiat { };
+ buildPythonPackage (finalAttrs: {
+   pname = "petsctools";
+-  version = "2026.0";
++  version = "2026.1";
+   pyproject = true;
  
-+  firedrake-rtree = callPackage ../development/python-modules/firedrake-rtree { };
-+
-   firedrake-ufl = callPackage ../development/python-modules/firedrake-ufl { };
+   src = fetchFromGitHub {
+     owner = "firedrakeproject";
+     repo = "petsctools";
+     tag = finalAttrs.version;
+-    hash = "sha256-IMDPjhyehOkyifSJ7nOJQbZu21w6Xyyz9fv/WLDpEgQ=";
++    hash = "sha256-XfovdSahXTPRk22w+falRg+7Z+3hqb3Hd8Jsx9zxf/I=";
+   };
  
-   fireflyalgorithm = callPackage ../development/python-modules/fireflyalgorithm { };
+   build-system = [
