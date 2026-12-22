@@ -1,56 +1,39 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] openvino: 2026.4.0 -> 2026.5.1
-Date: Tue, 17 Nov 2026 05:02:31 +0000
-Message-ID: <589326@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.pymongo: 4.19.0 -> 4.20.3
+Date: Tue, 22 Dec 2026 20:02:22 +0000
+Message-ID: <606098.patch.9981a1e1327e@nixpkgs.nixlore.dev>
+In-Reply-To: <606098@nixpkgs.nixlore.dev>
+References: <606098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589326
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606098/commits/9981a1e1327e9cfa0e7a493aeb2c6407370722e7
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261117050231.Z8IxuCcVGHJpqdWiis4c_4N6RdtgpeQm0QuUSOWvCQE@z>
-
-Diff: https://github.com/openvinotoolkit/openvino/compare/2026.4.0...2026.5.1
-
-Changelog: https://github.com/openvinotoolkit/openvino/releases/tag/2026.5.1
-
-closes https://github.com/NixOS/nixpkgs/pull/564046
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589326
-base-commit: 3bb271e809cb6ae0a56935dcc451c1c234cdd4a7
+ pkgs/development/python-modules/pymongo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pymongo/default.nix b/pkgs/development/python-modules/pymongo/default.nix
+index 99dbffa4c6bd..872a09db9dfa 100644
+--- a/pkgs/development/python-modules/pymongo/default.nix
++++ b/pkgs/development/python-modules/pymongo/default.nix
+@@ -18,14 +18,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pymongo";
+-  version = "4.19.0";
++  version = "4.20.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "mongodb";
+     repo = "mongo-python-driver";
+     tag = finalAttrs.version;
+-    hash = "sha256-erWtO+2/lNUgAkvcXzZ7vhtdrMGyrKad0wk0TQZ8I74=";
++    hash = "sha256-fttOJrCCawkGTMFujNxW/Jf5kUcCGUMHcUVBpneg9L4=";
+   };
+ 
+   build-system = [
