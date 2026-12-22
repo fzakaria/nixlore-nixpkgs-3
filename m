@@ -1,15 +1,33 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidStudioPackages.beta: 2026.2.3.5 -> 2026.3.1.7
-Date: Tue, 22 Dec 2026 05:36:04 +0000
-Message-ID: <605752.merged.1797917764@nixpkgs.nixlore.dev>
-In-Reply-To: <605752@nixpkgs.nixlore.dev>
-References: <605752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: bake T3 Connect public identifiers into the web client
+Date: Tue, 22 Dec 2026 05:26:36 +0000
+Message-ID: <555921.rc5012141091@nixpkgs.nixlore.dev>
+In-Reply-To: <555921.patch.2ed1bb01a922@nixpkgs.nixlore.dev>
+References: <555921@nixpkgs.nixlore.dev> <555921.patch.2ed1bb01a922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605752
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555921#discussion_r5012141091
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 675c1ca0a22dd3f2b174bbfdef49e7a88a177dd7.
+> diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package.nix
+> @@ -96,6 +98,15 @@ let
+> [...]
+> +    ++ lib.optionals stdenv.hostPlatform.isLinux [
+> +      "--prefix"
+> +      "PATH"
+> +      ":"
+> +      (lib.makeBinPath [
+> +        desktop-file-utils
+> +        xdg-utils
+> +      ])
+
+`desktop-file-utils` seems unnecessary since we use shared Electron and upstream skips `update-desktop-database` when `!environment.isPackaged`
+
+```suggestion
+      (lib.makeBinPath [
+        xdg-utils
+      ])
+```
