@@ -1,108 +1,78 @@
 From: "Cursor Agent" <cursoragent@cursor.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/18] dolfinx: 0.11.0.post0 -> 0.12.0
-Date: Tue, 22 Dec 2026 14:24:21 +0000
-Message-ID: <605994.patch.15848b099dab@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/18] python3Packages.fenics-dolfinx: update for dolfinx 0.12.0
+Date: Tue, 22 Dec 2026 14:24:22 +0000
+Message-ID: <605994.patch.b7fc42a98d5e@nixpkgs.nixlore.dev>
 In-Reply-To: <605994@nixpkgs.nixlore.dev>
 References: <605994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/15848b099dab4ea6bfdf626671ba91b364123017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/b7fc42a98d5e1288f6bc6c939d11783d71fe9b19
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depend on the C++ basix and ufcx packages instead of the Python modules.
+Drop the fenics-ufl relaxation, add the new test dependencies, and use a
+consistent mpi4py build input.
 
-Diff: https://github.com/FEniCS/dolfinx/compare/v0.11.0.post0...v0.12.0
-Changelog: https://github.com/FEniCS/dolfinx/releases/tag/v0.12.0
-Assisted-by: Antigravity (Gemini 4 Neon)
 Co-authored-by: qbisicwate <qbisicwate@gmail.com>
 ---
- pkgs/by-name/do/dolfinx/package.nix | 34 +++++++++++++++++++----------
- 1 file changed, 23 insertions(+), 11 deletions(-)
+ .../python-modules/fenics-dolfinx/default.nix        | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/do/dolfinx/package.nix b/pkgs/by-name/do/dolfinx/package.nix
-index 402f9b7aa820..84b9584f339f 100644
---- a/pkgs/by-name/do/dolfinx/package.nix
-+++ b/pkgs/by-name/do/dolfinx/package.nix
-@@ -11,8 +11,10 @@
-   slepc,
-   kahip,
-   adios2,
--  python3Packages,
-+  basix,
-+  ufcx,
-   catch2_3,
-+  testers,
-   withParmetis ? false,
- }:
- let
-@@ -25,14 +27,14 @@ let
+diff --git a/pkgs/development/python-modules/fenics-dolfinx/default.nix b/pkgs/development/python-modules/fenics-dolfinx/default.nix
+index 9788809e6039..c193f98eb6ef 100644
+--- a/pkgs/development/python-modules/fenics-dolfinx/default.nix
++++ b/pkgs/development/python-modules/fenics-dolfinx/default.nix
+@@ -30,6 +30,8 @@
+   # nativeCheckInputs
+   scipy,
+   matplotlib,
++  networkx,
++  packaging,
+   pytestCheckHook,
+   writableTmpDirAsHomeHook,
+   mpiCheckPhaseHook,
+@@ -51,6 +53,7 @@ let
+       dolfinx = final.callPackage dolfinx.override { inherit withParmetis; };
+     }
    );
++  mpi4py' = mpi4py.override { inherit (fenicsPackages) mpi; };
  in
- stdenv.mkDerivation (finalAttrs: {
--  version = "0.11.0.post0";
-+  version = "0.12.0";
-   pname = "dolfinx";
+ buildPythonPackage (finalAttrs: {
+   inherit (dolfinx)
+@@ -60,10 +63,6 @@ buildPythonPackage (finalAttrs: {
+   pname = "fenics-dolfinx";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "fenics";
-     repo = "dolfinx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-brmU6AA7lN4TyHjHcg4mHUIj/OvJ16pfspEN95M4oOE=";
-+    hash = "sha256-sjC7JCLwI4iIbanlGU/DZpO1fDDdx9YZTBm0i+Hw9kU=";
-   };
+-  pythonRelaxDeps = [
+-    "fenics-ufl"
+-  ];
+-
+   preConfigure = ''
+     cd python
+   '';
+@@ -73,6 +72,7 @@ buildPythonPackage (finalAttrs: {
+   build-system = [
+     scikit-build-core
+     nanobind
++    mpi4py'
+   ];
  
    nativeBuildInputs = [
-@@ -54,25 +56,34 @@ stdenv.mkDerivation (finalAttrs: {
-     dolfinxPackages.hdf5
-     dolfinxPackages.slepc
-     dolfinxPackages.adios2
--    python3Packages.fenics-basix
--    python3Packages.fenics-ffcx
-+    basix
-+    ufcx
+@@ -96,12 +96,14 @@ buildPythonPackage (finalAttrs: {
+     fenicsPackages.slepc
+     fenicsPackages.adios2
+     fenicsPackages.kahip
+-    (mpi4py.override { inherit (fenicsPackages) mpi; })
++    mpi4py'
    ];
  
-   cmakeDir = "../cpp";
- 
-   cmakeFlags = [
--    (lib.cmakeBool "DOLFINX_ENABLE_ADIOS2" true)
--    (lib.cmakeBool "DOLFINX_ENABLE_PETSC" true)
--    (lib.cmakeBool "DOLFIN_ENABLE_PARMETIS" withParmetis)
--    (lib.cmakeBool "DOLFINX_ENABLE_SCOTCH" true)
--    (lib.cmakeBool "DOLFINX_ENABLE_SLEPC" true)
--    (lib.cmakeBool "DOLFINX_ENABLE_KAHIP" true)
-+    (lib.cmakeFeature "DOLFINX_ENABLE_ADIOS2" "ON")
-+    # Find the installed C++ Basix instead of the Python module's directory.
-+    (lib.cmakeBool "DOLFINX_BASIX_PYTHON" false)
-+    (lib.cmakeBool "DOLFINX_UFCX_PYTHON" false)
-+    (lib.cmakeFeature "DOLFINX_ENABLE_HDF5" "ON")
-+    (lib.cmakeFeature "DOLFINX_ENABLE_PETSC" "ON")
-+    (lib.cmakeFeature "DOLFINX_ENABLE_PARMETIS" (if withParmetis then "ON" else "OFF"))
-+    (lib.cmakeFeature "DOLFINX_ENABLE_SCOTCH" "ON")
-+    (lib.cmakeFeature "DOLFINX_ENABLE_SLEPC" "ON")
-+    (lib.cmakeFeature "DOLFINX_ENABLE_KAHIP" "ON")
-+    # FindSuperLU_DIST requires SuperLU_DIST >= 9.4.0 built with HAVE_PARMETIS (unfree)
-+    (lib.cmakeFeature "DOLFINX_ENABLE_SUPERLU_DIST" "OFF")
-     (lib.cmakeFeature "CMAKE_INSTALL_BINDIR" "bin")
-     (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
-     (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
-   ];
- 
-   passthru.tests = {
-+    pkg-config = testers.hasPkgConfigModules {
-+      package = finalAttrs.finalPackage;
-+    };
-     unittests = stdenv.mkDerivation {
-       pname = "${finalAttrs.pname}-unittests";
-       inherit (finalAttrs) version src;
-@@ -106,6 +117,7 @@ stdenv.mkDerivation (finalAttrs: {
-       lgpl3Plus
-     ];
-     platforms = lib.platforms.unix;
-+    pkgConfigModules = [ "dolfinx" ];
-     maintainers = with lib.maintainers; [ qbisi ];
-   };
- })
+   nativeCheckInputs = [
+     scipy
+     matplotlib
++    networkx
++    packaging
+     pytestCheckHook
+     writableTmpDirAsHomeHook
+     mpiCheckPhaseHook
