@@ -1,104 +1,53 @@
-From: "paya" <mail@paya.dev>
+From: "0xf4z" <0xf4z@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dictator: init at 5055
-Date: Tue, 22 Dec 2026 07:30:45 +0000
-Message-ID: <605890.patch.e1c667259ed4@nixpkgs.nixlore.dev>
-In-Reply-To: <605890@nixpkgs.nixlore.dev>
-References: <605890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] floci-cli: init at 1.1.3
+Date: Tue, 22 Dec 2026 07:32:17 +0000
+Message-ID: <605891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605890/commits/e1c667259ed476ab8717ab948473c67ba8317ad6
-X-GitHub-Login: payaops
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605891
+X-GitHub-Login: 0xf4z
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-6)
-Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
----
- pkgs/by-name/di/dictator/package.nix | 77 ++++++++++++++++++++++++++++
- 1 file changed, 77 insertions(+)
- create mode 100644 pkgs/by-name/di/dictator/package.nix
+https://github.com/floci-io/floci-cli
 
-diff --git a/pkgs/by-name/di/dictator/package.nix b/pkgs/by-name/di/dictator/package.nix
-new file mode 100644
-index 000000000000..d253b3dfd87c
---- /dev/null
-+++ b/pkgs/by-name/di/dictator/package.nix
-@@ -0,0 +1,77 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  undmg,
-+  versionCheckHook,
-+  writeShellScript,
-+  re-plistbuddy,
-+  writeShellApplication,
-+  curl,
-+  cacert,
-+  common-updater-scripts,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "dictator";
-+  # CFBundleVersion; the marketing version stays at "1.0" between builds
-+  version = "5055";
-+
-+  src = fetchurl {
-+    url = "https://osx.telegram.org/updates/Dictator-${finalAttrs.version}.dmg";
-+    hash = "sha256-0Kc94WXQlLdsGVPaxzkGlDnaXi9rVdWmoCqtJHV9HOc=";
-+  };
-+
-+  sourceRoot = ".";
-+
-+  nativeBuildInputs = [ undmg ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/Applications $out/bin
-+    cp -R Dictator.app $out/Applications
-+    ln -s $out/Applications/Dictator.app/Contents/Helpers/dictator $out/bin/dictator
-+
-+    runHook postInstall
-+  '';
-+
-+  # Modifying the bundle would invalidate its signature, which Telegram checks
-+  dontFixup = true;
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgram = writeShellScript "version-check" ''
-+    ${lib.getExe' re-plistbuddy "PlistBuddy"} -c "Print :CFBundleVersion" "$1"
-+  '';
-+  versionCheckProgramArg = [ "${placeholder "out"}/Applications/Dictator.app/Contents/Info.plist" ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = lib.getExe (writeShellApplication {
-+    name = "dictator-update-script";
-+    runtimeInputs = [
-+      curl
-+      cacert
-+      undmg
-+      re-plistbuddy
-+      common-updater-scripts
-+    ];
-+    text = ''
-+      tmp=$(mktemp -d)
-+      trap 'rm -rf "$tmp"' EXIT
-+      curl -fsSL https://osx.telegram.org/updates/Dictator.dmg -o "$tmp/Dictator.dmg"
-+      (cd "$tmp" && undmg Dictator.dmg)
-+      version=$(PlistBuddy -c "Print :CFBundleVersion" "$tmp/Dictator.app/Contents/Info.plist")
-+      update-source-version dictator "$version"
-+    '';
-+  });
-+
-+  meta = {
-+    description = "AI agent for Telegram for macOS that runs in an isolated Linux VM";
-+    homepage = "https://github.com/TelegramMessenger/Dictator";
-+    license = lib.licenses.mit;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    maintainers = with lib.maintainers; [ payaops ];
-+    mainProgram = "dictator";
-+    platforms = [ "aarch64-darwin" ];
-+  };
-+})
+floci-cli is the official command-line interface for the Floci local cloud emulators.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605891
+base-commit: 2d2d8558e125775a4859e3f4cd1a2d88d49bfdb5
