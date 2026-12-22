@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/selfoss: provide application password from file
-Date: Tue, 22 Dec 2026 19:23:28 +0000
-Message-ID: <606079.r6466946866@nixpkgs.nixlore.dev>
-In-Reply-To: <606079@nixpkgs.nixlore.dev>
-References: <606079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/throne: allow resolve1.set-dns-over-tls action
+Date: Tue, 22 Dec 2026 19:23:41 +0000
+Message-ID: <606028.c7964509133@nixpkgs.nixlore.dev>
+In-Reply-To: <606028@nixpkgs.nixlore.dev>
+References: <606028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606079#pullrequestreview-6466946866
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606028#issuecomment-7964509133
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Duplicate of https://github.com/NixOS/nixpkgs/pull/599039 (which I will merge shortly)
