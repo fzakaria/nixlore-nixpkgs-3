@@ -1,60 +1,52 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/71] ocamlPackages.ocaml_expat: enable structuredAttrs, use finalAttrs, --replace-fail
-Date: Tue, 22 Dec 2026 14:04:36 +0000
-Message-ID: <605990.patch.f889b3d27056@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/71] ocamlPackages.ocaml_libvirt: enable structuredAttrs, use finalAttrs
+Date: Tue, 22 Dec 2026 14:04:37 +0000
+Message-ID: <605990.patch.43f5d9c8bc09@nixpkgs.nixlore.dev>
 In-Reply-To: <605990@nixpkgs.nixlore.dev>
 References: <605990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/f889b3d27056cd41157abbdb4a4044414d329ab7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/43f5d9c8bc09ad7dda48f7b01a44f0977a4e01b6
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/expat/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/development/ocaml-modules/ocaml-libvirt/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/expat/default.nix b/pkgs/development/ocaml-modules/expat/default.nix
-index 50cc3fc9a0b3..99fd833e37eb 100644
---- a/pkgs/development/ocaml-modules/expat/default.nix
-+++ b/pkgs/development/ocaml-modules/expat/default.nix
-@@ -8,19 +8,19 @@
-   ounit,
+diff --git a/pkgs/development/ocaml-modules/ocaml-libvirt/default.nix b/pkgs/development/ocaml-modules/ocaml-libvirt/default.nix
+index 018acd1ed20d..11a30817f256 100644
+--- a/pkgs/development/ocaml-modules/ocaml-libvirt/default.nix
++++ b/pkgs/development/ocaml-modules/ocaml-libvirt/default.nix
+@@ -10,14 +10,14 @@
+   perl,
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "ocaml${ocaml.version}-expat";
-   version = "1.3.0";
+   pname = "ocaml-libvirt";
+   version = "0.6.1.5";
  
-   src = fetchFromGitHub {
-     owner = "whitequark";
-     repo = "ocaml-expat";
+   src = fetchFromGitLab {
+     owner = "libvirt";
+     repo = "libvirt-ocaml";
 -    tag = "v${version}";
 +    tag = "v${finalAttrs.version}";
-     hash = "sha256-eDA6MUcztaI+fpunWBdanNnPo9Y5gvbj/ViVcxYYEBg=";
+     hash = "sha256-U7j/SpHeL/GwdmUp20XqFyKtz0JcfMRfx56caWdt83Y=";
    };
  
-   prePatch = ''
--    substituteInPlace Makefile --replace "gcc" "\$(CC)"
-+    substituteInPlace Makefile --replace-fail "gcc" "\$(CC)"
+@@ -44,6 +44,8 @@ stdenv.mkDerivation rec {
+     mkdir -p $OCAMLFIND_DESTDIR/stublibs
    '';
- 
-   nativeBuildInputs = [
-@@ -37,12 +37,14 @@ stdenv.mkDerivation rec {
- 
-   createFindlibDestdir = true;
  
 +  __structuredAttrs = true;
 +
    meta = {
-     description = "OCaml wrapper for the Expat XML parsing library";
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.vbgl ];
--    inherit (src.meta) homepage;
-+    inherit (finalAttrs.src.meta) homepage;
+     description = "OCaml bindings for libvirt";
+     homepage = "https://libvirt.org/ocaml/";
+@@ -52,4 +54,4 @@ stdenv.mkDerivation rec {
      inherit (ocaml.meta) platforms;
      broken = !(lib.versionAtLeast ocaml.version "4.02");
    };
