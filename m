@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] codediff-watcher: 0.38.0 -> 0.52.0
-Date: Tue, 22 Dec 2026 02:51:33 +0000
-Message-ID: <605767.c7934919087@nixpkgs.nixlore.dev>
-In-Reply-To: <605767@nixpkgs.nixlore.dev>
-References: <605767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] acli: 1.3.41-stable -> 1.3.42-stable
+Date: Tue, 22 Dec 2026 02:51:34 +0000
+Message-ID: <605768.c7934919480@nixpkgs.nixlore.dev>
+In-Reply-To: <605768@nixpkgs.nixlore.dev>
+References: <605768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605767#issuecomment-7934919087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605768#issuecomment-7934919480
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
