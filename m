@@ -1,15 +1,19 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "mjm" <mjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thaw: 2.1.0 -> 3.0.1, thaw_2: retain for macOS 26
-Date: Tue, 22 Dec 2026 16:18:18 +0000
-Message-ID: <603225.merged.1797956298@nixpkgs.nixlore.dev>
-In-Reply-To: <603225@nixpkgs.nixlore.dev>
-References: <603225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] entangled: 2.4.3 -> 2.10.0 + updated dependencies
+Date: Tue, 22 Dec 2026 16:19:23 +0000
+Message-ID: <605776.r6463872200@nixpkgs.nixlore.dev>
+In-Reply-To: <605776@nixpkgs.nixlore.dev>
+References: <605776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603225
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605776#pullrequestreview-6463872200
+X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e58f2ea3f3b50a57c3c9eb6948826c3007ee82d5.
+Approved.
+
+Looks good to me! I had opened #601583 to update to what was current at the time, and your PR seems to make the same changes plus a bit more.
+
+Reviewed-by: mjm <mjm@users.noreply.github.com>
