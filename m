@@ -1,18 +1,24 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grimmory: put kepubify and ffprobe on PATH
-Date: Tue, 22 Dec 2026 20:55:03 +0000
-Message-ID: <606093.c7967337911@nixpkgs.nixlore.dev>
-In-Reply-To: <606093@nixpkgs.nixlore.dev>
-References: <606093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] qui: run web checks
+Date: Tue, 22 Dec 2026 20:56:04 +0000
+Message-ID: <606138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606093#issuecomment-7967337911
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606138
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222205503.P7FyqdRqJp4U0nGH1hfDlhon9ftqz1adcjILntiKuxo@z>
 
-I don't see how grimmory is usable as a standalone CLI, it starts a web service and really would need to be used through something like our nixos module.
+Bot-based backport to `release-26.11`, triggered by a label in #606065.
 
-They don't need to be in buildInputs to be in the closure if we're using the wrapper. Only if the service actually needs the libraries, which is doubtful given you're trying to add them to the PATH, would they need to be in buildInputs.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606138
+base-commit: 56f727cb19f3587a70af039c5f3aef34fe6b7f26
