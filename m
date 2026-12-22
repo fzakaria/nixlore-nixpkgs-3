@@ -1,40 +1,39 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/21] python3Packages.langchain-protocol: 0.0.21 -> 0.0.22
-Date: Tue, 22 Dec 2026 23:11:19 +0000
-Message-ID: <606194.patch.1d73c3c5dabc@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/21] python3Packages.langchain-core: 1.8.1 -> 1.9.7
+Date: Tue, 22 Dec 2026 23:11:20 +0000
+Message-ID: <606194.patch.eb8489203f6c@nixpkgs.nixlore.dev>
 In-Reply-To: <606194@nixpkgs.nixlore.dev>
 References: <606194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194/commits/1d73c3c5dabc624dc9b7abcd0729bbdbb70aea30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194/commits/eb8489203f6c414475bbf0696d236aa9bb2bc834
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/langchain-protocol/default.nix | 4 ++--
+ pkgs/development/python-modules/langchain-core/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-protocol/default.nix b/pkgs/development/python-modules/langchain-protocol/default.nix
-index e8f3e5ccf521..4ff3677ed6ed 100644
---- a/pkgs/development/python-modules/langchain-protocol/default.nix
-+++ b/pkgs/development/python-modules/langchain-protocol/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/python-modules/langchain-core/default.nix b/pkgs/development/python-modules/langchain-core/default.nix
+index 21e81b08d981..c81e94114bc6 100644
+--- a/pkgs/development/python-modules/langchain-core/default.nix
++++ b/pkgs/development/python-modules/langchain-core/default.nix
+@@ -37,14 +37,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "langchain-protocol";
--  version = "0.0.21";
-+  version = "0.0.22";
+   pname = "langchain-core";
+-  version = "1.8.1";
++  version = "1.9.7";
    pyproject = true;
  
-   # Not available vis Github yet; required by langchain-core
-@@ -16,7 +16,7 @@ buildPythonPackage (finalAttrs: {
+   src = fetchFromGitHub {
      owner = "langchain-ai";
-     repo = "agent-protocol";
-     tag = "langchain-protocol==${finalAttrs.version}";
--    hash = "sha256-r+pD5szWXzcVVIEHo9cA4IHFXU6yEVcbBdBO2NFDQjQ=";
-+    hash = "sha256-cBo+wAElPcHOnMx3VOy/GSeXStiESya1Cd73+mUWka8=";
+     repo = "langchain";
+     tag = "langchain-core==${finalAttrs.version}";
+-    hash = "sha256-Ke+HhhwZTsP3aUYnl3QMoO4GLrKWyL1vvo0SLDaX9IM=";
++    hash = "sha256-X1iw6Y/Xjxi9Ln65uAWdiPd8UXnL4rP5k/1Z9WsyFqM=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/streaming/py";
+   sourceRoot = "${finalAttrs.src.name}/libs/core";
