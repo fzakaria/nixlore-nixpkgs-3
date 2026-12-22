@@ -1,19 +1,15 @@
-From: "Deric-W" <Deric-W@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/fail2ban: various fixes
-Date: Tue, 22 Dec 2026 23:03:37 +0000
-Message-ID: <605958.c7971112567@nixpkgs.nixlore.dev>
-In-Reply-To: <605958@nixpkgs.nixlore.dev>
-References: <605958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mixing-station: 3.3.0 -> 3.3.1
+Date: Tue, 22 Dec 2026 23:06:34 +0000
+Message-ID: <605787.merged.1797980794@nixpkgs.nixlore.dev>
+In-Reply-To: <605787@nixpkgs.nixlore.dev>
+References: <605787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605958#issuecomment-7971112567
-X-GitHub-Login: Deric-W
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605787
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222230337.FfJG4OQRPQUn1nr0arLAE3xu7hgWotgE_LG72aVHFC4@z>
 
-Thanks, I think you are the first person to actually use the `filter` option, since everybody else seems to just use `settings` for that (I have no other explanation for why nobody else has complained yet about the bug you fixed).
-
-Is there a particular reason why the list to multi-line string logic was only enabled for the filters?
-It seems the logic which handles the parsing of idented lines is part of the [`configparser`](https://docs.python.org/3/library/configparser.html#supported-ini-file-structure) module from the Python standard library, which would allow the same logic to be applied for the main configuration file.
+Merged into master as 0718ff806beb5b7fe52bc8cafabd68d4bd1e2569.
