@@ -1,197 +1,49 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/15] python3Packages.loopy: fix compatibility with islpy 2026.2
-Date: Tue, 22 Dec 2026 14:24:12 +0000
-Message-ID: <605994.patch.7db417735c43@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/15] kahip: 3.23 -> 3.33
+Date: Tue, 22 Dec 2026 14:24:13 +0000
+Message-ID: <605994.patch.862f23d8f5b4@nixpkgs.nixlore.dev>
 In-Reply-To: <605994@nixpkgs.nixlore.dev>
 References: <605994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/7db417735c4357a19ef3d0387e30043330ac34f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/862f23d8f5b44377ea034ddf595c78075c5e0da8
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Link: https://github.com/inducer/loopy/commit/ff5e2e20277c4cc1bbe3f4e8dfb8fe7fac0750a7
-Link: https://github.com/firedrakeproject/firedrake/pull/5378
+Diff: https://github.com/KaHIP/KaHIP/compare/v3.23...v3.33
+Changelog: https://github.com/KaHIP/KaHIP/releases/tag/v3.33
 Assisted-by: Antigravity (Gemini)
 ---
- .../python-modules/loopy/default.nix          |   5 +
- .../loopy/fix-islpy-2026.2.patch              | 152 ++++++++++++++++++
- 2 files changed, 157 insertions(+)
- create mode 100644 pkgs/development/python-modules/loopy/fix-islpy-2026.2.patch
+ pkgs/by-name/ka/kahip/package.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/loopy/default.nix b/pkgs/development/python-modules/loopy/default.nix
-index e8b93f150d03..1f76f7040f4f 100644
---- a/pkgs/development/python-modules/loopy/default.nix
-+++ b/pkgs/development/python-modules/loopy/default.nix
-@@ -40,6 +40,11 @@ buildPythonPackage (finalAttrs: {
-     fetchSubmodules = true; # submodule at `loopy/target/c/compyte`
+diff --git a/pkgs/by-name/ka/kahip/package.nix b/pkgs/by-name/ka/kahip/package.nix
+index 9c288e465d9d..2480e18e05da 100644
+--- a/pkgs/by-name/ka/kahip/package.nix
++++ b/pkgs/by-name/ka/kahip/package.nix
+@@ -12,15 +12,21 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "kahip";
+-  version = "3.23";
++  version = "3.33";
+ 
+   src = fetchFromGitHub {
+     owner = "KaHIP";
+     repo = "KaHIP";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-glT8UDk934N4Qb7ip57yGGTudhyfpU2Hz1mptZeBhmI=";
++    hash = "sha256-FcGGRIkew6B7PO+ZxTrDK9XzSjoSK+PUfTTbpBELZHw=";
    };
  
-+  patches = [
-+    # Backport of https://github.com/inducer/loopy/commit/ff5e2e20277c4cc1bbe3f4e8dfb8fe7fac0750a7
-+    ./fix-islpy-2026.2.patch
-+  ];
++  postPatch = ''
++    substituteInPlace lib/kahip.pc.in parallel/parallel_src/parhip_interface.pc.in \
++      --replace-fail "\''${exec_prefix}/@CMAKE_INSTALL_INCLUDEDIR@" "@CMAKE_INSTALL_FULL_INCLUDEDIR@" \
++      --replace-fail "\''${prefix}/@CMAKE_INSTALL_LIBDIR@" "@CMAKE_INSTALL_FULL_LIBDIR@"
++  '';
 +
-   build-system = [ hatchling ];
- 
-   nativeBuildInputs = [ writableTmpDirAsHomeHook ];
-diff --git a/pkgs/development/python-modules/loopy/fix-islpy-2026.2.patch b/pkgs/development/python-modules/loopy/fix-islpy-2026.2.patch
-new file mode 100644
-index 000000000000..1e261b2520e2
---- /dev/null
-+++ b/pkgs/development/python-modules/loopy/fix-islpy-2026.2.patch
-@@ -0,0 +1,152 @@
-+From ff5e2e20277c4cc1bbe3f4e8dfb8fe7fac0750a7 Mon Sep 17 00:00:00 2001
-+From: Alexandru Fikl <alexfikl@gmail.com>
-+Date: Sun, 22 Feb 2026 17:07:53 +0200
-+Subject: [PATCH] fix: a bunch of isl deprecation for implicit conversions
-+
-+(backported from commit ff5e2e20277c4cc1bbe3f4e8dfb8fe7fac0750a7 to v2025.2)
-+---
-+ loopy/isl_helpers.py                 |  4 ++--
-+ loopy/kernel/__init__.py             |  2 +-
-+ loopy/statistics.py                  | 15 +++++++++------
-+ loopy/transform/iname.py             |  6 +++---
-+ loopy/transform/realize_reduction.py |  6 ++++--
-+ 5 files changed, 19 insertions(+), 14 deletions(-)
-+
-+diff --git a/loopy/isl_helpers.py b/loopy/isl_helpers.py
-+index c5bfaaa..ae30788 100644
-+--- a/loopy/isl_helpers.py
-++++ b/loopy/isl_helpers.py
-+@@ -195,7 +195,7 @@ def simplify_pw_aff(pw_aff, context=None):
-+                 if i == j:
-+                     continue
-+ 
-+-                if aff_i.gist(dom_j).is_equal(aff_j):
-++                if aff_i.gist(dom_j).to_pw_aff().is_equal(aff_j):
-+                     # aff_i is sufficient to cover aff_j, eliminate aff_j
-+                     new_pieces = pieces[:]
-+                     if i < j:
-+@@ -903,7 +903,7 @@ def find_and_rename_dim(isl_obj, dt, old_name, new_name):
-+ 
-+     """
-+     return isl_obj.set_dim_name(
-+-            dt, isl_obj.find_dim_by_name(dt, old_name), new_name)
-++            dt, isl_obj.to_set().find_dim_by_name(dt, old_name), new_name)
-+ 
-+ # }}}
-+ 
-+diff --git a/loopy/kernel/__init__.py b/loopy/kernel/__init__.py
-+index d19f654..eda568b 100644
-+--- a/loopy/kernel/__init__.py
-++++ b/loopy/kernel/__init__.py
-+@@ -461,7 +461,7 @@ class LoopKernel(Taggable):
-+                     dim_type.set,
-+                     result.dim(dim_type.set),
-+                     dim_type.param,
-+-                    result.find_dim_by_name(dim_type.param, actual_iname),
-++                    result.to_set().find_dim_by_name(dim_type.param, actual_iname),
-+                     1)
-+ 
-+         return result
-+diff --git a/loopy/statistics.py b/loopy/statistics.py
-+index 400187b..e1d2204 100755
-+--- a/loopy/statistics.py
-++++ b/loopy/statistics.py
-+@@ -1451,19 +1451,22 @@ def count(kernel, set, space=None):
-+             .drop_dims(dim_type.set, 0, set.dim(dim_type.set))
-+             .add_dims(dim_type.set, 1))
-+ 
-++    if isinstance(set, isl.BasicSet):
-++        set = set.to_set()
-+     set = set.make_disjoint()
-+ 
-+     from loopy.isl_helpers import get_simple_strides
-+ 
-+     for bset in set.get_basic_sets():
-++        bset_as_set = bset.to_set()
-+         bset_count = None
-+         bset_rebuilt = bset.universe(bset.space)
-+ 
-+         bset_strides = get_simple_strides(bset, key_by="index")
-+ 
-+         for i in range(bset.dim(isl.dim_type.set)):
-+-            dmax = bset.dim_max(i)
-+-            dmin = bset.dim_min(i)
-++            dmax = bset_as_set.dim_max(i)
-++            dmin = bset_as_set.dim_min(i)
-+ 
-+             stride = bset_strides.get((dim_type.set, i))
-+             if stride is None:
-+@@ -1489,8 +1492,8 @@ def count(kernel, set, space=None):
-+             dmax_matched = dmax.insert_dims(
-+                     dim_type.in_, 0, bset.dim(isl.dim_type.set))
-+             for idx in range(bset.dim(isl.dim_type.set)):
-+-                if bset.has_dim_id(isl.dim_type.set, idx):
-+-                    dim_id = bset.get_dim_id(isl.dim_type.set, idx)
-++                if bset_as_set.has_dim_id(isl.dim_type.set, idx):
-++                    dim_id = bset_as_set.get_dim_id(isl.dim_type.set, idx)
-+                     dmin_matched = dmin_matched.set_dim_id(
-+                             isl.dim_type.in_, idx, dim_id)
-+                     dmax_matched = dmax_matched.set_dim_id(
-+@@ -1507,8 +1510,8 @@ def count(kernel, set, space=None):
-+         if bset_count is not None:
-+             total_count += bset_count
-+ 
-+-        is_subset = bset <= bset_rebuilt
-+-        is_superset = bset >= bset_rebuilt
-++        is_subset = bset_as_set <= bset_rebuilt
-++        is_superset = bset_as_set >= bset_rebuilt
-+ 
-+         if not (is_subset and is_superset):
-+             if is_subset:
-+diff --git a/loopy/transform/iname.py b/loopy/transform/iname.py
-+index 933b7ec..99ed222 100644
-+--- a/loopy/transform/iname.py
-++++ b/loopy/transform/iname.py
-+@@ -497,13 +497,13 @@ def chunk_iname(
-+                 dom
-+                 .eliminate(dt, idx, 1)
-+                 & aff_zero.le_set(aff_split_iname)
-+-                & aff_split_iname.lt_set(aligned_size)
-++                & aff_split_iname.to_pw_aff().lt_set(aligned_size)
-+                 )
-+ 
-+         if not (
-+-                box_dom <= dom
-++                box_dom <= dom.to_set()
-+                 and
-+-                dom <= box_dom):
-++                dom.to_set() <= box_dom):
-+             raise LoopyError("domain '%s' is not box-shape about iname "
-+                     "'%s', cannot use chunk_iname()"
-+                     % (dom, split_iname))
-+diff --git a/loopy/transform/realize_reduction.py b/loopy/transform/realize_reduction.py
-+index 66baac9..b204f7c 100644
-+--- a/loopy/transform/realize_reduction.py
-++++ b/loopy/transform/realize_reduction.py
-+@@ -511,7 +511,7 @@ def _try_infer_scan_and_sweep_bounds(
-+ 
-+     domain = domain.project_out_except(
-+             {*within_inames, *kernel.non_iname_variable_names()},
-+-            (isl.dim_type.param,))
-++            (isl.dim_type.param,)).to_set()
-+ 
-+     try:
-+         sweep_lower_bound = domain.dim_min(sweep_idx)
-+@@ -535,7 +535,8 @@ def _try_infer_scan_stride(kernel, scan_iname, sweep_iname, sweep_lower_bound):
-+     domain_with_sweep_param = _move_set_to_param_dims_except(domain, (scan_iname,))
-+ 
-+     domain_with_sweep_param = domain_with_sweep_param.project_out_except(
-+-            (sweep_iname, scan_iname), (dim_type.set, dim_type.param))
-++            (sweep_iname, scan_iname), (dim_type.set, dim_type.param)
-++    ).to_set()
-+ 
-+     scan_iname_idx = domain_with_sweep_param.find_dim_by_name(
-+             dim_type.set, scan_iname)
-+@@ -600,6 +601,7 @@ def _try_infer_scan_stride(kernel, scan_iname, sweep_iname, sweep_lower_bound):
-+ 
-+ def _get_domain_with_iname_as_param(domain, iname):
-+     dim_type = isl.dim_type
-++    domain = domain.to_set()
-+ 
-+     if domain.find_dim_by_name(dim_type.param, iname) >= 0:
-+         return domain
+   nativeBuildInputs = [
+     cmake
+   ]
