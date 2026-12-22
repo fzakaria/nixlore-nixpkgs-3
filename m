@@ -1,15 +1,17 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reqable: 3.3.17 -> 3.3.19
-Date: Tue, 22 Dec 2026 03:23:19 +0000
-Message-ID: <601178.c7935624059@nixpkgs.nixlore.dev>
-In-Reply-To: <601178@nixpkgs.nixlore.dev>
-References: <601178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reqable: remove unused libgcrypt
+Date: Tue, 22 Dec 2026 03:24:29 +0000
+Message-ID: <604658.c7935650152@nixpkgs.nixlore.dev>
+In-Reply-To: <604658@nixpkgs.nixlore.dev>
+References: <604658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601178#issuecomment-7935624059
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604658#issuecomment-7935650152
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3612
