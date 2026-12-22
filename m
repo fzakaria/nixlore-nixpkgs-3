@@ -1,109 +1,59 @@
 From: "Cursor Agent" <cursoragent@cursor.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/18] python3Packages.fenics-basix: 0.11.0 -> 0.12.0
-Date: Tue, 22 Dec 2026 14:24:19 +0000
-Message-ID: <605994.patch.f69b4b0af9c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/18] python3Packages.fenics-ffcx: 0.11.0 -> 0.12.0
+Date: Tue, 22 Dec 2026 14:24:20 +0000
+Message-ID: <605994.patch.9db936aec342@nixpkgs.nixlore.dev>
 In-Reply-To: <605994@nixpkgs.nixlore.dev>
 References: <605994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/f69b4b0af9c2a5386e29e2e6656eb1cb5d8ba692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/9db936aec342f8db054a9c5278ee98b0ceca94c6
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build only the Python interface in python/ and find the installed C++
-library with find_package(Basix).
+Share version and source with the ufcx package.
 
-Diff: https://github.com/FEniCS/basix/compare/v0.11.0...v0.12.0
-Changelog: https://github.com/FEniCS/basix/releases/tag/v0.12.0
+Diff: https://github.com/FEniCS/ffcx/compare/v0.11.0...v0.12.0
+Changelog: https://github.com/FEniCS/ffcx/releases/tag/v0.12.0
 Assisted-by: Antigravity (Gemini 4 Neon)
 Co-authored-by: qbisicwate <qbisicwate@gmail.com>
 ---
- .../python-modules/fenics-basix/default.nix   | 38 +++++++++----------
- 1 file changed, 17 insertions(+), 21 deletions(-)
+ .../python-modules/fenics-ffcx/default.nix        | 15 ++-------------
+ 1 file changed, 2 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fenics-basix/default.nix b/pkgs/development/python-modules/fenics-basix/default.nix
-index a3c8265abcf0..a17f60e99491 100644
---- a/pkgs/development/python-modules/fenics-basix/default.nix
-+++ b/pkgs/development/python-modules/fenics-basix/default.nix
-@@ -1,14 +1,12 @@
+diff --git a/pkgs/development/python-modules/fenics-ffcx/default.nix b/pkgs/development/python-modules/fenics-ffcx/default.nix
+index b48a2e848abd..9ae3dff1cbfe 100644
+--- a/pkgs/development/python-modules/fenics-ffcx/default.nix
++++ b/pkgs/development/python-modules/fenics-ffcx/default.nix
+@@ -1,7 +1,7 @@
  {
    lib,
    buildPythonPackage,
 -  fetchFromGitHub,
-+  basix,
-   scikit-build-core,
-   nanobind,
-   cmake,
-   ninja,
-   pkg-config,
--  blas,
--  lapack,
++  ufcx,
+   setuptools,
    numpy,
-   sympy,
-   scipy,
-@@ -20,15 +18,12 @@
+   cffi,
+@@ -15,20 +15,9 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "fenics-basix";
+   pname = "fenics-ffcx";
 -  version = "0.11.0";
-+  inherit (basix) version src;
++  inherit (ufcx) version src;
    pyproject = true;
  
 -  src = fetchFromGitHub {
 -    owner = "fenics";
--    repo = "basix";
+-    repo = "ffcx";
 -    tag = "v${finalAttrs.version}";
--    hash = "sha256-MBrK7O3iQ0XFONebbAFXBom9i985EyTAXrOlSMiIpk8=";
+-    hash = "sha256-pAnoCLf1ObJ2jDOdQ0cr3qu3z+rNeAVFPnvegp/KqeM=";
 -  };
-+  preConfigure = ''
-+    cd python
-+  '';
- 
-   dontUseCmakeConfigure = true;
- 
-@@ -43,20 +38,17 @@ buildPythonPackage (finalAttrs: {
-     pkg-config
+-
+-  pythonRelaxDeps = [
+-    "fenics-ufl"
+-  ];
+-
+   build-system = [
+     setuptools
    ];
- 
--  dependencies = [
--    numpy
-+  buildInputs = [
-+    basix
-   ];
- 
--  buildInputs = [
--    blas
--    lapack
-+  dependencies = [
-+    numpy
-   ];
- 
--  cmakeFlags = [
--    # Prefer finding BLAS and LAPACK via pkg-config.
--    # Avoid using the Accelerate.framework from the Darwin SDK.
--    # Also, avoid mistaking BLAS for LAPACK.
--    (lib.cmakeBool "BLA_PREFER_PKGCONFIG" true)
-+  # The extension links libbasix; keep the C++ library available to dependents.
-+  propagatedBuildInputs = [
-+    basix
-   ];
- 
-   pythonImportsCheck = [
-@@ -72,10 +64,14 @@ buildPythonPackage (finalAttrs: {
-     pytestCheckHook
-   ];
- 
-+  preCheck = ''
-+    cd ../test
-+  '';
-+
-   meta = {
-     homepage = "https://fenicsproject.org";
-     downloadPage = "https://github.com/fenics/basix";
--    description = "Finite element definition and tabulation runtime library";
-+    description = "Basix Python interface";
-     changelog = "https://github.com/fenics/basix/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ qbisi ];
