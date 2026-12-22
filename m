@@ -1,54 +1,59 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/21] python3Packages.{langchain,langgraph,langsmith}: update and fixes
-Date: Tue, 22 Dec 2026 23:11:17 +0000
-Message-ID: <606194@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/21] python3Packages.langchain-openai: 1.8.0 -> 1.8.11
+Date: Tue, 22 Dec 2026 23:11:33 +0000
+Message-ID: <606194.patch.160368910e98@nixpkgs.nixlore.dev>
+In-Reply-To: <606194@nixpkgs.nixlore.dev>
+References: <606194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194/commits/160368910e98c347f7ac9711fd08729cfa42de7a
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222231117.PCfkDgbRosBP9umGYPg_Jv-KP2aoB_mKLwzX_Vvvtrk@z>
-
-1. Updated `langchain-`, `langgraph-`, and `langsmith` packages using the update script.
-2. Built all, ran `nixpkgs-review`, and fixed all issues.
-3. Also disabled an integration test in `python3Packages.nemo-relay` that was a bit too dependent on a specific version of langchain.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606194
-base-commit: 8e55e449236f4c85006938cd643fb740e61fce4f
+ .../python-modules/langchain-openai/default.nix        | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/langchain-openai/default.nix b/pkgs/development/python-modules/langchain-openai/default.nix
+index b1f39e40edf8..e746f89e6ea3 100644
+--- a/pkgs/development/python-modules/langchain-openai/default.nix
++++ b/pkgs/development/python-modules/langchain-openai/default.nix
+@@ -33,14 +33,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "langchain-openai";
+-  version = "1.8.0";
++  version = "1.8.11";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "langchain-ai";
+     repo = "langchain";
+     tag = "langchain-openai==${finalAttrs.version}";
+-    hash = "sha256-Vt7vzMlL/Iel79ZWEVtqQsPmOA7HpcWa/VdY6mgmdwo=";
++    hash = "sha256-YgSBE/0GSeI7fCEbKIpj4mLNYfFstBVfgCleV2YTh9o=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/libs/partners/openai";
+@@ -94,6 +94,9 @@ buildPythonPackage (finalAttrs: {
+     "test_loads_openai_chat"
+     "test_load_openai_chat"
+     "test_format_message_content"
++
++    # TypeError: Invalid timeout: expected a number, `None`, a tuple or `httpx2.T...
++    "test_openai_client_caching"
+   ];
+ 
+   pythonImportsCheck = [ "langchain_openai" ];
+@@ -107,6 +110,9 @@ buildPythonPackage (finalAttrs: {
+     };
+   };
+ 
++  # allow building and testing in the sandbox
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     changelog = "https://github.com/langchain-ai/langchain/releases/tag/${finalAttrs.src.tag}";
+     description = "Integration package connecting OpenAI and LangChain";
