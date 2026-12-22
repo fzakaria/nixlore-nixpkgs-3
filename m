@@ -1,58 +1,30 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] libvpx: avoid spaces in configureFlags for darwin/cygwin
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.e1936d3c569a@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-source-record: 0.4.8 -> 0.5.0
+Date: Tue, 22 Dec 2026 00:49:55 +0000
+Message-ID: <605624.c7932172547@nixpkgs.nixlore.dev>
+In-Reply-To: <605624@nixpkgs.nixlore.dev>
+References: <605624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/e1936d3c569aeca41a49d6799b7c88b65669b931
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605624#issuecomment-7932172547
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152052.26K93i4z1Uy4NKHZRo3lRyvB2FYWvi4_eDkDAPddul0@z>
 
-Surprisingly, this didn't break the (Darwin) build, but
+@Mistyttm wants to merge this PR.
 
-```
-configureFlags: ... --enable-static\ --disable-shared ...
-...
-./configure: line 450: __disable_shared: command not found
-```
----
- pkgs/by-name/li/libvpx/package.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Mistyttm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Mistyttm is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/by-name/li/libvpx/package.nix b/pkgs/by-name/li/libvpx/package.nix
-index 9e5e4e5ae749..0ede3abf059c 100644
---- a/pkgs/by-name/li/libvpx/package.nix
-+++ b/pkgs/by-name/li/libvpx/package.nix
-@@ -208,8 +208,6 @@ stdenv.mkDerivation (finalAttrs: {
-     (enableFeature realtimeOnlySupport "realtime-only")
-     (enableFeature ontheflyBitpackingSupport "onthefly-bitpacking")
-     (enableFeature errorConcealmentSupport "error-concealment")
--    # Shared libraries are only supported on ELF platforms
--    (if isDarwin || isCygwin then "--enable-static --disable-shared" else "--enable-shared")
-     (enableFeature smallSupport "small")
-     (enableFeature postprocVisualizerSupport "postproc-visualizer")
-     (enableFeature unitTestsSupport "unit-tests")
-@@ -228,6 +226,18 @@ stdenv.mkDerivation (finalAttrs: {
-       experimentalSpatialSvcSupport || experimentalFpMbStatsSupport || experimentalEmulateHardwareSupport
-     ) "experimental")
-   ]
-+  # Shared libraries are only supported on ELF platforms
-+  ++ (
-+    if isDarwin || isCygwin then
-+      [
-+        "--enable-static"
-+        "--disable-shared"
-+      ]
-+    else
-+      [
-+        "--enable-shared"
-+      ]
-+  )
-   ++ optional (target != null) "--target=${target}"
-   ++ optional (target != null && isCygwin) "--enable-static-msvcrt"
-   # Experimental features
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
