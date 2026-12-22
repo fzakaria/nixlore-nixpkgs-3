@@ -1,134 +1,53 @@
-From: "HigherOrderLogic" <73709188+HigherOrderLogic@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rune-editor: init at 1.4.4
-Date: Sat, 12 Sep 2026 12:26:31 +0000
-Message-ID: <562574.patch.cd461c94267b@nixpkgs.nixlore.dev>
-In-Reply-To: <562574@nixpkgs.nixlore.dev>
-References: <562574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] entangled: 2.4.3 -> 2.10.0 + updated dependencies
+Date: Tue, 22 Dec 2026 00:07:49 +0000
+Message-ID: <605776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562574/commits/cd461c94267b50850352679463bf1aed3f9d3612
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605776
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222000749.LuHUd3-FuEbFbBcdJS2_O_mh1gpVXxKHpd8VTtiAH6s@z>
+
+Updated entangled to 2.10.0 and its two dependencies brei, repl-session, which are also coming from entangled and do not affect any other package in Nixpkgs.
+
+I am not exceedingly familiar with the Python ecosystem, but I have manually checked that all the changes match the updates in each pyproject.toml and it looks like what I would have figured out by myself (except `pythonRelaxDeps` which I would have missed). Plus, the build includes some tests and they pass.
+
+## Things done
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/ru/rune-editor/package.nix | 109 ++++++++++++++++++++++++
- 1 file changed, 109 insertions(+)
- create mode 100644 pkgs/by-name/ru/rune-editor/package.nix
-
-diff --git a/pkgs/by-name/ru/rune-editor/package.nix b/pkgs/by-name/ru/rune-editor/package.nix
-new file mode 100644
-index 000000000000..bc2e3cd743d8
---- /dev/null
-+++ b/pkgs/by-name/ru/rune-editor/package.nix
-@@ -0,0 +1,109 @@
-+{
-+  lib,
-+  buildGo127Module,
-+  fetchFromGitHub,
-+  libGL,
-+  wayland,
-+  libxkbcommon,
-+  libx11,
-+  libxrandr,
-+  libxcursor,
-+  libxinerama,
-+  libxi,
-+  libxxf86vm,
-+  pkg-config,
-+  makeBinaryWrapper,
-+  nix-update-script,
-+}:
-+let
-+  # vendored go-tree-sitter links against a tree-sitter version older than the one in Nixpkgs
-+  tree-sitter-src = fetchFromGitHub {
-+    owner = "tree-sitter";
-+    repo = "tree-sitter";
-+    tag = "v0.25.1";
-+    hash = "sha256-xnUhiIeRxD4ZKMUQ6pNEetDqiFqiJsa57BRM2zqNFro=";
-+  };
-+in
-+buildGo127Module (finalAttrs: {
-+  pname = "rune-editor";
-+  version = "1.4.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "unstablebuild";
-+    repo = "rune";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-t2J0lOSfl8tVdE7oYoPfSUvqTUj2tJjdjXYqwmJxA44=";
-+  };
-+
-+  vendorHash = "sha256-dLvG6+3IPL5AplUmI9DKWzGVx94fsdJuMwNh7hKEyH0=";
-+
-+  postPatch = ''
-+    substituteInPlace deploy/rune-linux/rune.desktop --replace-fail 'Exec=rune' "${placeholder "out"}/bin/rune"
-+  '';
-+
-+  preBuild = ''
-+    export CGO_CFLAGS="$CGO_CFLAGS -I${tree-sitter-src}/lib/src -I${tree-sitter-src}/lib/include"
-+  '';
-+
-+  buildPhase =
-+    let
-+      commonLdFlags = lib.concatMapStringsSep " " (f: "-X ${f}") [
-+        "unstable.build/rune/internal/debug.Tag=v${finalAttrs.version}"
-+        "unstable.build/rune/internal/debug.Commit=Nixpkgs"
-+        "unstable.build/rune/internal/debug.BuildDate=$(date -u -d \"@$SOURCE_DATE_EPOCH\" +%Y-%m-%dT%H:%M:%SZ)"
-+      ];
-+    in
-+    ''
-+      runHook preBuild
-+
-+      make -e rune COMMON_LDFLAGS="${commonLdFlags}"
-+
-+      runHook postBuild
-+    '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -D ./bin/rune -t $out/bin
-+    wrapProgram $out/bin/rune --prefix LD_LIBRARY_PATH : ${
-+      lib.makeLibraryPath [
-+        libGL
-+        libx11
-+      ]
-+    }
-+
-+    install -Dm644 deploy/rune-linux/rune.desktop -t $out/share/applications
-+
-+    runHook postInstall
-+  '';
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    makeBinaryWrapper
-+  ];
-+
-+  buildInputs = [
-+    libGL
-+    wayland
-+    libxkbcommon
-+    libx11
-+    libxrandr
-+    libxcursor
-+    libxinerama
-+    libxi
-+    libxxf86vm
-+  ];
-+
-+  __structuredAttrs = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "The development environment for pros";
-+    homepage = "https://github.com/unstablebuild/rune";
-+    changelog = "https://github.com/unstablebuild/rune/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ higherorderlogic ];
-+    mainProgram = "rune";
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/605776
+base-commit: 7939755f4222b42829c03064976a3498e77ea718
