@@ -1,48 +1,17 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] leancrypto: avoid rebuild on non-darwin for now
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.e541edf33545@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos/installer: Include bcachefs in latest kernel boot option."
+Date: Tue, 22 Dec 2026 00:12:12 +0000
+Message-ID: <605747.r6450797820@nixpkgs.nixlore.dev>
+In-Reply-To: <605747@nixpkgs.nixlore.dev>
+References: <605747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/e541edf3354540276f13814cb2bb9e33c1f1cbaf
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605747#pullrequestreview-6450797820
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152052.joI_YCLkrDFdAX0bQ9K0NwjKX4BiJzNdmVpMaTUQuDo@z>
 
-On the current staging-next, rebuild from the parent commit
-is more trouble than worth on *-linux.
----
- pkgs/by-name/le/leancrypto/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/le/leancrypto/package.nix b/pkgs/by-name/le/leancrypto/package.nix
-index 2706c9c9f38d..d584e9e56eab 100644
---- a/pkgs/by-name/le/leancrypto/package.nix
-+++ b/pkgs/by-name/le/leancrypto/package.nix
-@@ -29,6 +29,8 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/smuellerDD/leancrypto/commit/5daff8c2cc76c5a032ac8508a34aedaaac29f59e.diff";
-       hash = "sha256-UDrfibrnN/PpYpH0a9OjF/mhoutuay2cCjWnetGWSbU=";
-     })
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     # Fix status_tester_json.sh removing TMPDIR on exit
-     (fetchpatch {
-       url = "https://github.com/smuellerDD/leancrypto/commit/8ebd3f57d20f420285121b39cd97ef958c9a72fa.diff";
-@@ -45,9 +47,13 @@ stdenv.mkDerivation rec {
-   postPatch = ''
-     patchShebangs addon/*.sh apps/tests/*.sh
- 
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-     substituteInPlace internal/tests/status_tester_json.sh --replace-fail /usr/bin/jq "${lib.getExe jq}"
-     substituteInPlace apps/tests/csr_tester.sh apps/tests/siggen_tester.sh --replace-fail /usr/bin/openssl "${lib.getExe openssl}"
- 
-+  ''
-+  + ''
-     # remove GPLv2 code that shouldn't be used for userspace builds
-     # https://github.com/smuellerDD/leancrypto/blob/8920e81b57504bf7504238bcb148f4abc12ae39b/LICENSE
-     rm internal/api/errno_private.h internal/api/errno_private-base.h
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
