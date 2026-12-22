@@ -1,30 +1,26 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aflplusplus: remove IFD when withNyx is enabled, set sourceRoot in nix
-Date: Tue, 22 Dec 2026 13:07:25 +0000
-Message-ID: <605980@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ratspeak: 1.1.1 -> 2.0.2
+Date: Tue, 22 Dec 2026 16:55:19 +0000
+Message-ID: <606033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605980
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606033
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222130725.jlzPX31s5C8yWNH-gmYmOqBCfKcxEcWGa4XXKy1kt8A@z>
+Message-ID: <20261222165519.CUXY2dbqhVplWK6TJrOmuHXhHhoesHN9Vr8SvWYEdh0@z>
 
-Using readFile on a path inside a derivation is IFD, which is not really allowed inside nixpkgs.
+Working pretty well !
 
-Try building with `--option allow-import-from-derivation false` to see that it is indeed IFD.
-
-Instead of using the `*_VERSION` files (which are just revisions) for the version attribute, ~~I just set the `name` attribute to the name of the main aflplusplus package and appended the sub-derivation's pname as the suffix.~~
-
-I just set the pname to `aflplusplus-[subpackage]` and version to the same version as aflplusplus
+https://github.com/user-attachments/assets/88af54af-7a90-46df-b894-eccb9c5d5f5b
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
@@ -54,5 +50,5 @@ I just set the pname to `aflplusplus-[subpackage]` and version to the same versi
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605980
+GitHub: https://github.com/NixOS/nixpkgs/pull/606033
 base-commit: c8dff62f244c2dac68e7bb00bdb4b77f3d4a2f53
