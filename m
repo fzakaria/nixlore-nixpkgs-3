@@ -1,53 +1,48 @@
-From: "indium114" <indium114@users.noreply.github.com>
+From: "indium114" <indium114@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mindustry: 160.8 -> 160.9
-Date: Tue, 22 Dec 2026 12:36:55 +0000
-Message-ID: <605970@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mindustry: 160.8 -> 160.9
+Date: Tue, 22 Dec 2026 12:36:56 +0000
+Message-ID: <605970.patch.0dc488634b78@nixpkgs.nixlore.dev>
+In-Reply-To: <605970@nixpkgs.nixlore.dev>
+References: <605970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605970/commits/0dc488634b7883fc8e747339b900d7f9c42697f8
 X-GitHub-Login: indium114
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates Mindustry from 160.8 to 160.9
-
-https://github.com/Anuken/Mindustry/releases/tag/v160.9
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605970
-base-commit: a7b77eca5473c23eafa4ce264f5a36b568b658f0
+ pkgs/by-name/mi/mindustry/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/mi/mindustry/package.nix b/pkgs/by-name/mi/mindustry/package.nix
+index fb2f3a067236..72f1a21d309b 100644
+--- a/pkgs/by-name/mi/mindustry/package.nix
++++ b/pkgs/by-name/mi/mindustry/package.nix
+@@ -38,7 +38,7 @@
+ 
+ let
+   pname = "mindustry";
+-  version = "160.8";
++  version = "160.9";
+   buildVersion = makeBuildVersion version;
+ 
+   jdk = jdk17;
+@@ -48,14 +48,14 @@ let
+     owner = "Anuken";
+     repo = "Mindustry";
+     tag = "v${version}";
+-    hash = "sha256-ZpLUzYogaUehv1dOTfNAC7xqJ6zjxLTtyqHh+OM1FHY=";
++    hash = "sha256-ncferVBc3xbvwAlkwyID8SNZibL8MLhSqbphO/7dyog=";
+   };
+   Arc = fetchFromGitHub {
+     name = "Arc-source";
+     owner = "Anuken";
+     repo = "Arc";
+     tag = "v${version}";
+-    hash = "sha256-Pg/oO5Ur0RuDvYxtJy/zialDtXvxbbnSloemad/6q80=";
++    hash = "sha256-iHsYtLBhSJSXiGC5gaA2PbqwGQwEjo7OAcGkydGpDNs=";
+   };
+   soloud = fetchFromGitHub {
+     owner = "Anuken";
