@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxslt: remove optional cryptoSupport libgcrypt option
-Date: Tue, 22 Dec 2026 20:58:32 +0000
-Message-ID: <604264.merged.1797973112@nixpkgs.nixlore.dev>
-In-Reply-To: <604264@nixpkgs.nixlore.dev>
-References: <604264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-suite: init at 20261204-123625
+Date: Tue, 22 Dec 2026 20:59:27 +0000
+Message-ID: <597724.merged.1797973167@nixpkgs.nixlore.dev>
+In-Reply-To: <597724@nixpkgs.nixlore.dev>
+References: <597724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604264
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597724
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 29f7b41eb31e83b7950059db30befb4adf0bb444.
+Merged into master as 84add3b9cd2aa5531c8ad5a63d36c02bfc49f45a.
