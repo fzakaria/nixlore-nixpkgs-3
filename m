@@ -1,27 +1,17 @@
-From: "Myzel394" <Myzel394@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deck-app: 1.4.8 -> 1.4.9
-Date: Tue, 22 Dec 2026 18:28:02 +0000
-Message-ID: <606007.c7962749626@nixpkgs.nixlore.dev>
-In-Reply-To: <606007@nixpkgs.nixlore.dev>
-References: <606007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.compressed-tensors: skip failing test on aarch64-linux
+Date: Tue, 22 Dec 2026 18:28:35 +0000
+Message-ID: <605745.r6466088321@nixpkgs.nixlore.dev>
+In-Reply-To: <605745@nixpkgs.nixlore.dev>
+References: <605745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606007#issuecomment-7962749626
-X-GitHub-Login: Myzel394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605745#pullrequestreview-6466088321
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 606007`
-Commit: `d9bf4b7be99ea8174008b14b1e2ea2b0c54a9e41`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- deck-app
+Reviewed-by: sarahec <sarahec@users.noreply.github.com>
