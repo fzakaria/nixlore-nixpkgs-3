@@ -1,35 +1,34 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.Apppapersway: 3.003 -> 4.001
-Date: Tue, 22 Dec 2026 17:31:30 +0000
-Message-ID: <606046.patch.55f6624bb46f@nixpkgs.nixlore.dev>
-In-Reply-To: <606046@nixpkgs.nixlore.dev>
-References: <606046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ani-cli: 5.1 -> 5.2, add yvnth as maintainer
+Date: Tue, 22 Dec 2026 17:31:36 +0000
+Message-ID: <604240.c7960919630@nixpkgs.nixlore.dev>
+In-Reply-To: <604240@nixpkgs.nixlore.dev>
+References: <604240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606046/commits/55f6624bb46f5083ee4a6a2bb31b010dbdf5245e
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604240#issuecomment-7960919630
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@yvnth wants to merge this PR.
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 87880f6f8a72..0a8cd5cbc7f8 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -1347,10 +1347,10 @@ with self;
- 
-   Apppapersway = buildPerlPackage rec {
-     pname = "App-papersway";
--    version = "3.003";
-+    version = "4.001";
-     src = fetchurl {
-       url = "mirror://cpan/authors/id/S/SP/SPWHITTON/App-papersway-${version}.tar.gz";
--      hash = "sha256-NzfifKVXV5OQkisHlRkQjF3xNzaERzHuhLg0mA2oDzQ=";
-+      hash = "sha256-nsnZ5KwGqP2exXeMfOp8KdyvK5GtI2O+Z3HGMuMgOT8=";
-     };
-     buildInputs = [
-       AnyEvent
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: yvnth is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :x: yvnth is a maintainer of all touched packages on the master branch.
+
+> [!TIP]
+> Maintainers eligible to merge are:
+> - skykanin
+
+:x: Pull Request could not be merged (#305350)
