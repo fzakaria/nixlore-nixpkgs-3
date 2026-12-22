@@ -1,40 +1,19 @@
-From: "lanovets" <lanovets@users.noreply.github.com>
+From: "lanovets" <lanovets@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] donsetch: init at 5.8.1
-Date: Tue, 22 Dec 2026 11:09:38 +0000
-Message-ID: <605953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] donsetch: init at 5.8.1
+Date: Tue, 22 Dec 2026 11:09:39 +0000
+Message-ID: <605953.patch.c7cfa6132e2c@nixpkgs.nixlore.dev>
+In-Reply-To: <605953@nixpkgs.nixlore.dev>
+References: <605953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605953/commits/c7cfa6132e2c8511d6bbad72a82bfac56133319d
 X-GitHub-Login: lanovets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222110938.5jQEyVYx3Fyjrr68lKeFKF_7A7Xy2frdIIPhaYmTpPw@z>
 
-Adds `donsetch` 5.8.1, a local Rust CLI/MCP server for web search, fetch, crawl and screenshots for AI agents.
-
-Built from source with Nixpkgs `pdfium` and `onnxruntime`; a small `build.rs` patch enables Linux shared PDFium, and the only prebuilt binary input is the `rusty_v8` release archive. Updates use `nix-update-script` followed by `update.sh`, which refreshes the pinned `rusty_v8` version and archive/binding hashes from the new `Cargo.lock`.
-
-AI assistance: package definition and patch prepared with OpenCode (DeepSeek V4.1 Flash), with technical review from Hy4 Flash; I reviewed and tested the result. The commit carries an `Assisted-by:` trailer.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic smoke test of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
+Assisted-by: OpenCode (DeepSeek V4.1 Flash)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605953
-base-commit: bb2b9a9f8cc8cb017b61df875766b2366721bebf
+[nixlore: this commit changes 56446 files, too many to show as a patch.]
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/c7cfa6132e2c8511d6bbad72a82bfac56133319d.patch
