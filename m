@@ -1,15 +1,19 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubebuilder: 4.15.0 -> 4.16.0
-Date: Tue, 22 Dec 2026 10:46:47 +0000
-Message-ID: <561931.c7947743286@nixpkgs.nixlore.dev>
-In-Reply-To: <561931@nixpkgs.nixlore.dev>
-References: <561931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-hass-agent: 14.19.0 -> 14.19.1
+Date: Tue, 22 Dec 2026 10:49:21 +0000
+Message-ID: <602620.r6458187674@nixpkgs.nixlore.dev>
+In-Reply-To: <602620@nixpkgs.nixlore.dev>
+References: <602620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561931#issuecomment-7947743286
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602620#pullrequestreview-6458187674
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+❤️
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
