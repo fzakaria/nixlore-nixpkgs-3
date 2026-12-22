@@ -1,54 +1,52 @@
-From: "Gabriel Matozo" <gabrielmatozo@users.noreply.github.com>
+From: "flyingpeakock" <flyingpeakock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] gronx: 0.4.3 -> 0.4.4
-Date: Sun, 20 Dec 2026 13:43:56 +0000
-Message-ID: <605067.patch.1a93379f0e86@nixpkgs.nixlore.dev>
-In-Reply-To: <605067@nixpkgs.nixlore.dev>
-References: <605067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/stash: allow running without authentication
+Date: Tue, 22 Dec 2026 21:13:17 +0000
+Message-ID: <606145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605067/commits/1a93379f0e8629e4d409c2c4f12723fddce9d379
-X-GitHub-Login: GabrielMatozo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606145
+X-GitHub-Login: flyingpeakock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222211317.uPBUYTFaV-b9vb1edz2BMsujrlz-Mex4K_rEUslJNLg@z>
+
+Allow configuring stash without authentication. This is useful for people running stash on local networks or for people who run it behind an authentication service such as authentik.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/gr/gronx/Cargo.lock  | 2 +-
- pkgs/by-name/gr/gronx/package.nix | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/gr/gronx/Cargo.lock b/pkgs/by-name/gr/gronx/Cargo.lock
-index 6d5ae65d0269..c3754f30009c 100644
---- a/pkgs/by-name/gr/gronx/Cargo.lock
-+++ b/pkgs/by-name/gr/gronx/Cargo.lock
-@@ -199,7 +199,7 @@ dependencies = [
- 
- [[package]]
- name = "gronx"
--version = "0.4.3"
-+version = "0.4.4"
- dependencies = [
-  "clap",
-  "clap_complete",
-diff --git a/pkgs/by-name/gr/gronx/package.nix b/pkgs/by-name/gr/gronx/package.nix
-index dcc03d4553c4..34ca12295a39 100644
---- a/pkgs/by-name/gr/gronx/package.nix
-+++ b/pkgs/by-name/gr/gronx/package.nix
-@@ -7,7 +7,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gronx";
--  version = "0.4.3";
-+  version = "0.4.4";
- 
-   __structuredAttrs = true;
- 
-@@ -15,7 +15,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "GabrielMatozo";
-     repo = "gronx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+JqVe4fOqd4SPIDUYIj8hRP3p5nfFs3odG1z3uxKt0c=";
-+    hash = "sha256-qkXzzd2Bz6bz45BAzJzsqbf5OIaWAHy83excWoojS98=";
-   };
- 
-   cargoLock.lockFile = ./Cargo.lock;
+GitHub: https://github.com/NixOS/nixpkgs/pull/606145
+base-commit: 84add3b9cd2aa5531c8ad5a63d36c02bfc49f45a
