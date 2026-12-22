@@ -1,35 +1,60 @@
 From: "Kevin Deldycke" <kevin@deldycke.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.extra-platforms: enable tests in test_trait.py
-Date: Tue, 22 Dec 2026 17:28:57 +0000
-Message-ID: <606043.patch.8085f215d0f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] meta-package-manager: 8.3.1 -> 8.4.0
+Date: Tue, 22 Dec 2026 17:28:58 +0000
+Message-ID: <606043.patch.799bd2aa0d0c@nixpkgs.nixlore.dev>
 In-Reply-To: <606043@nixpkgs.nixlore.dev>
 References: <606043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606043/commits/8085f215d0f111e9b997a1ace1c52d4f5b549e2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606043/commits/799bd2aa0d0c252a4585aa9d0bc41a7273e5fea9
 X-GitHub-Login: kdeldycke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kdeldycke/extra-platforms/commit/6d912fb07cf912289b68218822b152f0e3aad59d
+https://github.com/kdeldycke/meta-package-manager/releases/tag/v8.4.0
 ---
- pkgs/development/python-modules/extra-platforms/default.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ pkgs/by-name/me/meta-package-manager/package.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/extra-platforms/default.nix b/pkgs/development/python-modules/extra-platforms/default.nix
-index 8d87cac2c90f..60411a3f6c17 100644
---- a/pkgs/development/python-modules/extra-platforms/default.nix
-+++ b/pkgs/development/python-modules/extra-platforms/default.nix
-@@ -26,11 +26,6 @@ buildPythonPackage (finalAttrs: {
-   # system TLS CA bundle.
-   disabledTestMarks = [ "network" ];
+diff --git a/pkgs/by-name/me/meta-package-manager/package.nix b/pkgs/by-name/me/meta-package-manager/package.nix
+index 26a450ac487e..2fc6b71a232e 100644
+--- a/pkgs/by-name/me/meta-package-manager/package.nix
++++ b/pkgs/by-name/me/meta-package-manager/package.nix
+@@ -6,14 +6,14 @@
  
--  # tests/test_trait.py imports click_extra, which depends on this package, so
--  # the suite cannot run at build time without a cycle. Nothing else in the
--  # module is reachable, pytest failing at collection.
--  disabledTestPaths = [ "tests/test_trait.py" ];
--
-   pythonImportsCheck = [ "extra_platforms" ];
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "meta-package-manager";
+-  version = "8.3.1";
++  version = "8.4.0";
+   pyproject = true;
  
-   meta = {
+   src = fetchFromGitHub {
+     owner = "kdeldycke";
+     repo = "meta-package-manager";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-tIRTAE6CbuXKpH19FkvFnpm4b+UG2RBn+H861kbq5zo=";
++    hash = "sha256-jNqsaQU92AE6XZ1ixxFcIagekY8fTPsCUsvWDYKK3g8=";
+   };
+ 
+   build-system = with python3Packages; [ uv-build ];
+@@ -22,6 +22,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     click-extra
+     extra-platforms
+     tomli-w
++    tomlrt
+   ];
+ 
+   nativeCheckInputs = with python3Packages; [
+@@ -30,10 +31,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     # marker check of 8.3.0 refuses to collect unregistered. Its setup hook
+     # also spreads the suite over every build core.
+     pytest-xdist
+-    # tests/test_docs.py parses the GitHub workflow YAML files and loads
+-    # docs/docs_update.py, which round-trips pyproject.toml with tomlrt.
++    # tests/test_docs.py parses the GitHub workflow YAML files.
+     pyyaml
+-    tomlrt
+     # The SBOM unit tests import the `[sbom-offline]` and `[sbom-online]`
+     # extras: the CycloneDX renderer and its JSON/XML schema validators, the
+     # purl and SPDX writers, and the mocked HTTP client of the OSV adapter.
