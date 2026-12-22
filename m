@@ -1,129 +1,77 @@
 From: "qbisicwate" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/26] python3Packages.fenics-basix: build against basix
-Date: Tue, 22 Dec 2026 14:24:33 +0000
-Message-ID: <605994.patch.675fc16c8945@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/26] dolfinx: use C++ basix
+Date: Tue, 22 Dec 2026 14:24:34 +0000
+Message-ID: <605994.patch.f1f47a97d5c0@nixpkgs.nixlore.dev>
 In-Reply-To: <605994@nixpkgs.nixlore.dev>
 References: <605994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/675fc16c8945767f03fa0e0cbdbe9f940a0c4d8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/f1f47a97d5c0f45fed47cc68c8c5b3be9f99a328
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222142433.vDkW5bgmXt3MK6_9wByj_eeCFOFo1cBnTObn35FxnhM@z>
+Message-ID: <20261222142434.OFgB-zjtn4rLPN_E8iOvK14cd385OKraWZatCamUlCQ@z>
 
-Build only the Python interface in python/ and find the installed C++
-library with find_package(Basix). Drop the basix.pc relocation.
+Depend on the C++ basix package instead of python3Packages.fenics-basix,
+disable the Python hint used to locate Basix, and make the pkg-config
+test resolve Requires with --exists and --cflags --libs.
 ---
- .../python-modules/fenics-basix/default.nix   | 54 ++++++-------------
- 1 file changed, 16 insertions(+), 38 deletions(-)
+ pkgs/by-name/do/dolfinx/package.nix | 22 +++++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fenics-basix/default.nix b/pkgs/development/python-modules/fenics-basix/default.nix
-index c37843751170..d07fe3215af3 100644
---- a/pkgs/development/python-modules/fenics-basix/default.nix
-+++ b/pkgs/development/python-modules/fenics-basix/default.nix
-@@ -1,15 +1,12 @@
- {
-   lib,
-   buildPythonPackage,
--  python,
--  fetchFromGitHub,
+diff --git a/pkgs/by-name/do/dolfinx/package.nix b/pkgs/by-name/do/dolfinx/package.nix
+index 46c6550228c2..b4459d7ed476 100644
+--- a/pkgs/by-name/do/dolfinx/package.nix
++++ b/pkgs/by-name/do/dolfinx/package.nix
+@@ -12,8 +12,9 @@
+   kahip,
+   adios2,
+   python3Packages,
 +  basix,
-   scikit-build-core,
-   nanobind,
-   cmake,
-   ninja,
-   pkg-config,
--  blas,
--  lapack,
-   numpy,
-   sympy,
-   scipy,
-@@ -17,20 +14,16 @@
-   fenics-ufl,
-   pytest-xdist,
-   pytestCheckHook,
+   catch2_3,
 -  testers,
++  runCommand,
+   withParmetis ? false,
  }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "fenics-basix";
--  version = "0.12.0";
-+  inherit (basix) version src;
-   pyproject = true;
- 
--  src = fetchFromGitHub {
--    owner = "fenics";
--    repo = "basix";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-Fu3XyoUllNIhI1ppgWgtyAk1k3JHYfxYOryjs9Xg6eg=";
--  };
-+  preConfigure = ''
-+    cd python
-+  '';
- 
-   dontUseCmakeConfigure = true;
- 
-@@ -45,32 +38,18 @@ buildPythonPackage (finalAttrs: {
-     pkg-config
-   ];
- 
--  dependencies = [
--    numpy
--  ];
--
-   buildInputs = [
--    blas
--    lapack
+ let
+@@ -55,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
+     dolfinxPackages.hdf5
+     dolfinxPackages.slepc
+     dolfinxPackages.adios2
+-    python3Packages.fenics-basix
 +    basix
+     python3Packages.fenics-ffcx
    ];
  
--  cmakeFlags = [
--    # Prefer finding BLAS and LAPACK via pkg-config.
--    # Avoid using the Accelerate.framework from the Darwin SDK.
--    # Also, avoid mistaking BLAS for LAPACK.
--    (lib.cmakeBool "BLA_PREFER_PKGCONFIG" true)
-+  dependencies = [
-+    numpy
+@@ -63,6 +64,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   cmakeFlags = [
+     (lib.cmakeFeature "DOLFINX_ENABLE_ADIOS2" "ON")
++    # Find the installed C++ Basix instead of the Python module's directory.
++    (lib.cmakeBool "DOLFINX_BASIX_PYTHON" false)
+     (lib.cmakeFeature "DOLFINX_ENABLE_HDF5" "ON")
+     (lib.cmakeFeature "DOLFINX_ENABLE_PETSC" "ON")
+     (lib.cmakeFeature "DOLFINX_ENABLE_PARMETIS" (if withParmetis then "ON" else "OFF"))
+@@ -77,9 +80,18 @@ stdenv.mkDerivation (finalAttrs: {
    ];
  
--  postInstall = ''
--    sed -i \
--      -e "s|^prefix=.*|prefix=$out|" \
--      -e 's|^exec_prefix=.*|exec_prefix=''${prefix}|' \
--      -e "s|^libdir=.*|libdir=\''${exec_prefix}/${python.sitePackages}/basix/lib|" \
--      -e "s|^includedir=.*|includedir=\''${prefix}/${python.sitePackages}/basix/include|" \
--      "$out/${python.sitePackages}/basix/lib/pkgconfig/basix.pc"
--    mkdir -p "$out/lib/pkgconfig"
--    ln -s "$out/${python.sitePackages}/basix/lib/pkgconfig/basix.pc" "$out/lib/pkgconfig/basix.pc"
--  '';
-+  # The extension links libbasix; keep the C++ library available to dependents.
-+  propagatedBuildInputs = [
-+    basix
-+  ];
- 
-   pythonImportsCheck = [
-     "basix"
-@@ -85,17 +64,16 @@ buildPythonPackage (finalAttrs: {
-     pytestCheckHook
-   ];
- 
--  passthru.tests.pkg-config = testers.hasPkgConfigModules {
--    package = finalAttrs.finalPackage;
--  };
-+  preCheck = ''
-+    cd "$NIX_BUILD_TOP/$sourceRoot/test"
-+  '';
- 
-   meta = {
-     homepage = "https://fenicsproject.org";
-     downloadPage = "https://github.com/fenics/basix";
--    description = "Finite element definition and tabulation runtime library";
-+    description = "Basix Python interface";
-     changelog = "https://github.com/fenics/basix/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
--    pkgConfigModules = [ "basix" ];
-     maintainers = with lib.maintainers; [ qbisi ];
-   };
- })
+   passthru.tests = {
+-    pkg-config = testers.hasPkgConfigModules {
+-      package = finalAttrs.finalPackage;
+-    };
++    # Unlike hasPkgConfigModules, also resolve Requires via --exists and --cflags --libs.
++    pkg-config =
++      runCommand "${finalAttrs.pname}-pkg-config-test"
++        {
++          nativeBuildInputs = [ pkg-config ];
++          buildInputs = [ finalAttrs.finalPackage ];
++        }
++        ''
++          pkg-config --exists dolfinx
++          pkg-config --cflags --libs dolfinx
++          touch $out
++        '';
+     unittests = stdenv.mkDerivation {
+       pname = "${finalAttrs.pname}-unittests";
+       inherit (finalAttrs) version src;
