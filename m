@@ -1,15 +1,16 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-nixos-26.11] libslirp: 4.9.8 -> 4.9.9
-Date: Wed, 23 Dec 2026 11:35:58 +0000
-Message-ID: <606361.merged.1798025758@nixpkgs.nixlore.dev>
-In-Reply-To: <606361@nixpkgs.nixlore.dev>
-References: <606361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sphinx-mdinclude: fix inline html test
+Date: Tue, 22 Dec 2026 12:19:20 +0000
+Message-ID: <605916.r6459695725@nixpkgs.nixlore.dev>
+In-Reply-To: <605916@nixpkgs.nixlore.dev>
+References: <605916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606361
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605916#pullrequestreview-6459695725
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222121920.lQM6OC4dcGO2vsfF1wwOFc4gGaaHRN6wIlkXWNTZwbM@z>
 
-Merged into staging-nixos-26.11 as 845323d81a25c3f33ee570f48e23f131aa25eda7.
+see other comment
