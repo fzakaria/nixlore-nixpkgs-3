@@ -1,19 +1,17 @@
-From: "Vinetos" <Vinetos@users.noreply.github.com>
+From: "liamthexpl0rer" <liamthexpl0rer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quarkus: 3.40.1.1 -> 4.0.2
-Date: Tue, 22 Dec 2026 11:10:49 +0000
-Message-ID: <601370.r6458497329@nixpkgs.nixlore.dev>
-In-Reply-To: <601370@nixpkgs.nixlore.dev>
-References: <601370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livekit: 1.14.0 -> 1.14.1
+Date: Tue, 22 Dec 2026 11:11:39 +0000
+Message-ID: <605601.r6458508814@nixpkgs.nixlore.dev>
+In-Reply-To: <605601@nixpkgs.nixlore.dev>
+References: <605601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601370#pullrequestreview-6458497329
-X-GitHub-Login: Vinetos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605601#pullrequestreview-6458508814
+X-GitHub-Login: liamthexpl0rer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: Vinetos <Vinetos@users.noreply.github.com>
+Reviewed-by: liamthexpl0rer <liamthexpl0rer@users.noreply.github.com>
