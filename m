@@ -1,30 +1,35 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go_1_28: init at 1.28rc1
-Date: Tue, 22 Dec 2026 05:32:19 +0000
-Message-ID: <603867.rc5012187261@nixpkgs.nixlore.dev>
-In-Reply-To: <603867.rc5011447002@nixpkgs.nixlore.dev>
-References: <603867@nixpkgs.nixlore.dev> <603867.rc5011447002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] gnucash: 5.17 -> 5.18
+Date: Tue, 22 Dec 2026 15:04:54 +0000
+Message-ID: <606002.c7955951310@nixpkgs.nixlore.dev>
+In-Reply-To: <606002@nixpkgs.nixlore.dev>
+References: <606002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603867#discussion_r5012187261
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606002#issuecomment-7955951310
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222053219.cDUQvccTfuo0xqGG7njXnZFqHy_UuURr5BWYjygNCvc@z>
 
-> diff --git a/pkgs/development/compilers/go/1.28.nix b/pkgs/development/compilers/go/1.28.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    ];
-> +    windows = [
-> +      "386"
-> +      "amd64"
-> +      "arm64"
-> +    ];
-> +  };
-> +  bootstrap = buildPackages.callPackage ./1.26.nix { };
+@nevivurn wants to merge this PR.
 
-Fair enough, sure
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: nevivurn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: nevivurn is a maintainer of all touched packages on the release-26.11 branch.
 
-Edit: this caused weirdness (one of our patches is loadbearing maybe?) so draftified for now
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> [Auto Merge](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/automatically-merging-a-pull-request) will queue this PR once required CI checks succeed.
+> If CI fails instead, fixing it needs a new push, which disables Auto Merge and invalidates this command — comment `@NixOS/nixpkgs-merge-bot merge` again once CI is green.
+> If GitHub gets stuck even though CI passed (it sometimes does), leaving another approval should kick off the merge.
