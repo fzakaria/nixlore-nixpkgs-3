@@ -1,17 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.11] python3Packages.osxphotos: 0.76.1 -> 0.78.3
-Date: Tue, 22 Dec 2026 09:15:25 +0000
-Message-ID: <605926.c7944984192@nixpkgs.nixlore.dev>
-In-Reply-To: <605926@nixpkgs.nixlore.dev>
-References: <605926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] talloc: 2.5.0 -> 2.6.0
+Date: Tue, 22 Dec 2026 09:15:29 +0000
+Message-ID: <605902.r6456739626@nixpkgs.nixlore.dev>
+In-Reply-To: <605902@nixpkgs.nixlore.dev>
+References: <605902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605926#issuecomment-7944984192
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605902#pullrequestreview-6456739626
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> i think we may want #604467 instead?
+Approved.
 
-Don't we need both?
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
