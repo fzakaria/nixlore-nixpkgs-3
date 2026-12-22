@@ -1,15 +1,28 @@
-From: "tbracquart" <tbracquart@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'NixOS:master' into luciole-1.3.0
-Date: Tue, 22 Dec 2026 16:51:38 +0000
-Message-ID: <606031.patch.b96de7a2c156@nixpkgs.nixlore.dev>
-In-Reply-To: <606031@nixpkgs.nixlore.dev>
-References: <606031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perfetto: 59.2 -> 60.0
+Date: Tue, 22 Dec 2026 16:52:12 +0000
+Message-ID: <605626.c7959585156@nixpkgs.nixlore.dev>
+In-Reply-To: <605626@nixpkgs.nixlore.dev>
+References: <605626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606031/commits/b96de7a2c156f5719dfaec6ed3b450f8eeb8abf4
-X-GitHub-Login: tbracquart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605626#issuecomment-7959585156
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b96de7a2c156f5719dfaec6ed3b450f8eeb8abf4 is a merge and has no patch of its own.]
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 605626`
+Commit: `16c94eb84f474df40a88226ce13d154f82588d3c`
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- perfetto
+- perfetto-sdk
