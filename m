@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.qtile: 0.37.1 -> 0.38.0
-Date: Tue, 22 Dec 2026 13:22:27 +0000
-Message-ID: <605981.r6460672132@nixpkgs.nixlore.dev>
-In-Reply-To: <605981@nixpkgs.nixlore.dev>
-References: <605981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coder: 2.39.5 -> 2.39.7
+Date: Tue, 22 Dec 2026 13:22:32 +0000
+Message-ID: <604664.c7952531386@nixpkgs.nixlore.dev>
+In-Reply-To: <604664@nixpkgs.nixlore.dev>
+References: <604664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605981#pullrequestreview-6460672132
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604664#issuecomment-7952531386
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+@NixOS/nixpkgs-merge-bot merge
