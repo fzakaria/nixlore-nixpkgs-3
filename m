@@ -1,42 +1,58 @@
-From: "samueldr-at-cyberus" <samueldr-at-cyberus@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libarchive: 3.8.10 -> 3.8.12
-Date: Tue, 22 Dec 2026 18:14:47 +0000
-Message-ID: <605866.c7962328705@nixpkgs.nixlore.dev>
-In-Reply-To: <605866@nixpkgs.nixlore.dev>
-References: <605866@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] libarchive: 3.8.10 -> 3.8.12
+Date: Tue, 22 Dec 2026 06:02:08 +0000
+Message-ID: <605866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605866#issuecomment-7962328705
-X-GitHub-Login: samueldr-at-cyberus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605866
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222181447.ZeBr9icZ4k2UNZeUF9CAnMCGs3sbPMmMJYYvwQNe91g@z>
+Message-ID: <20261222060208.WUm_H1yuBggifo2rfFbFT2n01VdXJcrUUFSqUn5TJzk@z>
 
->  This release also fixes XAR support, which was silently disabled in 3.8.10. Added a regression test to catch this in the future
+Bump, clean up and re-enable checks on musl
 
-Is this an upstream regression, or a Nixpkgs regression? If it's a Nixpkgs regression, what's the root cause? If it's an upstream regression, does this check really need to  live in Nixpkgs? Should other much more important archive formats be checked?
+The locale issues (https://github.com/libarchive/libarchive/issues/1475) that prevented running the tests on musl were fixed upstream (https://github.com/libarchive/libarchive/pull/3514) in 3.8.10
 
-Why was it “disabled”? Or was it not disabled, but rather broken?
+Changelog:
+https://github.com/libarchive/libarchive/releases/tag/v3.8.11
+https://github.com/libarchive/libarchive/releases/tag/v3.8.12
 
-(A superficial check tells me it's the upgrade to 3.8.11 that fixes an oversight that made it not work in 3.8.10, while *still enabled*.)
+## Things done
 
-In other words, what's the rationale for special-casing this check? Especially considering there seems to be no known related issue or defects that this would be "fixing".
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Also, the commit message may be misleading, "Restore XAR support" initially reads to me like there was a concrete change in Nixpkgs that *restores XAR support*. This is an upstream changelog concern, not ours. Unless I'm missing something.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-**Spoiler**
-See https://redirect.github.com/libarchive/libarchive/pull/3673, which fixes the root cause of the issue, which was that a previous change changed how xml library support is handled in the autoconf parts of the build system. Upstream needs the regression check, not us, and to have it ran against both their build systems.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-* * *
-
-I'll add a note that this seems like a bunch of misc. changes bunched together into an "upgrade" commit. Unless I'm misunderstanding what "logical units" refer to in the commit conventions, I assume it is the product of the *target* of the change (e.g. `libarchive:`) and the *intent* of the changes (e.g. `3.8.10 -> 3.8.12`, cleanups, adding regression checks), as it has been the case in the past.
-
-So I would expect to see discrete commits for:
-
- - Cleanups (should be a no-op, or as close to a no-op as feasible).
- - Arbitrary regression test for xar (if even relevant).
- - Re-enabling checks for musl (and if possible some hint as to why it now works in the commit message).
- - Package upgrade (and related patches removal).
-
-Changes made so that a fellow contributor can understand the intent behind each logical changes, ~~if~~ whenever something breaks. Our fellow contributors need to be reasonably confident that the changes are what they claim to be when quickly looking through them. A large set of "kitchen sink" changes is an obstacle to understanding.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605866
+base-commit: 29f7b41eb31e83b7950059db30befb4adf0bb444
