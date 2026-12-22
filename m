@@ -1,43 +1,18 @@
-From: "knightfemale" <knightfemale@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binance: init at 2.6.1
-Date: Mon, 21 Dec 2026 12:39:43 +0000
-Message-ID: <604289.rc5001214757@nixpkgs.nixlore.dev>
-In-Reply-To: <604289.patch.b049bcc4bc80@nixpkgs.nixlore.dev>
-References: <604289@nixpkgs.nixlore.dev> <604289.patch.b049bcc4bc80@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] candle: 1.1.8 -> 11.11
+Date: Tue, 22 Dec 2026 14:39:22 +0000
+Message-ID: <474093.c7955067408@nixpkgs.nixlore.dev>
+In-Reply-To: <474093@nixpkgs.nixlore.dev>
+References: <474093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604289#discussion_r5001214757
-X-GitHub-Login: knightfemale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474093#issuecomment-7955067408
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221123943.YIFVwq3KBVmd7sLeQ0j2U9ZsBHAqenaQ7nDaMiU-RQc@z>
+Message-ID: <20261222143922.yVzVAIi3PlYw6HUJdWnx0JPFTOl3-sC0nH3aPy15bHs@z>
 
-> diff --git a/pkgs/by-name/bi/binance/package.nix b/pkgs/by-name/bi/binance/package.nix
-> @@ -0,0 +1,103 @@
-> [...]
-> +    libxtst
-> +    nss
-> +  ];
-> +
-> +  runtimeDependencies = [
-> +    libglvnd
-> +    libnotify
-> +  ];
+Thanks for the ping, I will do some testing on darwin.
 
-```suggestion
-  runtimeDependencies = [
-    libnotify
-  ];
-
-  # autoPatchelfHook only adds runtimeDependencies to dynamic executables,
-  # not to shared libraries. libGLESv2.so has no RUNPATH and dlopens
-  # libGL.so.1/libEGL.so.1 from libglvnd, so add libglvnd via appendRunpaths.
-  appendRunpaths = lib.makeLibraryPath [
-    libglvnd
-  ];
-```
-
-`runtimeDependencies` is only applied by `autoPatchelfHook` to dynamic executables (ELF files with an interpreter), not to shared libraries. This matters here because the bundled `libGLESv2.so` has no RUNPATH and `dlopen`s `libGL.so.1`/`libEGL.so.1` at runtime; a RUNPATH on the main `binance` executable is not searched when `dlopen` is issued from a shared object. As a result, `libglvnd` may not be found and hardware acceleration/WebGL can silently fall back. `appendRunpaths` is applied to every ELF file (see `pkgs/by-name/ci/cider-2/package.nix` for the same pattern), so could we use it for `libglvnd`?
-
-`libnotify` can stay in `runtimeDependencies` since it is `dlopen`ed from the main executable, or also move to `appendRunpaths` if you prefer consistency.
+Edit: on darwin it fails to launch with any plugins, but it seems to be upstream or our tooling issue. Disabling plugins works.
