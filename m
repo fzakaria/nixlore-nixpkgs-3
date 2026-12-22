@@ -1,54 +1,80 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.yaxmldiff: 0.2.0 -> 0.3.0
-Date: Tue, 22 Dec 2026 17:52:31 +0000
-Message-ID: <606050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.type-lens: init at 0.2.6
+Date: Tue, 22 Dec 2026 17:52:32 +0000
+Message-ID: <606050.patch.603a0e36d5f2@nixpkgs.nixlore.dev>
+In-Reply-To: <606050@nixpkgs.nixlore.dev>
+References: <606050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606050/commits/603a0e36d5f23f69c1bc6c4677e779a937400db0
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222175231.Jf6n9U3iDe4E2NyyyvasMAMld_4eaD85zpjDvO_SSuw@z>
-
-## Things done
-
-Package was failing update bot: https://nixpkgs-update-logs.nixos.org/python3Packages.yaxmldiff/2026-12-16.log
-
-changelog: https://github.com/latk/yaxmldiff.py/blob/v0.3.0/CHANGELOG.md
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261222175232.MjSjLZDqtvhXSLFdJEImgsQ1zviuVj78lI_ZWUVB8K4@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606050
-base-commit: a8e06a4dc9634f38ea1b4d9874c429c1b12ce9ba
+ .../python-modules/type-lens/default.nix      | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/type-lens/default.nix
+
+diff --git a/pkgs/development/python-modules/type-lens/default.nix b/pkgs/development/python-modules/type-lens/default.nix
+new file mode 100644
+index 000000000000..622bd914c93e
+--- /dev/null
++++ b/pkgs/development/python-modules/type-lens/default.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  hatchling,
++  eval-type-backport,
++  typing-extensions,
++  pytestCheckHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "type-lens";
++  version = "0.2.6";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "litestar-org";
++    repo = "type-lens";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-hM+j/Bgbz0ZfkRdNZTBu3fD+QtGUIqJwS8uZNbLLhNg=";
++  };
++
++  build-system = [ hatchling ];
++
++  dependencies = [
++    eval-type-backport
++    typing-extensions
++  ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "type_lens" ];
++
++  meta = {
++    description = "Runtime type introspection utilities";
++    homepage = "https://https://github.com/litestar-org/type-lens";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ sigmanificient ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7cf933c96562..ebf73c919f24 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -21882,6 +21882,8 @@ self: super: with self; {
+ 
+   ty = callPackage ../development/python-modules/ty { inherit (pkgs) ty; };
+ 
++  type-lens = callPackage ../development/python-modules/type-lens { };
++
+   typechecks = callPackage ../development/python-modules/typechecks { };
+ 
+   typecode = callPackage ../development/python-modules/typecode { };
