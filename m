@@ -1,30 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] routedns: 1.0.8 -> 1.1.12
-Date: Tue, 22 Dec 2026 11:43:53 +0000
-Message-ID: <605388.c7949448506@nixpkgs.nixlore.dev>
-In-Reply-To: <605388@nixpkgs.nixlore.dev>
-References: <605388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tangled-knot, tangled-bobbin, tangled-spindle: init at 1.20.2
+Date: Tue, 22 Dec 2026 09:37:20 +0000
+Message-ID: <605737.rc5014844014@nixpkgs.nixlore.dev>
+In-Reply-To: <605737.rc5014620643@nixpkgs.nixlore.dev>
+References: <605737@nixpkgs.nixlore.dev> <605737.rc5014620643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605388#issuecomment-7949448506
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#discussion_r5014844014
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222093720.JT5MPiPRZAlj3o_Sh1PanOE5yy1VswjgrdmWulREnaA@z>
 
-@jsimonetti wants to merge this PR.
+> diff --git a/pkgs/by-name/ta/tangled-knot/package.nix b/pkgs/by-name/ta/tangled-knot/package.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +
+> +  cargoTestFlags = finalAttrs.cargoBuildFlags;
+> +
+> +  nativeCheckInputs = [
+> +    cacert
+> +    gitMinimal
+> +    writableTmpDirAsHomeHook
+> +  ];
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: jsimonetti is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: jsimonetti is a maintainer of all touched packages on the master branch.
+Note that I still get this error right now, even after adding git-lfs-transfer:
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```
+failures:
+
+---- the_lfs_stack_is_conformant_with_the_reference_server_and_client stdout ----
+
+thread 'the_lfs_stack_is_conformant_with_the_reference_server_and_client' (35578) panicked at knot2/crates/knot-sim/tests/lfs_roundtrip.rs:101:23:
+the lfs conformance gate found no scutiger git-lfs-transfer on PATH. Install it or set KNOT_LFS_CONFORMANCE=skip to skip the gate.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+```
+
+Edit: ah, the git-lfs-transfer in nixpkgs is not the one expected by knot-sim, it would actually need https://github.com/bk2204/scutiger/tree/dev/scutiger-lfs but we can also just disable this part with `KNOT_LFS_CONFORMANCE=skip` for now (considering scutiger is unmaintained, I don't think we should add it to nixpkgs just for this test suite)
