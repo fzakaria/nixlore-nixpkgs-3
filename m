@@ -1,21 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/postfix: add whitespace support for submission parameters
-Date: Mon, 21 Dec 2026 00:53:47 +0000
-Message-ID: <605285@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] taradino: 20261129 -> 20261220
+Date: Tue, 22 Dec 2026 12:58:40 +0000
+Message-ID: <605977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605285
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605977
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221005347.Pq5n0qBW1IvF0Y93Hyef1RSWASC6u26CWkgfNd_eH-A@z>
+Message-ID: <20261222125840.mrzBxbvARbZdwG9KOayIsk-W7e7mY52QoVBygCSM6M0@z>
 
-This allows passing arguments that contain whitespace by safely wrapping them into long form.
+Update bot log: https://nixpkgs-update-logs.nixos.org/taradino/2026-12-20.log
 
-See https://www.postfix.org/master.5.html
-
-Tested in nixos-mailserver.
+`taradino` now uses sdl3 and soundfont-fluid is added because the game no longer plays music without a soundfont.
+Also added darwin app bundle.
 
 ## Things done
 
@@ -23,13 +22,13 @@ Tested in nixos-mailserver.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -52,5 +51,5 @@ Tested in nixos-mailserver.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605285
-base-commit: ad82937953df7ced5d76695ac62ca925c25381f2
+GitHub: https://github.com/NixOS/nixpkgs/pull/605977
+base-commit: acd2a2225ec10c3aebf2ed8ec5109d51c2ea9d43
