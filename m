@@ -1,57 +1,103 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] libarchive: 3.8.10 -> 3.8.12
-Date: Tue, 22 Dec 2026 06:02:08 +0000
-Message-ID: <605866@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libarchive: clean up packaging
+Date: Tue, 22 Dec 2026 06:02:09 +0000
+Message-ID: <605866.patch.c38d4a9c465f@nixpkgs.nixlore.dev>
+In-Reply-To: <605866@nixpkgs.nixlore.dev>
+References: <605866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605866/commits/c38d4a9c465f71dca1e9805653477372692e4aa2
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222060208.h_XZHG9cf1H3lBGdS3wPAXQQlJsMDRe58d_GA8zk-_Y@z>
 
-Bump, clean up and enable checks on musl
-This release also fixes XAR support, which was silently disabled in 3.8.10. Added a regression test to catch this in the future
+Keep the test locale in nativeCheckInputs and drop duplicate acl and
+attr inputs. Both are already in propagatedBuildInputs.
 
-Changelog:
-https://github.com/libarchive/libarchive/releases/tag/v3.8.11
-https://github.com/libarchive/libarchive/releases/tag/v3.8.12
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex (GPT-6.3-Astra)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605866
-base-commit: 29f7b41eb31e83b7950059db30befb4adf0bb444
+ pkgs/by-name/li/libarchive/package.nix | 20 ++++++++------------
+ 1 file changed, 8 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/li/libarchive/package.nix b/pkgs/by-name/li/libarchive/package.nix
+index d15d1f944852..b31b04d8792e 100644
+--- a/pkgs/by-name/li/libarchive/package.nix
++++ b/pkgs/by-name/li/libarchive/package.nix
+@@ -26,11 +26,12 @@
+   samba,
+   testers,
+ 
+-  # for passthru.lore
++  # for passthru.binlore
+   binlore,
+ }:
+ 
+ assert xarSupport -> libxml2 != null;
++
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libarchive";
+   version = "3.8.10";
+@@ -38,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "libarchive";
+     repo = "libarchive";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-B2leEyMwSy7YSEMKSTsgfeBbKo4kOQPU0ME0XWuZMik=";
+   };
+ 
+@@ -98,12 +99,11 @@ stdenv.mkDerivation (finalAttrs: {
+     ''
+       substituteInPlace Makefile.am --replace-fail '/bin/pwd' "$(type -P pwd)"
+ 
+-      ${lib.concatStringsSep "\n" (map removeTest skipTestPaths)}
++      ${lib.concatMapStrings removeTest skipTestPaths}
+     '';
+ 
+   nativeBuildInputs = [
+     autoreconfHook
+-    glibcLocalesUtf8 # test_I test requires an UTF-8 locale
+     pkg-config
+   ];
+ 
+@@ -115,10 +115,6 @@ stdenv.mkDerivation (finalAttrs: {
+     zlib
+     zstd
+   ]
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    acl
+-    attr
+-  ]
+   ++ lib.optional xarSupport libxml2;
+ 
+   # Without this, pkg-config-based dependencies are unhappy
+@@ -127,6 +123,8 @@ stdenv.mkDerivation (finalAttrs: {
+     acl
+   ];
+ 
++  nativeCheckInputs = [ glibcLocalesUtf8 ];
++
+   strictDeps = true;
+ 
+   hardeningDisable = [
+@@ -164,7 +162,7 @@ stdenv.mkDerivation (finalAttrs: {
+   __structuredAttrs = true;
+ 
+   meta = {
+-    homepage = "http://libarchive.org";
++    homepage = "https://libarchive.org/";
+     description = "Multi-format archive and compression library";
+     longDescription = ''
+       The libarchive project develops a portable, efficient C library that can
+@@ -183,9 +181,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   passthru.tests = {
+     inherit cmake nix samba;
+-    pkg-config = testers.hasPkgConfigModules {
+-      package = finalAttrs.finalPackage;
+-    };
++    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+   };
+ 
+   # bsdtar is detected as "cannot" because its exec is internal to
