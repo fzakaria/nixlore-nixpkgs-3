@@ -1,15 +1,17 @@
-From: "fdeitylink" <fdeitylink@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obs-studio-plugins.obs-studio-exporter: init at 1.0.0
-Date: Tue, 22 Dec 2026 17:51:39 +0000
-Message-ID: <605875.c7961589315@nixpkgs.nixlore.dev>
-In-Reply-To: <605875@nixpkgs.nixlore.dev>
-References: <605875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg_25_experimental: 2.5.24 -> 2.5.25
+Date: Tue, 22 Dec 2026 17:52:00 +0000
+Message-ID: <605952.c7961600174@nixpkgs.nixlore.dev>
+In-Reply-To: <605952@nixpkgs.nixlore.dev>
+References: <605952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605875#issuecomment-7961589315
-X-GitHub-Login: fdeitylink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605952#issuecomment-7961600174
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While this builds successfully for Darwin, it does not load correctly, so I've made this Linux-only for now. I'm unsure how to properly create the `.plugin` bundle structure for this to be loaded. If anyone has tips, I'm all ears! but otherwise happy to keep this Linux-only
+> Hi, a PR to bump was also opened as #602856 last week
+
+Well, both PRs are largely identical. This one refreshes the static.patch, too, though, do that it applies without fuzz.
