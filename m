@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "DerGrumpf" <DerGrumpf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylacus: 1.28.1 -> 1.28.2
-Date: Tue, 22 Dec 2026 08:35:38 +0000
-Message-ID: <605903.r6456045490@nixpkgs.nixlore.dev>
-In-Reply-To: <605903@nixpkgs.nixlore.dev>
-References: <605903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pumpkin: Fix misconfigured source version
+Date: Tue, 22 Dec 2026 08:35:43 +0000
+Message-ID: <604293.c7943586753@nixpkgs.nixlore.dev>
+In-Reply-To: <604293@nixpkgs.nixlore.dev>
+References: <604293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605903#pullrequestreview-6456045490
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604293#issuecomment-7943586753
+X-GitHub-Login: DerGrumpf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Now I get how this interface works ... Then I don't have any complaints at all. Thanks for you work :)
