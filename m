@@ -1,55 +1,96 @@
-From: "CathalMullan" <CathalMullan@users.noreply.github.com>
+From: "Cathal Mullan" <contact@cathal.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/firewall: add allowTemporaryPorts option
-Date: Tue, 22 Dec 2026 13:52:25 +0000
-Message-ID: <605987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/firewall: add allowTemporaryPorts option
+Date: Tue, 22 Dec 2026 13:52:26 +0000
+Message-ID: <605987.patch.0c370633c025@nixpkgs.nixlore.dev>
+In-Reply-To: <605987@nixpkgs.nixlore.dev>
+References: <605987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605987/commits/0c370633c0254099255d59427f26f09d1cd165bf
 X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #345861
-
-Adds `networking.firewall.allowTemporaryPorts` to make `nixos-firewall-tool` optional.
-
-With this and #599566, the `nftables` backend no longer requires any bash, so it can be enabled in `bashless` as a follow-up.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605987
-base-commit: 199870cd20d644fa9b4f84228e7e8b733c9bd63b
+ .../services/networking/firewall-iptables.nix |  2 +-
+ .../services/networking/firewall-nftables.nix | 20 +++++++++++--------
+ .../modules/services/networking/firewall.nix  | 11 ++++++++++
+ 3 files changed, 24 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/modules/services/networking/firewall-iptables.nix b/nixos/modules/services/networking/firewall-iptables.nix
+index 36b4cfc6f9b7..dd3db8bea36b 100644
+--- a/nixos/modules/services/networking/firewall-iptables.nix
++++ b/nixos/modules/services/networking/firewall-iptables.nix
+@@ -332,7 +332,7 @@ in
+ 
+     networking.firewall.checkReversePath = lib.mkIf (!kernelHasRPFilter) (lib.mkDefault false);
+ 
+-    environment.systemPackages = [ pkgs.nixos-firewall-tool ];
++    environment.systemPackages = lib.optional cfg.allowTemporaryPorts pkgs.nixos-firewall-tool;
+ 
+     systemd.services.firewall = {
+       description = "Firewall";
+diff --git a/nixos/modules/services/networking/firewall-nftables.nix b/nixos/modules/services/networking/firewall-nftables.nix
+index 093160e78dbf..8651f81f9ed0 100644
+--- a/nixos/modules/services/networking/firewall-nftables.nix
++++ b/nixos/modules/services/networking/firewall-nftables.nix
+@@ -79,16 +79,18 @@ in
+       }
+     ];
+ 
+-    environment.systemPackages = [ pkgs.nixos-firewall-tool ];
++    environment.systemPackages = lib.optional cfg.allowTemporaryPorts pkgs.nixos-firewall-tool;
+ 
+     networking.nftables.tables."nixos-fw".family = "inet";
+     networking.nftables.tables."nixos-fw".content = ''
+-      set temp-ports {
+-        comment "Temporarily opened ports"
+-        type inet_proto . inet_service
+-        flags interval
+-        auto-merge
+-      }
++      ${lib.optionalString cfg.allowTemporaryPorts ''
++        set temp-ports {
++          comment "Temporarily opened ports"
++          type inet_proto . inet_service
++          flags interval
++          auto-merge
++        }
++      ''}
+ 
+       ${lib.optionalString (cfg.checkReversePath != false) ''
+         chain rpfilter {
+@@ -165,7 +167,9 @@ in
+           ) cfg.allInterfaces
+         )}
+ 
+-        meta l4proto . th dport @temp-ports accept
++        ${lib.optionalString cfg.allowTemporaryPorts ''
++          meta l4proto . th dport @temp-ports accept
++        ''}
+ 
+         ${lib.optionalString cfg.allowPing ''
+           icmp type echo-request ${
+diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
+index 4226e005c2fe..6c97cef07fb0 100644
+--- a/nixos/modules/services/networking/firewall.nix
++++ b/nixos/modules/services/networking/firewall.nix
+@@ -198,6 +198,17 @@ in
+         '';
+       };
+ 
++      allowTemporaryPorts = lib.mkOption {
++        type = lib.types.bool;
++        default = true;
++        description = ''
++          Whether to support temporarily opening firewall ports at runtime
++          using {command}`nixos-firewall-tool`.
++
++          This option only works with the iptables and nftables based firewalls.
++        '';
++      };
++
+       checkReversePath = lib.mkOption {
+         type = lib.types.either lib.types.bool (
+           lib.types.enum [
