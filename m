@@ -1,24 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/swap: allow using fallocate for swapfiles
-Date: Tue, 22 Dec 2026 14:16:50 +0000
-Message-ID: <589996.rc5018510231@nixpkgs.nixlore.dev>
-In-Reply-To: <589996@nixpkgs.nixlore.dev>
-References: <589996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pycryptodome: 3.24.1 -> 4.6.0
+Date: Tue, 22 Dec 2026 15:33:38 +0000
+Message-ID: <588304.c7956927504@nixpkgs.nixlore.dev>
+In-Reply-To: <588304@nixpkgs.nixlore.dev>
+References: <588304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589996#discussion_r5018510231
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588304#issuecomment-7956927504
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222141650.NATI0Ns3pnx7VfDZnFH6aTKkVBWh2ekrMkByRrXl3-0@z>
 
-> diff --git a/nixos/modules/config/swap.nix b/nixos/modules/config/swap.nix
-> @@ -311,9 +326,19 @@ in
->                      truncate --size 0 "$DEVICE"
->                      chattr +C "$DEVICE" 2>/dev/null || true
->  
-> -                    echo "Creating swap file using dd and mkswap."
->                      mkdir -p "$(dirname "$DEVICE")"
-
-Just saw this but we probably *don't* want to truncate before the `mkdir`. Moving the mkdir up should fix this, which I assume is a latent bug.
+No, I won't merge the backports. But I also won't make another PR against stable.
