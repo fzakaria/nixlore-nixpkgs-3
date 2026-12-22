@@ -1,40 +1,29 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/71] ocamlPackages.sawja: enable structuredAttrs, use tag
-Date: Tue, 22 Dec 2026 14:04:48 +0000
-Message-ID: <605990.patch.e45dc4453818@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/71] ocamlPackages.seq: enable structuredAttrs, strictDeps
+Date: Tue, 22 Dec 2026 14:04:49 +0000
+Message-ID: <605990.patch.1dc6c7e5cde9@nixpkgs.nixlore.dev>
 In-Reply-To: <605990@nixpkgs.nixlore.dev>
 References: <605990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/e45dc44538183717b9752dc73137e713706bbdfb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/1dc6c7e5cde99a5473d7ca849b3b0e505e34ef14
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/sawja/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/ocaml-modules/seq/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/ocaml-modules/sawja/default.nix b/pkgs/development/ocaml-modules/sawja/default.nix
-index 0d7409e747ea..07d87b9507ad 100644
---- a/pkgs/development/ocaml-modules/sawja/default.nix
-+++ b/pkgs/development/ocaml-modules/sawja/default.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "javalib-team";
-     repo = pname;
--    rev = version;
-+    tag = version;
-     hash = "sha256-G1W8/G0TEcldnFnH/NAb9a6ZSGGP2fWTM47lI8bBHnw=";
-   };
+diff --git a/pkgs/development/ocaml-modules/seq/default.nix b/pkgs/development/ocaml-modules/seq/default.nix
+index e65441f3e047..438c19226127 100644
+--- a/pkgs/development/ocaml-modules/seq/default.nix
++++ b/pkgs/development/ocaml-modules/seq/default.nix
+@@ -25,4 +25,6 @@ stdenv.mkDerivation {
+     cp META $out/lib/ocaml/${ocaml.version}/site-lib/seq
+   '';
  
-@@ -47,6 +47,8 @@ stdenv.mkDerivation {
- 
-   propagatedBuildInputs = [ javalib ];
- 
++  strictDeps = true;
 +  __structuredAttrs = true;
-+
-   meta = {
-     description = "Library written in OCaml, relying on Javalib to provide a high level representation of Java bytecode programs";
-     homepage = "https://github.com/javalib-team/sawja";
+ }
