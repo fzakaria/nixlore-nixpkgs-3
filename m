@@ -1,27 +1,55 @@
-From: "Kruemmelspalter" <Kruemmelspalter@users.noreply.github.com>
+From: "zeha" <zeha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matrix-tuwunel: update config names to align with tuwunel 2.* config
-Date: Tue, 22 Dec 2026 08:59:34 +0000
-Message-ID: <600487.rc5014389973@nixpkgs.nixlore.dev>
-In-Reply-To: <600487.rc4984927044@nixpkgs.nixlore.dev>
-References: <600487@nixpkgs.nixlore.dev> <600487.rc4984927044@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rectangle: 2.0.5 -> 2.0.6
+Date: Tue, 22 Dec 2026 09:00:31 +0000
+Message-ID: <605925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600487#discussion_r5014389973
-X-GitHub-Login: Kruemmelspalter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605925
+X-GitHub-Login: zeha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/tuwunel.nix b/nixos/modules/services/matrix/tuwunel.nix
-> @@ -10,7 +10,67 @@ let
-> [...]
-> +      attrsToList renames
-> +    );
-> +  removeAttrsNested =
-> +    paths: attrs:
-> +    lib.filterAttrsRecursive (_: v: v != null) (
-> +      lib.mapAttrsRecursive (path: value: if builtins.elem path paths then null else value) attrs
-> +    );
-> +  configFile = format.generate "tuwunel.toml" (removeAttrsNested pathsToRemove cfg.settings);
+Diff: https://github.com/rxhanson/Rectangle/compare/v2.0.5...v2.0.6
 
-Sorry, I haven't really had time to look at this fet because I've been helping beild up 40C3. I will look into it in the following days. From a first skim, the lib.doRename solution seems like the best middleground; i think i was looking for a funkction pretty much like that ^^
+https://github.com/rxhanson/Rectangle/releases/tag/v2.0.6
+
+Has the macOS 27.3 permission screen update.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605925
+base-commit: 032d08b08d2001f8c4b85c223d8d76422658e4cf
