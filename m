@@ -1,23 +1,15 @@
-From: "assembledev" <assembledev@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] programs.opencode: init
-Date: Tue, 22 Dec 2026 16:33:43 +0000
-Message-ID: <602935.rc5020466990@nixpkgs.nixlore.dev>
-In-Reply-To: <602935.patch.1199f2ed59e2@nixpkgs.nixlore.dev>
-References: <602935@nixpkgs.nixlore.dev> <602935.patch.1199f2ed59e2@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: libgcrypt removal
+Date: Tue, 22 Dec 2026 16:34:53 +0000
+Message-ID: <573961.c7959010076@nixpkgs.nixlore.dev>
+In-Reply-To: <573961@nixpkgs.nixlore.dev>
+References: <573961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602935#discussion_r5020466990
-X-GitHub-Login: assembledev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573961#issuecomment-7959010076
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-> @@ -18,6 +18,8 @@
->  
->  - [RPCS3](https://rpcs3.net), a PlayStation 3 emulator and debugger. Available as [programs.rpcs3](#opt-programs.rpcs3.enable). It also raises the hard `memlock` limit so RPCS3 can lock the 2 GiB it requests on startup.
->  
-> +- [opencode](The update script should handle that. According to the documentation, this happens automatically in this specific case.) The open source coding agent.
-
-An accident?
-`[opencode](https://opencode.ai/)`
+Honestly i think trying too hard here is misguided. The goal is to keep users safe, ideally at reduced maintenance burden. That means getting anything that actually matters to use a secure-by-default tls library, ideally with global knobs we can adjust from system level to pull the plug on anything problematic popping up on short notice (like emudhra recently). As long as a consumer of libgcrypt doesn't endanger a user *because* of that libgcrypt dependency, i don't see a big issue of keeping it.
