@@ -1,32 +1,17 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] curie: set __structuredAttrs, strictDeps
-Date: Tue, 22 Dec 2026 18:53:14 +0000
-Message-ID: <606062.patch.2cac0c10ded8@nixpkgs.nixlore.dev>
-In-Reply-To: <606062@nixpkgs.nixlore.dev>
-References: <606062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustfs: 1.0.7 -> 1.1.0
+Date: Tue, 22 Dec 2026 18:53:17 +0000
+Message-ID: <605620.r6466492013@nixpkgs.nixlore.dev>
+In-Reply-To: <605620@nixpkgs.nixlore.dev>
+References: <605620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606062/commits/2cac0c10ded87edd3633a429c2bc75f3ce1dc7b5
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605620#pullrequestreview-6466492013
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cu/curie/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/cu/curie/package.nix b/pkgs/by-name/cu/curie/package.nix
-index 262f6b6cb773..6279b002736a 100644
---- a/pkgs/by-name/cu/curie/package.nix
-+++ b/pkgs/by-name/cu/curie/package.nix
-@@ -9,6 +9,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "curie";
-   version = "1.0";
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   src = fetchurl {
-     url = "https://github.com/oppiliappan/curie/releases/download/v${finalAttrs.version}/curie-v${finalAttrs.version}.tar.gz";
-     hash = "sha256-B89GNbOmm3lY/cRWQJEFu/5morCM/WrRQb/m6covbt8=";
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
