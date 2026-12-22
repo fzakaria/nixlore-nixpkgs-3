@@ -1,51 +1,54 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/71] ocamlPackages.hacl-star-raw: enable structuredAttrs, use finalAttrs
-Date: Tue, 22 Dec 2026 14:04:24 +0000
-Message-ID: <605990.patch.b8267e11b011@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/71] ocamlPackages.hmap: enable structuredAttrs, use finalAttrs
+Date: Tue, 22 Dec 2026 14:04:25 +0000
+Message-ID: <605990.patch.bda608f59860@nixpkgs.nixlore.dev>
 In-Reply-To: <605990@nixpkgs.nixlore.dev>
 References: <605990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/b8267e11b01167948b90fd9b473ade6001c5bc0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/bda608f5986006a30015384fd9eaa86c62f88180
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/hacl-star/raw.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/hmap/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/hacl-star/raw.nix b/pkgs/development/ocaml-modules/hacl-star/raw.nix
-index 5bbfec668c33..4e34ca13d1f0 100644
---- a/pkgs/development/ocaml-modules/hacl-star/raw.nix
-+++ b/pkgs/development/ocaml-modules/hacl-star/raw.nix
-@@ -9,12 +9,12 @@
-   ctypes,
-   cppo,
- }:
+diff --git a/pkgs/development/ocaml-modules/hmap/default.nix b/pkgs/development/ocaml-modules/hmap/default.nix
+index 68d2d522caa8..898201b18fb2 100644
+--- a/pkgs/development/ocaml-modules/hmap/default.nix
++++ b/pkgs/development/ocaml-modules/hmap/default.nix
+@@ -11,13 +11,13 @@
+ let
+   minimumSupportedOcamlVersion = "4.02.0";
+ in
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "ocaml${ocaml.version}-hacl-star-raw";
-   version = "0.7.2";
+   pname = "hmap";
+   version = "0.8.1";
+-  name = "ocaml${ocaml.version}-${pname}-${version}";
++  name = "ocaml${ocaml.version}-${finalAttrs.pname}-${finalAttrs.version}";
  
-   src = fetchzip {
--    url = "https://github.com/cryspen/hacl-packages/releases/download/ocaml-v${version}/hacl-star.${version}.tar.gz";
-+    url = "https://github.com/cryspen/hacl-packages/releases/download/ocaml-v${finalAttrs.version}/hacl-star.${finalAttrs.version}.tar.gz";
-     hash = "sha256-6WPbdkT9IsX0Q8mF2vLBJMktEES8tU45JztOPepAL0o=";
-     stripRoot = false;
+   src = fetchurl {
+-    url = "https://erratique.ch/software/hmap/releases/${pname}-${version}.tbz";
++    url = "https://erratique.ch/software/hmap/releases/hmap-${finalAttrs.version}.tbz";
+     hash = "sha256-agDbGxK29V4bJBnyBv37qmaeFLUcePisPP+gpYiXvoM=";
    };
-@@ -72,10 +72,12 @@ stdenv.mkDerivation rec {
  
-   doCheck = true;
+@@ -39,6 +39,8 @@ stdenv.mkDerivation rec {
+ 
+   checkPhase = "${topkg.run} test";
  
 +  __structuredAttrs = true;
 +
    meta = {
-     inherit (ocaml.meta) platforms;
-     description = "Auto-generated low-level OCaml bindings for EverCrypt/HACL*";
-     license = lib.licenses.asl20;
-     maintainers = [ lib.maintainers.ulrikstrid ];
+     description = "Heterogeneous value maps for OCaml";
+     homepage = "https://erratique.ch/software/hmap";
+@@ -46,4 +48,4 @@ stdenv.mkDerivation rec {
+     maintainers = [ lib.maintainers.pmahoney ];
+     broken = !(lib.versionOlder minimumSupportedOcamlVersion ocaml.version);
    };
 -}
 +})
