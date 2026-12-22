@@ -1,128 +1,24 @@
-From: "Skye Soss" <skye@soss.website>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/systemd-validatefs: init
-Date: Tue, 22 Dec 2026 09:44:00 +0000
-Message-ID: <605932.patch.3d9524703675@nixpkgs.nixlore.dev>
-In-Reply-To: <605932@nixpkgs.nixlore.dev>
-References: <605932@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] hydra: 0-unstable-2026-12-16 -> 0-unstable-2026-12-21
+Date: Tue, 22 Dec 2026 09:44:13 +0000
+Message-ID: <605933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605932/commits/3d95247036753e6c5308eef56769d21ee4146920
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605933
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a test that checks that validatefs works both in the initrd and in
-the stage 2 boot.
+Bot-based backport to `release-26.11`, triggered by a label in #605706.
 
-Assisted-by: Claude Code (Claude Opus 5.6)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- nixos/tests/all-tests.nix          |  1 +
- nixos/tests/systemd-validatefs.nix | 86 ++++++++++++++++++++++++++++++
- 2 files changed, 87 insertions(+)
- create mode 100644 nixos/tests/systemd-validatefs.nix
-
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index d428fc904590..aea0962225dc 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1903,6 +1903,7 @@ in
-   systemd-user-settings = runTest ./systemd-user-settings.nix;
-   systemd-user-tmpfiles-rules = runTest ./systemd-user-tmpfiles-rules.nix;
-   systemd-userdbd = runTest ./systemd-userdbd.nix;
-+  systemd-validatefs = runTest ./systemd-validatefs.nix;
-   systemd-varlink = runTest ./systemd-varlink.nix;
-   systemtap = handleTest ./systemtap.nix { };
-   szurubooru = handleTest ./szurubooru.nix { };
-diff --git a/nixos/tests/systemd-validatefs.nix b/nixos/tests/systemd-validatefs.nix
-new file mode 100644
-index 000000000000..2641068e80f1
---- /dev/null
-+++ b/nixos/tests/systemd-validatefs.nix
-@@ -0,0 +1,86 @@
-+{ ... }:
-+let
-+  common =
-+    { pkgs, ... }:
-+    {
-+      environment.systemPackages = [ pkgs.attr ];
-+
-+      virtualisation.emptyDiskImages = [ 64 ];
-+      virtualisation.fileSystems = {
-+        # Validated in the initrd
-+        "/".options = [ "x-systemd.validatefs" ];
-+        # Validated in stage 2
-+        "/data" = {
-+          device = "/dev/vdb";
-+          fsType = "ext4";
-+          autoFormat = true;
-+          options = [ "x-systemd.validatefs" ];
-+        };
-+      };
-+    };
-+in
-+{
-+  name = "systemd-validatefs";
-+
-+  nodes = {
-+    machine = common;
-+    initrd_mount_point = common;
-+    initrd_gpt = common;
-+  };
-+
-+  testScript = ''
-+    def set_constraint(machine, name, value, path):
-+        machine.succeed(f"setfattr -n user.validatefs.{name} -v '{value}' {path}")
-+
-+    def reboot(machine):
-+        machine.succeed("sync")
-+        machine.shutdown()
-+        machine.start()
-+
-+    def passed(path):
-+        machine.wait_for_unit("multi-user.target")
-+        machine.succeed(
-+            f"journalctl -b -t systemd-validatefs --grep \"File system '{path}' passed validation constraints\""
-+        )
-+
-+    with subtest("file systems without constraints are accepted"):
-+        machine.wait_for_unit("multi-user.target")
-+        for path in ["/sysroot", "/data"]:
-+            machine.succeed(
-+                f"journalctl -b -t systemd-validatefs --grep \"File system '{path}' has no validation constraints set\""
-+            )
-+
-+    with subtest("file systems with matching constraints are accepted"):
-+        set_constraint(machine, "mount_point", "/", "/")
-+        set_constraint(machine, "mount_point", "/data", "/data")
-+        reboot(machine)
-+        passed("/sysroot")
-+        passed("/data")
-+
-+    # A failed validation triggers FailureAction=reboot-immediate, which makes
-+    # QEMU exit because it runs with -no-reboot. The machine cannot be booted
-+    # again afterwards, so each of these needs its own machine.
-+
-+    with subtest("mismatch is rejected in stage 2"):
-+        set_constraint(machine, "mount_point", "/elsewhere", "/data")
-+        reboot(machine)
-+        machine.wait_for_console_text("supposed to be mounted on one of /elsewhere only, but is mounted on /data")
-+        machine.wait_for_shutdown()
-+
-+    with subtest("mismatch is rejected in the initrd"):
-+        initrd_mount_point.wait_for_unit("multi-user.target")
-+        set_constraint(initrd_mount_point, "mount_point", "/elsewhere", "/")
-+        reboot(initrd_mount_point)
-+        initrd_mount_point.wait_for_console_text("supposed to be mounted on one of /elsewhere only, but is mounted on /sysroot")
-+        initrd_mount_point.wait_for_shutdown()
-+
-+    # The disk has no partition table, so any GPT constraint has to fail. This
-+    # also checks that libblkid, which is loaded with dlopen(), is available.
-+    with subtest("GPT constraints are checked in the initrd"):
-+        initrd_gpt.wait_for_unit("multi-user.target")
-+        set_constraint(initrd_gpt, "gpt_label", "root", "/")
-+        reboot(initrd_gpt)
-+        initrd_gpt.wait_for_console_text("supposed to be on a GPT partition table, but is not")
-+        initrd_gpt.wait_for_shutdown()
-+  '';
-+}
+GitHub: https://github.com/NixOS/nixpkgs/pull/605933
+base-commit: fc38eb0773254e21a1ae760c9196f16d336ac1d6
