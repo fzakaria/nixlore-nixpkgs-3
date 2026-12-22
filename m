@@ -1,60 +1,33 @@
 From: "qbisicwate" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/27] python3Packages.firedrake-rtree: exclude LICENSE and README.md from wheel root
-Date: Tue, 22 Dec 2026 14:24:30 +0000
-Message-ID: <605994.patch.9d7d0f6357be@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/27] python3Packages.firedrake-rtree: simplify wheel file exclusion
+Date: Tue, 22 Dec 2026 14:24:31 +0000
+Message-ID: <605994.patch.e7b4646a2e07@nixpkgs.nixlore.dev>
 In-Reply-To: <605994@nixpkgs.nixlore.dev>
 References: <605994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/9d7d0f6357be3bb20f6b5de3807091333c7a5351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/e7b4646a2e070700f19af10a8014cda00deb4810
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222142430.kySsAhqLrzfwsAlSPQd7e8H5nPOd2juYUhlQ0U3UhR4@z>
+Message-ID: <20261222142431.rMeP4ox7sWiTl3HuGgnyIAqQr7qe4sT3GGTI0rNT_rc@z>
 
-Restrict these files to the source distribution instead of deleting them
-after installation, so that neither the exported wheel nor RECORD
-contains top-level LICENSE or README.md files.
 ---
- .../python-modules/firedrake-rtree/default.nix      | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/firedrake-rtree/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/firedrake-rtree/default.nix b/pkgs/development/python-modules/firedrake-rtree/default.nix
-index 01dec3b7aefb..ce0f3474cf89 100644
+index ce0f3474cf89..0606ebd5254a 100644
 --- a/pkgs/development/python-modules/firedrake-rtree/default.nix
 +++ b/pkgs/development/python-modules/firedrake-rtree/default.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
--  python,
-   cargo,
-   rustc,
-   rustPlatform,
-@@ -23,6 +22,13 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-kJHErl+hx4hSJ0RiEsp+7DU8WdaSNyPoHUfeMExUCTE=";
-   };
+@@ -25,8 +25,7 @@ buildPythonPackage (finalAttrs: {
+   # Avoid top-level site-packages collisions with LICENSE and README.md
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail '{ path = "LICENSE", format = ["sdist", "wheel"] }' '{ path = "LICENSE", format = ["sdist"] }' \
+-      --replace-fail '{ path = "README.md", format = ["sdist", "wheel"] }' '{ path = "README.md", format = ["sdist"] }'
++      --replace-fail 'format = ["sdist", "wheel"]' 'format = ["sdist"]'
+   '';
  
-+  # Avoid top-level site-packages collisions with LICENSE and README.md
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail '{ path = "LICENSE", format = ["sdist", "wheel"] }' '{ path = "LICENSE", format = ["sdist"] }' \
-+      --replace-fail '{ path = "README.md", format = ["sdist", "wheel"] }' '{ path = "README.md", format = ["sdist"] }'
-+  '';
-+
    cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
-     hash = "sha256-cnYHSiB3mNWPm/+ASlU2Htz9g3YT1INM3ecjyjo1E8s=";
-@@ -47,11 +53,6 @@ buildPythonPackage (finalAttrs: {
-     cffi
-   ];
- 
--  # Avoid top-level site-packages collisions with LICENSE and README.md
--  postInstall = ''
--    rm -f $out/${python.sitePackages}/{LICENSE,README.md}
--  '';
--
-   pythonImportsCheck = [
-     "firedrake_rtree"
-   ];
