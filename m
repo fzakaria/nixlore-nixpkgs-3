@@ -1,24 +1,66 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glibc.passthru.tests.withCheck: Fix C++ tests on non-minimal-bootstrap systems
-Date: Wed, 23 Dec 2026 13:24:41 +0000
-Message-ID: <603914.c7994261485@nixpkgs.nixlore.dev>
-In-Reply-To: <603914@nixpkgs.nixlore.dev>
-References: <603914@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] libical: 3.0.20 -> 4.0.9
+Date: Tue, 22 Dec 2026 20:06:13 +0000
+Message-ID: <606100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603914#issuecomment-7994261485
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606100
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222200613.zPtYGc-qZUojnUrTpqNjuEmQKKiPwRuKfILpOdn_IDo@z>
 
-Backport failed for `release-26.11`, because it was unable to cherry-pick the commit(s).
+changelog: https://github.com/libical/libical/raw/v4.0.9/CHANGELOG.md
+diff: https://github.com/libical/libical/compare/v3.0.20...v4.0.9
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.11
-git worktree add -d .worktree/backport-603914-to-release-26.11 origin/release-26.11
-cd .worktree/backport-603914-to-release-26.11
-git switch --create backport-603914-to-release-26.11
-git cherry-pick -x 69881bc179076973192b0419af90f568f556d23f 2427de7fa4aba6fab4bd8653be0c23c31dc972bf
-```
+Reapplies #527664. Now that some time has passed most packages work with libical 4.0.0+. This release also includes [multiple](https://app.opencve.io/cve/CVE-2026-88383) [security](https://app.opencve.io/cve/CVE-2026-136199) [fixes](https://app.opencve.io/cve/CVE-2026-111269). This still breaks a few dependencies so I also added `libical_3`. Packages that don't work with the update won't be broken. Since some upstream packages have already communicated that the migration to libical 4.0.0+ will take some time, it's recommended that distributions should keep a version 3 around.
+
+## Incompatible packages
+- [ ] `almanah` https://github.com/NixOS/nixpkgs/pull/606285
+- [ ] `balsa` https://gitlab.gnome.org/GNOME/balsa/-/tree/libical-4
+- [ ] `cyrus-imapd` https://github.com/cyrusimap/cyrus-imapd/issues/6738 (won't make it into 3.12)
+- [ ] `gnome-calendar` https://gitlab.gnome.org/GNOME/gnome-calendar/-/merge_requests/763
+- [x] `gnome-panel` https://github.com/NixOS/nixpkgs/pull/606100/changes/40d8ab686cd6d88198e49399b432e4f1410dae59
+- [ ] `openpbs` https://github.com/openpbs/openpbs/issues/2719
+- [ ] `obexd` https://github.com/NixOS/nixpkgs/pull/606360
+- [ ] `osmo` https://sourceforge.net/p/osmo-pim/osmo/merge-requests/5/
+- [ ] `postgresqlPackages.pg-gvm` https://github.com/greenbone/pg-gvm/issues/136
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606100
+base-commit: ca436280865b58ce1240638ca1c4caf80550dab2
