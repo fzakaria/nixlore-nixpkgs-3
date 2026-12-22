@@ -1,38 +1,27 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "mael-queau" <mael-queau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml: enable structuredAttrs
-Date: Tue, 22 Dec 2026 16:29:13 +0000
-Message-ID: <603257.c7958816500@nixpkgs.nixlore.dev>
-In-Reply-To: <603257@nixpkgs.nixlore.dev>
-References: <603257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pumpkin: Fix misconfigured source version
+Date: Tue, 22 Dec 2026 16:29:17 +0000
+Message-ID: <604293.rc5020406690@nixpkgs.nixlore.dev>
+In-Reply-To: <604293.rc5014129348@nixpkgs.nixlore.dev>
+References: <604293@nixpkgs.nixlore.dev> <604293.rc5014129348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603257#issuecomment-7958816500
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604293#discussion_r5020406690
+X-GitHub-Login: mael-queau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pu/pumpkin/package.nix b/pkgs/by-name/pu/pumpkin/package.nix
+> @@ -16,41 +33,39 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +    zstd
+> +  ];
+>  
+>    cargoBuildFlags = [
+>      "--package"
+>      "pumpkin"
+>    ];
+> -  cargoTestFlags = [
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 603257 --package ocaml-ng.ocamlPackages_5_4.ocaml --package ocaml-ng.ocamlPackages_4_10.ocaml --package ocaml-ng.ocamlPackages_4_14.ocaml --package ocaml-ng.ocamlPackages_5_5.ocaml --package ocaml-ng.ocamlPackages_5_1.ocaml --package ocaml-ng.ocamlPackages_5_3.ocaml --package ocaml-ng.ocamlPackages_4_13.ocaml --package ocaml-ng.ocamlPackages_5_0.ocaml --package ocaml-ng.ocamlPackages_5_2.ocaml --package ocaml-ng.ocamlPackages_4_11.ocaml --package ocaml-ng.ocamlPackages_4_09.ocaml --package ocaml-ng.ocamlPackages_4_12.ocaml`
-Commit: `874c0e20de2f99e1ea904727fffa7b2ec7cbb7b2`
-
----
-### `x86_64-linux`
-
-  ✅ 12 packages built:
-
-- ocaml-ng.ocamlPackages_4_09.ocaml
-- ocaml-ng.ocamlPackages_5_1.ocaml
-- ocaml-ng.ocamlPackages_5_2.ocaml
-- ocaml-ng.ocamlPackages_5_3.ocaml
-- ocaml-ng.ocamlPackages_5_4.ocaml
-- ocaml-ng.ocamlPackages_5_5.ocaml
-- ocaml-ng.ocamlPackages_4_13.ocaml
-- ocaml-ng.ocamlPackages_4_14.ocaml
-- ocaml-ng.ocamlPackages_4_12.ocaml
-- ocaml-ng.ocamlPackages_5_0.ocaml
-- ocaml-ng.ocamlPackages_4_11.ocaml
-- ocaml-ng.ocamlPackages_4_10.ocaml
+I take back what I said, several tests do fail if `doCheck` is set back to `true`. That is also one of the things I took from their `flake.nix`, but I didn't realize it was in there. I'll try to enable that again and to get it to skip problematic tests. I'm not entirely sure of the usefulness of running Pumpkin's unit and integration test here, but I'll leave that decision up to you while I work on reverting that.
