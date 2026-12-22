@@ -1,22 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshfs: move sshfs alias to aliases.nix and use sshfs-fuse
-Date: Tue, 22 Dec 2026 19:06:21 +0000
-Message-ID: <605965.rc5022469402@nixpkgs.nixlore.dev>
-In-Reply-To: <605965.patch.1a15f392d445@nixpkgs.nixlore.dev>
-References: <605965@nixpkgs.nixlore.dev> <605965.patch.1a15f392d445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mmengine: disable test that tries to access /tmp directly
+Date: Tue, 22 Dec 2026 19:06:50 +0000
+Message-ID: <600944.merged.1797966410@nixpkgs.nixlore.dev>
+In-Reply-To: <600944@nixpkgs.nixlore.dev>
+References: <600944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605965#discussion_r5022469402
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600944
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -2723,6 +2723,7 @@ mapAliases {
->    ssh-ashkpass-fullscreen = throw "'ssh-askpass-fullscreen' has been removed as it depended on the deprecated GTK2 engine."; # Added 2026-08-03
->    ssh-openpgpg-auth = throw "'ssh-openpgpg-auth' has been removed as it is no longer maintained."; # Added 2026-10-23
->    sshd-openpgpg-auth = throw "'sshd-openpgpg-auth' has been removed as it is no longer maintained and fails a few tests."; # Added 2026-10-23
-> +  sshfs = sshfs-fuse; # added 2017-08-14
-
-Nit: added -> Added.
+Merged into master as aa540b6403aded4866848a3d70228378a1bc4131.
