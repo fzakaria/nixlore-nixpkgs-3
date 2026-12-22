@@ -1,21 +1,22 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "recutita" <recutita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bgrep: init at 0.1.7
-Date: Sat, 26 Dec 2026 09:25:46 +0000
-Message-ID: <601663.c8089678585@nixpkgs.nixlore.dev>
-In-Reply-To: <601663@nixpkgs.nixlore.dev>
-References: <601663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: add shaderc sources for vulkan build
+Date: Tue, 22 Dec 2026 02:08:46 +0000
+Message-ID: <605331.c7933960598@nixpkgs.nixlore.dev>
+In-Reply-To: <605331@nixpkgs.nixlore.dev>
+References: <605331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601663#issuecomment-8089678585
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605331#issuecomment-7933960598
+X-GitHub-Login: recutita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222020846.Eva8QicaqaAZbBmjlZEceWiG_mKOhHk9qzXIEAkKOc0@z>
 
-> @niklaskorz
-> 
-> > I believe this PR as well does not satisfy the package relevance criteria
-> 
-> as published where?
+Currently, there don't seem to be any major functional differences in nixpkgs rev. However, the CMake flag `SHADERC_ENABLE_HLSL` does not exist in Shaderc v2026.1 (added in v2026.2), set at https://github.com/ggml-org/llama.cpp/blob/7b923e60af99239b876f33c192b736623ab573cf/ggml/src/ggml-vulkan/cmake/shaderc/CMakeLists.txt#L60.
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+Furthermore, the upstream seems to assume dependencies newer than the versions pinned in sources.json, at least. In particular, glslang must be 16.6.0 or newer (https://github.com/ggml-org/llama.cpp/blob/7b923e60af99239b876f33c192b736623ab573cf/ggml/src/ggml-vulkan/cmake/shaderc/CMakeLists.txt#L65-L70). Currently, nixpkgs' glslang 16.6.0 meets this requirement.
+
+If we used nixpkgs versions, the build could break when upstream raises the minimum version before nixpkgs catches up.
+
+And most importantly, the nix package provided upstream uses the same approach as this PR (https://github.com/ggml-org/llama.cpp/blob/3f463db4e79139350ce5ab235de63bcc4bb5efdd/.devops/nix/package.nix#L124-L135). While using fetchurl instead of fetchFromGitHub to match the upstream approach is an option, I'll keep it as is for now.
