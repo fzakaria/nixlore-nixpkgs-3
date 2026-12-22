@@ -1,109 +1,53 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libresprite: 1.2 -> 1.3
-Date: Tue, 22 Dec 2026 17:29:46 +0000
-Message-ID: <606044.patch.06acfbcfc90a@nixpkgs.nixlore.dev>
-In-Reply-To: <606044@nixpkgs.nixlore.dev>
-References: <606044@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.typed-argparse: 0.3.1-unstable-2025-05-09 -> 0.3.1-unstable-2026-10-27
+Date: Tue, 22 Dec 2026 17:29:47 +0000
+Message-ID: <606045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606044/commits/06acfbcfc90a3e8f0815053962197141500eaba4
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606045
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/libresprite.nix             |  4 ++--
- pkgs/by-name/li/libresprite/cmake4.diff | 23 -----------------------
- pkgs/by-name/li/libresprite/package.nix | 11 ++---------
- 3 files changed, 4 insertions(+), 34 deletions(-)
- delete mode 100644 pkgs/by-name/li/libresprite/cmake4.diff
+Additionally, add an update script (used to generate the update).
 
-diff --git a/nixos/tests/libresprite.nix b/nixos/tests/libresprite.nix
-index 7fb3378e7910..46f9793a3548 100644
---- a/nixos/tests/libresprite.nix
-+++ b/nixos/tests/libresprite.nix
-@@ -23,9 +23,9 @@
- 
-   testScript = ''
-     machine.wait_for_x()
--    machine.succeed("convert -font DejaVu-Sans -pointsize 48 +antialias label:'WORKS' image.png")
-+    machine.succeed("convert -font DejaVu-Sans -pointsize 12 +antialias label:'WORKS' image.png")
-     machine.execute("libresprite image.png >&2 &")
--    machine.wait_for_window("LibreSprite ${pkgs.libresprite.version}-dev")
-+    machine.wait_for_window("LibreSprite")
-     machine.wait_for_text("WORKS")
-     machine.screenshot("screen")
-   '';
-diff --git a/pkgs/by-name/li/libresprite/cmake4.diff b/pkgs/by-name/li/libresprite/cmake4.diff
-deleted file mode 100644
-index 23b59ba020dd..000000000000
---- a/pkgs/by-name/li/libresprite/cmake4.diff
-+++ /dev/null
-@@ -1,23 +0,0 @@
--diff --git i/emscripten/CMakeLists.txt w/emscripten/CMakeLists.txt
--index 7c6ea6a0e..b53a4b6cc 100644
----- i/emscripten/CMakeLists.txt
--+++ w/emscripten/CMakeLists.txt
--@@ -1,4 +1,4 @@
---cmake_minimum_required(VERSION 3.4.1)
--+cmake_minimum_required(VERSION 3.10)
-- project(LibreSprite C CXX)
-- set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
-- set(CMAKE_CXX_STANDARD 20)
--diff --git i/third_party/observable/CMakeLists.txt w/third_party/observable/CMakeLists.txt
--index 3ef458975..4d1f186dc 100644
----- i/third_party/observable/CMakeLists.txt
--+++ w/third_party/observable/CMakeLists.txt
--@@ -1,7 +1,7 @@
-- # Observable Library
-- # Copyright (C) 2016-2021 David Capello
-- 
---cmake_minimum_required(VERSION 3.2)
--+cmake_minimum_required(VERSION 3.10)
-- 
-- project(observable CXX)
-- option(OBSERVABLE_TESTS "Compile observable tests" ON)
-diff --git a/pkgs/by-name/li/libresprite/package.nix b/pkgs/by-name/li/libresprite/package.nix
-index c6081747647a..a387c4ad1d86 100644
---- a/pkgs/by-name/li/libresprite/package.nix
-+++ b/pkgs/by-name/li/libresprite/package.nix
-@@ -21,28 +21,22 @@
-   zlib,
-   SDL2,
-   SDL2_image,
--  lua5_2_compat,
- 
-   nixosTests,
- }:
--let
--  lua = lua5_2_compat;
--in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libresprite";
--  version = "1.2";
-+  version = "1.3";
- 
-   src = fetchFromGitHub {
-     owner = "LibreSprite";
-     repo = "LibreSprite";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-jXjrA859hR46Cp5qi6Z1C+hLWCUR7yGlASOGlTveeW8=";
-+    hash = "sha256-LdHDjUXbO/vYUGWlzGoKDusWRmlGzOIMBugV6QtcA28=";
-   };
-   patches = [
--    # From https://github.com/LibreSprite/LibreSprite/pull/565
--    ./cmake4.diff
-     # Remove Homebrew-specific brew invocation for libarchive on Darwin;
-     # Nix provides libarchive directly via buildInputs.
-     ./no-brew.patch
-@@ -68,7 +62,6 @@ stdenv.mkDerivation (finalAttrs: {
-     zlib
-     SDL2
-     SDL2_image
--    lua
-     # no v8 due to missing libplatform and libbase
-   ]
-   ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+This adds official support for Python 3.14, and means the Nixpkgs packaging can run the full test suite again.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran ~`nixpkgs-review`~ [`npb`](https://github.com/samestep/npb) on this PR.
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606045
+base-commit: 6b249a363eba1f7645a244d991293d7696dfdf2d
