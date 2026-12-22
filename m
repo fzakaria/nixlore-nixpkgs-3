@@ -1,31 +1,30 @@
-From: "bodharma" <bohdan@lesiv.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/ipfs-cluster: start initialization with multi-user.target
-Date: Tue, 22 Dec 2026 22:31:04 +0000
-Message-ID: <606178.patch.8dec9b00c41a@nixpkgs.nixlore.dev>
-In-Reply-To: <606178@nixpkgs.nixlore.dev>
-References: <606178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 8.3.4191.57 -> 8.3.4191.64
+Date: Tue, 22 Dec 2026 22:31:05 +0000
+Message-ID: <605935.c7970191579@nixpkgs.nixlore.dev>
+In-Reply-To: <605935@nixpkgs.nixlore.dev>
+References: <605935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606178/commits/8dec9b00c41a449ec8aacbcf264c83b5e1b99c3c
-X-GitHub-Login: bodharma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605935#issuecomment-7970191579
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/network-filesystems/ipfs-cluster.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@max06 wants to merge this PR.
 
-diff --git a/nixos/modules/services/network-filesystems/ipfs-cluster.nix b/nixos/modules/services/network-filesystems/ipfs-cluster.nix
-index bd048aa498d2..60fcdd9c833f 100644
---- a/nixos/modules/services/network-filesystems/ipfs-cluster.nix
-+++ b/nixos/modules/services/network-filesystems/ipfs-cluster.nix
-@@ -84,7 +84,7 @@ in
-         pkgs.ipfs-cluster
-       ];
-       environment.IPFS_CLUSTER_PATH = cfg.dataDir;
--      wantedBy = [ "default.target" ];
-+      wantedBy = [ "multi-user.target" ];
- 
-       serviceConfig = {
-         ExecStart = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: max06 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: max06 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
