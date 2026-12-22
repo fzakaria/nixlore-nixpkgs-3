@@ -1,24 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Brancen Gregory" <brancengregory@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] arf: 0.7.2 -> 0.7.4
-Date: Tue, 22 Dec 2026 21:37:40 +0000
-Message-ID: <606161@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arf: 0.7.2 -> 0.7.4
+Date: Tue, 22 Dec 2026 21:37:41 +0000
+Message-ID: <606161.patch.8c2829f995b5@nixpkgs.nixlore.dev>
+In-Reply-To: <606161@nixpkgs.nixlore.dev>
+References: <606161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606161/commits/8c2829f995b51667fb5c25aa607373c5adf32db4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #602398.
+https://github.com/eitsupi/arf/releases/tag/v0.7.4
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ee2adb71713a4819df476d4973844cfeb11724d0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606161
-base-commit: 6db0a410d89610b42feab0c59756300cfc07be3c
+ pkgs/by-name/ar/arf/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ar/arf/package.nix b/pkgs/by-name/ar/arf/package.nix
+index 6ca92605ce97..d78e45f621b7 100644
+--- a/pkgs/by-name/ar/arf/package.nix
++++ b/pkgs/by-name/ar/arf/package.nix
+@@ -16,7 +16,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "arf";
+-  version = "0.7.2";
++  version = "0.7.4";
+ 
+   __structuredAttrs = true;
+ 
+@@ -24,10 +24,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "eitsupi";
+     repo = "arf";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-zrS9CabsxCBRHGW/DscM8T+0yYRcIAQDSuDc+sbxiB0=";
++    hash = "sha256-W7QJCLX3sR2/V2UdvOK7X39PXNaSMzuV5mweKY9LaoA=";
+   };
+ 
+-  cargoHash = "sha256-ZF1MbluiYu4X3q2HRCcqS40fJiJjU3nlP/EFjSVH41g=";
++  cargoHash = "sha256-Cs5n9WjAnTKS/7T1ssOe6D01fJdwdv/VbYHzJUdZtqU=";
+ 
+   # Some tests spawn `/usr/bin/env` to relaunch arf with modified environment,
+   # which does not exist inside the build sandbox.
