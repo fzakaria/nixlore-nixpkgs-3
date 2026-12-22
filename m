@@ -1,24 +1,31 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "erichelgeson" <erichelgeson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnetCorePackages.dotnet_{10..11}.vmr: use system libraries
-Date: Sat, 19 Dec 2026 19:14:33 +0000
-Message-ID: <603906.rc4989520265@nixpkgs.nixlore.dev>
-In-Reply-To: <603906.patch.5c64d5ad4faf@nixpkgs.nixlore.dev>
-References: <603906@nixpkgs.nixlore.dev> <603906.patch.5c64d5ad4faf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libsigrok-sipeed: add update script, 0.6.0-unstable-2025-12-17 -> 0.6.0-unstable-2026-10-27
+Date: Tue, 22 Dec 2026 15:30:35 +0000
+Message-ID: <602529.r6463018765@nixpkgs.nixlore.dev>
+In-Reply-To: <602529@nixpkgs.nixlore.dev>
+References: <602529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603906#discussion_r4989520265
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602529#pullrequestreview-6463018765
+X-GitHub-Login: erichelgeson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219191433.bUR_DxM1p8mqaTw5m5CCp_peMjj9EHT6Yoxn0KfdgVo@z>
 
-> diff --git a/pkgs/development/compilers/dotnet/source/vmr.nix b/pkgs/development/compilers/dotnet/source/vmr.nix
-> @@ -513,7 +523,7 @@ stdenv.mkDerivation {
->    ]
->    ++ lib.optionals (lib.versionAtLeast version "10" && hasRuntime) [
->      "--with-system-libs"
-> -    "brotli"
-> +    "all"
+Approved.
 
-`all` means NativeAOT on .NET 11 now links against `-lzstd`, but we only add a library search path for Brotli. Could we do the same for zlib and zstd, or stick to `brotli+libunwind+rapidjson`?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 602529`
+Commit: `ba48af1a8d588f6bee507f049f1fcdec0a286816`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- libsigrok-sipeed
+
+Reviewed-by: erichelgeson <erichelgeson@users.noreply.github.com>
