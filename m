@@ -1,15 +1,26 @@
-From: "crertel" <crertel@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmstudio-bionic: 1.2.6-2 -> 1.2.7-12
-Date: Tue, 22 Dec 2026 18:23:34 +0000
-Message-ID: <605937.c7962608276@nixpkgs.nixlore.dev>
-In-Reply-To: <605937@nixpkgs.nixlore.dev>
-References: <605937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paper-desktop: init at 0.5.20
+Date: Tue, 22 Dec 2026 18:23:41 +0000
+Message-ID: <604161.rc5021941630@nixpkgs.nixlore.dev>
+In-Reply-To: <604161.rc5021932089@nixpkgs.nixlore.dev>
+References: <604161@nixpkgs.nixlore.dev> <604161.rc5021932089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605937#issuecomment-7962608276
-X-GitHub-Login: crertel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604161#discussion_r5021941630
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/pa/paper-desktop/update.sh b/pkgs/by-name/pa/paper-desktop/update.sh
+> @@ -0,0 +1,42 @@
+> +#!/usr/bin/env nix-shell
+> +#!nix-shell -i bash --pure -p cacert curl yq nix
+> +
+> +set -euo pipefail
+> +
+> +cd "$(readlink -e "$(dirname "${BASH_SOURCE[0]}")")"
+> +
+> +base_url="https://download.todesktop.com/2601167vjw8xe"
+
+Nevermind, the full urls are okay.
