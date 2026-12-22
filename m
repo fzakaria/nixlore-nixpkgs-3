@@ -1,22 +1,24 @@
 From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/swap: allow using mkswap for swapfiles
-Date: Tue, 22 Dec 2026 14:16:02 +0000
-Message-ID: <589996.r6461585056@nixpkgs.nixlore.dev>
-In-Reply-To: <589996@nixpkgs.nixlore.dev>
-References: <589996@nixpkgs.nixlore.dev>
+Date: Tue, 22 Dec 2026 14:16:50 +0000
+Message-ID: <589996.rc5018510231@nixpkgs.nixlore.dev>
+In-Reply-To: <589996.patch.9a38de3cb3ae@nixpkgs.nixlore.dev>
+References: <589996@nixpkgs.nixlore.dev> <589996.patch.9a38de3cb3ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589996#pullrequestreview-6461585056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589996#discussion_r5018510231
 X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222141602.moGPdDduwEvPkpQpwP6UsMcmJL2qz9oUGnc5b290174@z>
+Message-ID: <20261222141650.YUTcy53EQixddL68PP92895q1qbB6-ceCL4E85Jla8I@z>
 
-Changes requested.
+> diff --git a/nixos/modules/config/swap.nix b/nixos/modules/config/swap.nix
+> @@ -311,9 +326,19 @@ in
+>                      truncate --size 0 "$DEVICE"
+>                      chattr +C "$DEVICE" 2>/dev/null || true
+>  
+> -                    echo "Creating swap file using dd and mkswap."
+>                      mkdir -p "$(dirname "$DEVICE")"
 
-I'm requesting changs on the test. I don't have enough information to comment on the internals of fallocate, so that's my only blocker. Other comments:
-
-- Your commit messages should be lowercase; it's `scope: init`, not `scope: Init`. 
-- Could we consider `fallocate --posix`? From what I can see plain fallocate fails on filesystems without native support, but `--posix` uses `posix_fallocate` which can fall back to writing the blocks.
-- You should probably consider a changelog entry, for now in `rl-2705.section.md`.
+Just saw this but we probably *don't* want to truncate before the `mkdir`. Moving the mkdir up should fix this, which I assume is a latent bug.
