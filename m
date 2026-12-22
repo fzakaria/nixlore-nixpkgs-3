@@ -1,27 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llama-cpp: fix vulkan build with prefetch shaderc deps
-Date: Tue, 22 Dec 2026 18:37:25 +0000
-Message-ID: <605331.rc5022111128@nixpkgs.nixlore.dev>
-In-Reply-To: <605331.patch.e81c01971c68@nixpkgs.nixlore.dev>
-References: <605331@nixpkgs.nixlore.dev> <605331.patch.e81c01971c68@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.11] libfprint-2-tod1-broadcom: 5.15.285-5.15.010.0 -> 5.15.377-5.15.021.0; libfprint-2-tod1-broadcom-cv3plus: 6.3.299-6.3.040.0 -> 6.4.372-6.4.062.0
+Date: Tue, 22 Dec 2026 18:38:43 +0000
+Message-ID: <605906.merged.1797964723@nixpkgs.nixlore.dev>
+In-Reply-To: <605906@nixpkgs.nixlore.dev>
+References: <605906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605331#discussion_r5022111128
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605906
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ll/llama-cpp/update.sh b/pkgs/by-name/ll/llama-cpp/update.sh
-> @@ -37,3 +37,25 @@ cd "$(git rev-parse --show-toplevel)"
-> [...]
-> +  local json_name="$1" nix_name="$2"
-> +  local url rev hash
-> +  url=$(jq -r --arg n "$json_name" '.[$n].url' <<<"$sources_json")
-> +  rev=$(sed -E 's|.*/tar\.gz/||' <<<"$url")
-> +  hash=$(nix-prefetch-url --unpack --type sha256 "$url" 2>/dev/null | tail -1)
-> +  hash=$(nix hash convert --hash-algo sha256 --to sri "$hash")
-> +  # Update rev and hash within the fetchFromGitHub block for this variable
-> +  sed -i -E "/^  ${nix_name} = fetchFromGitHub \{/,/^  \};/ {
-
-nit: sed -i ignores missing matches
+Merged into release-26.11 as 67dda8544e126f622a1c6b0cf1722b6b218eaa93.
