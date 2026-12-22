@@ -1,24 +1,56 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ross Carter" <rcarter@anduril.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acli: 1.3.42-stable -> 1.3.43-stable
-Date: Tue, 22 Dec 2026 02:07:59 +0000
-Message-ID: <605802.c7933942964@nixpkgs.nixlore.dev>
-In-Reply-To: <605802@nixpkgs.nixlore.dev>
-References: <605802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] suitesparse-graphblas: Remove gcc-wrapper when not compiling with Jit
+Date: Tue, 22 Dec 2026 02:02:24 +0000
+Message-ID: <605813.patch.43b58a6375e1@nixpkgs.nixlore.dev>
+In-Reply-To: <605813@nixpkgs.nixlore.dev>
+References: <605813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605802#issuecomment-7933942964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605813/commits/43b58a6375e18d6541fc11569a97f5ccbea5b4ed
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222020224.dNzxYL9aa9igWwhrIYOfAM75tVrOd93T8jm-Du9VQJg@z>
 
-Backport failed for `release-26.11`, because it was unable to cherry-pick the commit(s).
+(cherry picked from commit 68e07b5986d8d3b7fdaa21ae78eba4e2e2dbdca0)
+---
+ pkgs/by-name/su/suitesparse-graphblas/package.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.11
-git worktree add -d .worktree/backport-605802-to-release-26.11 origin/release-26.11
-cd .worktree/backport-605802-to-release-26.11
-git switch --create backport-605802-to-release-26.11
-git cherry-pick -x dd2473eafb864d7c1c7de55d2913f9c04cee2042
-```
+diff --git a/pkgs/by-name/su/suitesparse-graphblas/package.nix b/pkgs/by-name/su/suitesparse-graphblas/package.nix
+index b4e6bb8fedfb..c4da456259cf 100644
+--- a/pkgs/by-name/su/suitesparse-graphblas/package.nix
++++ b/pkgs/by-name/su/suitesparse-graphblas/package.nix
+@@ -5,8 +5,9 @@
+   cmake,
+   gnum4,
+   writableTmpDirAsHomeHook,
++  removeReferencesTo,
++  useJit ? !(stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64),
+ }:
+-
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "suitesparse-graphblas";
+   version = "10.5.3";
+@@ -27,12 +28,16 @@ stdenv.mkDerivation (finalAttrs: {
+     cmake
+     gnum4
+     writableTmpDirAsHomeHook
+-  ];
++  ]
++  ++ lib.optional (!useJit) removeReferencesTo;
++
++  postFixup = lib.optionalString (!useJit) ''
++    remove-references-to -t ${stdenv.cc} $out/lib/libgraphblas${stdenv.hostPlatform.extensions.sharedLibrary}.${finalAttrs.version}
++  '';
+ 
++  disallowedReferences = lib.optional (!useJit) stdenv.cc;
+   cmakeFlags = [
+-    (lib.cmakeBool "GRAPHBLAS_USE_JIT" (
+-      !(stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64)
+-    ))
++    (lib.cmakeBool "GRAPHBLAS_USE_JIT" useJit)
+   ];
+ 
+   meta = {
