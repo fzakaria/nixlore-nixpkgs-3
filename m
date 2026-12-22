@@ -1,15 +1,19 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmux: 3.8 -> 3.8a
-Date: Tue, 22 Dec 2026 02:51:17 +0000
-Message-ID: <599888.c7934913370@nixpkgs.nixlore.dev>
-In-Reply-To: <599888@nixpkgs.nixlore.dev>
-References: <599888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jiter: use the upstream Cargo.lock
+Date: Tue, 22 Dec 2026 02:51:24 +0000
+Message-ID: <598169.r6452235563@nixpkgs.nixlore.dev>
+In-Reply-To: <598169@nixpkgs.nixlore.dev>
+References: <598169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599888#issuecomment-7934913370
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598169#pullrequestreview-6452235563
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-building on darwin now
+Approved.
+
+diff lgtm, this is exact how the rust fetchers are used. yay, less lockfiles in our tarball <3
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
