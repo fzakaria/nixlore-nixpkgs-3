@@ -11,6 +11,7 @@ X-GitHub-Login: c0d3h01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222160958.ULi6bSH2qi9ya1aVWKkqwmnbFKsDiiM1ccHVfNCMZac@z>
 
 Diff is nominal. Bin, chromedriver and headers hashes all match upstream. `info.json` for 43/44/45 is identical to master, and the only bin delta is the x86_64-darwin hashes, as you called out. GN flags match upstream `all.gn`. Dropping the `< 43` branch is a no-op, nothing below 43 builds from source here.
 
@@ -18,4 +19,4 @@ One open item before I'm go: has `electron-source.electron_{43,44,45}` been buil
 
 Minor, non-blocking: a `Not-cherry-picked-because:` footer on the six bin/chromedriver commits would explain the cherry-pick check warnings.
 
-I haven't built this myself. Used an LLM to help with the review.
+Used an LLM to help with the review.
