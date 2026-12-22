@@ -1,17 +1,27 @@
-From: "RumBugen" <RumBugen@users.noreply.github.com>
+From: "esteve" <esteve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecs-agent: 1.108.3 -> 1.108.4
-Date: Tue, 22 Dec 2026 12:44:27 +0000
-Message-ID: <605716.r6460089584@nixpkgs.nixlore.dev>
-In-Reply-To: <605716@nixpkgs.nixlore.dev>
-References: <605716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tangled-knot, tangled-bobbin, tangled-spindle: init at 1.20.2
+Date: Tue, 22 Dec 2026 12:44:48 +0000
+Message-ID: <605737.rc5017299040@nixpkgs.nixlore.dev>
+In-Reply-To: <605737.rc5014544544@nixpkgs.nixlore.dev>
+References: <605737@nixpkgs.nixlore.dev> <605737.rc5014544544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605716#pullrequestreview-6460089584
-X-GitHub-Login: RumBugen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#discussion_r5017299040
+X-GitHub-Login: esteve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ta/tangled-bobbin/package.nix b/pkgs/by-name/ta/tangled-bobbin/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    pkg-config
+> +    protobuf
+> +  ];
+> +
+> +  buildInputs = [
+> +    aws-lc
+> +    zstd
+> +    # bobbin enables tikv-jemallocator's unprefixed_malloc_on_supported_platforms
 
-Reviewed-by: RumBugen <RumBugen@users.noreply.github.com>
+Filed here: https://tangled.org/tangled.org/core/issues/5039
