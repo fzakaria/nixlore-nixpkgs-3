@@ -1,51 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/71] ocamlPackages.webbrowser: enable structuredAttrs, use finalAttrs
-Date: Tue, 22 Dec 2026 14:04:57 +0000
-Message-ID: <605990.patch.2e57ace54037@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/71] ocamlPackages.xmlm: enable structuredAttrs
+Date: Tue, 22 Dec 2026 14:04:58 +0000
+Message-ID: <605990.patch.faa1b04a669c@nixpkgs.nixlore.dev>
 In-Reply-To: <605990@nixpkgs.nixlore.dev>
 References: <605990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/2e57ace54037906bdbde528af4d2fb1aa57d7a8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/faa1b04a669cb5075bee45b8427b4b9a9b317ace
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/webbrowser/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/xmlm/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/ocaml-modules/webbrowser/default.nix b/pkgs/development/ocaml-modules/webbrowser/default.nix
-index d72d7b8e5281..5619808cb582 100644
---- a/pkgs/development/ocaml-modules/webbrowser/default.nix
-+++ b/pkgs/development/ocaml-modules/webbrowser/default.nix
-@@ -12,11 +12,11 @@
-   rresult,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "ocaml${ocaml.version}-webbrowser";
-   version = "0.6.2";
-   src = fetchurl {
--    url = "https://erratique.ch/software/webbrowser/releases/webbrowser-${version}.tbz";
-+    url = "https://erratique.ch/software/webbrowser/releases/webbrowser-${finalAttrs.version}.tbz";
-     hash = "sha256-4SYAf1Qo7aUiCp5587wO1VvjcQHP3NBXeFfAaHE/s+A=";
-   };
- 
-@@ -38,6 +38,8 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/ocaml-modules/xmlm/default.nix b/pkgs/development/ocaml-modules/xmlm/default.nix
+index 728796b0b90d..d3cb02374f82 100644
+--- a/pkgs/development/ocaml-modules/xmlm/default.nix
++++ b/pkgs/development/ocaml-modules/xmlm/default.nix
+@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
  
    inherit (topkg) buildPhase installPhase;
  
 +  __structuredAttrs = true;
 +
    meta = {
-     description = "Open and reload URIs in browsers from OCaml";
-     homepage = "https://erratique.ch/software/webbrowser";
-@@ -46,4 +48,4 @@ stdenv.mkDerivation rec {
-     mainProgram = "browse";
-     inherit (ocaml.meta) platforms;
-   };
--}
-+})
+     description = "OCaml streaming codec to decode and encode the XML data format";
+     homepage = "https://erratique.ch/software/xmlm";
