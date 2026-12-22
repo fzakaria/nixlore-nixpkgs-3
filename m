@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyemby: 1.11 -> 1.12
-Date: Tue, 22 Dec 2026 05:41:32 +0000
-Message-ID: <605863.patch.8106df4f0148@nixpkgs.nixlore.dev>
-In-Reply-To: <605863@nixpkgs.nixlore.dev>
-References: <605863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: expose the runtime packages in passthru
+Date: Tue, 22 Dec 2026 05:41:47 +0000
+Message-ID: <605475.r6453745948@nixpkgs.nixlore.dev>
+In-Reply-To: <605475@nixpkgs.nixlore.dev>
+References: <605475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605863/commits/8106df4f014805f9773bcf22e512662619d61779
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605475#pullrequestreview-6453745948
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyemby/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pyemby/default.nix b/pkgs/development/python-modules/pyemby/default.nix
-index 419d63a56d9b..257d48442b69 100644
---- a/pkgs/development/python-modules/pyemby/default.nix
-+++ b/pkgs/development/python-modules/pyemby/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyemby";
--  version = "1.11";
-+  version = "1.12";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mezz64";
-     repo = "pyemby";
-     tag = version;
--    hash = "sha256-zKqeJwQ/MG5TzZ0WzYSRsSlFd5u0R0sAQmSEi5x+BNE=";
-+    hash = "sha256-RsrcMn9cp2JjNjI6liiIZEfHfAChQGuQYhC6BMiwvCc=";
-   };
- 
-   build-system = [ setuptools ];
+Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>
