@@ -1,82 +1,46 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 66/71] ocamlPackages.camlp4: enable structuredAttrs, use finalAttrs
-Date: Tue, 22 Dec 2026 14:05:13 +0000
-Message-ID: <605990.patch.32d8b48aa8a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 67/71] ocamlPackages.camlp5: enable structuredAttrs
+Date: Tue, 22 Dec 2026 14:05:14 +0000
+Message-ID: <605990.patch.643d46eac332@nixpkgs.nixlore.dev>
 In-Reply-To: <605990@nixpkgs.nixlore.dev>
 References: <605990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/32d8b48aa8a8fb5489ec86a17a1e0a5ed948c97e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/643d46eac33288f1a401143ec09acc4de4716b75
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/ocaml/camlp4/default.nix            | 21 ++++++++++---------
- 1 file changed, 11 insertions(+), 10 deletions(-)
+ pkgs/development/tools/ocaml/camlp5/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/ocaml/camlp4/default.nix b/pkgs/development/tools/ocaml/camlp4/default.nix
-index ae434dbddeb7..22db3dfee22a 100644
---- a/pkgs/development/tools/ocaml/camlp4/default.nix
-+++ b/pkgs/development/tools/ocaml/camlp4/default.nix
-@@ -98,12 +98,12 @@ let
-   );
- in
+diff --git a/pkgs/development/tools/ocaml/camlp5/default.nix b/pkgs/development/tools/ocaml/camlp5/default.nix
+index d489a9e4c68a..99c6623da593 100644
+--- a/pkgs/development/tools/ocaml/camlp5/default.nix
++++ b/pkgs/development/tools/ocaml/camlp5/default.nix
+@@ -67,8 +67,13 @@ stdenv.mkDerivation (
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "camlp4";
-   inherit (param) version;
+     prefixKey = "-prefix ";
  
-   src = fetchzip {
--    url = "https://github.com/ocaml/camlp4/archive/${version}.tar.gz";
-+    url = "https://github.com/ocaml/camlp4/archive/${finalAttrs.version}.tar.gz";
-     inherit (param) sha256;
-   };
- 
-@@ -127,23 +127,22 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = false;
- 
-   dontAddPrefix = true;
-+  configureFlags = [
-+    "--bindir=${placeholder "out"}/bin"
-+    "--libdir=${placeholder "out"}/lib/ocaml/${ocaml.version}/site-lib"
-+    "--pkgdir=${placeholder "out"}/lib/ocaml/${ocaml.version}/site-lib"
-+  ];
- 
-   preConfigure = ''
-     # increase stack space for spacetime variant of the compiler
-     # https://github.com/ocaml/ocaml/issues/7435
-     # but disallowed by darwin sandbox
-     ulimit -s unlimited || true
--
--    configureFlagsArray=(
--      --bindir=$out/bin
--      --libdir=$out/lib/ocaml/${ocaml.version}/site-lib
--      --pkgdir=$out/lib/ocaml/${ocaml.version}/site-lib
--    )
-   '';
- 
-   postConfigure = ''
-     substituteInPlace camlp4/META.in \
--    --replace +camlp4 $out/lib/ocaml/${ocaml.version}/site-lib/camlp4
-+    --replace-fail +camlp4 $out/lib/ocaml/${ocaml.version}/site-lib/camlp4
-   '';
- 
-   makeFlags = [ "all" ];
-@@ -155,6 +154,8 @@ stdenv.mkDerivation rec {
- 
-   dontStrip = true;
- 
-+  __structuredAttrs = true;
++    configureFlags = [
++      "--strict"
++      "--libdir"
++      "${placeholder "out"}/lib/ocaml/${ocaml.version}/site-lib"
++    ];
 +
-   meta = {
-     description = "Software system for writing extensible parsers for programming languages";
-     homepage = "https://github.com/ocaml/camlp4";
-@@ -162,4 +163,4 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.WITH lib.licenses.lgpl2Only lib.licenses.ocamlLgplLinkingException;
-     broken = !(params ? ${ocaml.meta.branch});
-   };
--}
-+})
+     preConfigure = ''
+-      configureFlagsArray=(--strict --libdir $out/lib/ocaml/${ocaml.version}/site-lib)
+       patchShebangs ./config/find_stuffversion.pl etc/META.pl tools/ ocaml_src/tools/
+     '';
+ 
+@@ -83,6 +88,8 @@ stdenv.mkDerivation (
+     '';
+     dontStrip = true;
+ 
++    __structuredAttrs = true;
++
+     meta = {
+       broken = lib.versionAtLeast ocaml.version "5.4" && !lib.versionAtLeast finalAttrs.version "8.04.00";
+       description = "Preprocessor-pretty-printer for OCaml";
