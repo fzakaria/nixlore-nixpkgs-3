@@ -1,90 +1,72 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "brianjmeier" <brianjmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unreproducible Package: vitess
-Date: Tue, 22 Dec 2026 21:31:11 +0000
-Message-ID: <606152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Tend init
+Date: Tue, 22 Dec 2026 21:32:27 +0000
+Message-ID: <606153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606152
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606153
+X-GitHub-Login: brianjmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs Revision
+## Summary
 
-ae4541ea869b892618dc1ab851f5559c833a22ff
+Tend is an agent harness that gives agents a board to explain and organize their work visually.
+This package includes the published Linux builds.
 
-### Introduction
+Homepage: https://tend.brianmeier.dev/
+Source: https://github.com/brianjmeier/tend, MIT licence
+Version: 0.0.23, [release notes](https://github.com/brianjmeier/tend/releases/tag/v0.0.23)
 
-Building **vitess** multiple times does not yield bit-by-bit identical
-results, complicating the detection of Continuous Integration (CI) breaches. For
-more information on this issue, visit [reproducible-builds.org](https://reproducible-builds.org/).
+## `nixpkgs-review` result
 
-Fixing bit-by-bit reproducibility also has additional advantages, such as
-avoiding hard-to-reproduce bugs, making content-addressed storage more effective
-and reducing rebuilds in such systems.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Steps to reproduce
-
-### 1. Build the package
-
-This step will build the package. Specific arguments are passed to the command
-to keep the build artifacts so we can compare them in case of differences.
-
-Execute the following command:
-```
-nix-build '<nixpkgs>' -A vitess && nix-build '<nixpkgs>' -A vitess --check --keep-failed
-```
-Or using the new command line style:
-```
-nix build nixpkgs#vitess && nix build nixpkgs#vitess --rebuild --keep-failed
-```
-### 2. Compare the build artifacts
-
-If the previous command completes successfully, no differences were found and
-there's nothing to do, builds are reproducible.
-If it terminates with the error message `error: derivation '<X>' may not be
-deterministic: output '<Y>' differs from '<Z>'`, use `diffoscope` to investigate
-the discrepancies between the two build outputs. You may need to add the
-`--exclude-directory-metadata recursive` option to ignore files and directories
-metadata (*e.g. timestamp*) differences.
-```
-nix run nixpkgs#diffoscopeMinimal -- --exclude-directory-metadata recursive <Y> <Z>
-```
-### 3. Examine the build log
-
-To examine the build log, use:
-```
-nix-store --read-log $(nix-instantiate '<nixpkgs>' -A vitess)
-```
-Or with the new command line style:
-```
-nix log $(nix path-info --derivation nixpkgs#vitess)
-```
-### Diffoscope log
-```console
-Way too big to include (557 MiB) with no obvious snippets
-```
-### Notify maintainers
-
-@kamadorueda
+Command: `nixpkgs-review`
+Commit: `c8686b12e1f835c322d4e00aaa4225b2f70ad34d`
 
 ---
+### `aarch64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  ✅ 1 package built:
 
-### I assert that this issue is relevant for Nixpkgs
+- tend
 
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%226.topic%3A+reproducible+builds%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+## Things done
 
-### Is this issue important to you?
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Add a :+1: [reaction] to [issues you find important].
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/606152
+GitHub: https://github.com/NixOS/nixpkgs/pull/606153
+base-commit: be9c8fe7b0db91811bc86ebd538fa9c20eb70400
