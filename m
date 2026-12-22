@@ -1,58 +1,112 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] libarchive: 3.8.10 -> 3.8.12
-Date: Tue, 22 Dec 2026 06:02:08 +0000
-Message-ID: <605866@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libarchive: clean up packaging
+Date: Tue, 22 Dec 2026 06:02:09 +0000
+Message-ID: <605866.patch.baeac98f1402@nixpkgs.nixlore.dev>
+In-Reply-To: <605866@nixpkgs.nixlore.dev>
+References: <605866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605866/commits/baeac98f14026a92e9431131fbd1f18b92375284
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222060208.UzaO1rNP1LcXHb3N4nkWr5qpwhPpFEJxkHbMXi7mWEU@z>
 
-Bump, drop patches now included in the release, clean up and re-enable checks on musl
+Keep the test locale in nativeCheckInputs and drop duplicate acl and
+attr inputs. Both are already in propagatedBuildInputs.
 
-The locale issues (https://github.com/libarchive/libarchive/issues/1475) that prevented running the tests on musl were fixed upstream (https://github.com/libarchive/libarchive/pull/3514) in 3.8.10
-
-Changelog:
-https://github.com/libarchive/libarchive/releases/tag/v3.8.11
-https://github.com/libarchive/libarchive/releases/tag/v3.8.12
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex (GPT-6.3-Astra)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605866
-base-commit: 2e3d77c2496c65d81aafbd2690a41c1da2ad66f4
+ pkgs/by-name/li/libarchive/package.nix | 22 +++++++++-------------
+ 1 file changed, 9 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/li/libarchive/package.nix b/pkgs/by-name/li/libarchive/package.nix
+index 7e2ef8f4f2ab..dbcbc9e11440 100644
+--- a/pkgs/by-name/li/libarchive/package.nix
++++ b/pkgs/by-name/li/libarchive/package.nix
+@@ -26,11 +26,12 @@
+   samba,
+   testers,
+ 
+-  # for passthru.lore
++  # for passthru.binlore
+   binlore,
+ }:
+ 
+ assert xarSupport -> libxml2 != null;
++
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libarchive";
+   version = "3.8.10";
+@@ -38,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "libarchive";
+     repo = "libarchive";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-B2leEyMwSy7YSEMKSTsgfeBbKo4kOQPU0ME0XWuZMik=";
+   };
+ 
+@@ -59,7 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
+       hash = "sha256-KM4/R15uwNT7A0qhwrxfpMzYulxLFkuicVnvN7EnFbs=";
+     })
+ 
+-    # Fixes build on NetBSD. Unclear why it is on master, but not released.
++    # Avoid conflicts with the endian functions on NetBSD.
+     # https://github.com/libarchive/libarchive/pull/3173
+     (fetchpatch {
+       url = "https://github.com/libarchive/libarchive/commit/ca1e27dd6a194b0d9524cc6842cc120cf1ebd26d.patch";
+@@ -105,12 +106,11 @@ stdenv.mkDerivation (finalAttrs: {
+     ''
+       substituteInPlace Makefile.am --replace-fail '/bin/pwd' "$(type -P pwd)"
+ 
+-      ${lib.concatStringsSep "\n" (map removeTest skipTestPaths)}
++      ${lib.concatMapStrings removeTest skipTestPaths}
+     '';
+ 
+   nativeBuildInputs = [
+     autoreconfHook
+-    glibcLocalesUtf8 # test_I test requires an UTF-8 locale
+     pkg-config
+   ];
+ 
+@@ -122,10 +122,6 @@ stdenv.mkDerivation (finalAttrs: {
+     zlib
+     zstd
+   ]
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    acl
+-    attr
+-  ]
+   ++ lib.optional xarSupport libxml2;
+ 
+   # Without this, pkg-config-based dependencies are unhappy
+@@ -134,6 +130,8 @@ stdenv.mkDerivation (finalAttrs: {
+     acl
+   ];
+ 
++  nativeCheckInputs = [ glibcLocalesUtf8 ];
++
+   strictDeps = true;
+ 
+   hardeningDisable = [
+@@ -171,7 +169,7 @@ stdenv.mkDerivation (finalAttrs: {
+   __structuredAttrs = true;
+ 
+   meta = {
+-    homepage = "http://libarchive.org";
++    homepage = "https://libarchive.org/";
+     description = "Multi-format archive and compression library";
+     longDescription = ''
+       The libarchive project develops a portable, efficient C library that can
+@@ -190,9 +188,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   passthru.tests = {
+     inherit cmake nix samba;
+-    pkg-config = testers.hasPkgConfigModules {
+-      package = finalAttrs.finalPackage;
+-    };
++    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+   };
+ 
+   # bsdtar is detected as "cannot" because its exec is internal to
