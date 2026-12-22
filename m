@@ -1,17 +1,17 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llama-cpp: add shaderc sources for vulkan build
-Date: Tue, 22 Dec 2026 18:22:20 +0000
-Message-ID: <605331.rc5021925358@nixpkgs.nixlore.dev>
+Date: Tue, 22 Dec 2026 18:25:38 +0000
+Message-ID: <605331.rc5021965740@nixpkgs.nixlore.dev>
 In-Reply-To: <605331.rc5001288035@nixpkgs.nixlore.dev>
 References: <605331@nixpkgs.nixlore.dev> <605331.rc5001288035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605331#discussion_r5021925358
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605331#discussion_r5021965740
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222182220.9kCw5LBuXzDiPNa1Jqwwsfgeml3UzWXoDi0CsDshs2k@z>
+Message-ID: <20261222182538.Jeh1Vn-NXgqJo4UgbjD1Vc8-DfnUjXisJWTyzFGGaCA@z>
 
 > diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
 > @@ -60,6 +60,40 @@ let
@@ -20,12 +20,4 @@ Message-ID: <20261222182220.9kCw5LBuXzDiPNa1Jqwwsfgeml3UzWXoDi0CsDshs2k@z>
 >  
 > +  # Refs pinned in upstream ggml/src/ggml-vulkan/cmake/shaderc/sources.json
 
-I agree with @kurnevsky here.
-
----
-
-I don't think our goals 100% align with upstream. In nixpkgs, we lean to devendor if possible. Of course, if we know that upstream is extremely sensitive to these dependencies and break, we should consider using their exact pins; but AFAIU this is not the case here.
-
-We have history of patching some of these components for nixpkgs to fix build and runtime issues. There's also history of CVEs in some of these components (though, as I understand, these CVEs mostly affected compile time only).
-
-Maybe @Ralith (glslang and spirv-tools maintainer) could give their input on how we should approach it.
+Maybe we can add an option whether the build should provide vendored deps or rely on nixpkgs' versions (with default to latter)
