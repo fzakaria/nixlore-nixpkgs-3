@@ -1,37 +1,16 @@
-From: "Connor Grady" <connor.grady@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qui: run web checks
-Date: Tue, 22 Dec 2026 20:56:06 +0000
-Message-ID: <606138.patch.00679d7d08f1@nixpkgs.nixlore.dev>
-In-Reply-To: <606138@nixpkgs.nixlore.dev>
-References: <606138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qui: run web checks
+Date: Tue, 22 Dec 2026 20:56:07 +0000
+Message-ID: <606065.c7967372420@nixpkgs.nixlore.dev>
+In-Reply-To: <606065@nixpkgs.nixlore.dev>
+References: <606065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606138/commits/00679d7d08f1c7895f620fa44eb5c9f63de32a20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606065#issuecomment-7967372420
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8dc1f78d8724cd7721a2d754afbd05ac92584795)
----
- pkgs/by-name/qu/qui/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/by-name/qu/qui/package.nix b/pkgs/by-name/qu/qui/package.nix
-index d8fa3c37e78c..506b6275dbd8 100644
---- a/pkgs/by-name/qu/qui/package.nix
-+++ b/pkgs/by-name/qu/qui/package.nix
-@@ -99,6 +99,13 @@ buildGoModule (finalAttrs: {
-         cp -r dist "$out"
-         runHook postInstall
-       '';
-+
-+      doCheck = true;
-+      checkPhase = ''
-+        runHook preCheck
-+        pnpm test
-+        runHook postCheck
-+      '';
-     });
-   };
- 
+Successfully created backport PR for `release-26.11`:
+- #606138
