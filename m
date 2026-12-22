@@ -1,37 +1,16 @@
-From: "Julian Dannenberg" <julian@juhefa.de>
+From: "jdannenberg" <jdannenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] peergos: fix nix-update-script
-Date: Mon, 21 Dec 2026 08:45:34 +0000
-Message-ID: <605389.patch.fda6c771efe6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] peergos: 1.46.0 -> 1.49.0
+Date: Tue, 22 Dec 2026 10:04:53 +0000
+Message-ID: <605389.c7946472915@nixpkgs.nixlore.dev>
 In-Reply-To: <605389@nixpkgs.nixlore.dev>
 References: <605389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605389/commits/fda6c771efe6d43267a6a6e1568981ee3e748c49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605389#issuecomment-7946472915
 X-GitHub-Login: jdannenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222100453.MB6yRI5C3VNpwB8-vtfTBCnnZvnHNmi-i5YsVnCt9lk@z>
 
----
- pkgs/by-name/pe/peergos/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/pe/peergos/package.nix b/pkgs/by-name/pe/peergos/package.nix
-index 6589d3a66aef..becc7546ae43 100644
---- a/pkgs/by-name/pe/peergos/package.nix
-+++ b/pkgs/by-name/pe/peergos/package.nix
-@@ -83,7 +83,13 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru.updateScript = nix-update-script {
-+    # Upstream tags pre-releases as well; only follow final releases
-+    extraArgs = [
-+      "--use-github-releases"
-+      "--version-regex=^v([0-9]+\\.[0-9]+\\.[0-9]+)$"
-+    ];
-+  };
- 
-   meta = {
-     changelog = "https://github.com/Peergos/web-ui/releases/tag/v${version}";
+Backport would be important due to important security fixes as per main developer / author of peergos @ianopolous
