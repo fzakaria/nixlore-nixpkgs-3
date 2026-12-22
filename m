@@ -1,24 +1,63 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] [Backport release-26.11] electron_{43,44,45}: updates
-Date: Tue, 22 Dec 2026 13:38:12 +0000
-Message-ID: <605982@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] electron-source.electron_43: 43.8.12 -> 43.10.1
+Date: Tue, 22 Dec 2026 13:38:13 +0000
+Message-ID: <605982.patch.115ab6a4463e@nixpkgs.nixlore.dev>
+In-Reply-To: <605982@nixpkgs.nixlore.dev>
+References: <605982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605982/commits/115ab6a4463eaf98c424477e206ab9994c74b261
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #604736.
+- Changelog: https://github.com/electron/electron/releases/tag/v43.10.1
+- Diff: https://github.com/electron/electron/compare/refs/tags/v43.8.12...v43.10.1
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8ded720b5d82fae3f5bbfe00eece902e099efd55)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605982
-base-commit: 66d2a79da5e7c8890d4a51862ccfa9d62049475b
+ pkgs/development/tools/electron/info.json | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
+index 703e627d02f1..64a3c81e77b2 100644
+--- a/pkgs/development/tools/electron/info.json
++++ b/pkgs/development/tools/electron/info.json
+@@ -64,10 +64,10 @@
+             },
+             "src/electron": {
+                 "args": {
+-                    "hash": "sha256-3NL8pjkPZNLHbACpeDmMd9fDcXdAlH/f1pSG32WLxqY=",
++                    "hash": "sha256-wzCPVp5PzyzmRRhG+VN1T0kIAK7kvQ/LSOXkzCmvopw=",
+                     "owner": "electron",
+                     "repo": "electron",
+-                    "tag": "v43.8.12"
++                    "tag": "v43.10.1"
+                 },
+                 "fetcher": "fetchFromGitHub"
+             },
+@@ -409,10 +409,10 @@
+             },
+             "src/third_party/electron_node": {
+                 "args": {
+-                    "hash": "sha256-I+ArwuoobibS6JxQ1tTP63B8e7yrv6xqp+R+GXs7NOE=",
++                    "hash": "sha256-4lFl/xQThH/O0PclUaBKoUAkAh5d+n6PAzpk0A1LImc=",
+                     "owner": "nodejs",
+                     "repo": "node",
+-                    "tag": "v24.22.1"
++                    "tag": "v24.24.0"
+                 },
+                 "fetcher": "fetchFromGitHub"
+             },
+@@ -1443,8 +1443,8 @@
+             }
+         },
+         "modules": "148",
+-        "node": "24.22.1",
+-        "version": "43.8.12"
++        "node": "24.24.0",
++        "version": "43.10.1"
+     },
+     "44": {
+         "chrome": "152.0.7977.169",
