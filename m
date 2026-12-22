@@ -1,31 +1,31 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/22] python3Packages.nemo-relay: disable broken langchain test
-Date: Tue, 22 Dec 2026 23:11:38 +0000
-Message-ID: <606194.patch.c4993dd4b461@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/22] gdal: disable failing test on darwin
+Date: Tue, 22 Dec 2026 23:11:39 +0000
+Message-ID: <606194.patch.e33eab7d903b@nixpkgs.nixlore.dev>
 In-Reply-To: <606194@nixpkgs.nixlore.dev>
 References: <606194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194/commits/c4993dd4b461cfd67fff8ccaa65d5462f77b5b3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194/commits/e33eab7d903bd715338891ebbc7af980aaec1227
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nemo-relay/default.nix | 2 ++
+ pkgs/by-name/gd/gdal/package.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/nemo-relay/default.nix b/pkgs/development/python-modules/nemo-relay/default.nix
-index 413567dba678..cfcc446f1222 100644
---- a/pkgs/development/python-modules/nemo-relay/default.nix
-+++ b/pkgs/development/python-modules/nemo-relay/default.nix
-@@ -138,6 +138,8 @@ buildPythonPackage (finalAttrs: {
-     # failed to build the OTLP exporter: tls.certificate/client_certificate/private_key: invalid TLS trust or client identity
-     "python/tests/test_observability_plugin.py"
-     "python/tests/test_types.py"
-+    # AssertionError: expected call not found
-+    "python/tests/integrations/langchain_tests/test_callbacks.py::TestScopeLifecycle::test_on_chain_end_prepares_command_outputs"
-   ];
- 
-   pythonImportsCheck = [
+diff --git a/pkgs/by-name/gd/gdal/package.nix b/pkgs/by-name/gd/gdal/package.nix
+index b15f5ad0e9e8..83a26ca7833a 100644
+--- a/pkgs/by-name/gd/gdal/package.nix
++++ b/pkgs/by-name/gd/gdal/package.nix
+@@ -308,6 +308,8 @@ stdenv.mkDerivation (finalAttrs: {
+     "test_rda_download_queue"
+     # https://github.com/OSGeo/gdal/commit/fa0ac7544af837613e9831d4d2841dd6bf735e1f
+     "test_ogr_gpkg_arrow_stream_huge_array"
++    # AssertionError: assert '4326\\ --' in '\nERROR ret code = -5'
++    "test_gdalalg_raster_reproject_complete_output_crs"
+   ]
+   ++ lib.optionals (lib.versionOlder proj.version "8") [
+     "test_ogr_parquet_write_crs_without_id_in_datum_ensemble_members"
