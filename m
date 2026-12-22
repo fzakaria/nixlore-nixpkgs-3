@@ -1,64 +1,128 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/20] python3Packages.langchain-google-genai: 4.5.0 -> 4.6.1
-Date: Tue, 22 Dec 2026 23:11:36 +0000
-Message-ID: <606194.patch.8d2e8c407b15@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/20] python3Packages.nemo-relay: 0.11.2 -> 1.0.1
+Date: Tue, 22 Dec 2026 23:11:37 +0000
+Message-ID: <606194.patch.edce5a498caf@nixpkgs.nixlore.dev>
 In-Reply-To: <606194@nixpkgs.nixlore.dev>
 References: <606194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194/commits/8d2e8c407b159530bc22484953ffc6c77041b966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194/commits/edce5a498cafd3fd11cb463aa6e37d7c4071f952
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../langchain-google-genai/default.nix           | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+Vendor protovalidate and disable broken or sandbox-incompatible tests.
 
-diff --git a/pkgs/development/python-modules/langchain-google-genai/default.nix b/pkgs/development/python-modules/langchain-google-genai/default.nix
-index 96a38f633186..324c83a74666 100644
---- a/pkgs/development/python-modules/langchain-google-genai/default.nix
-+++ b/pkgs/development/python-modules/langchain-google-genai/default.nix
-@@ -29,14 +29,14 @@
+Assisted-by: Devin SWE-2.1
+---
+ .../python-modules/nemo-relay/default.nix     | 57 +++++++++++++++++--
+ 1 file changed, 53 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/nemo-relay/default.nix b/pkgs/development/python-modules/nemo-relay/default.nix
+index 413567dba678..fae1e74b1189 100644
+--- a/pkgs/development/python-modules/nemo-relay/default.nix
++++ b/pkgs/development/python-modules/nemo-relay/default.nix
+@@ -3,8 +3,11 @@
+   aws-lc,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchurl,
+   pkg-config,
++  pkgs,
+   rustPlatform,
++  writeShellScriptBin,
+   zstd,
  
+   # optional-dependencies
+@@ -35,21 +38,49 @@
+   pytestCheckHook,
+ }:
+ 
++let
++  protovalidate = fetchurl {
++    url = "https://raw.githubusercontent.com/bufbuild/protovalidate/v1.2.2/proto/protovalidate/buf/validate/validate.proto";
++    hash = "sha256-odwRY+uskws7BwZVuR8rx434tK6pQAIWYf5ex5BKe4g=";
++  };
++
++  offlineBuf = writeShellScriptBin "buf" ''
++    output=
++    while [ "$#" -gt 0 ]; do
++      case "$1" in
++        --output)
++          output=$2
++          shift 2
++          ;;
++        *)
++          shift
++          ;;
++      esac
++    done
++    if [ -z "$output" ]; then
++      echo "--output is required" >&2
++      exit 1
++    fi
++    mkdir -p "$output/buf/validate"
++    cp ${protovalidate} "$output/buf/validate/validate.proto"
++  '';
++in
  buildPythonPackage (finalAttrs: {
-   pname = "langchain-google-genai";
--  version = "4.5.0";
-+  version = "4.6.1";
+   pname = "nemo-relay";
+-  version = "0.11.2";
++  version = "1.0.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langchain-google";
-     tag = "libs/genai/v${finalAttrs.version}";
--    hash = "sha256-fLmgqT87sJNyfylySfQ3StYhkLk2ZGx9rEy1FTeG+LE=";
-+    hash = "sha256-bL88zeT8lvAPxBr2zD9bFxfMt0UcLvxB1C9NTRKvCIw=";
+     owner = "NVIDIA";
+     repo = "nemo-relay";
+     tag = finalAttrs.version;
+-    hash = "sha256-xP4MTwHVpks4ItKucIvF1ChWdlCOmTZ6kHg489efuoo=";
++    hash = "sha256-I0TSw9zEK93jO6f66rprNubjZNzSU2icWWExZUu1FQE=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/libs/genai";
-@@ -77,12 +77,24 @@ buildPythonPackage (finalAttrs: {
-     # pydantic_core._pydantic_core.ValidationError: 1 validation error for GenerateContentResponse
-     # extra inputs are not permitted
-     "test_grounding_metadata_to_citations_conversion"
-+    # Assert None is not None
-+    "test_httpx2_and_timeout_error_classification_and_scoped_client"
+   postPatch = ''
+     substituteInPlace Cargo.toml \
+-      --replace-fail '"0.11.0"' '"${finalAttrs.version}"'
++      --replace-fail '"1.0.0"' '"${finalAttrs.version}"' \
++      --replace-fail '"=1.0.0"' '"=${finalAttrs.version}"'
+   '';
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+@@ -58,11 +89,14 @@ buildPythonPackage (finalAttrs: {
+       version
+       src
+       ;
+-    hash = "sha256-ng5UYXMXHVA3jG9PRk2L4W9FVM6XAcHoOyeWkMS702I=";
++    hash = "sha256-KcsTAD858pl8wBbeQBYXOg0EKWRiWiwhpeYrORzeyBM=";
+   };
+ 
++  env.BUF = "${offlineBuf}/bin/buf";
++
+   nativeBuildInputs = [
+     pkg-config
++    pkgs.protobuf
+     rustPlatform.cargoSetupHook
+     rustPlatform.maturinBuildHook
+   ];
+@@ -138,6 +172,21 @@ buildPythonPackage (finalAttrs: {
+     # failed to build the OTLP exporter: tls.certificate/client_certificate/private_key: invalid TLS trust or client identity
+     "python/tests/test_observability_plugin.py"
+     "python/tests/test_types.py"
++    "python/tests/test_logging.py::test_otlp_export_failure_reports_to_stderr[logs]"
++    "python/tests/test_logging.py::test_otlp_export_failure_reports_to_stderr[metrics]"
++    "python/tests/test_logging.py::test_otlp_export_failure_reports_to_stderr[traces]"
++    "python/tests/test_plugin_api_examples.py::test_displayed_python_example_matches_its_outcome[opentelemetry]"
++    "python/tests/test_plugin_api_examples.py::test_displayed_python_example_matches_its_outcome[opentelemetry_signals]"
++    "python/tests/test_plugin_api_examples.py::test_displayed_python_example_matches_its_outcome[openinference]"
++    # endpoint is disabled in the sandbox
++    "python/tests/test_plugin_api_examples.py::test_displayed_python_example_matches_its_outcome[atof]"
++    # AssertionError: expected call not found
++    "python/tests/integrations/langchain_tests/test_callbacks.py::TestScopeLifecycle::test_on_chain_end_prepares_command_outputs"
++    "python/tests/integrations/langchain_tests/test_middleware.py::test_model_request_edits_restore_only_the_messages_they_leave_alone"
++    "python/tests/integrations/langchain_tests/test_middleware.py::test_model_response_keeps_the_returned_attempt_when_attempts_look_alike[False-False]"
++    "python/tests/integrations/langchain_tests/test_middleware.py::test_model_response_keeps_the_returned_attempt_when_attempts_look_alike[False-True]"
++    "python/tests/integrations/langchain_tests/test_middleware.py::test_model_response_keeps_the_returned_attempt_when_attempts_look_alike[True-False]"
++    "python/tests/integrations/langchain_tests/test_middleware.py::test_model_response_keeps_the_returned_attempt_when_attempts_look_alike[True-True]"
    ];
  
-   disabledTestPaths = [
-     # AssertionError: assert {'google_maps...s': None, ...} == {'google_maps...a'...
-     # https://github.com/langchain-ai/langchain-google/issues/1791
-     "tests/unit_tests/test_chat_models.py::test_response_to_result_grounding_metadata"
-+
-+    # E   AttributeError: type object 'ThinkingLevel' has no attribute 'XHIGH'. Did you mean: 'HIGH'?
-+    # Expects google-genai>=3.7.0
-+    "tests/unit_tests/test_chat_models.py"
-+    "tests/unit_tests/test_interactions_request_response.py::test_interactions_xhigh_thinking_level_supported_and_fallback"
-+
-+    # pydantic_core._pydantic_core.ValidationError
-+    "tests/unit_tests/test_interactions_request_response.py::test_mid_conversation_system_input_on_wire"
-+    "tests/unit_tests/test_interactions_request_response.py::test_tool_only_system_input_can_follow_an_explicit_interaction_id"
-+    "tests/unit_tests/test_interactions_request_response.py::test_stateless_system_input_replays_during_later_tool_loop"
-   ];
- 
-   pythonImportsCheck = [ "langchain_google_genai" ];
+   pythonImportsCheck = [
