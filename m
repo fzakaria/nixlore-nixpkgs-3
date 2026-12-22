@@ -1,31 +1,28 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/71] ocamlPackages.otfm: enable structuredAttrs
-Date: Tue, 22 Dec 2026 14:04:42 +0000
-Message-ID: <605990.patch.c8edbfabe5fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/71] ocamlPackages.ounit: enable structuredAttrs
+Date: Tue, 22 Dec 2026 14:04:43 +0000
+Message-ID: <605990.patch.146954f8d442@nixpkgs.nixlore.dev>
 In-Reply-To: <605990@nixpkgs.nixlore.dev>
 References: <605990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/c8edbfabe5fe47905a49f34f89db465c57ce1167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/146954f8d4420315ea51e7c225e65ee1db4d6d26
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/otfm/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/ocaml-modules/ounit/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/ocaml-modules/otfm/default.nix b/pkgs/development/ocaml-modules/otfm/default.nix
-index ee9a4f5f765b..69385f803484 100644
---- a/pkgs/development/ocaml-modules/otfm/default.nix
-+++ b/pkgs/development/ocaml-modules/otfm/default.nix
-@@ -39,6 +39,8 @@ stdenv.mkDerivation {
+diff --git a/pkgs/development/ocaml-modules/ounit/default.nix b/pkgs/development/ocaml-modules/ounit/default.nix
+index c03c1673a652..d03e3193e37a 100644
+--- a/pkgs/development/ocaml-modules/ounit/default.nix
++++ b/pkgs/development/ocaml-modules/ounit/default.nix
+@@ -22,4 +22,5 @@ stdenv.mkDerivation {
  
-   inherit (topkg) buildPhase installPhase;
+   installTargets = "install-ounit version='${ounit2.version}'";
  
 +  __structuredAttrs = true;
-+
-   meta = {
-     description = "OpenType font decoder for OCaml";
-     longDescription = ''
+ }
