@@ -1,66 +1,53 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/71] ocamlPackages: enable strictDeps/structuredAttrs for mkDerivation
-Date: Tue, 22 Dec 2026 14:04:07 +0000
-Message-ID: <605990@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/71] ocamlPackages.farfadet: enable structuredAttrs, use finalAttrs, remove meta.broken
+Date: Tue, 22 Dec 2026 14:04:18 +0000
+Message-ID: <605990.patch.3f664a8b01f1@nixpkgs.nixlore.dev>
+In-Reply-To: <605990@nixpkgs.nixlore.dev>
+References: <605990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/3f664a8b01f120959e54646b5ce3b30cded0b0ea
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222140407.0-LJOWaGl_0FX6679Ed_dDme67vfV_uLQjAd_D5jPHw@z>
-
-Preparation for https://github.com/NixOS/nixpkgs/pull/605566 / https://github.com/NixOS/nixpkgs/issues/205690
-
-Since these packages use the generic `mkDerivation` they will not be automatically affected by enabling `__structuredAttrs` on the OCaml builders, so these needed to be done manually. Where applicable I have also enabled `strictDeps` and included slight modernisations.
-
-I have verified that the commits up to `ocamlPackages.vg` do not (individually) change the CA hash(es) of the affected package.
-
-The changes caused by the remaining commits seem innocent:
-
-* Only changes in path ordering: uucp, uunf, topkg, b0, note, brr
-* Only changes in store paths: camlp5
-* Changes in store paths and some other bytes in the output: ocamlbuild, camlp4
-
-Since the last two packages only have `__structuredAttrs` enabled, I don't see how these changes could be dangerous - in my preparation I have found that some ocaml packages are generally very sensitive to anything that goes into their derivation.
-
-https://github.com/NixOS/nixpkgs/pull/605509 and https://github.com/NixOS/nixpkgs/pull/603257 could belong here as well, but they seemed different enough to warrant their own PRs.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605990
-base-commit: aab949efc042c38542b53e07f5d89c6bd66189bc
+ pkgs/development/ocaml-modules/farfadet/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/farfadet/default.nix b/pkgs/development/ocaml-modules/farfadet/default.nix
+index ba824c8976a4..5dd94b41796c 100644
+--- a/pkgs/development/ocaml-modules/farfadet/default.nix
++++ b/pkgs/development/ocaml-modules/farfadet/default.nix
+@@ -9,12 +9,12 @@
+   faraday,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "ocaml${ocaml.version}-farfadet";
+   version = "0.3";
+ 
+   src = fetchurl {
+-    url = "https://github.com/oklm-wsh/Farfadet/releases/download/v${version}/farfadet-${version}.tbz";
++    url = "https://github.com/oklm-wsh/Farfadet/releases/download/v${finalAttrs.version}/farfadet-${finalAttrs.version}.tbz";
+     hash = "sha256-UmSabx/zRA1Oh5JcA0aNKeLNtjVT368VsaDzC651ilo=";
+   };
+ 
+@@ -32,12 +32,13 @@ stdenv.mkDerivation rec {
+ 
+   inherit (topkg) buildPhase installPhase;
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     description = "Printf-like for Faraday library";
+     homepage = "https://github.com/oklm-wsh/Farfadet";
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.vbgl ];
+     inherit (ocaml.meta) platforms;
+-    broken = lib.versionOlder ocaml.version "4.3";
+   };
+-}
++})
