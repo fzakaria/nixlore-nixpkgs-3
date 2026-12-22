@@ -1,56 +1,35 @@
-From: "kdeldycke" <kdeldycke@users.noreply.github.com>
+From: "Kevin Deldycke" <kevin@deldycke.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] meta-package-manager: 8.3.1 -> 8.4.0
-Date: Tue, 22 Dec 2026 17:28:56 +0000
-Message-ID: <606043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.extra-platforms: enable tests in test_trait.py
+Date: Tue, 22 Dec 2026 17:28:57 +0000
+Message-ID: <606043.patch.8085f215d0f1@nixpkgs.nixlore.dev>
+In-Reply-To: <606043@nixpkgs.nixlore.dev>
+References: <606043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606043/commits/8085f215d0f111e9b997a1ace1c52d4f5b549e2f
 X-GitHub-Login: kdeldycke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222172856.bIKVJa-vNi-gjZTT38V1y4tC-82ubQiFgdNrwEGBQLM@z>
 
-## Summary
-
-This PR upgrade Meta Package Manager from 8.3.1 to 8.4.0.
-
-Changelog of this release is available at https://github.com/kdeldycke/meta-package-manager/releases/tag/v8.4.0
-
-I also updated some dependencies:
-- `python3Packages.click-extra` from 10.3.1 to 10.5.0.
-- `python3Packages.extra-platforms` from 14.0.1 to 15.1.0.
-- `tomlrt` moved from test dependency to the runtime dependency
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+https://github.com/kdeldycke/extra-platforms/commit/6d912fb07cf912289b68218822b152f0e3aad59d
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606043
-base-commit: 4dd9ef111f092c2cb3958403f88637a9996b1529
+ pkgs/development/python-modules/extra-platforms/default.nix | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/extra-platforms/default.nix b/pkgs/development/python-modules/extra-platforms/default.nix
+index 8d87cac2c90f..60411a3f6c17 100644
+--- a/pkgs/development/python-modules/extra-platforms/default.nix
++++ b/pkgs/development/python-modules/extra-platforms/default.nix
+@@ -26,11 +26,6 @@ buildPythonPackage (finalAttrs: {
+   # system TLS CA bundle.
+   disabledTestMarks = [ "network" ];
+ 
+-  # tests/test_trait.py imports click_extra, which depends on this package, so
+-  # the suite cannot run at build time without a cycle. Nothing else in the
+-  # module is reachable, pytest failing at collection.
+-  disabledTestPaths = [ "tests/test_trait.py" ];
+-
+   pythonImportsCheck = [ "extra_platforms" ];
+ 
+   meta = {
