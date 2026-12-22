@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Deric-W" <Deric-W@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.compressed-tensors: skip failing test on aarch64-linux
-Date: Tue, 22 Dec 2026 23:05:10 +0000
-Message-ID: <605745.merged.1797980710@nixpkgs.nixlore.dev>
-In-Reply-To: <605745@nixpkgs.nixlore.dev>
-References: <605745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/fail2ban: Add `actions` and `filters` options
+Date: Tue, 22 Dec 2026 22:50:11 +0000
+Message-ID: <565770.c7970740592@nixpkgs.nixlore.dev>
+In-Reply-To: <565770@nixpkgs.nixlore.dev>
+References: <565770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605745
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565770#issuecomment-7970740592
+X-GitHub-Login: Deric-W
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222225011.eku8ypgUJkf2tbuheZuNl6DJN1sY_wciUc9B5t9UBCA@z>
 
-Merged into master as 57990c098eca5eafaf753cdfecb012cb731d68c2.
+I rebased onto the current master, which includes a fix for the bug when handling inline filters.
+
+It also includes the ability to specify lists in inline filter configurations, which also applies to actions and filters since the underlying logic is part of the [`configparser`](https://docs.python.org/3/library/configparser.html#supported-ini-file-structure) module of the Python standard library.
+I extended the ability to the new options and changed the examples and warnings about multi-line values to reflect this change.
