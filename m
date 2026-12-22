@@ -1,27 +1,17 @@
-From: "lanovets" <lanovets@users.noreply.github.com>
+From: "beviu" <beviu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] donsetch: init at 5.7.17
-Date: Tue, 22 Dec 2026 11:16:37 +0000
-Message-ID: <605953.c7948614535@nixpkgs.nixlore.dev>
-In-Reply-To: <605953@nixpkgs.nixlore.dev>
-References: <605953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] [Backport release-26.11] linux_7_4: init at 7.4
+Date: Tue, 22 Dec 2026 11:16:58 +0000
+Message-ID: <605431.r6458589675@nixpkgs.nixlore.dev>
+In-Reply-To: <605431@nixpkgs.nixlore.dev>
+References: <605431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605953#issuecomment-7948614535
-X-GitHub-Login: lanovets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605431#pullrequestreview-6458589675
+X-GitHub-Login: beviu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 605953`
-Commit: `14a34907ad3d7a6b8c253cd5ea548a4ff40dc8b4`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- donsetch
+Reviewed-by: beviu <beviu@users.noreply.github.com>
