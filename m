@@ -1,53 +1,36 @@
-From: "0xf4z" <0xf4z@users.noreply.github.com>
+From: "0xf4z" <0xf4z@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] floci-cli: init at 1.1.3
-Date: Tue, 22 Dec 2026 07:32:17 +0000
-Message-ID: <605891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add _0xf4z
+Date: Tue, 22 Dec 2026 07:32:18 +0000
+Message-ID: <605891.patch.96d6de5750f1@nixpkgs.nixlore.dev>
+In-Reply-To: <605891@nixpkgs.nixlore.dev>
+References: <605891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605891/commits/96d6de5750f1a26660aa25e4d885b69406cb19b1
 X-GitHub-Login: 0xf4z
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/floci-io/floci-cli
-
-floci-cli is the official command-line interface for the Floci local cloud emulators.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605891
-base-commit: 2d2d8558e125775a4859e3f4cd1a2d88d49bfdb5
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6f3ac3bb8bf2..13eee9641398 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -170,6 +170,13 @@
+     githubId = 67933444;
+     keys = [ { fingerprint = "B39E B98E 8860 DAFB 0567  0073 A614 B7D2 5134 987A"; } ];
+   };
++  _0xf4z = {
++    email = "0xf4z@protonmail.com";
++    name = "Faijur Rahman";
++    github = "0xf4z";
++    githubId = 156658264;
++    matrix = "@0xf4z:unredacted.org";
++  };
+   _0xferrous = {
+     email = "0xferrous@proton.me";
+     github = "0xferrous";
