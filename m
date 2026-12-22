@@ -1,17 +1,40 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "lanovets" <lanovets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixVersions.{nix=5F2=5F34,nix=5F2=5F35,nix=5F2?= =?utf-8?q?=5F36}:_backport_patches_for_compat=E2=80=A6?=
-Date: Tue, 22 Dec 2026 12:14:34 +0000
-Message-ID: <605200.r6459622606@nixpkgs.nixlore.dev>
-In-Reply-To: <605200@nixpkgs.nixlore.dev>
-References: <605200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] donsetch: init at 5.7.17
+Date: Tue, 22 Dec 2026 11:09:38 +0000
+Message-ID: <605953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605200#pullrequestreview-6459622606
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605953
+X-GitHub-Login: lanovets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222110938.rvT3xbx9UfDV6WspzXf4lygI6Xmt5VFtxhiXdnyPl9A@z>
 
-Approved.
+Adds `donsetch` 5.7.17, a local Rust CLI/MCP server for web search, fetch, crawl and screenshots for AI agents.
 
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+Built from source with Nixpkgs `pdfium` and `onnxruntime`; a small `build.rs` patch enables Linux shared PDFium, and the only prebuilt binary input is the `rusty_v8` release archive. Updates use `nix-update-script`.
+
+AI assistance: package definition and patch prepared with OpenCode (DeepSeek V4.1 Flash), with technical review from Hy4 Flash; I reviewed and tested the result. The commit carries an `Assisted-by:` trailer.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic smoke test of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605953
+base-commit: 193eed81177c63025090127637bd64c1726c0194
