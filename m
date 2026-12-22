@@ -1,19 +1,15 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "obreitwi" <obreitwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obs-studio-plugins.obs-studio-exporter: init at 1.0.0
-Date: Tue, 22 Dec 2026 07:22:20 +0000
-Message-ID: <605875.r6454924496@nixpkgs.nixlore.dev>
-In-Reply-To: <605875@nixpkgs.nixlore.dev>
-References: <605875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tparse: 0.20.0 -> 0.20.1
+Date: Tue, 22 Dec 2026 07:22:46 +0000
+Message-ID: <605655.c7941209280@nixpkgs.nixlore.dev>
+In-Reply-To: <605655@nixpkgs.nixlore.dev>
+References: <605655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605875#pullrequestreview-6454924496
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605655#issuecomment-7941209280
+X-GitHub-Login: obreitwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: Mistyttm <Mistyttm@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
