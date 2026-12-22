@@ -1,28 +1,30 @@
-From: "uku3lig" <uku3lig@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/jay: init modules and add myself as maintainers list
-Date: Mon, 21 Dec 2026 18:02:01 +0000
-Message-ID: <600167.rc5005668643@nixpkgs.nixlore.dev>
-In-Reply-To: <600167.patch.5b6f4c2151ae@nixpkgs.nixlore.dev>
-References: <600167@nixpkgs.nixlore.dev> <600167.patch.5b6f4c2151ae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rayburst: 4.1.3 -> 4.1.4
+Date: Tue, 22 Dec 2026 04:16:50 +0000
+Message-ID: <605172.c7936808436@nixpkgs.nixlore.dev>
+In-Reply-To: <605172@nixpkgs.nixlore.dev>
+References: <605172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600167#discussion_r5005668643
-X-GitHub-Login: uku3lig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605172#issuecomment-7936808436
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221180201.Fi1m_CyR0T-QJhD--ZpOdVrsH4IdMRdRkVy7Ff_HEjg@z>
 
-> diff --git a/nixos/modules/programs/wayland/jay.nix b/nixos/modules/programs/wayland/jay.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +        enableWlrPortal = false;
-> +        enableXWayland = true;
-> +      })
-> +    ]
-> +  );
-> +
-> +  meta.maintainers = with lib.maintainers; [
-> +    evilboi123
+@ccicnce113424 wants to merge this PR.
 
-Please add me as a maintainer of the module too, I'd be happy to help contribute to it :-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ccicnce113424 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: ccicnce113424 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
