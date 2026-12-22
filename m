@@ -1,32 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages.{bintools{,-unwrapped,NoLibc},tblgen}: Fix metadata
-Date: Mon, 21 Dec 2026 17:53:09 +0000
-Message-ID: <605112.rc5005563846@nixpkgs.nixlore.dev>
-In-Reply-To: <605112.patch.814176742702@nixpkgs.nixlore.dev>
-References: <605112@nixpkgs.nixlore.dev> <605112.patch.814176742702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] linux/kernel: port make config driver to Python, multiple fixes
+Date: Tue, 22 Dec 2026 00:22:15 +0000
+Message-ID: <605757.c7931533768@nixpkgs.nixlore.dev>
+In-Reply-To: <605757@nixpkgs.nixlore.dev>
+References: <605757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605112#discussion_r5005563846
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605757#issuecomment-7931533768
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221175309.2_CRhYq6TK1jyR05MMor81G7G6EpZzQccXI4rgWGiZE@z>
 
-> diff --git a/pkgs/development/compilers/llvm/common/bintools.nix b/pkgs/development/compilers/llvm/common/bintools.nix
-> @@ -25,9 +26,7 @@ runCommand "${pname}-${version}"
->        inherit llvm lld;
->      };
->      __structuredAttrs = true;
-> -    meta = {
-> -      inherit (llvm.meta) teams;
-> -    };
-> +    meta = llvm_meta;
-
-```suggestion
-    meta = llvm_meta // {
-      description = "LLVM binary utilities for manipulating object files and archives";
-      homepage = "https://llvm.org/docs/CommandGuide/";
-    };
-```
-or something to this effect, perhaps?
+This PR contains a significant amount of bugs and semantic changes, due to the lack of engagement with the kernel maintainers at the design phase for this sort of change, I would recommend OP to close this and attempt again while following a different process. I am not going to bother posting the bugs I found.
