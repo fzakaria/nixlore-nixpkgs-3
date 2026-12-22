@@ -1,26 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coost: 3.0.2 -> 4.0.1
-Date: Tue, 22 Dec 2026 19:03:47 +0000
-Message-ID: <606064.r6466650520@nixpkgs.nixlore.dev>
-In-Reply-To: <606064@nixpkgs.nixlore.dev>
-References: <606064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/initrd: add `boot.initrd.credentials`
+Date: Tue, 22 Dec 2026 19:04:49 +0000
+Message-ID: <603760.rc5022449421@nixpkgs.nixlore.dev>
+In-Reply-To: <603760.patch.984ffd72f685@nixpkgs.nixlore.dev>
+References: <603760@nixpkgs.nixlore.dev> <603760.patch.984ffd72f685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606064#pullrequestreview-6466650520
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603760#discussion_r5022449421
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+> diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
+> @@ -196,6 +270,79 @@ in
+> [...]
+> +        example = literalExpression ''[ "--tpm2-device=auto" ]'';
+> +      };
+> +
+> +      decryptExtraArgs = mkOption {
+> +        default = [ ];
+> +        type = types.listOf types.str;
+> +        description = ''
+> +          Extra arguments passed to {command}`systemd-creds decrypt`.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+It should probably explained that currently it's not very easy to bind secrets to a TPM2 policy if you are not using signed PCR policies because you would bind it to the current system rather than the installed system. This throws us back to the need of pcrlock for secrets.
