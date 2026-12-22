@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gquetel" <gquetel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ultimate-doom-builder: 4350 -> 4353
-Date: Tue, 22 Dec 2026 10:57:22 +0000
-Message-ID: <605946.patch.4c0607a9f11c@nixpkgs.nixlore.dev>
-In-Reply-To: <605946@nixpkgs.nixlore.dev>
-References: <605946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.{mlflow,mlflow-skinny,mlflow-tracing}: 3.18.1 -> 3.19.0
+Date: Tue, 22 Dec 2026 10:57:29 +0000
+Message-ID: <605947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605946/commits/4c0607a9f11c8d71962efac929b3160cca4b46e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605947
+X-GitHub-Login: gquetel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ul/ultimate-doom-builder/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog: https://github.com/mlflow/mlflow/releases/tag/v3.19.0.
 
-diff --git a/pkgs/by-name/ul/ultimate-doom-builder/package.nix b/pkgs/by-name/ul/ultimate-doom-builder/package.nix
-index 4fab1508be10..6ce309a6b2da 100644
---- a/pkgs/by-name/ul/ultimate-doom-builder/package.nix
-+++ b/pkgs/by-name/ul/ultimate-doom-builder/package.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ultimate-doom-builder";
--  version = "4350";
-+  version = "4353";
- 
-   src = fetchFromGitHub {
-     owner = "UltimateDoomBuilder";
-     repo = "UltimateDoomBuilder";
-     tag = "R${finalAttrs.version}";
--    hash = "sha256-tG2tg0j0J/lnX6CFTX27zuPf2HMCdXOqrhCzcTwznK0=";
-+    hash = "sha256-e+6wDoj485ZMSXnK4rPa5WTcDLhQczej6XcCw92+bQI=";
-     # The build embeds the commit count and short hash, which upstream reads from git
-     deepClone = true;
-     leaveDotGit = false;
+Version and hash bumps. Upstream removed the `importlib_metadata` dependency (mlflow/mlflow#27914), so this PR removes `importlib-metadata` from `mlflow-skinny`.
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605947
+base-commit: ef998bb84eaf7bb55e3aeecb6768d59da99b0b9a
