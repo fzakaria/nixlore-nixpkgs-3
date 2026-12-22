@@ -1,31 +1,30 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/71] ocamlPackages.xmlm: enable structuredAttrs
-Date: Tue, 22 Dec 2026 14:04:58 +0000
-Message-ID: <605990.patch.faa1b04a669c@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/71] ocamlPackages.z3: enable structuredAttrs
+Date: Tue, 22 Dec 2026 14:04:59 +0000
+Message-ID: <605990.patch.47187f96fc6e@nixpkgs.nixlore.dev>
 In-Reply-To: <605990@nixpkgs.nixlore.dev>
 References: <605990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/faa1b04a669cb5075bee45b8427b4b9a9b317ace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/47187f96fc6e6e926bf7d596a9f2547299656c0c
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/xmlm/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/ocaml-modules/z3/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/ocaml-modules/xmlm/default.nix b/pkgs/development/ocaml-modules/xmlm/default.nix
-index 728796b0b90d..d3cb02374f82 100644
---- a/pkgs/development/ocaml-modules/xmlm/default.nix
-+++ b/pkgs/development/ocaml-modules/xmlm/default.nix
-@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/ocaml-modules/z3/default.nix b/pkgs/development/ocaml-modules/z3/default.nix
+index e0643d5e5e56..55cbedddaaed 100644
+--- a/pkgs/development/ocaml-modules/z3/default.nix
++++ b/pkgs/development/ocaml-modules/z3/default.nix
+@@ -38,6 +38,7 @@ stdenv.mkDerivation {
+   ];
  
-   inherit (topkg) buildPhase installPhase;
- 
+   strictDeps = true;
 +  __structuredAttrs = true;
-+
-   meta = {
-     description = "OCaml streaming codec to decode and encode the XML data format";
-     homepage = "https://erratique.ch/software/xmlm";
+ 
+   meta = z3.meta // {
+     description = "Z3 Theorem Prover (OCaml API)";
