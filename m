@@ -1,17 +1,19 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] step-ca: 0.30.2 -> 0.31.0
-Date: Tue, 22 Dec 2026 21:02:54 +0000
-Message-ID: <603075.r6468402542@nixpkgs.nixlore.dev>
-In-Reply-To: <603075@nixpkgs.nixlore.dev>
-References: <603075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uhdm 1.87 -> 2.3; surelog 1.87 -> 2.3
+Date: Tue, 22 Dec 2026 21:02:59 +0000
+Message-ID: <602846.r6468403632@nixpkgs.nixlore.dev>
+In-Reply-To: <602846@nixpkgs.nixlore.dev>
+References: <602846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603075#pullrequestreview-6468402542
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602846#pullrequestreview-6468403632
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>
+Looks good to me.
+
+Reviewed-by: matthuszagh <matthuszagh@users.noreply.github.com>
