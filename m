@@ -1,17 +1,15 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "RumBugen" <RumBugen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] samba: 4.25.1 -> 4.25.4
-Date: Tue, 22 Dec 2026 12:45:14 +0000
-Message-ID: <605862.r6460101400@nixpkgs.nixlore.dev>
-In-Reply-To: <605862@nixpkgs.nixlore.dev>
-References: <605862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecs-agent: 1.108.3 -> 1.108.4
+Date: Tue, 22 Dec 2026 12:45:28 +0000
+Message-ID: <605716.c7951381647@nixpkgs.nixlore.dev>
+In-Reply-To: <605716@nixpkgs.nixlore.dev>
+References: <605716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605862#pullrequestreview-6460101400
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605716#issuecomment-7951381647
+X-GitHub-Login: RumBugen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: polyfloyd <polyfloyd@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
