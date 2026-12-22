@@ -1,47 +1,73 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "brianjmeier" <brianjmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vale-ls: 0.6.0 -> 0.6.2
-Date: Tue, 22 Dec 2026 21:33:11 +0000
-Message-ID: <606156.patch.3e764164f4c4@nixpkgs.nixlore.dev>
-In-Reply-To: <606156@nixpkgs.nixlore.dev>
-References: <606156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tend: init at 0.0.23
+Date: Tue, 22 Dec 2026 21:32:27 +0000
+Message-ID: <606153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606156/commits/3e764164f4c4a2476c23167d3a7f0f17d5dbfe03
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606153
+X-GitHub-Login: brianjmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222213227.XfF0MNhTCrPbKfMC5EQZCM-GYJhv-cJGuBvTTdAujIE@z>
+
+## Summary
+
+Tend is an agent harness that gives agents a board to explain and organize their work visually.
+This package includes the published Linux builds.
+
+Homepage: https://tend.brianmeier.dev/
+Source: https://github.com/brianjmeier/tend, MIT licence
+Version: 0.0.23, [release notes](https://github.com/brianjmeier/tend/releases/tag/v0.0.23)
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `c8686b12e1f835c322d4e00aaa4225b2f70ad34d`
 
 ---
- pkgs/by-name/va/vale-ls/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/by-name/va/vale-ls/package.nix b/pkgs/by-name/va/vale-ls/package.nix
-index b1507d67487f..0d4613df34f7 100644
---- a/pkgs/by-name/va/vale-ls/package.nix
-+++ b/pkgs/by-name/va/vale-ls/package.nix
-@@ -12,13 +12,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "vale-ls";
--  version = "0.6.0";
-+  version = "0.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "vale-cli";
-     repo = "vale-ls";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cAhABQ7n6SiFDcjGQgNe1LBtunR4k2izEywSffSu0rU=";
-+    hash = "sha256-Cv0LKDRHaWlpbOmEouSLhSOexDWK7RA3HaFvaKrvufQ=";
-   };
- 
-   nativeBuildInputs = [
-@@ -44,7 +44,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   env.OPENSSL_NO_VENDOR = true;
- 
--  cargoHash = "sha256-6VotndueXjZR5nN4Eu/QIxP6ykTlVEkG+SuCL2T3mY0=";
-+  cargoHash = "sha256-affCoCfnWc/SHGMaiCUpHPUinuoQ4bj4BrnNjYNWgRQ=";
- 
-   postInstall = ''
-     wrapProgram $out/bin/vale-ls \
+  ✅ 1 package built:
+
+- tend
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606153
+base-commit: be9c8fe7b0db91811bc86ebd538fa9c20eb70400
