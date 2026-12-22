@@ -1,30 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dehnert" <dehnert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fnott: 1.8.0 -> 1.9.0
-Date: Tue, 22 Dec 2026 06:45:14 +0000
-Message-ID: <605872.c7940180802@nixpkgs.nixlore.dev>
-In-Reply-To: <605872@nixpkgs.nixlore.dev>
-References: <605872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] utils.genJqSecretsReplacement: Allow naming credentials to facilitate fetching credentials from a secret managers over sockets
+Date: Tue, 22 Dec 2026 06:47:53 +0000
+Message-ID: <604352.c7940244358@nixpkgs.nixlore.dev>
+In-Reply-To: <604352@nixpkgs.nixlore.dev>
+References: <604352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605872#issuecomment-7940180802
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604352#issuecomment-7940244358
+X-GitHub-Login: dehnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jmbaur wants to merge this PR.
+Looks like some people who have added genJqSecretsReplacement features in the past and might be interested in this PR include @talyz @linyinfeng @oddlama
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: jmbaur is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: jmbaur is a maintainer of all touched packages on the master branch.
+One thing that I'm noticing is that `genJqSecretsReplacement` is growing somewhat complicated -- that doc comment is 100+ lines / 500+ words, and it's got a couple pieces of functionality now beyond just "set `_secret` to load from a file" -- `quote` and (with this PR) `credential`. Individual settings [say things like](https://search.nixos.org/options?query=services.immich.settings&type=options#show=option%253Aservices.immich.settings) "You can load secret values from a file in this configuration by setting `somevalue._secret = "/path/to/file"` instead of setting `somevalue` directly."
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Is there a good way to document `genJqSecretsReplacement` directly in the manual so that settings that use it can link to it for more on what's possible? I briefly skimmed the [manual](https://nixos.org/manual/nixos/stable/) and didn't see a good home -- I'm happy to write some docs (maybe in a new PR) if anybody can suggest where to put them. (I guess the wiki is an option though I'm not sure the module docs tend to link there.)
