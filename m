@@ -1,40 +1,40 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/20] python3Packages.langchain-huggingface: 1.2.3 -> 1.3.0
-Date: Tue, 22 Dec 2026 23:11:32 +0000
-Message-ID: <606194.patch.8c6c22b182da@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/20] python3Packages.langchain-xai: 1.4.0 -> 1.4.1
+Date: Tue, 22 Dec 2026 23:11:33 +0000
+Message-ID: <606194.patch.33ebf5cf522d@nixpkgs.nixlore.dev>
 In-Reply-To: <606194@nixpkgs.nixlore.dev>
 References: <606194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194/commits/8c6c22b182da7c2dd006241fe3f2a2be28e9622f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194/commits/33ebf5cf522d7eaaa5b0fb9856464bf950172594
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222231132.MXYnruFAXm_oEsheaNBljTySOstiE-04qE0eXiIZqMw@z>
+Message-ID: <20261222231133.4nv9Q0oIHq1PH0O8cXvrTw0NpLdroLTGFl9Hn_tqJik@z>
 
 ---
- .../python-modules/langchain-huggingface/default.nix          | 4 ++--
+ pkgs/development/python-modules/langchain-xai/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-huggingface/default.nix b/pkgs/development/python-modules/langchain-huggingface/default.nix
-index 7f4f79c35818..26d6faf82763 100644
---- a/pkgs/development/python-modules/langchain-huggingface/default.nix
-+++ b/pkgs/development/python-modules/langchain-huggingface/default.nix
-@@ -33,14 +33,14 @@
+diff --git a/pkgs/development/python-modules/langchain-xai/default.nix b/pkgs/development/python-modules/langchain-xai/default.nix
+index f2362255f7d9..a3d776ca1409 100644
+--- a/pkgs/development/python-modules/langchain-xai/default.nix
++++ b/pkgs/development/python-modules/langchain-xai/default.nix
+@@ -24,14 +24,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "langchain-huggingface";
--  version = "1.2.3";
-+  version = "1.3.0";
+   pname = "langchain-xai";
+-  version = "1.4.0";
++  version = "1.4.1";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
      repo = "langchain";
-     tag = "langchain-huggingface==${finalAttrs.version}";
--    hash = "sha256-muibdSyBybUR1YTVsWr00mg0uSgUm2zwKRM3KU9Ju38=";
-+    hash = "sha256-zlzPCm7MfzvyOcSgylL7lr2bZomYb5a+DG1hCOkYiZg=";
+     tag = "langchain-xai==${finalAttrs.version}";
+-    hash = "sha256-VRH+ugYi2tQVdl8/c5LR97PxEK85qr7DqXuGGPrSzvY=";
++    hash = "sha256-9pFtmSgEEuFDe1BQB8/5Hg61cobsMiHNYGSh7xhhRVo=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/libs/partners/huggingface";
+   sourceRoot = "${finalAttrs.src.name}/libs/partners/xai";
