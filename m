@@ -1,37 +1,52 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bold: 0.2.0 -> 0.2.0-unstable-2025-07-22
-Date: Fri, 18 Dec 2026 19:39:00 +0000
-Message-ID: <604323.rc4982414271@nixpkgs.nixlore.dev>
-In-Reply-To: <604323.patch.61745d981786@nixpkgs.nixlore.dev>
-References: <604323@nixpkgs.nixlore.dev> <604323.patch.61745d981786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] samba: 4.25.1 -> 4.25.4
+Date: Tue, 22 Dec 2026 05:30:37 +0000
+Message-ID: <605862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604323#discussion_r4982414271
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605862
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218193900.hWAPWHVC9BEMHLBuVfRo-d1qLvbqMIiaOLiZ6a2H4IU@z>
+Message-ID: <20261222053037.l_PRsEBJKkit7VNJtNCMl_srQYltBpGCf1zbs3_w2Eo@z>
 
-> diff --git a/pkgs/by-name/bo/bold/nix-tests.patch b/pkgs/by-name/bo/bold/nix-tests.patch
-> @@ -0,0 +1,6 @@
-> +--- a/test/macho.zig
+This addressing 23 CVEs, including three CVSS 9.8 vulnerabilities:
+   - CVE-2026-120972: SMB session reauthentication user impersonation from anonymous sessions
+   - CVE-2026-125632: Unauthenticated `svcctl` RPC heap disclosure
+   - CVE-2026-135113: Pre-auth heap overflow in AD DC LDAP server
 
-nitpicky ish, but can we use a patch with more surrounding context? with zero lines of context, that means that next time someone updates this, they'll have to be *really* careful to make sure the lines in that file didn't move around. with something like
-```patch
-diff --git a/test/macho.zig b/test/macho.zig
-index 24974877b7..fe7adc6b6c 100644
---- a/test/macho.zig
-+++ b/test/macho.zig
-@@ -1905,6 +1905,9 @@ fn testMergeLiterals(b: *Build, opts: Options) *Step {
- fn testMergeLiterals(b: *Build, opts: Options) *Step {
-     const test_step = b.step("test-macho-merge-literals", "");
+Changelogs:
+- https://www.samba.org/samba/history/samba-4.25.2.html
+- https://www.samba.org/samba/history/samba-4.25.3.html
+- https://www.samba.org/samba/history/samba-4.25.4.html
 
-+    // Clang 21 on AArch64 materializes this constant as immediates.
-+    if (opts.is_nix) return skipTestStep(test_step);
-+
-     const a_o = cc(b, "a.o", opts);
-     a_o.addCSource(
-         \\double q1() { return 1.2345; }
-```
-`patch` should be able to be smarter about where to apply the patch and if the relevant code has moved around.
+Fixes CVE-2026-120377, CVE-2026-110538, CVE-2026-120378, CVE-2026-120972, CVE-2026-125627, CVE-2026-125628, CVE-2026-125635, CVE-2026-126983, CVE-2026-120375, CVE-2026-125632, CVE-2026-125636, CVE-2026-135112, CVE-2026-135113, CVE-2026-135115, CVE-2026-142144, CVE-2026-142145, CVE-2026-142146, CVE-2026-142147, CVE-2026-142149, CVE-2026-151236, CVE-2026-154252, CVE-2026-154253, CVE-2026-154254
+
+- Includes #593431 (required by Samba >= 4.25.2).
+- 4.25.3 removes SMB 3.1.1 `AES-128-GMAC` signing (CVE-2026-126983).
+- 26.11 backport needs #605902.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605862
+base-commit: 273c9465faa2bade76d4fc75cd900dd5a93a6938
