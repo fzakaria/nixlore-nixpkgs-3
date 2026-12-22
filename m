@@ -1,52 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] qui: clean up, add connor-grady as maintainer
-Date: Mon, 21 Dec 2026 23:37:42 +0000
-Message-ID: <605759.c7930488294@nixpkgs.nixlore.dev>
-In-Reply-To: <605759@nixpkgs.nixlore.dev>
-References: <605759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.11] dprint-plugins: update plugins and build from source
+Date: Tue, 22 Dec 2026 04:35:37 +0000
+Message-ID: <605357.c7937216199@nixpkgs.nixlore.dev>
+In-Reply-To: <605357@nixpkgs.nixlore.dev>
+References: <605357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605759#issuecomment-7930488294
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605357#issuecomment-7937216199
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221233742.j9LfP9Iy0ZKjgbOKQ9oaYFzsM09vPrVL9uoGnKjuvJ4@z>
 
-## :x: `nixpkgs-review` result
+@phanirithvij wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages on the release-26.11 branch.
 
-Command: `nixpkgs-review pr 605759 --tests`
-Commit: [`9d13a599ba4958fd1a3eb6151a27a0218b3a228a`](https://github.com/NixOS/nixpkgs/commit/9d13a599ba4958fd1a3eb6151a27a0218b3a228a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9d13a599ba4958fd1a3eb6151a27a0218b3a228a..pull/605759/head))
-Merge: [`bfcc898407978b9889da5249f0d5b1ce70f43bf7`](https://github.com/NixOS/nixpkgs/commit/bfcc898407978b9889da5249f0d5b1ce70f43bf7)
-
-Triggered by @connor-grady (50903811)
-Logs: https://github.com/connor-grady/nixpkgs-review-gha/actions/runs/50923640663/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 test built:
-
-- qui.tests.qui
-:white_check_mark: 1 package built:
-
-- qui
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- qui
-:grey_question: 1 package not supported on this runner:
-
-- qui.tests.qui
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- qui
-:grey_question: 1 package not supported on this runner:
-
-- qui.tests.qui
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
