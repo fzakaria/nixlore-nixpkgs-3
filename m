@@ -1,25 +1,15 @@
-From: "nolith" <nolith@users.noreply.github.com>
+From: "pitkling" <pitkling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] framework-settings: add LRFLEW as maintainer
-Date: Tue, 15 Dec 2026 14:10:21 +0000
-Message-ID: <588455.rc4930729650@nixpkgs.nixlore.dev>
-In-Reply-To: <588455.patch.35a3a7da5821@nixpkgs.nixlore.dev>
-References: <588455@nixpkgs.nixlore.dev> <588455.patch.35a3a7da5821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.11] libfprint-2-tod1-broadcom: 5.15.285-5.15.010.0 -> 5.15.377-5.15.021.0; libfprint-2-tod1-broadcom-cv3plus: 6.3.299-6.3.040.0 -> 6.4.372-6.4.062.0
+Date: Tue, 22 Dec 2026 08:17:05 +0000
+Message-ID: <605906.c7942930882@nixpkgs.nixlore.dev>
+In-Reply-To: <605906@nixpkgs.nixlore.dev>
+References: <605906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588455#discussion_r4930729650
-X-GitHub-Login: nolith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605906#issuecomment-7942930882
+X-GitHub-Login: pitkling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215141021.opJuFEjCP2oxb7JEi-Gtthv9_5Xl6_tSKLOErYaKmJ0@z>
 
-> diff --git a/pkgs/by-name/fr/framework-settings/package.nix b/pkgs/by-name/fr/framework-settings/package.nix
-> @@ -81,6 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
->      description = "Framework Laptop settings GUI, KDE module, and system service";
->      homepage = "https://github.com/flamingspaz/framework-settings";
->      license = lib.licenses.gpl3Plus;
-> +    maintainers = with lib.maintainers; [ LRFLEW ];
-
-@LRFLEW if you want I can help with this as I now own a framework laptop, and I am using this piece of software.
-
-I am already in the maintainer list as `nolith`.
+Issue #605083 requested a backport due to a bug rendering certain hardware unusable in the current stable version. The updated driver has been in unstable for about two weeks and seems to work flawlessly.
