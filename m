@@ -1,15 +1,15 @@
-From: "yangm97" <yangm97@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: i18n.defaultLocale is not respected in many programs
-Date: Tue, 22 Dec 2026 13:21:13 +0000
-Message-ID: <46569.c7952489487@nixpkgs.nixlore.dev>
-In-Reply-To: <46569@nixpkgs.nixlore.dev>
-References: <46569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-vi-mode: 0.13.0 -> 0.14.0
+Date: Tue, 22 Dec 2026 13:21:17 +0000
+Message-ID: <605968.merged.1797945677@nixpkgs.nixlore.dev>
+In-Reply-To: <605968@nixpkgs.nixlore.dev>
+References: <605968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46569#issuecomment-7952489487
-X-GitHub-Login: yangm97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605968
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still relevant. I noticed that changing `i18n.defaultLocale` had no impact in KDE Plasma whatsoever. The wiki suggests a workaround for those that want to change the language from the UI, however I wanted to keep my system declarative.
+Merged into master as 61fa3b3b04a3d1a25e1694d72a8beedf6f9b7148.
