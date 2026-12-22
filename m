@@ -1,28 +1,16 @@
 From: "esteve" <esteve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] tangled-knot, tangled-bobbin, tangled-spindle: init at 1.20.2
-Date: Tue, 22 Dec 2026 12:47:40 +0000
-Message-ID: <605737.rc5017335167@nixpkgs.nixlore.dev>
-In-Reply-To: <605737.rc5014477992@nixpkgs.nixlore.dev>
-References: <605737@nixpkgs.nixlore.dev> <605737.rc5014477992@nixpkgs.nixlore.dev>
+Date: Tue, 22 Dec 2026 13:03:29 +0000
+Message-ID: <605737.c7951933350@nixpkgs.nixlore.dev>
+In-Reply-To: <605737@nixpkgs.nixlore.dev>
+References: <605737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#discussion_r5017335167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#issuecomment-7951933350
 X-GitHub-Login: esteve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222124740.UOn09EfR7plKPqdWVj061MXaYtLSxkkWRZVhrmf6d_4@z>
+Message-ID: <20261222130329.Htfz7G4pazv7A4HcYu20HBMV2SPSjKQXwVOGSclYZ_Q@z>
 
-> diff --git a/pkgs/by-name/ta/tangled-knot/package.nix b/pkgs/by-name/ta/tangled-knot/package.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +  buildInputs = [
-> +    aws-lc
-> +    zstd
-> +    rust-jemalloc-sys
-> +    sqlite
-> +  ];
-> +
-> +  cargoTestFlags = finalAttrs.cargoBuildFlags;
-
-Filed here: https://tangled.org/tangled.org/core/issues/5040
+@niklaskorz I've split the NixOS modules into separate commits (jujutsu is so cool for this!) and squashing the fixes into the package commits, I'm running the tests locally before pushing.
