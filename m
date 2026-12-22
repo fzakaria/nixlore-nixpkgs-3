@@ -1,54 +1,128 @@
 From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/systemd: add systemd-validatefs@.service
-Date: Tue, 22 Dec 2026 09:43:59 +0000
-Message-ID: <605932.patch.c57047e5096f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/systemd-validatefs: init
+Date: Tue, 22 Dec 2026 09:44:00 +0000
+Message-ID: <605932.patch.3d9524703675@nixpkgs.nixlore.dev>
 In-Reply-To: <605932@nixpkgs.nixlore.dev>
 References: <605932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605932/commits/c57047e5096f627a54f31f5a956b4b1cde947467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605932/commits/3d95247036753e6c5308eef56769d21ee4146920
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-systemd-gpt-auto-generator and systemd-fstab-generator use the
-validatefs service template to validate that a filesystem is mounted in
-the correct way, according to the filesystem's xattrs.
----
- nixos/modules/system/boot/systemd.nix        | 1 +
- nixos/modules/system/boot/systemd/initrd.nix | 2 ++
- 2 files changed, 3 insertions(+)
+Adds a test that checks that validatefs works both in the initrd and in
+the stage 2 boot.
 
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 8aa463fd50d0..1423a3722a28 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -92,6 +92,7 @@ let
-     "systemd-loop@.service"
-     "systemd-remount-fs.service"
-     "systemd-pstore.service"
-+    "systemd-validatefs@.service"
-     "local-fs.target"
-     "local-fs-pre.target"
-     "remote-fs.target"
-diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
-index a89f30e65500..5fd9a6378adb 100644
---- a/nixos/modules/system/boot/systemd/initrd.nix
-+++ b/nixos/modules/system/boot/systemd/initrd.nix
-@@ -109,6 +109,7 @@ let
-     "systemd-poweroff.service"
-     "systemd-reboot.service"
-     "systemd-sysctl.service"
-+    "systemd-validatefs@.service"
-     "timers.target"
-     "umount.target"
-     "systemd-bsod.service"
-@@ -618,6 +619,7 @@ in
-         "${cfg.package}/lib/systemd/systemd-shutdown"
-         "${cfg.package}/lib/systemd/systemd-sulogin-shell"
-         "${cfg.package}/lib/systemd/systemd-sysctl"
-+        "${cfg.package}/lib/systemd/systemd-validatefs"
-         "${cfg.package}/lib/systemd/systemd-bsod"
-         "${cfg.package}/lib/systemd/systemd-sysroot-fstab-check"
-         "${cfg.package}/lib/systemd/systemd-factory-reset"
+Assisted-by: Claude Code (Claude Opus 5.6)
+---
+ nixos/tests/all-tests.nix          |  1 +
+ nixos/tests/systemd-validatefs.nix | 86 ++++++++++++++++++++++++++++++
+ 2 files changed, 87 insertions(+)
+ create mode 100644 nixos/tests/systemd-validatefs.nix
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index d428fc904590..aea0962225dc 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1903,6 +1903,7 @@ in
+   systemd-user-settings = runTest ./systemd-user-settings.nix;
+   systemd-user-tmpfiles-rules = runTest ./systemd-user-tmpfiles-rules.nix;
+   systemd-userdbd = runTest ./systemd-userdbd.nix;
++  systemd-validatefs = runTest ./systemd-validatefs.nix;
+   systemd-varlink = runTest ./systemd-varlink.nix;
+   systemtap = handleTest ./systemtap.nix { };
+   szurubooru = handleTest ./szurubooru.nix { };
+diff --git a/nixos/tests/systemd-validatefs.nix b/nixos/tests/systemd-validatefs.nix
+new file mode 100644
+index 000000000000..2641068e80f1
+--- /dev/null
++++ b/nixos/tests/systemd-validatefs.nix
+@@ -0,0 +1,86 @@
++{ ... }:
++let
++  common =
++    { pkgs, ... }:
++    {
++      environment.systemPackages = [ pkgs.attr ];
++
++      virtualisation.emptyDiskImages = [ 64 ];
++      virtualisation.fileSystems = {
++        # Validated in the initrd
++        "/".options = [ "x-systemd.validatefs" ];
++        # Validated in stage 2
++        "/data" = {
++          device = "/dev/vdb";
++          fsType = "ext4";
++          autoFormat = true;
++          options = [ "x-systemd.validatefs" ];
++        };
++      };
++    };
++in
++{
++  name = "systemd-validatefs";
++
++  nodes = {
++    machine = common;
++    initrd_mount_point = common;
++    initrd_gpt = common;
++  };
++
++  testScript = ''
++    def set_constraint(machine, name, value, path):
++        machine.succeed(f"setfattr -n user.validatefs.{name} -v '{value}' {path}")
++
++    def reboot(machine):
++        machine.succeed("sync")
++        machine.shutdown()
++        machine.start()
++
++    def passed(path):
++        machine.wait_for_unit("multi-user.target")
++        machine.succeed(
++            f"journalctl -b -t systemd-validatefs --grep \"File system '{path}' passed validation constraints\""
++        )
++
++    with subtest("file systems without constraints are accepted"):
++        machine.wait_for_unit("multi-user.target")
++        for path in ["/sysroot", "/data"]:
++            machine.succeed(
++                f"journalctl -b -t systemd-validatefs --grep \"File system '{path}' has no validation constraints set\""
++            )
++
++    with subtest("file systems with matching constraints are accepted"):
++        set_constraint(machine, "mount_point", "/", "/")
++        set_constraint(machine, "mount_point", "/data", "/data")
++        reboot(machine)
++        passed("/sysroot")
++        passed("/data")
++
++    # A failed validation triggers FailureAction=reboot-immediate, which makes
++    # QEMU exit because it runs with -no-reboot. The machine cannot be booted
++    # again afterwards, so each of these needs its own machine.
++
++    with subtest("mismatch is rejected in stage 2"):
++        set_constraint(machine, "mount_point", "/elsewhere", "/data")
++        reboot(machine)
++        machine.wait_for_console_text("supposed to be mounted on one of /elsewhere only, but is mounted on /data")
++        machine.wait_for_shutdown()
++
++    with subtest("mismatch is rejected in the initrd"):
++        initrd_mount_point.wait_for_unit("multi-user.target")
++        set_constraint(initrd_mount_point, "mount_point", "/elsewhere", "/")
++        reboot(initrd_mount_point)
++        initrd_mount_point.wait_for_console_text("supposed to be mounted on one of /elsewhere only, but is mounted on /sysroot")
++        initrd_mount_point.wait_for_shutdown()
++
++    # The disk has no partition table, so any GPT constraint has to fail. This
++    # also checks that libblkid, which is loaded with dlopen(), is available.
++    with subtest("GPT constraints are checked in the initrd"):
++        initrd_gpt.wait_for_unit("multi-user.target")
++        set_constraint(initrd_gpt, "gpt_label", "root", "/")
++        reboot(initrd_gpt)
++        initrd_gpt.wait_for_console_text("supposed to be on a GPT partition table, but is not")
++        initrd_gpt.wait_for_shutdown()
++  '';
++}
