@@ -1,18 +1,31 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] owncloud-client6: init at 6.0.3
-Date: Tue, 22 Dec 2026 11:22:25 +0000
-Message-ID: <605954.c7948783552@nixpkgs.nixlore.dev>
-In-Reply-To: <605954@nixpkgs.nixlore.dev>
-References: <605954@nixpkgs.nixlore.dev>
+Date: Tue, 22 Dec 2026 18:14:46 +0000
+Message-ID: <605954.rc5021833269@nixpkgs.nixlore.dev>
+In-Reply-To: <605954.patch.9ecf4d5cdf35@nixpkgs.nixlore.dev>
+References: <605954@nixpkgs.nixlore.dev> <605954.patch.9ecf4d5cdf35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605954#issuecomment-7948783552
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605954#discussion_r5021833269
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222112225.SnjgFZBU7D9GFpdDqk2CJqOxYqgxm3CX9koj-HwD8YU@z>
+Message-ID: <20261222181446.wXARo36L0lcR83Kz3Ckl0vNf7kGX8eTdNoKcl58EjeU@z>
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ow/owncloud-client6/package.nix b/pkgs/by-name/ow/owncloud-client6/package.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +  libsecret,
+> +  libre-graph-api-cpp-qt-client,
+> +  kdsingleapplication,
+> +  ## darwin only
+> +  libinotify-kqueue,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8260
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```
+When possible, we try to use this pattern instead of `rec` because it works more nicely with super custom overrides.
