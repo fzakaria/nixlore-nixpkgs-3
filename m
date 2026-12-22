@@ -1,23 +1,21 @@
-From: "trespaul" <trespaul@users.noreply.github.com>
+From: "returntoreality" <returntoreality@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] darktable: 5.6.2 -> 5.8.0
-Date: Tue, 22 Dec 2026 12:06:31 +0000
-Message-ID: <605550.c7950181273@nixpkgs.nixlore.dev>
+Date: Tue, 22 Dec 2026 12:14:02 +0000
+Message-ID: <605550.r6459614467@nixpkgs.nixlore.dev>
 In-Reply-To: <605550@nixpkgs.nixlore.dev>
 References: <605550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605550#issuecomment-7950181273
-X-GitHub-Login: trespaul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605550#pullrequestreview-6459614467
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222120631.KphwAWf4JcK4Vy7IH2QmH_ywAF6vLsPEcSJMSwUvkRw@z>
+Message-ID: <20261222121402.VU8DHnn_IQ0GcP6SgSByAEDoUST_txG2kXpoVNbPh1Y@z>
 
-photoview broken unrelated :)
+Approved.
 
-> sqlite3-binding.c:123133:9: warning: assignment discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
-> 123133 |   zTail = strrchr(zName, '_');
-
+photoview failure unrelated, [already broken](https://hydra.nixos.org/build/357779590/step/2/log)
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
@@ -60,3 +58,5 @@ sqlite3-binding.c:123133:9: warning: assignment discards &#x27;const&#x27; quali
        |         ^
 # github.com/Kagami/go-face
 warning: Skipping impure flag -march=native because NIX_ENFORCE_NO_NATIVE is set</pre>
+
+Reviewed-by: returntoreality <returntoreality@users.noreply.github.com>
