@@ -1,24 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.niquests: 3.21.5 -> 3.21.6
-Date: Tue, 22 Dec 2026 04:02:49 +0000
-Message-ID: <605805.c7936495418@nixpkgs.nixlore.dev>
+Date: Tue, 22 Dec 2026 04:02:56 +0000
+Message-ID: <605805.c7936497746@nixpkgs.nixlore.dev>
 In-Reply-To: <605805@nixpkgs.nixlore.dev>
 References: <605805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605805#issuecomment-7936495418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605805#issuecomment-7936497746
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+Backport failed for `release-26.11`, because it was unable to cherry-pick the commit(s).
 
 Please cherry-pick the changes locally and resolve any conflicts.
 ```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-605805-to-release-26.05 origin/release-26.05
-cd .worktree/backport-605805-to-release-26.05
-git switch --create backport-605805-to-release-26.05
+git fetch origin release-26.11
+git worktree add -d .worktree/backport-605805-to-release-26.11 origin/release-26.11
+cd .worktree/backport-605805-to-release-26.11
+git switch --create backport-605805-to-release-26.11
 git cherry-pick -x 7de9dfbdcb133d34d658632b4ec93bead4164217
 ```
