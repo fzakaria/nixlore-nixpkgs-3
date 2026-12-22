@@ -1,91 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] berd: init at 0.6.5
-Date: Tue, 22 Dec 2026 14:15:23 +0000
-Message-ID: <580616.c7954246306@nixpkgs.nixlore.dev>
-In-Reply-To: <580616@nixpkgs.nixlore.dev>
-References: <580616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papermc: 26.4-58 -> 26.4.1-81
+Date: Tue, 22 Dec 2026 14:15:35 +0000
+Message-ID: <605380.c7954253533@nixpkgs.nixlore.dev>
+In-Reply-To: <605380@nixpkgs.nixlore.dev>
+References: <605380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580616#issuecomment-7954246306
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605380#issuecomment-7954253533
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+@wrench-exile-legacy wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`df2601e`](https://github.com/Defelo/nixpkgs-review-gha/commit/df2601ef458a9f23d5b37cfe6e414c96ff15e22e))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: wrench-exile-legacy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: wrench-exile-legacy is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 580616 -p berd -p block-catch -p berd.tests.sidecars -p berd.tests.goose-acp`
-Commit: [`c01cf7182d182a4c463ea2e5347617e6846a9f25`](https://github.com/NixOS/nixpkgs/commit/c01cf7182d182a4c463ea2e5347617e6846a9f25) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c01cf7182d182a4c463ea2e5347617e6846a9f25..pull/580616/head))
-Merge: [`0809dbad043773faf5e8878455d04f30c538b216`](https://github.com/NixOS/nixpkgs/commit/0809dbad043773faf5e8878455d04f30c538b216)
-
-Triggered by @kleinbem (1173376)
-Logs: https://github.com/kleinbem/nixpkgs-review-gha/actions/runs/51069742441/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://kleinbem-nixpkgs-review.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    kleinbem-nixpkgs-review.cachix.org-1:JVJSauhW05AExFFqnrWtsfg4hxNieKFFq7tntGb63q4=
-  ' \
-  /nix/store/y3gaprlz3hdvmiadi8rbwcwbfwkzray2-berd-goose-acp-test \
-  /nix/store/6qf8alicwv7by8y4icf7q6d62hg2bfn0-berd-sidecars-test \
-  /nix/store/nnnwb3mm1y7rvjzsh9hfhfv3f5dnllj2-berd-0.6.5
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://kleinbem-nixpkgs-review.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    kleinbem-nixpkgs-review.cachix.org-1:JVJSauhW05AExFFqnrWtsfg4hxNieKFFq7tntGb63q4=
-  ' \
-  /nix/store/rbbman294ccq3jvcl2z4aww40njrw669-berd-0.6.5 \
-  /nix/store/y43fbfi97yvzhjjfgb7008ffz0ldhhcv-berd-goose-acp-test \
-  /nix/store/7y5bdb7fy2phdyslbmh74zyr4amv5qpj-berd-sidecars-test
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://kleinbem-nixpkgs-review.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    kleinbem-nixpkgs-review.cachix.org-1:JVJSauhW05AExFFqnrWtsfg4hxNieKFFq7tntGb63q4=
-  ' \
-  /nix/store/43nkpsj3nsqnd75q3xgzzzyqa35wasd9-block-catch-0.5.1
-```
----
-### `x86_64-linux`
-:white_check_mark: 2 tests built:
-
-- berd.tests.sidecars
-- berd.tests.goose-acp
-:white_check_mark: 1 package built:
-
-- berd
-
----
-### `aarch64-linux`
-:white_check_mark: 2 tests built:
-
-- berd.tests.sidecars
-- berd.tests.goose-acp
-:white_check_mark: 1 package built:
-
-- berd
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 3 packages failed to build:
-
-- berd
-- berd.tests.goose-acp
-- berd.tests.sidecars
-:white_check_mark: 1 package built:
-
-- block-catch
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
