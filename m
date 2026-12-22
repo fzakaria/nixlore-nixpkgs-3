@@ -1,19 +1,17 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "HttpRafa" <HttpRafa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/71] ocamlPackages: enable strictDeps/structuredAttrs for mkDerivation
-Date: Tue, 22 Dec 2026 14:10:56 +0000
-Message-ID: <605990.r6461574104@nixpkgs.nixlore.dev>
-In-Reply-To: <605990@nixpkgs.nixlore.dev>
-References: <605990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labymod-launcher: 3.2.4 -> 3.2.5
+Date: Tue, 22 Dec 2026 14:12:02 +0000
+Message-ID: <605974.r6461596973@nixpkgs.nixlore.dev>
+In-Reply-To: <605974@nixpkgs.nixlore.dev>
+References: <605974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990#pullrequestreview-6461574104
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605974#pullrequestreview-6461596973
+X-GitHub-Login: HttpRafa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-The PR's base branch is set to `master`, but this PR causes 3002 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Reviewed-by: HttpRafa <HttpRafa@users.noreply.github.com>
