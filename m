@@ -1,15 +1,15 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clipcat: 0.28.0 -> 0.30.0
-Date: Mon, 21 Dec 2026 18:33:30 +0000
-Message-ID: <605642.patch.f89e066b63e5@nixpkgs.nixlore.dev>
-In-Reply-To: <605642@nixpkgs.nixlore.dev>
-References: <605642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musescore-evolution: 3.7.0-unstable-2026-12-11 -> 3.7.0-unstable-2026-12-14
+Date: Tue, 22 Dec 2026 23:46:42 +0000
+Message-ID: <605940.merged.1797983202@nixpkgs.nixlore.dev>
+In-Reply-To: <605940@nixpkgs.nixlore.dev>
+References: <605940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605642/commits/f89e066b63e510dbc4fa3823b92977712e865944
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605940
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f89e066b63e510dbc4fa3823b92977712e865944 is not available, so this message has no patch.]
+Merged into master as c9b83bfbc7c7248a64e913348080ba6bb32385d2.
