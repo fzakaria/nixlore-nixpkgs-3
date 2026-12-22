@@ -1,38 +1,15 @@
-From: "Tiebe" <Tiebe@users.noreply.github.com>
+From: "xPlay5r" <xPlay5r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitfocus-companion: more customisation over LD_LIBRARY_PATH
-Date: Thu, 17 Dec 2026 13:58:22 +0000
-Message-ID: <601630.rc4963271452@nixpkgs.nixlore.dev>
-In-Reply-To: <601630.patch.2c88222c0f55@nixpkgs.nixlore.dev>
-References: <601630@nixpkgs.nixlore.dev> <601630.patch.2c88222c0f55@nixpkgs.nixlore.dev>
+Subject: Re: Carbonyl - Chromium running inside your terminal
+Date: Tue, 22 Dec 2026 17:36:16 +0000
+Message-ID: <213591.c7961076250@nixpkgs.nixlore.dev>
+In-Reply-To: <213591@nixpkgs.nixlore.dev>
+References: <213591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601630#discussion_r4963271452
-X-GitHub-Login: Tiebe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213591#issuecomment-7961076250
+X-GitHub-Login: xPlay5r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217135822.LDYDroKGeIZEhMdHgaGN7WLeLTJ3Uz5cVMQ2Kevis7I@z>
 
-> diff --git a/pkgs/by-name/bi/bitfocus-companion/package.nix b/pkgs/by-name/bi/bitfocus-companion/package.nix
-> @@ -144,12 +148,7 @@ stdenv.mkDerivation rec {
-> [...]
->        --add-flags $out/share/bitfocus-companion/dist/main.js \
-> -      --set LD_LIBRARY_PATH "${
-> -        lib.makeLibraryPath [
-> -          libusb1
-> -          udev
-> -        ]
-> -      }" \
-> +      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath moduleLibraries}" \
-
-And then this would become:
-
-```
-lib.makeLibraryPath (
-  [
-    libusb1
-    udev
-  ]
-  ++ extraModuleLibraries
-)
-```
+It would have been so cool if they added this to nixpkgs. And disallowing to add new fancy packages kinda invalidates the point of nixpkgs, because it is well known for containing almost every package on the world. Still, thanks for keeping nix alive
