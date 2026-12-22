@@ -1,47 +1,27 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t3code: split into t3code-cli and t3code-desktop
-Date: Tue, 22 Dec 2026 16:16:40 +0000
-Message-ID: <605884.c7958388542@nixpkgs.nixlore.dev>
-In-Reply-To: <605884@nixpkgs.nixlore.dev>
-References: <605884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] protontricks: 1.15.1 -> 1.15.2
+Date: Tue, 22 Dec 2026 16:16:44 +0000
+Message-ID: <606009.c7958391106@nixpkgs.nixlore.dev>
+In-Reply-To: <606009@nixpkgs.nixlore.dev>
+References: <606009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605884#issuecomment-7958388542
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606009#issuecomment-7958391106
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 605884`
-Commit: [`67714607d6d4b55875256e4155dcda7c76b2ef24`](https://github.com/NixOS/nixpkgs/commit/67714607d6d4b55875256e4155dcda7c76b2ef24) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/67714607d6d4b55875256e4155dcda7c76b2ef24..pull/605884/head))
-Merge: [`cf5d31a180fc34e77ff3b97d7850c8dcb4a8fdb6`](https://github.com/NixOS/nixpkgs/commit/cf5d31a180fc34e77ff3b97d7850c8dcb4a8fdb6)
-
-Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/51002700112/attempts/2
+Command: `nixpkgs-review pr 606009`
+Commit: `1be6ab17e9938480e80455438be13b47c3aa5236`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
+  ✅ 1 package built:
 
-- t3code
-
-  :white_check_mark: 2 packages built:
-
-- t3code-cli
-- t3code-desktop
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
-
-- t3code
-
-  :white_check_mark: 2 packages built:
-
-- t3code-cli
-- t3code-desktop
+- protontricks
