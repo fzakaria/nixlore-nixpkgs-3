@@ -1,33 +1,29 @@
-From: "br4yd" <info@braydmedia.de>
+From: "wrench-exile-legacy" <wrench-exile-legacy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ente-desktop: document 2.0.0 in the Nixpkgs release notes
-Date: Mon, 21 Dec 2026 21:22:06 +0000
-Message-ID: <605720.patch.db528e14f0b6@nixpkgs.nixlore.dev>
-In-Reply-To: <605720@nixpkgs.nixlore.dev>
-References: <605720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ente-desktop: 1.7.27 -> 2.0.0
+Date: Tue, 22 Dec 2026 14:29:10 +0000
+Message-ID: <605720.rc5018682597@nixpkgs.nixlore.dev>
+In-Reply-To: <605720.patch.908bafac5587@nixpkgs.nixlore.dev>
+References: <605720@nixpkgs.nixlore.dev> <605720.patch.908bafac5587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605720/commits/db528e14f0b68157e46c701116320af255bef0d2
-X-GitHub-Login: br4yd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605720#discussion_r5018682597
+X-GitHub-Login: wrench-exile-legacy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222142910.Xt1RPEwWdENWrhiy_RHqJ-uWWFqlDZ8vl0q_wzf-eHU@z>
 
-Assisted-by: OpenAI Codex (GPT-6)
----
- doc/release-notes/rl-2705.section.md | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/by-name/en/ente-desktop/package.nix b/pkgs/by-name/en/ente-desktop/package.nix
+> @@ -196,6 +253,11 @@ buildNpmPackage (finalAttrs: {
+>        Br1ght0ne
+>        wrench-exile-legacy
+>      ];
+> -    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+> +    platforms = [
+> +      "x86_64-linux"
+> +      "aarch64-linux"
+> +      "x86_64-darwin"
 
-diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index b4631cf489dc..8bd2d71d0b29 100644
---- a/doc/release-notes/rl-2705.section.md
-+++ b/doc/release-notes/rl-2705.section.md
-@@ -91,6 +91,9 @@
- 
- - `zoom-us`'s `*XdgDesktopPortalSupport` arguments are deprecated in favor of `targetPkgs`.
- 
-+- `ente-desktop` has been updated to [2.0.0](https://ente.com/blog/photos-desktop-v2/).
-+  Navigation has moved to the left sidebar, and Albums and People now have separate pages.
-+
- - `opsdroid`'s optional dependencies for connectors, databases and parsers have been moved to `optional-dependencies`
- 
- - `godot-mono` now supports using a dotnet version other than the one it was built with. To do so, override `useDotnetFromEnv` to `true` in the package and add your desired dotnet version (or versions using `dotnetCorePackages.combinePackages`) to your build time environment, e.g. in `stdenv.mkDerivation`'s `nativeBuildInputs`.
+x86_64-darwin support has been dropped in nixpkgs
+```suggestion
+```
