@@ -11,14 +11,15 @@ X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222014434.0hWi32jGXsATh4cACKAILQ4PZ9b-qH5CDtfKuOJR9nc@z>
 
 Approved.
 
 - [x] skimmed diff - Not a cryptogrpahy person, though I am a C person. I just skimmed it to make sure it wasn't doing anything absurd. 
 - [x] Verified FOD hash
 - [x] builds (cherry-picked to master)
-- [x] passthru tests
-- [x] build npins
+- [x] passthru tests (built on staging)
+- [x] build npins (built on master)
 - [x] npins fetches things fine
 
 Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
