@@ -1,41 +1,44 @@
-From: "David Wronek" <david.wronek@mainlining.org>
+From: "payaops" <payaops@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/17] nixos/phosh: replace GNOME portal with wlroots portal
-Date: Mon, 14 Dec 2026 21:29:08 +0000
-Message-ID: <602501.patch.daf925fc9c61@nixpkgs.nixlore.dev>
-In-Reply-To: <602501@nixpkgs.nixlore.dev>
-References: <602501@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dictator: init at 5055
+Date: Tue, 22 Dec 2026 07:30:43 +0000
+Message-ID: <605890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/daf925fc9c61d20399095fc34882d94be90702cd
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605890
+X-GitHub-Login: payaops
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222073043.PvK4ir1FPMxLj7MaIZMYoV82j9eLoSgp23f_qMEDj9k@z>
 
-According to ${pkgs.phosh}/share/xdg-desktop-portal/phosh-portals.conf,
-Phosh depends on the wlroots portal instead of the GNOME portal.
+it's telegram ai agent for macos and it runs in a linux vm
 
-Signed-off-by: David Wronek <david.wronek@mainlining.org>
+a source build needs xcode 26 and the telegeam for macos repo telegram also checks the app's signature
+
+i connected to telegram added a model and got a reply
+
+Homepage: https://github.com/TelegramMessenger/Dictator
+
+Assisted-by: Claude Code (claude-opus-5-6), for the package and testing
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+
 ---
- nixos/modules/services/desktop-managers/phosh.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/desktop-managers/phosh.nix b/nixos/modules/services/desktop-managers/phosh.nix
-index 84776d0792f5..c21eab9979c7 100644
---- a/nixos/modules/services/desktop-managers/phosh.nix
-+++ b/nixos/modules/services/desktop-managers/phosh.nix
-@@ -221,11 +221,13 @@ in
-       };
-     };
- 
-+    # Disable portals enabled by services.gnome.core-os-services
-+    services.desktopManager.gnome.portals = [ ];
-     xdg.portal = {
-       enable = true;
-       extraPortals = [
-         pkgs.xdg-desktop-portal-phosh
--        pkgs.xdg-desktop-portal-gnome
-+        pkgs.xdg-desktop-portal-wlr
-         pkgs.xdg-desktop-portal-gtk
-       ];
-       configPackages = lib.mkDefault [ pkgs.phosh ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/605890
+base-commit: 652b898ee6f3ba8b801181bee19ac369a5bd7799
