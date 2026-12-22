@@ -1,38 +1,32 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/71] ocamlPackages.tsdl: enable structuredAttrs, use --replace-fail
-Date: Tue, 22 Dec 2026 14:04:51 +0000
-Message-ID: <605990.patch.7f0032eaa7ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/71] ocamlPackages.uchar: enable structuredAttrs
+Date: Tue, 22 Dec 2026 14:04:52 +0000
+Message-ID: <605990.patch.f47f66a6881a@nixpkgs.nixlore.dev>
 In-Reply-To: <605990@nixpkgs.nixlore.dev>
 References: <605990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/7f0032eaa7ee4a135409f496efd527a4c8adb3ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/f47f66a6881ab839c2eaeb3512b1973ff10dc7a1
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222140451.EminAbJm6osZV1qUGdE7RwoHjC5gL0alhirxraXc3uo@z>
+Message-ID: <20261222140452.xpFa6TfVPF8cg4csk3YqgMaD17Iyhc2TrtiYe-czYG8@z>
 
 ---
- pkgs/development/ocaml-modules/tsdl/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/ocaml-modules/uchar/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/ocaml-modules/tsdl/default.nix b/pkgs/development/ocaml-modules/tsdl/default.nix
-index fcef54a3e94f..339d37deee5a 100644
---- a/pkgs/development/ocaml-modules/tsdl/default.nix
-+++ b/pkgs/development/ocaml-modules/tsdl/default.nix
-@@ -50,11 +50,13 @@ stdenv.mkDerivation {
-     # compile directly into a native binary, even if it's just a
-     # temporary build product.
-     substituteInPlace myocamlbuild.ml \
--      --replace ".byte" ".native"
-+      --replace-fail ".byte" ".native"
-   '';
- 
-   inherit (topkg) buildPhase installPhase;
+diff --git a/pkgs/development/ocaml-modules/uchar/default.nix b/pkgs/development/ocaml-modules/uchar/default.nix
+index 645532447de6..95d0cd32c639 100644
+--- a/pkgs/development/ocaml-modules/uchar/default.nix
++++ b/pkgs/development/ocaml-modules/uchar/default.nix
+@@ -30,6 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
+   installPhase = "${opaline}/bin/opaline -libdir $OCAMLFIND_DESTDIR";
+   configurePlatforms = [ ];
  
 +  __structuredAttrs = true;
 +
    meta = {
-     homepage = webpage;
-     description = "Thin bindings to the cross-platform SDL library";
+     description = "Compatibility library for OCaml’s Uchar module";
+     inherit (ocaml.meta) platforms license;
