@@ -1,24 +1,30 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/swap: allow using fallocate for swapfiles
-Date: Tue, 22 Dec 2026 14:16:50 +0000
-Message-ID: <589996.rc5018510231@nixpkgs.nixlore.dev>
-In-Reply-To: <589996.patch.66bdf8bd2cf1@nixpkgs.nixlore.dev>
-References: <589996@nixpkgs.nixlore.dev> <589996.patch.66bdf8bd2cf1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnucash: 5.17 -> 5.18
+Date: Tue, 22 Dec 2026 14:54:00 +0000
+Message-ID: <605362.c7955573008@nixpkgs.nixlore.dev>
+In-Reply-To: <605362@nixpkgs.nixlore.dev>
+References: <605362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589996#discussion_r5018510231
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605362#issuecomment-7955573008
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222141650.a7mUSoK_Yj2PWVKTkZesGuXBsJxQQpWFySgQmVk-E5w@z>
 
-> diff --git a/nixos/modules/config/swap.nix b/nixos/modules/config/swap.nix
-> @@ -311,9 +326,19 @@ in
->                      truncate --size 0 "$DEVICE"
->                      chattr +C "$DEVICE" 2>/dev/null || true
->  
-> -                    echo "Creating swap file using dd and mkswap."
->                      mkdir -p "$(dirname "$DEVICE")"
+@nevivurn wants to merge this PR.
 
-Just saw this but we probably *don't* want to truncate before the `mkdir`. Moving the mkdir up should fix this, which I assume is a latent bug.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: nevivurn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: nevivurn is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
