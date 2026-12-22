@@ -1,59 +1,39 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/21] python3Packages.langchain-openai: 1.8.0 -> 1.8.11
-Date: Tue, 22 Dec 2026 23:11:33 +0000
-Message-ID: <606194.patch.160368910e98@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/21] python3Packages.langchain-xai: 1.4.0 -> 1.4.1
+Date: Tue, 22 Dec 2026 23:11:34 +0000
+Message-ID: <606194.patch.a42bfce36a6b@nixpkgs.nixlore.dev>
 In-Reply-To: <606194@nixpkgs.nixlore.dev>
 References: <606194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194/commits/160368910e98c347f7ac9711fd08729cfa42de7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194/commits/a42bfce36a6be259ede2b2d951bde19245a265ca
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/langchain-openai/default.nix        | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/langchain-xai/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-openai/default.nix b/pkgs/development/python-modules/langchain-openai/default.nix
-index b1f39e40edf8..e746f89e6ea3 100644
---- a/pkgs/development/python-modules/langchain-openai/default.nix
-+++ b/pkgs/development/python-modules/langchain-openai/default.nix
-@@ -33,14 +33,14 @@
+diff --git a/pkgs/development/python-modules/langchain-xai/default.nix b/pkgs/development/python-modules/langchain-xai/default.nix
+index f2362255f7d9..a3d776ca1409 100644
+--- a/pkgs/development/python-modules/langchain-xai/default.nix
++++ b/pkgs/development/python-modules/langchain-xai/default.nix
+@@ -24,14 +24,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "langchain-openai";
--  version = "1.8.0";
-+  version = "1.8.11";
+   pname = "langchain-xai";
+-  version = "1.4.0";
++  version = "1.4.1";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
      repo = "langchain";
-     tag = "langchain-openai==${finalAttrs.version}";
--    hash = "sha256-Vt7vzMlL/Iel79ZWEVtqQsPmOA7HpcWa/VdY6mgmdwo=";
-+    hash = "sha256-YgSBE/0GSeI7fCEbKIpj4mLNYfFstBVfgCleV2YTh9o=";
+     tag = "langchain-xai==${finalAttrs.version}";
+-    hash = "sha256-VRH+ugYi2tQVdl8/c5LR97PxEK85qr7DqXuGGPrSzvY=";
++    hash = "sha256-9pFtmSgEEuFDe1BQB8/5Hg61cobsMiHNYGSh7xhhRVo=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/libs/partners/openai";
-@@ -94,6 +94,9 @@ buildPythonPackage (finalAttrs: {
-     "test_loads_openai_chat"
-     "test_load_openai_chat"
-     "test_format_message_content"
-+
-+    # TypeError: Invalid timeout: expected a number, `None`, a tuple or `httpx2.T...
-+    "test_openai_client_caching"
-   ];
- 
-   pythonImportsCheck = [ "langchain_openai" ];
-@@ -107,6 +110,9 @@ buildPythonPackage (finalAttrs: {
-     };
-   };
- 
-+  # allow building and testing in the sandbox
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = {
-     changelog = "https://github.com/langchain-ai/langchain/releases/tag/${finalAttrs.src.tag}";
-     description = "Integration package connecting OpenAI and LangChain";
+   sourceRoot = "${finalAttrs.src.name}/libs/partners/xai";
