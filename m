@@ -1,28 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Rexcrazy804" <Rexcrazy804@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cartes: init at 3-unstable-2026-12-15
-Date: Fri, 18 Dec 2026 13:00:46 +0000
-Message-ID: <602816.rc4977700364@nixpkgs.nixlore.dev>
-In-Reply-To: <602816.patch.8fba7c792e79@nixpkgs.nixlore.dev>
-References: <602816@nixpkgs.nixlore.dev> <602816.patch.8fba7c792e79@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] equibop: 3.3.4 -> 3.3.8
+Date: Tue, 22 Dec 2026 07:53:25 +0000
+Message-ID: <605605.r6455364301@nixpkgs.nixlore.dev>
+In-Reply-To: <605605@nixpkgs.nixlore.dev>
+References: <605605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602816#discussion_r4977700364
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605605#pullrequestreview-6455364301
+X-GitHub-Login: Rexcrazy804
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218130046.sQers9zRFsnw9OKNDZ7Ktya1Nv4Oyzi8vhljadgxES4@z>
 
-> diff --git a/pkgs/by-name/ca/cartes/package.nix b/pkgs/by-name/ca/cartes/package.nix
-> @@ -0,0 +1,229 @@
-> [...]
-> +  meta = {
-> +    description = "Web mapping application with transit support";
-> +    homepage = "https://cartes.app/";
-> +    downloadPage = "https://codeberg.org/cartes/web";
-> +    mainProgram = "cartes";
-> +    license = lib.licenses.agpl3Plus;
-> +    platforms = bun.meta.platforms;
-> +    maintainers = with lib.maintainers; [ prince213 ];
+Approved.
 
-Please confirm with @Prince213 is interested in being maintainer.
+Reviewed-by: Rexcrazy804 <Rexcrazy804@users.noreply.github.com>
