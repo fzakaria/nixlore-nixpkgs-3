@@ -1,38 +1,20 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "aria-golliver" <aria-golliver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] oelint-adv: 9.14.2 -> 9.16.0
-Date: Tue, 22 Dec 2026 20:39:23 +0000
-Message-ID: <606069.c7966864289@nixpkgs.nixlore.dev>
-In-Reply-To: <606069@nixpkgs.nixlore.dev>
-References: <606069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cherrypy: skip flakey test `test_0_Session`
+Date: Tue, 22 Dec 2026 20:39:28 +0000
+Message-ID: <606119.c7966866997@nixpkgs.nixlore.dev>
+In-Reply-To: <606119@nixpkgs.nixlore.dev>
+References: <606119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606069#issuecomment-7966864289
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606119#issuecomment-7966866997
+X-GitHub-Login: aria-golliver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 606069`
-Commit: [`41043c80487773263944910b314218e485d4cb41`](https://github.com/NixOS/nixpkgs/commit/41043c80487773263944910b314218e485d4cb41) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/41043c80487773263944910b314218e485d4cb41..pull/606069/head))
-Merge: [`ec49762dab963be87fe45d712c6b5847df337f7b`](https://github.com/NixOS/nixpkgs/commit/ec49762dab963be87fe45d712c6b5847df337f7b)
-
-Triggered by @NickCao (15247171)
-Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/51163727010/attempts/1
-
----
-### `x86_64-linux`
-:x: 2 packages failed to build:
-
-- oelint-adv
-- bitbake-language-server
-
----
-### `aarch64-linux`
-:x: 2 packages failed to build:
-
-- oelint-adv
-- bitbake-language-server
+Command: `nixpkgs-review pr 606119`
+Commit: `9c89a9942949476d052fc1774da1cc4570fc575b`
