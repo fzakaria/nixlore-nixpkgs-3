@@ -1,38 +1,25 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.torchrl: skip flaky tests on aarch64-linux
-Date: Mon, 21 Dec 2026 22:28:44 +0000
-Message-ID: <605745.patch.7930e2ca345f@nixpkgs.nixlore.dev>
-In-Reply-To: <605745@nixpkgs.nixlore.dev>
-References: <605745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CONTRIBUTING: disallow LLMs for translations of prose
+Date: Tue, 22 Dec 2026 10:22:57 +0000
+Message-ID: <599954.c7947030099@nixpkgs.nixlore.dev>
+In-Reply-To: <599954@nixpkgs.nixlore.dev>
+References: <599954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605745/commits/7930e2ca345fb3613feab06324eb22cbec7d9e50
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599954#issuecomment-7947030099
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222102257.YnyZLTqbgZYBSLm1QkRcWw3G1dZ9urX2N1tmyA4dceI@z>
 
-Assisted-by: OpenCode (mistral-5-flash)
----
- pkgs/development/python-modules/torchrl/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+My views are formed by a lot of various experiences.
 
-diff --git a/pkgs/development/python-modules/torchrl/default.nix b/pkgs/development/python-modules/torchrl/default.nix
-index 187494e46ee6..ce36c69a5be8 100644
---- a/pkgs/development/python-modules/torchrl/default.nix
-+++ b/pkgs/development/python-modules/torchrl/default.nix
-@@ -375,6 +375,14 @@ buildPythonPackage (finalAttrs: {
-     "test/transforms/test_observation_transforms.py::TestObservationNorm::test_compile_fullgraph[True]"
-   ]
-   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-+    # Flaky: ray.exceptions.OutOfMemoryError due to memory pressure on the build machine
-+    "test/services/test_python_executor_service.py::TestPythonInterpreterWithService::test_interpreter_execution_with_service"
-+
-+    # Flaky process shutdown and synchronization tests
-+    "test/rb/test_rb_core.py::TestReplayBufferExport::test_shared_buffer_blocks_producer_process"
-+    "test/test_collectors.py::TestCollectorGeneric::test_multiprocess_shutdown_is_bounded_and_idempotent"
-+    "test/test_distributed.py::TestDistributedCollector::test_collector_shutdown_clears_python_processes[False]"
-+
-     # aarch64-linux fails cpuinfo test, because /sys/devices/system/cpu/ does not exist in the sandbox:
-     # RuntimeError: Failed to initialize cpuinfo!
-     "test/modules/test_actor.py::TestDiffusionActor::test_reduced_precision_schedule"
+1. Any unreviewed translation of enough sentences is broken. I have paid for enough human translations to know (paid translators are necessarily sufficiently out of context to have the problem, when we are talking about normally-priced services). Single words are probably fine as long as homonymy is taken into account. I do not believe in super-human LLM performance on this issue.
+2. You need to know implausibly well what you are doing to avoid automated translations losing a negation somewhere. (Humans are probably somewhat more reliable) You need to have extremely basic grasp of the language to be able to catch that. (Seriously, I have caught things like this even in Danish, which I did not know well at any moment).
+3. Direction matters. Like, some LLMs write slightly better French than me but I still see it is worse French than their English. Kolibri (sorry, it has always been called Bienenelfe and Oceania has always been at war with Ostasia) release notes explain how they treated _German_ as a lowish-resource language. German is a «on the globe» language at Wikipedia! Translating a technical text _to_ English with an LLM first draft, I have found more mistakes in the original than problems with the translation (which helped maintain the vigilance, I guess)
+4. Writing in the target language and translating back to check is a bad idea, I tried. DeepL is pretty good at making a best guess at the intent, but not perfectly aligned with human best guess. Actually, trying to manually write German until it succesfully round-trips seems to give worse German than straight translation and checking. 
+5. I have seen my carelessly written English rewritten by an LLM (under another poster's prompting) to the same length but judging from feedback more understandable to others (I was asked if the meaning is preserved).
+6. Oh an yes, nix-julia's examples of rewrites do improve readability but the originals make it clear that there is no problem checking if a rewrite ever goes wrong.
+7. Based on my Danish experience, I suspect the issue with language switching is deeper than you describe. Obviously, most below-50 people in Nordic countries speak English at native-equivalent fluency so it registers as less effort to switch to English, but also they are only used to native-quality native language, whenever I needed a local proper noun in a flow of English speech in Denmark, hitting it close enough to recognisable was a challenge! They have a small number of dialects and you'd better hit one closely, or it's actually hard to comprehend. German and French are more like «empire» languages, people are used to random accents around. 
+8. Oh right, also is Whisper probably qualifies as LLM, but has a completely different distribution of mistakes. (And proofreading is obviously needed)
