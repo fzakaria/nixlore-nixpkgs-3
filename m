@@ -1,27 +1,24 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snowflake-cli: 3.33.0 -> 3.36.0
-Date: Tue, 22 Dec 2026 19:11:56 +0000
-Message-ID: <598869.rc5022537950@nixpkgs.nixlore.dev>
-In-Reply-To: <598869.rc5022454684@nixpkgs.nixlore.dev>
-References: <598869@nixpkgs.nixlore.dev> <598869.rc5022454684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/initrd: add `boot.initrd.credentials`
+Date: Tue, 22 Dec 2026 19:12:19 +0000
+Message-ID: <603760.rc5022542469@nixpkgs.nixlore.dev>
+In-Reply-To: <603760.patch.984ffd72f685@nixpkgs.nixlore.dev>
+References: <603760@nixpkgs.nixlore.dev> <603760.patch.984ffd72f685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598869#discussion_r5022537950
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603760#discussion_r5022542469
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sn/snowflake-cli/package.nix b/pkgs/by-name/sn/snowflake-cli/package.nix
-> @@ -206,10 +206,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
-> [...]
-> +    "tests/stage/test_stage_telemetry.py"
+> diff --git a/nixos/modules/system/boot/systemd/initrd-secrets.nix b/nixos/modules/system/boot/systemd/initrd-secrets.nix
+> @@ -5,19 +5,37 @@
+>    ...
+>  }:
 >  
->      # Upstream release tooling
->      "tests/packaging"
->      "tests/test_assemble_channel.py"
-> +  ]
-> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> +    # Darwin's file system is case-sensitive which, ironically, breaks this test
+> +let
+> +  credentialName = dest: "nixos-initrd-${lib.hashString "sha256" dest}";
+> +  archivePath = dest: "/.initrd-secrets/${lib.removePrefix "/" dest}";
 
-Thanks for the reminder, Fixed
+Let's use another path, e.g. `/.initrd-credentials/` so that people can notice at a glance whether this is legacy or new generation.
