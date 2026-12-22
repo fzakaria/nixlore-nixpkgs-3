@@ -1,10 +1,12 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] headscale: 0.29.8 -> 0.29.9
-Date: Tue, 22 Dec 2026 19:06:02 +0000
-Message-ID: <606066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] headscale: 0.29.8 -> 0.29.9
+Date: Tue, 22 Dec 2026 19:06:03 +0000
+Message-ID: <606066.patch.50a48469cf22@nixpkgs.nixlore.dev>
+In-Reply-To: <606066@nixpkgs.nixlore.dev>
+References: <606066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606066/commits/50a48469cf229c77f4a091b2adfe3dbe4b7891dd
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,40 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/juanfont/headscale/compare/v0.29.8...v0.29.9
 
 Changelog: https://github.com/juanfont/headscale/releases/tag/v0.29.9
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606066
-base-commit: 43e87368f4baec2d79c2d9cb91a86a777524ae5d
+ pkgs/by-name/he/headscale/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/he/headscale/package.nix b/pkgs/by-name/he/headscale/package.nix
+index 4d40d4d22f35..0894ddb31b20 100644
+--- a/pkgs/by-name/he/headscale/package.nix
++++ b/pkgs/by-name/he/headscale/package.nix
+@@ -12,22 +12,25 @@
+ }:
+ buildGo127Module (finalAttrs: {
+   pname = "headscale";
+-  version = "0.29.8";
++  version = "0.29.9";
+ 
+   src = fetchFromGitHub {
+     owner = "juanfont";
+     repo = "headscale";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-hb57o443dOI0PL0BiatIO0LjvjH5dOgjPXGNLCg8p0c=";
++    hash = "sha256-wvGWYKJl2pEfDYxq5nyNbRUgGOGQyx2JAZ68XGcDOu8=";
+   };
+ 
+   postPatch = ''
++    substituteInPlace go.mod \
++      --replace-fail "1.27.5" "1.27.4"
++
+     substituteInPlace hscontrol/types/version.go \
+       --replace-fail 'Version:   "dev"' 'Version: "${finalAttrs.version}"' \
+       --replace-fail 'Commit:    "unknown"' 'Commit: "${finalAttrs.src.tag}"'
+   '';
+ 
+-  vendorHash = "sha256-ADl65VpgS3uKYX0dYkRPPKcOelD9sJdwlq+CA0eA7Nk=";
++  vendorHash = "sha256-MNDouH+24jQnAyM9jpkGsCDFQS8FX84um+dEjeUgjx8=";
+ 
+   subPackages = [ "cmd/headscale" ];
+ 
