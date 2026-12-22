@@ -1,28 +1,15 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eez-studio: init at 0.30.0
-Date: Thu, 10 Dec 2026 12:15:02 +0000
-Message-ID: <493671.c7585605173@nixpkgs.nixlore.dev>
-In-Reply-To: <493671@nixpkgs.nixlore.dev>
-References: <493671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak: 26.8.3 -> 26.8.4
+Date: Tue, 22 Dec 2026 20:16:46 +0000
+Message-ID: <605393.merged.1797970606@nixpkgs.nixlore.dev>
+In-Reply-To: <605393@nixpkgs.nixlore.dev>
+References: <605393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493671#issuecomment-7585605173
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605393
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210121502.aVvjrKuTR6VARrYxgRin111rpdk-wPAf8ffiDhWcSvs@z>
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 493671`
-Commit: `6df7c0a383568016484546a6ff94dcd3b2a0e7d9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- eez-studio
+Merged into master as 586c689e275448a0fe49299a480a32900f77a0a1.
