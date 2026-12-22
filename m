@@ -1,28 +1,17 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "nolith" <nolith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dictator: init at 5055
-Date: Tue, 22 Dec 2026 12:22:56 +0000
-Message-ID: <605890.rc5017019769@nixpkgs.nixlore.dev>
-In-Reply-To: <605890.patch.0948d54b20a4@nixpkgs.nixlore.dev>
-References: <605890@nixpkgs.nixlore.dev> <605890.patch.0948d54b20a4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ds4: init at 0-unstable-2026-09-16
+Date: Tue, 22 Dec 2026 20:17:21 +0000
+Message-ID: <565378.c7966193193@nixpkgs.nixlore.dev>
+In-Reply-To: <565378@nixpkgs.nixlore.dev>
+References: <565378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605890#discussion_r5017019769
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565378#issuecomment-7966193193
+X-GitHub-Login: nolith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222122256.CaSGCkokDIxvhqmYs9i091CRPUdCzNTXYeS5lgPMpcE@z>
 
-> diff --git a/pkgs/by-name/di/dictator/package.nix b/pkgs/by-name/di/dictator/package.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +  dontFixup = true;
-> +
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +  versionCheckProgram = writeShellScript "version-check" ''
-> +    ${lib.getExe' re-plistbuddy "PlistBuddy"} -c "Print :CFBundleVersion" "$1"
-> +  '';
-> +  versionCheckProgramArg = [ "${placeholder "out"}/Applications/Dictator.app/Contents/Info.plist" ];
-> +  doInstallCheck = true;
+@asosnovsky I meant that each commit should represent a logical unit of change, rather than grouping all review feedback into a single commit. For example, changes to package.nix should be folded into the package commit, while changes to the NixOS module should go into the module commit.
 
-You need to add `doCheck = true;` too
+This is also what the Nixpkgs commit conventions recommend. Your latest history looks good to me!
