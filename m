@@ -1,53 +1,53 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/71] ocamlPackages.farfadet: enable structuredAttrs, use finalAttrs, remove meta.broken
-Date: Tue, 22 Dec 2026 14:04:18 +0000
-Message-ID: <605990.patch.3f664a8b01f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/71] ocamlPackages.fmt: enable structuredAttrs, use finalAttrs, remove meta.broken
+Date: Tue, 22 Dec 2026 14:04:19 +0000
+Message-ID: <605990.patch.a3908d7e4781@nixpkgs.nixlore.dev>
 In-Reply-To: <605990@nixpkgs.nixlore.dev>
 References: <605990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/3f664a8b01f120959e54646b5ce3b30cded0b0ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/a3908d7e4781f9d0779bd0f5d03c3d39e1536d0d
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/farfadet/default.nix | 9 +++++----
+ pkgs/development/ocaml-modules/fmt/default.nix | 9 +++++----
  1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/farfadet/default.nix b/pkgs/development/ocaml-modules/farfadet/default.nix
-index ba824c8976a4..5dd94b41796c 100644
---- a/pkgs/development/ocaml-modules/farfadet/default.nix
-+++ b/pkgs/development/ocaml-modules/farfadet/default.nix
+diff --git a/pkgs/development/ocaml-modules/fmt/default.nix b/pkgs/development/ocaml-modules/fmt/default.nix
+index b2d13cee9846..4cabf6e1cbc4 100644
+--- a/pkgs/development/ocaml-modules/fmt/default.nix
++++ b/pkgs/development/ocaml-modules/fmt/default.nix
 @@ -9,12 +9,12 @@
-   faraday,
+   cmdliner,
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "ocaml${ocaml.version}-farfadet";
-   version = "0.3";
+   version = "0.11.0";
+   pname = "ocaml${ocaml.version}-fmt";
  
    src = fetchurl {
--    url = "https://github.com/oklm-wsh/Farfadet/releases/download/v${version}/farfadet-${version}.tbz";
-+    url = "https://github.com/oklm-wsh/Farfadet/releases/download/v${finalAttrs.version}/farfadet-${finalAttrs.version}.tbz";
-     hash = "sha256-UmSabx/zRA1Oh5JcA0aNKeLNtjVT368VsaDzC651ilo=";
+-    url = "https://erratique.ch/software/fmt/releases/fmt-${version}.tbz";
++    url = "https://erratique.ch/software/fmt/releases/fmt-${finalAttrs.version}.tbz";
+     hash = "sha256-hXz9R6VLUkKc2bPiZl5EFzzRvTtDW+znFy+YStU3ahs=";
    };
  
-@@ -32,12 +32,13 @@ stdenv.mkDerivation rec {
+@@ -33,12 +33,13 @@ stdenv.mkDerivation rec {
  
    inherit (topkg) buildPhase installPhase;
  
 +  __structuredAttrs = true;
 +
    meta = {
-     description = "Printf-like for Faraday library";
-     homepage = "https://github.com/oklm-wsh/Farfadet";
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.vbgl ];
+     homepage = "https://erratique.ch/software/fmt";
+     license = lib.licenses.isc;
+     description = "OCaml Format pretty-printer combinators";
      inherit (ocaml.meta) platforms;
--    broken = lib.versionOlder ocaml.version "4.3";
+     maintainers = [ lib.maintainers.vbgl ];
+-    broken = lib.versionOlder ocaml.version "4.08";
    };
 -}
 +})
