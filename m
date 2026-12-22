@@ -1,41 +1,32 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] banana-accounting: drop
-Date: Fri, 18 Dec 2026 20:41:37 +0000
-Message-ID: <604393@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] qui: run web checks
+Date: Tue, 22 Dec 2026 19:01:28 +0000
+Message-ID: <606065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604393
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606065
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218204137.4o4gTlDCoJRQYUwEPhXEAYt34ogPjnvY5Rkka5tAGYo@z>
+Message-ID: <20261222190128.gL79E7edi1RcqjulCHnNRS2KY0B0VRAZSd1XOJlygEk@z>
 
-The package is broken, but inspecting the latest version it can be seen that the tar archive ships it's own `usr/lib` , which the binary links to.
-
-lddtree shows that libgcrypt is only pulled in via systemd (as it was a upstream dependency several months ago):
-```
-libsystemd.so.0 => /home/user/Downloads/bananaplus/usr/lib/libsystemd.so.0
-                    libcap.so.2 => /home/user/Downloads/bananaplus/usr/lib/libcap.so.2
-                    libgcrypt.so.20 => /home/user/Downloads/bananaplus/usr/lib/libgcrypt.so.20
-                        libgpg-error.so.0 => None
-                    liblz4.so.1 => /home/user/Downloads/bananaplus/usr/lib/liblz4.so.1
-```
-Therefore we can remove it as it is not really used
+- Runs upstream's test suite for the web frontend
+- Drops the redundant `versionCheckProgramArg`
 
 ## Things done
 
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -58,5 +49,5 @@ Therefore we can remove it as it is not really used
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604393
-base-commit: 56264a815371657d78b74b42bca90012f64c3bb1
+GitHub: https://github.com/NixOS/nixpkgs/pull/606065
+base-commit: abb98e63545e298adfb0ae42d4b7757a5ade35cc
