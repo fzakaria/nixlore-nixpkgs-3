@@ -1,23 +1,28 @@
-From: "DerGrumpf" <DerGrumpf@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pumpkin: Fix misconfigured source version
-Date: Tue, 22 Dec 2026 08:45:06 +0000
-Message-ID: <604293.rc5014181972@nixpkgs.nixlore.dev>
-In-Reply-To: <604293.patch.732b68bed30b@nixpkgs.nixlore.dev>
-References: <604293@nixpkgs.nixlore.dev> <604293.patch.732b68bed30b@nixpkgs.nixlore.dev>
+Date: Tue, 22 Dec 2026 08:46:30 +0000
+Message-ID: <604293.rc5014203358@nixpkgs.nixlore.dev>
+In-Reply-To: <604293.patch.59d9608863a6@nixpkgs.nixlore.dev>
+References: <604293@nixpkgs.nixlore.dev> <604293.patch.59d9608863a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604293#discussion_r5014181972
-X-GitHub-Login: DerGrumpf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604293#discussion_r5014203358
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222084506.2B4u9nQL7gjoEs9UECk88yy4qn8YpZE34brJ-djke58@z>
+Message-ID: <20261222084630.b2Y7a7eAwhZoS4QA_3Z_i6Do3IaT1Vg_QBKcH-1IrHU@z>
 
-> diff --git a/nixos/tests/pumpkin.nix b/nixos/tests/pumpkin.nix
-> @@ -42,5 +42,6 @@ in
->    meta.maintainers = with lib.maintainers; [
->      DerGrumpf
->      jk
-> +    mael-queau
+> diff --git a/pkgs/by-name/pu/pumpkin/package.nix b/pkgs/by-name/pu/pumpkin/package.nix
+> @@ -16,41 +33,39 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+>    };
+>  
+> -  cargoHash = "sha256-AgIPV5zexoA4OqTS4navDQM0U29Tg63JPnIjPrI4ssA=";
+> +  cargoHash = "sha256-ytZNjOohzpzThcQkQnloN1vGzLayLvnaqByEMUD5gw8=";
+>  
+> -  nativeBuildInputs = [ pkg-config ];
+> +  nativeBuildInputs = [
+> +    rustfmt
 
-Same with the test. Should be a separate module change commit, together with the Module change, but you changed nothing to it so I myself consider it unnecessary to add you, if you don't have the intend to maintain it in the future.
+Is `rustfmt` actually necessary here? I suspect a codegen component depends on this (maybe pumpkin-wasm-host?) but if it doesn't fail the build I'd rather drop this to avoid pulling `rustfmt` for a build.
