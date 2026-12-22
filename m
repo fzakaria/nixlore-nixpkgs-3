@@ -1,77 +1,132 @@
 From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] jasmine-gjs: init at 3.10.1-unstable-2025-01-15
-Date: Tue, 22 Dec 2026 09:26:27 +0000
-Message-ID: <605931.patch.57fb15359676@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] flatseal: init at 2.4.1
+Date: Tue, 22 Dec 2026 09:26:28 +0000
+Message-ID: <605931.patch.4430430a86a1@nixpkgs.nixlore.dev>
 In-Reply-To: <605931@nixpkgs.nixlore.dev>
 References: <605931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605931/commits/57fb1535967623936c44fd6785c6bff3caf92439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605931/commits/4430430a86a1bec5e873c9d29b27fe2e7e82e81a
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ja/jasmine-gjs/package.nix | 52 +++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/ja/jasmine-gjs/package.nix
+ .../fl/flatseal/fix-entry-point-name.patch    |  8 ++
+ pkgs/by-name/fl/flatseal/package.nix          | 91 +++++++++++++++++++
+ 2 files changed, 99 insertions(+)
+ create mode 100644 pkgs/by-name/fl/flatseal/fix-entry-point-name.patch
+ create mode 100644 pkgs/by-name/fl/flatseal/package.nix
 
-diff --git a/pkgs/by-name/ja/jasmine-gjs/package.nix b/pkgs/by-name/ja/jasmine-gjs/package.nix
+diff --git a/pkgs/by-name/fl/flatseal/fix-entry-point-name.patch b/pkgs/by-name/fl/flatseal/fix-entry-point-name.patch
 new file mode 100644
-index 000000000000..366dc7fcdfb6
+index 000000000000..3e9d36445fd0
 --- /dev/null
-+++ b/pkgs/by-name/ja/jasmine-gjs/package.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/by-name/fl/flatseal/fix-entry-point-name.patch
+@@ -0,0 +1,8 @@
++--- a/src/com.github.tchx84.Flatseal.in
+++++ b/src/com.github.tchx84.Flatseal.in
++@@ -1,4 +1,5 @@
++ #!@GJS@
+++imports.package._findEffectiveEntryPointName = () => 'com.github.tchx84.Flatseal';
++ imports.package.init({
++   name: "@PACKAGE_NAME@",
++   version: "@PACKAGE_VERSION@",
+diff --git a/pkgs/by-name/fl/flatseal/package.nix b/pkgs/by-name/fl/flatseal/package.nix
+new file mode 100644
+index 000000000000..16aac76b68cf
+--- /dev/null
++++ b/pkgs/by-name/fl/flatseal/package.nix
+@@ -0,0 +1,91 @@
 +{
 +  lib,
 +  stdenv,
++  appstream,
++  dbus,
++  desktop-file-utils,
 +  fetchFromGitHub,
 +  gjs,
++  glib,
++  gobject-introspection,
++  jasmine-gjs,
++  libadwaita,
 +  meson,
 +  ninja,
 +  nix-update-script,
++  pkg-config,
++  webkitgtk_6_0,
++  wrapGAppsHook4,
++  xvfb-run,
 +}:
 +
-+stdenv.mkDerivation {
-+  pname = "jasmine-gjs";
-+  version = "3.10.1-unstable-2025-01-15";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "flatseal";
++  version = "2.4.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "ptomato";
-+    repo = "jasmine-gjs";
-+    rev = "856465dddbd92e82e574891e1ebc79e17d7b708a";
-+    hash = "sha256-oXX6gURacmkMZ7h/NkNXhH1UTo7Jq8OyMP7ETtZx/NY=";
++    owner = "tchx84";
++    repo = "Flatseal";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-0+9gHZ23UyDH+f+Ii02QoxSe/CvQ8uY+D9mScYBT8oQ=";
 +  };
++
++  patches = [
++    # gjs derives the gresource file names from the invocation name, which
++    # wrapGAppsHook4 changes to `.com.github.tchx84.Flatseal-wrapped`.
++    ./fix-entry-point-name.patch
++  ];
 +
 +  __structuredAttrs = true;
 +  strictDeps = true;
 +
 +  nativeBuildInputs = [
++    desktop-file-utils # for `desktop-file-validate` and `update-desktop-database`
 +    gjs
++    glib # for `glib-compile-resources` and `glib-compile-schemas`
++    gobject-introspection # for setup hook populating GI_TYPELIB_PATH
 +    meson
 +    ninja
++    pkg-config
++    wrapGAppsHook4
 +  ];
 +
-+  # The fixup phase cannot patch the `/usr/bin/env -S gjs` shebangs because no
-+  # host input provides `env`.
-+  postPatch = ''
-+    substituteInPlace bin/jasmine.in bin/jasmine-runner.in \
-+      --replace-fail "/usr/bin/env -S gjs" "${lib.getExe gjs}"
-+  '';
++  buildInputs = [
++    appstream
++    gjs
++    libadwaita
++    webkitgtk_6_0
++  ];
++
++  nativeCheckInputs = [
++    appstream # for `appstreamcli`
++    dbus
++    jasmine-gjs
++    xvfb-run
++  ];
 +
 +  doCheck = true;
 +
-+  # Follows the default branch, which has only had fixes and an update of the
-+  # bundled Jasmine since the last release (3.10.1) in July 2024.
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
++  # Xvfb provides the display that GTK needs for the widget tests in the
++  # Jasmine suite.
++  #
++  # dbus-run-session provides the session bus for its mock permission store.
++  #
++  # `-d` lets each Xvfb pick a free display, which `-a` does not do reliably
++  # when meson starts tests in parallel.
++  mesonCheckFlags = [
++    "--wrapper=xvfb-run -d dbus-run-session --config-file=${dbus}/share/dbus-1/session.conf"
++  ];
++
++  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Jasmine test framework for GJS";
-+    homepage = "https://github.com/ptomato/jasmine-gjs";
-+    license = lib.licenses.mit;
-+    mainProgram = "jasmine";
++    description = "Graphical utility to review and modify permissions of Flatpak applications";
++    homepage = "https://github.com/tchx84/Flatseal";
++    changelog = "https://github.com/tchx84/Flatseal/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = lib.licenses.gpl3Plus;
++    mainProgram = "com.github.tchx84.Flatseal";
 +    maintainers = with lib.maintainers; [ ilkecan ];
-+    inherit (gjs.meta) platforms;
++    platforms = lib.platforms.linux;
 +  };
-+}
++})
