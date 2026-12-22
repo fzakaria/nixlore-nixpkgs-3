@@ -1,28 +1,36 @@
 From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] tangled-knot, tangled-bobbin, tangled-spindle: init at 1.20.2
-Date: Tue, 22 Dec 2026 08:50:41 +0000
-Message-ID: <605737.rc5014265445@nixpkgs.nixlore.dev>
-In-Reply-To: <605737.patch.808060c0b022@nixpkgs.nixlore.dev>
-References: <605737@nixpkgs.nixlore.dev> <605737.patch.808060c0b022@nixpkgs.nixlore.dev>
+Date: Tue, 22 Dec 2026 08:53:18 +0000
+Message-ID: <605737.rc5014303342@nixpkgs.nixlore.dev>
+In-Reply-To: <605737.patch.3083823a0716@nixpkgs.nixlore.dev>
+References: <605737@nixpkgs.nixlore.dev> <605737.patch.3083823a0716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#discussion_r5014265445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#discussion_r5014303342
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222085041.SvBPigyIiM4vW9rnZ5PxRF390ybWWWzb6-t_NdBvoXw@z>
+Message-ID: <20261222085318.XnqEFRzHapHjovFKFfb_3Le-y7Sf_jrtAaTiAs1jVJg@z>
 
-> diff --git a/pkgs/by-name/ta/tangled-spindle/hydrant-ffi.nix b/pkgs/by-name/ta/tangled-spindle/hydrant-ffi.nix
-> @@ -0,0 +1,64 @@
+> diff --git a/pkgs/by-name/ta/tangled-knot/package.nix b/pkgs/by-name/ta/tangled-knot/package.nix
+> @@ -0,0 +1,77 @@
 > [...]
+> +  cargoHash = "sha256-5aLpTKwO720S/9WROkh/mLcqHLpve8eSUsMTm/h5fHM=";
 > +
-> +rustPlatform.buildRustPackage (finalAttrs: {
-> +  pname = "hydrant-ffi";
-> +  version = "0-unstable-2026-10-21";
-> +  __structuredAttrs = true;
-> +
-> +  # Must match the version of tangled.org/ptr.pet/hydrant pinned in tangled-spindle's go.mod,
-> +  # since the Go bindings and this library share a C API
+> +  cargoBuildFlags = [
+> +    "--package"
+> +    "knot-server"
+> +    "--package"
+> +    "knot-migrate"
+> +  ];
 
-This should be handled by a custom update script to ensure it automatically stays in sync, but that can be done in a follow-up PR
+```suggestion
+  cargoBuildFlags = [
+    "--package"
+    "knot-server"
+  ] ++ lib.optionals withKnotMigrate [
+    "--package"
+    "knot-migrate"
+  ];
+```
