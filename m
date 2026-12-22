@@ -1,56 +1,36 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] jumpy: fix build, adopt
-Date: Tue, 22 Dec 2026 21:32:49 +0000
-Message-ID: <606155@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] jumpy: fix build by using vendored libgit2
+Date: Tue, 22 Dec 2026 21:32:50 +0000
+Message-ID: <606155.patch.97d983e7f8f3@nixpkgs.nixlore.dev>
+In-Reply-To: <606155@nixpkgs.nixlore.dev>
+References: <606155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606155/commits/97d983e7f8f3fdacf9b75e7af054f213027cb4f7
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`jumpy` fails to build since 44cddf92c432, which makes `libgit2-sys` require a system `libgit2`. The locked `libgit2-sys` 0.16 only accepts `libgit2` 1.7, while Nixpkgs has 1.9.
-
-- The first commit sets `LIBGIT2_NO_VENDOR=0` in `preBuild` to use the bundled `libgit2`. It also drops `ZSTD_SYS_USE_PKG_CONFIG`, which the hook now sets.
-- The second commit provides `zlib` for the build platform, since `libz-sys` in the build script would otherwise fall back to its bundled copy.
-
-I am also adopting this package.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606155
-base-commit: be9c8fe7b0db91811bc86ebd538fa9c20eb70400
+ pkgs/by-name/ju/jumpy/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ju/jumpy/package.nix b/pkgs/by-name/ju/jumpy/package.nix
+index e54dd9484a7b..8a650ccba845 100644
+--- a/pkgs/by-name/ju/jumpy/package.nix
++++ b/pkgs/by-name/ju/jumpy/package.nix
+@@ -67,9 +67,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "jumpy"
+   ];
+ 
+-  env = {
+-    ZSTD_SYS_USE_PKG_CONFIG = true;
+-  };
++  # libgit2-sys 0.16 needs libgit2 1.7, nixpkgs has 1.9: use the bundled copy
++  preBuild = ''
++    export LIBGIT2_NO_VENDOR=0
++  '';
+ 
+   # jumpy only loads assets from the current directory
+   # https://github.com/fishfolk/bones/blob/f84d07c2f2847d9acd5c07098fe1575abc496400/framework_crates/bones_asset/src/io.rs#L50
