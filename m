@@ -1,27 +1,15 @@
-From: "mael-queau" <mael-queau@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pumpkin: Fix misconfigured source version
-Date: Tue, 22 Dec 2026 16:29:17 +0000
-Message-ID: <604293.rc5020406690@nixpkgs.nixlore.dev>
-In-Reply-To: <604293.rc5014129348@nixpkgs.nixlore.dev>
-References: <604293@nixpkgs.nixlore.dev> <604293.rc5014129348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport staging-26.11] python3Packages.pydantic: CVE-2026-133276, CVE-2026-133421, CVE-2026-133422, CVE-2026-133424, CVE-2026-133428
+Date: Tue, 22 Dec 2026 16:30:29 +0000
+Message-ID: <598511.c7958861144@nixpkgs.nixlore.dev>
+In-Reply-To: <598511@nixpkgs.nixlore.dev>
+References: <598511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604293#discussion_r5020406690
-X-GitHub-Login: mael-queau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598511#issuecomment-7958861144
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pu/pumpkin/package.nix b/pkgs/by-name/pu/pumpkin/package.nix
-> @@ -16,41 +33,39 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
-> +    zstd
-> +  ];
->  
->    cargoBuildFlags = [
->      "--package"
->      "pumpkin"
->    ];
-> -  cargoTestFlags = [
-
-I take back what I said, several tests do fail if `doCheck` is set back to `true`. That is also one of the things I took from their `flake.nix`, but I didn't realize it was in there. I'll try to enable that again and to get it to skip problematic tests. I'm not entirely sure of the usefulness of running Pumpkin's unit and integration test here, but I'll leave that decision up to you while I work on reverting that.
+You're one of the two .meta.maintainers, so it sounds fine to me that you decide this.
