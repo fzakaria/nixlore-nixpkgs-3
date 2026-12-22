@@ -1,24 +1,23 @@
 From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pesign: 116 -> 117
-Date: Fri, 18 Dec 2026 03:58:44 +0000
-Message-ID: <604053@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ipatool: 2.8.1 -> 2.8.3
+Date: Tue, 22 Dec 2026 16:39:31 +0000
+Message-ID: <606023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606023
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218035844.CkbknC2U0KwAJ_TseqeQ0I5hmWltV7dsyzryFS45bH8@z>
+Message-ID: <20261222163931.YSHAEntIYqkYuGRpp6pXuxhsErYJzWsPIJHUluLmJNU@z>
 
-Changelog: https://github.com/rhboot/pesign/releases/tag/117
+Changelog: https://github.com/majd/ipatool/releases/tag/v2.8.3
 
 Assisted-by: Claude Code
 
 ## Things done
 
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [ ] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
@@ -51,5 +50,5 @@ Assisted-by: Claude Code
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604053
-base-commit: cdaea047fcab9e534ffff5011e32872ec500665d
+GitHub: https://github.com/NixOS/nixpkgs/pull/606023
+base-commit: 4b1c500839727ab60e8eb2f1f1385d65be15fb0e
