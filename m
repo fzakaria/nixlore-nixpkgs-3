@@ -1,59 +1,33 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] tangled-knot, tangled-bobbin, tangled-spindle: init at 1.20.2
-Date: Mon, 21 Dec 2026 23:45:11 +0000
-Message-ID: <605737.c7930661362@nixpkgs.nixlore.dev>
+Date: Tue, 22 Dec 2026 03:19:59 +0000
+Message-ID: <605737.c7935550564@nixpkgs.nixlore.dev>
 In-Reply-To: <605737@nixpkgs.nixlore.dev>
 References: <605737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#issuecomment-7930661362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#issuecomment-7935550564
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221234511.DpX46S61XnFcUoB6YqlN6E0uz0G7_PrT25O6ed3tTW4@z>
+Message-ID: <20261222031959.9KZWw4G9Ct9qLRP3-90De--iXHSqeV5h1LcsUCKBjvU@z>
 
 ## :white_check_mark: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
 
 Command: `nixpkgs-review pr 605737`
-Commit: [`8d96527d685e3bbea32aa67d05b0a6dfce27db42`](https://github.com/NixOS/nixpkgs/commit/8d96527d685e3bbea32aa67d05b0a6dfce27db42) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8d96527d685e3bbea32aa67d05b0a6dfce27db42..pull/605737/head))
-Merge: [`dcc5ae0f35e2cc62ca0ce90e9b9703da1ef79499`](https://github.com/NixOS/nixpkgs/commit/dcc5ae0f35e2cc62ca0ce90e9b9703da1ef79499)
+Commit: [`2a5b5c0735faa98289882fadebf71a57e420c4f0`](https://github.com/NixOS/nixpkgs/commit/2a5b5c0735faa98289882fadebf71a57e420c4f0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2a5b5c0735faa98289882fadebf71a57e420c4f0..pull/605737/head))
+Merge: [`7f21846c13c454623f47c29dfb4c0dabc674270d`](https://github.com/NixOS/nixpkgs/commit/7f21846c13c454623f47c29dfb4c0dabc674270d)
 
 Triggered by @esteve (33620)
-Logs: https://github.com/esteve/nixpkgs-review-gha/actions/runs/50911643162/attempts/2
-
----
-### `x86_64-linux`
-:fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-:white_check_mark: 4 packages built:
-
-- hydrant-ffi
-- tangled-bobbin
-- tangled-knot
-- tangled-spindle
-
----
-### `aarch64-linux`
-:fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-:white_check_mark: 4 packages built:
-
-- hydrant-ffi
-- tangled-bobbin
-- tangled-knot
-- tangled-spindle
+Logs: https://github.com/esteve/nixpkgs-review-gha/actions/runs/50955936848/attempts/1
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 :white_check_mark: 3 packages built:
 
-- hydrant-ffi
 - tangled-bobbin
 - tangled-knot
+- tangled-spindle
