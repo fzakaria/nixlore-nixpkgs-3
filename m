@@ -1,30 +1,15 @@
-From: "Deric-W" <Deric-W@users.noreply.github.com>
+From: "nipsy" <nipsy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/fail2ban: various fixes
-Date: Tue, 22 Dec 2026 22:49:10 +0000
-Message-ID: <605958.rc5025015149@nixpkgs.nixlore.dev>
-In-Reply-To: <605958.patch.a513c39b544a@nixpkgs.nixlore.dev>
-References: <605958@nixpkgs.nixlore.dev> <605958.patch.a513c39b544a@nixpkgs.nixlore.dev>
+Subject: Re: linux-firmware: rtw89 firmware broken under 7.3.8 kernel using rtw89_8852ce
+Date: Tue, 22 Dec 2026 22:49:38 +0000
+Message-ID: <599519.c7970724698@nixpkgs.nixlore.dev>
+In-Reply-To: <599519@nixpkgs.nixlore.dev>
+References: <599519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605958#discussion_r5025015149
-X-GitHub-Login: Deric-W
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599519#issuecomment-7970724698
+X-GitHub-Login: nipsy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/fail2ban.nix b/nixos/tests/fail2ban.nix
-> @@ -70,5 +84,23 @@
-> [...]
-> +    # Verify that jails referencing a filter by string name load properly
-> +    machine.succeed("fail2ban-client status custom-dropbear")
-> +    regexes = machine.succeed("fail2ban-client get custom-dropbear failregex")
-> +    t.assertIn("[0]:", regexes)
-> +
-> +    # Verify that filters with list values get serialized correctly
-> +    regexes = machine.succeed("fail2ban-client get custom-list failregex")
-> +    t.assertIn("|- [0]: ^.*custom auth failure 1 from <HOST>$", regexes)
-
-I think the reason for the test failures is the `<HOST>` part, which gets expanded by fail2ban.
-
-Since I have an open pull request, which (among other things) reorganizes the tests, I managed to fix the problem while rebasing on the current master.
-If anybody wants to check it out: #565770.
+This is apparently fixed in v0.27.138.3 [here](https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/commit/?h=main&id=ac919d500772302aab88f1ff3d76460a771afc8f).  Presumably that fix will land in the next linux-firmware included in nixpkgs, as the current version in master of the whole bundle is 20261124.
