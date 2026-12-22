@@ -1,52 +1,47 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/71] ocamlPackages.zipc: enable structuredAttrs, use finalAttrs
-Date: Tue, 22 Dec 2026 14:05:00 +0000
-Message-ID: <605990.patch.ff7137b36c6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/71] ocamlPackages.augeas: enable strictDeps, structuredAttrs
+Date: Tue, 22 Dec 2026 14:05:01 +0000
+Message-ID: <605990.patch.dd60f6738d85@nixpkgs.nixlore.dev>
 In-Reply-To: <605990@nixpkgs.nixlore.dev>
 References: <605990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/ff7137b36c6a356dfb49f85bf808d456d3280c50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/dd60f6738d85df92309e8c67cd0cef82b4d73437
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/zipc/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/augeas/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/zipc/default.nix b/pkgs/development/ocaml-modules/zipc/default.nix
-index 7f983a68a022..4bf7e2d05036 100644
---- a/pkgs/development/ocaml-modules/zipc/default.nix
-+++ b/pkgs/development/ocaml-modules/zipc/default.nix
-@@ -9,12 +9,12 @@
-   cmdliner,
- }:
+diff --git a/pkgs/development/ocaml-modules/augeas/default.nix b/pkgs/development/ocaml-modules/augeas/default.nix
+index 6fa4caa6e1ac..95f99fc9ba7c 100644
+--- a/pkgs/development/ocaml-modules/augeas/default.nix
++++ b/pkgs/development/ocaml-modules/augeas/default.nix
+@@ -35,18 +35,22 @@ stdenv.mkDerivation {
+   nativeBuildInputs = [
+     autoreconfHook
+     makeWrapper
++    findlib
++    ocaml
+     pkg-config
+   ];
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "ocaml${ocaml.version}-zipc";
-   version = "0.2.0";
+   buildInputs = [
+-    ocaml
+-    findlib
+     augeas
+     libxml2
+   ];
  
-   src = fetchurl {
--    url = "https://erratique.ch/software/zipc/releases/zipc-${version}.tbz";
-+    url = "https://erratique.ch/software/zipc/releases/zipc-${finalAttrs.version}.tbz";
-     hash = "sha256-YQqkCURwrJgFH0+zgfket25zJQ4w+Tcc1mTSrDuWRt0=";
-   };
- 
-@@ -33,6 +33,8 @@ stdenv.mkDerivation rec {
- 
-   inherit (topkg) buildPhase installPhase;
++  strictDeps = true;
++
+   createFindlibDestdir = true;
  
 +  __structuredAttrs = true;
 +
    meta = {
-     description = "ZIP archive and deflate codec for OCaml";
-     homepage = "https://erratique.ch/software/zipc";
-@@ -40,4 +42,4 @@ stdenv.mkDerivation rec {
-     maintainers = [ lib.maintainers.vbgl ];
-     broken = !(lib.versionAtLeast ocaml.version "4.14");
-   };
--}
-+})
+     homepage = "https://people.redhat.com/~rjones/augeas/";
+     description = "OCaml bindings for Augeas";
