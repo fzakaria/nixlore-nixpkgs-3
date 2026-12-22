@@ -1,19 +1,31 @@
-From: "matthuszagh" <matthuszagh@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uhdm 1.87 -> 2.3; surelog 1.87 -> 2.3
-Date: Tue, 22 Dec 2026 21:02:59 +0000
-Message-ID: <602846.r6468403632@nixpkgs.nixlore.dev>
-In-Reply-To: <602846@nixpkgs.nixlore.dev>
-References: <602846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] element-call: 0.29.0 -> 0.30.2
+Date: Tue, 22 Dec 2026 21:03:07 +0000
+Message-ID: <606133.c7967592616@nixpkgs.nixlore.dev>
+In-Reply-To: <606133@nixpkgs.nixlore.dev>
+References: <606133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602846#pullrequestreview-6468403632
-X-GitHub-Login: matthuszagh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606133#issuecomment-7967592616
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Looks good to me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: matthuszagh <matthuszagh@users.noreply.github.com>
+Command: `nixpkgs-review pr 606133 --additional-package element-call.tests`
+Commit: `328e80d4532f43778f6ea28d33f5c7914553cf19`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- element-call.tests.build
+
+  ✅ 1 package built:
+
+- element-call
