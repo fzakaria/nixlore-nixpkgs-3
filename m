@@ -1,36 +1,67 @@
-From: "Amy Blue" <amy-blue@heterosexual-computer>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cherrypy: skip flaky test `test_0_Session` on macOS
-Date: Tue, 22 Dec 2026 20:52:59 +0000
-Message-ID: <606135.patch.9c81363aadd3@nixpkgs.nixlore.dev>
-In-Reply-To: <606135@nixpkgs.nixlore.dev>
-References: <606135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] element-call: 0.29.0 -> 0.30.2
+Date: Tue, 22 Dec 2026 20:46:50 +0000
+Message-ID: <606128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606135/commits/9c81363aadd3d837b2d809be12319a820e09c64d
-X-GitHub-Login: aria-golliver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606128
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222204650.rGel6z5DT8I1mtnKvSU0_fwwIAsyrG5zoPXvjDd3EO0@z>
+
+- **element-call: 0.28.2 -> 0.29.0**
+- **element-call: 0.29.0 -> 0.30.2**
+
+Changelog: https://github.com/element-hq/element-call/releases/tag/v0.29.0
+Changelog: https://github.com/element-hq/element-call/releases/tag/v0.30.0
+Changelog: https://github.com/element-hq/element-call/releases/tag/v0.30.1
+Changelog: https://github.com/element-hq/element-call/releases/tag/v0.30.2
+Diff: element-hq/element-call@v0.28.2...v0.30.2
+
+Includes fixes for the following security advisories:
+
+- MATRIXSEC-2026-1882 (Critical, GHSA-f7mj-mq4w-h54w)
+- MATRIXSEC-2026-1897 (Critical, GHSA-45gv-27rj-p9hg)
+- MATRIXSEC-2026-1903 (Critical, GHSA-847h-2gmw-xp5h)
+- MATRIXSEC-2026-1894 (Critical, GHSA-88h7-52fr-r3r8)
+- RUSTSEC-2026-0650
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/development/python-modules/cherrypy/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/cherrypy/default.nix b/pkgs/development/python-modules/cherrypy/default.nix
-index 1e6254e9a9d4..ac963884aa3f 100644
---- a/pkgs/development/python-modules/cherrypy/default.nix
-+++ b/pkgs/development/python-modules/cherrypy/default.nix
-@@ -98,7 +98,12 @@ buildPythonPackage rec {
-     "test_1_Ram_Concurrency"
-     "test_2_File_Concurrency"
-   ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [ "test_block" ];
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    "test_block"
-+    # Upstream: "unstable on slow envs like macOS"
-+    # https://github.com/cherrypy/cherrypy/commit/0f07a88b7f3357270717cbf1be4c01df05320404
-+    "test_0_Session"
-+  ];
- 
-   disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
-     "cherrypy/test/test_config_server.py"
+GitHub: https://github.com/NixOS/nixpkgs/pull/606128
+base-commit: acabb1ecd89508e525fc43166374195ff3cee995
