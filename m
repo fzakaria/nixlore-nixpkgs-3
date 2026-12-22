@@ -1,41 +1,107 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/18] python3Packages.fenics-ufl: 2026.1.0 -> 2026.3.0
-Date: Tue, 22 Dec 2026 14:24:18 +0000
-Message-ID: <605994.patch.f610de1e0c34@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/18] python3Packages.fenics-basix: 0.11.0 -> 0.12.0
+Date: Tue, 22 Dec 2026 14:24:19 +0000
+Message-ID: <605994.patch.dd1a998250eb@nixpkgs.nixlore.dev>
 In-Reply-To: <605994@nixpkgs.nixlore.dev>
 References: <605994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/f610de1e0c34ac6fb1ac768ae4c9dcac5d7e9146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/dd1a998250eb0e674e621a2ae61029fef4c6ca35
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/FEniCS/ufl/compare/2026.1.0...2026.3.0
-Changelog: https://github.com/FEniCS/ufl/releases/tag/2026.3.0
----
- pkgs/development/python-modules/fenics-ufl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Build only the Python interface in python/ and find the installed C++
+library with find_package(Basix).
 
-diff --git a/pkgs/development/python-modules/fenics-ufl/default.nix b/pkgs/development/python-modules/fenics-ufl/default.nix
-index 53cd87f976ce..272d46d3e2e8 100644
---- a/pkgs/development/python-modules/fenics-ufl/default.nix
-+++ b/pkgs/development/python-modules/fenics-ufl/default.nix
-@@ -9,14 +9,14 @@
+Diff: https://github.com/FEniCS/basix/compare/v0.11.0...v0.12.0
+Changelog: https://github.com/FEniCS/basix/releases/tag/v0.12.0
+---
+ .../python-modules/fenics-basix/default.nix   | 38 +++++++++----------
+ 1 file changed, 17 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/development/python-modules/fenics-basix/default.nix b/pkgs/development/python-modules/fenics-basix/default.nix
+index a3c8265abcf0..a17f60e99491 100644
+--- a/pkgs/development/python-modules/fenics-basix/default.nix
++++ b/pkgs/development/python-modules/fenics-basix/default.nix
+@@ -1,14 +1,12 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchFromGitHub,
++  basix,
+   scikit-build-core,
+   nanobind,
+   cmake,
+   ninja,
+   pkg-config,
+-  blas,
+-  lapack,
+   numpy,
+   sympy,
+   scipy,
+@@ -20,15 +18,12 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "fenics-ufl";
--  version = "2026.1.0";
-+  version = "2026.3.0";
+   pname = "fenics-basix";
+-  version = "0.11.0";
++  inherit (basix) version src;
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "fenics";
-     repo = "ufl";
-     tag = finalAttrs.version;
--    hash = "sha256-FwU9QmkyYuUfxt4v8sHFv+YNHldx1g0e/TDezijTUb4=";
-+    hash = "sha256-mqoeVE9CP3P3K+m7c238LL7lY4pFx9Ap0mKyF9YI97A=";
-   };
+-  src = fetchFromGitHub {
+-    owner = "fenics";
+-    repo = "basix";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-MBrK7O3iQ0XFONebbAFXBom9i985EyTAXrOlSMiIpk8=";
+-  };
++  preConfigure = ''
++    cd python
++  '';
  
-   build-system = [
+   dontUseCmakeConfigure = true;
+ 
+@@ -43,20 +38,17 @@ buildPythonPackage (finalAttrs: {
+     pkg-config
+   ];
+ 
+-  dependencies = [
+-    numpy
++  buildInputs = [
++    basix
+   ];
+ 
+-  buildInputs = [
+-    blas
+-    lapack
++  dependencies = [
++    numpy
+   ];
+ 
+-  cmakeFlags = [
+-    # Prefer finding BLAS and LAPACK via pkg-config.
+-    # Avoid using the Accelerate.framework from the Darwin SDK.
+-    # Also, avoid mistaking BLAS for LAPACK.
+-    (lib.cmakeBool "BLA_PREFER_PKGCONFIG" true)
++  # The extension links libbasix; keep the C++ library available to dependents.
++  propagatedBuildInputs = [
++    basix
+   ];
+ 
+   pythonImportsCheck = [
+@@ -72,10 +64,14 @@ buildPythonPackage (finalAttrs: {
+     pytestCheckHook
+   ];
+ 
++  preCheck = ''
++    cd ../test
++  '';
++
+   meta = {
+     homepage = "https://fenicsproject.org";
+     downloadPage = "https://github.com/fenics/basix";
+-    description = "Finite element definition and tabulation runtime library";
++    description = "Basix Python interface";
+     changelog = "https://github.com/fenics/basix/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ qbisi ];
