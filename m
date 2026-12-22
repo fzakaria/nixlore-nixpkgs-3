@@ -1,103 +1,48 @@
-From: "hellwolf" <hellwolf@freehell.org>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] owncloud-client6: init at 6.0.3
-Date: Tue, 22 Dec 2026 11:21:04 +0000
-Message-ID: <605954.patch.b75ad754d81f@nixpkgs.nixlore.dev>
-In-Reply-To: <605954@nixpkgs.nixlore.dev>
-References: <605954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdschema: 0.17.0 -> 0.17.2
+Date: Tue, 22 Dec 2026 11:21:32 +0000
+Message-ID: <605942.c7948757965@nixpkgs.nixlore.dev>
+In-Reply-To: <605942@nixpkgs.nixlore.dev>
+References: <605942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605954/commits/b75ad754d81f69063f199928f1d6a8752f169830
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605942#issuecomment-7948757965
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222112104.1ZDT7-9hrns0DT8ItE19afTwAoOEKhGtKhsfu13ojbc@z>
 
-Version 7 of the client drops support for ownCloud Classic
-servers. This pins the 6.x series so Classic users keep a
-supported client once owncloud-client moves to 7.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 605942`
+Commit: [`b94e5db056c58489cd99f3a60680ba1715affdaf`](https://github.com/NixOS/nixpkgs/commit/b94e5db056c58489cd99f3a60680ba1715affdaf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b94e5db056c58489cd99f3a60680ba1715affdaf..pull/605942/head))
+Merge: [`ee13e79cef026eb4be68589eb8823dc26a8f4673`](https://github.com/NixOS/nixpkgs/commit/ee13e79cef026eb4be68589eb8823dc26a8f4673)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/51043416395/attempts/1
+
 ---
- pkgs/by-name/ow/owncloud-client6/package.nix | 74 ++++++++++++++++++++
- 1 file changed, 74 insertions(+)
- create mode 100644 pkgs/by-name/ow/owncloud-client6/package.nix
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ow/owncloud-client6/package.nix b/pkgs/by-name/ow/owncloud-client6/package.nix
-new file mode 100644
-index 000000000000..34a35d875ad0
---- /dev/null
-+++ b/pkgs/by-name/ow/owncloud-client6/package.nix
-@@ -0,0 +1,74 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchpatch,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  qt6Packages,
-+  # nativeBuildInputs
-+  pkg-config,
-+  cmake,
-+  kdePackages,
-+  # buildInputs
-+  sqlite,
-+  libsecret,
-+  libre-graph-api-cpp-qt-client,
-+  kdsingleapplication,
-+  ## darwin only
-+  libinotify-kqueue,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "owncloud-client";
-+  version = "6.0.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "owncloud";
-+    repo = "client";
-+    tag = "v${version}";
-+    hash = "sha256-RNa3i+Qf/cPE+TvYFt5FjbQcHgep3z/XBzno/EyJ3EQ==";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    cmake
-+    kdePackages.extra-cmake-modules
-+    qt6Packages.qttools
-+    qt6Packages.wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    sqlite
-+    libsecret
-+    qt6Packages.qtbase
-+    qt6Packages.qtsvg # Needed for the systray icon
-+    qt6Packages.qtkeychain
-+    libre-graph-api-cpp-qt-client
-+    kdsingleapplication
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    libinotify-kqueue
-+  ];
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version-regex" "^v(6\\..*)" ];
-+  };
-+
-+  meta = {
-+    description = "Desktop sync client for ownCloud (version 6, last to support ownCloud Classic servers)";
-+    longDescription = ''
-+      Desktop client to synchronise files with an ownCloud server.
-+
-+      This package tracks the 6.x series. From version 7, the client
-+      only supports ownCloud Infinite Scale (oCIS); version 6 is the
-+      last series that works with ownCloud Classic (10.x) servers.
-+      Use pkgs.owncloud-client if you only connect to oCIS.
-+    '';
-+    homepage = "https://owncloud.org";
-+    changelog = "https://github.com/owncloud/client/releases/tag/v${version}";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ hellwolf ];
-+    mainProgram = "owncloud";
-+    platforms = lib.platforms.unix;
-+  };
-+}
+  :white_check_mark: 1 package built:
+
+- mdschema
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mdschema
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mdschema
