@@ -1,31 +1,73 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "vpayno" <vpayno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pymongo: 4.19.0 -> 4.20.3
-Date: Tue, 29 Dec 2026 17:17:44 +0000
-Message-ID: <606098.c8193657535@nixpkgs.nixlore.dev>
-In-Reply-To: <606098@nixpkgs.nixlore.dev>
-References: <606098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.openafs: sign kernel module
+Date: Tue, 22 Dec 2026 03:41:58 +0000
+Message-ID: <605838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606098#issuecomment-8193657535
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605838
+X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261229171744.R2d6BF56vy2n7egZlUqfFVrM18D38MS5v3N3PDIa8KE@z>
+Message-ID: <20261222034158.V6DlaP8LNUfvqofUb8cSQxo93i1ZTbvJ_FxnZrcIoq8@z>
 
-> Checked upstream changes, built this (cherry-picked onto master) and the passthru tests. Only failure is in moto (thus reverse dependency celery)
-> 
-> ```
->        > FAILED tests/test_ssm/test_ssm_ec2_integration.py::test_ssm_get_latest_ami_by_path - botocore.exceptions.ClientError: An error occurred (InvalidAMIID.NotFound) ...
->        > = 1 failed, 12563 passed, 47 skipped, 2 xfailed, 37 warnings in 169.04s (0:02:49) =
->        For full logs, run:
->          nix log /nix/store/lvcrn7q483w1pd045jjn5v4hlpx37hfq-python3.14-moto-5.2.7.drv
-> ```
+- https://github.com/NixOS/nixpkgs/issues/575192
 
-The error (bad AWS ID) is coming from `botocore` when called indirectly from a mock. I haven't been able to reproduce this. 
+- before PR:
+```text
+./result
+└── lib
+    └── modules
+        └── 6.18.70
+            └── extra
+                └── openafs
+                    └── libafs.ko.xz
+```
+- after PR:
+```text
+./result
+└── lib
+    └── modules
+        └── 6.18.70
+            └── extra
+                └── openafs
+                    ├── libafs.ko.cer
+                    └── libafs.ko.xz
+```
+## Things done
 
-~I see that `awscli` is now out of sync with `boto3`/`botocore` and that's not supposed to happen.~
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-UPDATE: `awscli` is EOL marked for removal in 27.05, so that's not likely the cause.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-@anthonyroussel any thoughts on this failure?
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605838
+base-commit: 41569195fdf8c41e6620968f5df4b965c9b92e51
