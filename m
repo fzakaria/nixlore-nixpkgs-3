@@ -1,42 +1,48 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/27] python3Packages.fenics-basix: 0.11.0 -> 0.12.0
-Date: Tue, 22 Dec 2026 14:24:16 +0000
-Message-ID: <605994.patch.4abfacee8345@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/27] python3Packages.fenics-ffcx: 0.11.0 -> 0.12.0
+Date: Tue, 22 Dec 2026 14:24:17 +0000
+Message-ID: <605994.patch.1a4a53b70e45@nixpkgs.nixlore.dev>
 In-Reply-To: <605994@nixpkgs.nixlore.dev>
 References: <605994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/4abfacee834596d560409e354e0c2f9ae3ec3c7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/1a4a53b70e458daa51fee49ac2dc72509533aecc
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/FEniCS/basix/compare/v0.11.0...v0.12.0
-Changelog: https://github.com/FEniCS/basix/releases/tag/v0.12.0
+Diff: https://github.com/FEniCS/ffcx/compare/v0.11.0...v0.12.0
+Changelog: https://github.com/FEniCS/ffcx/releases/tag/v0.12.0
 Assisted-by: Antigravity (Gemini 4 Neon)
 ---
- pkgs/development/python-modules/fenics-basix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/fenics-ffcx/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fenics-basix/default.nix b/pkgs/development/python-modules/fenics-basix/default.nix
-index a3c8265abcf0..c4249fb7c782 100644
---- a/pkgs/development/python-modules/fenics-basix/default.nix
-+++ b/pkgs/development/python-modules/fenics-basix/default.nix
-@@ -20,14 +20,14 @@
+diff --git a/pkgs/development/python-modules/fenics-ffcx/default.nix b/pkgs/development/python-modules/fenics-ffcx/default.nix
+index b48a2e848abd..d57744ef9e3b 100644
+--- a/pkgs/development/python-modules/fenics-ffcx/default.nix
++++ b/pkgs/development/python-modules/fenics-ffcx/default.nix
+@@ -15,20 +15,16 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "fenics-basix";
+   pname = "fenics-ffcx";
 -  version = "0.11.0";
 +  version = "0.12.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "fenics";
-     repo = "basix";
+     repo = "ffcx";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-MBrK7O3iQ0XFONebbAFXBom9i985EyTAXrOlSMiIpk8=";
-+    hash = "sha256-Fu3XyoUllNIhI1ppgWgtyAk1k3JHYfxYOryjs9Xg6eg=";
+-    hash = "sha256-pAnoCLf1ObJ2jDOdQ0cr3qu3z+rNeAVFPnvegp/KqeM=";
++    hash = "sha256-XbDuhOvYySShHUcORQH9RorJ77ZuMZDaMdr4hPrJciI=";
    };
  
-   dontUseCmakeConfigure = true;
+-  pythonRelaxDeps = [
+-    "fenics-ufl"
+-  ];
+-
+   build-system = [
+     setuptools
+   ];
