@@ -1,40 +1,25 @@
-From: "Letgamer" <alexstephan005@protonmail.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] psi-plus: remove unused libgcrypt, libgpg-error
-Date: Sat, 19 Dec 2026 13:06:18 +0000
-Message-ID: <604647.patch.306f3e70e169@nixpkgs.nixlore.dev>
-In-Reply-To: <604647@nixpkgs.nixlore.dev>
-References: <604647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llama-cpp: fix vulkan build with prefetch shaderc deps
+Date: Tue, 22 Dec 2026 18:38:46 +0000
+Message-ID: <605331.rc5022126951@nixpkgs.nixlore.dev>
+In-Reply-To: <605331.patch.8ca15565be41@nixpkgs.nixlore.dev>
+References: <605331@nixpkgs.nixlore.dev> <605331.patch.8ca15565be41@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604647/commits/306f3e70e1694186c7e4868175eb3169e0c7e602
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605331#discussion_r5022126951
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222183846.GXKp3sxeYaVwx_OAu39KbTL9bGaw08pOCHHMROl1UVQ@z>
 
----
- pkgs/by-name/ps/psi-plus/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+> @@ -132,10 +166,6 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+>    ++ optionals cudaSupport [
+>      cudaPackages.cuda_nvcc
+>      autoAddDriverRunpath
+> -  ]
+> -  # `glslc` is used at build time to compile the shaders
+> -  ++ optionals vulkanSupport [
 
-diff --git a/pkgs/by-name/ps/psi-plus/package.nix b/pkgs/by-name/ps/psi-plus/package.nix
-index 2017bd7e1bd6..eb44df289523 100644
---- a/pkgs/by-name/ps/psi-plus/package.nix
-+++ b/pkgs/by-name/ps/psi-plus/package.nix
-@@ -7,8 +7,6 @@
-   kdePackages,
-   libxscrnsaver,
-   hunspell,
--  libgcrypt,
--  libgpg-error,
-   usrsctp,
- 
-   chatType ? "basic", # See the assertion below for available options
-@@ -72,8 +70,6 @@ stdenv.mkDerivation rec {
-     kdePackages.qca
-     libxscrnsaver
-     hunspell
--    libgcrypt
--    libgpg-error
-     usrsctp
-     kdePackages.qtkeychain
-   ]
+Building shaderc requires python, which is not available unless doCheck = true, which is false for cross-builds. (`pkgsCross.aarch64-multiplatform.llama-cpp-vulkan`)
