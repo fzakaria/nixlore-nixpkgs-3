@@ -1,18 +1,48 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arcanist: 0-unstable-2026-07-19 -> 2026.27, add fgaz to maintainers
-Date: Tue, 22 Dec 2026 09:16:58 +0000
-Message-ID: <605591.rc5014598262@nixpkgs.nixlore.dev>
-In-Reply-To: <605591.patch.8cc7f14f292a@nixpkgs.nixlore.dev>
-References: <605591@nixpkgs.nixlore.dev> <605591.patch.8cc7f14f292a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlabform: 6.3.5 -> 6.4.0
+Date: Tue, 22 Dec 2026 09:17:01 +0000
+Message-ID: <605923.c7945033448@nixpkgs.nixlore.dev>
+In-Reply-To: <605923@nixpkgs.nixlore.dev>
+References: <605923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605591#discussion_r5014598262
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605923#issuecomment-7945033448
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/arcanist/package.nix b/pkgs/by-name/ar/arcanist/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-this postPatch can go, the package currently fails on aarch64 due to this.
-see https://hydra.nixos.org/build/357752927 and https://hydra.nixos.org/build/357797007
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 605923`
+Commit: [`ae4d2342d8e613863568d957f0a8d4f9fe6b9604`](https://github.com/NixOS/nixpkgs/commit/ae4d2342d8e613863568d957f0a8d4f9fe6b9604) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ae4d2342d8e613863568d957f0a8d4f9fe6b9604..pull/605923/head))
+Merge: [`25f943d1e020fe3020caa7fce4f2d885dded5d3c`](https://github.com/NixOS/nixpkgs/commit/25f943d1e020fe3020caa7fce4f2d885dded5d3c)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/51019251780/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gitlabform
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gitlabform
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gitlabform
