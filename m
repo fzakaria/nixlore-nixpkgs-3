@@ -1,37 +1,16 @@
 From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] tangled-knot, tangled-bobbin, tangled-spindle: init at 1.20.2
-Date: Tue, 22 Dec 2026 09:31:14 +0000
-Message-ID: <605737.rc5014773336@nixpkgs.nixlore.dev>
-In-Reply-To: <605737.patch.9d4d2cb93098@nixpkgs.nixlore.dev>
-References: <605737@nixpkgs.nixlore.dev> <605737.patch.9d4d2cb93098@nixpkgs.nixlore.dev>
+Date: Tue, 22 Dec 2026 09:33:10 +0000
+Message-ID: <605737.r6456312473@nixpkgs.nixlore.dev>
+In-Reply-To: <605737@nixpkgs.nixlore.dev>
+References: <605737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#discussion_r5014773336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#pullrequestreview-6456312473
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222093114.vVZK5CXNYKS7xc7iF79i8ka8WbPho6k2D2QKMzIoLj8@z>
+Message-ID: <20261222093310.vOMy8kFvPQmJAtThvNWVEAzIf16zntaHgg76IX6APsU@z>
 
-> diff --git a/pkgs/by-name/ta/tangled-spindle/package.nix b/pkgs/by-name/ta/tangled-spindle/package.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +    sqlite
-> +  ];
-> +
-> +  # hydrant-ffi is a static library whose own dependencies are left to the final link.
-> +  # Its sha2-asm objects lack a .note.GNU-stack section, which would otherwise give ELF
-> +  # binaries an executable stack and make thread creation fail under MemoryDenyWriteExecute
-> +  env.CGO_LDFLAGS =
-> +    "-lcrypto-awslc -lzstd" + lib.optionalString stdenv.hostPlatform.isElf " -Wl,-z,noexecstack";
-
-```suggestion
-  env.CGO_LDFLAGS = toString ([
-    "-lcrypto-awslc"
-    "-lzstd"
-  ] ++ lib.optionals stdenv.hostPlatform.isElf [
-    "-Wl,-z,noexecstack"
-  ]);
-```
-
-in my opinion more readable this way, but feel free to ignore
+Only reviewed the packages for now, not the modules and tests yet. The module inits should be separate commits from the package inits, following the conventions in https://github.com/NixOS/nixpkgs/blob/master/nixos/README.md#commit-conventions
