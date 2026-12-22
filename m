@@ -1,32 +1,15 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 71/71] ocamlPackages.uucp: enable structuredAttrs
-Date: Tue, 22 Dec 2026 14:05:18 +0000
-Message-ID: <605990.patch.7dbed80c9306@nixpkgs.nixlore.dev>
-In-Reply-To: <605990@nixpkgs.nixlore.dev>
-References: <605990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] baresip: various improvements
+Date: Tue, 22 Dec 2026 14:05:40 +0000
+Message-ID: <601841.merged.1797948340@nixpkgs.nixlore.dev>
+In-Reply-To: <601841@nixpkgs.nixlore.dev>
+References: <601841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/7dbed80c930680f35e306f88cbd9305af2447291
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601841
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222140518.iczhoMccHruLOSsVNdL-TGgr4CVhbRptwJfppWhUygs@z>
 
----
- pkgs/development/ocaml-modules/uucp/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/ocaml-modules/uucp/default.nix b/pkgs/development/ocaml-modules/uucp/default.nix
-index 4b56214af337..8d3cfb581ecc 100644
---- a/pkgs/development/ocaml-modules/uucp/default.nix
-+++ b/pkgs/development/ocaml-modules/uucp/default.nix
-@@ -55,6 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
-   checkInputs = [ uucd ];
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "OCaml library providing efficient access to a selection of character properties of the Unicode character database";
-     homepage = "https://erratique.ch/software/uucp";
+Merged into master as 58246e0a84dcc5cb9ade6d99464899a23926107f.
