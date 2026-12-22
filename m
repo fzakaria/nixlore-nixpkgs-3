@@ -1,33 +1,45 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libical: 3.0.20 -> 4.0.9
-Date: Tue, 22 Dec 2026 20:06:13 +0000
-Message-ID: <606100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] element-call: 0.29.0 -> 0.30.2
+Date: Tue, 22 Dec 2026 20:46:50 +0000
+Message-ID: <606128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606100
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606128
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222200613.voqa3bz2cV_0YPTtRaj7c02zpH7a3pbv4JE_qLInwHM@z>
+Message-ID: <20261222204650.CLnaZDsSvJNxh54-OsEBMv3hQFNb30gZsUdQKVAgjzE@z>
 
-changelog: https://github.com/libical/libical/raw/v4.0.9/CHANGELOG.md
-diff: https://github.com/libical/libical/compare/v3.0.20...v4.0.9
+- **element-call: 0.28.2 -> 0.29.0**
+- **element-call: 0.29.0 -> 0.30.2**
 
-Reapplies #527664. Now that some time has passed most packages work with libical 4.0.0+. This release also includes [multiple](https://app.opencve.io/cve/CVE-2026-88383) [security](https://app.opencve.io/cve/CVE-2026-136199) [fixes](https://app.opencve.io/cve/CVE-2026-111269). This still breaks a few dependencies so I also added `libical_3`. Packages that don't work with the update won't be broken. Since some upstream packages have already communicated that the migration to libical 4.0.0+ will take some time, it's recommended that distributions should keep a version 3 around.
+Changelog: https://github.com/element-hq/element-call/releases/tag/v0.29.0
+Changelog: https://github.com/element-hq/element-call/releases/tag/v0.30.0
+Changelog: https://github.com/element-hq/element-call/releases/tag/v0.30.1
+Changelog: https://github.com/element-hq/element-call/releases/tag/v0.30.2
+Diff: element-hq/element-call@v0.28.2...v0.30.2
+
+Includes fixes for the following security advisories:
+
+MATRIXSEC-2026-1882 (Critical, GHSA-f7mj-mq4w-h54w)
+MATRIXSEC-2026-1897 (Critical, GHSA-45gv-27rj-p9hg)
+MATRIXSEC-2026-1903 (Critical, GHSA-847h-2gmw-xp5h)
+MATRIXSEC-2026-1894 (Critical, GHSA-88h7-52fr-r3r8)
+RUSTSEC-2026-0650
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -51,5 +63,5 @@ Reapplies #527664. Now that some time has passed most packages work with libical
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606100
-base-commit: 7eaf6a23242a7f8d3041d715d41003bbb597b525
+GitHub: https://github.com/NixOS/nixpkgs/pull/606128
+base-commit: acabb1ecd89508e525fc43166374195ff3cee995
