@@ -1,58 +1,41 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] petsc: 3.25.5 -> 3.26.2
-Date: Tue, 22 Dec 2026 14:24:13 +0000
-Message-ID: <605994.patch.7eb108393107@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/14] slepc: 3.25.2 -> 3.26.1
+Date: Tue, 22 Dec 2026 14:24:14 +0000
+Message-ID: <605994.patch.b378b5dd1185@nixpkgs.nixlore.dev>
 In-Reply-To: <605994@nixpkgs.nixlore.dev>
 References: <605994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/7eb10839310760c758bd43b9f174b84f1afda23a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/b378b5dd1185d44f8068046554dc2329f234b3ff
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/petsc/petsc/-/compare/v3.25.5...v3.26.2
-Changelog: https://petsc.org/release/changes/326/
+Diff: https://gitlab.com/slepc/slepc/-/compare/v3.25.2...v3.26.1
+Changelog: https://slepc.upv.es/release/documentation/changes.htm
 Assisted-by: Antigravity (Gemini 4 Neon)
 ---
- pkgs/by-name/pe/petsc/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/by-name/sl/slepc/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pe/petsc/package.nix b/pkgs/by-name/pe/petsc/package.nix
-index 5f9683a762d8..fed479af3a09 100644
---- a/pkgs/by-name/pe/petsc/package.nix
-+++ b/pkgs/by-name/pe/petsc/package.nix
-@@ -31,7 +31,8 @@
-   withPtScotch ? withCommonDeps && mpiSupport,
-   withMumps ? withCommonDeps,
-   withP4est ? withFullDeps,
--  withHypre ? withCommonDeps && mpiSupport,
-+  # hypre in nixpkgs is built for real scalars only
-+  withHypre ? withCommonDeps && mpiSupport && (scalarType == "real"),
-   withFftw ? withCommonDeps,
-   withSuperLu ? withCommonDeps,
-   withSuperLuDist ? withCommonDeps && mpiSupport,
-@@ -69,7 +70,7 @@ assert withParmetis -> (withMetis && mpiSupport);
- assert withPtScotch -> (mpiSupport && withZlib);
- assert withScalapack -> mpiSupport;
- assert (withMumps && mpiSupport) -> withScalapack;
--assert withHypre -> mpiSupport;
-+assert withHypre -> (mpiSupport && scalarType == "real");
- assert withSuperLuDist -> mpiSupport;
- 
- let
-@@ -109,11 +110,11 @@ let
+diff --git a/pkgs/by-name/sl/slepc/package.nix b/pkgs/by-name/sl/slepc/package.nix
+index 01862b9861ba..00d828694777 100644
+--- a/pkgs/by-name/sl/slepc/package.nix
++++ b/pkgs/by-name/sl/slepc/package.nix
+@@ -21,13 +21,13 @@ let
  in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "petsc";
--  version = "3.25.5";
-+  version = "3.26.2";
+   pname = "slepc";
+-  version = "3.25.2";
++  version = "3.26.1";
  
-   src = fetchzip {
-     url = "https://web.cels.anl.gov/projects/petsc/download/release-snapshots/petsc-${finalAttrs.version}.tar.gz";
--    hash = "sha256-atNPjeL59fJqPMJ4LVS2goh1riyA3ewwMynUA+YPVd4=";
-+    hash = "sha256-1hKVA0Sk1jWPTqmMvCEBSghHroYT8kVBeOZMsxB4PCU=";
+   src = fetchFromGitLab {
+     owner = "slepc";
+     repo = "slepc";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-iy64UXRoSD73ScC8L9NJPS5w5eOVhE4l1T4p1PrqX5w=";
++    hash = "sha256-7lTd8UjdQXfgeZv1hRNgxvAR0Icmf4JkoAX6Dm0vnjI=";
    };
  
    postPatch = ''
