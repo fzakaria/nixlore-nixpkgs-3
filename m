@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bodharma" <bodharma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.jpylyzer: 2.3.0b2 -> 2.3.0
-Date: Fri, 25 Dec 2026 13:08:11 +0000
-Message-ID: <607208.patch.a9444eb016b0@nixpkgs.nixlore.dev>
-In-Reply-To: <607208@nixpkgs.nixlore.dev>
-References: <607208@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/pam: start lastlog2-import with multi-user.target
+Date: Tue, 22 Dec 2026 20:20:12 +0000
+Message-ID: <606113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607208/commits/a9444eb016b00b393ab0ad6099a3bdc56e498bfd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606113
+X-GitHub-Login: bodharma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222202012.h95jicbF_3-OND5oltVDzTVrN2iCh9oNJYD7UeBE10M@z>
+
+Refs #495691
+
+```diff
+- wantedBy = [ "default.target" ];
++ wantedBy = [ "multi-user.target" ];
+```
+
+## Things done
+
+- [x] Follows the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
+- Built on platform:
+  - [x] x86_64-linux
+- Tested, as applicable:
+  - [x] [NixOS tests](https://github.com/NixOS/nixpkgs/tree/master/nixos/tests) — `nixosTests.pam-lastlog`
 
 ---
- pkgs/development/python-modules/jpylyzer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/jpylyzer/default.nix b/pkgs/development/python-modules/jpylyzer/default.nix
-index a1468b0613ae..be6b60277cdf 100644
---- a/pkgs/development/python-modules/jpylyzer/default.nix
-+++ b/pkgs/development/python-modules/jpylyzer/default.nix
-@@ -24,14 +24,14 @@ let
- in
- buildPythonPackage rec {
-   pname = "jpylyzer";
--  version = "2.3.0b2";
-+  version = "2.3.0";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "openpreserve";
-     repo = "jpylyzer";
-     rev = version;
--    hash = "sha256-FTkkti7NSw/pF9BH1sAKcwDbA5M8oX4Ii4+oFTUsQiE=";
-+    hash = "sha256-jnorRXRvtUxST7py2xqRwkqxNw0GGjL8iX5keHoMpvs=";
-   };
- 
-   propagatedBuildInputs = [ six ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/606113
+base-commit: 0bb1ef4f3160114f29e7415a39e59b752df865b4
