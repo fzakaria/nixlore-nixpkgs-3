@@ -1,51 +1,47 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.fastbencode: enable tests
-Date: Tue, 22 Dec 2026 20:07:17 +0000
-Message-ID: <606102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.fastbencode: enable tests
+Date: Tue, 22 Dec 2026 20:07:18 +0000
+Message-ID: <606102.patch.1593c6f41a59@nixpkgs.nixlore.dev>
+In-Reply-To: <606102@nixpkgs.nixlore.dev>
+References: <606102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606102/commits/1593c6f41a59e91824506a30017d50198f7cf6b4
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
--
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606102
-base-commit: 56264a815371657d78b74b42bca90012f64c3bb1
+ .../python-modules/fastbencode/default.nix            | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/fastbencode/default.nix b/pkgs/development/python-modules/fastbencode/default.nix
+index 60a1751bb596..7abd1d590fb2 100644
+--- a/pkgs/development/python-modules/fastbencode/default.nix
++++ b/pkgs/development/python-modules/fastbencode/default.nix
+@@ -7,7 +7,7 @@
+   rustPlatform,
+   setuptools,
+   setuptools-rust,
+-  python,
++  unittestCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -40,10 +40,11 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "fastbencode" ];
+ 
+-  checkPhase = ''
+-    runHook preCheck
+-    ${python.interpreter} -m unittest tests.test_suite
+-    runHook postCheck
++  nativeCheckInputs = [ unittestCheckHook ];
++
++  # Avoid shadowing the installed package, which has the compiled extension
++  preCheck = ''
++    rm -r fastbencode
+   '';
+ 
+   meta = {
