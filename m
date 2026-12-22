@@ -1,16 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qui: 1.39.0 -> 1.40.0
-Date: Tue, 22 Dec 2026 19:29:41 +0000
-Message-ID: <606055.c7964703412@nixpkgs.nixlore.dev>
-In-Reply-To: <606055@nixpkgs.nixlore.dev>
-References: <606055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tidal-hifi: 9.0.1 -> 9.1.0
+Date: Tue, 22 Dec 2026 19:30:03 +0000
+Message-ID: <606060.merged.1797967803@nixpkgs.nixlore.dev>
+In-Reply-To: <606060@nixpkgs.nixlore.dev>
+References: <606060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606055#issuecomment-7964703412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606060
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #606085
+Merged into master as 524f3a9fd8dd434274244b712269ddce23e5abf2.
