@@ -1,28 +1,16 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "andrewzah" <andrewzah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] openssl: add FIPS feature for 3.x openssl
-Date: Tue, 27 Oct 2026 11:19:27 +0000
-Message-ID: <571493.rc4388057453@nixpkgs.nixlore.dev>
-In-Reply-To: <571493.rc4235300034@nixpkgs.nixlore.dev>
-References: <571493@nixpkgs.nixlore.dev> <571493.rc4235300034@nixpkgs.nixlore.dev>
+Date: Tue, 22 Dec 2026 12:21:06 +0000
+Message-ID: <571493.c7950636852@nixpkgs.nixlore.dev>
+In-Reply-To: <571493@nixpkgs.nixlore.dev>
+References: <571493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#discussion_r4388057453
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#issuecomment-7950636852
+X-GitHub-Login: andrewzah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261027111927.jsi86u_ZaBQUL2Mbnw_VsGI_O4bENoQavJThUF3MTsc@z>
+Message-ID: <20261222122106.oqyUY266KhIdWSC-rAB_AODK8L9bMfIAc3zqB2Q1VU0@z>
 
-> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-> @@ -375,6 +415,11 @@ let
-> [...]
-> +        ''
-> +        + lib.optionalString enableFIPS ''
-> +          OPENSSL_CONF=/dev/null $bin/bin/openssl fipsinstall \
-> +            -out $etc/etc/ssl/fipsmodule.cnf \
-> +            -module $out/lib/ossl-modules/fips.so
->          '';
->  
->        passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-
-It's been two weeks since the ping. Let's expose the `openssl_3_5_fips` and `openssl_3_6_fips` packages.
+Can this land in 27.05?
