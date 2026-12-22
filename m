@@ -1,16 +1,30 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] [Backport release-26.11] linux_7_4: init at 7.4
-Date: Mon, 21 Dec 2026 13:18:49 +0000
-Message-ID: <605431.c7913339218@nixpkgs.nixlore.dev>
-In-Reply-To: <605431@nixpkgs.nixlore.dev>
-References: <605431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comrak: 1.3.0 -> 1.4.0
+Date: Tue, 22 Dec 2026 05:54:00 +0000
+Message-ID: <604625.c7938959280@nixpkgs.nixlore.dev>
+In-Reply-To: <604625@nixpkgs.nixlore.dev>
+References: <604625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605431#issuecomment-7913339218
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604625#issuecomment-7938959280
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221131849.yD4f0c71Azbw1ScVGY_sy6XP7qEOlJQZf8Rwogichqk@z>
 
-Drafting until `iso_minimal` eval gets fixed.
+@kivikakk wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kivikakk is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: kivikakk is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
