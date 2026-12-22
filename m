@@ -1,38 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiohttp-client-cache: 0.15.0 -> 0.15.2
-Date: Tue, 22 Dec 2026 23:12:59 +0000
-Message-ID: <606196.patch.da64de74578b@nixpkgs.nixlore.dev>
-In-Reply-To: <606196@nixpkgs.nixlore.dev>
-References: <606196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] cargo-binstall: 1.30.0 -> 1.31.0
+Date: Tue, 22 Dec 2026 23:13:09 +0000
+Message-ID: <606189.c7971378081@nixpkgs.nixlore.dev>
+In-Reply-To: <606189@nixpkgs.nixlore.dev>
+References: <606189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606196/commits/da64de74578bbbe4e596e7384ad5b462eb9c045f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606189#issuecomment-7971378081
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aiohttp-client-cache/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/aiohttp-client-cache/default.nix b/pkgs/development/python-modules/aiohttp-client-cache/default.nix
-index 18b2d92744f5..337175bc3a10 100644
---- a/pkgs/development/python-modules/aiohttp-client-cache/default.nix
-+++ b/pkgs/development/python-modules/aiohttp-client-cache/default.nix
-@@ -21,13 +21,13 @@
- 
- buildPythonPackage rec {
-   pname = "aiohttp-client-cache";
--  version = "0.15.0";
-+  version = "0.15.2";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "aiohttp_client_cache";
-     inherit version;
--    hash = "sha256-Jk+n1pvNsuT+mZTn9Bq17sfLuipfXiYNRE0AL5Ym43Q=";
-+    hash = "sha256-pPqO4DmYnmYIQMrKHKINxdqiqf7h+Jp0TQetK0x6muM=";
-   };
- 
-   build-system = [ hatchling ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 606189 --tests`
+Commit: `095f1714b9e03a7c871c82f87052b34f53b0c6a4`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- cargo-binstall
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- cargo-binstall
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- cargo-binstall
