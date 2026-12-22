@@ -1,51 +1,90 @@
-From: "har7an" <har7an@users.noreply.github.com>
+From: "Andreas Hartmann" <hartan@7x.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: Abort execution on first failing hook in `runHook`
-Date: Tue, 22 Dec 2026 08:02:13 +0000
-Message-ID: <605900@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: Abort execution on first failing hook in `runHook`
+Date: Tue, 22 Dec 2026 08:02:14 +0000
+Message-ID: <605900.patch.2eda96bbee5a@nixpkgs.nixlore.dev>
+In-Reply-To: <605900@nixpkgs.nixlore.dev>
+References: <605900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605900/commits/2eda96bbee5aaa5f1dfc05664a46dd08bdc81645
 X-GitHub-Login: har7an
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the expected behavior as advertised in the `runHook` function documentation. Previously the function would unconditionally execute all hooks.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+This is the expected behavior as advertised in the `runHook` function
+documentation. Previously the function would unconditionally execute all
+hooks.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605900
-base-commit: 3d1fa2a1f5bd8d3d5008c7bb8c4768a59deaa4c5
+ pkgs/stdenv/generic/setup.sh |  2 +-
+ pkgs/test/stdenv/default.nix | 37 ++++++++++++++++++++++++++++++++++++
+ 2 files changed, 38 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index eed3f63d6144..582e23ec1015 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -209,7 +209,7 @@ runHook() {
+     # undefined.
+     for hook in "_callImplicitHook 0 $hookName" ${!hooksSlice+"${!hooksSlice}"}; do
+         _logHook "$hookName" "$hook" "$@"
+-        _eval "$hook" "$@"
++        _eval "$hook" "$@" || break
+     done
+ 
+     return 0
+diff --git a/pkgs/test/stdenv/default.nix b/pkgs/test/stdenv/default.nix
+index a9d7d338c209..9aa6a39ac93c 100644
+--- a/pkgs/test/stdenv/default.nix
++++ b/pkgs/test/stdenv/default.nix
+@@ -222,6 +222,38 @@ let
+       '';
+     };
+ 
++  testRunHook = { name, stdenv' }: stdenv'.mkDerivation {
++    inherit name;
++    passAsFile = [ "buildCommand" ];
++    buildCommand = /* bash */ ''
++      function _fatal {
++        echo "FATAL: $*" 1>&2
++        exit 1
++      }
++
++      # All successful hooks run to completion
++      declare -a nixTestHooks=("echo -n 1" "echo -n 2" "echo -n 3")
++      if output="$(runHook nixTest)"; then
++        echo "test output: $output"
++        [[ "$output" =~ 123$ ]] || _fatal "expected output '123' not found"
++      else
++        _fatal "failed to execute valid test hook"
++      fi
++
++      # The first unsuccessful hooks prevents executing later hooks, but the exit code remains '0'.
++      declare -a nixTestHooks=("echo -n 1" "false" "echo -n 3")
++      if output="$(runHook nixTest)"; then
++        echo "test output: $output"
++        [[ "$output" != *"3"* ]] || _fatal "unexpected output '3' found"
++        [[ "$output" =~ 1$ ]] || _fatal "expected output '1' not found"
++      else
++        _fatal "failed to execute valid test hook"
++      fi
++
++      touch "$out"
++    '';
++  };
++
+   testInputDerivationDep = stdenv.mkDerivation {
+     name = "test-input-derivation-dependency";
+     buildCommand = "touch $out";
+@@ -448,6 +480,11 @@ in
+     stdenv' = bootStdenv;
+   };
+ 
++  test-run-hook = testRunHook {
++    name = "test-run-hook";
++    stdenv' = bootStdenv;
++  };
++
+   test-structured-env-attrset = testEnvAttrset {
+     name = "test-structured-env-attrset";
+     stdenv' = bootStdenv;
