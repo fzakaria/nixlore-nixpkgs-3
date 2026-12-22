@@ -1,38 +1,30 @@
 From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] owncloud-client6: init at 6.0.3
-Date: Tue, 22 Dec 2026 18:16:43 +0000
-Message-ID: <605954.rc5021857106@nixpkgs.nixlore.dev>
+Date: Tue, 22 Dec 2026 18:18:55 +0000
+Message-ID: <605954.rc5021883862@nixpkgs.nixlore.dev>
 In-Reply-To: <605954.patch.bab90e2a0030@nixpkgs.nixlore.dev>
 References: <605954@nixpkgs.nixlore.dev> <605954.patch.bab90e2a0030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605954#discussion_r5021857106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605954#discussion_r5021883862
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222181643.eWD7AE-5f6ON6_Woh98tkpe8jaucR1KvK15EVwQNUnE@z>
+Message-ID: <20261222181855.M5doDm6Kqj8XxChhd3at3sVxbWA2QXfWNbxIzGSQDOI@z>
 
 > diff --git a/pkgs/by-name/ow/owncloud-client6/package.nix b/pkgs/by-name/ow/owncloud-client6/package.nix
 > @@ -0,0 +1,79 @@
 > [...]
-> +  kdePackages,
-> +  # buildInputs
-> +  sqlite,
-> +  libsecret,
-> +  libre-graph-api-cpp-qt-client,
-> +  kdsingleapplication,
-> +  ## darwin only
-> +  libinotify-kqueue,
+> +stdenv.mkDerivation rec {
+> +  pname = "owncloud-client";
+> +  version = "6.0.3";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "owncloud";
+> +    repo = "client";
+> +    tag = "v${version}";
 
 ```suggestion
-  pkg-config,
-  cmake,
-  kdePackages,
-  sqlite,
-  libsecret,
-  libre-graph-api-cpp-qt-client,
-  kdsingleapplication,
-  libinotify-kqueue,
+    tag = "v${finalAttrs.version}";
 ```
-This is closer to a nitpick, but I don't think these have to be labelled because the code makes it clear what goes where.
