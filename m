@@ -1,15 +1,27 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "lanovets" <lanovets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flex: 2.6.4 -> 2.7.24
-Date: Wed, 11 Nov 2026 21:00:49 +0000
-Message-ID: <586905.patch.853820bcd6d1@nixpkgs.nixlore.dev>
-In-Reply-To: <586905@nixpkgs.nixlore.dev>
-References: <586905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] donsetch: init at 5.7.17
+Date: Tue, 22 Dec 2026 12:30:12 +0000
+Message-ID: <605953.c7950915132@nixpkgs.nixlore.dev>
+In-Reply-To: <605953@nixpkgs.nixlore.dev>
+References: <605953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586905/commits/853820bcd6d1e22157de01228126bdb9cfbc85d9
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605953#issuecomment-7950915132
+X-GitHub-Login: lanovets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 853820bcd6d1e22157de01228126bdb9cfbc85d9 is not available, so this message has no patch.]
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 605953`
+Commit: `9625540acb09ad28518c1ead8ab4d677c49fd7b1`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- donsetch
