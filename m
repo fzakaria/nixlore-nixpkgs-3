@@ -1,15 +1,15 @@
-From: "raumfisch" <raumfisch@users.noreply.github.com>
+From: "jdannenberg" <jdannenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'NixOS:master' into timescaledb-build-kernel-version
-Date: Tue, 22 Dec 2026 09:47:27 +0000
-Message-ID: <605934.patch.27b94afc2043@nixpkgs.nixlore.dev>
-In-Reply-To: <605934@nixpkgs.nixlore.dev>
-References: <605934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peergos: 1.46.0 -> 1.49.0
+Date: Tue, 22 Dec 2026 10:04:53 +0000
+Message-ID: <605389.c7946472915@nixpkgs.nixlore.dev>
+In-Reply-To: <605389@nixpkgs.nixlore.dev>
+References: <605389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605934/commits/27b94afc2043780a316a420ed5de96eb11cd095d
-X-GitHub-Login: raumfisch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605389#issuecomment-7946472915
+X-GitHub-Login: jdannenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 27b94afc2043780a316a420ed5de96eb11cd095d is a merge and has no patch of its own.]
+Backport would be important due to important security fixes as per main developer / author of peergos @ianopolous
