@@ -1,55 +1,55 @@
-From: "nifoc" <nifoc@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wezterm: 0-unstable-2026-12-10 -> 0-unstable-2026-12-21
-Date: Fri, 01 Jan 2027 21:50:02 +0000
-Message-ID: <606049.c8291756539@nixpkgs.nixlore.dev>
-In-Reply-To: <606049@nixpkgs.nixlore.dev>
-References: <606049@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] t3code: split into t3code-cli and t3code-desktop
+Date: Tue, 22 Dec 2026 07:12:33 +0000
+Message-ID: <605884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606049#issuecomment-8291756539
-X-GitHub-Login: nifoc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605884
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222071233.18OiOhnd5Jvoc9_LZXiVIzKdp4p9YpadIJoI6w6pTgw@z>
 
-Looks like `cairo-sys-rs` does not build on macOS:
+Split the CLI and desktop app so we can run the server without pulling in Electron and desktop dependencies
+The desktop package reuses the CLI, and `t3code` remains an alias to `t3code-desktop`
 
-```
-  cargo:warning=cairo/src/cairo-image-source.c:89:33: error: incompatible pointer types passing 'pixman_image_t **' (aka 'union pixman_image **') to parameter of type 'void **' [-Wincompatible-pointer-types]
-  cargo:warning=   89 |         if (_cairo_atomic_ptr_cmpxchg (&__pixman_transparent_image,
-  cargo:warning=      |                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-  cargo:warning=cairo/src/cairo-atomic-private.h:435:89: note: expanded from macro '_cairo_atomic_ptr_cmpxchg'
-  cargo:warning=  435 | #define _cairo_atomic_ptr_cmpxchg(x, oldv, newv) (_cairo_atomic_ptr_cmpxchg_return_old (x, oldv, newv) == oldv)
-  cargo:warning=      |                                                                                         ^
-  cargo:warning=cairo/src/cairo-atomic-private.h:370:104: note: expanded from macro '_cairo_atomic_ptr_cmpxchg_return_old'
-  cargo:warning=  370 | #define _cairo_atomic_ptr_cmpxchg_return_old(x, oldv, newv) _cairo_atomic_ptr_cmpxchg_return_old_impl (x, oldv, newv)
-  cargo:warning=      |                                                                                                        ^
-  cargo:warning=cairo/src/cairo-atomic-private.h:367:51: note: passing argument to parameter 'x' here
-  cargo:warning=  367 | _cairo_atomic_ptr_cmpxchg_return_old_impl (void **x, void *oldv, void *newv);
-  cargo:warning=      |                                                   ^
-  cargo:warning=cairo/src/cairo-image-source.c:121:33: error: incompatible pointer types passing 'pixman_image_t **' (aka 'union pixman_image **') to parameter of type 'void **' [-Wincompatible-pointer-types]
-  cargo:warning=  121 |         if (_cairo_atomic_ptr_cmpxchg (&__pixman_black_image,
-  cargo:warning=      |                                        ^~~~~~~~~~~~~~~~~~~~~
-  cargo:warning=cairo/src/cairo-atomic-private.h:435:89: note: expanded from macro '_cairo_atomic_ptr_cmpxchg'
-  cargo:warning=  435 | #define _cairo_atomic_ptr_cmpxchg(x, oldv, newv) (_cairo_atomic_ptr_cmpxchg_return_old (x, oldv, newv) == oldv)
-  cargo:warning=      |                                                                                         ^
-  cargo:warning=cairo/src/cairo-atomic-private.h:370:104: note: expanded from macro '_cairo_atomic_ptr_cmpxchg_return_old'
-  cargo:warning=  370 | #define _cairo_atomic_ptr_cmpxchg_return_old(x, oldv, newv) _cairo_atomic_ptr_cmpxchg_return_old_impl (x, oldv, newv)
-  cargo:warning=      |                                                                                                        ^
-  cargo:warning=cairo/src/cairo-atomic-private.h:367:51: note: passing argument to parameter 'x' here
-  cargo:warning=  367 | _cairo_atomic_ptr_cmpxchg_return_old_impl (void **x, void *oldv, void *newv);
-  cargo:warning=      |                                                   ^
-  cargo:warning=cairo/src/cairo-image-source.c:153:33: error: incompatible pointer types passing 'pixman_image_t **' (aka 'union pixman_image **') to parameter of type 'void **' [-Wincompatible-pointer-types]
-  cargo:warning=  153 |         if (_cairo_atomic_ptr_cmpxchg (&__pixman_white_image,
-  cargo:warning=      |                                        ^~~~~~~~~~~~~~~~~~~~~
-  cargo:warning=cairo/src/cairo-atomic-private.h:435:89: note: expanded from macro '_cairo_atomic_ptr_cmpxchg'
-  cargo:warning=  435 | #define _cairo_atomic_ptr_cmpxchg(x, oldv, newv) (_cairo_atomic_ptr_cmpxchg_return_old (x, oldv, newv) == oldv)
-  cargo:warning=      |                                                                                         ^
-  cargo:warning=cairo/src/cairo-atomic-private.h:370:104: note: expanded from macro '_cairo_atomic_ptr_cmpxchg_return_old'
-  cargo:warning=  370 | #define _cairo_atomic_ptr_cmpxchg_return_old(x, oldv, newv) _cairo_atomic_ptr_cmpxchg_return_old_impl (x, oldv, newv)
-  cargo:warning=      |                                                                                                        ^
-  cargo:warning=cairo/src/cairo-atomic-private.h:367:51: note: passing argument to parameter 'x' here
-  cargo:warning=  367 | _cairo_atomic_ptr_cmpxchg_return_old_impl (void **x, void *oldv, void *newv);
-  cargo:warning=      |                                                   ^
-  cargo:warning=3 errors generated.
-```
+Supersedes #555814
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605884
+base-commit: 6fa3071e296f2e063e005a5ac7b1e1da1bd21cca
