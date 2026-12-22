@@ -1,27 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/swap: allow using mkswap for swapfiles
-Date: Tue, 22 Dec 2026 15:27:08 +0000
-Message-ID: <589996.r6462958019@nixpkgs.nixlore.dev>
+Date: Tue, 22 Dec 2026 20:11:49 +0000
+Message-ID: <589996.c7966019786@nixpkgs.nixlore.dev>
 In-Reply-To: <589996@nixpkgs.nixlore.dev>
 References: <589996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589996#pullrequestreview-6462958019
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589996#issuecomment-7966019786
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222152708.NRQz_Aq9FQg6BgxjLvmJ1s4HC6iK0Lf0PIrNBwsU0-8@z>
+Message-ID: <20261222201149.iVf0rbhY6hBUR2dOJkDQ9KlZXFlQhiUQsIqHRt5QS38@z>
 
-Thanks for contributing to the documentation.
+I remember that fallocate may create swapfiles with holes which is not supported by Linux (anymore).
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+I think a safer approach is `mkswap --size <size> --file <path-to-file>` from util-linux.
