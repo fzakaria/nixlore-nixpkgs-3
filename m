@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/71] ocamlPackages: enable strictDeps/structuredAttrs for mkDerivation
-Date: Tue, 22 Dec 2026 14:13:54 +0000
-Message-ID: <605990.closed.1797948834@nixpkgs.nixlore.dev>
+Date: Tue, 22 Dec 2026 14:13:56 +0000
+Message-ID: <605990.reopened.1797948836@nixpkgs.nixlore.dev>
 In-Reply-To: <605990@nixpkgs.nixlore.dev>
 References: <605990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
