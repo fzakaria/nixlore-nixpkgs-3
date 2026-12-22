@@ -1,36 +1,45 @@
 From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/systemd/userdb: load users from systemd credentials
-Date: Tue, 22 Dec 2026 09:07:01 +0000
-Message-ID: <605927.patch.84f27a5077ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/systemd: load udev rules from systemd credentials
+Date: Tue, 22 Dec 2026 09:07:02 +0000
+Message-ID: <605927.patch.fbed04c34877@nixpkgs.nixlore.dev>
 In-Reply-To: <605927@nixpkgs.nixlore.dev>
 References: <605927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605927/commits/84f27a5077ac6becc18dba54c02c8ba6945db063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605927/commits/fbed04c34877b66414b53647b5d9716e06132819
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enables the systemd-userdb-load-credentials service, which sets up user
-accounts based on systemd system credentials.
+Enables systemd-udev-load-credentials.service, which creates udev rules
+based on systemd credentials.
 ---
- nixos/modules/system/boot/systemd/userdbd.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/modules/services/hardware/udev.nix | 1 +
+ nixos/modules/system/boot/systemd.nix    | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/nixos/modules/system/boot/systemd/userdbd.nix b/nixos/modules/system/boot/systemd/userdbd.nix
-index 8f88f0960433..42fa859a6c80 100644
---- a/nixos/modules/system/boot/systemd/userdbd.nix
-+++ b/nixos/modules/system/boot/systemd/userdbd.nix
-@@ -61,9 +61,11 @@ in
-     systemd.additionalUpstreamSystemUnits = [
-       "systemd-userdbd.socket"
-       "systemd-userdbd.service"
-+      "systemd-userdb-load-credentials.service"
+diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
+index f9d145507f53..9ddba95b41e0 100644
+--- a/nixos/modules/services/hardware/udev.nix
++++ b/nixos/modules/services/hardware/udev.nix
+@@ -452,6 +452,7 @@ in
+       "systemd-udevd-kernel.socket"
+       "systemd-udevd-varlink.socket"
+       "systemd-udevd.service"
++      "systemd-udev-load-credentials.service"
+       "systemd-udev-trigger.service"
      ];
- 
-     systemd.sockets.systemd-userdbd.wantedBy = [ "sockets.target" ];
-+    systemd.services.systemd-userdb-load-credentials.wantedBy = [ "sysinit.target" ];
- 
-     # OpenSSH requires AuthorizedKeysCommand to be owned only by root.
-     # Referencing `userdbctl` directly from the Nix store won't work, as
+     boot.initrd.systemd.storePaths = [
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 8aa463fd50d0..57629a2a92e1 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -67,6 +67,7 @@ let
+     "systemd-udevd-kernel.socket"
+     "systemd-udevd-varlink.socket"
+     "systemd-udevd.service"
++    "systemd-udev-load-credentials.service"
+   ]
+   ++ (optional (!config.boot.isContainer) "systemd-udev-trigger.service")
+   ++ [
