@@ -1,348 +1,114 @@
-From: "David Wronek" <david.wronek@mainlining.org>
+From: "rlue" <rlue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] phosh-mobile-settings: refactor
-Date: Mon, 14 Dec 2026 21:29:05 +0000
-Message-ID: <602501.patch.fd73dd4c0cfb@nixpkgs.nixlore.dev>
-In-Reply-To: <602501@nixpkgs.nixlore.dev>
-References: <602501@nixpkgs.nixlore.dev>
+Subject: nixos/grimmory: needs kepubify + ffprobe on PATH
+Date: Tue, 22 Dec 2026 17:27:28 +0000
+Message-ID: <606042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/fd73dd4c0cfb219a63426abaeb0459094a18d852
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606042
+X-GitHub-Login: rlue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222172728.TuT_OnssGvBLNbpMBVunA0DAZmc9RhnNNyr2H6eJJ6M@z>
 
-* Fix OSK completers & layouts options by setting datadir
-* Download source from sources.phosh.mobi
-* Use directoryListingUpdater for updateScript
-* Move to pkgs/by-name
-* Add myself as maintainer
+### Nixpkgs version
 
-Signed-off-by: David Wronek <david.wronek@mainlining.org>
+- Unstable (27.05)
+
+### Describe the bug
+
+### What Grimmory needs
+
+Certain functionality in grimmory requires `kepubify` and `ffprobe` executables on PATH:
+
+* kepubify for optionally converting epubs to kepubs for upload to Kobo devices ([src](https://github.com/grimmory-tools/grimmory/blob/cb6151bfaf36a3fa88649f18fdd71d981134c108/backend/src/main/java/org/booklore/service/kobo/KepubConversionService.java#L22));
+* ffprobe for extracting chapter metadata from m4b audiobooks ([src](https://github.com/grimmory-tools/grimmory/blob/cb6151bfaf36a3fa88649f18fdd71d981134c108/backend/src/main/java/org/booklore/service/reader/FfprobeService.java#L18)).
+
+Java's `FileService.getSystemSearchPath()` = `"bin:" + Path.of(APP_PATH_CONFIG, "tools") + ":" + System.getenv("PATH")` (from `javap -c` on the 3.6.0 jar)
+
+### What NixOS provides
+
+* The package exposes them with `makeLibraryPath` ([pkgs/by-name/gr/grimmory/package.nix#L43-L48](https://github.com/NixOS/nixpkgs/blob/9d27407b07cc969f21057ea558a80c99bd0abe39/pkgs/by-name/gr/grimmory/package.nix#L43-L48), [L90-91](https://github.com/NixOS/nixpkgs/blob/9d27407b07cc969f21057ea558a80c99bd0abe39/pkgs/by-name/gr/grimmory/package.nix#L90-L91)).
+* The module sets no `path` ([src](https://github.com/NixOS/nixpkgs/blob/9d27407b07cc969f21057ea558a80c99bd0abe39/nixos/modules/services/web-apps/grimmory.nix)), so the unit's PATH is only the systemd defaults (coreutils, findutils, grep, sed, systemd).
+
+### Result
+
+* Every Kobo sync download fails when kepub conversion is enabled. On the device, books show up in the library but stay at "pending download"/"Download".
+* Audiobook metadata/probing hits the same lookup. (I didn't personally run into this; I only ran into the kepubify issue, but Claude surfaced the ffprobe one during the investigation.)
+
+### Steps to reproduce
+
+1. `services.grimmory.enable = true;`
+2. Add an EPUB.
+3. Enable Kobo sync and Kepub conversion.
+4. `curl -i https://<host>/api/kobo/<token>/v1/books/<id>/download` OR:
+   * point a Kobo at `https://<host>/api/kobo/<token>`
+   * sync the Kobo
+   * tap a book to download
+
+### Expected behaviour
+
+The KEPUB conversion runs and the book downloads.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+ERROR 1752729 --- [booklore-api] [t-handler-13808] o.b.service.book.BookDownloadService     : Failed to download kobo book 5549: Kepubify conversion failed: could not find kepubify binary
+        at org.booklore.service.kobo.KepubConversionService.convertEpubToKepub(KepubConversionService.java:25) ~[!/:3.6.0]
+        at org.booklore.service.book.BookDownloadService.downloadKoboBook(BookDownloadService.java:282) ~[!/:3.6.0]
+        at org.booklore.controller.KoboController.downloadBook(KoboController.java:199) ~[!/:3.6.0]
+        at org.booklore.config.security.filter.KoboAuthFilter.doFilterInternal(KoboAuthFilter.java:79) ~[!/:3.6.0]
+```
+### Suggested fix (package.nix)
+```diff
+     makeWrapper ${lib.getExe temurin-jre-bin-25} $out/bin/grimmory \
+       --set APP_VERSION ${finalAttrs.env.APP_VERSION} \
+       --set APP_REVISION ${finalAttrs.env.APP_REVISION} \
++      --prefix PATH : "${lib.makeBinPath [ kepubify ffmpeg-headless ]}" \
+       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath finalAttrs.buildInputs}" \
+```
+- `lib.makeBinPath [ ffmpeg-headless ]` resolves to the `bin` output (ffprobe).
+- Optional cleanup: drop kepubify from the `makeLibraryPath` list (it has no `lib/`).
+- A check in `nixosTests.grimmory` could assert `kepubify --version` succeeds under the unit's environment,
+  or call the Kobo download endpoint.
+
+#### Workaround
+```nix
+systemd.services.grimmory.path = [ pkgs.kepubify pkgs.ffmpeg-headless ];
+```
+### System metadata
+
+- system: `"aarch64-linux"`
+- host os: `Linux 7.3.8, NixOS, 27.05 (Axolotl), 27.05.20261216.23bf328`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.35.6`
+- nixpkgs: `/nix/store/5q9z4gxizaxcifgzyvg7nzccqi2chxm5-source`
+
+### Notify maintainers
+
+@kraftnix
+
 ---
- .../phosh/phosh-mobile-settings.nix           | 147 ------------------
- .../glib-compile-schemas.patch                |  14 ++
- .../ph/phosh-mobile-settings/package.nix      | 123 +++++++++++++++
- pkgs/top-level/all-packages.nix               |   4 -
- 4 files changed, 137 insertions(+), 151 deletions(-)
- delete mode 100644 pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix
- create mode 100644 pkgs/by-name/ph/phosh-mobile-settings/glib-compile-schemas.patch
- create mode 100644 pkgs/by-name/ph/phosh-mobile-settings/package.nix
 
-diff --git a/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix b/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix
-deleted file mode 100644
-index df67aaab365f..000000000000
---- a/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix
-+++ /dev/null
-@@ -1,147 +0,0 @@
--{
--  accountsservice,
--  appstream,
--  cmake,
--  desktop-file-utils,
--  feedbackd,
--  fetchFromGitLab,
--  glib,
--  gmobile,
--  gnome-desktop,
--  gobject-introspection,
--  gsound,
--  gst_all_1,
--  gtk4,
--  json-glib,
--  lib,
--  libadwaita,
--  libportal,
--  libportal-gtk4,
--  libpulseaudio,
--  libyaml,
--  lm_sensors,
--  meson,
--  mobile-broadband-provider-info,
--  modemmanager,
--  networkmanager,
--  ninja,
--  nix-update-script,
--  nixosTests,
--  phoc,
--  phosh,
--  pkg-config,
--  polkit,
--  stdenv,
--  stevia,
--  wayland-protocols,
--  wayland-scanner,
--  wrapGAppsHook4,
--}:
--
--let
--  # Derived from subprojects/gvc.wrap
--  gvc = fetchFromGitLab {
--    domain = "gitlab.gnome.org";
--    owner = "guidog";
--    repo = "libgnome-volume-control";
--    rev = "d2442f455844e5292cb4a74ffc66ecc8d7595a9f";
--    hash = "sha256-10n441b7m/mvQRdrmEsxGxqjKUWzjGvnzJy256NZN5s=";
--  };
--  # Derived from subprojects/glibcellbroadcast.wrap
--  libcellbroadcast = fetchFromGitLab {
--    domain = "gitlab.freedesktop.org";
--    owner = "devrtz";
--    repo = "cellbroadcastd";
--    tag = "v0.0.3";
--    hash = "sha256-QMx/E631aWJIwvRDbzyrO9K+7xdd54ZbiE4Eoune3Co=";
--  };
--  # Derived from subprojects/libcellbroadcast/subprojects/gvdb.wrap
--  gvdb = fetchFromGitLab {
--    domain = "gitlab.gnome.org";
--    owner = "GNOME";
--    repo = "gvdb";
--    rev = "c6f2359cc1d00f16e0a0e2527fa0bc1882b8b5ab";
--    hash = "sha256-FQPctq+fj6du0sBawaJxtO0PRO0KIHHhdA2jh24Yacw=";
--  };
--in
--stdenv.mkDerivation (finalAttrs: {
--  pname = "phosh-mobile-settings";
--  version = "0.59.0";
--
--  src = fetchFromGitLab {
--    domain = "gitlab.gnome.org";
--    group = "World";
--    owner = "Phosh";
--    repo = "phosh-mobile-settings";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-3n/HIaN3sibnhTXqFlHVvtdtmtiQ5X+/a7hn0+6iJ/E=";
--  };
--
--  nativeBuildInputs = [
--    appstream
--    glib.dev
--    gobject-introspection
--    meson
--    ninja
--    phosh
--    pkg-config
--    wayland-scanner
--    wrapGAppsHook4
--  ];
--
--  buildInputs = [
--    accountsservice
--    cmake
--    desktop-file-utils
--    feedbackd
--    gmobile
--    gnome-desktop
--    gsound
--    gst_all_1.gst-plugins-base
--    gtk4
--    json-glib
--    libadwaita
--    libportal
--    libportal-gtk4
--    libpulseaudio
--    libyaml
--    lm_sensors
--    mobile-broadband-provider-info
--    modemmanager
--    networkmanager
--    phoc
--    polkit
--    stevia
--    wayland-protocols
--  ];
--
--  postPatch = ''
--    ln -s ${gvc} subprojects/gvc
--    ln -s ${libcellbroadcast} subprojects/libcellbroadcast
--    ln -s ${gvdb} subprojects/gvdb
--  '';
--
--  postInstall = ''
--    # this is optional, but without it phosh-mobile-settings won't know about lock screen plugins
--    ln -s '${phosh}/lib/phosh' "$out/lib/phosh"
--    glib-compile-schemas "$out/share/glib-2.0/schemas"
--  '';
--
--  passthru = {
--    tests.phosh = nixosTests.phosh;
--    updateScript = nix-update-script { };
--  };
--
--  meta = {
--    description = "Settings app for mobile specific things";
--    mainProgram = "phosh-mobile-settings";
--    homepage = "https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings";
--    changelog = "https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings/-/blob/v${finalAttrs.version}/debian/changelog";
--    license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [
--      rvl
--      armelclo
--    ];
--    platforms = lib.platforms.linux;
--  };
--})
-diff --git a/pkgs/by-name/ph/phosh-mobile-settings/glib-compile-schemas.patch b/pkgs/by-name/ph/phosh-mobile-settings/glib-compile-schemas.patch
-new file mode 100644
-index 000000000000..46b18c5a4d0a
---- /dev/null
-+++ b/pkgs/by-name/ph/phosh-mobile-settings/glib-compile-schemas.patch
-@@ -0,0 +1,14 @@
-+diff --git a/meson.build b/meson.build
-+index 8f11789..3d7e04f 100644
-+--- a/meson.build
-++++ b/meson.build
-+@@ -222,4 +222,8 @@ summary(
-+   bool_yn: true,
-+ )
-+ 
-+-gnome.post_install(gtk_update_icon_cache: true, update_desktop_database: true)
-++gnome.post_install(
-++  glib_compile_schemas: true,
-++  gtk_update_icon_cache: true,
-++  update_desktop_database: true,
-++)
-diff --git a/pkgs/by-name/ph/phosh-mobile-settings/package.nix b/pkgs/by-name/ph/phosh-mobile-settings/package.nix
-new file mode 100644
-index 000000000000..7edc3acfffb7
---- /dev/null
-+++ b/pkgs/by-name/ph/phosh-mobile-settings/package.nix
-@@ -0,0 +1,123 @@
-+{
-+  accountsservice,
-+  appstream,
-+  cellbroadcastd,
-+  desktop-file-utils,
-+  directoryListingUpdater,
-+  feedbackd,
-+  fetchurl,
-+  glib,
-+  gmobile,
-+  gnome-desktop,
-+  gobject-introspection,
-+  gsound,
-+  gst_all_1,
-+  gtk4,
-+  json-glib,
-+  lib,
-+  libadwaita,
-+  libportal,
-+  libportal-gtk4,
-+  libpulseaudio,
-+  libyaml,
-+  lm_sensors,
-+  meson,
-+  networkmanager,
-+  ninja,
-+  nixosTests,
-+  phoc,
-+  phosh,
-+  pkg-config,
-+  polkit,
-+  stdenv,
-+  stevia,
-+  wayland-protocols,
-+  wayland-scanner,
-+  wrapGAppsHook4,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "phosh-mobile-settings";
-+  version = "0.59.0";
-+
-+  src = fetchurl {
-+    url = "https://sources.phosh.mobi/releases/phosh-mobile-settings/phosh-mobile-settings-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-fMmrN++iGPOS87w7Au9iEEnracbv66LLf04jbEq3m4k=";
-+  };
-+
-+  patches = [
-+    # https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings/-/merge_requests/419
-+    ./glib-compile-schemas.patch
-+  ];
-+
-+  postPatch = ''
-+    # TODO: find proper fix for upstream?
-+    substituteInPlace meson.build \
-+      --replace-fail \
-+      "datadir / 'phosh-osk-stevia' / 'layouts.json'" \
-+      "'/run/current-system/sw/share/phosh-osk-stevia/layouts.json'" \
-+      --replace-fail \
-+      "datadir / 'phosh-osk-stevia' / 'completers'" \
-+      "'/run/current-system/sw/share/phosh-osk-stevia/completers'"
-+
-+  '';
-+
-+  strictDeps = true;
-+
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    appstream
-+    desktop-file-utils
-+    gobject-introspection
-+    meson
-+    ninja
-+    phoc
-+    pkg-config
-+    wayland-scanner
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    accountsservice
-+    cellbroadcastd
-+    feedbackd
-+    glib
-+    gmobile
-+    gnome-desktop
-+    gsound
-+    gst_all_1.gst-plugins-base
-+    gtk4
-+    json-glib
-+    libadwaita
-+    libportal
-+    libportal-gtk4
-+    libpulseaudio
-+    libyaml
-+    lm_sensors
-+    networkmanager
-+    phoc
-+    phosh
-+    polkit
-+    stevia
-+    wayland-protocols
-+  ];
-+
-+  passthru = {
-+    tests.phosh = nixosTests.phosh;
-+    updateScript = directoryListingUpdater { };
-+  };
-+
-+  meta = {
-+    description = "Settings app for mobile specific things";
-+    mainProgram = "phosh-mobile-settings";
-+    homepage = "https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings";
-+    changelog = "https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings/-/blob/v${finalAttrs.version}/debian/changelog";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [
-+      rvl
-+      armelclo
-+      ungeskriptet
-+    ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3396e4d86929..81073e31f98b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2367,10 +2367,6 @@ with pkgs;
- 
-   pdfminer = with python3Packages; toPythonApplication pdfminer-six;
- 
--  phosh-mobile-settings =
--    callPackage ../applications/window-managers/phosh/phosh-mobile-settings.nix
--      { };
--
-   inherit (callPackages ../tools/security/pinentry { })
-     pinentry-curses
-     pinentry-emacs
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/606042
