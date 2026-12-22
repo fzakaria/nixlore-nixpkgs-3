@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] victoriametrics: 1.158.0 -> 1.159.0
-Date: Tue, 22 Dec 2026 14:56:42 +0000
-Message-ID: <606000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] victoriametrics: 1.158.0 -> 1.159.0
+Date: Tue, 22 Dec 2026 14:56:43 +0000
+Message-ID: <606000.patch.a1d8587d95e1@nixpkgs.nixlore.dev>
+In-Reply-To: <606000@nixpkgs.nixlore.dev>
+References: <606000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606000/commits/a1d8587d95e15b494f5608dce0536e838ec4b461
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #605828.
+Diff: https://github.com/VictoriaMetrics/VictoriaMetrics/compare/v1.158.0...v1.159.0
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.159.0
+(cherry picked from commit b5b05b6a6cc05978a5b738ea6c1fb1e1f0e5fae2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606000
-base-commit: 3ac550568300ac2622b44f93ae34f305e5e22a3c
+ pkgs/by-name/vi/victoriametrics/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
+index dd291edf1828..e1bb0e487e92 100644
+--- a/pkgs/by-name/vi/victoriametrics/package.nix
++++ b/pkgs/by-name/vi/victoriametrics/package.nix
+@@ -15,13 +15,13 @@
+ 
+ buildGo127Module (finalAttrs: {
+   pname = "VictoriaMetrics";
+-  version = "1.158.0";
++  version = "1.159.0";
+ 
+   src = fetchFromGitHub {
+     owner = "VictoriaMetrics";
+     repo = "VictoriaMetrics";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-NjT3jE23WHt+j7I+aw6wJx4+VstrQDwIPfjZ56mPdRo=";
++    hash = "sha256-rVDrSoVdpy5Rmdg4GRvYf9zPjlCv4PYUPWsBFn1wf/w=";
+   };
+ 
+   vendorHash = null;
