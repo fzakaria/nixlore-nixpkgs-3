@@ -1,92 +1,106 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/18] python3Packages.fenics-dolfinx: update for dolfinx 0.12.0
-Date: Tue, 22 Dec 2026 14:24:22 +0000
-Message-ID: <605994.patch.c5112617aa52@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/18] python3Packages.firedrake-rtree: init at 2026.3.0
+Date: Tue, 22 Dec 2026 14:24:23 +0000
+Message-ID: <605994.patch.6019f26199c5@nixpkgs.nixlore.dev>
 In-Reply-To: <605994@nixpkgs.nixlore.dev>
 References: <605994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/c5112617aa52843ebcd92bc6b00d73508d4cfdb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/6019f26199c5a728fda19728ff84a376d12db7dd
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drop the fenics-ufl relaxation, add the new test dependencies, and use a
-consistent mpi4py build input.
+Homepage: https://github.com/firedrakeproject/firedrake-rtree
 ---
- .../python-modules/fenics-dolfinx/default.nix        | 12 +++++++-----
- pkgs/top-level/python-packages.nix                   |  4 +++-
- 2 files changed, 10 insertions(+), 6 deletions(-)
+ .../firedrake-rtree/default.nix               | 66 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/development/python-modules/firedrake-rtree/default.nix
 
-diff --git a/pkgs/development/python-modules/fenics-dolfinx/default.nix b/pkgs/development/python-modules/fenics-dolfinx/default.nix
-index 9788809e6039..c193f98eb6ef 100644
---- a/pkgs/development/python-modules/fenics-dolfinx/default.nix
-+++ b/pkgs/development/python-modules/fenics-dolfinx/default.nix
-@@ -30,6 +30,8 @@
-   # nativeCheckInputs
-   scipy,
-   matplotlib,
-+  networkx,
-+  packaging,
-   pytestCheckHook,
-   writableTmpDirAsHomeHook,
-   mpiCheckPhaseHook,
-@@ -51,6 +53,7 @@ let
-       dolfinx = final.callPackage dolfinx.override { inherit withParmetis; };
-     }
-   );
-+  mpi4py' = mpi4py.override { inherit (fenicsPackages) mpi; };
- in
- buildPythonPackage (finalAttrs: {
-   inherit (dolfinx)
-@@ -60,10 +63,6 @@ buildPythonPackage (finalAttrs: {
-   pname = "fenics-dolfinx";
-   pyproject = true;
- 
--  pythonRelaxDeps = [
--    "fenics-ufl"
--  ];
--
-   preConfigure = ''
-     cd python
-   '';
-@@ -73,6 +72,7 @@ buildPythonPackage (finalAttrs: {
-   build-system = [
-     scikit-build-core
-     nanobind
-+    mpi4py'
-   ];
- 
-   nativeBuildInputs = [
-@@ -96,12 +96,14 @@ buildPythonPackage (finalAttrs: {
-     fenicsPackages.slepc
-     fenicsPackages.adios2
-     fenicsPackages.kahip
--    (mpi4py.override { inherit (fenicsPackages) mpi; })
-+    mpi4py'
-   ];
- 
-   nativeCheckInputs = [
-     scipy
-     matplotlib
-+    networkx
-+    packaging
-     pytestCheckHook
-     writableTmpDirAsHomeHook
-     mpiCheckPhaseHook
+diff --git a/pkgs/development/python-modules/firedrake-rtree/default.nix b/pkgs/development/python-modules/firedrake-rtree/default.nix
+new file mode 100644
+index 000000000000..0606ebd5254a
+--- /dev/null
++++ b/pkgs/development/python-modules/firedrake-rtree/default.nix
+@@ -0,0 +1,66 @@
++{
++  lib,
++  stdenv,
++  buildPythonPackage,
++  fetchFromGitHub,
++  cargo,
++  rustc,
++  rustPlatform,
++  cffi,
++  libiconv,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "firedrake-rtree";
++  version = "2026.3.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "firedrakeproject";
++    repo = "firedrake-rtree";
++    tag = finalAttrs.version;
++    hash = "sha256-kJHErl+hx4hSJ0RiEsp+7DU8WdaSNyPoHUfeMExUCTE=";
++  };
++
++  # Avoid top-level site-packages collisions with LICENSE and README.md
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail 'format = ["sdist", "wheel"]' 'format = ["sdist"]'
++  '';
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-cnYHSiB3mNWPm/+ASlU2Htz9g3YT1INM3ecjyjo1E8s=";
++  };
++
++  nativeBuildInputs = [
++    cargo
++    rustc
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
++  ];
++
++  build-system = [
++    cffi
++  ];
++
++  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
++    libiconv
++  ];
++
++  dependencies = [
++    cffi
++  ];
++
++  pythonImportsCheck = [
++    "firedrake_rtree"
++  ];
++
++  meta = {
++    description = "C API for spatial indexing using interval trees and R-trees";
++    homepage = "https://github.com/firedrakeproject/firedrake-rtree";
++    changelog = "https://github.com/firedrakeproject/firedrake-rtree/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ qbisi ];
++  };
++})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 49e48d52ec3d..9b62972429ad 100644
+index 9b62972429ad..fba1161ee14a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6219,7 +6219,9 @@ self: super: with self; {
-     inherit (pkgs) fenics-basix;
-   };
+@@ -6321,6 +6321,8 @@ self: super: with self; {
  
--  fenics-dolfinx = callPackage ../development/python-modules/fenics-dolfinx { };
-+  fenics-dolfinx = callPackage ../development/python-modules/fenics-dolfinx {
-+    dolfinx = pkgs.fenics-dolfinx;
-+  };
+   firedrake-fiat = callPackage ../development/python-modules/firedrake-fiat { };
  
-   fenics-ffcx = callPackage ../development/python-modules/fenics-ffcx {
-     inherit (pkgs) fenics-ffcx;
++  firedrake-rtree = callPackage ../development/python-modules/firedrake-rtree { };
++
+   firedrake-ufl = callPackage ../development/python-modules/firedrake-ufl { };
+ 
+   fireflyalgorithm = callPackage ../development/python-modules/fireflyalgorithm { };
