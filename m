@@ -1,52 +1,33 @@
-From: "flyingpeakock" <flyingpeakock@users.noreply.github.com>
+From: "RamReso" <RamReso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/stash: allow running without authentication
-Date: Tue, 22 Dec 2026 21:13:17 +0000
-Message-ID: <606145@nixpkgs.nixlore.dev>
+Subject: Deprecate kotlin-language-server
+Date: Tue, 22 Dec 2026 21:22:48 +0000
+Message-ID: <606149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606145
-X-GitHub-Login: flyingpeakock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606149
+X-GitHub-Login: RamReso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222211317.PpmaXrtoHu7flKj658gnH9VeesjdZIxF-_DPxCL9wtQ@z>
 
-Allow configuring stash without authentication. This is useful for people running stash on local networks or for people who run it behind an authentication service such as authentik.
+### Nixpkgs version
 
-## Things done
+- Stable (26.11)
+- Unstable (27.05)
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+### Problem Description
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+The [kotlin-language-server](https://github.com/fwcd/kotlin-language-server) project is now considered deprecated upstream. Its README states:
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+> There is now an [official language server](https://github.com/Kotlin/kotlin-lsp), so this project can be considered deprecated.
+
+A PR adding the official Kotlin LSP to nixpkgs is already open: #587729
+
+I propose deprecating the `kotlin-language-server` package in nixpkgs and pointing users to the new package once that PR has been merged.
+
+### Notify maintainers
+
+@vtuan10
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606145
-base-commit: 84add3b9cd2aa5531c8ad5a63d36c02bfc49f45a
+GitHub: https://github.com/NixOS/nixpkgs/issues/606149
