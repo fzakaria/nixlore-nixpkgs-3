@@ -9,7 +9,7 @@ X-GitHub-Login: ismell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222233445.FwJ2IsLvfmxL4Z5BGudQd1XpgSBtVkOD6Kv2Rk4RCps@z>
+Message-ID: <20261222233445.tklNXtk_-yoV3sVs-vxwoSlDcLWielKauEJ5RFih374@z>
 
 Fixes #291223
 
@@ -80,7 +80,7 @@ AI assistance: developed with Antigravity (Neon), reviewed and tested on real ha
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
