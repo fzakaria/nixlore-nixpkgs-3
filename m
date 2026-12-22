@@ -1,30 +1,54 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] music-assistant: ignore yet another timing sensitive test
-Date: Wed, 23 Dec 2026 21:52:58 +0000
-Message-ID: <606664.patch.a7d216f42373@nixpkgs.nixlore.dev>
-In-Reply-To: <606664@nixpkgs.nixlore.dev>
-References: <606664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] homebox: modify nuxt to enable reproducible builds
+Date: Tue, 22 Dec 2026 19:39:00 +0000
+Message-ID: <606089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606664/commits/a7d216f42373a0388b7a20355db96dd59d0e48bd
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606089
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222193900.F7-sMIsOce4jOpk2I3Xui2iQ2PbXW8eTahSK1ZVGEO4@z>
+
+Fixes #605793
+
+Assisted-By: GitHub Copilot:gpt-6.2-astra
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/mu/music-assistant/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/mu/music-assistant/package.nix b/pkgs/by-name/mu/music-assistant/package.nix
-index 2c02d938359b..11a6527c3b50 100644
---- a/pkgs/by-name/mu/music-assistant/package.nix
-+++ b/pkgs/by-name/mu/music-assistant/package.nix
-@@ -329,6 +329,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
-     "tests/controllers/players/test_attach_detach.py::test_remove_unavailable_is_refused_while_the_providers_find_their_devices"
-     "tests/controllers/players/test_identity.py::test_protocol_is_found_by_its_id_also_when_that_is_a_legacy_id"
-     "tests/controllers/players/test_player_controller.py::TestReleaseWaitForPlayMedia::test_plays_as_soon_as_the_player_reports_its_leave"
-+    "tests/controllers/players/test_player_controller_announcements.py::TestAnnouncementInPlace::test_a_group_command_and_an_announcement_in_place_do_not_lock_each_other_out"
-     "tests/controllers/players/test_player_controller_lifecycle.py::TestGroupMemberships::test_detached_player_keeps_its_place_in_a_group"
-     "tests/controllers/players/test_player_grouping.py::TestGroupAndMemberLockOrder::test_an_announcement_and_a_group_command_do_not_lock_each_other_out"
-     "tests/controllers/players/test_protocol_linking.py::test_restored_player_is_recognised_by_what_its_protocols_reported"
+GitHub: https://github.com/NixOS/nixpkgs/pull/606089
+base-commit: bb8eeedfa46bed92a58e5a909d8051ceca71bfb9
