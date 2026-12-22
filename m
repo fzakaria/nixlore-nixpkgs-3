@@ -1,49 +1,44 @@
-From: "Letgamer" <alexstephan005@protonmail.com>
+From: "payaops" <payaops@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxslt: remove optional cryptoSupport libgcrypt option
-Date: Fri, 18 Dec 2026 15:51:11 +0000
-Message-ID: <604264.patch.f2503a359af5@nixpkgs.nixlore.dev>
-In-Reply-To: <604264@nixpkgs.nixlore.dev>
-References: <604264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dictator: init at 5055
+Date: Tue, 22 Dec 2026 07:30:43 +0000
+Message-ID: <605890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604264/commits/f2503a359af545dce0eddb2b0e86b7acb3118b7c
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605890
+X-GitHub-Login: payaops
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222073043.fFWHYbYG2JI9K1wlF5MmU-DRSv04q97wWaTmpdPFPAg@z>
+
+it's telegram ai agent for macos and it runs in a linux vm
+
+a source build needs xcode 26 and the telegeam for macos repo telegram also checks the app's signature
+
+i connected to telegram added a model and got a reply
+
+Homepage: https://github.com/TelegramMessenger/Dictator
+
+Assisted-by: Claude Code (claude-opus-5-6), for the package and testing
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
 
 ---
- pkgs/by-name/li/libxslt/package.nix | 6 ------
- 1 file changed, 6 deletions(-)
-
-diff --git a/pkgs/by-name/li/libxslt/package.nix b/pkgs/by-name/li/libxslt/package.nix
-index 484a74d9b8b9..fbd5b0a732ba 100644
---- a/pkgs/by-name/li/libxslt/package.nix
-+++ b/pkgs/by-name/li/libxslt/package.nix
-@@ -10,8 +10,6 @@
-   gettext,
-   python3,
-   ncurses,
--  libgcrypt,
--  cryptoSupport ? false,
-   pythonSupport ? libxml2.pythonSupport,
-   gnome,
- }:
-@@ -123,9 +121,6 @@ stdenv.mkDerivation (finalAttrs: {
-     libxml2.py
-     python3
-     ncurses
--  ]
--  ++ lib.optionals cryptoSupport [
--    libgcrypt
-   ];
- 
-   propagatedBuildInputs = [
-@@ -134,7 +129,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   configureFlags = [
-     (lib.withFeature pythonSupport "python")
--    (lib.withFeature cryptoSupport "crypto")
-   ]
-   ++ lib.optionals pythonSupport [
-     "PYTHON=${python3.pythonOnBuildForHost.interpreter}"
+GitHub: https://github.com/NixOS/nixpkgs/pull/605890
+base-commit: 586c689e275448a0fe49299a480a32900f77a0a1
