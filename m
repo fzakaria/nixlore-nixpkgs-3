@@ -1,22 +1,27 @@
-From: "recutita" <recutita@users.noreply.github.com>
+From: "Kasifrasi" <Kasifrasi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llama-cpp: fix vulkan build with prefetch shaderc deps
-Date: Tue, 22 Dec 2026 02:08:53 +0000
-Message-ID: <605331.rc5010690854@nixpkgs.nixlore.dev>
-In-Reply-To: <605331.rc5001288035@nixpkgs.nixlore.dev>
-References: <605331@nixpkgs.nixlore.dev> <605331.rc5001288035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] readest: 0.12.20 -> 0.12.26
+Date: Tue, 22 Dec 2026 02:08:54 +0000
+Message-ID: <604890.c7933963709@nixpkgs.nixlore.dev>
+In-Reply-To: <604890@nixpkgs.nixlore.dev>
+References: <604890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605331#discussion_r5010690854
-X-GitHub-Login: recutita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604890#issuecomment-7933963709
+X-GitHub-Login: Kasifrasi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-> @@ -60,6 +60,40 @@ let
->    buildNumber = "13368";
->    buildCommit = "7b923e6";
->  
-> +  # Refs pinned in upstream ggml/src/ggml-vulkan/cmake/shaderc/sources.json
+## `nixpkgs-review` result
 
-It works, but doesn't seem to be what upstream intends. Details below.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 604890`
+Commit: `ac39dd1aa604a43b0f29e540094b081bd7aa6963`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- readest
