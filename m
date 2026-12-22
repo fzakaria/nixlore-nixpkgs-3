@@ -1,28 +1,19 @@
 From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.osxphotos: patch CVE-2026-151931
-Date: Tue, 22 Dec 2026 09:29:47 +0000
-Message-ID: <604467.c7945419337@nixpkgs.nixlore.dev>
+Date: Tue, 22 Dec 2026 09:29:49 +0000
+Message-ID: <604467.r6456956337@nixpkgs.nixlore.dev>
 In-Reply-To: <604467@nixpkgs.nixlore.dev>
 References: <604467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604467#issuecomment-7945419337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604467#pullrequestreview-6456956337
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 604467`
-Commit: `2d4a8be5142319f9d8b56534585695f435d1fd84`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- python313Packages.osxphotos
-- python314Packages.osxphotos
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>
