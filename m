@@ -1,54 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/71] ocamlPackages.hmap: enable structuredAttrs, use finalAttrs
-Date: Tue, 22 Dec 2026 14:04:25 +0000
-Message-ID: <605990.patch.bda608f59860@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/71] ocamlPackages.hol_light: enable structuredAttrs
+Date: Tue, 22 Dec 2026 14:04:26 +0000
+Message-ID: <605990.patch.aea7fb006e34@nixpkgs.nixlore.dev>
 In-Reply-To: <605990@nixpkgs.nixlore.dev>
 References: <605990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/bda608f5986006a30015384fd9eaa86c62f88180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/aea7fb006e3449d926b24a2dbb580c28c6a7c134
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/hmap/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/by-name/ho/hol_light/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/ocaml-modules/hmap/default.nix b/pkgs/development/ocaml-modules/hmap/default.nix
-index 68d2d522caa8..898201b18fb2 100644
---- a/pkgs/development/ocaml-modules/hmap/default.nix
-+++ b/pkgs/development/ocaml-modules/hmap/default.nix
-@@ -11,13 +11,13 @@
- let
-   minimumSupportedOcamlVersion = "4.02.0";
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "hmap";
-   version = "0.8.1";
--  name = "ocaml${ocaml.version}-${pname}-${version}";
-+  name = "ocaml${ocaml.version}-${finalAttrs.pname}-${finalAttrs.version}";
- 
-   src = fetchurl {
--    url = "https://erratique.ch/software/hmap/releases/${pname}-${version}.tbz";
-+    url = "https://erratique.ch/software/hmap/releases/hmap-${finalAttrs.version}.tbz";
-     hash = "sha256-agDbGxK29V4bJBnyBv37qmaeFLUcePisPP+gpYiXvoM=";
+diff --git a/pkgs/by-name/ho/hol_light/package.nix b/pkgs/by-name/ho/hol_light/package.nix
+index 8e998e9c9b12..9b78543cf5ab 100644
+--- a/pkgs/by-name/ho/hol_light/package.nix
++++ b/pkgs/by-name/ho/hol_light/package.nix
+@@ -131,6 +131,8 @@ stdenv.mkDerivation (finalAttrs: {
+     extraArgs = [ "--version-regex=Release-([\\d.]+)" ];
    };
- 
-@@ -39,6 +39,8 @@ stdenv.mkDerivation rec {
- 
-   checkPhase = "${topkg.run} test";
  
 +  __structuredAttrs = true;
 +
    meta = {
-     description = "Heterogeneous value maps for OCaml";
-     homepage = "https://erratique.ch/software/hmap";
-@@ -46,4 +48,4 @@ stdenv.mkDerivation rec {
-     maintainers = [ lib.maintainers.pmahoney ];
-     broken = !(lib.versionOlder minimumSupportedOcamlVersion ocaml.version);
-   };
--}
-+})
+     description = "Interactive theorem prover based on Higher-Order Logic";
+     homepage = "http://www.cl.cam.ac.uk/~jrh13/hol-light/";
