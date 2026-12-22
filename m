@@ -1,32 +1,101 @@
 From: "qbisicwate" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/27] python3Packages.firedrake-rtree: simplify wheel file exclusion
-Date: Tue, 22 Dec 2026 14:24:31 +0000
-Message-ID: <605994.patch.be2c9427eeff@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/27] basix: init at 0.12.0
+Date: Tue, 22 Dec 2026 14:24:32 +0000
+Message-ID: <605994.patch.34f0aca769f8@nixpkgs.nixlore.dev>
 In-Reply-To: <605994@nixpkgs.nixlore.dev>
 References: <605994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/be2c9427eeff9275c9b35cf7cd898a06bdf6de3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/34f0aca769f858477c95cfe3f1f8dac839cdf82b
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Build the C++ library from cpp/ so basix.pc and the CMake package are
+installed in lib/pkgconfig and lib/cmake.
 ---
- pkgs/development/python-modules/firedrake-rtree/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/by-name/ba/basix/package.nix | 74 +++++++++++++++++++++++++++++++
+ 1 file changed, 74 insertions(+)
+ create mode 100644 pkgs/by-name/ba/basix/package.nix
 
-diff --git a/pkgs/development/python-modules/firedrake-rtree/default.nix b/pkgs/development/python-modules/firedrake-rtree/default.nix
-index ce0f3474cf89..0606ebd5254a 100644
---- a/pkgs/development/python-modules/firedrake-rtree/default.nix
-+++ b/pkgs/development/python-modules/firedrake-rtree/default.nix
-@@ -25,8 +25,7 @@ buildPythonPackage (finalAttrs: {
-   # Avoid top-level site-packages collisions with LICENSE and README.md
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail '{ path = "LICENSE", format = ["sdist", "wheel"] }' '{ path = "LICENSE", format = ["sdist"] }' \
--      --replace-fail '{ path = "README.md", format = ["sdist", "wheel"] }' '{ path = "README.md", format = ["sdist"] }'
-+      --replace-fail 'format = ["sdist", "wheel"]' 'format = ["sdist"]'
-   '';
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
+diff --git a/pkgs/by-name/ba/basix/package.nix b/pkgs/by-name/ba/basix/package.nix
+new file mode 100644
+index 000000000000..ac3555728d83
+--- /dev/null
++++ b/pkgs/by-name/ba/basix/package.nix
+@@ -0,0 +1,74 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  blas,
++  lapack,
++  runCommand,
++  testers,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "basix";
++  version = "0.12.0";
++
++  src = fetchFromGitHub {
++    owner = "fenics";
++    repo = "basix";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Fu3XyoUllNIhI1ppgWgtyAk1k3JHYfxYOryjs9Xg6eg=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    blas
++    lapack
++  ];
++
++  cmakeDir = "../cpp";
++
++  cmakeFlags = [
++    # Prefer finding BLAS and LAPACK via pkg-config.
++    # Avoid using the Accelerate.framework from the Darwin SDK.
++    # Also, avoid mistaking BLAS for LAPACK.
++    (lib.cmakeBool "BLA_PREFER_PKGCONFIG" true)
++    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
++    (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
++  ];
++
++  passthru.tests = {
++    # Unlike hasPkgConfigModules, also resolve Requires via --exists and --cflags --libs.
++    pkg-config =
++      runCommand "${finalAttrs.pname}-pkg-config-test"
++        {
++          nativeBuildInputs = [ pkg-config ];
++          buildInputs = [ finalAttrs.finalPackage ];
++        }
++        ''
++          pkg-config --exists basix
++          pkg-config --cflags --libs basix
++          touch $out
++        '';
++    cmake-config = testers.hasCmakeConfigModules {
++      package = finalAttrs.finalPackage;
++    };
++  };
++
++  meta = {
++    homepage = "https://fenicsproject.org";
++    downloadPage = "https://github.com/fenics/basix";
++    description = "Finite element definition and tabulation runtime library";
++    changelog = "https://github.com/fenics/basix/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.unix;
++    pkgConfigModules = [ "basix" ];
++    cmakeConfigModules = [ "Basix" ];
++    maintainers = with lib.maintainers; [ qbisi ];
++  };
++})
