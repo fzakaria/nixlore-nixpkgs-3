@@ -1,22 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/avahi: add /run/avahi-daemon to ReadWritePaths=
-Date: Tue, 22 Dec 2026 11:22:17 +0000
-Message-ID: <602614.rc5016168213@nixpkgs.nixlore.dev>
-In-Reply-To: <602614.patch.4857abc1c946@nixpkgs.nixlore.dev>
-References: <602614@nixpkgs.nixlore.dev> <602614.patch.4857abc1c946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owncloud-client6: init at 6.0.3
+Date: Tue, 22 Dec 2026 11:22:25 +0000
+Message-ID: <605954.c7948783552@nixpkgs.nixlore.dev>
+In-Reply-To: <605954@nixpkgs.nixlore.dev>
+References: <605954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602614#discussion_r5016168213
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605954#issuecomment-7948783552
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/avahi-daemon.nix b/nixos/modules/services/networking/avahi-daemon.nix
-> @@ -581,6 +581,7 @@ in
->            Type = "dbus";
->            ExecStart = "${cfg.package}/sbin/avahi-daemon --syslog -f ${avahiDaemonConf} ${lib.optionalString cfg.debug "--debug"}";
->            ConfigurationDirectory = "avahi/services";
-> +          ReadWritePaths = [ "/run/avahi-daemon" ];
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Why not `RuntimeDirectory = "avahi-daemon"`?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8260
