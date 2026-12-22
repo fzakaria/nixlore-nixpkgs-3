@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] distrobox: 1.8.2.5 -> 1.8.2.6
-Date: Tue, 22 Dec 2026 19:09:26 +0000
-Message-ID: <606067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] distrobox: 1.8.2.5 -> 1.8.2.6
+Date: Tue, 22 Dec 2026 19:09:27 +0000
+Message-ID: <606067.patch.2fcc11527a96@nixpkgs.nixlore.dev>
+In-Reply-To: <606067@nixpkgs.nixlore.dev>
+References: <606067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606067/commits/2fcc11527a966a075f0bd1b2cadbb81a185b5383
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #595737.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2ace0e1e07a7bc4ab68cb3efd5cd6d77bcbab6ea)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606067
-base-commit: 67dda8544e126f622a1c6b0cf1722b6b218eaa93
+ pkgs/by-name/di/distrobox/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/di/distrobox/package.nix b/pkgs/by-name/di/distrobox/package.nix
+index 557dd02b0bcf..194f064deb24 100644
+--- a/pkgs/by-name/di/distrobox/package.nix
++++ b/pkgs/by-name/di/distrobox/package.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "distrobox";
+-  version = "1.8.2.5";
++  version = "1.8.2.6";
+ 
+   src = fetchFromGitHub {
+     owner = "89luca89";
+     repo = "distrobox";
+     tag = finalAttrs.version;
+-    hash = "sha256-sqMtB5THrspxkapB8eBfb9LNEnghE0UolivOvOEf7cs=";
++    hash = "sha256-T5XRRjay9wlTj4S2fpl2H/A7YWQukDLtMalwpu9LFBE=";
+   };
+ 
+   dontConfigure = true;
