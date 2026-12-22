@@ -1,27 +1,30 @@
-From: "assembledev" <assembledev@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde-thumbnailer-apk: init at 2.0
-Date: Tue, 22 Dec 2026 20:59:34 +0000
-Message-ID: <603413.rc5023839712@nixpkgs.nixlore.dev>
-In-Reply-To: <603413.patch.659952712d35@nixpkgs.nixlore.dev>
-References: <603413@nixpkgs.nixlore.dev> <603413.patch.659952712d35@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] tutanota-desktop: keep desktop integration working across updates
+Date: Tue, 22 Dec 2026 21:00:15 +0000
+Message-ID: <606078.c7967504427@nixpkgs.nixlore.dev>
+In-Reply-To: <606078@nixpkgs.nixlore.dev>
+References: <606078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603413#discussion_r5023839712
-X-GitHub-Login: assembledev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606078#issuecomment-7967504427
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kd/kde-thumbnailer-apk/package.nix b/pkgs/by-name/kd/kde-thumbnailer-apk/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  fetchFromGitHub,
-> +  kdePackages,
-> +  libzip,
-> +  shared-mime-info,
-> +  cmake,
-> +}:
-> +stdenv.mkDerivation rec {
-> +  name = "kde-thumbnailer-apk";
+@plarpoon wants to merge this PR.
 
-Should be `pname` to include version in the derivation name.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: plarpoon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: plarpoon is a maintainer of all touched packages on the release-26.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
