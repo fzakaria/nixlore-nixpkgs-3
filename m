@@ -1,35 +1,15 @@
-From: "Connor Grady" <connor.grady@gmail.com>
+From: "contrafiat" <contrafiat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/18] qui: skip the case-folding orphanscan test on darwin
-Date: Tue, 22 Dec 2026 17:26:34 +0000
-Message-ID: <606041.patch.58396e3250bc@nixpkgs.nixlore.dev>
-In-Reply-To: <606041@nixpkgs.nixlore.dev>
-References: <606041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] standardnotes: 3.195.13 -> 3.203.7, fix white screen and updateScript
+Date: Tue, 22 Dec 2026 17:26:41 +0000
+Message-ID: <596127.c7960758931@nixpkgs.nixlore.dev>
+In-Reply-To: <596127@nixpkgs.nixlore.dev>
+References: <596127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606041/commits/58396e3250bcfa285200a0af054325bb9098d4d9
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596127#issuecomment-7960758931
+X-GitHub-Login: contrafiat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenCode (Claude Opus 5.5)
-(cherry picked from commit 6292debe905713f19b236cd4d020109f21f0eebf)
----
- pkgs/by-name/qu/qui/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/by-name/qu/qui/package.nix b/pkgs/by-name/qu/qui/package.nix
-index 9a75ac104cff..b0e312e21539 100644
---- a/pkgs/by-name/qu/qui/package.nix
-+++ b/pkgs/by-name/qu/qui/package.nix
-@@ -52,6 +52,10 @@ buildGoModule (finalAttrs: {
-         "TestCapabilityTableMatchesCaptures"
-         "TestCategoryAndTagRulesMatchQBittorrent"
-         "TestStatusRuleMatchesQBittorrent"
-+      ]
-+      # Creates a symlink differing only in case, which fails on case-insensitive filesystems
-+      ++ lib.optionals stdenvNoCC.hostPlatform.isDarwin [
-+        "TestExecuteScan_KeepsFilesOfAPeerBehindASymlink/local,_peer_spells_the_scan_root_in_another_case"
-       ];
-     in
-     [ "-skip=^${lib.join "$|^" skippedTests}$" ];
+Related issue https://github.com/NixOS/nixpkgs/issues/278191
