@@ -1,39 +1,39 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/19] python3Packages.langchain-fireworks: 1.8.0 -> 1.8.3
-Date: Tue, 22 Dec 2026 23:11:29 +0000
-Message-ID: <606194.patch.5f727f3ebea5@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/19] python3Packages.langchain-groq: 1.2.0 -> 1.2.1
+Date: Tue, 22 Dec 2026 23:11:30 +0000
+Message-ID: <606194.patch.967b6fe9b3f7@nixpkgs.nixlore.dev>
 In-Reply-To: <606194@nixpkgs.nixlore.dev>
 References: <606194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194/commits/5f727f3ebea5f984884c0fdd35a55876a242e0d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194/commits/967b6fe9b3f762997b203c2e1cea9a965aa02afa
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/langchain-fireworks/default.nix            | 4 ++--
+ pkgs/development/python-modules/langchain-groq/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-fireworks/default.nix b/pkgs/development/python-modules/langchain-fireworks/default.nix
-index 11249a9b0422..c7067574c2d6 100644
---- a/pkgs/development/python-modules/langchain-fireworks/default.nix
-+++ b/pkgs/development/python-modules/langchain-fireworks/default.nix
-@@ -24,14 +24,14 @@
+diff --git a/pkgs/development/python-modules/langchain-groq/default.nix b/pkgs/development/python-modules/langchain-groq/default.nix
+index fab21dffc100..121c5ef4739a 100644
+--- a/pkgs/development/python-modules/langchain-groq/default.nix
++++ b/pkgs/development/python-modules/langchain-groq/default.nix
+@@ -20,14 +20,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "langchain-fireworks";
--  version = "1.8.0";
-+  version = "1.8.3";
+   pname = "langchain-groq";
+-  version = "1.2.0";
++  version = "1.2.1";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
      repo = "langchain";
-     tag = "langchain-fireworks==${finalAttrs.version}";
--    hash = "sha256-HdvLQHazyvh9E0EGnX6GPAVFTiW6FDpsRQO7fTqc3ZE=";
-+    hash = "sha256-jIEPYZmj0uHlcI05m7XhXaMgnQa9AJtza29hK29zmqU=";
+     tag = "langchain-groq==${finalAttrs.version}";
+-    hash = "sha256-X975QCjzxa8yaAkSdFEOoHJsUHHa46aif1hMYIO3Ub0=";
++    hash = "sha256-9pFtmSgEEuFDe1BQB8/5Hg61cobsMiHNYGSh7xhhRVo=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/libs/partners/fireworks";
+   sourceRoot = "${finalAttrs.src.name}/libs/partners/groq";
