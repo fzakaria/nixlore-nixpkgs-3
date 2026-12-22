@@ -1,116 +1,30 @@
-From: "Andreas Hartmann" <hartan@7x.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv: Use extra make flags when dry-running targets
-Date: Tue, 22 Dec 2026 07:02:41 +0000
-Message-ID: <605879.patch.df3c384d1171@nixpkgs.nixlore.dev>
-In-Reply-To: <605879@nixpkgs.nixlore.dev>
-References: <605879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins.jump-to-char: 0-unstable-2026-09-01 -> 0-unstable-2026-12-19
+Date: Tue, 22 Dec 2026 07:04:12 +0000
+Message-ID: <605399.c7940643597@nixpkgs.nixlore.dev>
+In-Reply-To: <605399@nixpkgs.nixlore.dev>
+References: <605399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605879/commits/df3c384d117146d7877601be0c265e84f426d590
-X-GitHub-Login: har7an
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605399#issuecomment-7940643597
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Extra flags may actually be necessary for successfully running `make` in
-the first place. In a situation where the Makefile cannot execute
-without specific flags, automatic target detection for `check` and
-`installCheck` phases previously failed unconditionally. Since target
-probes are run silently, the user never got notified of this problem.
-This change ensures that `make` is always run the same, with all flags,
-regardless of where in the build process it's called. This should avoid
-surprises on the users end.
----
- pkgs/stdenv/generic/setup.sh | 51 ++++++++++++++++++------------------
- 1 file changed, 25 insertions(+), 26 deletions(-)
+@XYenon wants to merge this PR.
 
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index eed3f63d6144..34e9a08b8b23 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -1541,11 +1541,19 @@ checkPhase() {
-         return
-     fi
- 
-+    # Old bash empty array hack
-+    # shellcheck disable=SC2086
-+    local flagsArray=(
-+        ${enableParallelChecking:+-j${NIX_BUILD_CORES}}
-+        SHELL="$SHELL"
-+    )
-+
-+    concatTo flagsArray makeFlags makeFlagsArray checkFlags=VERBOSE=y checkFlagsArray
-+
-     if [[ -z "${checkTarget:-}" ]]; then
--        #TODO(@oxij): should flagsArray influence make -n?
--        if make -n ${makefile:+-f $makefile} check >/dev/null 2>&1; then
-+        if make -n ${makefile:+-f $makefile} "${flagsArray[@]}" check >/dev/null 2>&1; then
-             checkTarget="check"
--        elif make -n ${makefile:+-f $makefile} test >/dev/null 2>&1; then
-+        elif make -n ${makefile:+-f $makefile} "${flagsArray[@]}" test >/dev/null 2>&1; then
-             checkTarget="test"
-         fi
-     fi
-@@ -1553,20 +1561,12 @@ checkPhase() {
-     if [[ -z "${checkTarget:-}" ]]; then
-         echo "no check/test target in ${makefile:-Makefile}, doing nothing"
-     else
--        # Old bash empty array hack
--        # shellcheck disable=SC2086
--        local flagsArray=(
--            ${enableParallelChecking:+-j${NIX_BUILD_CORES}}
--            SHELL="$SHELL"
--        )
--
--        concatTo flagsArray makeFlags makeFlagsArray checkFlags=VERBOSE=y checkFlagsArray checkTarget
--
-+        concatTo flagsArray checkTarget
-         echoCmd 'check flags' "${flagsArray[@]}"
-         make ${makefile:+-f $makefile} "${flagsArray[@]}"
- 
--        unset flagsArray
-     fi
-+    unset flagsArray
- 
-     runHook postCheck
- }
-@@ -1662,27 +1662,26 @@ fixupPhase() {
- installCheckPhase() {
-     runHook preInstallCheck
- 
-+    # Old bash empty array hack
-+    # shellcheck disable=SC2086
-+    local flagsArray=(
-+        ${enableParallelChecking:+-j${NIX_BUILD_CORES}}
-+        SHELL="$SHELL"
-+    )
-+
-+    concatTo flagsArray makeFlags makeFlagsArray \
-+      installCheckFlags installCheckFlagsArray installCheckTarget=installcheck
-+
-     if [[ -z "${foundMakefile:-}" ]]; then
-         echo "no Makefile or custom installCheckPhase, doing nothing"
--    #TODO(@oxij): should flagsArray influence make -n?
-     elif [[ -z "${installCheckTarget:-}" ]] \
--       && ! make -n ${makefile:+-f $makefile} "${installCheckTarget:-installcheck}" >/dev/null 2>&1; then
-+       && ! make -n ${makefile:+-f $makefile} "${flagsArray[@]}" >/dev/null 2>&1; then
-         echo "no installcheck target in ${makefile:-Makefile}, doing nothing"
-     else
--        # Old bash empty array hack
--        # shellcheck disable=SC2086
--        local flagsArray=(
--            ${enableParallelChecking:+-j${NIX_BUILD_CORES}}
--            SHELL="$SHELL"
--        )
--
--        concatTo flagsArray makeFlags makeFlagsArray \
--          installCheckFlags installCheckFlagsArray installCheckTarget=installcheck
--
-         echoCmd 'installcheck flags' "${flagsArray[@]}"
-         make ${makefile:+-f $makefile} "${flagsArray[@]}"
--        unset flagsArray
-     fi
-+    unset flagsArray
- 
-     runHook postInstallCheck
- }
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: XYenon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: XYenon is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
