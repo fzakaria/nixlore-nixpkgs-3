@@ -1,21 +1,26 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] qt6: fix cross for most modules
-Date: Mon, 21 Dec 2026 19:23:36 +0000
-Message-ID: <550761.c7923806522@nixpkgs.nixlore.dev>
-In-Reply-To: <550761@nixpkgs.nixlore.dev>
-References: <550761@nixpkgs.nixlore.dev>
+Date: Tue, 22 Dec 2026 14:42:36 +0000
+Message-ID: <550761.rc5018899220@nixpkgs.nixlore.dev>
+In-Reply-To: <550761.patch.14056b452253@nixpkgs.nixlore.dev>
+References: <550761@nixpkgs.nixlore.dev> <550761.patch.14056b452253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#issuecomment-7923806522
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#discussion_r5018899220
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221192336.85hZyoRe7aZ2ilUrvck4vL7sFHFDOlD8KXwLAaRuUbw@z>
+Message-ID: <20261222144236.c4J9jNoYXtWyhSG8cudKn21YCRlQER9h3V9I_F6VvSE@z>
 
-I pushed some work I did with an AI. 13 commits are left from @SFrijters' work, and:
+> diff --git a/pkgs/development/libraries/qt-6/qtModule.nix b/pkgs/development/libraries/qt-6/qtModule.nix
+> @@ -69,6 +117,14 @@ stdenv.mkDerivation (
+>      dontWrapQtApps = args.dontWrapQtApps or true;
+>  
+>      __structuredAttrs = true;
+> +
+> +    # Tell everything built against this module where to find the CMake packages
+> +    # of its build tools, see the hook for details.
+> +    setupHook = ./hooks/qt-cmake-tools-hook.sh;
 
-- 1 large commit that sets build flags automatically via hooks and a few changes to `qtModule`,
-- 2 smaller commits that fixes cross specific issues in `qttranslations` and `qtwebengine`.
-
-I haven't found yet the time to test it, but it is ready for review.
+It might be nicer to use `replaceVars` explicitly instead of putting stuff into `env` to make the automagical substitution happen?
