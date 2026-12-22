@@ -1,52 +1,53 @@
-From: "luuumine" <luuumine@users.noreply.github.com>
+From: "Romain Delhommais" <romain@delhommais.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wealthfolio-server: 3.13.1 -> 3.14.0
-Date: Tue, 22 Dec 2026 20:06:43 +0000
-Message-ID: <606101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wealthfolio-server: 3.13.1 -> 3.14.1
+Date: Tue, 22 Dec 2026 20:06:44 +0000
+Message-ID: <606101.patch.958f6e038082@nixpkgs.nixlore.dev>
+In-Reply-To: <606101@nixpkgs.nixlore.dev>
+References: <606101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606101/commits/958f6e03808238cb7bc88941f8168dde35cb8881
 X-GitHub-Login: luuumine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222200643.S4Ir3Fy9mpMSh1bBC5fPTFEEN-ZMWDKX60-yJetihgQ@z>
-
-https://github.com/wealthfolio/wealthfolio/releases/tag/v3.14.0
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606101
-base-commit: 51029c6dd963c3a824d770ccc799c4f6f894730b
+ pkgs/by-name/we/wealthfolio-server/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/we/wealthfolio-server/package.nix b/pkgs/by-name/we/wealthfolio-server/package.nix
+index 4a5945ddce9b..903cb8564c87 100644
+--- a/pkgs/by-name/we/wealthfolio-server/package.nix
++++ b/pkgs/by-name/we/wealthfolio-server/package.nix
+@@ -34,7 +34,7 @@ rustPlatform.buildRustPackage (
+ 
+         pnpm = pnpm_10;
+         fetcherVersion = 3;
+-        hash = "sha256-KDddB7WojUt9ECAqYoOjYBiPItRQZZ4u7utLD729AXk=";
++        hash = "sha256-4A/g8k/rSw1luT1Itz0GQCJOZzFZsX7wp38cfOSZ3hg=";
+       };
+ 
+       nativeBuildInputs = [
+@@ -60,18 +60,18 @@ rustPlatform.buildRustPackage (
+     __structuredAttrs = true;
+ 
+     pname = "wealthfolio-server";
+-    version = "3.13.1";
++    version = "3.14.1";
+ 
+     src = fetchFromGitHub {
+       owner = "wealthfolio";
+       repo = "wealthfolio";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-GqtobbhoBJjvD4UNiY75QlkaLf3HNZzGQqtqsbacOuo=";
++      hash = "sha256-INPVJxQyPSxJOwSoksgbrv4NTLXHYwyFByaUIrNO39w=";
+     };
+ 
+     cargoRoot = ".";
+     buildAndTestSubdir = "apps/server";
+-    cargoHash = "sha256-7dX4ObWiFACy22+4N8kz6vgo/XyM3fyiV3trYLThv9E=";
++    cargoHash = "sha256-ZQQbYb4FfBBSaI5V+lT4IXZR53+OX2rucvw4/1p/5sM=";
+ 
+     env = {
+       OPENSSL_NO_VENDOR = 1;
