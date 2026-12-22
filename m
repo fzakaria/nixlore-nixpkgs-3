@@ -1,15 +1,29 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imposm: 0.14.2 -> 0.15.0
-Date: Tue, 22 Dec 2026 16:50:48 +0000
-Message-ID: <606030.patch.c08f28e28295@nixpkgs.nixlore.dev>
-In-Reply-To: <606030@nixpkgs.nixlore.dev>
-References: <606030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] moonfin: init at 3.2.0
+Date: Tue, 22 Dec 2026 16:51:08 +0000
+Message-ID: <579675.rc5020700409@nixpkgs.nixlore.dev>
+In-Reply-To: <579675.patch.206a002e1fd3@nixpkgs.nixlore.dev>
+References: <579675@nixpkgs.nixlore.dev> <579675.patch.206a002e1fd3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606030/commits/c08f28e282957290c08827d51a219ccd7a5776f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579675#discussion_r5020700409
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c08f28e282957290c08827d51a219ccd7a5776f5 is not available, so this message has no patch.]
+> diff --git a/pkgs/by-name/mo/moonfin/package.nix b/pkgs/by-name/mo/moonfin/package.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +      }
+> +    ];
+> +  };
+> +
+> +  meta = {
+> +    description = "Jellyfin & Emby media client";
+> +    homepage = "https://github.com/Moonfin-Client/Moonfin-Core";
+> +    changelog = "https://github.com/Moonfin-Client/Moonfin-Core/releases/tag/${finalAttrs.version}";
+
+```suggestion
+    changelog = "https://github.com/Moonfin-Client/Moonfin-Core/releases/tag/${finalAttrs.src.tag}";
+```
