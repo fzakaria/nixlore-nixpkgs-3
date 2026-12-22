@@ -1,26 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/initrd: add `boot.initrd.credentials`
-Date: Tue, 22 Dec 2026 19:14:06 +0000
-Message-ID: <603760.r6466807708@nixpkgs.nixlore.dev>
-In-Reply-To: <603760@nixpkgs.nixlore.dev>
-References: <603760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.loopy: fix compatibility with islpy 2026.2
+Date: Tue, 22 Dec 2026 19:14:19 +0000
+Message-ID: <605993.r6466810994@nixpkgs.nixlore.dev>
+In-Reply-To: <605993@nixpkgs.nixlore.dev>
+References: <605993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603760#pullrequestreview-6466807708
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605993#pullrequestreview-6466810994
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Second pass, a couple of minor items. The most important thing I notice is that users 
-with:
-```
-boot.initrd.secrets."/etc/cryptroot.key" = /path/key;
-boot.initrd.network.ssh.enable = true;
-```
-
-will start getting errors.
-
-This may be acceptable in terms of risks, not sure yet, I will think more for the third pass.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
