@@ -1,49 +1,33 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.mypy-boto3-*: updates
-Date: Tue, 22 Dec 2026 16:43:00 +0000
-Message-ID: <606026@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.mypy-boto3-omics: 1.45.0 -> 1.45.6
+Date: Tue, 22 Dec 2026 16:43:01 +0000
+Message-ID: <606026.patch.a1cdfb5109c7@nixpkgs.nixlore.dev>
+In-Reply-To: <606026@nixpkgs.nixlore.dev>
+References: <606026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606026/commits/a1cdfb5109c74894e6f9ae4ccb7a7c63f3ab3cb4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606026
-base-commit: 4b1c500839727ab60e8eb2f1f1385d65be15fb0e
+ pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
+index 4133b1b74e66..5b7c9481d70b 100644
+--- a/pkgs/development/python-modules/mypy-boto3/default.nix
++++ b/pkgs/development/python-modules/mypy-boto3/default.nix
+@@ -962,8 +962,8 @@ in
+       "sha256-dnLcsqZNOJ3veadvH3B9WRZkLu4Q9ARlpBIov0YLP/c=";
+ 
+   mypy-boto3-omics =
+-    buildMypyBoto3Package "omics" "1.45.0"
+-      "sha256-8UvXjdaliKxKTB3iSNHLFTB6gpe9QRwdHcpT3DtfGhE=";
++    buildMypyBoto3Package "omics" "1.45.6"
++      "sha256-Na5sWe7hZR+PRw0RbbuBNAp7ejfL1I+hRyMUuS2PgeA=";
+ 
+   mypy-boto3-opensearch =
+     buildMypyBoto3Package "opensearch" "1.45.0"
