@@ -1,40 +1,52 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.qtile-extras: 0.37.1 -> 0.38.0
-Date: Tue, 22 Dec 2026 13:10:51 +0000
-Message-ID: <605981.patch.ba23591f5df5@nixpkgs.nixlore.dev>
-In-Reply-To: <605981@nixpkgs.nixlore.dev>
-References: <605981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.qtile: 0.37.1 -> 0.38.0
+Date: Tue, 22 Dec 2026 13:10:48 +0000
+Message-ID: <605981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605981/commits/ba23591f5df555070d2c65f29d270dc83e2fdb8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605981
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222131048.8fmSMij8oIrwRwDD6AbIU6nQisNyA05TJeqLbfbAZOY@z>
+
+## Things done
+
+changelog: https://github.com/qtile/qtile/blob/02a722cea8e8fbbb34ac646618c08f934f19768d/CHANGELOG#L5
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/development/python-modules/qtile-extras/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/qtile-extras/default.nix b/pkgs/development/python-modules/qtile-extras/default.nix
-index 7e430dd8d4d1..1248eb1e9dc0 100644
---- a/pkgs/development/python-modules/qtile-extras/default.nix
-+++ b/pkgs/development/python-modules/qtile-extras/default.nix
-@@ -23,7 +23,7 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "qtile-extras";
--  version = "0.37.1";
-+  version = "0.38.0";
-   # nixpkgs-update: no auto update
-   # should be updated alongside with `qtile`
-   pyproject = true;
-@@ -32,7 +32,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "elParaguayo";
-     repo = "qtile-extras";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-sR/+Nmd/reMSi2Cu3WBKgsBsTmNiNWsFsEhap2YHqF4=";
-+    hash = "sha256-C8abY8yz0TJfPvcecnf5UHVVmkqDc8oY24kn5KbcojQ=";
-   };
- 
-   build-system = [ setuptools-scm ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/605981
+base-commit: d0d7a259a60284172b25ca1c44cfe32c8f2adf9d
