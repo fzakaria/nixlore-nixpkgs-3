@@ -1,88 +1,54 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.repl-session: 0.2.0 -> 0.3.1
-Date: Tue, 22 Dec 2026 00:07:51 +0000
-Message-ID: <605776.patch.766f63cc888c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] entangled: 2.4.3 -> 2.10.0
+Date: Tue, 22 Dec 2026 00:07:52 +0000
+Message-ID: <605776.patch.78e0aef47299@nixpkgs.nixlore.dev>
 In-Reply-To: <605776@nixpkgs.nixlore.dev>
 References: <605776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605776/commits/766f63cc888c15445a4b5e503cf167db3b951934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605776/commits/78e0aef4729962da6f4e7ced608d30da4a16820f
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/entangled/repl-session/releases/tag/v0.3.1
+Changelog: https://github.com/entangled/entangled.py/releases/tag/v2.10.0
 Assisted-by: Antigravity (Gemini Neon)
 ---
- .../python-modules/repl-session/default.nix   | 28 ++++++++++++++-----
- 1 file changed, 21 insertions(+), 7 deletions(-)
+ pkgs/by-name/en/entangled/package.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/repl-session/default.nix b/pkgs/development/python-modules/repl-session/default.nix
-index 1d570ec3c5fd..25f3e1bb2b2b 100644
---- a/pkgs/development/python-modules/repl-session/default.nix
-+++ b/pkgs/development/python-modules/repl-session/default.nix
-@@ -3,42 +3,56 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   setuptools,
--  argh,
-+  click,
-   msgspec,
-   pexpect,
-+  pyyaml,
-+  jupyter-client,
-+  pytestCheckHook,
-+  ipykernel,
- }:
+diff --git a/pkgs/by-name/en/entangled/package.nix b/pkgs/by-name/en/entangled/package.nix
+index a8d59f8c1e61..1eaf1d1f6ec7 100644
+--- a/pkgs/by-name/en/entangled/package.nix
++++ b/pkgs/by-name/en/entangled/package.nix
+@@ -7,14 +7,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "repl-session";
--  version = "0.2.0";
-+  version = "0.3.1";
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "entangled";
+-  version = "2.4.3";
++  version = "2.10.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "entangled";
-     repo = "repl-session";
+     repo = "entangled.py";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-U3BiPyspDG0cSo6/3PvZ7++FNObWYVj/BHoT+f7CNXg=";
-+    hash = "sha256-8Uz2hj/WcMQYKGYk/UobiMVwG4TPPWlp9PsavTRA5Bs=";
+-    hash = "sha256-ORUjjoxHRseupuB7K/BO8xBEgn3hTbkGuUp2VTP6PLs=";
++    hash = "sha256-6dp6I2oEG52u0AeDaaZrmxxnLHm5BqMs1r/6dowUnDU=";
    };
  
-   build-system = [ setuptools ];
- 
-   dependencies = [
--    argh
-+    click
-     msgspec
-     pexpect
-+    pyyaml
+   build-system = [ python3Packages.hatchling ];
+@@ -41,12 +41,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     git
    ];
  
-+  optional-dependencies = {
-+    jupyter = [ jupyter-client ];
-+  };
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    ipykernel
-+  ]
-+  ++ finalAttrs.passthru.optional-dependencies.jupyter;
-+
-   pythonImportsCheck = [
-     "repl_session"
-   ];
- 
--  # upstream has no tests
--  doCheck = false;
+-  pythonRelaxDeps = [
+-    "filelock"
+-    "rich"
+-    "tomlkit"
+-  ];
 -
    meta = {
-     description = "Runs a session with a Read-Eval-Print-Loop (REPL)";
-     homepage = "https://github.com/entangled/repl-session";
-+    changelog = "https://github.com/entangled/repl-session/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ mjm ];
-+    mainProgram = "repl-session";
-   };
- })
+     description = "Python port of Entangled";
+     homepage = "https://github.com/entangled/entangled.py";
