@@ -1,187 +1,52 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python310Packages.torch-geometric: init at 2.3.1
-Date: Sat, 02 Sep 2023 03:42:05 +0000
-Message-ID: <252880.patch.4e984631c890@nixpkgs.nixlore.dev>
-In-Reply-To: <252880@nixpkgs.nixlore.dev>
-References: <252880@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cmake: reserve space for Swift install names on Darwin
+Date: Tue, 22 Dec 2026 17:22:58 +0000
+Message-ID: <606039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252880/commits/4e984631c890336f7d7523f8368aa37889a5c679
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606039
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20230902034205.7uel4EJO8Nyi30bwtbW6gmE4uPOu87Ww9b1i0PKfHf0@z>
+Message-ID: <20261222172258.cdGHr0_-vgxWQwgkIo0AkC-SK527UBjGBzw-fFolObM@z>
+
+https://gitlab.kitware.com/cmake/cmake/-/merge_requests/13070
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../torch-geometric/default.nix               | 147 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 149 insertions(+)
- create mode 100644 pkgs/development/python-modules/torch-geometric/default.nix
-
-diff --git a/pkgs/development/python-modules/torch-geometric/default.nix b/pkgs/development/python-modules/torch-geometric/default.nix
-new file mode 100644
-index 000000000000..5bb0c91e700b
---- /dev/null
-+++ b/pkgs/development/python-modules/torch-geometric/default.nix
-@@ -0,0 +1,147 @@
-+{ lib
-+, stdenv
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pythonOlder
-+, pytestCheckHook
-+, util-linux
-+, setuptools
-+, ase
-+, graphviz
-+, h5py
-+, huggingface-hub
-+, hydra-core
-+, jinja2
-+, matplotlib
-+, networkx
-+, numba
-+, numpy
-+, opt-einsum
-+, pandas
-+, pgmpy
-+, protobuf
-+, psutil
-+, pyparsing
-+, pytorch-lightning
-+, rdflib
-+, requests
-+, scikit-image
-+, scikit-learn
-+, scipy
-+, statsmodels
-+, sympy
-+, tabulate
-+, torch
-+, torch-cluster
-+, torch-sparse
-+, torchmetrics
-+, tqdm
-+, trimesh
-+, yacs
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "torch-geometric";
-+  version = "2.3.1";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "pyg-team";
-+    repo = "pytorch_geometric";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-69I54tVnPLz0GSpvgFxhiUkvrUqutRxfBi1TULjfqgw=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = [
-+    jinja2
-+    numpy
-+    psutil
-+    pyparsing
-+    requests
-+    scikit-learn
-+    scipy
-+    torch
-+    tqdm
-+  ];
-+
-+  passthru.optional-dependencies = {
-+    graphgym = [
-+      hydra-core
-+      protobuf
-+      pytorch-lightning
-+      yacs
-+    ];
-+    modelhub = [
-+      huggingface-hub
-+    ];
-+    full = [
-+      ase
-+      # captum
-+      graphviz
-+      h5py
-+      matplotlib
-+      networkx
-+      numba
-+      opt-einsum
-+      pandas
-+      pgmpy
-+      # pytorch-memlab
-+      rdflib
-+      scikit-image
-+      statsmodels
-+      sympy
-+      tabulate
-+      torchmetrics
-+      trimesh
-+    ] ++ passthru.optional-dependencies.graphgym
-+      ++ passthru.optional-dependencies.modelhub;
-+  };
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    torch-cluster
-+    torch-sparse
-+  ] ++ lib.optionals stdenv.isLinux [
-+    util-linux
-+  ];
-+
-+  preCheck = ''
-+    export HOME=$TMPDIR
-+  '';
-+
-+  disabledTests = [
-+    # raise urllib.error.URLError
-+    "test_appnp"
-+    "test_basic_gnn_inference"
-+    "test_basic_gnn_inference"
-+    "test_citeseer"
-+    "test_citeseer_with_full_split"
-+    "test_citeseer_with_random_split"
-+    "test_cleaned_enzymes"
-+    "test_enzymes"
-+    "test_enzymes_with_node_attr"
-+    "test_hetero_neighbor_loader_on_cora"
-+    "test_hgt_loader_on_cora"
-+    "test_homo_neighbor_loader_on_cora"
-+    "test_mutag"
-+    "test_mutag_with_node_attr"
-+    "test_neighbor_sampler_on_cora"
-+    "test_torch_profile"
-+  ];
-+
-+  pythonImportsCheck = [ "torch_geometric" ];
-+
-+  meta = with lib; {
-+    description = "Graph Neural Network Library for PyTorch";
-+    homepage = "https://github.com/pyg-team/pytorch_geometric";
-+    changelog = "https://github.com/pyg-team/pytorch_geometric/blob/${src.rev}/CHANGELOG.md";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ natsukium ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d5af8eb518bf..5ce058483386 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12924,6 +12924,8 @@ self: super: with self; {
- 
-   torch-cluster = callPackage ../development/python-modules/torch-cluster { };
- 
-+  torch-geometric = callPackage ../development/python-modules/torch-geometric { };
-+
-   torch-scatter = callPackage ../development/python-modules/torch-scatter { };
- 
-   torch-sparse = callPackage ../development/python-modules/torch-sparse { };
+GitHub: https://github.com/NixOS/nixpkgs/pull/606039
+base-commit: 35c37b364ab1878c93a3c409eaa0d41eb537e102
