@@ -1,28 +1,15 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/jay: init modules and add myself as maintainers list
-Date: Tue, 22 Dec 2026 09:43:15 +0000
-Message-ID: <600167.rc5014914283@nixpkgs.nixlore.dev>
-In-Reply-To: <600167.patch.3256870bfa9f@nixpkgs.nixlore.dev>
-References: <600167@nixpkgs.nixlore.dev> <600167.patch.3256870bfa9f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fishMinimal: drop in favour of `fish.minimal`
+Date: Tue, 22 Dec 2026 14:29:23 +0000
+Message-ID: <605871.c7954722967@nixpkgs.nixlore.dev>
+In-Reply-To: <605871@nixpkgs.nixlore.dev>
+References: <605871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600167#discussion_r5014914283
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605871#issuecomment-7954722967
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222094315.GV3A-8QpYnaz-Z-jyDfqFN6n6dTp5ilR-pLuT-MXqEM@z>
 
-> diff --git a/nixos/modules/programs/wayland/jay.nix b/nixos/modules/programs/wayland/jay.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +          configPackages = [ cfg.package ];
-> +        };
-> +      }
-> +
-> +      (import ./wayland-session.nix {
-> +        inherit lib pkgs;
-> +        enableWlrPortal = false;
-> +        enableXWayland = true;
-
-(non-blocking) according to the [source](https://github.com/mahkoh/jay) jay is a native wayland compositor. Additionally, Most apps nowadays don't need xwayland anymore. Therefore, this should be removed, because [`programs.xwayland.enable`](https://search.nixos.org/options?channel=unstable&query=xwayland&type=options) has it's own option
+I forgot to add an entry in `all-packages.nix`, I will do it later, after work.
