@@ -1,15 +1,59 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.11] python3Packages.pykcs11: 1.5.18 -> 1.5.21
-Date: Tue, 22 Dec 2026 00:02:46 +0000
-Message-ID: <598195.merged.1797897766@nixpkgs.nixlore.dev>
-In-Reply-To: <598195@nixpkgs.nixlore.dev>
-References: <598195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.e2b: 2.67.1 -> 2.68.0
+Date: Tue, 22 Dec 2026 00:04:08 +0000
+Message-ID: <605593.c7931101304@nixpkgs.nixlore.dev>
+In-Reply-To: <605593@nixpkgs.nixlore.dev>
+References: <605593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598195
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605593#issuecomment-7931101304
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 1a89426ed4cd90747c46757a032efcb867c0d90c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 605593`
+Commit: `32def8b5f52ce7e96a3f6baaf8593dadeaffc20e`
+
+---
+### `x86_64-linux`
+
+  ✅ 7 packages built:
+
+- python313Packages.e2b
+- python313Packages.e2b-code-interpreter
+- python314Packages.e2b
+- python314Packages.e2b-code-interpreter
+- agentic-radar
+- python313Packages.openai-agents
+- python314Packages.openai-agents
+
+---
+### `aarch64-linux`
+
+  ✅ 7 packages built:
+
+- python313Packages.e2b
+- python313Packages.e2b-code-interpreter
+- python314Packages.e2b-code-interpreter
+- python314Packages.e2b
+- python314Packages.openai-agents
+- agentic-radar
+- python313Packages.openai-agents
+
+---
+### `aarch64-darwin`
+
+  ✅ 7 packages built:
+
+- python313Packages.e2b
+- python313Packages.e2b-code-interpreter
+- python314Packages.e2b
+- python314Packages.e2b-code-interpreter
+- python314Packages.openai-agents
+- agentic-radar
+- python313Packages.openai-agents
