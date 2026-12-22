@@ -1,49 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bodharma" <bodharma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sauce-connect: 5.5.7 -> 5.5.8
-Date: Tue, 22 Dec 2026 20:11:19 +0000
-Message-ID: <606104.patch.3bed63c7386b@nixpkgs.nixlore.dev>
-In-Reply-To: <606104@nixpkgs.nixlore.dev>
-References: <606104@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/pam: start lastlog2-import with multi-user.target
+Date: Tue, 22 Dec 2026 20:20:12 +0000
+Message-ID: <606113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606104/commits/3bed63c7386be00763d61d4be5afb88d89259d5c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606113
+X-GitHub-Login: bodharma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222201119.sW8Bg9gat5ZYZyktrXcpWJR8-U9ovsZm0-HOBzyWtgI@z>
+
+Refs #495691
+
+```diff
+- wantedBy = [ "default.target" ];
++ wantedBy = [ "multi-user.target" ];
+```
+
+## Things done
+
+- [x] Follows the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
+- Built on platform:
+  - [x] x86_64-linux
+- Tested, as applicable:
+  - [x] [NixOS tests](https://github.com/NixOS/nixpkgs/tree/master/nixos/tests) — `nixosTests.pam-lastlog`
 
 ---
- pkgs/by-name/sa/sauce-connect/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/sa/sauce-connect/package.nix b/pkgs/by-name/sa/sauce-connect/package.nix
-index caa9fbb5a09b..8bbae0ba0162 100644
---- a/pkgs/by-name/sa/sauce-connect/package.nix
-+++ b/pkgs/by-name/sa/sauce-connect/package.nix
-@@ -7,21 +7,21 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "sauce-connect";
--  version = "5.5.7";
-+  version = "5.5.8";
- 
-   passthru = {
-     sources = {
-       x86_64-linux = fetchurl {
-         url = "https://saucelabs.com/downloads/sauce-connect/${version}/sauce-connect-${version}_linux.x86_64.tar.gz";
--        hash = "sha256-nONHHSvgIxInHMNguUTVj/yo/jKsW8K4InSXDmk6Bpg=";
-+        hash = "sha256-DXhCgWwoGh/XPvw8aL7IO1wPUuRk2n9zROr35dp8V0M=";
-       };
-       aarch64-linux = fetchurl {
-         url = "https://saucelabs.com/downloads/sauce-connect/${version}/sauce-connect-${version}_linux.aarch64.tar.gz";
--        hash = "sha256-txxE9hZ53CnoPbP8Oi1xA7zf7mjAQRV5fAbpw6yX9fE=";
-+        hash = "sha256-y5YerabN2G2vpiVwZRbCuNJ7UX9+Uj1f1tqPoB7aZ4A=";
-       };
-       aarch64-darwin = fetchurl {
-         url = "https://saucelabs.com/downloads/sauce-connect/${version}/sauce-connect-${version}_darwin.all.zip";
--        hash = "sha256-Gd36I2NipLdw/u4Y8Xpk32Jh+1uHpErFXBhbOt0rugw=";
-+        hash = "sha256-j2ZT8Scnw3NVrjgw9HdcR4rDjF5p+rEacDAeZKasQCQ=";
-       };
-     };
-     updateScript = ./update.sh;
+GitHub: https://github.com/NixOS/nixpkgs/pull/606113
+base-commit: 586c689e275448a0fe49299a480a32900f77a0a1
