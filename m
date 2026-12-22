@@ -11,7 +11,8 @@ X-GitHub-Login: deftdawg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222030507.gae6V1oB6URqsZHSkmwxCKWl_gsItovLUas6eEryXd4@z>
 
 > @deftdawg any chance you could test this? IIRC you have a Mac, yes?
 
-I'm 2000mi away from it atm, sadly (but also not sadly)... grok-build is good stuff though
+I'm 2000mi away from it atm, sadly (but also not sadly)... grok is good stuff though
