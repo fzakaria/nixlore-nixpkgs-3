@@ -1,61 +1,55 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: "DrackThor" <DrackThor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] yarn-berry_4-fetcher.yarn-berry-fetcher: fix build with clang 23
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.3d3b29a22685@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mdformat-go: init at 1.8.0
+Date: Tue, 22 Dec 2026 07:35:26 +0000
+Message-ID: <605895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/3d3b29a226854c859eab430ba1c7b2f3d4346a1f
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605895
+X-GitHub-Login: DrackThor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152052.g759JDDNNKxNrTLk1IMq8b0veFYguULJlMZ8kJ2YSFI@z>
+Message-ID: <20261222073526.-6Y_44WZ_q0AzXElyqPhGudLJpWxGDT-FFdw2RC_Wxs@z>
+
+## add mdformat-go package
+
+mdformat is a golang based opinionated markdown formatter.
+- [mdformat](https://github.com/DrackThor/mdformat) repo
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/ya/yarn-berry/fetcher/bindgen-0.72.patch | 11 +++++++++++
- .../ya/yarn-berry/fetcher/yarn-berry-fetcher.nix      | 11 ++++++++++-
- 2 files changed, 21 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/ya/yarn-berry/fetcher/bindgen-0.72.patch
-
-diff --git a/pkgs/by-name/ya/yarn-berry/fetcher/bindgen-0.72.patch b/pkgs/by-name/ya/yarn-berry/fetcher/bindgen-0.72.patch
-new file mode 100644
-index 000000000000..3641e40beebc
---- /dev/null
-+++ b/pkgs/by-name/ya/yarn-berry/fetcher/bindgen-0.72.patch
-@@ -0,0 +1,11 @@
-+diff --git a/Cargo.lock b/Cargo.lock
-+--- a/Cargo.lock
-++++ b/Cargo.lock
-+@@ -235,5 +235,5 @@
-+ name = "bindgen"
-+-version = "0.71.1"
-++version = "0.72.1"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "5f58bf3d7db68cfbac37cfc485a8d711e87e064c3d0fe0435b92f7a407f9d6b3"
-++checksum = "993776b509cfb49c750f11b8f07a46fa23e0a1386ffc01fb1e7d343efc387895"
-+ dependencies = [
-\ No newline at end of file
-diff --git a/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix b/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix
-index e5d700bb7de4..ec68ca89fcb2 100644
---- a/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix
-+++ b/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix
-@@ -25,7 +25,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     hash = "sha256-oOlwhDLrjBMKuDnM4CVqXUi5kEDLs/fz5ktjsDVzPUQ=";
-   };
- 
--  cargoHash = "sha256-l8zTzr2y8i2ENb8iadIBz59YLmNwfDZcrbUqIUibFqg=";
-+  # Bump lockfile to bindgen 0.72 to fix build with clang 23
-+  cargoPatches = [ ./bindgen-0.72.patch ];
-+
-+  # axfive-libzip pins bindgen to 0.71, allow it to use 0.72
-+  postPatch = ''
-+    sed -i -e '/^\[build-dependencies.bindgen\]$/{n;s/^version = "0.71"$/version = "0.72"/}' \
-+      "$cargoDepsCopy"/source-registry-0/axfive-libzip-sys-*/Cargo.toml
-+  '';
-+
-+  cargoHash = "sha256-PaxS8Y97qhVAsIdohETNEyJ+6F+eOdY1CaiEWTvc34U=";
- 
-   env.YARN_ZIP_SUPPORTED_CACHE_VERSION = berryCacheVersion;
-   env.LIBZIP_SYS_USE_PKG_CONFIG = 1;
+GitHub: https://github.com/NixOS/nixpkgs/pull/605895
+base-commit: 4556801e0db067b6a6665bacede29c7ab379d10c
