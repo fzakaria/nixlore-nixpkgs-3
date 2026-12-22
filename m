@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] [Backport release-26.11] various: gnome-circle 2026-11-07 updates
-Date: Tue, 22 Dec 2026 20:17:26 +0000
-Message-ID: <606108@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] bazaar: 0.10.0 -> 0.10.1
+Date: Tue, 22 Dec 2026 20:17:27 +0000
+Message-ID: <606108.patch.ff08af104ef9@nixpkgs.nixlore.dev>
+In-Reply-To: <606108@nixpkgs.nixlore.dev>
+References: <606108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606108/commits/ff08af104ef9dcd688d33306c70b871614b3733a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #584533.
+changelog: https://gitlab.gnome.org/World/bazaar/-/releases/v0.10.1
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+diff: https://gitlab.gnome.org/World/bazaar/-/compare/v0.10.0...v0.10.1
+(cherry picked from commit 1984129d2935fe77f4f34d1fa46ca61d2ae0a675)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606108
-base-commit: 072ac74497276a345c8e95d46d8359b16ca7a19c
+ pkgs/by-name/ba/bazaar/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ba/bazaar/package.nix b/pkgs/by-name/ba/bazaar/package.nix
+index a9837f266f7f..ce5609443cac 100644
+--- a/pkgs/by-name/ba/bazaar/package.nix
++++ b/pkgs/by-name/ba/bazaar/package.nix
+@@ -37,7 +37,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "bazaar";
+-  version = "0.10.0";
++  version = "0.10.1";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "World";
+     repo = "bazaar";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ahcyVcI0h+ZCfSA/3HKuaC3iyeXcwW2O32oxsXF0Pg8=";
++    hash = "sha256-Pt3fhGyvshGnPNLPYNk/btYTz6D4sftJpCJuwFcbkbs=";
+   };
+ 
+   nativeBuildInputs = [
