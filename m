@@ -1,114 +1,48 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] t3code-cli: use chrome-headless-shell for browser previews
-Date: Tue, 22 Dec 2026 07:12:36 +0000
-Message-ID: <605884.patch.3933f6c976b8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] t3code: split into t3code-cli and t3code-desktop
+Date: Tue, 22 Dec 2026 16:16:40 +0000
+Message-ID: <605884.c7958388542@nixpkgs.nixlore.dev>
 In-Reply-To: <605884@nixpkgs.nixlore.dev>
 References: <605884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605884/commits/3933f6c976b8823d5493a40eef46de7a5dd79d28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605884#issuecomment-7958388542
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222161640.3SVcN2eQlsRAFOT43oJiKRO9UH8NDopprJgGk5ubQ-g@z>
 
-Reduce the CLI closure by almost 1 GiB.
+## :white_check_mark: `nixpkgs-review` result
 
-Assisted-by: Codex (GPT-6.3-Astra)
-Assisted-by: Cursor (Claude Opus 5.6)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 605884`
+Commit: [`67714607d6d4b55875256e4155dcda7c76b2ef24`](https://github.com/NixOS/nixpkgs/commit/67714607d6d4b55875256e4155dcda7c76b2ef24) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/67714607d6d4b55875256e4155dcda7c76b2ef24..pull/605884/head))
+Merge: [`cf5d31a180fc34e77ff3b97d7850c8dcb4a8fdb6`](https://github.com/NixOS/nixpkgs/commit/cf5d31a180fc34e77ff3b97d7850c8dcb4a8fdb6)
+
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/51002700112/attempts/2
+
 ---
- pkgs/by-name/t3/t3code-cli/browser-test.nix |  2 +-
- pkgs/by-name/t3/t3code-cli/browser.nix      | 29 +++++++++++++++++++++
- pkgs/by-name/t3/t3code-cli/package.nix      | 17 ++++--------
- 3 files changed, 35 insertions(+), 13 deletions(-)
- create mode 100644 pkgs/by-name/t3/t3code-cli/browser.nix
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/t3/t3code-cli/browser-test.nix b/pkgs/by-name/t3/t3code-cli/browser-test.nix
-index f53369513f97..b8ec93b243d6 100644
---- a/pkgs/by-name/t3/t3code-cli/browser-test.nix
-+++ b/pkgs/by-name/t3/t3code-cli/browser-test.nix
-@@ -42,7 +42,7 @@ testers.runNixOSTest {
-     with subtest("the browser renders with its sandbox enabled"):
-         output = machine.succeed(
-             "runuser -u browser -- timeout 30s ${lib.getExe browser} "
--            "--headless=new --disable-gpu --screenshot=/tmp/browser.png --dump-dom "
-+            "--headless --disable-gpu --screenshot=/tmp/browser.png --dump-dom "
-             "'data:text/html,<h1>t3code-browser-ok</h1>'"
-         )
-         assert "t3code-browser-ok" in output
-diff --git a/pkgs/by-name/t3/t3code-cli/browser.nix b/pkgs/by-name/t3/t3code-cli/browser.nix
-new file mode 100644
-index 000000000000..c90356d4dd3a
---- /dev/null
-+++ b/pkgs/by-name/t3/t3code-cli/browser.nix
-@@ -0,0 +1,29 @@
-+{
-+  playwright-driver,
-+  runCommand,
-+  stdenv,
-+}:
-+let
-+  platform =
-+    {
-+      x86_64-linux = "linux64";
-+      aarch64-linux = "linux-arm64";
-+    }
-+    .${stdenv.hostPlatform.system} or null;
-+  name = "chrome-headless-shell";
-+  executable = "${playwright-driver.components.chromium-headless-shell}/${name}-${platform}/${name}";
-+in
-+if platform == null then
-+  null
-+else
-+  runCommand name
-+    {
-+      # AppArmor matches the real executable.
-+      passthru.appArmorPath = executable;
-+      meta.mainProgram = name;
-+    }
-+    ''
-+      test -x ${executable}
-+      mkdir -p "$out/bin"
-+      ln -s ${executable} "$out/bin/${name}"
-+    ''
-diff --git a/pkgs/by-name/t3/t3code-cli/package.nix b/pkgs/by-name/t3/t3code-cli/package.nix
-index aa1fe8fe6c59..8fc633121d81 100644
---- a/pkgs/by-name/t3/t3code-cli/package.nix
-+++ b/pkgs/by-name/t3/t3code-cli/package.nix
-@@ -2,23 +2,13 @@
-   lib,
-   stdenv,
-   callPackage,
--  chromium,
-   cloudflared,
-   symlinkJoin,
-   makeBinaryWrapper,
-   enableAzureDevOps ? false,
-   azure-cli,
-   azure-cli-extensions,
--  browser ?
--    if
--      lib.elem stdenv.hostPlatform.system [
--        "x86_64-linux"
--        "aarch64-linux"
--      ]
--    then
--      chromium
--    else
--      null,
-+  browser ? callPackage ./browser.nix { inherit stdenv; },
-   enableBitbucket ? false,
-   bitbucket-cli,
-   enableClaude ? false,
-@@ -48,7 +38,10 @@
- let
-   withBrowser = browser != null;
-   browserAppArmorPath =
--    if browser ? browser then "${browser.browser}/libexec/chromium/chromium" else lib.getExe browser;
-+    if browser ? browser then
-+      "${browser.browser}/libexec/chromium/chromium"
-+    else
-+      browser.appArmorPath or (lib.getExe browser);
- 
-   runtimePackages =
-     lib.optionals enableAzureDevOps [
+  :fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
+
+- t3code
+
+  :white_check_mark: 2 packages built:
+
+- t3code-cli
+- t3code-desktop
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
+
+- t3code
+
+  :white_check_mark: 2 packages built:
+
+- t3code-cli
+- t3code-desktop
