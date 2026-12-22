@@ -1,28 +1,28 @@
 From: "esteve" <esteve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] tangled-knot, tangled-bobbin, tangled-spindle: init at 1.20.2
-Date: Tue, 22 Dec 2026 12:37:26 +0000
-Message-ID: <605737.rc5017204097@nixpkgs.nixlore.dev>
-In-Reply-To: <605737.rc5014328222@nixpkgs.nixlore.dev>
-References: <605737@nixpkgs.nixlore.dev> <605737.rc5014328222@nixpkgs.nixlore.dev>
+Date: Tue, 22 Dec 2026 12:38:43 +0000
+Message-ID: <605737.rc5017219438@nixpkgs.nixlore.dev>
+In-Reply-To: <605737.rc5014477992@nixpkgs.nixlore.dev>
+References: <605737@nixpkgs.nixlore.dev> <605737.rc5014477992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#discussion_r5017204097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#discussion_r5017219438
 X-GitHub-Login: esteve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222123726.IxORkKe_u5V2fXjqyen7ADHr-z3YTlwWc26Iq_IAt0s@z>
+Message-ID: <20261222123843.UwiVF0ZeQTkjspbfqsIC-Gn6tsgdiNpPf7Sa1SPe458@z>
 
 > diff --git a/pkgs/by-name/ta/tangled-knot/package.nix b/pkgs/by-name/ta/tangled-knot/package.nix
 > @@ -0,0 +1,77 @@
 > [...]
-> +  zstd,
-> +  rust-jemalloc-sys,
-> +  sqlite,
-> +  cacert,
-> +  gitMinimal,
-> +  writableTmpDirAsHomeHook,
-> +  nix-update-script,
-> +  nixosTests,
+> +  buildInputs = [
+> +    aws-lc
+> +    zstd
+> +    rust-jemalloc-sys
+> +    sqlite
+> +  ];
+> +
+> +  cargoTestFlags = finalAttrs.cargoBuildFlags;
 
-I wasn't sure about packaging this knot-migrate, because the Go version of knot hadn't been released for nixpkgs before, but added it anyway in case someone wants to move their custom setup to Nix.
+Make sense, I'll file a ticket upstream about this and we could remove this in a future release.
