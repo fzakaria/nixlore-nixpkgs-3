@@ -1,65 +1,47 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.yaxmldiff: 0.2.0 -> 0.3.0
-Date: Tue, 22 Dec 2026 17:52:34 +0000
-Message-ID: <606050.patch.4ab4c1ccebe2@nixpkgs.nixlore.dev>
-In-Reply-To: <606050@nixpkgs.nixlore.dev>
-References: <606050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ratspeak: 1.1.1 -> 2.0.2
+Date: Tue, 22 Dec 2026 18:35:30 +0000
+Message-ID: <606033.c7962993665@nixpkgs.nixlore.dev>
+In-Reply-To: <606033@nixpkgs.nixlore.dev>
+References: <606033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606050/commits/4ab4c1ccebe20ae39add6ea78766f7e22eb81c8a
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606033#issuecomment-7962993665
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/yaxmldiff/default.nix         | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/yaxmldiff/default.nix b/pkgs/development/python-modules/yaxmldiff/default.nix
-index a321c78e15d6..209ce510b4d5 100644
---- a/pkgs/development/python-modules/yaxmldiff/default.nix
-+++ b/pkgs/development/python-modules/yaxmldiff/default.nix
-@@ -6,20 +6,22 @@
-   hatchling,
-   hatch-fancy-pypi-readme,
-   # dependencies
-+  cappa,
-   lxml,
-+  inline-snapshot,
-   pytestCheckHook,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "yaxmldiff";
--  version = "0.2.0";
-+  version = "0.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "latk";
-     repo = "yaxmldiff.py";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-AOXnK1d+b/ae50ofBfgxiDS6Dj6TIeHMrE9ME95Yj1Q=";
-+    hash = "sha256-bLqb/a0z7jajo2XUdvAJckLKyUC6KDByvd3yKVlps5c=";
-   };
- 
-   build-system = [
-@@ -27,9 +29,15 @@ buildPythonPackage (finalAttrs: {
-     hatch-fancy-pypi-readme
-   ];
- 
--  dependencies = [ lxml ];
-+  dependencies = [
-+    cappa
-+    lxml
-+  ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    inline-snapshot
-+    pytestCheckHook
-+  ];
- 
-   meta = {
-     description = "Yet Another XML Differ";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 606033`
+Commit: [`6761d3b2befd10a2aed8064a7f70ddc36e1678ce`](https://github.com/NixOS/nixpkgs/commit/6761d3b2befd10a2aed8064a7f70ddc36e1678ce) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6761d3b2befd10a2aed8064a7f70ddc36e1678ce..pull/606033/head))
+Merge: [`a5d51161d328434d596c604c405b0111c1249a11`](https://github.com/NixOS/nixpkgs/commit/a5d51161d328434d596c604c405b0111c1249a11)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/51128904385/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ratspeak-core
+- ratspeak
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ratspeak-core
+- ratspeak
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
