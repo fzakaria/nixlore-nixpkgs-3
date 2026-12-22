@@ -1,89 +1,58 @@
-From: "GueLaKais" <koroyeldiores@gmail.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] numax: init at 0.1.6
-Date: Thu, 21 May 2026 07:48:19 +0000
-Message-ID: <522530.patch.58b9cbf52a08@nixpkgs.nixlore.dev>
-In-Reply-To: <522530@nixpkgs.nixlore.dev>
-References: <522530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] oxfmt: 0.82.0 -> 0.84.0; oxfmt-minimal: init at 0.84.0
+Date: Tue, 22 Dec 2026 07:05:10 +0000
+Message-ID: <605880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522530/commits/58b9cbf52a080c714f7a72be0f6f09e80c534522
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605880
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222070510.ZY-4WMALIdStknOlLy71sUOazkD2fqmHSemCws8ytV0@z>
+
+[Changelog](https://github.com/oxc-project/oxc/releases/tag/oxfmt_v0.84.0)
+
+Also adds a release note for the `.astro` / `.svelte` breaking changes.
+
+With this release, oxfmt no longer falls back to prettier (i.e. no longer needs `napi` + `nodejs`) for svelte and astro. Many CLI-only users can benefit from a lighter package that uses `buildRustPackage`, which I've also introduced in this PR as `oxfmt-minimal`. It has a few limitations compared to the full `oxfmt` package that I've documented in its `longDescription`. As upstream implements more functionality natively in Rust, I expect more people can switch to `oxfmt-minimal`.
+
+We could do the same for `oxlint` and make an `oxlint-minimal`, but I don't think it's nearly as useful right now.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/nu/numax/package.nix | 64 +++++++++++++++++++++++++++++++
- 1 file changed, 64 insertions(+)
- create mode 100644 pkgs/by-name/nu/numax/package.nix
-
-diff --git a/pkgs/by-name/nu/numax/package.nix b/pkgs/by-name/nu/numax/package.nix
-new file mode 100644
-index 000000000000..8c1b346b5cb0
---- /dev/null
-+++ b/pkgs/by-name/nu/numax/package.nix
-@@ -0,0 +1,64 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  gitUpdater,
-+  pkg-config,
-+  aws-lc,
-+  openssl,
-+  stdenv,
-+  apple-sdk,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "numax";
-+  version = "0.1.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "GianIac";
-+    repo = "numax";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-XgW/fYEfK9Pc37D2S1Yy/qgUQIxSQ29ynoK0MUTqxL4=";
-+  };
-+
-+  cargoHash = "sha256-2g+Wu6ESE+AmTWzN2z4BVNoZogMjHF9hDXirGaSKdcw=";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  __structuredAttrs = true;
-+
-+  strictDeps = true;
-+
-+  buildInputs = [
-+    aws-lc
-+    openssl
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    apple-sdk
-+  ];
-+
-+  env.AWS_LC_SYS_USE_SYSTEM = true;
-+
-+  checkFlags =
-+    # Flaky/timing-dependent tests that fail in the sandbox
-+    map (test: "--skip=sync_manager::manager::tests::${test}") [
-+      "detector_soak::detector_convergence_smoke_json"
-+      "detector_soak::detector_smoke_json_and_bincode"
-+      "detector_soak::process::native_commands_report_failure_timeout_cap_and_reap"
-+      "detector_soak::process::remote_history_three_process_fixture"
-+      "rate::real_direct_probe_rtt_reduces_and_recovers_gossip_rate"
-+      "remote_push_is_forwarded_to_a_connected_neighbor"
-+    ];
-+
-+  passthru = {
-+    updateScript = gitUpdater { rev-prefix = "v"; };
-+  };
-+
-+  meta = {
-+    description = "A distributed CLI and sync runner utility";
-+    downloadPage = "https://github.com/GianIac/numax";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ guelakais ];
-+    mainProgram = "nx";
-+    platforms = lib.platforms.linux ++ lib.platforms.windows ++ lib.platforms.darwin;
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/605880
+base-commit: ef998bb84eaf7bb55e3aeecb6768d59da99b0b9a
