@@ -1,49 +1,43 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] omp: 19.8.10 -> 19.8.11
-Date: Tue, 22 Dec 2026 20:03:04 +0000
-Message-ID: <606099.patch.26c00300165b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] omp: add an optional python runtime
+Date: Tue, 22 Dec 2026 20:03:05 +0000
+Message-ID: <606099.patch.441c7789e572@nixpkgs.nixlore.dev>
 In-Reply-To: <606099@nixpkgs.nixlore.dev>
 References: <606099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606099/commits/26c00300165b5514a8807a0f08258c776498c0ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606099/commits/441c7789e572fd0d339dad05836a20497a33b2e3
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/can1357/oh-my-pi/compare/v19.8.10...v19.8.11
-
-Changelog: https://github.com/can1357/oh-my-pi/releases/tag/v19.8.11
+Assisted-By: OpenAI GPT-6.2 Sol medium in pi/1.11.0
 ---
- pkgs/by-name/om/omp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/om/omp/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/om/omp/package.nix b/pkgs/by-name/om/omp/package.nix
-index 6a7825594ca3..97390c8943b2 100644
+index 97390c8943b2..9eee86952e94 100644
 --- a/pkgs/by-name/om/omp/package.nix
 +++ b/pkgs/by-name/om/omp/package.nix
-@@ -31,7 +31,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "omp";
--  version = "19.8.10";
-+  version = "19.8.11";
+@@ -23,6 +23,8 @@
+   zstd,
+   nix-update-script,
+   pipewireSupport ? stdenv.hostPlatform.isLinux,
++  python3,
++  pythonSupport ? true,
+ }:
+ let
+   inherit (stdenv.hostPlatform) node;
+@@ -222,7 +224,9 @@ stdenv.mkDerivation (finalAttrs: {
+     } \) -exec rm -rf {} +
+     find $out/lib/omp/node_modules -type f -name '*.exe' -delete
  
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -40,12 +40,12 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "can1357";
-     repo = "oh-my-pi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-XDNvDAqLWq0GbUaLeHQcJeUFfpng8BOBqJQmtWnZ7SU=";
-+    hash = "sha256-Z2EUGIsA/Uw0z3HA71QpMQEXUyESxB/rPTxfpo24T+M=";
-   };
+-    makeWrapper "${lib.getExe bun}" "$out/bin/omp" --add-flags "$out/lib/omp/packages/coding-agent/dist/cli.js"
++    makeWrapper "${lib.getExe bun}" "$out/bin/omp" \
++      --add-flags "$out/lib/omp/packages/coding-agent/dist/cli.js" \
++      ${lib.optionalString pythonSupport "--suffix PATH : ${lib.makeBinPath [ python3 ]}"}
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-2+d6GObtVepl4zLd3fRQSerAZlTCjH90f8L+vvXL/bM=";
-+    hash = "sha256-ThKkaX6NuJJNzNDmQ6snKLDIwYEfLlsPIQ/hmfdFVEE=";
-   };
- 
-   postPatch = ''
+     runHook postInstall
+   '';
