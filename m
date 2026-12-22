@@ -1,75 +1,15 @@
-From: "David Wronek" <david.wronek@mainlining.org>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] clampazzo: init at 0.2.0
-Date: Mon, 14 Dec 2026 21:29:05 +0000
-Message-ID: <602501.patch.e3267bcb6ff9@nixpkgs.nixlore.dev>
-In-Reply-To: <602501@nixpkgs.nixlore.dev>
-References: <602501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] signal-desktop: 8.38.0 -> 8.39.3
+Date: Tue, 22 Dec 2026 22:19:03 +0000
+Message-ID: <605615.merged.1797977943@nixpkgs.nixlore.dev>
+In-Reply-To: <605615@nixpkgs.nixlore.dev>
+References: <605615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/e3267bcb6ff91aa3cfff1b8996d59bf2816c8d6b
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605615
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: David Wronek <david.wronek@mainlining.org>
----
- pkgs/by-name/cl/clampazzo/package.nix | 49 +++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/cl/clampazzo/package.nix
-
-diff --git a/pkgs/by-name/cl/clampazzo/package.nix b/pkgs/by-name/cl/clampazzo/package.nix
-new file mode 100644
-index 000000000000..25df2767111f
---- /dev/null
-+++ b/pkgs/by-name/cl/clampazzo/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitLab,
-+  just,
-+  nix-update-script,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "clampazzo";
-+  # Use unstable for fixed systemd service
-+  version = "0.2.0-unstable-2026-12-11";
-+
-+  src = fetchFromGitLab {
-+    domain = "gitlab.nura.eco";
-+    owner = "nura";
-+    repo = "clampazzo";
-+    rev = "8b55655eb71ecd4ec2a5dfb95111f4a630d81e57";
-+    hash = "sha256-lXYdXoxLq0aXuSKf3zHuXUm8OEUoAIyKJInm0eoUEus=";
-+  };
-+
-+  cargoHash = "sha256-kzhB5QXoTdwrIAniJiupRKwCpgtCesqgy3M0+4rQsAg=";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    just
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    PREFIX="$out" just install
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Deamon for increasing UI responsiveness";
-+    homepage = "https://gitlab.nura.eco/nura/clampazzo";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ ungeskriptet ];
-+    mainProgram = "clampazzo";
-+  };
-+})
+Merged into release-26.05 as a0730ceabf42fa49e7c8013dda59139bec5d6cbe.
