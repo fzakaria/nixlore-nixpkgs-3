@@ -1,42 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opnborg: 0.1.250 -> 0.1.256
-Date: Tue, 22 Dec 2026 23:20:18 +0000
-Message-ID: <606201.patch.9048e01f061f@nixpkgs.nixlore.dev>
-In-Reply-To: <606201@nixpkgs.nixlore.dev>
-References: <606201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] libarchive: 3.8.10 -> 3.8.12
+Date: Tue, 22 Dec 2026 06:02:08 +0000
+Message-ID: <605866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606201/commits/9048e01f061f9b2d09ba8254650e500f7d24b33a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605866
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222060208.Xq_80_6SznxITiJpOdlsFKB_2_HI2hkrPtYZxzo263k@z>
+
+Bump, drop patches now included in the release, clean up and re-enable checks on musl
+
+The locale issues (https://github.com/libarchive/libarchive/issues/1475) that prevented running the tests on musl were fixed upstream (https://github.com/libarchive/libarchive/pull/3514) in 3.8.10
+
+Changelog:
+https://github.com/libarchive/libarchive/releases/tag/v3.8.11
+https://github.com/libarchive/libarchive/releases/tag/v3.8.12
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/op/opnborg/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/op/opnborg/package.nix b/pkgs/by-name/op/opnborg/package.nix
-index 7e25a4af5d13..6dbe0760b342 100644
---- a/pkgs/by-name/op/opnborg/package.nix
-+++ b/pkgs/by-name/op/opnborg/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "opnborg";
--  version = "0.1.250";
-+  version = "0.1.256";
- 
-   src = fetchFromGitHub {
-     owner = "paepckehh";
-     repo = "opnborg";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RGiB7TCyydR67OTBml1u9Zhji+Arfq6DyBKtkStXPpM=";
-+    hash = "sha256-ucJsO9P44xuBFu8LUI+nZy30wUqWt5uthUqXpjPlM/E=";
-   };
- 
--  vendorHash = "sha256-/L2gILqnf6U2Jnn9fq8fhmlvUCYj412zh8yIuADMB6I=";
-+  vendorHash = "sha256-Mkjel+vEljKk3axE4zgHBCs7Ny729auuNaWLohibxpI=";
- 
-   ldflags = [
-     "-s"
+GitHub: https://github.com/NixOS/nixpkgs/pull/605866
+base-commit: 29f7b41eb31e83b7950059db30befb4adf0bb444
