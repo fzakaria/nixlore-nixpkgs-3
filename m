@@ -1,47 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] runs-on-cli: 3.8.0 -> 3.8.1
-Date: Tue, 22 Dec 2026 08:04:45 +0000
-Message-ID: <605901.patch.d9776c70f8b6@nixpkgs.nixlore.dev>
-In-Reply-To: <605901@nixpkgs.nixlore.dev>
-References: <605901@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] talloc: 2.5.0 -> 2.6.0
+Date: Tue, 22 Dec 2026 08:05:58 +0000
+Message-ID: <605902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605901/commits/d9776c70f8b65e6acfbb88ebf4e0b5dd9a0a556b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605902
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/runs-on-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #604048.
 
-diff --git a/pkgs/by-name/ru/runs-on-cli/package.nix b/pkgs/by-name/ru/runs-on-cli/package.nix
-index 2cfda14da589..b7052f1c8b62 100644
---- a/pkgs/by-name/ru/runs-on-cli/package.nix
-+++ b/pkgs/by-name/ru/runs-on-cli/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "runs-on-cli";
--  version = "3.8.0";
-+  version = "3.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "runs-on";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-K93WLzpniAD/YBd4R/hcPcFfoy1IS3ffrttmdDygZzM=";
-+    hash = "sha256-O4BkHt86byXrY2B/v/7ZcdiS/WwSjd+Lax5qt3ChcYo=";
-   };
- 
-   __structuredAttrs = true;
-@@ -24,7 +24,7 @@ buildGoModule (finalAttrs: {
-     sed -i -E 's/^(go [0-9]+\.[0-9]+)\.[0-9]+$/\1/' go.mod
-   '';
- 
--  vendorHash = "sha256-UzuBmzRHFDDC97VE5NmbKaQMPGzm296rrffmKPOAduk=";
-+  vendorHash = "sha256-+tyU2gxHD62OwwmXxCTxswUYzGuFGzCc/Pb+P+SvxaM=";
- 
-   # Test spins up an httptest server, which needs a loopback bind
-   __darwinAllowLocalNetworking = true;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605902
+base-commit: 0bd706e364865fedcec32e914500162b12e0a138
