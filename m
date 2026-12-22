@@ -1,112 +1,58 @@
-From: =?utf-8?q?Roberto_Di_Remigio_Eik=C3=A5s?= <roberto@totaltrash.xyz>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] oleafly: 0.4.15 -> 0.5.0
-Date: Wed, 02 Dec 2026 13:38:45 +0000
-Message-ID: <596607.patch.9dbf5b365c7b@nixpkgs.nixlore.dev>
-In-Reply-To: <596607@nixpkgs.nixlore.dev>
-References: <596607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aflplusplus: remove IFD when withNyx is enabled, set sourceRoot in nix
+Date: Tue, 22 Dec 2026 13:07:25 +0000
+Message-ID: <605980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596607/commits/9dbf5b365c7b0439c169b9d8cbd1605b0d336c71
-X-GitHub-Login: robertodr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605980
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222130725.jlzPX31s5C8yWNH-gmYmOqBCfKcxEcWGa4XXKy1kt8A@z>
 
-Assisted-by: Pi:gpt-6.2-sol/high
+Using readFile on a path inside a derivation is IFD, which is not really allowed inside nixpkgs.
+
+Try building with `--option allow-import-from-derivation false` to see that it is indeed IFD.
+
+Instead of using the `*_VERSION` files (which are just revisions) for the version attribute, ~~I just set the `name` attribute to the name of the main aflplusplus package and appended the sub-derivation's pname as the suffix.~~
+
+I just set the pname to `aflplusplus-[subpackage]` and version to the same version as aflplusplus
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ol/oleafly/bundled-notices.nix        |  5 +++++
- .../by-name/ol/oleafly/generic-llamacpp-icon.patch | 14 +++++++-------
- pkgs/by-name/ol/oleafly/package.nix                |  6 +++---
- pkgs/by-name/ol/oleafly/tests.nix                  |  2 +-
- 4 files changed, 16 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/by-name/ol/oleafly/bundled-notices.nix b/pkgs/by-name/ol/oleafly/bundled-notices.nix
-index fc3757d89abd..f1b27ede750b 100644
---- a/pkgs/by-name/ol/oleafly/bundled-notices.nix
-+++ b/pkgs/by-name/ol/oleafly/bundled-notices.nix
-@@ -71,6 +71,11 @@
-     url = "https://raw.githubusercontent.com/hunspell/hunspell/v1.6.2/COPYING.MPL";
-     hash = "sha256-U2kqLtbGosbsmzLdC4IN+ukeCh/N9iXKntC9+HBfzE8=";
-   };
-+  # The frontend embeds Grommet Icons’ DocumentPdf SVG path.
-+  "grommet-icons/LICENSE" = fetchurl {
-+    url = "https://raw.githubusercontent.com/grommet/grommet-icons/cc3aaff574902efbfcdb602f80888cccf0cba546/LICENSE";
-+    hash = "sha256-jO2TN01RfT9n3VvwOMezEDZ/roEk9IDGiBJr/bAuxAs=";
-+  };
-   "unimath/LPPL-1.3c.txt" = fetchurl {
-     url = "https://www.latex-project.org/lppl/lppl-1-3c.txt";
-     hash = "sha256-wa5uF5ptKLvVxIP7rMdErMdeki1ZgoHcM5CqsmEm4WM=";
-diff --git a/pkgs/by-name/ol/oleafly/generic-llamacpp-icon.patch b/pkgs/by-name/ol/oleafly/generic-llamacpp-icon.patch
-index 48ac4de2a31d..d19455fbbd91 100644
---- a/pkgs/by-name/ol/oleafly/generic-llamacpp-icon.patch
-+++ b/pkgs/by-name/ol/oleafly/generic-llamacpp-icon.patch
-@@ -1,18 +1,18 @@
- --- a/src/components/ai/ProviderLogo.tsx
- +++ b/src/components/ai/ProviderLogo.tsx
--@@ -17,7 +17,7 @@
--   Volcengine,
-- } from "@lobehub/icons";
-+@@ -15,7 +15,7 @@
-+ import SiliconCloud from "@lobehub/icons/es/SiliconCloud/components/Color";
-+ import Volcengine from "@lobehub/icons/es/Volcengine/components/Color";
-  import type { IconType } from "@lobehub/icons";
- -import { LlamaCppBrandIcon } from "@/components/settings/IntegrationBrandIcons";
- +import { Server } from "lucide-react";
-  
-- // Provider id -> lobe icon. Brands that ship a distinct multi-color mark use
-- // their `.Color` subcomponent; brands whose official mark is already a
--@@ -55,7 +55,7 @@
-+ // Kimi's colour mark draws a white K that vanishes on light themes.
-+ const ICONS: Record<string, IconType> = {
-+@@ -48,7 +48,7 @@
-  export function ProviderLogo({ providerId, size = 18 }: Readonly<{ providerId: string; size?: number }>) {
-    const Icon = ICONS[providerId];
--   if (Icon) return <Icon size={size} />;
-+   if (Icon) return <Icon aria-hidden size={size} />;
- -  if (providerId === "llamacpp") return <LlamaCppBrandIcon size={size} className="shrink-0 text-foreground" />;
- +  if (providerId === "llamacpp") return <Server size={size} className="shrink-0 text-foreground" aria-hidden="true" />;
-    const letter = (providerId.trim()[0] ?? "?").toUpperCase();
-diff --git a/pkgs/by-name/ol/oleafly/package.nix b/pkgs/by-name/ol/oleafly/package.nix
-index 76cf3f170267..0b695ae98147 100644
---- a/pkgs/by-name/ol/oleafly/package.nix
-+++ b/pkgs/by-name/ol/oleafly/package.nix
-@@ -83,7 +83,7 @@ assert lib.assertMsg (
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "oleafly";
--  version = "0.4.15";
-+  version = "0.5.0";
- 
-   __structuredAttrs = true;
- 
-@@ -91,7 +91,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "Oleafly";
-     repo = "Oleafly";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bV56aD+qFKb8YLmu7tpD31ATVMrPeIxVUPBHaCVKzyQ=";
-+    hash = "sha256-Irv3vLUfN1j0eS/InU9t61KTgdS7ho4woCh2hYQIf3Y=";
-   };
- 
-   patches = [
-@@ -102,7 +102,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     ./sqlite-foreign-keys.patch
-   ];
- 
--  cargoHash = "sha256-gObETnZs8yACQl2+kmV3a23kGdnyTtFR0w7Yl3qnkbE=";
-+  cargoHash = "sha256-UUd3ZZ2yzYwc21B7W3GgEBIbd5j/ny92ZhHmIvEL6mo=";
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-diff --git a/pkgs/by-name/ol/oleafly/tests.nix b/pkgs/by-name/ol/oleafly/tests.nix
-index c8075e8689dc..386dffcf8438 100644
---- a/pkgs/by-name/ol/oleafly/tests.nix
-+++ b/pkgs/by-name/ol/oleafly/tests.nix
-@@ -38,7 +38,7 @@ runCommand "oleafly-install-check"
-     test ! -e "$bundleLicenses/pandoc-3.9.0.2-SOURCE.md"
-     test ! -e "$bundleLicenses/tinymist-0.15.8-LICENSE"
- 
--    for notice in d2/LICENSE harper.js/LICENSE pdfjs-dist/LICENSE \
-+    for notice in d2/LICENSE grommet-icons/LICENSE harper.js/LICENSE pdfjs-dist/LICENSE \
-       pdfjs-dist/wasm/LICENSE_JBIG2 pdfjs-dist/wasm/LICENSE_OPENJPEG \
-       pdfjs-dist/wasm/LICENSE_QCMS SOURCES.md \
-       excalidraw/{LICENSE,harfbuzzjs-LICENSE,harfbuzz-COPYING,fonteditor-core-LICENSE,woff2-LICENSE,brotli-LICENSE} \
+GitHub: https://github.com/NixOS/nixpkgs/pull/605980
+base-commit: c8dff62f244c2dac68e7bb00bdb4b77f3d4a2f53
