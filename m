@@ -1,16 +1,20 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] banana-accounting: drop
-Date: Tue, 22 Dec 2026 14:28:44 +0000
-Message-ID: <604393.c7954701793@nixpkgs.nixlore.dev>
-In-Reply-To: <604393@nixpkgs.nixlore.dev>
-References: <604393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove tochiaha
+Date: Tue, 22 Dec 2026 20:03:16 +0000
+Message-ID: <606072.r6467569585@nixpkgs.nixlore.dev>
+In-Reply-To: <606072@nixpkgs.nixlore.dev>
+References: <606072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604393#issuecomment-7954701793
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606072#pullrequestreview-6467569585
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222142844.3FdDQL9-CXcHnsjkHkx7ZyQ2bEFFo5BEx19glZ5r41A@z>
 
-Huh, right. The archive.org snapshot is dead, but upstream does still exist. Disregard then.
+Approved.
+
+Thought about this a few days ago, too. Thanks for the PR!
+Anybody willing to take over some packages? I'm going to have a look for sure.
+
+Reviewed-by: robsliwi <robsliwi@users.noreply.github.com>
