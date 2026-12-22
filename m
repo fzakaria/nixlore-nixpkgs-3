@@ -1,16 +1,32 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_100/100]_[staging-next]_cargo-nextest:_use_cargo_feature?= =?utf-8?q?s_to_disable_dtrace_on=E2=80=A6?=
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.b1f4234cb89f@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cronie: 1.7.2 -> 1.8.0
+Date: Tue, 22 Dec 2026 18:07:08 +0000
+Message-ID: <606024.r6465727152@nixpkgs.nixlore.dev>
+In-Reply-To: <606024@nixpkgs.nixlore.dev>
+References: <606024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/b1f4234cb89fa7620df77c6d7b47a3ea0afdf798
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606024#pullrequestreview-6465727152
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152052.fUajR0ZLFT8zX5u4AlOsk0CPcvSgG5u06oQpa5vkzf8@z>
 
-[nixlore: commit b1f4234cb89fa7620df77c6d7b47a3ea0afdf798 is a merge and has no patch of its own.]
+Approved.
+
+Builds on my machine.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 606024`
+Commit: `9f56f20886c88626f0addf2eb3398675e1268686`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- cronie
+
+Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
