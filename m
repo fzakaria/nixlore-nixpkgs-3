@@ -1,40 +1,27 @@
 From: "lanovets" <lanovets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] donsetch: init at 5.7.17
-Date: Tue, 22 Dec 2026 11:09:38 +0000
-Message-ID: <605953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] donsetch: init at 5.7.17
+Date: Tue, 22 Dec 2026 11:16:37 +0000
+Message-ID: <605953.c7948614535@nixpkgs.nixlore.dev>
+In-Reply-To: <605953@nixpkgs.nixlore.dev>
+References: <605953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605953#issuecomment-7948614535
 X-GitHub-Login: lanovets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222110938.Cvx_h3VbOASeGGC8RH2tWlMEJfkz0eywL3fPq-8IIEA@z>
 
-Adds `donsetch` 5.7.17, a local Rust CLI/MCP server for web search, fetch, crawl and screenshots for AI agents.
+## `nixpkgs-review` result
 
-Built from source with Nixpkgs `pdfium` and `onnxruntime`; a small `build.rs` patch enables Linux shared PDFium, and the only prebuilt binary input is the `rusty_v8` release archive. Updates use `nix-update-script`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-AI assistance: package definition and patch prepared with OpenCode (DeepSeek V4.1 Flash), with technical review from Hy4 Flash; I reviewed and tested the result. The commit carries an `Assisted-by:` trailer.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic smoke test of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+Command: `nixpkgs-review pr 605953`
+Commit: `14a34907ad3d7a6b8c253cd5ea548a4ff40dc8b4`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605953
-base-commit: 4c514f975db93dcdc88ae99648c3d197fe9aceb0
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- donsetch
