@@ -1,26 +1,15 @@
-From: "proItheus" <proItheus@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ankiAddons.field-reporter: init
-Date: Tue, 22 Dec 2026 10:29:11 +0000
-Message-ID: <600636.rc5015522702@nixpkgs.nixlore.dev>
-In-Reply-To: <600636.rc4999958912@nixpkgs.nixlore.dev>
-References: <600636@nixpkgs.nixlore.dev> <600636.rc4999958912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] hydra: 0-unstable-2026-12-16 -> 0-unstable-2026-12-21
+Date: Tue, 22 Dec 2026 10:29:32 +0000
+Message-ID: <605933.merged.1797935372@nixpkgs.nixlore.dev>
+In-Reply-To: <605933@nixpkgs.nixlore.dev>
+References: <605933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600636#discussion_r5015522702
-X-GitHub-Login: proItheus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605933
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/anki/addons/field-reporter/default.nix b/pkgs/by-name/an/anki/addons/field-reporter/default.nix
-> @@ -0,0 +1,32 @@
-> +{
-> +  lib,
-> +  fetchFromGitHub,
-> +  anki-utils,
-> +  nix-update-script,
-> +}:
-> +anki-utils.buildAnkiAddon (finalAttrs: {
-> +  pname = "field-reporter";
-
-done
+Merged into release-26.11 as d046f7de0692b232523a5a2df54bcbfd07c85d76.
