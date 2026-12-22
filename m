@@ -1,19 +1,19 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] entangled: 2.4.3 -> 2.10.0 + updated dependencies
-Date: Tue, 22 Dec 2026 16:28:04 +0000
-Message-ID: <605776.c7958776664@nixpkgs.nixlore.dev>
-In-Reply-To: <605776@nixpkgs.nixlore.dev>
-References: <605776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mindustry: 160.8 -> 160.9
+Date: Tue, 22 Dec 2026 16:28:19 +0000
+Message-ID: <605970.c7958784976@nixpkgs.nixlore.dev>
+In-Reply-To: <605970@nixpkgs.nixlore.dev>
+References: <605970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605776#issuecomment-7958776664
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605970#issuecomment-7958784976
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I had opened [#601583](https://github.com/NixOS/nixpkgs/pull/601583) to update to what was current at the time
+Nixkeeper shows the aarch64 build hasn't built in a long time: https://nixkeeper.com/?pkg=mindustry
 
-Sorry, I thought I searched for 'entangled' and didn't see anything! Indeed this PR is marginally more thorough (some extra meta attributes).
+Probably good to merge, but we should probably look into this further at some point
 
-However, just one moment. I have accidentally left a jupyter build dependency in repl-session. I wanted to see if it passed the tests, and it did, but I forgot to remove it.
+cc @iedame
