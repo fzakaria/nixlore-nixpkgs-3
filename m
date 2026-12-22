@@ -1,40 +1,55 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/71] ocamlPackages.ocplib-simplex_0_4: enable structuredAttrs, strictDeps
-Date: Tue, 22 Dec 2026 14:04:40 +0000
-Message-ID: <605990.patch.cb46713165e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/71] ocamlPackages.ocurl: enable structuredAttrs, use finalAttrs, remove meta.broken
+Date: Tue, 22 Dec 2026 14:04:41 +0000
+Message-ID: <605990.patch.c757ff228876@nixpkgs.nixlore.dev>
 In-Reply-To: <605990@nixpkgs.nixlore.dev>
 References: <605990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/cb46713165e2a797877b77e9b88f70c0c08908c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/c757ff228876b4e604eaf31410e85496985845a8
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/ocplib-simplex/0_4.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/ocaml-modules/ocurl/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ocplib-simplex/0_4.nix b/pkgs/development/ocaml-modules/ocplib-simplex/0_4.nix
-index 68abe2db8e9b..97fa46845fb4 100644
---- a/pkgs/development/ocaml-modules/ocplib-simplex/0_4.nix
-+++ b/pkgs/development/ocaml-modules/ocplib-simplex/0_4.nix
-@@ -24,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
-     findlib
-   ];
+diff --git a/pkgs/development/ocaml-modules/ocurl/default.nix b/pkgs/development/ocaml-modules/ocurl/default.nix
+index 7647ea47eca9..2ced23648c72 100644
+--- a/pkgs/development/ocaml-modules/ocurl/default.nix
++++ b/pkgs/development/ocaml-modules/ocurl/default.nix
+@@ -10,12 +10,12 @@
+   lwt_ppx,
+ }:
  
-+  strictDeps = true;
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "ocurl";
+   version = "0.9.2";
+ 
+   src = fetchurl {
+-    url = "https://github.com/ygrek/ocurl/releases/download/${version}/ocurl-${version}.tar.gz";
++    url = "https://github.com/ygrek/ocurl/releases/download/${finalAttrs.version}/ocurl-${finalAttrs.version}.tar.gz";
+     hash = "sha256-4DWXGMh02s1VwLWW5d7h0jtMOUubWmBPGm1hghfWd2M=";
+   };
+ 
+@@ -33,6 +33,9 @@ stdenv.mkDerivation rec {
+   strictDeps = true;
+ 
+   createFindlibDestdir = true;
 +
-   preInstall = ''
-     mkdir -p $out/lib/ocaml/${ocaml.version}/site-lib/
-   '';
-@@ -32,6 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
-     mv $out/lib/${finalAttrs.pname} $out/lib/ocaml/${ocaml.version}/site-lib
-   '';
- 
 +  __structuredAttrs = true;
 +
    meta = {
-     description = "OCaml library implementing a simplex algorithm, in a functional style, for solving systems of linear inequalities";
-     homepage = "https://github.com/OCamlPro/ocplib-simplex";
+     description = "OCaml bindings to libcurl (deprecated)";
+     license = lib.licenses.mit;
+@@ -42,6 +45,5 @@ stdenv.mkDerivation rec {
+       bennofs
+     ];
+     platforms = ocaml.meta.platforms or [ ];
+-    broken = lib.versionOlder ocaml.version "4.04";
+   };
+-}
++})
