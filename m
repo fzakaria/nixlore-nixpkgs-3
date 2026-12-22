@@ -1,16 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Romain Beauxis" <871060+toots@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liquidsoap: 2.4.6 -> 2.4.7
+Subject: [PATCH 1/1] liquidsoap: 2.4.6 -> 2.4.7
 Date: Tue, 22 Dec 2026 20:49:43 +0000
-Message-ID: <598057.c7967175770@nixpkgs.nixlore.dev>
-In-Reply-To: <598057@nixpkgs.nixlore.dev>
-References: <598057@nixpkgs.nixlore.dev>
+Message-ID: <606132.patch.0ff70920edd6@nixpkgs.nixlore.dev>
+In-Reply-To: <606132@nixpkgs.nixlore.dev>
+References: <606132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598057#issuecomment-7967175770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606132/commits/0ff70920edd686ee369e6e8983b1a0817187e942
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #606132
+(cherry picked from commit 9d9e4b02170b40504ffbf2297dff52659fe77559)
+---
+ pkgs/by-name/li/liquidsoap/package.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/li/liquidsoap/package.nix b/pkgs/by-name/li/liquidsoap/package.nix
+index bc44ac4d3f29..6cfd590e522b 100644
+--- a/pkgs/by-name/li/liquidsoap/package.nix
++++ b/pkgs/by-name/li/liquidsoap/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   makeWrapper,
+-  fetchFromGitHub,
++  fetchurl,
+   which,
+   pkg-config,
+   libjpeg,
+@@ -26,13 +26,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "liquidsoap";
+-  version = "2.4.6";
++  version = "2.4.7";
+ 
+-  src = fetchFromGitHub {
+-    owner = "savonet";
+-    repo = "liquidsoap";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-N9aZ6IaasUyCf2wtU2eCMUoB7AJADbMgJ/M8oz2hOT4=";
++  src = fetchurl {
++    url = "https://github.com/savonet/liquidsoap-release-assets/releases/download/v${finalAttrs.version}/liquidsoap-${finalAttrs.version}.tar.gz";
++    hash = "sha256-iGpf3HlrVhR6DuWAYRV30pX+axgndLG5lNgkXMwcSw4=";
+   };
+ 
+   postPatch = ''
