@@ -1,49 +1,47 @@
 From: "qbisicwate" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/27] dolfinx: use ufcx
-Date: Tue, 22 Dec 2026 14:24:37 +0000
-Message-ID: <605994.patch.49f48847b978@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/27] basix, ufcx: enable strictDeps and __structuredAttrs
+Date: Tue, 22 Dec 2026 14:24:38 +0000
+Message-ID: <605994.patch.ce4598261ad4@nixpkgs.nixlore.dev>
 In-Reply-To: <605994@nixpkgs.nixlore.dev>
 References: <605994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/49f48847b97867419cb5644efe9d308015897313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/ce4598261ad4a6a5d701e67810cec9bbac2403bc
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/do/dolfinx/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/by-name/ba/basix/package.nix | 3 +++
+ pkgs/by-name/uf/ufcx/package.nix  | 3 +++
+ 2 files changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/do/dolfinx/package.nix b/pkgs/by-name/do/dolfinx/package.nix
-index 96fdfc7a83f9..84b9584f339f 100644
---- a/pkgs/by-name/do/dolfinx/package.nix
-+++ b/pkgs/by-name/do/dolfinx/package.nix
-@@ -11,8 +11,8 @@
-   slepc,
-   kahip,
-   adios2,
--  python3Packages,
-   basix,
-+  ufcx,
-   catch2_3,
-   testers,
-   withParmetis ? false,
-@@ -57,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
-     dolfinxPackages.slepc
-     dolfinxPackages.adios2
-     basix
--    python3Packages.fenics-ffcx
-+    ufcx
-   ];
+diff --git a/pkgs/by-name/ba/basix/package.nix b/pkgs/by-name/ba/basix/package.nix
+index 72bf2c09471f..d9d327a2ee52 100644
+--- a/pkgs/by-name/ba/basix/package.nix
++++ b/pkgs/by-name/ba/basix/package.nix
+@@ -20,6 +20,9 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-Fu3XyoUllNIhI1ppgWgtyAk1k3JHYfxYOryjs9Xg6eg=";
+   };
  
-   cmakeDir = "../cpp";
-@@ -66,6 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeFeature "DOLFINX_ENABLE_ADIOS2" "ON")
-     # Find the installed C++ Basix instead of the Python module's directory.
-     (lib.cmakeBool "DOLFINX_BASIX_PYTHON" false)
-+    (lib.cmakeBool "DOLFINX_UFCX_PYTHON" false)
-     (lib.cmakeFeature "DOLFINX_ENABLE_HDF5" "ON")
-     (lib.cmakeFeature "DOLFINX_ENABLE_PETSC" "ON")
-     (lib.cmakeFeature "DOLFINX_ENABLE_PARMETIS" (if withParmetis then "ON" else "OFF"))
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+diff --git a/pkgs/by-name/uf/ufcx/package.nix b/pkgs/by-name/uf/ufcx/package.nix
+index db7a6295b3fc..325389300fb4 100644
+--- a/pkgs/by-name/uf/ufcx/package.nix
++++ b/pkgs/by-name/uf/ufcx/package.nix
+@@ -17,6 +17,9 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-XbDuhOvYySShHUcORQH9RorJ77ZuMZDaMdr4hPrJciI=";
+   };
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [
+     cmake
+   ];
