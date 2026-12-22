@@ -1,25 +1,51 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "RTUnreal" <RTUnreal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libical: 3.0.20 -> 4.0.9
-Date: Tue, 22 Dec 2026 23:18:36 +0000
-Message-ID: <606100.rc5025294124@nixpkgs.nixlore.dev>
-In-Reply-To: <606100.rc5025189209@nixpkgs.nixlore.dev>
-References: <606100@nixpkgs.nixlore.dev> <606100.rc5025189209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] influxdb2: (finaly) deprecate combined pkg
+Date: Tue, 22 Dec 2026 23:19:02 +0000
+Message-ID: <606199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606100#discussion_r5025294124
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606199
+X-GitHub-Login: RTUnreal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/almanah/package.nix b/pkgs/by-name/al/almanah/package.nix
-> @@ -48,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
->    buildInputs = [
->      atk
->      cairo
-> -    evolution-data-server-gtk4
-> +    (evolution-data-server-gtk4.override { libical = libical_3; })
+## Things done
 
-Evolution-data-server propagates libical (in this case version 4). The package(s) theirfor only finds version 4, which it is not compatible yet. We could also keep evolotuion-data-server on version 3 to not need the overrides but considering it and most of its dependencies already work with version 4 so I opted to just override the ones failing.
+This adds a removal problem to `influxdb2`, as it was marked for deprecation since 22.05.
 
-https://github.com/NixOS/nixpkgs/blob/0718ff806beb5b7fe52bc8cafabd68d4bd1e2569/pkgs/by-name/ev/evolution-data-server/package.nix#L133-L141
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606199
+base-commit: 0718ff806beb5b7fe52bc8cafabd68d4bd1e2569
