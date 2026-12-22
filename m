@@ -1,47 +1,15 @@
-From: "Robert Medeiros" <robert@crimeminister.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] overturemaps: 2.1.1 -> 2.2.0
-Date: Tue, 22 Dec 2026 03:46:57 +0000
-Message-ID: <605841.patch.c917b7a8a40e@nixpkgs.nixlore.dev>
-In-Reply-To: <605841@nixpkgs.nixlore.dev>
-References: <605841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] rmpd: 0.19.1 -> 0.22.1
+Date: Tue, 22 Dec 2026 03:47:38 +0000
+Message-ID: <605636.merged.1797911258@nixpkgs.nixlore.dev>
+In-Reply-To: <605636@nixpkgs.nixlore.dev>
+References: <605636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605841/commits/c917b7a8a40ea382ffa9cc992e13b0d788ababbe
-X-GitHub-Login: crimeminister
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605636
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ov/overturemaps/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ov/overturemaps/package.nix b/pkgs/by-name/ov/overturemaps/package.nix
-index 3f56ac6b79ff..0b26bbe3b84a 100644
---- a/pkgs/by-name/ov/overturemaps/package.nix
-+++ b/pkgs/by-name/ov/overturemaps/package.nix
-@@ -6,12 +6,12 @@
- 
- python3Packages.buildPythonPackage (finalAttrs: {
-   pname = "overturemaps";
--  version = "2.1.1";
-+  version = "2.2.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-yM2vMwJx40j3Bmb+X94UqfFSA3tZcT4fw1WrSbQknZo=";
-+    hash = "sha256-xJDxpk2XYShhGVddR83OuEfw1nlNl9vVYfnNuH6kgmw=";
-   };
- 
-   nativeBuildInputs = with python3Packages; [
-@@ -21,8 +21,8 @@ python3Packages.buildPythonPackage (finalAttrs: {
-   dependencies = with python3Packages; [
-     click
-     colorama
-+    msgspec
-     numpy
--    orjson
-     pyarrow
-     pyfiglet
-     shapely
+Merged into release-26.11 as bf61a62a60db76a240b573d467dd38814aeec0a6.
