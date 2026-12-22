@@ -1,54 +1,40 @@
 From: "Cursor Agent" <cursoragent@cursor.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/19] python3Packages.mpi-pytest: 2025.7 -> 2026.0
-Date: Tue, 22 Dec 2026 14:24:26 +0000
-Message-ID: <605994.patch.9a91419d8da1@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/19] python3Packages.firedrake-ufl: 2025.3.0 -> 2026.2.1
+Date: Tue, 22 Dec 2026 14:24:27 +0000
+Message-ID: <605994.patch.b3b996bbf3ca@nixpkgs.nixlore.dev>
 In-Reply-To: <605994@nixpkgs.nixlore.dev>
 References: <605994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/9a91419d8da1b08d2e145f6c79e8c163353196af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/b3b996bbf3caa71b8e1f9046415b6217b73c0652
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222142426.5rJ71z8fqlB9n96DDsrWdTle2sKqUrruiMNhnvRDHhM@z>
+Message-ID: <20261222142427._WKd_VN6ldxbxA_OJPcnamLX4MHr3Pb3TQXvcKskFZ4@z>
 
-Diff: https://github.com/firedrakeproject/mpi-pytest/compare/v2025.7...2026.0
-Changelog: https://github.com/firedrakeproject/mpi-pytest/releases/tag/2026.0
+Diff: https://github.com/FEniCS/ufl/compare/2025.3.0...2026.2.1
+Changelog: https://github.com/FEniCS/ufl/releases/tag/2026.2.1
 Assisted-by: Antigravity (Gemini 4 Neon)
 Co-authored-by: qbisicwate <qbisicwate@gmail.com>
 ---
- pkgs/development/python-modules/mpi-pytest/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/firedrake-ufl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mpi-pytest/default.nix b/pkgs/development/python-modules/mpi-pytest/default.nix
-index cf908f2a0e32..67c81f21c95d 100644
---- a/pkgs/development/python-modules/mpi-pytest/default.nix
-+++ b/pkgs/development/python-modules/mpi-pytest/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/development/python-modules/firedrake-ufl/default.nix b/pkgs/development/python-modules/firedrake-ufl/default.nix
+index 350a12a09274..da3199a41c4e 100644
+--- a/pkgs/development/python-modules/firedrake-ufl/default.nix
++++ b/pkgs/development/python-modules/firedrake-ufl/default.nix
+@@ -3,10 +3,10 @@
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "mpi-pytest";
--  version = "2025.7";
-+  version = "2026.0";
-   pyproject = true;
+ fenics-ufl.overrideAttrs (oldAttrs: rec {
+-  version = "2025.3.0";
++  version = "2026.2.1";
  
-   src = fetchFromGitHub {
-     owner = "firedrakeproject";
-     repo = "mpi-pytest";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-TZj1hObMVzYfAUC0UjXMvUThbKCNdiB1FMSA0AHjZ9s=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-tlYPcfNOixbmBqBhvaBNpgyyR2Lkfq6V3NocyFKoRFU=";
+   src = oldAttrs.src.override {
+     tag = version;
+-    hash = "sha256-BFeVwurTsFNirpjZlgaABzw/cLzWxXwbCHJQBHrLuOY=";
++    hash = "sha256-ewtApx/dJ8K7fRE0+X+nz1twBE4qS+7cfhCOcEDe2LU=";
    };
- 
-   build-system = [
-@@ -45,7 +45,7 @@ buildPythonPackage (finalAttrs: {
-   meta = {
-     homepage = "https://github.com/firedrakeproject/mpi-pytest";
-     description = "Pytest plugin that lets you run tests in parallel with MPI";
--    changelog = "https://github.com/firedrakeproject/mpi-pytest/releases/tag/v${finalAttrs.version}";
-+    changelog = "https://github.com/firedrakeproject/mpi-pytest/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.lgpl3Plus;
-     maintainers = with lib.maintainers; [ qbisi ];
-   };
+ })
