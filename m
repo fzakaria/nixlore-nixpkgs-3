@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.oelint-parser: 8.13.2 -> 8.14.0
-Date: Tue, 22 Dec 2026 19:27:15 +0000
-Message-ID: <604310.merged.1797967635@nixpkgs.nixlore.dev>
-In-Reply-To: <604310@nixpkgs.nixlore.dev>
-References: <604310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homebox: enable structuredAttrs
+Date: Tue, 22 Dec 2026 19:27:16 +0000
+Message-ID: <605821.c7964625622@nixpkgs.nixlore.dev>
+In-Reply-To: <605821@nixpkgs.nixlore.dev>
+References: <605821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604310
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605821#issuecomment-7964625622
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as a52d51ed1e8e5de21e19aa12dd0da337f1d4b364.
+Yes, this is expected. The issue is just linked to explain the big diff, this PR is strictly about structuredAttrs. I would have added a "Fixes: https://github.com/NixOS/nixpkgs/issues/605793" otherwise.
