@@ -1,24 +1,23 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fastmod: 0.4.4 -> 0.4.4-unstable-2026-12-11
-Date: Sat, 26 Dec 2026 00:50:13 +0000
-Message-ID: <607461@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] libarchive: 3.8.10 -> 3.8.12
+Date: Tue, 22 Dec 2026 06:02:08 +0000
+Message-ID: <605866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607461
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605866
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226005013.lB4La4WYNICmJCM2yQ31V_kB-a5UEBubkn1IAJnf_tY@z>
+Message-ID: <20261222060208.UzaO1rNP1LcXHb3N4nkWr5qpwhPpFEJxkHbMXi7mWEU@z>
 
-Fixes https://github.com/NixOS/nixpkgs/issues/607171
+Bump, drop patches now included in the release, clean up and re-enable checks on musl
 
-Diff: https://github.com/facebookincubator/fastmod/compare/v0.4.4...f38a9da7c4afac8b1835b03e1c4bde02e04b45f6
+The locale issues (https://github.com/libarchive/libarchive/issues/1475) that prevented running the tests on musl were fixed upstream (https://github.com/libarchive/libarchive/pull/3514) in 3.8.10
 
-Last release was at 2023-12-01, according to https://github.com/facebookincubator/fastmod/issues/63 a new release should happen soon.
-Until then using the latest commit seems fine.
-
-Alternatively if we want to stick to their stable release, we could fetchpatch https://github.com/facebookincubator/fastmod/pull/66.
+Changelog:
+https://github.com/libarchive/libarchive/releases/tag/v3.8.11
+https://github.com/libarchive/libarchive/releases/tag/v3.8.12
 
 ## Things done
 
@@ -31,7 +30,7 @@ Alternatively if we want to stick to their stable release, we could fetchpatch h
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -55,5 +54,5 @@ Alternatively if we want to stick to their stable release, we could fetchpatch h
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607461
-base-commit: c64f04833c03069c6b71aaf512e5e27cca18fbb1
+GitHub: https://github.com/NixOS/nixpkgs/pull/605866
+base-commit: 2e3d77c2496c65d81aafbd2690a41c1da2ad66f4
