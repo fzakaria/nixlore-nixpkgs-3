@@ -1,90 +1,86 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unreproducible Package: tracee
-Date: Tue, 22 Dec 2026 21:29:05 +0000
-Message-ID: <606151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] element-call: 0.29.0 -> 0.30.2
+Date: Tue, 22 Dec 2026 21:29:22 +0000
+Message-ID: <606128.c7968386512@nixpkgs.nixlore.dev>
+In-Reply-To: <606128@nixpkgs.nixlore.dev>
+References: <606128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606151
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606128#issuecomment-7968386512
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs Revision
+## :white_check_mark: `nixpkgs-review` result
 
-ae4541ea869b892618dc1ab851f5559c833a22ff
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
 
-### Introduction
+Command: `nixpkgs-review pr 606128 --tests`
+Commit: [`ea4502bcd986aacb238b7261deef5fe457c38cdd`](https://github.com/NixOS/nixpkgs/commit/ea4502bcd986aacb238b7261deef5fe457c38cdd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ea4502bcd986aacb238b7261deef5fe457c38cdd..pull/606128/head))
+Merge: [`b92d82a52233bd8cbd524a428c24695c2fcb3859`](https://github.com/NixOS/nixpkgs/commit/b92d82a52233bd8cbd524a428c24695c2fcb3859)
 
-Building **tracee** multiple times does not yield bit-by-bit identical
-results, complicating the detection of Continuous Integration (CI) breaches. For
-more information on this issue, visit [reproducible-builds.org](https://reproducible-builds.org/).
+Triggered by @herbetom (15121114)
+Logs: https://github.com/herbetom/nixpkgs-review-gha/actions/runs/51171809181/attempts/1
 
-Fixing bit-by-bit reproducibility also has additional advantages, such as
-avoiding hard-to-reproduce bugs, making content-addressed storage more effective
-and reducing rebuilds in such systems.
+Download packages from cache:
 
-### Steps to reproduce
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
+  ' \
+  /nix/store/6lfhq8f2l0kh32w04p63qq3zr0nxk9ml-element-call-0.30.2 \
+  /nix/store/f31m7yqv8g0b107idswd57wh04kb8c75-element-call-test
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
+  ' \
+  /nix/store/6xw0zf0xx8np5lxghrk4abb654cv30rv-element-call-0.30.2 \
+  /nix/store/n6b61m40zswfyp7qzr2597vazkqnnxrc-element-call-test
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
+  ' \
+  /nix/store/jvlmvdxv1q6gfricx96dig53nsh8m89z-element-call-test \
+  /nix/store/z0gxvnc3b4is6c43lfbxh2y76l1q6gsy-element-call-0.30.2
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 test built:
 
-### 1. Build the package
+- element-call.tests.build
+:white_check_mark: 1 package built:
 
-This step will build the package. Specific arguments are passed to the command
-to keep the build artifacts so we can compare them in case of differences.
-
-Execute the following command:
-```
-nix-build '<nixpkgs>' -A tracee && nix-build '<nixpkgs>' -A tracee --check --keep-failed
-```
-Or using the new command line style:
-```
-nix build nixpkgs#tracee && nix build nixpkgs#tracee --rebuild --keep-failed
-```
-### 2. Compare the build artifacts
-
-If the previous command completes successfully, no differences were found and
-there's nothing to do, builds are reproducible.
-If it terminates with the error message `error: derivation '<X>' may not be
-deterministic: output '<Y>' differs from '<Z>'`, use `diffoscope` to investigate
-the discrepancies between the two build outputs. You may need to add the
-`--exclude-directory-metadata recursive` option to ignore files and directories
-metadata (*e.g. timestamp*) differences.
-```
-nix run nixpkgs#diffoscopeMinimal -- --exclude-directory-metadata recursive <Y> <Z>
-```
-### 3. Examine the build log
-
-To examine the build log, use:
-```
-nix-store --read-log $(nix-instantiate '<nixpkgs>' -A tracee)
-```
-Or with the new command line style:
-```
-nix log $(nix path-info --derivation nixpkgs#tracee)
-```
-### Diffoscope log
-```console
-Way too big to include, at least section and symbol order
-```
-### Notify maintainers
-
-@06kellyjac
+- element-call
 
 ---
+### `aarch64-linux`
+:white_check_mark: 1 test built:
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+- element-call.tests.build
+:white_check_mark: 1 package built:
 
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%226.topic%3A+reproducible+builds%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- element-call
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/606151
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 test built:
+
+- element-call.tests.build
+:white_check_mark: 1 package built:
+
+- element-call
