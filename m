@@ -1,31 +1,27 @@
-From: "iv-nn" <iv-nn@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] moonfin: init at 3.2.0
-Date: Tue, 22 Dec 2026 14:44:04 +0000
-Message-ID: <579675.rc5018920630@nixpkgs.nixlore.dev>
-In-Reply-To: <579675.patch.206a002e1fd3@nixpkgs.nixlore.dev>
-References: <579675@nixpkgs.nixlore.dev> <579675.patch.206a002e1fd3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tangled-knot, tangled-bobbin, tangled-spindle: init at 1.20.2
+Date: Tue, 22 Dec 2026 14:44:11 +0000
+Message-ID: <605737.rc5018922424@nixpkgs.nixlore.dev>
+In-Reply-To: <605737.rc5018465206@nixpkgs.nixlore.dev>
+References: <605737@nixpkgs.nixlore.dev> <605737.rc5018465206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579675#discussion_r5018920630
-X-GitHub-Login: iv-nn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#discussion_r5018922424
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/moonfin/package.nix b/pkgs/by-name/mo/moonfin/package.nix
-> @@ -0,0 +1,117 @@
+> diff --git a/pkgs/by-name/ta/tangled-knot/package.nix b/pkgs/by-name/ta/tangled-knot/package.nix
+> @@ -0,0 +1,83 @@
 > [...]
-> +      $out/share/icons/hicolor/512x512/apps/org.moonfin.linux.png
-> +  '';
+> +
+> +  # Tests start servers on localhost
+> +  __darwinAllowLocalNetworking = true;
 > +
 > +  passthru = {
-> +    pubspecSource =
-> +      runCommand "pubspec.lock.json"
-> +        {
-> +          inherit (moonfin) src;
+> +    tests.nixos = nixosTests.tangled-knot;
+> +    updateScript = nix-update-script {
+> +      extraArgs = [ "--version-regex=v(\\d+\\.\\d+\\.\\d+)$" ];
 
-```suggestion
-          inherit (finalAttrs) src;
-```
-
-This would allow to drop `moonfin` from the package arguments.
+Whoops. Sorry about that.
