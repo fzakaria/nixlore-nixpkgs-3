@@ -1,56 +1,54 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshx{,-server}: migrate to by-name
-Date: Thu, 24 Dec 2026 18:35:08 +0000
-Message-ID: <524558.c8042753127@nixpkgs.nixlore.dev>
-In-Reply-To: <524558@nixpkgs.nixlore.dev>
-References: <524558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cmake: reserve space for Swift install names on Darwin
+Date: Tue, 22 Dec 2026 17:22:58 +0000
+Message-ID: <606039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524558#issuecomment-8042753127
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606039
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222172258.9z3UlqdoNqS_lyY2h8iP_9er1zoRxk6x6-qQqhQZEUI@z>
 
-## :x: `nixpkgs-review` result
+https://gitlab.kitware.com/cmake/cmake/-/merge_requests/13070
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ed3741d`](https://github.com/Defelo/nixpkgs-review-gha/commit/ed3741df4420ef120c12abead388204f00e31c60))
+What was validated: built the packages; ran their tests. ~~Holding it as draft while we wait for upstream feedback.~~ Upstream merged the fix.
 
-Command: `nixpkgs-review pr 524558 --tests`
-Commit: [`9ff3d7d3653de422d25bcaca0287f1ee3a7a1eeb`](https://github.com/NixOS/nixpkgs/commit/9ff3d7d3653de422d25bcaca0287f1ee3a7a1eeb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9ff3d7d3653de422d25bcaca0287f1ee3a7a1eeb..pull/524558/head))
-Merge: [`c48dcb45986192daf2471a7fb1b82ea7ca0b6eb1`](https://github.com/NixOS/nixpkgs/commit/c48dcb45986192daf2471a7fb1b82ea7ca0b6eb1)
+## Things done
 
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/51642327678/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- sshx-server
-
-  :white_check_mark: 1 package built:
-
-- sshx
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- sshx-server
-
-  :white_check_mark: 1 package built:
-
-- sshx
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- sshx-server
-
-  :white_check_mark: 1 package built:
-
-- sshx
+GitHub: https://github.com/NixOS/nixpkgs/pull/606039
+base-commit: 35c37b364ab1878c93a3c409eaa0d41eb537e102
