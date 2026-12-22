@@ -1,31 +1,28 @@
-From: "rntpts" <git@rntpts.de>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sing-geosite: enable structuredAttrs
-Date: Tue, 22 Dec 2026 22:07:14 +0000
-Message-ID: <606170.patch.da4eee68dd44@nixpkgs.nixlore.dev>
-In-Reply-To: <606170@nixpkgs.nixlore.dev>
-References: <606170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jumpy: fix build, adopt
+Date: Tue, 22 Dec 2026 22:08:58 +0000
+Message-ID: <606155.c7969554912@nixpkgs.nixlore.dev>
+In-Reply-To: <606155@nixpkgs.nixlore.dev>
+References: <606155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606170/commits/da4eee68dd443bbd6434d7e1f97c4f05972c00af
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606155#issuecomment-7969554912
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sing-geosite/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/si/sing-geosite/package.nix b/pkgs/by-name/si/sing-geosite/package.nix
-index 19d1f779a42f..dc5715f923a6 100644
---- a/pkgs/by-name/si/sing-geosite/package.nix
-+++ b/pkgs/by-name/si/sing-geosite/package.nix
-@@ -45,6 +45,8 @@ buildGoModule (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Community managed domain list";
-     homepage = "https://github.com/SagerNet/sing-geosite";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 606155 --additional-package pkgsCross.aarch64-multiplatform.jumpy`
+Commit: `c9e8754245a572844ca3fb38dbe297e7aa0c95d2`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- jumpy
+- pkgsCross.aarch64-multiplatform.jumpy
