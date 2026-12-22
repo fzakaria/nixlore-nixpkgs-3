@@ -1,52 +1,28 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wrench-exile-legacy" <wrench-exile-legacy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fish: remove unused parameter, add `__structuredAttrs` attribute
-Date: Tue, 22 Dec 2026 06:27:58 +0000
-Message-ID: <605871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ente-desktop: 1.7.27 -> 2.0.0
+Date: Tue, 22 Dec 2026 14:29:10 +0000
+Message-ID: <605720.rc5018682597@nixpkgs.nixlore.dev>
+In-Reply-To: <605720.patch.eb93d2857b64@nixpkgs.nixlore.dev>
+References: <605720@nixpkgs.nixlore.dev> <605720.patch.eb93d2857b64@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605871
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605720#discussion_r5018682597
+X-GitHub-Login: wrench-exile-legacy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222062758.HwbtdHq4JoBHdw4HOLaLEaX8yihQKziMQ4JEXPLinP8@z>
 
-Since #510353 was fixed in #605637 this PR has been changed to only include 2 minor changes.
+> diff --git a/pkgs/by-name/en/ente-desktop/package.nix b/pkgs/by-name/en/ente-desktop/package.nix
+> @@ -196,6 +253,11 @@ buildNpmPackage (finalAttrs: {
+>        Br1ght0ne
+>        wrench-exile-legacy
+>      ];
+> -    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+> +    platforms = [
+> +      "x86_64-linux"
+> +      "aarch64-linux"
+> +      "x86_64-darwin"
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/605871
-base-commit: 4b10c6200316e39e372fe5d2ba1ade1f48b14ddf
+x86_64-darwin support has been dropped in nixpkgs
+```suggestion
+```
