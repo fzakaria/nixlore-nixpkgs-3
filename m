@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlsx: 1.5.2 -> 1.5.4
-Date: Tue, 22 Dec 2026 20:06:50 +0000
-Message-ID: <605910.r6467618229@nixpkgs.nixlore.dev>
-In-Reply-To: <605910@nixpkgs.nixlore.dev>
-References: <605910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.354 -> 2.1.355
+Date: Tue, 22 Dec 2026 20:06:52 +0000
+Message-ID: <605939.merged.1797970012@nixpkgs.nixlore.dev>
+In-Reply-To: <605939@nixpkgs.nixlore.dev>
+References: <605939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605910#pullrequestreview-6467618229
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605939
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 56264a815371657d78b74b42bca90012f64c3bb1.
