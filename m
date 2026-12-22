@@ -1,30 +1,31 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snowflake-cli: 3.33.0 -> 3.36.0
-Date: Tue, 22 Dec 2026 19:05:15 +0000
-Message-ID: <598869.rc5022454684@nixpkgs.nixlore.dev>
-In-Reply-To: <598869.patch.ee6a653c6e3c@nixpkgs.nixlore.dev>
-References: <598869@nixpkgs.nixlore.dev> <598869.patch.ee6a653c6e3c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.svg-source: init at 1.1.0
+Date: Tue, 22 Dec 2026 19:07:26 +0000
+Message-ID: <606061.rc5022482720@nixpkgs.nixlore.dev>
+In-Reply-To: <606061.patch.36ea54dc0596@nixpkgs.nixlore.dev>
+References: <606061@nixpkgs.nixlore.dev> <606061.patch.36ea54dc0596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598869#discussion_r5022454684
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606061#discussion_r5022482720
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222190515.C58NlC8WTI2G6-n0ut7edUGPkMYOFHKRPp9AAXTlp-o@z>
+Message-ID: <20261222190726.H_TTNsha3KTK6IBPnc_UTOTaFmqeDgwhfYOZ15BwuPw@z>
 
-> diff --git a/pkgs/by-name/sn/snowflake-cli/package.nix b/pkgs/by-name/sn/snowflake-cli/package.nix
-> @@ -206,10 +206,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
+> diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/svg-source/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/svg-source/package.nix
+> @@ -0,0 +1,52 @@
 > [...]
-> +    "tests/stage/test_stage_telemetry.py"
->  
->      # Upstream release tooling
->      "tests/packaging"
->      "tests/test_assemble_channel.py"
-> +  ]
-> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> +    # Darwin's file system is case-sensitive which, ironically, breaks this test
+> +  env.NIX_CFLAGS_COMPILE = "-Wno-error=nonnull";
+> +
+> +  dontWrapQtApps = true;
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "An SVG source plugin for OBS";
 
 ```suggestion
-    # Darwin's file system is case-insensitive which, ironically, breaks this test
+    description = "SVG source plugin for OBS";
 ```
+`meta.description` [can't begin with an article](https://github.com/NixOS/nixpkgs/tree/master/pkgs#meta-attributes).
