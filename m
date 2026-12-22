@@ -1,15 +1,19 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.actron-neo-api: use finalAttrs
-Date: Tue, 22 Dec 2026 22:43:15 +0000
-Message-ID: <593120.merged.1797979395@nixpkgs.nixlore.dev>
-In-Reply-To: <593120@nixpkgs.nixlore.dev>
-References: <593120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] crorust: init at 0.0.3
+Date: Tue, 22 Dec 2026 22:43:33 +0000
+Message-ID: <606035.c7970549529@nixpkgs.nixlore.dev>
+In-Reply-To: <606035@nixpkgs.nixlore.dev>
+References: <606035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593120
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606035#issuecomment-7970549529
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11478e1c330724b74fe688e2fa61c75069a5a914.
+Welcome to Nixpkgs. Unfortunately, this package doesn't yet meet the requirements for inclusion outlined in [pkgs/README.md](https://github.com/NixOS/Nixpkgs/tree/master/pkgs/README.md) --- specifically, they say that the project should be mature, likely to be long-lasting, and have a realistic chance at being used by other people. At this point that can't be confidently said. For this reason I will close this PR for the time being.
+
+Do you think that this could be better suited for the [Nix User Repository](https://github.com/nix-community/NUR) for the time being? The beauty of Nix is that it's incredibly easy to make and use your own packages; not everything needs to be in Nixpkgs :)
+
+You are of course welcome to reopen this or make a new PR once the package grows more. Hope to see you here again!
