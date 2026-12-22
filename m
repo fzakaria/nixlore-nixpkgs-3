@@ -1,31 +1,92 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autosuspend: 11.3.0 -> 11.4.0
-Date: Mon, 28 Dec 2026 16:43:50 +0000
-Message-ID: <608556.c8157305001@nixpkgs.nixlore.dev>
-In-Reply-To: <608556@nixpkgs.nixlore.dev>
-References: <608556@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/20] python3Packages.langsmith: 0.15.0 -> 0.18.3
+Date: Tue, 22 Dec 2026 23:11:18 +0000
+Message-ID: <606194.patch.f6d2bf66f68e@nixpkgs.nixlore.dev>
+In-Reply-To: <606194@nixpkgs.nixlore.dev>
+References: <606194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608556#issuecomment-8157305001
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194/commits/f6d2bf66f68ec739f4aad10b93301792e18da1d6
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 608556 --additional-package autosuspend.tests`
-Commit: `234e0902540e9953afbff5fef199eba5aa499392`
+Message-ID: <20261222231118.ZbgKrYaSzQJeB8gjN7O0C7MYZHA9Dk9tbv7OVBPL6ms@z>
 
 ---
-### `x86_64-linux`
+ .../python-modules/langsmith/default.nix       | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-  ✅ 1 test built:
-
-- autosuspend.tests.autosuspend
-
-  ✅ 1 package built:
-
-- autosuspend
+diff --git a/pkgs/development/python-modules/langsmith/default.nix b/pkgs/development/python-modules/langsmith/default.nix
+index fb01ab8b6772..b4e78cabdd1e 100644
+--- a/pkgs/development/python-modules/langsmith/default.nix
++++ b/pkgs/development/python-modules/langsmith/default.nix
+@@ -12,7 +12,8 @@
+   anyio,
+   distro,
+   httpx2,
+-  orjson,
++  meteorjson,
++  packaging,
+   pydantic,
+   requests,
+   requests-toolbelt,
+@@ -25,9 +26,12 @@
+ 
+   # tests
+   cachetools,
++  claude-agent-sdk,
+   dataclasses-json,
+   multipart,
+   openai,
++  opentelemetry-api,
++  opentelemetry-exporter-otlp-proto-http,
+   opentelemetry-sdk,
+   pyjwt,
+   pytest-asyncio,
+@@ -41,20 +45,18 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "langsmith";
+-  version = "0.18.0";
++  version = "0.18.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "langchain-ai";
+     repo = "langsmith-python";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ta7AE9R4owTIHjmDhFx0iGdx+0pPuFUCMFCEwvXvnh0=";
++    hash = "sha256-626YpYleyXA3YBA9gUQ1Jl0aIt7pqD2rby8JHi31qRw=";
+   };
+ 
+   pythonRelaxBuildSystem = [ "hatchling" ];
+ 
+-  pythonRelaxDeps = [ "orjson" ];
+-
+   build-system = [
+     hatchling
+     hatch-fancy-pypi-readme
+@@ -64,7 +66,8 @@ buildPythonPackage (finalAttrs: {
+     anyio
+     distro
+     httpx2
+-    orjson
++    meteorjson
++    packaging
+     pydantic
+     requests
+     requests-toolbelt
+@@ -78,9 +81,12 @@ buildPythonPackage (finalAttrs: {
+ 
+   nativeCheckInputs = [
+     cachetools
++    claude-agent-sdk
+     dataclasses-json
+     multipart
+     openai
++    opentelemetry-api
++    opentelemetry-exporter-otlp-proto-http
+     opentelemetry-sdk
+     pyjwt
+     pytest-asyncio
