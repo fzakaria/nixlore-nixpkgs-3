@@ -1,18 +1,34 @@
 From: "DerGrumpf" <DerGrumpf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pumpkin: Fix misconfigured source version
-Date: Tue, 22 Dec 2026 08:35:43 +0000
-Message-ID: <604293.c7943586753@nixpkgs.nixlore.dev>
-In-Reply-To: <604293@nixpkgs.nixlore.dev>
-References: <604293@nixpkgs.nixlore.dev>
+Date: Tue, 22 Dec 2026 08:40:51 +0000
+Message-ID: <604293.rc5014118142@nixpkgs.nixlore.dev>
+In-Reply-To: <604293.patch.a974a33e5061@nixpkgs.nixlore.dev>
+References: <604293@nixpkgs.nixlore.dev> <604293.patch.a974a33e5061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604293#issuecomment-7943586753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604293#discussion_r5014118142
 X-GitHub-Login: DerGrumpf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222083543.Y1dbHoRGKe5chfwInmDBdwKELMOadtG7L_ZUb2v2dCM@z>
+Message-ID: <20261222084051.m63hY-ZT9a5jviMruj29wCmJth3Yxhv8tmpAG2Wg4Rc@z>
 
-Now I get how this interface works ... 
+> diff --git a/pkgs/by-name/pu/pumpkin/package.nix b/pkgs/by-name/pu/pumpkin/package.nix
+> @@ -16,41 +33,39 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+>  
+> -  doCheck = true;
+>    # ice_socket_uses_the_shared_udp_port binds a UDP socket on 127.0.0.1
+>    __darwinAllowLocalNetworking = true;
+>  
+>    env = {
+> -    # reduce peak RAM usage during the build
+>      CARGO_PROFILE_RELEASE_LTO = "thin";
 
-I don't get why you deleted the comments? I specifically put them in to give the flags a reason to exists. This is not the Pumpkin repo and Alex is not involved with this flake at all. So why did you delete them?
+```suggestion
+    CARGO_PROFILE_RELEASE_LTO = "thin";
+    CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "16";
+    PUMPKIN_MINECRAFT_SERVER_JAR = minecraft-server-jar;
+```
+
+Don't remove the comments here, its not clear why this is the case.
