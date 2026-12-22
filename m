@@ -1,35 +1,17 @@
-From: "vpayno" <vpayno@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.vmware: install modules through modules_install
-Date: Tue, 22 Dec 2026 03:48:14 +0000
-Message-ID: <604063.c7936168663@nixpkgs.nixlore.dev>
-In-Reply-To: <604063@nixpkgs.nixlore.dev>
-References: <604063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/usbguard: expand option descriptions
+Date: Tue, 22 Dec 2026 03:48:25 +0000
+Message-ID: <603873.c7936172541@nixpkgs.nixlore.dev>
+In-Reply-To: <603873@nixpkgs.nixlore.dev>
+References: <603873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604063#issuecomment-7936168663
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603873#issuecomment-7936172541
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 604063`
-Commit: `d7b5c2486529440c82aea37be031def36182fdbe`
-
----
-### `x86_64-linux`
-
-  ✅ 9 packages built:
-
-- linuxKernel.packages.linux_6_1.vmware
-- linuxKernel.packages.linux_6_12.vmware
-- linuxPackages.vmware (linuxKernel.packages.linux_6_18.vmware)
-- linuxKernel.packages.linux_6_6.vmware
-- linuxKernel.packages.linux_7_3.vmware
-- linuxPackages_latest.vmware (linuxKernel.packages.linux_7_4.vmware)
-- linuxPackages_xanmod.vmware (linuxKernel.packages.linux_xanmod.vmware)
-- linuxPackages_xanmod_latest.vmware (linuxKernel.packages.linux_xanmod_latest.vmware, linuxPackages_xanmod_stable.vmware)
-- linuxPackages_zen.vmware (linuxKernel.packages.linux_zen.vmware)
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8257
