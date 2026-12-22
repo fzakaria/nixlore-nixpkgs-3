@@ -1,22 +1,27 @@
-From: "mael-queau" <mael-queau@users.noreply.github.com>
+From: "husjon" <husjon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pumpkin: Fix misconfigured source version
-Date: Tue, 22 Dec 2026 15:58:45 +0000
-Message-ID: <604293.rc5019982247@nixpkgs.nixlore.dev>
-In-Reply-To: <604293.rc5014181972@nixpkgs.nixlore.dev>
-References: <604293@nixpkgs.nixlore.dev> <604293.rc5014181972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pureref: 2.1.3 -> 2.1.6
+Date: Tue, 22 Dec 2026 15:58:49 +0000
+Message-ID: <605909.c7957780200@nixpkgs.nixlore.dev>
+In-Reply-To: <605909@nixpkgs.nixlore.dev>
+References: <605909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604293#discussion_r5019982247
-X-GitHub-Login: mael-queau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605909#issuecomment-7957780200
+X-GitHub-Login: husjon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/pumpkin.nix b/nixos/tests/pumpkin.nix
-> @@ -42,5 +42,6 @@ in
->    meta.maintainers = with lib.maintainers; [
->      DerGrumpf
->      jk
-> +    mael-queau
+## `nixpkgs-review` result
 
-Same thing as for the module, I was intending to help maintain those tests as well in future. Contrary to the module, I hadn't started working on anything specific, but I figured they went hand-in-hand since I most likely would have had to adapt those tests and create new ones as I maintained the module. As I mentioned in my other comment, if you find it more appropriate for me to only add myself once I eventually open that PR, or if you believe I should have mentioned my reasoning earlier, I understand
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 605909`
+Commit: `a73f91ab0632c127b4b08cf2121ebdc62add0959`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- pureref
