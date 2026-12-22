@@ -1,30 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fx-sh: 0.0.20 -> 0.0.21
+Subject: [PATCH 1/1] python3Packages.uvloop: 0.23.0 -> 0.24.0
 Date: Tue, 22 Dec 2026 16:36:40 +0000
-Message-ID: <605258.c7959069887@nixpkgs.nixlore.dev>
-In-Reply-To: <605258@nixpkgs.nixlore.dev>
-References: <605258@nixpkgs.nixlore.dev>
+Message-ID: <606022.patch.8d3f7faa5caa@nixpkgs.nixlore.dev>
+In-Reply-To: <606022@nixpkgs.nixlore.dev>
+References: <606022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605258#issuecomment-7959069887
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606022/commits/8d3f7faa5caaa5a0219c86e240e4dacb3144c308
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abhi-kr-2100 wants to merge this PR.
+https://github.com/MagicStack/uvloop/releases/tag/v0.24.0
+---
+ pkgs/development/python-modules/uvloop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: abhi-kr-2100 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: abhi-kr-2100 is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+diff --git a/pkgs/development/python-modules/uvloop/default.nix b/pkgs/development/python-modules/uvloop/default.nix
+index 2073bd1e8fc9..5abfac298a37 100644
+--- a/pkgs/development/python-modules/uvloop/default.nix
++++ b/pkgs/development/python-modules/uvloop/default.nix
+@@ -19,14 +19,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "uvloop";
+-  version = "0.23.0";
++  version = "0.24.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "MagicStack";
+     repo = "uvloop";
+     tag = "v${version}";
+-    hash = "sha256-EfRhUx701JO0DR2VWKtCqjK5sbDwWc/6hW+mTcEWqQE=";
++    hash = "sha256-1wSUP4gGTep8z42YqhU0+CYcG746ulG+HNFOEpSUGJ8=";
+   };
+ 
+   postPatch = ''
