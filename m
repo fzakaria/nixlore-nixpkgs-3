@@ -1,15 +1,17 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "0xgsvs" <0xgsvs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsop: 0.13.0 -> 0.14.0
-Date: Tue, 22 Dec 2026 11:45:03 +0000
-Message-ID: <605643.merged.1797939903@nixpkgs.nixlore.dev>
-In-Reply-To: <605643@nixpkgs.nixlore.dev>
-References: <605643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surfpool: 1.9.0 -> 1.10.0
+Date: Tue, 22 Dec 2026 11:47:31 +0000
+Message-ID: <603253.r6459150381@nixpkgs.nixlore.dev>
+In-Reply-To: <603253@nixpkgs.nixlore.dev>
+References: <603253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605643
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603253#pullrequestreview-6459150381
+X-GitHub-Login: 0xgsvs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da2e8822e237e87f4daf46880e71de218d9484c5.
+Approved.
+
+Reviewed-by: 0xgsvs <0xgsvs@users.noreply.github.com>
