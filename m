@@ -1,6 +1,6 @@
 From: "nPrevail" <nPrevail@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_Mixxx_2.5.6_=E2=86=92_2.6.0?=
+Subject: =?utf-8?q?Update_Request:_Mixxx_2.5.6_=E2=86=92_2.6.1?=
 Date: Tue, 22 Dec 2026 23:58:37 +0000
 Message-ID: <606210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -9,6 +9,7 @@ X-GitHub-Login: nPrevail
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222235837.GnZIhPG3wp_UUrEvXeVCKo6Hr4bzcltaFnSmGO6qVi4@z>
 
 ### Nixpkgs version
 
@@ -31,8 +32,7 @@ Mixxx 2.6.0
 _No response_
 
 ### Additional context
-
-_No response_
+https://mixxx.org/news/2026-12-21-mixxx-2_6-released/
 
 ### Notify maintainers
 
