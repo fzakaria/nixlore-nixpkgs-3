@@ -1,28 +1,28 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] go_1_28: init at 1.28rc1
-Date: Thu, 17 Dec 2026 18:07:01 +0000
-Message-ID: <603867.rc4966825070@nixpkgs.nixlore.dev>
+Date: Tue, 22 Dec 2026 03:51:59 +0000
+Message-ID: <603867.rc5011447002@nixpkgs.nixlore.dev>
 In-Reply-To: <603867.patch.cf29aaab2c60@nixpkgs.nixlore.dev>
 References: <603867@nixpkgs.nixlore.dev> <603867.patch.cf29aaab2c60@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603867#discussion_r4966825070
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603867#discussion_r5011447002
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217180701.DdtbmIE1-BZbXRfknYJJCBIR6v2XeJNl00xwtQIxojc@z>
+Message-ID: <20261222035159.ufpw3IhcqHFr487bB0cGO1nWCKh3gYTNKTpNcNPFj9Y@z>
 
 > diff --git a/pkgs/development/compilers/go/1.28.nix b/pkgs/development/compilers/go/1.28.nix
 > @@ -0,0 +1,44 @@
 > [...]
-> +  buildGoModule = buildGo128Module;
-> +  internalPIESupport = {
-> +    android = [ "arm64" ];
-> +    darwin = [
+> +    ];
+> +    windows = [
+> +      "386"
 > +      "amd64"
 > +      "arm64"
 > +    ];
-> +    linux = [
+> +  };
+> +  bootstrap = buildPackages.callPackage ./1.26.nix { };
 
-FreeBSD support got reverted, I'm afraid
+perhaps let's use the binaries? once we kill go 1.26 once it goes eol later this release cycle, we'll need to do that anyway. we've done the same in the past: #471483.
