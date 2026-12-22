@@ -1,30 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-vi-mode: 0.13.0 -> 0.14.0
-Date: Tue, 22 Dec 2026 13:14:56 +0000
-Message-ID: <605968.c7952291286@nixpkgs.nixlore.dev>
-In-Reply-To: <605968@nixpkgs.nixlore.dev>
-References: <605968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/jay: init modules and add myself as maintainers list
+Date: Tue, 22 Dec 2026 13:15:08 +0000
+Message-ID: <600167.c7952297318@nixpkgs.nixlore.dev>
+In-Reply-To: <600167@nixpkgs.nixlore.dev>
+References: <600167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605968#issuecomment-7952291286
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600167#issuecomment-7952297318
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@StarryReverie wants to merge this PR.
+> > Additionally, I've seen that your nixos module doesn't produce a config file for [jay](https://mahkoh.github.io/jay/book/configuration/index.html). Do you want it to configure without nixos or is the config file generator just missing?
+>
+> actually, i wasn't planning to do the config declarative thingy, maybe thats more of a home-manager burden. for now i just want jay to work in my system.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: StarryReverie is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: StarryReverie is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+To be honest, I don't think this will work as expected. Could you please run some tests to verify that this Wayland compositor meets the minimum requirements for functioning as a Wayland compositor? For example, could you create a '<name>.desktop' file so that it can be found by other sessions and window managers, such as the GameScope session? Also, please provide a screenshot of the current default session that a user can expect if they use programs.jay.enable = true. Users shouldn't be faced with a black window and be left wondering what's going on.
