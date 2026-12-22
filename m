@@ -1,24 +1,52 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libeufin: fix and tidy source build
-Date: Thu, 17 Dec 2026 10:52:32 +0000
-Message-ID: <603615.rc4960983174@nixpkgs.nixlore.dev>
-In-Reply-To: <603615.patch.acb0846a248a@nixpkgs.nixlore.dev>
-References: <603615@nixpkgs.nixlore.dev> <603615.patch.acb0846a248a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] samba: 4.25.1 -> 4.25.4
+Date: Tue, 22 Dec 2026 05:30:37 +0000
+Message-ID: <605862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603615#discussion_r4960983174
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605862
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261217105232.CYdihP3uEyBBrO7PSWKU-TY8CjBPqQ72r3Tjf3D1ti4@z>
+Message-ID: <20261222053037.Xa3aeK25Iujo8oAK1snI_A-2rRSpoY5PTxwpr4S2Jew@z>
 
-> diff --git a/pkgs/by-name/li/libeufin/package.nix b/pkgs/by-name/li/libeufin/package.nix
-> @@ -19,17 +19,14 @@ stdenv.mkDerivation (finalAttrs: {
->    version = "1.3.0";
->  
->    src = fetchgit {
-> -    url = "https://git-www.taler.net/libeufin.git/";
-> +    url = "https://git.taler.net/libeufin.git/";
+This addressing 23 CVEs, including three CVSS 9.8 vulnerabilities:
+   - CVE-2026-120972: SMB session reauthentication user impersonation from anonymous sessions
+   - CVE-2026-125632: Unauthenticated `svcctl` RPC heap disclosure
+   - CVE-2026-135113: Pre-auth heap overflow in AD DC LDAP server
 
-This was originally what we were using for taler sources, until it started hosting some video file instead of git sources. That's when we switched to the new `https://git-www.taler.net`, which the [project's homepage](https://www.taler.net/en/development.html) links to, but apparently that's part of their demo as it requires a taler wallet to access. Hope this url stays working, but if not we can try switching to `git://git.taler.net`.
+Changelogs:
+- https://www.samba.org/samba/history/samba-4.25.2.html
+- https://www.samba.org/samba/history/samba-4.25.3.html
+- https://www.samba.org/samba/history/samba-4.25.4.html
+
+Fixes CVE-2026-120377, CVE-2026-110538, CVE-2026-120378, CVE-2026-120972, CVE-2026-125627, CVE-2026-125628, CVE-2026-125635, CVE-2026-126983, CVE-2026-120375, CVE-2026-125632, CVE-2026-125636, CVE-2026-135112, CVE-2026-135113, CVE-2026-135115, CVE-2026-142144, CVE-2026-142145, CVE-2026-142146, CVE-2026-142147, CVE-2026-142149, CVE-2026-151236, CVE-2026-154252, CVE-2026-154253, CVE-2026-154254
+
+- Includes #593431 (required by Samba >= 4.25.2).
+- 4.25.3 removes SMB 3.1.1 `AES-128-GMAC` signing (CVE-2026-126983).
+- 26.11 backport needs #604048.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605862
+base-commit: 273c9465faa2bade76d4fc75cd900dd5a93a6938
