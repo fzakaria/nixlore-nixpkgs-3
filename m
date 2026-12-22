@@ -1,27 +1,15 @@
-From: "DerGrumpf" <DerGrumpf@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pumpkin: Fix misconfigured source version
-Date: Tue, 22 Dec 2026 08:52:45 +0000
-Message-ID: <604293.rc5014295144@nixpkgs.nixlore.dev>
-In-Reply-To: <604293.rc5014203358@nixpkgs.nixlore.dev>
-References: <604293@nixpkgs.nixlore.dev> <604293.rc5014203358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] markdown2html-converter: 1.1.12 -> 2.1.1
+Date: Tue, 22 Dec 2026 08:53:27 +0000
+Message-ID: <599670.c7944195634@nixpkgs.nixlore.dev>
+In-Reply-To: <599670@nixpkgs.nixlore.dev>
+References: <599670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604293#discussion_r5014295144
-X-GitHub-Login: DerGrumpf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599670#issuecomment-7944195634
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pu/pumpkin/package.nix b/pkgs/by-name/pu/pumpkin/package.nix
-> @@ -16,41 +33,39 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
->    };
->  
-> -  cargoHash = "sha256-AgIPV5zexoA4OqTS4navDQM0U29Tg63JPnIjPrI4ssA=";
-> +  cargoHash = "sha256-ytZNjOohzpzThcQkQnloN1vGzLayLvnaqByEMUD5gw8=";
->  
-> -  nativeBuildInputs = [ pkg-config ];
-> +  nativeBuildInputs = [
-> +    rustfmt
-
-I didn't even noticed, but yes this should be dropped
+Poke @TomaSajt for review (who I notice was active in nixpkgs in the last week, so I assume the notification for this PR got eaten by GitHub).
