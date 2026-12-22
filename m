@@ -1,19 +1,16 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.05] element-call: 0.29.0 -> 0.30.2
-Date: Tue, 22 Dec 2026 21:42:39 +0000
-Message-ID: <606133.r6469016493@nixpkgs.nixlore.dev>
-In-Reply-To: <606133@nixpkgs.nixlore.dev>
-References: <606133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbox: 4.7.6 -> 4.7.8
+Date: Tue, 22 Dec 2026 21:43:52 +0000
+Message-ID: <601087.c7968817149@nixpkgs.nixlore.dev>
+In-Reply-To: <601087@nixpkgs.nixlore.dev>
+References: <601087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606133#pullrequestreview-6469016493
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601087#issuecomment-7968817149
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-It is an accurate, cherry-picked backport that builds. I trust the maintainer judgement that it's fit for a backport. Thanks :)
-
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+- django-mptt==0.18.0 not satisfied by version 0.21.1
+- django-prometheus!=2.4.1,<2.5.0,>=2.4.0 not satisfied by version 2.5.0
