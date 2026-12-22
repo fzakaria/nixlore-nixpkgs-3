@@ -1,15 +1,31 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_notion-app_7.25.1_=E2=86=92_7.44.0?=
-Date: Tue, 22 Dec 2026 13:28:20 +0000
-Message-ID: <594024.c7952714984@nixpkgs.nixlore.dev>
-In-Reply-To: <594024@nixpkgs.nixlore.dev>
-References: <594024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] (Draft) NixOS vars
+Date: Tue, 22 Dec 2026 13:28:24 +0000
+Message-ID: <547171.rc5017843628@nixpkgs.nixlore.dev>
+In-Reply-To: <547171@nixpkgs.nixlore.dev>
+References: <547171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594024#issuecomment-7952714984
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171#discussion_r5017843628
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ref https://github.com/NixOS/nixpkgs/pull/597215
+> diff --git a/nixos/tests/nixos-secrets/failure-recovery/config/cow-good.nix b/nixos/tests/nixos-secrets/failure-recovery/config/cow-good.nix
+> @@ -0,0 +1,18 @@
+> +{ lib, ... }:
+> +{
+> +  secrets.store.derived = {
+> +    dependencies = [ "greeting" ];
+> +    files.cow-greeting = { };
+> +    generate =
+> +      { pkgs, ... }:
+> +      pkgs.writeShellScript "gen-derived" ''
+
+writeShellApplication would be nicer since it offers `runtimeInputs` so you dont have to construct `makeBinPath` manually every time.
+
+But writeShellApplication would fail the shellCheck because $in and $out are not known. 
+So you always have to suppress the lint.
+
+Neither way makes me fully happy yet.
