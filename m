@@ -1,17 +1,17 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dictator: init at 5055
-Date: Tue, 22 Dec 2026 12:25:12 +0000
-Message-ID: <605890.r6459713529@nixpkgs.nixlore.dev>
-In-Reply-To: <605890@nixpkgs.nixlore.dev>
-References: <605890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] blink-qt: 7.1.3 -> 7.4.0; update dependencies
+Date: Tue, 22 Dec 2026 12:25:33 +0000
+Message-ID: <605391.r6459801227@nixpkgs.nixlore.dev>
+In-Reply-To: <605391@nixpkgs.nixlore.dev>
+References: <605391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605890#pullrequestreview-6459713529
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605391#pullrequestreview-6459801227
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-I've currently only seen some smaller issues.
+Reviewed-by: imincik <imincik@users.noreply.github.com>
