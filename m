@@ -1,25 +1,22 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iroh-doctor: init at 0.101.0
-Date: Tue, 22 Dec 2026 18:25:08 +0000
-Message-ID: <605453.rc5021959760@nixpkgs.nixlore.dev>
-In-Reply-To: <605453.patch.b1752fdd6323@nixpkgs.nixlore.dev>
-References: <605453@nixpkgs.nixlore.dev> <605453.patch.b1752fdd6323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llama-cpp: fix vulkan build with prefetch shaderc deps
+Date: Tue, 22 Dec 2026 18:25:38 +0000
+Message-ID: <605331.rc5021965740@nixpkgs.nixlore.dev>
+In-Reply-To: <605331.rc5001288035@nixpkgs.nixlore.dev>
+References: <605331@nixpkgs.nixlore.dev> <605331.rc5001288035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605453#discussion_r5021959760
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605331#discussion_r5021965740
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ir/iroh-doctor/package.nix b/pkgs/by-name/ir/iroh-doctor/package.nix
+> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+> @@ -60,6 +60,40 @@ let
+>    buildNumber = "13368";
+>    buildCommit = "7b923e6";
+>  
+> +  # Refs pinned in upstream ggml/src/ggml-vulkan/cmake/shaderc/sources.json
 
-```suggestion
-    license =
-      with lib.licenses;
-      OR [
-        asl20 # OR
-        mit
-      ];
-```
-The default behavior is `AND`
+Maybe we can add an option whether the build should provide vendored deps or rely on nixpkgs' versions (with default to latter)
