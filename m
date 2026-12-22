@@ -1,105 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/writefreely: create random initial admin password
-Date: Tue, 22 Dec 2026 20:00:14 +0000
-Message-ID: <606097.patch.ea2a8cc20bf8@nixpkgs.nixlore.dev>
-In-Reply-To: <606097@nixpkgs.nixlore.dev>
-References: <606097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.crewai-core: 1.15.52 -> 1.15.54
+Date: Tue, 22 Dec 2026 20:04:32 +0000
+Message-ID: <605033.c7965795009@nixpkgs.nixlore.dev>
+In-Reply-To: <605033@nixpkgs.nixlore.dev>
+References: <605033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606097/commits/ea2a8cc20bf8b3002840e014e36632e3aec67bbc
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605033#issuecomment-7965795009
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Defaulting to a static well-known admin password is unsafe.
-
-Reported-By: Giacomo Di Clerico <giacomodiclerico@gmail.com>
----
- .../modules/services/web-apps/writefreely.nix | 49 ++++++++++++-------
- 1 file changed, 30 insertions(+), 19 deletions(-)
-
-diff --git a/nixos/modules/services/web-apps/writefreely.nix b/nixos/modules/services/web-apps/writefreely.nix
-index fe7b9ef6f00b..0c6d5b7f962d 100644
---- a/nixos/modules/services/web-apps/writefreely.nix
-+++ b/nixos/modules/services/web-apps/writefreely.nix
-@@ -156,6 +156,28 @@ let
- 
-       ${text}
-     '';
-+
-+  createAdmin = optionalString (cfg.admin.name != null) ''
-+    if [[ $(query "SELECT COUNT(*) FROM users") == 0 ]]; then
-+      ${
-+        if cfg.admin.initialPasswordFile != null then
-+          ''
-+            admin_pass=$(head -n1 ${cfg.admin.initialPasswordFile})
-+          ''
-+        else
-+          ''
-+            admin_pass_file=${lib.escapeShellArg "${cfg.stateDir}/initial-admin-pw"}
-+            if [[ ! -s "$admin_pass_file" ]]; then
-+              umask 0077
-+              ${lib.getExe openssl} rand -base64 32 > "$admin_pass_file"
-+            fi
-+            admin_pass=$(< "$admin_pass_file")
-+          ''
-+      }
-+
-+      ${cfg.package}/bin/writefreely -c '${cfg.stateDir}/config.ini' --create-admin ${cfg.admin.name}:$admin_pass
-+    fi
-+  '';
- in
- {
-   options.services.writefreely = {
-@@ -291,13 +313,17 @@ in
-       };
- 
-       initialPasswordFile = mkOption {
--        type = types.path;
-+        type =
-+          with types;
-+          nullOr (pathWith {
-+            inStore = false;
-+          });
-+        default = null;
-         description = ''
-           Path to a file containing the initial password for the admin user.
--          If not provided, the default password will be set to `nixos`.
-+          If not provided, a random password will be generated and stored at
-+          {file}`/var/lib/writefreely/initial-admin-pw`.
-         '';
--        default = pkgs.writeText "default-admin-pass" "nixos";
--        defaultText = "/nix/store/xxx-default-admin-pass";
-       };
-     };
- 
-@@ -416,14 +442,6 @@ in
-           migrateDatabase = optionalString cfg.database.migrate ''
-             ${cfg.package}/bin/writefreely -c '${cfg.stateDir}/config.ini' db migrate
-           '';
--
--          createAdmin = optionalString (cfg.admin.name != null) ''
--            if [[ $(query "SELECT COUNT(*) FROM users") == 0 ]]; then
--              admin_pass=$(head -n1 ${cfg.admin.initialPasswordFile})
--
--              ${cfg.package}/bin/writefreely -c '${cfg.stateDir}/config.ini' --create-admin ${cfg.admin.name}:$admin_pass
--            fi
--          '';
-         in
-         withSqlite ''
-           if ! test -f '${settings.database.filename}'; then
-@@ -463,13 +481,6 @@ in
-           migrateDatabase = optionalString cfg.database.migrate ''
-             ${cfg.package}/bin/writefreely -c '${cfg.stateDir}/config.ini' db migrate
-           '';
--
--          createAdmin = optionalString (cfg.admin.name != null) ''
--            if [[ $(query 'SELECT COUNT(*) FROM users') == 0 ]]; then
--              admin_pass=$(head -n1 ${cfg.admin.initialPasswordFile})
--              ${cfg.package}/bin/writefreely -c '${cfg.stateDir}/config.ini' --create-admin ${cfg.admin.name}:$admin_pass
--            fi
--          '';
-         in
-         withMysql ''
-           ${updateUser}
+Closing. @liberodark I'll let you handle this bump manually.
