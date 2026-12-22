@@ -1,19 +1,17 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] qui: run web checks
-Date: Tue, 22 Dec 2026 21:08:38 +0000
-Message-ID: <606138.r6468479415@nixpkgs.nixlore.dev>
-In-Reply-To: <606138@nixpkgs.nixlore.dev>
-References: <606138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.volvocarsapi: 0.6.0 -> 0.7.0
+Date: Tue, 22 Dec 2026 21:09:19 +0000
+Message-ID: <606141.r6468489634@nixpkgs.nixlore.dev>
+In-Reply-To: <606141@nixpkgs.nixlore.dev>
+References: <606141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606138#pullrequestreview-6468479415
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606141#pullrequestreview-6468489634
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: connor-grady <connor-grady@users.noreply.github.com>
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
