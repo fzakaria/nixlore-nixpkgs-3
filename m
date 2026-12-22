@@ -1,15 +1,15 @@
-From: "plarpoon" <plarpoon@users.noreply.github.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] tutanota-desktop: keep desktop integration working across updates
-Date: Tue, 22 Dec 2026 20:55:07 +0000
-Message-ID: <606078.c7967340057@nixpkgs.nixlore.dev>
-In-Reply-To: <606078@nixpkgs.nixlore.dev>
-References: <606078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg_25_experimental: 2.5.24 -> 2.5.25
+Date: Tue, 22 Dec 2026 20:55:20 +0000
+Message-ID: <602856.c7967346823@nixpkgs.nixlore.dev>
+In-Reply-To: <602856@nixpkgs.nixlore.dev>
+References: <602856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606078#issuecomment-7967340057
-X-GitHub-Login: plarpoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602856#issuecomment-7967346823
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Closed in favour of #605952
