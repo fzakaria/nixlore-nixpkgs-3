@@ -1,36 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cubelify: 1.25.14 -> 1.25.15
-Date: Tue, 22 Dec 2026 06:10:40 +0000
-Message-ID: <605868.patch.7a1713014339@nixpkgs.nixlore.dev>
-In-Reply-To: <605868@nixpkgs.nixlore.dev>
-References: <605868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] convertwithmoss: 21.0.0 -> 22.1.0
+Date: Tue, 22 Dec 2026 06:11:22 +0000
+Message-ID: <605852.c7939359926@nixpkgs.nixlore.dev>
+In-Reply-To: <605852@nixpkgs.nixlore.dev>
+References: <605852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605868/commits/7a17130143394668719bec8b188910520d414ccd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605852#issuecomment-7939359926
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cu/cubelify/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@mrtnvgr wants to merge this PR.
 
-diff --git a/pkgs/by-name/cu/cubelify/package.nix b/pkgs/by-name/cu/cubelify/package.nix
-index 73a472c62f9c..306b54f0c6b8 100644
---- a/pkgs/by-name/cu/cubelify/package.nix
-+++ b/pkgs/by-name/cu/cubelify/package.nix
-@@ -6,11 +6,11 @@
- }:
- appimageTools.wrapType2 (finalAttrs: {
-   pname = "cubelify";
--  version = "1.25.14";
-+  version = "1.25.15";
- 
-   src = fetchurl {
-     url = "https://storage.cubelify.com/overlay/v1/Cubelify%20Overlay-${finalAttrs.version}.AppImage";
--    hash = "sha512-R2J1u+XAeOwNe6lzsntXzIU0wk7UEXa4QBncpMnc3qgp/uYzaV+rBbk5+NyL+GBjLEVPkUDoMjoL2K2iCZpdYw==";
-+    hash = "sha512-Xe4OOXfsP+pnVRLcB+RQLg+rwhKsXr08pXr2+b/yzWL8bbUEfo8Ow5CwLRoRIudFJB3CBCnt/W9E3SkquqLUBg==";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: mrtnvgr is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: mrtnvgr is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
