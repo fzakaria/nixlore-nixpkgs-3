@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] koito: add known vulnerability CVE-2026-72591
-Date: Tue, 22 Dec 2026 01:24:06 +0000
-Message-ID: <605678.merged.1797902646@nixpkgs.nixlore.dev>
-In-Reply-To: <605678@nixpkgs.nixlore.dev>
-References: <605678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] futo-restic-proxy, futo-restic: init; nixos/immich: Option to include FUTO Restic backups packages
+Date: Tue, 22 Dec 2026 01:24:45 +0000
+Message-ID: <604904.rc5010354311@nixpkgs.nixlore.dev>
+In-Reply-To: <604904.rc5001573205@nixpkgs.nixlore.dev>
+References: <604904@nixpkgs.nixlore.dev> <604904.rc5001573205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605678
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604904#discussion_r5010354311
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 7d6913baf89713fe27bc76f93dfc46dd55cc5d2c.
+> diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
+> @@ -463,7 +467,18 @@ in
+> [...]
+> +            pkgs.futo-restic
+> +            pkgs.futo-restic-proxy
+> +          ]
+> +        else
+> +          [
+> +            pkgs.restic
+> +          ]
+> +      );
+
+https://drewdevault.com/blog/Whats-up-with-FUTO/
