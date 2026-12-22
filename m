@@ -1,25 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.11] dprint-plugins: update plugins and build from source
-Date: Mon, 21 Dec 2026 06:16:21 +0000
-Message-ID: <605357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.11] dprint-plugins: update plugins and build from source
+Date: Tue, 22 Dec 2026 04:28:46 +0000
+Message-ID: <605357.r6453084171@nixpkgs.nixlore.dev>
+In-Reply-To: <605357@nixpkgs.nixlore.dev>
+References: <605357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605357
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605357#pullrequestreview-6453084171
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221061621.LIVPCGma4dCVxyJ-TZX_GBSbJ1kQg43kTYTaMpEQRX4@z>
 
-Bot-based backport to `release-26.11`, triggered by a label in #604954.
+Approved.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/605357
-base-commit: bf61a62a60db76a240b573d467dd38814aeec0a6
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
