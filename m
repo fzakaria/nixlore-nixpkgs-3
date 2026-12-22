@@ -1,200 +1,27 @@
-From: "Rachala Raj" <rachalaraj@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paper-desktop: init at 0.5.20
-Date: Fri, 18 Dec 2026 11:13:00 +0000
-Message-ID: <604161.patch.2cb2f2cb7337@nixpkgs.nixlore.dev>
-In-Reply-To: <604161@nixpkgs.nixlore.dev>
-References: <604161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paper-desktop: init at 0.5.20
+Date: Tue, 22 Dec 2026 18:22:54 +0000
+Message-ID: <604161.rc5021932089@nixpkgs.nixlore.dev>
+In-Reply-To: <604161.patch.2cb2f2cb7337@nixpkgs.nixlore.dev>
+References: <604161@nixpkgs.nixlore.dev> <604161.patch.2cb2f2cb7337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604161/commits/2cb2f2cb733729cea4009915098dcbdf4449f40d
-X-GitHub-Login: rachalaraj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604161#discussion_r5021932089
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222182254.8TM8BCLrtu8ga3w909FvLka7shaTUTPWmLWDT-qchhc@z>
 
-Assisted-by: OpenCode (DeepSeek V4.1 Flash 1214 Free)
----
- pkgs/by-name/pa/paper-desktop/package.nix | 95 +++++++++++++++++++++++
- pkgs/by-name/pa/paper-desktop/sources.nix | 19 +++++
- pkgs/by-name/pa/paper-desktop/update.sh   | 44 +++++++++++
- 3 files changed, 158 insertions(+)
- create mode 100644 pkgs/by-name/pa/paper-desktop/package.nix
- create mode 100644 pkgs/by-name/pa/paper-desktop/sources.nix
- create mode 100755 pkgs/by-name/pa/paper-desktop/update.sh
+> diff --git a/pkgs/by-name/pa/paper-desktop/update.sh b/pkgs/by-name/pa/paper-desktop/update.sh
+> @@ -0,0 +1,42 @@
+> +#!/usr/bin/env nix-shell
+> +#!nix-shell -i bash --pure -p cacert curl yq nix
+> +
+> +set -euo pipefail
+> +
+> +cd "$(readlink -e "$(dirname "${BASH_SOURCE[0]}")")"
+> +
+> +base_url="https://download.todesktop.com/2601167vjw8xe"
 
-diff --git a/pkgs/by-name/pa/paper-desktop/package.nix b/pkgs/by-name/pa/paper-desktop/package.nix
-new file mode 100644
-index 000000000000..8b7604daa7b7
---- /dev/null
-+++ b/pkgs/by-name/pa/paper-desktop/package.nix
-@@ -0,0 +1,95 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  asar,
-+  autoPatchelfHook,
-+  dpkg,
-+  electron_44,
-+  makeWrapper,
-+}:
-+
-+let
-+  pname = "paper-desktop";
-+  sources = import ./sources.nix { inherit fetchurl; };
-+  source =
-+    sources.${stdenv.hostPlatform.system}
-+      or (throw "paper-desktop: unsupported system: ${stdenv.hostPlatform.system}");
-+in
-+stdenv.mkDerivation {
-+  inherit pname;
-+  inherit (source) version src;
-+
-+  nativeBuildInputs = [
-+    asar
-+    autoPatchelfHook
-+    dpkg
-+    makeWrapper
-+  ];
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  unpackPhase = ''
-+    runHook preUnpack
-+    dpkg-deb --extract $src .
-+    runHook postUnpack
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/opt/Paper $out/bin $out/share/applications $out/share/icons
-+    cp -r opt/Paper/resources $out/opt/Paper/resources
-+    chmod -R u+w $out/opt/Paper/resources
-+
-+    # process.resourcesPath points to the nixpkgs Electron resources directory,
-+    # so point it at the application's resources instead.
-+    asar extract $out/opt/Paper/resources/app.asar $TMPDIR/app
-+    find $TMPDIR/app -type f \( -name '*.js' -o -name '*.cjs' -o -name '*.mjs' \) -exec \
-+      sed -i 's|process\.resourcesPath|"$out/opt/Paper/resources"|g' {} +
-+
-+    # Updates cannot be applied to the read-only Nix store.
-+    substituteInPlace $TMPDIR/app/node_modules/electron-updater/out/AppUpdater.js \
-+      --replace-fail 'async isUpdateAvailable(updateInfo) {' 'async isUpdateAvailable(updateInfo) { return false;'
-+
-+    rm -rf $out/opt/Paper/resources/app.asar.unpacked
-+    asar pack \
-+      --unpack='**/{dist/cli-bin/**,node_modules/@typescript/typescript-linux-x64/**}' \
-+      $TMPDIR/app $out/opt/Paper/resources/app.asar
-+
-+    cp -r usr/share/icons/hicolor $out/share/icons/
-+    install -Dm644 usr/share/applications/paper-desktop.desktop \
-+      $out/share/applications/paper-desktop.desktop
-+    sed -i 's|^Exec=.*|Exec=paper-desktop %U|' \
-+      $out/share/applications/paper-desktop.desktop
-+
-+    makeWrapper ${lib.getExe electron_44} $out/bin/paper-desktop \
-+      --add-flags "$out/opt/Paper/resources/app.asar" \
-+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true --wayland-text-input-version=3}}" \
-+      --set-default ELECTRON_FORCE_IS_PACKAGED 1 \
-+      --set-default ELECTRON_IS_DEV 0 \
-+      --inherit-argv0
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = ./update.sh;
-+
-+  meta = {
-+    description = "Native desktop client for the Paper collaborative design tool";
-+    homepage = "https://paper.design";
-+    changelog = "https://paper.design/build-log";
-+    license = lib.licenses.unfree;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    maintainers = with lib.maintainers; [ rachalaraj ];
-+    mainProgram = "paper-desktop";
-+    platforms = [
-+      "aarch64-linux"
-+      "x86_64-linux"
-+    ];
-+  };
-+}
-diff --git a/pkgs/by-name/pa/paper-desktop/sources.nix b/pkgs/by-name/pa/paper-desktop/sources.nix
-new file mode 100644
-index 000000000000..e9a2e1e56e92
---- /dev/null
-+++ b/pkgs/by-name/pa/paper-desktop/sources.nix
-@@ -0,0 +1,19 @@
-+# Generated by ./update.sh - do not update manually!
-+# Last updated: 2026-12-18
-+{ fetchurl }:
-+{
-+  aarch64-linux = {
-+    version = "0.5.20";
-+    src = fetchurl {
-+      url = "https://download.todesktop.com/2601167vjw8xe/paper-desktop-0.5.20-build-261216k8c31fnyo-arm64.deb";
-+      hash = "sha512-80AymmQ1dVhDZmyH3o3ANlMrp4SinP429uC7CgkuBRnQr4lmisVFLv4asff2GxbOT7dJw8Q5iMoxDojpamm7FA==";
-+    };
-+  };
-+  x86_64-linux = {
-+    version = "0.5.20";
-+    src = fetchurl {
-+      url = "https://download.todesktop.com/2601167vjw8xe/paper-desktop-0.5.20-build-261216k8c31fnyo-amd64.deb";
-+      hash = "sha512-g4ybC98X5r7TJr9nCpalLThkWDDa3HRXLPyQxHiiVOm3sblF9YgCgL8V9Vpr+BP6Zl/eBH+3R0V6NHW8d5GeKA==";
-+    };
-+  };
-+}
-diff --git a/pkgs/by-name/pa/paper-desktop/update.sh b/pkgs/by-name/pa/paper-desktop/update.sh
-new file mode 100755
-index 000000000000..f281a2fc3a89
---- /dev/null
-+++ b/pkgs/by-name/pa/paper-desktop/update.sh
-@@ -0,0 +1,44 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash --pure -p cacert curl yq nix
-+
-+set -euo pipefail
-+
-+cd "$(readlink -e "$(dirname "${BASH_SOURCE[0]}")")"
-+
-+# ToDesktop CDN base path. This URL itself is not a downloadable file;
-+# release manifests and build artifacts are served below it.
-+todesktop_base="https://download.todesktop.com/2601167vjw8xe"
-+
-+x86_64_linux_info=$(curl -fsS "$todesktop_base/latest-linux.yml")
-+aarch64_linux_info=$(curl -fsS "$todesktop_base/latest-linux-arm64.yml")
-+
-+x86_64_linux_version=$(yq -r '.version' <<<"$x86_64_linux_info")
-+aarch64_linux_version=$(yq -r '.version' <<<"$aarch64_linux_info")
-+
-+x86_64_linux_file=$(yq -r '.files[] | select(.url | endswith("-amd64.deb")) | .url' <<<"$x86_64_linux_info")
-+aarch64_linux_file=$(yq -r '.files[] | select(.url | endswith("-arm64.deb")) | .url' <<<"$aarch64_linux_info")
-+
-+x86_64_linux_hash=$(yq -r '.files[] | select(.url | endswith("-amd64.deb")) | .sha512' <<<"$x86_64_linux_info")
-+aarch64_linux_hash=$(yq -r '.files[] | select(.url | endswith("-arm64.deb")) | .sha512' <<<"$aarch64_linux_info")
-+
-+cat >sources.nix <<EOF
-+# Generated by ./update.sh - do not update manually!
-+# Last updated: $(date +%F)
-+{ fetchurl }:
-+{
-+  aarch64-linux = {
-+    version = "$aarch64_linux_version";
-+    src = fetchurl {
-+      url = "$todesktop_base/$aarch64_linux_file";
-+      hash = "sha512-$aarch64_linux_hash";
-+    };
-+  };
-+  x86_64-linux = {
-+    version = "$x86_64_linux_version";
-+    src = fetchurl {
-+      url = "$todesktop_base/$x86_64_linux_file";
-+      hash = "sha512-$x86_64_linux_hash";
-+    };
-+  };
-+}
-+EOF
+This URL does not load
