@@ -1,32 +1,21 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tangled-knot, tangled-bobbin, tangled-spindle: init at 1.20.2
-Date: Tue, 22 Dec 2026 14:14:16 +0000
-Message-ID: <605737.rc5018472726@nixpkgs.nixlore.dev>
-In-Reply-To: <605737.patch.02335d4abc21@nixpkgs.nixlore.dev>
-References: <605737@nixpkgs.nixlore.dev> <605737.patch.02335d4abc21@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/swap: Allow using fallocate for swapfiles
+Date: Tue, 22 Dec 2026 14:16:02 +0000
+Message-ID: <589996.r6461585056@nixpkgs.nixlore.dev>
+In-Reply-To: <589996@nixpkgs.nixlore.dev>
+References: <589996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#discussion_r5018472726
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589996#pullrequestreview-6461585056
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/tangled-spindle/package.nix b/pkgs/by-name/ta/tangled-spindle/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +
-> +  nativeCheckInputs = [ gitMinimal ];
-> +
-> +  passthru = {
-> +    inherit hydrant-ffi;
-> +    tests.nixos = nixosTests.tangled-spindle;
-> +    updateScript = nix-update-script {
-> +      extraArgs = [ "--version-regex=v(\\d+\\.\\d+\\.\\d+)$" ];
+Changes requested.
 
-```suggestion
-      extraArgs = [
-         "--version-regex"
-         "v(\\d+\\.\\d+\\.\\d+)$"
-      ];
-```
+I'm requesting changs on the test. I don't have enough information to comment on the internals of fallocate, so that's my only blocker. Other comments:
+
+- Your commit messages should be lowercase; it's `scope: init`, not `scope: Init`. 
+- Could we consider `fallocate --posix`? From what I can see plain fallocate fails on filesystems without native support, but `--posix` uses `posix_fallocate` which can fall back to writing the blocks.
+- You should probably consider a changelog entry, for now in `rl-2705.section.md`.
