@@ -1,17 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ente-desktop: 1.7.27 -> 2.0.0
-Date: Tue, 22 Dec 2026 16:10:20 +0000
-Message-ID: <605720.r6463704462@nixpkgs.nixlore.dev>
-In-Reply-To: <605720@nixpkgs.nixlore.dev>
-References: <605720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] bai-jamuree-font: init at 0-unstable-2018-08-08
+Date: Tue, 22 Dec 2026 16:11:40 +0000
+Message-ID: <605978.c7958218192@nixpkgs.nixlore.dev>
+In-Reply-To: <605978@nixpkgs.nixlore.dev>
+References: <605978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605720#pullrequestreview-6463704462
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605978#issuecomment-7958218192
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-@br4yd please either squash the `Update ...` commits into the original eb93d2857b64f876f09072ff19b27f0960fce838 commit, or into a new commit with a commit message in the proper format (so the lint check passes)
+@NixOS/nixpkgs-merge-bot merge
