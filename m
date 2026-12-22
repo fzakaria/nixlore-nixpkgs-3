@@ -1,36 +1,34 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] maka{,-desktop}: init at 0.2.2
-Date: Thu, 15 Oct 2026 21:01:43 +0000
-Message-ID: <574603@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/20] python3Packages.{langchain,langgraph,langsmith}: update and fixes
+Date: Tue, 22 Dec 2026 23:11:17 +0000
+Message-ID: <606194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574603
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261015210143.gR0NvZkM6f6IJ4Qn6Pk7vQ2dZrA2mKDflGWFFDnWh4A@z>
+Message-ID: <20261222231117._lVpygoNfpmu_qCdASYWhPb4kNY9A-cNnH4-QC1KLCA@z>
 
-Add Apache Maka 0.2.2 (incubating), an agent workspace with a command-line interface and an optional desktop application. The `maka-desktop` package builds the Electron application with the shared source.
-
-- Homepage: <https://maka.apache.org/en/>
-- Source: <https://github.com/apache/maka>
-- Release announcement: <https://www.mail-archive.com/general@incubator.apache.org/msg87411.html>
+1. Updated `langchain-`, `langgraph-`, and `langsmith` packages using the update script.
+2. Built all, ran `nixpkgs-review`, and fixed all issues.
+3. Also disabled an integration test in `python3Packages.nemo-relay` that was a bit too dependent on a specific version of langchain.
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
@@ -52,5 +50,5 @@ Add Apache Maka 0.2.2 (incubating), an agent workspace with a command-line inter
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574603
-base-commit: 4f2b4baea0c762e36dbdf5e2fc1f2daa4ade8d03
+GitHub: https://github.com/NixOS/nixpkgs/pull/606194
+base-commit: 10844a6ceed6c63883fe66f38ea59595fba59fc0
