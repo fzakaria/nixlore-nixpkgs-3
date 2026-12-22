@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Alex Ionescu" <github@ionescu.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-26.11] libfprint-2-tod1-broadcom: 5.15.285-5.15.010.0 -> 5.15.377-5.15.021.0; libfprint-2-tod1-broadcom-cv3plus: 6.3.299-6.3.040.0 -> 6.4.372-6.4.062.0
-Date: Tue, 22 Dec 2026 08:13:39 +0000
-Message-ID: <605906@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] libfprint-2-tod1-broadcom: 5.15.285-5.15.010.0 -> 5.15.377-5.15.021.0, update upstream tag
+Date: Tue, 22 Dec 2026 08:13:40 +0000
+Message-ID: <605906.patch.c4ce1dbd3c19@nixpkgs.nixlore.dev>
+In-Reply-To: <605906@nixpkgs.nixlore.dev>
+References: <605906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605906/commits/c4ce1dbd3c194df3771b4e662acb559934f79233
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #591547.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 94a02e76c762f57175a0a6246570a78695489a65)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605906
-base-commit: 0bd706e364865fedcec32e914500162b12e0a138
+ pkgs/by-name/li/libfprint-2-tod1-broadcom/package.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/li/libfprint-2-tod1-broadcom/package.nix b/pkgs/by-name/li/libfprint-2-tod1-broadcom/package.nix
+index 483abdd31b61..0ea9d2dd8c15 100644
+--- a/pkgs/by-name/li/libfprint-2-tod1-broadcom/package.nix
++++ b/pkgs/by-name/li/libfprint-2-tod1-broadcom/package.nix
+@@ -13,13 +13,12 @@
+ #   * https://github.com/NixOS/nixpkgs/pull/260715
+ let
+   pname = "libfprint-2-tod1-broadcom";
+-  version = "5.15.285-5.15.010.0";
++  version = "5.15.377-5.15.021.0";
+ 
+   src = fetchgit {
+-    url = "git://git.launchpad.net/~oem-solutions-engineers/libfprint-2-tod1-broadcom/";
+-    branchName = "ubuntu/latest";
+-    rev = "4372071d7296f40050b67e62ab256db71bd9ea30";
+-    hash = "sha256-zJiRos0SrU1FxX8SfEnIv0cVy3snkRuTWaLy+MywF+Q=";
++    url = "https://git.launchpad.net/~oem-solutions-engineers/libfprint-2-tod1-broadcom/";
++    tag = "upstream/${version}";
++    hash = "sha256-ulyq7vtM8moyzPmfXP3pyojPe90/BP/4DCI7ic5WPic=";
+   };
+ 
+   wrapperLibName = "wrapper-lib.so";
