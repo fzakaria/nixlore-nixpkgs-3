@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioairq: 0.6.0 -> 0.7.0
-Date: Tue, 22 Dec 2026 17:13:14 +0000
-Message-ID: <605999.merged.1797959594@nixpkgs.nixlore.dev>
-In-Reply-To: <605999@nixpkgs.nixlore.dev>
-References: <605999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] got: 0.131 -> 0.130
+Date: Tue, 22 Dec 2026 17:13:48 +0000
+Message-ID: <606037.c7960318515@nixpkgs.nixlore.dev>
+In-Reply-To: <606037@nixpkgs.nixlore.dev>
+References: <606037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605999
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606037#issuecomment-7960318515
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab2aaf4405bfe7b7be482c56c839edc5dd548699.
+Closing as this PR would be an undesired dow grade
