@@ -1,31 +1,20 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "asosnovsky" <asosnovsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.svg-source: init at 1.1.0
-Date: Tue, 22 Dec 2026 19:07:26 +0000
-Message-ID: <606061.rc5022482720@nixpkgs.nixlore.dev>
-In-Reply-To: <606061.patch.36ea54dc0596@nixpkgs.nixlore.dev>
-References: <606061@nixpkgs.nixlore.dev> <606061.patch.36ea54dc0596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ds4: init at 0-unstable-2026-09-16
+Date: Tue, 22 Dec 2026 19:09:25 +0000
+Message-ID: <565378.c7964057735@nixpkgs.nixlore.dev>
+In-Reply-To: <565378@nixpkgs.nixlore.dev>
+References: <565378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606061#discussion_r5022482720
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565378#issuecomment-7964057735
+X-GitHub-Login: asosnovsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222190726.H_TTNsha3KTK6IBPnc_UTOTaFmqeDgwhfYOZ15BwuPw@z>
+Message-ID: <20261222190925.t8KdoUF9MYB0yaVFJGqqFipDRGS1RKdarDVhSrEFDlQ@z>
 
-> diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/svg-source/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/svg-source/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  env.NIX_CFLAGS_COMPILE = "-Wno-error=nonnull";
-> +
-> +  dontWrapQtApps = true;
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "An SVG source plugin for OBS";
+> Very well, I think you also need to split and fold [7aa8afa](https://github.com/NixOS/nixpkgs/commit/7aa8afa757ec167d5243e7aa1a02574007674ad4) into the relevant commits.
+> 
+> I will be happy to assist as a maintainer if you want, I am already in the list as `nolith`.
 
-```suggestion
-    description = "SVG source plugin for OBS";
-```
-`meta.description` [can't begin with an article](https://github.com/NixOS/nixpkgs/tree/master/pkgs#meta-attributes).
+@nolith can you explain what you mean? like break the commit to target invdividual responses?
