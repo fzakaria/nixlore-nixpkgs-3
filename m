@@ -1,15 +1,15 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "eldios" <eldios@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resholve.mkDerivation: export the correct overrideAttrs
-Date: Tue, 22 Dec 2026 18:15:43 +0000
-Message-ID: <604762.c7962358509@nixpkgs.nixlore.dev>
-In-Reply-To: <604762@nixpkgs.nixlore.dev>
-References: <604762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ratspeak: 1.1.1 -> 2.0.2
+Date: Tue, 22 Dec 2026 18:16:21 +0000
+Message-ID: <606033.c7962378983@nixpkgs.nixlore.dev>
+In-Reply-To: <606033@nixpkgs.nixlore.dev>
+References: <606033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604762#issuecomment-7962358509
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606033#issuecomment-7962378983
+X-GitHub-Login: eldios
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure. I'd rather consider the options in full than rush anything. Ping me when you've got something up.
+hey @drupol have a few changes I'd like to make, do you want me to send a commit or prefer a message here and then you do the changes?
