@@ -1,17 +1,32 @@
-From: "CLEMENTINATOR" <CLEMENTINATOR@users.noreply.github.com>
+From: "iv-nn" <iv-nn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] moonfin: init at 3.2.0
-Date: Sun, 20 Dec 2026 07:35:04 +0000
-Message-ID: <579675.c7882701658@nixpkgs.nixlore.dev>
-In-Reply-To: <579675@nixpkgs.nixlore.dev>
-References: <579675@nixpkgs.nixlore.dev>
+Date: Tue, 22 Dec 2026 14:41:02 +0000
+Message-ID: <579675.rc5018874340@nixpkgs.nixlore.dev>
+In-Reply-To: <579675.patch.69d4450481c4@nixpkgs.nixlore.dev>
+References: <579675@nixpkgs.nixlore.dev> <579675.patch.69d4450481c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579675#issuecomment-7882701658
-X-GitHub-Login: CLEMENTINATOR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579675#discussion_r5018874340
+X-GitHub-Login: iv-nn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220073504.lSNed-RP646Qdb4-2V12Jxfpf2-N8loMyMhUleCZlbk@z>
+Message-ID: <20261222144102.QfVxSA-9PTyfow6r01mHSxSz79I_nlp-wMBj_2Dem_s@z>
 
-hey, could one of you take a look at this when you have time? it's a flutter client for jellyfin/emby, and you guys looks like you've worked on some flutter stuff
-@RossComputerGuy @GaetanLepage
+> diff --git a/pkgs/by-name/mo/moonfin/package.nix b/pkgs/by-name/mo/moonfin/package.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +    ];
+> +  };
+> +
+> +  meta = {
+> +    description = "Jellyfin & Emby media client";
+> +    homepage = "https://github.com/Moonfin-Client/Moonfin-Core";
+> +    changelog = "https://github.com/Moonfin-Client/Moonfin-Core/releases/tag/${finalAttrs.version}";
+> +    license = lib.licenses.gpl2Plus;
+
+```suggestion
+    license = lib.licenses.gpl3Plus;
+```
+
+Moonfin license is GPL3: https://github.com/Moonfin-Client/Moonfin-Core/blob/main/LICENSE
