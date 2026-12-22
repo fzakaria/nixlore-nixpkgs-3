@@ -1,46 +1,24 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] font-smc-anjalioldlipi: use installFonts
-Date: Tue, 22 Dec 2026 20:17:49 +0000
-Message-ID: <606110.patch.f0db36b286a3@nixpkgs.nixlore.dev>
-In-Reply-To: <606110@nixpkgs.nixlore.dev>
-References: <606110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] keycloak: 26.8.3 -> 26.8.4
+Date: Tue, 22 Dec 2026 20:17:58 +0000
+Message-ID: <606111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606110/commits/f0db36b286a3c78e549130a2a1ef33b78528b6f8
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606111
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/font-smc-anjalioldlipi/package.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #605393.
 
-diff --git a/pkgs/by-name/fo/font-smc-anjalioldlipi/package.nix b/pkgs/by-name/fo/font-smc-anjalioldlipi/package.nix
-index 54904309797c..ab5d9e61824a 100644
---- a/pkgs/by-name/fo/font-smc-anjalioldlipi/package.nix
-+++ b/pkgs/by-name/fo/font-smc-anjalioldlipi/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenvNoCC,
-   fetchzip,
-+  installFonts,
- }:
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-@@ -19,14 +20,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-   dontBuild = true;
- 
--  installPhase = ''
--    runHook preInstall
--
--    find . -name "*.otf" -exec install -Dm644 {} -t "$out/share/fonts/opentype" \;
--    find . -name "*.ttf" -exec install -Dm644 {} -t "$out/share/fonts/truetype" \;
--
--    runHook postInstall
--  '';
-+  nativeBuildInputs = [ installFonts ];
- 
-   meta = {
-     description = "A traditional style Malayalam font, designed by Kevin Siji. Maintained by SMC";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606111
+base-commit: 072ac74497276a345c8e95d46d8359b16ca7a19c
