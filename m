@@ -1,54 +1,52 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/71] ocamlPackages.ocaml_libvirt: enable structuredAttrs, use finalAttrs
-Date: Tue, 22 Dec 2026 14:04:37 +0000
-Message-ID: <605990.patch.43f5d9c8bc09@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/71] ocamlPackages.ocb-stubblr: enable structuredAttrs, use finalAttrs
+Date: Tue, 22 Dec 2026 14:04:38 +0000
+Message-ID: <605990.patch.fd1c9ecf19b3@nixpkgs.nixlore.dev>
 In-Reply-To: <605990@nixpkgs.nixlore.dev>
 References: <605990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/43f5d9c8bc09ad7dda48f7b01a44f0977a4e01b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605990/commits/fd1c9ecf19b3741e61c7646ba30037cfc4fd0516
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/ocaml-libvirt/default.nix | 8 +++++---
+ pkgs/development/ocaml-modules/ocb-stubblr/default.nix | 8 +++++---
  1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ocaml-libvirt/default.nix b/pkgs/development/ocaml-modules/ocaml-libvirt/default.nix
-index 018acd1ed20d..11a30817f256 100644
---- a/pkgs/development/ocaml-modules/ocaml-libvirt/default.nix
-+++ b/pkgs/development/ocaml-modules/ocaml-libvirt/default.nix
-@@ -10,14 +10,14 @@
-   perl,
+diff --git a/pkgs/development/ocaml-modules/ocb-stubblr/default.nix b/pkgs/development/ocaml-modules/ocb-stubblr/default.nix
+index 3ca59f130788..a62c8249ccf5 100644
+--- a/pkgs/development/ocaml-modules/ocb-stubblr/default.nix
++++ b/pkgs/development/ocaml-modules/ocb-stubblr/default.nix
+@@ -9,12 +9,12 @@
+   astring,
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "ocaml-libvirt";
-   version = "0.6.1.5";
+   pname = "ocaml${ocaml.version}-ocb-stubblr";
+   version = "0.1.1";
  
-   src = fetchFromGitLab {
-     owner = "libvirt";
-     repo = "libvirt-ocaml";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-U7j/SpHeL/GwdmUp20XqFyKtz0JcfMRfx56caWdt83Y=";
+   src = fetchzip {
+-    url = "https://github.com/pqwy/ocb-stubblr/releases/download/v${version}/ocb-stubblr-${version}.tbz";
++    url = "https://github.com/pqwy/ocb-stubblr/releases/download/v${finalAttrs.version}/ocb-stubblr-${finalAttrs.version}.tbz";
+     name = "src.tar.bz";
+     hash = "sha256-Zd9a2EFT5j944xCFmWD4Td21VB7uGHZoNE4yvgfI9y0=";
    };
+@@ -38,6 +38,8 @@ stdenv.mkDerivation rec {
  
-@@ -44,6 +44,8 @@ stdenv.mkDerivation rec {
-     mkdir -p $OCAMLFIND_DESTDIR/stublibs
-   '';
+   inherit (topkg) buildPhase installPhase;
  
 +  __structuredAttrs = true;
 +
    meta = {
-     description = "OCaml bindings for libvirt";
-     homepage = "https://libvirt.org/ocaml/";
-@@ -52,4 +54,4 @@ stdenv.mkDerivation rec {
+     description = "OCamlbuild plugin for C stubs";
+     homepage = "https://github.com/pqwy/ocb-stubblr";
+@@ -45,4 +47,4 @@ stdenv.mkDerivation rec {
      inherit (ocaml.meta) platforms;
-     broken = !(lib.versionAtLeast ocaml.version "4.02");
+     maintainers = [ lib.maintainers.vbgl ];
    };
 -}
 +})
