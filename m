@@ -1,55 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fermyon-spin: 4.3.1 -> 4.4.0
-Date: Mon, 28 Dec 2026 17:30:09 +0000
-Message-ID: <608588.patch.ee46d636b003@nixpkgs.nixlore.dev>
-In-Reply-To: <608588@nixpkgs.nixlore.dev>
-References: <608588@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/19] python3Packages.{langchain,langgraph,langsmith}: update and fixes
+Date: Tue, 22 Dec 2026 23:11:17 +0000
+Message-ID: <606194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608588/commits/ee46d636b003bedeccdf8f0a9db26a49707d025d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222231117.tr8dnkkqZYA0Vh9IFjP75IGQa38z94tSk_nOgeNSo68@z>
+
+1. Updated `langchain-`, `langgraph-`, and `langsmith` packages using the update script.
+2. Built all, ran `nixpkgs-review`, and fixed all issues.
+3. Also disabled an integration test in `python3Packages.nemo-relay` that was a bit too dependent on a specific version of langchain.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/fe/fermyon-spin/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/fe/fermyon-spin/package.nix b/pkgs/by-name/fe/fermyon-spin/package.nix
-index 02bbaa568d8b..011f736fc797 100644
---- a/pkgs/by-name/fe/fermyon-spin/package.nix
-+++ b/pkgs/by-name/fe/fermyon-spin/package.nix
-@@ -17,16 +17,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "fermyon-spin";
--  version = "4.3.1";
-+  version = "4.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "spinframework";
-     repo = "spin";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0JuwwYK+kkbZdtXsDTlDuFQ/B3KCiy/Bk2FTi5Ob9R4=";
-+    hash = "sha256-9TXY0pb97R+/gyHPDHUr087kRROYpWwH3fHDFMyWr1Q=";
-   };
- 
--  cargoHash = "sha256-bX9vMrGsvFTtIVF+tcSmGHcOenAywxImAzkATRa0J5Q=";
-+  cargoHash = "sha256-20LpqI4DzlW2bzfIcYneLNTT61O29q5hx4K5dicZEbc=";
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -48,9 +48,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-     # The update bot handles this automatically. For doing it manually:
-     # curl -s https://api.github.com/repos/spinframework/spin/commits/v${finalAttrs.version} | jq '{ sha: .sha[0:8], date: .commit.committer.date[0:10], ts: .commit.committer.date }'
--    VERGEN_GIT_SHA = "33fa0148";
--    VERGEN_GIT_COMMIT_DATE = "2026-12-07";
--    VERGEN_GIT_COMMIT_TIMESTAMP = "2026-12-07T17:17:50Z";
-+    VERGEN_GIT_SHA = "87e239c5";
-+    VERGEN_GIT_COMMIT_DATE = "2026-12-16";
-+    VERGEN_GIT_COMMIT_TIMESTAMP = "2026-12-16T19:30:56Z";
-     VERGEN_GIT_BRANCH = "main";
-   }
-   // lib.optionalAttrs (stdenv.hostPlatform.isMusl && stdenv.buildPlatform.isLinux) {
+GitHub: https://github.com/NixOS/nixpkgs/pull/606194
+base-commit: 4ed08cd7a6a6aebfe9306256b23ed97cf1e8a563
