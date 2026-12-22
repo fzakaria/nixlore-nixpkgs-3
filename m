@@ -1,48 +1,38 @@
 From: "qbisicwate" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/27] dolfinx: add pkg-config test
-Date: Tue, 22 Dec 2026 14:24:27 +0000
-Message-ID: <605994.patch.30586f0ea10c@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/27] parmetis: propagate metis
+Date: Tue, 22 Dec 2026 14:24:28 +0000
+Message-ID: <605994.patch.70799bd91294@nixpkgs.nixlore.dev>
 In-Reply-To: <605994@nixpkgs.nixlore.dev>
 References: <605994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/30586f0ea10cd5d54d09991bc536d0b1fd0af1f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/70799bd9129456a2bf122ed1477c1aea3f107c56
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/do/dolfinx/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/pa/parmetis/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/do/dolfinx/package.nix b/pkgs/by-name/do/dolfinx/package.nix
-index 2f5ee6c2d1f0..46c6550228c2 100644
---- a/pkgs/by-name/do/dolfinx/package.nix
-+++ b/pkgs/by-name/do/dolfinx/package.nix
-@@ -13,6 +13,7 @@
-   adios2,
-   python3Packages,
-   catch2_3,
-+  testers,
-   withParmetis ? false,
- }:
- let
-@@ -76,6 +77,9 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/pa/parmetis/package.nix b/pkgs/by-name/pa/parmetis/package.nix
+index da3fb9ed995e..a1fd9bfcfc0b 100644
+--- a/pkgs/by-name/pa/parmetis/package.nix
++++ b/pkgs/by-name/pa/parmetis/package.nix
+@@ -30,10 +30,14 @@ stdenv.mkDerivation {
+   enableParallelBuilding = true;
+   buildInputs = [
+     gklib
+-    metis
+     mpi
    ];
  
-   passthru.tests = {
-+    pkg-config = testers.hasPkgConfigModules {
-+      package = finalAttrs.finalPackage;
-+    };
-     unittests = stdenv.mkDerivation {
-       pname = "${finalAttrs.pname}-unittests";
-       inherit (finalAttrs) version src;
-@@ -109,6 +113,7 @@ stdenv.mkDerivation (finalAttrs: {
-       lgpl3Plus
-     ];
-     platforms = lib.platforms.unix;
-+    pkgConfigModules = [ "dolfinx" ];
-     maintainers = with lib.maintainers; [ qbisi ];
-   };
- })
++  # parmetis.h includes metis.h
++  propagatedBuildInputs = [
++    metis
++  ];
++
+   configurePhase = ''
+     runHook preConfigure
+ 
