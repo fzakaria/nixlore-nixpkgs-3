@@ -1,24 +1,15 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fotema: 2.4.2 -> 2.5.2
-Date: Tue, 22 Dec 2026 23:55:29 +0000
-Message-ID: <600580.rc5025628039@nixpkgs.nixlore.dev>
-In-Reply-To: <600580.patch.d8b29f94c816@nixpkgs.nixlore.dev>
-References: <600580@nixpkgs.nixlore.dev> <600580.patch.d8b29f94c816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sketchybar-app-font: 3.0.46 -> 3.0.54
+Date: Tue, 22 Dec 2026 23:56:05 +0000
+Message-ID: <605857.merged.1797983765@nixpkgs.nixlore.dev>
+In-Reply-To: <605857@nixpkgs.nixlore.dev>
+References: <605857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600580#discussion_r5025628039
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605857
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/fotema/package.nix b/pkgs/by-name/fo/fotema/package.nix
-> @@ -18,6 +17,7 @@
->    wrapGAppsHook4,
->  
->    libadwaita,
-> +  aws-lc,
->    openssl,
->    ffmpeg_8,
-
-I think we can bump this to ffmpeg 9 too? Don't see any reason not to, it appears to work according to the PR that bumped ffmpeg-next.
+Merged into master as 47a27d23233fc03d190891522f95de6688f7719e.
