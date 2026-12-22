@@ -1,18 +1,27 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ente-desktop: 1.7.27 -> 2.0.0
-Date: Tue, 22 Dec 2026 16:10:20 +0000
-Message-ID: <605720.r6463704462@nixpkgs.nixlore.dev>
-In-Reply-To: <605720@nixpkgs.nixlore.dev>
-References: <605720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runiq: 2.0.0-unstable-2024-08-19 -> 2.1.0
+Date: Tue, 22 Dec 2026 16:46:43 +0000
+Message-ID: <599672.c7959400628@nixpkgs.nixlore.dev>
+In-Reply-To: <599672@nixpkgs.nixlore.dev>
+References: <599672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605720#pullrequestreview-6463704462
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599672#issuecomment-7959400628
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222161020.HoNBZ-hn_ad7X81Uw3KmPK4J6pAER4Oh5a8l9Fw7T0w@z>
 
-Changes requested.
+## `nixpkgs-review` result
 
-@br4yd please either squash the `Update ...` commits into the original eb93d2857b64f876f09072ff19b27f0960fce838 commit, or into a new commit with a commit message in the proper format (so the lint check passes)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 599672`
+Commit: `00a099604eef67400716f1431e94f064bbe28d40`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- runiq
