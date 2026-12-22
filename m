@@ -1,15 +1,23 @@
-From: "ReStranger" <ReStranger@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/throne: allow resolve1.set-dns-over-tls action
-Date: Tue, 22 Dec 2026 21:10:26 +0000
-Message-ID: <606028.c7967817366@nixpkgs.nixlore.dev>
-In-Reply-To: <606028@nixpkgs.nixlore.dev>
-References: <606028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uiua-unstable: 0.20.0-dev.2 -> 0.20.0-dev.3
+Date: Tue, 22 Dec 2026 21:10:41 +0000
+Message-ID: <604640.rc5023968454@nixpkgs.nixlore.dev>
+In-Reply-To: <604640.patch.ee7b81950923@nixpkgs.nixlore.dev>
+References: <604640@nixpkgs.nixlore.dev> <604640.patch.ee7b81950923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606028#issuecomment-7967817366
-X-GitHub-Login: ReStranger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604640#discussion_r5023968454
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh, sorry
+> diff --git a/pkgs/by-name/ui/uiua/package.nix b/pkgs/by-name/ui/uiua/package.nix
+> @@ -83,6 +85,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>    nativeInstallCheckInputs = [ versionCheckHook ];
+>    doInstallCheck = true;
+>  
+> +  env = {
+> +    LANG = "en_US.UTF-8";
+
+If this is required, please put a comment, as there is currently no obvious indication for why this might be needed.
