@@ -1,15 +1,15 @@
-From: "RumBugen" <RumBugen@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecs-agent: 1.108.3 -> 1.108.4
-Date: Tue, 22 Dec 2026 12:45:28 +0000
-Message-ID: <605716.c7951381647@nixpkgs.nixlore.dev>
-In-Reply-To: <605716@nixpkgs.nixlore.dev>
-References: <605716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duperemove: remove unused libgcrypt
+Date: Tue, 22 Dec 2026 12:45:45 +0000
+Message-ID: <604578.merged.1797943545@nixpkgs.nixlore.dev>
+In-Reply-To: <604578@nixpkgs.nixlore.dev>
+References: <604578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605716#issuecomment-7951381647
-X-GitHub-Login: RumBugen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604578
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as dc05b140f7f64eb02bbc772f89312040c8c9f96f.
