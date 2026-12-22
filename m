@@ -1,39 +1,50 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/20] python3Packages.langgraph-checkpoint-postgres: 3.2.1 -> 3.3.0
-Date: Tue, 22 Dec 2026 23:11:25 +0000
-Message-ID: <606194.patch.4a0f524362c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/20] python3Packages.langgraph: 1.2.24 -> 1.3.6
+Date: Tue, 22 Dec 2026 23:11:26 +0000
+Message-ID: <606194.patch.c75d81d98cda@nixpkgs.nixlore.dev>
 In-Reply-To: <606194@nixpkgs.nixlore.dev>
 References: <606194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194/commits/4a0f524362c8a1b681062d4b80371706fa95a55b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194/commits/c75d81d98cdac4f91ff1352f2eac8360218c970d
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/langgraph-checkpoint-postgres/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/langgraph/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langgraph-checkpoint-postgres/default.nix b/pkgs/development/python-modules/langgraph-checkpoint-postgres/default.nix
-index 8c00d6d167c2..697c4e69e5e6 100644
---- a/pkgs/development/python-modules/langgraph-checkpoint-postgres/default.nix
-+++ b/pkgs/development/python-modules/langgraph-checkpoint-postgres/default.nix
-@@ -26,14 +26,14 @@
- 
+diff --git a/pkgs/development/python-modules/langgraph/default.nix b/pkgs/development/python-modules/langgraph/default.nix
+index c039dd5f22da..63f920f1e53f 100644
+--- a/pkgs/development/python-modules/langgraph/default.nix
++++ b/pkgs/development/python-modules/langgraph/default.nix
+@@ -41,21 +41,23 @@
+ }:
  buildPythonPackage (finalAttrs: {
-   pname = "langgraph-checkpoint-postgres";
--  version = "3.2.1";
-+  version = "3.3.0";
+   pname = "langgraph";
+-  version = "1.2.24";
++  version = "1.3.6";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
      repo = "langgraph";
-     tag = "checkpointpostgres==${finalAttrs.version}";
--    hash = "sha256-+uJMkun2WH7ImxnrgfD5mRG1iY3VcJAE4D5WiLHgLcE=";
-+    hash = "sha256-A0bQ0ob43Ji1sgs4UdWHOQIriOCh/f6igmQtWZWgwTU=";
+     tag = finalAttrs.version;
+-    hash = "sha256-7BJGkeXEMkS5ak+PJeOVUFmdlFShuiyu00efpvDg7Rc=";
++    hash = "sha256-25AKGs6Zy4id30PmuPPg6vQqq1mbHmL6HF6z/yHS53U=";
    };
  
++  postgresqlTestUserOptions = "LOGIN CREATEDB";
++
    postgresqlTestSetupPost = ''
+     substituteInPlace tests/conftest_store.py \
+-      --replace-fail "DEFAULT_POSTGRES_URI = \"postgres://postgres:postgres@localhost:5442/\"" "DEFAULT_POSTGRES_URI = \"postgres:///$PGDATABASE\""
++      --replace-fail "DEFAULT_POSTGRES_URI = \"postgres://postgres:postgres@localhost:5442/\"" "DEFAULT_POSTGRES_URI = \"postgres:///\""
+     substituteInPlace tests/conftest_checkpointer.py \
+-      --replace-fail "DEFAULT_POSTGRES_URI = \"postgres://postgres:postgres@localhost:5442/\"" "DEFAULT_POSTGRES_URI = \"postgres:///$PGDATABASE\""
++      --replace-fail "DEFAULT_POSTGRES_URI = \"postgres://postgres:postgres@localhost:5442/\"" "DEFAULT_POSTGRES_URI = \"postgres:///\""
+   '';
+ 
+   sourceRoot = "${finalAttrs.src.name}/libs/langgraph";
