@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: 4.5.1 -> 4.5.2
-Date: Tue, 22 Dec 2026 19:31:18 +0000
-Message-ID: <604926.merged.1797967878@nixpkgs.nixlore.dev>
-In-Reply-To: <604926@nixpkgs.nixlore.dev>
-References: <604926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/throne: allow resolve1.set-dns-over-tls action
+Date: Tue, 22 Dec 2026 19:31:30 +0000
+Message-ID: <599039.merged.1797967890@nixpkgs.nixlore.dev>
+In-Reply-To: <599039@nixpkgs.nixlore.dev>
+References: <599039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604926
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599039
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 28d57989edc5d4a6c42bab2df69c2cacc299437d.
+Merged into master as 7c604834e70d316f92a97777f5635f4f05923432.
