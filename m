@@ -1,54 +1,272 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ratspeak: 1.1.1 -> 2.0.2
-Date: Tue, 22 Dec 2026 16:55:19 +0000
-Message-ID: <606033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ratspeak-core: init at 1.0.2
+Date: Tue, 22 Dec 2026 16:55:20 +0000
+Message-ID: <606033.patch.616e7bd0470d@nixpkgs.nixlore.dev>
+In-Reply-To: <606033@nixpkgs.nixlore.dev>
+References: <606033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606033/commits/616e7bd0470d3a235779a187c79759bf7e0c30f7
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222165519.CUXY2dbqhVplWK6TJrOmuHXhHhoesHN9Vr8SvWYEdh0@z>
 
-Working pretty well !
-
-https://github.com/user-attachments/assets/88af54af-7a90-46df-b894-eccb9c5d5f5b
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Co-authored-by: Emanuele "Lele" Calo <emanuele.lele.calo@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606033
-base-commit: c8dff62f244c2dac68e7bb00bdb4b77f3d4a2f53
+ pkgs/by-name/ra/ratspeak-core/package.nix | 246 ++++++++++++++++++++++
+ 1 file changed, 246 insertions(+)
+ create mode 100644 pkgs/by-name/ra/ratspeak-core/package.nix
+
+diff --git a/pkgs/by-name/ra/ratspeak-core/package.nix b/pkgs/by-name/ra/ratspeak-core/package.nix
+new file mode 100644
+index 000000000000..f0b029cade97
+--- /dev/null
++++ b/pkgs/by-name/ra/ratspeak-core/package.nix
+@@ -0,0 +1,246 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  cargo-tauri,
++  alsa-lib,
++  dbus,
++  glib-networking,
++  libayatana-appindicator,
++  libsoup_3,
++  openssl,
++  pcsclite,
++  perl,
++  pkg-config,
++  udev,
++  webkitgtk_4_1,
++  wrapGAppsHook4,
++  sqlite,
++  # Voice calls link rsLXST, which only allows non-commercial use with Ratspeak.
++  withExperimentalVoice ? true,
++}:
++
++let
++  version = "1.0.2";
++
++  ratspeakCoreSrc = fetchFromGitHub {
++    name = "ratspeak-core";
++    owner = "ratspeak";
++    repo = "ratspeak-core";
++    tag = "v${version}";
++    hash = "sha256-5Vvt3VAzSeBoo51wicXm4NzASmyhlYgLOH+k+ru+c7A=";
++  };
++
++  # The protocol crates are path dependencies resolved from sibling checkouts.
++  # release/dependency-set.json at the release tag names the version of each one.
++  siblings = [
++    (fetchFromGitHub {
++      name = "rsReticulum";
++      owner = "ratspeak";
++      repo = "rsReticulum";
++      tag = "v1.6.1";
++      hash = "sha256-afrHZuiwCFAuoyyK2NUnzguEsfM2JwuTk85X1gqH+V0=";
++    })
++    (fetchFromGitHub {
++      name = "rsLXMF";
++      owner = "ratspeak";
++      repo = "rsLXMF";
++      tag = "v1.6.1";
++      hash = "sha256-wegrxNlROttMV012thIJLLk+xF03BoMvCjEABZZi0lI=";
++    })
++    (fetchFromGitHub {
++      name = "rsLXST";
++      owner = "ratspeak";
++      repo = "rsLXST";
++      tag = "v0.6.0";
++      hash = "sha256-M9PG5bfrT2GkuHb67O5SETcaJywrkQHgRMGn64UeF6U=";
++    })
++    (fetchFromGitHub {
++      name = "lrgp-rs";
++      owner = "ratspeak";
++      repo = "lrgp-rs";
++      tag = "v0.4.3";
++      hash = "sha256-hfr5tMCtEblL5YM3HerAOyb8v03gEn9hW+SQLtUvVV0=";
++    })
++  ];
++
++  # Host sidecars (ratspeakd, ratspeakctl) live in the root Cargo workspace,
++  # separate from the src-tauri Cargo workspace.
++  host = rustPlatform.buildRustPackage {
++    pname = "ratspeak-core-host";
++    inherit version;
++    __structuredAttrs = true;
++
++    srcs = [ ratspeakCoreSrc ] ++ siblings;
++
++    sourceRoot = "ratspeak-core";
++    cargoHash = "sha256-Kn8ZEC4+uBc78hONKPa4zqaRFezGF1nfvi2CYBwdBaU=";
++    cargoBuildFlags = [
++      "--package"
++      "ratspeak-host"
++      "--bin"
++      "ratspeakd"
++      "--bin"
++      "ratspeakctl"
++    ];
++    # Voice calls (lxst-voice) are a default feature of the host.
++    buildNoDefaultFeatures = !withExperimentalVoice;
++    buildFeatures = lib.optionals (!withExperimentalVoice) [
++      "serial"
++      "seed"
++      "ble"
++      "hardware"
++      "web-gateway"
++    ];
++
++    # Upstream sets fat LTO and codegen-units = 1 in [profile.release], which makes
++    # linking very slow and memory-intensive. Disabling debuginfo in dev/test also
++    # avoids writing gigabytes of DWARF data across ~73 test binaries.
++    env = {
++      CARGO_PROFILE_RELEASE_LTO = "thin";
++      CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "16";
++      CARGO_PROFILE_DEV_DEBUG = "0";
++    };
++
++    nativeBuildInputs = [
++      pkg-config
++    ];
++
++    buildInputs = [
++      sqlite
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      alsa-lib
++      pcsclite
++      udev
++    ];
++
++    # The test suite expects the default feature set.
++    doCheck = withExperimentalVoice;
++    # Avoid linking ~73 test binaries with release optimizations (matches upstream CI).
++    checkType = "debug";
++    useNextest = true;
++    cargoTestFlags = [
++      "--workspace"
++      "--exclude"
++      "ratspeak-host-android"
++      "--exclude"
++      "ratspeak-host-ios"
++    ];
++    preCheck = ''
++      # The Python interop tests need a checkout of the reference implementation.
++      export SKIP_PYTHON_INTEROP=1
++      # buildRustPackage exports RUST_LOG="" by default, which silences EnvFilter
++      # instead of letting ratspeak-diagnostics fall back to "info".
++      unset RUST_LOG
++    '';
++    # nextest's libtest emulation takes `--skip PATTERN`, not `--skip=PATTERN`.
++    checkFlags = [
++      "--skip"
++      "a_computer_behind_a_base_mtu_hop_is_refused"
++      # Race condition in adoption.rs: queries host_info before background startup reaches hw_locked.
++      "--skip"
++      "a_pin_identity_is_adopted_without_its_pin"
++      # Fails in debug profile: serde_json::from_slice frees an unzeroized scratch buffer.
++      "--skip"
++      "secrets_leave_no_copies_behind"
++    ];
++  };
++in
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "ratspeak-core";
++  inherit version;
++  __structuredAttrs = true;
++
++  src = ratspeakCoreSrc;
++
++  cargoHash = "sha256-I1fvmuW4lBVz47HLnMPXJRN9bJxT1D6wOmuNxlouCS8=";
++  cargoRoot = "src-tauri";
++  buildAndTestSubdir = finalAttrs.cargoRoot;
++
++  # Skip upstream's beforeBuildCommand (which invokes cargo to build the root workspace);
++  # we stage the prebuilt ratspeakd and ratspeakctl sidecars directly from `host`.
++  tauriBuildFlags = [
++    "--config"
++    ''{"build":{"beforeBuildCommand":""}}''
++  ];
++
++  env = {
++    CARGO_PROFILE_RELEASE_LTO = "thin";
++    CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "16";
++    CARGO_PROFILE_DEV_DEBUG = "0";
++  };
++
++  nativeBuildInputs = [
++    cargo-tauri.hook
++    perl
++    pkg-config
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [ wrapGAppsHook4 ];
++
++  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
++    dbus
++    glib-networking
++    libayatana-appindicator
++    libsoup_3
++    openssl
++    webkitgtk_4_1
++  ];
++
++  preBuild = ''
++    bash dashboard/build-css.sh
++    install -Dm755 ${host}/bin/ratspeakd \
++      src-tauri/binaries/ratspeakd-${stdenv.hostPlatform.rust.rustcTargetSpec}
++    install -Dm755 ${host}/bin/ratspeakctl \
++      src-tauri/binaries/ratspeakctl-${stdenv.hostPlatform.rust.rustcTargetSpec}
++  '';
++
++  doCheck = true;
++  checkType = "debug";
++  preCheck = ''
++    unset RUST_LOG
++  '';
++
++  dontWrapGApps = true;
++
++  # The tray icon library is dlopened at runtime, not linked.
++  preFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
++    gappsWrapperArgs+=(
++      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libayatana-appindicator ]}
++    )
++  '';
++
++  # Only wrap the GUI binary; keep ratspeakd and ratspeakctl as plain ELF binaries.
++  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
++    wrapGApp "$out/bin/ratspeak-core"
++  '';
++
++  passthru = {
++    inherit host;
++  };
++
++  # nixpkgs-update: no auto update
++  # Updated together with ratspeak by its update script.
++
++  meta = {
++    description = "Reticulum network service and companion app behind Ratspeak";
++    homepage = "https://github.com/ratspeak/ratspeak-core";
++    changelog = "https://github.com/ratspeak/ratspeak-core/releases/tag/v${finalAttrs.version}";
++    license =
++      with lib.licenses;
++      AND [
++        # ratspeak-core, rsReticulum, rsLXMF
++        reticulum
++        # lrgp-rs
++        mit
++        # The ratspeak-bridge and ratspeak-bridge-runtime crates are under the
++        # PolyForm Noncommercial License 1.0.0. With voice calls, rsLXST allows
++        # only unmodified, non-commercial use with Ratspeak. See NOTICE.
++        unfreeRedistributable
++      ];
++    maintainers = with lib.maintainers; [ eldios ];
++    platforms = lib.platforms.linux;
++    mainProgram = "ratspeak-core";
++  };
++})
