@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/quake3-server: add default baseq3
-Date: Tue, 22 Dec 2026 09:52:52 +0000
-Message-ID: <551446.c7946107574@nixpkgs.nixlore.dev>
-In-Reply-To: <551446@nixpkgs.nixlore.dev>
-References: <551446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eudev: 3.3.1 -> 3.3.2
+Date: Tue, 22 Dec 2026 09:53:24 +0000
+Message-ID: <603284.c7946123592@nixpkgs.nixlore.dev>
+In-Reply-To: <603284@nixpkgs.nixlore.dev>
+References: <603284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551446#issuecomment-7946107574
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603284#issuecomment-7946123592
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebeased, added release note and found an easier approach. please give it a try
+Switching the default udev implementation does sound reasonable as there is a Nixpkgs alias for `udev` (to systemd libs)
