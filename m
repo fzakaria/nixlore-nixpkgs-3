@@ -1,17 +1,56 @@
-From: "grische" <grische@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 2.1.355 -> 2.1.357
-Date: Wed, 23 Dec 2026 09:26:14 +0000
-Message-ID: <606291.c7987182468@nixpkgs.nixlore.dev>
-In-Reply-To: <606291@nixpkgs.nixlore.dev>
-References: <606291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.sphinx-mdinclude: fix inline html test
+Date: Tue, 22 Dec 2026 08:36:19 +0000
+Message-ID: <605916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606291#issuecomment-7987182468
-X-GitHub-Login: grische
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605916
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222083619.WezEkVLcITqcoqGN5kkCQC6D9kMc7oMt3XSv1GvV-vA@z>
 
-> Ah I was scanning for the two commits, changes look good but we usually separate into two 🙂
+Fix the build of `sphinx-mdinclude`, which used some private part of the `mistune` Markdown parser API, which changed between `mistune` 3.3.2 and 3.4.0.
 
-last time I did this, it was squashed into one commit: https://github.com/NixOS/nixpkgs/pull/605939 - so I preemptively squashed it.
+With this patch, it still uses the private API, but I'll see with upstream if this can be changed.
+
+Superseeds #588103
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/605916
+base-commit: 699bc9ef220ffdb420e8b3419007b508ce661d60
