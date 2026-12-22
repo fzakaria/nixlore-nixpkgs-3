@@ -1,63 +1,411 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] notion-desktop: init at 7.46.0
-Date: Tue, 22 Dec 2026 18:41:47 +0000
-Message-ID: <606056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] notion-desktop: init at 7.49.0
+Date: Tue, 22 Dec 2026 18:41:48 +0000
+Message-ID: <606056.patch.2b9929bc2c90@nixpkgs.nixlore.dev>
+In-Reply-To: <606056@nixpkgs.nixlore.dev>
+References: <606056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606056/commits/2b9929bc2c90e17bce99d4026c3d50bb2023594e
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222184147.f_ZoqhCV6Ahozl0q4lZ8RED9EBa-k8QSSTzNbp1QsPo@z>
 
-Packaging it from the official Flatpak they publish at https://app.linux-packages.notion.com.
-
-I tested it on my home-manager config, and it works normally for me when I login to notion via Chromium.
-
-An issue I faced on firefox
-If default browser is firefox it doesn't work for me when I try to Continue on Desktop once logged in.
-
-I don't think it is an issue we can fix in the package, as it happens on app.notion.com login redirect only in firefox.
-
-I debugged it for a while with `xdg-mime` and `gio open 'notion://test'`, and opening `data:text/html,Open Notion <notion://test>` etc. All of them work fine on chromium. none do on firefox.
-
-Hopefully this is fixed by them in the future if others can reproduce it and report it to them.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Antigravity (Gemini 4 Hydrogen High)
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606056
-base-commit: aa540b6403aded4866848a3d70228378a1bc4131
+ .../no/notion-desktop/notion-desktop.pgp      |  30 +++
+ pkgs/by-name/no/notion-desktop/package.nix    | 246 ++++++++++++++++++
+ pkgs/by-name/no/notion-desktop/update.sh      |  92 +++++++
+ 3 files changed, 368 insertions(+)
+ create mode 100644 pkgs/by-name/no/notion-desktop/notion-desktop.pgp
+ create mode 100644 pkgs/by-name/no/notion-desktop/package.nix
+ create mode 100755 pkgs/by-name/no/notion-desktop/update.sh
+
+diff --git a/pkgs/by-name/no/notion-desktop/notion-desktop.pgp b/pkgs/by-name/no/notion-desktop/notion-desktop.pgp
+new file mode 100644
+index 000000000000..b794df7c8a1c
+--- /dev/null
++++ b/pkgs/by-name/no/notion-desktop/notion-desktop.pgp
+@@ -0,0 +1,30 @@
++-----BEGIN PGP PUBLIC KEY BLOCK-----
++
++mQINBGqV24EBEACsLPUQYaS68NotMht84WFru3vK5RJPnVyFJyRa5H6Hi6XLRMTv
++9hj9X9t11ii5ntmiIcgln0BnUxpvMMQpteRoBA6qT7QCt5wmu9mUK1gUF221tl1t
++YAaL+cHe2hI5CQusWbD8uI1MlXptdvU6dcZZpdWMwavjCcAUQfyhz9FidTAdmf9w
++FoKMn2ZGzgOTGhTuQXuYkgVtjQvvgLm1hVmQzvMuXomICBDy/EjLyNsI7XQpdBVW
++xyRjW0DSLO9Gk1GxcZPRJO8p+LPjCaHGsChW2EeokOCqgDlEskiffsvJDih8BtTZ
++WGw4YdTtNNxzlmGf6zNt9hjMKBDSwgznqVT8zMFvbkgtkvAmJpGUOqHAMURZIhmp
++UEC/1OwTSNP78FZPtD5nuF845NlonUyeSSgyiLoNhaoSQWmTT6/bFR5ssLvynqa7
++SDpTO+OuUDkezVKuKWsuqIb/PAfAOU2HlgXLn+fJkvGklGBb/xHRECvfsyKNIjqR
++XuAsdT9mS0M6n/twtdn6RuBS7fndg3GdxZV0frE7TruLqYeEH46yBC5YObvdkRcZ
++JUpesKoguB45lJzIqglJHYIaljK12LlehqYLQfl5+R1VsfTyzrCmIX0RuMt7/tPl
++HXfws2RFAclBPeR1h9Jhe15y+xGN2WG1XIo5Up07oUSso+eFRG91/t6+9QARAQAB
++tDNOb3Rpb24gRGVza3RvcCBMaW51eCA8ZGVza3RvcC1saW51eEBtYWtlbm90aW9u
++LmNvbT6JAnQEEwEIAF4WIQR7Zyc9rgUgUI1riw4b+GN2UAU4KQUCapXbgRsUgAAA
++AAAEAA5tYW51MiwyLjUrMS4xMiwwLDMDGy8EBQkDwmcABQsJCAcCAiICBhUKCQgL
++AgQWAgMBAh4HAheAAAoJEBv4Y3ZQBTgpIgoP/3UCLaNh3UrHvHLKIoYMqhfz3zTT
++3C/UWCQ8JrmF9ke0U4Bro0Z/UhT8TVD0nDFlmoVIDuwJAWm/iZngovGbGOBInkUo
++Rq2hbuP6DkD7hrBaXCtQW/1e7lKF30qg6nj5nA6LVgLN7/uxhMn/2IF8g9F4nuDC
++ihw/L7blaQmcdgozLLwfq7EKCILW2/ywUl9AQAGBr80kh9tau0hpczmOYo9l+cGk
++L4oelP5BJYr6T8Lz18FW5ZbuVu6N5PaK4lvqNZniLS/VQMVWTTd4uAIwRxzuxLnl
++tffFGmdurFpLji5JjBlB8Jpkbrv0WZjo8KJpRg4UqwLBnc2dixTWSAtpNxqPSIZe
++gmTZWFups2ZTB3RYcPyOGlFDae5n202tR2kzhxZ7QJkY18w99i7GiLd6L2hYLFzZ
++mZkRqNZL4843LLoUaBxFThCPaV0zkhLmGdOaaN2hZUSCnKskoNIi7wtlSWy1j6BK
++Icu0ANHf2KD9fTM1pZ7GUGsFpoVRAIZEzdjHRcjy8yhQDsWJsHWr8E/yiqMltdG9
++bEKW8EaptyXRtcgy1jTvwF7Y0ndLYn3XqnIyPoCJBhti7KGp6/1Hemp5jYC1FoY2
++4/SAk/74fqPQ2wSl0bvX5S5PfTjkqZHgQ+YJvy22Iu8WKNXp2QAJJQCxRL73RmPF
++OLJkOs3o/L5KAAKW
++=Mtvn
++-----END PGP PUBLIC KEY BLOCK-----
+diff --git a/pkgs/by-name/no/notion-desktop/package.nix b/pkgs/by-name/no/notion-desktop/package.nix
+new file mode 100644
+index 000000000000..ca6c9fd982c2
+--- /dev/null
++++ b/pkgs/by-name/no/notion-desktop/package.nix
+@@ -0,0 +1,246 @@
++{
++  lib,
++  stdenv,
++  stdenvNoCC,
++  autoPatchelfHook,
++  cacert,
++  gnupg,
++  makeShellWrapper,
++  ostree,
++  patchelf,
++  wrapGAppsHook3,
++  writableTmpDirAsHomeHook,
++
++  # runtime
++  alsa-lib,
++  at-spi2-core,
++  cairo,
++  cups,
++  dbus,
++  expat,
++  glib,
++  gtk3,
++  libGL,
++  libdbusmenu,
++  libgbm,
++  libnotify,
++  libpulseaudio,
++  libsecret,
++  libx11,
++  libxcb,
++  libxcomposite,
++  libxcursor,
++  libxdamage,
++  libxext,
++  libxfixes,
++  libxkbcommon,
++  libxrandr,
++  nspr,
++  nss,
++  pango,
++  pciutils,
++  pipewire,
++  speechd-minimal,
++  systemdLibs,
++  vulkan-loader,
++  wayland,
++  xdg-utils,
++
++  commandLineArgs ? "",
++}:
++
++let
++  appId = "com.notion.app.desktop.notion";
++  remote = "https://app.linux-packages.notion.com";
++
++  sources = {
++    x86_64-linux = {
++      commit = "9724a04b3ced9854d16cf72194e4ba485d4550a1dc2073be6fc4f9255caba35c";
++      hash = "sha256-jE99PHRUXNtKUfk8NuUJcNmSJOojeSSbdfvOQTXgtc4=";
++    };
++    aarch64-linux = {
++      commit = "058f840afcf55c49c10e59d1d4eab41f71343eedcff7a83bbf61a4ab01694b63";
++      hash = "sha256-hQ6rey4jUGJmgPEOV5/armnCp7cezAxQPnROqoxNt4k=";
++    };
++  };
++
++  sourceInfo =
++    sources.${stdenv.hostPlatform.system}
++      or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++
++  fetchOstree =
++    {
++      name,
++      url,
++      commit,
++      gpgKey,
++      hash,
++    }:
++    stdenvNoCC.mkDerivation {
++      inherit
++        name
++        url
++        commit
++        gpgKey
++        ;
++
++      nativeBuildInputs = [
++        cacert
++        gnupg
++        ostree
++        patchelf
++        writableTmpDirAsHomeHook
++      ];
++
++      strictDeps = true;
++
++      outputHashMode = "recursive";
++      outputHash = hash;
++
++      buildCommand = ''
++        ostree init --repo=repo --mode=bare-user-only
++        ostree --repo=repo config set core.min-free-space-percent 0
++        ostree --repo=repo remote add --gpg-import=$gpgKey notion "$url"
++        ostree --repo=repo pull notion "$commit"
++        ostree --repo=repo checkout --user-mode "$commit" flatpak
++
++        # Keep only the Electron payload and desktop/icon exports; drop zypak & bundled libs
++        mkdir -p "$out/lib" "$out/share"
++        cp -a "flatpak/files/lib/${appId}" "$out/lib/${appId}"
++        cp -a "flatpak/export/share/applications" "$out/share/applications"
++        cp -a "flatpak/export/share/icons" "$out/share/icons"
++
++        # Remove upstream's hardcoded /nix/store RUNPATH inside the FOD so Nix's
++        # FOD reference scanner can never fail on an accidental hash collision
++        patchelf --remove-rpath \
++          "$out/lib/${appId}/resources/app.asar.unpacked/node_modules/node-pipewire/dist/binding/napi-v6/index.node"
++      '';
++    };
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "notion-desktop";
++  version = "7.49.0";
++
++  src = fetchOstree {
++    name = "notion-desktop-${finalAttrs.version}-src";
++    url = remote;
++    inherit (sourceInfo) commit hash;
++    gpgKey = ./notion-desktop.pgp;
++  };
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    makeShellWrapper
++    wrapGAppsHook3
++  ];
++
++  buildInputs = [
++    alsa-lib
++    at-spi2-core
++    cairo
++    cups
++    dbus
++    expat
++    glib
++    gtk3
++    libgbm
++    libx11
++    libxcb
++    libxcomposite
++    libxdamage
++    libxext
++    libxfixes
++    libxkbcommon
++    libxrandr
++    nspr
++    nss
++    pango
++    pipewire
++    stdenv.cc.cc.lib
++    systemdLibs
++  ];
++
++  # Appended to executable RUNPATHs by autoPatchelfHook for dlopen()'d libraries
++  runtimeDependencies = map lib.getLib [
++    alsa-lib # audio_proxy
++    libGL
++    libdbusmenu
++    libnotify
++    libpulseaudio
++    libsecret
++    libxcursor
++    pciutils
++    pipewire
++    speechd-minimal
++    vulkan-loader
++    wayland
++  ];
++
++  dontConfigure = true;
++  dontBuild = true;
++  dontStrip = true;
++  # Run autoPatchelf manually in postFixup so we can patch progress_bar.node without
++  # using appendRunpaths (which would rewrite and corrupt static-pie binaries)
++  dontAutoPatchelf = true;
++  # Wrap only the final entrypoint in postFixup instead of every helper binary
++  dontWrapGApps = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$out/lib/notion-desktop" "$out/bin"
++    cp -a "lib/${appId}/." "$out/lib/notion-desktop/"
++
++    # Drop chrome-sandbox since Nix store paths cannot be setuid
++    rm -f "$out/lib/notion-desktop/chrome-sandbox"
++
++    # Replace bundled vulkan-loader so /run/opengl-driver ICDs are discovered on NixOS
++    ln -sf "${lib.getLib vulkan-loader}/lib/libvulkan.so.1" "$out/lib/notion-desktop/libvulkan.so.1"
++
++    # Desktop entry
++    install -Dm644 \
++      "share/applications/${appId}.desktop" \
++      "$out/share/applications/${appId}.desktop"
++    substituteInPlace "$out/share/applications/${appId}.desktop" \
++      --replace-fail "Exec=electron-wrapper %u" $'Exec=notion-desktop %U\nStartupWMClass=notion'
++
++    # Icons
++    for icon in share/icons/hicolor/*/apps/${appId}.png; do
++      size="''${icon#share/icons/hicolor/}"
++      size="''${size%%/*}"
++      install -Dm644 "$icon" \
++        "$out/share/icons/hicolor/$size/apps/${appId}.png"
++    done
++
++    runHook postInstall
++  '';
++
++  # Run in postFixup so wrapGAppsHook3 has already populated gappsWrapperArgs
++  postFixup = ''
++    autoPatchelf -- "$out"
++    patchelf --add-rpath "${lib.getLib wayland}/lib" \
++      "$out/lib/notion-desktop/resources/app.asar.unpacked/node_modules/@notionhq/desktop-native-ui/progress_bar.node"
++
++    makeShellWrapper "$out/lib/notion-desktop/Notion" "$out/bin/notion-desktop" \
++      "''${gappsWrapperArgs[@]}" \
++      --suffix PATH : "${lib.makeBinPath [ xdg-utils ]}" \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
++      ${lib.optionalString (commandLineArgs != "") "--add-flags ${lib.escapeShellArg commandLineArgs}"}
++  '';
++
++  passthru.updateScript = ./update.sh;
++
++  meta = {
++    description = "Official Notion desktop app for Linux";
++    homepage = "https://www.notion.com/desktop";
++    downloadPage = "https://app.linux-packages.notion.com";
++    license = lib.licenses.unfree; # https://app.notion.com/terms
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    maintainers = with lib.maintainers; [ phanirithvij ];
++    platforms = lib.attrNames sources;
++    mainProgram = "notion-desktop";
++  };
++})
+diff --git a/pkgs/by-name/no/notion-desktop/update.sh b/pkgs/by-name/no/notion-desktop/update.sh
+new file mode 100755
+index 000000000000..709a4772f31e
+--- /dev/null
++++ b/pkgs/by-name/no/notion-desktop/update.sh
+@@ -0,0 +1,92 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl gawk gitMinimal gnused
++#shellcheck shell=bash
++
++set -euo pipefail
++
++remote="https://app.linux-packages.notion.com"
++appId="com.notion.app.desktop.notion"
++attrPath="${UPDATE_NIX_ATTR_PATH:-notion-desktop}"
++pkgFile="pkgs/by-name/no/notion-desktop/package.nix"
++
++cd "$(git rev-parse --show-toplevel)"
++
++html="$(curl -fsSL "$remote/")"
++newVersion="$(awk 'match($0, /version ([0-9]+(\.[0-9]+)+)/, m) { print m[1]; exit }' <<< "$html")"
++if [[ -z "$newVersion" ]]; then
++  echo "Failed to parse version from $remote/" >&2
++  exit 1
++fi
++
++x86Commit="$(curl -fsSL "$remote/refs/heads/app/$appId/x86_64/stable" | tr -d '[:space:]')"
++armCommit="$(curl -fsSL "$remote/refs/heads/app/$appId/aarch64/stable" | tr -d '[:space:]')"
++
++for commit in "$x86Commit" "$armCommit"; do
++  if [[ ! "$commit" =~ ^[0-9a-f]{64}$ ]]; then
++    echo "Unexpected OSTree commit hash: $commit" >&2
++    exit 1
++  fi
++done
++
++oldVersion="$(awk 'match($0, /^[[:space:]]*version = "([^"]+)";/, m) { print m[1]; exit }' "$pkgFile")"
++oldX86Commit="$(sed -nE '/x86_64-linux = \{/,/\};/ s/^[[:space:]]*commit = "([^"]+)";/\1/p' "$pkgFile")"
++oldArmCommit="$(sed -nE '/aarch64-linux = \{/,/\};/ s/^[[:space:]]*commit = "([^"]+)";/\1/p' "$pkgFile")"
++oldX86Hash="$(sed -nE '/x86_64-linux = \{/,/\};/ s/^[[:space:]]*hash = "([^"]+)";/\1/p' "$pkgFile")"
++oldArmHash="$(sed -nE '/aarch64-linux = \{/,/\};/ s/^[[:space:]]*hash = "([^"]+)";/\1/p' "$pkgFile")"
++
++if [[ "$newVersion" == "$oldVersion" \
++   && "$x86Commit" == "$oldX86Commit" \
++   && "$armCommit" == "$oldArmCommit" \
++   && -n "$oldX86Hash" \
++   && -n "$oldArmHash" ]]; then
++  echo "notion-desktop is already up to date ($oldVersion)."
++  exit 0
++fi
++
++prefetch_hash() {
++  local arch="$1"
++  local commit="$2"
++  local log hash
++
++  echo "Prefetching $arch OSTree commit $commit..." >&2
++
++  log="$(nix-build --no-out-link -E "
++    let
++      pkgs = import ./. { config.allowUnfree = true; };
++    in
++    pkgs.${attrPath}.src.overrideAttrs {
++      name = \"notion-desktop-prefetch-${arch}\";
++      commit = \"${commit}\";
++      outputHash = pkgs.lib.fakeHash;
++    }
++  " 2>&1 || true)"
++
++  hash="$(sed -nE 's/^[[:space:]]*got:[[:space:]]*(sha256-[A-Za-z0-9+/=]+)[[:space:]]*$/\1/p' <<< "$log" | tail -n1)"
++  if [[ -z "$hash" ]]; then
++    echo "Failed to extract NAR hash for $arch ($commit):" >&2
++    printf '%s\n' "$log" >&2
++    exit 1
++  fi
++
++  printf '%s\n' "$hash"
++}
++
++if [[ "$x86Commit" == "$oldX86Commit" && -n "$oldX86Hash" ]]; then
++  x86Hash="$oldX86Hash"
++else
++  x86Hash="$(prefetch_hash x86_64 "$x86Commit")"
++fi
++
++if [[ "$armCommit" == "$oldArmCommit" && -n "$oldArmHash" ]]; then
++  armHash="$oldArmHash"
++else
++  armHash="$(prefetch_hash aarch64 "$armCommit")"
++fi
++
++sed -i -E \
++  -e "s|^([[:space:]]*version = \")[^\"]+(\";)|\1${newVersion}\2|" \
++  -e "/x86_64-linux = \{/,/\};/ { s|^([[:space:]]*commit = \")[^\"]+(\";)|\1${x86Commit}\2|; s|^([[:space:]]*hash = )[^;]+(;)|\1\"${x86Hash}\"\2|; }" \
++  -e "/aarch64-linux = \{/,/\};/ { s|^([[:space:]]*commit = \")[^\"]+(\";)|\1${armCommit}\2|; s|^([[:space:]]*hash = )[^;]+(;)|\1\"${armHash}\"\2|; }" \
++  "$pkgFile"
++
++echo "Updated notion-desktop: ${oldVersion:-unknown} -> $newVersion"
