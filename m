@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "EvilBoi123" <EvilBoi123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quakespasm: 0.97.0 -> 0.97.1
-Date: Tue, 22 Dec 2026 12:48:37 +0000
-Message-ID: <605973.patch.23b031181968@nixpkgs.nixlore.dev>
-In-Reply-To: <605973@nixpkgs.nixlore.dev>
-References: <605973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/jay: init modules and add myself as maintainers list
+Date: Tue, 22 Dec 2026 12:48:56 +0000
+Message-ID: <600167.c7951488293@nixpkgs.nixlore.dev>
+In-Reply-To: <600167@nixpkgs.nixlore.dev>
+References: <600167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605973/commits/23b031181968080f871dc0378bb42f5d53728c96
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600167#issuecomment-7951488293
+X-GitHub-Login: EvilBoi123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qu/quakespasm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Additionally, I've seen that your nixos module doesn't produce a config file for [jay](https://mahkoh.github.io/jay/book/configuration/index.html). Do you want it to configure without nixos or is the config file generator just missing?
 
-diff --git a/pkgs/by-name/qu/quakespasm/package.nix b/pkgs/by-name/qu/quakespasm/package.nix
-index 63fa1e9e8b93..eac9978f3807 100644
---- a/pkgs/by-name/qu/quakespasm/package.nix
-+++ b/pkgs/by-name/qu/quakespasm/package.nix
-@@ -22,11 +22,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "quakespasm";
--  version = "0.97.0";
-+  version = "0.97.1";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/quakespasm/quakespasm-${finalAttrs.version}.tar.gz";
--    hash = "sha256-nhs4uRypizaVERQ2Egnc/eqE3JyOX5c3ET0z/m9/woQ=";
-+    hash = "sha256-YkOTy7KN7I1nq7TBr9i9Hw/129ZlRV5Q8SO1+xxp+XM=";
-   };
- 
-   sourceRoot = "quakespasm-${finalAttrs.version}/Quake";
+actually, i wasn't planning to do the config declarative thingy, maybe thats more of a home-manager burden. for now i just want jay to work in my system.
