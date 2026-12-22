@@ -1,75 +1,53 @@
-From: "David Wronek" <david.wronek@mainlining.org>
+From: "RTUnreal" <RTUnreal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] clampazzo: init at 0.2.0
-Date: Mon, 14 Dec 2026 21:29:05 +0000
-Message-ID: <602501.patch.03909bf593b6@nixpkgs.nixlore.dev>
-In-Reply-To: <602501@nixpkgs.nixlore.dev>
-References: <602501@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yeswiki: add meta fields
+Date: Tue, 22 Dec 2026 23:45:45 +0000
+Message-ID: <606208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/03909bf593b6d932f7b490feb241925509005586
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606208
+X-GitHub-Login: RTUnreal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: David Wronek <david.wronek@mainlining.org>
----
- pkgs/by-name/cl/clampazzo/package.nix | 49 +++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/cl/clampazzo/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/cl/clampazzo/package.nix b/pkgs/by-name/cl/clampazzo/package.nix
-new file mode 100644
-index 000000000000..25df2767111f
---- /dev/null
-+++ b/pkgs/by-name/cl/clampazzo/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitLab,
-+  just,
-+  nix-update-script,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "clampazzo";
-+  # Use unstable for fixed systemd service
-+  version = "0.2.0-unstable-2026-12-11";
-+
-+  src = fetchFromGitLab {
-+    domain = "gitlab.nura.eco";
-+    owner = "nura";
-+    repo = "clampazzo";
-+    rev = "8b55655eb71ecd4ec2a5dfb95111f4a630d81e57";
-+    hash = "sha256-lXYdXoxLq0aXuSKf3zHuXUm8OEUoAIyKJInm0eoUEus=";
-+  };
-+
-+  cargoHash = "sha256-kzhB5QXoTdwrIAniJiupRKwCpgtCesqgy3M0+4rQsAg=";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    just
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    PREFIX="$out" just install
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Deamon for increasing UI responsiveness";
-+    homepage = "https://gitlab.nura.eco/nura/clampazzo";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ ungeskriptet ];
-+    mainProgram = "clampazzo";
-+  };
-+})
+This adds the meta(license) to the `yeswiki` package.
+
+Fixes an item in #43716
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606208
+base-commit: b55e518f70c3c4b7d1055dfee756ebf963efffad
