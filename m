@@ -1,16 +1,15 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidromePlugins.oidc-plugin: init at 0.0.2
-Date: Tue, 22 Dec 2026 23:12:47 +0000
-Message-ID: <604810.c7971367959@nixpkgs.nixlore.dev>
-In-Reply-To: <604810@nixpkgs.nixlore.dev>
-References: <604810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.disposable-email-domains: 0.0.296 -> 0.0.304
+Date: Tue, 22 Dec 2026 23:27:01 +0000
+Message-ID: <605332.merged.1797982021@nixpkgs.nixlore.dev>
+In-Reply-To: <605332@nixpkgs.nixlore.dev>
+References: <605332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604810#issuecomment-7971367959
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605332
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222231247.yWQ5Ko6iXnsaKObv8R_u3dYGqPnHAEa0TZS6ptWmw7k@z>
 
-Needs #606195 (Navidrome update)
+Merged into master as a4f683e0ad622fd1c65801532af01c65ef6c212b.
