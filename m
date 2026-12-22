@@ -1,17 +1,17 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Kasifrasi" <Kasifrasi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cygwin.newlib-cygwin: fix build with GCC 16
-Date: Tue, 22 Dec 2026 02:44:25 +0000
-Message-ID: <605774.c7934760565@nixpkgs.nixlore.dev>
-In-Reply-To: <605774@nixpkgs.nixlore.dev>
-References: <605774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pnpm_11: 11.27.0 -> 11.29.1
+Date: Tue, 22 Dec 2026 02:45:00 +0000
+Message-ID: <604673.r6452177913@nixpkgs.nixlore.dev>
+In-Reply-To: <604673@nixpkgs.nixlore.dev>
+References: <604673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605774#issuecomment-7934760565
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604673#pullrequestreview-6452177913
+X-GitHub-Login: Kasifrasi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It looks like the cross-trunk jobs are all failing
+Approved.
 
-Yeah, this PR should fix all three. Thanks for sharing!
+Reviewed-by: Kasifrasi <Kasifrasi@users.noreply.github.com>
