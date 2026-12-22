@@ -1,43 +1,39 @@
-From: "DrackThor" <DrackThor@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ysort: init at version 1.2.7
-Date: Tue, 15 Dec 2026 07:31:46 +0000
-Message-ID: <602665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] t3code: split into t3code-cli and t3code-desktop
+Date: Tue, 22 Dec 2026 07:12:33 +0000
+Message-ID: <605884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602665
-X-GitHub-Login: DrackThor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605884
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215073146.xr5upPymr5yHHErMvshqmYHsTgMxOs-Tt59HxA5BwKo@z>
 
-## adds 'ysort' package
+Split the CLI and desktop app so we can run the server without pulling in Electron and desktop dependencies
+The desktop package reuses the CLI, and `t3code` remains an alias to `t3code-desktop`
 
-- [ysort repo](https://github.com/DrackThor/ysort)
-
-a golang cli tool to format and sort yaml files.
+Supersedes #555814
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
+  - [x] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
-
-Claude Code (Claude Opus 5.5) was used to assist me with this package.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
@@ -54,5 +50,5 @@ Claude Code (Claude Opus 5.5) was used to assist me with this package.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602665
-base-commit: 239d445641e61408372b6cbd4c0db064abd4793b
+GitHub: https://github.com/NixOS/nixpkgs/pull/605884
+base-commit: c9dbd21760980603d2b2c4c9fc57e1e96574d98c
