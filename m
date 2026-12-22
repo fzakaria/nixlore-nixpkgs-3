@@ -1,51 +1,44 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trustedqsl: convert trustedqsl alias to throw
-Date: Tue, 22 Dec 2026 01:13:16 +0000
-Message-ID: <605796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trustedqsl: convert trustedqsl alias to throw
+Date: Tue, 22 Dec 2026 01:13:17 +0000
+Message-ID: <605796.patch.86182fa3c2fa@nixpkgs.nixlore.dev>
+In-Reply-To: <605796@nixpkgs.nixlore.dev>
+References: <605796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605796/commits/86182fa3c2fa69a07081f29d29d6941220a61b80
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-convert `trustedqsl` to a throw alias.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605796
-base-commit: 8af00bb1b5e91881c0a86ee3384532f48e5e4a1a
+ pkgs/top-level/aliases.nix      | 1 +
+ pkgs/top-level/all-packages.nix | 2 --
+ 2 files changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index cf3299c6cfef..1e877f26fb16 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -2924,6 +2924,7 @@ mapAliases {
+   trilium-next-server = trilium-server; # Added 2025-08-30
+   trojita = throw "'trojita' has been dropped as it depends on KDE Gear 5, and is unmaintained"; # Added 2025-08-20
+   trust-dns = throw "'trust-dns' has been renamed to/replaced by 'hickory-dns'"; # Converted to throw 2025-10-27
++  trustedqsl = throw "'trustedqsl' has been renamed to/replaced by 'tqsl'"; # Converted to throw 2026-12-21
+   ttf_bitstream_vera = throw "'ttf_bitstream_vera' has been renamed to 'ttf-bitstream-vera'"; # Added 2026-09-29
+   tuatara = throw "'tuatara' has been removed because it relied on Zig 0.13"; # Added 2026-11-18
+   turses = throw "'turses' has been removed because it was archived upstream on 2025-01-11"; # Added 2026-10-08
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a82362873bd6..dde770446469 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8410,8 +8410,6 @@ with pkgs;
+ 
+   tlp = callPackage ../tools/misc/tlp { };
+ 
+-  trustedqsl = tqsl; # Alias added 2019-02-10
+-
+   tinywl = callPackage ../applications/window-managers/tinywl {
+     wlroots = wlroots_0_20;
+   };
