@@ -1,50 +1,46 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/18] basix: init at 0.12.0
-Date: Tue, 22 Dec 2026 14:24:16 +0000
-Message-ID: <605994.patch.5dd8b7db4926@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/18] ufcx: init at 0.12.0
+Date: Tue, 22 Dec 2026 14:24:17 +0000
+Message-ID: <605994.patch.daff808344d8@nixpkgs.nixlore.dev>
 In-Reply-To: <605994@nixpkgs.nixlore.dev>
 References: <605994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/5dd8b7db49263656c31620dabbef9f08e5f340ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/daff808344d890501de1726aa753219bba90c506
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build the C++ library from cpp/ so basix.pc and the CMake package are
-installed in lib/pkgconfig and lib/cmake.
+Package the standalone UFCx interface header from FFCx.
 ---
- pkgs/by-name/ba/basix/package.nix | 67 +++++++++++++++++++++++++++++++
- 1 file changed, 67 insertions(+)
- create mode 100644 pkgs/by-name/ba/basix/package.nix
+ pkgs/by-name/uf/ufcx/package.nix | 56 ++++++++++++++++++++++++++++++++
+ 1 file changed, 56 insertions(+)
+ create mode 100644 pkgs/by-name/uf/ufcx/package.nix
 
-diff --git a/pkgs/by-name/ba/basix/package.nix b/pkgs/by-name/ba/basix/package.nix
+diff --git a/pkgs/by-name/uf/ufcx/package.nix b/pkgs/by-name/uf/ufcx/package.nix
 new file mode 100644
-index 000000000000..d9d327a2ee52
+index 000000000000..325389300fb4
 --- /dev/null
-+++ b/pkgs/by-name/ba/basix/package.nix
-@@ -0,0 +1,67 @@
++++ b/pkgs/by-name/uf/ufcx/package.nix
+@@ -0,0 +1,56 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
 +  cmake,
-+  pkg-config,
-+  blas,
-+  lapack,
 +  testers,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "basix";
++  pname = "ufcx";
 +  version = "0.12.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "fenics";
-+    repo = "basix";
++    repo = "ffcx";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Fu3XyoUllNIhI1ppgWgtyAk1k3JHYfxYOryjs9Xg6eg=";
++    hash = "sha256-XbDuhOvYySShHUcORQH9RorJ77ZuMZDaMdr4hPrJciI=";
 +  };
 +
 +  strictDeps = true;
@@ -52,22 +48,11 @@ index 000000000000..d9d327a2ee52
 +
 +  nativeBuildInputs = [
 +    cmake
-+    pkg-config
 +  ];
 +
-+  buildInputs = [
-+    blas
-+    lapack
-+  ];
-+
-+  cmakeDir = "../cpp";
++  cmakeDir = "../cmake";
 +
 +  cmakeFlags = [
-+    # Prefer finding BLAS and LAPACK via pkg-config.
-+    # Avoid using the Accelerate.framework from the Darwin SDK.
-+    # Also, avoid mistaking BLAS for LAPACK.
-+    (lib.cmakeBool "BLA_PREFER_PKGCONFIG" true)
-+    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
 +    (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
 +  ];
 +
@@ -82,13 +67,16 @@ index 000000000000..d9d327a2ee52
 +
 +  meta = {
 +    homepage = "https://fenicsproject.org";
-+    downloadPage = "https://github.com/fenics/basix";
-+    description = "Finite element definition and tabulation runtime library";
-+    changelog = "https://github.com/fenics/basix/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
++    downloadPage = "https://github.com/fenics/ffcx";
++    description = "UFCx interface header for finite element kernels";
++    changelog = "https://github.com/fenics/ffcx/releases/tag/v${finalAttrs.version}";
++    license = with lib.licenses; [
++      unlicense
++      lgpl3Plus
++    ];
 +    platforms = lib.platforms.unix;
-+    pkgConfigModules = [ "basix" ];
-+    cmakeConfigModules = [ "Basix" ];
++    pkgConfigModules = [ "ufcx" ];
++    cmakeConfigModules = [ "ufcx" ];
 +    maintainers = with lib.maintainers; [ qbisi ];
 +  };
 +})
