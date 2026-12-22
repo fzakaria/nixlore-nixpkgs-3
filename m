@@ -1,36 +1,33 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] libarchive: 3.8.10 -> 3.8.12
-Date: Tue, 22 Dec 2026 06:02:08 +0000
-Message-ID: <605866@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.numpyro: 0.22.0 -> 0.23.0
+Date: Tue, 22 Dec 2026 23:21:24 +0000
+Message-ID: <606202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605866
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606202
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222060208.Xq_80_6SznxITiJpOdlsFKB_2_HI2hkrPtYZxzo263k@z>
 
-Bump, drop patches now included in the release, clean up and re-enable checks on musl
 
-The locale issues (https://github.com/libarchive/libarchive/issues/1475) that prevented running the tests on musl were fixed upstream (https://github.com/libarchive/libarchive/pull/3514) in 3.8.10
+Diff: https://github.com/pyro-ppl/numpyro/compare/0.22.0...0.23.0
+Changelog: https://github.com/pyro-ppl/numpyro/releases/tag/0.23.0
 
-Changelog:
-https://github.com/libarchive/libarchive/releases/tag/v3.8.11
-https://github.com/libarchive/libarchive/releases/tag/v3.8.12
+cc @fabaff
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -54,5 +51,5 @@ https://github.com/libarchive/libarchive/releases/tag/v3.8.12
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605866
-base-commit: 29f7b41eb31e83b7950059db30befb4adf0bb444
+GitHub: https://github.com/NixOS/nixpkgs/pull/606202
+base-commit: 0718ff806beb5b7fe52bc8cafabd68d4bd1e2569
