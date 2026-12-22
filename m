@@ -1,24 +1,55 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] headscale: 0.29.8 -> 0.29.9
-Date: Tue, 22 Dec 2026 20:09:29 +0000
-Message-ID: <606103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] headscale: 0.29.8 -> 0.29.9
+Date: Tue, 22 Dec 2026 20:09:30 +0000
+Message-ID: <606103.patch.e86eb5674d5a@nixpkgs.nixlore.dev>
+In-Reply-To: <606103@nixpkgs.nixlore.dev>
+References: <606103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606103/commits/e86eb5674d5ade8e8553c79f9165f2683ea08318
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #606066.
+Diff: https://github.com/juanfont/headscale/compare/v0.29.8...v0.29.9
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/juanfont/headscale/releases/tag/v0.29.9
+(cherry picked from commit 50a48469cf229c77f4a091b2adfe3dbe4b7891dd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606103
-base-commit: 81884dad389b87a35f71705184c5852248e91be7
+ pkgs/by-name/he/headscale/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/he/headscale/package.nix b/pkgs/by-name/he/headscale/package.nix
+index 4d40d4d22f35..0894ddb31b20 100644
+--- a/pkgs/by-name/he/headscale/package.nix
++++ b/pkgs/by-name/he/headscale/package.nix
+@@ -12,22 +12,25 @@
+ }:
+ buildGo127Module (finalAttrs: {
+   pname = "headscale";
+-  version = "0.29.8";
++  version = "0.29.9";
+ 
+   src = fetchFromGitHub {
+     owner = "juanfont";
+     repo = "headscale";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-hb57o443dOI0PL0BiatIO0LjvjH5dOgjPXGNLCg8p0c=";
++    hash = "sha256-wvGWYKJl2pEfDYxq5nyNbRUgGOGQyx2JAZ68XGcDOu8=";
+   };
+ 
+   postPatch = ''
++    substituteInPlace go.mod \
++      --replace-fail "1.27.5" "1.27.4"
++
+     substituteInPlace hscontrol/types/version.go \
+       --replace-fail 'Version:   "dev"' 'Version: "${finalAttrs.version}"' \
+       --replace-fail 'Commit:    "unknown"' 'Commit: "${finalAttrs.src.tag}"'
+   '';
+ 
+-  vendorHash = "sha256-ADl65VpgS3uKYX0dYkRPPKcOelD9sJdwlq+CA0eA7Nk=";
++  vendorHash = "sha256-MNDouH+24jQnAyM9jpkGsCDFQS8FX84um+dEjeUgjx8=";
+ 
+   subPackages = [ "cmd/headscale" ];
+ 
