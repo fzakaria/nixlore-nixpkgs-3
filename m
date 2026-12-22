@@ -1,98 +1,27 @@
-From: "qbisi" <qbisicwate@gmail.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] python3Packages.firedrake: 2026.4.1 -> 2026.10.0
-Date: Tue, 22 Dec 2026 14:24:26 +0000
-Message-ID: <605994.patch.375316217a4a@nixpkgs.nixlore.dev>
-In-Reply-To: <605994@nixpkgs.nixlore.dev>
-References: <605994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tangled-knot, tangled-bobbin, tangled-spindle: init at 1.20.2
+Date: Tue, 22 Dec 2026 14:35:48 +0000
+Message-ID: <605737.rc5018791692@nixpkgs.nixlore.dev>
+In-Reply-To: <605737.rc5018465206@nixpkgs.nixlore.dev>
+References: <605737@nixpkgs.nixlore.dev> <605737.rc5018465206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/375316217a4a1565d8cd513af10fb6135dd2658d
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#discussion_r5018791692
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/firedrakeproject/firedrake/compare/2026.4.1...2026.10.0
-Changelog: https://github.com/firedrakeproject/firedrake/releases/tag/2026.10.0
-Assisted-by: Antigravity (Gemini)
----
- .../python-modules/firedrake/default.nix        | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/by-name/ta/tangled-knot/package.nix b/pkgs/by-name/ta/tangled-knot/package.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +
+> +  # Tests start servers on localhost
+> +  __darwinAllowLocalNetworking = true;
+> +
+> +  passthru = {
+> +    tests.nixos = nixosTests.tangled-knot;
+> +    updateScript = nix-update-script {
+> +      extraArgs = [ "--version-regex=v(\\d+\\.\\d+\\.\\d+)$" ];
 
-diff --git a/pkgs/development/python-modules/firedrake/default.nix b/pkgs/development/python-modules/firedrake/default.nix
-index dbff6724aa46..adad4fe9c4da 100644
---- a/pkgs/development/python-modules/firedrake/default.nix
-+++ b/pkgs/development/python-modules/firedrake/default.nix
-@@ -17,6 +17,7 @@
-   mpi4py,
-   firedrake-ufl,
-   firedrake-fiat,
-+  firedrake-rtree,
-   h5py,
-   libsupermesh,
-   loopy,
-@@ -58,28 +59,32 @@ let
- in
- buildPythonPackage (finalAttrs: {
-   pname = "firedrake";
--  version = "2026.4.1";
-+  version = "2026.10.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "firedrakeproject";
-     repo = "firedrake";
-     tag = finalAttrs.version;
--    hash = "sha256-scsxxs9k280R9+mM5CC7aIkKJ8rR1faexnUuMrDO9+k=";
-+    hash = "sha256-iAyGmLwgc7hqECeYeXc+7DaHDw/ajkUMu9ShGdI8mA0=";
-   };
- 
-   # relax build-dependency petsc4py
-   postPatch = ''
-     substituteInPlace pyproject.toml --replace-fail \
--      "petsc4py==3.25.0" "petsc4py"
-+      "petsc4py==3.26.0" "petsc4py"
-   '';
- 
-   pythonRelaxDeps = [
-     "decorator"
-+    "fenics-ufl"
-+    "firedrake-fiat"
-+    "islpy"
-   ];
- 
-   build-system = [
-     cython
-+    firedrake-rtree
-     libsupermesh
-     firedrakePackages.mpi4py
-     numpy
-@@ -87,6 +92,7 @@ buildPythonPackage (finalAttrs: {
-     pybind11
-     setuptools
-     petsc4py
-+    petsctools
-     rtree
-   ];
- 
-@@ -100,8 +106,10 @@ buildPythonPackage (finalAttrs: {
-     firedrakePackages.mpi4py
-     firedrake-ufl
-     firedrake-fiat
-+    firedrake-rtree
-     firedrakePackages.h5py
-     immutabledict
-+    islpy
-     libsupermesh
-     loopy
-     petsc4py
-@@ -119,9 +127,6 @@ buildPythonPackage (finalAttrs: {
-     sympy
-     # required by script spydump
-     matplotlib
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    islpy
-   ];
- 
-   postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
+Please, _never_ use the "request changes" review type for nits. These are only for issues that are considered blocking. See https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#review-and-merge-conventions
