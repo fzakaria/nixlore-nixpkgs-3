@@ -1,27 +1,15 @@
-From: "DrackThor" <DrackThor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ysort: init at version 1.2.7
-Date: Tue, 22 Dec 2026 07:10:24 +0000
-Message-ID: <602665.c7940831738@nixpkgs.nixlore.dev>
-In-Reply-To: <602665@nixpkgs.nixlore.dev>
-References: <602665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins.jump-to-char: 0-unstable-2026-09-01 -> 0-unstable-2026-12-19
+Date: Tue, 22 Dec 2026 07:10:35 +0000
+Message-ID: <605399.merged.1797923435@nixpkgs.nixlore.dev>
+In-Reply-To: <605399@nixpkgs.nixlore.dev>
+References: <605399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602665#issuecomment-7940831738
-X-GitHub-Login: DrackThor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605399
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 602665`
-Commit: `3fbcf2dd5d450469174894a64c748531641e2301`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- ysort
+Merged into master as a1ed18297b5a260b35fa060e7ce4a0e1450e6f3d.
