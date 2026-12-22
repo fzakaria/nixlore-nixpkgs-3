@@ -1,82 +1,41 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/18] ufcx: init at 0.12.0
-Date: Tue, 22 Dec 2026 14:24:17 +0000
-Message-ID: <605994.patch.daff808344d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/18] python3Packages.fenics-ufl: 2026.1.0 -> 2026.3.0
+Date: Tue, 22 Dec 2026 14:24:18 +0000
+Message-ID: <605994.patch.f610de1e0c34@nixpkgs.nixlore.dev>
 In-Reply-To: <605994@nixpkgs.nixlore.dev>
 References: <605994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/daff808344d890501de1726aa753219bba90c506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605994/commits/f610de1e0c34ac6fb1ac768ae4c9dcac5d7e9146
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package the standalone UFCx interface header from FFCx.
+Diff: https://github.com/FEniCS/ufl/compare/2026.1.0...2026.3.0
+Changelog: https://github.com/FEniCS/ufl/releases/tag/2026.3.0
 ---
- pkgs/by-name/uf/ufcx/package.nix | 56 ++++++++++++++++++++++++++++++++
- 1 file changed, 56 insertions(+)
- create mode 100644 pkgs/by-name/uf/ufcx/package.nix
+ pkgs/development/python-modules/fenics-ufl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/uf/ufcx/package.nix b/pkgs/by-name/uf/ufcx/package.nix
-new file mode 100644
-index 000000000000..325389300fb4
---- /dev/null
-+++ b/pkgs/by-name/uf/ufcx/package.nix
-@@ -0,0 +1,56 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  testers,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "ufcx";
-+  version = "0.12.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "fenics";
-+    repo = "ffcx";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-XbDuhOvYySShHUcORQH9RorJ77ZuMZDaMdr4hPrJciI=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    cmake
-+  ];
-+
-+  cmakeDir = "../cmake";
-+
-+  cmakeFlags = [
-+    (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
-+  ];
-+
-+  passthru.tests = {
-+    pkg-config = testers.hasPkgConfigModules {
-+      package = finalAttrs.finalPackage;
-+    };
-+    cmake-config = testers.hasCmakeConfigModules {
-+      package = finalAttrs.finalPackage;
-+    };
-+  };
-+
-+  meta = {
-+    homepage = "https://fenicsproject.org";
-+    downloadPage = "https://github.com/fenics/ffcx";
-+    description = "UFCx interface header for finite element kernels";
-+    changelog = "https://github.com/fenics/ffcx/releases/tag/v${finalAttrs.version}";
-+    license = with lib.licenses; [
-+      unlicense
-+      lgpl3Plus
-+    ];
-+    platforms = lib.platforms.unix;
-+    pkgConfigModules = [ "ufcx" ];
-+    cmakeConfigModules = [ "ufcx" ];
-+    maintainers = with lib.maintainers; [ qbisi ];
-+  };
-+})
+diff --git a/pkgs/development/python-modules/fenics-ufl/default.nix b/pkgs/development/python-modules/fenics-ufl/default.nix
+index 53cd87f976ce..272d46d3e2e8 100644
+--- a/pkgs/development/python-modules/fenics-ufl/default.nix
++++ b/pkgs/development/python-modules/fenics-ufl/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "fenics-ufl";
+-  version = "2026.1.0";
++  version = "2026.3.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "fenics";
+     repo = "ufl";
+     tag = finalAttrs.version;
+-    hash = "sha256-FwU9QmkyYuUfxt4v8sHFv+YNHldx1g0e/TDezijTUb4=";
++    hash = "sha256-mqoeVE9CP3P3K+m7c238LL7lY4pFx9Ap0mKyF9YI97A=";
+   };
+ 
+   build-system = [
