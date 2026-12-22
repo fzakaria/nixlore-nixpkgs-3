@@ -1,37 +1,30 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] tangled-knot, tangled-bobbin, tangled-spindle: init at 1.20.2
-Date: Tue, 22 Dec 2026 09:31:14 +0000
-Message-ID: <605737.rc5014773336@nixpkgs.nixlore.dev>
+Date: Tue, 22 Dec 2026 14:03:46 +0000
+Message-ID: <605737.rc5018313293@nixpkgs.nixlore.dev>
 In-Reply-To: <605737.patch.4a95b9e945c3@nixpkgs.nixlore.dev>
 References: <605737@nixpkgs.nixlore.dev> <605737.patch.4a95b9e945c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#discussion_r5014773336
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#discussion_r5018313293
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222093114.dH5Xz4QEf3aHf4DQ8nZASNzMcVjTX_gN8eTLB6PvfZ4@z>
+Message-ID: <20261222140346.6_0RWs5JvhmJVNtMml4QsUrO7g3lBKaGipycJkJaw64@z>
 
-> diff --git a/pkgs/by-name/ta/tangled-spindle/package.nix b/pkgs/by-name/ta/tangled-spindle/package.nix
-> @@ -0,0 +1,69 @@
+> diff --git a/nixos/modules/services/misc/tangled-spindle.nix b/nixos/modules/services/misc/tangled-spindle.nix
+> @@ -0,0 +1,303 @@
 > [...]
-> +    sqlite
-> +  ];
-> +
-> +  # hydrant-ffi is a static library whose own dependencies are left to the final link.
-> +  # Its sha2-asm objects lack a .note.GNU-stack section, which would otherwise give ELF
-> +  # binaries an executable stack and make thread creation fail under MemoryDenyWriteExecute
-> +  env.CGO_LDFLAGS =
-> +    "-lcrypto-awslc -lzstd" + lib.optionalString stdenv.hostPlatform.isElf " -Wl,-z,noexecstack";
+> +    )}
+> +    ${lib.optionalString (cfg.environmentFile != null) ''
+> +      set -a
+> +      source ${lib.escapeShellArg cfg.environmentFile}
+> +      set +a
+> +    ''}
+> +    if [ "$(id -u)" = 0 ]; then
+> +      exec ${pkgs.util-linux}/bin/runuser -u ${lib.escapeShellArg cfg.user} -- ${lib.getExe cfg.package} "$@"
 
 ```suggestion
-  env.CGO_LDFLAGS = toString ([
-    "-lcrypto-awslc"
-    "-lzstd"
-  ] ++ lib.optionals stdenv.hostPlatform.isElf [
-    "-Wl,-z,noexecstack"
-  ]);
+      exec ${lib.getExe' pkgs.util-linux "runuser"} -u ${lib.escapeShellArg cfg.user} -- ${lib.getExe cfg.package} "$@"
 ```
-
-in my opinion more readable this way, but feel free to ignore
