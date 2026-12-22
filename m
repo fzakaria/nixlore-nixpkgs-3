@@ -1,198 +1,110 @@
-From: "HypnoticOcelot" <57046530+RealHypnoticOcelot@users.noreply.github.com>
+From: "hellwolf" <hellwolf@freehell.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cc3dsfs: init at 1.3.0.1
-Date: Mon, 07 Dec 2026 06:15:07 +0000
-Message-ID: <598623.patch.7e62a3021cec@nixpkgs.nixlore.dev>
-In-Reply-To: <598623@nixpkgs.nixlore.dev>
-References: <598623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] owncloud-client6: init at 6.0.3
+Date: Tue, 22 Dec 2026 11:21:04 +0000
+Message-ID: <605954.patch.bab90e2a0030@nixpkgs.nixlore.dev>
+In-Reply-To: <605954@nixpkgs.nixlore.dev>
+References: <605954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598623/commits/7e62a3021ceccf787f4d451d9f2881de263624e8
-X-GitHub-Login: RealHypnoticOcelot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605954/commits/bab90e2a003067a66d4194730259d21dbd4e59f0
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261222112104.bMixsjGpGAWgWExXghdwPpoqTYohRX_NCHCm5kmAeq0@z>
 
+Version 7 of the client drops support for ownCloud Classic
+servers. This pins the 6.x series so Classic users keep a
+supported client once owncloud-client moves to 7.
+
+Co-authored-by: Ross George <rpgeorg@clemson.edu>
 ---
- maintainers/maintainer-list.nix     |   5 +
- pkgs/by-name/cc/cc3dsfs/package.nix | 156 ++++++++++++++++++++++++++++
- 2 files changed, 161 insertions(+)
- create mode 100644 pkgs/by-name/cc/cc3dsfs/package.nix
+ pkgs/by-name/ow/owncloud-client6/package.nix | 79 ++++++++++++++++++++
+ 1 file changed, 79 insertions(+)
+ create mode 100644 pkgs/by-name/ow/owncloud-client6/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 08ab82e12bda..921408a586ad 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -12172,6 +12172,11 @@
-     github = "hxtmdev";
-     githubId = 7771007;
-   };
-+  hypnoticocelot = {
-+    name = "HypnoticOcelot";
-+    github = "RealHypnoticOcelot";
-+    githubId = 57046530;
-+  };
-   hythera = {
-     name = "Hythera";
-     github = "Hythera";
-diff --git a/pkgs/by-name/cc/cc3dsfs/package.nix b/pkgs/by-name/cc/cc3dsfs/package.nix
+diff --git a/pkgs/by-name/ow/owncloud-client6/package.nix b/pkgs/by-name/ow/owncloud-client6/package.nix
 new file mode 100644
-index 000000000000..2b28b03a6a80
+index 000000000000..10faf50423f3
 --- /dev/null
-+++ b/pkgs/by-name/cc/cc3dsfs/package.nix
-@@ -0,0 +1,156 @@
++++ b/pkgs/by-name/ow/owncloud-client6/package.nix
+@@ -0,0 +1,79 @@
 +{
-+  stdenv,
 +  lib,
++  stdenv,
++  fetchpatch,
 +  fetchFromGitHub,
-+  makeDesktopItem,
-+  copyDesktopItems,
-+  makeWrapper,
-+  libpulseaudio,
++  nix-update-script,
++  qt6Packages,
++  # nativeBuildInputs
++  pkg-config,
 +  cmake,
-+  libgcc,
-+  git,
-+  libxrandr,
-+  libxcursor,
-+  libgudev,
-+  flac,
-+  libvorbis,
-+  mesa-gl-headers,
-+  libdrm,
-+  libgbm,
-+  libxft,
-+  harfbuzz,
-+  xorg-server,
-+  libxi,
-+  writeScript
++  kdePackages,
++  # buildInputs
++  sqlite,
++  libsecret,
++  libre-graph-api-cpp-qt-client,
++  kdsingleapplication,
++  ## darwin only
++  libinotify-kqueue,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "cc3dsfs";
-+  version = "1.3.0.1";
-+  sfmlVersion = "3.1.0";
-+  libusb-cmakeVersion = "v1.0.30-0";
-+  sheenbidiVersion = "v3.1.0";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
++  pname = "owncloud-client";
++  version = "6.0.3";
 +
 +  src = fetchFromGitHub {
-+    owner = "Lorenzooone";
-+    repo = "cc3dsfs";
-+    tag = finalAttrs.version;
-+    hash = "sha256-9oSliq5QORrFR+OC082yAUOHUadUZIwDqHMGygaHQKQ=";
++    owner = "owncloud";
++    repo = "client";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-RNa3i+Qf/cPE+TvYFt5FjbQcHgep3z/XBzno/EyJ3EQ==";
 +  };
-+
-+  sfml-src = fetchFromGitHub {
-+    owner = "SFML";
-+    repo = "SFML";
-+    tag = finalAttrs.sfmlVersion;
-+    sha256 = "sha256-DNtOFeabU3yY1AoNS2kKZZAKdYNgPNkqG32PhY6YBDY=";
-+  };
-+
-+  libusb-cmake-src = fetchFromGitHub {
-+    owner = "libusb";
-+    repo = "libusb-cmake";
-+    tag = finalAttrs.libusb-cmakeVersion;
-+    sha256 = "sha256-okywuaQGmVbMu1u/9fwX1UrhiT/6maPYOB/1HypjimY=";
-+  };
-+
-+  sheenbidi-src = fetchFromGitHub {
-+    # Required for SFML
-+    owner = "Tehreer";
-+    repo = "SheenBidi";
-+    tag = finalAttrs.sheenbidiVersion;
-+    sha256 = "sha256-5f4T7e37TJkedm5+y3xPHAymbVXcEsWa7Me34AE1o7E=";
-+  };
++  strictDeps = true;
++  __structuredAttrs = true;
 +
 +  nativeBuildInputs = [
-+    makeWrapper
++    pkg-config
 +    cmake
-+    libgcc
-+    git
-+    copyDesktopItems
++    qt6Packages.wrapQtAppsHook
 +  ];
 +
 +  buildInputs = [
-+    libxrandr.dev
-+    libxcursor.dev
-+    libgudev.dev
-+    flac.dev
-+    libvorbis.dev
-+    mesa-gl-headers
-+    libdrm.dev
-+    libgbm
-+    libxft.dev
-+    harfbuzz.dev
-+    xorg-server.dev
-+    libxi.dev
++    kdePackages.extra-cmake-modules
++    qt6Packages.qttools
++    sqlite
++    libsecret
++    qt6Packages.qtbase
++    qt6Packages.qtsvg # Needed for the systray icon
++    qt6Packages.qtkeychain
++    libre-graph-api-cpp-qt-client
++    kdsingleapplication
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    libinotify-kqueue
 +  ];
 +
-+  cmakeFlags = [
-+    "-DCMAKE_BUILD_TYPE=Release"
-+    "-DFETCHCONTENT_SOURCE_DIR_SFML=${finalAttrs.sfml-src}"
-+    "-DFETCHCONTENT_SOURCE_DIR_LIBUSB=${finalAttrs.libusb-cmake-src}"
-+    "-DFETCHCONTENT_SOURCE_DIR_SHEENBIDI=${finalAttrs.sheenbidi-src}"
-+  ];
-+
-+  passthru.updateScript = writeScript "update-${finalAttrs.pname}" ''
-+    #!/usr/bin/env nix-shell
-+    #!nix-shell -i bash -p common-updater-scripts curl jq
-+    version="$(curl -fsSL 'https://api.github.com/repos/Lorenzooone/cc3dsfs/releases/latest' | jq -r '.tag_name')"
-+    sfmlversion="$(curl -fsSL 'https://api.github.com/repos/SFML/SFML/releases/latest' | jq -r '.tag_name')"
-+    libusbversion="$(curl -fsSL 'https://api.github.com/repos/libusb/libusb-cmake/tags' | jq -r '.[0].name')"
-+    sheenbidiversion="$(curl -fsSL 'https://api.github.com/repos/Tehreer/SheenBidi/releases/latest' | jq -r '.tag_name')"
-+
-+    update-source-version ${finalAttrs.pname} "$version"
-+    update-source-version ${finalAttrs.pname} "$sfmlversion" --version-key=sfmlVersion --source-key=sfml-src
-+    update-source-version ${finalAttrs.pname} "$libusbversion" --version-key=libusb-cmakeVersion --source-key=libusb-cmake-src
-+    update-source-version ${finalAttrs.pname} "$sheenbidiversion" --version-key=sheenbidiVersion --source-key=sheenbidi-src
-+  '';
-+
-+  configPhase = ''
-+    cmake -B build
-+  '';
-+
-+  buildPhase = ''
-+    cmake --build . --config Release
-+  '';
-+
-+  # Package with libpulseaudio, because SFML uses miniaudio (https://www.sfml-dev.org/license/#external-libraries-used-by-sfml),
-+  # which has no PipeWire backend (https://miniaud.io/docs/manual/index.html#Backends), and so PipeWire environments will encounter
-+  # a null audio error "Using NULL audio playback device, even though it wasn't requested"
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    ls
-+    cp bin/cc3dsfs $out/bin/cc3dsfs-unwrapped
-+    makeWrapper $out/bin/cc3dsfs-unwrapped $out/bin/${finalAttrs.pname} \
-+      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libpulseaudio ]}
-+
-+    mkdir -p $out/lib/udev/rules.d
-+    cp ../usb_rules/*.rules $out/lib/udev/rules.d/
-+
-+    runHook postInstall
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "cc3dsfs";
-+      exec = "cc3dsfs";
-+      desktopName = "cc3dsfs";
-+      genericName = "Video capture software for (3)DS(i) capture cards";
-+    })
-+  ];
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "^v(6\\..*)"
++    ];
++  };
 +
 +  meta = {
-+    description = "Video capture software for (3)DS(i) capture cards";
-+    homepage = "https://github.com/Lorenzooone/cc3dsfs/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+    ];
-+    mainProgram = finalAttrs.pname;
-+    maintainers = with lib.maintainers; [ hypnoticocelot ];
++    description = "Desktop sync client for ownCloud (version 6, last to support ownCloud Classic servers)";
++    longDescription = ''
++      Desktop client to synchronise files with an ownCloud server.
++
++      This package tracks the 6.x series. From version 7, the client
++      only supports ownCloud Infinite Scale (oCIS); version 6 is the
++      last series that works with ownCloud Classic (10.x) servers.
++      Use pkgs.owncloud-client if you only connect to oCIS.
++    '';
++    homepage = "https://owncloud.org";
++    changelog = "https://github.com/owncloud/client/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ hellwolf ];
++    mainProgram = "owncloud";
++    platforms = lib.platforms.unix;
 +  };
 +})
