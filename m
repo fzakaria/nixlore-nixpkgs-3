@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.fimloom-nvim: init at 0.2.1-unstable-2026-12-22
-Date: Wed, 23 Dec 2026 20:18:51 +0000
-Message-ID: <606594.r6486320811@nixpkgs.nixlore.dev>
-In-Reply-To: <606594@nixpkgs.nixlore.dev>
-References: <606594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyhik: 0.5.0 -> 0.5.1
+Date: Wed, 23 Dec 2026 21:18:06 +0000
+Message-ID: <602223.merged.1798060686@nixpkgs.nixlore.dev>
+In-Reply-To: <602223@nixpkgs.nixlore.dev>
+References: <602223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606594#pullrequestreview-6486320811
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602223
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223201851.EGZWD-EosOYq3ZEhEZfqaQOv53lsTzZqDkB79qsXhIk@z>
 
-Thanks!
-Please squash the last commit into the previous one.
+Merged into master as b5fedc4b66b6712a5899854cf83a3e4dde5b6202.
