@@ -1,26 +1,36 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matrix-tuwunel: update config names to align with tuwunel 2.* config
-Date: Sun, 20 Dec 2026 17:11:50 +0000
-Message-ID: <600487.rc4994080760@nixpkgs.nixlore.dev>
-In-Reply-To: <600487.patch.97b801799d25@nixpkgs.nixlore.dev>
-References: <600487@nixpkgs.nixlore.dev> <600487.patch.97b801799d25@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xroar: 1.13.0.dev -> 1.14.0.dev
+Date: Wed, 23 Dec 2026 14:15:53 +0000
+Message-ID: <604127.c7995880244@nixpkgs.nixlore.dev>
+In-Reply-To: <604127@nixpkgs.nixlore.dev>
+References: <604127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600487#discussion_r4994080760
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604127#issuecomment-7995880244
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220171150.T2PnET-gTIHwh90enhOFcXAX9oxy4lMylUyJITfbWRQ@z>
 
-> diff --git a/nixos/modules/services/matrix/tuwunel.nix b/nixos/modules/services/matrix/tuwunel.nix
-> @@ -10,7 +10,67 @@ let
->    defaultGroup = "tuwunel";
-> 
->    format = pkgs.formats.toml { };
-> -  configFile = format.generate "tuwunel.toml" cfg.settings;
-> +  # renamed top-level options (tuwunel 1.x) to the nested options (tuwunel 2.x, see https://matrix-construct.github.io/tuwunel/configuration/examples.html)
-> +  # for each item of renames, if settings.global.${item.name} is set, then settings.global.<${item.value}...> will be removed so that the default doesn't conflict with it
-> +  # for example, if settings.global.address is set in a legacy config, then settings.global.http.listen.address, which would be set to a default by the submodule option definition and conflict with the former, will be removed from the settings
+## :white_check_mark: `nixpkgs-review` result
 
-If we apply h7x4's suggestion, we'll also need to update this comment to say we automatically rename old→new with `mkRenamedOptionModule`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 604127`
+Commit: [`9cec6072b47f25a13076267130632ce9c321c511`](https://github.com/NixOS/nixpkgs/commit/9cec6072b47f25a13076267130632ce9c321c511) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9cec6072b47f25a13076267130632ce9c321c511..pull/604127/head))
+Merge: [`46ea474ec0daa945701988394ea0ff9ab94e0e3d`](https://github.com/NixOS/nixpkgs/commit/46ea474ec0daa945701988394ea0ff9ab94e0e3d)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/51352620271/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- xroar
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- xroar
