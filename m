@@ -1,17 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binutils: remove gold
-Date: Wed, 23 Dec 2026 05:34:28 +0000
-Message-ID: <597660.r6473830421@nixpkgs.nixlore.dev>
-In-Reply-To: <597660@nixpkgs.nixlore.dev>
-References: <597660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: 262.2 -> 263
+Date: Wed, 23 Dec 2026 05:35:18 +0000
+Message-ID: <594575.rc5028209820@nixpkgs.nixlore.dev>
+In-Reply-To: <594575.patch.32f38766e233@nixpkgs.nixlore.dev>
+References: <594575@nixpkgs.nixlore.dev> <594575.patch.32f38766e233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597660#pullrequestreview-6473830421
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594575#discussion_r5028209820
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -7176,10 +7186,12 @@ with pkgs;
+> [...]
+>      withRemote = false;
+>      withResolved = false;
+> +    withRust = false;
+>      withShellCompletions = false;
+>      withSysinstall = false;
+>      withSysupdate = false;
+>      withSysusers = false;
+> +    withSleep = false;
 
-Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
+Might want to disable storage here too
