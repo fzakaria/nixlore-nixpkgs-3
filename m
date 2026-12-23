@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goawk: 1.33.0 -> 1.34.0
-Date: Wed, 23 Dec 2026 08:47:48 +0000
-Message-ID: <606193.merged.1798015668@nixpkgs.nixlore.dev>
-In-Reply-To: <606193@nixpkgs.nixlore.dev>
-References: <606193@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_almanah:_0.12.4_=E2=86=92_0.13.0?=
+Date: Wed, 23 Dec 2026 08:46:58 +0000
+Message-ID: <606285.rc5029961072@nixpkgs.nixlore.dev>
+In-Reply-To: <606285.patch.56f3148000a0@nixpkgs.nixlore.dev>
+References: <606285@nixpkgs.nixlore.dev> <606285.patch.56f3148000a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606193
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606285#discussion_r5029961072
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 192e0ab7322b74297e8c5beaa66bb7737f58c839.
+> diff --git a/pkgs/by-name/al/almanah/package.nix b/pkgs/by-name/al/almanah/package.nix
+
+This app isn't part of GNOME Core or even Circle, personally I would prefer if we limit the scope of the GNOME team to GNOME Core and related libraries without other maintainers.
+
+But that's just my opinion!
