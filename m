@@ -1,40 +1,31 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haskellPackages.hooks-exe: fix build
-Date: Wed, 23 Dec 2026 19:05:34 +0000
-Message-ID: <606578.patch.2c860b316ebe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskellPackages: mark broken
+Date: Wed, 23 Dec 2026 19:05:35 +0000
+Message-ID: <606578.patch.8e9db287dd3e@nixpkgs.nixlore.dev>
 In-Reply-To: <606578@nixpkgs.nixlore.dev>
 References: <606578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606578/commits/2c860b316ebe30e44ea6970118a31528d6a5c7de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606578/commits/8e9db287dd3ea02254444570c9ecffc2c1396627
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tightly coupled to cabal-install, so makes sense to use the same
-overlay. It requires Cabal 3.18, which is solved that way.
+These packages have not built successfully ever since the
+haskell-updates merge right before branch-off. We had hoped for some of
+these to be fixed during ZHF, but now it's time to eventually mark them
+as broken. We used to do this before haskell-updates merges.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../configuration-hackage2nix/broken.yaml     |  397 +++++-
+ .../transitive-broken.yaml                    |  276 +++++
+ .../haskell-modules/hackage-packages.nix      | 1067 +++++++++++++++++
+ 3 files changed, 1739 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 85528f9623f0..85351d1b0556 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -152,6 +152,7 @@ with haskellLib;
-         cabal2nix-unstable = super.cabal2nix-unstable.overrideScope cabalInstallOverlay;
-         distribution-nixpkgs-unstable = super.distribution-nixpkgs-unstable.overrideScope cabalInstallOverlay;
-         hackage-db-unstable = super.hackage-db-unstable.overrideScope cabalInstallOverlay;
-+        hooks-exe = super.hooks-exe.overrideScope cabalInstallOverlay;
-       }
-     )
-     cabal-install
-@@ -159,6 +160,7 @@ with haskellLib;
-     cabal2nix-unstable
-     distribution-nixpkgs-unstable
-     hackage-db-unstable
-+    hooks-exe
-     ;
- 
-   # 2026-09-01: tar < 0.7; also Cabal-syntax etc. for other GHC versions
+[nixlore: this patch is 425565 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/8e9db287dd3ea02254444570c9ecffc2c1396627.patch
