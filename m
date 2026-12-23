@@ -11,7 +11,8 @@ X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223185356.ytKOaGkEsj-xlCp7DVO00bcYIOhLwjOBN1hCjSFRS5w@z>
 
-Breaks oauth2-proxy: `proxy_set_header_redefinition` https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/security/oauth2-proxy-nginx.nix#L104-L106
+Breaks oauth2-proxy: `proxy_set_header_redefinition` https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/security/oauth2-proxy-nginx.nix#L104-L106 @Swarsel 
 
-And lemmy: `proxy_set_header_redefinition` https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-apps/lemmy.nix#L281-L283; `if_is_evil` https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-apps/lemmy.nix#L265-L273
+And lemmy: `proxy_set_header_redefinition` https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-apps/lemmy.nix#L281-L283; `if_is_evil` https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-apps/lemmy.nix#L265-L273 @happysalada @lucasew
