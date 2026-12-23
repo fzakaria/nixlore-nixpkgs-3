@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.mushroom: 5.5.0 -> 5.5.1
-Date: Wed, 23 Dec 2026 15:47:03 +0000
-Message-ID: <606512.merged.1798040823@nixpkgs.nixlore.dev>
-In-Reply-To: <606512@nixpkgs.nixlore.dev>
-References: <606512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.blake3: 1.0.8 -> 1.0.12
+Date: Wed, 23 Dec 2026 15:47:31 +0000
+Message-ID: <599611.merged.1798040851@nixpkgs.nixlore.dev>
+In-Reply-To: <599611@nixpkgs.nixlore.dev>
+References: <599611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606512
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599611
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d861d43fb95ec5f5896f1c15379c93a9dfba8bf.
+Merged into master as 0970d576805942a51a5a7130e8645e6543c9eb89.
