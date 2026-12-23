@@ -1,13 +1,13 @@
-From: "eldios" <eldios@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ratspeak: 1.1.1 -> 2.0.2
-Date: Wed, 23 Dec 2026 11:50:26 +0000
-Message-ID: <606033.rc5032046513@nixpkgs.nixlore.dev>
+Date: Wed, 23 Dec 2026 11:50:57 +0000
+Message-ID: <606033.rc5032052085@nixpkgs.nixlore.dev>
 In-Reply-To: <606033.rc5031782541@nixpkgs.nixlore.dev>
 References: <606033@nixpkgs.nixlore.dev> <606033.rc5031782541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606033#discussion_r5032046513
-X-GitHub-Login: eldios
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606033#discussion_r5032052085
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      repo = "rsReticulum";
 > +      rev = "bff4d6384df2842bc0fd08d6048be19c8b6fc4c4";
 
-Fair enough, I meant that both work in this scenario thus a personal preference 😆
-In this case it's the hash itself that protects the content regardless so we're cool.
-
-Anyway switched to tags here: https://github.com/eldios/nixpkgs/commit/674c88314d2641cd54bf7bc33fc208e28f580a9e. 
-
-Ready to be pulled it into the PR 👍🏻
+Going to fetch it, thank you for the good collaboration.
