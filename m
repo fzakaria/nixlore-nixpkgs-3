@@ -1,133 +1,51 @@
-From: "Wulfsta" <wulfstawulfsta@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radiance: init at 2.13.0
-Date: Wed, 23 Dec 2026 08:29:52 +0000
-Message-ID: <606316.patch.4cbc25bf1796@nixpkgs.nixlore.dev>
-In-Reply-To: <606316@nixpkgs.nixlore.dev>
-References: <606316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [26.11] haskellPackages: mark broken
+Date: Wed, 23 Dec 2026 19:05:33 +0000
+Message-ID: <606578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606316/commits/4cbc25bf17969c87e7c7319bb53553640840c6ef
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606578
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223190533.7dUyru05VlqfEhff9DxibxZ8Jp-4RBtQgu8X-7uWNiM@z>
+
+These packages have not built successfully ever since the haskell-updates merge right before branch-off. We had hoped for some of these to be fixed during ZHF, but now it's time to eventually mark them as broken. We used to do this before haskell-updates merges.
+
+I manually removed `ghc-lib`, `hooks-exe` and `hls-test-utils` from the list, because they would cause `cabal-add`, `cabal-install` and `haskell-language-server` to be transitively broken, even though this builds fine due to their overlays. I fixed `hooks-exe`, but left `ghc-lib` and `hls-test-utils` as-is.
+
+Some of the packages marked broken here are (supposed to be) maintained. Pinging maintainers to let them know their packages are now marked broken on the `release-26.11` branch. The same applies to unstable / `master` - all these packages fail to build there as well and will be marked as broken as well in a different PR.
+
+- `http-barf` @MangoIV (fixed on `haskell-updates` already)
+- `pdftotext`, `ihp*` @mpscholten
+- `pinboard-notes-backup` @bdesham (fixed on `haskell-updates` already)
+- `taffybar` @rvl 
+- `rhine`, `rhine-gloss`, `time-domain` @turion 
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/ra/radiance/package.nix | 95 ++++++++++++++++++++++++++++
- pkgs/top-level/aliases.nix           |  1 -
- 2 files changed, 95 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/ra/radiance/package.nix
-
-diff --git a/pkgs/by-name/ra/radiance/package.nix b/pkgs/by-name/ra/radiance/package.nix
-new file mode 100644
-index 000000000000..110dd1098e97
---- /dev/null
-+++ b/pkgs/by-name/ra/radiance/package.nix
-@@ -0,0 +1,95 @@
-+{
-+  lib,
-+  cmake,
-+  ctestCheckHook,
-+  fetchFromCodeberg,
-+  ninja,
-+  pkg-config,
-+  stdenv,
-+  nix-update-script,
-+
-+  rocmPackages,
-+  rocmGpuTargets ? rocmPackages.clr.localGpuTargets or rocmPackages.clr.gpuTargets,
-+
-+  ffmpeg,
-+  openssl,
-+}:
-+let
-+  # Remove unsupported targets - maybe this should be an explicit list instead?
-+  supportedRocmGpuTargets = lib.subtractLists [ "gfx900" "gfx1010" ] rocmGpuTargets;
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "radiance";
-+  version = "2.13.0";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromCodeberg {
-+    owner = "StillDeadcode";
-+    repo = "radiance";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-+DkdqbSM3W1IE6OpLheOSNMEgH/OHmC/tN8PuxfT7ZQ=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    ffmpeg
-+    openssl
-+    rocmPackages.clr
-+  ];
-+
-+  # inkling2.cpp fails without this
-+  hardeningDisable = [ "format" ];
-+
-+  env = {
-+    ROCM_PATH = "${rocmPackages.clr}/bin";
-+  };
-+
-+  cmakeFlags = [
-+    (lib.cmakeFeature "RAD_GPU_TARGETS" (builtins.concatStringsSep ";" supportedRocmGpuTargets))
-+    (lib.cmakeFeature "CMAKE_HIP_COMPILER" "${rocmPackages.clr.hipClangPath}/clang++")
-+  ];
-+
-+  doCheck = true;
-+  dontUseNinjaCheck = true;
-+
-+  nativeCheckInputs = [
-+    ctestCheckHook
-+  ];
-+
-+  # Extracted from the upstream build script
-+  # https://codeberg.org/StillDeadcode/radiance/src/tag/v2.13.0/build.sh#L56
-+  ctestFlags = [
-+    "-L"
-+    "^fast$"
-+    "--no-tests=error"
-+  ];
-+
-+  disabledTests = [
-+    # Hardware dependent tests?
-+    "sched_test"
-+    "gbnf_test_shard2"
-+    "runtime_test"
-+    "avx_check"
-+  ];
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Radiance is a modular inference engine for AMD accelerators and x86 cpus";
-+    homepage = "https://codeberg.org/StillDeadcode/radiance";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ wulfsta ];
-+    mainProgram = "radiance";
-+    platforms = lib.platforms.linux;
-+    broken = supportedRocmGpuTargets == [ ];
-+  };
-+})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 8a448c55f878..1022e6e73bf8 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -2488,7 +2488,6 @@ mapAliases {
-   r128gain = throw "'r128gain' has been removed. Use 'rsgain' instead."; # Added 2026-09-04
-   ra-multiplex = lib.warnOnInstantiate "'ra-multiplex' has been renamed to/replaced by 'lspmux'" lspmux; # Added 2025-10-27
-   rabbit = throw "'rabbit' has been renamed to/replaced by 'rabbit-ng'"; # Added 2026-02-18
--  radiance = throw "'radiance' has been removed as it was broken for a long time"; # Added 2026-01-02
-   radicale3 = throw "'radicale3' has been renamed to/replaced by 'radicale'"; # Converted to throw 2025-10-27
-   ragnarwm = throw "'ragnarwm' has been removed as it was broken"; # Added 2026-04-21
-   railway-travel = throw "'railway-travel' has been renamed to/replaced by 'diebahn'"; # Converted to throw 2025-10-27
+GitHub: https://github.com/NixOS/nixpkgs/pull/606578
+base-commit: 66284754a6e963f3a7c97d22321fb9cd5a823d5b
