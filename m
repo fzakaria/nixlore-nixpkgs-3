@@ -1,17 +1,17 @@
 From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] docfd: 12.3.2 -> 13.3.0
-Date: Wed, 23 Dec 2026 19:13:49 +0000
-Message-ID: <606583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] music-discord-rpc: 0.7.0 -> 0.8.0
+Date: Wed, 23 Dec 2026 22:21:01 +0000
+Message-ID: <606671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606671
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223191349.MBAWFNbz3aLYnLKlPxuec3KdAP_yuW_7rErUIJzQgtg@z>
+Message-ID: <20261223222101.5DK5jLZgT6l6IV9Mwrk1Vl_gHvCtf9SYrapA6oQFmMc@z>
 
-Changelog: https://github.com/darrenldl/docfd/blob/13.3.0/CHANGELOG.md
+Changelog: https://github.com/patryk-ku/music-discord-rpc/blob/v0.8.0/CHANGELOG.md
 
 Assisted-by: Claude Code
 
@@ -51,5 +51,5 @@ Assisted-by: Claude Code
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606583
-base-commit: d0df0a64241c8f0cc974ea48ba425b18593839aa
+GitHub: https://github.com/NixOS/nixpkgs/pull/606671
+base-commit: fa56ceb92e7dce0e4432289787e771dddfa4e909
