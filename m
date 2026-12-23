@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libslirp: 4.9.8 -> 4.9.9
-Date: Wed, 23 Dec 2026 02:25:30 +0000
-Message-ID: <606245.patch.86ccd296aec2@nixpkgs.nixlore.dev>
-In-Reply-To: <606245@nixpkgs.nixlore.dev>
-References: <606245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valentina: 0.7.53 -> 1.1.1
+Date: Wed, 23 Dec 2026 02:25:34 +0000
+Message-ID: <523266.c7976362081@nixpkgs.nixlore.dev>
+In-Reply-To: <523266@nixpkgs.nixlore.dev>
+References: <523266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606245/commits/86ccd296aec23fced450a56b9f077f448bb6d455
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523266#issuecomment-7976362081
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libslirp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libslirp/package.nix b/pkgs/by-name/li/libslirp/package.nix
-index e5224e1a8d39..9076fc0bd068 100644
---- a/pkgs/by-name/li/libslirp/package.nix
-+++ b/pkgs/by-name/li/libslirp/package.nix
-@@ -10,14 +10,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libslirp";
--  version = "4.9.8";
-+  version = "4.9.9";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "slirp";
-     repo = "libslirp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NfJyZlPSj0F8RxGNp/yDRXgAiHG1M7PYMKYQ7dmL18I=";
-+    hash = "sha256-Ti0uc9rtdnd6j1ae8AXEKNf0R1WcHWfcH3TFPou3Z9k=";
-   };
- 
-   __structuredAttrs = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 523266`
+Commit: `12c51d04104ef8c02f118dc596bb9da05a2999c6`
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- valentina
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- valentina
