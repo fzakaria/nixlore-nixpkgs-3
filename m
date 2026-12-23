@@ -1,39 +1,15 @@
-From: "kkettinger" <kkettinger@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/security.wrappers: broken on armv7l-linux (-static-pie produces dynamic binary)
-Date: Wed, 23 Dec 2026 20:42:47 +0000
-Message-ID: <606625.c8008132050@nixpkgs.nixlore.dev>
-In-Reply-To: <606625@nixpkgs.nixlore.dev>
-References: <606625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbaoPlugins.secrets-oauthapp: 3.4.2 -> 3.4.3
+Date: Wed, 23 Dec 2026 21:03:26 +0000
+Message-ID: <606543.merged.1798059806@nixpkgs.nixlore.dev>
+In-Reply-To: <606543@nixpkgs.nixlore.dev>
+References: <606543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606625#issuecomment-8008132050
-X-GitHub-Login: kkettinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606543
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223204247.j357NhfAOSo45e-0lH5yHW6-3I3vYqp30ZcFYhW3MXU@z>
 
-Note: The issue was found by Gemini Neon and was reproducable on my Toradex Apalis iMX6 module / Ixora Board. Here a workaround (also from Neon) which replaces `-static-pie` with `-static`:
-```nix
-nixpkgs.overlays = [
-  (final: prev: {
-    pkgsStatic = prev.pkgsStatic.extend (
-      sFinal: sPrev: {
-        stdenv = sPrev.stdenv // {
-          mkDerivation =
-            args:
-            let
-              drv = sPrev.stdenv.mkDerivation args;
-            in
-            if lib.hasPrefix "security-wrapper-" (drv.name or "") then
-              drv.overrideAttrs (old: {
-                installPhase = builtins.replaceStrings [ ''"-static-pie"'' ] [ ''"-static"'' ] old.installPhase;
-              })
-            else
-              drv;
-        };
-      }
-    );
-  })
-];
-```
+Merged into master as adeda570114c5486e2c278172918d43a8a7df7cb.
