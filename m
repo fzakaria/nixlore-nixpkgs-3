@@ -1,17 +1,17 @@
 From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/8]_docs:_normalise_=E2=80=94_separate_headings_with_bl?= =?utf-8?q?ank_lines?=
-Date: Wed, 23 Dec 2026 14:03:42 +0000
-Message-ID: <606419@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/9]_docs:_normalise_=E2=80=94_remove_trailing_punctuati?= =?utf-8?q?on_in_headings?=
+Date: Wed, 23 Dec 2026 14:06:22 +0000
+Message-ID: <606421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606421
 X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223140342.zqL7402KwhALmbUoazfrjK0_EwROVQvdwRicxlmT2Uk@z>
+Message-ID: <20261223140622.BtINFQ86p1yeptZJs_dx02VD53MacaFDe6Xsj6INNSs@z>
 
-MD022
+MD026
 
 This is part of a "stack":
 - #603420
@@ -72,5 +72,5 @@ For this PR, please just look at the latest commit. (I will rebase when earlier 
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606419
+GitHub: https://github.com/NixOS/nixpkgs/pull/606421
 base-commit: 6f1dea5d2ad59600e853d66d3d179d738bdeb3c7
