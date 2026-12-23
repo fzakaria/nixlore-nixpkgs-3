@@ -1,56 +1,170 @@
-From: "yogsagot" <yogsagot@users.noreply.github.com>
+From: "Juris Krumgolds" <juris@wivvies.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] navigator-fm: init at 0.0.5
-Date: Wed, 23 Dec 2026 13:59:47 +0000
-Message-ID: <606417@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] navigator-fm: init at 0.0.6
+Date: Wed, 23 Dec 2026 13:59:49 +0000
+Message-ID: <606417.patch.2511a5748d32@nixpkgs.nixlore.dev>
+In-Reply-To: <606417@nixpkgs.nixlore.dev>
+References: <606417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606417/commits/2511a5748d32cb314ce122963fd3350ccce2e1f0
 X-GitHub-Login: yogsagot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223135947.l0EwU0ByJQOiK7Z84qoFV1pz6bZG-yTAj5diPKPtNjc@z>
 
-Navigator is a recreation of classic DOS Navigator two-panel file manager written in Python for modern ANSI terminals. It is not based on original open-sourced RITLabs source code, but I've tried to recreate original look-and-feel as faithful as possible. Thou it's capabilities already exceeds original DOS Navigator: full support for UTF-8 (including NerdFonts), linux-specific functionality such as symlinks, file attributes, SSH connections and so on. Plugin system that expand functionality, such as S3/SMB connections, package lists, games other that Tetris etc.
-
-Home page: https://navigatorfm.org/
-
-This project is written with AI assistance (Claude Opus 5.5). I designed the base architecture and wrote design documents, LLM then executed them step-by-step in course of around 4 months so I was monitoring every building step. So yes, application itself is AI-written thou I was monitoring the source code and checked it's functionality on every step. Frankly I'm already using this application in my everyday work both on localhost and on servers for file operations and config editing so I completely abandoned Midnight Commander. Thou I can admit I could not test all the edge cases suck as package list on distributions other that Ubuntu and language translations other that English/Latvian/Russian that I'm fluent in.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5, claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606417
-base-commit: 2a3bc6059cce03a1dfc4e30c7d30df0847238486
+ pkgs/by-name/na/navigator-fm/package.nix | 144 +++++++++++++++++++++++
+ 1 file changed, 144 insertions(+)
+ create mode 100644 pkgs/by-name/na/navigator-fm/package.nix
+
+diff --git a/pkgs/by-name/na/navigator-fm/package.nix b/pkgs/by-name/na/navigator-fm/package.nix
+new file mode 100644
+index 000000000000..05b9443964fe
+--- /dev/null
++++ b/pkgs/by-name/na/navigator-fm/package.nix
+@@ -0,0 +1,144 @@
++# Why not one buildPythonApplication: its wrapper prefixes PATH with the
++# interpreter's and every dependency's bin/ and sets PYTHONNOUSERSITE, and
++# Navigator's console hands its environment to the user's shell -- so `python3'
++# typed there would be this package's bare interpreter, not the user's.  And
++# the root helper (As root) is started as `sys.executable -I', which for such a
++# wrapper is an interpreter without pyte, bidi... .  So Navigator is built as
++# a library, put in a Python environment whose own interpreter carries it
++# (permitUserSite: the environment then sets no variable at all), and `nav' is
++# that interpreter run `-sP -m navigator', as the .deb's /usr/bin/nav is.
++{
++  lib,
++  python3,
++  fetchFromGitHub,
++  stdenvNoCC,
++  installShellFiles,
++  runtimeShell,
++  # The extras the other channels name as optional: on by default, since a
++  # Nix user cannot pip-install them beside it later.
++  withSftp ? true,
++  withKeyring ? true,
++  withImages ? true,
++}:
++
++let
++  version = "0.0.6";
++
++  unwrapped = python3.pkgs.buildPythonPackage {
++    pname = "navigator-fm";
++    inherit version;
++    pyproject = true;
++
++    src = fetchFromGitHub {
++      owner = "yogsagot";
++      repo = "navigator";
++      tag = "v${version}";
++      hash = "sha256-DtmYFRDKG4BjQlpQsZUegLjsTJeH5JVxsOWHqNr9o9k=";
++    };
++
++    build-system = with python3.pkgs; [ setuptools ];
++
++    dependencies =
++      with python3.pkgs;
++      [
++        pyte
++        pygments
++        watchdog
++        markdown-it-py
++        python-bidi
++        arabic-reshaper
++        pyyaml
++      ]
++      ++ lib.optionals withSftp [ paramiko ]
++      ++ lib.optionals withKeyring [ keyring ]
++      ++ lib.optionals withImages [ pillow ];
++
++    nativeCheckInputs = with python3.pkgs; [ pytestCheckHook ];
++
++    # The whole suite takes many minutes; these cover what differs here from
++    # the .deb, which carries python-bidi 0.4.2: nixpkgs' newer one, whose
++    # pure-Python algorithm navkit runs.
++    pytestFlags = [ "-oaddopts=" ];
++    enabledTestPaths = [
++      "tests/test_bidi.py"
++      "tests/test_bidi_editor.py"
++      "tests/test_graphemes.py"
++      "tests/test_diff_window.py"
++    ];
++
++    pythonImportsCheck = [
++      "navigator"
++      "navkit"
++      "navml"
++      "bidi.algorithm"
++    ];
++  };
++
++  env = python3.buildEnv.override {
++    extraLibs = [ unwrapped ];
++    permitUserSite = true;
++  };
++in
++stdenvNoCC.mkDerivation {
++  pname = "navigator-fm";
++  inherit version;
++  inherit (unwrapped) src;
++
++  # What nixpkgs-vet asks of every new package.
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    cat > $out/bin/nav <<EOF
++    #!${runtimeShell}
++    exec ${env.interpreter} -sP -m navigator "\$@"
++    EOF
++    chmod +x $out/bin/nav
++
++    install -Dm644 packaging/share/applications/org.navigatorfm.Navigator.desktop -t $out/share/applications
++    install -Dm644 packaging/share/metainfo/org.navigatorfm.Navigator.metainfo.xml -t $out/share/metainfo
++    install -Dm644 packaging/share/icons/hicolor/scalable/apps/org.navigatorfm.Navigator.svg \
++      -t $out/share/icons/hicolor/scalable/apps
++    installManPage packaging/share/man/nav.1
++
++    runHook postInstall
++  '';
++
++  # Run from outside the source tree, which is what proves the assets
++  # (themes, Help) are found through importlib.resources.
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++    cd "$TMPDIR"
++    export HOME="$TMPDIR"
++    # Captured first: grep -q leaving early would break nav's pipe, which
++    # the builder's pipefail counts as a failure.
++    version=$($out/bin/nav --version)
++    themes=$($out/bin/nav --list-themes)
++    grep -qF "from $NIX_STORE/" <<< "$version"
++    grep -qx default <<< "$themes"
++    runHook postInstallCheck
++  '';
++
++  passthru = {
++    inherit unwrapped env;
++  };
++
++  meta = {
++    description = "Recreation of the DOS Navigator two-panel file manager for terminals";
++    homepage = "https://navigatorfm.org/";
++    changelog = "https://github.com/yogsagot/navigator/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    mainProgram = "nav";
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ yogsagot ];
++  };
++}
