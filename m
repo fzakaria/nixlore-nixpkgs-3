@@ -1,15 +1,15 @@
 From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dawarich before 1.26.0 Insecure Deserialization via Oj Object Mode in Data Import
-Date: Wed, 23 Dec 2026 15:57:18 +0000
-Message-ID: <606489.reopened.1798041438@nixpkgs.nixlore.dev>
-In-Reply-To: <606489@nixpkgs.nixlore.dev>
-References: <606489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fotema: 2.4.2 -> 2.5.2
+Date: Wed, 23 Dec 2026 15:59:29 +0000
+Message-ID: <600580.merged.1798041569@nixpkgs.nixlore.dev>
+In-Reply-To: <600580@nixpkgs.nixlore.dev>
+References: <600580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600580
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as f50be90e0d098386b0d0e712a92773b859f45bbc.
