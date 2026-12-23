@@ -1,37 +1,15 @@
-From: "Paolo Barbolini" <paolo.barbolini@m4ss.net>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haproxy: 3.5.1 -> 3.5.2
-Date: Wed, 23 Dec 2026 22:52:40 +0000
-Message-ID: <606684.patch.e55014fa075a@nixpkgs.nixlore.dev>
-In-Reply-To: <606684@nixpkgs.nixlore.dev>
-References: <606684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust_1_101: init at 1.101.0
+Date: Wed, 23 Dec 2026 22:53:34 +0000
+Message-ID: <606683.c8011996961@nixpkgs.nixlore.dev>
+In-Reply-To: <606683@nixpkgs.nixlore.dev>
+References: <606683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606684/commits/e55014fa075a0e8551aeafcd2d8f14fe14966a5b
-X-GitHub-Login: paolobarbolini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606683#issuecomment-8011996961
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.haproxy.org/download/3.5/src/CHANGELOG
----
- pkgs/by-name/ha/haproxy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ha/haproxy/package.nix b/pkgs/by-name/ha/haproxy/package.nix
-index fe7a195c1c44..9fde403c0d1c 100644
---- a/pkgs/by-name/ha/haproxy/package.nix
-+++ b/pkgs/by-name/ha/haproxy/package.nix
-@@ -39,11 +39,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "haproxy";
--  version = "3.5.1";
-+  version = "3.5.2";
- 
-   src = fetchurl {
-     url = "https://www.haproxy.org/download/${lib.versions.majorMinor finalAttrs.version}/src/haproxy-${finalAttrs.version}.tar.gz";
--    hash = "sha256-o5E9gC42Tf5r59TM6ktSlgFntacGCTOiYrkEs5JC7J8=";
-+    hash = "sha256-wgqfmXhPOcoPGY3wIg24TOa+LIC+19TNF8VAHImSueo=";
-   };
- 
-   buildInputs = [
+See https://github.com/rust-lang/rust/issues/168136. In theory we can just stop bootstrap from documenting bpfel on aarch64 but that's cursed :( so I'd rather have the Rust folks take a peek first to fix the underlying issue (whether it's in bootstrap, libs, or rustdoc).
