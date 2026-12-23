@@ -1,38 +1,44 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ob-xf: 1.0.3 -> 1.1.2
-Date: Tue, 22 Dec 2026 08:21:39 +0000
-Message-ID: <605904.c7943077794@nixpkgs.nixlore.dev>
-In-Reply-To: <605904@nixpkgs.nixlore.dev>
-References: <605904@nixpkgs.nixlore.dev>
+Date: Wed, 23 Dec 2026 18:09:08 +0000
+Message-ID: <605904.rc5036643522@nixpkgs.nixlore.dev>
+In-Reply-To: <605904.patch.add0907d3565@nixpkgs.nixlore.dev>
+References: <605904@nixpkgs.nixlore.dev> <605904.patch.add0907d3565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605904#issuecomment-7943077794
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605904#discussion_r5036643522
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222082139.F6TWfwjmGtCJBJdc-p8hfgQhQBixaMu-m2waRUotzhc@z>
+Message-ID: <20261223180908.JqCCG60WXte__m1J7Zqg0L192zzwYntp8Sl9jTiooOg@z>
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ob/ob-xf/package.nix b/pkgs/by-name/ob/ob-xf/package.nix
+> @@ -19,26 +20,32 @@
+> [...]
+> +
+> +      cat > BUILD_VERSION <<EOF
+> +      SST_VERSION_INFO
+> +      dbce2e0e
+> +      v${finalAttrs.version}
+> +      main
+> +      EOF
+>    '';
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+Why not just strip the date?
+```suggestion
+  postPatch = ''
+    # Upstream derives the fourth version component from the date, which is
+    # negative with SOURCE_DATE_EPOCH.
+    substituteInPlace CMakeLists.txt \
+      --replace-fail '.''${PART3}' ''
 
-Command: `nixpkgs-review pr 605904`
-Commit: [`3526111a74ec36a7184f7a8ef20bec5be90da181`](https://github.com/NixOS/nixpkgs/commit/3526111a74ec36a7184f7a8ef20bec5be90da181) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3526111a74ec36a7184f7a8ef20bec5be90da181..pull/605904/head))
-Merge: [`821cf80972762e0408c4127ff221b0c687dcfe32`](https://github.com/NixOS/nixpkgs/commit/821cf80972762e0408c4127ff221b0c687dcfe32)
-
-Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/51007444957/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ob-xf
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ob-xf
+    cat > BUILD_VERSION <<EOF
+    SST_VERSION_INFO
+    dbce2e0e
+    v${finalAttrs.version}
+    main
+    ${finalAttrs.version}
+    EOF
+  '';
+```
