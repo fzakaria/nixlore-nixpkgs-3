@@ -1,51 +1,51 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "rntpts" <git@rntpts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lightning-terminal: enable structuredAttrs
-Date: Wed, 23 Dec 2026 08:15:29 +0000
-Message-ID: <606313@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lightning-terminal: enable structuredAttrs
+Date: Wed, 23 Dec 2026 08:15:30 +0000
+Message-ID: <606313.patch.79b859389787@nixpkgs.nixlore.dev>
+In-Reply-To: <606313@nixpkgs.nixlore.dev>
+References: <606313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606313/commits/79b859389787b1dcdbdfee4fb9a60f44fae18d6b
 X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no change in CA hashes
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606313
-base-commit: c710a5c03d567755a933093d63b3afd6d03b26bd
+ pkgs/by-name/li/lightning-terminal/package.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/li/lightning-terminal/package.nix b/pkgs/by-name/li/lightning-terminal/package.nix
+index d0b311e955f0..6e58f68c6a71 100644
+--- a/pkgs/by-name/li/lightning-terminal/package.nix
++++ b/pkgs/by-name/li/lightning-terminal/package.nix
+@@ -66,14 +66,14 @@ buildGoModule rec {
+ 
+   # ldflags based on metadata from git and source
+   preBuild = ''
+-    ldflags+=" -X github.com/lightninglabs/loop.Commit=$(cat LOOP_COMMIT)"
+-    ldflags+=" -X github.com/lightninglabs/pool.Commit=$(cat POOL_COMMIT)"
+-    ldflags+=" -X github.com/lightninglabs/taproot-assets.Commit=$(cat TAP_COMMIT)"
++    ldflags+=("-X github.com/lightninglabs/loop.Commit=$(cat LOOP_COMMIT)")
++    ldflags+=("-X github.com/lightninglabs/pool.Commit=$(cat POOL_COMMIT)")
++    ldflags+=("-X github.com/lightninglabs/taproot-assets.Commit=$(cat TAP_COMMIT)")
+     # Note that this is build.Commit, not Commit,
+     # this may be why Makefile uses COMMIT and not LND_COMMIT here,
+     # so let's do the same.
+-    ldflags+=" -X github.com/lightningnetwork/lnd/build.Commit=${src.tag}"
+-    ldflags+=" -X github.com/lightningnetwork/lnd/build.CommitHash=$(cat COMMIT)"
++    ldflags+=("-X github.com/lightningnetwork/lnd/build.Commit=${src.tag}")
++    ldflags+=("-X github.com/lightningnetwork/lnd/build.CommitHash=$(cat COMMIT)")
+   '';
+ 
+   subPackages = [
+@@ -193,6 +193,8 @@ buildGoModule rec {
+     '';
+   };
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     description = "All-in-one Lightning node management tool that includes LND, Loop, Pool, Faraday, and Tapd";
+     homepage = "https://github.com/lightninglabs/lightning-terminal";
