@@ -1,12 +1,12 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.django-amenities: init at 0-unstable-2025-09-17
-Date: Wed, 23 Dec 2026 14:35:41 +0000
-Message-ID: <606442.patch.1d23dbd36845@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] froide-animal: init at 0-unstable-2026-12-23
+Date: Wed, 23 Dec 2026 14:35:42 +0000
+Message-ID: <606442.patch.b89ca05d971f@nixpkgs.nixlore.dev>
 In-Reply-To: <606442@nixpkgs.nixlore.dev>
 References: <606442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606442/commits/1d23dbd36845e0d822a0375a9641b0736754d02b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606442/commits/b89ca05d971f5faf5e99f52272e886600c1872f2
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,70 +14,68 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenCode (DeepSeek V4.1 Flash 1214)
 ---
- .../django-amenities/default.nix              | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-amenities/default.nix
+ pkgs/by-name/fr/froide-animal/package.nix | 55 +++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+ create mode 100644 pkgs/by-name/fr/froide-animal/package.nix
 
-diff --git a/pkgs/development/python-modules/django-amenities/default.nix b/pkgs/development/python-modules/django-amenities/default.nix
+diff --git a/pkgs/by-name/fr/froide-animal/package.nix b/pkgs/by-name/fr/froide-animal/package.nix
 new file mode 100644
-index 000000000000..7165cb12b30c
+index 000000000000..a61667dcf1d3
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-amenities/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/by-name/fr/froide-animal/package.nix
+@@ -0,0 +1,55 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  django,
-+  pythonOlder,
-+  setuptools,
 +  fetchFromGitHub,
-+  lxml,
++  froide,
++  django-amenities ? froide.python.pkgs.django-amenities,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "django-amenities";
-+  version = "0-unstable-2025-09-17";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.10";
-+
-+  src = fetchFromGitHub {
-+    owner = "okfde";
-+    repo = "django-amenities";
-+    # No tagged release yet
-+    rev = "0b2a1298f3f6d121d2c9d628587a74d9d9f9d57f";
-+    hash = "sha256-GsHfFAbfJ84JG6ROGx9QOccAjBrEFpebPKFNcfR4D9w=";
-+  };
-+
-+  build-system = [ setuptools ];
++let
++  python = froide.python;
 +
 +  dependencies = [
-+    django
-+    lxml
-+  ];
++    django-amenities
++  ]
++  ++ (with python.pkgs; [
++    geopy
++    python-dateutil
++    requests
++  ]);
++in
++python.pkgs.buildPythonApplication (finalAttrs: {
++  pname = "froide-animal";
++  version = "0-unstable-2026-12-23";
++  pyproject = true;
 +
-+  pythonImportsCheck = [ "django_amenities" ];
++  src = fetchFromGitHub {
++    owner = "onny";
++    repo = "froide-animal";
++    rev = "79fafe6a45a5b5d169f727fa5ee7048619f35c70";
++    hash = "sha256-I8lQ5Yy5txl6YZUWWUQJalNDroN+dVJQbybV5b6c+zQ=";
++  };
++
++  build-system = with python.pkgs; [ setuptools ];
++
++  inherit dependencies;
++
++  postInstall = ''
++    cp -r froide_animal/templates froide_animal/static $out/${python.sitePackages}/froide_animal/
++  '';
++
++  passthru = {
++    inherit python dependencies;
++    pythonPath = python.pkgs.makePythonPath dependencies;
++    froideApp = "froide_animal.apps.FroideAnimalConfig";
++    froideUrls = "froide_animal.urls";
++    froideInstalledApps = [ "django_amenities" ];
++    froideSettings = "froide_animal.amenities";
++  };
 +
 +  meta = {
-+    description = "Django App to import and store OpenStreetMap nodes";
-+    homepage = "https://github.com/okfde/django-amenities";
-+    changelog = "https://github.com/okfde/django-amenities/blob/${src.rev}/CHANGELOG";
++    description = "Froide app for requesting animal welfare inspection reports";
++    homepage = "https://github.com/onny/froide-animal";
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ onny ];
++    maintainers = [ lib.maintainers.onny ];
 +  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ba9e735d9d28..dc3f5ae76344 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4685,6 +4685,8 @@ self: super: with self; {
- 
-   django-annoying = callPackage ../development/python-modules/django-annoying { };
- 
-+  django-amenities = callPackage ../development/python-modules/django-amenities { };
-+
-   django-anymail = callPackage ../development/python-modules/django-anymail { };
- 
-   django-app-helper = callPackage ../development/python-modules/django-app-helper { };
++})
