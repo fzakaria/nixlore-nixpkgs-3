@@ -1,44 +1,15 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] easyrpg-player: 0.8.1.1 -> 0.8.2; liblcf: 0.8.1 -> 0.8.2
-Date: Wed, 23 Dec 2026 22:18:21 +0000
-Message-ID: <606572.c8011003656@nixpkgs.nixlore.dev>
-In-Reply-To: <606572@nixpkgs.nixlore.dev>
-References: <606572@nixpkgs.nixlore.dev>
+Subject: Re: qhs-0.4.1 fails with current Haskell package sets
+Date: Wed, 23 Dec 2026 22:18:31 +0000
+Message-ID: <521914.closed.1798064311@nixpkgs.nixlore.dev>
+In-Reply-To: <521914@nixpkgs.nixlore.dev>
+References: <521914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606572#issuecomment-8011003656
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521914
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
-
-Command: `nixpkgs-review pr 606572`
-Commit: [`00440c3a285670846bf204e424ef30bd0a3b8aab`](https://github.com/NixOS/nixpkgs/commit/00440c3a285670846bf204e424ef30bd0a3b8aab) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/00440c3a285670846bf204e424ef30bd0a3b8aab..pull/606572/head))
-Merge: [`480b31e02233ad912866e7ecf745501890dd0fa1`](https://github.com/NixOS/nixpkgs/commit/480b31e02233ad912866e7ecf745501890dd0fa1)
-
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/51408158434/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 5 packages built:
-
-- liblcf
-- easyrpg-player
-- libretro.easyrpg
-- retroarch-free
-- retroarch-full
-
----
-### `aarch64-linux`
-:white_check_mark: 5 packages built:
-
-- liblcf
-- easyrpg-player
-- libretro.easyrpg
-- retroarch-free
-- retroarch-full
+Closed.
