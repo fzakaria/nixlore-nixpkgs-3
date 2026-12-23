@@ -1,28 +1,29 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ob-xf: 1.0.3 -> 1.1.1
-Date: Wed, 23 Dec 2026 18:55:34 +0000
-Message-ID: <605904.c8004904851@nixpkgs.nixlore.dev>
-In-Reply-To: <605904@nixpkgs.nixlore.dev>
-References: <605904@nixpkgs.nixlore.dev>
+Date: Wed, 23 Dec 2026 18:57:24 +0000
+Message-ID: <605904.rc5037243017@nixpkgs.nixlore.dev>
+In-Reply-To: <605904.rc5036643522@nixpkgs.nixlore.dev>
+References: <605904@nixpkgs.nixlore.dev> <605904.rc5036643522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605904#issuecomment-8004904851
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605904#discussion_r5037243017
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223185534.DX0IiuUxk_5I9CSqcc3s76pzBVAu-8qZ8tja1doRnx0@z>
+Message-ID: <20261223185724.2DZDnXIVarps0BwM-cTjTgAbyYu2y3I4PbmeNUVTRZ0@z>
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ob/ob-xf/package.nix b/pkgs/by-name/ob/ob-xf/package.nix
+> @@ -19,26 +20,32 @@
+> [...]
+> +
+> +      cat > BUILD_VERSION <<EOF
+> +      SST_VERSION_INFO
+> +      dbce2e0e
+> +      v${finalAttrs.version}
+> +      main
+> +      EOF
+>    '';
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 605904`
-Commit: `3526111a74ec36a7184f7a8ef20bec5be90da181`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- ob-xf
+I did this, and upgraded the pkg to the newest release.
+Will push when it finishes building.
