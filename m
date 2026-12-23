@@ -1,15 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Review and clean up system.requiredKernelConfig in the systemd module
-Date: Wed, 23 Dec 2026 11:44:45 +0000
-Message-ID: <522946.closed.1798026285@nixpkgs.nixlore.dev>
-In-Reply-To: <522946@nixpkgs.nixlore.dev>
-References: <522946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ratspeak: 1.1.1 -> 2.0.2
+Date: Wed, 23 Dec 2026 11:44:52 +0000
+Message-ID: <606033.rc5031985894@nixpkgs.nixlore.dev>
+In-Reply-To: <606033.rc5031782541@nixpkgs.nixlore.dev>
+References: <606033@nixpkgs.nixlore.dev> <606033.rc5031782541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522946
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606033#discussion_r5031985894
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/ra/ratspeak-core/package.nix b/pkgs/by-name/ra/ratspeak-core/package.nix
+> @@ -32,44 +32,47 @@ let
+> [...]
+> +  # The protocol crates are path dependencies resolved from sibling checkouts.
+> +  # release/dependency-set.json at the release tag names the commit of each one.
+> +  siblings = [
+> +    (fetchFromGitHub {
+> +      name = "rsReticulum";
+> +      owner = "ratspeak";
+> +      repo = "rsReticulum";
+> +      rev = "bff4d6384df2842bc0fd08d6048be19c8b6fc4c4";
+
+Not really a personal preference. If this would have been a valid technical reason, it would have already been adopted in `nixpkgs`. This is not the case.
