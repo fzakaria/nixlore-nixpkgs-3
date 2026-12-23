@@ -1,17 +1,24 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.testcontainers: 4.15.0 -> 4.16.0
-Date: Wed, 23 Dec 2026 23:35:33 +0000
-Message-ID: <606631.r6488527879@nixpkgs.nixlore.dev>
-In-Reply-To: <606631@nixpkgs.nixlore.dev>
-References: <606631@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] radicle-node{,-unstable}: 1.10.3 -> 1.11.0
+Date: Wed, 23 Dec 2026 23:35:39 +0000
+Message-ID: <606702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606631#pullrequestreview-6488527879
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606702
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.11`, triggered by a label in #606577.
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606702
+base-commit: 32d6b5cf1d1f013eb6280b1bd6e3d447e55d7964
