@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] cargo-binstall: 1.30.0 -> 1.31.0
-Date: Wed, 23 Dec 2026 01:12:45 +0000
-Message-ID: <606190.merged.1797988365@nixpkgs.nixlore.dev>
-In-Reply-To: <606190@nixpkgs.nixlore.dev>
-References: <606190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdovi: 3.3.1 -> 3.4.0
+Date: Wed, 23 Dec 2026 01:13:57 +0000
+Message-ID: <599630.merged.1797988437@nixpkgs.nixlore.dev>
+In-Reply-To: <599630@nixpkgs.nixlore.dev>
+References: <599630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606190
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599630
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 9b546d57aa6429e1e3135a9eefdda905ae5b55c0.
+Merged into master as ab7ef8dfc696a4c4b2460a1022cda44244fe0bfd.
