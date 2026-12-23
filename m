@@ -11,11 +11,12 @@ X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223043941.n_6x_CUjpim0xcpngZJo4NPtF5IP07qbguIkofhXhfc@z>
+Message-ID: <20261223043941.h1L_PYMBEFDsWja39_wcRYWR_YsqZIXl8esFqnMhuMI@z>
 
 There's already some code that doesn't do much here (it sets the envvar for the build environment rather than adding it to the wrapper, but nonetheless it seems someone considered the fix before)
 
 https://github.com/NixOS/nixpkgs/blob/e3cfdb2f060ee80e3655376d40a90dd24ab4ae9a/pkgs/by-name/li/lilypond/package.nix#L152-L157
 
+* (prior issue #209525)
 
 Anyway, I don't want to move the fix into lilypond itself since it's for modifying the wrapper and avoiding an entire rebuild just to adjust the font list
