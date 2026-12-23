@@ -1,17 +1,17 @@
 From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_00/10]_docs:_normalise_=E2=80=94_add_missing_code_block_?= =?utf-8?q?languages?=
-Date: Wed, 23 Dec 2026 14:08:45 +0000
-Message-ID: <606422@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_00/11]_docs:_normalise_=E2=80=94_remove_superfluous_`she?= =?utf-8?q?llsession`?=
+Date: Wed, 23 Dec 2026 14:11:27 +0000
+Message-ID: <606423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606423
 X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223140845.l0WY939ovzFs7QNCHwRtCUnbY7fjZcPIwxFwtN1CxwQ@z>
+Message-ID: <20261223141127.d94LGbDG3Lh5GKGmbWygBiCVOw4bk3V6a10kDb34LfE@z>
 
-MD040
+MD014
 
 This is part of a "stack":
 - #603420
@@ -72,5 +72,5 @@ For this PR, please just look at the latest commit. (I will rebase when earlier 
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606422
-base-commit: 6f1dea5d2ad59600e853d66d3d179d738bdeb3c7
+GitHub: https://github.com/NixOS/nixpkgs/pull/606423
+base-commit: 2102c4febba858840fe3ad1008b7a05034c05410
