@@ -1,88 +1,53 @@
 From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] toothspin: 0.8.0 -> 0.8.0
-Date: Wed, 23 Dec 2026 16:08:20 +0000
-Message-ID: <606534.patch.1e5f7743f660@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] ledfx: remove aiosendspin
+Date: Wed, 23 Dec 2026 16:08:21 +0000
+Message-ID: <606534.patch.b24ef0ed5dd9@nixpkgs.nixlore.dev>
 In-Reply-To: <606534@nixpkgs.nixlore.dev>
 References: <606534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606534/commits/1e5f7743f6606be90400ec22a1a4f9bf908fa3ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606534/commits/b24ef0ed5dd9b8eff34dbde3600087810e312bb6
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/to/toothspin/aiosendspin-11.patch | 35 -------------------
- pkgs/by-name/to/toothspin/package.nix         |  6 ++--
- 2 files changed, 2 insertions(+), 39 deletions(-)
- delete mode 100644 pkgs/by-name/to/toothspin/aiosendspin-11.patch
+ doc/release-notes/rl-2705.section.md | 2 ++
+ pkgs/by-name/le/ledfx/package.nix    | 3 ++-
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/to/toothspin/aiosendspin-11.patch b/pkgs/by-name/to/toothspin/aiosendspin-11.patch
-deleted file mode 100644
-index 4e92fc9ccd38..000000000000
---- a/pkgs/by-name/to/toothspin/aiosendspin-11.patch
-+++ /dev/null
-@@ -1,35 +0,0 @@
--diff --git a/src/toothspin/source.py b/src/toothspin/source.py
----- a/src/toothspin/source.py
--+++ b/src/toothspin/source.py
--@@ -17,4 +17,3 @@
-- from aiosendspin.models.core import DeviceInfo
-- from aiosendspin.models.player import SupportedAudioFormat
---from aiosendspin.models.source import ClientHelloSourceFeatures, ClientHelloSourceSupport
-- from aiosendspin.models.types import AudioCodec, GoodbyeReason, Roles, SignalState
--@@ -131,7 +130,4 @@
--             )
--             if self._pin_pairing
--             else None,
---            source_support=ClientHelloSourceSupport(
---                features=ClientHelloSourceFeatures(line_sense=True)
---            ),
--         )
--diff --git a/tests/test_source_integration.py b/tests/test_source_integration.py
----- a/tests/test_source_integration.py
--+++ b/tests/test_source_integration.py
--@@ -11,6 +11,6 @@
-- from aiosendspin.models.types import SignalState
-- from aiosendspin.noise.keys import Identity, generate_psk, psk_id_for
---from aiosendspin.noise.trust_store import InMemoryServerPairingStore, PairingPsk
--+from aiosendspin.noise.trust_store import InMemoryServerPairingStore, PairingPsk, StagedPairingPsk
-- from aiosendspin.server.roles.source.events import (
--     SourceSignalChangedEvent,
--     SourceStreamStartedEvent,
--@@ -65,3 +65,6 @@
--     pairing = PairingPsk(psk_id=psk_id_for(psk), psk=psk)
--     await source._store.set_pairing_psk(pairing)  # noqa: SLF001
---    await server_store.stage_pairing_psk(source.client.identity.peer_id, pairing)
--+    await server_store.stage_pairing_psk(
--+        source.client.identity.peer_id,
--+        StagedPairingPsk(psk_id=pairing.psk_id, psk=pairing.psk),
--+    )
-diff --git a/pkgs/by-name/to/toothspin/package.nix b/pkgs/by-name/to/toothspin/package.nix
-index 2665ff36b3ef..bc7afa1dd1ac 100644
---- a/pkgs/by-name/to/toothspin/package.nix
-+++ b/pkgs/by-name/to/toothspin/package.nix
-@@ -6,20 +6,18 @@
+diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+index befc56ba0ca3..041444eb0603 100644
+--- a/doc/release-notes/rl-2705.section.md
++++ b/doc/release-notes/rl-2705.section.md
+@@ -48,6 +48,8 @@
+   If a `BackupStorageLocation` or `VolumeSnapshotLocation` uses `spec.config.credentialsFile`, switch to a Kubernetes Secret referenced by `spec.credential`.
+   See the [upstream release notes](https://github.com/velero-io/velero/releases/tag/v1.19.0#breaking-changes).
  
- python3Packages.buildPythonApplication rec {
-   pname = "toothspin";
--  version = "0.7.1";
-+  version = "0.8.0";
-   pyproject = true;
++- `ledfx` no longer has support for `aiosendspin` as the current version 14 is incomptabile
++
+ - `renovate` has been updated to major version 45, which contains breaking changes. See the [upstream release notes](https://github.com/renovatebot/renovate/releases/tag/45.0.0).
  
-   src = fetchFromGitHub {
-     owner = "eknoes";
-     repo = "toothspin";
-     tag = "v${version}";
--    hash = "sha256-NgZFL+EQumvlPy+y7yLnykz5DuxDjcTZrZwMs9HGRuk=";
-+    hash = "sha256-AQWnATyfSGIamT/Fiod9ZvLrB8TNJszL9y/hhtRBZ98=";
-   };
+ - `nitrotpm-tools` has been updated from 1.1.2 to 2.0.0, which contains several breaking changes:
+diff --git a/pkgs/by-name/le/ledfx/package.nix b/pkgs/by-name/le/ledfx/package.nix
+index 7a8e337ac48a..92148947a1e6 100644
+--- a/pkgs/by-name/le/ledfx/package.nix
++++ b/pkgs/by-name/le/ledfx/package.nix
+@@ -19,6 +19,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pythonRelaxDeps = true;
  
-   pythonRelaxDeps = [ "aiosendspin" ];
- 
--  patches = [ ./aiosendspin-11.patch ];
--
-   build-system = with python3Packages; [ setuptools ];
- 
-   dependencies = with python3Packages; [
+   pythonRemoveDeps = [
++    # aiosendspin 14 is not compatible with the app
++    "aiosendspin"
+     # not packaged
+     "rpi-ws281x"
+     "xled"
+@@ -66,7 +68,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     packaging
+     samplerate-ledfx
+     audio-hotplug
+-    aiosendspin
+     pyflac
+     dbus-fast
+   ];
