@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pysigma-backend-splunk: 3.1.0 -> 3.3.0
-Date: Sat, 12 Dec 2026 16:11:46 +0000
-Message-ID: <601412.patch.2c802b6d9437@nixpkgs.nixlore.dev>
-In-Reply-To: <601412@nixpkgs.nixlore.dev>
-References: <601412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] redland: migrate alias to aliases.nix and update callers
+Date: Wed, 23 Dec 2026 12:15:02 +0000
+Message-ID: <606384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601412/commits/2c802b6d9437bee8c6cef9dd22371f13cd39ca34
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606384
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223121502.kFHGBcU-hRWgArm24q5QVKsIWARpNQwHD_9zr-yqkp4@z>
+
+migrate `redland` alias to by-name.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../python-modules/pysigma-backend-splunk/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pysigma-backend-splunk/default.nix b/pkgs/development/python-modules/pysigma-backend-splunk/default.nix
-index a54b37766a14..3d0267cdb2f9 100644
---- a/pkgs/development/python-modules/pysigma-backend-splunk/default.nix
-+++ b/pkgs/development/python-modules/pysigma-backend-splunk/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pysigma-backend-splunk";
--  version = "3.1.0";
-+  version = "3.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "SigmaHQ";
-     repo = "pySigma-backend-splunk";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9P07FtR8QkLUnS9aBehYvx+cBbmiz5kPyjbW70cbNeQ=";
-+    hash = "sha256-uvJIxFuktuym9oGOkAihF7GFQzatr03FxZIKYgzQWY4=";
-   };
- 
-   build-system = [ poetry-core ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/606384
+base-commit: cb6f7fb8ded149fb647d7cb75f139da5e8725f85
