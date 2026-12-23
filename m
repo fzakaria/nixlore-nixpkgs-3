@@ -1,18 +1,16 @@
-From: "beviu" <beviu@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux_tinyconfig: init at 6.18.70
-Date: Wed, 23 Dec 2026 13:59:39 +0000
-Message-ID: <606403.c7995353657@nixpkgs.nixlore.dev>
+Date: Wed, 23 Dec 2026 17:25:19 +0000
+Message-ID: <606403.c8002071549@nixpkgs.nixlore.dev>
 In-Reply-To: <606403@nixpkgs.nixlore.dev>
 References: <606403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606403#issuecomment-7995353657
-X-GitHub-Login: beviu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606403#issuecomment-8002071549
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223135939.B6I9LaVjL02rDCdtzyY48-837EHWswYHcLmPBteFG5A@z>
+Message-ID: <20261223172519.7gdgOGr8iOfh9WdKlK-7FB1O6zTNDR-8GcYtIz9nZU4@z>
 
-`isModular` is `true` because `config.CONFIG_MODULES` is hardcoded in `generic.nix`:
-https://github.com/NixOS/nixpkgs/blob/06942909ffb785d12594a68cc4f8529b9669b83d/pkgs/os-specific/linux/kernel/generic.nix#L295
-#587564 makes it read from `structuredExtraConfig` and should fix the issue described.
+@beviu ahhh, that makes sense. So my change is totally ill-informed. Thank you all for the prompt responses. I'll drop my "fix" but keep the tinyconfig package, as I think this is a neat way of detecting regression over the no-module kernel build.
