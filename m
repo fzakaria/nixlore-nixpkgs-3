@@ -1,42 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.iamdata: 0.1.202612191 -> 0.1.202612231
-Date: Wed, 23 Dec 2026 20:18:09 +0000
-Message-ID: <606612.patch.6fc13123d173@nixpkgs.nixlore.dev>
-In-Reply-To: <606612@nixpkgs.nixlore.dev>
-References: <606612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvitop: move to python3Packages
+Date: Wed, 23 Dec 2026 20:18:11 +0000
+Message-ID: <606550.c8007393174@nixpkgs.nixlore.dev>
+In-Reply-To: <606550@nixpkgs.nixlore.dev>
+References: <606550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606612/commits/6fc13123d173f4fc4fc1e04deb3e211620b3fbb4
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606550#issuecomment-8007393174
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/act-security-labs/iam-data-python/compare/v0.1.202612191...v0.1.202612231
+## `nixpkgs-review` result
 
-Changelog: https://github.com/act-security-labs/iam-data-python/releases/tag/v0.1.202612231
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 606550`
+Commit: `c66067dc7bdf7e9eadb64efc8a819ab50593f56a`
+
 ---
- pkgs/development/python-modules/iamdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index 2987779fdc87..0dabe3809e43 100644
---- a/pkgs/development/python-modules/iamdata/default.nix
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "iamdata";
--  version = "0.1.202612191";
-+  version = "0.1.202612231";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "act-security-labs";
-     repo = "iam-data-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ptngVmRz5T2pQpIMBEiZY3z02kNbPzR1WhSJZavF0qc=";
-+    hash = "sha256-ki8NDN8WcY8eePf46q/M7ubQ1P4OfmMWqKS3pSZjcV0=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+  ✅ 3 packages built:
+
+- python313Packages.nvitop
+- python314Packages.nvitop
+- nvitop
+
+---
+### `aarch64-linux`
+
+  ✅ 3 packages built:
+
+- nvitop
+- python314Packages.nvitop
+- python313Packages.nvitop
