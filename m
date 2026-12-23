@@ -1,76 +1,36 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ms-teams-cli: init at 0.14.0
-Date: Wed, 23 Dec 2026 11:05:48 +0000
-Message-ID: <606352.patch.7360a9c0cafa@nixpkgs.nixlore.dev>
-In-Reply-To: <606352@nixpkgs.nixlore.dev>
-References: <606352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soloist: 2.0.0 -> 2.1.1
+Date: Wed, 23 Dec 2026 11:06:02 +0000
+Message-ID: <606324.c7990146754@nixpkgs.nixlore.dev>
+In-Reply-To: <606324@nixpkgs.nixlore.dev>
+References: <606324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606352/commits/7360a9c0cafade8187ba9be57774aaac83a27122
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606324#issuecomment-7990146754
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ms/ms-teams-cli/package.nix | 51 ++++++++++++++++++++++++
- 1 file changed, 51 insertions(+)
- create mode 100644 pkgs/by-name/ms/ms-teams-cli/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ms/ms-teams-cli/package.nix b/pkgs/by-name/ms/ms-teams-cli/package.nix
-new file mode 100644
-index 000000000000..eb19473002d1
---- /dev/null
-+++ b/pkgs/by-name/ms/ms-teams-cli/package.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  aws-lc,
-+  cacert,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "ms-teams-cli";
-+  version = "0.14.0";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "osodevops";
-+    repo = "ms-teams-cli";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-b61CjzEnUqzTNHqNJH14rQON/vXXoMlkKfDbA9B9cxI=";
-+  };
-+
-+  cargoHash = "sha256-kJWPvyeLXvmykqdIslREByKvTREhATRfIUjG/8JlSE0=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    aws-lc
-+  ];
-+
-+  nativeCheckInputs = [ cacert ];
-+
-+  # buildRustPackage sets RUST_LOG="" by default, which causes tracing_subscriber
-+  # to suppress warn! logs that the CLI tests assert on.
-+  preCheck = ''
-+    unset RUST_LOG
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "A fast, single-binary Microsoft Teams CLI built in Rust — agent-first design, structured JSON output, real-time webhooks, and full Graph API coverage";
-+    homepage = "https://github.com/osodevops/ms-teams-cli";
-+    changelog = "https://github.com/osodevops/ms-teams-cli/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ drupol ];
-+    mainProgram = "ms-teams-cli";
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 606324`
+Commit: [`32f73195fa58d8aa0d309328da42495cd70231d4`](https://github.com/NixOS/nixpkgs/commit/32f73195fa58d8aa0d309328da42495cd70231d4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/32f73195fa58d8aa0d309328da42495cd70231d4..pull/606324/head))
+Merge: [`efb6e6513eedb0172a47f4271d5d118a387ce4a1`](https://github.com/NixOS/nixpkgs/commit/efb6e6513eedb0172a47f4271d5d118a387ce4a1)
+
+Triggered by @tlvince (323761)
+Logs: https://github.com/tlvince/nixpkgs-review-gha/actions/runs/51316191422/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- soloist
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- soloist
