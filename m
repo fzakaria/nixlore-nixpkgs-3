@@ -1,21 +1,22 @@
 From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] modsecurity_standalone: 2.9.15 -> 2.9.17
-Date: Tue, 22 Dec 2026 16:41:25 +0000
-Message-ID: <606025@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tnef: 1.4.18 -> 1.5.0
+Date: Wed, 23 Dec 2026 19:12:48 +0000
+Message-ID: <606581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606581
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222164125.sj4NQXvTpv1u6DBaGI3_j6gqA-bruYXuFwTQXA3sA6w@z>
+Message-ID: <20261223191248.Q25aQpJ_pGWDWmZDF1x0gvFTJqJclNMw-9f7NpX8WrY@z>
 
-Changelog: https://github.com/owasp-modsecurity/ModSecurity/releases/tag/v2.9.17
+Changelog: https://github.com/verdammelt/tnef/blob/1.5.0/NEWS
 
 Assisted-by: Claude Code
 
 ## Things done
+
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [ ] Follows the [automation/AI policy].
@@ -50,5 +51,5 @@ Assisted-by: Claude Code
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606025
-base-commit: 4b1c500839727ab60e8eb2f1f1385d65be15fb0e
+GitHub: https://github.com/NixOS/nixpkgs/pull/606581
+base-commit: d0df0a64241c8f0cc974ea48ba425b18593839aa
