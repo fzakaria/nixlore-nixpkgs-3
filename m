@@ -1,79 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "blurrq" <blurrq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.phart: modernzie
-Date: Fri, 18 Dec 2026 13:12:56 +0000
-Message-ID: <604210.patch.917634db6a25@nixpkgs.nixlore.dev>
-In-Reply-To: <604210@nixpkgs.nixlore.dev>
-References: <604210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qmplay2: 26.06.27 -> 26.08.02
+Date: Wed, 23 Dec 2026 18:05:00 +0000
+Message-ID: <548515.c8003307186@nixpkgs.nixlore.dev>
+In-Reply-To: <548515@nixpkgs.nixlore.dev>
+References: <548515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604210/commits/917634db6a25ba0d80df8ce909690d7cf1344b24
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548515#issuecomment-8003307186
+X-GitHub-Login: blurrq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223180500.9VK5gMlYmKON6vyCZzgWtXQ5gG8FcluPmuoffdqnjSc@z>
 
----
- .../python-modules/phart/default.nix          | 25 ++++++-------------
- 1 file changed, 8 insertions(+), 17 deletions(-)
+follow-up; new version of qmplay2 https://github.com/zaps166/QMPlay2/compare/26.08.02...26.12.21
+in my flake i change vulkan-headers on nixpkgs one and everything works, this release also fix https://github.com/zaps166/QMPlay2/issues/1045 now all videos from youtube works with my wrapping (even without PoT provider)
 
-diff --git a/pkgs/development/python-modules/phart/default.nix b/pkgs/development/python-modules/phart/default.nix
-index cad05b66ffb1..679927474ff2 100644
---- a/pkgs/development/python-modules/phart/default.nix
-+++ b/pkgs/development/python-modules/phart/default.nix
-@@ -8,31 +8,21 @@
-   pytestCheckHook,
-   pytest-cov-stub,
-   pydot,
--  pythonAtLeast,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "phart";
-   version = "2.3.2";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
-     hash = "sha256-iBl2Gdobo+Xz68b41XvQzfOD/1Js7WDODAxe5gQAd4Q=";
-   };
- 
--  pyproject = true;
--
--  build-system = [
--    hatchling
--  ];
--
--  preCheck = ''
--    export PATH=$out/bin:$PATH
--  '';
-+  build-system = [ hatchling ];
- 
--  dependencies = [
--    networkx
--  ];
-+  dependencies = [ networkx ];
- 
-   nativeCheckInputs = [
-     numpy
-@@ -41,9 +31,11 @@ buildPythonPackage (finalAttrs: {
-     pydot
-   ];
- 
--  pythonImportsCheck = [
--    "phart"
--  ];
-+  pythonImportsCheck = [ "phart" ];
-+
-+  preCheck = ''
-+    export PATH=$out/bin:$PATH
-+  '';
- 
-   meta = {
-     description = "Python Hierarchical ASCII Representation Tool";
-@@ -51,6 +43,5 @@ buildPythonPackage (finalAttrs: {
-     changelog = "https://github.com/scottvr/phart/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ b-rodrigues ];
--    broken = !pythonAtLeast "3.14";
-   };
- })
+[sources.txt](https://github.com/user-attachments/files/36774393/sources.txt)
+[package.txt](https://github.com/user-attachments/files/36774647/package.txt)
+
+
+P.S. this is *.nix files but github still not allow upload of *.nix files
