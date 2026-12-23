@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/home-assistant: allow specifying multiple entrypoints in custom-lovelace-modules; home-assistant-custom-lovelace-modules.flightradar24: set all 3 entrypoints
-Date: Wed, 23 Dec 2026 20:11:00 +0000
-Message-ID: <604952.rc5038046283@nixpkgs.nixlore.dev>
-In-Reply-To: <604952.rc4995369310@nixpkgs.nixlore.dev>
-References: <604952@nixpkgs.nixlore.dev> <604952.rc4995369310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.opower: 0.25.0 -> 0.25.1
+Date: Wed, 23 Dec 2026 20:11:21 +0000
+Message-ID: <606358.merged.1798056681@nixpkgs.nixlore.dev>
+In-Reply-To: <606358@nixpkgs.nixlore.dev>
+References: <606358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604952#discussion_r5038046283
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606358
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/README.md b/pkgs/servers/home-assistant/custom-lovelace-modules/README.md
-> @@ -2,12 +2,23 @@
-> [...]
-> +```nix
-> +{
-> +  passthru.entrypoints = [
-> +    "demo-card.js"
-> +    "demo-editor-card.js"
-> +  ];
-> +}
-> +```
-
-We could also have one option name that supports both lists and single strings.
+Merged into master as 5fa9000ba94b7cc264dbe6a2423159ee7eb5c62c.
