@@ -1,27 +1,17 @@
-From: "juanibiapina" <juanibiapina@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] but: 0.22.3 -> 0.23.7
-Date: Wed, 16 Dec 2026 17:01:52 +0000
-Message-ID: <603275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ms-teams-cli: init at 0.14.0
+Date: Wed, 23 Dec 2026 11:05:47 +0000
+Message-ID: <606352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603275
-X-GitHub-Login: juanibiapina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606352
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216170152.cmCal_jO_bOxTL_--Vw7A_26Ku-HDraaUfNVnNRkEfc@z>
+Message-ID: <20261223110547.TVI1zv3MyGTT18w5ytgF3M3JQJCx3htHgQNDQaObcCg@z>
 
-Since #537108, cargoSetupHook forces system libraries for -sys crates, and
-`but` no longer builds: aws-lc-sys, libgit2-sys, onig_sys, libsqlite3-sys
-and libz-sys can't find them. The first commit adds the missing inputs; the
-second updates to 0.23.7.
-
-Diff: https://github.com/gitbutlerapp/gitbutler/compare/release/0.22.3...release/0.23.7
-Changelog: https://github.com/gitbutlerapp/gitbutler/releases/tag/release/0.23.7
-
-I used pi with Opus 5.5 to make the changes. It's like a took a photo instead of painting it, I hope it's ok.
-
-cc @Parry-97
+New package: https://github.com/osodevops/ms-teams-cli
 
 ## Things done
 
@@ -32,7 +22,7 @@ cc @Parry-97
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -57,10 +47,6 @@ cc @Parry-97
 [Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-
-
-Fixes #606013
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603275
-base-commit: d89c8ad4a3291cbc78190f1e9e25e9bfc3309b16
+GitHub: https://github.com/NixOS/nixpkgs/pull/606352
+base-commit: 0d10570cb71a5014b4d9904f4c6c20c0546b6bad
