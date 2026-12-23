@@ -1,89 +1,52 @@
-From: "rseichter" <rseichter@users.noreply.github.com>
+From: "yeetologist" <yeetologist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: geos
-Date: Thu, 31 Dec 2026 18:53:26 +0000
-Message-ID: <609922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ghelper: init at 1.0.103
+Date: Wed, 23 Dec 2026 17:14:22 +0000
+Message-ID: <606544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/609922
-X-GitHub-Login: rseichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606544
+X-GitHub-Login: yeetologist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231185326.WBXgcoAm3x1m9_h2LKlrXr3gyXXIEwNff2osfESujL4@z>
+Message-ID: <20261223171422.tNnMPKwkhmqA0-IGoWcyk-28ijuPTrkBBH1lGDNA3v4@z>
 
-### Nixpkgs version
+Packages [G-Helper for Linux](https://github.com/utajum/g-helper-linux) (`v1.0.103`), an ASUS/Lenovo laptop control utility (performance modes, fan curves, battery charge limit, GPU mode switching, keyboard backlight/RGB, screen refresh rate, PipeWire audio DSP helper).
 
-- Unstable (27.05)
+## Things done
 
-### Steps to reproduce
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Run darwin-rebuild, observe error.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Can Hydra reproduce this build failure?
-
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/359494698
-
-### Relevant log output
-
-```console
-99% tests passed, 1 tests failed out of 508
-
-Total Test time (real) =   5.12 sec
-
-The following tests FAILED:
-    191 - unit-geom-Envelope (Failed)
-Errors while running CTest
-make[4]: *** [Makefile:91: test] Error 8
-make[4]: Leaving directory '/nix/var/nix/builds/nix-37331-3758889900/source/build'
-make[3]: *** [CMakeFiles/check.dir/build.make:70: CMakeFiles/check] Error 2
-make[3]: Leaving directory '/nix/var/nix/builds/nix-37331-3758889900/source/build'
-make[2]: *** [CMakeFiles/Makefile2:1392: CMakeFiles/check.dir/all] Error 2
-make[2]: Leaving directory '/nix/var/nix/builds/nix-37331-3758889900/source/build'
-make[1]: *** [CMakeFiles/Makefile2:1399: CMakeFiles/check.dir/rule] Error 2
-make[1]: Leaving directory '/nix/var/nix/builds/nix-37331-3758889900/source/build'
-make: *** [Makefile:615: check] Error 2
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"aarch64-darwin"`
- - host os: `Darwin 27.3.0, macOS 27.3.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.35.6+1`
- - nixpkgs: `/nix/store/f7g68a6k3h2hg5rc93rxh04nrq6v38gv-source`
-
-
-### Notify maintainers
-
-@imincik @autra @l0b0 @nh2 @nialov @sikmir @willcohen
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/609922
+GitHub: https://github.com/NixOS/nixpkgs/pull/606544
+base-commit: 0ad3a54d380d70f65a82542cdafbb92c1ac900c1
