@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alp: 1.2.0 -> 2.0.0
-Date: Wed, 23 Dec 2026 16:37:09 +0000
-Message-ID: <606528.merged.1798043829@nixpkgs.nixlore.dev>
-In-Reply-To: <606528@nixpkgs.nixlore.dev>
-References: <606528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.reditorsupport.r: 3.2.0 -> 3.6.0
+Date: Wed, 23 Dec 2026 16:39:22 +0000
+Message-ID: <580244.merged.1798043962@nixpkgs.nixlore.dev>
+In-Reply-To: <580244@nixpkgs.nixlore.dev>
+References: <580244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606528
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580244
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3b1cb631c9e6d7768d9c53e328da3b861ad1d35.
+Merged into master as 28bfa4f6f5cc650bb321fb154e51087968364a31.
