@@ -1,39 +1,66 @@
 From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] python3Packages.aioaudiobookshelf: 0.1.25 -> 0.2.2
-Date: Wed, 23 Dec 2026 16:08:14 +0000
-Message-ID: <606534.patch.4b7f7ca84777@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] python3Packages.alexapy: 1.35.0 -> 1.40.1
+Date: Wed, 23 Dec 2026 16:08:15 +0000
+Message-ID: <606534.patch.52d19bbc9a85@nixpkgs.nixlore.dev>
 In-Reply-To: <606534@nixpkgs.nixlore.dev>
 References: <606534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606534/commits/4b7f7ca84777ddbbe8e07dcad75175905ce3843b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606534/commits/52d19bbc9a85db0b0e6f77df90782803a30ba01a
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aioaudiobookshelf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/alexapy/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioaudiobookshelf/default.nix b/pkgs/development/python-modules/aioaudiobookshelf/default.nix
-index 91bc1c68ba98..27afd24c1454 100644
---- a/pkgs/development/python-modules/aioaudiobookshelf/default.nix
-+++ b/pkgs/development/python-modules/aioaudiobookshelf/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/alexapy/default.nix b/pkgs/development/python-modules/alexapy/default.nix
+index 807572269ca8..03875d5b6c79 100644
+--- a/pkgs/development/python-modules/alexapy/default.nix
++++ b/pkgs/development/python-modules/alexapy/default.nix
+@@ -9,6 +9,7 @@
+   certifi,
+   cryptography,
+   fetchFromGitLab,
++  httpx,
+   poetry-core,
+   pyotp,
+   requests,
+@@ -18,18 +19,16 @@
  
- buildPythonPackage rec {
-   pname = "aioaudiobookshelf";
--  version = "0.1.25";
-+  version = "0.2.2";
+ buildPythonPackage (finalAttrs: {
+   pname = "alexapy";
+-  version = "1.35.0";
++  version = "1.40.1";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "music-assistant";
-     repo = "aioaudiobookshelf";
-     tag = version;
--    hash = "sha256-i5S9rrC4Ap4RG7PEfqCiS3wNw7drlI0cvbWwm8Lx1hA=";
-+    hash = "sha256-cAb8CUiIuMbBdJZqLFoLbHjTJXzS2t5/BODibHJ4XQo=";
+   src = fetchFromGitLab {
+     owner = "keatontaylor";
+     repo = "alexapy";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-LIjO/79Tk3JhbDD/ZTfy8wCiEc1P9HuukgMjIBt7PVw=";
++    hash = "sha256-jnqE41eL3SHOpSb6q97yGVkr8k+aEsr9lr0EfcOMffE=";
    };
  
-   build-system = [
+-  pythonRelaxDeps = [ "aiofiles" ];
+-
+   build-system = [ poetry-core ];
+ 
+   dependencies = [
+@@ -40,11 +39,13 @@ buildPythonPackage (finalAttrs: {
+     beautifulsoup4
+     certifi
+     cryptography
++    httpx
+     pyotp
+     requests
+     simplejson
+     yarl
+-  ];
++  ]
++  ++ httpx.optional-dependencies.http2;
+ 
+   pythonImportsCheck = [ "alexapy" ];
+ 
