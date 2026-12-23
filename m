@@ -1,15 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "rawkode" <rawkode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.raylib: 6.0.1.0 -> 6.2.0.0
-Date: Wed, 23 Dec 2026 15:46:00 +0000
-Message-ID: <582269.merged.1798040760@nixpkgs.nixlore.dev>
-In-Reply-To: <582269@nixpkgs.nixlore.dev>
-References: <582269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rscue: init at 0.18.0-unstable-2026-12-13
+Date: Wed, 23 Dec 2026 15:46:07 +0000
+Message-ID: <605126.c7998867134@nixpkgs.nixlore.dev>
+In-Reply-To: <605126@nixpkgs.nixlore.dev>
+References: <605126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582269
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605126#issuecomment-7998867134
+X-GitHub-Login: rawkode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15735db2a43b82489f5ebb12b69b61ce01c84444.
+Sorry, that was unclear! rscue has moved to cuenv/cuenv, under crates/rscue, and I've just released it from there as rscue/0.18.0. Could you switch src to that tag and limit the tests to the rscue-* crates? The postPatch shouldn't be needed any more.
+
+A few other things while you're there:
+
+• version can now be plain 0.18.0
+• license should be OR [ asl20 mit ]
+• doInstallCheck has nothing to run; adding versionCheckHook with versionCheckProgramArg = "version" should fix that
+• updateScript needs --version-regex=rscue/(.*) so it ignores cuenv's own tags
+• the checkFlags skip can go too, since that test now handles the sandbox
+
+Happy to re-review once that's in, and thanks for packaging it!
+
+Also happy to be added as a maintainer and help keep it up to date.
