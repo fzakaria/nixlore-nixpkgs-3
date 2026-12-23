@@ -1,21 +1,30 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: "naderhaj" <naderhaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blood: add git to PATH
-Date: Wed, 23 Dec 2026 09:36:44 +0000
-Message-ID: <606226.r6476682744@nixpkgs.nixlore.dev>
-In-Reply-To: <606226@nixpkgs.nixlore.dev>
-References: <606226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.libtmux: disable tests failing on darwin
+Date: Wed, 23 Dec 2026 09:37:29 +0000
+Message-ID: <603184.r6476692870@nixpkgs.nixlore.dev>
+In-Reply-To: <603184@nixpkgs.nixlore.dev>
+References: <603184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606226#pullrequestreview-6476682744
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603184#pullrequestreview-6476692870
+X-GitHub-Login: naderhaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks good.
+I rebuilt on `aarch64-darwin`
 
-nit: maybe rename `toolchainPath` to `runtimePath` since `git` is not really *part* of the toolchain
+```bash
+❯ ./results/tmuxp-aarch64-darwin/bin/tmuxp --version
+tmuxp 1.84.0, libtmux 0.70.0
+❯ ./results/tmuxp-aarch64-darwin/bin/tmuxp ls
+No workspaces found.
 
-Reviewed-by: drawbu <drawbu@users.noreply.github.com>
+Global workspace directories:
+  XDG default: ~/.config/tmuxp (not found)
+  Legacy: ~/.tmuxp (not found)
+```
+
+Reviewed-by: naderhaj <naderhaj@users.noreply.github.com>
