@@ -1,15 +1,38 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "thanegill" <thanegill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-lc: enable strictDeps / structuredAttrs for aws-lc-symbols
-Date: Wed, 23 Dec 2026 22:19:11 +0000
-Message-ID: <606191.merged.1798064351@nixpkgs.nixlore.dev>
-In-Reply-To: <606191@nixpkgs.nixlore.dev>
-References: <606191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] changedetection-io: 0.70.4 -> 0.71.5, pyppeteer-ng: rc13 -> 2.0.1
+Date: Wed, 23 Dec 2026 22:19:55 +0000
+Message-ID: <606669.c8011048825@nixpkgs.nixlore.dev>
+In-Reply-To: <606669@nixpkgs.nixlore.dev>
+References: <606669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606191
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606669#issuecomment-8011048825
+X-GitHub-Login: thanegill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7a58f43338bc68b09bee5aca5a0354c03ce1edb7.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 606669`
+Commit: `a70612dd0541d109b89146e1926949e70505078c`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python314Packages.pyppeteer-ng
+- python313Packages.pyppeteer-ng
+- changedetection-io
+
+---
+### `aarch64-darwin`
+
+  ✅ 3 packages built:
+
+- python314Packages.pyppeteer-ng
+- python313Packages.pyppeteer-ng
+- changedetection-io
