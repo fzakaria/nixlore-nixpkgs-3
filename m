@@ -1,135 +1,30 @@
-From: "Linus Karl" <linus@lotz.li>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] indi-3rdparty: 2.2.5 -> 2.2.6
-Date: Sat, 19 Dec 2026 14:56:50 +0000
-Message-ID: <604689.patch.66ffc380f4f4@nixpkgs.nixlore.dev>
-In-Reply-To: <604689@nixpkgs.nixlore.dev>
-References: <604689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/home-assistant: allow specifying multiple entrypoints in custom-lovelace-modules; home-assistant-custom-lovelace-modules.flightradar24: set all 3 entrypoints
+Date: Wed, 23 Dec 2026 20:10:25 +0000
+Message-ID: <604952.rc5038039326@nixpkgs.nixlore.dev>
+In-Reply-To: <604952.patch.b0ff6dc03209@nixpkgs.nixlore.dev>
+References: <604952@nixpkgs.nixlore.dev> <604952.patch.b0ff6dc03209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604689/commits/66ffc380f4f4c1af9bec00059440d7897e7ece2e
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604952#discussion_r5038039326
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../astronomy/indilib/indi-3rdparty.nix       | 25 +++++++++++++------
- 1 file changed, 18 insertions(+), 7 deletions(-)
+> diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
+> @@ -143,10 +143,24 @@ let
+> [...]
+> +        };
+> +      in
+> +      lib.concatMap (
+> +        card:
+> +        map (
+> +          entrypoint:
+> +          lib.warnIf (card ? entrypoint)
+> +            "${card.pname} uses legacy passthru.entrypoint, rename it to passthru.entrypoints"
 
-diff --git a/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix b/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
-index 550699a876a8..cea5908d580e 100644
---- a/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
-+++ b/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
-@@ -10,6 +10,7 @@
-   cfitsio,
-   fetchFromGitHub,
-   gtest,
-+  hidapi,
-   libusb1,
-   libusb-compat-0_1,
-   zlib,
-@@ -28,7 +29,9 @@
-   libpng,
-   libraw,
-   ninja,
-+  nlohmann_json,
-   nut,
-+  python3,
-   glib,
-   systemdLibs,
-   urjtag,
-@@ -41,13 +44,13 @@
- }:
- 
- let
--  thirdparty_version = "2.2.5";
-+  version = "2.2.6";
-   fxload = libusb1.override { withExamples = true; };
--  src-3rdparty = fetchFromGitHub {
-+  src = fetchFromGitHub {
-     owner = "indilib";
-     repo = "indi-3rdparty";
--    rev = "v${thirdparty_version}";
--    hash = "sha256-q7S+PIiU2Pil+qCD/Wuz6DR+mEIN4b99vxq2ZclX15o=";
-+    rev = "v${version}";
-+    hash = "sha256-V03gCCDBnj9cOHn6GA1qrLeZHKMQn0j2TJASFY4KwGs=";
-   };
- 
-   buildIndi3rdParty =
-@@ -58,8 +61,6 @@ let
-       cmakeFlags ? [ ],
-       postInstall ? "",
-       doCheck ? true,
--      version ? thirdparty_version,
--      src ? src-3rdparty,
-       meta ? { },
-       ...
-     }:
-@@ -586,7 +587,10 @@ in
- 
-   indi-aagcloudwatcher-ng = buildIndi3rdParty {
-     pname = "indi-aagcloudwatcher-ng";
--    buildInputs = [ indilib ];
-+    buildInputs = [
-+      indilib
-+      gtest
-+    ];
-   };
- 
-   indi-ahp-xc = buildIndi3rdParty {
-@@ -640,6 +644,7 @@ in
-     buildInputs = [
-       cfitsio
-       indilib
-+      hidapi
-       libasi
-       libusb1
-       zlib
-@@ -666,6 +671,7 @@ in
-     buildInputs = [
-       cfitsio
-       indilib
-+      hidapi
-       libastroasis
-       libusb1
-       zlib
-@@ -699,6 +705,7 @@ in
-     buildInputs = [
-       indilib
-       libnova
-+      nlohmann_json
-       zeromq
-     ];
-   };
-@@ -962,6 +969,7 @@ in
-     buildInputs = [
-       indilib
-       libnova
-+      python3
-     ];
-   };
- 
-@@ -1016,6 +1024,7 @@ in
-       indilib
-       libnova
-       libusb1
-+      nlohmann_json
-       zlib
-     ];
-     propagatedBuildInputs = [ libqhy ];
-@@ -1117,6 +1126,7 @@ in
-     pname = "indi-sx";
-     buildInputs = [
-       cfitsio
-+      hidapi
-       indilib
-       libusb1
-     ];
-@@ -1172,6 +1182,7 @@ in
-     buildInputs = [
-       curl
-       indilib
-+      nlohmann_json
-     ];
-   };
- 
+```suggestion
+            "${card.pname} uses legacy passthru.entrypoint, use passthru.entrypoints instead"
+```
+because it's not a simple rename
