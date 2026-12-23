@@ -1,22 +1,18 @@
-From: "br4yd" <br4yd@users.noreply.github.com>
+From: "wrench-exile-legacy" <wrench-exile-legacy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ente-desktop: 1.7.27 -> 2.0.0
-Date: Wed, 23 Dec 2026 02:01:29 +0000
-Message-ID: <605720.c7975761396@nixpkgs.nixlore.dev>
+Date: Wed, 23 Dec 2026 02:03:43 +0000
+Message-ID: <605720.r6471952905@nixpkgs.nixlore.dev>
 In-Reply-To: <605720@nixpkgs.nixlore.dev>
 References: <605720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605720#issuecomment-7975761396
-X-GitHub-Login: br4yd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605720#pullrequestreview-6471952905
+X-GitHub-Login: wrench-exile-legacy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223020129.NOIYh6rUa_qHGoYB5UkC006QEcf2qjdAqxGVP8Wv-II@z>
+Message-ID: <20261223020343.9C1ZkfhzxZJ5K52Ctq-3DFiTpvPY13LwuswbuhB4uos@z>
 
-> Looks good to me, code-wise this is perfect!
+Approved.
 
-Thank you!
- 
-> It would also be a bonus to squash the `ente-desktop: address review feedback` into the `ente-desktop: 1.7.27 -> 2.0.0` commit
-
-Done.
+Reviewed-by: wrench-exile-legacy <wrench-exile-legacy@users.noreply.github.com>
