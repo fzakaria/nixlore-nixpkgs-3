@@ -1,26 +1,20 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matrix-tuwunel: update config names to align with tuwunel 2.* config
-Date: Sun, 20 Dec 2026 17:11:50 +0000
-Message-ID: <600487.rc4994080760@nixpkgs.nixlore.dev>
-In-Reply-To: <600487.patch.cac706c22f69@nixpkgs.nixlore.dev>
-References: <600487@nixpkgs.nixlore.dev> <600487.patch.cac706c22f69@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] froide: init NixOS module and froide-animal app
+Date: Wed, 23 Dec 2026 14:35:40 +0000
+Message-ID: <606442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600487#discussion_r4994080760
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606442
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220171150.Qd0yIQFUZW0xdm2aaQMGHQinToeHfMPZWXYe8AD-L2E@z>
+Message-ID: <20261223143540.iJEwWC9W_RomGZrpWkK60Gsy-pcZI1r1rEfluEp8cjI@z>
 
-> diff --git a/nixos/modules/services/matrix/tuwunel.nix b/nixos/modules/services/matrix/tuwunel.nix
-> @@ -10,7 +10,67 @@ let
->    defaultGroup = "tuwunel";
-> 
->    format = pkgs.formats.toml { };
-> -  configFile = format.generate "tuwunel.toml" cfg.settings;
-> +  # renamed top-level options (tuwunel 1.x) to the nested options (tuwunel 2.x, see https://matrix-construct.github.io/tuwunel/configuration/examples.html)
-> +  # for each item of renames, if settings.global.${item.name} is set, then settings.global.<${item.value}...> will be removed so that the default doesn't conflict with it
-> +  # for example, if settings.global.address is set in a legacy config, then settings.global.http.listen.address, which would be set to a default by the submodule option definition and conflict with the former, will be removed from the settings
+- python3Packages.django-amenities: init
+- froide-animal: init
+- nixos/froide: init module with extraApps support, NixOS test and release note
 
-If we apply h7x4's suggestion, we'll also need to update this comment to say we automatically rename old→new with `mkRenamedOptionModule`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606442
+base-commit: 3b03c4492be2bfc1a422151eb52776283d1569dd
