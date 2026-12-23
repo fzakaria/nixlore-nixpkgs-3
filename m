@@ -1,18 +1,28 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "esteve" <esteve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] tangled-knot, tangled-bobbin, tangled-spindle: init at 1.20.2
-Date: Wed, 23 Dec 2026 18:58:26 +0000
-Message-ID: <605737.c8004996562@nixpkgs.nixlore.dev>
-In-Reply-To: <605737@nixpkgs.nixlore.dev>
-References: <605737@nixpkgs.nixlore.dev>
+Date: Wed, 23 Dec 2026 19:40:48 +0000
+Message-ID: <605737.rc5037717069@nixpkgs.nixlore.dev>
+In-Reply-To: <605737.rc5018465206@nixpkgs.nixlore.dev>
+References: <605737@nixpkgs.nixlore.dev> <605737.rc5018465206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#issuecomment-8004996562
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#discussion_r5037717069
+X-GitHub-Login: esteve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223185826.Do7x2PdiW66Sos0kWBgKsDOtCOJLy9RLZ-Up90AhAfo@z>
+Message-ID: <20261223194048.1p3cAs336WgOgdZx9-UxHeD-p2o_ogUPDRC2vqjPGjY@z>
 
-knot-v1.21.0 with private repo support has been tagged: https://tangled.org/tangled.org/core/tags/knot-v1.21.0
+> diff --git a/pkgs/by-name/ta/tangled-knot/package.nix b/pkgs/by-name/ta/tangled-knot/package.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +
+> +  # Tests start servers on localhost
+> +  __darwinAllowLocalNetworking = true;
+> +
+> +  passthru = {
+> +    tests.nixos = nixosTests.tangled-knot;
+> +    updateScript = nix-update-script {
+> +      extraArgs = [ "--version-regex=v(\\d+\\.\\d+\\.\\d+)$" ];
 
-That also means knot tags are separate from other tangled tags now, I guess 😅
+I agree with @niklaskorz  about the use of "request changes", but I like @keenanweaver 's formatting style. Thanks to both!
