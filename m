@@ -1,37 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rezadoz" <rezadoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ripmime: 1.4.1.0 -> 1.4.1.1
-Date: Wed, 23 Dec 2026 02:49:51 +0000
-Message-ID: <606249.patch.d46a72a0752a@nixpkgs.nixlore.dev>
-In-Reply-To: <606249@nixpkgs.nixlore.dev>
-References: <606249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] uzura-font: init at 1.00
+Date: Wed, 23 Dec 2026 02:52:15 +0000
+Message-ID: <606250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606249/commits/d46a72a0752adf5d4ae88614f25f70be12df81a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606250
+X-GitHub-Login: rezadoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/ripmime/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Uzura (うずらフォント) is a handwritten style font for Japanese and the Latin alphabet.
 
-diff --git a/pkgs/by-name/ri/ripmime/package.nix b/pkgs/by-name/ri/ripmime/package.nix
-index ab0570aa0dcf..a2ba0bc18e13 100644
---- a/pkgs/by-name/ri/ripmime/package.nix
-+++ b/pkgs/by-name/ri/ripmime/package.nix
-@@ -6,12 +6,12 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ripmime";
--  version = "1.4.1.0";
-+  version = "1.4.1.1";
-   src = fetchFromGitHub {
-     owner = "inflex";
-     repo = "ripMIME";
-     tag = "${finalAttrs.version}";
--    hash = "sha256-D05cz10NTkgc+d3BzUvEkrmMGV/iw4r6m6tizc5TmaI=";
-+    hash = "sha256-Sba5fdyzWXtN0zfQehVecE+rVrnId7EMDh1ujNn5wHM=";
-   };
- 
-   preInstall = ''
+* Homepage: https://azukifont.com/font/uzura.html
+* `unfree` due to terms banning redistribution and modification ttps://azukifont.com/kiyaku.html
+* `azuki` is another font by the author Azusa Hyuga that is already in nixpkgs
+* These fonts are popular for anime subtitling
+
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Font file is installed to `share/fonts/truetype` and detected by `fc-scan`.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606250
+base-commit: b229a5adb2ee91a649ef6e64f004ae5887d169f2
