@@ -1,30 +1,23 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] music-assistant: 2.10.6 -> 2.11.1
-Date: Wed, 23 Dec 2026 16:08:11 +0000
-Message-ID: <606534@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/47] treewide: enable structuredAttrs for go packages requiring ldflags changes
+Date: Wed, 23 Dec 2026 17:30:15 +0000
+Message-ID: <606552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606534
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606552
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223160811.Y7IK-aq6DUixHYY5hKwiWEXLtn1mNUAylRyrfgkW6q4@z>
 
-This was a real slog, some of this stuff could be broken out into separate PRs but since it was all relevant directly to music-assistant I kept it here. Happy to break out/change whatever LMK.
+With structuredAttrs `ldflags` is a bash array, so appending to it like a string appends to the first element. This currently only causes the order of flags to change, as they are all concatenated into one string [in the builder](https://github.com/NixOS/nixpkgs/blob/225ec83388a1929fdfd9360f5b548a33a2d07127/pkgs/build-support/go/module.nix#L234).
 
-- airplay-cli: 0.5.19 -> 0.5.29
-- python3Packages.pyamplipi: init at 0.4.12
-- python3Packages.aioaudiobookshelf: 0.1.25 -> 0.2.2
-- python3Packages.alexapy: 1.35.0 -> 1.40.1
-- python3Packages.pywiim: 3.0.2 -> 3.0.17
-- python3Packages.aiosendspin: 11.0.0 -> 14.0.0
-- toothspin: 0.7.1 -> 0.8.0
-- ledfx: remove aiosendspin as 14 is not compatible
-- python3Packages.radios_0: init at 0.3.2
-- python3Packages.aiolibdatachannel: init at 2026-12-20
-- music-assistant: update providers
-- music-assistant: 2.10.16 -> 2.11.1
+Apart from enabling structuredAttrs for relevant packages, this also fixes six packages where structuredAttrs were already enabled.
+I will open separate PRs for two packages requiring additional changes.
+
+No change in CA hashes, except for `argocd`, `fastly` and `telepresence2` (undoing the ordering changes in my previous dedicated PRs for them). `pint` is broken.
+
+Prep for https://github.com/NixOS/nixpkgs/pull/580477
 
 ## Things done
 
@@ -35,13 +28,13 @@ This was a real slog, some of this stuff could be broken out into separate PRs b
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
+  - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
@@ -61,5 +54,5 @@ This was a real slog, some of this stuff could be broken out into separate PRs b
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606534
+GitHub: https://github.com/NixOS/nixpkgs/pull/606552
 base-commit: cd15221ff7b42bb14f8b445b096d946af382b181
