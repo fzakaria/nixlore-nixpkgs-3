@@ -1,15 +1,15 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "samooyo" <samooyo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rider: 2026.2.4 -> 2026.2.4.1
-Date: Wed, 23 Dec 2026 20:55:27 +0000
-Message-ID: <585981.closed.1798059327@nixpkgs.nixlore.dev>
-In-Reply-To: <585981@nixpkgs.nixlore.dev>
-References: <585981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] foundry: 1.8.6 -> 1.10.0
+Date: Wed, 23 Dec 2026 20:55:33 +0000
+Message-ID: <590855.c8008517024@nixpkgs.nixlore.dev>
+In-Reply-To: <590855@nixpkgs.nixlore.dev>
+References: <590855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585981
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590855#issuecomment-8008517024
+X-GitHub-Login: samooyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Maybe @beeb can have a look?
