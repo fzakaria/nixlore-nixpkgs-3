@@ -1,36 +1,54 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "amatos" <amatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pgagroal: 1.6.0 -> 2.1.0
-Date: Sat, 26 Dec 2026 18:05:18 +0000
-Message-ID: <598959.c8099732068@nixpkgs.nixlore.dev>
-In-Reply-To: <598959@nixpkgs.nixlore.dev>
-References: <598959@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zapp: 1.0.2 -> 1.2.1
+Date: Wed, 23 Dec 2026 02:12:13 +0000
+Message-ID: <606243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598959#issuecomment-8099732068
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606243
+X-GitHub-Login: amatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223021213.zB3KAADQ613bTHIQc4-Pug2YGhXJHm8lFjqz_NWl6kc@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Updated version string to 1.2.1
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+Package changes: https://github.com/zsa/zapp/compare/v1.0.2...v1.2.1
 
-Command: `nixpkgs-review pr 598959`
-Commit: [`389f00062c15fd296408e10879f2ff5232c5ba4b`](https://github.com/NixOS/nixpkgs/commit/389f00062c15fd296408e10879f2ff5232c5ba4b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/389f00062c15fd296408e10879f2ff5232c5ba4b..pull/598959/head))
-Merge: [`c9c8aaf3bbd69772f3caffd9fb5fdf9bbb44f16b`](https://github.com/NixOS/nixpkgs/commit/c9c8aaf3bbd69772f3caffd9fb5fdf9bbb44f16b)
+## Things done
 
-Triggered by @kamadorueda (47480384)
-Logs: https://github.com/kamadorueda/nixpkgs-review-gha/actions/runs/51986735639/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- pgagroal
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- pgagroal
+GitHub: https://github.com/NixOS/nixpkgs/pull/606243
+base-commit: 10753ded61135b8fd5c3a8dac33d007400b46cbc
