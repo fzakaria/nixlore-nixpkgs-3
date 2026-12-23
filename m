@@ -1,18 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/testing: add Rewind VM as a test driver
-Date: Wed, 23 Dec 2026 11:13:58 +0000
-Message-ID: <606353.r6478147959@nixpkgs.nixlore.dev>
-In-Reply-To: <606353@nixpkgs.nixlore.dev>
-References: <606353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perfetto: fix cross-compilation conditional
+Date: Wed, 23 Dec 2026 11:42:10 +0000
+Message-ID: <606367.merged.1798026130@nixpkgs.nixlore.dev>
+In-Reply-To: <606367@nixpkgs.nixlore.dev>
+References: <606367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606353#pullrequestreview-6478147959
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606367
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223111358.3FwAzcmxJckBkV_JJV2lpyIW2KVNEVo-j4xn39LfMFM@z>
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
-
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+Merged into master as ff8608465e19eba016584230012cfac7b9614c86.
