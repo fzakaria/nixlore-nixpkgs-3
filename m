@@ -1,30 +1,76 @@
-From: "syhner" <71605633+syhner@users.noreply.github.com>
+From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pinentry_mac: add syhner to maintainers
-Date: Wed, 23 Dec 2026 20:19:30 +0000
-Message-ID: <606615.patch.a4c881498bc7@nixpkgs.nixlore.dev>
-In-Reply-To: <606615@nixpkgs.nixlore.dev>
-References: <606615@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/6]_docs:_normalise_=E2=80=94_use_asterisks_for_emphasi?= =?utf-8?q?s?=
+Date: Wed, 23 Dec 2026 13:59:01 +0000
+Message-ID: <606415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606615/commits/a4c881498bc7b33f08e52ffd5fcae5cccd5ddd9d
-X-GitHub-Login: syhner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606415
+X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223135901.KNYUl3pXcJ0HdCGUBuZqWy-lvtxwEaK8THOLhuPTNnQ@z>
+
+MD049
+
+This is part of a "stack":
+- #603420
+- #606408
+- #606410
+- #606411
+- #606414
+- #606415
+- #606418
+- #606419
+- #606421
+- #606422
+- #606423
+- #606426
+- #606429
+- #606430
+- #606431
+- #606433
+- #606435
+- #606437
+- #606438
+- #606441
+
+For this PR, please just look at the latest commit. (I will rebase when earlier commits are merged.)
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/tools/security/pinentry/mac.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/tools/security/pinentry/mac.nix b/pkgs/tools/security/pinentry/mac.nix
-index 6b354ef48d23..6bf25f70541f 100644
---- a/pkgs/tools/security/pinentry/mac.nix
-+++ b/pkgs/tools/security/pinentry/mac.nix
-@@ -101,6 +101,7 @@ stdenv.mkDerivation rec {
-     description = "Pinentry for GPG on Mac";
-     license = lib.licenses.gpl2Plus;
-     homepage = "https://github.com/GPGTools/pinentry";
-+    maintainers = with lib.maintainers; [ syhner ];
-     platforms = lib.platforms.darwin;
-     mainProgram = "pinentry-mac";
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/606415
+base-commit: 44588bea0370820e373a44f3d898800bae7e430d
