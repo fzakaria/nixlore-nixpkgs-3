@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulncheck: 1.4.1 -> 1.4.2
-Date: Wed, 23 Dec 2026 20:03:05 +0000
-Message-ID: <606558.r6486121397@nixpkgs.nixlore.dev>
-In-Reply-To: <606558@nixpkgs.nixlore.dev>
-References: <606558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.textile: 4.0.5 -> 4.0.7
+Date: Wed, 23 Dec 2026 20:03:36 +0000
+Message-ID: <606526.r6486127779@nixpkgs.nixlore.dev>
+In-Reply-To: <606526@nixpkgs.nixlore.dev>
+References: <606526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606558#pullrequestreview-6486121397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606526#pullrequestreview-6486127779
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
