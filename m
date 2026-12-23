@@ -1,65 +1,124 @@
-From: "thanegill" <thanegill@users.noreply.github.com>
+From: "Thane Gill" <me@thanegill.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] changedetection-io: 0.70.4 -> 0.71.5, pyppeteer-ng: rc13 -> 2.0.1
-Date: Wed, 23 Dec 2026 22:13:06 +0000
-Message-ID: <606669@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] changedetection-io: 0.70.4 -> 0.71.5
+Date: Wed, 23 Dec 2026 22:13:08 +0000
+Message-ID: <606669.patch.2d4694ddc822@nixpkgs.nixlore.dev>
+In-Reply-To: <606669@nixpkgs.nixlore.dev>
+References: <606669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606669/commits/2d4694ddc82251cad9f6187a143b42b0d96ac5b8
 X-GitHub-Login: thanegill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223221306.U4lfQRNOjg7GQ_oFOOYuMuxlCPU_YulWO5zVAaSrBUY@z>
 
-Bump changedetection-io to 0.71.5 and pyppeteer-ng to 2.0.1.
+- Set `PYTHONPATH` in the wrapper. Since 0.71.4, templates with loops or filters such as `replace` are rendered in a new Python process, which could not find the dependencies.
 
-The changedetection-io 0.71 releases fix 34 [published advisories](https://github.com/dgtlmoon/changedetection.io/security/advisories?state=published) that affect 0.70.4.
-
-Changelogs:
-
-- [changedetection-io 0.71.1](https://github.com/dgtlmoon/changedetection.io/releases/tag/0.71.1): signs everyone out once, and queues notifications with retries
-- [changedetection-io 0.71.2](https://github.com/dgtlmoon/changedetection.io/releases/tag/0.71.2): turns `ftp://` off by default, and refuses proxies and browsers at private addresses when they are added in the settings
-- [changedetection-io 0.71.3](https://github.com/dgtlmoon/changedetection.io/releases/tag/0.71.3): replaces orjson with meteorjson
-- [changedetection-io 0.71.4](https://github.com/dgtlmoon/changedetection.io/releases/tag/0.71.4): more security fixes
-- [changedetection-io 0.71.5](https://github.com/dgtlmoon/changedetection.io/releases/tag/0.71.5): bug fixes
-- [pyppeteer-ng 2.0.1](https://github.com/dgtlmoon/pyppeteer-ng/blob/2.0.1/CHANGELOG.md)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
-> AI use: Claude Code helped with this PR. That may include research, investigation, writing code and code comments, running tests, and drafting commit messages and this description. Each commit it helped with names the exact model version. A human reviewed all of the text and the full diff.
-
+Diff: https://github.com/dgtlmoon/changedetection.io/compare/0.70.4...0.71.5
+Changelog: https://github.com/dgtlmoon/changedetection.io/releases/tag/0.71.5
+Assisted-by: Claude Code (Claude Opus 5.6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606669
-base-commit: c844c734907996d0ba3628f9b4815934b41e6248
+ .../by-name/ch/changedetection-io/package.nix | 34 +++++++++++++++++--
+ 1 file changed, 31 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ch/changedetection-io/package.nix b/pkgs/by-name/ch/changedetection-io/package.nix
+index 4a9820b98737..a3a3d0784b32 100644
+--- a/pkgs/by-name/ch/changedetection-io/package.nix
++++ b/pkgs/by-name/ch/changedetection-io/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   fetchFromGitHub,
+   python3Packages,
+   nix-update-script,
+@@ -9,14 +10,14 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "changedetection-io";
+-  version = "0.70.4";
++  version = "0.71.5";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "dgtlmoon";
+     repo = "changedetection.io";
+     tag = finalAttrs.version;
+-    hash = "sha256-qz7fnFE2Hj7EAbX5pArkEvb1FDJg3g/U/DXNHXZKVjc=";
++    hash = "sha256-O4vwgOKyqC4womhueihzBTDrjod2it6Gzbb+lgD5UtY=";
+   };
+ 
+   build-system = with python3Packages; [ setuptools ];
+@@ -26,6 +27,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   pythonRemoveDeps = [
+     # Optional, upstream skips it when missing; not packaged
+     "pyppeteerstealth"
++    # Optional skins, which depend on changedetection.io themselves; not packaged
++    "changedetection.io-skin-bookstyle"
++    "changedetection.io-skin-catppuccin"
+     # Listed in requirements.txt so users can run the test suite
+     "pytest"
+     "pytest-flask"
+@@ -45,6 +49,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       brotli
+       chardet
+       cryptography
++      defusedxml
+       diff-match-patch
+       elementpath
+       extruct
+@@ -71,9 +76,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       loguru
+       lxml
+       mcp-types
++      meteorjson
+       openapi-core
+       openpyxl
+-      orjson
+       paho-mqtt
+       panzi-json-logic
+       # Not in requirements.txt, but the Playwright fetcher imports it
+@@ -87,6 +92,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       python-engineio
+       python-socketio
+       pytz
++      pyyaml
+       rank-bm25
+       rapidfuzz
+       referencing
+@@ -104,6 +110,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     ++ requests.optional-dependencies.socks
+     ++ openapi-core.optional-dependencies.flask;
+ 
++  # Most templates are rendered by a new process of the unwrapped Python
++  makeWrapperArgs = [
++    "--prefix"
++    "PYTHONPATH"
++    ":"
++    "${placeholder "out"}/${python3Packages.python.sitePackages}:${python3Packages.makePythonPath finalAttrs.passthru.dependencies}"
++  ];
++
+   nativeCheckInputs = [
+     versionCheckHook
+   ]
+@@ -121,6 +135,20 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     "changedetectionio/tests/llm"
+   ];
+ 
++  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
++    # Upstream only ignores unreachable link-local addresses on Linux
++    "test_junk_link_local_aaaa_record_does_not_block_a_public_site"
++    # Allocates 10 GB, which upstream only limits on Linux
++    "test_unknown_tokens_are_found_without_compiling_here"
++    # Darwin ignores TZDIR, and its own timezone database is not in the sandbox
++    "TestFormattableTimestampDaylightSaving"
++  ];
++
++  # The daylight saving tests set TZ, which needs a timezone database.
++  preCheck = ''
++    export TZDIR=${python3Packages.tzdata}/${python3Packages.python.sitePackages}/tzdata/zoneinfo
++  '';
++
+   # The autouse live_server fixture binds a socket for every test.
+   __darwinAllowLocalNetworking = true;
+ 
