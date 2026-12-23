@@ -1,38 +1,29 @@
-From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] materialize: fix build with GCC 16
-Date: Wed, 23 Dec 2026 12:41:14 +0000
-Message-ID: <606395.patch.1016ef7a1a2b@nixpkgs.nixlore.dev>
-In-Reply-To: <606395@nixpkgs.nixlore.dev>
-References: <606395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [26.05] streamlink: 8.4.0 -> 8.6.0
+Date: Wed, 23 Dec 2026 12:42:12 +0000
+Message-ID: <564086.c7992970957@nixpkgs.nixlore.dev>
+In-Reply-To: <564086@nixpkgs.nixlore.dev>
+References: <564086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606395/commits/1016ef7a1a2b1f3a9e46c4cb27eedecf5e418ca6
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564086#issuecomment-7992970957
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/materialize/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/materialize/package.nix b/pkgs/by-name/ma/materialize/package.nix
-index bc44f88613cb..64f02dc80740 100644
---- a/pkgs/by-name/ma/materialize/package.nix
-+++ b/pkgs/by-name/ma/materialize/package.nix
-@@ -121,6 +121,15 @@ rustPlatform.buildRustPackage rec {
-         hash = "sha256-xG3RQg2vF+XW9IiYWaNyOF39WipSeoZGrygsOJ3XgIs=";
-       }
-     }
-+
-+    # The bundled RocksDB misses #include <cstdint>, which breaks with GCC 16
-+    pushd "$cargoDepsCopy/source-git-4/librocksdb-sys-0.11.0+8.3.2/rocksdb"
-+    substituteInPlace \
-+      db/blob/blob_file_meta.h \
-+      include/rocksdb/trace_record.h \
-+      include/rocksdb/trace_record_result.h \
-+      --replace-fail '#include <string>' $'#include <cstdint>\n#include <string>'
-+    popd
-   '';
- 
-   env = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 564086`
+Commit: `1d9afe4bbd9d86e5ee62043b14e634cd1bbe6b1c`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- streamlink
+- streamlink-twitch-gui-bin
+- wtwitch
