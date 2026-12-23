@@ -1,17 +1,15 @@
 From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_00/19]_docs:_normalise_=E2=80=94_fix_bare_URLs_with_link?= =?utf-8?q?_text_or_mark_up?=
-Date: Wed, 23 Dec 2026 14:31:45 +0000
-Message-ID: <606438@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_00/20]_docs:_normalise_=E2=80=94_add_missing_Nix_code_bl?= =?utf-8?q?ock_language_+_fixes?=
+Date: Wed, 23 Dec 2026 14:34:57 +0000
+Message-ID: <606441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606441
 X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223143145.Un0kvKXDmKR3l7ILeVP6P2uvn1rRTtJLiz5wDxyh3Zs@z>
-
-MD034
+Message-ID: <20261223143457.RPyYgCxbR0RyC2W3dnGK0jhncpt09aaTJz7o-QpLz-Y@z>
 
 This is part of a "stack":
 - #603420
@@ -72,5 +70,5 @@ For this PR, please just look at the latest commit. (I will rebase when earlier 
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606438
+GitHub: https://github.com/NixOS/nixpkgs/pull/606441
 base-commit: c5a499927551bd742736a89520796fd0e49fbc70
