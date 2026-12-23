@@ -1,30 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] tangled-knot, tangled-bobbin, tangled-spindle: init at 1.20.2
-Date: Wed, 23 Dec 2026 21:00:27 +0000
-Message-ID: <605737.rc5038553718@nixpkgs.nixlore.dev>
-In-Reply-To: <605737.patch.d84e31815ffa@nixpkgs.nixlore.dev>
-References: <605737@nixpkgs.nixlore.dev> <605737.patch.d84e31815ffa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.persist-queue: 1.1.0 -> 1.1.1
+Date: Wed, 23 Dec 2026 21:49:46 +0000
+Message-ID: <603895.merged.1798062586@nixpkgs.nixlore.dev>
+In-Reply-To: <603895@nixpkgs.nixlore.dev>
+References: <603895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#discussion_r5038553718
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603895
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223210027.gxdJZ5Y4LkFDPAxwzk2kdDQ_C8v4zBUt5X-Yu_INdEo@z>
 
-> diff --git a/pkgs/by-name/ta/tangled-knot/package.nix b/pkgs/by-name/ta/tangled-knot/package.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +  __darwinAllowLocalNetworking = true;
-> +
-> +  passthru = {
-> +    tests.nixos = nixosTests.tangled-knot;
-> +    updateScript = nix-update-script {
-> +      extraArgs = [
-> +        "--version-regex"
-> +        "v(\\d+\\.\\d+\\.\\d+)$"
-
-```suggestion
-        "^knot-v(\\d+\\.\\d+\\.\\d+)$"
-```
+Merged into master as eb529b0e593cc2b4a0de7989af3611e765d0ea7b.
