@@ -1,42 +1,51 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs_2_3: 2.3.9 -> 2.3.10
-Date: Wed, 23 Dec 2026 15:50:08 +0000
-Message-ID: <606276.c7998999402@nixpkgs.nixlore.dev>
-In-Reply-To: <606276@nixpkgs.nixlore.dev>
-References: <606276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xreader: 4.8.0 -> 4.8.1
+Date: Wed, 23 Dec 2026 15:50:26 +0000
+Message-ID: <606527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606276#issuecomment-7998999402
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606527
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/linuxmint/xreader/compare/4.8.0...4.8.1
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 606276 --additional-package zfs_2_3.tests`
-Commit: `daab055268d5a1bb04646bcabf2029b87ecd506e`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 2 tests built:
-
-- zfs_2_3.tests.series_2_3
-- zfs_2_3.tests.installer
-
-  ✅ 11 packages built:
-
-- zfs_2_3
-- python314Packages.pyzfs_2_3
-- python313Packages.pyzfs_2_3
-- linuxKernel.packages.linux_6_6.zfs_2_3
-- linuxKernel.packages.linux_6_1.zfs_2_3
-- linuxPackages_xanmod.zfs_2_3 (linuxKernel.packages.linux_xanmod.zfs_2_3)
-- linuxPackages_zen.zfs_2_3 (linuxKernel.packages.linux_zen.zfs_2_3)
-- linuxKernel.packages.linux_6_12.zfs_2_3
-- linuxPackages_xanmod_stable.zfs_2_3 (linuxKernel.packages.linux_xanmod_latest.zfs_2_3, linuxKernel.packages.linux_xanmod_stable.zfs_2_3, linuxPackages_xanmod_latest.zfs_2_3)
-- linuxPackages.zfs_2_3 (linuxKernel.packages.linux_6_18.zfs_2_3)
-- linuxKernel.packages.linux_7_3.zfs_2_3
+GitHub: https://github.com/NixOS/nixpkgs/pull/606527
+base-commit: a909e4752823ad1280b13ae2da422b58cb92878c
