@@ -1,19 +1,17 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xml-tooling-c: 3.3.0 -> 3.3.1
-Date: Wed, 23 Dec 2026 10:11:26 +0000
-Message-ID: <606122.r6477191253@nixpkgs.nixlore.dev>
-In-Reply-To: <606122@nixpkgs.nixlore.dev>
-References: <606122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] d2: 0.11.0 -> 0.12.0
+Date: Wed, 23 Dec 2026 10:12:31 +0000
+Message-ID: <605400.c7988553264@nixpkgs.nixlore.dev>
+In-Reply-To: <605400@nixpkgs.nixlore.dev>
+References: <605400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606122#pullrequestreview-6477191253
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605400#issuecomment-7988553264
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I wonder why `nixpkgs-review` worked.
 
-Good catch on the updater, thanks :)
-
-Reviewed-by: drawbu <drawbu@users.noreply.github.com>
+I had a similar issue with another broken test with the last update to D2. Same situation with nixpkgs-review not picking it up beforehand.
