@@ -1,33 +1,39 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "kkettinger" <kkettinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] tangled-knot, tangled-bobbin, tangled-spindle: init at 1.20.2
-Date: Tue, 22 Dec 2026 14:14:16 +0000
-Message-ID: <605737.rc5018472726@nixpkgs.nixlore.dev>
-In-Reply-To: <605737.patch.1ac0ee1d3191@nixpkgs.nixlore.dev>
-References: <605737@nixpkgs.nixlore.dev> <605737.patch.1ac0ee1d3191@nixpkgs.nixlore.dev>
+Subject: Re: nixos/security.wrappers: `security-wrapper` on `armv7l-linux` links dynamically against nonexistent `/usr/lib/ld.so.1`, breaking `login`, `sshd`, `sudo`, `su`, `passwd`
+Date: Wed, 23 Dec 2026 20:42:47 +0000
+Message-ID: <606625.c8008132050@nixpkgs.nixlore.dev>
+In-Reply-To: <606625@nixpkgs.nixlore.dev>
+References: <606625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605737#discussion_r5018472726
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606625#issuecomment-8008132050
+X-GitHub-Login: kkettinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261222141416.Y7fGRu2mIpV_6MDTnCwLdkmRsjUXDm8l6EO0xfWYTcE@z>
+Message-ID: <20261223204247.BpHCTwXkFWyAZlEIG1ffZhXpI1mFnyY6mdnyfiVt7Do@z>
 
-> diff --git a/pkgs/by-name/ta/tangled-spindle/package.nix b/pkgs/by-name/ta/tangled-spindle/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +
-> +  nativeCheckInputs = [ gitMinimal ];
-> +
-> +  passthru = {
-> +    inherit hydrant-ffi;
-> +    tests.nixos = nixosTests.tangled-spindle;
-> +    updateScript = nix-update-script {
-> +      extraArgs = [ "--version-regex=v(\\d+\\.\\d+\\.\\d+)$" ];
-
-```suggestion
-      extraArgs = [
-         "--version-regex"
-         "v(\\d+\\.\\d+\\.\\d+)$"
-      ];
+Note: The issue was found by Gemini Neon and was reproducable on my Toradex Apalis iMX6 module / Ixora Board. This was a  workaround Neon found which replaces the `-static-pie` with `-static` and fixes the issue on my board:
+```nix
+nixpkgs.overlays = [
+  (final: prev: {
+    pkgsStatic = prev.pkgsStatic.extend (
+      sFinal: sPrev: {
+        stdenv = sPrev.stdenv // {
+          mkDerivation =
+            args:
+            let
+              drv = sPrev.stdenv.mkDerivation args;
+            in
+            if lib.hasPrefix "security-wrapper-" (drv.name or "") then
+              drv.overrideAttrs (old: {
+                installPhase = builtins.replaceStrings [ ''"-static-pie"'' ] [ ''"-static"'' ] old.installPhase;
+              })
+            else
+              drv;
+        };
+      }
+    );
+  })
+];
 ```
