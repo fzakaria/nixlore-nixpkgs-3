@@ -1,30 +1,23 @@
 From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Shr init
-Date: Wed, 23 Dec 2026 15:01:20 +0000
-Message-ID: <606407.rc5034329066@nixpkgs.nixlore.dev>
-In-Reply-To: <606407.patch.d8d7c0949187@nixpkgs.nixlore.dev>
-References: <606407@nixpkgs.nixlore.dev> <606407.patch.d8d7c0949187@nixpkgs.nixlore.dev>
+Date: Wed, 23 Dec 2026 15:11:29 +0000
+Message-ID: <606407.r6481611185@nixpkgs.nixlore.dev>
+In-Reply-To: <606407@nixpkgs.nixlore.dev>
+References: <606407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606407#discussion_r5034329066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606407#pullrequestreview-6481611185
 X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/shr/package.nix b/pkgs/by-name/sh/shr/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +}:
-> +
-> +buildGoModule (finalAttrs: {
-> +  pname = "shr";
-> +  version = "0.1.0";
-> +
-> +  __structuredAttrs = true;
-> +  strictDeps = true;
+Changes requested.
 
-This is redundant, `buildGoModule` enables `strictDeps` by default.
+This project has one commit from two hours ago with a single 58 line source file. I don't think this is a good fit for nixpkgs yet. See also our [guidelines for adding new packages](https://github.com/NixOS/nixpkgs/blob/f10ab7652fa1e5ff7c4141062218d16a095e16e6/pkgs/README.md#quick-start-to-adding-a-package).
 
-```suggestion
-```
+I added some informational feedback anyway but fixing that won't change my opinion. 
+
+---
+
+The PR title doesn't follow our commit conventions. It should be "shr: init at 0.1.0"
