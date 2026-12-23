@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] linux_zen: 7.3.10 -> 7.3.11
-Date: Wed, 23 Dec 2026 21:12:32 +0000
-Message-ID: <606635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.azure-mgmt-web: 11.0.1 -> 11.1.0
+Date: Wed, 23 Dec 2026 21:12:33 +0000
+Message-ID: <604749.merged.1798060353@nixpkgs.nixlore.dev>
+In-Reply-To: <604749@nixpkgs.nixlore.dev>
+References: <604749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606635
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604749
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #606585.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/606635
-base-commit: 6a720b72805a2eda70f713e6b759728d2af34b18
+Merged into master as 57f5ec7b9b896b75f156ab30888513067faa95ea.
