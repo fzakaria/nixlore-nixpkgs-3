@@ -1,151 +1,74 @@
 From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] easyrpg-player, libretro.easyrpg: clean up inputs
-Date: Wed, 23 Dec 2026 18:34:06 +0000
-Message-ID: <606572.patch.6fc4506f7c4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] easyrpg-rtp: init at 0-unstable-2026-12-11
+Date: Wed, 23 Dec 2026 18:34:07 +0000
+Message-ID: <606572.patch.721aecd22482@nixpkgs.nixlore.dev>
 In-Reply-To: <606572@nixpkgs.nixlore.dev>
 References: <606572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606572/commits/6fc4506f7c4e0e0ab4d4473ccd4174125a60e956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606572/commits/721aecd22482dcb2c63682e90ffdd15515ebad25
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223183406.6EMbuA6nkUvtWW5veBJ30X3a6K2hnHTHhucgvhRW4p0@z>
 
 ---
- pkgs/by-name/ea/easyrpg-player/package.nix    |  8 -------
- .../li/libretroPackages/cores/easyrpg.nix     | 24 ++++---------------
- 2 files changed, 5 insertions(+), 27 deletions(-)
+ pkgs/by-name/ea/easyrpg-rtp/package.nix | 49 +++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/ea/easyrpg-rtp/package.nix
 
-diff --git a/pkgs/by-name/ea/easyrpg-player/package.nix b/pkgs/by-name/ea/easyrpg-player/package.nix
-index 6b29a0a900dc..a712c7665f56 100644
---- a/pkgs/by-name/ea/easyrpg-player/package.nix
-+++ b/pkgs/by-name/ea/easyrpg-player/package.nix
-@@ -6,24 +6,20 @@
-   alsa-lib,
-   asciidoctor,
-   cmake,
--  flac,
-   fluidsynth,
-   fmt,
-   freetype,
--  glib,
-   harfbuzz,
-   lhasa,
-   liblcf,
-   libpng,
-   libsndfile,
--  libsysprof-capture,
-   libvorbis,
-   libxmp,
-   mpg123,
-   nix-update-script,
-   nlohmann_json,
-   opusfile,
--  pcre2,
-   pixman,
-   pkg-config,
-   sdl3,
-@@ -65,23 +61,19 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
--    flac # needed by libsndfile
-     fluidsynth
-     fmt
-     freetype
--    glib
-     harfbuzz
-     lhasa
-     liblcf
-     libpng
-     libsndfile
--    libsysprof-capture # needed by glib
-     libvorbis
-     libxmp
-     mpg123
-     nlohmann_json
-     opusfile
--    pcre2 # needed by glib
-     pixman
-     sdl3
-     speexdsp
-diff --git a/pkgs/by-name/li/libretroPackages/cores/easyrpg.nix b/pkgs/by-name/li/libretroPackages/cores/easyrpg.nix
-index c6e56cda74ae..9d9a6af5266b 100644
---- a/pkgs/by-name/li/libretroPackages/cores/easyrpg.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/easyrpg.nix
-@@ -1,29 +1,23 @@
- {
-   lib,
--  mkLibretroCore,
--  asciidoctor,
-   cmake,
--  doxygen,
-   easyrpg-player,
--  pkg-config,
--  flac,
-   fluidsynth,
-   fmt,
-   freetype,
--  glib,
-   harfbuzz,
-   lhasa,
-   liblcf,
-   libpng,
-   libsndfile,
--  libsysprof-capture,
-   libvorbis,
-   libxmp,
-+  mkLibretroCore,
-   mpg123,
-   nlohmann_json,
-   opusfile,
--  pcre2,
-   pixman,
-+  pkg-config,
-   speexdsp,
-   wildmidi,
- }:
-@@ -32,38 +26,30 @@ mkLibretroCore {
-   inherit (easyrpg-player) version src;
- 
-   extraNativeBuildInputs = [
--    asciidoctor
-     cmake
--    doxygen
-     pkg-config
-   ];
+diff --git a/pkgs/by-name/ea/easyrpg-rtp/package.nix b/pkgs/by-name/ea/easyrpg-rtp/package.nix
+new file mode 100644
+index 000000000000..fd865c6c4ff1
+--- /dev/null
++++ b/pkgs/by-name/ea/easyrpg-rtp/package.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  fetchFromGitHub,
++  nix-update-script,
++  stdenvNoCC,
++}:
 +
-   extraBuildInputs = [
--    flac # needed by libsndfile
-     fluidsynth
-     fmt
-     freetype
--    glib
-     harfbuzz
-     lhasa
-     liblcf
-     libpng
-     libsndfile
--    libsysprof-capture # needed by glib
-     libvorbis
-     libxmp
-     mpg123
-     nlohmann_json
-     opusfile
--    pcre2 # needed by glib
-     pixman
-     speexdsp
-     wildmidi
-   ];
--  cmakeFlags = [
--    "-DBUILD_SHARED_LIBS=ON"
--    "-DPLAYER_TARGET_PLATFORM=libretro"
--    "-DCMAKE_INSTALL_DATADIR=${placeholder "out"}/share"
--  ];
++stdenvNoCC.mkDerivation {
++  pname = "easyrpg-rtp";
++  version = "0-unstable-2026-12-11";
 +
-+  cmakeFlags = [ (lib.cmakeFeature "PLAYER_TARGET_PLATFORM" "libretro") ];
-   makefile = "Makefile";
- 
-   # updated with easyrpg-player
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "EasyRPG";
++    repo = "RTP";
++    rev = "d6b275261ef14a3f93ba2923aaf808235ec77401";
++    hash = "sha256-LodYu5qO39etFJ7WRvWlRgz/CdsY0jL2i29UidsR9ng=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm644 -t $out/share/doc/easyrpg-rtp AUTHORS.md COPYING
++    rm AUTHORS.md COPYING README.md
++    mkdir -p $out/share/rtp
++    cp -r . $out/share/rtp/2000
++    ln -s 2000 $out/share/rtp/2003
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
++
++  meta = {
++    description = "Free replacement for the RPG Maker 2000 and 2003 runtime packages";
++    homepage = "https://easyrpg.org/rtp-replacement/";
++    license =
++      with lib.licenses;
++      AND [
++        cc-by-40
++        cc0
++        wtfpl
++      ];
++    maintainers = with lib.maintainers; [ keenanweaver ];
++    platforms = lib.platforms.all;
++  };
++}
