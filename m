@@ -1,17 +1,17 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] proton-ge-bin: GE-Proton11-17 -> GE-Proton11-19
-Date: Wed, 23 Dec 2026 18:52:38 +0000
-Message-ID: <606568.r6485190968@nixpkgs.nixlore.dev>
-In-Reply-To: <606568@nixpkgs.nixlore.dev>
-References: <606568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] gixy: 0.1.21 -> 0.13.0; RFC: switch to maintained fork
+Date: Wed, 23 Dec 2026 18:53:56 +0000
+Message-ID: <471466.c8004849597@nixpkgs.nixlore.dev>
+In-Reply-To: <471466@nixpkgs.nixlore.dev>
+References: <471466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606568#pullrequestreview-6485190968
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471466#issuecomment-8004849597
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Breaks oauth2-proxy: `proxy_set_header_redefinition` https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/security/oauth2-proxy-nginx.nix#L104-L106
 
-Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
+And lemmy: `proxy_set_header_redefinition` https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-apps/lemmy.nix#L281-L283; `if_is_evil` https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-apps/lemmy.nix#L265-L273
