@@ -1,38 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.simp-sexp: 0.3.2 -> 0.3.3
-Date: Wed, 23 Dec 2026 11:11:52 +0000
-Message-ID: <606355.patch.f5d1c5055c89@nixpkgs.nixlore.dev>
-In-Reply-To: <606355@nixpkgs.nixlore.dev>
-References: <606355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] entangled: 2.4.3 -> 2.10.0 + updated dependencies
+Date: Wed, 23 Dec 2026 11:11:58 +0000
+Message-ID: <605776.c7990321441@nixpkgs.nixlore.dev>
+In-Reply-To: <605776@nixpkgs.nixlore.dev>
+References: <605776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606355/commits/f5d1c5055c8900635a8498d4eea11b7a76b4818a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605776#issuecomment-7990321441
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/simp-sexp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/simp-sexp/default.nix b/pkgs/development/python-modules/simp-sexp/default.nix
-index 0ecf39e561b5..3b9cefb193fd 100644
---- a/pkgs/development/python-modules/simp-sexp/default.nix
-+++ b/pkgs/development/python-modules/simp-sexp/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "simp-sexp";
--  version = "0.3.2";
-+  version = "0.3.3";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "simp_sexp";
-     inherit (finalAttrs) version;
--    hash = "sha256-Xo7inlsq4sdyec8OdgFP+uIaVLV7ExWgcAnn1PjkEgs=";
-+    hash = "sha256-LcmQWB2beLC6wCEIXUes+b0wVJ7bFN4/IuA57KjSKsE=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+
+Command: `nixpkgs-review pr 605776`
+Commit: [`1c6ceb6bfc8311f4bf80106f3f8ec4e4726af60a`](https://github.com/NixOS/nixpkgs/commit/1c6ceb6bfc8311f4bf80106f3f8ec4e4726af60a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1c6ceb6bfc8311f4bf80106f3f8ec4e4726af60a..pull/605776/head))
+Merge: [`5ab5d8c4513ce3a2f087523e2de5bfe16f50daa0`](https://github.com/NixOS/nixpkgs/commit/5ab5d8c4513ce3a2f087523e2de5bfe16f50daa0)
+
+Triggered by @xworld21 (1962985)
+Logs: https://github.com/xworld21/nixpkgs-review-gha/actions/runs/51317311512/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 5 packages built:
+
+- python313Packages.repl-session
+- python314Packages.brei
+- python314Packages.repl-session
+- python313Packages.brei
+- entangled
+
+---
+### `aarch64-linux`
+:white_check_mark: 5 packages built:
+
+- python313Packages.repl-session
+- python314Packages.brei
+- python314Packages.repl-session
+- python313Packages.brei
+- entangled
