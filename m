@@ -1,16 +1,30 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] notion-app: (linux) init at 7.49.0
-Date: Wed, 23 Dec 2026 08:11:12 +0000
-Message-ID: <606056.c7985007536@nixpkgs.nixlore.dev>
-In-Reply-To: <606056@nixpkgs.nixlore.dev>
-References: <606056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Shr init
+Date: Wed, 23 Dec 2026 15:01:20 +0000
+Message-ID: <606407.rc5034329066@nixpkgs.nixlore.dev>
+In-Reply-To: <606407.patch.d8d7c0949187@nixpkgs.nixlore.dev>
+References: <606407@nixpkgs.nixlore.dev> <606407.patch.d8d7c0949187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606056#issuecomment-7985007536
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606407#discussion_r5034329066
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223081112.QHbHl02zQkC8KRfPPBgkoc71Qoo1w9bKwxD6WpZlotY@z>
 
-@phanirithvij I think it would be great to make it part of the notion-app package. But if we merge them, will the logic in the current `updateScript` become overly complex?
+> diff --git a/pkgs/by-name/sh/shr/package.nix b/pkgs/by-name/sh/shr/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +}:
+> +
+> +buildGoModule (finalAttrs: {
+> +  pname = "shr";
+> +  version = "0.1.0";
+> +
+> +  __structuredAttrs = true;
+> +  strictDeps = true;
+
+This is redundant, `buildGoModule` enables `strictDeps` by default.
+
+```suggestion
+```
