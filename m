@@ -1,2449 +1,3119 @@
 From: "Paul Joubert" <paul@trespaul.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/16] doc: use asterisks for emphasis
-Date: Wed, 23 Dec 2026 14:23:41 +0000
-Message-ID: <606433.patch.06ee4c1810b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/16] doc: separate code blocks by blank lines
+Date: Wed, 23 Dec 2026 14:23:42 +0000
+Message-ID: <606433.patch.508cba808fe0@nixpkgs.nixlore.dev>
 In-Reply-To: <606433@nixpkgs.nixlore.dev>
 References: <606433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606433/commits/06ee4c1810b55612adf0c0a991ef2a3c3bfd056f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606433/commits/508cba808fe0be9c14bc9770fad4d6acf8ff5202
 X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .github/STALE-BOT.md                          |   2 +-
- CONTRIBUTING.md                               |  22 +-
- doc/README.md                                 |   8 +-
- doc/build-helpers/fetchers.chapter.md         | 130 +++++------
- .../images/binarycache.section.md             |   4 +-
- .../images/dockertools.section.md             | 208 +++++++++---------
- .../images/makediskimage.section.md           |   2 +-
- doc/build-helpers/images/ocitools.section.md  |  12 +-
- .../images/portableservice.section.md         |  28 +--
- doc/build-helpers/special/fakenss.section.md  |   8 +-
- .../special/mkprotonbinderivation.section.md  |  10 +-
- .../trivial-build-helpers.chapter.md          |  48 ++--
- doc/hooks/versionCheckHook.section.md         |   4 +-
- doc/languages-frameworks/agda.section.md      |   2 +-
- doc/languages-frameworks/beam.section.md      |   2 +-
- doc/languages-frameworks/cuda.section.md      |   2 +-
- doc/languages-frameworks/dart.section.md      |   2 +-
- doc/languages-frameworks/factor.section.md    |  14 +-
- doc/languages-frameworks/haskell.section.md   |   4 +-
- doc/languages-frameworks/maven.section.md     |  16 +-
- doc/languages-frameworks/octave.section.md    |   2 +-
- doc/languages-frameworks/python.section.md    |   4 +-
- doc/languages-frameworks/rust.section.md      |   2 +-
- doc/packages/eclipse.section.md               |   2 +-
- doc/packages/ibus.section.md                  |   2 +-
- doc/packages/krita.section.md                 |   2 +-
- doc/stdenv/cross-compilation.chapter.md       |  10 +-
- doc/stdenv/multiple-output.chapter.md         |   2 +-
- doc/stdenv/passthru.chapter.md                |   2 +-
- doc/stdenv/stdenv.chapter.md                  |   8 +-
- lib/fileset/README.md                         |   8 +-
- modules/README.md                             |   2 +-
- .../configuration/linux-kernel.chapter.md     |   2 +-
- .../manual/development/option-def.section.md  |   2 +-
- ...nning-nixos-tests-interactively.section.md |   2 +-
- .../writing-nixos-tests.section.md            |   2 +-
- nixos/modules/services/misc/kafka.md          |   2 +-
- nixos/modules/system/service/README.md        |   2 +-
- pkgs/README.md                                | 116 +++++-----
- pkgs/build-support/testers/test/README.md     |   2 +-
- pkgs/by-name/README.md                        |   2 +-
- pkgs/by-name/ni/nixos-render-docs/README.md   |   4 +-
- pkgs/development/compilers/llvm/README.md     |   6 +-
- pkgs/development/cuda-modules/README.md       |   2 +-
- pkgs/development/haskell-modules/HACKING.md   |   4 +-
- pkgs/development/libraries/qt-5/README.md     |   2 +-
- pkgs/development/misc/resholve/README.md      |   6 +-
- 47 files changed, 365 insertions(+), 365 deletions(-)
+ CONTRIBUTING.md                                     |  8 ++++++++
+ ci/README.md                                        |  1 +
+ doc/README.md                                       |  5 +++++
+ doc/build-helpers/fetchers.chapter.md               |  2 ++
+ doc/build-helpers/images/dockertools.section.md     |  1 +
+ doc/build-helpers/images/makediskimage.section.md   |  2 ++
+ .../special/checkpoint-build.section.md             |  4 ++++
+ doc/build-helpers/special/vm-tools.section.md       |  7 +++++++
+ doc/build-helpers/trivial-build-helpers.chapter.md  |  7 +++++++
+ doc/hooks/memcached-test-hook.section.md            |  1 +
+ doc/hooks/postgresql-test-hook.section.md           |  1 +
+ doc/hooks/redis-test-hook.section.md                |  1 +
+ doc/hooks/udevCheckHook.section.md                  |  2 ++
+ doc/languages-frameworks/agda.section.md            |  4 ++++
+ doc/languages-frameworks/crystal.section.md         |  1 +
+ doc/languages-frameworks/cuelang.section.md         |  3 +++
+ doc/languages-frameworks/dlang.section.md           |  1 +
+ doc/languages-frameworks/dotnet.section.md          |  8 ++++++++
+ doc/languages-frameworks/factor.section.md          |  4 ++++
+ doc/languages-frameworks/gradle.section.md          |  1 +
+ doc/languages-frameworks/haskell.section.md         |  1 +
+ doc/languages-frameworks/hy.section.md              |  1 +
+ doc/languages-frameworks/idris2.section.md          |  5 +++++
+ doc/languages-frameworks/javascript.section.md      |  2 ++
+ doc/languages-frameworks/lua.section.md             |  4 ++++
+ doc/languages-frameworks/maven.section.md           |  1 +
+ doc/languages-frameworks/neovim.section.md          |  6 ++++++
+ doc/languages-frameworks/nim.section.md             |  6 ++++++
+ doc/languages-frameworks/ocaml.section.md           |  1 +
+ doc/languages-frameworks/python.section.md          |  1 +
+ doc/languages-frameworks/r.section.md               |  1 +
+ doc/languages-frameworks/ruby.section.md            |  1 +
+ doc/languages-frameworks/swift.section.md           |  2 ++
+ doc/languages-frameworks/texlive.section.md         | 11 +++++++++++
+ doc/packages/emacs.section.md                       |  1 +
+ doc/packages/linux.section.md                       |  4 ++++
+ doc/stdenv/cross-compilation.chapter.md             |  3 +++
+ doc/stdenv/meta.chapter.md                          |  1 +
+ doc/stdenv/stdenv.chapter.md                        |  3 +++
+ lib/fileset/README.md                               |  2 ++
+ maintainers/README.md                               |  1 +
+ maintainers/scripts/auto-rebase/README.md           |  1 +
+ nixos/README-modular-services.md                    |  1 +
+ .../manual/configuration/abstractions.section.md    |  1 +
+ .../configuration/customizing-packages.section.md   |  1 +
+ .../configuration/sshfs-file-systems.section.md     | 11 +++++++++++
+ nixos/doc/manual/configuration/wireless.section.md  |  8 ++++++++
+ nixos/doc/manual/configuration/x-windows.chapter.md |  7 +++++++
+ .../manual/contributing-to-this-manual.chapter.md   |  1 +
+ .../development/option-declarations.section.md      |  7 +++++++
+ .../manual/development/settings-options.section.md  |  1 +
+ .../manual/development/writing-modules.chapter.md   |  3 +++
+ nixos/doc/manual/installation/installing.chapter.md |  3 +++
+ nixos/maintainers/scripts/azure-new/README.md       |  1 +
+ nixos/modules/hardware/facter/facter.md             |  4 ++++
+ nixos/modules/programs/digitalbitbox/default.md     |  5 +++++
+ nixos/modules/programs/plotinus.md                  |  1 +
+ nixos/modules/programs/zsh/oh-my-zsh.md             |  6 ++++++
+ nixos/modules/security/tpm2.md                      |  3 +++
+ nixos/modules/services/audio/navidrome.md           |  2 ++
+ nixos/modules/services/backup/borgbackup.md         |  3 +++
+ nixos/modules/services/databases/cassandra.md       |  5 +++++
+ nixos/modules/services/databases/foundationdb.md    |  4 ++++
+ nixos/modules/services/databases/postgresql.md      | 13 +++++++++++++
+ nixos/modules/services/databases/tigerbeetle.md     |  1 +
+ nixos/modules/services/desktop-managers/pantheon.md | 12 ++++++++++++
+ nixos/modules/services/desktops/flatpak.md          |  6 ++++++
+ nixos/modules/services/development/athens.md        |  1 +
+ nixos/modules/services/development/blackfire.md     |  1 +
+ nixos/modules/services/editors/emacs.md             | 10 ++++++++++
+ nixos/modules/services/mail/mailman.md              |  2 ++
+ nixos/modules/services/matrix/maubot.md             |  5 +++++
+ nixos/modules/services/matrix/mautrix-discord.md    |  2 ++
+ nixos/modules/services/matrix/synapse.md            |  5 +++++
+ nixos/modules/services/misc/anki-sync-server.md     |  1 +
+ nixos/modules/services/misc/pelican-panel.md        |  1 +
+ nixos/modules/services/misc/taskserver/default.md   |  4 ++++
+ nixos/modules/services/misc/weechat.md              |  4 ++++
+ .../services/monitoring/prometheus/exporters.md     |  6 ++++++
+ .../network-filesystems/litestream/default.md       |  1 +
+ nixos/modules/services/networking/crab-hole.md      |  6 ++++++
+ .../services/networking/netbird/netbird-relay.md    |  1 +
+ nixos/modules/services/networking/pleroma.md        | 13 +++++++++++++
+ nixos/modules/services/networking/prosody.md        |  2 ++
+ nixos/modules/services/networking/yggdrasil.md      |  3 +++
+ nixos/modules/services/web-apps/c2fmzq-server.md    |  2 ++
+ nixos/modules/services/web-apps/davis.md            |  2 ++
+ nixos/modules/services/web-apps/discourse.md        |  3 +++
+ nixos/modules/services/web-apps/grocy.md            |  4 ++++
+ nixos/modules/services/web-apps/jitsi-meet.md       |  2 ++
+ nixos/modules/services/web-apps/matomo.md           |  2 ++
+ nixos/modules/services/web-apps/nextcloud.md        |  2 ++
+ nixos/modules/services/web-apps/pict-rs.md          |  6 ++++++
+ nixos/modules/services/web-apps/plausible.md        |  2 ++
+ nixos/modules/services/web-apps/strfry.md           |  1 +
+ nixos/modules/services/web-apps/suwayomi-server.md  |  1 +
+ nixos/modules/services/web-apps/youtrack.md         |  1 +
+ nixos/modules/system/boot/clevis.md                 |  5 +++++
+ nixos/modules/system/service/README.md              |  4 ++++
+ pkgs/README.md                                      |  1 +
+ pkgs/applications/editors/jetbrains/readme.md       |  1 +
+ .../networking/cluster/k3s/docs/CLUSTER_UPKEEP.md   | 12 ++++++++++++
+ pkgs/by-name/README.md                              |  3 +++
+ pkgs/by-name/az/azure-cli/README.md                 |  4 ++++
+ pkgs/development/compilers/llvm/README.md           |  1 +
+ pkgs/tools/typesetting/tex/texlive/UPGRADING.md     |  4 ++++
+ 106 files changed, 364 insertions(+)
 
-diff --git a/.github/STALE-BOT.md b/.github/STALE-BOT.md
-index dff787300d40..ca0205258795 100644
---- a/.github/STALE-BOT.md
-+++ b/.github/STALE-BOT.md
-@@ -3,7 +3,7 @@
- - Thanks for your contribution!
- - Our stale bot will never close an issue or PR.
- - To remove the stale label, just leave a new comment.
--- _How to find the right people to ping?_ &rarr; [`git blame`](https://git-scm.com/docs/git-blame) to the rescue! (or GitHub's history and blame buttons.)
-+- *How to find the right people to ping?* &rarr; [`git blame`](https://git-scm.com/docs/git-blame) to the rescue! (or GitHub's history and blame buttons.)
- - You can always ask for help on [our Discourse Forum](https://discourse.nixos.org/), [our Matrix room](https://matrix.to/#/#nix:nixos.org), or on the [#nixos IRC channel](https://web.libera.chat/#nixos).
- 
- ## Suggestions for PRs
 diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-index 63211d7380fd..0d6f217d8838 100644
+index 0d6f217d8838..29fa04d9d463 100644
 --- a/CONTRIBUTING.md
 +++ b/CONTRIBUTING.md
-@@ -233,7 +233,7 @@ Sometimes, changes must be rebased between branches.
- One example is, if the number of rebuilds caused is too large for the original target branch.
+@@ -60,6 +60,7 @@ This section describes how changes can be proposed with a pull request (PR).
+    - If you're using NixOS, the commit of your NixOS installation, available with `nixos-version --revision`.
  
- In the following example, the current `feature` branch is based on `master`, and we rebase it to have the PR target `staging`.
--We rebase on the _merge base_ between `master` and `staging` to avoid too many local rebuilds.
-+We rebase on the *merge base* between `master` and `staging` to avoid too many local rebuilds.
+    You can use this commit instead of `upstream/master` in the above command:
++
+    ```bash
+    # Here, b9c03fbb is an example commit from nixpkgs-unstable
+    git switch --create update-hello b9c03fbb
+@@ -80,11 +81,13 @@ This section describes how changes can be proposed with a pull request (PR).
+    You can view your commits with `git log`.
  
- ```console
- # Rebase your commits onto the common merge base
-@@ -278,7 +278,7 @@ To manually create a backport, follow [the standard pull request process][pr-cre
+ 5. Push your commits to your fork of Nixpkgs:
++
+    ```
+    git push --set-upstream origin HEAD
+    ```
  
- > [!Warning]
- > Do not use the `nixos-YY.MM` branch.
--> It points to the latest _tested_ release channel commit.
-+> It points to the latest *tested* release channel commit.
+    The above command will output a link to directly do the next step:
++
+    ```
+    remote: Create a pull request for 'update-hello' on GitHub by visiting:
+    remote:      https://github.com/myUser/nixpkgs/pull/new/update-hello
+@@ -104,6 +107,7 @@ This section describes how changes can be proposed with a pull request (PR).
+    See [the ofborg Readme](https://github.com/NixOS/ofborg#readme) for more details.
  
- - Instead of manually making and committing the changes, use [`git cherry-pick -x`](https://git-scm.com/docs/git-cherry-pick) for each commit.
-   Use `git cherry-pick -x <commit>` when the reason is obvious, for example for minor version bumps and fixes.
-@@ -387,13 +387,13 @@ The staging workflow exists to batch Hydra builds of many packages together.
- It is coordinated in the [Staging room](https://matrix.to/#/#staging:nixos.org) on Matrix.
+    - To add new commits, repeat steps 3-4 and push the result:
++
+      ```
+      git push
+      ```
+@@ -111,6 +115,7 @@ This section describes how changes can be proposed with a pull request (PR).
+    - To change existing commits, [rewrite the Git history](https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History).
+      Useful Git commands for this are `git commit --patch --amend` and `git rebase --interactive`.
+      With a rewritten history you need to force-push the commits:
++
+      ```
+      git push --force-with-lease
+      ```
+@@ -401,6 +406,7 @@ This is implemented using GitHub workflows [here](.github/workflows/periodic-mer
+ > Hydra builds should not be used as a testing platform.
  
- It works by directing commits that cause [mass rebuilds][mass-rebuild] to a separate `staging` branch that isn't directly built by Hydra.
--Regularly, the `staging` branch is _manually_ merged into a `staging-next` branch to be built by Hydra using the [`nixpkgs:staging-next` jobset](https://hydra.nixos.org/jobset/nixpkgs/staging-next).
-+Regularly, the `staging` branch is *manually* merged into a `staging-next` branch to be built by Hydra using the [`nixpkgs:staging-next` jobset](https://hydra.nixos.org/jobset/nixpkgs/staging-next).
- The `staging-next` branch should then only receive changes that fix Hydra builds; **for anything else, ask the [Staging room](https://matrix.to/#/#staging:nixos.org) first**.
- Once it is verified that there are no major regressions, `staging-next` is merged into `master` using [a pull request](https://github.com/NixOS/nixpkgs/issues?q=label%3A%224.workflow%3A+staging%22).
- This is done manually to ensure it's a good use of Hydra's computing resources.
- Since `staging-next` is separate from `staging`, you may merge changes into `staging` at any time.
+ Here is a Git history diagram showing the flow of commits between the three branches:
++
+ ```mermaid
+ %%{init: {
+     'theme': 'base',
+@@ -494,6 +500,7 @@ See [this section][staging] for how such changes propagate between the branches.
  
--In order for the `staging` and `staging-next` branches to be up-to-date with the latest commits on `master`, there are regular _automated_ merges from `master` into `staging-next`, and from `staging-next` into `staging`.
-+In order for the `staging` and `staging-next` branches to be up-to-date with the latest commits on `master`, there are regular *automated* merges from `master` into `staging-next`, and from `staging-next` into `staging`.
- This is implemented using GitHub workflows [here](.github/workflows/periodic-merge-6h.yml) and [here](.github/workflows/periodic-merge-24h.yml).
- 
- > [!Note]
-@@ -492,7 +492,7 @@ See [this section][staging] for how such changes propagate between the branches.
- ### Changes acceptable for releases
- [release-acceptable]: #changes-acceptable-for-releases
- 
--Only changes to _supported_ releases may be accepted.
-+Only changes to *supported* releases may be accepted.
+ Only changes to *supported* releases may be accepted.
  The oldest supported release (`YYMM`) can be found using
++
  ```
  nix-instantiate --eval -A lib.trivial.oldestSupportedRelease
-@@ -694,7 +694,7 @@ If you have any problems with formatting, please ping the [formatting team](http
-   { tag = "${version}"; }
-   ```
+ ```
+@@ -609,6 +616,7 @@ For instance, it should be `all-packages.nix`, not `allPackages.nix` or `AllPack
+ CI [enforces](./.github/workflows/lint.yml) all Nix files to be formatted using the [official Nix formatter](https://github.com/NixOS/nixfmt).
  
--- Building lists conditionally _should_ be done with `lib.optional(s)` instead of using `if cond then [ ... ] else null` or `if cond then [ ... ] else [ ]`.
-+- Building lists conditionally *should* be done with `lib.optional(s)` instead of using `if cond then [ ... ] else null` or `if cond then [ ... ] else [ ]`.
+ You can ensure this locally using either of these commands:
++
+ ```
+ nix fmt
+ nix develop --command treefmt
+diff --git a/ci/README.md b/ci/README.md
+index e9e58b135fe8..ab59381cccab 100644
+--- a/ci/README.md
++++ b/ci/README.md
+@@ -29,6 +29,7 @@ Following [RFC 172], the merge bot was originally implemented as a [python webap
+ ### Using the merge bot
  
-   ```nix
-   { buildInputs = lib.optional stdenv.hostPlatform.isDarwin iconv; }
-@@ -707,9 +707,9 @@ If you have any problems with formatting, please ping the [formatting team](http
-   ```
- 
-   As an exception, an explicit conditional expression with null can be used when fixing an important bug without triggering a mass rebuild.
--  If this is done a follow up pull request _should_ be created to change the code to `lib.optional(s)`.
-+  If this is done a follow up pull request *should* be created to change the code to `lib.optional(s)`.
- 
--- Any style choices not covered here but that can be expressed as general rules should be left at the discretion of the authors of changes and _not_ commented in reviews.
-+- Any style choices not covered here but that can be expressed as general rules should be left at the discretion of the authors of changes and *not* commented in reviews.
-   The purpose of this is:
-    - to avoid churn as contributors with different style preferences undo each other's changes,
-    - to ensure that style rules are written down and consistent (and can thus be followed when authoring changes, reducing review cycles),
-@@ -795,7 +795,7 @@ Ask them nicely whether they still intend to review your PR and find yourself an
- 
- ### How can I get a committer to look at my PR?
- 
--- Improve skimmability: use a simple descriptive PR title outlining _what_ is done and _why_.
-+- Improve skimmability: use a simple descriptive PR title outlining *what* is done and *why*.
-   Details go in commit messages.
- - Improve discoverability: apply all relevant labels, tick all relevant PR body checkboxes.
- - Wait.
-@@ -846,7 +846,7 @@ There are some further pitfalls and realities to be aware of:
- 
- Be prepared for it to take a while for the reviewer to get back to you after you respond.
- This is simply the reality of projects at the scale of Nixpkgs.
--As such, make sure to respond to _all_ feedback at once.
-+As such, make sure to respond to *all* feedback at once.
- It wastes everyone's time to wait for a couple of days just to have the reviewer need to remind you to address something they asked for.
- 
- ### A reviewer requested a bunch of insubstantial changes
-@@ -857,7 +857,7 @@ Therefore, you will likely be asked to do something different or adhere to a sta
- 
- Sometimes however, they also care a bit too much and may ask you to adhere to a personal preference of theirs.
- It's not always easy to tell whether or not the requested changes must be addressed.
--Sometimes, another reviewer may even have a _conflicting_ opinion on some points.
-+Sometimes, another reviewer may even have a *conflicting* opinion on some points.
- 
- It is convention to mark review comments that are not required to merge as nitpicks, but this is not always followed.
- As the author, you should still take a look at these, as they will often reveal best practices and unwritten rules.
+ To merge a PR, maintainers can simply comment:
++
+ ```gfm
+ @NixOS/nixpkgs-merge-bot merge
+ ```
 diff --git a/doc/README.md b/doc/README.md
-index 58aa9de4675b..197b25a94652 100644
+index 197b25a94652..843c255d48dc 100644
 --- a/doc/README.md
 +++ b/doc/README.md
-@@ -249,11 +249,11 @@ Checklist:
-   Metavariables are placeholders where users may write arbitrary expressions.
-   This includes positional arguments.
- - Attribute names are regular code spans: ``` `attr1` ```.
--  These identifiers can _not_ be picked freely by users, so they are _not_ metavariables.
--- _optional_ attributes have a _`Default:`_ if it's easily described as a value.
--- _optional_ attributes have a _`Default behavior:`_ if it's not easily described using a value.
-+  These identifiers can *not* be picked freely by users, so they are *not* metavariables.
-+- *optional* attributes have a *`Default:`* if it's easily described as a value.
-+- *optional* attributes have a *`Default behavior:`* if it's not easily described using a value.
- - Nix types aren't in code spans, because they are not code
--- Nix types are capitalized, to distinguish them from the camelCase Module System types, which _are_ code and behave like functions.
-+- Nix types are capitalized, to distinguish them from the camelCase Module System types, which *are* code and behave like functions.
+@@ -157,6 +157,7 @@ dockerTools.buildLayeredImage {
  
- ## Syntax
+ When showing inputs/outputs of any [REPL](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop), such as a shell or the Nix REPL, use a format as you'd see in the REPL, while trying to visually separate inputs from outputs.
+ This means that for a shell, you should use a format like the following:
++
+ ```shell
+ $ nix-build -A hello '<nixpkgs>' \
+   --option require-sigs false \
+@@ -164,13 +165,16 @@ $ nix-build -A hello '<nixpkgs>' \
+   --option substituters file:///tmp/hello-cache
+ /nix/store/zhl06z4lrfrkw5rp0hnjjfrgsclzvxpm-hello-2.12.1
+ ```
++
+ Note how the input is preceded by `$` on the first line and indented on subsequent lines, and how the output is provided as you'd see on the shell.
+ 
+ For the Nix REPL, you should use a format like the following:
++
+ ```shell
+ nix-repl> builtins.attrNames { a = 1; b = 2; }
+ [ "a" "b" ]
+ ```
++
+ Note how the input is preceded by `nix-repl>` and the output is provided as you'd see on the Nix REPL.
+ 
+ ### Headings for inputs, outputs and examples
+@@ -180,6 +184,7 @@ Keep examples as the last nested heading, and link to the examples wherever appl
+ 
+ The purpose of this convention is to provide a familiar structure for navigating the manual, so any reader can expect to find content related to inputs in an "inputs" heading, examples in an "examples" heading, and so on.
+ An example:
++
+ ```
+ ## buildImage
  
 diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
-index 297400b762b6..a3d07e732b7c 100644
+index a3d07e732b7c..253a97079d56 100644
 --- a/doc/build-helpers/fetchers.chapter.md
 +++ b/doc/build-helpers/fetchers.chapter.md
-@@ -1,7 +1,7 @@
- # Fetchers {#chap-pkgs-fetchers}
- 
- Building software with Nix often requires downloading source code and other files from the internet.
--To this end, we use functions that we call _fetchers_, which obtain remote sources via various protocols and services.
-+To this end, we use functions that we call *fetchers*, which obtain remote sources via various protocols and services.
- 
- Nix provides built-in fetchers such as [`fetchTarball`](https://nixos.org/manual/nix/stable/language/builtins.html#builtins-fetchTarball).
- Nixpkgs provides its own fetchers, which work differently:
-@@ -24,7 +24,7 @@ The following table summarises the differences:
- | `pkgs.fetch*` | build time | derivation | `/nix/store`, substituters | output store object not available |
- 
- :::{.tip}
--`pkgs.fetchFrom*` helpers retrieve _snapshots_ of version-controlled sources, as opposed to the entire version history, which is more efficient.
-+`pkgs.fetchFrom*` helpers retrieve *snapshots* of version-controlled sources, as opposed to the entire version history, which is more efficient.
- `pkgs.fetchgit` by default also has the same behaviour, but can be changed through specific attributes given to it.
- :::
- 
-@@ -189,7 +189,7 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
- 
- `fetchurl` requires an attribute set with the following attributes:
- 
--`url` (String; _optional_)
-+`url` (String; *optional*)
- : The URL to download from.
- 
-   :::{.note}
-@@ -198,9 +198,9 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
- 
-   All URLs of the format [specified here](https://curl.se/docs/url-syntax.html#rfc-3986-plus) are supported.
- 
--  _Default value:_ `""`.
-+  *Default value:* `""`.
- 
--`urls` (List of String; _optional_)
-+`urls` (List of String; *optional*)
- : A list of URLs, specifying download locations for the same content.
-   Each URL will be tried in order until one of them succeeds with some content or all of them fail.
-   See [](#ex-fetchers-fetchurl-nixpkgs-version-multiple-urls) to understand how this attribute affects the behaviour of `fetchurl`.
-@@ -209,9 +209,9 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
-   Either `url` or `urls` must be specified, but not both.
-   :::
- 
--  _Default value:_ `[]`.
-+  *Default value:* `[]`.
- 
--`hash` (String; _optional_)
-+`hash` (String; *optional*)
- : Hash of the derivation output of `fetchurl`, following the format for integrity metadata as defined by [SRI](https://www.w3.org/TR/SRI/).
-   For more information, see [](#chap-pkgs-fetchers-caveats).
- 
-@@ -221,9 +221,9 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
-   If `hash` is not specified, you must specify `outputHash` and `outputHashAlgo`, or one of `sha512`, `sha256`, or `sha1`.
-   :::
- 
--  _Default value:_ `""`.
-+  *Default value:* `""`.
- 
--`outputHash` (String; _optional_)
-+`outputHash` (String; *optional*)
- : Hash of the derivation output of `fetchurl` in the format expected by Nix.
-   See [the documentation on the Nix manual](https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-outputHash) for more information about its format.
- 
-@@ -233,9 +233,9 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
-   If `outputHash` is specified, you must also specify `outputHashAlgo`.
-   :::
- 
--  _Default value:_ `""`.
-+  *Default value:* `""`.
- 
--`outputHashAlgo` (String; _optional_)
-+`outputHashAlgo` (String; *optional*)
- : Algorithm used to generate the value specified in `outputHash`.
-   See [the documentation on the Nix manual](https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-outputHashAlgo) for more information about the values it supports.
- 
-@@ -245,9 +245,9 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
-   The value specified in `outputHashAlgo` will be ignored if `outputHash` isn't also specified.
-   :::
- 
--  _Default value:_ `""`.
-+  *Default value:* `""`.
- 
--`sha1` (String; _optional_)
-+`sha1` (String; *optional*)
- : SHA-1 hash of the derivation output of `fetchurl` in the format expected by Nix.
-   See [the documentation on the Nix manual](https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-outputHash) for more information about its format.
- 
-@@ -255,9 +255,9 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
-   It is recommended that you use the `hash` attribute instead.
-   :::
- 
--  _Default value:_ `""`.
-+  *Default value:* `""`.
- 
--`sha256` (String; _optional_)
-+`sha256` (String; *optional*)
- : SHA-256 hash of the derivation output of `fetchurl` in the format expected by Nix.
-   See [the documentation on the Nix manual](https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-outputHash) for more information about its format.
- 
-@@ -265,9 +265,9 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
-   It is recommended that you use the `hash` attribute instead.
-   :::
- 
--  _Default value:_ `""`.
-+  *Default value:* `""`.
- 
--`sha512` (String; _optional_)
-+`sha512` (String; *optional*)
- : SHA-512 hash of the derivation output of `fetchurl` in the format expected by Nix.
-   See [the documentation on the Nix manual](https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-outputHash) for more information about its format.
- 
-@@ -275,15 +275,15 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
-   It is recommended that you use the `hash` attribute instead.
-   :::
- 
--  _Default value:_ `""`.
-+  *Default value:* `""`.
- 
--`name` (String; _optional_)
-+`name` (String; *optional*)
- : The symbolic name of the downloaded file when saved in the Nix store.
-   See [the `fetchurl` overview](#sec-pkgs-fetchers-fetchurl) for details on how the name of the file is decided.
- 
--  _Default value:_ `""`.
-+  *Default value:* `""`.
- 
--`pname` (String; _optional_)
-+`pname` (String; *optional*)
- : A base name, which will be combined with `version` to form the symbolic name of the downloaded file when saved in the Nix store.
-   See [the `fetchurl` overview](#sec-pkgs-fetchers-fetchurl) for details on how the name of the file is decided.
- 
-@@ -291,44 +291,44 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
-   If `pname` is specified, you must also specify `version`, otherwise `fetchurl` will ignore the value of `pname`.
-   :::
- 
--  _Default value:_ `""`.
-+  *Default value:* `""`.
- 
--`version` (String; _optional_)
-+`version` (String; *optional*)
- : A version, which will be combined with `pname` to form the symbolic name of the downloaded file when saved in the Nix store.
-   See [the `fetchurl` overview](#sec-pkgs-fetchers-fetchurl) for details on how the name of the file is decided.
- 
--  _Default value:_ `""`.
-+  *Default value:* `""`.
- 
--`recursiveHash` (Boolean; _optional_) []{#sec-pkgs-fetchers-fetchurl-inputs-recursiveHash}
-+`recursiveHash` (Boolean; *optional*) []{#sec-pkgs-fetchers-fetchurl-inputs-recursiveHash}
- : If set to `true`, will signal to Nix that the hash given to `fetchurl` was calculated using the `"recursive"` mode.
-   See [the documentation on the Nix manual](https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-outputHashMode) for more information about the existing modes.
- 
-   By default, `fetchurl` uses `"recursive"` mode when the `executable` attribute is set to `true`, so you don't need to specify `recursiveHash` in this case.
- 
--  _Default value:_ `false`.
-+  *Default value:* `false`.
- 
--`executable` (Boolean; _optional_)
-+`executable` (Boolean; *optional*)
- : If `true`, sets the executable bit on the downloaded file.
- 
--  _Default value_: `false`.
-+  *Default value*: `false`.
- 
--`downloadToTemp` (Boolean; _optional_) []{#sec-pkgs-fetchers-fetchurl-inputs-downloadToTemp}
-+`downloadToTemp` (Boolean; *optional*) []{#sec-pkgs-fetchers-fetchurl-inputs-downloadToTemp}
- : If `true`, saves the downloaded file to a temporary location instead of the expected Nix store location.
-   This is useful when used in conjunction with `postFetch` attribute, otherwise `fetchurl` will not produce any meaningful output.
- 
-   The location of the downloaded file will be set in the `$downloadedFile` variable, which should be used by the script in the `postFetch` attribute.
-   See [](#ex-fetchers-fetchurl-nixpkgs-version-postfetch) to understand how to work with this attribute.
- 
--  _Default value:_ `false`.
-+  *Default value:* `false`.
- 
--`postFetch` (String; _optional_)
-+`postFetch` (String; *optional*)
- : Script executed after the file has been downloaded successfully, and before `fetchurl` finishes running.
-   Useful for post-processing, to check or transform the file in some way.
-   See [](#ex-fetchers-fetchurl-nixpkgs-version-postfetch) to understand how to work with this attribute.
- 
--  _Default value:_ `""`.
-+  *Default value:* `""`.
- 
--`netrcPhase` (String or Null; _optional_)
-+`netrcPhase` (String or Null; *optional*)
- : Script executed to create a {manpage}`netrc(5)` file to be used with {manpage}`curl(1)`.
-   The script should create the `netrc` file (note that it does not begin with a ".") in the directory it's currently running in (`$PWD`).
- 
-@@ -344,62 +344,62 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
-   If you want to avoid this behaviour, see the documentation of `netrcImpureEnvVars` for an alternative way of dealing with these secrets.
-   :::
- 
--  _Default value_: `null`.
-+  *Default value*: `null`.
- 
--`netrcImpureEnvVars` (List of String; _optional_)
-+`netrcImpureEnvVars` (List of String; *optional*)
- : If specified, `fetchurl` will add these environment variable names to the list of [impure environment variables](https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-impureEnvVars), which will be passed from the environment of the calling user to the builder running the `fetchurl` code.
- 
-   This is useful when used with `netrcPhase` to hide any secrets that are used in it, because the script in `netrcPhase` only needs to reference the environment variables with the secrets in them instead.
--  However, note that these are called _impure_ variables for a reason:
-+  However, note that these are called *impure* variables for a reason:
-   the environment that starts the build needs to have these variables declared for everything to work properly, which means that additional setup is required outside what Nix controls.
- 
--  _Default value:_ `[]`.
-+  *Default value:* `[]`.
- 
--`curlOpts` (String; _optional_)
-+`curlOpts` (String; *optional*)
- : If specified, this value will be appended to the invocation of {manpage}`curl(1)` when downloading the URL(s) given to `fetchurl`.
-   Multiple arguments can be separated by spaces normally, but values with whitespaces will be interpreted as multiple arguments (instead of a single value), even if the value is escaped.
-   See `curlOptsList` for a way to pass values with whitespaces in them.
- 
--  _Default value:_ `""`.
-+  *Default value:* `""`.
- 
--`curlOptsList` (List of String; _optional_)
-+`curlOptsList` (List of String; *optional*)
- : If specified, each element of this list will be passed as an argument to the invocation of {manpage}`curl(1)` when downloading the URL(s) given to `fetchurl`.
-   This allows passing values that contain spaces, with no escaping needed.
- 
--  _Default value:_ `[]`.
-+  *Default value:* `[]`.
- 
--`showURLs` (Boolean; _optional_)
-+`showURLs` (Boolean; *optional*)
- : If set to `true`, this will stop `fetchurl` from downloading anything at all.
-   Instead, it will output a list of all the URLs it would've used to download the content (after resolving `mirror://` URLs, for example).
-   This is useful for debugging.
- 
--  _Default value:_ `false`.
-+  *Default value:* `false`.
- 
--`meta` (Attribute Set; _optional_)
-+`meta` (Attribute Set; *optional*)
- : Specifies any [meta-attributes](#chap-meta) for the derivation returned by `fetchurl`.
- 
--  _Default value:_ `{}`.
-+  *Default value:* `{}`.
- 
--`passthru` (Attribute Set; _optional_)
-+`passthru` (Attribute Set; *optional*)
- : Specifies any extra [`passthru`](#chap-passthru) attributes for the derivation returned by `fetchurl`.
-   Note that `fetchurl` defines [`passthru` attributes of its own](#ssec-pkgs-fetchers-fetchurl-passthru-outputs).
-   Attributes specified in `passthru` can override the default attributes returned by `fetchurl`.
- 
--  _Default value:_ `{}`.
-+  *Default value:* `{}`.
- 
--`preferLocalBuild` (Boolean; _optional_)
-+`preferLocalBuild` (Boolean; *optional*)
- : This is the same attribute as [defined in the Nix manual](https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-preferLocalBuild).
-   It is `true` by default because making a remote machine download the content just duplicates network traffic (since the local machine might download the results from the derivation anyway), but this could be useful in cases where network access is restricted on local machines.
- 
--  _Default value:_ `true`.
-+  *Default value:* `true`.
- 
--`nativeBuildInputs` (List of Attribute Set; _optional_)
-+`nativeBuildInputs` (List of Attribute Set; *optional*)
- : Additional packages needed to download the content.
-   This is useful if you need extra packages for `postFetch` or `netrcPhase`, for example.
-   Has the same semantics as in [](#var-stdenv-nativeBuildInputs).
-   See [](#ex-fetchers-fetchurl-nixpkgs-version-postfetch) to understand how this can be used with `postFetch`.
- 
--  _Default value:_ `[]`.
-+  *Default value:* `[]`.
- 
- ### Passthru outputs {#ssec-pkgs-fetchers-fetchurl-passthru-outputs}
- 
-@@ -550,17 +550,17 @@ This can be extended by specifying additional attributes, see [](#ex-fetchers-fe
- 
- The attributes below are treated differently by `fetchzip` when compared to what `fetchurl` expects:
- 
--`name` (String; _optional_)
-+`name` (String; *optional*)
- : Works as defined in `fetchurl`, but has a different default value than `fetchurl`.
- 
--  _Default value:_ `"source"`.
-+  *Default value:* `"source"`.
- 
--`nativeBuildInputs` (List of Attribute Set; _optional_)
-+`nativeBuildInputs` (List of Attribute Set; *optional*)
- : Works as defined in `fetchurl`, but it is also augmented by `fetchzip` to include packages to deal with additional archives (such as `.zip`).
- 
--  _Default value:_ `[]`.
-+  *Default value:* `[]`.
- 
--`postFetch` (String; _optional_)
-+`postFetch` (String; *optional*)
- : Works as defined in `fetchurl`, but it is also augmented with the code needed to make `fetchzip` work.
- 
-   :::{.caution}
-@@ -568,9 +568,9 @@ The attributes below are treated differently by `fetchzip` when compared to what
-   Consult the implementation of `fetchzip` for anything more involved.
-   :::
- 
--  _Default value:_ `""`.
-+  *Default value:* `""`.
- 
--`stripRoot` (Boolean; _optional_)
-+`stripRoot` (Boolean; *optional*)
- : If `true`, the decompressed contents are moved one level up the directory tree.
- 
-   This is useful for archives that decompress into a single directory which commonly includes some values that change with time, such as version numbers.
-@@ -580,9 +580,9 @@ The attributes below are treated differently by `fetchzip` when compared to what
- 
-   This attribute is **not** passed through to `fetchurl`.
- 
--  _Default value:_ `true`.
-+  *Default value:* `true`.
- 
--`extension` (String or Null; _optional_)
-+`extension` (String or Null; *optional*)
- : If set, the archive downloaded by `fetchzip` will be renamed to a filename with the extension specified in this attribute.
- 
-   This is useful when making `fetchzip` support additional types of archives, because the implementation may use the extension of an archive to determine whether they can decompress it.
-@@ -590,17 +590,17 @@ The attributes below are treated differently by `fetchzip` when compared to what
- 
-   This attribute is **not** passed through to `fetchurl`.
- 
--  _Default value:_ `null`.
-+  *Default value:* `null`.
- 
--`recursiveHash` (Boolean; _optional_)
-+`recursiveHash` (Boolean; *optional*)
- : Works [as defined in `fetchurl`](#sec-pkgs-fetchers-fetchurl-inputs-recursiveHash), but its default value is different than for `fetchurl`.
- 
--  _Default value:_ `true`.
-+  *Default value:* `true`.
- 
--`downloadToTemp` (Boolean; _optional_)
-+`downloadToTemp` (Boolean; *optional*)
- : Works [as defined in `fetchurl`](#sec-pkgs-fetchers-fetchurl-inputs-downloadToTemp), but its default value is different than for `fetchurl`.
- 
--  _Default value:_ `true`.
-+  *Default value:* `true`.
- 
- `extraPostFetch` **DEPRECATED**
- : This attribute is deprecated.
-diff --git a/doc/build-helpers/images/binarycache.section.md b/doc/build-helpers/images/binarycache.section.md
-index 348b8c49a2a2..f42bcb491ecf 100644
---- a/doc/build-helpers/images/binarycache.section.md
-+++ b/doc/build-helpers/images/binarycache.section.md
-@@ -13,11 +13,11 @@ The transitive closure of these derivations' outputs will be copied into the cac
- 
- ## Optional arguments {#sec-pkgs-binary-cache-arguments}
- 
--`compression` (`"none"` or `"xz"` or `"zstd"`; _optional_)
-+`compression` (`"none"` or `"xz"` or `"zstd"`; *optional*)
- 
- : The compression algorithm to use.
- 
--  _Default value:_ `zstd`.
-+  *Default value:* `zstd`.
- 
- ::: {.note}
- This function is meant for advanced use cases.
+@@ -1064,7 +1064,9 @@ requireFile {
+   hash = "sha256-lL00+F7jjT71nlKJ7HRQuUQ7kkxVYlZh//5msD8sjeI=";
+ }
+ ```
++
+ results in this error message:
++
+ ```
+ ***
+ Unfortunately, we cannot download file jdk-11.0.10_linux-x64_bin.tar.gz automatically.
 diff --git a/doc/build-helpers/images/dockertools.section.md b/doc/build-helpers/images/dockertools.section.md
-index 851a98fe8806..e470fab322e7 100644
+index e470fab322e7..17ed0c5d231e 100644
 --- a/doc/build-helpers/images/dockertools.section.md
 +++ b/doc/build-helpers/images/dockertools.section.md
-@@ -33,14 +33,14 @@ Similarly, if you encounter errors similar to `Error_Protocol ("certificate has
- 
- : The name of the generated image.
- 
--`tag` (String or Null; _optional_)
-+`tag` (String or Null; *optional*)
- 
- : Tag of the generated image.
-   If `null`, the hash of the nix derivation will be used as the tag.
- 
--  _Default value:_ `null`.
-+  *Default value:* `null`.
- 
--`fromImage` (Path or Null; _optional_)
-+`fromImage` (Path or Null; *optional*)
- 
- : The repository tarball of an image to be used as the base for the generated image.
-   It must be a valid Docker image, such as one exported by `docker image save`, or another image built with the `dockerTools` utility functions.
-@@ -54,9 +54,9 @@ Similarly, if you encounter errors similar to `Error_Protocol ("certificate has
-   Only **Env** configuration is inherited from the base image.
-   :::
- 
--  _Default value:_ `null`.
-+  *Default value:* `null`.
- 
--`fromImageName` (String or Null; _optional_)
-+`fromImageName` (String or Null; *optional*)
- 
- : Used to specify the image within the repository tarball in case it contains multiple images.
-   A value of `null` means that `buildImage` will use the first image available in the repository.
-@@ -66,9 +66,9 @@ Similarly, if you encounter errors similar to `Error_Protocol ("certificate has
-   Using only `fromImageName` without `fromImageTag` will make `buildImage` use the first image available in the repository.
-   :::
- 
--  _Default value:_ `null`.
-+  *Default value:* `null`.
- 
--`fromImageTag` (String or Null; _optional_)
-+`fromImageTag` (String or Null; *optional*)
- 
- : Used to specify the image within the repository tarball in case it contains multiple images.
-   A value of `null` means that `buildImage` will use the first image available in the repository.
-@@ -78,25 +78,25 @@ Similarly, if you encounter errors similar to `Error_Protocol ("certificate has
-   Using only `fromImageTag` without `fromImageName` will make `buildImage` use the first image available in the repository.
-   :::
- 
--  _Default value:_ `null`.
-+  *Default value:* `null`.
- 
--`copyToRoot` (Path, List of Paths, or Null; _optional_)
-+`copyToRoot` (Path, List of Paths, or Null; *optional*)
- 
- : Files to add to the generated image.
-   Anything that coerces to a path (e.g. a derivation) can also be used.
-   This can be seen as an equivalent of `ADD contents/ /` in a `Dockerfile`.
- 
--  _Default value:_ `null`.
-+  *Default value:* `null`.
- 
--`keepContentsDirlinks` (Boolean; _optional_)
-+`keepContentsDirlinks` (Boolean; *optional*)
- 
- : When adding files to the generated image (as specified by `copyToRoot`), this attribute controls whether to preserve symlinks to directories.
-   If `false`, the symlinks will be transformed into directories.
-   This behaves the same as `rsync -k` when `keepContentsDirlinks` is `false`, and the same as `rsync -K` when `keepContentsDirlinks` is `true`.
- 
--  _Default value:_ `false`.
-+  *Default value:* `false`.
- 
--`runAsRoot` (String or Null; _optional_)
-+`runAsRoot` (String or Null; *optional*)
- 
- : A bash script that will run as root inside a VM that contains the existing layers of the base image and the new generated layer (including the files from `copyToRoot`).
-   The script will be run with a working directory of `/`.
-@@ -116,9 +116,9 @@ Similarly, if you encounter errors similar to `Error_Protocol ("certificate has
-   Copying their dependencies into the generated image is a step that happens after `runAsRoot` finishes running.
-   :::
- 
--  _Default value:_ `null`.
-+  *Default value:* `null`.
- 
--`extraCommands` (String; _optional_)
-+`extraCommands` (String; *optional*)
- 
- : A bash script that will run before the layer created by `buildImage` is finalised.
-   The script will be run on some (opaque) working directory which will become `/` once the layer is created.
-@@ -127,39 +127,39 @@ Similarly, if you encounter errors similar to `Error_Protocol ("certificate has
- 
-   See [](#ex-dockerTools-buildImage-extraCommands) for how to work with this attribute, and subtle differences compared to `runAsRoot`.
- 
--  _Default value:_ `""`.
-+  *Default value:* `""`.
- 
--`config` (Attribute Set or Null; _optional_)
-+`config` (Attribute Set or Null; *optional*)
- 
- : Used to specify the configuration of the containers that will be started off the generated image.
-   Must be an attribute set, with each attribute as listed in the [Docker Image Specification v1.3.1](https://github.com/moby/docker-image-spec/blob/v1.3.1/spec.md#image-json-field-descriptions).
- 
--  _Default value:_ `null`.
-+  *Default value:* `null`.
- 
--`architecture` (String; _optional_)
-+`architecture` (String; *optional*)
- 
- : Used to specify the image architecture.
-   This is useful for multi-architecture builds that don't need cross compiling.
-   If specified, its value should follow the [OCI Image Configuration Specification](https://github.com/opencontainers/image-spec/blob/v1.1.1/config.md#properties), which should still be compatible with Docker.
-   According to the linked specification, all possible values for `$GOARCH` in [the Go docs](https://go.dev/doc/install/source#environment) should be valid, but will commonly be one of `386`, `amd64`, `arm`, or `arm64`.
- 
--  _Default value:_ the same value from `pkgs.go.GOARCH`.
-+  *Default value:* the same value from `pkgs.go.GOARCH`.
- 
--`diskSize` (Number; _optional_)
-+`diskSize` (Number; *optional*)
- 
- : Controls the disk size in MiB (1024x1024 bytes) of the VM used to run the script specified in `runAsRoot`.
-   This attribute is ignored if `runAsRoot` is `null`.
- 
--  _Default value:_ 1024.
-+  *Default value:* 1024.
- 
--`buildVMMemorySize` (Number; _optional_)
-+`buildVMMemorySize` (Number; *optional*)
- 
- : Controls the amount of memory in MiB (1024x1024 bytes) provisioned for the VM used to run the script specified in `runAsRoot`.
-   This attribute is ignored if `runAsRoot` is `null`.
- 
--  _Default value:_ 512.
-+  *Default value:* 512.
- 
--`created` (String; _optional_)
-+`created` (String; *optional*)
- 
- : Specifies the time of creation of the generated image.
-   This should be either a date and time formatted according to [ISO-8601](https://en.wikipedia.org/wiki/ISO_8601) or `"now"`, in which case `buildImage` will use the current date.
-@@ -170,28 +170,28 @@ Similarly, if you encounter errors similar to `Error_Protocol ("certificate has
-   Using `"now"` means that the generated image will not be reproducible anymore (because the date will always change whenever it's built).
-   :::
- 
--  _Default value:_ `"1970-01-01T00:00:01Z"`.
-+  *Default value:* `"1970-01-01T00:00:01Z"`.
- 
--`uid` (Number; _optional_)
-+`uid` (Number; *optional*)
- 
- : The uid of the user that will own the files packed in the new layer built by `buildImage`.
- 
--  _Default value:_ 0.
-+  *Default value:* 0.
- 
--`gid` (Number; _optional_)
-+`gid` (Number; *optional*)
- 
- : The gid of the group that will own the files packed in the new layer built by `buildImage`.
- 
--  _Default value:_ 0.
-+  *Default value:* 0.
- 
--`compressor` (String; _optional_)
-+`compressor` (String; *optional*)
- 
- : Selects the algorithm used to compress the image.
- 
--  _Default value:_ `"gz"`.\
--  _Possible values:_ `"none"`, `"gz"`, `"zstd"`.
-+  *Default value:* `"gz"`.\
-+  *Possible values:* `"none"`, `"gz"`, `"zstd"`.
- 
--`includeNixDB` (Boolean; _optional_)
-+`includeNixDB` (Boolean; *optional*)
- 
- : Populate the nix database in the image with the dependencies of `copyToRoot`.
-   The main purpose is to be able to use nix commands in the container.
-@@ -203,7 +203,7 @@ Similarly, if you encounter errors similar to `Error_Protocol ("certificate has
-   This also neglects to register the store paths that are pulled into the image as a dependency of one of the other values, but aren't a dependency of `copyToRoot`.
-   :::
- 
--  _Default value:_ `false`.
-+  *Default value:* `false`.
- 
- `meta` (Attribute Set)
- 
-@@ -490,14 +490,14 @@ This allows the function to produce reproducible images.
- 
- : The name of the generated image.
- 
--`tag` (String or Null; _optional_)
-+`tag` (String or Null; *optional*)
- 
- : Tag of the generated image.
-   If `null`, the hash of the nix derivation will be used as the tag.
- 
--  _Default value:_ `null`.
-+  *Default value:* `null`.
- 
--`fromImage`(Path or Null; _optional_)
-+`fromImage`(Path or Null; *optional*)
- 
- : The repository tarball of an image to be used as the base for the generated image.
-   It must be a valid Docker image, such as one exported by `docker image save`, or another image built with the `dockerTools` utility functions.
-@@ -506,9 +506,9 @@ This allows the function to produce reproducible images.
- 
-   If specified, the created layers will be appended to the layers defined in the base image.
- 
--  _Default value:_ `null`.
-+  *Default value:* `null`.
- 
--`contents` (Path or List of Paths; _optional_) []{#dockerTools-buildLayeredImage-arg-contents}
-+`contents` (Path or List of Paths; *optional*) []{#dockerTools-buildLayeredImage-arg-contents}
- 
- : Directories whose contents will be added to the generated image.
-   Things that coerce to paths (e.g. a derivation) can also be used.
-@@ -518,9 +518,9 @@ This allows the function to produce reproducible images.
-   They will be added as links to the actual files (e.g., links to the store paths).
-   The actual files will be added in previous layers.
- 
--  _Default value:_ `[]`
-+  *Default value:* `[]`
- 
--`config` (Attribute Set or Null; _optional_) []{#dockerTools-buildLayeredImage-arg-config}
-+`config` (Attribute Set or Null; *optional*) []{#dockerTools-buildLayeredImage-arg-config}
- 
- : Used to specify the configuration of the containers that will be started off the generated image.
-   Must be an attribute set, with each attribute as listed in the [Docker Image Specification v1.3.0](https://github.com/moby/moby/blob/46f7ab808b9504d735d600e259ca0723f76fb164/image/spec/spec.md#image-json-field-descriptions).
-@@ -528,18 +528,18 @@ This allows the function to produce reproducible images.
-   If any packages are used directly in `config`, they will be automatically included in the generated image.
-   See [](#ex-dockerTools-streamLayeredImage-configclosure) for an example.
- 
--  _Default value:_ `null`.
-+  *Default value:* `null`.
- 
--`architecture` (String; _optional_)
-+`architecture` (String; *optional*)
- 
- : Used to specify the image architecture.
-   This is useful for multi-architecture builds that don't need cross compiling.
-   If specified, its value should follow the [OCI Image Configuration Specification](https://github.com/opencontainers/image-spec/blob/main/config.md#properties), which should still be compatible with Docker.
-   According to the linked specification, all possible values for `$GOARCH` in [the Go docs](https://go.dev/doc/install/source#environment) should be valid, but will commonly be one of `386`, `amd64`, `arm`, or `arm64`.
- 
--  _Default value:_ the same value from `pkgs.go.GOARCH`.
-+  *Default value:* the same value from `pkgs.go.GOARCH`.
- 
--`created` (String; _optional_)
-+`created` (String; *optional*)
- 
- : Specifies the time of creation of the generated image.
-   This date will be used for the image metadata.
-@@ -549,9 +549,9 @@ This allows the function to produce reproducible images.
-   Using `"now"` means that the generated image will not be reproducible anymore (because the date will always change whenever it's built).
-   :::
- 
--  _Default value:_ `"1970-01-01T00:00:01Z"`.
-+  *Default value:* `"1970-01-01T00:00:01Z"`.
- 
--`mtime` (String; _optional_)
-+`mtime` (String; *optional*)
- 
- : Specifies the time used for the modification timestamp of files within the layers of the generated image.
-   This should be either a date and time formatted according to [ISO-8601](https://en.wikipedia.org/wiki/ISO_8601) or `"now"`, in which case the current date will be used.
-@@ -561,19 +561,19 @@ This allows the function to produce reproducible images.
-   Using `"now"` also means that the generated image will not be reproducible anymore (because the date will always change whenever it's built).
-   :::
- 
--  _Default value:_ `"1970-01-01T00:00:01Z"`.
-+  *Default value:* `"1970-01-01T00:00:01Z"`.
- 
--`uid` (Number; _optional_) []{#dockerTools-buildLayeredImage-arg-uid}
--`gid` (Number; _optional_) []{#dockerTools-buildLayeredImage-arg-gid}
--`uname` (String; _optional_) []{#dockerTools-buildLayeredImage-arg-uname}
--`gname` (String; _optional_) []{#dockerTools-buildLayeredImage-arg-gname}
-+`uid` (Number; *optional*) []{#dockerTools-buildLayeredImage-arg-uid}
-+`gid` (Number; *optional*) []{#dockerTools-buildLayeredImage-arg-gid}
-+`uname` (String; *optional*) []{#dockerTools-buildLayeredImage-arg-uname}
-+`gname` (String; *optional*) []{#dockerTools-buildLayeredImage-arg-gname}
- 
- : Credentials for Nix store ownership.
-   Can be overridden to, e.g., `1000` / `1000` / `"user"` / `"user"` to enable building a container where Nix can be used as an unprivileged user in single-user mode.
- 
--  _Default value:_ `0` / `0` / `"root"` / `"root"`
-+  *Default value:* `0` / `0` / `"root"` / `"root"`
- 
--`maxLayers` (Number; _optional_) []{#dockerTools-buildLayeredImage-arg-maxLayers}
-+`maxLayers` (Number; *optional*) []{#dockerTools-buildLayeredImage-arg-maxLayers}
- 
- : The maximum number of layers that will be used by the generated image.
-   If a `fromImage` was specified, the number of layers used by `fromImage` will be subtracted from `maxLayers` to ensure that the image generated will have at most `maxLayers`.
-@@ -583,16 +583,16 @@ This allows the function to produce reproducible images.
-   For Docker, see [this issue on GitHub](https://github.com/docker/docs/issues/8230).
-   :::
- 
--  _Default value:_ 100.
-+  *Default value:* 100.
- 
--`extraCommands` (String; _optional_)
-+`extraCommands` (String; *optional*)
- 
- : A bash script that will run in the context of the layer created with the contents specified by `contents`.
-   At the moment this script runs, only the contents directly specified by `contents` will be available as links.
- 
--  _Default value:_ `""`.
-+  *Default value:* `""`.
- 
--`fakeRootCommands` (String; _optional_)
-+`fakeRootCommands` (String; *optional*)
- 
- : A bash script that will run in the context of the layer created with the contents specified by `contents`.
-   During the process to generate that layer, the script in `extraCommands` will be run first, if specified.
-@@ -607,9 +607,9 @@ This allows the function to produce reproducible images.
-   Due to how fakeroot works, static binaries cannot perform privileged file operations in `fakeRootCommands`, unless `enableFakechroot` is set to `true`.
-   :::
- 
--  _Default value:_ `""`.
-+  *Default value:* `""`.
- 
--`enableFakechroot` (Boolean; _optional_)
-+`enableFakechroot` (Boolean; *optional*)
- 
- : By default, the script specified in `fakeRootCommands` only runs inside a fakeroot environment.
-   If `enableFakechroot` is `true`, a more complete chroot environment will be created using [`proot`](https://proot-me.github.io/) before running the script in `fakeRootCommands`.
-@@ -617,9 +617,9 @@ This allows the function to produce reproducible images.
-   This allows scripts that perform installation in `/` to work as expected.
-   This can be seen as an equivalent of `RUN ...` in a `Dockerfile`.
- 
--  _Default value:_ `false`
-+  *Default value:* `false`
- 
--`includeStorePaths` (Boolean; _optional_)
-+`includeStorePaths` (Boolean; *optional*)
- 
- : The files specified in `contents` are put into layers in the generated image.
-   If `includeStorePaths` is `false`, the actual files will not be included in the generated image, and only links to them will be added instead.
-@@ -628,9 +628,9 @@ This allows the function to produce reproducible images.
- 
-   See [](#ex-dockerTools-streamLayeredImage-exploringlayers) to understand the impact of setting `includeStorePaths` to `false`.
- 
--  _Default value:_ `true`
-+  *Default value:* `true`
- 
--`includeNixDB` (Boolean; _optional_)
-+`includeNixDB` (Boolean; *optional*)
- 
- : Populate the nix database in the image with the dependencies of `copyToRoot`.
-   The main purpose is to be able to use nix commands in the container.
-@@ -642,18 +642,18 @@ This allows the function to produce reproducible images.
-   This also neglects to register the store paths that are pulled into the image as a dependency of one of the other values, but aren't a dependency of `copyToRoot`.
-   :::
- 
--  _Default value:_ `false`.
-+  *Default value:* `false`.
- 
- `meta` (Attribute Set)
- 
- : The `meta` attribute of the resulting derivation, as in `stdenv.mkDerivation`.
-   Accepts `description`, `maintainers` and any other `meta` attributes.
- 
--`passthru` (Attribute Set; _optional_)
-+`passthru` (Attribute Set; *optional*)
- 
- : Use this to pass any attributes as [`passthru`](#chap-passthru) for the resulting derivation.
- 
--  _Default value:_ `{}`
-+  *Default value:* `{}`
- 
- ### Passthru outputs {#ssec-pkgs-dockerTools-streamLayeredImage-passthru-outputs}
- 
-@@ -858,49 +858,49 @@ See [](#ex-dockerTools-pullImage-nixprefetchdocker) for a tool that can help gat
-   Internally, this is passed to the [`outputHash`](https://nixos.org/manual/nix/stable/language/advanced-attributes#adv-attr-outputHash) attribute of the resulting derivation.
-   This is needed to provide a guarantee to Nix that the contents of the image haven't changed, because Nix doesn't support the value in `imageDigest`.
- 
--`finalImageName` (String; _optional_)
-+`finalImageName` (String; *optional*)
- 
- : Specifies the name that will be used for the image after it has been downloaded.
-   This only applies after the image is downloaded, and is not used to identify the image to be downloaded in the registry.
-   Use `imageName` for that instead.
- 
--  _Default value:_ the same value specified in `imageName`.
-+  *Default value:* the same value specified in `imageName`.
- 
--`finalImageTag` (String; _optional_)
-+`finalImageTag` (String; *optional*)
- 
- : Specifies the tag that will be used for the image after it has been downloaded.
-   This only applies after the image is downloaded, and is not used to identify the image to be downloaded in the registry.
- 
--  _Default value:_ `"latest"`.
-+  *Default value:* `"latest"`.
- 
--`os` (String; _optional_)
-+`os` (String; *optional*)
- 
- : Specifies the operating system of the image to pull.
-   If specified, its value should follow the [OCI Image Configuration Specification](https://github.com/opencontainers/image-spec/blob/main/config.md#properties), which should still be compatible with Docker.
-   According to the linked specification, all possible values for `$GOOS` in [the Go docs](https://go.dev/doc/install/source#environment) should be valid, but will commonly be one of `darwin` or `linux`.
- 
--  _Default value:_ `"linux"`.
-+  *Default value:* `"linux"`.
- 
--`arch` (String; _optional_)
-+`arch` (String; *optional*)
- 
- : Specifies the architecture of the image to pull.
-   If specified, its value should follow the [OCI Image Configuration Specification](https://github.com/opencontainers/image-spec/blob/main/config.md#properties), which should still be compatible with Docker.
-   According to the linked specification, all possible values for `$GOARCH` in [the Go docs](https://go.dev/doc/install/source#environment) should be valid, but will commonly be one of `386`, `amd64`, `arm`, or `arm64`.
- 
--  _Default value:_ the same value from `pkgs.go.GOARCH`.
-+  *Default value:* the same value from `pkgs.go.GOARCH`.
- 
--`tlsVerify` (Boolean; _optional_)
-+`tlsVerify` (Boolean; *optional*)
- 
- : Used to enable or disable HTTPS and TLS certificate verification when communicating with the chosen Docker registry.
-   Setting this to `false` will make `pullImage` connect to the registry through HTTP.
- 
--  _Default value:_ `true`.
-+  *Default value:* `true`.
- 
--`name` (String; _optional_)
-+`name` (String; *optional*)
- 
- : The name used for the output in the Nix store path.
- 
--  _Default value:_ a value derived from `finalImageName` and `finalImageTag`, with some symbols replaced.
-+  *Default value:* a value derived from `finalImageName` and `finalImageTag`, with some symbols replaced.
-   It is recommended to treat the default as an opaque value.
- 
- ### Examples {#ssec-pkgs-dockerTools-pullImage-examples}
-@@ -1002,7 +1002,7 @@ Because of this, using this function requires the `kvm` device to be available,
- 
-   See [](#ex-dockerTools-exportImage-naming) and [](#ex-dockerTools-exportImage-fromImagePath) to understand the connection between `fromImage`, `name`, and the name used for the output of `exportImage`.
- 
--`fromImageName` (String or Null; _optional_)
-+`fromImageName` (String or Null; *optional*)
- 
- : Used to specify the image within the repository tarball in case it contains multiple images.
-   A value of `null` means that `exportImage` will use the first image available in the repository.
-@@ -1012,9 +1012,9 @@ Because of this, using this function requires the `kvm` device to be available,
-   Using only `fromImageName` without `fromImageTag` will make `exportImage` use the first image available in the repository.
-   :::
- 
--  _Default value:_ `null`.
-+  *Default value:* `null`.
- 
--`fromImageTag` (String or Null; _optional_)
-+`fromImageTag` (String or Null; *optional*)
- 
- : Used to specify the image within the repository tarball in case it contains multiple images.
-   A value of `null` means that `exportImage` will use the first image available in the repository.
-@@ -1024,19 +1024,19 @@ Because of this, using this function requires the `kvm` device to be available,
-   Using only `fromImageTag` without `fromImageName` will make `exportImage` use the first image available in the repository.
-   :::
- 
--  _Default value:_ `null`.
-+  *Default value:* `null`.
- 
--`diskSize` (Number; _optional_)
-+`diskSize` (Number; *optional*)
- 
- : Controls the disk size (in megabytes) of the VM used to unpack the image.
- 
--  _Default value:_ 1024.
-+  *Default value:* 1024.
- 
--`name` (String; _optional_)
-+`name` (String; *optional*)
- 
- : The name used for the output in the Nix store path.
- 
--  _Default value:_ the value of `fromImage.name`.
-+  *Default value:* the value of `fromImage.name`.
- 
- ### Examples {#ssec-pkgs-dockerTools-exportImage-examples}
- 
-@@ -1467,62 +1467,62 @@ The environment in the image doesn't match `nix-shell` or `nix-build` exactly, a
-   Similarly, you can extend the image initialization script by extending `shellHook`.
-   [](#ex-dockerTools-streamNixShellImage-addingShellHook) shows how to do that.
- 
--`name` (String; _optional_)
-+`name` (String; *optional*)
- 
- : The name of the generated image.
- 
--  _Default value:_ the value of `drv.name + "-env"`.
-+  *Default value:* the value of `drv.name + "-env"`.
- 
--`tag` (String or Null; _optional_)
-+`tag` (String or Null; *optional*)
- 
- : Tag of the generated image.
-   If `null`, the hash of the nix derivation that builds the Docker image will be used as the tag.
- 
--  _Default value:_ `null`.
-+  *Default value:* `null`.
- 
--`uid` (Number; _optional_)
-+`uid` (Number; *optional*)
- 
- : The user ID to run the container as.
-   This can be seen as a `nixbld` build user.
- 
--  _Default value:_ 1000.
-+  *Default value:* 1000.
- 
--`gid` (Number; _optional_)
-+`gid` (Number; *optional*)
- 
- : The group ID to run the container as.
-   This can be seen as a `nixbld` build group.
- 
--  _Default value:_ 1000.
-+  *Default value:* 1000.
- 
--`homeDirectory` (String; _optional_)
-+`homeDirectory` (String; *optional*)
- 
- : The home directory of the user the container is running as.
- 
--  _Default value:_ `/build`.
-+  *Default value:* `/build`.
- 
--`shell` (String; _optional_)
-+`shell` (String; *optional*)
- 
- : The path to the `bash` binary to use as the shell.
-   This shell is started when running the image.
-   This can be seen as an equivalent of the `NIX_BUILD_SHELL` [environment variable](https://nixos.org/manual/nix/stable/command-ref/nix-shell.html#environment-variables) for {manpage}`nix-shell(1)`.
- 
--  _Default value:_ the `bash` binary from the `bash` package.
-+  *Default value:* the `bash` binary from the `bash` package.
- 
--`command` (String or Null; _optional_)
-+`command` (String or Null; *optional*)
- 
- : If specified, this command will be run in the environment of the derivation in an interactive shell.
-   A call to `exit` will be added after the command if it is specified, so the shell will exit after it's finished running.
-   This can be seen as an equivalent of the `--command` option in {manpage}`nix-shell(1)`.
- 
--  _Default value:_ `null`.
-+  *Default value:* `null`.
- 
--`run` (String or Null; _optional_)
-+`run` (String or Null; *optional*)
- 
- : Similar to the `command` attribute, but runs the command in a non-interactive shell instead.
-   A call to `exit` will be added after the command if it is specified, so the shell will exit after it's finished running.
-   This can be seen as an equivalent of the `--run` option in {manpage}`nix-shell(1)`.
- 
--  _Default value:_ `null`.
-+  *Default value:* `null`.
- 
- ### Examples {#ssec-pkgs-dockerTools-streamNixShellImage-examples}
- 
+@@ -968,6 +968,7 @@ It is important to supply the `--arch` and `--os` arguments to `nix-prefetch-doc
+ By default, `nix-prefetch-docker` will set `os` to `linux` and `arch` to `amd64`.
+ 
+ Run `nix-prefetch-docker --help` for a list of all supported arguments:
++
+ ```shell
+ $ nix run nixpkgs#nix-prefetch-docker -- --help
+ (output removed for clarity)
 diff --git a/doc/build-helpers/images/makediskimage.section.md b/doc/build-helpers/images/makediskimage.section.md
-index f87c8db3734a..44f022c2f992 100644
+index 44f022c2f992..a81b4a10ab57 100644
 --- a/doc/build-helpers/images/makediskimage.section.md
 +++ b/doc/build-helpers/images/makediskimage.section.md
-@@ -1,6 +1,6 @@
- # `<nixpkgs/nixos/lib/make-disk-image.nix>` {#sec-make-disk-image}
- 
--`<nixpkgs/nixos/lib/make-disk-image.nix>` is a function to create _disk images_ in multiple formats: raw, QCOW2 (QEMU), QCOW2-Compressed (compressed version), VDI (VirtualBox), VPC (VirtualPC).
-+`<nixpkgs/nixos/lib/make-disk-image.nix>` is a function to create *disk images* in multiple formats: raw, QCOW2 (QEMU), QCOW2-Compressed (compressed version), VDI (VirtualBox), VPC (VirtualPC).
- 
- This function can create images in two ways:
- 
-diff --git a/doc/build-helpers/images/ocitools.section.md b/doc/build-helpers/images/ocitools.section.md
-index 0ed33cad3ac9..eea09267b00a 100644
---- a/doc/build-helpers/images/ocitools.section.md
-+++ b/doc/build-helpers/images/ocitools.section.md
-@@ -32,7 +32,7 @@ Note that no user namespace is created, which means that you won't be able to ru
- : Specifies a set of arguments to run inside the container.
-   Any packages referenced by `args` will be made available inside the container.
- 
--`mounts` (Attribute Set; _optional_)
-+`mounts` (Attribute Set; *optional*)
- 
- : Would specify additional mounts that the runtime must make available to the container.
- 
-@@ -44,13 +44,13 @@ Note that no user namespace is created, which means that you won't be able to ru
-   `buildContainer` includes a minimal set of necessary filesystems to be mounted into the container, and this set can't be changed with the `mounts` attribute.
-   :::
- 
--  _Default value:_ `{}`.
-+  *Default value:* `{}`.
- 
--`readonly` (Boolean; _optional_)
-+`readonly` (Boolean; *optional*)
- 
- : If `true`, sets the container's root filesystem as read-only.
- 
--  _Default value:_ `false`.
-+  *Default value:* `false`.
- 
- `os` **DEPRECATED**
- 
-@@ -58,7 +58,7 @@ Note that no user namespace is created, which means that you won't be able to ru
-   If specified, its value should follow the [OCI Image Configuration Specification](https://github.com/opencontainers/image-spec/blob/main/config.md#properties).
-   According to the linked specification, all possible values for `$GOOS` in [the Go docs](https://go.dev/doc/install/source#environment) should be valid, but will commonly be one of `darwin` or `linux`.
- 
--  _Default value:_ `"linux"`.
-+  *Default value:* `"linux"`.
- 
- `arch` **DEPRECATED**
- 
-@@ -66,7 +66,7 @@ Note that no user namespace is created, which means that you won't be able to ru
-   If specified, its value should follow the [OCI Image Configuration Specification](https://github.com/opencontainers/image-spec/blob/main/config.md#properties).
-   According to the linked specification, all possible values for `$GOARCH` in [the Go docs](https://go.dev/doc/install/source#environment) should be valid, but will commonly be one of `386`, `amd64`, `arm`, or `arm64`.
- 
--  _Default value:_ `x86_64`.
-+  *Default value:* `x86_64`.
- 
- ### Examples {#ssec-pkgs-ociTools-buildContainer-examples}
- 
-diff --git a/doc/build-helpers/images/portableservice.section.md b/doc/build-helpers/images/portableservice.section.md
-index 276950af4b82..439e53808f81 100644
---- a/doc/build-helpers/images/portableservice.section.md
-+++ b/doc/build-helpers/images/portableservice.section.md
-@@ -31,21 +31,21 @@ See [](#ex-portableService-hello) to understand how to use the output of `portab
-   Each derivation must produce a single file, and must have a name that starts with the value of `pname` and ends with the suffix of the unit type (e.g. ".service", ".socket", ".timer", and so on).
-   See [](#ex-portableService-hello) to better understand this naming constraint.
- 
--`description` (String or Null; _optional_)
-+`description` (String or Null; *optional*)
- 
- : If specified, the value is added as `PORTABLE_PRETTY_NAME` to the `/etc/os-release` file in the generated image.
-   This could be used to provide more information to anyone inspecting the image.
- 
--  _Default value:_ `null`.
-+  *Default value:* `null`.
- 
--`homepage` (String or Null; _optional_)
-+`homepage` (String or Null; *optional*)
- 
- : If specified, the value is added as `HOME_URL` to the `/etc/os-release` file in the generated image.
-   This could be used to provide more information to anyone inspecting the image.
- 
--  _Default value:_ `null`.
-+  *Default value:* `null`.
- 
--`symlinks` (List of Attribute Set; _optional_)
-+`symlinks` (List of Attribute Set; *optional*)
- 
- : A list of attribute sets in the format `{object, symlink}`.
-   For each item in the list, `portableService` will create a symlink in the path specified by `symlink` (relative to the root of the image) that points to `object`.
-@@ -55,32 +55,32 @@ See [](#ex-portableService-hello) to understand how to use the output of `portab
-   This can be used to create symlinks for applications that assume some files to exist globally (`/etc/ssl` or `/bin/bash`, for example).
-   See [](#ex-portableService-symlinks) to understand how to do that.
- 
--  _Default value:_ `[]`.
-+  *Default value:* `[]`.
- 
--`contents` (List of Attribute Set; _optional_)
-+`contents` (List of Attribute Set; *optional*)
- 
- : A list of additional derivations to be included as-is in the image.
-   These derivations will be included directly in a `/nix/store` directory inside the image.
- 
--  _Default value:_ `[]`.
-+  *Default value:* `[]`.
- 
--`squashfsTools` (Attribute Set; _optional_)
-+`squashfsTools` (Attribute Set; *optional*)
- 
- : Allows you to override the package that provides {manpage}`mksquashfs(1)`, which is used internally by `portableService`.
- 
--  _Default value:_ `pkgs.squashfs-tools`.
-+  *Default value:* `pkgs.squashfs-tools`.
- 
--`squash-compression` (String; _optional_)
-+`squash-compression` (String; *optional*)
- 
- : Passed as the compression option to {manpage}`mksquashfs(1)`, which is used internally by `portableService`.
- 
--  _Default value:_ `"xz -Xdict-size 100%"`.
-+  *Default value:* `"xz -Xdict-size 100%"`.
- 
--`squash-block-size` (String; _optional_)
-+`squash-block-size` (String; *optional*)
- 
- : Passed as the block size option to {manpage}`mksquashfs(1)`, which is used internally by `portableService`.
- 
--  _Default value:_ `"1M"`.
-+  *Default value:* `"1M"`.
- 
- ## Examples {#ssec-pkgs-portableService-examples}
- 
-diff --git a/doc/build-helpers/special/fakenss.section.md b/doc/build-helpers/special/fakenss.section.md
-index 7b1b6f2576f2..ddd290855fa0 100644
---- a/doc/build-helpers/special/fakenss.section.md
-+++ b/doc/build-helpers/special/fakenss.section.md
-@@ -16,7 +16,7 @@ If you need that to be available, see [`dockerTools.binSh`](#sssec-pkgs-dockerTo
- `fakeNss` is made available in Nixpkgs as a package rather than a function, but it has two attributes that can be overridden and might be useful in particular cases.
- For more details on how overriding works, see [](#ex-fakeNss-overriding) and [](#sec-pkg-override).
- 
--`extraPasswdLines` (List of Strings; _optional_)
-+`extraPasswdLines` (List of Strings; *optional*)
- 
- : A list of lines that will be added to `/etc/passwd`.
-   Useful if extra users need to exist in the output of `fakeNss`.
-@@ -25,9 +25,9 @@ For more details on how overriding works, see [](#ex-fakeNss-overriding) and [](
- 
-   Lines specified here must follow the format in {manpage}`passwd(5)`.
- 
--  _Default value:_ `[]`.
-+  *Default value:* `[]`.
- 
--`extraGroupLines` (List of Strings; _optional_)
-+`extraGroupLines` (List of Strings; *optional*)
- 
- : A list of lines that will be added to `/etc/group`.
-   Useful if extra groups need to exist in the output of `fakeNss`.
-@@ -36,7 +36,7 @@ For more details on how overriding works, see [](#ex-fakeNss-overriding) and [](
- 
-   Lines specified here must follow the format in {manpage}`group(5)`.
- 
--  _Default value:_ `[]`.
-+  *Default value:* `[]`.
- 
- ## Examples {#sec-fakeNss-examples}
- 
-diff --git a/doc/build-helpers/special/mkprotonbinderivation.section.md b/doc/build-helpers/special/mkprotonbinderivation.section.md
-index 881513652367..beeb42622d48 100644
---- a/doc/build-helpers/special/mkprotonbinderivation.section.md
-+++ b/doc/build-helpers/special/mkprotonbinderivation.section.md
-@@ -12,7 +12,7 @@ Without the patch, Wine skips `wine.inf` on upgrades, because every file in the
- 
- ## Inputs {#sec-pkgs-mkProtonBinDerivation-inputs}
- 
--`variants` (Attribute set; _required_)
-+`variants` (Attribute set; *required*)
- 
- : The release for each supported system, as an attribute set mapping a system to `{ src; toolName; }`:
- 
-@@ -24,21 +24,21 @@ Without the patch, Wine skips `wine.inf` on upgrades, because every file in the
- 
-   `meta.platforms` defaults to the systems listed in `variants`.
- 
--`steamDisplayName` (String; _optional_)
-+`steamDisplayName` (String; *optional*)
- 
- : The name shown in Steam.
-   Can be changed with `overrideAttrs`, which is useful to install several versions of a tool side by side.
- 
--  _Default value:_ `pname`.
-+  *Default value:* `pname`.
- 
--`userSettings` (Attribute set of strings; _optional_)
-+`userSettings` (Attribute set of strings; *optional*)
- 
- : Environment variables written to the tool's `user_settings.py`, which Proton applies to every game run with it.
-   Variables already set in the environment, for example in a game's launch options, take precedence.
-   Only has an effect on tools that ship a `proton` script.
-   Can be changed with `overrideAttrs`.
- 
--  _Default value:_ `{ }`, which writes no `user_settings.py`.
-+  *Default value:* `{ }`, which writes no `user_settings.py`.
- 
- ## Update script {#sec-pkgs-mkProtonBinDerivation-update-script}
- 
+@@ -54,6 +54,7 @@ A `deterministic` flag is available for best efforts determinism.
+ ## Usage {#sec-make-disk-image-usage}
+ 
+ To produce a Nix-store only image:
++
+ ```nix
+ let
+   pkgs = import <nixpkgs> { };
+@@ -80,6 +81,7 @@ Some arguments can be left out, they are shown explicitly for the sake of the ex
+ Building this derivation will provide a QCOW2 disk image containing only the Nix store and its registration information.
+ 
+ To produce a NixOS installation image disk with UEFI and bootloader installed:
++
+ ```nix
+ let
+   pkgs = import <nixpkgs> { };
+diff --git a/doc/build-helpers/special/checkpoint-build.section.md b/doc/build-helpers/special/checkpoint-build.section.md
+index 6e8eb72a23b2..4e3cf768d1a2 100644
+--- a/doc/build-helpers/special/checkpoint-build.section.md
++++ b/doc/build-helpers/special/checkpoint-build.section.md
+@@ -9,11 +9,13 @@ However, we can tell Nix explicitly what the previous build state was, by repres
+ This allows the passed build state to be used for an incremental build.
+ 
+ To change a normal derivation to a checkpoint-based build, these steps must be taken:
++
+   ```nix
+   {
+     checkpointArtifacts = (pkgs.checkpointBuildTools.prepareCheckpointBuild pkgs.virtualbox);
+   }
+   ```
++
+   ```nix
+   {
+     changedVBox = pkgs.virtualbox.overrideAttrs (old: {
+@@ -21,10 +23,12 @@ To change a normal derivation to a checkpoint-based build, these steps must be t
+     });
+   }
+   ```
++
+   - use `mkCheckpointBuild changedVBox checkpointArtifacts`
+   - enjoy shorter build times
+ 
+ ## Example {#sec-checkpoint-build-example}
++
+ ```nix
+ {
+   pkgs ? import <nixpkgs> { },
+diff --git a/doc/build-helpers/special/vm-tools.section.md b/doc/build-helpers/special/vm-tools.section.md
+index 8875992d08b6..43632ebc0cf5 100644
+--- a/doc/build-helpers/special/vm-tools.section.md
++++ b/doc/build-helpers/special/vm-tools.section.md
+@@ -30,11 +30,13 @@ If the build fails and Nix is run with the `-K/--keep-failed` option, a script `
+ ### Examples {#vm-tools-runInLinuxVM-examples}
+ 
+ Build the derivation hello inside a VM:
++
+ ```nix
+ { pkgs }: with pkgs; with vmTools; runInLinuxVM hello
+ ```
+ 
+ Build inside a VM with extra memory:
++
+ ```nix
+ { pkgs }:
+ with pkgs;
+@@ -47,6 +49,7 @@ runInLinuxVM (
+ ```
+ 
+ Use VM with a disk image (implicitly sets `diskImage`, see [`vmTools.createEmptyImage`](#vm-tools-createEmptyImage)):
++
+ ```nix
+ { pkgs }:
+ with pkgs;
+@@ -74,6 +77,7 @@ Takes a file, such as an ISO, and extracts its contents into the store.
+ ### Examples {#vm-tools-extractFs-examples}
+ 
+ Extract the contents of an ISO file:
++
+ ```nix
+ { pkgs }: with pkgs; with vmTools; extractFs { file = ./image.iso; }
+ ```
+@@ -93,11 +97,13 @@ Generate a script that can be used to run an interactive session in the given im
+ ### Examples {#vm-tools-makeImageTestScript-examples}
+ 
+ Create a script for running a Fedora 43 VM:
++
+ ```nix
+ { pkgs }: pkgs.vmTools.makeImageTestScript pkgs.vmTools.diskImages.fedora43x86_64
+ ```
+ 
+ Create a script for running an Ubuntu 24.04 VM:
++
+ ```nix
+ { pkgs }: pkgs.vmTools.makeImageTestScript pkgs.vmTools.diskImages.ubuntu2404x86_64
+ ```
+@@ -143,6 +149,7 @@ A set of functions that build a predefined set of minimal Linux distributions im
+ ### Examples {#vm-tools-diskImageFuns-examples}
+ 
+ 8GiB image containing Firefox in addition to the default packages:
++
+ ```nix
+ { pkgs }:
+ pkgs.vmTools.diskImageFuns.ubuntu2404x86_64 {
 diff --git a/doc/build-helpers/trivial-build-helpers.chapter.md b/doc/build-helpers/trivial-build-helpers.chapter.md
-index 8767029de238..895895a85033 100644
+index 895895a85033..dfa02147647a 100644
 --- a/doc/build-helpers/trivial-build-helpers.chapter.md
 +++ b/doc/build-helpers/trivial-build-helpers.chapter.md
-@@ -239,7 +239,7 @@ The following fields are either required, are of a different type than in the sp
- 
- : The name of the desktop file in the Nix store.
- 
--`type` (String; _optional_)
-+`type` (String; *optional*)
- 
- : Default value: `"Application"`
- 
-@@ -247,12 +247,12 @@ The following fields are either required, are of a different type than in the sp
- 
- : Corresponds to the "Name" field of the specification.
- 
--`actions` (Attribute set; _optional_)
-+`actions` (Attribute set; *optional*)
- 
- : An attribute set keyed by action ID.
-   Each action requires `name` and can also specify `exec` and `icon`.
- 
--`extraConfig` (Attribute set; _optional_)
-+`extraConfig` (Attribute set; *optional*)
- 
- : Additional key/value pairs to be added verbatim to the desktop file.
-   Attributes need to be prefixed with 'X-'.
-@@ -341,13 +341,13 @@ Write a text file to the Nix store.
- 
- : The contents of the file.
- 
--`executable` (Bool, _optional_)
-+`executable` (Bool, *optional*)
- 
- : Make this file have the executable bit set.
- 
-   Default: `false`
- 
--`destination` (String, _optional_)
-+`destination` (String, *optional*)
- 
- : A subpath under the derivation's output path into which to put the file.
-   Subdirectories are created automatically when the derivation is realised.
-@@ -356,19 +356,19 @@ Write a text file to the Nix store.
- 
-   Default: `""`
- 
--`checkPhase` (String, _optional_)
-+`checkPhase` (String, *optional*)
- 
- : Commands to run after generating the file.
- 
-   Default: `""`
- 
--`meta` (Attribute set, _optional_)
-+`meta` (Attribute set, *optional*)
- 
- : Additional metadata for the derivation.
- 
-   Default: `{}`
- 
--`allowSubstitutes` (Bool, _optional_)
-+`allowSubstitutes` (Bool, *optional*)
- 
- : Whether to allow substituting from a binary cache.
-   Passed through to [`allowSubstitutes`](https://nixos.org/manual/nix/stable/language/advanced-attributes#adv-attr-allowSubstitutes) of the underlying call to `derivation`.
-@@ -378,7 +378,7 @@ Write a text file to the Nix store.
- 
-   Default: `false`
- 
--`preferLocalBuild` (Bool, _optional_)
-+`preferLocalBuild` (Bool, *optional*)
- 
- : Whether to prefer building locally, even if faster [remote build machines](https://nixos.org/manual/nix/stable/command-ref/conf-file#conf-substituters) are available.
- 
-@@ -388,7 +388,7 @@ Write a text file to the Nix store.
- 
-   Default: `true`
- 
--`derivationArgs` (Attribute set, _optional_)
-+`derivationArgs` (Attribute set, *optional*)
- 
- : Extra arguments to pass to the underlying call to `stdenv.mkDerivation`.
- 
-@@ -763,7 +763,7 @@ concatTextFile
- Writes an executable shell script to `/nix/store/<store path>/bin/<name>` and checks its syntax with [`shellcheck`](https://github.com/koalaman/shellcheck) and the `bash`'s `-n` option.
- Some basic Bash options are set by default (`errexit`, `nounset`, and `pipefail`), but can be overridden with `bashOptions`.
- 
--Extra arguments may be passed to `stdenv.mkDerivation` by setting `derivationArgs`; note that variables set in this manner will be set when the shell script is _built,_ not when it's run.
-+Extra arguments may be passed to `stdenv.mkDerivation` by setting `derivationArgs`; note that variables set in this manner will be set when the shell script is *built,* not when it's run.
- Runtime environment variables can be set with the `runtimeEnv` argument.
- 
- `writeShellApplication` has the following arguments:
-@@ -776,25 +776,25 @@ Runtime environment variables can be set with the `runtimeEnv` argument.
- 
- : The shell script's text, not including a shebang.
- 
--`runtimeInputs` (List of derivations or strings, _optional_)
-+`runtimeInputs` (List of derivations or strings, *optional*)
- 
- : Inputs to add to the shell script's `$PATH` at runtime.
- 
-   Each elements can either be a normal derivation, or a string containing a path, in which case it will be suffixed with `/bin` to create a `PATH` expression (see [`lib.strings.makeBinPath`](#function-library-lib.strings.makeBinPath) for more information).
- 
--`runtimeEnv` (Attribute set, _optional_)
-+`runtimeEnv` (Attribute set, *optional*)
- 
- : Extra environment variables to set at runtime.
- 
--`checkPhase` (String, _optional_)
-+`checkPhase` (String, *optional*)
- 
- : The `checkPhase` to run.
- 
-   The script path will be given as `$target` in the `checkPhase`
- 
--  _Default behavior:_ run [`shellcheck`](https://github.com/koalaman/shellcheck) (on supported platforms) and `bash -n` (check syntax but don't execute commands).
-+  *Default behavior:* run [`shellcheck`](https://github.com/koalaman/shellcheck) (on supported platforms) and `bash -n` (check syntax but don't execute commands).
- 
--`excludeShellChecks` (List of strings, _optional_)
-+`excludeShellChecks` (List of strings, *optional*)
- 
- : Checks to exclude when running `shellcheck`.
- 
-@@ -802,33 +802,33 @@ Runtime environment variables can be set with the `runtimeEnv` argument.
- 
-   See [the `shellcheck` wiki](https://www.shellcheck.net/wiki/) for a list of checks.
- 
--`extraShellCheckFlags` (List of strings, _optional_)
-+`extraShellCheckFlags` (List of strings, *optional*)
- 
- : Extra command-line flags to pass to `shellcheck`.
- 
--`bashOptions` (List of strings, _optional_)
-+`bashOptions` (List of strings, *optional*)
- 
- : Bash options to activate with `set -o` at the start of the script
- 
--  _Default:_ `[ "errexit" "nounset" "pipefail" ]`, which means:
-+  *Default:* `[ "errexit" "nounset" "pipefail" ]`, which means:
-   1. A failing command inside of a command list or pipeline will make the script exit, except if used as a conditional (inside a `while`, `if`, `&&`, `||`, etc.);
-   2. Any attempt to expand an undefined variable will make the script exit.
- 
--`inheritPath` (Bool, _optional_)
-+`inheritPath` (Bool, *optional*)
- 
- : Whether the script will inherit the PATH from its parent environment.
- 
--  _Default:_ `true`
-+  *Default:* `true`
- 
--`meta` (Attribute set, _optional_)
-+`meta` (Attribute set, *optional*)
- 
- : `stdenv.mkDerivation`'s [`meta`](#chap-meta) argument
- 
--`passthru` (Attribute set, _optional_)
-+`passthru` (Attribute set, *optional*)
- 
- : `stdenv.mkDerivation`'s [`passthru`](#chap-passthru) argument
- 
--`derivationArgs` (Attribute set, _optional_)
-+`derivationArgs` (Attribute set, *optional*)
- 
- : Extra arguments to pass to [`stdenv.mkDerivation`](#chap-stdenv)
- 
-diff --git a/doc/hooks/versionCheckHook.section.md b/doc/hooks/versionCheckHook.section.md
-index e6db9f4b309f..84b5ee7e3325 100644
---- a/doc/hooks/versionCheckHook.section.md
-+++ b/doc/hooks/versionCheckHook.section.md
-@@ -2,7 +2,7 @@
- 
- This hook adds a `versionCheckPhase` to the [`preInstallCheckHooks`](#ssec-installCheck-phase) that runs the main program of the derivation with a `--help` or `--version` argument, and checks that the `${version}` string is found in that output.
- If this check fails then the whole build will fail.
--_(A softer option is [`testers.testVersion`](#tester-testVersion).)_
-+*(A softer option is [`testers.testVersion`](#tester-testVersion).)*
- 
- You use it like this:
- 
-@@ -47,5 +47,5 @@ The variables that this phase control are:
- - `preVersionCheck`: A hook to run before the check is done.
- - `postVersionCheck`: A hook to run after the check is done.
- 
--This check assumes the executable is _hermetic_.
-+This check assumes the executable is *hermetic*.
- If environment variables such as `PATH` or `HOME` are required for the program to function, then [`testers.testVersion`](#tester-testVersion) is currently the better alternative.
-diff --git a/doc/languages-frameworks/agda.section.md b/doc/languages-frameworks/agda.section.md
-index 65f3c1ebb1b4..6bf7c7b82581 100644
---- a/doc/languages-frameworks/agda.section.md
-+++ b/doc/languages-frameworks/agda.section.md
-@@ -252,7 +252,7 @@ In a pull request updating e.g. the standard library, you should write the follo
- 
- This will build all reverse dependencies of the standard library, for example `agdaPackages.agda-categories`.
- 
--In some cases it is useful to build _all_ Agda packages.
-+In some cases it is useful to build *all* Agda packages.
- This can be done with the following Github comment:
- 
- ```
-diff --git a/doc/languages-frameworks/beam.section.md b/doc/languages-frameworks/beam.section.md
-index b1e656b274e8..30062146ea0f 100644
---- a/doc/languages-frameworks/beam.section.md
-+++ b/doc/languages-frameworks/beam.section.md
-@@ -2,7 +2,7 @@
- 
- ## Introduction {#beam-introduction}
- 
--In this document and related Nix expressions, we use the term, _BEAM_, to describe the environment.
-+In this document and related Nix expressions, we use the term, *BEAM*, to describe the environment.
- BEAM is the name of the Erlang Virtual Machine and, as far as we're concerned, from a packaging perspective, all languages that run on the BEAM are interchangeable.
- That which varies, like the build system, is transparent to users of any given BEAM package, so we make no distinction.
- 
-diff --git a/doc/languages-frameworks/cuda.section.md b/doc/languages-frameworks/cuda.section.md
-index 61cf08024d8f..d5912d365b9c 100644
---- a/doc/languages-frameworks/cuda.section.md
-+++ b/doc/languages-frameworks/cuda.section.md
-@@ -117,7 +117,7 @@ To use one or more CUDA packages in an expression, give the expression a `cudaPa
- <package-expression>
+@@ -21,6 +21,7 @@ runCommand "hi" (finalAttrs: { passthru.exe = lib.getExe' finalAttrs.finalPackag
  ```
  
--In your package's derivation arguments, it is _strongly_ recommended that the following are set:
-+In your package's derivation arguments, it is *strongly* recommended that the following are set:
- 
+ This creates a package with an executable script that's in the standard `bin/` directory, but also convenient to interpolate without reliance on `$PATH`, e.g assuming the result of the above is in binding `hi`:
++
  ```nix
- {
-diff --git a/doc/languages-frameworks/dart.section.md b/doc/languages-frameworks/dart.section.md
-index 4993337ad1c8..c07d64382d03 100644
---- a/doc/languages-frameworks/dart.section.md
-+++ b/doc/languages-frameworks/dart.section.md
-@@ -85,7 +85,7 @@ e.g., for `build_runner`:
- packageRun build_runner build
- ```
- 
--Do _not_ use `dart run <package_name>`, as this will attempt to download dependencies with Pub.
-+Do *not* use `dart run <package_name>`, as this will attempt to download dependencies with Pub.
- 
- ### Usage with nix-shell {#ssec-dart-applications-nix-shell}
- 
-diff --git a/doc/languages-frameworks/factor.section.md b/doc/languages-frameworks/factor.section.md
-index 638db4730303..26f243287f6b 100644
---- a/doc/languages-frameworks/factor.section.md
-+++ b/doc/languages-frameworks/factor.section.md
-@@ -191,41 +191,41 @@ Additional attributes that are understood by `buildFactorApplication`:
- 
- : A build description similar to `stdenv.mkDerivation` with the following attributes:
- 
--  `vocabName` (String; _optional_)
-+  `vocabName` (String; *optional*)
- 
-   : is the path to the vocabulary to be deployed relative to the source root.
-     So, directory `foo/` from the example above could be `extra/deep/down/foo`.
-     Use this to maintain Factor's vocabulary hierarchy and distribute the same source tree as a stand-alone application and as a library in the Factor development environment via the `extraVocabs` attribute.
- 
--  `binName` (String; _optional_)
-+  `binName` (String; *optional*)
- 
-   : is the name of the resulting binary in `/bin/`.
-     It defaults to the last directory component in `vocabName`.
-     It is also added as the `meta.mainProgram` attribute to facilitate `nix run`.
- 
--  `enableUI` (Boolean; _optional_)
-+  `enableUI` (Boolean; *optional*)
- 
-   : is `false` by default.
-     Set this to `true` when you ship a graphical application.
- 
--  `extraLibs` (List; _optional_)
-+  `extraLibs` (List; *optional*)
- 
-   : adds additional libraries as runtime dependencies.
-     Defaults to `[]` and is concatenated with `runtimeLibs` from the used factor-lang package.
-     Use `factor-minimal` to minimize the closure of runtime libraries.
- 
--  `extraPaths` (List; _optional_)
-+  `extraPaths` (List; *optional*)
- 
-   : adds additional binaries to the runtime PATH environment variable (without adding their libraries, as well).
-     Defaults to `[]` and is concatenated with `defaultBins` and `binPackages` from the used factor-lang package.
-     Use `factor-minimal` to minimize the closure of runtime libraries.
- 
--  `deployScriptText` (String; _optional_)
-+  `deployScriptText` (String; *optional*)
- 
-   : is the actual deploy Factor file that is executed to deploy the application.
-     You can change it if you need to perform additional computation during deployment.
- 
--  `factor-lang` (Package; _optional_)
-+  `factor-lang` (Package; *optional*)
- 
-   : overrides the Factor package to use to deploy this application, which also affects the default library bindings and programs in the runtime PATH.
-     It defaults to `factor-lang` when `enableUI` is turned on and `factor-no-gui` when it is turned off.
-diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
-index 0714f15b5bfd..3eafcff92265 100644
---- a/doc/languages-frameworks/haskell.section.md
-+++ b/doc/languages-frameworks/haskell.section.md
-@@ -755,7 +755,7 @@ for this to work.
-   Note that the executables are only statically linked against their Haskell dependencies, but will still link dynamically against libc, GMP and other system library dependencies.
- 
-   If a library or its dependencies use their Cabal-generated `Paths_*` module, this may not work as well if GHC's dead code elimination is unable to remove the references to the dependency's store path that module contains.
--  As a consequence, an unused reference may be created from the static binary to such a _library_ store path.
-+  As a consequence, an unused reference may be created from the static binary to such a *library* store path.
-   (See [nixpkgs#164630][164630] for more information.)
- 
-   Importing the `Paths_*` module may cause builds to fail with this message:
-@@ -1089,7 +1089,7 @@ If your choices differ from Nixpkgs' default for your (host) platform, you will
- If you are concerned about build times and thus want to disable profiling, it probably makes sense to use `haskell.lib.compose.disableLibraryProfiling` (see [](#haskell-trivial-helpers)) on the packages you are building locally while continuing to substitute their dependencies and GHC.
- :::
- 
--Since we need to change the profiling settings for the desired Haskell package set _and_ GHC (as the core libraries like `base`, `filepath` etc. are bundled with GHC), it is recommended to use overlays for Nixpkgs to change them.
-+Since we need to change the profiling settings for the desired Haskell package set *and* GHC (as the core libraries like `base`, `filepath` etc. are bundled with GHC), it is recommended to use overlays for Nixpkgs to change them.
- Since the interrelated parts, i.e. the package set and GHC, are connected via the Nixpkgs fixpoint, we need to modify them both in a way that preserves their connection (or else we'd have to wire it up again manually).
- This is achieved by changing GHC and the package set in separate overlays to prevent the package set from pulling in GHC from `prev`.
- 
-diff --git a/doc/languages-frameworks/maven.section.md b/doc/languages-frameworks/maven.section.md
-index 225b28358455..4ac6c7a78310 100644
---- a/doc/languages-frameworks/maven.section.md
-+++ b/doc/languages-frameworks/maven.section.md
-@@ -318,7 +318,7 @@ with pkgs;
- (buildMaven ./project-info.json).repo
- ```
- 
--The benefit over the _double invocation_ as we will see below, is that the _/nix/store_ entry is a _linkFarm_ of every package, so that changes to your dependency set doesn't involve downloading everything from scratch.
-+The benefit over the *double invocation* as we will see below, is that the */nix/store* entry is a *linkFarm* of every package, so that changes to your dependency set doesn't involve downloading everything from scratch.
- 
- ```bash
- ❯ tree $(nix-build --no-out-link build-maven-repository.nix) | head
-@@ -339,7 +339,7 @@ The benefit over the _double invocation_ as we will see below, is that the _/nix
- This pattern is the simplest but may cause unnecessary rebuilds due to the output hash changing.
- :::
- 
--The double invocation is a _simple_ way to get around the problem that `nix-build` may be sandboxed and have no Internet connectivity.
-+The double invocation is a *simple* way to get around the problem that `nix-build` may be sandboxed and have no Internet connectivity.
- 
- It treats the entire Maven repository as a single source to be downloaded, relying on Maven's dependency resolution to satisfy the output hash.
- This is similar to fetchers like `fetchgit`, except it has to run a Maven build to determine what to download.
-@@ -412,7 +412,7 @@ Some additional files are deleted that would cause the output hash to change pot
- │       │   ├── classworlds-1.1.jar
- ```
- 
--If your package uses _SNAPSHOT_ dependencies or _version ranges_; there is a strong likelihood that over time, your output hash will change since the resolved dependencies may change.
-+If your package uses *SNAPSHOT* dependencies or *version ranges*; there is a strong likelihood that over time, your output hash will change since the resolved dependencies may change.
- Hence this method is less recommended than using `buildMaven`.
- 
- ### Building a JAR {#building-a-jar}
-@@ -456,7 +456,7 @@ stdenv.mkDerivation (finalAttrs: {
- ```
- 
- ::: {.tip}
--We place the library in `$out/share/java` since JDK package has a _stdenv setup hook_ that adds any JARs in the `share/java` directories of the build inputs to the CLASSPATH environment.
-+We place the library in `$out/share/java` since JDK package has a *stdenv setup hook* that adds any JARs in the `share/java` directories of the build inputs to the CLASSPATH environment.
- :::
- 
- ```bash
-@@ -477,16 +477,16 @@ You need to use it with `java -jar $out/share/java/output.jar` and make sure to
- 
- The following explains how to use `makeWrapper` to make the derivation produce an executable that will run the JAR file you created.
- 
--We will use the same repository we built above (either _double invocation_ or _buildMaven_) to setup a CLASSPATH for our JAR.
-+We will use the same repository we built above (either *double invocation* or *buildMaven*) to setup a CLASSPATH for our JAR.
- 
- The following two methods are more suited to Nix then building an [UberJar](https://imagej.net/Uber-JAR) which may be the more traditional approach.
- 
- #### CLASSPATH {#classpath}
- 
--This method is ideal if you are providing a derivation for _nixpkgs_ and don't want to patch the project's `pom.xml`.
-+This method is ideal if you are providing a derivation for *nixpkgs* and don't want to patch the project's `pom.xml`.
- 
- We will read the Maven repository and flatten it to a single list.
--This list will then be concatenated with the _CLASSPATH_ separator to create the full classpath.
-+This list will then be concatenated with the *CLASSPATH* separator to create the full classpath.
- 
- We make sure to provide this classpath to the `makeWrapper`.
- 
-@@ -567,7 +567,7 @@ Augment the `pom.xml` to create a JAR with the following manifest:
- ```
- 
- The above plugin instructs the JAR to look for the necessary dependencies in the `lib/` relative folder.
--The layout of the folder is also in the _maven repository_ style.
-+The layout of the folder is also in the *maven repository* style.
- 
- ```bash
- ❯ unzip -q -c $(nix-build --no-out-link runnable-jar.nix)/share/java/maven-demo-1.0.jar META-INF/MANIFEST.MF
-diff --git a/doc/languages-frameworks/octave.section.md b/doc/languages-frameworks/octave.section.md
-index 9eb440752542..cee3a19d5ff3 100644
---- a/doc/languages-frameworks/octave.section.md
-+++ b/doc/languages-frameworks/octave.section.md
-@@ -90,7 +90,7 @@ If the package needs environment variables to be set to successfully run the tes
- 
- ### Installing Octave Packages {#sssec-installing-octave-packages}
- 
--By default, the `buildOctavePackage` function does _not_ install the requested package into Octave for use.
-+By default, the `buildOctavePackage` function does *not* install the requested package into Octave for use.
- The function will only build the requested package.
- This is due to Octave maintaining a text-based database about which packages are installed where.
- To this end, when all the requested packages have been built, the Octave package and all its add-on packages are put together into an environment, similar to Python.
-diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index d71bf5f33b92..279c90bbb191 100644
---- a/doc/languages-frameworks/python.section.md
-+++ b/doc/languages-frameworks/python.section.md
-@@ -478,7 +478,7 @@ This means that a shell hook setting up something like a `$REPO_ROOT` variable c
- As an implementation detail, the [PEP-518](https://peps.python.org/pep-0518/) `build-system` specified won't be used, but instead the editable package will be built using [hatchling](https://pypi.org/project/hatchling/).
- The `build-system`'s provided will instead become runtime dependencies of the editable package.
- 
--Note that overriding packages deeper in the dependency graph _can_ work, but it's not the primary use case and overriding existing packages can make others break in unexpected ways.
-+Note that overriding packages deeper in the dependency graph *can* work, but it's not the primary use case and overriding existing packages can make others break in unexpected ways.
- 
- ```nix
- {
-@@ -2057,7 +2057,7 @@ The following rules are desired to be respected:
- - Make sure the tests are enabled using for example [`pytestCheckHook`](#using-pytestcheckhook) and, in the case of libraries, are passing for all interpreters.
-   If certain tests fail they can be disabled individually.
-   Try to avoid disabling the tests altogether.
--  In any case, when you disable tests, leave a comment explaining not only _what_ the failure is but _why_ the test failure can be ignored for safe distribution with nixpkgs.
-+  In any case, when you disable tests, leave a comment explaining not only *what* the failure is but *why* the test failure can be ignored for safe distribution with nixpkgs.
- - `pythonImportsCheck` is set.
-   This is still a good smoke test even if `pytestCheckHook` is set.
- - `meta.platforms` takes the default value in many cases.
-diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
-index 69a9cdc6a290..d691a2c4209d 100644
---- a/doc/languages-frameworks/rust.section.md
-+++ b/doc/languages-frameworks/rust.section.md
-@@ -859,7 +859,7 @@ Unfortunately `buildRustCrate` does not support common `nix-shell` operations di
- Using the example `hello` project above, we want to do the following:
- 
- - Have access to `cargo` and `rustc`
--- Have the `openssl` library available to a crate through it's _normal_ compilation mechanism (`pkg-config`).
-+- Have the `openssl` library available to a crate through it's *normal* compilation mechanism (`pkg-config`).
- 
- A typical `shell.nix` might look like:
- 
-diff --git a/doc/packages/eclipse.section.md b/doc/packages/eclipse.section.md
-index ce79f473e7e7..044357bc7690 100644
---- a/doc/packages/eclipse.section.md
-+++ b/doc/packages/eclipse.section.md
-@@ -14,7 +14,7 @@ Once an Eclipse variant is installed, it can be run using the `eclipse` command,
- From within Eclipse, it is then possible to install plugins in the usual manner by either manually specifying an Eclipse update site or by installing the Marketplace Client plugin and using it to discover and install other plugins.
- This installation method provides an Eclipse installation that closely resembles a manually installed Eclipse.
- 
--If you prefer to install plugins in a more declarative manner, then Nixpkgs also offers several Eclipse plugins that can be installed in an _Eclipse environment_.
-+If you prefer to install plugins in a more declarative manner, then Nixpkgs also offers several Eclipse plugins that can be installed in an *Eclipse environment*.
- This type of environment is created using the function `eclipseWithPlugins` found inside the `nixpkgs.eclipses` attribute set.
- This function takes as an argument `{ eclipse, plugins ? [], jvmArgs ? [] }` where `eclipse` is one of the Eclipse packages described above, `plugins` is a list of plugin derivations, and `jvmArgs` is a list of arguments given to the JVM running Eclipse.
- For example, say you wish to install the latest Eclipse Platform with the popular Eclipse Color Theme plugin and also allow Eclipse to use more RAM.
-diff --git a/doc/packages/ibus.section.md b/doc/packages/ibus.section.md
-index 4b884171ee3d..60ef02b51f01 100644
---- a/doc/packages/ibus.section.md
-+++ b/doc/packages/ibus.section.md
-@@ -37,7 +37,7 @@ ibus-engines.typing-booster.override {
- }
- ```
- 
--_Note: each language passed to `langs` must be an attribute name in `pkgs.hunspellDicts`._
-+*Note: each language passed to `langs` must be an attribute name in `pkgs.hunspellDicts`.*
- 
- ## Built-in emoji picker {#sec-ibus-typing-booster-emoji-picker}
- 
-diff --git a/doc/packages/krita.section.md b/doc/packages/krita.section.md
-index f9f49a4203d2..004a777fab0b 100644
---- a/doc/packages/krita.section.md
-+++ b/doc/packages/krita.section.md
-@@ -10,7 +10,7 @@ This generally involves extracting the extension to `~/.local/share/krita/pykrit
- 
- Binary plugins are Dynamically Linked Libraries to be loaded by Krita.
- 
--_Note: You most likely won't need to deal with binary plugins, all known plugins are bundled and enabled by default._
-+*Note: You most likely won't need to deal with binary plugins, all known plugins are bundled and enabled by default.*
- 
- ### Installing binary plugins {#krita-install-binary-plugins}
- 
-diff --git a/doc/stdenv/cross-compilation.chapter.md b/doc/stdenv/cross-compilation.chapter.md
-index 8bac37cd9e2e..46d342c402bd 100644
---- a/doc/stdenv/cross-compilation.chapter.md
-+++ b/doc/stdenv/cross-compilation.chapter.md
-@@ -18,9 +18,9 @@ Third, it will describe the internal infrastructure supporting cross-compilation
- ### Platform parameters {#ssec-cross-platform-parameters}
- 
- Nixpkgs follows the [conventions of GNU autoconf](https://gcc.gnu.org/onlinedocs/gccint/Configure-Terms.html).
--We distinguish between 3 types of platforms when building a derivation: _build_, _host_, and _target_.
--In summary, _build_ is the platform on which a package is being built, _host_ is the platform on which it will run.
--The third attribute, _target_, is relevant only for certain specific compilers and build tools.
-+We distinguish between 3 types of platforms when building a derivation: *build*, *host*, and *target*.
-+In summary, *build* is the platform on which a package is being built, *host* is the platform on which it will run.
-+The third attribute, *target*, is relevant only for certain specific compilers and build tools.
- 
- In Nixpkgs, these three platforms are defined as attribute sets under the names `buildPlatform`, `hostPlatform`, and `targetPlatform`.
- They are always defined as attributes in the standard environment.
-@@ -356,7 +356,7 @@ Issue [\#34274](https://github.com/NixOS/nixpkgs/issues/34274) tracks this incon
- While one is free to pass both parameters in full, there's a lot of logic to fill in missing fields.
- As discussed in the previous section, only one of `system`, `config`, and `parsed` is needed to infer the other two.
- Additionally, `libc` will be inferred from `parse`.
--Finally, `localSystem.system` is also _impurely_ inferred based on the platform evaluation occurs.
-+Finally, `localSystem.system` is also *impurely* inferred based on the platform evaluation occurs.
- This means it is often not necessary to pass `localSystem` at all, as in the command-line example in the previous paragraph.
+ ''
+   echo START_GREETING
+@@ -170,6 +171,7 @@ runCommand "my-example" { } ''
  
  ::: {.note}
-@@ -403,7 +403,7 @@ That is, use `buildPackages` where any of `pkgsBuild*` would do, and `targetPack
- But before that, there was just `pkgs`, even though both `buildInputs` and `nativeBuildInputs` existed.
- (Cross barely worked, and those were implemented with some hacks on `mkDerivation` to override dependencies.)
- What this means is the vast majority of packages do not use any explicit package set to populate their dependencies, just using whatever `callPackage` gives them even if they do correctly sort their dependencies into the multiple lists described above.
--And indeed, asking that users both sort their dependencies, _and_ take them from the right attribute set, is both too onerous and redundant, so the recommended approach (for now) is to continue just categorizing by list and not using an explicit package set.
-+And indeed, asking that users both sort their dependencies, *and* take them from the right attribute set, is both too onerous and redundant, so the recommended approach (for now) is to continue just categorizing by list and not using an explicit package set.
- 
- To make this work, we "splice" together the six `pkgs<theirHost><theirTarget>` package sets and have `callPackage` actually take its arguments from that.
- This is currently implemented in `pkgs/top-level/splice.nix`.
-diff --git a/doc/stdenv/multiple-output.chapter.md b/doc/stdenv/multiple-output.chapter.md
-index cfc19625452a..f800f5995457 100644
---- a/doc/stdenv/multiple-output.chapter.md
-+++ b/doc/stdenv/multiple-output.chapter.md
-@@ -104,7 +104,7 @@ It goes to `doc` or `out` by default.
- 
- #### `$outputDevdoc` {#outputdevdoc}
- 
--is for _developer_ documentation.
-+is for *developer* documentation.
- Currently we count gtk-doc and devhelp books, typically residing in `share/gtk-doc/` and `share/devhelp/`, in there.
- It goes to `devdoc` or is removed (!) by default.
- This is because e.g. gtk-doc tends to be rather large and completely unused by nixpkgs users.
-diff --git a/doc/stdenv/passthru.chapter.md b/doc/stdenv/passthru.chapter.md
-index f2ed0e3269c6..dd28fa8cbcec 100644
---- a/doc/stdenv/passthru.chapter.md
-+++ b/doc/stdenv/passthru.chapter.md
-@@ -90,7 +90,7 @@ It is also possible to use `passthru.tests` to test the version with [`testVersi
- - Sometimes packages become silently broken - meaning they fail to launch but their build passes because they don't perform any tests in the `checkPhase`.
-   If you use this tool infrequently, such a silent breakage may rot in your system / profile configuration, and you will not notice the failure until you will want to use this package.
-   Testing such basic functionality ensures you have to deal with the failure when you update your system / profile.
--- When you open a PR, [ofborg](https://github.com/NixOS/ofborg)'s CI _will_ run `passthru.tests` of [packages that are directly changed by your PR (according to your commits' messages)](https://github.com/NixOS/ofborg?tab=readme-ov-file#automatic-building), but if you'd want to use the [`@ofborg build`](https://github.com/NixOS/ofborg?tab=readme-ov-file#build) command for dependent packages, you won't have to specify in addition the `.tests` attribute of the packages you want to build, and nobody will be able to avoid these tests.
-+- When you open a PR, [ofborg](https://github.com/NixOS/ofborg)'s CI *will* run `passthru.tests` of [packages that are directly changed by your PR (according to your commits' messages)](https://github.com/NixOS/ofborg?tab=readme-ov-file#automatic-building), but if you'd want to use the [`@ofborg build`](https://github.com/NixOS/ofborg?tab=readme-ov-file#build) command for dependent packages, you won't have to specify in addition the `.tests` attribute of the packages you want to build, and nobody will be able to avoid these tests.
- 
- <!-- NOTE(@fricklerhandwerk): one may argue whether that testing guide should rather be in the user's manual -->
- For more on how to write and run package tests for Nixpkgs, see the [testing section in the package contributor guide](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests).
-diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-index 063786815923..f41a56b92493 100644
---- a/doc/stdenv/stdenv.chapter.md
-+++ b/doc/stdenv/stdenv.chapter.md
-@@ -602,8 +602,8 @@ Unless set to `false`, some build systems with good support for parallel buildin
- If enabled, a shell script and a JSON representation of the derivation attributes are created.
- The environment variables {env}`NIX_ATTRS_SH_FILE` and {env}`NIX_ATTRS_JSON_FILE` point to the exact location of these files.
- 
--Attributes intended to be _exported_ as environment variables must be defined in the `env` attribute.
--Attributes that are _local_ to the buildscript should be defined outside of `env`, to benefit from structured shell variables.
-+Attributes intended to be *exported* as environment variables must be defined in the `env` attribute.
-+Attributes that are *local* to the buildscript should be defined outside of `env`, to benefit from structured shell variables.
- 
- ::: {.important}
- `__structuredAttrs` is a complete replacement for the way attributes are handled currently, and is the preferred default.
-@@ -1155,7 +1155,7 @@ Defaults to `-S -p` (i.e. `--strip-debug --preserve-dates`).
- ##### `stripExclude` {#var-stdenv-stripExclude}
- 
- A list of filenames or path patterns to avoid stripping.
--A file is excluded if its name _or_ path (from the derivation root) matches.
-+A file is excluded if its name *or* path (from the derivation root) matches.
- 
- This example prevents all `*.rlib` files from being stripped:
- 
-@@ -1397,7 +1397,7 @@ There's many more kinds of arguments, they are documented in `nixpkgs/pkgs/build
- 
- `wrapProgram` is a convenience function you probably want to use most of the time, implemented by both `makeWrapper` and `makeBinaryWrapper`.
- 
--Using the `makeBinaryWrapper` implementation is usually preferred, as it creates a tiny _compiled_ wrapper executable, that can be used as a shebang interpreter.
-+Using the `makeBinaryWrapper` implementation is usually preferred, as it creates a tiny *compiled* wrapper executable, that can be used as a shebang interpreter.
- This is needed mostly on Darwin, where shebangs cannot point to scripts, [due to a limitation with the `execve`-syscall](https://stackoverflow.com/questions/67100831/macos-shebang-with-absolute-path-not-working).
- Compiled wrappers generated by `makeBinaryWrapper` can be inspected with `less <path-to-wrapper>` - by scrolling past the binary data you should be able to see the shell command that generated the executable and there see the environment variables that were injected into the wrapper.
- 
-diff --git a/lib/fileset/README.md b/lib/fileset/README.md
-index 3f4de5c57306..21f1b3b449af 100644
---- a/lib/fileset/README.md
-+++ b/lib/fileset/README.md
-@@ -173,7 +173,7 @@ Meanwhile `intersection ./foo ./bar` returns the empty file set without a base p
- Arguments:
- 
- - Alternative: Use the common prefix of all base paths as the resulting base path
--  - (-) This is unnecessarily strict, because the purpose of the base path is to track the directory under which files _could_ be in the file set.
-+  - (-) This is unnecessarily strict, because the purpose of the base path is to track the directory under which files *could* be in the file set.
-     It should be as long as possible.
-     All files contained in `intersection ./foo ./foo/bar` will be under `./foo/bar` (never just under `./foo`), and `intersection ./foo ./bar` will never contain any files (never under `./.`).
-     This would lead to `toSource` having to unexpectedly throw errors for cases such as `toSource { root = ./foo; fileset = intersect ./foo base; }`, where `base` may be `./bar` or `./.`.
-@@ -181,14 +181,14 @@ Arguments:
- 
- ### Empty directories
- 
--File sets can only represent a _set_ of local files.
-+File sets can only represent a *set* of local files.
- Directories on their own are not representable.
- 
- Arguments:
- 
- - (+) There does not seem to be a sensible set of combinators when directories can be represented on their own.
-   Here's some possibilities:
--  - `./.` represents the files in `./.` _and_ the directory itself including its subdirectories, meaning that even if there's no files, the entire structure of `./.` is preserved
-+  - `./.` represents the files in `./.` *and* the directory itself including its subdirectories, meaning that even if there's no files, the entire structure of `./.` is preserved
- 
-     In that case, what should `fileFilter (file: false) ./.` return?
-     It could return the entire directory structure unchanged, but with all files removed, which would not be what one would expect.
-@@ -197,7 +197,7 @@ Arguments:
-     What should the behavior be if `./foo` itself is excluded but all of its contents are included?
-     It leads to having to define when directories are recursed into, but then we're effectively back at how the `builtins.path`-based filters work.
- 
--  - `./.` represents all files in `./.` _and_ the directory itself, but not its subdirectories, meaning that at least `./.` will be preserved even if it's empty.
-+  - `./.` represents all files in `./.` *and* the directory itself, but not its subdirectories, meaning that at least `./.` will be preserved even if it's empty.
- 
-     In that case, `intersection ./. ./foo` should only include files and no directories themselves, since `./.` includes only `./.` as a directory, and same for `./foo`, so there's no overlap in directories.
-     But intuitively this operation should result in the same as `./foo` – everything else is just confusing.
-diff --git a/modules/README.md b/modules/README.md
-index 282ab2a7c8a6..8c02cd9716e9 100644
---- a/modules/README.md
-+++ b/modules/README.md
-@@ -7,4 +7,4 @@ Exceptions:
- - `_class = "nixos";` modules go in the `<nixpkgs>/nixos/modules` tree
- - modules whose only purpose is to test code in this repository
- 
--The emphasis is on _importable_ modules, i.e. ones that aren't inherent to and built into the Module System application.
-+The emphasis is on *importable* modules, i.e. ones that aren't inherent to and built into the Module System application.
-diff --git a/nixos/doc/manual/configuration/linux-kernel.chapter.md b/nixos/doc/manual/configuration/linux-kernel.chapter.md
-index 59ff6b35b21d..4dcaccd80487 100644
---- a/nixos/doc/manual/configuration/linux-kernel.chapter.md
-+++ b/nixos/doc/manual/configuration/linux-kernel.chapter.md
-@@ -16,7 +16,7 @@ Please note that the current convention in NixOS is to only keep actively mainta
- This means that a non-longterm kernel will be removed after it's abandoned by the kernel developers, even on stable NixOS versions.
- If you pin your kernel onto a non-longterm version, expect your evaluation to fail as soon as the version is out of maintenance.
- 
--A kernel will be removed from nixpkgs when the first batch of stable kernels _after_ the final release is published.
-+A kernel will be removed from nixpkgs when the first batch of stable kernels *after* the final release is published.
- E.g. when 6.15.11 is the final release of the 6.15 series and is released together with 6.16.3 and 6.12.43, it will be removed on the release of 6.16.4 and 6.12.44.
- Custom kernel variants such as linux-hardened are also affected by this.
- 
-diff --git a/nixos/doc/manual/development/option-def.section.md b/nixos/doc/manual/development/option-def.section.md
-index fe2e5960563d..020fdacefbad 100644
---- a/nixos/doc/manual/development/option-def.section.md
-+++ b/nixos/doc/manual/development/option-def.section.md
-@@ -141,7 +141,7 @@ The module system internally transforms module syntax into definitions.
- This always happens internally.
- :::
- 
--It is possible to create first class definitions which are not transformed _again_ into definitions by the module system.
-+It is possible to create first class definitions which are not transformed *again* into definitions by the module system.
- 
- Usually the file location of a definition is implicit and equal to the file it came from.
- However, when manipulating definitions, it may be useful for them to be completely self-contained (or "free-floating").
-diff --git a/nixos/doc/manual/development/running-nixos-tests-interactively.section.md b/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
-index b94fa9c040d0..b51d4c9272c1 100644
---- a/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
-+++ b/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
-@@ -114,7 +114,7 @@ to port-forward a port in the VM (here `22`) to the host machine (here port `222
- 
- This naturally does not work when multiple machines are involved, since a single port on the host cannot forward to multiple VMs.
- 
--If the test defines multiple machines, you may opt to _temporarily_ set `virtualisation.forwardPorts` in the test definition for debugging.
-+If the test defines multiple machines, you may opt to *temporarily* set `virtualisation.forwardPorts` in the test definition for debugging.
- 
- Such port forwardings connect via the VM's virtual network interface.
- Thus they cannot connect to ports that are only bound to the VM's loopback interface (`127.0.0.1`), and the VM's NixOS firewall must be configured to allow these connections.
-diff --git a/nixos/doc/manual/development/writing-nixos-tests.section.md b/nixos/doc/manual/development/writing-nixos-tests.section.md
-index ec42468b6532..ce8104866544 100644
---- a/nixos/doc/manual/development/writing-nixos-tests.section.md
-+++ b/nixos/doc/manual/development/writing-nixos-tests.section.md
-@@ -410,7 +410,7 @@ The NixOS test framework returns tests with multiple overriding methods.
- `extend { modules = ` *modules* `; specialArgs = ` *specialArgs* `; }`
- :   Adds new `nixosTest` modules and/or module arguments to the test, which are evaluated together with the existing modules and [built-in options](#sec-test-options-reference).
- 
--    If you're only looking to extend the _NixOS_ configurations of the test, and not something else about the test, you may use the `extendNixOS` convenience function instead.
-+    If you're only looking to extend the *NixOS* configurations of the test, and not something else about the test, you may use the `extendNixOS` convenience function instead.
- 
-     `modules`
-     :   A list of modules to add to the test.
-diff --git a/nixos/modules/services/misc/kafka.md b/nixos/modules/services/misc/kafka.md
-index 19f9cac52a67..b1e274e963f1 100644
---- a/nixos/modules/services/misc/kafka.md
-+++ b/nixos/modules/services/misc/kafka.md
-@@ -22,7 +22,7 @@ Migrating a cluster to the new `settings`-based changes requires adapting remove
- 
- This means that the upstream [Broker Configs documentation](https://kafka.apache.org/documentation/#brokerconfigs) should be followed closely.
- 
--Note that dotted options in the upstream docs do _not_ correspond to nested Nix attrsets, but instead as quoted top level `settings` attributes, as in `services.apache-kafka.settings."broker.id"`, *NOT* `services.apache-kafka.settings.broker.id`.
-+Note that dotted options in the upstream docs do *not* correspond to nested Nix attrsets, but instead as quoted top level `settings` attributes, as in `services.apache-kafka.settings."broker.id"`, *NOT* `services.apache-kafka.settings.broker.id`.
- 
- Care should be taken, especially when migrating clusters from the old module, to ensure that the same intended configuration is reproduced faithfully via `settings`.
- 
-diff --git a/nixos/modules/system/service/README.md b/nixos/modules/system/service/README.md
-index 943e1ea6b3df..4a78564e6755 100644
---- a/nixos/modules/system/service/README.md
-+++ b/nixos/modules/system/service/README.md
-@@ -33,7 +33,7 @@ See the [Modular Services chapter] in the manual [[source]](../../doc/manual/dev
-   Not great, but
-   - they have different meanings
-     1. These are system-provided modules, provided by the configuration manager
--    2. `systemd/system` configures SystemD _system units_.
-+    2. `systemd/system` configures SystemD *system units*.
-   - This reserves `modules/service` for actual service modules, at least until those are lifted out of NixOS, potentially
- 
- ## Configuration Data (`configData`) Design
-diff --git a/pkgs/README.md b/pkgs/README.md
-index c04d46a1bbfa..6136a7b79370 100644
---- a/pkgs/README.md
-+++ b/pkgs/README.md
-@@ -103,7 +103,7 @@ To add a package to Nixpkgs:
-    For more detailed information, see [here](./by-name/README.md).
- 
- 3. Create a `package.nix` file in the package directory, containing a Nix expression — a piece of code that describes how to build the package.
--   In this case, it should be a _function_ that is called with the package dependencies as arguments, and returns a build of the package in the Nix store.
-+   In this case, it should be a *function* that is called with the package dependencies as arguments, and returns a build of the package in the Nix store.
- 
-    ```ShellSession
-    $ emacs pkgs/by-name/so/some-package/package.nix
-@@ -213,7 +213,7 @@ More sophisticated prefixes are also possible:
- When opening a PR with multiple commits, CI creates a single build job for all detected packages.
- If `passthru.tests` attributes are available, these will be built as well.
- 
--If the title of the _PR_ begins with `WIP:` or contains `[WIP]` anywhere, its packages are not built automatically.
-+If the title of the *PR* begins with `WIP:` or contains `[WIP]` anywhere, its packages are not built automatically.
- Other than that, PR titles have meaning only for humans.
- It is recommended to keep the PR title in sync with the commit title, to make it easier to find.
- For PRs with multiple commits, the PR title should be a general summary of these commits.
-@@ -232,37 +232,37 @@ The new `pkgs/by-name` directory ([docs](./by-name/README.md)) should be preferr
- The category hierarchy may still be used for packages that should be imported using an alternate `callPackage`, such as `python3Packages.callPackage` or `libsForQt5.callPackage`.
- 
- If that is the case for a new package, here are some rules for picking the right category.
--Many packages fall under several categories; what matters is the _primary_ purpose of a package.
-+Many packages fall under several categories; what matters is the *primary* purpose of a package.
- For example, the `libxml2` package builds both a library and some tools; but it's a library foremost, so it goes under `pkgs/development/libraries`.
- 
- <details>
- <summary>Categories</summary>
- 
--**If it's used to support _software development_:**
-+**If it's used to support *software development*:**
- 
--- **If it's a _library_ used by other packages:**
-+- **If it's a *library* used by other packages:**
- 
-   - `development/libraries` (e.g. `libxml2`)
- 
--- **If it's a _compiler_:**
-+- **If it's a *compiler*:**
- 
-   - `development/compilers` (e.g. `gcc`)
- 
--- **If it's an _interpreter_:**
-+- **If it's an *interpreter*:**
- 
-   - `development/interpreters` (e.g. `guile`)
- 
--- **If it's a (set of) development _tool(s)_:**
-+- **If it's a (set of) development *tool(s)*:**
- 
--  - **If it's a _parser generator_ (including lexers):**
-+  - **If it's a *parser generator* (including lexers):**
- 
-     - `development/tools/parsing` (e.g. `bison`, `flex`)
- 
--  - **If it's a _build manager_:**
-+  - **If it's a *build manager*:**
- 
-     - `development/tools/build-managers` (e.g. `gnumake`)
- 
--  - **If it's a _language server_:**
-+  - **If it's a *language server*:**
- 
-     - `development/tools/language-servers` (e.g. `ccls` or `nil`)
- 
-@@ -274,27 +274,27 @@ For example, the `libxml2` package builds both a library and some tools; but it'
- 
-   - `development/misc`
- 
--**If it's a (set of) _tool(s)_:**
-+**If it's a (set of) *tool(s)*:**
- 
- (A tool is a relatively small program, especially one intended to be used non-interactively.)
- 
--- **If it's for _networking_:**
-+- **If it's for *networking*:**
- 
-   - `tools/networking` (e.g. `wget`)
- 
--- **If it's for _text processing_:**
-+- **If it's for *text processing*:**
- 
-   - `tools/text` (e.g. `diffutils`)
- 
--- **If it's a _system utility_, i.e., something related or essential to the operation of a system:**
-+- **If it's a *system utility*, i.e., something related or essential to the operation of a system:**
- 
-   - `tools/system` (e.g. `cron`)
- 
--- **If it's an _archiver_ (which may include a compression function):**
-+- **If it's an *archiver* (which may include a compression function):**
- 
-   - `tools/archivers` (e.g. `zip`, `tar`)
- 
--- **If it's a _compression_ program:**
-+- **If it's a *compression* program:**
- 
-   - `tools/compression` (e.g. `gzip`, `bzip2`)
- 
-@@ -306,11 +306,11 @@ For example, the `libxml2` package builds both a library and some tools; but it'
- 
-   - `tools/misc`
- 
--**If it's a _shell_:**
-+**If it's a *shell*:**
- 
- - `shells` (e.g. `bash`)
- 
--**If it's a _server_:**
-+**If it's a *server*:**
- 
- - **If it's a web server:**
- 
-@@ -320,49 +320,49 @@ For example, the `libxml2` package builds both a library and some tools; but it'
- 
-   - `servers/misc`
- 
--**If it's a _desktop environment_:**
-+**If it's a *desktop environment*:**
- 
- - `desktops` (e.g. `kde`, `gnome`, `enlightenment`)
- 
--**If it's a _window manager_:**
-+**If it's a *window manager*:**
- 
- - `applications/window-managers` (e.g. `awesome`, `stumpwm`)
- 
--**If it's an _application_:**
-+**If it's an *application*:**
- 
- A (typically large) program with a distinct user interface, primarily used interactively.
- 
--- **If it's a _version management system_:**
-+- **If it's a *version management system*:**
- 
-   - `applications/version-management` (e.g. `subversion`)
- 
--- **If it's a _terminal emulator_:**
-+- **If it's a *terminal emulator*:**
- 
-   - `applications/terminal-emulators` (e.g. `alacritty` or `rxvt`)
- 
--- **If it's a _file manager_:**
-+- **If it's a *file manager*:**
- 
-   - `applications/file-managers` (e.g. `mc` or `ranger` or `pcmanfm`)
- 
--- **If it's for _video playback / editing_:**
-+- **If it's for *video playback / editing*:**
- 
-   - `applications/video` (e.g. `vlc`)
- 
--- **If it's for _graphics viewing / editing_:**
-+- **If it's for *graphics viewing / editing*:**
- 
-   - `applications/graphics` (e.g. `gimp`)
- 
--- **If it's for _networking_:**
-+- **If it's for *networking*:**
- 
--  - **If it's a _mailreader_:**
-+  - **If it's a *mailreader*:**
- 
-     - `applications/networking/mailreaders` (e.g. `thunderbird`)
- 
--  - **If it's a _newsreader_:**
-+  - **If it's a *newsreader*:**
- 
-     - `applications/networking/newsreaders` (e.g. `pan`)
- 
--  - **If it's a _web browser_:**
-+  - **If it's a *web browser*:**
- 
-     - `applications/networking/browsers` (e.g. `firefox`)
- 
-@@ -374,33 +374,33 @@ A (typically large) program with a distinct user interface, primarily used inter
- 
-   - `applications/misc`
- 
--**If it's _data_ (i.e., does not have a straight-forward executable semantics):**
-+**If it's *data* (i.e., does not have a straight-forward executable semantics):**
- 
--- **If it's a _font_:**
-+- **If it's a *font*:**
- 
-   - `data/fonts`
- 
--- **If it's an _icon theme_:**
-+- **If it's an *icon theme*:**
- 
-   - `data/icons`
- 
--- **If it's related to _SGML/XML processing_:**
-+- **If it's related to *SGML/XML processing*:**
- 
--  - **If it's an _XML DTD_:**
-+  - **If it's an *XML DTD*:**
- 
-     - `data/sgml+xml/schemas/xml-dtd` (e.g. `docbook`)
- 
--  - **If it's an _XSLT stylesheet_:**
-+  - **If it's an *XSLT stylesheet*:**
- 
-     (Okay, these are executable...)
- 
-     - `data/sgml+xml/stylesheets/xslt` (e.g. `docbook-xsl`)
- 
--- **If it's a _theme_ for a _desktop environment_, a _window manager_ or a _display manager_:**
-+- **If it's a *theme* for a *desktop environment*, a *window manager* or a *display manager*:**
- 
-   - `data/themes`
- 
--**If it's a _game_:**
-+**If it's a *game*:**
- 
- - `games`
- 
-@@ -412,8 +412,8 @@ A (typically large) program with a distinct user interface, primarily used inter
- 
- # Conventions
- 
--The key words _must_, _must not_, _required_, _shall_, _shall not_, _should_, _should not_, _recommended_, _may_, and _optional_ in this section are to be interpreted as described in [RFC 2119](https://tools.ietf.org/html/rfc2119).
--Only _emphasized_ words are to be interpreted in this way.
-+The key words *must*, *must not*, *required*, *shall*, *shall not*, *should*, *should not*, *recommended*, *may*, and *optional* in this section are to be interpreted as described in [RFC 2119](https://tools.ietf.org/html/rfc2119).
-+Only *emphasized* words are to be interpreted in this way.
- 
- ## Package naming
- 
-@@ -433,28 +433,28 @@ Follow these guidelines:
- 
- - For the `pname` attribute:
- 
--  - It _should_ be identical to the upstream package name.
-+  - It *should* be identical to the upstream package name.
- 
--  - It _must not_ contain uppercase letters.
-+  - It *must not* contain uppercase letters.
- 
-     Example: Use `"mplayer"` instead of `"MPlayer"`
- 
- - For the package attribute name:
- 
--  - It _must_ be a valid identifier in Nix.
-+  - It *must* be a valid identifier in Nix.
- 
--  - If the `pname` starts with a digit, the attribute name _should_ be prefixed with an underscore.
--    Otherwise the attribute name _should not_ be prefixed with an underscore.
-+  - If the `pname` starts with a digit, the attribute name *should* be prefixed with an underscore.
-+    Otherwise the attribute name *should not* be prefixed with an underscore.
- 
-     Example: The corresponding attribute name for `0ad` should be `_0ad`.
- 
--  - New attribute names _should_ be the same as the value in `pname`.
-+  - New attribute names *should* be the same as the value in `pname`.
- 
--    Hyphenated names _should not_ be converted to [snake case](https://en.wikipedia.org/wiki/Snake_case) or [camel case](https://en.wikipedia.org/wiki/Camel_case).
-+    Hyphenated names *should not* be converted to [snake case](https://en.wikipedia.org/wiki/Snake_case) or [camel case](https://en.wikipedia.org/wiki/Camel_case).
-     This was done historically, but is not necessary any more.
-     [The Nix language allows dashes in identifiers since 2012](https://github.com/NixOS/nix/commit/95c74eae269b2b9e4bc514581b5caa1d80b54acc).
- 
--  - If there are multiple versions of a package, this _should_ be reflected in the attribute names in `all-packages.nix`.
-+  - If there are multiple versions of a package, this *should* be reflected in the attribute names in `all-packages.nix`.
- 
-     Example: `json-c_0_9` and `json-c_0_11`
- 
-@@ -469,13 +469,13 @@ Follow these guidelines:
- 
- These are the guidelines for the `version` attribute of a package:
- 
--- It _must_ start with a digit.
-+- It *must* start with a digit.
-   This is required for backwards-compatibility with [how `nix-env` parses derivation names](https://nix.dev/manual/nix/latest/command-ref/nix-env#selectors).
- 
-   Example: `"0.3.1rc2"` or `"0-unstable-1970-01-01"`
- 
--- If a package is a commit from a repository without a version assigned, then the `version` attribute _should_ be the latest upstream version preceding that commit, followed by `-unstable-` and the date of the (fetched) commit.
--  The date _must_ be in `"YYYY-MM-DD"` format.
-+- If a package is a commit from a repository without a version assigned, then the `version` attribute *should* be the latest upstream version preceding that commit, followed by `-unstable-` and the date of the (fetched) commit.
-+  The date *must* be in `"YYYY-MM-DD"` format.
- 
-   Example: Given a project had its latest releases `2.2` in November 2021 and `3.0` in January 2022, a commit authored on March 15, 2022 for an upcoming bugfix release `2.2.1` would have `version = "2.2-unstable-2022-03-15"`.
- 
-@@ -615,11 +615,11 @@ When using the `patches` parameter to `mkDerivation`, make sure the patch name c
- > See [Versioning](#versioning) for details on package versioning.
- 
- The following describes two ways to include the patch.
--Regardless of how the patch is included, you _must_ ensure its purpose is clear and obvious.
-+Regardless of how the patch is included, you *must* ensure its purpose is clear and obvious.
- This enables other maintainers to more easily determine when old patches are no longer required.
--Typically, you can improve clarity with carefully considered filenames, attribute names, and/or comments; these should explain the patch's _intention_.
--Additionally, it may sometimes be helpful to clarify _how_ it resolves the issue.
--For example: _"fix gcc14 build by adding missing include"_.
-+Typically, you can improve clarity with carefully considered filenames, attribute names, and/or comments; these should explain the patch's *intention*.
-+Additionally, it may sometimes be helpful to clarify *how* it resolves the issue.
-+For example: *"fix gcc14 build by adding missing include"*.
- 
- ### Fetching patches
- 
-@@ -653,7 +653,7 @@ Patches referencing open pull requests will change when the PR is updated and co
- 
- ### Vendoring patches
- 
--In the following cases, a `.patch` file _should_ be added to Nixpkgs repository, instead of retrieved:
-+In the following cases, a `.patch` file *should* be added to Nixpkgs repository, instead of retrieved:
- 
- - solves problems unique to packaging in Nixpkgs
- - cannot be fetched easily
-@@ -762,7 +762,7 @@ The following types of tests exist:
-   They should be used to create simple integration tests for packages, but cannot test NixOS services, and some programs with graphical user interfaces may also be difficult to test with them.
- - The **`checkPhase` of a package**, which should execute the unit tests that are included in the source code of a package.
- 
--Here in the nixpkgs manual we describe mostly _package tests_; for _module tests_ head over to the corresponding [section in the NixOS manual](https://nixos.org/manual/nixos/stable/#sec-nixos-tests).
-+Here in the nixpkgs manual we describe mostly *package tests*; for *module tests* head over to the corresponding [section in the NixOS manual](https://nixos.org/manual/nixos/stable/#sec-nixos-tests).
- 
- ### Writing inline package tests
- 
-diff --git a/pkgs/build-support/testers/test/README.md b/pkgs/build-support/testers/test/README.md
-index b420a9a65dc8..2ae1207984ad 100644
---- a/pkgs/build-support/testers/test/README.md
-+++ b/pkgs/build-support/testers/test/README.md
-@@ -1,4 +1,4 @@
--# Tests _for the testers_
-+# Tests *for the testers*
- 
-     cd nixpkgs
-     nix-build -A tests.testers
-diff --git a/pkgs/by-name/README.md b/pkgs/by-name/README.md
-index 43505cae733a..34948a1ba708 100644
---- a/pkgs/by-name/README.md
-+++ b/pkgs/by-name/README.md
-@@ -84,7 +84,7 @@ That is a backwards-incompatible change because it changes the `.override` inter
- Such packages may still be moved to `pkgs/by-name` however, in order to avoid the slightly superficial choice of directory / category in which the `default.nix` file was placed, but please keep the definition in `all-packages.nix` using `callPackage`.
- See also [changing implicit attribute defaults](#changing-implicit-attribute-defaults).
- 
--Definitions like the following however, _can_ be transitioned:
-+Definitions like the following however, *can* be transitioned:
- 
+ `runCommand name derivationArgs buildCommand` is equivalent to
++
  ```nix
- # all-packages.nix
-diff --git a/pkgs/by-name/ni/nixos-render-docs/README.md b/pkgs/by-name/ni/nixos-render-docs/README.md
-index 31a4adfcbd7f..b83f1648a648 100644
---- a/pkgs/by-name/ni/nixos-render-docs/README.md
-+++ b/pkgs/by-name/ni/nixos-render-docs/README.md
-@@ -65,8 +65,8 @@ Here's an overview of this mapping:
- }
+ runCommandWith {
+   inherit name derivationArgs;
+@@ -178,6 +180,7 @@ runCommandWith {
  ```
  
--- The keys of this mapping _must_ be an exhaustive list of all identifiers in the source files.
--- The first element of the value of this mapping _must_ be the current output location (path and anchor) of the content signified by the identifier in the mapping key.
-+- The keys of this mapping *must* be an exhaustive list of all identifiers in the source files.
-+- The first element of the value of this mapping *must* be the current output location (path and anchor) of the content signified by the identifier in the mapping key.
-   - While the order of the remaining elements is unconstrained, please only prepend to this list when the content under the identifier moves in order to keep the diffs readable.
+ Likewise, `runCommandCC name derivationArgs buildCommand` is equivalent to
++
+ ```nix
+ runCommandWith { inherit name derivationArgs; } buildCommand
+ ```
+@@ -717,6 +720,7 @@ You can also set `executable` to true to make this file have the executable bit
+ `concatText` and `concatScript` are simple wrappers over `concatTextFile`.
  
- In case this identifier is renamed, the mapping would change into:
+ Here are a few examples:
++
+ ```nix
+ # Writes my-file to /nix/store/<store path>
+ concatTextFile
+@@ -866,6 +870,7 @@ It expects two arguments, `name`, and `paths`.
+ `paths` is a list of paths that will be symlinked.
+ These paths can be to Nix store derivations or any other subdirectory contained within.
+ Here is an example:
++
+ ```nix
+ # adds symlinks of hello and stack to current build and prints "links added"
+ symlinkJoin {
+@@ -877,7 +882,9 @@ symlinkJoin {
+   postBuild = "echo links added";
+ }
+ ```
++
+ This creates a derivation with a directory structure like the following:
++
+ ```
+ /nix/store/sglsr5g079a5235hy29da3mq3hv8sjmm-myexample
+ |-- bin
+diff --git a/doc/hooks/memcached-test-hook.section.md b/doc/hooks/memcached-test-hook.section.md
+index cedb1b6335b4..1202ea0f8c8c 100644
+--- a/doc/hooks/memcached-test-hook.section.md
++++ b/doc/hooks/memcached-test-hook.section.md
+@@ -14,6 +14,7 @@ stdenv.mkDerivation {
+ ```
+ 
+ If you use a custom `checkPhase`, remember to add the `runHook` calls:
++
+ ```nix
+ {
+   checkPhase = ''
+diff --git a/doc/hooks/postgresql-test-hook.section.md b/doc/hooks/postgresql-test-hook.section.md
+index 24fafd68612c..a917e7a45538 100644
+--- a/doc/hooks/postgresql-test-hook.section.md
++++ b/doc/hooks/postgresql-test-hook.section.md
+@@ -21,6 +21,7 @@ stdenv.mkDerivation {
+ ```
+ 
+ If you use a custom `checkPhase`, remember to add the `runHook` calls:
++
+ ```nix
+ checkPhase ''
+   runHook preCheck
+diff --git a/doc/hooks/redis-test-hook.section.md b/doc/hooks/redis-test-hook.section.md
+index 020529b0ee48..2e0801f78de5 100644
+--- a/doc/hooks/redis-test-hook.section.md
++++ b/doc/hooks/redis-test-hook.section.md
+@@ -18,6 +18,7 @@ stdenv.mkDerivation {
+ ```
+ 
+ If you use a custom `checkPhase`, remember to add the `runHook` calls:
++
+ ```nix
+ {
+   checkPhase = ''
+diff --git a/doc/hooks/udevCheckHook.section.md b/doc/hooks/udevCheckHook.section.md
+index 12bb28425557..a9dc5662c0a4 100644
+--- a/doc/hooks/udevCheckHook.section.md
++++ b/doc/hooks/udevCheckHook.section.md
+@@ -4,6 +4,7 @@ The `udevCheckHook` derivation adds `udevCheckPhase` to the [`preInstallCheckHoo
+ It should be used in any package that has udev rules outputs to ensure the rules are and remain valid.
+ 
+ The hook runs in `installCheckPhase`, requiring `doInstallCheck` is enabled for the hook to take effect:
++
+ ```nix
+ {
+   lib,
+@@ -21,6 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # ...
+ })
+ ```
++
+ Note that for [`buildPythonPackage`](#buildpythonpackage-function) and [`buildPythonApplication`](#buildpythonapplication-function), `doInstallCheck` is enabled by default.
+ 
+ All outputs are scanned for their `/{etc,lib}/udev/rules.d` paths.
+diff --git a/doc/languages-frameworks/agda.section.md b/doc/languages-frameworks/agda.section.md
+index 6bf7c7b82581..a809e596c928 100644
+--- a/doc/languages-frameworks/agda.section.md
++++ b/doc/languages-frameworks/agda.section.md
+@@ -92,15 +92,19 @@ Agda will not by default use these libraries.
+ To tell Agda to use a library we have some options:
+ 
+ - Call `agda` with the library flag:
++
+   ```ShellSession
+   $ agda -l standard-library -i . MyFile.agda
+   ```
++
+ - Write a `my-library.agda-lib` file for the project you are working on which may look like:
++
+   ```
+   name: my-library
+   include: .
+   depend: standard-library
+   ```
++
+ - Create the file `~/.agda/defaults` and add any libraries you want to use by default.
+ 
+ More information can be found in the [official Agda documentation on library management](https://agda.readthedocs.io/en/v2.6.1/tools/package-system.html).
+diff --git a/doc/languages-frameworks/crystal.section.md b/doc/languages-frameworks/crystal.section.md
+index 38efd0c81296..db50cb87facb 100644
+--- a/doc/languages-frameworks/crystal.section.md
++++ b/doc/languages-frameworks/crystal.section.md
+@@ -8,6 +8,7 @@ If the Crystal project has any dependencies, the first step is to get a `shards.
+ Get a copy of the project and go to its root directory such that its `shard.lock` file is in the current directory.
+ Executable projects should usually commit the `shard.lock` file, but sometimes that's not the case, which means you need to generate it yourself.
+ With an existing `shard.lock` file, `crystal2nix` can be run.
++
+ ```bash
+ $ git clone https://github.com/mint-lang/mint
+ $ cd mint
+diff --git a/doc/languages-frameworks/cuelang.section.md b/doc/languages-frameworks/cuelang.section.md
+index 7c5c07370f2a..1b7d0f63b4de 100644
+--- a/doc/languages-frameworks/cuelang.section.md
++++ b/doc/languages-frameworks/cuelang.section.md
+@@ -26,6 +26,7 @@ Cuelang schemas are similar to JSON, here is a quick cheatsheet:
+ Nixpkgs provides a `pkgs.writeCueValidator` helper, which will write a validation script based on the provided Cuelang schema.
+ 
+ Here is an example:
++
+ ```nix
+ pkgs.writeCueValidator (pkgs.writeText "schema.cue" ''
+   #Def1: {
+@@ -40,6 +41,7 @@ pkgs.writeCueValidator (pkgs.writeText "schema.cue" ''
+ `document` : match your input data against this fragment of structure or definition, e.g. you may use the same schema file but different documents based on the data you are validating.
+ 
+ Another example, given the following `validator.nix` :
++
+ ```nix
+ {
+   pkgs ? import <nixpkgs> { },
+@@ -66,6 +68,7 @@ The result is a script that will validate the file you pass as the first argumen
+ It can be any format that `cue vet` supports, i.e. YAML or JSON for example.
+ 
+ Here is an example, named `example.json`, given the following JSON:
++
+ ```
+ { "field1": "abc" }
+ ```
+diff --git a/doc/languages-frameworks/dlang.section.md b/doc/languages-frameworks/dlang.section.md
+index a290b34698be..12eb2b00e149 100644
+--- a/doc/languages-frameworks/dlang.section.md
++++ b/doc/languages-frameworks/dlang.section.md
+@@ -6,6 +6,7 @@ These can be used like any other package during build time.
+ However, Nixpkgs provides a build helper for compiling packages using the `dub` package manager.
+ 
+ Here's an example:
++
+ ```nix
+ {
+   lib,
+diff --git a/doc/languages-frameworks/dotnet.section.md b/doc/languages-frameworks/dotnet.section.md
+index f099f0683234..3e02b4598f51 100644
+--- a/doc/languages-frameworks/dotnet.section.md
++++ b/doc/languages-frameworks/dotnet.section.md
+@@ -130,11 +130,14 @@ For more detail about managing the `deps.json` file, see [Generating and updatin
+  ```xml
+      <ProjectReference Include="../foo/bar.fsproj" />
+  ```
++
+  To enable discovery through `buildInputs` you would need to add:
++
+  ```xml
+      <ProjectReference Include="../foo/bar.fsproj" />
+      <PackageReference Include="bar" Version="*" Condition=" '$(ContinuousIntegrationBuild)'=='true' "/>
+   ```
++
+ - `executables` is used to specify which executables get wrapped to `$out/bin`, relative to `$out/lib/$pname`.
+   If this is unset, all executables generated will get installed.
+   If you do not want to install any, set this to `[]`.
+@@ -178,6 +181,7 @@ When packaging a new application, you need to fetch its dependencies.
+ Create an empty `deps.json`, set `nugetDeps = ./deps.json`, then run `nix-build -A package.fetch-deps` to generate a script that will build the lockfile for you.
+ 
+ Here is an example `default.nix`, using some of the previously discussed arguments:
++
+ ```nix
+ {
+   lib,
+@@ -255,6 +259,7 @@ This helper has the same arguments as `buildDotnetModule`, with a few difference
+   When changing this, remember that .NET tools fetched from NuGet require an SDK.
+ 
+ Here is an example of packaging `pbm`, an unfree binary without source available:
++
+ ```nix
+ { buildDotnetGlobalTool, lib }:
+ 
+@@ -272,6 +277,7 @@ buildDotnetGlobalTool {
+   };
+ }
+ ```
++
+ ## Generating and updating NuGet dependencies {#generating-and-updating-nuget-dependencies}
+ 
+ When writing a new expression, you can use the generated `fetch-deps` script to initialise the lockfile.
+@@ -292,7 +298,9 @@ Next, use the `nuget-to-json` tool provided in Nixpkgs to generate a lockfile to
+ ```bash
+ $ nuget-to-json out > deps.json
+ ```
++
+ The `nuget-to-json` tool will generate an output similar to the one below
++
+ ```json
+ [
+   {
+diff --git a/doc/languages-frameworks/factor.section.md b/doc/languages-frameworks/factor.section.md
+index 26f243287f6b..68b9fa512729 100644
+--- a/doc/languages-frameworks/factor.section.md
++++ b/doc/languages-frameworks/factor.section.md
+@@ -84,6 +84,7 @@ The function understands several forms of source directory trees:
+    All directories in `lib/factor` are copied to `out/`.
+ 
+ For instance, packaging the Bresenham algorithm for line interpolation looks like this, see `pkgs/development/compilers/factor-lang/vocabs/bresenham` for the complete file:
++
+ ```nix
+ { factorPackages, fetchFromGitHub }:
+ 
+@@ -114,6 +115,7 @@ Factor applications are built using Factor's `deploy` facility with the help of
+ 
+ When packaging a Factor application with [`buildFactorApplication`](#ssec-factor-buildFactorApplication-func), its [`override`](#sec-pkg-override) interface should contain the `factorPackages` argument.
+ For example:
++
+ ```nix
+ {
+   lib,
+@@ -132,6 +134,7 @@ factorPackages.buildFactorApplication (finalAttrs: {
+ ```
+ 
+ The `buildFactorApplication` function expects the following source structure for a package `foo-1.0` and produces a `/bin/foo` application:
++
+ ```
+ foo-1.0/
+   foo/
+@@ -147,6 +150,7 @@ Use the `preInstall` or `postInstall` hooks to copy additional files and directo
+ The function itself only builds the application in `/lib/factor/` and a wrapper in `/bin/`.
+ 
+ A more complex example shows how to specify runtime dependencies and additional Factor vocabularies at the example of the `painter` Factor application:
++
+ ```nix
+ {
+   lib,
+diff --git a/doc/languages-frameworks/gradle.section.md b/doc/languages-frameworks/gradle.section.md
+index b0345b9d133a..1383890b532e 100644
+--- a/doc/languages-frameworks/gradle.section.md
++++ b/doc/languages-frameworks/gradle.section.md
+@@ -97,6 +97,7 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ })
+ ```
++
+ The limitation of this method is that you cannot override the `pkg` derivations's arguments.
+ 
+ In the former case, the update script will stay the same even if the derivation is called with different arguments.
+diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
+index 3eafcff92265..60311a1254c3 100644
+--- a/doc/languages-frameworks/haskell.section.md
++++ b/doc/languages-frameworks/haskell.section.md
+@@ -618,6 +618,7 @@ pkgs.haskell-language-server.override {
+   ];
+ }
+ ```
++
+ Where all strings `version` are allowed such that `haskell.packages.ghc${version}` is an existing package set.
+ 
+ When you run `haskell-language-server-wrapper` it will detect the GHC version used by the project you are working on (by asking e.g. cabal or stack) and pick the appropriate versioned binary from your path.
+diff --git a/doc/languages-frameworks/hy.section.md b/doc/languages-frameworks/hy.section.md
+index b061b933fd1c..e4f6820ff41a 100644
+--- a/doc/languages-frameworks/hy.section.md
++++ b/doc/languages-frameworks/hy.section.md
+@@ -21,6 +21,7 @@ $ nix-shell -p "hy.withPackages (ps: with ps; [ numpy matplotlib ])"
+ ```
+ 
+ Or if you want to extend your `configuration.nix`:
++
+ ```nix
+ {
+   # ...
+diff --git a/doc/languages-frameworks/idris2.section.md b/doc/languages-frameworks/idris2.section.md
+index 26ae9b683403..aa7f2e813c03 100644
+--- a/doc/languages-frameworks/idris2.section.md
++++ b/doc/languages-frameworks/idris2.section.md
+@@ -12,6 +12,7 @@ pkgs.mkShell {
+   packages = [ (idris2.withPackages (p: [ p.idris2Api ])) ];
+ }
+ ```
++
+ or, alternatively if Nix is used to build the Idris2 project:
+ 
+ ```nix
+@@ -40,7 +41,9 @@ pkgs.mkShell {
+   '';
+ }
+ ```
++
+ The following snippet will allow the Idris2 to run `idris2 --install` successfully:
++
+ ```nix
+ {
+   pkgs ? import <nixpkgs> { },
+@@ -65,6 +68,7 @@ The `executable` property is a derivation and the `library` property is a functi
+ Source code need not be included unless you are aiming to use IDE or LSP features that are able to jump to definitions within an editor.
+ 
+ A simple example of a fully packaged library would be the [`LSP-lib`](https://github.com/idris-community/LSP-lib) found in the `idris-community` GitHub organization.
++
+ ```nix
+ { fetchFromGitHub, idris2Packages }:
+ let
+@@ -85,6 +89,7 @@ lspLibPkg.library { withSource = true; }
+ The above results in a derivation with the installed library results (with source code).
+ 
+ A slightly more involved example of a fully packaged executable would be the [`idris2-lsp`](https://github.com/idris-community/idris2-lsp) which is an Idris2 language server that uses the `LSP-lib` found above.
++
+ ```nix
+ {
+   callPackage,
+diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+index 6279d3673101..50448e1b2a6b 100644
+--- a/doc/languages-frameworks/javascript.section.md
++++ b/doc/languages-frameworks/javascript.section.md
+@@ -220,6 +220,7 @@ Use `importNpmLock.npmConfigHook` instead.
+ :::{.example}
+ 
+ ##### `pkgs.importNpmLock` usage example {#javascript-buildNpmPackage-example}
++
+ ```nix
+ { buildNpmPackage, importNpmLock }:
+ 
+@@ -306,6 +307,7 @@ pkgs.mkShell {
+   };
+ }
+ ```
++
+ creates a development shell where a `node_modules` directory is created and packages are symlinked to the Nix store when activated.
+ 
+ :::{.note}
+diff --git a/doc/languages-frameworks/lua.section.md b/doc/languages-frameworks/lua.section.md
+index f21198db6446..ddc97fffc28c 100644
+--- a/doc/languages-frameworks/lua.section.md
++++ b/doc/languages-frameworks/lua.section.md
+@@ -39,6 +39,7 @@ and install it in your profile with
+ ```shell
+ nix-env -if build.nix
+ ```
++
+ Now you can use the Lua interpreter, as well as the extra packages (`busted`, `luafilesystem`) that you added to the environment.
+ 
+ #### Lua environment defined in `~/.config/nixpkgs/config.nix` {#lua-environment-defined-in-.confignixpkgsconfig.nix}
+@@ -66,6 +67,7 @@ and install it in your profile with
+ ```shell
+ nix-env -iA nixpkgs.myLuaEnv
+ ```
++
+ The environment is installed by referring to the attribute, and considering the `nixpkgs` channel was used.
+ 
+ #### Lua environment defined in `/etc/nixos/configuration.nix` {#lua-environment-defined-in-etcnixosconfiguration.nix}
+@@ -129,6 +131,7 @@ The other method, which is not recommended, does not create an environment and r
+ ```sh
+ $ nix-shell -p lua.pkgs.busted lua.pkgs.luafilesystem
+ ```
++
+ Again, it is possible to launch the interpreter from the shell.
+ The Lua interpreter has the attribute `pkgs` which contains all Lua libraries for that specific interpreter.
+ 
+@@ -208,6 +211,7 @@ Each interpreter has the following attributes:
+ 
+ The `buildLuarocksPackage` function is implemented in `pkgs/development/interpreters/lua-5/build-luarocks-package.nix`
+ The following is an example:
++
+ ```nix
+ {
+   luaposix = buildLuarocksPackage {
+diff --git a/doc/languages-frameworks/maven.section.md b/doc/languages-frameworks/maven.section.md
+index 4ac6c7a78310..ec9e7fafa9c3 100644
+--- a/doc/languages-frameworks/maven.section.md
++++ b/doc/languages-frameworks/maven.section.md
+@@ -130,6 +130,7 @@ A failing test only triggers a rebuild of step 2 as it can reuse the dependencie
+ Test dependencies are not downloaded in step 1 and are therefore missing in step 2 which will most probably fail the build.
+ The `go-offline` plugin cannot handle these so-called [dynamic dependencies](https://github.com/qaware/go-offline-maven-plugin?tab=readme-ov-file#dynamic-dependencies).
+ In that case you must add these dynamic dependencies manually with:
++
+ ```nix
+ maven.buildMavenPackage {
+   manualMvnArtifacts = [
+diff --git a/doc/languages-frameworks/neovim.section.md b/doc/languages-frameworks/neovim.section.md
+index 5baf40172297..e9bb790e5acf 100644
+--- a/doc/languages-frameworks/neovim.section.md
++++ b/doc/languages-frameworks/neovim.section.md
+@@ -36,6 +36,7 @@ neovim.override {
+   };
+ }
+ ```
++
+ `myVimPackage` is an arbitrary name for the generated package.
+ You can choose any name you like.
+ 
+@@ -123,6 +124,7 @@ wrapNeovimUnstable neovim-unwrapped {
+ 
+ You can explore the configuration with `nix repl` to discover these options and override them.
+ For instance:
++
+ ```nix
+ neovim.override {
+   autowrapRuntimeDeps = false;
+@@ -164,11 +166,13 @@ This means several Neovim plugins are first packaged as nixpkgs [lua packages](#
+ This conversion is necessary because Neovim expects lua folders to be top-level while LuaRocks installs them in various subfolders by default.
+ 
+ For instance:
++
+ ```nix
+ {
+   rtp-nvim = neovimUtils.buildNeovimPlugin { luaAttr = luaPackages.rtp-nvim; };
+ }
+ ```
++
+ To update these packages, you should use the lua updater rather than vim's.
+ 
+ To add a lua package to the `vimPlugins` set, add it to the `luarocksPackageNames` list in [luaPackagePlugins.nix](https://github.com/nixos/nixpkgs/blob/master/pkgs/applications/editors/vim/plugins/luaPackagePlugins.nix).
+@@ -380,6 +384,7 @@ To only check a specific module, add it manually to the plugin definition [overr
+   };
+ }
+ ```
++
+ Some plugins will have lua modules that require a user configuration to function properly or can contain optional lua modules that we don't want to test by requiring.
+ We can skip specific modules using `nvimSkipModules`.
+ Similar to `nvimRequireCheck`, it accepts a list of strings.
+@@ -402,6 +407,7 @@ In rare cases, we might not want to actually test loading lua modules for a plug
+ In those cases, we can disable `neovimRequireCheck` with `doCheck = false;`.
+ 
+ This can be manually added through plugin definition overrides in the [overrides.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/vim/plugins/overrides.nix).
++
+ ```nix
+ {
+   vim-test = super.vim-test.overrideAttrs {
+diff --git a/doc/languages-frameworks/nim.section.md b/doc/languages-frameworks/nim.section.md
+index 4b676715f6b5..6e25d0f1803d 100644
+--- a/doc/languages-frameworks/nim.section.md
++++ b/doc/languages-frameworks/nim.section.md
+@@ -6,6 +6,7 @@ Nim programs are built using a lockfile and either `buildNimPackage` or `buildNi
+ ## buildNimPackage {#buildNimPackage}
+ 
+ The following example shows a Nim program that depends only on Nim libraries:
++
+ ```nix
+ {
+   lib,
+@@ -48,6 +49,7 @@ The following parameters are specific to `buildNimPackage`:
+ ### Lockfiles {#nim-lockfiles}
+ Nim lockfiles are created with the `nim_lk` utility.
+ Run `nim_lk` with the source directory as an argument and it will print a lockfile to stdout.
++
+ ```sh
+ $ cd nixpkgs
+ $ nix build -f . ttop.src
+@@ -61,6 +63,7 @@ An alternative to `buildNimPackage` is `buildNimSbom` which builds packages from
+ 
+ In the following minimal example only the source code checkout and a `buildInput` are specified.
+ The SBOM file provides metadata such as `pname` and `version` as well as the sources to Nim dependencies.
++
+ ```nix
+ # pkgs/by-name/ni/nim_lk/package.nix
+ {
+@@ -109,6 +112,7 @@ The `buildNimPackage` function matches the libraries specified by `lockFile` to
+ The default overrides are maintained as the top-level `nimOverrides` attrset at `pkgs/top-level/nim-overrides.nix`.
+ 
+ For example, to propagate a dependency on SDL2 for lockfiles that select the Nim `sdl2` library, an overlay is added to the set in the `nim-overrides.nix` file:
++
+ ```nix
+ {
+   lib,
+@@ -143,6 +147,7 @@ The annotations in the `nim-overrides.nix` set are functions that take two argum
+ The `nimOverrides` attrset makes it possible to modify overrides in a few different ways.
+ 
+ Override a package internal to its definition:
++
+ ```nix
+ {
+   lib,
+@@ -163,6 +168,7 @@ buildNimPackage' (finalAttrs: {
+ ```
+ 
+ Override a package externally:
++
+ ```nix
+ { pkgs }:
+ {
+diff --git a/doc/languages-frameworks/ocaml.section.md b/doc/languages-frameworks/ocaml.section.md
+index 8d0fd395ce2a..89ea06faf027 100644
+--- a/doc/languages-frameworks/ocaml.section.md
++++ b/doc/languages-frameworks/ocaml.section.md
+@@ -13,6 +13,7 @@ Notable exceptions are build tools that must be built with the same compiler ver
+ 
+ To open a shell able to build a typical OCaml project, put the dependencies in `buildInputs` and add `ocamlPackages.ocaml` and `ocamlPackages.findlib` to `nativeBuildInputs` at least.
+ For example:
++
+ ```nix
+ let
+   pkgs = import <nixpkgs> { };
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index 279c90bbb191..47ef9766ebba 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -366,6 +366,7 @@ The next example shows a non trivial overriding of the `blas` implementation to
+   );
+ }
+ ```
++
+ This will create a new Python package set with the blas and lapack implementation set to Intel MKL.
+ 
+ This is particularly useful for numpy and scipy users who want to gain speed with other blas implementations.
+diff --git a/doc/languages-frameworks/r.section.md b/doc/languages-frameworks/r.section.md
+index 44da3b93e6fa..eabb356eaea5 100644
+--- a/doc/languages-frameworks/r.section.md
++++ b/doc/languages-frameworks/r.section.md
+@@ -46,6 +46,7 @@ with import <nixpkgs> { };
+   };
+ }
+ ```
++
+ and then run `nix-shell .` to be dropped into a shell with those packages available.
+ 
+ ## RStudio {#rstudio}
+diff --git a/doc/languages-frameworks/ruby.section.md b/doc/languages-frameworks/ruby.section.md
+index 6be92a305e48..24a88d703d3d 100644
+--- a/doc/languages-frameworks/ruby.section.md
++++ b/doc/languages-frameworks/ruby.section.md
+@@ -288,6 +288,7 @@ Until this is solved, you can tell bundler to not use platform-specific gems and
+ ```shell
+ $ bundle config set force_ruby_platform true
+ ```
++
+ - locally (will be set in `<project-root>/.bundle/config`):
+ 
+ ```shell
+diff --git a/doc/languages-frameworks/swift.section.md b/doc/languages-frameworks/swift.section.md
+index 3f7c0b01abc3..1a43a4eef989 100644
+--- a/doc/languages-frameworks/swift.section.md
++++ b/doc/languages-frameworks/swift.section.md
+@@ -258,6 +258,7 @@ Add the appropriate package to `buildInputs`.
+ If you need to manually specify the path for a package because it or its build system invokes `swiftc` directly:
+ 
+ ### `open-apple-macros` {#ssec-swift-macros-open-apple-macros}
++
+ ```nix
+ {
+   buildPhase = ''
+@@ -273,6 +274,7 @@ If you need to manually specify the path for a package because it or its build s
+ ```
+ 
+ ### `darwin.xcode-macros` {#ssec-swift-macros-xcode-macros}
++
+ ```nix
+ {
+   # For `darwin.xcode-macros`
+diff --git a/doc/languages-frameworks/texlive.section.md b/doc/languages-frameworks/texlive.section.md
+index bc3fffccd89a..b24b989f898c 100644
+--- a/doc/languages-frameworks/texlive.section.md
++++ b/doc/languages-frameworks/texlive.section.md
+@@ -9,6 +9,7 @@ There is a TeX Live packaging that lives entirely under attribute `texlive`.
+ 
+ - Packages cannot be used directly but must be assembled in an environment.
+   To create or add packages to an environment, use
++
+   ```nix
+   texliveSmall.withPackages (
+     ps: with ps; [
+@@ -18,6 +19,7 @@ There is a TeX Live packaging that lives entirely under attribute `texlive`.
+     ]
+   )
+   ```
++
+   The function `withPackages` can be called multiple times to add more packages.
+ 
+   - **Note.** Within Nixpkgs, packages should only use prebuilt environments as inputs, such as `texliveSmall` or `texliveInfraOnly`, and should not depend directly on `texlive`.
+@@ -28,6 +30,7 @@ There is a TeX Live packaging that lives entirely under attribute `texlive`.
+   Only parts of a package are installed in an environment: its 'runtime' files (`tex` output), binaries (`out` output), and support files (`tlpkg` output).
+   Moreover, man and info pages are assembled into separate `man` and `info` outputs.
+   To add only the TeX files of a package, or its documentation (`texdoc` output), just specify the outputs:
++
+   ```nix
+   texliveBasic.withPackages (
+     ps: with ps; [
+@@ -41,11 +44,13 @@ There is a TeX Live packaging that lives entirely under attribute `texlive`.
+ 
+ - Packages can be overriden by passing a new package with the same `pname` to `.withPackages`.
+   For instance, the following replaces Asymptote with the version from Nixpkgs, which is usually more up to date:
++
+   ```nix
+   texliveMedium.withPackages (ps: [ asymptote ])
+   ```
+ 
+ - To exclude a package from a collection, use an empty override as below:
++
+   ```nix
+   texliveBasic.withPackages (
+     ps: with ps; [
+@@ -56,18 +61,22 @@ There is a TeX Live packaging that lives entirely under attribute `texlive`.
+   ```
+ 
+ - To add the documentation for all packages in the environment, use
++
+   ```nix
+   texliveSmall.overrideAttrs { withDocs = true; }
+   ```
++
+   This can be applied before or after calling `withPackages`.
+   The parameter `withSources` adds all source containers.
+ 
+ - All packages distributed by TeX Live, which contains most of CTAN, are available and can be found under `texlive.pkgs`:
++
+   ```ShellSession
+   $ nix repl
+   nix-repl> :l <nixpkgs>
+   nix-repl> texlive.pkgs.[TAB]
+   ```
++
+   These are derivations with outputs `out`, `tex`, `texdoc`, `texsource`, `tlpkg`, `man`, `info`.
+   They cannot be installed outside of `texlive.withPackages` but are available for other uses.
+   To repackage a font, for instance, use
+@@ -215,6 +224,7 @@ runCommand "test.pdf" { nativeBuildInputs = [ latex_with_foiltex ]; } ''
+ 
+ The font cache for LuaLaTeX is written to `$HOME`.
+ Therefore, it is necessary to set `$HOME` to a writable path, e.g. [before using LuaLaTeX in nix derivations](https://github.com/NixOS/nixpkgs/issues/180639):
++
+ ```nix
+ runCommand "lualatex-hello-world" { buildInputs = [ texliveFull ]; } ''
+   mkdir $out
+@@ -225,6 +235,7 @@ runCommand "lualatex-hello-world" { buildInputs = [ texliveFull ]; } ''
+ 
+ Additionally, [the cache of a user can diverge from the nix store](https://github.com/NixOS/nixpkgs/issues/278718).
+ To resolve font issues that might follow, the cache can be removed by the user:
++
+ ```ShellSession
+ luaotfload-tool --cache=erase --flush-lookups --force
+ ```
+diff --git a/doc/packages/emacs.section.md b/doc/packages/emacs.section.md
+index 0fbe032af37f..711068eebe08 100644
+--- a/doc/packages/emacs.section.md
++++ b/doc/packages/emacs.section.md
+@@ -139,4 +139,5 @@ in
+   ]
+ )
+ ```
++
+ }
+diff --git a/doc/packages/linux.section.md b/doc/packages/linux.section.md
+index 5850dca45c08..cd04e2eb112f 100644
+--- a/doc/packages/linux.section.md
++++ b/doc/packages/linux.section.md
+@@ -136,6 +136,7 @@ The change gets submitted like this:
+ - When running `./pkgs/os-specific/linux/kernel/update.sh`, new kernel majors get discovered automatically.
+ - Prepare all Nix expressions for the new kernel
+   - Instantiate the new kernel in `pkgs/top-level/linux-kernels.nix` in the `kernels`-section.
++
+     ```nix
+     {
+       linux_X_Y = callPackage ../os-specific/linux/kernel/mainline.nix {
+@@ -146,12 +147,15 @@ The change gets submitted like this:
+       };
+     }
+     ```
++
+   - Instantiate the package-set in `vanillaPackages`:
++
+     ```nix
+     {
+       linux_X_Y = recurseIntoAttrs (packagesFor kernels.linux_X_Y);
+     }
+     ```
++
+   - Update `linux_latest` to the new attribute.
+ - __SQUASH__ the changes into the `linux: init at …` commit.
+ 
+diff --git a/doc/stdenv/cross-compilation.chapter.md b/doc/stdenv/cross-compilation.chapter.md
+index 46d342c402bd..7102d2e122b3 100644
+--- a/doc/stdenv/cross-compilation.chapter.md
++++ b/doc/stdenv/cross-compilation.chapter.md
+@@ -442,14 +442,17 @@ This is why the bootstrapping stages leading up to the final stages are ignored
+ :::
+ 
+ If one looks at the 3 platform triples, one can see that they overlap such that one could put them together into a chain like:
++
+ ```
+ (native, native, native, foreign, foreign)
+ ```
+ 
+ If one imagines the saturating self references at the end being replaced with infinite stages, and then overlays those platform triples, one ends up with the infinite tuple:
++
+ ```
+ (native..., native, native, native, foreign, foreign, foreign...)
+ ```
++
+ One can then imagine any sequence of platforms such that there are bootstrap stages with their 3 platforms determined by "sliding a window" that is the 3 tuple through the sequence.
+ This was the original model for bootstrapping.
+ Without a target platform (assume a better world where all compilers are multi-target and all standard libraries are built in their own derivation), this is sufficient.
+diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+index e7f13a28153a..0558f2d51187 100644
+--- a/doc/stdenv/meta.chapter.md
++++ b/doc/stdenv/meta.chapter.md
+@@ -225,6 +225,7 @@ This makes `broken` strictly more powerful than `meta.badPlatforms`.
+ However `meta.availableOn` currently examines only `meta.platforms` and `meta.badPlatforms`, so `meta.broken` does not influence the default values for optional dependencies.
+ 
+ Underneath, `meta.broken = true;` is the same as
++
+ ```nix
+ {
+   meta.problems.broken.message = "This package is broken.";
+diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+index f41a56b92493..a5ec8cef1783 100644
+--- a/doc/stdenv/stdenv.chapter.md
++++ b/doc/stdenv/stdenv.chapter.md
+@@ -145,6 +145,7 @@ phases="${preConfigurePhases[*]:-} configurePhase ${preBuildPhases[*]:-} buildPh
+ ```
+ 
+ Use this command to run all install phases:
++
+ ```bash
+ phases="${preInstallPhases[*]:-} installPhase ${preFixupPhases[*]:-} fixupPhase installCheckPhase" genericBuild
+ ```
+@@ -239,6 +240,7 @@ These dependencies are only injected when [`doCheck`](#var-stdenv-doCheck) is se
+ #### Example {#ssec-stdenv-dependencies-overview-example}
+ 
+ Consider for example this simplified derivation for `solo5`, a sandboxing tool:
++
+ ```nix
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "solo5";
+@@ -1414,6 +1416,7 @@ To use this, add `removeReferencesTo` to `nativeBuildInputs`.
+ 
+ As `remove-references-to` is an actual executable and not a shell function, it can be used with `find`.
+ Example removing all references to the compiler in the output:
++
+ ```nix
+ {
+   postInstall = ''
+diff --git a/lib/fileset/README.md b/lib/fileset/README.md
+index 21f1b3b449af..2171e86ce1a8 100644
+--- a/lib/fileset/README.md
++++ b/lib/fileset/README.md
+@@ -23,6 +23,7 @@ Non-goals are:
+ ## Tests
+ 
+ Tests are declared in [`tests.sh`](./tests.sh) and can be run using
++
+ ```
+ ./tests.sh
+ ```
+@@ -30,6 +31,7 @@ Tests are declared in [`tests.sh`](./tests.sh) and can be run using
+ ## Benchmark
+ 
+ A simple benchmark against the HEAD commit can be run using
++
+ ```
+ ./benchmark.sh HEAD
+ ```
+diff --git a/maintainers/README.md b/maintainers/README.md
+index 09b0c3464ff3..f91b05c6a49b 100644
+--- a/maintainers/README.md
++++ b/maintainers/README.md
+@@ -176,6 +176,7 @@ As an alternative to tracking team members in `team-list.nix`, a corresponding G
+ 1. Wait for the sync PR to be merged.
+ 1. You can now inherit the GitHub team's members in `team-list.nix` entries.
+    The syntax is `github = "team-name"`:
++
+    ```nix
+    {
+      ci = {
+diff --git a/maintainers/scripts/auto-rebase/README.md b/maintainers/scripts/auto-rebase/README.md
+index e9c61da05c93..0d4a9817a474 100644
+--- a/maintainers/scripts/auto-rebase/README.md
++++ b/maintainers/scripts/auto-rebase/README.md
+@@ -8,6 +8,7 @@ This is convenient for resolving merge conflicts for pull requests after e.g. tr
+ ## Testing
+ 
+ To run the tests in the [test directory](./test):
++
+ ```
+ $ cd test
+ $ nix-shell
+diff --git a/nixos/README-modular-services.md b/nixos/README-modular-services.md
+index 6827eee22708..969dab31a17e 100644
+--- a/nixos/README-modular-services.md
++++ b/nixos/README-modular-services.md
+@@ -80,6 +80,7 @@ Otherwise, since some packages are *defined* by an override, the modular service
+ Example:
+ 
+ `package.nix`
++
+ ```nix
+ {
+   stdenv,
+diff --git a/nixos/doc/manual/configuration/abstractions.section.md b/nixos/doc/manual/configuration/abstractions.section.md
+index 2e40550768ac..d668986178ce 100644
+--- a/nixos/doc/manual/configuration/abstractions.section.md
++++ b/nixos/doc/manual/configuration/abstractions.section.md
+@@ -24,6 +24,7 @@ Take, for instance, this Apache HTTP Server configuration:
+ 
+ It defines two virtual hosts with nearly identical configuration; the only difference is the document root directories.
+ To prevent this duplication, we can use a `let`:
++
+ ```nix
+ let
+   commonConfig = {
+diff --git a/nixos/doc/manual/configuration/customizing-packages.section.md b/nixos/doc/manual/configuration/customizing-packages.section.md
+index 6aebf4c7f1ea..be75f348dc62 100644
+--- a/nixos/doc/manual/configuration/customizing-packages.section.md
++++ b/nixos/doc/manual/configuration/customizing-packages.section.md
+@@ -38,6 +38,7 @@ Examples include:
+ - [`python312Packages.requests`](https://search.nixos.org/packages?query=python312Packages.requests)
+ 
+ You can use them like this:
++
+ ```nix
+ {
+   environment.systemPackages = with pkgs; [
+diff --git a/nixos/doc/manual/configuration/sshfs-file-systems.section.md b/nixos/doc/manual/configuration/sshfs-file-systems.section.md
+index 948d1321469b..22fb6a421405 100644
+--- a/nixos/doc/manual/configuration/sshfs-file-systems.section.md
++++ b/nixos/doc/manual/configuration/sshfs-file-systems.section.md
+@@ -10,10 +10,13 @@ It means that if you have SSH access to a machine, no additional setup is needed
+ 
+ In NixOS, SSHFS is packaged as `sshfs`.
+ Once installed, mounting a directory interactively is simple as running:
++
+ ```ShellSession
+ $ sshfs my-user@example.com:/my-dir /mnt/my-dir
+ ```
++
+ Like any other FUSE file system, the directory is unmounted using:
++
+ ```ShellSession
+ $ fusermount -u /mnt/my-dir
+ ```
+@@ -23,6 +26,7 @@ $ fusermount -u /mnt/my-dir
+ Mounting non-interactively requires some precautions because `sshfs` will run at boot and under a different user (root).
+ For obvious reason, you can't input a password, so public key authentication using an unencrypted key is needed.
+ To create a new key without a passphrase you can do:
++
+ ```ShellSession
+ $ ssh-keygen -t ed25519 -P '' -f example-key
+ Generating public/private ed25519 key pair.
+@@ -31,11 +35,13 @@ Your public key has been saved in example-key.pub
+ The key fingerprint is:
+ SHA256:yjxl3UbTn31fLWeyLYTAKYJPRmzknjQZoyG8gSNEoIE my-user@workstation
+ ```
++
+ To keep the key safe, change the ownership to `root:root` and make sure the permissions are `600`:
+ OpenSSH normally refuses to use the key if it's not well-protected.
+ 
+ The file system can be configured in NixOS via the usual [fileSystems](#opt-fileSystems) option.
+ Here's a typical setup:
++
+ ```nix
+ {
+   fileSystems."/mnt/my-dir" = {
+@@ -55,7 +61,9 @@ Here's a typical setup:
+   };
+ }
+ ```
++
+ More options from `ssh_config(5)` can be given as well, for example you can change the default SSH port or specify a jump proxy:
++
+ ```nix
+ {
+   options = [
+@@ -64,8 +72,10 @@ More options from `ssh_config(5)` can be given as well, for example you can chan
+   ];
+ }
+ ```
++
+ It's also possible to change the `ssh` command used by SSHFS to connect to the server.
+ For example:
++
+ ```nix
+ {
+   options = [
+@@ -85,6 +95,7 @@ The escaping of spaces is needed because every option is written to the `/etc/fs
+ 
+ If you're having a hard time figuring out why mounting is failing, you can add the option `"debug"`.
+ This enables a verbose log in SSHFS that you can access via:
++
+ ```ShellSession
+ $ journalctl -u $(systemd-escape -p /mnt/my-dir/).mount
+ Jun 22 11:41:18 workstation mount[87790]: SSHFS version 3.7.1
+diff --git a/nixos/doc/manual/configuration/wireless.section.md b/nixos/doc/manual/configuration/wireless.section.md
+index 075ea244b90a..0a78761c49c1 100644
+--- a/nixos/doc/manual/configuration/wireless.section.md
++++ b/nixos/doc/manual/configuration/wireless.section.md
+@@ -74,6 +74,7 @@ network={
+ 
+ Other wpa_supplicant configuration can be set using the {option}`extraConfig` option, either globally or per-network.
+ For example:
++
+ ```
+ {
+   networking.wireless.extraConfig = ''
+@@ -133,6 +134,7 @@ It can be useful to add a new network without rebuilding the NixOS configuration
+ Setting [](#opt-networking.wireless.userControlled) to `true` will allow users of the `wpa_supplicant` group to configure wpa_supplicant imperatively.
+ 
+ For example, using `wpa_cli` you can add a new network and connect to it as:
++
+ ```console
+ # wpa_cli
+ Selected interface 'wlan0'
+@@ -154,13 +156,17 @@ To make them persistent, the option [](#opt-networking.wireless.allowAuxiliaryIm
+ 
+ ::: {.note}
+ Remember that after manually editing `imperative.conf` the wpa_supplicant daemon needs to be restarted:
++
+ ```console
+ # systemctl restart wpa_supplicant.service
+ ```
++
+ or
++
+ ```console
+ # systemctl restart wpa_supplicant-<interface>.service
+ ```
++
+ if [](#opt-networking.wireless.interfaces) has been set.
+ :::
+ 
+@@ -191,11 +197,13 @@ Certificates and other files supplied here need to be readable by the `wpa_suppl
+ 
+ With [](#opt-networking.wireless.pkcs11.enable), the default tpm2-pkcs11 database directory `/etc/tpm2_pkcs11` is available inside the sandbox.
+ A database in another location must be added explicitly:
++
+ ```nix
+ { systemd.services.wpa_supplicant.serviceConfig.BindPaths = [ "/var/lib/tpm2_pkcs11" ]; }
+ ```
+ 
+ If your network authentication protocol requires other access that cannot be granted explicitly, you may have to disable security hardening with
++
+ ```nix
+ { networking.wireless.enableHardening = false; }
+ ```
+diff --git a/nixos/doc/manual/configuration/x-windows.chapter.md b/nixos/doc/manual/configuration/x-windows.chapter.md
+index f9764cad1812..b5c91dd88935 100644
+--- a/nixos/doc/manual/configuration/x-windows.chapter.md
++++ b/nixos/doc/manual/configuration/x-windows.chapter.md
+@@ -100,6 +100,7 @@ Every display manager in NixOS supports auto-login, here is an example using lig
+ 
+ It is possible to avoid a display manager entirely and starting the X server manually from a virtual terminal.
+ Add to your configuration:
++
+ ```nix
+ {
+   services.xserver.displayManager.startx = {
+@@ -108,10 +109,12 @@ Add to your configuration:
+   };
+ }
+ ```
++
+ then you can start the X server with the `startx` command.
+ 
+ The second option will generate a base `xinitrc` script that will run your window manager and set up the systemd user session.
+ You can extend the script using the [extraCommands](#opt-services.xserver.displayManager.startx.extraCommands) option, for example:
++
+ ```nix
+ {
+   services.xserver.displayManager.startx = {
+@@ -124,14 +127,18 @@ You can extend the script using the [extraCommands](#opt-services.xserver.displa
+   };
+ }
+ ```
++
+ or, alternatively, you can write your own from scratch in `~/.xinitrc`.
+ 
+ In this case, remember you're responsible for starting the window manager, for example:
++
+ ```shell
+ sxhkd &
+ bspwm &
+ ```
++
+ and if you have enabled some systemd user service, you will probably want to also add these lines too:
++
+ ```shell
+ # import required env variables from the current shell
+ systemctl --user import-environment DISPLAY XDG_SESSION_ID
+diff --git a/nixos/doc/manual/contributing-to-this-manual.chapter.md b/nixos/doc/manual/contributing-to-this-manual.chapter.md
+index a98ce7fc9923..f1a0ec087c30 100644
+--- a/nixos/doc/manual/contributing-to-this-manual.chapter.md
++++ b/nixos/doc/manual/contributing-to-this-manual.chapter.md
+@@ -100,6 +100,7 @@ In any manpage, commands, flags and arguments to the *current* executable should
+ - Mutually exclusive groups of arguments should be enclosed in curly brackets, preferably created with `Bro`/`Brc` blocks.
+ 
+ When an argument is used in an example it should be marked up with `Ar` again to differentiate it from a constant. For example, a command with a `--host name` option that calls ssh to retrieve the host's local time would signify this thusly:
++
+ ```
+ This will run
+ .Ic ssh Ar name Ic time
+diff --git a/nixos/doc/manual/development/option-declarations.section.md b/nixos/doc/manual/development/option-declarations.section.md
+index 9ee73bb816c7..ff4065fe0e32 100644
+--- a/nixos/doc/manual/development/option-declarations.section.md
++++ b/nixos/doc/manual/development/option-declarations.section.md
+@@ -64,6 +64,7 @@ For example:
+ 
+ ::: {#ex-options-declarations-util-mkEnableOption-magic .example}
+ ### `mkEnableOption` usage
++
+ ```nix
+ lib.mkEnableOption "magic"
+   # is like
+@@ -115,6 +116,7 @@ Examples:
+ 
+ ::: {#ex-options-declarations-util-mkPackageOption-hello .example}
+ ### Simple `mkPackageOption` usage
++
+ ```nix
+ lib.mkPackageOption pkgs "hello" { }
+   # is like
+@@ -130,6 +132,7 @@ lib.mkPackageOption pkgs "hello" { }
+ 
+ ::: {#ex-options-declarations-util-mkPackageOption-ghc .example}
+ ### `mkPackageOption` with explicit default and example
++
+ ```nix
+ lib.mkPackageOption pkgs "GHC"
+   {
+@@ -150,6 +153,7 @@ lib.mkPackageOption pkgs "GHC"
+ 
+ ::: {#ex-options-declarations-util-mkPackageOption-extraDescription .example}
+ ### `mkPackageOption` with additional description text
++
+ ```nix
+ mkPackageOption pkgs [ "python312Packages" "torch" ]
+   {
+@@ -201,6 +205,7 @@ As a result, `displayManager.enable` option values can be added without changing
+ 
+ ::: {#ex-option-declaration-eot-service .example}
+ ### Extensible type placeholder in the service module
++
+ ```nix
+ {
+   services.xserver.displayManager.enable = mkOption {
+@@ -213,6 +218,7 @@ As a result, `displayManager.enable` option values can be added without changing
+ 
+ ::: {#ex-option-declaration-eot-backend-gdm .example}
+ ### Extending `services.xserver.displayManager.enable` in the `gdm` module
++
+ ```nix
+ {
+   services.xserver.displayManager.enable = mkOption { type = with types; nullOr (enum [ "gdm" ]); };
+@@ -222,6 +228,7 @@ As a result, `displayManager.enable` option values can be added without changing
+ 
+ ::: {#ex-option-declaration-eot-backend-sddm .example}
+ ### Extending `services.xserver.displayManager.enable` in the `sddm` module
++
+ ```nix
+ {
+   services.xserver.displayManager.enable = mkOption { type = with types; nullOr (enum [ "sddm" ]); };
+diff --git a/nixos/doc/manual/development/settings-options.section.md b/nixos/doc/manual/development/settings-options.section.md
+index ce983f307c3c..95da8d9821f0 100644
+--- a/nixos/doc/manual/development/settings-options.section.md
++++ b/nixos/doc/manual/development/settings-options.section.md
+@@ -538,6 +538,7 @@ We extend above example using freeform modules to declare an option for the port
+ 
+ ::: {#ex-settings-typed-attrs .example}
+ ### Declaring a type-checked `settings` attribute
++
+ ```nix
+ {
+   settings = lib.mkOption {
+diff --git a/nixos/doc/manual/development/writing-modules.chapter.md b/nixos/doc/manual/development/writing-modules.chapter.md
+index 2249088a49e4..8306c8876f36 100644
+--- a/nixos/doc/manual/development/writing-modules.chapter.md
++++ b/nixos/doc/manual/development/writing-modules.chapter.md
+@@ -26,6 +26,7 @@ The structure of full NixOS modules is shown in [Example: Structure of NixOS Mod
+ 
+ ::: {#ex-module-syntax .example}
+ ### Structure of NixOS Modules
++
+ ```nix
+ { config, pkgs, ... }:
+ 
+@@ -71,6 +72,7 @@ When using these functions system environment substitution should *not* be disab
+ 
+ ::: {#locate-example .example}
+ ### NixOS Module for the "locate" Service
++
+ ```nix
+ {
+   config,
+@@ -143,6 +145,7 @@ in
+ 
+ ::: {#exec-escaping-example .example}
+ ### Escaping in Exec directives
++
+ ```nix
+ {
+   config,
+diff --git a/nixos/doc/manual/installation/installing.chapter.md b/nixos/doc/manual/installation/installing.chapter.md
+index 0970b452d701..d57da44f6b77 100644
+--- a/nixos/doc/manual/installation/installing.chapter.md
++++ b/nixos/doc/manual/installation/installing.chapter.md
+@@ -440,6 +440,7 @@ To summarise, [Example: Commands for Installing NixOS on `/dev/sda`](#ex-install
+ 
+ ::: {#ex-partition-scheme-MBR .example}
+ ### Example partition schemes for NixOS on `/dev/sda` (MBR)
++
+ ```ShellSession
+ # parted /dev/sda -- mklabel msdos
+ # parted /dev/sda -- mkpart primary 1MB -8GB
+@@ -449,6 +450,7 @@ To summarise, [Example: Commands for Installing NixOS on `/dev/sda`](#ex-install
+ 
+ ::: {#ex-partition-scheme-UEFI .example}
+ ### Example partition schemes for NixOS on `/dev/sda` (UEFI)
++
+ ```ShellSession
+ # parted /dev/sda -- mklabel gpt
+ # parted /dev/sda -- mkpart root ext4 512MB -8GB
+@@ -480,6 +482,7 @@ With a partitioned disk.
+ 
+ ::: {#ex-config .example}
+ ### Example: NixOS Configuration
++
+ ```ShellSession
+ { config, pkgs, ... }: {
+   imports = [
+diff --git a/nixos/maintainers/scripts/azure-new/README.md b/nixos/maintainers/scripts/azure-new/README.md
+index 7a6cc332bb52..255cac6a302e 100644
+--- a/nixos/maintainers/scripts/azure-new/README.md
++++ b/nixos/maintainers/scripts/azure-new/README.md
+@@ -10,6 +10,7 @@ This is meant to be an example image that you can copy into your own project and
+ Notice that the example image includes a built-in test user account, which by default uses your `~/.ssh/id_ed25519.pub` as an `authorized_key`.
+ 
+ Build and upload the image
++
+ ```shell
+ $ ./upload-image.sh ./examples/basic/image.nix
+ 
+diff --git a/nixos/modules/hardware/facter/facter.md b/nixos/modules/hardware/facter/facter.md
+index fac440d64970..d0740397ddb6 100644
+--- a/nixos/modules/hardware/facter/facter.md
++++ b/nixos/modules/hardware/facter/facter.md
+@@ -65,11 +65,13 @@ To understand what changes NixOS Facter makes to your system closure, use the bu
+ Shows packages added and removed by enabling facter.
+ 
+ With flakes:
++
+ ```console
+ $ nix run .#nixosConfigurations.<hostname>.config.hardware.facter.debug.nvd
+ ```
+ 
+ Without flakes:
++
+ ```console
+ $ nix-build '<nixpkgs/nixos>' -A config.hardware.facter.debug.nvd -I nixos-config=./configuration.nix
+ $ ./result/bin/facter-nvd-diff
+@@ -80,11 +82,13 @@ $ ./result/bin/facter-nvd-diff
+ Shows detailed derivation differences.
+ 
+ With flakes:
++
+ ```console
+ $ nix run .#nixosConfigurations.<hostname>.config.hardware.facter.debug.nix-diff
+ ```
+ 
+ Without flakes:
++
+ ```console
+ $ nix-build '<nixpkgs/nixos>' -A config.hardware.facter.debug.nix-diff -I nixos-config=./configuration.nix
+ $ ./result/bin/facter-nix-diff
+diff --git a/nixos/modules/programs/digitalbitbox/default.md b/nixos/modules/programs/digitalbitbox/default.md
+index afadf613d209..349826b27ec5 100644
+--- a/nixos/modules/programs/digitalbitbox/default.md
++++ b/nixos/modules/programs/digitalbitbox/default.md
+@@ -3,9 +3,11 @@
+ Digital Bitbox is a hardware wallet and second-factor authenticator.
+ 
+ The `digitalbitbox` programs module may be installed by setting `programs.digitalbitbox` to `true` in a manner similar to
++
+ ```nix
+ { programs.digitalbitbox.enable = true; }
+ ```
++
+ and bundles the `digitalbitbox` package (see [](#sec-digitalbitbox-package)), which contains the `dbb-app` and `dbb-cli` binaries, along with the hardware module (see [](#sec-digitalbitbox-hardware-module)) which sets up the necessary udev rules to access the device.
+ 
+ Enabling the digitalbitbox module is pretty much the easiest way to get a Digital Bitbox device working on your system.
+@@ -15,6 +17,7 @@ For more information, see <https://digitalbitbox.com/start_linux>.
+ ## Package {#sec-digitalbitbox-package}
+ 
+ The binaries, `dbb-app` (a GUI tool) and `dbb-cli` (a CLI tool), are available through the `digitalbitbox` package which could be installed as follows:
++
+ ```nix
+ { environment.systemPackages = [ pkgs.digitalbitbox ]; }
+ ```
+@@ -22,11 +25,13 @@ The binaries, `dbb-app` (a GUI tool) and `dbb-cli` (a CLI tool), are available t
+ ## Hardware {#sec-digitalbitbox-hardware-module}
+ 
+ The digitalbitbox hardware package enables the udev rules for Digital Bitbox devices and may be installed as follows:
++
+ ```nix
+ { hardware.digitalbitbox.enable = true; }
+ ```
+ 
+ In order to alter the udev rules, one may provide different values for the `udevRule51` and `udevRule52` attributes by means of overriding as follows:
++
+ ```nix
+ {
+   programs.digitalbitbox = {
+diff --git a/nixos/modules/programs/plotinus.md b/nixos/modules/programs/plotinus.md
+index 9e2a1c9655b6..bfa322a6d9bc 100644
+--- a/nixos/modules/programs/plotinus.md
++++ b/nixos/modules/programs/plotinus.md
+@@ -10,6 +10,7 @@ When in a GTK 3 application and Plotinus is enabled, you can press `Ctrl+Shift+P
+ The command palette provides a searchable list of of all menu items in the application.
+ 
+ To enable Plotinus, add the following to your {file}`configuration.nix`:
++
+ ```nix
+ { programs.plotinus.enable = true; }
+ ```
+diff --git a/nixos/modules/programs/zsh/oh-my-zsh.md b/nixos/modules/programs/zsh/oh-my-zsh.md
+index 137bded10057..89f3a5bbf647 100644
+--- a/nixos/modules/programs/zsh/oh-my-zsh.md
++++ b/nixos/modules/programs/zsh/oh-my-zsh.md
+@@ -6,6 +6,7 @@
+ 
+ The module uses the `oh-my-zsh` package with all available features.
+ The initial setup using Nix expressions is fairly similar to the configuration format of `oh-my-zsh`.
++
+ ```nix
+ {
+   programs.zsh.ohMyZsh = {
+@@ -19,6 +20,7 @@ The initial setup using Nix expressions is fairly similar to the configuration f
+   };
+ }
+ ```
++
+ For a detailed explanation of these arguments please refer to the
+ [`oh-my-zsh` docs](https://github.com/robbyrussell/oh-my-zsh/wiki).
+ 
+@@ -31,6 +33,7 @@ Sometimes third-party or custom scripts such as a modified theme may be needed.
+ environment variable for this which points to a directory with additional scripts.
+ 
+ The module can do this as well:
++
+ ```nix
+ { programs.zsh.ohMyZsh.custom = "~/path/to/custom/scripts"; }
+ ```
+@@ -42,6 +45,7 @@ One of them is [nix-zsh-completions](https://github.com/spwhitt/nix-zsh-completi
+ which bundles completion scripts and a plugin for `oh-my-zsh`.
+ 
+ Rather than using a single mutable path for `ZSH_CUSTOM`, it's also possible to generate this path from a list of Nix packages:
++
+ ```nix
+ { pkgs, ... }:
+ {
+@@ -51,6 +55,7 @@ Rather than using a single mutable path for `ZSH_CUSTOM`, it's also possible to
+   ];
+ }
+ ```
++
+ Internally a single store path will be created using `buildEnv`.
+ Please refer to the docs of
+ [`buildEnv`](https://nixos.org/nixpkgs/manual/#sec-building-environment)
+@@ -72,6 +77,7 @@ If third-party customizations (e.g. new themes) are supposed to be added to `oh-
+     [upstream repo.](https://github.com/robbyrussell/oh-my-zsh/tree/91b771914bc7c43dd7c7a43b586c5de2c225ceb7/plugins)
+ 
+ A derivation for `oh-my-zsh` may look like this:
++
+ ```nix
+ { stdenv, fetchFromGitHub }:
+ 
+diff --git a/nixos/modules/security/tpm2.md b/nixos/modules/security/tpm2.md
+index 38aa7ee21ecb..e4975c9aef72 100644
+--- a/nixos/modules/security/tpm2.md
++++ b/nixos/modules/security/tpm2.md
+@@ -81,6 +81,7 @@ They include:
+ ## Using the tpm2 NixOS module {#module-security-tpm2-nixosmodule}
+ 
+ A typical configuration is:
++
+ ```
+ security.tpm2 = {
+     enable = true;
+@@ -91,6 +92,7 @@ security.tpm2 = {
+ ```
+ 
+ Or to use the `tpm2-abrmd` resource manager:
++
+ ```
+ security.tpm2 = {
+     enable = true;
+@@ -101,6 +103,7 @@ security.tpm2 = {
+     tctiEnvironment.interface = "tabrmd";
+ }
+ ```
++
+ `enable = true;` is required for any tpm functionality other than the raw character device and kernel resource manager to be available.
+ 
+ `abrmd.enable = true;` causes the tpm2-abrmd program (the user-space resource manager) to run as a systemd service.
+diff --git a/nixos/modules/services/audio/navidrome.md b/nixos/modules/services/audio/navidrome.md
+index 6b97d86e345e..6a4be01fc912 100644
+--- a/nixos/modules/services/audio/navidrome.md
++++ b/nixos/modules/services/audio/navidrome.md
+@@ -5,6 +5,7 @@
+ ## Basic usage {#module-services-navidrome-basic-usage}
+ 
+ A minimal configuration with an existing music directory looks like this:
++
+ ```nix
+ {
+   services.navidrome = {
+@@ -37,6 +38,7 @@ Navidrome supports externally created [plugins](https://www.navidrome.org/docs/u
+ Some of these already exist in Nixpkgs and builders exist for Rust (`pkgs.buildNavidromeRustPlugin`) and Go (`pkgs.buildNavidromeGoPlugin`).
+ Plugins are compiled to WASM so you must reference them using `pkgsCross` instead of directly from `pkgs`, like so: `pkgs.pkgsCross.wasi32.navidromePlugins.<name>`.
+ An example of adding plugins to a Navidrome configuration is as follows:
++
+ ```nix
+ {
+   services.navidrome = {
+diff --git a/nixos/modules/services/backup/borgbackup.md b/nixos/modules/services/backup/borgbackup.md
+index 6ddf64d10d48..7dba25a263c1 100644
+--- a/nixos/modules/services/backup/borgbackup.md
++++ b/nixos/modules/services/backup/borgbackup.md
+@@ -19,6 +19,7 @@ A complete list of options for the Borgbase module may be found
+ ## Basic usage for a local backup {#opt-services-backup-borgbackup-local-directory}
+ 
+ A very basic configuration for backing up to a locally accessible directory is:
++
+ ```nix
+ {
+   services.borgbackup.jobs = {
+@@ -59,6 +60,7 @@ ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID78zmOyA+5uPG4Ot0hfAy+sLDPU1L4AiIoRYEIVbbQ/
+ ```
+ 
+ Add the following snippet to your NixOS configuration:
++
+ ```nix
+ {
+   services.borgbackup.repos = {
+@@ -99,6 +101,7 @@ We assume that you have stored a secret passphrasse in the file {file}`/run/keys
+ ```
+ 
+ The following few commands (run as root) let you test your backup.
++
+ ```
+ > nixos-rebuild switch
+ ...restarting the following units: polkit.service
+diff --git a/nixos/modules/services/databases/cassandra.md b/nixos/modules/services/databases/cassandra.md
+index 102c39bd203c..be90a6a1bcea 100644
+--- a/nixos/modules/services/databases/cassandra.md
++++ b/nixos/modules/services/databases/cassandra.md
+@@ -7,6 +7,7 @@
+ Apache Cassandra is a distributed, wide-column NoSQL database.
+ 
+ To enable Cassandra, add the following to your {file}`configuration.nix`:
++
+ ```nix
+ { services.cassandra.enable = true; }
+ ```
+@@ -16,9 +17,11 @@ Cassandra keeps its data, commit log, saved caches and hints in subdirectories o
+ ## Diagnostics {#module-services-cassandra-diagnostics}
+ 
+ The service has a private {file}`/tmp`, which other processes see as {file}`/proc/<pid>/root/tmp` while the service runs, where `<pid>` is the main PID of {file}`cassandra.service`:
++
+ ```shell
+ systemctl show --property MainPID --value cassandra.service
+ ```
++
+ systemd removes the private {file}`/tmp` when the service stops.
+ 
+ Diagnostic files go to these places:
+@@ -26,6 +29,7 @@ Diagnostic files go to these places:
+ - JVM crash logs go to {file}`hs_err_pid<pid>.log` in [](#opt-services.cassandra.homeDir).
+ 
+ - To get heap dumps, give the JVM a directory that the `cassandra` user can write, on a file system with space for an {file}`.hprof` file as large as the heap:
++
+   ```nix
+   { services.cassandra.jvmOpts = [ "-XX:HeapDumpPath=/var/lib/cassandra" ]; }
+   ```
+@@ -37,6 +41,7 @@ Diagnostic files go to these places:
+ `jcmd` is the JDK's tool to send diagnostic commands to a running JVM, for example for a thread dump, a heap dump or a Java Flight Recorder recording.
+ It comes with the JDK that runs Cassandra, `services.cassandra.package.jre`.
+ Run it in the mount namespace of the service, as the `cassandra` user:
++
+ ```shell
+ pid=$(systemctl show --property MainPID --value cassandra.service)
+ nsenter --target "$pid" --mount runuser -u cassandra -- jcmd "$pid" VM.version
+diff --git a/nixos/modules/services/databases/foundationdb.md b/nixos/modules/services/databases/foundationdb.md
+index 33a6115dd3a0..207b53b4c269 100644
+--- a/nixos/modules/services/databases/foundationdb.md
++++ b/nixos/modules/services/databases/foundationdb.md
+@@ -13,6 +13,7 @@ FoundationDB (or "FDB") is an open source, distributed, transactional key-value
+ ## Configuring and basic setup {#module-services-foundationdb-configuring}
+ 
+ To enable FoundationDB, add the following to your {file}`configuration.nix`:
++
+ ```nix
+ {
+   services.foundationdb.enable = true;
+@@ -25,6 +26,7 @@ Due to the fact FoundationDB network protocols and on-disk storage formats may c
+ Note that minor, bugfix releases are always compatible.
+ 
+ After running {command}`nixos-rebuild`, you can verify whether FoundationDB is running by executing {command}`fdbcli` (which is added to {option}`environment.systemPackages`):
++
+ ```ShellSession
+ $ sudo -u foundationdb fdbcli
+ Using cluster file `/etc/foundationdb/fdb.cluster'.
+@@ -56,6 +58,7 @@ fdb>
+ You can also write programs using the available client libraries.
+ For example, the following Python program can be run in order to grab the cluster status, as a quick example.
+ (This example uses {command}`nix-shell` shebang support to automatically supply the necessary Python modules).
++
+ ```ShellSession
+ a@link> cat fdb-status.py
+ #! /usr/bin/env nix-shell
+@@ -95,6 +98,7 @@ See below for more on scaling to increase this.
+ 
+ FoundationDB stores all data for all server processes under {file}`/var/lib/foundationdb`.
+ You can override this using {option}`services.foundationdb.dataDir`, e.g.
++
+ ```nix
+ { services.foundationdb.dataDir = "/data/fdb"; }
+ ```
+diff --git a/nixos/modules/services/databases/postgresql.md b/nixos/modules/services/databases/postgresql.md
+index 15ec9cd5e939..828a2338eb20 100644
+--- a/nixos/modules/services/databases/postgresql.md
++++ b/nixos/modules/services/databases/postgresql.md
+@@ -15,6 +15,7 @@ PostgreSQL is an advanced, free, relational database.
+ ## Configuring {#module-services-postgres-configuring}
+ 
+ To enable PostgreSQL, add the following to your {file}`configuration.nix`:
++
+ ```nix
+ {
+   services.postgresql.enable = true;
+@@ -41,6 +42,7 @@ alice=>
+ 
+ By default, PostgreSQL stores its databases in {file}`/var/lib/postgresql/$psqlSchema`.
+ You can override this using [](#opt-services.postgresql.dataDir), e.g.
++
+ ```nix
+ { services.postgresql.dataDir = "/data/postgresql"; }
+ ```
+@@ -162,11 +164,14 @@ These instructions are also applicable to other versions.
+ Major PostgreSQL upgrades require a downtime and a few imperative steps to be called.
+ This is the case because each major version has some internal changes in the databases' state.
+ Because of that, NixOS places the state into {file}`/var/lib/postgresql/$psqlSchema` where `$psqlSchema` can be obtained like this:
++
+ ```
+ $ nix-instantiate --eval -A postgresql_15.psqlSchema
+ "15"
+ ```
++
+ For an upgrade, a script like this can be used to simplify the process:
++
+ ```nix
+ {
+   config,
+@@ -286,6 +291,7 @@ A complete list of options for the PostgreSQL module may be found [here](#opt-se
+ 
+ The collection of plugins for each PostgreSQL version can be accessed with `.pkgs`
+ For example, for the `pkgs.postgresql_15` package, its plugin collection is accessed by `pkgs.postgresql_15.pkgs`:
++
+ ```ShellSession
+ $ nix repl -f '<nixpkgs>'
+ 
+@@ -303,6 +309,7 @@ postgresql_15.pkgs.pg_partman        postgresql_15.pkgs.pgroonga
+ ```
+ 
+ To add plugins via NixOS configuration, set `services.postgresql.extensions`:
++
+ ```nix
+ {
+   services.postgresql.package = pkgs.postgresql_17;
+@@ -316,6 +323,7 @@ To add plugins via NixOS configuration, set `services.postgresql.extensions`:
+ 
+ You can build a custom `postgresql-with-plugins` (to be used outside of NixOS) using the function `.withPackages`
+ For example, creating a custom PostgreSQL package in an overlay can look like this:
++
+ ```nix
+ self: super: {
+   postgresql_custom = self.postgresql_17.withPackages (ps: [
+@@ -326,6 +334,7 @@ self: super: {
+ ```
+ 
+ Here's a recipe on how to override a particular plugin through an overlay:
++
+ ```nix
+ self: super: {
+   postgresql_15 = super.postgresql_15 // {
+@@ -384,6 +393,7 @@ We can then build it with `callPackage`, for instance in a NixOS config:
+     ];
+ }
+ ```
++
+ Or to include it in a shell environment:
+ 
+ ```nix
+@@ -400,6 +410,7 @@ Or to include it in a shell environment:
+ 
+ PostgreSQL ships the additional procedural languages PL/Perl, PL/Python and PL/Tcl as extensions.
+ They are packaged as plugins and can be made available in the same way as external extensions:
++
+ ```nix
+ {
+   services.postgresql.extensions =
+@@ -414,6 +425,7 @@ They are packaged as plugins and can be made available in the same way as extern
+ Each procedural language plugin provides a `.withPackages` helper to make language specific packages available at run-time.
+ 
+ For example, to make `python3Packages.base58` available:
++
+ ```nix
+ {
+   services.postgresql.extensions =
+@@ -470,6 +482,7 @@ The service created by the [`postgresql`-module](#opt-services.postgresql.enable
+ - Only sockets of type `AF_INET`/`AF_INET6`/`AF_NETLINK`/`AF_UNIX` allowed.
+ - Restricted filesystem access (private `/tmp`, most of the file-system hierarchy is mounted read-only, only process directories in `/proc` that are owned by the same user).
+   - When using [`TABLESPACE`](https://www.postgresql.org/docs/current/manage-ag-tablespaces.html)s, make sure to add the filesystem paths to `ReadWritePaths` like this:
++
+     ```nix
+     {
+       systemd.services.postgresql.serviceConfig.ReadWritePaths = [ "/path/to/tablespace/location" ];
+diff --git a/nixos/modules/services/databases/tigerbeetle.md b/nixos/modules/services/databases/tigerbeetle.md
+index 2acbc96c5e66..e9ff54783bae 100644
+--- a/nixos/modules/services/databases/tigerbeetle.md
++++ b/nixos/modules/services/databases/tigerbeetle.md
+@@ -7,6 +7,7 @@
+ TigerBeetle is a distributed financial accounting database designed for mission critical safety and performance.
+ 
+ To enable TigerBeetle, add the following to your {file}`configuration.nix`:
++
+ ```nix
+ { services.tigerbeetle.enable = true; }
+ ```
+diff --git a/nixos/modules/services/desktop-managers/pantheon.md b/nixos/modules/services/desktop-managers/pantheon.md
+index 7c0adedfe5b7..461ead49fbea 100644
+--- a/nixos/modules/services/desktop-managers/pantheon.md
++++ b/nixos/modules/services/desktop-managers/pantheon.md
+@@ -7,23 +7,29 @@ It is written from scratch in Vala, utilizing GNOME technologies with GTK and Gr
+ 
+ All of Pantheon is working in NixOS and the applications should be available, aside from a few [exceptions](https://github.com/NixOS/nixpkgs/issues/58161).
+ To enable Pantheon, set
++
+ ```nix
+ { services.desktopManager.pantheon.enable = true; }
+ ```
++
+ This automatically enables LightDM and Pantheon's LightDM greeter.
+ If you'd like to disable this, set
++
+ ```nix
+ {
+   services.xserver.displayManager.lightdm.greeters.pantheon.enable = false;
+   services.xserver.displayManager.lightdm.enable = false;
+ }
+ ```
++
+ but please be aware using Pantheon without LightDM as a display manager will break screenlocking from the UI.
+ The NixOS module for Pantheon installs all of Pantheon's default applications.
+ If you'd like to not install Pantheon's apps, set
++
+ ```nix
+ { services.pantheon.apps.enable = false; }
+ ```
++
+ You can also use [](#opt-environment.pantheon.excludePackages) to remove any other app (like `elementary-mail`).
+ 
+ ## Wingpanel and Switchboard plugins {#sec-pantheon-wingpanel-switchboard}
+@@ -40,28 +46,34 @@ to configure the programs with plugs or indicators.
+ The difference in NixOS is both these programs are patched to load plugins from a directory that is the value of an environment variable.
+ All of which is controlled in Nix.
+ If you need to configure the particular packages manually you can override the packages like:
++
+ ```nix
+ wingpanel-with-indicators.override {
+   indicators = [ pkgs.some-special-indicator ];
+ }
+ ```
++
+ ```nix
+ switchboard-with-plugs.override { plugs = [ pkgs.some-special-plug ]; }
+ ```
++
+ please note that, like how the NixOS options describe these as extra plugins, this would only add to the default plugins included with the programs.
+ If for some reason you'd like to configure which plugins to use exactly, both packages have an argument for this:
++
+ ```nix
+ wingpanel-with-indicators.override {
+   useDefaultIndicators = false;
+   indicators = specialListOfIndicators;
+ }
+ ```
++
+ ```nix
+ switchboard-with-plugs.override {
+   useDefaultPlugs = false;
+   plugs = specialListOfPlugs;
+ }
+ ```
++
+ this could be most useful for testing a particular plug-in in isolation.
+ 
+ ## FAQ {#sec-pantheon-faq}
+diff --git a/nixos/modules/services/desktops/flatpak.md b/nixos/modules/services/desktops/flatpak.md
+index 4f63a9b503e4..bf26222262aa 100644
+--- a/nixos/modules/services/desktops/flatpak.md
++++ b/nixos/modules/services/desktops/flatpak.md
+@@ -8,6 +8,7 @@ Flatpak is a system for building, distributing, and running sandboxed desktop
+ applications on Linux.
+ 
+ To enable Flatpak, add the following to your {file}`configuration.nix`:
++
+ ```nix
+ { services.flatpak.enable = true; }
+ ```
+@@ -15,6 +16,7 @@ To enable Flatpak, add the following to your {file}`configuration.nix`:
+ For the sandboxed apps to work correctly, desktop integration portals need to be installed.
+ If you run GNOME, this will be handled automatically for you;
+ in other cases, you will need to add something like the following to your {file}`configuration.nix`:
++
+ ```nix
+ {
+   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+@@ -25,18 +27,22 @@ in other cases, you will need to add something like the following to your {file}
+ Then, you will need to add a repository, for example,
+ [Flathub](https://github.com/flatpak/flatpak/wiki),
+ either using the following commands:
++
+ ```ShellSession
+ $ flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+ $ flatpak update
+ ```
++
+ or by opening the
+ [repository file](https://flathub.org/repo/flathub.flatpakrepo)
+ in GNOME Software.
+ 
+ Finally, you can search and install programs:
++
+ ```ShellSession
+ $ flatpak search bustle
+ $ flatpak install flathub org.freedesktop.Bustle
+ $ flatpak run org.freedesktop.Bustle
+ ```
++
+ Again, GNOME Software offers graphical interface for these tasks.
+diff --git a/nixos/modules/services/development/athens.md b/nixos/modules/services/development/athens.md
+index c8e0919c7c2c..c652857cfc6a 100644
+--- a/nixos/modules/services/development/athens.md
++++ b/nixos/modules/services/development/athens.md
+@@ -16,6 +16,7 @@ A complete list of options for the Athens module may be found
+ ## Basic usage for a caching proxy configuration {#opt-services-development-athens-caching-proxy}
+ 
+ A very basic configuration for Athens that acts as a caching and forwarding HTTP proxy is:
++
+ ```nix
+ {
+   services.athens = {
+diff --git a/nixos/modules/services/development/blackfire.md b/nixos/modules/services/development/blackfire.md
+index d3930375db9f..e6cf1d92415a 100644
+--- a/nixos/modules/services/development/blackfire.md
++++ b/nixos/modules/services/development/blackfire.md
+@@ -10,6 +10,7 @@ The back-end consists of a module that is loaded into the language runtime (call
+ 
+ To use it, you will need to enable the agent and the probe on your server.
+ The exact method will depend on the way you use PHP but here is an example of NixOS configuration for PHP-FPM:
++
+ ```nix
+ let
+   php = pkgs.php.withExtensions ({ enabled, all }: enabled ++ (with all; [ blackfire ]));
+diff --git a/nixos/modules/services/editors/emacs.md b/nixos/modules/services/editors/emacs.md
+index 2b692d304179..37025eb5cece 100644
+--- a/nixos/modules/services/editors/emacs.md
++++ b/nixos/modules/services/editors/emacs.md
+@@ -131,10 +131,12 @@ emacsWithPackages (
+ The result of this configuration will be an {command}`emacs` command which launches Emacs with all of your chosen packages in the {var}`load-path`.
+ 
+ You can check that it works by executing this in a terminal:
++
+ ```ShellSession
+ $ nix-build emacs.nix
+ $ ./result/bin/emacs -q
+ ```
++
+ and then typing `M-x package-initialize`.
+ Check that you can use all the packages you want in this Emacs instance.
+ For example, try switching to the zerodark theme through `M-x load-theme <RET> zerodark <RET> y`.
+@@ -240,6 +242,7 @@ NixOS provides an optional {command}`systemd` service which launches [Emacs daem
+ ### Enabling the Service {#module-services-emacs-enabling}
+ 
+ To install and enable the {command}`systemd` user service for Emacs daemon, add the following to your {file}`configuration.nix`:
++
+ ```nix
+ { services.emacs.enable = true; }
+ ```
+@@ -249,11 +252,13 @@ The {var}`services.emacs.package` option allows a custom derivation to be used,
+ Ensure that the Emacs server is enabled for your user's Emacs configuration, either by customizing the {var}`server-mode` variable, or by adding `(server-start)` to {file}`~/.emacs.d/init.el`.
+ 
+ To start the daemon, execute the following:
++
+ ```ShellSession
+ $ nixos-rebuild switch  # to activate the new configuration.nix
+ $ systemctl --user daemon-reload        # to force systemd reload
+ $ systemctl --user start emacs.service  # to start the Emacs daemon
+ ```
++
+ The server should now be ready to serve Emacs clients.
+ 
+ ### Starting the client {#module-services-emacs-starting-client}
+@@ -261,6 +266,7 @@ The server should now be ready to serve Emacs clients.
+ Ensure that the Emacs server is enabled, either by customizing the {var}`server-mode` variable, or by adding `(server-start)` to {file}`~/.emacs`.
+ 
+ To connect to the Emacs daemon, run one of the following:
++
+ ```
+ emacsclient FILENAME
+ emacsclient --create-frame  # opens a new frame (window)
+@@ -277,6 +283,7 @@ Any setting of {var}`EDITOR` in the shell config files will override {var}`servi
+ To make sure {var}`EDITOR` refers to the Emacs wrapper script, remove any existing {var}`EDITOR` assignment from {file}`.profile`, {file}`.bashrc`, {file}`.zshenv` or any other shell config file.
+ 
+ If you have formed certain bad habits when editing files, these can be corrected with a shell alias to the wrapper script:
++
+ ```
+ alias vi=$EDITOR
+ ```
+@@ -285,6 +292,7 @@ alias vi=$EDITOR
+ 
+ In general, {command}`systemd` user services are globally enabled by symlinks in {file}`/etc/systemd/user`.
+ In the case where Emacs daemon is not wanted for all users, it is possible to install the service but not globally enable it:
++
+ ```nix
+ {
+   services.emacs.enable = false;
+@@ -293,9 +301,11 @@ In the case where Emacs daemon is not wanted for all users, it is possible to in
+ ```
+ 
+ To enable the {command}`systemd` user service for just the currently logged in user, run:
++
+ ```
+ systemctl --user enable emacs
+ ```
++
+ This will add the symlink {file}`~/.config/systemd/user/emacs.service`.
+ 
+ ## Configuring Emacs {#module-services-emacs-configuring}
+diff --git a/nixos/modules/services/mail/mailman.md b/nixos/modules/services/mail/mailman.md
+index 81b3d35ca4d9..df57d7a04a52 100644
+--- a/nixos/modules/services/mail/mailman.md
++++ b/nixos/modules/services/mail/mailman.md
+@@ -7,6 +7,7 @@ Note that this service is best used with an existing, securely configured Postfi
+ ## Basic usage with Postfix {#module-services-mailman-basic-usage}
+ 
+ For a basic configuration with Postfix as the MTA, the following settings are suggested:
++
+ ```nix
+ { config, ... }:
+ {
+@@ -50,6 +51,7 @@ Note that this setup is not sufficient to deliver emails to most email providers
+ 
+ Mailman also supports other MTA, though with a little bit more configuration.
+ For example, to use Mailman with Exim, you can use the following settings:
++
+ ```nix
+ { config, ... }:
+ {
+diff --git a/nixos/modules/services/matrix/maubot.md b/nixos/modules/services/matrix/maubot.md
+index 8b8dec073987..8031c3fa47e4 100644
+--- a/nixos/modules/services/matrix/maubot.md
++++ b/nixos/modules/services/matrix/maubot.md
+@@ -14,6 +14,7 @@
+ 
+    If the PostgreSQL connection requires a password, you will have to add it later on step 8.
+ 3. If you plan to expose your Maubot interface to the web, do something like this:
++
+    ```nix
+    {
+      services.nginx.virtualHosts."matrix.example.org".locations = {
+@@ -27,8 +28,10 @@
+      services.maubot.settings.server.ui_base_path = "/another/base/path";
+    }
+    ```
++
+ 4. Optionally, set `services.maubot.pythonPackages` to a list of python3 packages to make available for Maubot plugins.
+ 5. Optionally, set `services.maubot.plugins` to a list of Maubot plugins (full list available at <https://plugins.maubot.xyz/>):
++
+    ```nix
+    {
+      services.maubot.plugins = with config.services.maubot.package.plugins; [
+@@ -66,6 +69,7 @@
+      ];
+    }
+    ```
++
+ 6. Start Maubot at least once before doing the following steps (it's necessary to generate the initial config).
+ 7. If your PostgreSQL connection requires a password, add `database: postgresql://user:password@localhost/maubot` to `/var/lib/maubot/config.yaml`.
+    This overrides the Nix-provided config.
+@@ -86,5 +90,6 @@
+            url: https://matrix.example.org
+            secret: your-very-secret-key
+    ```
++
+ 10. Restart Maubot after editing `/var/lib/maubot/config.yaml`, and Maubot will be available at `https://matrix.example.org/_matrix/maubot`.
+     If you want to use the `mbc` CLI, it's available using the `maubot` package (`nix-shell -p maubot`).
+diff --git a/nixos/modules/services/matrix/mautrix-discord.md b/nixos/modules/services/matrix/mautrix-discord.md
+index 44b1e0c9c503..66fc54caea8b 100644
+--- a/nixos/modules/services/matrix/mautrix-discord.md
++++ b/nixos/modules/services/matrix/mautrix-discord.md
+@@ -135,7 +135,9 @@ See the [bridge encryption documentation](https://docs.mau.fi/bridges/general/en
+   };
+ }
+ ```
++
+ where  `/run/secrets/mautrix-discord-env` contains
++
+ ```
+ SHARED_SECRET=aProtectedSecret
+ ```
+diff --git a/nixos/modules/services/matrix/synapse.md b/nixos/modules/services/matrix/synapse.md
+index 32ce098748f3..d99d639d300c 100644
+--- a/nixos/modules/services/matrix/synapse.md
++++ b/nixos/modules/services/matrix/synapse.md
+@@ -28,6 +28,7 @@ Please make sure to set a different password.
+ The following configuration example will set up a
+ synapse server for the `example.org` domain, served from the host `myhostname.example.org`.
+ For more information, please refer to the [installation instructions of Synapse](https://element-hq.github.io/synapse/latest/setup/installation.html).
++
+ ```nix
+ {
+   pkgs,
+@@ -138,6 +139,7 @@ If you want to run a server with public registration by anybody, you can then en
+ Otherwise, or you can generate a registration secret with {command}`pwgen -s 64 1` and set it with [](#opt-services.matrix-synapse.settings.registration_shared_secret).
+ To create a new user or admin from the terminal your client listener must be configured to use TCP sockets.
+ Then you can run the following after you have set the secret and have rebuilt NixOS:
++
+ ```ShellSession
+ $ nix-shell -p matrix-synapse
+ $ register_new_matrix_user -k your-registration-shared-secret http://localhost:8008
+@@ -147,6 +149,7 @@ Confirm password:
+ Make admin [no]:
+ Success!
+ ```
++
+ In the example, this would create a user with the Matrix Identifier `@your-username:example.org`.
+ 
+ ::: {.warning}
+@@ -158,6 +161,7 @@ Instead it's recommended to deploy the secret in an additional file like this:
+     ```
+     registration_shared_secret: your-very-secret-secret
+     ```
++
+   - Deploy the file with a secret-manager such as [{option}`deployment.keys`](https://nixops.readthedocs.io/en/latest/overview.html#managing-keys) from {manpage}`nixops(1)` or [sops-nix](https://github.com/Mic92/sops-nix/) to e.g. {file}`/run/secrets/matrix-shared-secret` and ensure that it's readable by `matrix-synapse`.
+   - Include the file like this in your configuration:
+ 
+@@ -180,6 +184,7 @@ The following snippet can be optionally added to the code before to complete the
+ Alternatively, you can use the hosted copy at <https://app.element.io/>, or use other web clients or native client applications.
+ Due to the `/.well-known` urls set up done above, many clients should fill in the required connection details automatically when you enter your Matrix Identifier.
+ See [Try Matrix Now!](https://matrix.org/docs/projects/try-matrix-now.html) for a list of existing clients and their supported featureset.
++
+ ```nix
+ {
+   services.nginx.virtualHosts."element.${fqdn}" = {
+diff --git a/nixos/modules/services/misc/anki-sync-server.md b/nixos/modules/services/misc/anki-sync-server.md
+index af8879d078e6..75f290e101b4 100644
+--- a/nixos/modules/services/misc/anki-sync-server.md
++++ b/nixos/modules/services/misc/anki-sync-server.md
+@@ -10,6 +10,7 @@ This module is compatible only with Anki versions >=2.1.66, due to [recent enhan
+ By default, the module creates a [`systemd`](https://www.freedesktop.org/wiki/Software/systemd/) unit which runs the sync server with an isolated user using the systemd `DynamicUser` option.
+ 
+ This can be done by enabling the `anki-sync-server` service:
++
+ ```nix
+ { ... }:
+ 
+diff --git a/nixos/modules/services/misc/pelican-panel.md b/nixos/modules/services/misc/pelican-panel.md
+index 4b5d03f5729a..2beb3c9ab67d 100644
+--- a/nixos/modules/services/misc/pelican-panel.md
++++ b/nixos/modules/services/misc/pelican-panel.md
+@@ -11,6 +11,7 @@ Pelican Panel plugins are currently not supported on NixOS.
+ 
+ This is because while some plugins work out of the box, some require a manual panel restart, and others do not function at all.
+ If you want to use them (regardless of the risk that they may break something) you can enable them by setting [](#opt-services.pelican-panel.package) to the following:
++
+ ```nix
+ { pkgs, ... }:
+ {
+diff --git a/nixos/modules/services/misc/taskserver/default.md b/nixos/modules/services/misc/taskserver/default.md
+index 837ba264250f..bd0513c8a37f 100644
+--- a/nixos/modules/services/misc/taskserver/default.md
++++ b/nixos/modules/services/misc/taskserver/default.md
+@@ -35,6 +35,7 @@ Everything is done according to what you specify in the module options, however
+ This is done using {command}`nixos-taskserver user export $orgname $username` which is printing a shell script fragment to stdout which can either be used verbatim or adjusted to import the user on the client machine.
+ 
+ For example, let's say you have the following configuration:
++
+ ```ShellSession
+ {
+   services.taskserver.enable = true;
+@@ -43,12 +44,15 @@ For example, let's say you have the following configuration:
+   services.taskserver.organisations.my-company.users = [ "alice" ];
+ }
+ ```
++
+ This creates an organisation called `my-company` with the user `alice`.
+ 
+ Now in order to import the `alice` user to another machine `alicebox`, all we need to do is something like this:
++
+ ```ShellSession
+ $ ssh server nixos-taskserver user export my-company alice | sh
+ ```
++
+ Of course, if no SSH daemon is available on the server you can also copy &amp; paste it directly into a shell.
+ 
+ After this step the user should be set up and you can start synchronising your tasks for the first time with {command}`task sync init` on `alicebox`.
+diff --git a/nixos/modules/services/misc/weechat.md b/nixos/modules/services/misc/weechat.md
+index 1623e2451243..1cc73a206399 100644
+--- a/nixos/modules/services/misc/weechat.md
++++ b/nixos/modules/services/misc/weechat.md
+@@ -7,6 +7,7 @@
+ By default, the module creates a [`systemd`](https://www.freedesktop.org/wiki/Software/systemd/) unit which runs the chat client in a detached [`screen`](https://www.gnu.org/software/screen/) session.
+ 
+ This can be done by enabling the `weechat` service:
++
+ ```nix
+ { ... }:
+ 
+@@ -21,6 +22,7 @@ The service is managed by a dedicated user named `weechat` in the state director
+ 
+ WeeChat runs in a screen session owned by a dedicated user.
+ To explicitly allow your another user to attach to this session, the `screenrc` needs to be tweaked by adding [multiuser](https://www.gnu.org/software/screen/manual/html_node/Multiuser.html#Multiuser) support:
++
+ ```nix
+ {
+   programs.screen.screenrc = ''
+@@ -29,7 +31,9 @@ To explicitly allow your another user to attach to this session, the `screenrc`
+   '';
+ }
+ ```
++
+ Now, the session can be re-attached like this:
++
+ ```
+ screen -x weechat/weechat-screen
+ ```
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters.md b/nixos/modules/services/monitoring/prometheus/exporters.md
+index 165960960149..650d124027ed 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters.md
++++ b/nixos/modules/services/monitoring/prometheus/exporters.md
+@@ -6,6 +6,7 @@ Prometheus exporters provide metrics for the [prometheus monitoring system](http
+ 
+ One of the most common exporters is the [node exporter](https://github.com/prometheus/node_exporter), it provides hardware and OS metrics from the host it's running on.
+ The exporter could be configured as follows:
++
+ ```nix
+ {
+   services.prometheus.exporters.node = {
+@@ -21,11 +22,13 @@ The exporter could be configured as follows:
+   };
+ }
+ ```
++
+ It should now serve all metrics from the collectors that are explicitly enabled and the ones that are [enabled by default](https://github.com/prometheus/node_exporter#enabled-by-default), via http under `/metrics`.
+ In this example the firewall should just allow incoming connections to the exporter's port on the bridge interface `br0` (this would have to be configured separately of course).
+ For more information about configuration see `man configuration.nix` or search through the [available options](https://nixos.org/nixos/options.html#prometheus.exporters).
+ 
+ Prometheus can now be configured to consume the metrics produced by the exporter:
++
+ ```nix
+ {
+   services.prometheus = {
+@@ -67,6 +70,7 @@ The postfix exporter is used in this example:
+       - `group`
+   - As there is already a package available, the module can now be added.
+     This is accomplished by adding a new file to the `nixos/modules/services/monitoring/prometheus/exporters/` directory, which will be called postfix.nix and contains all exporter specific options and configuration:
++
+     ```nix
+     # nixpkgs/nixos/modules/services/prometheus/exporters/postfix.nix
+     {
+@@ -131,6 +135,7 @@ The postfix exporter is used in this example:
+       };
+     }
+     ```
++
+   - This should already be enough for the postfix exporter.
+     Additionally one could now add assertions and conditional default values.
+     This can be done in the 'meta-module' that combines all exporter definitions and generates the submodules: `nixpkgs/nixos/modules/services/prometheus/exporters.nix`
+@@ -138,6 +143,7 @@ The postfix exporter is used in this example:
+ ## Updating an exporter module {#module-services-prometheus-exporters-update-exporter-module}
+ 
+ Should an exporter option change at some point, it is possible to add information about the change to the exporter definition similar to `nixpkgs/nixos/modules/rename.nix`:
++
+ ```nix
+ {
+   config,
+diff --git a/nixos/modules/services/network-filesystems/litestream/default.md b/nixos/modules/services/network-filesystems/litestream/default.md
+index 1767a11f2c7e..5974d87edf41 100644
+--- a/nixos/modules/services/network-filesystems/litestream/default.md
++++ b/nixos/modules/services/network-filesystems/litestream/default.md
+@@ -6,6 +6,7 @@
+ 
+ Litestream service is managed by a dedicated user named `litestream` which needs permission to the database file.
+ Here's an example config which gives required permissions to access [grafana database](#opt-services.grafana.settings.database.path):
++
+ ```nix
+ { pkgs, ... }:
+ {
+diff --git a/nixos/modules/services/networking/crab-hole.md b/nixos/modules/services/networking/crab-hole.md
+index 98f7ef891306..c23fef3ba29d 100644
+--- a/nixos/modules/services/networking/crab-hole.md
++++ b/nixos/modules/services/networking/crab-hole.md
+@@ -72,6 +72,7 @@ Below you can find a brief overview over the various protocol options together w
+ UDP is the simplest downstream, but it is not encrypted.
+ If you want encryption, you need to use another protocol.
+ ***Note:** This also opens a TCP port*
++
+ ```nix
+ {
+   services.crab-hole.settings.downstream = [
+@@ -91,6 +92,7 @@ The later are specified via a path to the files.
+ A valid TLS certificate and private key can be obtained using services like ACME.
+ Make sure the crab-hole service user has access to these files.
+ Additionally you can set an optional timeout value.
++
+ ```nix
+ {
+   services.crab-hole.settings.downstream = [
+@@ -113,6 +115,7 @@ This protocol might need a reverse proxy if other HTTPS services are to share th
+ Make sure the service has permissions to access the certificate and key.
+ 
+ ***Note:** this config is untested*
++
+ ```nix
+ {
+   services.crab-hole.settings.downstream = [
+@@ -135,6 +138,7 @@ Make sure the service has permissions to access the certificate and key.
+ QUIC has identical settings to the HTTPS protocol.
+ Since by default it doesn't run on the standard HTTPS port, you shouldn't need a reverse proxy.
+ Make sure the service has permissions to access the certificate and key.
++
+ ```nix
+ {
+   services.crab-hole.settings.downstream = [
+@@ -158,6 +162,7 @@ You can set additional options of the underlying DNS server.
+ A full list of all the options can be found in the [hickory-dns documentation](https://docs.rs/trust-dns-resolver/0.23.0/trust_dns_resolver/config/struct.ResolverOpts.html).
+ 
+ This can look like the following example.
++
+ ```nix
+ {
+   services.crab-hole.settings.upstream.options = {
+@@ -207,6 +212,7 @@ It can happen that the created certificates for TLS, HTTPS or QUIC are owned by
+ For ACME for example this would be `acme:acme`.
+ To give the crab-hole service access to these files, the group which owns the certificate can be added as a supplementary group to the service.
+ For ACME for example:
++
+ ```nix
+ { services.crab-hole.supplementaryGroups = [ "acme" ]; }
+ ```
+diff --git a/nixos/modules/services/networking/netbird/netbird-relay.md b/nixos/modules/services/networking/netbird/netbird-relay.md
+index f3e51fba8623..608327650c65 100644
+--- a/nixos/modules/services/networking/netbird/netbird-relay.md
++++ b/nixos/modules/services/networking/netbird/netbird-relay.md
+@@ -78,6 +78,7 @@ Finally, you must let `netbird.server` know about the new relay:
+   };
+ }
+ ```
++
+ Done!
+ 
+ ## TLS with Let's Encrypt {#module-services-netbird-relay-tls}
+diff --git a/nixos/modules/services/networking/pleroma.md b/nixos/modules/services/networking/pleroma.md
+index 125fdc90853e..02eca680c5ea 100644
+--- a/nixos/modules/services/networking/pleroma.md
++++ b/nixos/modules/services/networking/pleroma.md
+@@ -6,6 +6,7 @@
+ 
+ The `pleroma_ctl` CLI utility will prompt you some questions and it will generate an initial config file.
+ This is an example of usage
++
+ ```ShellSession
+ $ mkdir tmp-pleroma
+ $ cd tmp-pleroma
+@@ -19,6 +20,7 @@ Many refinements can be applied also after the service is running.
+ ## Initializing the database {#module-services-pleroma-initialize-db}
+ 
+ First, the Postgresql service must be enabled in the NixOS configuration
++
+ ```nix
+ {
+   services.postgresql = {
+@@ -27,12 +29,15 @@ First, the Postgresql service must be enabled in the NixOS configuration
+   };
+ }
+ ```
++
+ and activated with the usual
++
+ ```ShellSession
+ $ nixos-rebuild switch
+ ```
+ 
+ Then you can create and seed the database, using the `setup.psql` file that you generated in the previous section, by running
++
+ ```ShellSession
+ $ sudo -u postgres psql -f setup.psql
+ ```
+@@ -43,6 +48,7 @@ In this section we will enable the Pleroma service only locally, so its configur
+ 
+ This is an example of configuration, where [](#opt-services.pleroma.configs) option contains the content of the file `config.exs`, generated [in the first section](#module-services-pleroma-generate-config), but with the secrets (database password, endpoint secret key, salts, etc.) removed.
+ Removing secrets is important, because otherwise they will be stored publicly in the Nix store.
++
+ ```nix
+ {
+   services.pleroma = {
+@@ -87,6 +93,7 @@ Removing secrets is important, because otherwise they will be stored publicly in
+ Secrets must be moved into a file pointed by [](#opt-services.pleroma.secretConfigFile), in our case `/var/lib/pleroma/secrets.exs`.
+ This file can be created copying the previously generated `config.exs` file and then removing all the settings, except the secrets.
+ This is an example
++
+ ```
+ # Pleroma instance passwords
+ 
+@@ -106,24 +113,29 @@ config :web_push_encryption, :vapid_details,
+ 
+ # ... TO CONTINUE ...
+ ```
++
+ Note that the lines of the same configuration group are comma separated (i.e. all the lines end with a comma, except the last one), so when the lines with passwords are added or removed, commas must be adjusted accordingly.
+ 
+ The service can be enabled with the usual
++
+ ```ShellSession
+ $ nixos-rebuild switch
+ ```
+ 
+ The service is accessible only from the local `127.0.0.1:4000` port.
+ It can be tested using a port forwarding like this
++
+ ```ShellSession
+ $ ssh -L 4000:localhost:4000 myuser@example.net
+ ```
++
+ and then accessing <http://localhost:4000> from a web browser.
+ 
+ ## Creating the admin user {#module-services-pleroma-admin-user}
+ 
+ After Pleroma service is running, all [Pleroma administration utilities](https://docs-develop.pleroma.social/) can be used.
+ In particular an admin user can be created with
++
+ ```ShellSession
+ $ pleroma_ctl user new <nickname> <email>  --admin --moderator --password <password>
+ ```
+@@ -134,6 +146,7 @@ In this configuration, Pleroma is listening only on the local port 4000.
+ Nginx can be configured as a Reverse Proxy, for forwarding requests from public ports to the Pleroma service.
+ This is an example of configuration, using
+ [Let's Encrypt](https://letsencrypt.org/) for the TLS certificates
++
+ ```nix
+ {
+   security.acme = {
+diff --git a/nixos/modules/services/networking/prosody.md b/nixos/modules/services/networking/prosody.md
+index 95ed22676640..beff4ca4ac57 100644
+--- a/nixos/modules/services/networking/prosody.md
++++ b/nixos/modules/services/networking/prosody.md
+@@ -16,6 +16,7 @@ You'll need to create a DNS subdomain for each of those.
+ The current convention is to name your MUC endpoint `conference.example.org` and your HTTP upload domain `upload.example.org`.
+ 
+ A good configuration to start with, including a [Multi User Chat (MUC)](https://xmpp.org/extensions/xep-0045.html) endpoint as well as a [HTTP File Upload](https://xmpp.org/extensions/xep-0363.html) endpoint will look like this:
++
+ ```nix
+ {
+   services.prosody = {
+@@ -43,6 +44,7 @@ As you can see in the code snippet from the [previous section](#module-services-
+ We can generate such a certificate by leveraging the ACME [extraDomainNames](#opt-security.acme.certs._name_.extraDomainNames) module option.
+ 
+ Provided the setup detailed in the previous section, you'll need the following acme configuration to generate a TLS certificate for the three endpoints:
++
+ ```nix
+ {
+   security.acme = {
+diff --git a/nixos/modules/services/networking/yggdrasil.md b/nixos/modules/services/networking/yggdrasil.md
+index a875111f78a7..a97a9b472c53 100644
+--- a/nixos/modules/services/networking/yggdrasil.md
++++ b/nixos/modules/services/networking/yggdrasil.md
+@@ -11,6 +11,7 @@ Yggdrasil is an early-stage implementation of a fully end-to-end encrypted, self
+ ### Simple ephemeral node {#module-services-networking-yggdrasil-configuration-simple}
+ 
+ An annotated example of a simple configuration:
++
+ ```nix
+ {
+   services.yggdrasil = {
+@@ -38,6 +39,7 @@ An annotated example of a simple configuration:
+ ### Persistent node with prefix {#module-services-networking-yggdrasil-configuration-prefix}
+ 
+ A node with a fixed address that announces a prefix:
++
+ ```nix
+ let
+   address = "210:5217:69c0:9afc:1b95:b9f:8718:c3d2";
+@@ -95,6 +97,7 @@ in
+ 
+ A NixOS container attached to the Yggdrasil network via a node running on the
+ host:
++
+ ```nix
+ let
+   yggPrefix64 = "310:5217:69c0:9afc";
+diff --git a/nixos/modules/services/web-apps/c2fmzq-server.md b/nixos/modules/services/web-apps/c2fmzq-server.md
+index 074fecda85c0..9c01a85ef27d 100644
+--- a/nixos/modules/services/web-apps/c2fmzq-server.md
++++ b/nixos/modules/services/web-apps/c2fmzq-server.md
+@@ -3,9 +3,11 @@
+ c2FmZQ is an application that can securely encrypt, store, and share files, including but not limited to pictures and videos.
+ 
+ The service `c2fmzq-server` can be enabled by setting
++
+ ```nix
+ { services.c2fmzq-server.enable = true; }
+ ```
++
+ This will spin up an instance of the server which is API-compatible with [Stingle Photos](https://stingle.org) and an experimental Progressive Web App (PWA) to interact with the storage via the browser.
+ 
+ In principle the server can be exposed directly on a public interface and there are command line options to manage HTTPS certificates directly, but the module is designed to be served behind a reverse proxy or only accessed via localhost.
+diff --git a/nixos/modules/services/web-apps/davis.md b/nixos/modules/services/web-apps/davis.md
+index 29877022a96d..b679ab6a495d 100644
+--- a/nixos/modules/services/web-apps/davis.md
++++ b/nixos/modules/services/web-apps/davis.md
+@@ -6,11 +6,13 @@ It has a simple, fully translatable admin interface for sabre/dav based on Symfo
+ ## Basic Usage {#module-services-davis-basic-usage}
+ 
+ At first, an application secret is needed, this can be generated with:
++
+ ```ShellSession
+ $ cat /dev/urandom | tr -dc a-zA-Z0-9 | fold -w 48 | head -n 1
+ ```
+ 
+ After that, `davis` can be deployed like this:
++
+ ```
+ {
+   services.davis = {
+diff --git a/nixos/modules/services/web-apps/discourse.md b/nixos/modules/services/web-apps/discourse.md
+index 4b4f9e4e72f4..42b48e575588 100644
+--- a/nixos/modules/services/web-apps/discourse.md
++++ b/nixos/modules/services/web-apps/discourse.md
+@@ -5,6 +5,7 @@
+ ## Basic usage {#module-services-discourse-basic-usage}
+ 
+ A minimal configuration using Let's Encrypt for TLS certificates looks like this:
++
+ ```nix
+ {
+   services.discourse = {
+@@ -130,6 +131,7 @@ Empty parameters can be defined by setting them to `null`.
+ ### Example {#module-services-discourse-settings-example}
+ 
+ The following example sets the title and description of the Discourse instance and enables GitHub login in the site settings, and changes a few request limits in the backend settings:
++
+ ```nix
+ {
+   services.discourse = {
+@@ -187,6 +189,7 @@ A plugin's Ruby dependencies are listed in its {file}`plugin.rb` file as functio
+ To construct the corresponding {file}`Gemfile` manually, run {command}`bundle init`, then add the `gem` lines to it verbatim.
+ 
+ Much of the packaging can be done automatically by the {file}`nixpkgs/pkgs/servers/web-apps/discourse/update.py` script - just add the plugin to the `plugins` list in the `update_plugins` function and run the script:
++
+ ```bash
+ ./update.py update-plugins
+ ```
+diff --git a/nixos/modules/services/web-apps/grocy.md b/nixos/modules/services/web-apps/grocy.md
+index 3c5256e98c0d..7b655ee8f467 100644
+--- a/nixos/modules/services/web-apps/grocy.md
++++ b/nixos/modules/services/web-apps/grocy.md
+@@ -5,6 +5,7 @@
+ ## Basic usage {#module-services-grocy-basic-usage}
+ 
+ A very basic configuration may look like this:
++
+ ```nix
+ { pkgs, ... }:
+ {
+@@ -14,6 +15,7 @@ A very basic configuration may look like this:
+   };
+ }
+ ```
++
+ This configures a simple vhost using [nginx](#opt-services.nginx.enable) which listens to `grocy.tld` with fully configured ACME/LE (this can be disabled by setting [services.grocy.nginx.enableSSL](#opt-services.grocy.nginx.enableSSL) to `false`). After the initial setup the credentials `admin:admin` can be used to login.
+ 
+ The application's state is persisted at `/var/lib/grocy/grocy.db` in a `sqlite3` database. The migration is applied when requesting the `/`-route of the application.
+@@ -22,6 +24,7 @@ The application's state is persisted at `/var/lib/grocy/grocy.db` in a `sqlite3`
+ 
+ The configuration for `grocy` is located at `/etc/grocy/config.php`.
+ By default, the following settings can be defined in the NixOS-configuration:
++
+ ```nix
+ { pkgs, ... }:
+ {
+@@ -48,6 +51,7 @@ By default, the following settings can be defined in the NixOS-configuration:
+ ```
+ 
+ If you want to alter the configuration file on your own, you can do this manually with an expression like this:
++
+ ```nix
+ { lib, ... }:
+ {
+diff --git a/nixos/modules/services/web-apps/jitsi-meet.md b/nixos/modules/services/web-apps/jitsi-meet.md
+index ebd10aa67003..bd87c358e58e 100644
+--- a/nixos/modules/services/web-apps/jitsi-meet.md
++++ b/nixos/modules/services/web-apps/jitsi-meet.md
+@@ -5,6 +5,7 @@ With Jitsi Meet on NixOS you can quickly configure a complete, private, self-hos
+ ## Basic usage {#module-services-jitsi-basic-usage}
+ 
+ A minimal configuration using Let's Encrypt for TLS certificates looks like this:
++
+ ```nix
+ {
+   services.jitsi-meet = {
+@@ -27,6 +28,7 @@ If you only use Prosody as a backend for Jitsi Meet it is therefore recommended
+ ## Configuration {#module-services-jitsi-configuration}
+ 
+ Here is the minimal configuration with additional configurations:
++
+ ```nix
+ {
+   services.jitsi-meet = {
+diff --git a/nixos/modules/services/web-apps/matomo.md b/nixos/modules/services/web-apps/matomo.md
+index b1d4433ee401..9db2304a6241 100644
+--- a/nixos/modules/services/web-apps/matomo.md
++++ b/nixos/modules/services/web-apps/matomo.md
+@@ -9,6 +9,7 @@ An automatic setup is not supported by Matomo, so you need to configure Matomo i
+ 
+ You also need to configure a MariaDB or MySQL database and -user for Matomo yourself, and enter those credentials in your browser.
+ You can use passwordless database authentication via the UNIX_SOCKET authentication plugin with the following SQL commands:
++
+ ```
+ # For MariaDB
+ INSTALL PLUGIN unix_socket SONAME 'auth_socket';
+@@ -22,6 +23,7 @@ CREATE DATABASE matomo;
+ CREATE USER 'matomo'@'localhost' IDENTIFIED WITH auth_socket;
+ GRANT ALL PRIVILEGES ON matomo.* TO 'matomo'@'localhost';
+ ```
++
+ Then fill in `matomo` as database user and database name, and leave the password field blank.
+ This authentication works by allowing only the `matomo` unix user to authenticate as the `matomo` database user (without needing a password), but no other users.
+ For more information on passwordless login, see <https://mariadb.com/kb/en/mariadb/unix_socket-authentication-plugin/>.
+diff --git a/nixos/modules/services/web-apps/nextcloud.md b/nixos/modules/services/web-apps/nextcloud.md
+index dcd05478d971..564a0f211bed 100644
+--- a/nixos/modules/services/web-apps/nextcloud.md
++++ b/nixos/modules/services/web-apps/nextcloud.md
+@@ -19,6 +19,7 @@ For the last two, you can easily create a local database by setting
+ to `true`, Nextcloud will automatically be configured to connect to it through socket.
+ 
+ A very basic configuration may look like this:
++
+ ```nix
+ { pkgs, ... }:
+ {
+@@ -235,6 +236,7 @@ After that, the versioning-warning in the `nextcloud`-module should be updated t
+ If major-releases will be abandoned by upstream, we should check first if those are needed in NixOS for a safe upgrade-path before removing those.
+ In that case we should keep those packages, but mark them as insecure in an expression like this (in
+ `<nixpkgs/pkgs/servers/nextcloud/default.nix>`):
++
+ ```nix
+ # ...
+ {
+diff --git a/nixos/modules/services/web-apps/pict-rs.md b/nixos/modules/services/web-apps/pict-rs.md
+index 4243c8331984..c72fe42df9cd 100644
+--- a/nixos/modules/services/web-apps/pict-rs.md
++++ b/nixos/modules/services/web-apps/pict-rs.md
+@@ -20,6 +20,7 @@ pict-rs offers the following endpoints:
+   Uploaded content must be valid multipart/form-data with an image array located within the `images[]` key
+ 
+     This endpoint returns the following JSON structure on success with a 201 Created status
++
+     ```json
+     {
+         "files": [
+@@ -39,11 +40,13 @@ pict-rs offers the following endpoints:
+         "msg": "ok"
+     }
+     ```
++
+ - `GET /image/download?url=...` Download an image from a remote server, returning the same JSON payload as the `POST` endpoint
+ - `GET /image/original/{file}` for getting a full-resolution image.
+   `file` here is the `file` key from the `/image` endpoint's JSON
+ - `GET /image/details/original/{file}` for getting the details of a full-resolution image.
+     The returned JSON is structured like so:
++
+     ```json
+     {
+         "width": 800,
+@@ -57,6 +60,7 @@ pict-rs offers the following endpoints:
+         ]
+     }
+     ```
++
+ - `GET /image/process.{ext}?src={file}&...` get a file with transformations applied.
+     existing transformations include
+     - `identity=true`: apply no changes
+@@ -73,9 +77,11 @@ pict-rs offers the following endpoints:
+     Supported `ext` file extensions include `png`, `jpg`, and `webp`
+ 
+     An example of usage could be
++
+     ```
+     GET /image/process.jpg?src=asdf.png&thumbnail=256&blur=3.0
+     ```
++
+     which would create a 256x256px JPEG thumbnail and blur it
+ - `GET /image/details/process.{ext}?src={file}&...` for getting the details of a processed image.
+     The returned JSON is the same format as listed for the full-resolution details endpoint.
+diff --git a/nixos/modules/services/web-apps/plausible.md b/nixos/modules/services/web-apps/plausible.md
+index bebbe42368c6..997abdfac581 100644
+--- a/nixos/modules/services/web-apps/plausible.md
++++ b/nixos/modules/services/web-apps/plausible.md
+@@ -6,11 +6,13 @@
+ 
+ At first, a secret key is needed to be generated.
+ This can be done with e.g.
++
+ ```ShellSession
+ $ openssl rand -base64 64
+ ```
+ 
+ After that, `plausible` can be deployed like this:
++
+ ```nix
+ {
+   services.plausible = {
+diff --git a/nixos/modules/services/web-apps/strfry.md b/nixos/modules/services/web-apps/strfry.md
+index 31a751f2d8c7..c9ed6ff87209 100644
+--- a/nixos/modules/services/web-apps/strfry.md
++++ b/nixos/modules/services/web-apps/strfry.md
+@@ -13,6 +13,7 @@ By default, the module will execute strfry:
+   services.strfry.enable = true;
+ }
+ ```
++
+ It runs in the systemd service named `strfry`.
+ 
+ ## Reverse Proxy {#module-services-strfry-reverse-proxy}
+diff --git a/nixos/modules/services/web-apps/suwayomi-server.md b/nixos/modules/services/web-apps/suwayomi-server.md
+index 2185556a8721..01b524c414fd 100644
+--- a/nixos/modules/services/web-apps/suwayomi-server.md
++++ b/nixos/modules/services/web-apps/suwayomi-server.md
+@@ -19,6 +19,7 @@ By default, the module will execute Suwayomi-Server backend and web UI:
+ It runs in the systemd service named `suwayomi-server` in the data directory `/var/lib/suwayomi-server`.
+ 
+ You can change the default parameters with some other parameters:
++
+ ```nix
+ { ... }:
+ 
+diff --git a/nixos/modules/services/web-apps/youtrack.md b/nixos/modules/services/web-apps/youtrack.md
+index 58dd5b28cc3e..f2347caeefcb 100644
+--- a/nixos/modules/services/web-apps/youtrack.md
++++ b/nixos/modules/services/web-apps/youtrack.md
+@@ -8,6 +8,7 @@ YouTrack exposes a web GUI installer on first login.
+ You need a token to access it.
+ You can find this token in the log of the `youtrack` service.
+ The log line looks like
++
+ ```
+ * JetBrains YouTrack 2023.3 Configuration Wizard will be available on [http://127.0.0.1:8090/?wizard_token=somelongtoken] after start
+ ```
+diff --git a/nixos/modules/system/boot/clevis.md b/nixos/modules/system/boot/clevis.md
+index e90b6eb22e6a..50d5ba5a658e 100644
+--- a/nixos/modules/system/boot/clevis.md
++++ b/nixos/modules/system/boot/clevis.md
+@@ -12,12 +12,15 @@ JWE files have to be created through the clevis command line.
+ 1) TPM policies
+ 
+ Secrets are pinned against the presence of a TPM2 device, for example:
++
+ ```
+ echo -n hi | clevis encrypt tpm2 '{}' > hi.jwe
+ ```
++
+ 2) Tang policies
+ 
+ Secrets are pinned against the presence of a Tang server, for example:
++
+ ```
+ echo -n hi | clevis encrypt tang '{"url": "http://tang.local"}' > hi.jwe
+ ```
+@@ -26,6 +29,7 @@ echo -n hi | clevis encrypt tang '{"url": "http://tang.local"}' > hi.jwe
+ 
+ Using Shamir's Secret Sharing ([sss](https://en.wikipedia.org/wiki/Shamir%27s_secret_sharing)), secrets are pinned using a combination of the two preceding policies.
+ For example:
++
+ ```
+ echo -n hi | clevis encrypt sss \
+ '{"t": 2, "pins": {"tpm2": {"pcr_ids": "0"}, "tang": {"url": "http://tang.local"}}}' \
+@@ -44,6 +48,7 @@ In order to activate unattended decryption of a resource at boot, enable the `cl
+ 
+ Then, specify the device you want to decrypt using a given clevis secret.
+ Clevis will automatically try to decrypt the device at boot and will fallback to interactive unlocking if the decryption policy is not fulfilled.
++
+ ```nix
+ { boot.initrd.clevis.devices."/dev/nvme0n1p1".secretFile = ./nvme0n1p1.jwe; }
+ ```
+diff --git a/nixos/modules/system/service/README.md b/nixos/modules/system/service/README.md
+index 4a78564e6755..ebc857d9e6aa 100644
+--- a/nixos/modules/system/service/README.md
++++ b/nixos/modules/system/service/README.md
+@@ -84,12 +84,14 @@ Instead, derivations and builder functions are provided through lexical closure,
+   Any required derivations must be provided by the caller.
+ 
+ - **Systemd integration**: The `systemd/system.nix` module imports `config-data.nix` as a function, providing `pkgs` in lexical closure:
++
+   ```nix
+   (import lib/services/config-data.nix { inherit pkgs; })
+   ```
+ 
+ - **Service modules**:
+   1. Should explicitly declare their package dependencies as options rather than using `pkgs` defaults:
++
+     ```nix
+     {
+       # Bad: uses pkgs module argument
+@@ -114,6 +116,7 @@ Instead, derivations and builder functions are provided through lexical closure,
+   2. `passthru.services` can still provide a complete module using the package's lexical scope, making the module truly self-contained:
+ 
+     **Package (`package.nix`):**
++
+     ```nix
+     {
+       lib,
+@@ -136,6 +139,7 @@ Instead, derivations and builder functions are provided through lexical closure,
+     ```
+ 
+     **Service module (`service.nix`):**
++
+     ```nix
+     # Non-module dependencies (importApply)
+     { writeScript, runtimeShell }:
+diff --git a/pkgs/README.md b/pkgs/README.md
+index 6136a7b79370..851b13021ad2 100644
+--- a/pkgs/README.md
++++ b/pkgs/README.md
+@@ -1204,6 +1204,7 @@ Reviewing process:
+     ```ShellSession
+     $ nix-shell -p nixpkgs-review --run "nixpkgs-review pr PRNUMBER"
+     ```
++
+ - Run every binary.
+ 
+ Sample template for a package update review is provided below.
+diff --git a/pkgs/applications/editors/jetbrains/readme.md b/pkgs/applications/editors/jetbrains/readme.md
+index 980e57895bd8..e1cf7162262d 100644
+--- a/pkgs/applications/editors/jetbrains/readme.md
++++ b/pkgs/applications/editors/jetbrains/readme.md
+@@ -49,6 +49,7 @@ fetchzip {
+   hash = "sha256-JShheBoOBiWM9HubMUJvBn4H3DnWykvqPyrmetaCZiM=";
+ }
+ ```
++
+ #### "Single JAR file" plugin
+ 
+ ```nix
+diff --git a/pkgs/applications/networking/cluster/k3s/docs/CLUSTER_UPKEEP.md b/pkgs/applications/networking/cluster/k3s/docs/CLUSTER_UPKEEP.md
+index ee86f5d613aa..6b5d717de25e 100644
+--- a/pkgs/applications/networking/cluster/k3s/docs/CLUSTER_UPKEEP.md
++++ b/pkgs/applications/networking/cluster/k3s/docs/CLUSTER_UPKEEP.md
+@@ -26,9 +26,11 @@ As upstream "k3s-uninstall.sh" is yet to be packaged for NixOS, it's necessary t
+ Disable K3s instances on **all** hosts:
+ 
+ In NixOS configuration, set:
++
+ ```
+  services.k3s.enable = false;
+ ```
++
+ Rebuild the NixOS configuration.
+ This is going to remove K3s service files.
+ But it won't delete K3s data.
+@@ -36,29 +38,37 @@ But it won't delete K3s data.
+ To delete K3s files:
+ 
+ Dismount kubelet:
++
+ ```
+  KUBELET_PATH=$(mount | grep kubelet | cut -d' ' -f3);
+  ${KUBELET_PATH:+umount $KUBELET_PATH}
+ ```
++
+ Delete k3s data:
++
+ ```
+  rm -rf /etc/rancher/{k3s,node};
+  rm -rf /var/lib/{rancher/k3s,kubelet,longhorn,etcd,cni}
+ ```
++
+ When using Etcd, Reset Etcd:
+ 
+ Ensure **all** K3s instances are stopped, because a single instance can re-seed etcd database with previous cryptographic key.
+ 
+ Disable etcd database in NixOS configuration:
++
+ ```
+  services.etcd.enable = false;
+ ```
++
+ Rebuild NixOS.
+ 
+ Delete etcd files:
++
+ ```
+  rm -rf /var/lib/etcd/
+ ```
++
+ Reboot the hosts.
+ 
+ In NixOS configuration:
+@@ -67,6 +77,7 @@ In NixOS configuration:
+  Re-enable Etcd first. Rebuild NixOS. Verify service health. (systemctl status etcd)
+  Re-enable K3s second. Rebuild NixOS. Verify service health. (systemctl status k3s)
+ ```
++
+ The Etcd & K3s cluster will be provisioned anew.
+ Tip: Use Ansible to automate reset routine, like this.
+ 
+@@ -77,6 +88,7 @@ Tip: Use Ansible to automate reset routine, like this.
+ If the k3s.service/k3s server does not start and gives you the error FATA[0000] failed to find memory cgroup (v2) Here's the GitHub issue: https://github.com/k3s-io/k3s/issues/2067 .
+ 
+ To fix the problem, you can add these things to your configuration.nix.
++
+ ```
+   boot.kernelParams = [
+     "cgroup_enable=cpuset" "cgroup_memory=1" "cgroup_enable=memory"
+diff --git a/pkgs/by-name/README.md b/pkgs/by-name/README.md
+index 34948a1ba708..5a182a80eb01 100644
+--- a/pkgs/by-name/README.md
++++ b/pkgs/by-name/README.md
+@@ -45,6 +45,7 @@ stdenv.mkDerivation {
+ You can also split up the package definition into more files in the same directory if necessary.
+ 
+ Once defined, the package can be built from the Nixpkgs root directory using:
++
+ ```
+ nix-build -A some-package
+ ```
+@@ -54,6 +55,7 @@ See the [general package conventions](../README.md#conventions) for more informa
+ ### Changing implicit attribute defaults
+ 
+ The above expression is called using these arguments by default:
++
+ ```nix
+ {
+   lib = pkgs.lib;
+@@ -148,6 +150,7 @@ This is often the case for packages with multiple versions, such as
+ 
+ The best way to resolve this is to not use `callPackage` directly, such that check 1 doesn't trigger.
+ This can be done by using `inherit` on a local package set:
++
+ ```nix
+ {
+   inherit
+diff --git a/pkgs/by-name/az/azure-cli/README.md b/pkgs/by-name/az/azure-cli/README.md
+index 7b79323a0bea..8a55c3903649 100644
+--- a/pkgs/by-name/az/azure-cli/README.md
++++ b/pkgs/by-name/az/azure-cli/README.md
+@@ -5,15 +5,19 @@
+ - Update `version` and `src.hash` in package.nix
+ - Check out the changes made to the azure-cli [setup.py](https://github.com/Azure/azure-cli/blob/dev/src/azure-cli/setup.py) since the last release
+ - Try to build the CLI, will likely fail with `ModuleNotFoundError`, for example
++
+   ```
+    ModuleNotFoundError: No module named 'azure.mgmt.storage.v2023_05_01'
+   ```
++
+   Sometimes it will also fail with other import errors.
+ - Check the referenced module (`azure-mgmt-storage`) in the setup.py
+ - Find the actual version required, for example
++
+   ```
+     'azure-mgmt-storage==21.2.0',
+   ```
++
+ - Update version and hash of this dependency in python-packages.nix
+ - Repeat until it builds
+ 
 diff --git a/pkgs/development/compilers/llvm/README.md b/pkgs/development/compilers/llvm/README.md
-index eb19ed49bb70..026f118edee8 100644
+index 026f118edee8..7eb6c8e2ce46 100644
 --- a/pkgs/development/compilers/llvm/README.md
 +++ b/pkgs/development/compilers/llvm/README.md
-@@ -79,13 +79,13 @@ To add an LLVM patch in the Nixpkgs tree,
+@@ -14,6 +14,7 @@
+      debugging patch errors easy, e.g., `nix build .#llvmPackages_git.clang -L --keep-failed`
  
- 1. Put the patch in the corresponding directory (`<VERSION>/<PACKAGE>`).
+   2. The build will error out with something similar to this:
++
+      ```sh
+      ...
+      clang-unstable> patching sources
+diff --git a/pkgs/tools/typesetting/tex/texlive/UPGRADING.md b/pkgs/tools/typesetting/tex/texlive/UPGRADING.md
+index 9bd1bcea8960..5659d492cbc9 100644
+--- a/pkgs/tools/typesetting/tex/texlive/UPGRADING.md
++++ b/pkgs/tools/typesetting/tex/texlive/UPGRADING.md
+@@ -78,6 +78,7 @@ In case of a mismatch, copy the "correct" license lists reported by the test int
  
--   _Example_: If you want your patch to apply to clang version 12 (and, optionally, later versions), put it in `./12/clang`.
-+   *Example*: If you want your patch to apply to clang version 12 (and, optionally, later versions), put it in `./12/clang`.
- 2. Add the patch to the `patches` argument of the corresponding package in `./common`, guarded by a `lib.optionals` with the desired version constraints, passed through the `getVersionFile` function.
+ There are some other useful tests that haven't been mentioned before.
+ Build them with
++
+ ```
+ nix-build ../../../../.. -A tests.texlive --no-out-link
+ ```
+@@ -101,10 +102,13 @@ Please review manually all binaries in the `broken` and `ignored` lists of `test
+ Since the tests cannot catch all runtime dependencies, you should grep the `$TEXMFDIST/scripts` folder for common cases, for instance (where `$scripts` points to the relevant folder of `scheme-full`):
  
--   _Example_: If you want the patch `./12/llvm/fix-llvm-issue-49955.patch` to apply to LLVM 12, add `lib.optional (lib.versions.major release_version == "12") (getVersionFile "llvm/fix-llvm-issue-49955.patch")` to `./common/llvm/default.nix`.
-+   *Example*: If you want the patch `./12/llvm/fix-llvm-issue-49955.patch` to apply to LLVM 12, add `lib.optional (lib.versions.major release_version == "12") (getVersionFile "llvm/fix-llvm-issue-49955.patch")` to `./common/llvm/default.nix`.
- 3. If you wish for this single patch to apply to multiple versions of the package, extend the conditions in the `lib.optional` guard and add the corresponding constraints to `./common/patches.nix`; note that `after` is inclusive and `before` is exclusive.
- 
--   _Example_:
-+   *Example*:
-    If you want the patch `./12/clang/purity.patch` to apply to versions 12, 13 and 14, you have to
-    - Modify the guard in `./common/clang/default.nix` as follows: `lib.optional (lib.versionAtLeast release_version "12" && lib.versionOlder release_version "15")`
-    - Add `{ "clang/purity.patch" = [ { after = 12; before = 15; path = ../12; } ]; }` to `common/patches.nix`.
-diff --git a/pkgs/development/cuda-modules/README.md b/pkgs/development/cuda-modules/README.md
-index 1ab3aa1eea46..38e872e8253d 100644
---- a/pkgs/development/cuda-modules/README.md
-+++ b/pkgs/development/cuda-modules/README.md
-@@ -76,4 +76,4 @@ However, `cuda_compat` itself depends on `libnvrm_mem` and `libnvrm_gpu` which a
- This doesn't please the Nix sandbox when building, which can't find those (a second minor issue is that `addOpenGLRunpathHook` prepends the `/run/opengl-driver` path, so that would still take precedence).
- 
- The current solution is to do something similar to `addOpenGLRunpathHook`: the `addCudaCompatRunpathHook` prepends the path to `cuda_compat`'s `libcuda.so` to the `DT_RUNPATH` of whichever package includes the hook as a dependency, and we include the hook by default for packages in `cudaPackages` (by adding it as an input in `genericManifestBuilder`).
--We also make sure it's included after `addOpenGLRunpathHook`, so that it appears _before_ in the `DT_RUNPATH` and takes precedence.
-+We also make sure it's included after `addOpenGLRunpathHook`, so that it appears *before* in the `DT_RUNPATH` and takes precedence.
-diff --git a/pkgs/development/haskell-modules/HACKING.md b/pkgs/development/haskell-modules/HACKING.md
-index 2b84b2338c07..4ed2b76a9143 100644
---- a/pkgs/development/haskell-modules/HACKING.md
-+++ b/pkgs/development/haskell-modules/HACKING.md
-@@ -21,8 +21,8 @@ It is described at the end of this document.
- 
- In this section we create the PR for merging `haskell-updates` into `staging`.
- 
--1.  Make sure the `haskell-updates` branch is up-to-date with a _merge base_ of `staging` and `master`.
--    `haskell-updates` is not based _on_ `staging`, so that it can share binary cache with `master`.
-+1.  Make sure the `haskell-updates` branch is up-to-date with a *merge base* of `staging` and `master`.
-+    `haskell-updates` is not based *on* `staging`, so that it can share binary cache with `master`.
- 
- 1.  Update the Stackage Nightly resolver used by Nixpkgs and create a commit:
- 
-diff --git a/pkgs/development/libraries/qt-5/README.md b/pkgs/development/libraries/qt-5/README.md
-index 78d5f20b101d..b7b3511ea8c4 100644
---- a/pkgs/development/libraries/qt-5/README.md
-+++ b/pkgs/development/libraries/qt-5/README.md
-@@ -18,7 +18,7 @@ Let `$major` be the new major version number, e.g. `5.10`.
- 3. Run `./maintainers/scripts/fetch-kde-qt.sh pkgs/development/libraries/qt-5/$major` from the top of the Nixpkgs tree.
- 4. Add a top-level attribute in `pkgs/top-level/all-packages.nix` for the new major version.
- 5. Change the `qt5` top-level attribute to point to the new major version.
--6. If the previous major version is _not_ a long-term support release, remove it from Nixpkgs.
-+6. If the previous major version is *not* a long-term support release, remove it from Nixpkgs.
- 
- See below if it is necessary to update any patches.
- 
-diff --git a/pkgs/development/misc/resholve/README.md b/pkgs/development/misc/resholve/README.md
-index 4e227a6c09fe..43cfea3ef297 100644
---- a/pkgs/development/misc/resholve/README.md
-+++ b/pkgs/development/misc/resholve/README.md
-@@ -29,9 +29,9 @@ Each "solution" (k=v pair) in this attrset describes one resholve invocation.
- > - Packages with multiple scripts can still use one solution if the scripts don't require conflicting directives.
- > - Packages with scripts that require conflicting directives can use multiple solutions to resolve the scripts separately, but produce a single package.
- 
--`resholve.writeScript` and `resholve.writeScriptBin` support a _single_ `solution` attrset.
-+`resholve.writeScript` and `resholve.writeScriptBin` support a *single* `solution` attrset.
- This is basically the same as any single solution in `resholve.mkDerivation`, except that it doesn't need a `scripts` attr (it is automatically added).
--`resholve.phraseSolution` also only accepts a single solution, but it _does_ still require the `scripts` attr.
-+`resholve.phraseSolution` also only accepts a single solution, but it *does* still require the `scripts` attr.
- 
- ## Basic `resholve.mkDerivation` Example
- 
-@@ -264,7 +264,7 @@ Here are CLI examples from the manpage, and the Nix equivalents:
- Initially, resolution of commands in the arguments to command-executing commands was limited to one level for a hard-coded list of builtins and external commands.
- resholve can now resolve these recursively.
- 
--This feature combines information (_lore_) that the resholve Nix API obtains via binlore ([nixpkgs](../../tools/analysis/binlore), [repo](https://github.com/abathur/resholve)), with some rules (internal to resholve) for locating sub-executions in some of the more common commands.
-+This feature combines information (*lore*) that the resholve Nix API obtains via binlore ([nixpkgs](../../tools/analysis/binlore), [repo](https://github.com/abathur/resholve)), with some rules (internal to resholve) for locating sub-executions in some of the more common commands.
- 
- - "execer" lore identifies whether an executable can, cannot, or might execute its arguments.
-   Every "can" or "might" verdict requires:
+ - Calls to `exec $interpreter`
++
+   ```
+   grep -IRS 'exec ' "$TEXMFDIST/scripts" | cut -d: -f2 | sort -u | less -S
+   ```
++
+ - Calls to Ghostscripts (see `needsGhostscript` in `combine.nix`)
++
+   ```
+   grep -IR '\([^a-zA-Z]\|^\)gs\( \|$\|"\)' "$TEXMFDIST"/scripts
+   grep -IR 'rungs' "$TEXMFDIST"
