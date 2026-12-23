@@ -1,63 +1,24 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] froide-govplan: fix build
-Date: Wed, 23 Dec 2026 14:35:46 +0000
-Message-ID: <606442.patch.b91c7879d510@nixpkgs.nixlore.dev>
-In-Reply-To: <606442@nixpkgs.nixlore.dev>
-References: <606442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome-keyring: drop cap_ipc_lock wrapper
+Date: Wed, 23 Dec 2026 17:15:54 +0000
+Message-ID: <579163.r6483722928@nixpkgs.nixlore.dev>
+In-Reply-To: <579163@nixpkgs.nixlore.dev>
+References: <579163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606442/commits/b91c7879d5106ed26855b5371b291b217ae6b66f
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579163#pullrequestreview-6483722928
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/froide-govplan/package.nix | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/fr/froide-govplan/package.nix b/pkgs/by-name/fr/froide-govplan/package.nix
-index d4cb32d884b1..625fec4e6b37 100644
---- a/pkgs/by-name/fr/froide-govplan/package.nix
-+++ b/pkgs/by-name/fr/froide-govplan/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   python3Packages,
-   fetchFromGitHub,
-+  fetchPnpmDeps,
-   makeBinaryWrapper,
-   froide,
-   gdal,
-@@ -13,6 +14,16 @@
- }:
- let
-   inherit (froide) python;
-+
-+  # Pinning older froide version which still compatible with standalone
-+  # setup of froide-govplan
-+  froideVersion = "0-unstable-2026-08-19";
-+  froideSrc = fetchFromGitHub {
-+    owner = "okfde";
-+    repo = "froide";
-+    rev = "a83f2c28e96f15c55f3009cdadbf2a8fcf17fda8";
-+    hash = "sha256-hC/CfKh8PTuDiB8PvjdpbOjEVLwVGyR4lxBBcm9vcRg=";
-+  };
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "froide-govplan";
-@@ -78,6 +89,15 @@ python.pkgs.buildPythonApplication rec {
-     # Patch froide to avoid loading account module
-     (toPythonModule (
-       froide.overridePythonAttrs (prev: {
-+        version = froideVersion;
-+        src = froideSrc;
-+        pnpmDeps = fetchPnpmDeps {
-+          inherit (prev) pname;
-+          version = froideVersion;
-+          src = froideSrc;
-+          fetcherVersion = 5;
-+          hash = "sha256-rxdv06ttnWZ0ve4EAXagd0uc4bni74Mud/tA9WkKzLM=";
-+        };
-         patches = prev.patches ++ [ ./froide_avoid_loading_account_module.patch ];
-         doCheck = false;
-       })
+LGTM. Disabling `useWrappedDaemon` by default also makes the package's D-Bus and autostart files usable without the module. They currently point at `/run/wrappers/bin/gnome-keyring-daemon`, which only the module creates.
+
+On the `RLIMIT_MEMLOCK` concern, `ulimit -l` reports KiB[^1], so 8192 means 8 MiB, well above the 256 KiB threshold.
+
+[^1]: https://man.archlinux.org/man/bash.1#ulimit~2
+      > Values are in 1024-byte increments ...
+
+Reviewed-by: ilkecan <ilkecan@users.noreply.github.com>
