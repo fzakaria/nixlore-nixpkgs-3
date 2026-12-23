@@ -1,20 +1,27 @@
-From: "LashaKamadadze" <LashaKamadadze@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sable-next-unwrapped, sable-next: init at 26.12.2
-Date: Wed, 23 Dec 2026 17:01:36 +0000
-Message-ID: <577286.c8001309628@nixpkgs.nixlore.dev>
-In-Reply-To: <577286@nixpkgs.nixlore.dev>
-References: <577286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] readest: 0.12.20 -> 0.12.26
+Date: Wed, 23 Dec 2026 17:01:48 +0000
+Message-ID: <604890.c8001316197@nixpkgs.nixlore.dev>
+In-Reply-To: <604890@nixpkgs.nixlore.dev>
+References: <604890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577286#issuecomment-8001309628
-X-GitHub-Login: LashaKamadadze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604890#issuecomment-8001316197
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223170136.AfGCNol3r0hfJoIjPAj_NevJBaT7sdi80cTqSCzs43Y@z>
 
-https://github.com/user-attachments/assets/2b522969-8537-4d01-b1f7-5f3b0a0e1437
+## `nixpkgs-review` result
 
-didn't expect getting a package merged to be this hard.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I've been working on this for the past two months :DD
+Command: `nixpkgs-review pr 604890`
+Commit: `ac39dd1aa604a43b0f29e540094b081bd7aa6963`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- readest
