@@ -1,17 +1,17 @@
 From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/4]_docs:_normalise_=E2=80=94_unnecessary_blank_lines?=
-Date: Wed, 23 Dec 2026 13:53:44 +0000
-Message-ID: <606411@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/5]_docs:_normalise_=E2=80=94_use_ASCII_quotes?=
+Date: Wed, 23 Dec 2026 13:56:07 +0000
+Message-ID: <606414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606414
 X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223135344.3BO4DZQaWi4Y7jR9DUA_y2-Bl76CjEHK7njVGgvddXY@z>
+Message-ID: <20261223135607.BTGPVU_Z55uHBsvPH-G-nH2aco0WkIeKorxiPtcwebw@z>
 
-MD012
+MD088
 
 This is part of a "stack":
 - #603420
@@ -72,5 +72,5 @@ For this PR, please just look at the latest commit. (I will rebase when earlier 
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606411
+GitHub: https://github.com/NixOS/nixpkgs/pull/606414
 base-commit: 06942909ffb785d12594a68cc4f8529b9669b83d
