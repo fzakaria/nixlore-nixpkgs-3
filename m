@@ -1,16 +1,17 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.tbs: install modules through modules_install
-Date: Wed, 23 Dec 2026 12:43:02 +0000
-Message-ID: <600927.c7992995494@nixpkgs.nixlore.dev>
-In-Reply-To: <600927@nixpkgs.nixlore.dev>
-References: <600927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fdupes: set MANPATH for "help" command
+Date: Wed, 23 Dec 2026 12:48:34 +0000
+Message-ID: <606182.c7993160836@nixpkgs.nixlore.dev>
+In-Reply-To: <606182@nixpkgs.nixlore.dev>
+References: <606182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600927#issuecomment-7992995494
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606182#issuecomment-7993160836
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223124302.eAGHhhFUPRAoQsvRK-vprCZk-LKeQmiNvLzgC-CNczo@z>
 
-I removed my approach since so many others are currently discussed: #577224 #578004 #575192
+The command you'll want is `fdupes --delete .`, which launches the interactive interface. From there you should be able to type "help" to get the "fdupes-help" man page.
+
+Let me know if that gets you there, and if not I'll put together a minimal VM repro.
