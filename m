@@ -1,19 +1,15 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] node-core-utils: 7.9.0 -> 7.9.2
-Date: Wed, 23 Dec 2026 09:16:10 +0000
-Message-ID: <606289.r6476402292@nixpkgs.nixlore.dev>
-In-Reply-To: <606289@nixpkgs.nixlore.dev>
-References: <606289@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_claude-code_2.1.347_=E2=86=92_2.1.356?=
+Date: Wed, 23 Dec 2026 09:16:51 +0000
+Message-ID: <606260.c7986907422@nixpkgs.nixlore.dev>
+In-Reply-To: <606260@nixpkgs.nixlore.dev>
+References: <606260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606289#pullrequestreview-6476402292
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606260#issuecomment-7986907422
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: aduh95 <aduh95@users.noreply.github.com>
+See #606291
