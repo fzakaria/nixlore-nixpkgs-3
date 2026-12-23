@@ -1,53 +1,57 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gyre-fonts: 2.501 -> 2.609
-Date: Wed, 23 Dec 2026 19:13:35 +0000
-Message-ID: <606582@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gyre-fonts: 2.501 -> 2.609
+Date: Wed, 23 Dec 2026 19:13:37 +0000
+Message-ID: <606582.patch.8148b4f548e7@nixpkgs.nixlore.dev>
+In-Reply-To: <606582@nixpkgs.nixlore.dev>
+References: <606582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606582/commits/8148b4f548e7a415b8c972e822edcd4c12707f08
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223191335.S-MHCNmQE1pIHJ3z97Y6mh59Pi_wUGDJTqIUTlGerIg@z>
 
 Assisted-by: Claude Code (claude-sonnet-5-6)
-
-## Things done
-
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606582
-base-commit: 559f7f35f5fdc64baa6a5c1a3624037de0fd57a4
+ pkgs/by-name/gy/gyre-fonts/package.nix | 18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/gy/gyre-fonts/package.nix b/pkgs/by-name/gy/gyre-fonts/package.nix
+index 7e0710ae9566..5aae0a35cd6a 100644
+--- a/pkgs/by-name/gy/gyre-fonts/package.nix
++++ b/pkgs/by-name/gy/gyre-fonts/package.nix
+@@ -2,26 +2,22 @@
+   lib,
+   stdenvNoCC,
+   fetchzip,
++  installFonts,
+ }:
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "gyre-fonts";
+-  version = "2.501";
++  version = "2.609";
+ 
+   src = fetchzip {
+-    url = "https://www.gust.org.pl/projects/e-foundry/tex-gyre/whole/tg${
++    url = "https://www.gust.org.pl/projects/e-foundry/tex-gyre/whole/tex_gyre-otf-${
+       lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version
+-    }otf.zip";
+-    hash = "sha256-mRPI/rDsx1vDVItG7h29I7VNPYqgSPqChXS6/gVgfNc=";
++    }-31_03_2026.zip";
++    stripRoot = false;
++    hash = "sha256-HptoQLWzzxinHL2DbO8dPealzCB/nvfCsXI9GXKKZso=";
+   };
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -D --mode=444 --target-directory=$out/share/fonts/opentype *.otf
+-
+-    runHook postInstall
+-  '';
++  nativeBuildInputs = [ installFonts ];
+ 
+   meta = {
+     description = "OpenType fonts from the Gyre project, suitable for use with (La)TeX";
