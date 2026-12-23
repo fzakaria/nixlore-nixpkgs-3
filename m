@@ -1,144 +1,49 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] python3Packages.{langchain,langgraph,langsmith}: update and fixes
-Date: Wed, 23 Dec 2026 06:59:24 +0000
-Message-ID: <606194.c7983074649@nixpkgs.nixlore.dev>
-In-Reply-To: <606194@nixpkgs.nixlore.dev>
-References: <606194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/release-combined: disable amazonImage
+Date: Wed, 23 Dec 2026 07:00:25 +0000
+Message-ID: <606298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606194#issuecomment-7983074649
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606298
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 606194`
-Commit: `e33eab7d903bd715338891ebbc7af980aaec1227`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 118 packages built:
-
-- langgraph-cli
-- mlflow-server
-- humanbound
-- gnome-frog
-- adscan
-- python313Packages.databricks-sdk
-- python313Packages.langchain
-- python313Packages.langchain-anthropic
-- python313Packages.langchain-aws
-- python313Packages.langchain-azure-dynamic-sessions
-- python313Packages.langchain-chroma
-- python313Packages.langchain-classic
-- python313Packages.langchain-community
-- python313Packages.langchain-core
-- python313Packages.langchain-deepseek
-- aider-chat-with-playwright
-- headroom
-- python313Packages.jupysql
-- lasuite-meet
-- lasuite-docs
-- python313Packages.langchain-fireworks
-- python313Packages.langchain-ollama
-- python313Packages.langchain-openai
-- python313Packages.langchain-perplexity
-- python313Packages.langchain-protocol
-- python313Packages.langchain-sail
-- python313Packages.langchain-tests
-- python313Packages.langchain-text-splitters
-- python313Packages.langchain-xai
-- python313Packages.langgraph
-- python313Packages.langgraph-checkpoint
-- python313Packages.langgraph-checkpoint-mongodb
-- python313Packages.langgraph-checkpoint-postgres
-- python313Packages.langgraph-checkpoint-sqlite
-- python313Packages.langgraph-cli
-- python313Packages.langgraph-prebuilt
-- aider-chat
-- python313Packages.langgraph-runtime-inmem
-- python313Packages.langgraph-store-mongodb
-- python313Packages.langsmith
-- lasuite-drive
-- python313Packages.jupysql-plugin
-- python313Packages.mlflow
-- python313Packages.mlflow-tracing
-- aider-chat-with-bedrock
-- python313Packages.mmcv
-- python313Packages.ploomber-core
-- python313Packages.posthog
-- python313Packages.sagemaker-mlflow
-- aider-chat-with-browser
-- python313Packages.mmengine
-- python313Packages.langchain-google-genai
-- python313Packages.langchain-groq
-- python314Packages.databricks-sdk
-- python313Packages.langgraph-sdk
-- python313Packages.langchain-mistralai
-- python313Packages.langchain-mongodb
-- python314Packages.jupysql
-- python314Packages.langchain-aws
-- python314Packages.langchain-azure-dynamic-sessions
-- python314Packages.jupysql-plugin
-- python314Packages.langchain-chroma
-- python314Packages.langchain-community
-- python314Packages.langchain-core
-- python314Packages.langchain-deepseek
-- python314Packages.langchain-classic
-- python314Packages.langchain-google-genai
-- python314Packages.langchain-groq
-- python313Packages.mlflow-skinny
-- python313Packages.great-tables
-- python313Packages.nemo-relay
-- python314Packages.langchain-ollama
-- python313Packages.sphinx-llm
-- python314Packages.langchain-perplexity
-- python314Packages.langchain-protocol
-- python314Packages.langchain-openai
-- python314Packages.langchain-tests
-- python314Packages.langchain-text-splitters
-- python314Packages.langchain-xai
-- python314Packages.langgraph
-- python314Packages.langgraph-checkpoint
-- python314Packages.langgraph-checkpoint-mongodb
-- python314Packages.langgraph-checkpoint-postgres
-- python314Packages.langgraph-checkpoint-sqlite
-- python314Packages.langchain
-- python314Packages.langgraph-prebuilt
-- python314Packages.langgraph-cli
-- python314Packages.langgraph-sdk
-- python314Packages.langgraph-runtime-inmem
-- python314Packages.langgraph-store-mongodb
-- python314Packages.langsmith
-- python314Packages.langchain-fireworks
-- python314Packages.mlflow-tracing
-- python314Packages.langchain-sail
-- python314Packages.mlflow-skinny
-- python314Packages.nemo-relay
-- python314Packages.langchain-anthropic
-- python314Packages.mmcv
-- python314Packages.sagemaker-mlflow
-- python314Packages.shiny
-- python314Packages.sphinx-llm
-- tftui
-- python314Packages.ploomber-core
-- python314Packages.mmengine
-- python314Packages.mlflow
-- python314Packages.posthog
-- python314Packages.langchain-mistralai
-- python314Packages.langchain-mongodb
-- python313Packages.daft
-- python313Packages.shiny
-- python314Packages.great-tables
-- python314Packages.daft
-- python313Packages.langchain-huggingface
-- vectorcode
-- aider-chat-with-help
-- python314Packages.langchain-huggingface
-- vimPlugins.vectorcode-nvim
-- aider-chat-full
+GitHub: https://github.com/NixOS/nixpkgs/pull/606298
+base-commit: 65ae79fce5679d5425c48a76342516f021163dd1
