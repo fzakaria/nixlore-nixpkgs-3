@@ -1,36 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdePackages.dragon-media-backend: 0.90.1 -> 0.91.0
-Date: Wed, 23 Dec 2026 00:50:28 +0000
-Message-ID: <606225.patch.e2c29dc8615a@nixpkgs.nixlore.dev>
-In-Reply-To: <606225@nixpkgs.nixlore.dev>
-References: <606225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.graspologic-native: 1.2.5 -> 1.3.1
+Date: Wed, 23 Dec 2026 00:52:13 +0000
+Message-ID: <599620.r6471309685@nixpkgs.nixlore.dev>
+In-Reply-To: <599620@nixpkgs.nixlore.dev>
+References: <599620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606225/commits/e2c29dc8615a339ed87a34f941d45fe1e5d5dafd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599620#pullrequestreview-6471309685
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/kde/misc/dragon-media-backend/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/kde/misc/dragon-media-backend/default.nix b/pkgs/kde/misc/dragon-media-backend/default.nix
-index 5ab912e1fc67..1e40ca749d0f 100644
---- a/pkgs/kde/misc/dragon-media-backend/default.nix
-+++ b/pkgs/kde/misc/dragon-media-backend/default.nix
-@@ -12,11 +12,11 @@
- }:
- mkKdeDerivation rec {
-   pname = "dragon-media-backend";
--  version = "0.90.1";
-+  version = "0.91.0";
- 
-   src = fetchurl {
-     url = "mirror://kde/unstable/dragon-media-backend/dragon-media-backend-${version}.tar.xz";
--    hash = "sha256-rM7IOynQpVz09w3hvDKz19h2/nbAM/2pSjdukYHC2aM=";
-+    hash = "sha256-ODt8BNIiuMFerMGe+xqWgpjtblofYv1M63QFDx6ir64=";
-   };
- 
-   extraNativeBuildInputs = [
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 599620 --tests`
+Commit: `86154ebe67d785bb639fc6f6513539ab70c27059`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.graspologic-native
+- python314Packages.graspologic-native
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
