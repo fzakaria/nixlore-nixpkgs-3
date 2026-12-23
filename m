@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.shiny: 1.9.0 -> 1.11.0
-Date: Wed, 23 Dec 2026 06:38:26 +0000
-Message-ID: <604849.c7982519500@nixpkgs.nixlore.dev>
-In-Reply-To: <604849@nixpkgs.nixlore.dev>
-References: <604849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 2.1.355 -> 2.1.357
+Date: Wed, 23 Dec 2026 06:38:44 +0000
+Message-ID: <606291.c7982527219@nixpkgs.nixlore.dev>
+In-Reply-To: <606291@nixpkgs.nixlore.dev>
+References: <606291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604849#issuecomment-7982519500
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606291#issuecomment-7982527219
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.11
-git worktree add -d .worktree/backport-604849-to-release-26.11 origin/release-26.11
-cd .worktree/backport-604849-to-release-26.11
-git switch --create backport-604849-to-release-26.11
-git cherry-pick -x 874bc892d2494c8a27ab1bb6e7e91a65dbda28a1 02ea238010c08f4b62d0b641b4ce22e639dd0d7d
-```
+Hey 👋  please also update the vscode extension in lockstep to keep them in sync
