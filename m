@@ -1,17 +1,17 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql.withPackages: Fix meta
-Date: Wed, 23 Dec 2026 17:33:34 +0000
-Message-ID: <606511.c8002330537@nixpkgs.nixlore.dev>
-In-Reply-To: <606511@nixpkgs.nixlore.dev>
-References: <606511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] matrix-tuwunel: 2.1.0 -> 2.1.1
+Date: Wed, 23 Dec 2026 17:34:07 +0000
+Message-ID: <606514.c8002347463@nixpkgs.nixlore.dev>
+In-Reply-To: <606514@nixpkgs.nixlore.dev>
+References: <606514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606511#issuecomment-8002330537
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606514#issuecomment-8002347463
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please see the discussion in #562151 first.
+This is a minor update, so it's backportable.
 
-oh, I hadn't noticed that existed, sorry, I'll need to think how to tackle the issue for `postgresql_jit` (and all the other versions) specifically, since they also use this same `withPackages` function.
+Changes look good.  I ran the NixOS tests locally and they passed.
