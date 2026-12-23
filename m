@@ -1,29 +1,27 @@
-From: "dmfrpro" <dmfrpro@users.noreply.github.com>
+From: "eldios" <eldios@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fastrpc: init at 1.0.10
-Date: Wed, 23 Dec 2026 11:42:07 +0000
-Message-ID: <595228.rc5031954215@nixpkgs.nixlore.dev>
-In-Reply-To: <595228.patch.8543b2083184@nixpkgs.nixlore.dev>
-References: <595228@nixpkgs.nixlore.dev> <595228.patch.8543b2083184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ratspeak: 1.1.1 -> 2.0.2
+Date: Wed, 23 Dec 2026 11:43:42 +0000
+Message-ID: <606033.rc5031972230@nixpkgs.nixlore.dev>
+In-Reply-To: <606033.rc5031782541@nixpkgs.nixlore.dev>
+References: <606033@nixpkgs.nixlore.dev> <606033.rc5031782541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595228#discussion_r5031954215
-X-GitHub-Login: dmfrpro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606033#discussion_r5031972230
+X-GitHub-Login: eldios
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/fastrpc/package.nix b/pkgs/by-name/fa/fastrpc/package.nix
-> @@ -0,0 +1,140 @@
+> diff --git a/pkgs/by-name/ra/ratspeak-core/package.nix b/pkgs/by-name/ra/ratspeak-core/package.nix
+> @@ -32,44 +32,47 @@ let
 > [...]
-> +  outputs = [
-> +    "out"
-> +    "dev"
-> +  ];
-> +
-> +  patches = [
-> +    # Escape shell expansions in udev PROGRAM rules (dmfrpro, qualcomm/fastrpc#441).
-> +    (fetchpatch {
+> +  # The protocol crates are path dependencies resolved from sibling checkouts.
+> +  # release/dependency-set.json at the release tag names the commit of each one.
+> +  siblings = [
+> +    (fetchFromGitHub {
+> +      name = "rsReticulum";
+> +      owner = "ratspeak";
+> +      repo = "rsReticulum";
+> +      rev = "bff4d6384df2842bc0fd08d6048be19c8b6fc4c4";
 
-Version 1.0.11 won't be released fastly, and nixos guys dislike vendoring the patches. I believe we can continue with de-facto broken 1.0.10 version unmodified and merge it just for unblocking other PRs (like qcom-va-driver and llama-cpp-hexagon)
-
-And simply wait for 1.0.11 where we merge all those bugfixes
+oke 🫡 mostly a personal preference, I'll change to tags at once 🚀
