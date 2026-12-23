@@ -1,17 +1,20 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notion-app: add meta.mainDarwinApp
-Date: Wed, 23 Dec 2026 15:23:03 +0000
-Message-ID: <594477.r6482022751@nixpkgs.nixlore.dev>
-In-Reply-To: <594477@nixpkgs.nixlore.dev>
-References: <594477@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] froide: init NixOS module and froide-animal app
+Date: Wed, 23 Dec 2026 14:35:40 +0000
+Message-ID: <606442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594477#pullrequestreview-6482022751
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606442
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223143540.AQn7QVQTRuzV2bAOI54ifSyYWSEqY0kTCC8k2UkjqaE@z>
 
-Approved.
+- python3Packages.django-amenities: init
+- froide-animal: init
+- nixos/froide: init module with extraApps support, NixOS test and release note
 
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606442
+base-commit: f1173791a4bb4a1cef56817f68fdcce85430ed60
