@@ -1,21 +1,32 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [release-26.11] python3Packages.fastapi: fix CVE-2026-155328
-Date: Thu, 24 Dec 2026 18:53:22 +0000
-Message-ID: <606996@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] redland: update callers to librdf_redland, add alias in haskell common configuration
+Date: Wed, 23 Dec 2026 12:15:02 +0000
+Message-ID: <606384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606996
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606384
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261224185322.c75GT40fWwYZNui4v1bPz0vJpmqLgouUdWrhuJGHwvM@z>
+Message-ID: <20261223121502.ds1nD1sxg7P8IZoNhEzox5KVSqCbgo-EoPX9WZLjFO4@z>
 
-Backport fastapi/fastapi#16779 to avoid quadratic request parameter processing. One hunk of the original fix is skipped because our older version does not include:
+### Description
 
-https://github.com/fastapi/fastapi/commit/48e43e5cbf82415cd17ec542e67058a9be4db48e
+Removes the legacy `redland = librdf_redland;` alias from `pkgs/top-level/all-packages.nix` without adding any new aliases to `pkgs/top-level/aliases.nix`, and updates the remaining internal references to use `librdf_redland` directly alongside `librdf_raptor2` and `librdf_rasqal`.
 
-master: https://github.com/NixOS/nixpkgs/pull/606723
+### Summary of Changes
+- **`pkgs/top-level/all-packages.nix`**: Removed `redland = librdf_redland; # added 2018-04-25`.
+- **`pkgs/by-name/re/redstore/package.nix`**: Replaced `redland` with `librdf_redland`.
+- **`pkgs/by-name/so/sonic-visualiser/package.nix`**: Replaced `redland` with `librdf_redland`.
+- **`pkgs/development/r-modules/default.nix`**: Updated `PKGCONFIG_CFLAGS` and `PKGCONFIG_LIBS` to reference `pkgs.librdf_redland`.
+- **`pkgs/development/haskell-modules/configuration-common.nix`**: Added an override (`redland = super.redland.override { redland = pkgs.librdf_redland; };`) to avoid an evaluation error after removing the `redland` alias from `all-packages.nix`.
+
+Any broader renaming of the `librdf_{raptor2,rasqal,redland}` family can be handled separately in a dedicated PR.
+
+PR Summary Generated with Gemini 4
+
+Assisted-by: Gemini 4
 
 ## Things done
 
@@ -24,10 +35,10 @@ master: https://github.com/NixOS/nixpkgs/pull/606723
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -52,5 +63,5 @@ master: https://github.com/NixOS/nixpkgs/pull/606723
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606996
-base-commit: 294f12e8b10bc35a13edb616a564180d7d560b02
+GitHub: https://github.com/NixOS/nixpkgs/pull/606384
+base-commit: 614be9fb89b9628c6b21e758368c4b2a6213451e
