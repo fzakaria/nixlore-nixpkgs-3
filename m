@@ -1,151 +1,52 @@
-From: "Winter" <winter@winter.cafe>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rust_1_101: init at 1.101.0
-Date: Wed, 23 Dec 2026 22:49:48 +0000
-Message-ID: <606683.patch.178193b2e513@nixpkgs.nixlore.dev>
-In-Reply-To: <606683@nixpkgs.nixlore.dev>
-References: <606683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] music-assistant: correct some dependencies; python3Packages.aiolibdatachannel: init at 2026.12.20; python3Packages.aiosendspin-mpris: 2.1.1 -> 3.1.0
+Date: Wed, 23 Dec 2026 21:52:53 +0000
+Message-ID: <606664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606683/commits/178193b2e51361b0b02ff8771e42dfda80d650eb
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606664
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223215253.aGWO9iGcOk2e7uNMUDsclf2lfKZdsPmGliBM9lR64Tc@z>
+
+Little follow up to https://github.com/NixOS/nixpkgs/pull/568727
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/development/compilers/rust/1_101.nix | 105 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |   2 +
- 2 files changed, 107 insertions(+)
- create mode 100644 pkgs/development/compilers/rust/1_101.nix
-
-diff --git a/pkgs/development/compilers/rust/1_101.nix b/pkgs/development/compilers/rust/1_101.nix
-new file mode 100644
-index 000000000000..8652292f2631
---- /dev/null
-+++ b/pkgs/development/compilers/rust/1_101.nix
-@@ -0,0 +1,105 @@
-+# New rust versions should first go to staging.
-+# Things to check after updating:
-+# 1. Rustc should produce rust binaries on x86_64-linux, aarch64-linux and x86_64-darwin:
-+#    i.e. nix-shell -p fd or @GrahamcOfBorg build fd on github
-+#    This testing can be also done by other volunteers as part of the pull
-+#    request review, in case platforms cannot be covered.
-+# 2. The LLVM version used for building should match with rust upstream.
-+#    Check the version number in the src/llvm-project git submodule in:
-+#    https://github.com/rust-lang/rust/blob/<version-tag>/.gitmodules
-+
-+# Note: The way this is structured is:
-+# 1. Import default.nix, and apply arguments as needed for the file-defined function
-+# 2. Implicitly, all arguments to this file are applied to the function that is imported.
-+#    if you want to add an argument to default.nix's top-level function, but not the function
-+#    it instantiates, add it to the `removeAttrs` call below.
-+{
-+  stdenv,
-+  lib,
-+  newScope,
-+  callPackage,
-+  pkgsBuildTarget,
-+  pkgsBuildBuild,
-+  pkgsBuildHost,
-+  pkgsHostTarget,
-+  pkgsTargetTarget,
-+  makeRustPlatform,
-+  wrapRustcWith,
-+  llvmPackages_23,
-+  llvm,
-+  cargo-auditable,
-+  wrapCCWith,
-+  overrideCC,
-+  fetchpatch,
-+}@args:
-+let
-+  llvmSharedFor =
-+    pkgSet:
-+    pkgSet.llvmPackages_23.libllvm.override (
-+      {
-+        enableSharedLibraries = true;
-+      }
-+      // lib.optionalAttrs (stdenv.targetPlatform.useLLVM or false) {
-+        # Force LLVM to compile using clang + LLVM libs when targeting pkgsLLVM
-+        stdenv = pkgSet.stdenv.override {
-+          allowedRequisites = null;
-+          cc = pkgSet.pkgsBuildHost.llvmPackages_23.clangUseLLVM;
-+        };
-+      }
-+    );
-+in
-+import ./default.nix
-+  {
-+    rustcVersion = "1.101.0";
-+    rustcSha256 = "sha256-g9pKW/4vTnmC4Dz3uoAwBqbn0oihx7bYqY68sutaDt8=";
-+
-+    llvmSharedForBuild = llvmSharedFor pkgsBuildBuild;
-+    llvmSharedForHost = llvmSharedFor pkgsBuildHost;
-+    llvmSharedForTarget = llvmSharedFor pkgsBuildTarget;
-+    llvmPackages = llvmPackages_23;
-+
-+    inherit cargo-auditable;
-+
-+    # For use at runtime
-+    llvmShared = llvmSharedFor pkgsHostTarget;
-+
-+    # Note: the version MUST be the same version that we are building. Upstream
-+    # ensures that each released compiler can compile itself:
-+    # https://github.com/NixOS/nixpkgs/pull/351028#issuecomment-2438244363
-+    bootstrapVersion = "1.101.0";
-+
-+    # fetch hashes by running `print-hashes.sh ${bootstrapVersion}`
-+    bootstrapHashes = {
-+      i686-unknown-linux-gnu = "7dcf69753647872a5f50cf081f95d6b7c4881824bab8a35d4cf78f892977406b";
-+      x86_64-unknown-linux-gnu = "1b475e3379079ae73240afe6dac0bef2c2319a8d999cd5a8f7eea708b59168fd";
-+      x86_64-unknown-linux-musl = "f3889f6e1df55553e80811b6fafbc46f0d6ef60be637aca0ba787b63199353d4";
-+      arm-unknown-linux-gnueabihf = "abd804cb80fa6a0f60e21c92ab13dce29cfb75259e85734ceddbe4627ec45a7d";
-+      armv7-unknown-linux-gnueabihf = "17a8890beaf1168b48b8c64d6957d93723cfe7ed434a6f80649bc8842efa0be4";
-+      aarch64-unknown-linux-gnu = "d0f91aacd377d8f16d4b8eb6bb22e82bba763ac55764bcce113c94c10704e4f7";
-+      aarch64-unknown-linux-musl = "22533e9584814eb24338a04460ed158b228492e0c805e6b2a5103ca444341353";
-+      x86_64-apple-darwin = "3da994617efc98c3c440257e1791ef0cce94c7eac314d5e6bdadcaa8baa1be49";
-+      aarch64-apple-darwin = "14542a187258f8635fb61a0b37efed2df5b02026fe1fa09f35be7e2187c694b4";
-+      powerpc64-unknown-linux-gnu = "59e7f537be1d76fd6e159969490dcef8b8f4c3e290d11ed9438b23c2375e8679";
-+      powerpc64le-unknown-linux-gnu = "2e3436acb6933d9c0118f4a481da21f5dc16d36c9f470e9ea589ee8497357247";
-+      powerpc64le-unknown-linux-musl = "3d9e944b00aa51061c7b57c39b08c23fc1dd993e1c5371e4a3d0ed8706a8cbe9";
-+      riscv64gc-unknown-linux-gnu = "9099d93e2fb6d7f75e5291da1fce517642a3758f4031006e680d0f99566843e7";
-+      s390x-unknown-linux-gnu = "0afa10c091a5435b088313ae4c228862d46971121a4e6c9b3018c011871144ad";
-+      loongarch64-unknown-linux-gnu = "74b77efbf6a48fa0f27eabb1dca6d8bebe20b019bd8ac7bc6863cbec69cd6c92";
-+      loongarch64-unknown-linux-musl = "198a336b7ddf7c3d5fbc56be350886f926e18bc0e4212785f74658f7eecb3045";
-+      x86_64-unknown-freebsd = "9bae5c0ca18e5d5c8e830e17baa646d0d3fefd6a4773a53096d526a29ee5a50d";
-+    };
-+
-+    selectRustPackage = pkgs: pkgs.rust_1_101;
-+  }
-+
-+  (
-+    removeAttrs args [
-+      "llvmPackages_23"
-+      "llvm"
-+      "wrapCCWith"
-+      "overrideCC"
-+      "pkgsHostTarget"
-+      "fetchpatch"
-+      "cargo-auditable"
-+    ]
-+  )
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2bd8e470e910..83b517e67af0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3622,6 +3622,7 @@ with pkgs;
- 
-   rust_1_99 = callPackage ../development/compilers/rust/1_99.nix { };
-   rust_1_100 = callPackage ../development/compilers/rust/1_100.nix { };
-+  rust_1_101 = callPackage ../development/compilers/rust/1_101.nix { };
-   rust = rust_1_99;
- 
-   mrustc = callPackage ../development/compilers/mrustc { };
-@@ -3629,6 +3630,7 @@ with pkgs;
- 
-   rustPackages_1_99 = rust_1_99.packages.stable;
-   rustPackages_1_100 = rust_1_100.packages.stable;
-+  rustPackages_1_101 = rust_1_101.packages.stable;
-   rustPackages = rustPackages_1_99;
- 
-   inherit (rustPackages)
+GitHub: https://github.com/NixOS/nixpkgs/pull/606664
+base-commit: 793704bc470f45d69467a09b6f0996e5ffafb59f
