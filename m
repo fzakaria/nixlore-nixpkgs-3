@@ -1,29 +1,29 @@
 From: "Giovanni Bassi" <giggio@giggio.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Packages.dbus-notification: init at 2026.7.0
-Date: Wed, 23 Dec 2026 17:38:00 +0000
-Message-ID: <606557.patch.13c03a45b91b@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python3Packages.xlib-hotkeys: init at 2024.3.0
+Date: Wed, 23 Dec 2026 17:38:01 +0000
+Message-ID: <606557.patch.d9ae1dc7b1eb@nixpkgs.nixlore.dev>
 In-Reply-To: <606557@nixpkgs.nixlore.dev>
 References: <606557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606557/commits/13c03a45b91b88371367693d6bd291dcb90273bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606557/commits/d9ae1dc7b1ebb38886515ec3940f8567730a968b
 X-GitHub-Login: giggio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../dbus-notification/default.nix             | 47 +++++++++++++++++++
+ .../python-modules/xlib-hotkeys/default.nix   | 54 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/dbus-notification/default.nix
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/xlib-hotkeys/default.nix
 
-diff --git a/pkgs/development/python-modules/dbus-notification/default.nix b/pkgs/development/python-modules/dbus-notification/default.nix
+diff --git a/pkgs/development/python-modules/xlib-hotkeys/default.nix b/pkgs/development/python-modules/xlib-hotkeys/default.nix
 new file mode 100644
-index 000000000000..6a9bf08a2f3b
+index 000000000000..86e8a1d5b3ec
 --- /dev/null
-+++ b/pkgs/development/python-modules/dbus-notification/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/development/python-modules/xlib-hotkeys/default.nix
+@@ -0,0 +1,54 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -33,36 +33,43 @@ index 000000000000..6a9bf08a2f3b
 +  setuptools,
 +
 +  # dependencies
-+  jeepney,
-+
-+  # tests
-+  pytestCheckHook,
++  python-xlib,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "dbus-notification";
-+  version = "2026.7.0";
++  pname = "xlib-hotkeys";
++  version = "2024.3.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "bkbilly";
-+    repo = "dbus_notification";
++    repo = "xlib_hotkeys";
 +    tag = finalAttrs.version;
-+    hash = "sha256-/lEaaWSqWtWZ1cJKkYQkMBUAw9VaUM+wNzjNHeQGNqU=";
++    hash = "sha256-9NqvxhRvmqLwUL6Y6i9oRY7+VaRefytGqiBzaEG/r4g=";
 +  };
++
++  # Upstream pins its build backend with `~=` to versions from 2023. Nothing in the build actually
++  # needs them, and nixpkgs checks build dependencies, so relax them to what is available.
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail \
++        'requires = ["setuptools~=68.0.0", "wheel~=0.40.0"]' \
++        'requires = ["setuptools"]'
++  '';
 +
 +  build-system = [ setuptools ];
 +
-+  dependencies = [ jeepney ];
++  dependencies = [ python-xlib ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  # Upstream ships no test suite.
++  doCheck = false;
 +
-+  pythonImportsCheck = [ "dbus_notification" ];
++  pythonImportsCheck = [ "xlib_hotkeys" ];
 +
 +  meta = {
-+    description = "Sends notifications using DBus";
-+    homepage = "https://github.com/bkbilly/dbus_notification";
-+    changelog = "https://github.com/bkbilly/dbus_notification/releases/tag/${finalAttrs.src.tag}";
++    description = "Register keyboard hotkeys to a callback function";
++    homepage = "https://github.com/bkbilly/xlib_hotkeys";
++    changelog = "https://github.com/bkbilly/xlib_hotkeys/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [
 +      giggio
@@ -72,15 +79,15 @@ index 000000000000..6a9bf08a2f3b
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 199a81ea1023..25b27bc92aa2 100644
+index 25b27bc92aa2..f32b80c65039 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4304,6 +4304,8 @@ self: super: with self; {
+@@ -23359,6 +23359,8 @@ self: super: with self; {
  
-   dbus-next = callPackage ../development/python-modules/dbus-next { };
+   xknxproject = callPackage ../development/python-modules/xknxproject { };
  
-+  dbus-notification = callPackage ../development/python-modules/dbus-notification { };
++  xlib-hotkeys = callPackage ../development/python-modules/xlib-hotkeys { };
 +
-   dbus-python = callPackage ../development/python-modules/dbus-python { inherit (pkgs) dbus; };
+   xlrd = callPackage ../development/python-modules/xlrd { };
  
-   dbus-python-client-gen = callPackage ../development/python-modules/dbus-python-client-gen { };
+   xlsx2csv = callPackage ../development/python-modules/xlsx2csv { };
