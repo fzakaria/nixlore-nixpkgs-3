@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] acpica-tools: 20260930 -> 20261217
-Date: Wed, 23 Dec 2026 21:31:49 +0000
-Message-ID: <606649.patch.f5312a27b9b6@nixpkgs.nixlore.dev>
-In-Reply-To: <606649@nixpkgs.nixlore.dev>
-References: <606649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-26.11] readest: 0.12.20 -> 0.12.26
+Date: Wed, 23 Dec 2026 21:32:02 +0000
+Message-ID: <606650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606649/commits/f5312a27b9b62d67df96921786785b871f534393
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606650
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ac/acpica-tools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #604890.
 
-diff --git a/pkgs/by-name/ac/acpica-tools/package.nix b/pkgs/by-name/ac/acpica-tools/package.nix
-index 6c789e80bb02..9938a2470967 100644
---- a/pkgs/by-name/ac/acpica-tools/package.nix
-+++ b/pkgs/by-name/ac/acpica-tools/package.nix
-@@ -9,7 +9,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "acpica-tools";
--  version = "20260930";
-+  version = "20261217";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "open-acpica";
-     repo = "acpica";
-     tag = finalAttrs.version;
--    hash = "sha256-sUSikZrofGXMjiYG/5/bQCbtT9uSvM/0eeawZrLrm5M=";
-+    hash = "sha256-3JTOZwiaFILArdml1d4AT2SLDMcNAxT3yRQtLhV3Ap4=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606650
+base-commit: 1374326f89669422b611549bef62d2b3fbb966a9
