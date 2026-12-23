@@ -1,32 +1,39 @@
 From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] dprint-plugins.dprint-plugin-mago: unpin rustPackages_1_100
-Date: Wed, 23 Dec 2026 22:49:47 +0000
-Message-ID: <606683.patch.608dd95302e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] rscue: unpin rustPackages_1_100
+Date: Wed, 23 Dec 2026 22:49:48 +0000
+Message-ID: <606683.patch.f5efbd2a2892@nixpkgs.nixlore.dev>
 In-Reply-To: <606683@nixpkgs.nixlore.dev>
 References: <606683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606683/commits/608dd95302e1be426e8ed6bcf400de97a7d5eee7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606683/commits/f5efbd2a28924833e917349bd1eddee061644081
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dp/dprint/plugins/dprint-plugin-mago.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/by-name/rs/rscue/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/dp/dprint/plugins/dprint-plugin-mago.nix b/pkgs/by-name/dp/dprint/plugins/dprint-plugin-mago.nix
-index a93bf0247a96..1da6a11ab282 100644
---- a/pkgs/by-name/dp/dprint/plugins/dprint-plugin-mago.nix
-+++ b/pkgs/by-name/dp/dprint/plugins/dprint-plugin-mago.nix
-@@ -1,8 +1,7 @@
--{ mkDprintRustPlugin, rustPackages_1_100 }:
-+{ mkDprintRustPlugin }:
+diff --git a/pkgs/by-name/rs/rscue/package.nix b/pkgs/by-name/rs/rscue/package.nix
+index 572ca2cd13e9..a8bf8cf4d5fa 100644
+--- a/pkgs/by-name/rs/rscue/package.nix
++++ b/pkgs/by-name/rs/rscue/package.nix
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  rustPackages_1_100,
++  rustPlatform,
+   fetchFromGitHub,
+   pkg-config,
+   aws-lc,
+@@ -9,7 +9,7 @@
+   nix-update-script,
+ }:
  
- mkDprintRustPlugin {
-   pname = "dprint-plugin-mago";
--  rustPlatform = rustPackages_1_100.rustPlatform;
-   cargoBuildFlags = [
-     "--features"
-     "wasm"
+-rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rscue";
+   version = "0.18.0";
+   __structuredAttrs = true;
