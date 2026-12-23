@@ -1,30 +1,32 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pgschema: 1.15.0 -> 2.0.1
-Date: Tue, 15 Dec 2026 00:22:32 +0000
-Message-ID: <602584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cpulimit: 0.2 -> 1.0.3, switch to denji's fork
+Date: Wed, 23 Dec 2026 02:31:52 +0000
+Message-ID: <606246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602584
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606246
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215002232.uWVet5RC61IZ_EAqduQiBd_bpyGYO0fmY8X4sqFCeYc@z>
 
-Diff: https://github.com/pgplex/pgschema/compare/v1.15.0...v2.0.1
+On Apple silicon, cpulimit 0.2 treats Mach ticks as nanoseconds.
+That can let a process use more than 40 times its CPU limit.
 
-Changelog: https://github.com/pgplex/pgschema/releases/tag/v2.0.1
+The original project's main branch hasn't changed since 2015.
+The denji fork fixes the time conversion and other issues. It also
+addresses build issues we encountered.
 
 ## Things done
 
 - [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -50,5 +52,5 @@ Changelog: https://github.com/pgplex/pgschema/releases/tag/v2.0.1
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602584
+GitHub: https://github.com/NixOS/nixpkgs/pull/606246
 base-commit: 1b7a100df68506dd546797f063fb865702de5539
