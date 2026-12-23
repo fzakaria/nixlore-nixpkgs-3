@@ -1,36 +1,61 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [26.11] haskellPackages: mark broken
-Date: Wed, 23 Dec 2026 19:05:33 +0000
-Message-ID: <606578@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_00/10]_docs:_normalise_=E2=80=94_add_missing_code_block_?= =?utf-8?q?languages?=
+Date: Wed, 23 Dec 2026 14:08:45 +0000
+Message-ID: <606422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606578
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606422
+X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223190533.5x8g3DLuSE_Gt4qN2x185YNqlaVpb1LsfavhNpbGeZo@z>
+Message-ID: <20261223140845.dX0epeLNsRbsE4oq4O0AJ-w6S1ypWfpqW9te_OeDeYc@z>
 
-These packages have not built successfully ever since the haskell-updates merge right before branch-off. We had hoped for some of these to be fixed during ZHF, but now it's time to eventually mark them as broken. We used to do this before haskell-updates merges.
+MD040
 
-I manually removed `ghc-lib` and `hooks-exe` from the list, because they would cause `cabal-add`, `cabal-install` and `haskell-language-server` to be transitively broken, even though this builds fine due to their overlays. I fixed `hooks-exe`, but left `ghc-lib` as-is.
+This is part of a "stack":
+- #603420
+- #606408
+- #606410
+- #606411
+- #606414
+- #606415
+- #606418
+- #606419
+- #606421
+- #606422
+- #606423
+- #606426
+- #606429
+- #606430
+- #606431
+- #606433
+- #606435
+- #606437
+- #606438
+- #606441
 
-Some of the packages marked broken here are (supposed to be) maintained. Pinging maintainers to let them know their packages are now marked broken on the `release-26.11` branch. The same applies to unstable / `master` - all these packages fail to build there as well and will be marked as broken as well in a different PR.
-
-- `http-barf` @MangoIV (fixed on `haskell-updates` already)
-- `pdftotext`, `ihp*` @mpscholten
-- `pinboard-notes-backup` @bdesham (fixed on `haskell-updates` already)
-- `taffybar` @rvl 
-- `rhine`, `rhine-gloss`, `time-domain` @turion 
+For this PR, please just look at the latest commit. (I will rebase when earlier commits are merged.)
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
@@ -47,5 +72,5 @@ Some of the packages marked broken here are (supposed to be) maintained. Pinging
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606578
-base-commit: 66284754a6e963f3a7c97d22321fb9cd5a823d5b
+GitHub: https://github.com/NixOS/nixpkgs/pull/606422
+base-commit: d0df0a64241c8f0cc974ea48ba425b18593839aa
