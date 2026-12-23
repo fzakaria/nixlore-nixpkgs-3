@@ -1,196 +1,76 @@
-From: "Paul Joubert" <paul@trespaul.com>
+From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] doc: use fenced code blocks
-Date: Wed, 23 Dec 2026 14:15:42 +0000
-Message-ID: <606429.patch.2fbef9424848@nixpkgs.nixlore.dev>
-In-Reply-To: <606429@nixpkgs.nixlore.dev>
-References: <606429@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_00/14]_docs:_normalise_=E2=80=94_use_only_one_space_afte?= =?utf-8?q?r_heading_marker?=
+Date: Wed, 23 Dec 2026 14:18:20 +0000
+Message-ID: <606430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606429/commits/2fbef9424848627d7fe8df0476226b75e974415d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606430
 X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261223141820.Fo0jSqNvrTkCuBFMFkfw5-uIiROBL4IRMYjPpyI2ohM@z>
+
+MD018
+
+This is part of a "stack":
+- #603420
+- #606408
+- #606410
+- #606411
+- #606414
+- #606415
+- #606418
+- #606419
+- #606421
+- #606422
+- #606423
+- #606426
+- #606429
+- #606430
+- #606431
+- #606433
+- #606435
+- #606437
+- #606438
+- #606441
+
+For this PR, please just look at the latest commit. (I will rebase when earlier commits are merged.)
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- doc/packages/fuse.section.md                | 16 ++++---
- maintainers/README.md                       | 28 +++++++-----
- nixos/modules/services/backup/borgbackup.md | 49 +++++++++++++--------
- nixos/modules/services/hardware/trezord.md  |  6 ++-
- pkgs/build-support/testers/test/README.md   |  6 ++-
- 5 files changed, 65 insertions(+), 40 deletions(-)
-
-diff --git a/doc/packages/fuse.section.md b/doc/packages/fuse.section.md
-index fbb8fc24ab28..e2f78500c0ae 100644
---- a/doc/packages/fuse.section.md
-+++ b/doc/packages/fuse.section.md
-@@ -9,15 +9,19 @@ macFUSE currently isn't packaged in Nixpkgs, mainly because it includes a kernel
- 
- If a package fails to run on macOS with an error message similar to the following, it's a likely sign that you need to have macFUSE installed.
- 
--    dyld: Library not loaded: /usr/local/lib/libfuse.2.dylib
--    Referenced from: /nix/store/w8bi72bssv0bnxhwfw3xr1mvn7myf37x-sshfs-fuse-2.10/bin/sshfs
--    Reason: image not found
--    [1]    92299 abort      /nix/store/w8bi72bssv0bnxhwfw3xr1mvn7myf37x-sshfs-fuse-2.10/bin/sshfs
-+```text
-+dyld: Library not loaded: /usr/local/lib/libfuse.2.dylib
-+Referenced from: /nix/store/w8bi72bssv0bnxhwfw3xr1mvn7myf37x-sshfs-fuse-2.10/bin/sshfs
-+Reason: image not found
-+[1]    92299 abort      /nix/store/w8bi72bssv0bnxhwfw3xr1mvn7myf37x-sshfs-fuse-2.10/bin/sshfs
-+```
- 
- Package maintainers may often encounter the following error when building FUSE packages on macOS:
- 
--    checking for fuse.h... no
--    configure: error: No fuse.h found.
-+```text
-+checking for fuse.h... no
-+configure: error: No fuse.h found.
-+```
- 
- This happens on autoconf-based projects that use `AC_CHECK_HEADERS` or `AC_CHECK_LIBS` to detect libfuse, and will occur even when the `fuse` package is included in `buildInputs`.
- It happens because libfuse headers throw an error on macOS if the `FUSE_USE_VERSION` macro is undefined.
-diff --git a/maintainers/README.md b/maintainers/README.md
-index f91b05c6a49b..d4e799d677c8 100644
---- a/maintainers/README.md
-+++ b/maintainers/README.md
-@@ -105,22 +105,26 @@ When adding users to [`maintainer-list.nix`](./maintainer-list.nix), the followi
- 
-   First receive their key from a keyserver:
- 
--      $ gpg --recv-keys 0xF04F7A19AAA63AFE
--      gpg: key 0xF04F7A19AAA63AFE: public key "Example <user@example.com>" imported
--      gpg: Total number processed: 1
--      gpg:               imported: 1
-+  ```shellsession
-+  $ gpg --recv-keys 0xF04F7A19AAA63AFE
-+  gpg: key 0xF04F7A19AAA63AFE: public key "Example <user@example.com>" imported
-+  gpg: Total number processed: 1
-+  gpg:               imported: 1
-+  ```
- 
-   Then check the commit is signed by that key:
- 
--      $ git log --show-signature
--      commit b87862a4f7d32319b1de428adb6cdbdd3a960153
--      gpg: Signature made Wed Mar 12 13:32:24 2003 +0000
--      gpg:                using RSA key 000000002A7064230AED3C11F04F7A19AAA63AFE
--      gpg: Good signature from "Example User <user@example.com>
--      Author: Example User <user@example.com>
--      Date:   Wed Mar 12 13:32:24 2003 +0000
-+  ```shellsession
-+  $ git log --show-signature
-+  commit b87862a4f7d32319b1de428adb6cdbdd3a960153
-+  gpg: Signature made Wed Mar 12 13:32:24 2003 +0000
-+  gpg:                using RSA key 000000002A7064230AED3C11F04F7A19AAA63AFE
-+  gpg: Good signature from "Example User <user@example.com>"
-+  Author: Example User <user@example.com>
-+  Date:   Wed Mar 12 13:32:24 2003 +0000
- 
--          maintainers: adding example
-+      maintainers: adding example
-+  ```
- 
-   and validate that there is a `Good signature` and the printed key matches the user's submitted key.
- 
-diff --git a/nixos/modules/services/backup/borgbackup.md b/nixos/modules/services/backup/borgbackup.md
-index 8d230b31d266..b64e7d793cb3 100644
---- a/nixos/modules/services/backup/borgbackup.md
-+++ b/nixos/modules/services/backup/borgbackup.md
-@@ -123,34 +123,45 @@ To backup your home directory to borgbase you have to:
-   - Generate a SSH key without a password, to access the remote server.
-     E.g.
- 
--        sudo ssh-keygen -N '' -t ed25519 -f /run/keys/id_ed25519_borgbase
-+    ```bash
-+    sudo ssh-keygen -N '' -t ed25519 -f /run/keys/id_ed25519_borgbase
-+    ```
- 
-   - Create the repository on the server by following the instructions for your hosting server.
-   - Initialize the repository on the server.
-     Eg.
- 
--        sudo borg init --encryption=repokey-blake2  \
--            --rsh "ssh -i /run/keys/id_ed25519_borgbase" \
--            zzz2aaaaa@zzz2aaaaa.repo.borgbase.com:repo
-+    ```bash
-+    sudo borg init --encryption=repokey-blake2  \
-+        --rsh "ssh -i /run/keys/id_ed25519_borgbase" \
-+        zzz2aaaaa@zzz2aaaaa.repo.borgbase.com:repo
-+    ```
- 
-   - Add it to your NixOS configuration, e.g.
- 
--        {
--            services.borgbackup.jobs = {
--            my_Remote_Backup = {
--                paths = [ "/" ];
--                exclude = [ "/nix" "'**/.cache'" ];
--                repo =  "zzz2aaaaa@zzz2aaaaa.repo.borgbase.com:repo";
--                  encryption = {
--                  mode = "repokey-blake2";
--                  passCommand = "cat /run/keys/borgbackup_passphrase";
--                };
--                environment = { BORG_RSH = "ssh -i /run/keys/id_ed25519_borgbase"; };
--                compression = "auto,lzma";
--                startAt = "daily";
--            };
-+    ```nix
-+    {
-+      services.borgbackup.jobs = {
-+        my_Remote_Backup = {
-+          paths = [ "/" ];
-+          exclude = [
-+            "/nix"
-+            "'**/.cache'"
-+          ];
-+          repo = "zzz2aaaaa@zzz2aaaaa.repo.borgbase.com:repo";
-+          encryption = {
-+            mode = "repokey-blake2";
-+            passCommand = "cat /run/keys/borgbackup_passphrase";
-           };
--        }}
-+          environment = {
-+            BORG_RSH = "ssh -i /run/keys/id_ed25519_borgbase";
-+          };
-+          compression = "auto,lzma";
-+          startAt = "daily";
-+        };
-+      };
-+    }
-+    ```
- 
- ## Vorta backup client for the desktop {#opt-services-backup-borgbackup-vorta}
- 
-diff --git a/nixos/modules/services/hardware/trezord.md b/nixos/modules/services/hardware/trezord.md
-index 55b2007cf412..4e711158ed4a 100644
---- a/nixos/modules/services/hardware/trezord.md
-+++ b/nixos/modules/services/hardware/trezord.md
-@@ -10,6 +10,10 @@ For more information, guides and documentation, see <https://wiki.trezor.io>.
- 
- To enable Trezor support, add the following to your {file}`configuration.nix`:
- 
--    services.trezord.enable = true;
-+```nix
-+{
-+  services.trezord.enable = true;
-+}
-+```
- 
- This will add all necessary udev rules and start Trezor Bridge.
-diff --git a/pkgs/build-support/testers/test/README.md b/pkgs/build-support/testers/test/README.md
-index 2ae1207984ad..e11646a2646f 100644
---- a/pkgs/build-support/testers/test/README.md
-+++ b/pkgs/build-support/testers/test/README.md
-@@ -1,7 +1,9 @@
- # Tests *for the testers*
- 
--    cd nixpkgs
--    nix-build -A tests.testers
-+```bash
-+cd nixpkgs
-+nix-build -A tests.testers
-+```
- 
- Tests generally derive their own correctness from simplicity, which in the case of testers (themselves functions) does not always work out.
- Hence the need for tests that test the testers.
+GitHub: https://github.com/NixOS/nixpkgs/pull/606430
+base-commit: 44588bea0370820e373a44f3d898800bae7e430d
