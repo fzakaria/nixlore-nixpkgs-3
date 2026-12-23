@@ -1,16 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] phosh: add many new programs
-Date: Wed, 23 Dec 2026 04:33:04 +0000
-Message-ID: <602501.c7979452343@nixpkgs.nixlore.dev>
-In-Reply-To: <602501@nixpkgs.nixlore.dev>
-References: <602501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] nodejs_27: nodejs-27.0.0-alpha.0.4.0 -> nodejs-27.0.0-alpha.0.5.0
+Date: Wed, 23 Dec 2026 16:27:49 +0000
+Message-ID: <606535.merged.1798043269@nixpkgs.nixlore.dev>
+In-Reply-To: <606535@nixpkgs.nixlore.dev>
+References: <606535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501#issuecomment-7979452343
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606535
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223043304.9JMbHerxSRz3GnQIyhhAGWxeYJY_3IdSI4w2bmPwO9E@z>
 
-Am on vacation in china atm but will try to get this reviewed asap
+Merged into release-26.11 as cd781a68150b8792746892da85e875f30fb4342b.
