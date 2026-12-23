@@ -1,22 +1,22 @@
-From: "wrench-exile-legacy" <wrench-exile-legacy@users.noreply.github.com>
+From: "br4yd" <br4yd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ente-desktop: 1.7.27 -> 2.0.0
-Date: Wed, 23 Dec 2026 01:38:58 +0000
-Message-ID: <605720.r6471733266@nixpkgs.nixlore.dev>
+Date: Wed, 23 Dec 2026 02:01:29 +0000
+Message-ID: <605720.c7975761396@nixpkgs.nixlore.dev>
 In-Reply-To: <605720@nixpkgs.nixlore.dev>
 References: <605720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605720#pullrequestreview-6471733266
-X-GitHub-Login: wrench-exile-legacy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605720#issuecomment-7975761396
+X-GitHub-Login: br4yd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223013858.faic_nx2JWxRYuYtcsYrHzRlw-N5SCdPZZJA_2nC-F4@z>
+Message-ID: <20261223020129.NOIYh6rUa_qHGoYB5UkC006QEcf2qjdAqxGVP8Wv-II@z>
 
-Approved.
+> Looks good to me, code-wise this is perfect!
 
-Looks good to me, code-wise this is perfect!
+Thank you!
+ 
+> It would also be a bonus to squash the `ente-desktop: address review feedback` into the `ente-desktop: 1.7.27 -> 2.0.0` commit
 
-It would also be a bonus to squash the `ente-desktop: address review feedback` into the `ente-desktop: 1.7.27 -> 2.0.0` commit, as [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) states that there should be one commit per logical unit of code, but I'm happy for this to go forward.
-
-Reviewed-by: wrench-exile-legacy <wrench-exile-legacy@users.noreply.github.com>
+Done.
