@@ -1,43 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] node-core-utils: 7.9.0 -> 7.9.2
-Date: Wed, 23 Dec 2026 09:32:50 +0000
-Message-ID: <606328.patch.2c6c75e4747e@nixpkgs.nixlore.dev>
-In-Reply-To: <606328@nixpkgs.nixlore.dev>
-References: <606328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] anytype: 0.57.7 -> 0.58.0
+Date: Wed, 23 Dec 2026 09:35:03 +0000
+Message-ID: <606242.c7987443390@nixpkgs.nixlore.dev>
+In-Reply-To: <606242@nixpkgs.nixlore.dev>
+References: <606242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606328/commits/2c6c75e4747e3636216aa13fad509ca2b43e565e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606242#issuecomment-7987443390
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1e379f8514f812a440d2db827654aae766bf842f)
----
- pkgs/by-name/no/node-core-utils/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/no/node-core-utils/package.nix b/pkgs/by-name/no/node-core-utils/package.nix
-index da896e90d495..0dafbd9970e5 100644
---- a/pkgs/by-name/no/node-core-utils/package.nix
-+++ b/pkgs/by-name/no/node-core-utils/package.nix
-@@ -9,16 +9,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "node-core-utils";
--  version = "7.9.0";
-+  version = "7.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "nodejs";
-     repo = "node-core-utils";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mBeDBZB3hT2i39b416uk0hIuoPu96RTFcB7LULN8XAI=";
-+    hash = "sha256-Yi/7Fc1hmVAYvw5NDL6WHawJq55E6/RQNnF9yAFu+pA=";
-   };
- 
--  npmDepsHash = "sha256-m96GW6BJPUw03oTDglx6VMXlGtsolCkZyEyCJBD7Alk=";
-+  npmDepsHash = "sha256-OgJRXKeJHsMOSWq0zYRVcNRHflWyVgyvrkccP29kFMo=";
- 
-   dontNpmBuild = true;
-   dontNpmPrune = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 606242`
+Commit: `c933404d6b711c75f8e1153117590b253fda31e6`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- anytype
+- anytype-heart
+
+---
+
+LGTM. Runs as expected.
