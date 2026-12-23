@@ -1,22 +1,54 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchgit / nix-prefetch-git: add support for sha256 Git repositories
-Date: Wed, 23 Dec 2026 09:05:51 +0000
-Message-ID: <584087.c7986578356@nixpkgs.nixlore.dev>
-In-Reply-To: <584087@nixpkgs.nixlore.dev>
-References: <584087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obsidian: 1.15.1 -> 1.16.2
+Date: Wed, 23 Dec 2026 09:06:10 +0000
+Message-ID: <606325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584087#issuecomment-7986578356
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606325
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Object hash algorithm detection:
-   - We should first investigate the current precedence for `nix-prefetch-git` to consider a given `--rev` string as a reference or a (potentially truncated) revision hash, and also the possibility for 40-hex to be a truncated sha256.
-   - `nix-prefetch-git` could accept an option that specify the object format.
-     When `fetchgit` (which never supports revision abbreviation) takes the `rev = <full-length revision>` argument, it should invoke `nix-prefetch-git` with the revision algorithm specified explicitly.
-   - As for tags and other references, I prefer detecting the remote `objectFormat`.
-   - We could also consider the situation where the upstream performs an in-place `objectFormat` change. Such change may change the FOD hash for FODs using `leaveDotGit = true` or running Git commands with `postFetch` or `postCheckout`. That said, such a scenario would be rare, and the responsibility should not be on the Nixpkgs side. (GitHub just added their sha256 support preview three weeks ago on 2026-12−03, and it currently don't allow in-place `objectFormat` transition.
-2. Let's make `make_deterministic_repo` fail on SHA-256 repos with an error message suggesting the user to consider `leaveDotGit = false`, unless some package prooves to rely on `leaveDotGit = true` and alternative implementations are not practical.
-3. Sounds great!
+Changelog: https://obsidian.md/changelog/2026-12-22-desktop-v1.16.2/
+
+The Changelog states that the installer was updated to electron 45 but in my testing obsidian still throws an error when using electron_44 or electron_45, see: #594743
+
+Please test aarch64-linux and darwin.
+
+## Things done
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/606325
+base-commit: 68f477726830d2acbf0bb38b9dca07fa9e76b953
